@@ -30,7 +30,9 @@ For the last WINDOW_DAYS UTC days, today included (partial):
                    closed issues, so the last comment names the wrong hand.
                      close-on-evidence  "Closed on production evidence"
                      cannot-reproduce   `cannot-reproduce` label, or CANNOT-REPRODUCE
-                                        in the closing comment (/agent-cycle step 0)
+                                        at the START of the closing comment
+                                        (/agent-cycle step 0); a comment that only
+                                        quotes it mid-text is not one
                      main-red-report    "Green again on `main`" -- the red-main
                                         sentinel closing itself; not a fix closing,
                                         so it is kept out of `other`, where it would
@@ -168,7 +170,7 @@ def closer_of(actor: str, comment: str, labels: list[str], owner: str) -> str:
     """Which hand closed it, from the closer's login and its closing comment.
     Order matters: the specific markers before the identity fallbacks."""
     head = re.sub(r"[*_`\s]+", " ", comment).strip()
-    if "cannot-reproduce" in labels or "CANNOT-REPRODUCE" in comment:
+    if "cannot-reproduce" in labels or head.startswith("CANNOT-REPRODUCE"):
         return "cannot-reproduce"
     if head.startswith("Closed on production evidence"):
         return "close-on-evidence"
