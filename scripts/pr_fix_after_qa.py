@@ -81,10 +81,10 @@ def decide(gh: Runner, repo: str, num: int, authors: set[str] | None = None) -> 
     branch, head = pr["head"]["ref"], pr["head"]["sha"]
     if ISSUE_BRANCH.match(branch):
         return {"action": "none", "why": f"{branch} names its issue; the steward routes that fix"}
-    files = json.loads(gh(["api", f"repos/{repo}/pulls/{num}/files?per_page=100"]))
+    files = json.loads(gh(["api", "--paginate", f"repos/{repo}/pulls/{num}/files?per_page=100"]))
     if any((f.get("filename") or "").startswith(".github/workflows/") for f in files):
         return {"action": "none", "why": "the diff touches .github/workflows/, which a cycle cannot push"}
-    comments = json.loads(gh(["api", f"repos/{repo}/issues/{num}/comments?per_page=100"]))
+    comments = json.loads(gh(["api", "--paginate", f"repos/{repo}/issues/{num}/comments?per_page=100"]))
     verdicts = [c for c in comments
                 if (c.get("user") or {}).get("login") == "claude[bot]"
                 and (c.get("body") or "").startswith("QA: ")]

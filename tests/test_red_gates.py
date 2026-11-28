@@ -34,16 +34,30 @@ def env(branch="issue/889-matching-positions-line", attempt="1"):
 
 class Gh:
     def __init__(self, *, branch="issue/889-matching-positions-line", login="claude[bot]",
-                 head=SHA, logs=(REAL,), comments=(), files=("src/astro_ai/x.py",), names=None):
+                 head=SHA, logs=(REAL,), comments=(), files=("src/astro_ai/x.py",), names=None,
+                 other_prs=0, page2_error=False):
         self.pr = {"number": 892, "user": {"login": login},
                    "head": {"ref": branch, "sha": head}}
         self.logs, self.comments, self.files = list(logs), list(comments), list(files)
         self.names = list(names) if names else [f"job{i}" for i in range(len(self.logs))]
+        self.other_prs, self.page2_error = other_prs, page2_error
+
+    def _page(self, rows, args):
+        # GitHub answers one page of per_page=100 unless `gh api --paginate` walks the rest
+        # (#1288): a read that omits the flag sees the first 100 items and nothing else.
+        if "--paginate" in args:
+            if self.page2_error and len(rows) > 100:
+                raise RuntimeError("HTTP 502 on page 2")     # gh exits non-zero mid-walk
+            return json.dumps(rows)
+        return json.dumps(rows[:100])
 
     def __call__(self, args):
         url = args[-1]          # the URL is last; a flag may precede it
         if url.startswith("repos/o/r/pulls?state=open"):
-            return json.dumps([self.pr])
+            # the PR under test sits AFTER `other_prs` unrelated open PRs
+            others = [{"number": 1000 + i, "user": {"login": "x"}, "head": {"ref": f"other/{i}", "sha": "c" * 40}}
+                      for i in range(self.other_prs)]
+            return self._page([*others, self.pr], args)
         if url == "repos/o/r/actions/runs/77/jobs":
             return json.dumps({"jobs": [{"id": i, "name": self.names[i], "conclusion": "failure"}
                                         for i in range(len(self.logs))]})
@@ -53,9 +67,9 @@ class Gh:
                 raise RuntimeError("HTTP 410")
             return log
         if url.startswith("repos/o/r/issues/892/comments"):
-            return json.dumps([{"body": b} for b in self.comments])
+            return self._page([{"body": b} for b in self.comments], args)
         if url.startswith("repos/o/r/pulls/892/files"):
-            return json.dumps([{"filename": f} for f in self.files])
+            return self._page([{"filename": f} for f in self.files], args)
         raise AssertionError(url)
 
 
@@ -235,3 +249,30 @@ def test_gates_failing_alone_is_still_judged():
     """A failed prompt evaluation fails `gates` with no sibling red: never silently dropped."""
     d = rg.decide(Gh(logs=(REAL,), names=("gates",)), env())
     assert d["action"] == "fix", d
+
+
+# --- #1288: a repo past 100 open PRs, or a PR past 100 comments or files, is read in full ----
+
+def test_a_pr_past_the_hundredth_open_pull_is_still_found():
+    d = rg.decide(Gh(other_prs=100), env())
+    assert (d["action"], d["pr"]) == ("fix", 892), d
+
+
+def test_a_fix_marker_on_page_two_of_the_comments_still_stops_a_second_fix():
+    filler = tuple("chatter" for _ in range(100))
+    d = rg.decide(Gh(comments=(*filler, f"{rg.FIX_MARK} {SHA}")), env())
+    assert d["action"] == "none" and "already dispatched" in d["why"], d
+
+
+def test_a_workflows_file_on_page_two_of_the_files_is_still_noted_not_dispatched():
+    files = ("src/astro_ai/x.py",) * 100 + (".github/workflows/x.yml",)
+    d = rg.decide(Gh(files=files), env())
+    assert d["action"] == "notify" and "workflows" in d["why"], d
+
+
+def test_a_failed_second_page_is_could_not_decide(monkeypatch, capsys):
+    for k, v in env().items():
+        monkeypatch.setenv(k, v)
+    assert rg.main(["x"], gh=Gh(other_prs=100, page2_error=True)) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("action=none: could not decide"), out
