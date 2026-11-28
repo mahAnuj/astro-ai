@@ -109,7 +109,12 @@ Runner = Callable[[list], str]
 
 
 def run_gh(args: list) -> str:
-    p = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=180)
+    # #1297: a slow gh call must read as one failed read, not escape explain()'s per-PR
+    # catch (it has no TimeoutExpired in its tuple) and blank the whole PR panel.
+    try:
+        p = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=180)
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f"gh {' '.join(args[:2])}: timed out after 180s") from exc
     if p.returncode != 0:
         raise RuntimeError(f"gh {' '.join(args[:2])}: {p.stderr.strip()[:200]}")
     return p.stdout
