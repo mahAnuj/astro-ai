@@ -19,11 +19,12 @@ REPO = "o/r"
 
 class Gh:
     def __init__(self, *, branch="claude/session-x", head=HEAD, state="open", fork=False, login="o",
-                 files=("src/astro_ai/x.py",), comments=()):
+                 files=("src/astro_ai/x.py",), comments=(), page2_error=False):
         self.pr = {"state": state, "user": {"login": login},
                    "head": {"ref": branch, "sha": head,
                                             "repo": {"full_name": "other/r" if fork else REPO}}}
         self.files, self.comments, self.posted = list(files), list(comments), []
+        self.page2_error = page2_error
 
     def __call__(self, args):
         if args[:2] == ["pr", "comment"]:
@@ -32,11 +33,19 @@ class Gh:
         url = args[-1]
         if url == f"repos/{REPO}/pulls/951":
             return json.dumps(self.pr)
+        # GitHub answers one page of per_page=100 unless `gh api --paginate` walks the rest (#1288):
+        # a read that omits the flag sees the first 100 items and nothing else.
+        paginated = "--paginate" in args
         if url.startswith(f"repos/{REPO}/pulls/951/files"):
-            return json.dumps([{"filename": f} for f in self.files])
+            return self._page([{"filename": f} for f in self.files], paginated)
         if url.startswith(f"repos/{REPO}/issues/951/comments"):
-            return json.dumps(self.comments)
+            return self._page(self.comments, paginated)
         raise AssertionError(args)
+
+    def _page(self, rows, paginated):
+        if paginated and self.page2_error and len(rows) > 100:
+            raise RuntimeError("HTTP 502 on page 2")     # gh exits non-zero mid-walk
+        return json.dumps(rows if paginated else rows[:100])
 
 
 def fail(sha=HEAD, who="claude[bot]"):
@@ -115,3 +124,35 @@ def test_agent_authors_from_the_workflow_wins(monkeypatch):
     monkeypatch.setenv("AGENT_AUTHORS", "claude[bot]")
     assert pfq.decide(Gh(login="o", comments=[fail()]), REPO, 951)["action"] == "none"
     assert pfq.decide(Gh(login="claude[bot]", comments=[fail()]), REPO, 951)["action"] == "fix"
+
+
+# --- #1288: a PR past 100 comments or files is read in full, never from its first page ------
+
+def _filler(n=100):
+    return [{"user": {"login": "someone"}, "body": "chatter"} for _ in range(n)]
+
+
+def test_a_fail_verdict_on_page_two_of_the_comments_still_gets_its_fix():
+    d = pfq.decide(Gh(comments=[*_filler(), fail()]), REPO, 951)
+    assert d["action"] == "fix", d
+
+
+def test_a_fix_marker_on_page_two_of_the_comments_still_stops_a_second_fix():
+    d = pfq.decide(Gh(comments=[fail(), *_filler(), mark(HEAD)]), REPO, 951)
+    assert d["action"] == "none" and "already dispatched" in d["why"], d
+
+
+def test_a_workflows_file_on_page_two_of_the_files_still_refuses_the_fix():
+    files = ("src/astro_ai/x.py",) * 100 + (".github/workflows/a.yml",)
+    d = pfq.decide(Gh(files=files, comments=[fail()]), REPO, 951)
+    assert d["action"] == "none" and "workflows" in d["why"], d
+
+
+def test_a_failed_second_page_is_could_not_decide_and_posts_no_marker(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("GH_REPO", REPO)
+    monkeypatch.setenv("PR", "951")
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "out"))
+    gh = Gh(comments=[*_filler(), fail()], page2_error=True)
+    assert pfq.main(["x"], gh) == 0
+    assert "could not decide" in capsys.readouterr().out
+    assert gh.posted == [], "a half-read PR must not be dispatched at"
