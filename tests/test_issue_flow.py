@@ -170,6 +170,17 @@ def test_every_closer_is_classified_from_the_closing_comment_not_the_last_one():
                                             "owner": 1, "other": 1}
 
 
+def test_closer_of_reads_cannot_reproduce_only_at_the_start_of_the_closing_comment():
+    # #1296: a closing comment that merely quotes the marker is not a step-0 close.
+    owner = "mahAnuj"
+    assert flow.closer_of(owner, "see CANNOT-REPRODUCE in #5", [], owner) == "owner"
+    assert flow.closer_of("someone", "see CANNOT-REPRODUCE in #5", [], owner) == "other"
+    assert flow.closer_of("claude[bot]", "dup of the CANNOT-REPRODUCE one", [], owner) == "prioritise"
+    assert flow.closer_of("claude[bot]", "**CANNOT-REPRODUCE** \u2014 0/5 passed", [],
+                          owner) == "cannot-reproduce"
+    assert flow.closer_of("someone", "unrelated", ["cannot-reproduce"], owner) == "cannot-reproduce"
+
+
 def test_opened_closed_net_and_the_open_count_walked_back_from_now():
     doc = _collect()[0]
     d = _days(doc)
