@@ -179,7 +179,7 @@ _MARKER = {
     "kaal-sarp-dosh": "no book we hold gives a kaal sarp cancellation list",
     "manglik-remedies": "the lists differ on which rules count",
     "marriage-delayed": "delayed marriage is the usual online claim, not found in them",
-    "kaal-sarp-dosh-remedies": "we have not traced that to a book we hold",
+    "kaal-sarp-dosh-remedies": "we cite no source for any temple or ritual remedy sold around it",
     "pitru-dosh-remedies": "we hold no book that defines it",
     "ketu-remedies": "that is practice, not a held book",
     "planets-in-7th-house-marriage": "the one antidote list we hold",

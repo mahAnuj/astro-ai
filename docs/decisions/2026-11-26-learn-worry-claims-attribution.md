@@ -100,8 +100,8 @@ remedies pages), by the same rule: attribute to the site, label as practice, or 
 - `i18n.py` `ksy_caveat_body_*` (EN and HI), shown on `/kaal-sarp-check`, and
   `knowledge/vedic_reference.md` section 3.2 (a trust-boundary file) carry the same "20th-century
   innovation" and "no scriptural basis" claim. `tests/test_kaal_sarp_unsourced_quotes.py` still
-  pins the i18n copy, so the `/kaal-sarp-check` caveat and the article now disagree until that
-  follow-up lands.
+  pinned the i18n copy, so the caveat and the article disagreed. That follow-up landed in
+  #1514/#1519, and #1522 removed the last unsourced absence and association claims.
 - Claims the auditor could not rule on (the Rahu and Ketu "traditional friends", a Manglik
   prevalence figure, any Pitru Dosh concept) are left as they were.
 

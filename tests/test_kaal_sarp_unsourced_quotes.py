@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from html import unescape
 from pathlib import Path
 
 import pytest
@@ -58,6 +59,17 @@ _BANNED = (
     "20वीं शताब्दी का नवाचार",
     "शास्त्रीय आधार नहीं है",
     "20वीं-शताब्दी का वर्गीकरण",
+    # #1522: absence and association claims that vedic_reference.md section 3.4 does not record.
+    # "We hold no source for the removal pujas" read as a statement about the corpus; the copy now
+    # says what we cite. "Associated in popular accounts" asserted a Trimbakeshwar link no held
+    # book records. "classical-source-checked" / "transparency" were titles and meta descriptions
+    # for a checker whose own page says we hold none of the classical Sanskrit texts.
+    "classical-source-checked",
+    "classical-source transparency",
+    "hold no source for the removal",
+    "associated in popular accounts",
+    "post-classical",
+    "निवारण पूजनों के लिए हमारे पास कोई स्रोत नहीं है",
 )
 
 # Section 3.2 lists five books. Uttara Kalamrita is not among them, so no Kaal Sarp surface may
@@ -183,8 +195,11 @@ def test_kaal_sarp_article_says_what_section_3_2_holds(client):
     t = _visible(client, "/learn/kaal-sarp-dosh/")
     assert "20th-century innovation" not in t
     assert "no scriptural basis" not in t
-    # Trimbakeshwar may be named only as popular association, never as the origin of the pattern.
-    assert "associated in popular accounts with the Trimbakeshwar" in t
+    # #1522: no association is asserted (section 3.4 records none); the copy says what we cite.
+    assert "We cite no source for any temple or ritual remedy sold around it, Trimbakeshwar included." in t
+    # The one claim section 3.3 labels as the site's own view must carry that label (#1522 item 7).
+    assert "In our own view (no book we hold says it), the pattern can indicate" in t
+    assert "never a guaranteed misfortune" not in t
     assert "highly problematic" in t
     assert "Uttara Kalamrita" not in t
 
@@ -201,6 +216,7 @@ def test_caveat_states_what_section_3_4_holds_in_english_and_hindi():
                  "between Ketu and Rahu",
                  "highly problematic",
                  "counts it with either node first",
+                 "We cite no source for the removal pujas",
                  "do not issue a verdict"):
         assert fact in en, fact
     hi = " ".join(i18n._TABLES["hi"][k] for k in ("ksy_caveat_body_1", "ksy_caveat_body_2"))
@@ -210,6 +226,7 @@ def test_caveat_states_what_section_3_4_holds_in_english_and_hindi():
                  "केतु और राहु के बीच",
                  "अत्यंत समस्याजनक",
                  "किसी भी नोड",
+                 "निवारण पूजनों के लिए हम कोई स्रोत नहीं देते",
                  "कोई निर्णय नहीं देते"):
         assert fact in hi, fact
     # K.N. Rao is a different author (not held); the caveat names only P.V.R. Narasimha Rao.
@@ -229,7 +246,7 @@ def test_caveat_strings_state_the_three_things_and_hindi_matches(client):
     # The Hindi caveat must be what the Hindi result page serves, not an English fallback. (The
     # form page renders this partial in English at ?lang=hi, so its summary line is checked in EN.)
     t = _visible(client, "/kaal-sarp-check?lang=hi", "post", data=birth)
-    assert "निवारण पूजनों के लिए हमारे पास कोई स्रोत नहीं है" in t
+    assert "निवारण पूजनों के लिए हम कोई स्रोत नहीं देते" in t
     t = _visible(client, "/kaal-sarp-check", "post", data=birth)
     assert "we cannot say whether they name Kaal Sarp" in t
     assert "highly problematic" in t
@@ -255,3 +272,46 @@ def test_mars_remedies_heading_states_five_houses_with_the_1st_optional(client):
     t = _visible(client, "/learn/mars-remedies/")
     assert "Manglik Dosh (Mars in 2, 4, 7, 8, or 12, with the 1st as an optional addition)" in t
     assert "Mars in 1, 2, 4, 7, 8, or 12)" not in t
+
+
+# --- #1522: the checker's own title and meta descriptions -----------------------------------
+
+_BIRTH = {"name": "Fixture", "birth_date": "1957-09-07", "birth_time": "01:05",
+          "birth_place": "Mumbai"}
+
+
+def _meta_description(html: str) -> str:
+    m = re.search(r'<meta name="description" content="([^"]*)"', html)
+    assert m, "no meta description rendered"
+    return unescape(m.group(1))
+
+
+@pytest.mark.parametrize("path", ["/kaal-sarp-check", "/kaal-sarp-check?lang=hi"])
+def test_kaal_sarp_check_result_meta_description_fits_the_serp(client, path):
+    # The result page's description was 216 characters (Google truncates near 160) and said the
+    # Naga label was shown. It must stay a snippet and keep the "cannot say" claim.
+    r = client.post(path, data=_BIRTH)
+    assert r.status_code == 200, (path, r.status_code)
+    d = _meta_description(r.text)
+    assert 50 <= len(d) <= 160, (len(d), d)
+    assert "cannot say whether" in d
+
+
+def test_kaal_sarp_check_error_path_meta_matches_the_form_page(client):
+    # The 400 re-render once carried "classical-source transparency", a claim the form page's own
+    # description does not make. One constant now serves both.
+    ok = _meta_description(client.get("/kaal-sarp-check").text)
+    r = client.post("/kaal-sarp-check", data={**_BIRTH, "birth_date": "not-a-date"})
+    assert r.status_code == 400, r.status_code
+    d = _meta_description(r.text)
+    assert "classical-source" not in d
+    assert d == ok
+    title = re.search(r"<title>(.*?)</title>", r.text, re.S).group(1)
+    assert "classical-source" not in title
+
+
+def test_kaal_sarp_check_title_does_not_claim_a_classical_source_check(client):
+    t = client.get("/kaal-sarp-check").text
+    title = re.search(r"<title>(.*?)</title>", t, re.S).group(1)
+    assert "classical-source-checked" not in title
+    assert "Kaal Sarp geometry check" in title
