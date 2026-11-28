@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-11-28T20:03:34Z",
+ "generated_at": "2026-11-28T22:36:53Z",
  "target": 0.6,
  "week": "2026-W48",
  "today_date": "2026-11-29",
  "today": {
   "growth": 0,
-  "other": 1,
+  "other": 4,
   "exempt": 0,
   "share": 0.0
  },
  "this_week": {
   "growth": 17,
-  "other": 81,
+  "other": 84,
   "exempt": 11,
-  "share": 0.173
+  "share": 0.168
  },
  "this_month": {
   "growth": 51,
-  "other": 331,
+  "other": 334,
   "exempt": 11,
-  "share": 0.134
+  "share": 0.132
  },
  "must_pick_growth": true,
  "days": [
@@ -117,25 +117,65 @@
   {
    "date": "2026-11-29",
    "growth": 0,
-   "other": 1,
+   "other": 4,
    "exempt": 0,
    "share": 0.0
   }
  ],
  "cycles": [
   {
+   "run": 46194096803,
+   "started": "2026-11-28T21:56:18Z",
+   "issue": 1288,
+   "title": "QA follow-up: unpaginated comment and file reads in pr_fix_after_qa.py, red_gates.py and agent-merge's chief-wake marker",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1591,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46193673579,
+   "started": "2026-11-28T21:51:07Z",
+   "issue": 1296,
+   "title": "QA follow-up: issue_flow.closer_of counts any closing comment that quotes CANNOT-REPRODUCE, whoever wrote it",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1588,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46184346762,
+   "started": "2026-11-28T20:03:19Z",
+   "issue": 1522,
+   "title": "QA follow-up: minor items from PR #1519",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1590,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "dev-lead": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
    "run": 46177317462,
    "started": "2026-11-28T18:42:36Z",
    "issue": 1296,
    "title": "QA follow-up: issue_flow.closer_of counts any closing comment that quotes CANNOT-REPRODUCE, whoever wrote it",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1588,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 46173892159,
@@ -593,41 +633,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 45960101667,
-   "started": "2026-11-27T07:40:36Z",
-   "issue": 1530,
-   "title": "[UI] Bottom nav 'Ask' icon is fullwidth '\uff1f' (U+FF1F): renders as an empty box without a CJK font fallback",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1539,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 45942315479,
-   "started": "2026-11-27T04:51:03Z",
-   "issue": 1477,
-   "title": "QA follow-up: reentry stand-down can drop a QA-FAIL fix entry after an unrelated claude[bot] comment (PR #1475)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1536,
-   "agents": null
-  },
-  {
-   "run": 45925955952,
-   "started": "2026-11-27T02:02:13Z",
-   "issue": 1528,
-   "title": "QA follow-up: price and motive claims remain on career-during-sade-sati, manglik-remedies, foreign-career-yoga (PR #1526)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1532,
-   "agents": null
   }
  ],
  "goals": {
@@ -963,21 +968,21 @@
   "ga4_sessions_28d": 851,
   "objective_top5": 1,
   "growth_share_today": 0.0,
-  "growth_share_week": 0.173,
-  "growth_share_month": 0.134
+  "growth_share_week": 0.168,
+  "growth_share_month": 0.132
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-11-29",
    "progress": 0.0,
-   "detail": "0 of 1 cycles on growth, target 60%",
+   "detail": "0 of 4 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W48",
-   "progress": 0.538,
+   "progress": 0.534,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -988,8 +993,8 @@
      "baseline": 0.12,
      "target": 0.4,
      "issues": [],
-     "current": 0.173,
-     "progress": 0.189,
+     "current": 0.168,
+     "progress": 0.171,
      "basis": "growth_share_week"
     },
     {
@@ -1058,7 +1063,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-11",
-   "progress": 0.6,
+   "progress": 0.596,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1101,8 +1106,8 @@
      "baseline": 0.069,
      "target": 0.25,
      "issues": [],
-     "current": 0.134,
-     "progress": 0.359,
+     "current": 0.132,
+     "progress": 0.348,
      "basis": "growth_share_month"
     }
    ]
