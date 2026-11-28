@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-11-28T12:34:04Z",
+ "generated_at": "2026-11-28T17:38:52Z",
  "target": 0.6,
  "week": "2026-W48",
  "today_date": "2026-11-28",
  "today": {
   "growth": 2,
-  "other": 10,
+  "other": 16,
   "exempt": 5,
-  "share": 0.167
+  "share": 0.111
  },
  "this_week": {
   "growth": 17,
-  "other": 72,
+  "other": 78,
   "exempt": 11,
-  "share": 0.191
+  "share": 0.179
  },
  "this_month": {
   "growth": 51,
-  "other": 322,
+  "other": 328,
   "exempt": 11,
-  "share": 0.137
+  "share": 0.135
  },
  "must_pick_growth": true,
  "days": [
@@ -117,25 +117,104 @@
   {
    "date": "2026-11-28",
    "growth": 2,
-   "other": 10,
+   "other": 16,
    "exempt": 5,
-   "share": 0.167
+   "share": 0.111
   }
  ],
  "cycles": [
+  {
+   "run": 46161149776,
+   "started": "2026-11-28T15:41:02Z",
+   "issue": 1427,
+   "title": "QA follow-up: qa_verdict.sh accepts an uppercase --sha that then never binds (PR #1426)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1584,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 46159263276,
+   "started": "2026-11-28T15:19:34Z",
+   "issue": 1287,
+   "title": "QA follow-up: chief_clear.py accepts a QA PASS only from claude[bot] and reads one page of comments",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1583,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46152923148,
+   "started": "2026-11-28T14:06:15Z",
+   "issue": 1287,
+   "title": "QA follow-up: chief_clear.py accepts a QA PASS only from claude[bot] and reads one page of comments",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1583,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46148385321,
+   "started": "2026-11-28T13:11:39Z",
+   "issue": 1298,
+   "title": "QA follow-up: hourly_due.py crashes with AttributeError on an unexpected API shape instead of answering due",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1582,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46147251491,
+   "started": "2026-11-28T12:58:14Z",
+   "issue": 1343,
+   "title": "QA follow-up: #1342 leaves two comments and an ARCHITECTURE.md line count describing the pre-#1341 in-tier order",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1581,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46145749467,
+   "started": "2026-11-28T12:39:27Z",
+   "issue": 1464,
+   "title": "QA follow-up: Vivah lagna legend probe doubles the per-row 'lagna windows skipped' warning on a failing page (#1457)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1579,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 46138862060,
    "started": "2026-11-28T11:13:26Z",
    "issue": 1464,
    "title": "QA follow-up: Vivah lagna legend probe doubles the per-row 'lagna windows skipped' warning on a failing page (#1457)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1579,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 46135974460,
@@ -546,71 +625,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 45887790272,
-   "started": "2026-11-26T20:00:15Z",
-   "issue": 1513,
-   "title": "QA follow-up: #1511 left the worry-claim families on rahu-remedies, mars-remedies, kundali-matching, shani-saturn and a Venus-8th FAQ",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1523,
-   "agents": null
-  },
-  {
-   "run": 45877472519,
-   "started": "2026-11-26T18:37:55Z",
-   "issue": 1514,
-   "title": "QA follow-up: /kaal-sarp-check caveat (i18n ksy_caveat) contradicts the #1511 Kaal Sarp article on what the held books say",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1519,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 45868328170,
-   "started": "2026-11-26T17:30:38Z",
-   "issue": 1514,
-   "title": "QA follow-up: /kaal-sarp-check caveat (i18n ksy_caveat) contradicts the #1511 Kaal Sarp article on what the held books say",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1519,
-   "agents": null
-  },
-  {
-   "run": 45833157375,
-   "started": "2026-11-26T13:51:06Z",
-   "issue": 1509,
-   "title": "learn pages repeat the home-page claims #1501 removed: 'most lives are better', 'actually aren't Manglik', 'over-diagnosed' - unsourced against the held books",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1511,
-   "agents": {
-    "frontend-engineer": 1,
-    "qa": 2
-   }
-  },
-  {
-   "run": 45816156706,
-   "started": "2026-11-26T12:03:48Z",
-   "issue": 1509,
-   "title": "learn pages repeat the home-page claims #1501 removed: 'most lives are better', 'actually aren't Manglik', 'over-diagnosed' - unsourced against the held books",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1511,
-   "agents": null
-  },
-  {
-   "run": 45757085806,
-   "started": "2026-11-26T04:44:14Z",
-   "issue": 1501,
-   "title": "home: worry cards claim 'what the classical texts say' - Kaal Sarp, Manglik and Sade Sati lines are unsourced or contested",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1508,
-   "agents": null
   }
  ],
  "goals": {
@@ -945,22 +959,22 @@
   "ga4_new_users_28d": 695,
   "ga4_sessions_28d": 851,
   "objective_top5": 1,
-  "growth_share_today": 0.167,
-  "growth_share_week": 0.191,
-  "growth_share_month": 0.137
+  "growth_share_today": 0.111,
+  "growth_share_week": 0.179,
+  "growth_share_month": 0.135
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-11-28",
-   "progress": 0.278,
-   "detail": "2 of 12 cycles on growth, target 60%, 5 exempt",
+   "progress": 0.185,
+   "detail": "2 of 18 cycles on growth, target 60%, 5 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W48",
-   "progress": 0.551,
+   "progress": 0.542,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -971,8 +985,8 @@
      "baseline": 0.12,
      "target": 0.4,
      "issues": [],
-     "current": 0.191,
-     "progress": 0.254,
+     "current": 0.179,
+     "progress": 0.211,
      "basis": "growth_share_week"
     },
     {
@@ -1041,7 +1055,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-11",
-   "progress": 0.606,
+   "progress": 0.602,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1084,8 +1098,8 @@
      "baseline": 0.069,
      "target": 0.25,
      "issues": [],
-     "current": 0.137,
-     "progress": 0.376,
+     "current": 0.135,
+     "progress": 0.365,
      "basis": "growth_share_month"
     }
    ]

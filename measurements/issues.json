@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T12:33:22Z",
+  "generated_at": "2026-11-28T17:38:01Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 165,
+  "open": 161,
   "with_ask": 43,
   "by_area": {
-    "UNCLASSIFIED": 76,
+    "UNCLASSIFIED": 72,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
@@ -31,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 54,
+    "bug": 50,
     "untyped": 39,
     "enhancement": 31,
     "chore": 27,
@@ -40,9 +40,9 @@
   },
   "by_priority": {
     "unset": 93,
-    "medium": 33,
+    "medium": 31,
     "high": 21,
-    "low": 18
+    "low": 16
   },
   "blocked": 6,
   "rows": [
@@ -394,24 +394,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1464,
-      "title": "QA follow-up: Vivah lagna legend probe doubles the per-row 'lagna windows skipped' warning on a failing page (#1457)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-25T03:09:43Z",
-      "updated": "2026-11-28T11:19:23Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1448,
       "title": "agent-measure: wire fetch_ga4.py --page-locations and list it for the analyst (wiring half of #1237)",
       "ask": "",
@@ -438,7 +420,7 @@
         "seo"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-11-25T17:52:53Z",
+      "updated": "2026-11-28T12:38:37Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -468,10 +450,11 @@
       "labels": [
         "bug",
         "priority:medium",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-11-24T03:31:03Z",
-      "updated": "2026-11-26T17:08:01Z",
+      "updated": "2026-11-28T15:45:12Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -639,24 +622,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1343,
-      "title": "QA follow-up: #1342 leaves two comments and an ARCHITECTURE.md line count describing the pre-#1341 in-tier order",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-21T09:23:15Z",
-      "updated": "2026-11-28T11:19:26Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1304,
       "title": "infra: read and set Cloud Run --max-instances, record it in docs/decisions (split from #1261)",
       "ask": "",
@@ -707,23 +672,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1298,
-      "title": "QA follow-up: hourly_due.py crashes with AttributeError on an unexpected API shape instead of answering due",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa"
-      ],
-      "created": "2026-11-20T16:03:16Z",
-      "updated": "2026-11-26T17:08:04Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1297,
       "title": "QA follow-up: issue_flow.explain does not catch subprocess.TimeoutExpired, so one slow gh call blanks the whole trend",
       "ask": "",
@@ -733,10 +681,11 @@
       "labels": [
         "bug",
         "priority:medium",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-11-20T16:03:15Z",
-      "updated": "2026-11-26T17:08:06Z",
+      "updated": "2026-11-28T17:17:44Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -750,10 +699,11 @@
       "labels": [
         "bug",
         "priority:medium",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-11-20T16:03:14Z",
-      "updated": "2026-11-26T17:08:09Z",
+      "updated": "2026-11-28T17:17:42Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -788,23 +738,6 @@
       ],
       "created": "2026-11-20T16:03:08Z",
       "updated": "2026-11-26T17:08:15Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1287,
-      "title": "QA follow-up: chief_clear.py accepts a QA PASS only from claude[bot] and reads one page of comments",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa"
-      ],
-      "created": "2026-11-20T16:03:07Z",
-      "updated": "2026-11-26T17:08:17Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -946,7 +879,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-19T09:53:08Z",
-      "updated": "2026-11-28T08:32:49Z",
+      "updated": "2026-11-28T14:50:21Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -1423,7 +1356,7 @@
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2026-11-25T21:03:24Z",
+      "updated": "2026-11-28T17:24:09Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2720,9 +2653,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-11-28T12:33:22Z",
+    "generated_at": "2026-11-28T17:38:01Z",
     "window_days": 28,
-    "open_now": 165,
+    "open_now": 161,
     "merged_open_hours": 24,
     "days": [
       {
@@ -3143,16 +3076,16 @@
       {
         "date": "2026-11-28",
         "opened": 4,
-        "closed": 6,
-        "net": -2,
-        "open_end": 165,
+        "closed": 10,
+        "net": -6,
+        "open_end": 161,
         "opened_by": {
           "loop": 4
         },
         "closed_by": {
-          "close-on-evidence": 3,
+          "close-on-evidence": 5,
           "main-red-report": 1,
-          "other": 2
+          "other": 4
         }
       }
     ],
@@ -4354,6 +4287,11 @@
         "closer": "other"
       },
       {
+        "number": 1287,
+        "closed_at": "2026-11-28T15:53:37Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1289,
         "closed_at": "2026-11-27T14:46:06Z",
         "closer": "close-on-evidence"
@@ -4381,6 +4319,11 @@
       {
         "number": 1295,
         "closed_at": "2026-11-24T13:07:10Z",
+        "closer": "other"
+      },
+      {
+        "number": 1298,
+        "closed_at": "2026-11-28T14:12:21Z",
         "closer": "other"
       },
       {
@@ -4477,6 +4420,11 @@
         "number": 1341,
         "closed_at": "2026-11-25T14:17:06Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1343,
+        "closed_at": "2026-11-28T13:17:42Z",
+        "closer": "other"
       },
       {
         "number": 1344,
@@ -4639,6 +4587,11 @@
         "closer": "owner"
       },
       {
+        "number": 1464,
+        "closed_at": "2026-11-28T13:03:14Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1466,
         "closed_at": "2026-11-25T05:08:40Z",
         "closer": "close-on-evidence"
@@ -4774,7 +4727,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 84,
+          "merged": 85,
           "median_h": 0.7,
           "p90_h": 5.9,
           "max_h": 154.6,
@@ -4889,9 +4842,9 @@
           ]
         },
         "28d": {
-          "merged": 379,
+          "merged": 381,
           "median_h": 0.5,
-          "p90_h": 12.4,
+          "p90_h": 12.2,
           "max_h": 154.6,
           "slowest": [
             {
@@ -5174,8 +5127,8 @@
         },
         {
           "date": "2026-11-28",
-          "merged": 6,
-          "median_h": 1.4,
+          "merged": 10,
+          "median_h": 0.7,
           "max_h": 154.6
         }
       ],
@@ -5183,14 +5136,14 @@
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 43.5,
+          "age_h": 48.5,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "43.1h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "48.1h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 43.1
+              "qa_fail": 48.1
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5199,28 +5152,28 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 9.9,
+          "age_h": 15.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "9.9h waiting for gates to start",
+            "reason": "15.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 9.9
+              "no_gates": 15.0
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1579,
-          "title": "muhurat lagna: the legend probe no longer re-logs the per-row skipped warning (refs #1464)",
-          "age_h": 0.1,
+          "number": 1584,
+          "title": "qa_verdict: lowercase --sha before the prefix test so a verdict line stays readable (refs ",
+          "age_h": 0.4,
           "waiting_on": "gates / QA",
           "why": {
             "reason": "no single wait stood out",
             "primary": "other",
             "hours": {
-              "no_gates": 0.1
+              "no_gates": 0.4
             },
             "qa_fails": 0,
             "pushes": 1
