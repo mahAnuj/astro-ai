@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-11-28T17:38:52Z",
+ "generated_at": "2026-11-28T20:03:34Z",
  "target": 0.6,
  "week": "2026-W48",
- "today_date": "2026-11-28",
+ "today_date": "2026-11-29",
  "today": {
-  "growth": 2,
-  "other": 16,
-  "exempt": 5,
-  "share": 0.111
+  "growth": 0,
+  "other": 1,
+  "exempt": 0,
+  "share": 0.0
  },
  "this_week": {
   "growth": 17,
-  "other": 78,
+  "other": 81,
   "exempt": 11,
-  "share": 0.179
+  "share": 0.173
  },
  "this_month": {
   "growth": 51,
-  "other": 328,
+  "other": 331,
   "exempt": 11,
-  "share": 0.135
+  "share": 0.134
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-11-15",
-   "growth": 0,
-   "other": 22,
-   "exempt": 0,
-   "share": 0.0
-  },
   {
    "date": "2026-11-16",
    "growth": 3,
@@ -117,25 +110,69 @@
   {
    "date": "2026-11-28",
    "growth": 2,
-   "other": 16,
+   "other": 18,
    "exempt": 5,
-   "share": 0.111
+   "share": 0.1
+  },
+  {
+   "date": "2026-11-29",
+   "growth": 0,
+   "other": 1,
+   "exempt": 0,
+   "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 46177317462,
+   "started": "2026-11-28T18:42:36Z",
+   "issue": 1296,
+   "title": "QA follow-up: issue_flow.closer_of counts any closing comment that quotes CANNOT-REPRODUCE, whoever wrote it",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1588,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 46173892159,
+   "started": "2026-11-28T18:04:57Z",
+   "issue": 1427,
+   "title": "QA follow-up: qa_verdict.sh accepts an uppercase --sha that then never binds (PR #1426)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1584,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46162517505,
+   "started": "2026-11-28T15:56:54Z",
+   "issue": 1297,
+   "title": "QA follow-up: issue_flow.explain does not catch subprocess.TimeoutExpired, so one slow gh call blanks the whole trend",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1586,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 46161149776,
    "started": "2026-11-28T15:41:02Z",
    "issue": 1427,
    "title": "QA follow-up: qa_verdict.sh accepts an uppercase --sha that then never binds (PR #1426)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1584,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 46159263276,
@@ -591,40 +628,6 @@
    "outcome": "shipped",
    "pr": 1532,
    "agents": null
-  },
-  {
-   "run": 45918129041,
-   "started": "2026-11-27T00:40:47Z",
-   "issue": 1525,
-   "title": "QA follow-up: 'selling anxiety / tens of thousands' price-and-motive claims remain on 12 /learn templates and the registry (PR #1523 deferred them)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1526,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 45910705681,
-   "started": "2026-11-26T23:23:56Z",
-   "issue": 1525,
-   "title": "QA follow-up: 'selling anxiety / tens of thousands' price-and-motive claims remain on 12 /learn templates and the registry (PR #1523 deferred them)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1526,
-   "agents": null
-  },
-  {
-   "run": 45899139116,
-   "started": "2026-11-26T21:35:05Z",
-   "issue": 1513,
-   "title": "QA follow-up: #1511 left the worry-claim families on rahu-remedies, mars-remedies, kundali-matching, shani-saturn and a Venus-8th FAQ",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1523,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -959,22 +962,22 @@
   "ga4_new_users_28d": 695,
   "ga4_sessions_28d": 851,
   "objective_top5": 1,
-  "growth_share_today": 0.111,
-  "growth_share_week": 0.179,
-  "growth_share_month": 0.135
+  "growth_share_today": 0.0,
+  "growth_share_week": 0.173,
+  "growth_share_month": 0.134
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-11-28",
-   "progress": 0.185,
-   "detail": "2 of 18 cycles on growth, target 60%, 5 exempt",
+   "period": "2026-11-29",
+   "progress": 0.0,
+   "detail": "0 of 1 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W48",
-   "progress": 0.542,
+   "progress": 0.538,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -985,8 +988,8 @@
      "baseline": 0.12,
      "target": 0.4,
      "issues": [],
-     "current": 0.179,
-     "progress": 0.211,
+     "current": 0.173,
+     "progress": 0.189,
      "basis": "growth_share_week"
     },
     {
@@ -1055,7 +1058,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-11",
-   "progress": 0.602,
+   "progress": 0.6,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1098,8 +1101,8 @@
      "baseline": 0.069,
      "target": 0.25,
      "issues": [],
-     "current": 0.135,
-     "progress": 0.365,
+     "current": 0.134,
+     "progress": 0.359,
      "basis": "growth_share_month"
     }
    ]

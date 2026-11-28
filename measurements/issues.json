@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T17:38:01Z",
+  "generated_at": "2026-11-28T20:02:46Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 161,
+  "open": 160,
   "with_ask": 43,
   "by_area": {
-    "UNCLASSIFIED": 72,
+    "UNCLASSIFIED": 71,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
@@ -31,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 50,
+    "bug": 49,
     "untyped": 39,
     "enhancement": 31,
     "chore": 27,
@@ -40,12 +40,29 @@
   },
   "by_priority": {
     "unset": 93,
-    "medium": 31,
+    "medium": 29,
     "high": 21,
-    "low": 16
+    "low": 17
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1587,
+      "title": "QA follow-up: minor items from PR #1584",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-11-28T18:15:22Z",
+      "updated": "2026-11-28T18:15:31Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1575,
       "title": "[CHORE] re-PASS at a new head with qa-pass already present emits no labeled edge; merge waits for the throttled sweep (#1357)",
@@ -441,24 +458,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1427,
-      "title": "QA follow-up: qa_verdict.sh accepts an uppercase --sha that then never binds (PR #1426)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-24T03:31:03Z",
-      "updated": "2026-11-28T15:45:12Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1423,
       "title": "QA follow-up: /privacy 7-day deletion promise vs the sign-out record account deletion does not remove (PR #1422)",
       "ask": "",
@@ -668,24 +667,6 @@
       ],
       "created": "2026-11-20T16:03:17Z",
       "updated": "2026-11-20T16:03:17Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1297,
-      "title": "QA follow-up: issue_flow.explain does not catch subprocess.TimeoutExpired, so one slow gh call blanks the whole trend",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-20T16:03:15Z",
-      "updated": "2026-11-28T17:17:44Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1356,7 +1337,7 @@
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2026-11-28T17:24:09Z",
+      "updated": "2026-11-28T18:04:45Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2653,9 +2634,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-11-28T17:38:01Z",
+    "generated_at": "2026-11-28T20:02:46Z",
     "window_days": 28,
-    "open_now": 161,
+    "open_now": 160,
     "merged_open_hours": 24,
     "days": [
       {
@@ -3075,15 +3056,15 @@
       },
       {
         "date": "2026-11-28",
-        "opened": 4,
-        "closed": 10,
-        "net": -6,
-        "open_end": 161,
+        "opened": 5,
+        "closed": 12,
+        "net": -7,
+        "open_end": 160,
         "opened_by": {
-          "loop": 4
+          "loop": 5
         },
         "closed_by": {
-          "close-on-evidence": 5,
+          "close-on-evidence": 7,
           "main-red-report": 1,
           "other": 4
         }
@@ -4322,6 +4303,11 @@
         "closer": "other"
       },
       {
+        "number": 1297,
+        "closed_at": "2026-11-28T18:18:42Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1298,
         "closed_at": "2026-11-28T14:12:21Z",
         "closer": "other"
@@ -4542,6 +4528,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1427,
+        "closed_at": "2026-11-28T18:22:18Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1430,
         "closed_at": "2026-11-24T10:19:45Z",
         "closer": "close-on-evidence"
@@ -4722,12 +4713,12 @@
         "closer": "main-red-report"
       }
     ],
-    "timelines_read": 4,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 85,
+          "merged": 87,
           "median_h": 0.7,
           "p90_h": 5.9,
           "max_h": 154.6,
@@ -4844,7 +4835,7 @@
         "28d": {
           "merged": 381,
           "median_h": 0.5,
-          "p90_h": 12.2,
+          "p90_h": 12.0,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4865,27 +4856,6 @@
                 },
                 "qa_fails": 0,
                 "pushes": 5
-              }
-            },
-            {
-              "number": 550,
-              "title": "Gate `main` itself, and make a red `main` reach a person",
-              "author": "mahAnuj",
-              "merged_at": "2026-10-31T19:39:01Z",
-              "hours": 122.1,
-              "why": {
-                "reason": "86.0h waiting for a fix after QA failed (5 QA FAILs); 22.6h waiting for a QA round; 12 pushes",
-                "primary": "qa_fail",
-                "hours": {
-                  "no_gates": 7.8,
-                  "qa_fail": 86.0,
-                  "gates_running": 0.6,
-                  "awaiting_qa": 22.6,
-                  "awaiting_merge": 0.0,
-                  "held": 5.1
-                },
-                "qa_fails": 5,
-                "pushes": 12
               }
             },
             {
@@ -4944,6 +4914,27 @@
                 "qa_fails": 1,
                 "pushes": 8
               }
+            },
+            {
+              "number": 706,
+              "title": "/ask carries the slow-planet transit block; ask.txt stops committing to yes/no (refs #402)",
+              "author": "claude[bot]",
+              "merged_at": "2026-11-06T22:16:29Z",
+              "hours": 58.9,
+              "why": {
+                "reason": "32.2h held for chief (trust boundary); 20.4h waiting for a QA round; 6 pushes",
+                "primary": "held",
+                "hours": {
+                  "no_gates": 0.6,
+                  "qa_fail": 3.1,
+                  "gates_running": 0.5,
+                  "awaiting_merge": 2.2,
+                  "held": 32.2,
+                  "awaiting_qa": 20.4
+                },
+                "qa_fails": 2,
+                "pushes": 6
+              }
             }
           ],
           "top_reasons": [
@@ -4956,7 +4947,7 @@
               "prs": 2
             },
             {
-              "reason": "waiting for a fix after QA failed",
+              "reason": "held for chief (trust boundary)",
               "prs": 1
             }
           ]
@@ -5127,7 +5118,7 @@
         },
         {
           "date": "2026-11-28",
-          "merged": 10,
+          "merged": 12,
           "median_h": 0.7,
           "max_h": 154.6
         }
@@ -5136,14 +5127,14 @@
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 48.5,
+          "age_h": 51.0,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "48.1h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "50.5h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 48.1
+              "qa_fail": 50.5
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5152,28 +5143,28 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 15.0,
+          "age_h": 17.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "15.0h waiting for gates to start",
+            "reason": "17.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 15.0
+              "no_gates": 17.4
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1584,
-          "title": "qa_verdict: lowercase --sha before the prefix test so a verdict line stays readable (refs ",
-          "age_h": 0.4,
+          "number": 1588,
+          "title": "issue_flow: closer_of reads CANNOT-REPRODUCE only at the start of the closing comment (clo",
+          "age_h": 0.0,
           "waiting_on": "gates / QA",
           "why": {
             "reason": "no single wait stood out",
             "primary": "other",
             "hours": {
-              "no_gates": 0.4
+              "no_gates": 0.0
             },
             "qa_fails": 0,
             "pushes": 1
