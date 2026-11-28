@@ -26,6 +26,11 @@ source". Fixed in #1522:
   "classical-source-checked" / "classical-source transparency" while the page says we hold none
   of the classical texts. The two meta descriptions are now one constant, and the POST result
   page description is 160 characters or fewer.
+- The checker caveat (`ksy_caveat_body_2`, EN and HI) now says what the article says: Rao
+  distinguishes the two node orders, Kala Sarpa and Kala Amrita. It gives no direction detail,
+  because section 3.4 records the direction rule as not verified. "at Trimbakeshwar or elsewhere"
+  is dropped from `ksy_caveat_body_3` (EN and HI) because 3.4 records no Trimbakeshwar link. This
+  closes the item-1 residual from the QA FAIL at e5f8e96.
 
 Rule: **no surface claims more absence than `vedic_reference.md` section 3.4 records.** Static
 copy; 0 tokens per call and per day.

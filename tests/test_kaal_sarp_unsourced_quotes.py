@@ -216,6 +216,8 @@ def test_caveat_states_what_section_3_4_holds_in_english_and_hindi():
                  "between Ketu and Rahu",
                  "highly problematic",
                  "counts it with either node first",
+                 "Rao distinguishes the two node orders",
+                 "Kala Amrita",
                  "We cite no source for the removal pujas",
                  "do not issue a verdict"):
         assert fact in en, fact
@@ -226,6 +228,8 @@ def test_caveat_states_what_section_3_4_holds_in_english_and_hindi():
                  "केतु और राहु के बीच",
                  "अत्यंत समस्याजनक",
                  "किसी भी नोड",
+                 "काल अमृत",
+                 "दोनों नोड-क्रमों",
                  "निवारण पूजनों के लिए हम कोई स्रोत नहीं देते",
                  "कोई निर्णय नहीं देते"):
         assert fact in hi, fact
@@ -236,6 +240,15 @@ def test_caveat_states_what_section_3_4_holds_in_english_and_hindi():
     # Trimbakeshwar is never named as the origin or the popularizer of the pattern.
     for k in ("ksy_caveat_body_1", "ksy_caveat_body_2"):
         assert "popularised" not in i18n._TABLES["en"][k]
+
+
+@pytest.mark.parametrize("lang,name", [("en", "Trimbakeshwar"), ("hi", "त्र्यंबकेश्वर")])
+def test_ksy_caveat_body_3_names_no_temple(lang, name):
+    # Section 3.4 records no Trimbakeshwar link; the QA FAIL at e5f8e96 found the caveat still
+    # naming it unframed ("at Trimbakeshwar or elsewhere").
+    from astro_ai import i18n
+
+    assert name not in i18n._TABLES[lang]["ksy_caveat_body_3"]
 
 
 def test_caveat_strings_state_the_three_things_and_hindi_matches(client):

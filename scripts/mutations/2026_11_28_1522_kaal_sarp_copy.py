@@ -14,6 +14,7 @@ _ARTICLE_TEST = "test_kaal_sarp_article_says_what_section_3_2_holds"
 _SERP = "test_kaal_sarp_check_result_meta_description_fits_the_serp"
 _ERR = "test_kaal_sarp_check_error_path_meta_matches_the_form_page"
 _TITLE = "test_kaal_sarp_check_title_does_not_claim_a_classical_source_check"
+_TEMPLE = "test_ksy_caveat_body_3_names_no_temple"
 
 MUTATIONS = [
     ("#1522: the result page meta description is 216 characters again",
@@ -61,4 +62,24 @@ MUTATIONS = [
      "In our own view (no book we hold says it), the pattern can indicate",
      "The pattern can indicate",
      _ARTICLE_TEST),
+    ("#1522: the caveat EN body_3 names Trimbakeshwar again (QA FAIL at e5f8e96)",
+     "src/astro_ai/i18n.py",
+     "especially one urging expensive remedies, with",
+     "especially one urging expensive remedies at Trimbakeshwar or elsewhere, with",
+     _TEMPLE),
+    ("#1522: the caveat HI body_3 names Trimbakeshwar again (QA FAIL at e5f8e96)",
+     "src/astro_ai/i18n.py",
+     "विशेषकर महँगे उपायों की सलाह",
+     "विशेषकर त्र्यंबकेश्वर या अन्यत्र महँगे उपायों की सलाह",
+     _TEMPLE),
+    ("#1522: the caveat EN body_2 drops 'Rao distinguishes the two node orders' again",
+     "src/astro_ai/i18n.py",
+     "Rao distinguishes the two node orders, Kala Sarpa and Kala Amrita; Shubh Bhagya",
+     "Shubh Bhagya",
+     _FACTS),
+    ("#1522: the caveat HI body_2 drops the Rao node-orders clause again",
+     "src/astro_ai/i18n.py",
+     "राव दोनों नोड-क्रमों को अलग मानते हैं, काल सर्प और काल अमृत; शुभ भाग्य",
+     "शुभ भाग्य",
+     _FACTS),
 ]
