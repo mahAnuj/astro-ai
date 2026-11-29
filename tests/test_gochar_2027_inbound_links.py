@@ -49,10 +49,16 @@ def test_the_four_ranking_pages_link_the_2027_edition_under_related_reading(clie
     "jupiter-in-10th-house-career",
     "debilitated-sun-career",
 ])
-def test_pages_with_an_open_analyst_window_do_not_link_the_2027_edition(slug):
+def test_pages_with_an_open_analyst_window_do_not_link_the_2027_edition(client, slug):
     article = get_article(slug)
     assert article is not None
     assert NEW not in article.related
+    # The registry tuple is only one way in: a hand-written <a> in the body would link
+    # the page just the same, so assert on the rendered HTML. Prefix, not HREF, so a
+    # link without the trailing slash or with a query string is caught too.
+    resp = client.get(f"/learn/{slug}/")
+    assert resp.status_code == 200
+    assert 'href="/learn/gochar-2027' not in resp.text
 
 
 def test_the_2027_article_exists_and_does_not_relate_to_itself():
