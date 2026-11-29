@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-29T04:51:56Z",
+  "generated_at": "2026-11-29T17:57:08Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 161,
+  "open": 160,
   "with_ask": 43,
   "by_area": {
     "UNCLASSIFIED": 70,
@@ -24,7 +24,6 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "DETECT_STALLS": 1,
     "MEASURE": 1,
     "UI": 1,
     "ASK": 1,
@@ -32,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 49,
+    "bug": 48,
     "untyped": 40,
     "enhancement": 31,
     "chore": 27,
@@ -40,13 +39,31 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 96,
+    "unset": 94,
     "medium": 28,
     "high": 20,
-    "low": 17
+    "low": 18
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1610,
+      "title": "QA follow-up: minor items from PR #1607",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa",
+        "provenance:trusted"
+      ],
+      "created": "2026-11-29T12:43:37Z",
+      "updated": "2026-11-29T16:05:41Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1600,
       "title": "seo: gochar-2026 is the top page by impressions (3,953 at position 4.7) at 0.81% CTR, a third of comparable pages",
@@ -55,43 +72,13 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "qa-pass",
         "provenance:trusted",
+        "qa:in-cycle",
         "growth"
       ],
       "created": "2026-11-29T02:15:26Z",
-      "updated": "2026-11-29T02:23:31Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1599,
-      "title": "QA follow-up: Trimbakeshwar 'severe cases' trigger framing remains in headings and summaries (from #1593)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-29T02:15:14Z",
-      "updated": "2026-11-29T04:47:01Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1594,
-      "title": "detect_stalls: draft-never-readied fires on a draft whose owning issue is already closed, and steward-ineffective then escalates the steward",
-      "ask": "",
-      "area": "DETECT_STALLS",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2026-11-29T00:11:28Z",
-      "updated": "2026-11-29T03:00:38Z",
+      "updated": "2026-11-29T05:47:23Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -455,10 +442,11 @@
       "type": "chore",
       "priority": "unset",
       "labels": [
-        "chore"
+        "chore",
+        "provenance:trusted"
       ],
       "created": "2026-11-25T03:23:10Z",
-      "updated": "2026-11-25T03:23:10Z",
+      "updated": "2026-11-29T13:49:09Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -880,7 +868,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-19T09:53:08Z",
-      "updated": "2026-11-29T03:00:59Z",
+      "updated": "2026-11-29T15:38:08Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2654,9 +2642,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-11-29T04:51:56Z",
+    "generated_at": "2026-11-29T17:57:08Z",
     "window_days": 28,
-    "open_now": 161,
+    "open_now": 160,
     "merged_open_hours": 24,
     "days": [
       {
@@ -3076,15 +3064,15 @@
       },
       {
         "date": "2026-11-29",
-        "opened": 4,
-        "closed": 3,
-        "net": 1,
-        "open_end": 161,
+        "opened": 7,
+        "closed": 7,
+        "net": 0,
+        "open_end": 160,
         "opened_by": {
-          "loop": 4
+          "loop": 7
         },
         "closed_by": {
-          "close-on-evidence": 1,
+          "close-on-evidence": 5,
           "main-red-report": 1,
           "other": 1
         }
@@ -4728,18 +4716,38 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1594,
+        "closed_at": "2026-11-29T13:51:33Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1595,
         "closed_at": "2026-11-29T01:58:31Z",
         "closer": "main-red-report"
+      },
+      {
+        "number": 1599,
+        "closed_at": "2026-11-29T05:58:41Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1605,
+        "closed_at": "2026-11-29T12:50:34Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1606,
+        "closed_at": "2026-11-29T12:50:30Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 4,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
           "merged": 88,
-          "median_h": 0.6,
+          "median_h": 0.7,
           "p90_h": 5.9,
           "max_h": 154.6,
           "slowest": [
@@ -4853,9 +4861,9 @@
           ]
         },
         "28d": {
-          "merged": 382,
+          "merged": 379,
           "median_h": 0.5,
-          "p90_h": 12.0,
+          "p90_h": 11.9,
           "max_h": 154.6,
           "slowest": [
             {
@@ -5138,8 +5146,8 @@
         },
         {
           "date": "2026-11-29",
-          "merged": 3,
-          "median_h": 0.6,
+          "merged": 8,
+          "median_h": 1.0,
           "max_h": 2.4
         }
       ],
@@ -5147,14 +5155,14 @@
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 59.8,
+          "age_h": 72.9,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "59.4h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "72.4h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 59.4
+              "qa_fail": 72.4
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5163,43 +5171,13 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 26.2,
+          "age_h": 39.3,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "26.2h waiting for gates to start",
+            "reason": "39.3h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 26.2
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
-        },
-        {
-          "number": 1602,
-          "title": "gochar-2026 learn page: Moon-sign SEO title and description, pinned by a test (refs #1600)",
-          "age_h": 1.1,
-          "waiting_on": "gates / QA",
-          "why": {
-            "reason": "1.1h waiting for gates to start",
-            "primary": "no_gates",
-            "hours": {
-              "no_gates": 1.1
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
-        },
-        {
-          "number": 1603,
-          "title": "Rahu, Kaal Sarp and Pitru Dosh remedies copy: drop the Trimbakeshwar and Gaya trigger rule",
-          "age_h": 0.1,
-          "waiting_on": "gates / QA",
-          "why": {
-            "reason": "no single wait stood out",
-            "primary": "other",
-            "hours": {
-              "no_gates": 0.1
+              "no_gates": 39.3
             },
             "qa_fails": 0,
             "pushes": 1
