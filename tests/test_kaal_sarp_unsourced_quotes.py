@@ -74,6 +74,24 @@ _BANNED = (
     # remedies, which section 3.4 does not record either. The copy now says "we cite no source".
     "hold no source that they cure it",
     "hold no source for KSD remedies",
+    # #1599: the same trigger-rule class on the remedies pages' headings, summaries and FAQs:
+    # when a Trimbakeshwar Nagbali or a Gaya visit is "for severe/serious cases". Section 3.4
+    # records no Trimbakeshwar trigger and the corpus holds no Gaya fact. Specific forms only:
+    # a bare "for severe cases" is legitimate on manglik-remedies (Kumbh Vivah, folk-labelled).
+    "for severe cases — Trimbakeshwar Nagbali",
+    "Trimbakeshwar Nagbali for severe cases",
+    "Nagbali Puja for severe cases",
+    "Puja — for severe Kaal Sarp",
+    "Puja — for severe cases",
+    'big remedy" for full KSD',
+    "Include tri-pindi shraddha if Pitru Dosh also present",
+    "Save the Trimbakeshwar pilgrimage for when you're certain",
+    "Gaya tri-pindi shraddha for serious cases",
+    "for serious cases — pilgrimage to Gaya",
+    "serious Pitru Dosh",
+    "classical prescription is a",
+    "most complete Pitru Dosh remedy",
+    "observance is often sufficient",
 )
 
 # Section 3.2 lists five books. Uttara Kalamrita is not among them, so no Kaal Sarp surface may
@@ -350,3 +368,33 @@ def test_rahu_remedies_trimbakeshwar_faq_states_no_trigger_rule(client):
         assert gone not in answers, gone
     t = _visible(client, "/learn/rahu-remedies/")
     assert "classical tradition prescribes a special puja" not in t
+
+
+# --- #1599: the Trimbakeshwar and Gaya trigger rules on the remedies pages ----------------------
+
+_TRIGGER_PAGES = ("rahu-remedies", "kaal-sarp-dosh-remedies", "pitru-dosh-remedies")
+
+
+@pytest.mark.parametrize("slug", _TRIGGER_PAGES)
+def test_trigger_rules_for_trimbakeshwar_and_gaya_are_not_stated(client, slug):
+    # Headings and summaries said Nagbali was "for severe cases" and Gaya "for serious Pitru
+    # Dosh", directly above copy saying we cite no rule. Pinned on what the visitor reads: the
+    # sentence that replaces the rule, and no H2 that restates it.
+    t = _visible(client, f"/learn/{slug}/")
+    assert "We cite no source for any rule on when" in t, slug
+    for h2 in re.findall(r"<h2[^>]*>(.*?)</h2>", t):
+        assert "for severe" not in h2 and "for serious" not in h2, (slug, h2)
+
+
+def test_gaya_faq_states_no_trigger_rule():
+    # Raw registry strings, not the rendered page: autoescape turns apostrophes into &#39;.
+    from astro_ai.learn_registry import get_article
+
+    art = get_article("pitru-dosh-remedies")
+    answers = " ".join(s for f in art.faqs for s in _strings(f.get("a", "")))
+    assert "We cite no source for any rule on when a Gaya visit is needed" in answers
+    assert "We cite no source for whether annual Pitru Paksha observance is enough on its own" in answers
+    assert "serious Pitru Dosh" not in answers
+    ksd = " ".join(s for f in get_article("kaal-sarp-dosh-remedies").faqs for s in _strings(f.get("a", "")))
+    assert "We cite no source for any rule on when a Trimbakeshwar pilgrimage is needed" in ksd
+    assert "when you're certain" not in ksd
