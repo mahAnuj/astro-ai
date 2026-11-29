@@ -731,7 +731,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "Is Kaal Sarp Dosh in the classical Vedic texts?",
-                "a": "We do not hold Brihat Parashara, Phaladeepika, Brihat Jataka, Saravali or Jataka Parijata, so we cannot say whether they name it. Rao's Lessons on Vedic Astrology, which we do hold, teaches Kala Sarpa as a yoga, calls it highly problematic, and says it usually works up to about age 40. The remedy industry around it is associated in popular accounts with Trimbakeshwar in Maharashtra; we have not traced that to a book we hold.",
+                "a": "We do not hold Brihat Parashara, Phaladeepika, Brihat Jataka, Saravali or Jataka Parijata, so we cannot say whether they name it. Rao's Lessons on Vedic Astrology, which we do hold, teaches Kala Sarpa as a yoga, calls it highly problematic, and says it usually works up to about age 40. We cite no source for any temple or ritual remedy sold around it, Trimbakeshwar included.",
             },
             {
                 "q": "How is Kaal Sarp Dosh formed?",
