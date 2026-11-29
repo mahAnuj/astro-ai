@@ -103,7 +103,7 @@ def test_privacy_page_discloses_what_still_reaches_the_operator(client):
 def test_privacy_page_date_is_a_literal_not_the_current_year(client):
     # `{{ current_year() }}-08-06` made the page claim an update this year,
     # every year, with a fixed month and day nobody had edited it on.
-    assert "Last updated: 2026-11-24" in _text(client.get("/privacy").text)
+    assert "Last updated: 2026-11-29" in _text(client.get("/privacy").text)
 
 
 def test_privacy_page_discloses_the_sign_out_record(client):
@@ -126,6 +126,33 @@ def test_privacy_page_discloses_the_sign_out_record(client):
     for overclaim in ("within 90 days", "deleted after 90 days",
                       "automatically deleted", "exactly 90"):
         assert overclaim not in block, f"sign-out record line overclaims: {overclaim!r}"
+
+
+def test_privacy_delete_item_states_the_sign_out_record_as_the_exception(client):
+    # #1423 (chief ruling, Option A): "we'll delete it within 7 days" was false of the
+    # sign-out record, which account deletion does not remove (revocation.py). The item
+    # must say so as a fact -- no promise of removal on request, no legal basis, and no
+    # widening of the 7-day promise.
+    text = _text(client.get("/privacy").text)
+    assert "{{" not in text, "an unresolved template variable leaked"
+    assert "Delete your data." in text and "Withdraw sign-in consent." in text
+    item = text[text.index("Delete your data."):]
+    item = item[:item.index("Withdraw sign-in consent.")]
+    # The 7-day promise stays, exactly once on the page, in this item.
+    assert "within 7 days" in item
+    assert text.count("within 7 days") == 1, "the 7-day promise moved or was repeated"
+    days = session.SIGNIN_MAX_AGE // 86400
+    for needed in ("sign-out record",
+                   "deleting your account does not remove it",
+                   "a copy of your sign-in cookie on another device",
+                   f"a little longer than {days} days"):
+        assert needed in item, f"delete item no longer says {needed!r}"
+    assert (item.index("within 7 days") < item.index("sign-out record")
+            < item.index("If you never signed in")), "exception is not between the promise and the anonymous note"
+    for overclaim in ("within 90 days", "deleted after 90 days", "automatically deleted",
+                      "exactly 90", "GDPR", "legitimate interest", "we may remove",
+                      "on request", "the data this page lists"):
+        assert overclaim not in item, f"delete item overclaims: {overclaim!r}"
 
 
 def test_revocation_record_holds_only_the_sub_and_a_timestamp(monkeypatch):
