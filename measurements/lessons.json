@@ -1,29 +1,8 @@
 {
- "generated_at": "2026-11-28T22:39:10Z",
+ "generated_at": "2026-11-29T01:27:26Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 564,
-    "at": "2026-10-30T18:11:12Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/564#issuecomment-6530091127",
-    "summary": "## QA verdict: FAIL (round 4, independent) \u2014 head `027d734a12102578f5c7c2871526c3b32c9267ce`  Read cold in a fresh detached worktree at the head, then again with current `main` (`ff86145`) merged in. Claims re-derived from `.github/workflows/*`, `.claude/agents/*`, `.claude/commands/*` and `scripts/",
-    "themes": [
-     "tokens",
-     "i18n",
-     "copy"
-    ]
-   },
-   {
-    "number": 544,
-    "at": "2026-10-30T18:24:03Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/544#issuecomment-6530377333",
-    "summary": "QA: FAIL \u2014 verified at `bf2b17df67f81ba5e8d5a1b283b8ec0fe22f78bb` (round 4, independent, dispatched by chief; I had no hand in this PR)  **One secret read remains, found by execution through the real pipeline. A fix that can be broken is a FAIL.**  ## BLOCKING: a glob that expands to a name equal to",
-    "themes": [
-     "tests",
-     "security"
-    ]
-   },
    {
     "number": 635,
     "at": "2026-11-01T02:37:44Z",
@@ -1018,6 +997,17 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/1515#issuecomment-7199131162",
     "summary": "QA: FAIL \u2014 verified at `240ad0ff233888a2f9e99e9f3d0ef100329bd902` QA FAIL, one blocker, comment-only. .github/workflows/qa-on-green.yml:54 header still says \"One at a time PER PR BRANCH AND GATE WORKFLOW\" but the group key at line 70 is now per branch only (#1290); qa.md names a comment asserting wh",
     "themes": []
+   },
+   {
+    "number": 1590,
+    "at": "2026-11-28T23:16:57Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1590#issuecomment-7247324713",
+    "summary": "QA: FAIL \u2014 verified at `e5f8e969e3dec88e797c45646f43812413b29a2b` Items 2-7 of #1522 verified (repro 216 on main -> 160 on head; 9/9 mutation rows killed by hand; 408 tests pass; verify_seo_copy 0 failures/101 pages). DEFECT: item 1 is neither fixed nor justified for two asks: (a) ksy_caveat_body_2 ",
+    "themes": [
+     "grounding",
+     "copy",
+     "performance"
+    ]
    }
   ],
   "reverts": [],
@@ -1076,14 +1066,14 @@
   "ops_findings": []
  },
  "error_themes": {
-  "grounding": 30,
+  "grounding": 31,
   "regression": 30,
-  "tests": 24,
-  "tokens": 16,
+  "tests": 23,
+  "tokens": 15,
   "copy": 14,
-  "security": 13,
-  "i18n": 9,
-  "performance": 4
+  "security": 12,
+  "i18n": 8,
+  "performance": 5
  },
  "repeated_themes": [
   "copy",
@@ -1392,11 +1382,11 @@
   }
  ],
  "outcome_counts": {
-  "UNSCOREABLE": 9,
-  "MISS": 1,
   "OTHER": 4,
+  "UNSCOREABLE": 9,
   "PASS": 3,
   "PENDING": 24,
+  "MISS": 1,
   "HIT": 1
  },
  "competitor_patterns": [

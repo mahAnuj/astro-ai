@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-11-28T22:36:53Z",
+ "generated_at": "2026-11-29T01:25:08Z",
  "target": 0.6,
  "week": "2026-W48",
  "today_date": "2026-11-29",
  "today": {
   "growth": 0,
-  "other": 4,
+  "other": 6,
   "exempt": 0,
   "share": 0.0
  },
  "this_week": {
   "growth": 17,
-  "other": 84,
+  "other": 86,
   "exempt": 11,
-  "share": 0.168
+  "share": 0.165
  },
  "this_month": {
   "growth": 51,
-  "other": 334,
+  "other": 336,
   "exempt": 11,
   "share": 0.132
  },
@@ -117,26 +117,51 @@
   {
    "date": "2026-11-29",
    "growth": 0,
-   "other": 4,
+   "other": 6,
    "exempt": 0,
    "share": 0.0
   }
  ],
  "cycles": [
   {
+   "run": 46205437561,
+   "started": "2026-11-29T00:14:38Z",
+   "issue": 1423,
+   "title": "QA follow-up: /privacy 7-day deletion promise vs the sign-out record account deletion does not remove (PR #1422)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1596,
+   "agents": {
+    "architect": 1,
+    "chief": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46197496922,
+   "started": "2026-11-28T22:36:21Z",
+   "issue": 1522,
+   "title": "QA follow-up: minor items from PR #1519",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1590,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "qa": 1
+   }
+  },
+  {
    "run": 46194096803,
    "started": "2026-11-28T21:56:18Z",
    "issue": 1288,
    "title": "QA follow-up: unpaginated comment and file reads in pr_fix_after_qa.py, red_gates.py and agent-merge's chief-wake marker",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1591,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 46193673579,
@@ -156,16 +181,9 @@
    "issue": 1522,
    "title": "QA follow-up: minor items from PR #1519",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1590,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "dev-lead": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 46177317462,
@@ -603,36 +621,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 45968422735,
-   "started": "2026-11-27T08:47:37Z",
-   "issue": 1492,
-   "title": "QA follow-up: one malformed loop.json row 500s every /admin/ops tab before ops_kpis can skip it (PR #1489)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1541,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 45966592131,
-   "started": "2026-11-27T08:33:28Z",
-   "issue": 1529,
-   "title": "[UI] /matching 375px: two nested bordered cards cost ~28px of input width; test flattening the inner card on mobile",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1540,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -968,7 +956,7 @@
   "ga4_sessions_28d": 851,
   "objective_top5": 1,
   "growth_share_today": 0.0,
-  "growth_share_week": 0.168,
+  "growth_share_week": 0.165,
   "growth_share_month": 0.132
  },
  "meters": {
@@ -976,13 +964,13 @@
    "label": "Today: growth share of build cycles",
    "period": "2026-11-29",
    "progress": 0.0,
-   "detail": "0 of 4 cycles on growth, target 60%",
+   "detail": "0 of 6 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W48",
-   "progress": 0.534,
+   "progress": 0.532,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -993,8 +981,8 @@
      "baseline": 0.12,
      "target": 0.4,
      "issues": [],
-     "current": 0.168,
-     "progress": 0.171,
+     "current": 0.165,
+     "progress": 0.161,
      "basis": "growth_share_week"
     },
     {
