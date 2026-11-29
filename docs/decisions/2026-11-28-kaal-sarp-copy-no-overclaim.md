@@ -71,3 +71,35 @@ corpus: `knowledge/vedic_reference.md` section 3.4 records no remedy efficacy cl
 Trimbakeshwar Nagbali is needed; the copy now says we cite none.
 
 Static copy; 0 tokens per call and per day.
+
+## Addendum 2026-11-29 (#1599)
+
+- **The "for severe cases" Trimbakeshwar framing is gone from the remedies pages.** The H2 on
+  `rahu-remedies` ("for severe Kaal Sarp / heavy Rahu affliction") and on
+  `kaal-sarp-dosh-remedies` ("for severe cases"), and the `summary` and `llm_summary` of both
+  articles, stated when a Nagbali is needed directly above copy saying we cite no source for any
+  such rule. Each now says we cite none.
+- **The Gaya trigger rule is gone from `pitru-dosh-remedies`.** The "Do I need to go to Gaya?"
+  FAQ opened "Only for serious Pitru Dosh" and closed "annual Pitru Paksha observance is often
+  sufficient"; section 4 called Gaya "the classical prescription" and "the most complete Pitru
+  Dosh remedy"; the intro, `summary` and `llm_summary` said "for serious cases". The corpus holds
+  no Gaya fact (`grep -i gaya src/astro_ai/knowledge/*.md` finds nothing), and `vedic_reference.md`
+  line 1298 says only that Pitru Dosh is "Mentioned in some classical compilations" and to "Cite
+  cautiously". Same class, same fix.
+- **Same class on `kaal-sarp-dosh-remedies`, beyond the issue's list:** "big remedy for full
+  KSD", "Include tri-pindi shraddha if Pitru Dosh also present" and "Save the Trimbakeshwar
+  pilgrimage for when you're certain" (template and FAQ). Pinned by
+  `test_trigger_rules_for_trimbakeshwar_and_gaya_are_not_stated`, `test_gaya_faq_states_no_trigger_rule`
+  and specific phrases in `_BANNED`. A bare "for severe cases" is not banned: `manglik-remedies`
+  uses it for Kumbh Vivah, which that page labels folk-remedial.
+- **NOT changed here (separate issues):** the "Pitru Dosh: 6 classical remedies" label, the
+  "Classical signatures" FAQ, `kaal-sarp-dosh.html` "most powerful site", ketu-remedies "Visit Gaya
+  at least once", and the ksd-remedies pullquote "Nagbali works because ...". The "fair price"
+  lines (#1525, #1528) and each page's "adds travel" tail are untouched.
+
+corpus: `knowledge/vedic_reference.md` sections 3.3 and 3.4 record no Trimbakeshwar trigger rule
+and no Gaya fact. `data/` is absent from the runner, so this is a statement about what the
+reference records, not a corpus absence.
+
+Static copy; 0 tokens per call and per day. `llm_summary` feeds the natal prompt only when a
+chart selects these topics; measured delta is in the PR.
