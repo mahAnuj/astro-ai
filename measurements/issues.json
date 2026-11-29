@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29T19:55:22Z",
+  "generated_at": "2026-11-29T22:03:53Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 160,
+  "open": 158,
   "with_ask": 43,
   "by_area": {
-    "UNCLASSIFIED": 69,
+    "UNCLASSIFIED": 68,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
@@ -24,7 +24,6 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "MAIN-RED": 1,
     "MEASURE": 1,
     "UI": 1,
     "ASK": 1,
@@ -32,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 48,
+    "bug": 46,
     "untyped": 40,
     "enhancement": 31,
     "chore": 27,
@@ -40,28 +39,13 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 95,
+    "unset": 94,
     "medium": 28,
     "high": 20,
-    "low": 17
+    "low": 16
   },
   "blocked": 6,
   "rows": [
-    {
-      "number": 1614,
-      "title": "[main-red] pr-gates did not pass on main at e6d6a51",
-      "ask": "",
-      "area": "MAIN-RED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2026-11-29T18:44:56Z",
-      "updated": "2026-11-29T19:04:32Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
     {
       "number": 1600,
       "title": "seo: gochar-2026 is the top page by impressions (3,953 at position 4.7) at 0.81% CTR, a third of comparable pages",
@@ -90,10 +74,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-11-28T18:15:22Z",
-      "updated": "2026-11-28T18:15:31Z",
+      "updated": "2026-11-29T20:02:41Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -178,26 +163,6 @@
       ],
       "created": "2026-11-27T20:01:01Z",
       "updated": "2026-11-27T20:01:01Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1537,
-      "title": "QA follow-up: minor items from PR #1536",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-11-27T05:10:54Z",
-      "updated": "2026-11-29T19:54:39Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2643,9 +2608,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-11-29T19:55:22Z",
+    "generated_at": "2026-11-29T22:03:53Z",
     "window_days": 28,
-    "open_now": 160,
+    "open_now": 158,
     "merged_open_hours": 24,
     "days": [
       {
@@ -3066,15 +3031,15 @@
       {
         "date": "2026-11-29",
         "opened": 8,
-        "closed": 8,
-        "net": 0,
-        "open_end": 160,
+        "closed": 10,
+        "net": -2,
+        "open_end": 158,
         "opened_by": {
           "loop": 8
         },
         "closed_by": {
-          "close-on-evidence": 6,
-          "main-red-report": 1,
+          "close-on-evidence": 7,
+          "main-red-report": 2,
           "other": 1
         }
       }
@@ -4672,6 +4637,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1537,
+        "closed_at": "2026-11-29T20:08:01Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1542,
         "closed_at": "2026-11-27T13:01:52Z",
         "closer": "close-on-evidence"
@@ -4745,14 +4715,19 @@
         "number": 1610,
         "closed_at": "2026-11-29T18:32:49Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1614,
+        "closed_at": "2026-11-29T20:19:04Z",
+        "closer": "main-red-report"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 88,
+          "merged": 89,
           "median_h": 0.6,
           "p90_h": 5.9,
           "max_h": 154.6,
@@ -4867,7 +4842,7 @@
           ]
         },
         "28d": {
-          "merged": 378,
+          "merged": 379,
           "median_h": 0.5,
           "p90_h": 11.9,
           "max_h": 154.6,
@@ -5152,7 +5127,7 @@
         },
         {
           "date": "2026-11-29",
-          "merged": 9,
+          "merged": 10,
           "median_h": 0.6,
           "max_h": 2.4
         }
@@ -5161,14 +5136,14 @@
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 74.8,
+          "age_h": 77.0,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "74.4h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "76.6h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 74.4
+              "qa_fail": 76.6
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5177,28 +5152,13 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 41.3,
+          "age_h": 43.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "41.3h waiting for gates to start",
+            "reason": "43.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 41.3
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
-        },
-        {
-          "number": 1615,
-          "title": "reentry: CYCLE_OPENER recognises the Cycle <date>: and build cycle forms (#1537)",
-          "age_h": 0.3,
-          "waiting_on": "merge",
-          "why": {
-            "reason": "no single wait stood out",
-            "primary": "other",
-            "hours": {
-              "no_gates": 0.3
+              "no_gates": 43.4
             },
             "qa_fails": 0,
             "pushes": 1
