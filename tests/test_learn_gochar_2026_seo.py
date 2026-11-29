@@ -1,19 +1,21 @@
 """/learn/gochar-2026-planetary-transits/ title and meta description — #1600.
 
-The page's old description opened with a bare "2026" and the page missed the SERP
-(#311 MISS). The new pair names the year, Jupiter, Saturn, Rahu and "Moon Sign". This
-pins what a later edit can silently undo:
+The page's old description opened with a bare "2026". The new pair names the year,
+Jupiter, Saturn, Rahu and "Moon Sign". This pins what a later edit can silently undo:
 
   * the length bounds (the template appends no site suffix, so seo_title IS the <title>;
     the description bound is measured after html.unescape, as a crawler sees it);
   * the year and the three planets in the title, and "Moon Sign";
   * no dates in either string (they go stale first) and none of the phase names Arambha /
     Madhya / Uttara, which knowledge/SOURCES.md records as UNSOURCED;
-  * the rendered page actually carries both strings.
+  * the rendered page actually carries both strings;
+  * the summary and the rendered Article JSON-LD description carry no month name and no
+    "late November" (#1605).
 """
 from __future__ import annotations
 
 import html
+import json
 import re
 
 import pytest
@@ -67,3 +69,30 @@ def test_rendered_page_carries_both_strings(client, article):
     desc = re.search(r'<meta name="description" content="(.*?)">', r.text, re.S).group(1)
     assert html.unescape(title) == article.seo_title
     assert html.unescape(desc) == article.seo_description
+
+
+_MONTH_NAME = re.compile(rf"\b(?:{_MONTHS})\b")
+
+
+def test_summary_has_no_dates(article):
+    # #1605: the summary is the Article JSON-LD description and the lede, and named
+    # "June 2026" and "late November" after both had passed.
+    s = article.summary
+    assert not _MONTH_NAME.search(s), f"month name in summary: {s!r}"
+    assert "late November" not in s, f"'late November' in summary: {s!r}"
+    assert not _DATE.search(s), f"date literal in summary: {s!r}"
+
+
+def test_rendered_jsonld_description_is_the_summary_and_undated(client, article):
+    r = client.get(f"/learn/{SLUG}/")
+    assert r.status_code == 200
+    blocks = re.findall(
+        r'<script type="application/ld\+json">(.*?)</script>', r.text, re.S
+    )
+    assert blocks, "no JSON-LD blocks rendered"
+    arts = [d for d in map(json.loads, blocks) if isinstance(d, dict) and d.get("@type") == "Article"]
+    assert len(arts) == 1, f"expected one Article JSON-LD block, got {len(arts)}"
+    desc = arts[0]["description"]
+    assert desc == article.summary
+    assert not _MONTH_NAME.search(desc), f"month name in JSON-LD description: {desc!r}"
+    assert "late November" not in desc
