@@ -73,9 +73,10 @@ _PRS_JQ = ".[] | {number, ref: .head.ref, sha: .head.sha}"
 # How a cycle opens its trace comment: the FIRST line starts with the cycle's name.
 # Measured, model-written convention, not a contract -- openers seen: '**/agent-cycle
 # (build) picked', '**agent-cycle (run on', '**/agent-cycle (2026-11-23)', 'Cycle
-# 2026-11-23 (agent-cycle'. A new phrasing misses, and a miss fails OPEN (the entry
-# re-enters). No backslashes: `\(` inside a jq string is interpolation.
-CYCLE_OPENER = '^[*# ]*(/?agent-cycle|Cycle [0-9-]+ [(]agent-cycle)'
+# 2026-11-23 (agent-cycle', 'Cycle 2026-11-23:', 'Cycle trail (agent-cycle', 'build cycle
+# 2026-11-27'. A new phrasing misses, and a miss fails OPEN (the entry re-enters). No
+# backslashes: `\(` inside a jq string is interpolation.
+CYCLE_OPENER = '^[*# ]*(/?agent-cycle|build cycle [0-9]|Cycle [0-9-]+( [(]agent-cycle|:)|Cycle trail [(])'
 
 _COMMENTS_JQ = ('.[] | "\\(.user.login)\\t\\(.created_at)\\t'
                 '\\(.body | test("^QA: (PASS|FAIL)"))\\t\\(.body | test("' + CYCLE_OPENER + '"))"')
