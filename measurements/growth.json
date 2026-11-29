@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-11-29T12:18:35Z",
+ "generated_at": "2026-11-29T17:57:48Z",
  "target": 0.6,
  "week": "2026-W48",
  "today_date": "2026-11-29",
  "today": {
-  "growth": 4,
-  "other": 10,
+  "growth": 5,
+  "other": 12,
   "exempt": 0,
-  "share": 0.286
+  "share": 0.294
  },
  "this_week": {
-  "growth": 21,
-  "other": 90,
+  "growth": 22,
+  "other": 92,
   "exempt": 11,
-  "share": 0.189
+  "share": 0.193
  },
  "this_month": {
-  "growth": 55,
-  "other": 340,
+  "growth": 56,
+  "other": 342,
   "exempt": 11,
-  "share": 0.139
+  "share": 0.141
  },
  "must_pick_growth": true,
  "days": [
@@ -116,21 +116,35 @@
   },
   {
    "date": "2026-11-29",
-   "growth": 4,
-   "other": 10,
+   "growth": 5,
+   "other": 12,
    "exempt": 0,
-   "share": 0.286
+   "share": 0.294
   }
  ],
  "cycles": [
   {
-   "run": 46258412104,
-   "started": "2026-11-29T11:40:34Z",
-   "issue": 1605,
-   "title": "QA follow-up: minor items from PR #1602",
-   "class": "growth",
-   "outcome": "pr open",
-   "pr": 1608,
+   "run": 46268551647,
+   "started": "2026-11-29T13:38:45Z",
+   "issue": 1467,
+   "title": "tokens: Read-logging PostToolUse hook and counts-only summary (part of #1256)",
+   "class": "other",
+   "outcome": "nothing",
+   "pr": null,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 46263932902,
+   "started": "2026-11-29T12:45:32Z",
+   "issue": 1594,
+   "title": "detect_stalls: draft-never-readied fires on a draft whose owning issue is already closed, and steward-ineffective then escalates the steward",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1611,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
@@ -139,18 +153,36 @@
    }
   },
   {
+   "run": 46261587573,
+   "started": "2026-11-29T12:18:36Z",
+   "issue": 1606,
+   "title": "seo: gochar-2027 was never crawled (Discovered - currently not indexed) and only gochar-2026 links to it \u2014 internal links from the transit articles that rank",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1607,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46258412104,
+   "started": "2026-11-29T11:40:34Z",
+   "issue": 1605,
+   "title": "QA follow-up: minor items from PR #1602",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1608,
+   "agents": null
+  },
+  {
    "run": 46250214801,
    "started": "2026-11-29T10:01:10Z",
    "issue": 1606,
    "title": "seo: gochar-2027 was never crawled (Discovered - currently not indexed) and only gochar-2026 links to it \u2014 internal links from the transit articles that rank",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1607,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 46228075835,
@@ -567,45 +599,6 @@
    "outcome": "shipped",
    "pr": 1556,
    "agents": null
-  },
-  {
-   "run": 46058481865,
-   "started": "2026-11-27T19:41:40Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1552,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 46055368753,
-   "started": "2026-11-27T19:15:12Z",
-   "issue": 1504,
-   "title": "Muhurat: Shashthi/Dwadashi absent from griha_pravesh and vivah avoid_tithis with no note (split from #1497)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1550,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 46040045737,
-   "started": "2026-11-27T17:13:00Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1552,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
   }
  ],
  "goals": {
@@ -940,22 +933,22 @@
   "ga4_new_users_28d": 704,
   "ga4_sessions_28d": 863,
   "objective_top5": 1,
-  "growth_share_today": 0.286,
-  "growth_share_week": 0.189,
-  "growth_share_month": 0.139
+  "growth_share_today": 0.294,
+  "growth_share_week": 0.193,
+  "growth_share_month": 0.141
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-11-29",
-   "progress": 0.477,
-   "detail": "4 of 14 cycles on growth, target 60%",
+   "progress": 0.49,
+   "detail": "5 of 17 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W48",
-   "progress": 0.549,
+   "progress": 0.552,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -966,8 +959,8 @@
      "baseline": 0.12,
      "target": 0.4,
      "issues": [],
-     "current": 0.189,
-     "progress": 0.246,
+     "current": 0.193,
+     "progress": 0.261,
      "basis": "growth_share_week"
     },
     {
@@ -1036,7 +1029,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-11",
-   "progress": 0.67,
+   "progress": 0.674,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1079,8 +1072,8 @@
      "baseline": 0.069,
      "target": 0.25,
      "issues": [],
-     "current": 0.139,
-     "progress": 0.387,
+     "current": 0.141,
+     "progress": 0.398,
      "basis": "growth_share_month"
     }
    ]
@@ -1203,8 +1196,6 @@
   1107,
   1437,
   1469,
-  1600,
-  1605,
-  1606
+  1600
  ]
 }
