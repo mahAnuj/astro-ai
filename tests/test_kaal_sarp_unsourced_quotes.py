@@ -70,6 +70,10 @@ _BANNED = (
     "associated in popular accounts",
     "post-classical",
     "निवारण पूजनों के लिए हमारे पास कोई स्रोत नहीं है",
+    # #1593: the same "hold no source" absence claim, said about the remedies page's own
+    # remedies, which section 3.4 does not record either. The copy now says "we cite no source".
+    "hold no source that they cure it",
+    "hold no source for KSD remedies",
 )
 
 # Section 3.2 lists five books. Uttara Kalamrita is not among them, so no Kaal Sarp surface may
@@ -328,3 +332,21 @@ def test_kaal_sarp_check_title_does_not_claim_a_classical_source_check(client):
     title = re.search(r"<title>(.*?)</title>", t, re.S).group(1)
     assert "classical-source-checked" not in title
     assert "Kaal Sarp geometry check" in title
+
+
+# --- #1593: the Trimbakeshwar trigger rule on the Rahu remedies page ---------------------------
+
+def test_rahu_remedies_trimbakeshwar_faq_states_no_trigger_rule(client):
+    # The page said Nagbali was "only for serious cases" with a stated trigger (full Kaal Sarp +
+    # active Rahu Mahadasha + repeated life shocks). No book we hold records that rule, so both
+    # FAQ answers and the body sentence now say we cite none.
+    from astro_ai.learn_registry import get_article
+
+    art = get_article("rahu-remedies")
+    answers = " ".join(s for f in art.faqs for s in _strings(f.get("a", "")))
+    assert "We cite no source for any rule on when a Trimbakeshwar visit is needed" in answers
+    assert "We cite no source for Trimbakeshwar Nagbali or for any rule on when to do it" in answers
+    for gone in ("serious cases", "repeated life shocks", "deepest single ritual", "is sufficient"):
+        assert gone not in answers, gone
+    t = _visible(client, "/learn/rahu-remedies/")
+    assert "classical tradition prescribes a special puja" not in t
