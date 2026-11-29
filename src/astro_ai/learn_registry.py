@@ -506,7 +506,17 @@ ARTICLES: tuple[Article, ...] = (
         slug="gochar-2026-planetary-transits",
         title="Gochar 2026: The Year's Major Planetary Transits and How They Affect Your Rashi",
         summary="2026 is a rare year — Jupiter entering exaltation in Cancer in June 2026, Saturn still testing Aquarius/Pisces/Aries Moons via Sade Sati, and the Rahu-Ketu axis shifting into Capricorn-Cancer in late November. Here's what's happening in the sky and what it means for each Moon sign.",
-        seo_description="2026: Jupiter exalts in Cancer in June, Saturn tests Aquarius, Pisces and Aries Moons via Sade Sati, and Rahu-Ketu shift in late November. Each Moon sign.",
+        # #1600, written 2026-11-29: the old pair opened with a bare "2026" and fell out of the
+        # SERP (#311 MISS). The new pair names the year, the three planets and "Moon Sign", the
+        # differentiator against the generic "2026 transits" results, and carries no dates.
+        # Like the sade-sati pair (#685) these strings have a shelf life: they stay true while
+        # Saturn is in Pisces and retire on 2027-06-03, when Saturn enters Aries (Lahiri; FAQ
+        # "How long is Saturn in Pisces?" below). Revisit in January 2027, after reading the CTR
+        # result: either keep a retrospective title, or point readers at gochar-2027 through
+        # `related`. Phase names are never Arambha/Madhya/Uttara (SOURCES.md records them
+        # UNSOURCED). Pinned by tests/test_learn_gochar_2026_seo.py.
+        seo_title="Gochar 2026: Jupiter, Saturn, Rahu-Ketu by Your Moon Sign",
+        seo_description="Gochar 2026 by Moon sign: Jupiter's exaltation in Cancer, Saturn's Sade Sati on Aquarius, Pisces and Aries Moons, and the Rahu-Ketu shift.",
         category="Concepts",
         hero_image="/static/learn/gochar-2026-planetary-transits/hero.svg",
         read_time="12 min",
