@@ -5,7 +5,7 @@ Each row removes (or wrongly adds) one link and must turn its named test red."""
 MUTATIONS = [
     ("#1606: the gochar-2026 hero pointer to the 2027 edition is removed (hero_extra block gone)",
      "src/astro_ai/templates/learn/gochar-2026-planetary-transits.html",
-     '{% block hero_extra %}<p class="mb-3 text-sm text-bhagya-cream/[.66]"><a href="/learn/gochar-2027-planetary-transits/" class="text-bhagya-gold hover:underline">2027 edition: Gochar 2027</a></p>{% endblock %}',
+     '{% block hero_extra %}<p class="mb-3 text-sm text-bhagya-cream/[.66]"><a href="/learn/gochar-2027-planetary-transits/" class="text-bhagya-gold hover:underline">Also read: Gochar 2027</a></p>{% endblock %}',
      "",
      "test_the_2026_hero_points_at_the_2027_edition_above_the_title"),
     ("#1606: career-during-sade-sati stops listing the 2027 edition under Related reading",
