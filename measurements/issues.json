@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T01:24:26Z",
+  "generated_at": "2026-11-29T02:18:01Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 162,
@@ -10,10 +10,10 @@
     "OPS": 11,
     "REDESIGN": 10,
     "FEATURE": 7,
+    "SEO": 5,
     "ANALYTICS": 5,
     "TOKENS": 5,
     "CHORE": 4,
-    "SEO": 4,
     "CORPUS": 4,
     "RETRIEVAL": 3,
     "AGENT-MEASURE": 2,
@@ -24,7 +24,6 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "MAIN-RED": 1,
     "DETECT_STALLS": 1,
     "MEASURE": 1,
     "UI": 1,
@@ -33,33 +32,47 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 50,
-    "untyped": 40,
+    "bug": 49,
+    "untyped": 41,
     "enhancement": 31,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 95,
+    "unset": 96,
     "medium": 28,
-    "high": 21,
+    "high": 20,
     "low": 18
   },
   "blocked": 6,
   "rows": [
     {
-      "number": 1595,
-      "title": "[main-red] pr-gates did not pass on main at d505cd5",
+      "number": 1600,
+      "title": "seo: gochar-2026 is the top page by impressions (3,953 at position 4.7) at 0.81% CTR, a third of comparable pages",
       "ask": "",
-      "area": "MAIN-RED",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-11-29T02:15:26Z",
+      "updated": "2026-11-29T02:15:26Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1599,
+      "title": "QA follow-up: Trimbakeshwar 'severe cases' trigger framing remains in headings and summaries (from #1593)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
       "type": "bug",
       "priority": "unset",
       "labels": [
-        "bug"
+        "bug",
+        "qa"
       ],
-      "created": "2026-11-29T00:31:06Z",
-      "updated": "2026-11-29T00:31:06Z",
+      "created": "2026-11-29T02:15:14Z",
+      "updated": "2026-11-29T02:15:14Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -86,10 +99,13 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-11-28T23:16:22Z",
-      "updated": "2026-11-29T00:09:59Z",
+      "updated": "2026-11-29T02:15:21Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -504,24 +520,6 @@
       ],
       "created": "2026-11-24T05:11:41Z",
       "updated": "2026-11-24T05:31:13Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1423,
-      "title": "QA follow-up: /privacy 7-day deletion promise vs the sign-out record account deletion does not remove (PR #1422)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "high",
-      "labels": [
-        "bug",
-        "priority:high",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-24T02:32:54Z",
-      "updated": "2026-11-29T01:06:34Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2670,7 +2668,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-11-29T01:24:26Z",
+    "generated_at": "2026-11-29T02:18:01Z",
     "window_days": 28,
     "open_now": 162,
     "merged_open_hours": 24,
@@ -3092,14 +3090,17 @@
       },
       {
         "date": "2026-11-29",
-        "opened": 2,
-        "closed": 0,
+        "opened": 4,
+        "closed": 2,
         "net": 2,
         "open_end": 162,
         "opened_by": {
-          "loop": 2
+          "loop": 4
         },
-        "closed_by": {}
+        "closed_by": {
+          "main-red-report": 1,
+          "other": 1
+        }
       }
     ],
     "merged_open": [],
@@ -4545,6 +4546,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1423,
+        "closed_at": "2026-11-29T01:39:44Z",
+        "closer": "other"
+      },
+      {
         "number": 1427,
         "closed_at": "2026-11-28T18:22:18Z",
         "closer": "close-on-evidence"
@@ -4728,14 +4734,19 @@
         "number": 1572,
         "closed_at": "2026-11-28T06:41:21Z",
         "closer": "main-red-report"
+      },
+      {
+        "number": 1595,
+        "closed_at": "2026-11-29T01:58:31Z",
+        "closer": "main-red-report"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 89,
+          "merged": 90,
           "median_h": 0.7,
           "p90_h": 5.9,
           "max_h": 154.6,
@@ -4850,7 +4861,7 @@
           ]
         },
         "28d": {
-          "merged": 383,
+          "merged": 384,
           "median_h": 0.5,
           "p90_h": 12.0,
           "max_h": 154.6,
@@ -5135,7 +5146,7 @@
         },
         {
           "date": "2026-11-29",
-          "merged": 1,
+          "merged": 2,
           "median_h": 2.4,
           "max_h": 2.4
         }
@@ -5144,14 +5155,14 @@
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 56.3,
+          "age_h": 57.2,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "55.9h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "56.8h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 55.9
+              "qa_fail": 56.8
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5160,28 +5171,28 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 22.8,
+          "age_h": 23.7,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "22.8h waiting for gates to start",
+            "reason": "23.7h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 22.8
+              "no_gates": 23.7
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1596,
-          "title": "privacy: sign-out record is the one exception to the 7-day deletion promise (#1423)",
-          "age_h": 0.3,
-          "waiting_on": "gates / QA",
+          "number": 1598,
+          "title": "Kaal Sarp / Rahu remedies copy: 'cite no source', drop Trimbakeshwar trigger rule (#1593)",
+          "age_h": 0.2,
+          "waiting_on": "merge",
           "why": {
             "reason": "no single wait stood out",
             "primary": "other",
             "hours": {
-              "no_gates": 0.3
+              "no_gates": 0.2
             },
             "qa_fails": 0,
             "pushes": 1
