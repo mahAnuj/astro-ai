@@ -246,7 +246,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Grahas",
         hero_image="/static/learn/guru-jupiter-in-vedic-astrology/hero.svg",
         read_time="11 min",
-        related=("the-9-grahas-overview", "surya-sun-in-vedic-astrology", "shani-saturn"),
+        related=("the-9-grahas-overview", "surya-sun-in-vedic-astrology", "shani-saturn", "gochar-2027-planetary-transits"),
         faqs=(
             {
                 "q": "Why is Jupiter called the 'Great Benefic'?",
@@ -422,7 +422,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Grahas",
         hero_image="/static/learn/rahu-in-vedic-astrology/hero.svg",
         read_time="11 min",
-        related=("rahu-mahadasha-ketu-antardasha", "ketu-in-vedic-astrology", "the-9-grahas-overview"),
+        related=("rahu-mahadasha-ketu-antardasha", "ketu-in-vedic-astrology", "the-9-grahas-overview", "gochar-2027-planetary-transits"),
         faqs=(
             {
                 "q": "What is Rahu if it's not a physical planet?",
@@ -1379,7 +1379,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/saturn-in-10th-house-career/hero.svg",
         read_time="11 min",
         last_updated="2026-07",
-        related=("career-not-progressing", "saturn-remedies", "sade-sati"),
+        related=("career-not-progressing", "saturn-remedies", "sade-sati", "gochar-2027-planetary-transits"),
         faqs=(
             {
                 "q": "Is Saturn in the 10th house good or bad for career?",
@@ -1430,7 +1430,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/career-during-sade-sati/hero.svg",
         read_time="11 min",
         last_updated="2026-07",
-        related=("sade-sati", "saturn-remedies", "career-not-progressing"),
+        related=("sade-sati", "saturn-remedies", "career-not-progressing", "gochar-2027-planetary-transits"),
         faqs=(
             {
                 "q": "Does Sade Sati always cause job loss?",
