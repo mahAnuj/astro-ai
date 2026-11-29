@@ -78,7 +78,8 @@ landed at 10:30 and the head was older, so the QA-FAIL fix never ran.
 
 **Fix:** T_last is the newest `claude[bot]` comment whose FIRST LINE opens as an agent-cycle
 trace, a regex boolean computed in `jq` (bodies still never enter Python):
-`CYCLE_OPENER = '^[*# ]*(/?agent-cycle|Cycle [0-9-]+ [(]agent-cycle)'`. Openers measured on
+`CYCLE_OPENER = '^[*# ]*(/?agent-cycle|Cycle [0-9-]+ [(]agent-cycle)'` (replaced by the
+Amendment 2026-11-29 regex below). Openers measured on
 cycle comments: `**/agent-cycle (build) picked`, `**agent-cycle (run on`,
 `**/agent-cycle (2026-11-23)`, `Cycle 2026-11-23 (agent-cycle`. Steward, chief, analyst and
 architect first lines (`**steward**`, `**chief**`, `## Analyst score`, `Architect plan`) do not
@@ -98,3 +99,34 @@ permission); standing down `pr` and `fix_pr` entries; "main moved" as the main-m
 waiver flag for the pre-QA themes (YAGNI, the checks are kept narrow); a GCS or file store for
 last-cycle state (the comments are the store, as the queue already does); pinning the theme list
 to `lessons.json` in a test (regenerated daily, so the test would follow data drift).
+
+## Amendment 2026-11-29 (#1537)
+
+**Defect:** the Amendment 2026-11-27 list was wrong for #1402. Its first line is `Cycle 2026-11-23:
+landed locally ...` (a colon, no `(agent-cycle`), so the regex above never matched it, and
+`tests/test_reentry.py` pinned that very line as NOT a trace. A cycle that opened that way never
+stood its own repeat entry down. Fail-open direction only: one wasted cycle, never a dropped fix.
+
+**Fix:** `CYCLE_OPENER = '^[*# ]*(/?agent-cycle|build cycle [0-9]|Cycle [0-9-]+( [(]agent-cycle|:)|Cycle trail [(])'`
+(no backslashes, no double quotes: it sits inside a jq string). Case-sensitive and anchored to the
+first line. It adds `Cycle <date>:`, `Cycle trail (` and `build cycle <digit>`.
+
+**Measured** on 559 `claude[bot]` issue comments since 2026-11-20 (first line of each): the
+pre-#1537 regex matched 148, this one matches 162. All 14 new matches are genuine cycle traces and
+there are 0 false positives (checked by hand against every first line, with real `jq` and Python
+agreeing). The steward, chief, analyst and architect first lines still do not match, including
+`**Architect plan (agent-cycle, 2026-11-29).**` and `**Evidence Block (retrofit, build cycle
+2026-11-27, ...`, which name the cycle without being one.
+
+**Residual misses, listed so the next amendment starts from them:** `**Agent cycle — landed`,
+`Build cycle:`, `**Cycle record, slice`, `**Cycle start`, `Cycle note:`, `Cycle re-run on`,
+`Cycle (agent-cycle):`. `tests/test_reentry.py` pins two of them as failing open.
+
+**Why not widen further.** The directions are not symmetric. A false positive (a steward or
+architect comment read as a cycle trace) can permanently drop a QA-FAIL fix entry; a miss costs
+one re-entry (~35s of stand-down). So an opener joins the list only after it is measured against
+the first lines of the other `claude[bot]` roles.
+
+**Not done.** A hidden marker (an HTML comment on the first line of every cycle trace, written by
+the cycle itself) would replace the phrasing guess with a contract. It needs a `.claude/commands/`
+edit and is a follow-up.

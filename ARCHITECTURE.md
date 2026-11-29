@@ -804,7 +804,8 @@ citation in an added line of this change's `docs/decisions/*.md`, #1478,
 `cycle_queue.stale_reason` stands an `issue` queue entry down, through `scripts/reentry.py`, when a
 `claude[bot]` agent-cycle trace (recognised by its first-line opener, `reentry.CYCLE_OPENER`, never
 a steward, chief, analyst or architect comment, #1477) is newer than the entry and no commit, QA
-verdict or main-merge need has come since; it fails open on any read error or unrecognised opener and can reach at most ~16% of the repeat-cycle tokens
+verdict or main-merge need has come since; it fails open on any read error or unrecognised opener
+and can reach at most ~16% of the repeat-cycle tokens
 (`docs/decisions/2026-11-25-1255-reentry-stand-down.md`).
 
 ---

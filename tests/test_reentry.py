@@ -191,12 +191,50 @@ def test_a_comment_body_is_never_read_into_the_decision():
     "## Analyst score — #431",
     "Architect plan (2026-11-24 ...",
     "**architect plan for #431",
-    "#1402 Cycle 2026-11-23: landed",
-    "**steward**\n/agent-cycle (build)",       # first-line anchoring: a later line does not count
+    "**steward**\nCycle 2026-11-23: landed",    # first-line anchoring: a later line does not count
+    "**steward**\n/agent-cycle (build)",
+    "**Architect plan (agent-cycle, 2026-11-29).** Mechanism",   # #1537: names the cycle, is not one
+    "**architect plan (agent-cycle, 2026-11-21).** Pattern",
+    "**Evidence Block (retrofit, build cycle 2026-11-27, same comment-form",
+    "Build cycle: root cause = x",             # case-sensitive: `build cycle` needs a digit after it
+    "build cycle time grew",
+    "Cycle trail without a paren",
+    "**chief** ruling: Cycle 2026-11-23: x",
 ])
 def test_an_unrelated_claude_bot_comment_is_not_a_cycle_trace(body):
     """#1477: the steward, chief, analyst and architect share the login `claude[bot]`."""
     assert run(FakeGh(comments={431: [("claude[bot]", TRACE_AT, body)]})) is None
+
+
+@pytest.mark.parametrize("opener", [
+    "**/agent-cycle (build) picked #431**",
+    "**agent-cycle (run on #431**",
+    "**/agent-cycle (2026-11-23)**",
+    "Cycle 2026-11-23 (agent-cycle, build)",
+    "Cycle 2026-11-23: landed locally and pushed as PR #1403",      # #1537: the #1402 form
+    "Cycle 2026-11-20: ranked first by project-manager (started work: slice",
+    "Cycle trail (agent-cycle, build):",
+    "**Cycle trail (agent-cycle, build, Step 2.5 adoption)**",
+    "Cycle trail (2026-11-22): provenance exit 0",
+    "build cycle 2026-11-23: no change pushed, deliberately.",
+    "build cycle 2026-11-27 \u2014 landed locally as PR #1539",
+    "build cycle 2026-11-25 (steward `pr-conflicting`): conflict resolved",
+])
+def test_every_measured_cycle_opener_stands_the_entry_down(opener):
+    """#1537: first lines measured on claude[bot] comments since 2026-11-20. A miss fails open
+    (one wasted cycle), so this is the cost side; the negatives above are the safety side."""
+    assert run(FakeGh(comments={431: [("claude[bot]", TRACE_AT, opener)]}))
+
+
+@pytest.mark.parametrize("opener", [
+    "**Cycle record, slice 1 of #1133",
+    "Build cycle (agent-cycle): provenance",
+])
+def test_an_unlisted_cycle_phrasing_fails_open(opener):
+    """Documents the boundary (#1537): a phrasing outside the list is not a trace, so the entry
+    re-enters. Add it to CYCLE_OPENER and move it up only after measuring that no steward, chief,
+    analyst or architect first line matches it."""
+    assert run(FakeGh(comments={431: [("claude[bot]", TRACE_AT, opener)]})) is None
 
 
 def test_a_QA_FAIL_entry_survives_an_unrelated_later_claude_comment():

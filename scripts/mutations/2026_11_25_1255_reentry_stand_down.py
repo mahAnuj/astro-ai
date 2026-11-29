@@ -50,9 +50,15 @@ MUTATIONS = [
 
     ("re-entry (#1477): the cycle opener matches every body, so a steward or chief comment is a trace and a QA-FAIL fix entry is dropped",
      "scripts/reentry.py",
-     "CYCLE_OPENER = '^[*# ]*(/?agent-cycle|Cycle [0-9-]+ [(]agent-cycle)'\n",
+     "CYCLE_OPENER = '^[*# ]*(/?agent-cycle|build cycle [0-9]|Cycle [0-9-]+( [(]agent-cycle|:)|Cycle trail [(])'\n",
      "CYCLE_OPENER = ''\n",
      "test_an_unrelated_claude_bot_comment_is_not_a_cycle_trace"),
+
+    ("re-entry (#1537): the opener reverts to the pre-#1537 list, so a `Cycle <date>:` trace is missed",
+     "scripts/reentry.py",
+     "CYCLE_OPENER = '^[*# ]*(/?agent-cycle|build cycle [0-9]|Cycle [0-9-]+( [(]agent-cycle|:)|Cycle trail [(])'\n",
+     "CYCLE_OPENER = '^[*# ]*(/?agent-cycle|Cycle [0-9-]+ [(]agent-cycle)'\n",
+     "test_every_measured_cycle_opener_stands_the_entry_down"),
 
     ("re-entry: two owned PRs are resolved by guessing the first",
      "scripts/reentry.py",
