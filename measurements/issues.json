@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29T17:57:08Z",
+  "generated_at": "2026-11-29T19:55:22Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 160,
   "with_ask": 43,
   "by_area": {
-    "UNCLASSIFIED": 70,
+    "UNCLASSIFIED": 69,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
@@ -24,6 +24,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "MEASURE": 1,
     "UI": 1,
     "ASK": 1,
@@ -39,28 +40,25 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 94,
+    "unset": 95,
     "medium": 28,
     "high": 20,
-    "low": 18
+    "low": 17
   },
   "blocked": 6,
   "rows": [
     {
-      "number": 1610,
-      "title": "QA follow-up: minor items from PR #1607",
+      "number": 1614,
+      "title": "[main-red] pr-gates did not pass on main at e6d6a51",
       "ask": "",
-      "area": "UNCLASSIFIED",
+      "area": "MAIN-RED",
       "type": "bug",
-      "priority": "low",
+      "priority": "unset",
       "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "provenance:trusted"
+        "bug"
       ],
-      "created": "2026-11-29T12:43:37Z",
-      "updated": "2026-11-29T16:05:41Z",
+      "created": "2026-11-29T18:44:56Z",
+      "updated": "2026-11-29T19:04:32Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -193,10 +191,13 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-11-27T05:10:54Z",
-      "updated": "2026-11-27T05:10:54Z",
+      "updated": "2026-11-29T19:54:39Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2642,7 +2643,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-11-29T17:57:08Z",
+    "generated_at": "2026-11-29T19:55:22Z",
     "window_days": 28,
     "open_now": 160,
     "merged_open_hours": 24,
@@ -3064,15 +3065,15 @@
       },
       {
         "date": "2026-11-29",
-        "opened": 7,
-        "closed": 7,
+        "opened": 8,
+        "closed": 8,
         "net": 0,
         "open_end": 160,
         "opened_by": {
-          "loop": 7
+          "loop": 8
         },
         "closed_by": {
-          "close-on-evidence": 5,
+          "close-on-evidence": 6,
           "main-red-report": 1,
           "other": 1
         }
@@ -4739,15 +4740,20 @@
         "number": 1606,
         "closed_at": "2026-11-29T12:50:30Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1610,
+        "closed_at": "2026-11-29T18:32:49Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 4,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
           "merged": 88,
-          "median_h": 0.7,
+          "median_h": 0.6,
           "p90_h": 5.9,
           "max_h": 154.6,
           "slowest": [
@@ -4861,7 +4867,7 @@
           ]
         },
         "28d": {
-          "merged": 379,
+          "merged": 378,
           "median_h": 0.5,
           "p90_h": 11.9,
           "max_h": 154.6,
@@ -5146,8 +5152,8 @@
         },
         {
           "date": "2026-11-29",
-          "merged": 8,
-          "median_h": 1.0,
+          "merged": 9,
+          "median_h": 0.6,
           "max_h": 2.4
         }
       ],
@@ -5155,14 +5161,14 @@
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 72.9,
+          "age_h": 74.8,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "72.4h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "74.4h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 72.4
+              "qa_fail": 74.4
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5171,13 +5177,28 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 39.3,
+          "age_h": 41.3,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "39.3h waiting for gates to start",
+            "reason": "41.3h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 39.3
+              "no_gates": 41.3
+            },
+            "qa_fails": 0,
+            "pushes": 1
+          }
+        },
+        {
+          "number": 1615,
+          "title": "reentry: CYCLE_OPENER recognises the Cycle <date>: and build cycle forms (#1537)",
+          "age_h": 0.3,
+          "waiting_on": "merge",
+          "why": {
+            "reason": "no single wait stood out",
+            "primary": "other",
+            "hours": {
+              "no_gates": 0.3
             },
             "qa_fails": 0,
             "pushes": 1
