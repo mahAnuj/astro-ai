@@ -505,10 +505,11 @@ ARTICLES: tuple[Article, ...] = (
     Article(
         slug="gochar-2026-planetary-transits",
         title="Gochar 2026: The Year's Major Planetary Transits and How They Affect Your Rashi",
-        summary="2026 is a rare year — Jupiter entering exaltation in Cancer in June 2026, Saturn still testing Aquarius/Pisces/Aries Moons via Sade Sati, and the Rahu-Ketu axis shifting into Capricorn-Cancer in late November. Here's what's happening in the sky and what it means for each Moon sign.",
-        # #1600, written 2026-11-29: the old pair opened with a bare "2026" and fell out of the
-        # SERP (#311 MISS). The new pair names the year, the three planets and "Moon Sign", the
-        # differentiator against the generic "2026 transits" results, and carries no dates.
+        summary="2026 is a rare year — Jupiter's exaltation in Cancer, Saturn still testing Aquarius/Pisces/Aries Moons via Sade Sati, and the Rahu-Ketu axis shifting into Capricorn-Cancer. Here's what's happening in the sky and what it means for each Moon sign.",
+        # #1600, written 2026-11-29: the old pair opened with a bare "2026". The new pair names
+        # the year, the three planets and "Moon Sign", the differentiator against the generic
+        # "2026 transits" results, and carries no dates. The summary carries no dates either
+        # (#1605): it feeds the Article JSON-LD `description` and the visible lede.
         # Like the sade-sati pair (#685) these strings have a shelf life: they stay true while
         # Saturn is in Pisces and retire on 2027-06-03, when Saturn enters Aries (Lahiri; FAQ
         # "How long is Saturn in Pisces?" below). Revisit in January 2027, after reading the CTR
