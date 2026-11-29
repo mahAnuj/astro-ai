@@ -72,7 +72,7 @@ MUTATIONS = [
      _RENDERED),
     ("#1509: kaal-sarp-dosh-remedies says the classical texts do not even name it as a dosha again",
      _T + "kaal-sarp-dosh-remedies.html",
-     "Rao teaches the pattern as a yoga and calls it highly problematic; the remedies below are traditional practice and we hold no source that they cure it.",
+     "Rao teaches the pattern as a yoga and calls it highly problematic; the remedies below are traditional practice and we cite no source that they cure it.",
      "The remedies below are cultural practices worth doing in their own right; they are not \"cures\" for something the classical texts even name as a dosha.",
      "test_kaal_sarp_remedies_page_does_not_call_it_unnamed"),
     ("#1509: kaal-sarp-dosh-remedies drops 'we cite no source for any temple or ritual remedy sold around it'",

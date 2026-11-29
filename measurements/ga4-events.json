@@ -2,8 +2,8 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-10-29",
-    "2026-11-25"
+    "2026-10-30",
+    "2026-11-26"
   ],
   "dimensions": [
     "eventName"
@@ -18,55 +18,55 @@
     },
     {
       "event": "session_start",
-      "count": 848
+      "count": 861
     },
     {
       "event": "first_visit",
-      "count": 695
+      "count": 704
     },
     {
       "event": "user_identified",
-      "count": 637
+      "count": 618
     },
     {
       "event": "feature_view",
-      "count": 630
+      "count": 611
     },
     {
       "event": "user_engagement",
-      "count": 358
+      "count": 362
     },
     {
       "event": "scroll",
-      "count": 211
+      "count": 207
     },
     {
       "event": "ask_answered",
-      "count": 123
+      "count": 118
     },
     {
       "event": "form_start",
-      "count": 94
+      "count": 90
     },
     {
       "event": "tool_submitted",
-      "count": 60
+      "count": 66
     },
     {
       "event": "kundli_generated",
-      "count": 52
+      "count": 45
     },
     {
       "event": "cta_click",
       "count": 26
     },
     {
-      "event": "view_search_results",
+      "event": "muhurat_searched",
       "count": 11
     },
     {
-      "event": "muhurat_searched",
-      "count": 9
+      "event": "view_search_results",
+      "count": 11
     },
     {
       "event": "matching_completed",
@@ -82,7 +82,7 @@
     },
     {
       "event": "share",
-      "count": 3
+      "count": 4
     },
     {
       "event": "dasha_deep_dive_viewed",
@@ -101,7 +101,7 @@
       "count": 1
     }
   ],
-  "events_total": 5336,
+  "events_total": 5313,
   "coverage_note": "cta_click: 26 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
   "cta_click": {
     "count": 26,
@@ -181,12 +181,12 @@
   },
   "journey_events": {
     "tool_submitted": {
-      "count": 60,
+      "count": 66,
       "since": null,
       "partial_history": null
     },
     "kundli_generated": {
-      "count": 52,
+      "count": 45,
       "since": null,
       "partial_history": null
     },
@@ -201,7 +201,7 @@
       "partial_history": true
     },
     "muhurat_searched": {
-      "count": 9,
+      "count": 11,
       "since": "2026-11-18",
       "partial_history": true
     },
@@ -211,7 +211,7 @@
       "partial_history": true
     },
     "ask_answered": {
-      "count": 123,
+      "count": 118,
       "since": null,
       "partial_history": null
     },

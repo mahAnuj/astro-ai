@@ -48,3 +48,26 @@ copy; 0 tokens per call and per day.
 
 The Manglik and Pitru dosha POST result pages (same `dosha_check_form.html` path) were not
 audited for the same class of copy. That is a separate issue.
+
+## Addendum 2026-11-29 (#1593)
+
+- **The rule now also covers `kaal-sarp-dosh-remedies.html`.** The issue listed two "we hold no
+  source" claims there; there are three (the "In short" callout, the paragraph under the first
+  heading, and the sources paragraph near the foot). All three now read "we cite no source", and
+  `test_kaal_sarp_unsourced_quotes.py` bans "hold no source that they cure it" and "hold no source
+  for KSD remedies". The "we hold no source for what a fair price is" lines are untouched: they say
+  we have no pricing source, not that a book is silent.
+- **The Trimbakeshwar trigger rule is gone from `rahu-remedies`.** Both FAQ answers ("Which is the
+  strongest remedy for Rahu?" and "Do I need to visit Trimbakeshwar for Kaal Sarp remedy?") and the
+  body sentence under heading 6 asserted a rule for when Nagbali is needed (full Kaal Sarp + active
+  Rahu Mahadasha + repeated life shocks, "classical tradition prescribes"). `vedic_reference.md`
+  section 3.4 records no such rule; each now says we cite no source for one. Pinned by
+  `test_rahu_remedies_trimbakeshwar_faq_states_no_trigger_rule`.
+- **NOT changed here (to be filed separately):** the "classical" label on Rao's deity table and the
+  Beej mantras, and the "for severe cases" Trimbakeshwar framing in both remedies pages' headings,
+  summaries and `llm_summary`.
+
+corpus: `knowledge/vedic_reference.md` section 3.4 records no remedy efficacy claim and no rule for when a
+Trimbakeshwar Nagbali is needed; the copy now says we cite none.
+
+Static copy; 0 tokens per call and per day.

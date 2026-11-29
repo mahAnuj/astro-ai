@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T01:27:26Z",
+ "generated_at": "2026-11-29T02:21:29Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -1115,13 +1115,6 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/329#issuecomment-6869203895"
   },
   {
-   "number": 338,
-   "verdict": "PASS",
-   "headline": "PASS",
-   "at": "2026-10-31T00:23:33Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/338#issuecomment-6536437917"
-  },
-  {
    "number": 426,
    "verdict": "PENDING",
    "headline": "pending \u2014 scoreable from 2026-12-03",
@@ -1190,13 +1183,6 @@
    "headline": "pending \u2014 not scoreable until the export exists (#782); earliest clean window 2026-12-04",
    "at": "2026-11-08T00:12:32Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/570#issuecomment-6714891831"
-  },
-  {
-   "number": 607,
-   "verdict": "PASS",
-   "headline": "PASS",
-   "at": "2026-10-31T00:23:32Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/607#issuecomment-6536437703"
   },
   {
    "number": 685,
@@ -1382,11 +1368,11 @@
   }
  ],
  "outcome_counts": {
+  "MISS": 1,
   "OTHER": 4,
   "UNSCOREABLE": 9,
-  "PASS": 3,
   "PENDING": 24,
-  "MISS": 1,
+  "PASS": 1,
   "HIT": 1
  },
  "competitor_patterns": [
