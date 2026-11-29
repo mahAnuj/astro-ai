@@ -44,3 +44,5 @@ Tokens: 0 (static markup and registry data).
 Not determined: whether the pointer is above the fold in a real browser at 375px (the test
 pins its DOM order, `<header` < link < `<h1`, which is a proxy), and whether Google weights
 a Related-reading block like in-prose links.
+
+corpus: n/a -- navigation links only; the anchor text is a page title and the pointer names only the page and year, so no astrological claim is added or changed
