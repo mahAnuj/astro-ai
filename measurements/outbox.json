@@ -1,25 +1,24 @@
 {
- "generated_at": "2026-11-28T22:38:53Z",
+ "generated_at": "2026-11-29T01:27:08Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-11-21T22:38:53Z",
-  "end": "2026-11-28T22:38:53Z",
-  "loop_comments": 825,
-  "on_prs": 415,
-  "prs": 91,
-  "on_issues": 410,
-  "issues": 122,
-  "comments_per_pr": 4.56,
-  "comments_per_issue": 3.36,
+  "start": "2026-11-22T01:27:08Z",
+  "end": "2026-11-29T01:27:08Z",
+  "loop_comments": 842,
+  "on_prs": 431,
+  "prs": 92,
+  "on_issues": 411,
+  "issues": 124,
+  "comments_per_pr": 4.68,
+  "comments_per_issue": 3.31,
   "duplicates": 29,
-  "duplicate_rate_pct": 3.5,
+  "duplicate_rate_pct": 3.4,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 14,
-   "ops-finding-issue": 1
+   "ops-finding": 14
   },
-  "via_outbox": 17,
+  "via_outbox": 16,
   "top_threads": [
    {
     "on": "pr",
@@ -38,17 +37,17 @@
    },
    {
     "on": "pr",
-    "number": 1405,
-    "comments": 12
+    "number": 1590,
+    "comments": 13
    },
    {
-    "on": "issue",
-    "number": 1254,
-    "comments": 11
+    "on": "pr",
+    "number": 1405,
+    "comments": 12
    }
   ],
   "owner_touched": {
-   "prs": 91,
+   "prs": 92,
    "owner_commented": 1,
    "pct": 1
   },
@@ -59,14 +58,14 @@
   }
  },
  "previous": {
-  "start": "2026-11-14T22:38:53Z",
-  "end": "2026-11-21T22:38:53Z",
-  "loop_comments": 1194,
-  "on_prs": 696,
-  "prs": 116,
-  "on_issues": 498,
+  "start": "2026-11-15T01:27:08Z",
+  "end": "2026-11-22T01:27:08Z",
+  "loop_comments": 1190,
+  "on_prs": 691,
+  "prs": 115,
+  "on_issues": 499,
   "issues": 140,
-  "comments_per_pr": 6.0,
+  "comments_per_pr": 6.01,
   "comments_per_issue": 3.56,
   "duplicates": 63,
   "duplicate_rate_pct": 5.3,
@@ -74,9 +73,9 @@
    "growth-goals": 3,
    "growth-goals-issue": 2,
    "ops-finding": 14,
-   "ops-finding-issue": 3
+   "ops-finding-issue": 4
   },
-  "via_outbox": 22,
+  "via_outbox": 23,
   "top_threads": [
    {
     "on": "pr",
@@ -105,7 +104,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 116,
+   "prs": 115,
    "owner_commented": 10,
    "pct": 9
   }

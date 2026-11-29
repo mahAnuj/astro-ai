@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T22:36:12Z",
+  "generated_at": "2026-11-29T01:24:26Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 159,
+  "open": 162,
   "with_ask": 43,
   "by_area": {
-    "UNCLASSIFIED": 70,
+    "UNCLASSIFIED": 71,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
@@ -24,6 +24,8 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
+    "DETECT_STALLS": 1,
     "MEASURE": 1,
     "UI": 1,
     "ASK": 1,
@@ -31,21 +33,66 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 48,
-    "untyped": 39,
+    "bug": 50,
+    "untyped": 40,
     "enhancement": 31,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 93,
+    "unset": 95,
     "medium": 28,
     "high": 21,
-    "low": 17
+    "low": 18
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1595,
+      "title": "[main-red] pr-gates did not pass on main at d505cd5",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-11-29T00:31:06Z",
+      "updated": "2026-11-29T00:31:06Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1594,
+      "title": "detect_stalls: draft-never-readied fires on a draft whose owning issue is already closed, and steward-ineffective then escalates the steward",
+      "ask": "",
+      "area": "DETECT_STALLS",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-11-29T00:11:28Z",
+      "updated": "2026-11-29T00:11:28Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1593,
+      "title": "QA follow-up: minor items from PR #1590",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-11-28T23:16:22Z",
+      "updated": "2026-11-29T00:09:59Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1587,
       "title": "QA follow-up: minor items from PR #1584",
@@ -188,10 +235,12 @@
         "bug",
         "priority:low",
         "qa",
-        "provenance:trusted"
+        "qa-pass",
+        "provenance:trusted",
+        "qa:independent"
       ],
       "created": "2026-11-26T19:29:52Z",
-      "updated": "2026-11-28T20:09:32Z",
+      "updated": "2026-11-29T00:12:16Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -468,10 +517,11 @@
       "labels": [
         "bug",
         "priority:high",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-11-24T02:32:54Z",
-      "updated": "2026-11-26T17:07:53Z",
+      "updated": "2026-11-29T01:06:34Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -704,7 +754,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-20T16:03:08Z",
-      "updated": "2026-11-28T22:35:32Z",
+      "updated": "2026-11-28T23:42:14Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2620,26 +2670,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-11-28T22:36:12Z",
+    "generated_at": "2026-11-29T01:24:26Z",
     "window_days": 28,
-    "open_now": 159,
+    "open_now": 162,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-01",
-        "opened": 8,
-        "closed": 4,
-        "net": 4,
-        "open_end": 132,
-        "opened_by": {
-          "audit": 6,
-          "loop": 2
-        },
-        "closed_by": {
-          "prioritise": 1,
-          "owner": 3
-        }
-      },
       {
         "date": "2026-11-02",
         "opened": 3,
@@ -3042,18 +3077,29 @@
       },
       {
         "date": "2026-11-28",
-        "opened": 5,
+        "opened": 6,
         "closed": 13,
-        "net": -8,
-        "open_end": 159,
+        "net": -7,
+        "open_end": 160,
         "opened_by": {
-          "loop": 5
+          "loop": 6
         },
         "closed_by": {
           "close-on-evidence": 7,
           "main-red-report": 1,
           "other": 5
         }
+      },
+      {
+        "date": "2026-11-29",
+        "opened": 2,
+        "closed": 0,
+        "net": 2,
+        "open_end": 162,
+        "opened_by": {
+          "loop": 2
+        },
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -3259,11 +3305,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 514,
-        "closed_at": "2026-11-01T21:01:56Z",
-        "closer": "prioritise"
-      },
-      {
         "number": 518,
         "closed_at": "2026-11-06T18:32:25Z",
         "closer": "other"
@@ -3344,16 +3385,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 602,
-        "closed_at": "2026-11-01T00:09:24Z",
-        "closer": "owner"
-      },
-      {
-        "number": 604,
-        "closed_at": "2026-11-01T00:09:24Z",
-        "closer": "owner"
-      },
-      {
         "number": 605,
         "closed_at": "2026-11-10T21:36:10Z",
         "closer": "close-on-evidence"
@@ -3382,11 +3413,6 @@
         "number": 644,
         "closed_at": "2026-11-06T15:21:46Z",
         "closer": "prioritise"
-      },
-      {
-        "number": 652,
-        "closed_at": "2026-11-01T10:04:35Z",
-        "closer": "owner"
       },
       {
         "number": 666,
@@ -4704,12 +4730,12 @@
         "closer": "main-red-report"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 87,
+          "merged": 89,
           "median_h": 0.7,
           "p90_h": 5.9,
           "max_h": 154.6,
@@ -4824,7 +4850,7 @@
           ]
         },
         "28d": {
-          "merged": 382,
+          "merged": 383,
           "median_h": 0.5,
           "p90_h": 12.0,
           "max_h": 154.6,
@@ -4945,12 +4971,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-01",
-          "merged": 15,
-          "median_h": 2.7,
-          "max_h": 13.4
-        },
         {
           "date": "2026-11-02",
           "merged": 13,
@@ -5109,23 +5129,29 @@
         },
         {
           "date": "2026-11-28",
-          "merged": 13,
+          "merged": 14,
           "median_h": 0.7,
           "max_h": 154.6
+        },
+        {
+          "date": "2026-11-29",
+          "merged": 1,
+          "median_h": 2.4,
+          "max_h": 2.4
         }
       ],
       "open": [
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 53.5,
+          "age_h": 56.3,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "53.1h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "55.9h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 53.1
+              "qa_fail": 55.9
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5134,43 +5160,28 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 20.0,
+          "age_h": 22.8,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "20.0h waiting for gates to start",
+            "reason": "22.8h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 20.0
+              "no_gates": 22.8
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1590,
-          "title": "Kaal Sarp copy: stop claiming absence/association vedic_reference.md does not record (refs",
-          "age_h": 0.8,
+          "number": 1596,
+          "title": "privacy: sign-out record is the one exception to the 7-day deletion promise (#1423)",
+          "age_h": 0.3,
           "waiting_on": "gates / QA",
-          "why": {
-            "reason": "0.8h waiting for gates to start",
-            "primary": "no_gates",
-            "hours": {
-              "no_gates": 0.8
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
-        },
-        {
-          "number": 1591,
-          "title": "Paginate PR files/comments/pulls reads in pr_fix_after_qa and red_gates (#1288)",
-          "age_h": 0.2,
-          "waiting_on": "merge",
           "why": {
             "reason": "no single wait stood out",
             "primary": "other",
             "hours": {
-              "no_gates": 0.2
+              "no_gates": 0.3
             },
             "qa_fails": 0,
             "pushes": 1

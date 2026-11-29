@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-11-28T22:38:14Z",
+ "generated_at": "2026-11-29T01:26:33Z",
  "window_hours": 48,
  "latest": {
   "workflow": "agent-work",
-  "run": 46194096803,
-  "at": "2026-11-28T21:56:18Z",
-  "five_hour": 0.06,
+  "run": 46205437561,
+  "at": "2026-11-29T00:14:38Z",
+  "five_hour": 0.12,
   "seven_day": 0.14,
   "status": "allowed",
   "resets": {
@@ -53,30 +53,6 @@
    }
   },
   {
-   "workflow": "agent-work",
-   "run": 46177317462,
-   "at": "2026-11-28T18:42:36Z",
-   "five_hour": 0.09,
-   "seven_day": 0.13,
-   "status": "allowed",
-   "resets": {
-    "five_hour": 1795897800,
-    "seven_day": 1796364000
-   }
-  },
-  {
-   "workflow": "agent-work",
-   "run": 46184346762,
-   "at": "2026-11-28T20:03:19Z",
-   "five_hour": 0.11,
-   "seven_day": 0.13,
-   "status": "allowed",
-   "resets": {
-    "five_hour": 1795915800,
-    "seven_day": 1796364000
-   }
-  },
-  {
    "workflow": "agent-prioritise",
    "run": 46188714453,
    "at": "2026-11-28T20:53:14Z",
@@ -90,10 +66,10 @@
   },
   {
    "workflow": "agent-work",
-   "run": 46193673579,
-   "at": "2026-11-28T21:51:07Z",
-   "five_hour": 0.04,
-   "seven_day": 0.13,
+   "run": 46197496922,
+   "at": "2026-11-28T22:36:21Z",
+   "five_hour": 0.08,
+   "seven_day": 0.14,
    "status": "allowed",
    "resets": {
     "five_hour": 1795915800,
@@ -102,9 +78,33 @@
   },
   {
    "workflow": "agent-work",
-   "run": 46194096803,
-   "at": "2026-11-28T21:56:18Z",
-   "five_hour": 0.06,
+   "run": 46202785811,
+   "at": "2026-11-28T23:41:13Z",
+   "five_hour": 0.08,
+   "seven_day": 0.14,
+   "status": "allowed",
+   "resets": {
+    "five_hour": 1795915800,
+    "seven_day": 1796364000
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 46203511437,
+   "at": "2026-11-28T23:50:24Z",
+   "five_hour": 0.09,
+   "seven_day": 0.14,
+   "status": "allowed",
+   "resets": {
+    "five_hour": 1795915800,
+    "seven_day": 1796364000
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 46205437561,
+   "at": "2026-11-29T00:14:38Z",
+   "five_hour": 0.12,
    "seven_day": 0.14,
    "status": "allowed",
    "resets": {
