@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-11-29T02:18:50Z",
+ "generated_at": "2026-11-29T04:52:31Z",
  "target": 0.6,
  "week": "2026-W48",
  "today_date": "2026-11-29",
  "today": {
-  "growth": 0,
-  "other": 8,
+  "growth": 1,
+  "other": 9,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.1
  },
  "this_week": {
-  "growth": 17,
-  "other": 88,
+  "growth": 18,
+  "other": 89,
   "exempt": 11,
-  "share": 0.162
+  "share": 0.168
  },
  "this_month": {
-  "growth": 51,
-  "other": 338,
+  "growth": 52,
+  "other": 339,
   "exempt": 11,
-  "share": 0.131
+  "share": 0.133
  },
  "must_pick_growth": true,
  "days": [
@@ -116,27 +116,51 @@
   },
   {
    "date": "2026-11-29",
-   "growth": 0,
-   "other": 8,
+   "growth": 1,
+   "other": 9,
    "exempt": 0,
-   "share": 0.0
+   "share": 0.1
   }
  ],
  "cycles": [
   {
-   "run": 46211694479,
-   "started": "2026-11-29T01:33:02Z",
-   "issue": 1593,
-   "title": "QA follow-up: minor items from PR #1590",
+   "run": 46220942141,
+   "started": "2026-11-29T03:34:00Z",
+   "issue": 1599,
+   "title": "QA follow-up: Trimbakeshwar 'severe cases' trigger framing remains in headings and summaries (from #1593)",
    "class": "other",
    "outcome": "pr open",
-   "pr": 1598,
+   "pr": 1603,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 46214983000,
+   "started": "2026-11-29T02:16:00Z",
+   "issue": 1600,
+   "title": "seo: gochar-2026 is the top page by impressions (3,953 at position 4.7) at 0.81% CTR, a third of comparable pages",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1602,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 46211694479,
+   "started": "2026-11-29T01:33:02Z",
+   "issue": 1593,
+   "title": "QA follow-up: minor items from PR #1590",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1598,
+   "agents": null
   },
   {
    "run": 46211041684,
@@ -590,31 +614,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 46001606476,
-   "started": "2026-11-27T12:47:32Z",
-   "issue": 1546,
-   "title": "seo: footer and body CTAs still link four 303 URLs on every page (#1107 residual, extends #1177)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1547,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 45994211785,
-   "started": "2026-11-27T11:54:04Z",
-   "issue": 1542,
-   "title": "QA follow-up: a non-object loop.json (e.g. [1]) still 500s every /admin/ops tab (PR #1541)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1544,
-   "agents": null
   }
  ],
  "goals": {
@@ -943,28 +942,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 454,
-  "gsc_impressions_28d": 32592,
-  "ga4_users_28d": 750,
-  "ga4_new_users_28d": 695,
-  "ga4_sessions_28d": 851,
+  "gsc_clicks_28d": 465,
+  "gsc_impressions_28d": 33135,
+  "ga4_users_28d": 759,
+  "ga4_new_users_28d": 704,
+  "ga4_sessions_28d": 863,
   "objective_top5": 1,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.162,
-  "growth_share_month": 0.131
+  "growth_share_today": 0.1,
+  "growth_share_week": 0.168,
+  "growth_share_month": 0.133
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-11-29",
-   "progress": 0.0,
-   "detail": "0 of 8 cycles on growth, target 60%",
+   "progress": 0.167,
+   "detail": "1 of 10 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W48",
-   "progress": 0.53,
+   "progress": 0.534,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -975,8 +974,8 @@
      "baseline": 0.12,
      "target": 0.4,
      "issues": [],
-     "current": 0.162,
-     "progress": 0.15,
+     "current": 0.168,
+     "progress": 0.171,
      "basis": "growth_share_week"
     },
     {
@@ -990,7 +989,7 @@
       1076,
       1107
      ],
-     "current": 454,
+     "current": 465,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -1005,7 +1004,7 @@
       1076,
       1107
      ],
-     "current": 32592,
+     "current": 33135,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -1045,7 +1044,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-11",
-   "progress": 0.595,
+   "progress": 0.659,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1060,8 +1059,8 @@
       1107,
       1071
      ],
-     "current": 32592,
-     "progress": 0.9,
+     "current": 33135,
+     "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1076,8 +1075,8 @@
       1073,
       1075
      ],
-     "current": 750,
-     "progress": 0.541,
+     "current": 759,
+     "progress": 0.624,
      "basis": "ga4_users_28d"
     },
     {
@@ -1088,8 +1087,8 @@
      "baseline": 0.069,
      "target": 0.25,
      "issues": [],
-     "current": 0.131,
-     "progress": 0.343,
+     "current": 0.133,
+     "progress": 0.354,
      "basis": "growth_share_month"
     }
    ]
@@ -1097,7 +1096,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.16,
+   "progress": 0.185,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1127,8 +1126,8 @@
       1071,
       1072
      ],
-     "current": 454,
-     "progress": 0.327,
+     "current": 465,
+     "progress": 0.378,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1139,8 +1138,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 695,
-     "progress": 0.153,
+     "current": 704,
+     "progress": 0.178,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1153,18 +1152,18 @@
    "queries": [
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 309,
+     "impressions": 296,
      "position": 6.4
     },
     {
      "query": "sun debilitated in which sign",
-     "impressions": 296,
+     "impressions": 285,
      "position": 7.2
     },
     {
      "query": "jupiter in 10th house",
-     "impressions": 162,
-     "position": 10.0
+     "impressions": 178,
+     "position": 9.9
     },
     {
      "query": "sun is debilitated in which sign",
@@ -1173,33 +1172,33 @@
     },
     {
      "query": "yes",
-     "impressions": 120,
+     "impressions": 129,
      "position": 3.9
     },
     {
      "query": "guru in 10th house",
-     "impressions": 93,
+     "impressions": 97,
      "position": 8.5
     },
     {
      "query": "which mahadasha is best for career",
-     "impressions": 73,
-     "position": 8.4
+     "impressions": 74,
+     "position": 8.5
     },
     {
      "query": "10th lord in 6th house",
      "impressions": 71,
-     "position": 8.7
+     "position": 8.8
     },
     {
      "query": "sun debilitation degree",
-     "impressions": 61,
-     "position": 6.4
+     "impressions": 63,
+     "position": 6.5
     },
     {
-     "query": "sun debilitated",
-     "impressions": 59,
-     "position": 8.7
+     "query": "sun debilitated sign",
+     "impressions": 52,
+     "position": 6.0
     }
    ],
    "goals": []
@@ -1211,6 +1210,7 @@
   1076,
   1107,
   1437,
-  1469
+  1469,
+  1600
  ]
 }
