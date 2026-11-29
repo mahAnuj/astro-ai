@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-11-29T19:57:58Z)
+# Lessons — last 30 days (generated 2026-11-29T22:06:29Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -11,7 +11,7 @@ deterministic, no LLM.
 ## Repeated error themes: act on these
 
 - **copy** — 14 QA FAIL(s): #649, #654, #675, #691, #815, #833, #841, #884, #960, #1000, #1077, #1590
-- **grounding** — 31 QA FAIL(s): #635, #701, #706, #713, #747, #772, #815, #833, #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
+- **grounding** — 30 QA FAIL(s): #701, #706, #713, #747, #772, #815, #833, #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 8 QA FAIL(s): #737, #815, #875, #1057, #1150, #1511
 - **performance** — 5 QA FAIL(s): #675, #747, #815, #1590
 - **regression** — 30 QA FAIL(s): #636, #649, #654, #660, #675, #691, #704, #712, #737, #745, #747, #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262
@@ -21,10 +21,11 @@ deterministic, no LLM.
 
 ## Our errors
 
-- QA FAIL verdicts: 113
+- QA FAIL verdicts: 112
 - reverted commits on main: 0
 - failed verify-production runs: 10
-- ops findings now: 0
+- ops findings now: 1
+  - [amber] loop-starved: 3 of the last 4 build cycles built nothing
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
