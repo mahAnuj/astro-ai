@@ -820,7 +820,7 @@ Two stages, and they must not be merged:
 A closing comment must let someone else check you: the commit, what was verified and how,
 and the numbers. Partial work does not close.
 
-**Stall detector (`scripts/detect_stalls.py`):** a `mergeable-but-open` PR starved behind the owner's open `qa-pass` fix to `agent-merge.yml` is reported as `merge-starved-owner-blocked` and is not an obliged action, so chief is not woken for a ruled cause; it fails open and expires when the fix PR merges (#1387, `docs/decisions/2026-11-25-1387-ruled-owner-block-is-not-obliged.md`).
+**Stall detector (`scripts/detect_stalls.py`):** a `mergeable-but-open` PR starved behind the owner's open `qa-pass` fix to `agent-merge.yml` is reported as `merge-starved-owner-blocked` and is not an obliged action, so chief is not woken for a ruled cause; it fails open and expires when the fix PR merges (#1387, `docs/decisions/2026-11-25-1387-ruled-owner-block-is-not-obliged.md`). A draft whose branch-derived issue is exactly `CLOSED` prints a one-line note and reports no `draft-never-readied`, so it can neither escalate to `steward-ineffective` nor wake the steward (exit 0); any unreadable or other state keeps reporting (#1594, `docs/decisions/2026-11-29-1594-overtaken-draft-is-a-note.md`).
 
 **QA runs by default before every push** — an independent agent, not self-review.
 Verification by the same reasoning that produced the change is not QA. This is not
