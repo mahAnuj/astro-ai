@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-11-30T13:15:33Z",
+ "generated_at": "2026-11-30T20:07:56Z",
  "target": 0.6,
  "week": "2026-W49",
- "today_date": "2026-11-30",
+ "today_date": "2026-12-01",
  "today": {
   "growth": 0,
-  "other": 2,
+  "other": 0,
   "exempt": 0,
-  "share": 0.0
+  "share": null
  },
  "this_week": {
   "growth": 0,
@@ -16,20 +16,13 @@
   "share": 0.0
  },
  "this_month": {
-  "growth": 56,
-  "other": 346,
-  "exempt": 11,
-  "share": 0.139
+  "growth": 0,
+  "other": 0,
+  "exempt": 0,
+  "share": null
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-11-17",
-   "growth": 5,
-   "other": 21,
-   "exempt": 0,
-   "share": 0.192
-  },
   {
    "date": "2026-11-18",
    "growth": 5,
@@ -120,6 +113,13 @@
    "other": 2,
    "exempt": 0,
    "share": 0.0
+  },
+  {
+   "date": "2026-12-01",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
   }
  ],
  "cycles": [
@@ -728,50 +728,8 @@
     ]
    },
    "monthly": {
-    "period": "2026-11",
-    "current": {
-     "month": "2026-11",
-     "goals": [
-      {
-       "id": "m1",
-       "goal": "Grow impressions",
-       "metric": "GSC impressions, 28 days",
-       "metric_key": "gsc_impressions_28d",
-       "baseline": 28918,
-       "target": 33000,
-       "issues": [
-        1076,
-        1107,
-        1071
-       ]
-      },
-      {
-       "id": "m2",
-       "goal": "Grow visitors",
-       "metric": "GA4 users, 28 days",
-       "metric_key": "ga4_users_28d",
-       "baseline": 691,
-       "target": 800,
-       "issues": [
-        1072,
-        1073,
-        1075
-       ]
-      },
-      {
-       "id": "m3",
-       "goal": "Raise the month's growth share",
-       "metric": "growth share this month",
-       "metric_key": "growth_share_month",
-       "baseline": 0.069,
-       "target": 0.25,
-       "issues": []
-      }
-     ],
-     "direction": "The month starts at 16 growth cycles of 231; 0.60 is out of reach before 30 Nov, so the target is 0.25 and December carries the floor.",
-     "at": "2026-11-19T07:40:23Z",
-     "by": "github-actions[bot]"
-    },
+    "period": "2026-12",
+    "current": null,
     "previous_score": null,
     "history": [
      {
@@ -951,16 +909,14 @@
   "ga4_new_users_28d": 723,
   "ga4_sessions_28d": 882,
   "objective_top5": 1,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.0,
-  "growth_share_month": 0.139
+  "growth_share_week": 0.0
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-11-30",
-   "progress": 0.0,
-   "detail": "0 of 2 cycles on growth, target 60%",
+   "period": "2026-12-01",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1048,55 +1004,10 @@
   },
   "monthly": {
    "label": "Monthly goals",
-   "period": "2026-11",
-   "progress": 0.728,
-   "detail": "3 goals, 3 measurable",
-   "goals": [
-    {
-     "id": "m1",
-     "goal": "Grow impressions",
-     "metric": "GSC impressions, 28 days",
-     "metric_key": "gsc_impressions_28d",
-     "baseline": 28918,
-     "target": 33000,
-     "issues": [
-      1076,
-      1107,
-      1071
-     ],
-     "current": 33673,
-     "progress": 1.0,
-     "basis": "gsc_impressions_28d"
-    },
-    {
-     "id": "m2",
-     "goal": "Grow visitors",
-     "metric": "GA4 users, 28 days",
-     "metric_key": "ga4_users_28d",
-     "baseline": 691,
-     "target": 800,
-     "issues": [
-      1072,
-      1073,
-      1075
-     ],
-     "current": 778,
-     "progress": 0.798,
-     "basis": "ga4_users_28d"
-    },
-    {
-     "id": "m3",
-     "goal": "Raise the month's growth share",
-     "metric": "growth share this month",
-     "metric_key": "growth_share_month",
-     "baseline": 0.069,
-     "target": 0.25,
-     "issues": [],
-     "current": 0.139,
-     "progress": 0.387,
-     "basis": "growth_share_month"
-    }
-   ]
+   "period": "2026-12",
+   "progress": null,
+   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
+   "goals": []
   },
   "quarterly": {
    "label": "Quarterly goals",
