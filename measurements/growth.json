@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T04:55:20Z",
+ "generated_at": "2026-11-30T13:15:33Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-11-30",
@@ -129,14 +129,9 @@
    "issue": 1575,
    "title": "[CHORE] re-PASS at a new head with qa-pass already present emits no labeled edge; merge waits for the throttled sweep (#1357)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1621,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 46298544451,
