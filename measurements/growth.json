@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T22:04:26Z",
+ "generated_at": "2026-11-30T01:17:34Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-11-30",
@@ -602,38 +602,110 @@
   "levels": {
    "weekly": {
     "period": "2026-W49",
-    "current": null,
+    "current": {
+     "week": "2026-W49",
+     "goals": [
+      {
+       "id": "g1",
+       "goal": "Put more build cycles on growth",
+       "metric": "growth share this week",
+       "metric_key": "growth_share_week",
+       "baseline": 0.19,
+       "target": 0.35,
+       "issues": []
+      },
+      {
+       "id": "g2",
+       "goal": "Grow search clicks",
+       "metric": "GSC clicks, 28 days",
+       "metric_key": "gsc_clicks_28d",
+       "baseline": 465,
+       "target": 500,
+       "issues": [
+        1600,
+        1107
+       ]
+      },
+      {
+       "id": "g3",
+       "goal": "Grow impressions",
+       "metric": "GSC impressions, 28 days",
+       "metric_key": "gsc_impressions_28d",
+       "baseline": 33135,
+       "target": 34500,
+       "issues": [
+        1600,
+        1107,
+        1065
+       ]
+      },
+      {
+       "id": "g4",
+       "goal": "Ship the open growth issues",
+       "metric": "share of #1107, #1065, #1600, #1017 closed",
+       "baseline": 0,
+       "target": 1,
+       "issues": [
+        1107,
+        1065,
+        1600,
+        1017
+       ]
+      },
+      {
+       "id": "g5",
+       "goal": "Grow visitors toward the month's 800",
+       "metric": "GA4 users, 28 days",
+       "metric_key": "ga4_users_28d",
+       "baseline": 759,
+       "target": 800,
+       "issues": [
+        1600,
+        1469
+       ]
+      }
+     ],
+     "direction": "W48 missed on pick order, not capacity: 29 of 36 cycles were QA follow-ups, ops slices and plumbing at 0.21 weekly Claude use. project-manager runs growth_split.py first and names the growth pick: #1600 (gochar-2026, 3,953 impressions at 0.81% CTR), then #1107, #1065, #1017, before any QA follow-up that is not a shipped user-facing defect. #1076 has a close proposal since 11-20 and the steward should close it rather than leave it counting against g4 elsewhere. seo-growth files band-page issues from gsc-band.json (99 pages at 6-20, 24,145 impressions), starting with /learn/debilitated-sun-career/, /learn/rahu-mahadasha-ketu-antardasha/ and /learn/jupiter-in-10th-house-career/. December monthly goals are due: set them on the next Sunday review at the latest. No goal requires an astrological claim.",
+     "at": "2026-11-29T22:14:37Z",
+     "by": "github-actions[bot]"
+    },
     "previous_score": {
-     "week": "2026-W47",
+     "week": "2026-W48",
      "results": [
       {
        "id": "g1",
        "status": "missed",
-       "actual": 0.12,
-       "why": "month share 34 of 284 cycles (0.12), was 0.082 on Friday; the 0.35 week target was not reached and must_pick_growth stayed true"
+       "actual": 0.19,
+       "why": "22 growth vs 94 other cycles Mon-Sun (growth.json days), target 0.40; best day 0.353; must_pick_growth stayed true all week"
       },
       {
        "id": "g2",
        "status": "met",
-       "actual": 399,
-       "why": "GSC clicks 28d 399 vs 395 target (baseline 383)"
+       "actual": 465,
+       "why": "GSC clicks 28d 465 vs 420 target (baseline 399), growth.json metrics"
       },
       {
        "id": "g3",
-       "status": "partial",
-       "actual": 29930,
-       "why": "impressions 28d 29,930 vs 30,500 target (baseline 28,918)"
+       "status": "met",
+       "actual": 33135,
+       "why": "impressions 28d 33,135 vs 31,500 target (baseline 29,930); the month's 33,000 is also passed"
       },
       {
        "id": "g4",
        "status": "missed",
        "actual": "0 of 3",
-       "why": "#1076, #1107 and #1065 are all still open"
+       "why": "#1076, #1107 and #1065 are all still open; #1076 has a project-manager close proposal since 11-20"
+      },
+      {
+       "id": "g5",
+       "status": "partial",
+       "actual": "1 of 2",
+       "why": "#1341 closed, #1017 still open"
       }
      ],
-     "lacking": "growth supply and pick order: 7 open growth issues, but cycles went to QA follow-ups and analytics slices; build lane idle 52.7% (loop.json), so capacity is not the limit",
-     "direction": "Growth issues go first until the weekly share passes 0.35.",
-     "at": "2026-11-22T21:09:25Z",
+     "lacking": "pick order: 29 of 36 classified cycles were non-growth QA follow-ups, ops slices and plumbing while the build lane sat idle 39.6% (loop.json) and weekly Claude use is 0.21; capacity is not the limit",
+     "direction": "Growth issues go first. Search clicks and impressions rose without the three named fixes, so the next goals target the pages already in the 6-20 band.",
+     "at": "2026-11-29T22:14:36Z",
      "by": "github-actions[bot]"
     },
     "history": [
@@ -645,6 +717,12 @@
      },
      {
       "period": "2026-W48",
+      "goals": 5,
+      "met": 2,
+      "scored": true
+     },
+     {
+      "period": "2026-W49",
       "goals": 5,
       "met": 0,
       "scored": false
@@ -761,38 +839,110 @@
     ]
    }
   },
-  "current": null,
+  "current": {
+   "week": "2026-W49",
+   "goals": [
+    {
+     "id": "g1",
+     "goal": "Put more build cycles on growth",
+     "metric": "growth share this week",
+     "metric_key": "growth_share_week",
+     "baseline": 0.19,
+     "target": 0.35,
+     "issues": []
+    },
+    {
+     "id": "g2",
+     "goal": "Grow search clicks",
+     "metric": "GSC clicks, 28 days",
+     "metric_key": "gsc_clicks_28d",
+     "baseline": 465,
+     "target": 500,
+     "issues": [
+      1600,
+      1107
+     ]
+    },
+    {
+     "id": "g3",
+     "goal": "Grow impressions",
+     "metric": "GSC impressions, 28 days",
+     "metric_key": "gsc_impressions_28d",
+     "baseline": 33135,
+     "target": 34500,
+     "issues": [
+      1600,
+      1107,
+      1065
+     ]
+    },
+    {
+     "id": "g4",
+     "goal": "Ship the open growth issues",
+     "metric": "share of #1107, #1065, #1600, #1017 closed",
+     "baseline": 0,
+     "target": 1,
+     "issues": [
+      1107,
+      1065,
+      1600,
+      1017
+     ]
+    },
+    {
+     "id": "g5",
+     "goal": "Grow visitors toward the month's 800",
+     "metric": "GA4 users, 28 days",
+     "metric_key": "ga4_users_28d",
+     "baseline": 759,
+     "target": 800,
+     "issues": [
+      1600,
+      1469
+     ]
+    }
+   ],
+   "direction": "W48 missed on pick order, not capacity: 29 of 36 cycles were QA follow-ups, ops slices and plumbing at 0.21 weekly Claude use. project-manager runs growth_split.py first and names the growth pick: #1600 (gochar-2026, 3,953 impressions at 0.81% CTR), then #1107, #1065, #1017, before any QA follow-up that is not a shipped user-facing defect. #1076 has a close proposal since 11-20 and the steward should close it rather than leave it counting against g4 elsewhere. seo-growth files band-page issues from gsc-band.json (99 pages at 6-20, 24,145 impressions), starting with /learn/debilitated-sun-career/, /learn/rahu-mahadasha-ketu-antardasha/ and /learn/jupiter-in-10th-house-career/. December monthly goals are due: set them on the next Sunday review at the latest. No goal requires an astrological claim.",
+   "at": "2026-11-29T22:14:37Z",
+   "by": "github-actions[bot]"
+  },
   "previous_score": {
-   "week": "2026-W47",
+   "week": "2026-W48",
    "results": [
     {
      "id": "g1",
      "status": "missed",
-     "actual": 0.12,
-     "why": "month share 34 of 284 cycles (0.12), was 0.082 on Friday; the 0.35 week target was not reached and must_pick_growth stayed true"
+     "actual": 0.19,
+     "why": "22 growth vs 94 other cycles Mon-Sun (growth.json days), target 0.40; best day 0.353; must_pick_growth stayed true all week"
     },
     {
      "id": "g2",
      "status": "met",
-     "actual": 399,
-     "why": "GSC clicks 28d 399 vs 395 target (baseline 383)"
+     "actual": 465,
+     "why": "GSC clicks 28d 465 vs 420 target (baseline 399), growth.json metrics"
     },
     {
      "id": "g3",
-     "status": "partial",
-     "actual": 29930,
-     "why": "impressions 28d 29,930 vs 30,500 target (baseline 28,918)"
+     "status": "met",
+     "actual": 33135,
+     "why": "impressions 28d 33,135 vs 31,500 target (baseline 29,930); the month's 33,000 is also passed"
     },
     {
      "id": "g4",
      "status": "missed",
      "actual": "0 of 3",
-     "why": "#1076, #1107 and #1065 are all still open"
+     "why": "#1076, #1107 and #1065 are all still open; #1076 has a project-manager close proposal since 11-20"
+    },
+    {
+     "id": "g5",
+     "status": "partial",
+     "actual": "1 of 2",
+     "why": "#1341 closed, #1017 still open"
     }
    ],
-   "lacking": "growth supply and pick order: 7 open growth issues, but cycles went to QA follow-ups and analytics slices; build lane idle 52.7% (loop.json), so capacity is not the limit",
-   "direction": "Growth issues go first until the weekly share passes 0.35.",
-   "at": "2026-11-22T21:09:25Z",
+   "lacking": "pick order: 29 of 36 classified cycles were non-growth QA follow-ups, ops slices and plumbing while the build lane sat idle 39.6% (loop.json) and weekly Claude use is 0.21; capacity is not the limit",
+   "direction": "Growth issues go first. Search clicks and impressions rose without the three named fixes, so the next goals target the pages already in the 6-20 band.",
+   "at": "2026-11-29T22:14:36Z",
    "by": "github-actions[bot]"
   }
  },
@@ -818,9 +968,85 @@
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": null,
-   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
-   "goals": []
+   "progress": 0.0,
+   "detail": "5 goals, 5 measurable",
+   "goals": [
+    {
+     "id": "g1",
+     "goal": "Put more build cycles on growth",
+     "metric": "growth share this week",
+     "metric_key": "growth_share_week",
+     "baseline": 0.19,
+     "target": 0.35,
+     "issues": [],
+     "current": 0.0,
+     "progress": 0.0,
+     "basis": "growth_share_week"
+    },
+    {
+     "id": "g2",
+     "goal": "Grow search clicks",
+     "metric": "GSC clicks, 28 days",
+     "metric_key": "gsc_clicks_28d",
+     "baseline": 465,
+     "target": 500,
+     "issues": [
+      1600,
+      1107
+     ],
+     "current": 465,
+     "progress": 0.0,
+     "basis": "gsc_clicks_28d"
+    },
+    {
+     "id": "g3",
+     "goal": "Grow impressions",
+     "metric": "GSC impressions, 28 days",
+     "metric_key": "gsc_impressions_28d",
+     "baseline": 33135,
+     "target": 34500,
+     "issues": [
+      1600,
+      1107,
+      1065
+     ],
+     "current": 33135,
+     "progress": 0.0,
+     "basis": "gsc_impressions_28d"
+    },
+    {
+     "id": "g4",
+     "goal": "Ship the open growth issues",
+     "metric": "share of #1107, #1065, #1600, #1017 closed",
+     "metric_key": null,
+     "baseline": 0,
+     "target": 1,
+     "issues": [
+      1107,
+      1065,
+      1600,
+      1017
+     ],
+     "current": "0/4 issues closed",
+     "progress": 0.0,
+     "basis": "issues"
+    },
+    {
+     "id": "g5",
+     "goal": "Grow visitors toward the month's 800",
+     "metric": "GA4 users, 28 days",
+     "metric_key": "ga4_users_28d",
+     "baseline": 759,
+     "target": 800,
+     "issues": [
+      1600,
+      1469
+     ],
+     "current": 759,
+     "progress": 0.0,
+     "basis": "ga4_users_28d"
+    }
+   ]
   },
   "monthly": {
    "label": "Monthly goals",
