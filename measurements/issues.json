@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-30T02:55:38Z",
+  "generated_at": "2026-11-30T04:54:46Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 158,
+  "open": 159,
   "with_ask": 43,
   "by_area": {
-    "UNCLASSIFIED": 68,
+    "UNCLASSIFIED": 69,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
@@ -31,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 46,
+    "bug": 47,
     "untyped": 40,
     "enhancement": 31,
     "chore": 27,
@@ -42,10 +42,27 @@
     "unset": 94,
     "medium": 28,
     "high": 20,
-    "low": 16
+    "low": 17
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1622,
+      "title": "QA follow-up: minor items from PR #1621",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-11-30T04:53:22Z",
+      "updated": "2026-11-30T04:53:28Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1600,
       "title": "seo: gochar-2026 is the top page by impressions (3,953 at position 4.7) at 0.81% CTR, a third of comparable pages",
@@ -91,10 +108,12 @@
       "priority": "unset",
       "labels": [
         "chore",
-        "provenance:trusted"
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-11-28T05:52:31Z",
-      "updated": "2026-11-28T08:32:38Z",
+      "updated": "2026-11-30T04:54:10Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -778,7 +797,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-20T01:31:13Z",
-      "updated": "2026-11-29T03:01:00Z",
+      "updated": "2026-11-30T03:51:27Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2608,9 +2627,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-11-30T02:55:38Z",
+    "generated_at": "2026-11-30T04:54:46Z",
     "window_days": 28,
-    "open_now": 158,
+    "open_now": 159,
     "merged_open_hours": 24,
     "days": [
       {
@@ -3031,11 +3050,13 @@
       },
       {
         "date": "2026-11-30",
-        "opened": 0,
+        "opened": 1,
         "closed": 0,
-        "net": 0,
-        "open_end": 158,
-        "opened_by": {},
+        "net": 1,
+        "open_end": 159,
+        "opened_by": {
+          "loop": 1
+        },
         "closed_by": {}
       }
     ],
@@ -4697,7 +4718,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 85,
+          "merged": 84,
           "median_h": 0.6,
           "p90_h": 3.7,
           "max_h": 154.6,
@@ -4812,7 +4833,7 @@
           ]
         },
         "28d": {
-          "merged": 378,
+          "merged": 377,
           "median_h": 0.5,
           "p90_h": 11.9,
           "max_h": 154.6,
@@ -5106,14 +5127,14 @@
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 81.8,
+          "age_h": 83.8,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "81.4h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "83.4h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 81.4
+              "qa_fail": 83.4
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5122,13 +5143,28 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 48.3,
+          "age_h": 50.3,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "48.3h waiting for gates to start",
+            "reason": "50.3h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 48.3
+              "no_gates": 50.3
+            },
+            "qa_fails": 0,
+            "pushes": 1
+          }
+        },
+        {
+          "number": 1621,
+          "title": "qa_verdict: re-apply qa-pass on a re-PASS so agent-merge gets a labeled edge (#1575)",
+          "age_h": 0.2,
+          "waiting_on": "merge",
+          "why": {
+            "reason": "no single wait stood out",
+            "primary": "other",
+            "hours": {
+              "no_gates": 0.2
             },
             "qa_fails": 0,
             "pushes": 1
