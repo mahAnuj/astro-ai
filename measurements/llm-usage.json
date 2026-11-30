@@ -1,36 +1,36 @@
 {
- "generated_at": "2026-11-29T01:50:04Z",
+ "generated_at": "2026-11-30T02:24:32Z",
  "days": 7,
- "total_calls": 164,
- "cache_hits": 120,
- "cache_misses": 44,
- "hit_rate_pct": 73,
- "total_input_tokens": 149195,
- "total_output_tokens": 26921,
- "peak_day_tokens": 6170,
- "peak_day": "2026-11-23",
- "peak_day_measured_tokens": 42994,
- "peak_day_measured": "2026-11-23",
+ "total_calls": 148,
+ "cache_hits": 114,
+ "cache_misses": 34,
+ "hit_rate_pct": 77,
+ "total_input_tokens": 114358,
+ "total_output_tokens": 21299,
+ "peak_day_tokens": 5915,
+ "peak_day": "2026-11-28",
+ "peak_day_measured_tokens": 34941,
+ "peak_day_measured": "2026-11-27",
  "fallbacks": 0,
  "fallback_reasons": {},
  "http_5xx_total": 0,
  "http_5xx_by_route": [],
  "http_5xx_window": {
-  "from": "2026-11-23",
-  "to": "2026-11-29",
+  "from": "2026-11-24",
+  "to": "2026-11-30",
   "days": 7
  },
  "http_5xx_days_recorded": 3,
  "by_route": [
   {
    "route": "natal",
-   "calls": 99,
-   "hits": 88,
-   "hit_rate_pct": 88,
-   "input_tokens": 73797,
-   "output_tokens": 13323,
-   "measured_calls": 11,
-   "tokens_per_call": 6708
+   "calls": 92,
+   "hits": 82,
+   "hit_rate_pct": 89,
+   "input_tokens": 66956,
+   "output_tokens": 12067,
+   "measured_calls": 10,
+   "tokens_per_call": 6695
   },
   {
    "route": "rashifal",
@@ -44,13 +44,13 @@
   },
   {
    "route": "ask",
-   "calls": 23,
+   "calls": 15,
    "hits": 0,
    "hit_rate_pct": 0,
-   "input_tokens": 56194,
-   "output_tokens": 7401,
-   "measured_calls": 23,
-   "tokens_per_call": 2443
+   "input_tokens": 30108,
+   "output_tokens": 3801,
+   "measured_calls": 15,
+   "tokens_per_call": 2007
   },
   {
    "route": "today",
@@ -64,13 +64,13 @@
   },
   {
    "route": "matching",
-   "calls": 3,
+   "calls": 2,
    "hits": 0,
    "hit_rate_pct": 0,
-   "input_tokens": 5586,
-   "output_tokens": 2001,
-   "measured_calls": 3,
-   "tokens_per_call": 1862
+   "input_tokens": 3676,
+   "output_tokens": 1081,
+   "measured_calls": 2,
+   "tokens_per_call": 1838
   },
   {
    "route": "monthly",
