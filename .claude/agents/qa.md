@@ -293,6 +293,11 @@ So you now apply the label yourself, under three conditions that are not optiona
    and the version of this snippet before 2026-10-25 never touched the **issue** at all,
    so `gh issue list --label qa-pass` was missing verdicts that existed on the PR.
 
+   **A PASS at a new head re-applies `qa-pass`** when the PR already carries it (#1575): a
+   label that is already present makes no `labeled` edge, so `agent-merge` would otherwise wait
+   for its throttled sweep (7-9h, measured on PR #1357). The script removes and re-adds it on the
+   PR, after the comment. If the re-add fails it exits 4 with `qa-pass` off; re-run it.
+
    **`--sha` is the commit you actually examined.** On a PASS the script compares it to
    the PR's current head and refuses (exit 3) if the branch moved under you. A label says
    *that* you passed something; only the SHA says *what*. Do not pass `HEAD` read at the
