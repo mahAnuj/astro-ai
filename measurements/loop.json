@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:06:49Z",
+  "generated_at": "2026-11-30T22:41:54Z",
   "rows": [
     {
       "owner_helped": null,
@@ -18523,33 +18523,33 @@
   ],
   "waste": {
     "days": 7,
-    "cycles": 143,
+    "cycles": 142,
     "minutes_by_outcome": {
       "shipped": 5451.9,
       "pr open": 64.8,
       "judged": 68.4,
-      "nothing": 244.9,
+      "nothing": 238.2,
       "failed": 0.0,
       "unknown": 0.0
     },
-    "minutes_total": 5830.0,
-    "minutes_without_result": 244.9,
-    "share_without_result": 0.042,
+    "minutes_total": 5823.3,
+    "minutes_without_result": 238.2,
+    "share_without_result": 0.041,
     "shipped_prs": 71,
-    "build_idle_hours": 77.5,
+    "build_idle_hours": 77.7,
     "build_idle_share": 0.462
   },
   "tokens": {
     "days": 7,
-    "runs": 143,
-    "measured": 142,
+    "runs": 142,
+    "measured": 141,
     "total": {
-      "tokens": 693205822,
-      "input": 19511,
-      "output": 7137192,
-      "cache_read": 632293877,
-      "cache_write": 53755242,
-      "cost_list_usd": 285.56
+      "tokens": 690596409,
+      "input": 19440,
+      "output": 7112125,
+      "cache_read": 629881163,
+      "cache_write": 53583681,
+      "cost_list_usd": 284.53
     },
     "median_by_outcome": {
       "shipped": {
@@ -18568,26 +18568,26 @@
         "cost_list_usd": 0.39
       },
       "nothing": {
-        "runs": 25,
-        "tokens": 1476896,
-        "cost_list_usd": 0.79
+        "runs": 24,
+        "tokens": 1429389,
+        "cost_list_usd": 0.77
       }
     },
-    "median_cycle": 4178748,
+    "median_cycle": 4183659,
     "median_qa_round": 1064634,
     "merged_prs": 71,
-    "per_merged_pr": 9763462,
-    "cost_list_usd_per_merged_pr": 4.02,
+    "per_merged_pr": 9726710,
+    "cost_list_usd_per_merged_pr": 4.01,
     "previous": {
       "runs": 199,
       "measured": 199,
-      "merged_prs": 74,
-      "per_merged_pr": 10665529
+      "merged_prs": 73,
+      "per_merged_pr": 10740579
     }
   },
   "agents": {
     "runs_read": {
-      "7d": 98,
+      "7d": 97,
       "30d": 533
     },
     "by_agent": {
@@ -18655,7 +18655,7 @@
         "last_issue": 818
       },
       "project-manager": {
-        "7d": 44,
+        "7d": 43,
         "30d": 231,
         "last_run": 46500623638,
         "last_started": "2026-11-30T19:56:09Z",

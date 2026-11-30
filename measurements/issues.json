@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:07:06Z",
+  "generated_at": "2026-11-30T22:42:03Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 159,
@@ -1360,7 +1360,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-11-30T20:07:00Z",
+      "updated": "2026-11-30T22:00:56Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2628,7 +2628,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-11-30T20:07:06Z",
+    "generated_at": "2026-11-30T22:42:03Z",
     "window_days": 28,
     "open_now": 159,
     "merged_open_hours": 24,
@@ -4834,7 +4834,7 @@
           ]
         },
         "28d": {
-          "merged": 369,
+          "merged": 367,
           "median_h": 0.5,
           "p90_h": 11.0,
           "max_h": 154.6,
@@ -5128,14 +5128,14 @@
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 99.0,
+          "age_h": 101.6,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "98.6h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "101.2h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 98.6
+              "qa_fail": 101.2
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5144,13 +5144,13 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 65.5,
+          "age_h": 68.1,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "65.5h waiting for gates to start",
+            "reason": "68.1h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 65.5
+              "no_gates": 68.1
             },
             "qa_fails": 0,
             "pushes": 1
