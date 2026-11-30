@@ -1,18 +1,12 @@
 {
- "generated_at": "2026-11-29T01:50:08Z",
+ "generated_at": "2026-11-30T02:24:36Z",
  "window": {
-  "from": "2026-11-02",
-  "to": "2026-11-29"
+  "from": "2026-11-03",
+  "to": "2026-11-30"
  },
  "today_partial": true,
  "semantics": "Counts `form_kundli` events, written by GET /kundli (the render that follows the POST /reading 303) only on a FRESH, successful generation. It is NOT 1:1 with POST /reading 303 responses: it excludes cache hits (SQLite and durable GCS), re-views, failed generations and the snapshot route (#967). It includes verify-production probes (X-Bhagya-Probe) unless `probe` is non-null. `totals.probe` and `totals.non_probe` cover ONLY the days listed in `totals.non_probe_dates` (days whose events all carry the probe marker); `totals.fresh_generations` covers every known day, so never put one beside the other. Compare to GA4 `kundli_generated` only over days inside `non_probe_dates`; those two totals are null (not 0) when the listed days sum to 0 and some other day is unknown, so use the sum of `days[].non_probe` over `non_probe_dates`. Days are UTC. null = unknown, never 0 (no events of any type that day, or the day hit the per-day event cap, or the events predate the probe marker).",
  "days": [
-  {
-   "date": "2026-11-02",
-   "fresh_generations": 2,
-   "probe": null,
-   "non_probe": null
-  },
   {
    "date": "2026-11-03",
    "fresh_generations": 0,
@@ -171,13 +165,19 @@
   },
   {
    "date": "2026-11-29",
+   "fresh_generations": 0,
+   "probe": 0,
+   "non_probe": 0
+  },
+  {
+   "date": "2026-11-30",
    "fresh_generations": null,
    "probe": null,
    "non_probe": null
   }
  ],
  "totals": {
-  "fresh_generations": 43,
+  "fresh_generations": 41,
   "probe": null,
   "non_probe": 10,
   "non_probe_dates": [
@@ -187,9 +187,10 @@
    "2026-11-25",
    "2026-11-26",
    "2026-11-27",
-   "2026-11-28"
+   "2026-11-28",
+   "2026-11-29"
   ],
   "days_unknown": 2,
-  "probe_days_unknown": 21
+  "probe_days_unknown": 20
  }
 }

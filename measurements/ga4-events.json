@@ -2,63 +2,63 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-10-30",
-    "2026-11-26"
+    "2026-10-31",
+    "2026-11-27"
   ],
   "dimensions": [
     "eventName"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "row_count": 22,
+  "row_count": 23,
   "truncated": false,
   "rows": [
     {
       "event": "page_view",
-      "count": 1560
+      "count": 1611
     },
     {
       "event": "session_start",
-      "count": 861
+      "count": 881
     },
     {
       "event": "first_visit",
-      "count": 704
+      "count": 723
     },
     {
       "event": "user_identified",
-      "count": 618
+      "count": 595
     },
     {
       "event": "feature_view",
-      "count": 611
+      "count": 588
     },
     {
       "event": "user_engagement",
-      "count": 362
+      "count": 372
     },
     {
       "event": "scroll",
-      "count": 207
+      "count": 219
     },
     {
       "event": "ask_answered",
-      "count": 118
+      "count": 117
     },
     {
       "event": "form_start",
-      "count": 90
+      "count": 86
     },
     {
       "event": "tool_submitted",
-      "count": 66
+      "count": 76
     },
     {
       "event": "kundli_generated",
-      "count": 45
+      "count": 48
     },
     {
       "event": "cta_click",
-      "count": 26
+      "count": 32
     },
     {
       "event": "muhurat_searched",
@@ -85,6 +85,10 @@
       "count": 4
     },
     {
+      "event": "numerology_completed",
+      "count": 3
+    },
+    {
       "event": "dasha_deep_dive_viewed",
       "count": 2
     },
@@ -101,10 +105,10 @@
       "count": 1
     }
   ],
-  "events_total": 5313,
-  "coverage_note": "cta_click: 26 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
+  "events_total": 5396,
+  "coverage_note": "cta_click: 32 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
   "cta_click": {
-    "count": 26,
+    "count": 32,
     "split_available": true,
     "rows": [
       {
@@ -113,12 +117,22 @@
         "count": 8
       },
       {
+        "from_path": "/learn/name-numerology-explained/",
+        "to_path": "/numerology",
+        "count": 5
+      },
+      {
         "from_path": "/learn/career-during-sade-sati/",
         "to_path": "/",
         "count": 3
       },
       {
         "from_path": "/learn/krittika-nakshatra/",
+        "to_path": "/",
+        "count": 2
+      },
+      {
+        "from_path": "/learn/name-numerology-explained/",
         "to_path": "/",
         "count": 2
       },
@@ -145,11 +159,6 @@
       {
         "from_path": "/learn/manglik-dosh/",
         "to_path": "/",
-        "count": 1
-      },
-      {
-        "from_path": "/learn/name-numerology-explained/",
-        "to_path": "/numerology",
         "count": 1
       },
       {
@@ -181,12 +190,12 @@
   },
   "journey_events": {
     "tool_submitted": {
-      "count": 66,
+      "count": 76,
       "since": null,
       "partial_history": null
     },
     "kundli_generated": {
-      "count": 45,
+      "count": 48,
       "since": null,
       "partial_history": null
     },
@@ -196,7 +205,7 @@
       "partial_history": true
     },
     "numerology_completed": {
-      "count": 0,
+      "count": 3,
       "since": "2026-11-18",
       "partial_history": true
     },
@@ -211,7 +220,7 @@
       "partial_history": true
     },
     "ask_answered": {
-      "count": 118,
+      "count": 117,
       "since": null,
       "partial_history": null
     },
@@ -221,7 +230,7 @@
       "partial_history": null
     },
     "cta_click": {
-      "count": 26,
+      "count": 32,
       "since": "2026-11-03",
       "partial_history": true
     }
