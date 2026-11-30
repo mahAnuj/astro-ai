@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T02:57:59Z",
+ "generated_at": "2026-11-30T04:57:15Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -1055,13 +1055,6 @@
    }
   ],
   "ops_findings": [
-   {
-    "kind": "loop-last-run-failed",
-    "level": "amber",
-    "title": "agent-prioritise.yml: last run failed",
-    "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
-    "where": "/admin/ops"
-   },
    {
     "kind": "loop-starved",
     "level": "amber",
