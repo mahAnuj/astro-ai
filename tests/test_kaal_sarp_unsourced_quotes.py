@@ -92,6 +92,10 @@ _BANNED = (
     "classical prescription is a",
     "most complete Pitru Dosh remedy",
     "observance is often sufficient",
+    # #1522: the kaal-sarp-dosh remedies list called Trimbakeshwar "the most powerful site" and said
+    # many "travel there specifically". Section 3.4 records no ranking of sites and no pilgrimage.
+    "most powerful site for Kaal Sarp",
+    "travel there specifically",
 )
 
 # Section 3.2 lists five books. Uttara Kalamrita is not among them, so no Kaal Sarp surface may
@@ -224,6 +228,8 @@ def test_kaal_sarp_article_says_what_section_3_2_holds(client):
     assert "never a guaranteed misfortune" not in t
     assert "highly problematic" in t
     assert "Uttara Kalamrita" not in t
+    # #1522: the Trimbakeshwar Puja bullet states no superlative and no trigger rule.
+    assert "We cite no source for any rule on when it is needed" in t
 
 
 def test_caveat_states_what_section_3_4_holds_in_english_and_hindi():
