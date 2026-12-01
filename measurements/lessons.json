@@ -1,8 +1,15 @@
 {
- "generated_at": "2026-12-01T06:03:26Z",
+ "generated_at": "2026-12-01T09:02:02Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
+   {
+    "number": 642,
+    "at": "2026-11-02T12:46:46Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/642#issuecomment-6577506479",
+    "summary": "QA: FAIL \u2014 verified at `95df052b7460a49b3de8a1a518850c1a6b4ae9ba` Fix reproduces-and-resolves the #616 defect (14 new tests pass, 3 mutation rows go red by hand-applied mutation, gates pass), but: (A) the older CONFLICTING arm under 'elif not checks:' in detect_stalls.py is now dead code and its com",
+    "themes": []
+   },
    {
     "number": 636,
     "at": "2026-11-01T20:03:50Z",
@@ -32,13 +39,6 @@
      "copy",
      "regression"
     ]
-   },
-   {
-    "number": 642,
-    "at": "2026-11-02T12:46:46Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/642#issuecomment-6577506479",
-    "summary": "QA: FAIL \u2014 verified at `95df052b7460a49b3de8a1a518850c1a6b4ae9ba` Fix reproduces-and-resolves the #616 defect (14 new tests pass, 3 mutation rows go red by hand-applied mutation, gates pass), but: (A) the older CONFLICTING arm under 'elif not checks:' in detect_stalls.py is now dead code and its com",
-    "themes": []
    },
    {
     "number": 654,
@@ -1056,8 +1056,8 @@
    {
     "kind": "loop-starved",
     "level": "amber",
-    "title": "2 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-11-30T23:56, 2026-12-01T05:17. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "title": "3 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-01T05:17, 2026-12-01T06:00, 2026-12-01T08:51. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]

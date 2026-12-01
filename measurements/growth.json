@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T06:01:01Z",
+ "generated_at": "2026-12-01T08:59:42Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-01",
@@ -129,14 +129,9 @@
    "issue": 1630,
    "title": "QA follow-up: kaal-sarp-dosh-remedies says Trimbakeshwar Nagbali 'works' and 'produces a shift' with no source (from PR #1629)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1631,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 46574207176,
