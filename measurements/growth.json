@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-01T04:44:49Z",
+ "generated_at": "2026-12-01T06:01:01Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-01",
  "today": {
   "growth": 0,
-  "other": 0,
+  "other": 2,
   "exempt": 0,
-  "share": null
+  "share": 0.0
  },
  "this_week": {
   "growth": 0,
-  "other": 2,
+  "other": 4,
   "exempt": 0,
   "share": 0.0
  },
  "this_month": {
   "growth": 0,
-  "other": 0,
+  "other": 2,
   "exempt": 0,
-  "share": null
+  "share": 0.0
  },
  "must_pick_growth": true,
  "days": [
@@ -117,12 +117,42 @@
   {
    "date": "2026-12-01",
    "growth": 0,
-   "other": 0,
+   "other": 2,
    "exempt": 0,
-   "share": null
+   "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 46580104076,
+   "started": "2026-12-01T05:02:48Z",
+   "issue": 1630,
+   "title": "QA follow-up: kaal-sarp-dosh-remedies says Trimbakeshwar Nagbali 'works' and 'produces a shift' with no source (from PR #1629)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1631,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46574207176,
+   "started": "2026-12-01T04:13:43Z",
+   "issue": 1522,
+   "title": "QA follow-up: minor items from PR #1519",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1629,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 46350418689,
    "started": "2026-11-30T03:59:35Z",
@@ -573,26 +603,6 @@
    "outcome": "pr open",
    "pr": 1568,
    "agents": null
-  },
-  {
-   "run": 46087305460,
-   "started": "2026-11-28T00:19:58Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1567,
-   "agents": null
-  },
-  {
-   "run": 46080282312,
-   "started": "2026-11-27T23:03:27Z",
-   "issue": 1559,
-   "title": "QA follow-up: Analytics tab 500s on a daily-series row with no string date (PR #1558)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1564,
-   "agents": null
   }
  ],
  "goals": {
@@ -903,26 +913,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 477,
-  "gsc_impressions_28d": 33673,
-  "ga4_users_28d": 778,
-  "ga4_new_users_28d": 723,
-  "ga4_sessions_28d": 882,
+  "gsc_clicks_28d": 480,
+  "gsc_impressions_28d": 34116,
+  "ga4_users_28d": 807,
+  "ga4_new_users_28d": 751,
+  "ga4_sessions_28d": 911,
   "objective_top5": 1,
-  "growth_share_week": 0.0
+  "growth_share_today": 0.0,
+  "growth_share_week": 0.0,
+  "growth_share_month": 0.0
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-01",
-   "progress": null,
-   "detail": "0 of 0 cycles on growth, target 60%",
+   "progress": 0.0,
+   "detail": "0 of 2 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.24,
+   "progress": 0.43,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -948,8 +960,8 @@
       1600,
       1107
      ],
-     "current": 477,
-     "progress": 0.343,
+     "current": 480,
+     "progress": 0.429,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -964,8 +976,8 @@
       1107,
       1065
      ],
-     "current": 33673,
-     "progress": 0.394,
+     "current": 34116,
+     "progress": 0.719,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -996,8 +1008,8 @@
       1600,
       1469
      ],
-     "current": 778,
-     "progress": 0.463,
+     "current": 807,
+     "progress": 1.0,
      "basis": "ga4_users_28d"
     }
    ]
@@ -1012,7 +1024,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.221,
+   "progress": 0.252,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1042,8 +1054,8 @@
       1071,
       1072
      ],
-     "current": 477,
-     "progress": 0.433,
+     "current": 480,
+     "progress": 0.447,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1054,8 +1066,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 723,
-     "progress": 0.231,
+     "current": 751,
+     "progress": 0.308,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1068,43 +1080,43 @@
    "queries": [
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 288,
-     "position": 6.4
+     "impressions": 280,
+     "position": 6.3
     },
     {
      "query": "sun debilitated in which sign",
-     "impressions": 275,
-     "position": 7.2
+     "impressions": 267,
+     "position": 7.0
     },
     {
      "query": "jupiter in 10th house",
-     "impressions": 187,
-     "position": 9.8
-    },
-    {
-     "query": "sun is debilitated in which sign",
-     "impressions": 138,
-     "position": 6.1
+     "impressions": 189,
+     "position": 9.7
     },
     {
      "query": "yes",
-     "impressions": 134,
-     "position": 3.8
+     "impressions": 133,
+     "position": 3.7
+    },
+    {
+     "query": "sun is debilitated in which sign",
+     "impressions": 131,
+     "position": 6.1
     },
     {
      "query": "guru in 10th house",
-     "impressions": 97,
-     "position": 8.4
+     "impressions": 103,
+     "position": 8.2
     },
     {
      "query": "which mahadasha is best for career",
-     "impressions": 72,
+     "impressions": 75,
      "position": 8.5
     },
     {
      "query": "10th lord in 6th house",
-     "impressions": 70,
-     "position": 8.8
+     "impressions": 69,
+     "position": 8.9
     },
     {
      "query": "sun debilitation degree",
