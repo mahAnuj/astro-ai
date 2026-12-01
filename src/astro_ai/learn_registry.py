@@ -2751,7 +2751,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "Which planet in the 7th house is best for marriage?",
-                "a": "In practice, Venus in the 7th house (in her own signs Taurus or Libra) is read as the most benefic placement — it produces Malavya Yoga, one of the five Panch Mahapurush yogas (the sources we work from list marital happiness among its effects), indicating a beautiful and refined spouse, marital happiness, and lifelong prosperity. Jupiter in the 7th is the second-most benefic (wise, dharmic partner and blessings through marriage), with a commonly cited caveat that in a female chart it can indicate late marriage. Waxing Moon in the 7th is also highly favourable — a nurturing, emotionally responsive spouse. The most challenging single-planet placements are Saturn (delay), Rahu (unconventional/foreign, sometimes unstable), Ketu (detachment or separation), and Mars (Manglik friction) — though none of these dooms a marriage; they name specific karmic patterns that need to be worked with.",
+                "a": "The sources we work from do not rank planets for the 7th house; in practice, Venus in the 7th house (in her own signs Taurus or Libra, or exalted in Pisces) is read as the most benefic placement — it produces Malavya Yoga, one of the five Panch Mahapurush yogas (the sources we work from list marital happiness among its effects), indicating a beautiful and refined spouse, marital happiness, and lifelong prosperity. Jupiter in the 7th is the second-most benefic (wise, dharmic partner and blessings through marriage), with a commonly cited caveat that in a female chart it can indicate late marriage. Waxing Moon in the 7th is also highly favourable — a nurturing, emotionally responsive spouse. The most challenging single-planet placements are commonly read as Rahu (unconventional/foreign, sometimes unstable), Ketu (detachment or separation), and Mars (Manglik friction) — though none of these dooms a marriage; they name specific karmic patterns that need to be worked with. Saturn is not on that list: the sources we work from describe Saturn in the 7th as making the person patient and often stable long-term, and delay or an older spouse is the usual reading.",
             },
             {
                 "q": "What does Venus in 7th house mean for marriage?",
@@ -2821,7 +2821,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Does 7th lord in 12th house mean foreign spouse?",
-                "a": "Foreign spouse is the usual reading of 7th lord in the 12th, yes — either a partner from a foreign country, or a marriage that results in the native settling abroad, or long periods of the marriage lived in a foreign land. But the 12th (Vyaya Bhava — loss/foreign/spirituality) also carries other readings: spiritual partnership possibility (marriage takes on an ashram-like quality), physical-separation pattern (work-related travel, foreign postings), and the 'bedroom pleasures' theme, since the 12th is associated with bed pleasures (strong physical-intimacy compatibility even if other dimensions feel less settled). The 'foreign spouse' reading is the most common modern expression, but not the only one.",
+                "a": "This is interpretive practice, not a rule the sources we hold state: they do not set out the 7th lord house by house. What they do give is the two pieces the reading is built from — the 7th house governs the spouse and marriage, and the 12th (Vyaya Bhava — expenditure/foreign/moksha) governs foreign residence and long journeys abroad. Putting them together, practitioners commonly read 7th lord in the 12th as a partner from a foreign country, a marriage that results in the native settling abroad, or long periods of the marriage lived in a foreign land; that is an interpretive step, not a sourced rule, so treat it as a possibility rather than a yes. The 12th also carries other readings: spiritual partnership possibility (marriage takes on an ashram-like quality), physical-separation pattern (work-related travel, foreign postings), and the 'bedroom pleasures' theme, since the 12th is associated with pleasures in bed (the sources list this among its significations; reading it as strong physical-intimacy compatibility is an interpretive step, not a sourced rule). The 'foreign spouse' reading is the most common modern expression, but not the only one.",
             },
             {
                 "q": "Which placement of 7th lord is best for happy marriage?",
@@ -2836,7 +2836,8 @@ ARTICLES: tuple[Article, ...] = (
             '• Challenging placements: 6th (conflict, separation risk), 8th (hidden challenges, second-marriage flag), 12th (foreign/separation)\n'
             '• Neutral-with-flavour: 2nd (family wealth), 3rd (courageous spouse), 4th (home-oriented)\n'
             '• Softeners: dignity (own sign/exalted), Jupiter aspect, Dasha timing, D-9 confirmation\n'
-            '• Always confirm with D-9 Navamsha 7th lord before drawing conclusions'
+            '• Always confirm with D-9 Navamsha 7th lord before drawing conclusions\n'
+            '• Per-house 7th lord readings are practice, not a rule the held sources state; there is no sourced rule for love versus arranged marriage, the spouse\'s profession or second marriage'
         ),
         qa_status="qa-passed", qa_date="2026-07-30",
     ),

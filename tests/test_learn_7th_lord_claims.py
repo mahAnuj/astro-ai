@@ -74,8 +74,17 @@ def test_disclosure_comes_before_the_first_per_house_section(client):
 
 def test_page_keeps_all_twelve_per_house_sections(client):
     r = client.get(f"/learn/{SLUG}/")
-    heads = re.findall(r"<h2>7th lord in the (\d+)(?:st|nd|rd|th) house</h2>", r.text)
-    assert heads == [str(n) for n in range(1, 13)]
+    # #1634: only the 7th and 12th H2s carry a query-word suffix; the other ten stay bare
+    full = re.findall(r"<h2>7th lord in the (\d+)(?:st|nd|rd|th) house(?::[^<]*)?</h2>", r.text)
+    assert full == [str(n) for n in range(1, 13)]
+    suffixed = {
+        7: "7th lord in the 7th house: spouse, marriage and timing",
+        12: "7th lord in the 12th house: spouse, foreign residence and expenditure",
+    }
+    for n, h in suffixed.items():
+        assert f"<h2>{h}</h2>" in r.text, h
+    bare = re.findall(r"<h2>7th lord in the (\d+)(?:st|nd|rd|th) house</h2>", r.text)
+    assert bare == [str(n) for n in range(1, 13) if n not in suffixed]
 
 
 def test_no_per_house_claim_is_attributed_to_classical_texts(client):
