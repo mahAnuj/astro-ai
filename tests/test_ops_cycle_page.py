@@ -155,7 +155,8 @@ def test_deployment_is_its_own_row_and_is_never_recorded_even_with_a_full_set_of
         ev = _section(_render(_build(row)), "evidence")
         m = re.search(r'<li class="st-unavailable" data-kind="deployment">.*?</li>', ev, re.S)
         assert m and "Deployment: not recorded per cycle (slice 4)" in m.group(0)
-        assert ev.index("Verification") < ev.index('data-kind="deployment"') < ev.index("Outcome")
+        assert re.findall(r"<h3>([^<]*)</h3>", ev) == ["QA binding", "Merge", "Verification", "Deployment", "Outcome"]
+        assert ev.index("<h3>Verification</h3>") < ev.index('data-kind="deployment"') < ev.index("<h3>Outcome</h3>")
 
 
 def test_the_human_line_is_its_own_row_and_never_says_autonomous():
@@ -255,7 +256,7 @@ def test_a_state_the_data_does_not_recognise_is_drawn_unavailable_not_green():
 
 # --------------------------------------------------------------------- escaping
 
-def _hostile(v, n=[0]):
+def _hostile(v):
     if isinstance(v, dict):
         return {k: _hostile(x) for k, x in v.items()}
     if isinstance(v, list):
@@ -265,10 +266,25 @@ def _hostile(v, n=[0]):
     return v
 
 
-def test_a_script_in_any_string_field_is_escaped_by_the_template_itself():
+def _hostile_cycle(kind: str) -> dict:
+    """Every string hostile EXCEPT the two the template branches on (`state`, and each evidence
+    row's `kind`), which must hold a real value or the page takes the 'unavailable' branch and
+    this proves nothing about the rest."""
+    d = _hostile(_worst_case_cycle())
+    d["state"] = "ok"
+    for sec in d["evidence"]["sections"]:
+        for f in sec["rows"]:
+            f["kind"] = kind
+    return d
+
+
+@pytest.mark.parametrize("kind", ["value", "absent"])
+def test_a_script_in_any_string_field_is_escaped_by_the_template_itself(kind):
     # Bypass ops_cycle's own sanitising: every string in the dict, hrefs and states included,
     # is hostile, so only the template's autoescape stands between it and the page.
-    html = _render(_hostile(_worst_case_cycle()))
+    html = _render(_hostile_cycle(kind))
+    for ident in ("summary", "lifecycle", "handoffs", "evidence", "related"):
+        _section(html, ident)            # the full page rendered, not the short unavailable one
     assert "<script" not in html.lower()
     assert "<img" not in html.lower()
     assert "&lt;script&gt;" in html
