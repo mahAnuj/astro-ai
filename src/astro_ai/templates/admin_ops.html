@@ -2962,6 +2962,13 @@ body{font-variant-numeric:tabular-nums}
     return '<a href="' + href + '">' + label + '</a>';
   }
 
+  /* The cycle page (#1133 slice 3a). Only a positive run id of at most 18 digits has one, the
+     route's own rule, so a link never lands on a 404. Built from a number, never a row string. */
+  function cyc(n) {
+    var s = String(n == null ? "" : n);
+    return /^[1-9][0-9]{0,17}$/.test(s) ? link("/admin/ops/cycle/" + s, "cycle detail &rarr;") : "";
+  }
+
   /* One renderer for both row kinds. A cycle and an issue both reduce to
      "a chip, a title, a line of metadata, and somewhere to read more".
 
@@ -2985,6 +2992,7 @@ body{font-variant-numeric:tabular-nums}
         if (r.qa1 && r.kind !== "qa-round") bits.push("first QA " + r.qa1);
         if (r.usd != null) bits.push("$" + r.usd.toFixed(2) + " list");
         var ls = [link(REPO + "/actions/runs/" + r.run, "run log &rarr;")];
+        if (cyc(r.run)) ls.push(cyc(r.run));
         /* The agents' own account of the work, which is the "why". */
         if (r.issue) ls.push(link(REPO + "/issues/" + r.issue, "what the agents said &rarr;"));
         if (r.pr) ls.push(link(REPO + "/pull/" + r.pr, "PR #" + r.pr + " diff &rarr;"));
@@ -3005,7 +3013,7 @@ body{font-variant-numeric:tabular-nums}
           '<div class="r1"><span class="chip shipped">merged</span>' +
           '<span class="t">PR #' + r.pr + " " + esc(r.title) + "</span></div>" +
           '<div class="meta">' + esc(String(r.merged_at || "").replace("T", " ").replace("Z", " UTC")) + "</div>" +
-          '<div class="links">' + link(REPO + "/pull/" + r.pr, "PR diff &rarr;") + "</div></div>";
+          '<div class="links">' + link(REPO + "/pull/" + r.pr, "PR diff &rarr;") + cyc(r.cycle) + "</div></div>";
       }
       /* A loop run that did not finish. Spans every leg, not just agent-work:
          on 2026-10-18 every failure of the day was `agent-measure`, which the
@@ -3015,7 +3023,7 @@ body{font-variant-numeric:tabular-nums}
           '<div class="r1"><span class="chip failed">' + esc(r.conclusion) + "</span>" +
           '<span class="t">' + esc(r.workflow) + "</span></div>" +
           '<div class="meta">' + esc(String(r.started || "").replace("T", " ").replace("Z", " UTC")) + "</div>" +
-          '<div class="links">' + link(REPO + "/actions/runs/" + r.run, "run log &rarr;") + "</div></div>";
+          '<div class="links">' + link(REPO + "/actions/runs/" + r.run, "run log &rarr;") + cyc(r.cycle) + "</div></div>";
       }
       var chips = "";
       if (r.priority && r.priority !== "unset") chips += '<span class="chip ' + esc(r.priority) + '">' + esc(r.priority) + "</span>";

@@ -441,3 +441,26 @@ def test_the_page_is_bounded_by_constants_not_by_data():
                   *[_row(8000 + i, kind="qa-round") for i in range(200)])
     assert len(_render(more).encode()) <= huge * 1.2
     assert small < huge
+
+
+# ------------------------------------------------- links INTO the page, from admin_ops.html
+# QA round 1 on #1650 (verified at da176460): `render()` was untouched, so no Runs row or
+# drill-sheet row led to the cycle page. The JS renderer is not executed by a TestClient, so
+# these read the template source for the three call sites and the one place the href is built.
+
+OPS_SRC = OPS_PATH.read_text()
+
+
+def test_render_builds_the_cycle_href_in_one_place_from_a_checked_number():
+    assert OPS_SRC.count('"/admin/ops/cycle/"') == 1, "the in-app href must be built in one function"
+    fn = re.search(r"function cyc\(n\) \{.*?\n  \}", OPS_SRC, re.S)
+    assert fn, "no cyc() helper"
+    assert r"/^[1-9][0-9]{0,17}$/" in fn.group(0), "the route's own run-id rule must gate the link"
+
+
+def test_cycle_rows_link_by_their_own_run_and_pr_and_run_rows_by_the_annotated_cycle():
+    body = re.search(r"function render\(rows, kind\) \{.*?\n  \}\n", OPS_SRC, re.S).group(0)
+    assert "if (cyc(r.run)) ls.push(cyc(r.run));" in body, "a cycle row links by its own run"
+    assert body.count("cyc(r.cycle)") == 2, "the pr and run kinds link by ops_cycle.annotate()'s `cycle`"
+    assert "cyc(r.pr)" not in body and "cyc(r.issue)" not in body, (
+        "a PR or an issue number is not a run id: only `run` and the annotated `cycle` are")
