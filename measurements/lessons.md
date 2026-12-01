@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-01T09:02:02Z)
+# Lessons — last 30 days (generated 2026-12-01T10:14:40Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -29,7 +29,7 @@ deterministic, no LLM.
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, MISS 1, OTHER 5, PASS 1, PENDING 25, UNSCOREABLE 9
+counts: HIT 2, MISS 1, OTHER 6, PASS 1, PENDING 24, UNSCOREABLE 9
 - #272: PASS — PASS on shape; the query-level half is NOT MET
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
@@ -59,7 +59,7 @@ counts: HIT 2, MISS 1, OTHER 5, PASS 1, PENDING 25, UNSCOREABLE 9
 - #1093: PENDING — pending — scoreable from 2026-12-16; the metric needs an export that does not exist
 - #1115: OTHER — MET
 - #1178: UNSCOREABLE — not scoreable from GA4/GSC
-- #1217: PENDING — pending — scoreable from 2026-12-19
+- #1217: OTHER — MET
 - #1226: PENDING — pending — scoreable from 2026-12-19
 - #1229: PENDING — pending — scoreable from 2026-12-19
 - #1236: HIT — HIT, 7 of 7
@@ -78,4 +78,5 @@ A MISS is the most useful line here: before proposing work of the same kind, say
 
 ## Competitor patterns
 
+- #1639 [open] seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c
 - #835 [closed] SEO debilitated-sun-career: 480 impressions on 'which sign' questions, 0 clicks — answer-first FAQ +

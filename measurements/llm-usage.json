@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-01T04:13:58Z",
+ "generated_at": "2026-12-01T09:42:24Z",
  "days": 7,
- "total_calls": 151,
- "cache_hits": 110,
- "cache_misses": 41,
+ "total_calls": 155,
+ "cache_hits": 112,
+ "cache_misses": 43,
  "hit_rate_pct": 72,
- "total_input_tokens": 137516,
- "total_output_tokens": 24294,
+ "total_input_tokens": 146337,
+ "total_output_tokens": 26605,
  "peak_day_tokens": 5915,
  "peak_day": "2026-11-28",
  "peak_day_measured_tokens": 34941,
@@ -20,17 +20,17 @@
   "to": "2026-12-01",
   "days": 7
  },
- "http_5xx_days_recorded": 4,
+ "http_5xx_days_recorded": 5,
  "by_route": [
   {
    "route": "natal",
-   "calls": 88,
-   "hits": 77,
-   "hit_rate_pct": 87,
-   "input_tokens": 73768,
-   "output_tokens": 13148,
-   "measured_calls": 11,
-   "tokens_per_call": 6706
+   "calls": 91,
+   "hits": 79,
+   "hit_rate_pct": 86,
+   "input_tokens": 80486,
+   "output_tokens": 14284,
+   "measured_calls": 12,
+   "tokens_per_call": 6707
   },
   {
    "route": "rashifal",
@@ -64,13 +64,13 @@
   },
   {
    "route": "monthly",
-   "calls": 3,
+   "calls": 4,
    "hits": 1,
-   "hit_rate_pct": 33,
-   "input_tokens": 4200,
-   "output_tokens": 1508,
-   "measured_calls": 2,
-   "tokens_per_call": 2100
+   "hit_rate_pct": 25,
+   "input_tokens": 6303,
+   "output_tokens": 2381,
+   "measured_calls": 3,
+   "tokens_per_call": 2101
   },
   {
    "route": "matching",

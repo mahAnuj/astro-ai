@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-01T08:59:01Z",
+  "generated_at": "2026-12-01T10:11:41Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 157,
+  "open": 164,
   "with_ask": 42,
   "by_area": {
     "UNCLASSIFIED": 68,
     "INFRA": 15,
     "OPS": 11,
+    "SEO": 10,
     "REDESIGN": 10,
     "FEATURE": 7,
-    "SEO": 5,
-    "ANALYTICS": 5,
+    "ANALYTICS": 6,
     "TOKENS": 5,
     "CORPUS": 4,
     "RETRIEVAL": 3,
@@ -24,6 +24,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
     "ASK": 1,
@@ -31,21 +32,124 @@
     "BLOCKER": 1
   },
   "by_type": {
+    "untyped": 47,
     "bug": 46,
-    "untyped": 40,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 93,
+    "unset": 100,
     "medium": 28,
     "high": 20,
     "low": 16
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1641,
+      "title": "analytics: ga4-trend.json has no returning users for the previous window, so retention cannot be called up or down",
+      "ask": "",
+      "area": "ANALYTICS",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-01T10:10:58Z",
+      "updated": "2026-12-01T10:10:58Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1639,
+      "title": "seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 clicks); Drik-style per-festival page, 15 Jan 2027",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-01T09:17:48Z",
+      "updated": "2026-12-01T09:18:03Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1638,
+      "title": "funnel: top landings gochar-2026, jupiter-in-10th, 7th-lord hold readers 39-49 s — Direct traffic with 0 engagement inflates it",
+      "ask": "",
+      "area": "FUNNEL",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-01T09:15:26Z",
+      "updated": "2026-12-01T09:15:26Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1637,
+      "title": "seo: low-CTR single-digit-click pages mangal-mars (0.45%, 671 impr), rahu-in-vedic (0.27%, 370), shukra (0.67%) — snippet is generic",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-01T09:15:24Z",
+      "updated": "2026-12-01T09:15:24Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1636,
+      "title": "seo: indexing — vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-01T09:15:22Z",
+      "updated": "2026-12-01T09:15:22Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1635,
+      "title": "seo: /learn/planets-in-7th-house-marriage/ 2,059 impr at pos 6.4, 0.97% CTR (20 clicks), no pending edit",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-01T09:15:20Z",
+      "updated": "2026-12-01T09:15:20Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1634,
+      "title": "seo: /learn/7th-lord-placement-marriage-guide/ 2,257 impr at pos 6.9, 1.06% CTR (24 clicks), queries are per-house phrasings",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-01T09:15:17Z",
+      "updated": "2026-12-01T09:15:17Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1622,
       "title": "QA follow-up: minor items from PR #1621",
@@ -2590,9 +2694,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-01T08:59:01Z",
+    "generated_at": "2026-12-01T10:11:41Z",
     "window_days": 28,
-    "open_now": 157,
+    "open_now": 164,
     "merged_open_hours": 24,
     "days": [
       {
@@ -3010,12 +3114,12 @@
       },
       {
         "date": "2026-12-01",
-        "opened": 1,
+        "opened": 8,
         "closed": 3,
-        "net": -2,
-        "open_end": 157,
+        "net": 5,
+        "open_end": 164,
         "opened_by": {
-          "loop": 1
+          "loop": 8
         },
         "closed_by": {
           "close-on-evidence": 3
@@ -4670,12 +4774,12 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 76,
+          "merged": 75,
           "median_h": 0.7,
           "p90_h": 11.4,
           "max_h": 154.6,
@@ -5084,14 +5188,14 @@
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 111.9,
+          "age_h": 113.1,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "111.5h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "112.7h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 111.5
+              "qa_fail": 112.7
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5100,13 +5204,13 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 78.3,
+          "age_h": 79.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "78.3h waiting for gates to start",
+            "reason": "79.6h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 78.3
+              "no_gates": 79.6
             },
             "qa_fails": 0,
             "pushes": 1
