@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:11:41Z",
+  "generated_at": "2026-12-01T12:52:23Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 164,
@@ -71,7 +71,7 @@
         "growth"
       ],
       "created": "2026-12-01T09:17:48Z",
-      "updated": "2026-12-01T09:18:03Z",
+      "updated": "2026-12-01T10:50:26Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -86,7 +86,7 @@
         "growth"
       ],
       "created": "2026-12-01T09:15:26Z",
-      "updated": "2026-12-01T09:15:26Z",
+      "updated": "2026-12-01T10:54:05Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -101,7 +101,7 @@
         "growth"
       ],
       "created": "2026-12-01T09:15:24Z",
-      "updated": "2026-12-01T09:15:24Z",
+      "updated": "2026-12-01T10:53:42Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -116,7 +116,7 @@
         "growth"
       ],
       "created": "2026-12-01T09:15:22Z",
-      "updated": "2026-12-01T09:15:22Z",
+      "updated": "2026-12-01T10:53:24Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -131,7 +131,7 @@
         "growth"
       ],
       "created": "2026-12-01T09:15:20Z",
-      "updated": "2026-12-01T09:15:20Z",
+      "updated": "2026-12-01T10:51:45Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -143,10 +143,11 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-12-01T09:15:17Z",
-      "updated": "2026-12-01T09:15:17Z",
+      "updated": "2026-12-01T12:24:32Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2694,7 +2695,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-01T10:11:41Z",
+    "generated_at": "2026-12-01T12:52:23Z",
     "window_days": 28,
     "open_now": 164,
     "merged_open_hours": 24,
@@ -4779,8 +4780,8 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 75,
-          "median_h": 0.7,
+          "merged": 73,
+          "median_h": 0.6,
           "p90_h": 11.4,
           "max_h": 154.6,
           "slowest": [
@@ -4894,7 +4895,7 @@
           ]
         },
         "28d": {
-          "merged": 366,
+          "merged": 365,
           "median_h": 0.5,
           "p90_h": 11.0,
           "max_h": 154.6,
@@ -5188,14 +5189,14 @@
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 113.1,
+          "age_h": 115.8,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "112.7h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "115.4h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 112.7
+              "qa_fail": 115.4
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5204,16 +5205,33 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 79.6,
+          "age_h": 82.2,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "79.6h waiting for gates to start",
+            "reason": "82.2h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 79.6
+              "no_gates": 82.2
             },
             "qa_fails": 0,
             "pushes": 1
+          }
+        },
+        {
+          "number": 1643,
+          "title": "7th-lord and planets-in-7th pages: query-worded leads, hedge inside each answer (#1634)",
+          "age_h": 0.5,
+          "waiting_on": "gates / QA",
+          "why": {
+            "reason": "no single wait stood out",
+            "primary": "other",
+            "hours": {
+              "no_gates": 0.1,
+              "gates_running": 0.1,
+              "awaiting_qa": 0.3
+            },
+            "qa_fails": 0,
+            "pushes": 2
           }
         }
       ]

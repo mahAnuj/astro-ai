@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-01T10:12:22Z",
+ "generated_at": "2026-12-01T12:53:15Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-01",
  "today": {
-  "growth": 0,
+  "growth": 1,
   "other": 2,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.333
  },
  "this_week": {
-  "growth": 0,
+  "growth": 1,
   "other": 4,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.2
  },
  "this_month": {
-  "growth": 0,
+  "growth": 1,
   "other": 2,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.333
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,29 @@
   },
   {
    "date": "2026-12-01",
-   "growth": 0,
+   "growth": 1,
    "other": 2,
    "exempt": 0,
-   "share": 0.0
+   "share": 0.333
   }
  ],
  "cycles": [
+  {
+   "run": 46637824384,
+   "started": "2026-12-01T11:35:01Z",
+   "issue": 1634,
+   "title": "seo: /learn/7th-lord-placement-marriage-guide/ 2,257 impr at pos 6.9, 1.06% CTR (24 clicks), queries are per-house phrasings",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1643,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 2,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 46580104076,
    "started": "2026-12-01T05:02:48Z",
@@ -588,16 +604,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 46094801323,
-   "started": "2026-11-28T01:46:35Z",
-   "issue": 1562,
-   "title": "QA follow-up: Overview is 836 B under its 250,000 B cap and growing ~600 B/day (PR #1561)",
-   "class": "other",
-   "outcome": "pr open",
-   "pr": 1568,
-   "agents": null
   }
  ],
  "goals": {
@@ -914,22 +920,22 @@
   "ga4_new_users_28d": 751,
   "ga4_sessions_28d": 911,
   "objective_top5": 1,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.0,
-  "growth_share_month": 0.0
+  "growth_share_today": 0.333,
+  "growth_share_week": 0.2,
+  "growth_share_month": 0.333
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-01",
-   "progress": 0.0,
-   "detail": "0 of 2 cycles on growth, target 60%",
+   "progress": 0.555,
+   "detail": "1 of 3 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.43,
+   "progress": 0.442,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -940,8 +946,8 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.0,
-     "progress": 0.0,
+     "current": 0.2,
+     "progress": 0.063,
      "basis": "growth_share_week"
     },
     {
