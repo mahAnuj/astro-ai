@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-01T04:44:16Z",
+  "generated_at": "2026-12-01T06:00:14Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 159,
-  "with_ask": 43,
+  "open": 158,
+  "with_ask": 42,
   "by_area": {
     "UNCLASSIFIED": 69,
     "INFRA": 15,
@@ -13,9 +13,9 @@
     "SEO": 5,
     "ANALYTICS": 5,
     "TOKENS": 5,
-    "CHORE": 4,
     "CORPUS": 4,
     "RETRIEVAL": 3,
+    "CHORE": 3,
     "AGENT-MEASURE": 2,
     "AGENT-MERGE": 2,
     "PRIVACY": 2,
@@ -34,18 +34,38 @@
     "bug": 47,
     "untyped": 40,
     "enhancement": 31,
-    "chore": 27,
+    "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 94,
+    "unset": 93,
     "medium": 28,
-    "high": 20,
-    "low": 17
+    "high": 21,
+    "low": 16
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1630,
+      "title": "QA follow-up: kaal-sarp-dosh-remedies says Trimbakeshwar Nagbali 'works' and 'produces a shift' with no source (from PR #1629)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "high",
+      "labels": [
+        "bug",
+        "priority:high",
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
+      ],
+      "created": "2026-12-01T05:01:02Z",
+      "updated": "2026-12-01T05:57:10Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1622,
       "title": "QA follow-up: minor items from PR #1621",
@@ -77,7 +97,7 @@
         "growth"
       ],
       "created": "2026-11-29T02:15:26Z",
-      "updated": "2026-11-30T20:04:45Z",
+      "updated": "2026-12-01T05:59:36Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -96,24 +116,6 @@
       ],
       "created": "2026-11-28T18:15:22Z",
       "updated": "2026-11-29T20:02:41Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1575,
-      "title": "[CHORE] re-PASS at a new head with qa-pass already present emits no labeled edge; merge waits for the throttled sweep (#1357)",
-      "ask": "In qa_verdict.sh, on PASS when qa-pass is already present, remove then re-add it (a real labeled edge).",
-      "area": "CHORE",
-      "type": "chore",
-      "priority": "unset",
-      "labels": [
-        "chore",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-11-28T05:52:31Z",
-      "updated": "2026-11-30T05:01:45Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -195,26 +197,6 @@
       "labels": [],
       "created": "2026-11-27T03:54:15Z",
       "updated": "2026-11-27T03:54:15Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1522,
-      "title": "QA follow-up: minor items from PR #1519",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:independent"
-      ],
-      "created": "2026-11-26T19:29:52Z",
-      "updated": "2026-11-29T00:12:16Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2628,9 +2610,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-01T04:44:16Z",
+    "generated_at": "2026-12-01T06:00:14Z",
     "window_days": 28,
-    "open_now": 159,
+    "open_now": 158,
     "merged_open_hours": 24,
     "days": [
       {
@@ -3048,12 +3030,16 @@
       },
       {
         "date": "2026-12-01",
-        "opened": 0,
-        "closed": 0,
-        "net": 0,
-        "open_end": 159,
-        "opened_by": {},
-        "closed_by": {}
+        "opened": 1,
+        "closed": 2,
+        "net": -1,
+        "open_end": 158,
+        "opened_by": {
+          "loop": 1
+        },
+        "closed_by": {
+          "close-on-evidence": 2
+        }
       }
     ],
     "merged_open": [],
@@ -4584,6 +4570,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1522,
+        "closed_at": "2026-12-01T05:15:54Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1525,
         "closed_at": "2026-11-27T01:12:19Z",
         "closer": "close-on-evidence"
@@ -4649,6 +4640,11 @@
         "closer": "main-red-report"
       },
       {
+        "number": 1575,
+        "closed_at": "2026-12-01T05:15:58Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1593,
         "closed_at": "2026-11-29T02:29:41Z",
         "closer": "close-on-evidence"
@@ -4689,7 +4685,7 @@
         "closer": "main-red-report"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -4809,7 +4805,7 @@
           ]
         },
         "28d": {
-          "merged": 364,
+          "merged": 365,
           "median_h": 0.5,
           "p90_h": 11.0,
           "max_h": 154.6,
@@ -5094,23 +5090,23 @@
         },
         {
           "date": "2026-12-01",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 1,
+          "median_h": 0.3,
+          "max_h": 0.3
         }
       ],
       "open": [
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 107.7,
+          "age_h": 108.9,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "107.2h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "108.5h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 107.2
+              "qa_fail": 108.5
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5119,16 +5115,34 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 74.1,
+          "age_h": 75.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "74.1h waiting for gates to start",
+            "reason": "75.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 74.1
+              "no_gates": 75.4
             },
             "qa_fails": 0,
             "pushes": 1
+          }
+        },
+        {
+          "number": 1631,
+          "title": "Kaal Sarp remedies: drop the unsourced Nagbali efficacy and mechanism copy (#1630)",
+          "age_h": 0.5,
+          "waiting_on": "merge",
+          "why": {
+            "reason": "no single wait stood out",
+            "primary": "other",
+            "hours": {
+              "no_gates": 0.1,
+              "gates_running": 0.1,
+              "awaiting_qa": 0.3,
+              "awaiting_merge": 0.0
+            },
+            "qa_fails": 0,
+            "pushes": 2
           }
         }
       ]
