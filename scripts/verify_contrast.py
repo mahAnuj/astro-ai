@@ -62,6 +62,8 @@ BUILT_CSS = REPO_ROOT / "src/astro_ai/static/css/app.css"
 TEMPLATES = REPO_ROOT / "src/astro_ai/templates"
 BASE_HTML = TEMPLATES / "base.html"
 OPS_HTML = TEMPLATES / "admin_ops.html"
+# The Cycle Detail page (#1133 slice 3a) is standalone with its own tokens: Gate 6 reads it too.
+OPS_CYCLE_HTML = TEMPLATES / "admin_ops_cycle.html"
 
 AA_NORMAL = 4.5
 
@@ -524,13 +526,24 @@ def _tok_rgb(value: str, over: tuple[int, int, int] | None = None):
 
 
 def gate_6_ops_tokens(colours=None) -> list[str]:
-    text = OPS_HTML.read_text(encoding="utf-8")
+    """Every standalone ops page, read at call time. The first is unprefixed (its messages are
+    the long-standing ones); a failure on a later page names the file."""
+    fails: list[str] = []
+    for i, page in enumerate((OPS_HTML, OPS_CYCLE_HTML)):
+        found = _gate_6_page(page)
+        fails.extend(found if i == 0 else [f"[{page.name}] {f}" for f in found])
+    return fails
+
+
+def _gate_6_page(page) -> list[str]:
+    text = page.read_text(encoding="utf-8")
+    name = page.name
     if "<style>" not in text or "</style>" not in text:
-        return ["admin_ops.html has no <style> block — this gate is asserting nothing."]
+        return [f"{name} has no <style> block — this gate is asserting nothing."]
     style = text[text.index("<style>"): text.index("</style>")]
     light, dark, css = _ops_blocks(style)
     if light is None:
-        return ["admin_ops.html has no `@media (prefers-color-scheme:dark){:root{...}}` "
+        return [f"{name} has no `@media (prefers-color-scheme:dark){{:root{{...}}}}` "
                 "block, or no top-level :root — the page's themes are gone or this "
                 "gate no longer finds them."]
     fails: list[str] = []
@@ -626,10 +639,11 @@ def main() -> int:
         print("-> SKIPPED (exit 2). This is NOT a pass — the check did not run.")
         return 2
 
-    if not OPS_HTML.exists():
-        print(f"COULD NOT VERIFY: templates/{OPS_HTML.name} does not exist (Gate 6).")
-        print("-> SKIPPED (exit 2). This is NOT a pass — the check did not run.")
-        return 2
+    for page in (OPS_HTML, OPS_CYCLE_HTML):
+        if not page.exists():
+            print(f"COULD NOT VERIFY: templates/{page.name} does not exist (Gate 6).")
+            print("-> SKIPPED (exit 2). This is NOT a pass — the check did not run.")
+            return 2
 
     print(f"Contrast verification — {len(colours)} colour utilities read from app.css\n")
 
