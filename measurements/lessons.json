@@ -1,15 +1,8 @@
 {
- "generated_at": "2026-12-01T09:02:02Z",
+ "generated_at": "2026-12-01T10:14:40Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 642,
-    "at": "2026-11-02T12:46:46Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/642#issuecomment-6577506479",
-    "summary": "QA: FAIL \u2014 verified at `95df052b7460a49b3de8a1a518850c1a6b4ae9ba` Fix reproduces-and-resolves the #616 defect (14 new tests pass, 3 mutation rows go red by hand-applied mutation, gates pass), but: (A) the older CONFLICTING arm under 'elif not checks:' in detect_stalls.py is now dead code and its com",
-    "themes": []
-   },
    {
     "number": 636,
     "at": "2026-11-01T20:03:50Z",
@@ -39,6 +32,13 @@
      "copy",
      "regression"
     ]
+   },
+   {
+    "number": 642,
+    "at": "2026-11-02T12:46:46Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/642#issuecomment-6577506479",
+    "summary": "QA: FAIL \u2014 verified at `95df052b7460a49b3de8a1a518850c1a6b4ae9ba` Fix reproduces-and-resolves the #616 defect (14 new tests pass, 3 mutation rows go red by hand-applied mutation, gates pass), but: (A) the older CONFLICTING arm under 'elif not checks:' in detect_stalls.py is now dead code and its com",
+    "themes": []
    },
    {
     "number": 654,
@@ -1288,10 +1288,10 @@
   },
   {
    "number": 1217,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-19",
-   "at": "2026-11-19T02:18:00Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1217#issuecomment-6997657109"
+   "verdict": "OTHER",
+   "headline": "MET",
+   "at": "2026-12-01T10:08:45Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1217#issuecomment-7307739859"
   },
   {
    "number": 1226,
@@ -1386,14 +1386,23 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 25,
+  "PENDING": 24,
   "UNSCOREABLE": 9,
   "MISS": 1,
-  "OTHER": 5,
+  "OTHER": 6,
   "PASS": 1,
   "HIT": 2
  },
  "competitor_patterns": [
+  {
+   "number": 1639,
+   "title": "seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c",
+   "state": "open",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1639",
+   "labels": [
+    "growth"
+   ]
+  },
   {
    "number": 835,
    "title": "SEO debilitated-sun-career: 480 impressions on 'which sign' questions, 0 clicks \u2014 answer-first FAQ +",
