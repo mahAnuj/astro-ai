@@ -122,6 +122,14 @@ def test_the_page_states_the_2027_ingress_as_the_evening_before_the_festival(cli
     assert "21:10 IST the evening before" in text
 
 
+def test_the_page_does_not_promise_a_why_it_declines_to_give_or_pin_the_date_to_one_place(client):
+    # #1646: the In-short callout promised "why the Sun's ingress is computed for the evening before"
+    # and the page then says it states no such rule; the date also moves 14 -> 15 -> 15 January.
+    text = _squash(_article_element(_page(client)))
+    assert "why the Sun" not in text
+    assert "same place in the Gregorian calendar" not in text
+
+
 @pytest.mark.parametrize("where", ["template", "registry"])
 def test_banned_phrases_are_absent(where, client):
     body = _visible_template_text() if where == "template" else _registry_text()
