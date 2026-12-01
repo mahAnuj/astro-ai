@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-11-30T02:24:32Z",
+ "generated_at": "2026-12-01T04:13:58Z",
  "days": 7,
- "total_calls": 148,
- "cache_hits": 114,
- "cache_misses": 34,
- "hit_rate_pct": 77,
- "total_input_tokens": 114358,
- "total_output_tokens": 21299,
+ "total_calls": 151,
+ "cache_hits": 110,
+ "cache_misses": 41,
+ "hit_rate_pct": 72,
+ "total_input_tokens": 137516,
+ "total_output_tokens": 24294,
  "peak_day_tokens": 5915,
  "peak_day": "2026-11-28",
  "peak_day_measured_tokens": 34941,
@@ -16,41 +16,41 @@
  "http_5xx_total": 0,
  "http_5xx_by_route": [],
  "http_5xx_window": {
-  "from": "2026-11-24",
-  "to": "2026-11-30",
+  "from": "2026-11-25",
+  "to": "2026-12-01",
   "days": 7
  },
- "http_5xx_days_recorded": 3,
+ "http_5xx_days_recorded": 4,
  "by_route": [
   {
    "route": "natal",
-   "calls": 92,
-   "hits": 82,
-   "hit_rate_pct": 89,
-   "input_tokens": 66956,
-   "output_tokens": 12067,
-   "measured_calls": 10,
-   "tokens_per_call": 6695
+   "calls": 88,
+   "hits": 77,
+   "hit_rate_pct": 87,
+   "input_tokens": 73768,
+   "output_tokens": 13148,
+   "measured_calls": 11,
+   "tokens_per_call": 6706
   },
   {
    "route": "rashifal",
    "calls": 28,
    "hits": 28,
    "hit_rate_pct": 100,
-   "input_tokens": null,
-   "output_tokens": null,
-   "measured_calls": 0,
-   "tokens_per_call": null
+   "input_tokens": 4368,
+   "output_tokens": 428,
+   "measured_calls": 1,
+   "tokens_per_call": 4368
   },
   {
    "route": "ask",
-   "calls": 15,
+   "calls": 20,
    "hits": 0,
    "hit_rate_pct": 0,
-   "input_tokens": 30108,
-   "output_tokens": 3801,
-   "measured_calls": 15,
-   "tokens_per_call": 2007
+   "input_tokens": 39986,
+   "output_tokens": 5106,
+   "measured_calls": 20,
+   "tokens_per_call": 1999
   },
   {
    "route": "today",
@@ -63,6 +63,16 @@
    "tokens_per_call": 1919
   },
   {
+   "route": "monthly",
+   "calls": 3,
+   "hits": 1,
+   "hit_rate_pct": 33,
+   "input_tokens": 4200,
+   "output_tokens": 1508,
+   "measured_calls": 2,
+   "tokens_per_call": 2100
+  },
+  {
    "route": "matching",
    "calls": 2,
    "hits": 0,
@@ -71,16 +81,6 @@
    "output_tokens": 1081,
    "measured_calls": 2,
    "tokens_per_call": 1838
-  },
-  {
-   "route": "monthly",
-   "calls": 1,
-   "hits": 0,
-   "hit_rate_pct": 0,
-   "input_tokens": 2100,
-   "output_tokens": 732,
-   "measured_calls": 1,
-   "tokens_per_call": 2100
   }
  ]
 }
