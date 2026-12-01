@@ -96,6 +96,12 @@ _BANNED = (
     # many "travel there specifically". Section 3.4 records no ranking of sites and no pilgrimage.
     "most powerful site for Kaal Sarp",
     "travel there specifically",
+    # #1630: the remedies page and the Rahu page said the Nagbali / Kalsarp Shanti puja works and
+    # why. Section 3.4 records no efficacy and no mechanism for any removal puja.
+    "Nagbali works because",
+    "Nagbali produces a shift",
+    "shifts your inner state",
+    "puja produces a shift",
 )
 
 # Section 3.2 lists five books. Uttara Kalamrita is not among them, so no Kaal Sarp surface may
@@ -404,3 +410,18 @@ def test_gaya_faq_states_no_trigger_rule():
     ksd = " ".join(s for f in get_article("kaal-sarp-dosh-remedies").faqs for s in _strings(f.get("a", "")))
     assert "We cite no source for any rule on when a Trimbakeshwar pilgrimage is needed" in ksd
     assert "when you're certain" not in ksd
+
+
+# --- #1630: the Nagbali efficacy and mechanism claims on the remedies page -----------------------
+
+def test_ksd_remedies_page_asserts_no_efficacy_or_mechanism(client):
+    # The page said Nagbali "works because" it is a deliberate journey, "produces a shift", and
+    # that a remedy "shifts your inner state". Section 3.4 records none of it. Page-scoped on
+    # purpose: "works because" is legitimate prose on unrelated pages. Read as a visitor reads it:
+    # tags stripped, entities decoded.
+    t = unescape(re.sub(r"<[^>]+>", " ", _visible(client, "/learn/kaal-sarp-dosh-remedies/")))
+    t = re.sub(r"\s+", " ", t)
+    assert re.search(r"works because|produces? a shift|shifts? your inner state", t, re.I) is None
+    assert "We cite no source that a Trimbakeshwar Nagbali changes anything." in t
+    assert "We cite no source for what a KSD remedy changes or how long it takes." in t
+    assert "We cite no source that a remedy changes your state or any outcome." in t
