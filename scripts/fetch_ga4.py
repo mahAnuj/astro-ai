@@ -63,6 +63,12 @@ one of the SAME LENGTH ending the day before it starts, as `fetch_gsc.py --trend
 does -- as four requests (site totals and by-channel, per window; no `date`
 dimension). GA4 holds the history; it was never asked for.
 
+It then makes two more, one per window, for `returning` (#1641): the same `activeUsers`
+by `date` x `newVsReturning` request `--daily` makes, summed. Each window carries
+`user_days`, `active_user_days` (every row, `(not set)` included) and `share_pct`;
+`share_delta_pp` is the change in points. These are user-days, not people. A failing
+request nulls only its own window with a status; the totals stay.
+
 `activeUsers` per channel do NOT add up to the site figure (one person can
 arrive through two channels), so the by-channel users are never summed here and
 `coverage_note` says so. A previous window with 0 sessions is stated as such:
@@ -203,6 +209,38 @@ JOURNEY_SPLITS = (
 )
 
 
+def _returning_rows(url: str, bearer: str, start: str, end: str) -> tuple[dict, int, str]:
+    """(returning activeUsers by ISO date, activeUsers over EVERY row, status) for one window.
+
+    `--daily` and `--trend` ask the same question (`activeUsers` by `date` x
+    `newVsReturning`), so the request lives once. The second figure counts every
+    `newVsReturning` value including `(not set)`; the first counts only `returning`.
+
+    ApiError subclasses SystemExit, so `except Exception` would miss it. Any status
+    voids only this field (empty, 0, a status naming the HTTP code); network timeouts
+    still propagate as for the first request.
+    """
+    returning, all_days, ret_status = {}, 0, "ok"
+    try:
+        rdata = post(url, {
+            "dateRanges": [{"startDate": start, "endDate": end}],
+            "dimensions": [{"name": "date"}, {"name": "newVsReturning"}],
+            "metrics": [{"name": "activeUsers"}],
+            "limit": 1200,
+        }, bearer)
+        for r in rdata.get("rows", []):
+            n = int(r["metricValues"][0]["value"])
+            all_days += n
+            if r["dimensionValues"][1]["value"] == "returning":
+                raw = r["dimensionValues"][0]["value"]
+                iso = f"{raw[0:4]}-{raw[4:6]}-{raw[6:8]}" if len(raw) == 8 else raw
+                returning[iso] = n
+    except ApiError as e:
+        ret_status = f"unavailable (HTTP {e.status})"
+        returning, all_days = {}, 0
+    return returning, all_days, ret_status
+
+
 def daily(args, start: str, end: str, bearer: str) -> int:
     """One row per day: active users, sessions, new users, returning users, admin landings.
 
@@ -236,22 +274,8 @@ def daily(args, start: str, end: str, bearer: str) -> int:
     def _iso(raw: str) -> str:
         return f"{raw[0:4]}-{raw[4:6]}-{raw[6:8]}" if len(raw) == 8 else raw
 
-    # Extra requests: ApiError subclasses SystemExit, so `except Exception` would miss it.
-    # Any status voids only its own field; network timeouts still propagate as for the
-    # first request.
-    returning, ret_status = {}, "ok"
-    try:
-        rdata = post(API.format(pid=args.property), {
-            "dateRanges": [{"startDate": start, "endDate": end}],
-            "dimensions": [{"name": "date"}, {"name": "newVsReturning"}],
-            "metrics": [{"name": "activeUsers"}],
-            "limit": 1200,
-        }, bearer)
-        for r in rdata.get("rows", []):
-            if r["dimensionValues"][1]["value"] == "returning":
-                returning[_iso(r["dimensionValues"][0]["value"])] = int(r["metricValues"][0]["value"])
-    except ApiError as e:
-        ret_status = f"unavailable (HTTP {e.status})"
+    returning, _all_days, ret_status = _returning_rows(
+        API.format(pid=args.property), bearer, start, end)
 
     admin, admin_status = {}, "ok"
     try:
@@ -764,12 +788,26 @@ def _trend_window(url: str, bearer: str, start: str, end: str) -> tuple[dict, di
     return totals, by, ch.get("rowCount", len(c_rows))
 
 
+def _ret_block(by_date: dict, all_days: int, status: str) -> dict:
+    """One window's returning figure, in user-days. Null, with the status, on failure:
+    0 would read as "nobody came back"."""
+    ok = status == "ok"
+    ret_days = sum(by_date.values()) if ok else None
+    return {"status": status, "user_days": ret_days,
+            "active_user_days": all_days if ok else None,
+            "share_pct": round(100 * ret_days / all_days, 1) if ok and all_days else None}
+
+
 def trend(args, start: str, end: str, bearer: str) -> int:
-    """This window against the one immediately before it (#1115): totals and by channel."""
+    """This window against the one immediately before it (#1115): totals and by channel,
+    plus returning user-days per window (#1641) as two more requests after the four."""
     url = API.format(pid=args.property)
     prev_start, prev_end = previous_window(start, end)
     cur_tot, cur_by, cur_n = _trend_window(url, bearer, start, end)
     pre_tot, pre_by, pre_n = _trend_window(url, bearer, prev_start, prev_end)
+    cur_ret = _ret_block(*_returning_rows(url, bearer, start, end))
+    pre_ret = _ret_block(*_returning_rows(url, bearer, prev_start, prev_end))
+    cs, ps = cur_ret["share_pct"], pre_ret["share_pct"]
 
     zero = dict.fromkeys(TREND_KEYS, 0)
     rows = []
@@ -804,6 +842,15 @@ def trend(args, start: str, end: str, bearer: str) -> int:
         "note": "window excludes the last 3 days — GA4 standard reports lag 24-48h",
         "totals": {"current": cur_tot, "previous": pre_tot,
                    "delta": delta, "delta_pct": delta_pct},
+        "returning": {
+            "current": cur_ret, "previous": pre_ret,
+            "share_delta_pp": round(cs - ps, 1) if cs is not None and ps is not None else None,
+            "note": "User-days, not unique people: a person active on three days counts "
+                    "three times, so the share is of daily active users who were "
+                    "returning, not of visitors. Rows whose newVsReturning is "
+                    "(not set) are excluded from user_days and kept in "
+                    "active_user_days.",
+        },
         "channels_now": len(cur_by), "channels_prev": len(pre_by),
         "coverage_note": "; ".join(parts),
         "by_channel": rows,
