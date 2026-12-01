@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-01T00:02:39Z)
+# Lessons — last 30 days (generated 2026-12-01T04:46:50Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -29,7 +29,7 @@ deterministic, no LLM.
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 1, MISS 1, OTHER 4, PASS 1, PENDING 26, UNSCOREABLE 9
+counts: HIT 2, MISS 1, OTHER 5, PASS 1, PENDING 25, UNSCOREABLE 9
 - #272: PASS — PASS on shape; the query-level half is NOT MET
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
@@ -42,7 +42,7 @@ counts: HIT 1, MISS 1, OTHER 4, PASS 1, PENDING 26, UNSCOREABLE 9
 - #518: PENDING — pending — scoreable from 2026-12-07
 - #523: UNSCOREABLE — unscoreable at this traffic
 - #528: PENDING — pending — scoreable from 2026-12-10
-- #553: PENDING — pending — scoreable from 2026-12-01
+- #553: HIT — HIT on the number, weakly attributable
 - #570: PENDING — pending — not scoreable until the export exists (#782); earliest clean window 2026-12-04
 - #685: PENDING — pending — scoreable from 2026-12-04
 - #735: PENDING — pending — scoreable from 2026-12-12
@@ -70,6 +70,7 @@ counts: HIT 1, MISS 1, OTHER 4, PASS 1, PENDING 26, UNSCOREABLE 9
 - #1400: OTHER — delivered; re-crawl of the ten largest pages is 6 of 10 on the 2026-11-26 capture
 - #1411: PENDING — pending — scoreable from 2026-12-24
 - #1416: PENDING — pending — scoreable from 2026-12-24
+- #1506: OTHER — MET, with a coverage caveat
 - #1571: PENDING — pending — scoreable from 2027-02-28
 - #1606: PENDING — pending — scoreable from 2026-12-30
 

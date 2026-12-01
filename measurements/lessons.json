@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T00:02:39Z",
+ "generated_at": "2026-12-01T04:46:50Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -1169,10 +1169,10 @@
   },
   {
    "number": 553,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-01",
-   "at": "2026-11-07T00:38:24Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/553#issuecomment-6699714449"
+   "verdict": "HIT",
+   "headline": "HIT on the number, weakly attributable",
+   "at": "2026-12-01T04:40:34Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/553#issuecomment-7300981431"
   },
   {
    "number": 570,
@@ -1364,6 +1364,13 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1416#issuecomment-7182025123"
   },
   {
+   "number": 1506,
+   "verdict": "OTHER",
+   "headline": "MET, with a coverage caveat",
+   "at": "2026-12-01T04:41:03Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1506#issuecomment-7300990301"
+  },
+  {
    "number": 1571,
    "verdict": "PENDING",
    "headline": "pending \u2014 scoreable from 2027-02-28",
@@ -1379,12 +1386,12 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 26,
+  "PENDING": 25,
   "UNSCOREABLE": 9,
   "MISS": 1,
-  "OTHER": 4,
+  "OTHER": 5,
   "PASS": 1,
-  "HIT": 1
+  "HIT": 2
  },
  "competitor_patterns": [
   {
