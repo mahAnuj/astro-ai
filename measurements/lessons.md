@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-01T12:55:58Z)
+# Lessons — last 30 days (generated 2026-12-01T22:43:56Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,22 +10,21 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **copy** — 14 QA FAIL(s): #649, #654, #675, #691, #815, #833, #841, #884, #960, #1000, #1077, #1590
+- **copy** — 12 QA FAIL(s): #649, #675, #691, #815, #833, #841, #884, #960, #1000, #1077, #1590
 - **grounding** — 30 QA FAIL(s): #701, #706, #713, #747, #772, #815, #833, #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 8 QA FAIL(s): #737, #815, #875, #1057, #1150, #1511
 - **performance** — 5 QA FAIL(s): #675, #747, #815, #1590
-- **regression** — 30 QA FAIL(s): #636, #649, #654, #660, #675, #691, #704, #712, #737, #745, #747, #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262
-- **security** — 12 QA FAIL(s): #636, #712, #747, #841, #846, #1000, #1150, #1162, #1167, #1169
+- **regression** — 27 QA FAIL(s): #649, #675, #691, #704, #712, #737, #745, #747, #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262
+- **security** — 11 QA FAIL(s): #712, #747, #841, #846, #1000, #1150, #1162, #1167, #1169
 - **tests** — 23 QA FAIL(s): #701, #713, #747, #754, #801, #804, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
-- **tokens** — 15 QA FAIL(s): #649, #654, #660, #675, #747, #815, #841, #846, #913, #1000, #1105, #1173, #1210
+- **tokens** — 12 QA FAIL(s): #675, #747, #815, #841, #846, #913, #1000, #1105, #1173, #1210
 
 ## Our errors
 
-- QA FAIL verdicts: 111
+- QA FAIL verdicts: 106
 - reverted commits on main: 0
 - failed verify-production runs: 11
-- ops findings now: 1
-  - [amber] loop-starved: 3 of the last 4 build cycles built nothing
+- ops findings now: 0
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
@@ -78,5 +77,5 @@ A MISS is the most useful line here: before proposing work of the same kind, say
 
 ## Competitor patterns
 
-- #1639 [open] seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c
+- #1639 [closed] seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c
 - #835 [closed] SEO debilitated-sun-career: 480 impressions on 'which sign' questions, 0 clicks — answer-first FAQ +

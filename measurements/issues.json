@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-01T12:52:23Z",
+  "generated_at": "2026-12-01T22:41:00Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 164,
+  "open": 160,
   "with_ask": 42,
   "by_area": {
     "UNCLASSIFIED": 68,
     "INFRA": 15,
     "OPS": 11,
-    "SEO": 10,
     "REDESIGN": 10,
+    "SEO": 7,
     "FEATURE": 7,
-    "ANALYTICS": 6,
+    "ANALYTICS": 5,
     "TOKENS": 5,
     "CORPUS": 4,
     "RETRIEVAL": 3,
@@ -32,49 +32,21 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 47,
     "bug": 46,
+    "untyped": 43,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 100,
+    "unset": 96,
     "medium": 28,
     "high": 20,
     "low": 16
   },
   "blocked": 6,
   "rows": [
-    {
-      "number": 1641,
-      "title": "analytics: ga4-trend.json has no returning users for the previous window, so retention cannot be called up or down",
-      "ask": "",
-      "area": "ANALYTICS",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [],
-      "created": "2026-12-01T10:10:58Z",
-      "updated": "2026-12-01T10:10:58Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1639,
-      "title": "seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 clicks); Drik-style per-festival page, 15 Jan 2027",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "growth"
-      ],
-      "created": "2026-12-01T09:17:48Z",
-      "updated": "2026-12-01T10:50:26Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
     {
       "number": 1638,
       "title": "funnel: top landings gochar-2026, jupiter-in-10th, 7th-lord hold readers 39-49 s — Direct traffic with 0 engagement inflates it",
@@ -83,25 +55,11 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-12-01T09:15:26Z",
-      "updated": "2026-12-01T10:54:05Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1637,
-      "title": "seo: low-CTR single-digit-click pages mangal-mars (0.45%, 671 impr), rahu-in-vedic (0.27%, 370), shukra (0.67%) — snippet is generic",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "growth"
-      ],
-      "created": "2026-12-01T09:15:24Z",
-      "updated": "2026-12-01T10:53:42Z",
+      "updated": "2026-12-01T14:38:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -132,22 +90,6 @@
       ],
       "created": "2026-12-01T09:15:20Z",
       "updated": "2026-12-01T10:51:45Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1634,
-      "title": "seo: /learn/7th-lord-placement-marriage-guide/ 2,257 impr at pos 6.9, 1.06% CTR (24 clicks), queries are per-house phrasings",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "provenance:trusted",
-        "growth"
-      ],
-      "created": "2026-12-01T09:15:17Z",
-      "updated": "2026-12-01T12:24:32Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -865,7 +807,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-20T01:31:13Z",
-      "updated": "2026-11-30T03:51:27Z",
+      "updated": "2026-12-01T16:56:38Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -921,7 +863,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-19T09:53:08Z",
-      "updated": "2026-11-30T16:13:11Z",
+      "updated": "2026-12-01T16:56:37Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -988,7 +930,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-18T02:05:15Z",
-      "updated": "2026-11-25T05:59:26Z",
+      "updated": "2026-12-01T16:52:41Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1080,7 +1022,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-11-28T03:10:23Z",
+      "updated": "2026-12-01T21:46:36Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1905,7 +1847,7 @@
         "needs-evidence"
       ],
       "created": "2026-10-20T08:48:15Z",
-      "updated": "2026-11-24T14:12:41Z",
+      "updated": "2026-12-01T21:52:28Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2695,9 +2637,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-01T12:52:23Z",
+    "generated_at": "2026-12-01T22:41:00Z",
     "window_days": 28,
-    "open_now": 164,
+    "open_now": 160,
     "merged_open_hours": 24,
     "days": [
       {
@@ -3115,15 +3057,15 @@
       },
       {
         "date": "2026-12-01",
-        "opened": 8,
-        "closed": 3,
-        "net": 5,
-        "open_end": 164,
+        "opened": 9,
+        "closed": 8,
+        "net": 1,
+        "open_end": 160,
         "opened_by": {
-          "loop": 8
+          "loop": 9
         },
         "closed_by": {
-          "close-on-evidence": 3
+          "close-on-evidence": 8
         }
       }
     ],
@@ -4773,14 +4715,39 @@
         "number": 1630,
         "closed_at": "2026-12-01T06:11:26Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1634,
+        "closed_at": "2026-12-01T13:15:53Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1637,
+        "closed_at": "2026-12-01T14:44:38Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1639,
+        "closed_at": "2026-12-01T14:14:00Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1641,
+        "closed_at": "2026-12-01T16:51:27Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1646,
+        "closed_at": "2026-12-01T16:56:25Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 5,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 73,
+          "merged": 76,
           "median_h": 0.6,
           "p90_h": 11.4,
           "max_h": 154.6,
@@ -4895,7 +4862,7 @@
           ]
         },
         "28d": {
-          "merged": 365,
+          "merged": 366,
           "median_h": 0.5,
           "p90_h": 11.0,
           "max_h": 154.6,
@@ -5180,23 +5147,23 @@
         },
         {
           "date": "2026-12-01",
-          "merged": 2,
-          "median_h": 0.6,
-          "max_h": 0.6
+          "merged": 7,
+          "median_h": 0.5,
+          "max_h": 1.0
         }
       ],
       "open": [
         {
           "number": 1515,
           "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 115.8,
+          "age_h": 125.6,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "115.4h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "125.2h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.4,
-              "qa_fail": 115.4
+              "qa_fail": 125.2
             },
             "qa_fails": 1,
             "pushes": 3
@@ -5205,33 +5172,32 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 82.2,
+          "age_h": 92.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "82.2h waiting for gates to start",
+            "reason": "92.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 82.2
+              "no_gates": 92.0
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1643,
-          "title": "7th-lord and planets-in-7th pages: query-worded leads, hedge inside each answer (#1634)",
-          "age_h": 0.5,
+          "number": 1650,
+          "title": "ops: Cycle Detail page, slice 3a of #1133 (ops_cycle module so far)",
+          "age_h": 1.1,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "no single wait stood out",
-            "primary": "other",
+            "reason": "1.1h waiting for gates to start; 4 pushes",
+            "primary": "no_gates",
             "hours": {
-              "no_gates": 0.1,
-              "gates_running": 0.1,
-              "awaiting_qa": 0.3
+              "no_gates": 1.1,
+              "gates_running": 0.0
             },
             "qa_fails": 0,
-            "pushes": 2
+            "pushes": 4
           }
         }
       ]
