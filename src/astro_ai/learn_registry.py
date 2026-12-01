@@ -3178,6 +3178,38 @@ ARTICLES: tuple[Article, ...] = (
         ),
         qa_status="unaudited",
     ),
+    Article(
+        slug="makar-sankranti-2027",
+        title="Makar Sankranti & Pongal 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Makar Sankranti 2027 is Friday, 15 January 2027 (Drik Panchang, New Delhi), and Pongal falls on the same solar day. The Sun's ingress into Makara is computed here for the evening before; this page states the date, the reckoning and the customs, and no time window.",
+        seo_title="Makar Sankranti & Pongal 2027: Date, 15 January",
+        seo_description="Makar Sankranti 2027 is Friday, 15 January (Drik Panchang, New Delhi). Pongal falls the same solar day. How the date is reckoned and how it is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/makar-sankranti-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("vivah-muhurat-2027", "gochar-2027-planetary-transits", "diwali-muhurat-2026"),
+        faqs=(
+            {
+                "q": "When is Makar Sankranti in 2027?",
+                "a": "Makar Sankranti 2027 is on Friday, 15 January 2027, as listed by Drik Panchang for New Delhi. It is a solar festival, kept on the day of the Sun's entry into Makara (Capricorn) on the sidereal zodiac, so the lunar month conventions do not apply.",
+            },
+            {
+                "q": "Is Makar Sankranti the same day as Pongal?",
+                "a": "Yes. Thai Pongal is the first day of the Tamil month Thai, which opens at the same solar ingress, so in 2027 it is also Friday, 15 January 2027. Pongal runs four days (Bhogi, Thai Pongal, Mattu Pongal and Kaanum Pongal), so Bhogi falls the day before.",
+            },
+            {
+                "q": "Why is the date 15 January in 2027 and not 14 January?",
+                "a": "This site's ephemeris puts the Sun's entry into Makara at about 21:10 IST on the evening before, after sunset in New Delhi, while Drik Panchang lists the festival on the 15th. This page states both facts and does not give a rule joining them.",
+            },
+            {
+                "q": "Does this page give a best time for the bath or the giving?",
+                "a": "No. This site has no sourced time window for the day's rites, so none is given. A regional panchang for your city is the place to read one.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
