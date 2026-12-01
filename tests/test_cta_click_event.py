@@ -415,7 +415,7 @@ class _Hrefs(HTMLParser):
 
 # Internal links that are navigation, not tools. "/" is handled by position (see the
 # chrome test above), so it is listed here as classified, not as a tool root.
-NOT_A_TOOL = {"/", "/about"}
+NOT_A_TOOL = {"/", "/about", "/festivals"}  # /festivals: the date list the festival articles (#1639) point back to
 
 
 def test_every_learn_internal_href_is_classified():
