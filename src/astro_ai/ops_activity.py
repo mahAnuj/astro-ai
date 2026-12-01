@@ -122,9 +122,13 @@ def _actions_run_url(n: int) -> str:
     return f"https://github.com/{GH_REPO}/actions/runs/{n}"
 
 
-def _run_url(pr, run) -> str:
-    """A cycle's link: its PR, else its run, else "". The single place a cycle link is
-    made, so slice 3 can repoint it to a per-cycle page in one line."""
+def _run_url(pr, run, workflow=None) -> str:
+    """A cycle's link: its Cycle Detail page, else its PR, else its run, else "". The single
+    place a cycle link is made (#1133 slice 3). Only an `agent-work` row has a cycle page
+    (`ops_cycle._is_cycle`: a row of another workflow would 404), so any other row keeps the
+    GitHub link. The path is spelled out here because `ops_cycle` imports this module."""
+    if _pos_int(run) and workflow == "agent-work":
+        return f"/admin/ops/cycle/{run}"
     if _pos_int(pr):
         return _pull_url(pr)
     if _pos_int(run):
@@ -177,7 +181,7 @@ def _cycle_row(r: dict, st) -> dict:
     if isinstance(m, (int, float)) and not isinstance(m, bool) and math.isfinite(m) and m >= 0:
         parts.append(f"{m:.0f} min")
     return _row("agent", state, word, title, " · ".join(p for p in parts if p), st,
-                _run_url(r.get("pr"), r.get("run")))
+                _run_url(r.get("pr"), r.get("run"), r.get("workflow")))
 
 
 def _merged_row(r: dict, st) -> dict:

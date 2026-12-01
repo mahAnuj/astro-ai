@@ -59,7 +59,9 @@ _RUN_ID = re.compile(r"[1-9][0-9]{0,17}")
 _SHA = re.compile(r"[0-9a-f]{40}")
 _LOGIN = re.compile(r"[A-Za-z0-9-]{1,39}(\[bot\])?")
 _CONCL = re.compile(r"[a-z_]{1,24}")
-_COMMENT_URL = re.compile(r"https://github\.com/" + re.escape(GH_REPO) + r"/issues/(\d+)#issuecomment-\d+")
+# The prefix comes from `_issue_url` so no host literal sits in a regex (verify_egress reads
+# an escaped `github\.com` as an unlisted host) and the page cannot disagree with its own links.
+_COMMENT_URL = re.compile(re.escape(_issue_url(1)[:-1]) + r"(\d+)#issuecomment-\d+")
 
 #: The three missing words. Distinct on purpose: "not collected" is the collector's gap,
 #: "none on record" is a read that found nothing, "unreadable" is a value the file holds
