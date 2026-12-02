@@ -6,6 +6,7 @@ HAND, never derived from the module's own tables, so a mutated table is red.
 """
 from __future__ import annotations
 
+import re
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -98,10 +99,20 @@ def test_a_cycle_row_carries_its_time_in_four_forms_and_its_subtitle():
 
 
 def test_a_cycle_links_its_pr_before_its_run_and_neither_gives_no_link():
+    # For a row with no cycle page (not an agent-work row); an agent-work row goes to its page.
     def href(**kw):
-        return A.build(_ops(cycles=[_cycle(**kw)]), LINKS, "agents")["rows"][0]["href"]
+        return A.build(_ops(cycles=[_cycle(workflow="agent-measure", **kw)]), LINKS, "agents")["rows"][0]["href"]
     assert href(pr=12, run=99) == f"{REPO}/pull/12"
     assert href(run=99) == f"{REPO}/actions/runs/99"
+    assert href() == ""
+
+
+def test_an_agent_work_cycle_links_its_own_page_else_its_pr_else_its_run_else_nothing():
+    def href(**kw):
+        return A.build(_ops(cycles=[_cycle(**kw)]), LINKS, "agents")["rows"][0]["href"]
+    assert href(pr=12, run=99) == "/admin/ops/cycle/99"      # #1133 slice 3: the page, not the PR
+    assert href(run=99) == "/admin/ops/cycle/99"
+    assert href(pr=12) == f"{REPO}/pull/12"                  # no run id, so no page to go to
     assert href() == ""
 
 
@@ -288,7 +299,9 @@ def test_no_row_string_reaches_an_href():
              live=True, shipped=[dict(_merged(5), url=evil, html_url=evil)],
              failed=[dict(_fail(1, "z"), run="1/../x", html_url=evil)])
     hrefs = [r["href"] for k in ("agents", "workflows", "issues") for r in A.build(o, LINKS, k)["rows"]]
-    assert hrefs and all(h == "" or h.startswith(REPO + "/") for h in hrefs), hrefs
+    # the only in-app link is the cycle page, and only as `/admin/ops/cycle/<digits>`
+    assert hrefs and all(h == "" or h.startswith(REPO + "/") or re.fullmatch(r"/admin/ops/cycle/[1-9][0-9]*", h)
+                         for h in hrefs), hrefs
     assert not any("javascript" in h or ".." in h or " " in h for h in hrefs)
     wf = {r["title"]: r["href"] for r in A.build(o, LINKS, "workflows")["rows"]}
     assert wf.pop("a") == f"{REPO}/actions/workflows/a.yml"
@@ -454,7 +467,8 @@ def test_on_the_real_committed_data_every_href_is_this_repos_and_no_row_has_a_ba
         assert set(d) == KEYS and d["state"] == "ok" and d["error"] is False, key
         assert 1 <= len(d["rows"]) <= A.ROWS
         for r in d["rows"]:
-            assert r["href"] == "" or r["href"].startswith("https://github.com/mahAnuj/astro-ai/"), r
+            assert (r["href"] == "" or r["href"].startswith("https://github.com/mahAnuj/astro-ai/")
+                    or re.fullmatch(r"/admin/ops/cycle/[1-9][0-9]*", r["href"])), r
             assert ops_data._ist(r["iso"]) is not None and r["when"] != "age unknown", r
             assert 0 < len(r["title"]) <= A.TITLE_MAX and len(r["subtitle"]) <= A.SUB_MAX
         isos = [r["iso"] for r in d["rows"]]

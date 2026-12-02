@@ -215,7 +215,7 @@ def test_every_row_has_a_state_word_a_type_chip_a_time_and_a_repo_link(monkeypat
         assert re.search(r'<span class="chip">(Agent|Workflow|Issue)</span>', body)
         assert re.search(r'<time class="ra-t" datetime="\d{4}-\d\d-\d\dT[\d:]+Z" title="[^"]+ IST">[^<]+</time>', body)
         href = re.search(r'<a href="([^"]+)">', body)
-        assert href and href.group(1).startswith(REPO), body
+        assert href and (href.group(1).startswith(REPO) or re.fullmatch(r"/admin/ops/cycle/[1-9][0-9]*", href.group(1))), body
 
 
 def test_the_state_words_are_written_out_for_each_kind_of_row(monkeypatch):
@@ -226,7 +226,7 @@ def test_the_state_words_are_written_out_for_each_kind_of_row(monkeypatch):
     got = [(s, re.search(r'<span class="lw">([^<]+)</span>', b).group(1)) for s, b in rows]
     assert got == [("ok", "shipped"), ("bad", "failed"), ("watch", "PR open"), ("watch", "blocked")]
     assert 'href="https://github.com/mahAnuj/astro-ai/pull/7"' in rows[0][1]
-    assert 'href="https://github.com/mahAnuj/astro-ai/actions/runs/9"' in rows[1][1]
+    assert 'href="/admin/ops/cycle/9"' in rows[1][1]          # an agent-work cycle: its own page (#1133 slice 3)
     assert 'href="https://github.com/mahAnuj/astro-ai/issues/503"' in rows[3][1]
 
 

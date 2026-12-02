@@ -24,10 +24,10 @@ from __future__ import annotations
 import asyncio
 import json
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from astro_ai import agent_status, cache, events, feedback, ops_activity, ops_data, ops_kpis, ops_loop_health, ops_tabs, ops_trends, subscribers, users
+from astro_ai import agent_status, cache, events, feedback, ops_activity, ops_cycle, ops_data, ops_kpis, ops_loop_health, ops_tabs, ops_trends, subscribers, users
 from astro_ai.routes.deps import _lang, require_admin, templates
 
 router = APIRouter()
@@ -222,6 +222,11 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
         "by_area": I.get("by_area", {}),
         "by_type": I.get("by_type", {}),
     }
+    # The two "today" tiles link a row to its Cycle Detail page (#1133 slice 3a). COPIES,
+    # because the live rows come from a shared in-process cache; a row with no cycle page
+    # (a workflow run that is not agent-work) gets no `cycle` key and so no link.
+    full["today_shipped"] = ops_cycle.annotate(full["today_shipped"], L["rows"], "shipped")
+    full["today_failed"] = ops_cycle.annotate(full["today_failed"], L["rows"], "failed")
     # The KPI cards (#1133 slice 2a) are Overview's alone, so the other six tabs
     # do not pay for computing them. `build` never raises and reads nothing new.
     # `tab_links` is built once: the rail uses it and so do the trend rows' links,
@@ -262,6 +267,39 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
             "ops_json": json.dumps(client).replace("</", "<\\/"),
         },
     )
+
+
+@router.get("/admin/ops/cycle/{run_id}", response_class=HTMLResponse,
+            dependencies=[Depends(require_admin)])
+async def admin_ops_cycle(request: Request, run_id: str) -> HTMLResponse:
+    """One loop cycle, as the committed files record it (#1133 slice 3a).
+
+    Reads `loop.json` and `lessons.json` through `ops_data._fetch` and NOTHING else: not
+    `snapshot()` (up to three live GitHub reads on a cache miss), not `agent_status`, not
+    `ops_today`. So the page makes 0 GitHub API calls at request time and `_fetch`'s 300 s
+    cache serves it.
+
+    `run_id` is a STRING, parsed by `ops_cycle.parse_run_id`: declaring it `int` makes
+    FastAPI answer `/abc` with a 422 page, and the house rule is to degrade, never argue.
+    Auth is the dependency, so it runs before the id is looked at and an unauthenticated
+    probe cannot learn whether a run exists. A malformed id and an unknown id are both 404
+    (the global handler's page), and nothing from the URL is echoed.
+
+    An UNREADABLE `loop.json` is HTTP 200 with a short "unavailable" page, never a 503:
+    `http_errors` books every 5xx per route for the weekly production measurement, and a
+    raw.githubusercontent blip would count as a server error on an admin page. 404 means
+    "read fine, not there".
+    """
+    run = ops_cycle.parse_run_id(run_id)
+    if run is None:
+        raise HTTPException(status_code=404)
+    # Off the event loop: `_fetch` is blocking urllib at a 4 s timeout.
+    doc = await asyncio.to_thread(ops_data._fetch, "loop.json")
+    lessons = await asyncio.to_thread(ops_data._fetch, "lessons.json")
+    cycle = ops_cycle.build(run, doc, lessons)
+    if cycle["state"] == "notfound":
+        raise HTTPException(status_code=404)
+    return templates.TemplateResponse(request, "admin_ops_cycle.html", {"cycle": cycle})
 
 
 @router.get("/admin/subscribers", response_class=HTMLResponse, dependencies=[Depends(require_admin)])

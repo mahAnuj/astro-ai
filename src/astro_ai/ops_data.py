@@ -569,6 +569,20 @@ def _by_day_chart(by_day: list[dict], *, width: int = 700, plot_h: int = 110,
             "strip_top": strip_top, "strip_h": strip_h, "strip_mid": strip_top + strip_h / 2, "label_y": plot_h + 20, "cols": cols}
 
 
+#: loop.json fields that only the cycle detail page reads (#1133 slice 3; the collector
+#: fields land in 3b). `_loop_view` spreads `**r` into the rows the Runs tab serialises as
+#: its `cycles` blob, so a new field there is paid per row on every Runs load: a 10-field
+#: block on the 478 merged rows measured +197,414 B (+52%) on that blob. They are stripped
+#: below, and `ops_cycle` reads them from the file itself. `ops_cycle.SECTIONS` says how
+#: each is shown and `tests/test_ops_cycle.py` asserts the two agree; 3b's collector test
+#: asserts its `EVIDENCE_FIELDS` equals this.
+EVIDENCE_KEYS = frozenset({
+    "pr_head_sha", "merge_sha", "merged_at", "merged_by", "merge_via", "chief_cleared",
+    "qa_verdict_sha", "qa_verdict_id", "qa_verdict_at", "qa_verdict_by",
+    "verify_run", "verify_conclusion", "verify_at",
+})
+
+
 def _loop_view(doc: dict | None, today_ist: str,
                live_today: dict | None = None,
                *, fell_back: bool = False,
@@ -629,7 +643,7 @@ def _loop_view(doc: dict | None, today_ist: str,
         started = _ist(r.get("started"))
         date = r.get("date")
         rows.append({
-            **r,
+            **{k: v for k, v in r.items() if k not in EVIDENCE_KEYS},
             "date_ist": (started.strftime("%Y-%m-%d") if started
                          else date if isinstance(date, str) else None),
             "time_ist": started.strftime("%H:%M") if started else "—",
