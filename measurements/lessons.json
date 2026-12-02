@@ -1,24 +1,8 @@
 {
- "generated_at": "2026-12-02T05:15:55Z",
+ "generated_at": "2026-12-02T07:04:31Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 642,
-    "at": "2026-11-02T12:46:46Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/642#issuecomment-6577506479",
-    "summary": "QA: FAIL \u2014 verified at `95df052b7460a49b3de8a1a518850c1a6b4ae9ba` Fix reproduces-and-resolves the #616 defect (14 new tests pass, 3 mutation rows go red by hand-applied mutation, gates pass), but: (A) the older CONFLICTING arm under 'elif not checks:' in detect_stalls.py is now dead code and its com",
-    "themes": []
-   },
-   {
-    "number": 675,
-    "at": "2026-11-02T13:38:06Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/675#issuecomment-6578589618",
-    "summary": "QA: FAIL \u2014 verified at `e6a1d1de3a5842b510ab42cff82da9d14fc7fbb1` FAIL (qa:in-cycle, judge-only round \u2014 no push attempted). Executed on head e6a1d1de: uv run pytest 1925 passed/0 failed on the branch; 1946 passed on a scratch merge with origin/main 955587f (clean merge). verify_workflows 19 files, v",
-    "themes": [
-     "copy"
-    ]
-   },
    {
     "number": 675,
     "at": "2026-11-02T17:03:57Z",
@@ -1001,23 +985,15 @@
     "sha": "b500fd9"
    }
   ],
-  "ops_findings": [
-   {
-    "kind": "loop-starved",
-    "level": "amber",
-    "title": "2 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-01T23:29, 2026-12-02T03:56. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
-    "where": "/admin/ops"
-   }
-  ]
+  "ops_findings": []
  },
  "error_themes": {
   "grounding": 30,
   "regression": 26,
   "tests": 23,
   "tokens": 12,
-  "copy": 11,
   "security": 11,
+  "copy": 10,
   "i18n": 8,
   "performance": 5
  },
