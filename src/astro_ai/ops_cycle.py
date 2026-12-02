@@ -14,10 +14,12 @@ THREE STATES, `state`: `ok`; `notfound` (loop.json read, rows is a list, no agen
 has this run: the route answers 404); `unavailable` (loop.json unreadable: the route answers
 200 with a short page, never a 5xx, which `http_errors` would book against the route).
 
-MISSING IS NEVER INFERRED. Each EVIDENCE field reads in one of FOUR kinds, each its own word:
+MISSING IS NEVER INFERRED. Each EVIDENCE field reads in one of FIVE kinds, each its own word:
   value       the file holds a well-formed value
   absent      the key is not in the row: "not collected for this cycle" (the collector has
-              not written it; before 3b that is every real row)
+              not written it yet: a PR that is still open, or not collected so far)
+  na          the cycle has no PR (3b, #1652): evidence belongs to a PR, so there is nothing to
+              collect; "not applicable", never "not collected"
   null        the key is there and null: "none on record" (read, none found)
   unreadable  the key holds something that fails its check (a SHA that is not 40 lowercase
               hex, a login outside GitHub's alphabet, a non-bool flag): never shown, never
@@ -45,7 +47,8 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from astro_ai.ops_activity import (
-    _KIND_LABELS, _OUTCOMES, _actions_run_url, _issue_url, _pos_int, _pull_url, _stamp, _text,
+    RUN_ID_DIGITS, _KIND_LABELS, _OUTCOMES, _actions_run_url, _cycle_id, _issue_url, _pos_int,
+    _pull_url, _stamp, _text,
 )
 from astro_ai.ops_data import GH_REPO, _dict_rows, _ist
 from astro_ai.ops_loop_health import _word
@@ -55,7 +58,7 @@ log = logging.getLogger(__name__)
 RELATED = 10
 QA_EVENTS = 5
 
-_RUN_ID = re.compile(r"[1-9][0-9]{0,17}")
+_RUN_ID = re.compile(rf"[1-9][0-9]{{0,{RUN_ID_DIGITS - 1}}}")
 _SHA = re.compile(r"[0-9a-f]{40}")
 _LOGIN = re.compile(r"[A-Za-z0-9-]{1,39}(\[bot\])?")
 _CONCL = re.compile(r"[a-z_]{1,24}")
@@ -65,8 +68,9 @@ _COMMENT_URL = re.compile(re.escape(_issue_url(1)[:-1]) + r"(\d+)#issuecomment-\
 
 #: The three missing words. Distinct on purpose: "not collected" is the collector's gap,
 #: "none on record" is a read that found nothing, "unreadable" is a value the file holds
-#: and this page refuses to show.
+#: and this page refuses to show. `NA` is not a missing word: nothing is owed (no PR).
 ABSENT = "missing: not collected for this cycle"
+NA = "not applicable: this cycle has no PR"
 NULL = "missing: none on record"
 UNREADABLE = "missing: unreadable value in the file"
 NO_TIME = "no readable time"
@@ -141,7 +145,7 @@ def _kind_of(r: dict) -> str | None:
 
 
 def _is_cycle(r) -> bool:
-    return isinstance(r, dict) and r.get("workflow") == "agent-work" and _pos_int(r.get("run")) is not None
+    return isinstance(r, dict) and r.get("workflow") == "agent-work" and _cycle_id(r.get("run")) is not None
 
 
 def cycle_for_pr(rows) -> dict[int, int]:
@@ -198,7 +202,12 @@ def _missing(key, label, kind, text) -> dict:
 
 
 def _one_field(r: dict, key: str, label: str, check: str, now) -> dict:
-    """One evidence field in exactly one of its four kinds; never raises."""
+    """One evidence field in exactly one of its five kinds; never raises."""
+    if _pos_int(r.get("pr")) is None:
+        # Evidence belongs to a PR. A cycle with none has nothing to collect, so "not
+        # collected" would be a claim that the collector still owes it one (#1652). A value
+        # found on such a row is not shown either; the collector's validator forbids one.
+        return _field(key, label, "na", "info", "not applicable", NA)
     if key not in r:
         return _missing(key, label, "absent", ABSENT)
     v = r[key]

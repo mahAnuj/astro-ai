@@ -13,6 +13,7 @@ import copy
 import json
 import os
 import re
+from pathlib import Path
 from datetime import datetime, timezone
 
 import pytest
@@ -171,6 +172,47 @@ def test_no_duplicate_means_no_duplicate_note():
 def test_a_cycle_with_no_pr_says_merge_and_qa_evidence_do_not_apply():
     d = _build(_row(pr=None, pr_merged=None))
     assert any("no PR" in n for n in d["notes"])
+    # #1652: and every one of the 13 rows agrees, in its own word. "not collected" would say
+    # the collector still owes the cycle a reading.
+    fields = [f for sec in d["evidence"]["sections"] for f in sec["rows"]]
+    assert len(fields) == 13
+    assert {f["kind"] for f in fields} == {"na"}
+    assert {f["text"] for f in fields} == {"not applicable: this cycle has no PR"}
+    assert {(f["state"], f["word"]) for f in fields} == {("info", "not applicable")}
+    assert ABSENT not in _flat(d["evidence"]) and "not collected" not in _flat(d["evidence"])
+
+
+def test_a_value_found_on_a_row_with_no_pr_is_not_shown():
+    d = _build(_row(pr=None, pr_merged=None, **VALID))
+    fields = [f for sec in d["evidence"]["sections"] for f in sec["rows"]]
+    assert {f["kind"] for f in fields} == {"na"}
+    assert SHA_HEAD not in _flat(d["evidence"]) and all(f["href"] == "" for f in fields)
+
+
+def test_a_pr_cycle_whose_evidence_is_not_collected_yet_still_says_so():
+    """na is for a cycle with no PR only: a real PR whose row lacks the keys is a gap."""
+    fields = [f for sec in _build(_row())["evidence"]["sections"] for f in sec["rows"]]
+    assert {f["kind"] for f in fields} == {"absent"}
+
+
+def test_the_run_id_digit_rule_is_one_constant_and_the_template_agrees():
+    from astro_ai import ops_activity
+    assert ops_activity.RUN_ID_DIGITS == 18
+    assert C.parse_run_id("9" * 18) == 10**18 - 1 and C.parse_run_id("9" * 19) is None
+    html = (Path(__file__).resolve().parent.parent / "src" / "astro_ai" / "templates"
+            / "admin_ops.html").read_text()
+    m = re.search(r"\^\[1-9\]\[0-9\]\{0,(\d+)\}\$/\.test\(s\) \? link\(\"/admin/ops/cycle/", html)
+    assert m and int(m.group(1)) == ops_activity.RUN_ID_DIGITS - 1
+
+
+def test_a_19_digit_agent_work_run_is_not_a_cycle_and_annotate_sets_no_cycle_on_it():
+    big = 10**18
+    rows = [_row(run=big), _row(run=big - 1, started="2026-11-28T09:00:00Z")]
+    assert C._is_cycle(rows[0]) is False and C._is_cycle(rows[1]) is True
+    assert C.cycle_for_pr(rows) == {600: big - 1}
+    out = C.annotate([{"run": big, "workflow": "agent-work"}, {"run": big - 1, "workflow": "agent-work"}],
+                     rows, "failed")
+    assert [r.get("cycle") for r in out] == [None, big - 1]
 
 
 def test_last_resort_returns_unavailable_with_every_key(monkeypatch):

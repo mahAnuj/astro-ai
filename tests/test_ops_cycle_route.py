@@ -207,3 +207,23 @@ def test_today_rows_are_annotated_as_copies_and_the_shared_rows_are_never_touche
     # copies: the cached lists the route was handed are byte-identical afterwards
     assert json.dumps([shipped, failed], sort_keys=True) == before
     assert all("cycle" not in r for r in shipped + failed)
+
+
+def test_a_no_pr_cycle_page_has_13_not_applicable_rows_and_no_not_collected(tmp_path, monkeypatch):
+    """#1652's own metric: `grep -c "not collected for this cycle"` was 13 on such a page."""
+    (tmp_path / "loop.json").write_text(json.dumps({"ok": True, "rows": [
+        _row(3003, pr=None, pr_merged=None, outcome="nothing"), _row(1001)]}))
+    (tmp_path / "lessons.json").write_text(json.dumps({"outcomes": []}))
+    monkeypatch.setenv("OPS_MEASUREMENTS_DIR", str(tmp_path))
+    ops_data._cache.clear()
+    ops_data._app_cache.clear()
+    r = _get("/admin/ops/cycle/3003")
+    assert r.status_code == 200
+    assert r.text.count("not collected for this cycle") == 0
+    assert r.text.count("not applicable: this cycle has no PR") == 13
+    assert r.text.count('data-kind="na"') == 13
+    # a PR cycle whose row lacks the keys is still a collector gap, 13 times
+    pr_page = _get("/admin/ops/cycle/1001").text
+    assert pr_page.count("not collected for this cycle") == 13 and "not applicable: this" not in pr_page
+    ops_data._cache.clear()
+    ops_data._app_cache.clear()

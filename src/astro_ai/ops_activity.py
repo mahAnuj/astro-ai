@@ -110,6 +110,17 @@ def _pos_int(v) -> int | None:
     return v if isinstance(v, int) and not isinstance(v, bool) and v > 0 else None
 
 
+#: How many digits a cycle id may have. `ops_cycle.parse_run_id` answers 404 beyond it, and
+#: `admin_ops.html`'s `cyc()` regex (`{0,17}`) repeats it, so a link made for a longer run id
+#: would be a link to a 404 (#1652). One constant: `ops_cycle` imports it from here.
+RUN_ID_DIGITS = 18
+
+
+def _cycle_id(v) -> int | None:
+    """`v` if it is a positive int the Cycle Detail route would accept, else None."""
+    return v if _pos_int(v) is not None and v < 10 ** RUN_ID_DIGITS else None
+
+
 def _pull_url(n: int) -> str:
     return f"https://github.com/{GH_REPO}/pull/{n}"
 
@@ -127,7 +138,7 @@ def _run_url(pr, run, workflow=None) -> str:
     place a cycle link is made (#1133 slice 3). Only an `agent-work` row has a cycle page
     (`ops_cycle._is_cycle`: a row of another workflow would 404), so any other row keeps the
     GitHub link. The path is spelled out here because `ops_cycle` imports this module."""
-    if _pos_int(run) and workflow == "agent-work":
+    if _cycle_id(run) and workflow == "agent-work":
         return f"/admin/ops/cycle/{run}"
     if _pos_int(pr):
         return _pull_url(pr)
