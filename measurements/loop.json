@@ -1,8 +1,118 @@
 {
-  "generated_at": "2026-12-02T13:57:59Z",
+  "generated_at": "2026-12-02T16:11:33Z",
   "rows": [
     {
       "owner_helped": null,
+      "run": 46915215787,
+      "workflow": "agent-work",
+      "date": "2026-12-02",
+      "started": "2026-12-02T15:29:30Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "minutes": 39.3,
+      "issue": 1518,
+      "pr": 1667,
+      "pr_merged": false,
+      "outcome": "pr open",
+      "attribution": "receipt",
+      "kind": "ranked",
+      "tokens_input": 166,
+      "tokens_output": 62214,
+      "tokens_cache_read": 4505068,
+      "tokens_cache_write": 353578,
+      "cost_list_usd": 2.093,
+      "model": "claude-sonnet-5-5",
+      "turns": 22,
+      "agents_called": {
+        "architect": 1,
+        "backend-engineer": 1,
+        "project-manager": 1,
+        "qa": 1
+      }
+    },
+    {
+      "owner_helped": false,
+      "run": 46905289040,
+      "workflow": "agent-work",
+      "date": "2026-12-02",
+      "started": "2026-12-02T14:40:13Z",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "minutes": 56.5,
+      "issue": 1662,
+      "pr": 1664,
+      "pr_merged": true,
+      "outcome": "shipped",
+      "attribution": "receipt",
+      "kind": "ranked",
+      "tokens_input": 220,
+      "tokens_output": 63746,
+      "tokens_cache_read": 6377755,
+      "tokens_cache_write": 504298,
+      "cost_list_usd": 2.6768,
+      "model": "claude-sonnet-5-5",
+      "turns": 21,
+      "agents_called": {
+        "architect": 1,
+        "backend-engineer": 1,
+        "project-manager": 1,
+        "qa": 1
+      },
+      "qa_verdict_sha": "4a850fbd53ddacbb76c6b0ddca92baa76cda3b90",
+      "qa_verdict_id": 7350604147,
+      "qa_verdict_at": "2026-12-02T15:36:09Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "4a850fbd53ddacbb76c6b0ddca92baa76cda3b90",
+      "merge_sha": "6d7b67e3ccfcfeafc56b9039b90a6794e08618bc",
+      "merged_at": "2026-12-02T15:44:29Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46918301911,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-02T15:51:12Z"
+    },
+    {
+      "owner_helped": false,
+      "run": 46898625880,
+      "workflow": "agent-work",
+      "date": "2026-12-02",
+      "started": "2026-12-02T14:05:32Z",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "minutes": 33.0,
+      "issue": 1133,
+      "pr": 1660,
+      "pr_merged": true,
+      "outcome": "shipped",
+      "attribution": "receipt",
+      "kind": "issue",
+      "tokens_input": 136,
+      "tokens_output": 40210,
+      "tokens_cache_read": 5010650,
+      "tokens_cache_write": 283074,
+      "cost_list_usd": 1.7227,
+      "model": "claude-sonnet-5-5",
+      "turns": 18,
+      "agents_called": {
+        "qa": 1
+      },
+      "qa_verdict_sha": "a2e835ad8425dca45e14113d52a2a934116edf9e",
+      "qa_verdict_id": 7348877143,
+      "qa_verdict_at": "2026-12-02T14:38:01Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "a2e835ad8425dca45e14113d52a2a934116edf9e",
+      "merge_sha": "18b97be579841bf28fd46989a486c75150b428f9",
+      "merged_at": "2026-12-02T14:38:24Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46904956372,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-02T14:44:41Z"
+    },
+    {
+      "owner_helped": false,
       "run": 46884355962,
       "workflow": "agent-work",
       "date": "2026-12-02",
@@ -12,22 +122,30 @@
       "minutes": 72.1,
       "issue": 1133,
       "pr": 1660,
-      "pr_merged": false,
-      "outcome": "pr open",
+      "pr_merged": true,
+      "outcome": "shipped",
       "attribution": "receipt",
       "kind": "ranked",
+      "turns": 21,
       "tokens_input": 309,
       "tokens_output": 157876,
       "tokens_cache_read": 15455801,
       "tokens_cache_write": 1364872,
       "cost_list_usd": 6.6711,
       "model": "claude-sonnet-5-5",
-      "turns": 21,
-      "agents_called": {
-        "architect": 1,
-        "backend-engineer": 1,
-        "project-manager": 1
-      }
+      "qa_verdict_sha": "a2e835ad8425dca45e14113d52a2a934116edf9e",
+      "qa_verdict_id": 7348877143,
+      "qa_verdict_at": "2026-12-02T14:38:01Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "a2e835ad8425dca45e14113d52a2a934116edf9e",
+      "merge_sha": "18b97be579841bf28fd46989a486c75150b428f9",
+      "merged_at": "2026-12-02T14:38:24Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46904956372,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-02T14:44:41Z"
     },
     {
       "owner_helped": null,
@@ -103,7 +221,20 @@
       "cost_list_usd": 0.3454,
       "model": "claude-sonnet-5-5",
       "turns": 18,
-      "agents_called": {}
+      "agents_called": {},
+      "qa_verdict_sha": "e45cba8683aac59659d8cf97706e0bccf9317170",
+      "qa_verdict_id": 7336634559,
+      "qa_verdict_at": "2026-12-02T06:06:03Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "e45cba8683aac59659d8cf97706e0bccf9317170",
+      "merge_sha": "3017cfb59188999af787dc962054ff64199e2e13",
+      "merged_at": "2026-12-02T06:06:22Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46822058320,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-02T06:12:22Z"
     },
     {
       "owner_helped": null,
@@ -155,7 +286,20 @@
       "turns": 19,
       "agents_called": {
         "project-manager": 1
-      }
+      },
+      "qa_verdict_sha": "e45cba8683aac59659d8cf97706e0bccf9317170",
+      "qa_verdict_id": 7336634559,
+      "qa_verdict_at": "2026-12-02T06:06:03Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "e45cba8683aac59659d8cf97706e0bccf9317170",
+      "merge_sha": "3017cfb59188999af787dc962054ff64199e2e13",
+      "merged_at": "2026-12-02T06:06:22Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46822058320,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-02T06:12:22Z"
     },
     {
       "owner_helped": false,
@@ -184,7 +328,20 @@
         "backend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "db92648f33e9d3c6f9c8e52e19b3b530d388a9e6",
+      "qa_verdict_id": 7336137408,
+      "qa_verdict_at": "2026-12-02T05:38:12Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "db92648f33e9d3c6f9c8e52e19b3b530d388a9e6",
+      "merge_sha": "51927f39926746a6dc7e373e418705262ad6441f",
+      "merged_at": "2026-12-02T05:47:09Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46819665338,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-02T05:52:50Z"
     },
     {
       "owner_helped": false,
@@ -210,7 +367,20 @@
       "turns": 23,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "5bfc8451ad0a4be3330b73155300f328ea5e95de",
+      "qa_verdict_id": 7335862279,
+      "qa_verdict_at": "2026-12-02T05:22:10Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "5bfc8451ad0a4be3330b73155300f328ea5e95de",
+      "merge_sha": "4cd30dd70471043bce984ef6cce01a1b5159f08b",
+      "merged_at": "2026-12-02T05:22:27Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46816643559,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-02T05:28:41Z"
     },
     {
       "owner_helped": null,
@@ -307,7 +477,20 @@
       "tokens_cache_read": 3850683,
       "tokens_cache_write": 750925,
       "cost_list_usd": 2.9302,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "5bfc8451ad0a4be3330b73155300f328ea5e95de",
+      "qa_verdict_id": 7335862279,
+      "qa_verdict_at": "2026-12-02T05:22:10Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "5bfc8451ad0a4be3330b73155300f328ea5e95de",
+      "merge_sha": "4cd30dd70471043bce984ef6cce01a1b5159f08b",
+      "merged_at": "2026-12-02T05:22:27Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46816643559,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-02T05:28:41Z"
     },
     {
       "owner_helped": null,
@@ -356,7 +539,20 @@
       "tokens_cache_read": 8551212,
       "tokens_cache_write": 364251,
       "cost_list_usd": 2.5799,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "e45cba8683aac59659d8cf97706e0bccf9317170",
+      "qa_verdict_id": 7336634559,
+      "qa_verdict_at": "2026-12-02T06:06:03Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "e45cba8683aac59659d8cf97706e0bccf9317170",
+      "merge_sha": "3017cfb59188999af787dc962054ff64199e2e13",
+      "merged_at": "2026-12-02T06:06:22Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46822058320,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-02T06:12:22Z"
     },
     {
       "owner_helped": false,
@@ -372,7 +568,20 @@
       "pr_merged": true,
       "outcome": "shipped",
       "attribution": "receipt",
-      "kind": "ranked"
+      "kind": "ranked",
+      "qa_verdict_sha": "e45cba8683aac59659d8cf97706e0bccf9317170",
+      "qa_verdict_id": 7336634559,
+      "qa_verdict_at": "2026-12-02T06:06:03Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "e45cba8683aac59659d8cf97706e0bccf9317170",
+      "merge_sha": "3017cfb59188999af787dc962054ff64199e2e13",
+      "merged_at": "2026-12-02T06:06:22Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46822058320,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-02T06:12:22Z"
     },
     {
       "owner_helped": null,
@@ -424,7 +633,20 @@
       "turns": 16,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "ad8adbed931f5739a7d0c38d2d5705fb6b87a3dd",
+      "qa_verdict_id": 7318060774,
+      "qa_verdict_at": "2026-12-01T16:42:01Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "ad8adbed931f5739a7d0c38d2d5705fb6b87a3dd",
+      "merge_sha": "2f24711b4e9288bfa8d076ce39895f793632fe74",
+      "merged_at": "2026-12-01T16:49:15Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46695808987,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-01T16:55:28Z"
     },
     {
       "owner_helped": false,
@@ -453,7 +675,20 @@
         "backend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "6efff9d909dc4f1f3264c7235adcf8ce6a6a54e9",
+      "qa_verdict_id": 7317876745,
+      "qa_verdict_at": "2026-12-01T16:36:07Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "6efff9d909dc4f1f3264c7235adcf8ce6a6a54e9",
+      "merge_sha": "749b98704e3e2c24a23707ef0dad084c1e741532",
+      "merged_at": "2026-12-01T16:44:59Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46694956525,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-01T16:50:32Z"
     },
     {
       "owner_helped": false,
@@ -481,7 +716,20 @@
         "architect": 1,
         "backend-engineer": 1,
         "project-manager": 1
-      }
+      },
+      "qa_verdict_sha": "ad8adbed931f5739a7d0c38d2d5705fb6b87a3dd",
+      "qa_verdict_id": 7318060774,
+      "qa_verdict_at": "2026-12-01T16:42:01Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "ad8adbed931f5739a7d0c38d2d5705fb6b87a3dd",
+      "merge_sha": "2f24711b4e9288bfa8d076ce39895f793632fe74",
+      "merged_at": "2026-12-01T16:49:15Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46695808987,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-01T16:55:28Z"
     },
     {
       "owner_helped": false,
@@ -510,7 +758,20 @@
         "backend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "acdf8746ce2b4c5eff7be66aa8739f0322dcb075",
+      "qa_verdict_id": 7314320196,
+      "qa_verdict_at": "2026-12-01T14:28:53Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "acdf8746ce2b4c5eff7be66aa8739f0322dcb075",
+      "merge_sha": "818bbabdd908bbb83dfb6fb1e53406d3831e3e3a",
+      "merged_at": "2026-12-01T14:37:59Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46669638947,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-01T14:43:45Z"
     },
     {
       "owner_helped": false,
@@ -539,7 +800,20 @@
         "frontend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "c2172e1cdaf7d6472ae69bb2057e9187008f268c",
+      "qa_verdict_id": 7313307190,
+      "qa_verdict_at": "2026-12-01T13:51:58Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "c2172e1cdaf7d6472ae69bb2057e9187008f268c",
+      "merge_sha": "1add62204bb67bbe6b54acf437c5933a6dc89ffe",
+      "merged_at": "2026-12-01T14:07:05Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46663749446,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-01T14:13:08Z"
     },
     {
       "owner_helped": false,
@@ -565,7 +839,20 @@
       "turns": 11,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "421f43f06b99c0d6df5c3d47233e0f1b126ee8d1",
+      "qa_verdict_id": 7311965692,
+      "qa_verdict_at": "2026-12-01T13:00:26Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "421f43f06b99c0d6df5c3d47233e0f1b126ee8d1",
+      "merge_sha": "35ad719a4cdbf643fd86e9c6abf402a51326a520",
+      "merged_at": "2026-12-01T13:09:30Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46653416236,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-01T13:15:02Z"
     },
     {
       "owner_helped": false,
@@ -588,7 +875,20 @@
       "tokens_cache_read": 9382346,
       "tokens_cache_write": 930208,
       "cost_list_usd": 4.7637,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "421f43f06b99c0d6df5c3d47233e0f1b126ee8d1",
+      "qa_verdict_id": 7311965692,
+      "qa_verdict_at": "2026-12-01T13:00:26Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "421f43f06b99c0d6df5c3d47233e0f1b126ee8d1",
+      "merge_sha": "35ad719a4cdbf643fd86e9c6abf402a51326a520",
+      "merged_at": "2026-12-01T13:09:30Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46653416236,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-01T13:15:02Z"
     },
     {
       "owner_helped": null,
@@ -685,7 +985,20 @@
       "tokens_cache_read": 4503428,
       "tokens_cache_write": 534073,
       "cost_list_usd": 2.4418,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "f78cc7f939c510cd1e26521e4a70829ce989cc16",
+      "qa_verdict_id": 7302310479,
+      "qa_verdict_at": "2026-12-01T05:56:57Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "f78cc7f939c510cd1e26521e4a70829ce989cc16",
+      "merge_sha": "92a526814de006de15555f8ff9afbec8307ab938",
+      "merged_at": "2026-12-01T06:04:23Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46587645532,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-01T06:10:35Z"
     },
     {
       "owner_helped": false,
@@ -714,7 +1027,20 @@
         "frontend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "160915ef4b20e6de8ae308c258c435abd626b338",
+      "qa_verdict_id": 7301343418,
+      "qa_verdict_at": "2026-12-01T05:01:25Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "160915ef4b20e6de8ae308c258c435abd626b338",
+      "merge_sha": "62c8ec1ad82f52fa52a997d2ba8110bc639699c3",
+      "merged_at": "2026-12-01T05:09:08Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46580862052,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-01T05:15:04Z"
     },
     {
       "owner_helped": null,
@@ -889,7 +1215,20 @@
       "tokens_cache_read": 4637741,
       "tokens_cache_write": 665281,
       "cost_list_usd": 2.8477,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "ef89bf410380a070cb3f4b40a388aaf48bce3a8f",
+      "qa_verdict_id": 7269177307,
+      "qa_verdict_at": "2026-11-30T04:53:57Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "ef89bf410380a070cb3f4b40a388aaf48bce3a8f",
+      "merge_sha": "eef63b51a4205099baff3b0f04c389a33bba781a",
+      "merged_at": "2026-11-30T05:01:42Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46356903707,
+      "verify_conclusion": "failure",
+      "verify_at": "2026-11-30T05:08:42Z"
     },
     {
       "owner_helped": null,
@@ -991,7 +1330,20 @@
       "tokens_cache_read": 5968585,
       "tokens_cache_write": 523123,
       "cost_list_usd": 2.8615,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "a79b18afc343c650145a8a0ddf93f0706ab60c85",
+      "qa_verdict_id": 7261653729,
+      "qa_verdict_at": "2026-11-29T19:54:27Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "a79b18afc343c650145a8a0ddf93f0706ab60c85",
+      "merge_sha": "44c6c6252d4e2d4a65890a8505a01ea48a69ef95",
+      "merged_at": "2026-11-29T20:01:11Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46304109134,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T20:07:17Z"
     },
     {
       "owner_helped": null,
@@ -1041,7 +1393,20 @@
       "turns": 18,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "8cdfef50dccc4883d0143a47431589d23dc81666",
+      "qa_verdict_id": 7260482031,
+      "qa_verdict_at": "2026-11-29T18:26:17Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "8cdfef50dccc4883d0143a47431589d23dc81666",
+      "merge_sha": "e6d6a51e639e0364a271ababfa9a2631bc054929",
+      "merged_at": "2026-11-29T18:26:34Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46295251777,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T18:32:02Z"
     },
     {
       "owner_helped": false,
@@ -1062,7 +1427,20 @@
         "architect": 1,
         "backend-engineer": 1,
         "project-manager": 1
-      }
+      },
+      "qa_verdict_sha": "8cdfef50dccc4883d0143a47431589d23dc81666",
+      "qa_verdict_id": 7260482031,
+      "qa_verdict_at": "2026-11-29T18:26:17Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "8cdfef50dccc4883d0143a47431589d23dc81666",
+      "merge_sha": "e6d6a51e639e0364a271ababfa9a2631bc054929",
+      "merged_at": "2026-11-29T18:26:34Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46295251777,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T18:32:02Z"
     },
     {
       "owner_helped": null,
@@ -1119,7 +1497,20 @@
         "backend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "af1447b2898abe5d307fb13ca24f91d7755dcbc3",
+      "qa_verdict_id": 7256673010,
+      "qa_verdict_at": "2026-11-29T13:37:04Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "af1447b2898abe5d307fb13ca24f91d7755dcbc3",
+      "merge_sha": "be8e7064c72d33153d58f947d96d027230236387",
+      "merged_at": "2026-11-29T13:45:05Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46269110660,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T13:50:51Z"
     },
     {
       "owner_helped": false,
@@ -1145,7 +1536,20 @@
       "turns": 13,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "bccee4c8fc98478d1a52d0d6bce2caba037344cf",
+      "qa_verdict_id": 7256021040,
+      "qa_verdict_at": "2026-11-29T12:43:44Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "bccee4c8fc98478d1a52d0d6bce2caba037344cf",
+      "merge_sha": "15b7b88db163d48ae89b91a4a5c3c175ef9cf07b",
+      "merged_at": "2026-11-29T12:44:00Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46263809409,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T12:49:45Z"
     },
     {
       "owner_helped": false,
@@ -1168,7 +1572,20 @@
       "tokens_cache_read": 4119319,
       "tokens_cache_write": 387471,
       "cost_list_usd": 1.984,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "8b651c5a1c978738ba909ec049d73c37b1886202",
+      "qa_verdict_id": 7255700860,
+      "qa_verdict_at": "2026-11-29T12:17:08Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "8b651c5a1c978738ba909ec049d73c37b1886202",
+      "merge_sha": "ec358c63889b2626ffc2e72038eeae3b3af8f7ab",
+      "merged_at": "2026-11-29T12:25:35Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": null,
+      "chief_cleared": false,
+      "verify_run": null,
+      "verify_conclusion": null,
+      "verify_at": null
     },
     {
       "owner_helped": false,
@@ -1191,7 +1608,20 @@
       "tokens_cache_read": 5382128,
       "tokens_cache_write": 908355,
       "cost_list_usd": 3.7107,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "bccee4c8fc98478d1a52d0d6bce2caba037344cf",
+      "qa_verdict_id": 7256021040,
+      "qa_verdict_at": "2026-11-29T12:43:44Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "bccee4c8fc98478d1a52d0d6bce2caba037344cf",
+      "merge_sha": "15b7b88db163d48ae89b91a4a5c3c175ef9cf07b",
+      "merged_at": "2026-11-29T12:44:00Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46263809409,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T12:49:45Z"
     },
     {
       "owner_helped": null,
@@ -1241,7 +1671,20 @@
       "turns": 13,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "a9bc2cbfd0d7d17944a24307327bc28bf4245d1b",
+      "qa_verdict_id": 7251436410,
+      "qa_verdict_at": "2026-11-29T05:44:56Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "a9bc2cbfd0d7d17944a24307327bc28bf4245d1b",
+      "merge_sha": "c4cbaff990692d594c323abde021e7297e15abe2",
+      "merged_at": "2026-11-29T05:51:59Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46230972047,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T05:57:56Z"
     },
     {
       "owner_helped": false,
@@ -1267,7 +1710,20 @@
       "turns": 10,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "b2af9c97536fdcdf5fe39c5a589956465e542791",
+      "qa_verdict_id": 7251102038,
+      "qa_verdict_at": "2026-11-29T05:11:12Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "b2af9c97536fdcdf5fe39c5a589956465e542791",
+      "merge_sha": "ae808a2aaeb502168921424e02d549ce3d08b587",
+      "merged_at": "2026-11-29T05:11:28Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46228057841,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T05:17:09Z"
     },
     {
       "owner_helped": false,
@@ -1290,7 +1746,20 @@
       "tokens_cache_read": 6948768,
       "tokens_cache_write": 767704,
       "cost_list_usd": 3.5582,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "a9bc2cbfd0d7d17944a24307327bc28bf4245d1b",
+      "qa_verdict_id": 7251436410,
+      "qa_verdict_at": "2026-11-29T05:44:56Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "a9bc2cbfd0d7d17944a24307327bc28bf4245d1b",
+      "merge_sha": "c4cbaff990692d594c323abde021e7297e15abe2",
+      "merged_at": "2026-11-29T05:51:59Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46230972047,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T05:57:56Z"
     },
     {
       "owner_helped": false,
@@ -1313,7 +1782,20 @@
       "tokens_cache_read": 2762894,
       "tokens_cache_write": 641185,
       "cost_list_usd": 2.5767,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "b2af9c97536fdcdf5fe39c5a589956465e542791",
+      "qa_verdict_id": 7251102038,
+      "qa_verdict_at": "2026-11-29T05:11:12Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "b2af9c97536fdcdf5fe39c5a589956465e542791",
+      "merge_sha": "ae808a2aaeb502168921424e02d549ce3d08b587",
+      "merged_at": "2026-11-29T05:11:28Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46228057841,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T05:17:09Z"
     },
     {
       "owner_helped": false,
@@ -1336,7 +1818,20 @@
       "tokens_cache_read": 6228908,
       "tokens_cache_write": 448231,
       "cost_list_usd": 2.6529,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "0fabbcaea7a222fb0bc08ebb6cff7667cfbb5dc7",
+      "qa_verdict_id": 7249305457,
+      "qa_verdict_at": "2026-11-29T02:14:57Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "0fabbcaea7a222fb0bc08ebb6cff7667cfbb5dc7",
+      "merge_sha": "e8779affeef710446939d97e3007fcb5c306be45",
+      "merged_at": "2026-11-29T02:23:31Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46215578752,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T02:28:57Z"
     },
     {
       "owner_helped": false,
@@ -1362,7 +1857,20 @@
       "turns": 16,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "de1fd0a384ea0060bb6defac433b93fde52bafde",
+      "qa_verdict_id": 7248843063,
+      "qa_verdict_at": "2026-11-29T01:31:54Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "de1fd0a384ea0060bb6defac433b93fde52bafde",
+      "merge_sha": "f514aeba3c91b960eef3fefd2eeec300ff841d92",
+      "merged_at": "2026-11-29T01:39:42Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46212203007,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T01:45:26Z"
     },
     {
       "owner_helped": false,
@@ -1385,7 +1893,20 @@
       "tokens_cache_read": 3895290,
       "tokens_cache_write": 644305,
       "cost_list_usd": 2.6668,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "de1fd0a384ea0060bb6defac433b93fde52bafde",
+      "qa_verdict_id": 7248843063,
+      "qa_verdict_at": "2026-11-29T01:31:54Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "de1fd0a384ea0060bb6defac433b93fde52bafde",
+      "merge_sha": "f514aeba3c91b960eef3fefd2eeec300ff841d92",
+      "merged_at": "2026-11-29T01:39:42Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46212203007,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T01:45:26Z"
     },
     {
       "owner_helped": null,
@@ -1409,7 +1930,20 @@
       "cost_list_usd": 0.3456,
       "model": "claude-sonnet-5-5",
       "turns": 17,
-      "agents_called": {}
+      "agents_called": {},
+      "qa_verdict_sha": "b432ad2b093e2c3466caa2c04306518e40c84d4e",
+      "qa_verdict_id": 7247925317,
+      "qa_verdict_at": "2026-11-29T00:10:20Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "b432ad2b093e2c3466caa2c04306518e40c84d4e",
+      "merge_sha": "d505cd5a4daf64e575624c6598661f0d8037a846",
+      "merged_at": "2026-11-29T00:12:12Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": true,
+      "verify_run": 46205252634,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T00:18:09Z"
     },
     {
       "owner_helped": null,
@@ -1461,7 +1995,20 @@
         "architect": 1,
         "backend-engineer": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "b432ad2b093e2c3466caa2c04306518e40c84d4e",
+      "qa_verdict_id": 7247925317,
+      "qa_verdict_at": "2026-11-29T00:10:20Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "b432ad2b093e2c3466caa2c04306518e40c84d4e",
+      "merge_sha": "d505cd5a4daf64e575624c6598661f0d8037a846",
+      "merged_at": "2026-11-29T00:12:12Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": true,
+      "verify_run": 46205252634,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T00:18:09Z"
     },
     {
       "owner_helped": false,
@@ -1484,7 +2031,20 @@
       "tokens_cache_read": 4694545,
       "tokens_cache_write": 373888,
       "cost_list_usd": 2.1186,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "583ef79aa45cfed23b30587d3545ec7bc2b8cacf",
+      "qa_verdict_id": 7246841627,
+      "qa_verdict_at": "2026-11-28T22:35:20Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "583ef79aa45cfed23b30587d3545ec7bc2b8cacf",
+      "merge_sha": "adb966f4bdc0ba6e0801152ba1bf3c8753a41d8e",
+      "merged_at": "2026-11-28T22:43:03Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46198047801,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T22:48:46Z"
     },
     {
       "owner_helped": false,
@@ -1510,7 +2070,20 @@
       "turns": 14,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "d3a602dbffe3802a931d8bc41d2a97750fe230db",
+      "qa_verdict_id": 7246388117,
+      "qa_verdict_at": "2026-11-28T21:56:55Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "d3a602dbffe3802a931d8bc41d2a97750fe230db",
+      "merge_sha": "c034dfa68aee12694bc5ef6b533370e1ef3c0b7f",
+      "merged_at": "2026-11-28T21:57:11Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46194173513,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T22:02:41Z"
     },
     {
       "owner_helped": false,
@@ -1533,7 +2106,20 @@
       "tokens_cache_read": 7910581,
       "tokens_cache_write": 1522471,
       "cost_list_usd": 5.818,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "b432ad2b093e2c3466caa2c04306518e40c84d4e",
+      "qa_verdict_id": 7247925317,
+      "qa_verdict_at": "2026-11-29T00:10:20Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "b432ad2b093e2c3466caa2c04306518e40c84d4e",
+      "merge_sha": "d505cd5a4daf64e575624c6598661f0d8037a846",
+      "merged_at": "2026-11-29T00:12:12Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": true,
+      "verify_run": 46205252634,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-29T00:18:09Z"
     },
     {
       "owner_helped": false,
@@ -1556,7 +2142,20 @@
       "tokens_cache_read": 3700564,
       "tokens_cache_write": 538329,
       "cost_list_usd": 2.368,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "d3a602dbffe3802a931d8bc41d2a97750fe230db",
+      "qa_verdict_id": 7246388117,
+      "qa_verdict_at": "2026-11-28T21:56:55Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "d3a602dbffe3802a931d8bc41d2a97750fe230db",
+      "merge_sha": "c034dfa68aee12694bc5ef6b533370e1ef3c0b7f",
+      "merged_at": "2026-11-28T21:57:11Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46194173513,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T22:02:41Z"
     },
     {
       "owner_helped": null,
@@ -1606,7 +2205,20 @@
       "turns": 13,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "7e2492545e4214ddcd32db042a932a6da1039881",
+      "qa_verdict_id": 7243657907,
+      "qa_verdict_at": "2026-11-28T18:15:55Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "7e2492545e4214ddcd32db042a932a6da1039881",
+      "merge_sha": "fb24ce9638cac65cac9cdbf7d350f5179f7825bf",
+      "merged_at": "2026-11-28T18:16:11Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46174935335,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T18:21:35Z"
     },
     {
       "owner_helped": false,
@@ -1635,7 +2247,20 @@
         "backend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "c38f0695a7f2c6806d68062295958f7789bf6fa8",
+      "qa_verdict_id": 7243498814,
+      "qa_verdict_at": "2026-11-28T18:03:43Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "c38f0695a7f2c6806d68062295958f7789bf6fa8",
+      "merge_sha": "89fb78a89b283b796541a7f75c31a9d15697d8d3",
+      "merged_at": "2026-11-28T18:12:02Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46174549483,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T18:18:02Z"
     },
     {
       "owner_helped": false,
@@ -1658,7 +2283,20 @@
       "tokens_cache_read": 2389789,
       "tokens_cache_write": 651418,
       "cost_list_usd": 2.3967,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "7e2492545e4214ddcd32db042a932a6da1039881",
+      "qa_verdict_id": 7243657907,
+      "qa_verdict_at": "2026-11-28T18:15:55Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "7e2492545e4214ddcd32db042a932a6da1039881",
+      "merge_sha": "fb24ce9638cac65cac9cdbf7d350f5179f7825bf",
+      "merged_at": "2026-11-28T18:16:11Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46174935335,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T18:21:35Z"
     },
     {
       "owner_helped": false,
@@ -1684,7 +2322,20 @@
       "turns": 14,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "f4d6ba64857929fe8dfe5f89a2dfd071ab0d4157",
+      "qa_verdict_id": 7241630017,
+      "qa_verdict_at": "2026-11-28T15:39:04Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "f4d6ba64857929fe8dfe5f89a2dfd071ab0d4157",
+      "merge_sha": "e1322005f86eb8c208b051461474bbb06042aea0",
+      "merged_at": "2026-11-28T15:47:12Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46161694859,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T15:52:53Z"
     },
     {
       "owner_helped": false,
@@ -1713,7 +2364,20 @@
         "backend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "f4d6ba64857929fe8dfe5f89a2dfd071ab0d4157",
+      "qa_verdict_id": 7241630017,
+      "qa_verdict_at": "2026-11-28T15:39:04Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "f4d6ba64857929fe8dfe5f89a2dfd071ab0d4157",
+      "merge_sha": "e1322005f86eb8c208b051461474bbb06042aea0",
+      "merged_at": "2026-11-28T15:47:12Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46161694859,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T15:52:53Z"
     },
     {
       "owner_helped": false,
@@ -1742,7 +2406,20 @@
         "backend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "40053b08ac8a0e85268977069b1fc3ae2674a1f3",
+      "qa_verdict_id": 7240406401,
+      "qa_verdict_at": "2026-11-28T14:05:16Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "40053b08ac8a0e85268977069b1fc3ae2674a1f3",
+      "merge_sha": "a6d0d55bf04065c7b0726dd991a70ad851ac5290",
+      "merged_at": "2026-11-28T14:12:19Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46153453448,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T14:18:49Z"
     },
     {
       "owner_helped": false,
@@ -1771,7 +2448,20 @@
         "backend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "7049fc37b6440ffa762a098edf9fc92f7c89256f",
+      "qa_verdict_id": 7239747008,
+      "qa_verdict_at": "2026-11-28T13:10:29Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "7049fc37b6440ffa762a098edf9fc92f7c89256f",
+      "merge_sha": "a90a112800edd2211fcadf91b7be68eb27563a66",
+      "merged_at": "2026-11-28T13:17:41Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46148898577,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T13:23:40Z"
     },
     {
       "owner_helped": false,
@@ -1797,7 +2487,20 @@
       "turns": 15,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "aa8437a84c9e307f5be7050a269abaa93e1f2217",
+      "qa_verdict_id": 7239572225,
+      "qa_verdict_at": "2026-11-28T12:56:17Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "aa8437a84c9e307f5be7050a269abaa93e1f2217",
+      "merge_sha": "fa07e16c787153100522e4c0c68a9bbb273541c9",
+      "merged_at": "2026-11-28T12:56:33Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46147129334,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T13:02:34Z"
     },
     {
       "owner_helped": null,
@@ -1872,7 +2575,20 @@
       "tokens_cache_read": 4786454,
       "tokens_cache_write": 653018,
       "cost_list_usd": 2.8404,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "aa8437a84c9e307f5be7050a269abaa93e1f2217",
+      "qa_verdict_id": 7239572225,
+      "qa_verdict_at": "2026-11-28T12:56:17Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "aa8437a84c9e307f5be7050a269abaa93e1f2217",
+      "merge_sha": "fa07e16c787153100522e4c0c68a9bbb273541c9",
+      "merged_at": "2026-11-28T12:56:33Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46147129334,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T13:02:34Z"
     },
     {
       "owner_helped": false,
@@ -1901,7 +2617,20 @@
         "backend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "e5fc6b73c3eb4a54576b090b38f7a3d8c895fcc4",
+      "qa_verdict_id": 7238398187,
+      "qa_verdict_at": "2026-11-28T11:12:31Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "e5fc6b73c3eb4a54576b090b38f7a3d8c895fcc4",
+      "merge_sha": "d9d95a1e07bc6489adb56ffb2817a26157b8f1c3",
+      "merged_at": "2026-11-28T11:20:37Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46139436740,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T11:26:21Z"
     },
     {
       "owner_helped": null,
@@ -1951,7 +2680,20 @@
       "turns": 16,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "2fd2bd782f0ba21eb2ff8393fbf70f7fa036e76d",
+      "qa_verdict_id": 7235250285,
+      "qa_verdict_at": "2026-11-28T06:22:09Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "2fd2bd782f0ba21eb2ff8393fbf70f7fa036e76d",
+      "merge_sha": "2b578b0bfaeb1d670a29ac290726e7d3c1a6ae6f",
+      "merged_at": "2026-11-28T06:29:52Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46116869156,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T06:35:35Z"
     },
     {
       "owner_helped": null,
@@ -2004,7 +2746,20 @@
         "backend-engineer": 1,
         "project-manager": 1,
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "bec1ba57073861b10f38ed8842264f2892009a1f",
+      "qa_verdict_id": 7235166919,
+      "qa_verdict_at": "2026-11-28T06:14:14Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "bec1ba57073861b10f38ed8842264f2892009a1f",
+      "merge_sha": "cb2b0a74cf56c87485b3bf2de5c35a944ec7d1f9",
+      "merged_at": "2026-11-28T06:21:51Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46116262542,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T06:27:35Z"
     },
     {
       "owner_helped": false,
@@ -2027,7 +2782,20 @@
       "tokens_cache_read": 3878096,
       "tokens_cache_write": 662331,
       "cost_list_usd": 2.7507,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "2fd2bd782f0ba21eb2ff8393fbf70f7fa036e76d",
+      "qa_verdict_id": 7235250285,
+      "qa_verdict_at": "2026-11-28T06:22:09Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "2fd2bd782f0ba21eb2ff8393fbf70f7fa036e76d",
+      "merge_sha": "2b578b0bfaeb1d670a29ac290726e7d3c1a6ae6f",
+      "merged_at": "2026-11-28T06:29:52Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46116869156,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T06:35:35Z"
     },
     {
       "owner_helped": null,
@@ -2051,7 +2819,20 @@
       "cost_list_usd": 0.4329,
       "model": "claude-sonnet-5-5",
       "turns": 21,
-      "agents_called": {}
+      "agents_called": {},
+      "qa_verdict_sha": "a3aa7ae3498756afd351770eec1d42d409761a44",
+      "qa_verdict_id": 7234267187,
+      "qa_verdict_at": "2026-11-28T04:48:03Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "a3aa7ae3498756afd351770eec1d42d409761a44",
+      "merge_sha": "e5da279d96be26437bf938630f0af2138813d295",
+      "merged_at": "2026-11-28T06:22:21Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46116300300,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T06:28:49Z"
     },
     {
       "owner_helped": null,
@@ -2100,7 +2881,20 @@
       "tokens_cache_read": 6074767,
       "tokens_cache_write": 538937,
       "cost_list_usd": 2.6365,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "a3aa7ae3498756afd351770eec1d42d409761a44",
+      "qa_verdict_id": 7234267187,
+      "qa_verdict_at": "2026-11-28T04:48:03Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "a3aa7ae3498756afd351770eec1d42d409761a44",
+      "merge_sha": "e5da279d96be26437bf938630f0af2138813d295",
+      "merged_at": "2026-11-28T06:22:21Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46116300300,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T06:28:49Z"
     },
     {
       "owner_helped": false,
@@ -2126,7 +2920,20 @@
       "turns": 18,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "c5028d0ba2ec7ac6469309338a4be3b3c066e4da",
+      "qa_verdict_id": 7232845644,
+      "qa_verdict_at": "2026-11-28T03:09:59Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "c5028d0ba2ec7ac6469309338a4be3b3c066e4da",
+      "merge_sha": "bafdb4c3c3b7f2060c7426790c08a10753893077",
+      "merged_at": "2026-11-28T03:10:20Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46101563120,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T03:16:01Z"
     },
     {
       "owner_helped": false,
@@ -2152,7 +2959,20 @@
       "turns": 21,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "bd9dabdd0a88820e9a71808654ac72d70656f29c",
+      "qa_verdict_id": 7232738243,
+      "qa_verdict_at": "2026-11-28T03:00:58Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "bd9dabdd0a88820e9a71808654ac72d70656f29c",
+      "merge_sha": "9372e0b96a72ab1a8bc3f77796f2a3fba8db6e2b",
+      "merged_at": "2026-11-28T03:01:15Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46100837194,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T03:07:15Z"
     },
     {
       "owner_helped": null,
@@ -2198,7 +3018,20 @@
       "tokens_cache_read": 17618021,
       "tokens_cache_write": 953978,
       "cost_list_usd": 6.0675,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "c5028d0ba2ec7ac6469309338a4be3b3c066e4da",
+      "qa_verdict_id": 7232845644,
+      "qa_verdict_at": "2026-11-28T03:09:59Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "c5028d0ba2ec7ac6469309338a4be3b3c066e4da",
+      "merge_sha": "bafdb4c3c3b7f2060c7426790c08a10753893077",
+      "merged_at": "2026-11-28T03:10:20Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46101563120,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T03:16:01Z"
     },
     {
       "owner_helped": false,
@@ -2221,7 +3054,20 @@
       "tokens_cache_read": 3894214,
       "tokens_cache_write": 507345,
       "cost_list_usd": 2.2524,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "bd9dabdd0a88820e9a71808654ac72d70656f29c",
+      "qa_verdict_id": 7232738243,
+      "qa_verdict_at": "2026-11-28T03:00:58Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "bd9dabdd0a88820e9a71808654ac72d70656f29c",
+      "merge_sha": "9372e0b96a72ab1a8bc3f77796f2a3fba8db6e2b",
+      "merged_at": "2026-11-28T03:01:15Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46100837194,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T03:07:15Z"
     },
     {
       "owner_helped": false,
@@ -2247,7 +3093,20 @@
       "turns": 19,
       "agents_called": {
         "qa": 1
-      }
+      },
+      "qa_verdict_sha": "41d3fa21845dc944400267d8be4e961c830fb96e",
+      "qa_verdict_id": 7230013595,
+      "qa_verdict_at": "2026-11-27T23:16:33Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "41d3fa21845dc944400267d8be4e961c830fb96e",
+      "merge_sha": "2877aa71ede6894a7acb12c3fa11eb8ff37ff85f",
+      "merged_at": "2026-11-27T23:24:46Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46082358554,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-27T23:31:01Z"
     },
     {
       "owner_helped": false,
@@ -2276,7 +3135,20 @@
         "backend-engineer": 1,
         "frontend-engineer": 1,
         "project-manager": 1
-      }
+      },
+      "qa_verdict_sha": "41d3fa21845dc944400267d8be4e961c830fb96e",
+      "qa_verdict_id": 7230013595,
+      "qa_verdict_at": "2026-11-27T23:16:33Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "41d3fa21845dc944400267d8be4e961c830fb96e",
+      "merge_sha": "2877aa71ede6894a7acb12c3fa11eb8ff37ff85f",
+      "merged_at": "2026-11-27T23:24:46Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46082358554,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-27T23:31:01Z"
     },
     {
       "owner_helped": false,
@@ -3351,7 +4223,20 @@
       "tokens_cache_read": 3985240,
       "tokens_cache_write": 167965,
       "cost_list_usd": 1.2572,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "a3aa7ae3498756afd351770eec1d42d409761a44",
+      "qa_verdict_id": 7234267187,
+      "qa_verdict_at": "2026-11-28T04:48:03Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "a3aa7ae3498756afd351770eec1d42d409761a44",
+      "merge_sha": "e5da279d96be26437bf938630f0af2138813d295",
+      "merged_at": "2026-11-28T06:22:21Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46116300300,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T06:28:49Z"
     },
     {
       "owner_helped": null,
@@ -5489,7 +6374,20 @@
       "tokens_cache_read": 5086334,
       "tokens_cache_write": 330831,
       "cost_list_usd": 1.8056,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "a3aa7ae3498756afd351770eec1d42d409761a44",
+      "qa_verdict_id": 7234267187,
+      "qa_verdict_at": "2026-11-28T04:48:03Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "a3aa7ae3498756afd351770eec1d42d409761a44",
+      "merge_sha": "e5da279d96be26437bf938630f0af2138813d295",
+      "merged_at": "2026-11-28T06:22:21Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46116300300,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T06:28:49Z"
     },
     {
       "owner_helped": false,
@@ -5512,7 +6410,20 @@
       "tokens_cache_read": 21112865,
       "tokens_cache_write": 1226803,
       "cost_list_usd": 7.5414,
-      "model": "claude-sonnet-5-5"
+      "model": "claude-sonnet-5-5",
+      "qa_verdict_sha": "a3aa7ae3498756afd351770eec1d42d409761a44",
+      "qa_verdict_id": 7234267187,
+      "qa_verdict_at": "2026-11-28T04:48:03Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "a3aa7ae3498756afd351770eec1d42d409761a44",
+      "merge_sha": "e5da279d96be26437bf938630f0af2138813d295",
+      "merged_at": "2026-11-28T06:22:21Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 46116300300,
+      "verify_conclusion": "success",
+      "verify_at": "2026-11-28T06:28:49Z"
     },
     {
       "owner_helped": false,
@@ -19262,47 +20173,47 @@
   ],
   "waste": {
     "days": 7,
-    "cycles": 135,
+    "cycles": 133,
     "minutes_by_outcome": {
-      "shipped": 4695.3,
-      "pr open": 136.9,
-      "judged": 83.7,
+      "shipped": 4697.2,
+      "pr open": 104.1,
+      "judged": 63.4,
       "nothing": 344.8,
       "failed": 0.0,
       "unknown": 0.0
     },
-    "minutes_total": 5260.7,
+    "minutes_total": 5209.5,
     "minutes_without_result": 344.8,
     "share_without_result": 0.066,
-    "shipped_prs": 61,
-    "build_idle_hours": 87.6,
-    "build_idle_share": 0.521
+    "shipped_prs": 62,
+    "build_idle_hours": 88.2,
+    "build_idle_share": 0.525
   },
   "tokens": {
     "days": 7,
-    "runs": 135,
-    "measured": 133,
+    "runs": 133,
+    "measured": 131,
     "total": {
-      "tokens": 609240125,
-      "input": 16995,
-      "output": 6095258,
-      "cache_read": 554927277,
-      "cache_write": 48200595,
-      "cost_list_usd": 252.45
+      "tokens": 583136012,
+      "input": 16597,
+      "output": 5905522,
+      "cache_read": 529609093,
+      "cache_write": 47604800,
+      "cost_list_usd": 246.33
     },
     "median_by_outcome": {
       "shipped": {
         "runs": 91,
-        "tokens": 4463212,
+        "tokens": 4555496,
         "cost_list_usd": 2.12
       },
       "pr open": {
         "runs": 2,
-        "tokens": 12547222,
-        "cost_list_usd": 4.85
+        "tokens": 6518306,
+        "cost_list_usd": 2.56
       },
       "judged": {
-        "runs": 10,
+        "runs": 8,
         "tokens": 948755,
         "cost_list_usd": 0.38
       },
@@ -19314,28 +20225,28 @@
     },
     "median_cycle": 3769431,
     "median_qa_round": 948755,
-    "merged_prs": 61,
-    "per_merged_pr": 9987543,
-    "cost_list_usd_per_merged_pr": 4.14,
+    "merged_prs": 62,
+    "per_merged_pr": 9405420,
+    "cost_list_usd_per_merged_pr": 3.97,
     "previous": {
-      "runs": 158,
-      "measured": 158,
+      "runs": 162,
+      "measured": 162,
       "merged_prs": 69,
-      "per_merged_pr": 10089792
+      "per_merged_pr": 10666392
     }
   },
   "agents": {
     "runs_read": {
-      "7d": 97,
-      "30d": 557
+      "7d": 95,
+      "30d": 559
     },
     "by_agent": {
       "architect": {
         "7d": 30,
-        "30d": 64,
-        "last_run": 46884355962,
-        "last_started": "2026-12-02T12:45:40Z",
-        "last_issue": 1133
+        "30d": 65,
+        "last_run": 46915215787,
+        "last_started": "2026-12-02T15:29:30Z",
+        "last_issue": 1518
       },
       "astro-auditor": {
         "7d": 1,
@@ -19345,11 +20256,11 @@
         "last_issue": 1497
       },
       "backend-engineer": {
-        "7d": 26,
-        "30d": 53,
-        "last_run": 46884355962,
-        "last_started": "2026-12-02T12:45:40Z",
-        "last_issue": 1133
+        "7d": 25,
+        "30d": 54,
+        "last_run": 46915215787,
+        "last_started": "2026-12-02T15:29:30Z",
+        "last_issue": 1518
       },
       "chief": {
         "7d": 0,
@@ -19366,7 +20277,7 @@
         "last_issue": 1226
       },
       "frontend-engineer": {
-        "7d": 8,
+        "7d": 7,
         "30d": 31,
         "last_run": 46652122077,
         "last_started": "2026-12-01T13:01:58Z",
@@ -19394,17 +20305,17 @@
         "last_issue": 818
       },
       "project-manager": {
-        "7d": 45,
-        "30d": 246,
-        "last_run": 46884355962,
-        "last_started": "2026-12-02T12:45:40Z",
-        "last_issue": 1133
+        "7d": 46,
+        "30d": 247,
+        "last_run": 46915215787,
+        "last_started": "2026-12-02T15:29:30Z",
+        "last_issue": 1518
       },
       "qa": {
-        "7d": 52,
-        "30d": 320,
-        "last_run": 46816805048,
-        "last_started": "2026-12-02T05:23:51Z",
+        "7d": 53,
+        "30d": 323,
+        "last_run": 46915215787,
+        "last_started": "2026-12-02T15:29:30Z",
         "last_issue": 1518
       }
     }

@@ -1,34 +1,29 @@
 {
- "generated_at": "2026-12-02T14:01:44Z",
+ "generated_at": "2026-12-02T16:16:33Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-11-25T14:01:44Z",
-  "end": "2026-12-02T14:01:44Z",
-  "loop_comments": 708,
-  "on_prs": 327,
-  "prs": 72,
-  "on_issues": 381,
-  "issues": 117,
-  "comments_per_pr": 4.54,
-  "comments_per_issue": 3.26,
-  "duplicates": 28,
-  "duplicate_rate_pct": 4.0,
+  "start": "2026-11-25T16:16:33Z",
+  "end": "2026-12-02T16:16:33Z",
+  "loop_comments": 670,
+  "on_prs": 302,
+  "prs": 68,
+  "on_issues": 368,
+  "issues": 112,
+  "comments_per_pr": 4.44,
+  "comments_per_issue": 3.29,
+  "duplicates": 24,
+  "duplicate_rate_pct": 3.6,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 19
+   "ops-finding": 16
   },
-  "via_outbox": 21,
+  "via_outbox": 18,
   "top_threads": [
    {
     "on": "issue",
     "number": 1133,
-    "comments": 29
-   },
-   {
-    "on": "pr",
-    "number": 1357,
-    "comments": 17
+    "comments": 28
    },
    {
     "on": "pr",
@@ -44,12 +39,17 @@
     "on": "pr",
     "number": 1590,
     "comments": 13
+   },
+   {
+    "on": "issue",
+    "number": 1254,
+    "comments": 12
    }
   ],
   "owner_touched": {
-   "prs": 72,
-   "owner_commented": 1,
-   "pct": 1
+   "prs": 68,
+   "owner_commented": 0,
+   "pct": 0
   },
   "suppressed": {
    "deduped": 0,
@@ -58,24 +58,24 @@
   }
  },
  "previous": {
-  "start": "2026-11-18T14:01:44Z",
-  "end": "2026-11-25T14:01:44Z",
-  "loop_comments": 829,
-  "on_prs": 449,
-  "prs": 85,
-  "on_issues": 380,
-  "issues": 114,
-  "comments_per_pr": 5.28,
-  "comments_per_issue": 3.33,
-  "duplicates": 32,
-  "duplicate_rate_pct": 3.9,
+  "start": "2026-11-18T16:16:33Z",
+  "end": "2026-11-25T16:16:33Z",
+  "loop_comments": 884,
+  "on_prs": 483,
+  "prs": 87,
+  "on_issues": 401,
+  "issues": 116,
+  "comments_per_pr": 5.55,
+  "comments_per_issue": 3.46,
+  "duplicates": 38,
+  "duplicate_rate_pct": 4.3,
   "sent_by_kind": {
    "growth-goals": 5,
    "growth-goals-issue": 2,
-   "ops-finding": 12,
+   "ops-finding": 15,
    "ops-finding-issue": 3
   },
-  "via_outbox": 22,
+  "via_outbox": 25,
   "top_threads": [
    {
     "on": "pr",
@@ -85,7 +85,7 @@
    {
     "on": "pr",
     "number": 1375,
-    "comments": 14
+    "comments": 20
    },
    {
     "on": "pr",
@@ -104,9 +104,9 @@
    }
   ],
   "owner_touched": {
-   "prs": 85,
-   "owner_commented": 7,
-   "pct": 8
+   "prs": 87,
+   "owner_commented": 8,
+   "pct": 9
   }
  },
  "kinds": {

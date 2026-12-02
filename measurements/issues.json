@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-02T13:58:10Z",
+  "generated_at": "2026-12-02T16:12:39Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 148,
+  "open": 149,
   "with_ask": 42,
   "by_area": {
     "UNCLASSIFIED": 55,
@@ -24,6 +24,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
@@ -33,20 +34,52 @@
   },
   "by_type": {
     "untyped": 43,
-    "bug": 34,
+    "bug": 35,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 91,
+    "unset": 92,
     "medium": 26,
     "high": 18,
     "low": 13
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1668,
+      "title": "[main-red] pr-gates did not pass on main at 6d7b67e",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-02T16:04:36Z",
+      "updated": "2026-12-02T16:04:36Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1666,
+      "title": "QA follow-up: minor items from PR #1664",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-02T15:35:48Z",
+      "updated": "2026-12-02T15:35:48Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1659,
       "title": "agent-merge: chief-cleared ruling check has no author filter (the hold comment satisfies it)",
@@ -59,23 +92,6 @@
       ],
       "created": "2026-12-02T13:00:55Z",
       "updated": "2026-12-02T13:00:55Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1652,
-      "title": "QA follow-up: minor items from PR #1650",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-12-01T23:16:53Z",
-      "updated": "2026-12-01T23:16:53Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -256,10 +272,11 @@
         "priority:low",
         "qa",
         "qa-pass",
+        "provenance:trusted",
         "qa:in-cycle"
       ],
       "created": "2026-11-26T17:29:51Z",
-      "updated": "2026-12-02T05:47:13Z",
+      "updated": "2026-12-02T16:07:13Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -827,7 +844,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-02T13:00:47Z",
+      "updated": "2026-12-02T14:38:27Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2444,9 +2461,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-02T13:58:10Z",
+    "generated_at": "2026-12-02T16:12:39Z",
     "window_days": 28,
-    "open_now": 148,
+    "open_now": 149,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2863,15 +2880,16 @@
       },
       {
         "date": "2026-12-02",
-        "opened": 1,
-        "closed": 14,
-        "net": -13,
-        "open_end": 148,
+        "opened": 4,
+        "closed": 16,
+        "net": -12,
+        "open_end": 149,
         "opened_by": {
-          "loop": 1
+          "loop": 4
         },
         "closed_by": {
-          "close-on-evidence": 14
+          "close-on-evidence": 15,
+          "other": 1
         }
       }
     ],
@@ -4601,16 +4619,26 @@
         "number": 1646,
         "closed_at": "2026-12-01T16:56:25Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1652,
+        "closed_at": "2026-12-02T14:38:26Z",
+        "closer": "other"
+      },
+      {
+        "number": 1662,
+        "closed_at": "2026-12-02T15:52:08Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 75,
-          "median_h": 0.6,
-          "p90_h": 32.3,
+          "merged": 66,
+          "median_h": 0.5,
+          "p90_h": 2.1,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4655,80 +4683,76 @@
               }
             },
             {
-              "number": 1335,
-              "title": "manglik-check: remedies card stops calling the practices classical (#1320)",
+              "number": 1650,
+              "title": "ops: Cycle Detail page, slice 3a of #1133 (route, template, links, evidence strip)",
               "author": "claude[bot]",
-              "merged_at": "2026-11-25T14:10:11Z",
-              "hours": 105.0,
+              "merged_at": "2026-12-02T06:06:22Z",
+              "hours": 8.5,
               "why": {
-                "reason": "105.0h waiting for gates to start",
+                "reason": "6.6h gates red; 1.3h waiting for gates to start; 7 pushes",
+                "primary": "gates_red",
+                "hours": {
+                  "no_gates": 1.3,
+                  "gates_running": 0.4,
+                  "gates_red": 6.6,
+                  "qa_fail": 0.0,
+                  "awaiting_qa": 0.1,
+                  "awaiting_merge": 0.0
+                },
+                "qa_fails": 1,
+                "pushes": 7
+              }
+            },
+            {
+              "number": 1564,
+              "title": "admin/ops analytics: a date-less daily-series row is dropped from its series, not a 500 (#",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-11-28T03:01:15Z",
+              "hours": 2.7,
+              "why": {
+                "reason": "2.7h waiting for gates to start",
                 "primary": "no_gates",
                 "hours": {
-                  "no_gates": 105.0
+                  "no_gates": 2.7
                 },
                 "qa_fails": 0,
                 "pushes": 1
               }
             },
             {
-              "number": 1342,
-              "title": "muhurat finder: top-pick card, in-grade ranking by score, Range select reflects searched d",
+              "number": 1550,
+              "title": "muhurat: Shashti and Dwadashi avoided for Griha Pravesh, Shashti for Vivah (#1504)",
               "author": "claude[bot]",
-              "merged_at": "2026-11-25T14:10:44Z",
-              "hours": 101.9,
+              "merged_at": "2026-11-27T19:46:34Z",
+              "hours": 2.5,
               "why": {
-                "reason": "100.4h QA passed, waiting for the merge",
-                "primary": "awaiting_merge",
+                "reason": "2.5h waiting for gates to start",
+                "primary": "no_gates",
                 "hours": {
-                  "no_gates": 1.3,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 0.1,
-                  "awaiting_merge": 100.4
+                  "no_gates": 2.5
                 },
                 "qa_fails": 0,
-                "pushes": 3
-              }
-            },
-            {
-              "number": 1375,
-              "title": "Comparable-severity Manglik cancellation is Shubh Bhagya's own, not classical (#1369)",
-              "author": "claude[bot]",
-              "merged_at": "2026-11-25T14:48:32Z",
-              "hours": 76.9,
-              "why": {
-                "reason": "73.4h QA passed, waiting for the merge; 8 pushes",
-                "primary": "awaiting_merge",
-                "hours": {
-                  "no_gates": 0.6,
-                  "gates_running": 0.2,
-                  "awaiting_qa": 0.2,
-                  "qa_fail": 0.1,
-                  "gates_red": 1.7,
-                  "awaiting_merge": 73.4,
-                  "held": 0.6
-                },
-                "qa_fails": 1,
-                "pushes": 8
+                "pushes": 2
               }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 2
-            },
-            {
-              "reason": "QA passed, waiting for the merge",
-              "prs": 2
+              "prs": 3
             },
             {
               "reason": "waiting for a fix after QA failed",
+              "prs": 1
+            },
+            {
+              "reason": "gates red",
               "prs": 1
             }
           ]
         },
         "28d": {
-          "merged": 368,
+          "merged": 370,
           "median_h": 0.5,
           "p90_h": 11.3,
           "max_h": 154.6,
@@ -5013,8 +5037,8 @@
         },
         {
           "date": "2026-12-02",
-          "merged": 5,
-          "median_h": 0.4,
+          "merged": 7,
+          "median_h": 0.5,
           "max_h": 131.8
         }
       ],
@@ -5022,31 +5046,31 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 107.3,
+          "age_h": 109.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "107.3h waiting for gates to start",
+            "reason": "109.6h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 107.3
+              "no_gates": 109.6
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1660,
-          "title": "partial/1133 ops collector evidence",
-          "age_h": 0.0,
-          "waiting_on": "gates / QA",
+          "number": 1667,
+          "title": "#1518 slice 2: --no-renames in eval_prompts and the mutation harness scoper, with behaviou",
+          "age_h": 0.1,
+          "waiting_on": "merge",
           "why": {
-            "reason": "no single wait stood out; 5 pushes",
+            "reason": "no single wait stood out",
             "primary": "other",
             "hours": {
-              "no_gates": 0.0
+              "no_gates": 0.1
             },
             "qa_fails": 0,
-            "pushes": 5
+            "pushes": 1
           }
         }
       ]
