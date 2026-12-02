@@ -31,6 +31,9 @@ import subprocess
 import sys
 import tempfile
 
+# Run as `python scripts/mutate_behaviour_suite.py`, so scripts/ is sys.path[0] (#1668).
+from mutation_control_report import control_failure_report
+
 MUTATIONS = [
     ("deps: del instead of pop (the HIGH KeyError race)",
      "src/astro_ai/routes/deps.py",
@@ -5312,6 +5315,10 @@ def _run_in_sandbox(rel: str, old: str, new: str, test: str = "") -> tuple[bool,
 
 _TRIPWIRE_TESTS = ("tests/test_mutation_preflight.py", "tests/test_mutation_tables.py")
 
+# The control row's full-suite run, kept so a red control can NAME the failing tests (#1668);
+# `_probe` used to discard it. Written by one worker thread (one control row), read after join.
+_CONTROL_RUN: dict = {}
+
 
 def _probe(sandbox, rel: str, target, test: str) -> tuple[bool, str]:
     """Run the suite against an already-mutated sandbox."""
@@ -5378,6 +5385,8 @@ def _probe(sandbox, rel: str, target, test: str) -> tuple[bool, str]:
         result = _pytest(*[a for f in _TRIPWIRE_TESTS for a in ("--ignore", str(sandbox / f))])
     else:
         result = _pytest()
+        if test == "_control":
+            _CONTROL_RUN.update(stdout=result.stdout, stderr=result.stderr, rc=result.returncode)
     if result.returncode == 0:
         return False, "*** MISSED ***"
     if not _red(result):
@@ -5664,6 +5673,13 @@ if mispointed:
     for line in mispointed:
         print(f"  - {line}")
 if not control_ok:
+    print()
+    # #1668: name the tests. Two CI failures on 2026-12-02 left only the line below.
+    if _CONTROL_RUN:
+        print(f"control run rc={_CONTROL_RUN['rc']}; failing tests follow:")
+        print(control_failure_report(_CONTROL_RUN["stdout"], _CONTROL_RUN["stderr"]))
+    else:
+        print(f"control row ended without a suite run: {_verdicts[0][1]}")
     print()
     print("CONTROL FAILED — the sandbox reports CAUGHT for an edit that changes")
     print("nothing, so every verdict above is worthless. Fix the sandbox before")
