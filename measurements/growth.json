@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-02T05:13:18Z",
+ "generated_at": "2026-12-02T07:01:58Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-02",
  "today": {
   "growth": 0,
-  "other": 1,
-  "exempt": 2,
+  "other": 3,
+  "exempt": 3,
   "share": 0.0
  },
  "this_week": {
   "growth": 5,
-  "other": 7,
-  "exempt": 2,
-  "share": 0.417
+  "other": 9,
+  "exempt": 3,
+  "share": 0.357
  },
  "this_month": {
   "growth": 5,
-  "other": 5,
-  "exempt": 2,
-  "share": 0.5
+  "other": 7,
+  "exempt": 3,
+  "share": 0.417
  },
  "must_pick_growth": true,
  "days": [
@@ -117,25 +117,60 @@
   {
    "date": "2026-12-02",
    "growth": 0,
-   "other": 1,
-   "exempt": 2,
+   "other": 3,
+   "exempt": 3,
    "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 46818671429,
+   "started": "2026-12-02T05:39:11Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 1650,
+   "agents": {
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 46816805048,
+   "started": "2026-12-02T05:23:51Z",
+   "issue": 1518,
+   "title": "QA follow-up: minor items from PR #1515",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1656,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46815564743,
+   "started": "2026-12-02T05:13:49Z",
+   "issue": 1563,
+   "title": "QA follow-up: minor items from PR #1561",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1654,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 46805397674,
    "started": "2026-12-02T03:49:34Z",
    "issue": 1563,
    "title": "QA follow-up: minor items from PR #1561",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1654,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 46762384854,
@@ -143,11 +178,9 @@
    "issue": 1133,
    "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
    "class": "exempt",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1650,
-   "agents": {
-    "qa": 2
-   }
+   "agents": null
   },
   {
    "run": 46740270700,
@@ -155,7 +188,7 @@
    "issue": 1133,
    "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
    "class": "exempt",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1650,
    "agents": null
   },
@@ -564,51 +597,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 46152923148,
-   "started": "2026-11-28T14:06:15Z",
-   "issue": 1287,
-   "title": "QA follow-up: chief_clear.py accepts a QA PASS only from claude[bot] and reads one page of comments",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1583,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 46148385321,
-   "started": "2026-11-28T13:11:39Z",
-   "issue": 1298,
-   "title": "QA follow-up: hourly_due.py crashes with AttributeError on an unexpected API shape instead of answering due",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1582,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 46147251491,
-   "started": "2026-11-28T12:58:14Z",
-   "issue": 1343,
-   "title": "QA follow-up: #1342 leaves two comments and an ARCHITECTURE.md line count describing the pre-#1341 in-tier order",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1581,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -926,15 +914,15 @@
   "ga4_sessions_28d": 911,
   "objective_top5": 1,
   "growth_share_today": 0.0,
-  "growth_share_week": 0.417,
-  "growth_share_month": 0.5
+  "growth_share_week": 0.357,
+  "growth_share_month": 0.417
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-02",
    "progress": 0.0,
-   "detail": "0 of 1 cycles on growth, target 60%, 2 exempt",
+   "detail": "0 of 3 cycles on growth, target 60%, 3 exempt",
    "goals": []
   },
   "weekly": {
@@ -951,7 +939,7 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.417,
+     "current": 0.357,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
