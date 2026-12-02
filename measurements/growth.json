@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-02T08:42:21Z",
+ "generated_at": "2026-12-02T13:59:00Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-02",
  "today": {
   "growth": 0,
   "other": 3,
-  "exempt": 3,
+  "exempt": 4,
   "share": 0.0
  },
  "this_week": {
   "growth": 5,
   "other": 9,
-  "exempt": 3,
+  "exempt": 4,
   "share": 0.357
  },
  "this_month": {
   "growth": 5,
   "other": 7,
-  "exempt": 3,
+  "exempt": 4,
   "share": 0.417
  },
  "must_pick_growth": true,
@@ -118,11 +118,25 @@
    "date": "2026-12-02",
    "growth": 0,
    "other": 3,
-   "exempt": 3,
+   "exempt": 4,
    "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 46884355962,
+   "started": "2026-12-02T12:45:40Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 1660,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 46818671429,
    "started": "2026-12-02T05:39:11Z",
@@ -585,18 +599,6 @@
    "outcome": "shipped",
    "pr": 1584,
    "agents": null
-  },
-  {
-   "run": 46159263276,
-   "started": "2026-11-28T15:19:34Z",
-   "issue": 1287,
-   "title": "QA follow-up: chief_clear.py accepts a QA PASS only from claude[bot] and reads one page of comments",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1583,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -922,7 +924,7 @@
    "label": "Today: growth share of build cycles",
    "period": "2026-12-02",
    "progress": 0.0,
-   "detail": "0 of 3 cycles on growth, target 60%, 3 exempt",
+   "detail": "0 of 3 cycles on growth, target 60%, 4 exempt",
    "goals": []
   },
   "weekly": {

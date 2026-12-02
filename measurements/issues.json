@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-02T08:41:42Z",
+  "generated_at": "2026-12-02T13:58:10Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 147,
+  "open": 148,
   "with_ask": 42,
   "by_area": {
     "UNCLASSIFIED": 55,
@@ -14,10 +14,10 @@
     "ANALYTICS": 5,
     "TOKENS": 5,
     "CORPUS": 4,
+    "AGENT-MERGE": 3,
     "RETRIEVAL": 3,
     "CHORE": 3,
     "AGENT-MEASURE": 2,
-    "AGENT-MERGE": 2,
     "PRIVACY": 2,
     "MATCHING": 2,
     "NUMEROLOGY": 2,
@@ -33,20 +33,35 @@
   },
   "by_type": {
     "untyped": 43,
-    "bug": 33,
+    "bug": 34,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 90,
+    "unset": 91,
     "medium": 26,
     "high": 18,
     "low": 13
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1659,
+      "title": "agent-merge: chief-cleared ruling check has no author filter (the hold comment satisfies it)",
+      "ask": "",
+      "area": "AGENT-MERGE",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-02T13:00:55Z",
+      "updated": "2026-12-02T13:00:55Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1652,
       "title": "QA follow-up: minor items from PR #1650",
@@ -812,7 +827,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-02T06:06:25Z",
+      "updated": "2026-12-02T13:00:47Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1132,7 +1147,7 @@
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2026-12-02T06:36:27Z",
+      "updated": "2026-12-02T08:41:48Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2429,9 +2444,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-02T08:41:42Z",
+    "generated_at": "2026-12-02T13:58:10Z",
     "window_days": 28,
-    "open_now": 147,
+    "open_now": 148,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2848,11 +2863,13 @@
       },
       {
         "date": "2026-12-02",
-        "opened": 0,
+        "opened": 1,
         "closed": 14,
-        "net": -14,
-        "open_end": 147,
-        "opened_by": {},
+        "net": -13,
+        "open_end": 148,
+        "opened_by": {
+          "loop": 1
+        },
         "closed_by": {
           "close-on-evidence": 14
         }
@@ -5005,16 +5022,31 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 102.1,
+          "age_h": 107.3,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "102.1h waiting for gates to start",
+            "reason": "107.3h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 102.1
+              "no_gates": 107.3
             },
             "qa_fails": 0,
             "pushes": 1
+          }
+        },
+        {
+          "number": 1660,
+          "title": "partial/1133 ops collector evidence",
+          "age_h": 0.0,
+          "waiting_on": "gates / QA",
+          "why": {
+            "reason": "no single wait stood out; 5 pushes",
+            "primary": "other",
+            "hours": {
+              "no_gates": 0.0
+            },
+            "qa_fails": 0,
+            "pushes": 5
           }
         }
       ]
