@@ -1,0 +1,17 @@
+{
+  "number": 1650,
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-12-02T06:06:22Z",
+  "merge_commit_sha": "3017cfb59188999af787dc962054ff64199e2e13",
+  "closed_at": "2026-12-02T06:06:22Z",
+  "head": {
+    "sha": "e45cba8683aac59659d8cf97706e0bccf9317170"
+  },
+  "merged_by": {
+    "login": "github-actions[bot]"
+  },
+  "user": {
+    "login": "claude[bot]"
+  }
+}

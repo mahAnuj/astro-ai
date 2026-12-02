@@ -1,0 +1,122 @@
+[
+  {
+    "id": 7326702936,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-01T21:44:00Z",
+    "body": "qa-on-green: fix dispatched at c459c0e0633e67b9f7202e3ee3e99117ddf5bbee"
+  },
+  {
+    "id": 7326704998,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-01T21:44:05Z",
+    "body": "<!-- agent-work-queue-taken: kind=issue target=1133 by=qa-on-green head=c459c0e0633e67b9f7202e3ee3e99117ddf5bbee -->"
+  },
+  {
+    "id": 7328332632,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-01T22:47:20Z",
+    "body": "qa-on-green: fix dispatched at 6537cb449007b8bd49cffef089e037e4f0b7dd0a"
+  },
+  {
+    "id": 7328334752,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-01T22:47:26Z",
+    "body": "<!-- agent-work-queue-dropped: kind=issue target=1133 by=qa-on-green head=6537cb449007b8bd49cffef089e037e4f0b7dd0a -->"
+  },
+  {
+    "id": 7328766669,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-01T23:04:41Z",
+    "body": "qa-on-green: fix dispatched at da176460cda0c6b7d1ceaffefd3e38c75ad886e1"
+  },
+  {
+    "id": 7328769782,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-01T23:04:47Z",
+    "body": "<!-- agent-work-queue-dropped: kind=issue target=1133 by=qa-on-green head=da176460cda0c6b7d1ceaffefd3e38c75ad886e1 -->"
+  },
+  {
+    "id": 7329162077,
+    "user": {
+      "login": "claude[bot]"
+    },
+    "created_at": "2026-12-01T23:17:24Z",
+    "body": "QA: FAIL \u2014 verified at `da176460cda0c6b7d1ceaffefd3e38c75ad886e1`"
+  },
+  {
+    "id": 7329386265,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-01T23:28:21Z",
+    "body": "qa-on-green: fix dispatched at d55bccd2a1a69955e64809b79b9f08093f4a4721"
+  },
+  {
+    "id": 7329387898,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-01T23:28:26Z",
+    "body": "<!-- agent-work-queue-dropped: kind=issue target=1133 by=qa-on-green head=d55bccd2a1a69955e64809b79b9f08093f4a4721 -->"
+  },
+  {
+    "id": 7329394508,
+    "user": {
+      "login": "claude[bot]"
+    },
+    "created_at": "2026-12-01T23:28:46Z",
+    "body": "QA: PASS \u2014 verified at `d55bccd2a1a69955e64809b79b9f08093f4a4721`"
+  },
+  {
+    "id": 7336385409,
+    "user": {
+      "login": "claude[bot]"
+    },
+    "created_at": "2026-12-02T05:52:31Z",
+    "body": "Fix round on red `build-gates` at `d55bccd2` (commit `e45cba86`)."
+  },
+  {
+    "id": 7336543367,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-02T06:01:08Z",
+    "body": "qa-on-green: dispatched at e45cba8683aac59659d8cf97706e0bccf9317170"
+  },
+  {
+    "id": 7336545128,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-02T06:01:13Z",
+    "body": "<!-- agent-work-queue-taken: kind=pr target=1650 by=qa-on-green head=e45cba8683aac59659d8cf97706e0bccf9317170 -->"
+  },
+  {
+    "id": 7336634559,
+    "user": {
+      "login": "claude[bot]"
+    },
+    "created_at": "2026-12-02T06:06:03Z",
+    "body": "QA: PASS \u2014 verified at `e45cba8683aac59659d8cf97706e0bccf9317170`"
+  },
+  {
+    "id": 7336641393,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-12-02T06:06:26Z",
+    "body": "Merged automatically: `pr-gates` green on `e45cba8683aac59659d8cf97706e0bccf9317170`, `qa-pass` on record, diff within the unattended limit."
+  }
+]

@@ -512,3 +512,26 @@ def test_the_route_takes_activity_and_every_value_is_a_200_never_a_422(monkeypat
         assert "active" not in seen                  # Overview alone pays for the panel
     else:
         assert seen["active"] == ("agents" if "activity=agents" in q else "all")
+
+
+# ----------------------------------------------------------- the cycle link (#1652)
+
+def test_a_cycle_link_exists_exactly_when_the_route_would_accept_the_id():
+    """`parse_run_id` is the route's rule; `_run_url` must never link what it refuses."""
+    from astro_ai import ops_cycle
+    for n in (1, 46637824384, 10**18 - 1, 10**18, 10**18 + 5, 10**19):
+        linked = A._run_url(None, n, "agent-work").startswith("/admin/ops/cycle/")
+        assert linked == (ops_cycle.parse_run_id(str(n)) is not None), n
+    assert A._run_url(None, 10**18 - 1, "agent-work") == f"/admin/ops/cycle/{10**18 - 1}"
+
+
+def test_a_19_digit_run_falls_back_to_the_github_link_not_to_a_404():
+    assert A._run_url(None, 10**18, "agent-work") == f"{REPO}/actions/runs/{10**18}"
+    assert A._run_url(77, 10**18, "agent-work") == f"{REPO}/pull/77"
+    assert A._run_url(None, 5, "agent-measure") == f"{REPO}/actions/runs/5"
+
+
+def test_cycle_id_rejects_what_is_not_a_positive_int_below_the_limit():
+    assert A._cycle_id(1) == 1 and A._cycle_id(10**18 - 1) == 10**18 - 1
+    for bad in (0, -1, 10**18, True, "5", 1.5, None):
+        assert A._cycle_id(bad) is None, bad

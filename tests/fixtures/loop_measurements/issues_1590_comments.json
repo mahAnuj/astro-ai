@@ -1,0 +1,106 @@
+[
+  {
+    "id": 7246405981,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-11-28T21:58:28Z",
+    "body": "qa-on-green: dispatched at e5f8e969e3dec88e797c45646f43812413b29a2b"
+  },
+  {
+    "id": 7246406925,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-11-28T21:58:32Z",
+    "body": "<!-- agent-work-queue-taken: kind=issue target=1522 by=qa-on-green head=e5f8e969e3dec88e797c45646f43812413b29a2b -->"
+  },
+  {
+    "id": 7247324713,
+    "user": {
+      "login": "claude[bot]"
+    },
+    "created_at": "2026-11-28T23:16:57Z",
+    "body": "QA: FAIL \u2014 verified at `e5f8e969e3dec88e797c45646f43812413b29a2b`"
+  },
+  {
+    "id": 7247689695,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-11-28T23:49:41Z",
+    "body": "qa-on-green: dispatched at b432ad2b093e2c3466caa2c04306518e40c84d4e"
+  },
+  {
+    "id": 7247690510,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-11-28T23:49:45Z",
+    "body": "<!-- agent-work-queue-taken: kind=pr target=1590 by=qa-on-green head=b432ad2b093e2c3466caa2c04306518e40c84d4e -->"
+  },
+  {
+    "id": 7247763551,
+    "user": {
+      "login": "claude[bot]"
+    },
+    "created_at": "2026-11-28T23:56:25Z",
+    "body": "QA: PASS \u2014 verified at `b432ad2b093e2c3466caa2c04306518e40c84d4e`"
+  },
+  {
+    "id": 7247766042,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-11-28T23:56:39Z",
+    "body": "agent-merge: chief woken at b432ad2b093e2c3466caa2c04306518e40c84d4e -- gates green and a QA PASS bound to this head; only the hold remains, so the steward was dispatched to wake chief now rather than at its next scheduled run."
+  },
+  {
+    "id": 7247766258,
+    "user": {
+      "login": "claude[bot]"
+    },
+    "created_at": "2026-11-28T23:56:40Z",
+    "body": "QA: PASS \u2014 verified at `b432ad2b093e2c3466caa2c04306518e40c84d4e`"
+  },
+  {
+    "id": 7247766612,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-11-28T23:56:42Z",
+    "body": "Gates are green and QA passed, but this PR changes the trust boundary, so `agent-merge` will not merge it unattended. It stays open for `chief` to rule on.\n\nMatched (file, then the protected entry it fell under):\n\n```\nsrc/astro_ai/knowledge/vedic_reference.md  (src/astro_ai/knowledge/)\n```\n\nWhy: these paths decide what the product tells users (`prompts/`), what agents treat as authority (`knowledge/`), what the gates are (`.github/workflows/`), and what is recorded about, sent about, or stored about a user (`events.py`, `notify.py`, `email_sender.py`, `storage.py`). See #354.\n\nTo land it, either route is valid:\n\n1. `chief` rules on it \u2014 a comment containing `chief-cleared at b432ad2b093e2c3466caa2c04306518e40c84d4e`, posted BEFORE it adds the `chief-cleared` label. This step then releases the hold on its next run and the sweep merges on its own `qa-pass` check. The ruling is bound to THIS commit: a push invalidates it and chief rules again.\n2. A human reviews and merges by hand.\n\nRemoving `needs-human-review` on its own does not release anything; the next run puts it back. The label is a record, not the lock \u2014 the lock is this path check.\n"
+  },
+  {
+    "id": 7247924066,
+    "user": {
+      "login": "claude[bot]"
+    },
+    "created_at": "2026-11-29T00:10:14Z",
+    "body": "QA: PASS b432ad2b093e2c3466caa2c04306518e40c84d4e"
+  },
+  {
+    "id": 7247925317,
+    "user": {
+      "login": "claude[bot]"
+    },
+    "created_at": "2026-11-29T00:10:20Z",
+    "body": "QA: PASS \u2014 verified at `b432ad2b093e2c3466caa2c04306518e40c84d4e`"
+  },
+  {
+    "id": 7247934942,
+    "user": {
+      "login": "claude[bot]"
+    },
+    "created_at": "2026-11-29T00:11:08Z",
+    "body": "**chief** ruling (Shape C, trust-boundary hold) at head b432ad2b093e2c3466caa2c04306518e40c84d4e\n\nchief-cleared at b432ad2b093e2c3466caa2c04306518e40c84d4e"
+  },
+  {
+    "id": 7247948314,
+    "user": {
+      "login": "github-actions[bot]"
+    },
+    "created_at": "2026-11-29T00:12:17Z",
+    "body": "Merged automatically: `pr-gates` green on `b432ad2b093e2c3466caa2c04306518e40c84d4e`, `qa-pass` on record, diff within the unattended limit."
+  }
+]

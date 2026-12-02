@@ -92,8 +92,28 @@ job in agent-measure.yml grants exactly these.
   actions/workflows/agent-work.yml/runs, actions/runs/{id}/jobs,
   actions/jobs/{id}/logs ........................ actions: read
   pulls, pulls/{n}, pulls/{n}/commits ........... pull-requests: read
+  issues/{n}/comments ........................... issues: read (or pull-requests: read)
+  actions/workflows/verify-production.yml/runs .. actions: read
 
 (`contents: write` on that job is for the push, not for any read here.)
+
+CYCLE EVIDENCE PER PR (2026-12-02, #1133 slice 3b)
+--------------------------------------------------
+The Cycle Detail page (`ops_cycle`) shows 13 fields about the PR a cycle ended with.
+`EVIDENCE_FIELDS` names them and `EVIDENCE_CHECKS` says what a well-formed value is; the
+producer (`add_evidence`) and `validate_loop` both read that one table, so the producer
+cannot write a value the validator rejects. They are written ONCE a PR is closed, from
+`pulls/{n}` (head, merge commit, merger), `issues/{n}/comments` (the QA PASS bound to the
+head, the "Merged automatically" line, chief clearance) and the verify-production run on
+the merge commit. Three readings, never merged into one:
+  value    read and well-formed
+  null     read, and nothing was found ("none on record")
+  absent   could not be read, or not settled yet: the row is retried next collection
+A malformed field is OMITTED, never nulled and never repaired. Comments by
+`github-actions[bot]` are never QA or chief evidence: its own hold comment quotes
+`chief-cleared at <sha>` verbatim (PR #1590). At most `EVIDENCE_BUDGET` PRs are read per
+collection, newest first, so a backfill of ~360 PRs stays under GITHUB_TOKEN's 1,000
+requests an hour. docs/decisions/2026-12-02-ops-cycle-evidence-collector.md.
 
 Job logs contain terminal escape sequences, and `gh api` REFUSES to print a
 response containing them unless given `--allow-escape-sequences` (measured
@@ -158,6 +178,75 @@ USAGE_FIELDS = ("turns", "tokens_input", "tokens_output", "tokens_cache_read",
 # measured that day over 14 working cycles: architect 1, product-manager 0.
 AGENTS_FIELD = "agents_called"
 TOKEN_FIELDS = ("tokens_input", "tokens_output", "tokens_cache_read", "tokens_cache_write")
+
+# OPTIONAL per-row fields (2026-12-02, #1133 slice 3b): the PR evidence the Cycle Detail
+# page shows. In the order of `ops_cycle.SECTIONS`, which a test asserts, so the file's
+# key order is deterministic and an unchanged state re-serialises byte-identically.
+EVIDENCE_FIELDS = ("qa_verdict_sha", "qa_verdict_id", "qa_verdict_at", "qa_verdict_by",
+                   "pr_head_sha", "merge_sha", "merged_at", "merged_by", "merge_via",
+                   "chief_cleared", "verify_run", "verify_conclusion", "verify_at")
+# Each group is read by one request and written all-or-nothing: a failed read leaves
+# the whole group ABSENT, so the row is retried and the page says "not collected".
+EVIDENCE_GROUPS = {
+    "pr": ("pr_head_sha", "merge_sha", "merged_at", "merged_by"),
+    "comment": ("qa_verdict_sha", "qa_verdict_id", "qa_verdict_at", "qa_verdict_by",
+                "merge_via", "chief_cleared"),
+    "verify": ("verify_run", "verify_conclusion", "verify_at"),
+}
+QA_GROUP = ("qa_verdict_sha", "qa_verdict_id", "qa_verdict_at", "qa_verdict_by")
+VERIFY_GROUP = EVIDENCE_GROUPS["verify"]
+# PRs read per collection. 362 distinct PRs x up to 3 requests is ~1,090 against
+# GITHUB_TOKEN's 1,000 an hour, so the backfill is bounded: 40 PRs is at most 120
+# requests on top of the collector's ~48 (about 4 more minutes at ~1.9 s each) and the
+# history fills over ~10 collections, newest first. Read at call time; tests patch it.
+EVIDENCE_BUDGET = 40
+# A merged PR with no verify-production run on its merge commit is "not collected yet"
+# for this long (the run is dispatched seconds after the merge and takes ~6 minutes),
+# then "none on record".
+VERIFY_GRACE = timedelta(hours=24)
+_SHA = re.compile(r"[0-9a-f]{40}")
+_LOGIN = re.compile(r"[A-Za-z0-9-]{1,39}(\[bot\])?")
+_CONCL = re.compile(r"[a-z_]{1,24}")
+_TIME = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
+
+
+def _is_time(v) -> bool:
+    if not isinstance(v, str) or not _TIME.fullmatch(v):
+        return False
+    try:
+        datetime.strptime(v, "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return False
+    return True
+
+
+def _pos(v) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool) and v > 0
+
+
+# The single table of "well-formed", shared by the producer and `validate_loop`. None is
+# always allowed (read, nothing found) and is handled by `evidence_ok`, not here. The
+# patterns equal `ops_cycle`'s, which refuses to show anything else; a test feeds a
+# populated file through that page to keep the two honest.
+EVIDENCE_CHECKS = {
+    "qa_verdict_sha": lambda v: isinstance(v, str) and bool(_SHA.fullmatch(v)),
+    "qa_verdict_id": _pos,
+    "qa_verdict_at": _is_time,
+    "qa_verdict_by": lambda v: isinstance(v, str) and bool(_LOGIN.fullmatch(v)),
+    "pr_head_sha": lambda v: isinstance(v, str) and bool(_SHA.fullmatch(v)),
+    "merge_sha": lambda v: isinstance(v, str) and bool(_SHA.fullmatch(v)),
+    "merged_at": _is_time,
+    "merged_by": lambda v: isinstance(v, str) and bool(_LOGIN.fullmatch(v)),
+    "merge_via": lambda v: v == "agent-merge",
+    "chief_cleared": lambda v: isinstance(v, bool),
+    "verify_run": _pos,
+    "verify_conclusion": lambda v: isinstance(v, str) and bool(_CONCL.fullmatch(v)),
+    "verify_at": _is_time,
+}
+
+
+def evidence_ok(key: str, v) -> bool:
+    return v is None or EVIDENCE_CHECKS[key](v)
 # The action step's env listing prints the RESOLVED prompt (`PROMPT: /agent-cycle
 # --qa-pr 679`), never the template, so this cannot match a step's echoed source.
 PROMPT = re.compile(r"\bPROMPT: /agent-cycle(?: (--qa-pr |--fix-pr )?(\d+))?[ \t]*$", re.M)
@@ -224,6 +313,32 @@ def _is_int(x) -> bool:
     return isinstance(x, int) and not isinstance(x, bool)
 
 
+def _evidence_errors(where: str, pr, ev: dict) -> list[str]:
+    """What is wrong with one row's evidence keys. Each rule is a thing the producer
+    guarantees by construction, so a hit means the PRODUCER is wrong -- and the file is
+    refused rather than shipped, like every other contradiction here."""
+    errs = []
+    if pr is None:
+        errs.append(f"{where} carries evidence but names no PR")
+    for k, v in ev.items():
+        if not evidence_ok(k, v):
+            errs.append(f"{where} {k} is not well-formed")
+    for name, group in (("qa_verdict_*", QA_GROUP), ("verify_*", VERIFY_GROUP)):
+        got = [k for k in group if k in ev]
+        if got and len(got) != len(group):
+            errs.append(f"{where} {name} is partial, missing {[k for k in group if k not in ev]}")
+        elif got and len({ev[k] is None for k in group}) != 1:
+            errs.append(f"{where} {name} is half null")
+    if "merge_sha" in ev and "merged_at" in ev and (ev["merge_sha"] is None) != (ev["merged_at"] is None):
+        errs.append(f"{where} merge_sha and merged_at disagree on whether the PR merged")
+    if ev.get("verify_run") is not None and ev.get("merge_sha") is None:
+        errs.append(f"{where} verify_* is set without a merge commit")
+    if (ev.get("qa_verdict_sha") is not None and ev.get("pr_head_sha") is not None
+            and ev["qa_verdict_sha"] != ev["pr_head_sha"]):
+        errs.append(f"{where} qa_verdict_sha is not the PR head")
+    return errs
+
+
 def validate_loop(doc) -> list[str]:
     if not isinstance(doc, dict):
         return ["document is not an object"]
@@ -253,7 +368,11 @@ def validate_loop(doc) -> list[str]:
                     not isinstance(k, str) or not AGENT_NAME.fullmatch(k) or not _is_int(v) or v < 1
                     for k, v in ac.items()):
                 errs.append(f"{where} {AGENTS_FIELD} is not {{agent-name: count >= 1}}")
-        r = {k: v for k, v in r.items() if k not in USAGE_FIELDS and k != AGENTS_FIELD}
+        evidence = {k: r[k] for k in EVIDENCE_FIELDS if k in r}
+        r = {k: v for k, v in r.items()
+             if k not in USAGE_FIELDS and k != AGENTS_FIELD and k not in EVIDENCE_FIELDS}
+        if evidence:
+            errs.extend(_evidence_errors(where, r.get("pr"), evidence))
         if usage:
             # All of a reading or none of it: a row with output tokens but no
             # cache reads would read as a cheap run rather than a half-parsed one.
@@ -726,6 +845,154 @@ def reopen(row: dict) -> bool:
 
 
 # --------------------------------------------------------------------------- #
+# cycle evidence per PR (#1133 slice 3b)
+# --------------------------------------------------------------------------- #
+
+# QA's own line, as `scripts/qa_verdict.sh` writes it: `body="QA: $VERDICT — verified at \`$FULL\`"`.
+# Anything else ("QA: PASS <sha>", a FAIL) is not a verdict BOUND to a commit.
+_QA_PASS = re.compile(r"QA: PASS — verified at `([0-9a-f]{40})`\s*")
+# Who may speak for QA and for chief: agent-merge's own rule. `github-actions[bot]` is
+# deliberately not here (see the header).
+_BOT = "github-actions[bot]"
+_QA_AUTHORS = ("claude[bot]",)
+# The events `report_loop_outcomes.eligible_prs` counts: agent-merge merges with
+# GITHUB_TOKEN, which starts no push run, and then DISPATCHES verify-production itself.
+_VERIFY_EVENTS = ("push", "workflow_dispatch")
+
+
+def _login(d) -> str | None:
+    login = (d.get("user") or {}).get("login") if isinstance(d, dict) else None
+    return login if isinstance(login, str) else None
+
+
+def evidence_pr(d) -> dict | None:
+    """From the `pulls/{n}` JSON. None while the PR is open: nothing is terminal yet (an
+    open PR's `merge_commit_sha` is a TEST merge). A malformed field is omitted, not nulled."""
+    if not isinstance(d, dict) or d.get("state") != "closed":
+        return None
+    out = {}
+    head = (d.get("head") or {}).get("sha") if isinstance(d.get("head"), dict) else None
+    if EVIDENCE_CHECKS["pr_head_sha"](head):
+        out["pr_head_sha"] = head
+    if not d.get("merged_at"):
+        return {**out, "merge_sha": None, "merged_at": None, "merged_by": None}
+    # Both or neither: `validate_loop` ties them, and half a merge is not a reading.
+    if EVIDENCE_CHECKS["merge_sha"](d.get("merge_commit_sha")) and _is_time(d.get("merged_at")):
+        out["merge_sha"], out["merged_at"] = d["merge_commit_sha"], d["merged_at"]
+    by = (d.get("merged_by") or {}).get("login") if isinstance(d.get("merged_by"), dict) else None
+    if EVIDENCE_CHECKS["merged_by"](by):
+        out["merged_by"] = by
+    return out
+
+
+def evidence_comments(comments, head: str, owner: str, merged: bool) -> dict:
+    """The three comment readings for a PR whose head is `head`. QA is all four keys set or
+    all four None; a PASS naming any other SHA is not a verdict for this head."""
+    speakers = {*_QA_AUTHORS, owner.lower()}
+    qa = None
+    cleared = False
+    via = None
+    for c in comments:
+        if not isinstance(c, dict) or not isinstance(c.get("body"), str):
+            continue
+        who, body = _login(c), c["body"]
+        if who is not None and who.lower() in speakers:
+            m = _QA_PASS.fullmatch(body.split("\n", 1)[0])
+            if m and m.group(1) == head and _pos(c.get("id")) and _is_time(c.get("created_at")):
+                qa = c          # the LAST one wins: a re-recorded PASS supersedes
+            if f"chief-cleared at {head}" in body:
+                cleared = True
+        elif who == _BOT and merged and body.startswith("Merged automatically:"):
+            via = "agent-merge"
+    qa_out = ({"qa_verdict_sha": head, "qa_verdict_id": qa["id"], "qa_verdict_at": qa["created_at"],
+               "qa_verdict_by": _login(qa)} if qa is not None and EVIDENCE_CHECKS["qa_verdict_by"](_login(qa))
+              else dict.fromkeys(QA_GROUP))
+    return {**qa_out, "merge_via": via, "chief_cleared": cleared}
+
+
+def evidence_verify(runs, merge_sha, merged_at, now: datetime) -> dict:
+    """The verify-production reading for the merge commit. {} means "not yet": a matching
+    run that has not finished, or no run inside VERIFY_GRACE of the merge."""
+    if merge_sha is None:
+        return dict.fromkeys(VERIFY_GROUP)
+    mine = [r for r in runs if isinstance(r, dict) and r.get("head_sha") == merge_sha
+            and r.get("event") in _VERIFY_EVENTS and _pos(r.get("id"))]
+    done = [r for r in mine if r.get("status") == "completed"]
+    # What close-on-evidence reads: a green run if there is one, else the newest.
+    green = [r for r in done if r.get("conclusion") == "success"]
+    if green:
+        pick = max(green, key=lambda r: r["id"])
+    elif mine and len(done) == len(mine):
+        pick = max(done, key=lambda r: r["id"])
+    elif mine:
+        return {}               # a run is still going
+    elif now - ts(merged_at) > VERIFY_GRACE:
+        return dict.fromkeys(VERIFY_GROUP)
+    else:
+        return {}
+    out = {"verify_run": pick["id"], "verify_conclusion": pick.get("conclusion"),
+           "verify_at": pick.get("updated_at")}
+    return out if all(EVIDENCE_CHECKS[k](v) for k, v in out.items()) else {}
+
+
+def read_evidence(src: Source, pr: int, owner: str, now: datetime, need: set) -> dict:
+    """The evidence for one PR, restricted to the groups `need` touches. {} when nothing
+    could be settled. A failed read leaves its group ABSENT and stops there: it is never
+    written as null, which would turn "could not read" into "none on record"."""
+    try:
+        d = src.get(f"pulls/{pr}")
+    except ApiError:
+        return {}
+    out = evidence_pr(d)
+    if out is None:
+        return {}
+    head, merge_sha = out.get("pr_head_sha"), out.get("merge_sha")
+    try:
+        if head and need & set(EVIDENCE_GROUPS["comment"]):
+            comments = src.get(f"issues/{pr}/comments?per_page=100", paginate=True)
+            if isinstance(comments, list):
+                out.update(evidence_comments(comments, head, owner, merge_sha is not None))
+        if need & set(VERIFY_GROUP) and "merge_sha" in out:
+            runs = []
+            if merge_sha is not None:       # an unmerged PR has nothing to verify: no request
+                resp = src.get(f"actions/workflows/verify-production.yml/runs"
+                               f"?head_sha={merge_sha}&per_page=20")
+                runs = resp.get("workflow_runs") if isinstance(resp, dict) else None
+            if isinstance(runs, list):
+                out.update(evidence_verify(runs, merge_sha, out.get("merged_at"), now))
+    except ApiError:
+        pass
+    return out
+
+
+def add_evidence(src: Source, rows: dict, now: datetime, owner: str) -> tuple[int, int]:
+    """(evidence keys written, PRs still outstanding). One pass over the merged rows,
+    after the run loop: evidence is per PR, and a frozen row skips the loop entirely.
+    Open PRs, runs that are not done and failed reads leave rows as they were, so the
+    next collection tries again; `EVIDENCE_BUDGET` bounds the requests of one pass."""
+    wanted: dict[int, list[int]] = {}
+    for run_id, row in rows.items():
+        if _is_int(row.get("pr")) and any(k not in row for k in EVIDENCE_FIELDS):
+            wanted.setdefault(row["pr"], []).append(run_id)
+    newest = lambda pr: max(rows[i]["started"] for i in wanted[pr])  # noqa: E731
+    order = sorted(wanted, key=lambda pr: (newest(pr), pr), reverse=True)
+    written = 0
+    for pr in order[:EVIDENCE_BUDGET]:
+        need = {k for i in wanted[pr] for k in EVIDENCE_FIELDS if k not in rows[i]}
+        got = read_evidence(src, pr, owner, now, need)
+        for i in wanted[pr]:
+            add = {k: v for k, v in got.items() if k not in rows[i]}
+            if not add:
+                continue
+            have = {**rows[i], **add}
+            rows[i] = {**{k: v for k, v in have.items() if k not in EVIDENCE_FIELDS},
+                       **{k: have[k] for k in EVIDENCE_FIELDS if k in have}}
+            written += len(add)
+    outstanding = sum(1 for pr in wanted if any(k not in rows[i] for i in wanted[pr] for k in EVIDENCE_FIELDS))
+    return written, outstanding
+
+
+# --------------------------------------------------------------------------- #
 # the collection
 # --------------------------------------------------------------------------- #
 
@@ -809,6 +1076,7 @@ def collect(src: Source, existing: dict | None, now: datetime, owner: str):
             stats["deferred"] += 1
             print(f"::warning::run {run['id']}: {e}", file=sys.stderr)
     floor = iso(now - RETAIN)
+    stats["evidence"], stats["evidence_deferred"] = add_evidence(src, merged_rows, now, owner)
     # Rows older than the listing window that predate `kind` are not re-read
     # (their runs are no longer listed): they are honestly `unknown`.
     kept = {k: {"owner_helped": None, **(v if "kind" in v else {**v, "kind": "unknown"})}
