@@ -81,7 +81,9 @@ def git(*args: str) -> str:
 
 
 def changed_prompts(base: str) -> list[str]:
-    names = {Path(p).stem for p in git("diff", "--name-only", f"{base}...HEAD", "--", f"{PROMPTS}/*.txt").split()}
+    # --no-renames (#1518, #739): rename detection lists only the NEW name, so a prompt
+    # renamed away would never have its old name evaluated (as "Removed").
+    names = {Path(p).stem for p in git("diff", "--name-only", "--no-renames", f"{base}...HEAD", "--", f"{PROMPTS}/*.txt").split()}
     if "ask" in names:
         names.update(OVERLAYS)
     return sorted(names)

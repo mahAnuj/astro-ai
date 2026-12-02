@@ -5527,7 +5527,10 @@ _ALWAYS_FULL = ("scripts/mutate_behaviour_suite.py", "tests/conftest.py",
 def _changed_files(base: str) -> list[str] | None:
     """Paths changed against `base`, or None if that cannot be answered."""
     try:
-        r = subprocess.run(["git", "diff", "--name-only", base, "HEAD"],
+        # --no-renames (#1518, #739): with rename detection on, `--name-only` lists only
+        # the NEW name of a moved file, so moving this harness off `_ALWAYS_FULL`'s path
+        # would scope the sweep down instead of running every row.
+        r = subprocess.run(["git", "diff", "--name-only", "--no-renames", base, "HEAD"],
                            capture_output=True, text=True, cwd=ROOT, timeout=60)
         if r.returncode != 0:
             return None
