@@ -145,7 +145,7 @@ def changed_files() -> list[str] | None:
     try:
         base = subprocess.run(["git", "merge-base", BASE_REF, "HEAD"], cwd=ROOT,
                               capture_output=True, text=True, timeout=60, check=True).stdout.strip()
-        diff = subprocess.run(["git", "diff", "--name-only", base], cwd=ROOT,
+        diff = subprocess.run(["git", "diff", "--name-only", "--no-renames", base], cwd=ROOT,
                               capture_output=True, text=True, timeout=60, check=True).stdout
         new = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT,
                              capture_output=True, text=True, timeout=60, check=True).stdout

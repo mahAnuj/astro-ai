@@ -134,12 +134,10 @@ def test_it_is_serialised_so_two_pushes_do_not_race():
     group = DOC["concurrency"]["group"]
     assert group.startswith("qa-on-green-")
     assert "${{ github.event.workflow_run.head_branch }}" in group
-    # PER BRANCH ONLY since 2026-11-26 (#1290). Keyed on the workflow name too,
-    # pr-gates and verify-build going green together on one head ran in two
-    # groups, both read "no marker yet" and both queued a round. Per branch, a
-    # pending run is cancelled only by a NEWER event for the same branch, and
-    # that event re-reads the head's state, so nothing current is lost.
-    assert "${{ github.event.workflow_run.name }}" not in group
+    # PER BRANCH AND PATH since 2026-12-02 (#1290, #1517): a green PR-gates run
+    # and a red verify-build run never share a group (a pending green was
+    # cancelled, #1517), and two red runs always do (both dispatched a fix, #1290).
+    assert "'green'" in group and "'red'" in group and "'idle'" in group
     assert DOC["concurrency"]["cancel-in-progress"] is False
 
 
@@ -791,3 +789,24 @@ def test_a_held_PR_with_no_fix_is_still_left_alone(tmp_path):
 
 def test_the_hold_is_checked_after_the_refix_is_known():
     assert PICK.index("refix=true ;;") < PICK.index('*",needs-human-review,"*)')
+
+
+def _group_for(name: str, conclusion: str) -> str:
+    """Evaluate the workflow's own group expression for one event (its && / || chain)."""
+    import re as _re
+    expr = DOC["concurrency"]["group"]
+    body = expr.split("}}-${{", 1)[1].rsplit("}}", 1)[0]
+    py = (body.replace("github.event.workflow_run.name", repr(name))
+              .replace("github.event.workflow_run.conclusion", repr(conclusion))
+              .replace("&&", " and ").replace("||", " or "))
+    assert _re.fullmatch(r"[\s()'A-Za-z =!_-]+", py), py
+    return eval(py)  # noqa: S307 -- literals from this repo's own YAML, checked above
+
+
+def test_the_group_puts_each_event_on_its_path():
+    """#1517: verify-build cancelled a pending green PR-gates run; #1290: two reds raced."""
+    assert _group_for("PR gates", "success") == "green"
+    assert _group_for("verify-build", "success") == "idle"
+    assert _group_for("PR gates", "failure") == "red"
+    assert _group_for("verify-build", "failure") == "red"
+    assert _group_for("PR gates", "cancelled") == "red"

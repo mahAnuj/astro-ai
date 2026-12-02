@@ -29,7 +29,8 @@ def test_the_scope_diff_lists_both_sides_of_a_rename():
 
 def test_qa_on_green_serialises_per_branch_not_per_workflow():
     group = _doc("qa-on-green.yml")["concurrency"]["group"]
-    assert group == "qa-on-green-${{ github.event.workflow_run.head_branch }}"
+    assert group.startswith("qa-on-green-${{ github.event.workflow_run.head_branch }}-${{")
+    assert "${{ github.event.workflow_run.name }}" not in group, "never the bare workflow name (#1290)"
 
 
 def test_a_failed_compare_is_red_not_a_silent_skip():
