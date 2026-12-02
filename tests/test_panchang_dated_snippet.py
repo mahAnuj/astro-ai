@@ -21,7 +21,10 @@ import re
 
 import pytest
 
-FUTURE = "2026-12-02"   # the URL the issue was measured on
+# A FIXED FUTURE DATE, not the issue's URL: 2026-12-02 was "17 days ahead" when
+# #1074 was measured and became TODAY on 2026-12-02, when the page rightly says
+# "Today's" and three assertions here went red on main.
+FUTURE = "2030-12-02"
 PAST = "2025-03-04"
 # Tromso 2026-05-17 has no ordinary sunrise-to-sunset span (#227): the page
 # discloses it and omits Rahu Kaal, so the snippet must omit it too.
@@ -71,7 +74,7 @@ def test_a_dated_title_does_not_say_today_and_names_the_date(client, iso):
 
     assert "Today" not in title, f"a dated URL calls itself Today's: {title!r}"
     assert title.startswith("Panchang "), title
-    assert {FUTURE: "2 December 2026", PAST: "4 March 2025"}[iso] in title
+    assert {FUTURE: "2 December 2030", PAST: "4 March 2025"}[iso] in title
     assert "Rahu Kaal" in title and "Mumbai" in title
     # A SERP truncates near 60-70 characters; the longest default city is the
     # one a visitor gets, so measure the real thing rather than a short stand-in.
@@ -90,7 +93,7 @@ def test_the_dated_description_carries_the_rendered_values(client):
     assert nak, "no Moon nakshatra on the page"
     assert nak.group(1).strip() in desc
     assert _rendered_rahu_kaal(page) in desc, desc
-    assert "2 December 2026" in desc and "Mumbai" in desc
+    assert "2 December 2030" in desc and "Mumbai" in desc
     assert len(desc) <= 175, f"{len(desc)} chars"
 
 
@@ -161,4 +164,4 @@ def test_a_page_with_no_panchang_still_renders_a_dated_snippet(client, monkeypat
     assert "Today" not in _title(page)
     assert _sentence(page) is None
     desc = _description(page)
-    assert "2 December 2026" in desc and "Today" not in desc
+    assert "2 December 2030" in desc and "Today" not in desc
