@@ -1,29 +1,29 @@
 {
- "generated_at": "2026-12-01T22:43:42Z",
+ "generated_at": "2026-12-02T05:15:40Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-11-24T22:43:42Z",
-  "end": "2026-12-01T22:43:42Z",
-  "loop_comments": 701,
-  "on_prs": 328,
-  "prs": 76,
+  "start": "2026-11-25T05:15:40Z",
+  "end": "2026-12-02T05:15:40Z",
+  "loop_comments": 702,
+  "on_prs": 329,
+  "prs": 72,
   "on_issues": 373,
-  "issues": 112,
-  "comments_per_pr": 4.32,
-  "comments_per_issue": 3.33,
-  "duplicates": 17,
-  "duplicate_rate_pct": 2.4,
+  "issues": 117,
+  "comments_per_pr": 4.57,
+  "comments_per_issue": 3.19,
+  "duplicates": 30,
+  "duplicate_rate_pct": 4.3,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 15
+   "ops-finding": 17
   },
-  "via_outbox": 17,
+  "via_outbox": 19,
   "top_threads": [
    {
     "on": "issue",
     "number": 1133,
-    "comments": 20
+    "comments": 28
    },
    {
     "on": "pr",
@@ -31,23 +31,23 @@
     "comments": 17
    },
    {
+    "on": "pr",
+    "number": 1515,
+    "comments": 15
+   },
+   {
     "on": "issue",
     "number": 1254,
-    "comments": 14
+    "comments": 13
    },
    {
     "on": "pr",
     "number": 1590,
     "comments": 13
-   },
-   {
-    "on": "pr",
-    "number": 1480,
-    "comments": 10
    }
   ],
   "owner_touched": {
-   "prs": 76,
+   "prs": 72,
    "owner_commented": 1,
    "pct": 1
   },
@@ -58,29 +58,29 @@
   }
  },
  "previous": {
-  "start": "2026-11-17T22:43:42Z",
-  "end": "2026-11-24T22:43:42Z",
-  "loop_comments": 893,
-  "on_prs": 483,
-  "prs": 88,
-  "on_issues": 410,
-  "issues": 132,
-  "comments_per_pr": 5.49,
-  "comments_per_issue": 3.11,
-  "duplicates": 36,
-  "duplicate_rate_pct": 4.0,
+  "start": "2026-11-18T05:15:40Z",
+  "end": "2026-11-25T05:15:40Z",
+  "loop_comments": 838,
+  "on_prs": 457,
+  "prs": 87,
+  "on_issues": 381,
+  "issues": 114,
+  "comments_per_pr": 5.25,
+  "comments_per_issue": 3.34,
+  "duplicates": 30,
+  "duplicate_rate_pct": 3.6,
   "sent_by_kind": {
    "growth-goals": 5,
    "growth-goals-issue": 2,
-   "ops-finding": 16,
+   "ops-finding": 12,
    "ops-finding-issue": 4
   },
-  "via_outbox": 27,
+  "via_outbox": 23,
   "top_threads": [
    {
     "on": "pr",
     "number": 1212,
-    "comments": 33
+    "comments": 21
    },
    {
     "on": "pr",
@@ -104,7 +104,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 88,
+   "prs": 87,
    "owner_commented": 7,
    "pct": 8
   }
