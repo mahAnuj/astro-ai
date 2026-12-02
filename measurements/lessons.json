@@ -1,72 +1,14 @@
 {
- "generated_at": "2026-12-01T12:55:58Z",
+ "generated_at": "2026-12-02T05:15:55Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 654,
-    "at": "2026-11-01T17:31:16Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/654#issuecomment-6561411678",
-    "summary": "## QA verdict: FAIL (provenance: independent)  Examined SHA: `5ec7dccc812cf6172464b69aaf847ed3434f9ab8` (checked out as a separate worktree; main = 141915b).  **The code is correct and I would pass it. It fails on stale rule text the change disproved, which is an explicit FAIL condition for this rol",
-    "themes": [
-     "tokens",
-     "copy",
-     "regression"
-    ]
-   },
-   {
-    "number": 636,
-    "at": "2026-11-01T20:03:50Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/636#issuecomment-6563169383",
-    "summary": "QA: FAIL \u2014 verified at `f7519a71edf1913793a94e1c230529441d866adb` FAIL: merge turns main red (CITED_BUT_ABSENT entry for verify_workflow_permissions.py in tests/test_chief_proceeds_by_default.py must be deleted); step-level TRUST_BOUNDARY env override bypasses check 2. Full findings in the comment a",
-    "themes": [
-     "security",
-     "regression"
-    ]
-   },
-   {
-    "number": 649,
-    "at": "2026-11-01T16:39:57Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/649#issuecomment-6560809998",
-    "summary": "QA: FAIL \u2014 verified at `91fb30d6dbc1996ff3f96790a8385d3bb8403bd5` QA round (qa:in-cycle, Step 0c) on head 91fb30d. Code is correct and behaviour-neutral; FAIL is for one false claim and one test gap, both small.  PASSED by execution: mode line correct for 8 env combos (loop only for GITHUB_ACTIONS==",
-    "themes": [
-     "tokens",
-     "copy"
-    ]
-   },
-   {
-    "number": 649,
-    "at": "2026-11-02T04:48:36Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/649#issuecomment-6569321786",
-    "summary": "QA: FAIL \u2014 verified at `bab8e54d8834a804c613a54cc2ccde2c830bbc7d` QA round (qa:in-cycle, Step 0c) on head bab8e54d (= round-2 fix 16ffd1c4 + a clean merge of main 7439582). Round-1's two defects are FIXED; one new false claim of the same class remains. Behaviour is correct.  FIXED, verified by execu",
-    "themes": [
-     "copy",
-     "regression"
-    ]
-   },
    {
     "number": 642,
     "at": "2026-11-02T12:46:46Z",
     "url": "https://github.com/mahAnuj/astro-ai/pull/642#issuecomment-6577506479",
     "summary": "QA: FAIL \u2014 verified at `95df052b7460a49b3de8a1a518850c1a6b4ae9ba` Fix reproduces-and-resolves the #616 defect (14 new tests pass, 3 mutation rows go red by hand-applied mutation, gates pass), but: (A) the older CONFLICTING arm under 'elif not checks:' in detect_stalls.py is now dead code and its com",
     "themes": []
-   },
-   {
-    "number": 658,
-    "at": "2026-11-01T17:14:57Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/658#issuecomment-6561219757",
-    "summary": "QA: FAIL \u2014 verified at `07218ffbc7398621dc4859aeb2e2efa724944c32` Round 1 FAIL. Every sentence checked against a render held (7 charts + 300-chart scan: Moon tile, nine-graha Planetary positions with whole-sign houses, Gaja-Kesari listing, /matching koota+Mangal Dosh, /manglik-check 200, no 'compare",
-    "themes": []
-   },
-   {
-    "number": 660,
-    "at": "2026-11-01T18:38:37Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/660#issuecomment-6562194179",
-    "summary": "QA: FAIL \u2014 verified at `1ed696a5eb0bad1efefbed11598ddef758aec824` qa:in-cycle round 1, examined 1ed696a. The detector fix is correct; one NEW mutation row is a no-op.  DEFECT (scripts/mutate_behaviour_suite.py, new row 'no-op loop: the freshness floor runs before the landed-fix arm again'): the muta",
-    "themes": [
-     "tokens",
-     "regression"
-    ]
    },
    {
     "number": 675,
@@ -992,6 +934,13 @@
      "copy",
      "performance"
     ]
+   },
+   {
+    "number": 1650,
+    "at": "2026-12-01T23:17:24Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1650#issuecomment-7329162077",
+    "summary": "QA: FAIL \u2014 verified at `da176460cda0c6b7d1ceaffefd3e38c75ad886e1` Route, ops_cycle, EVIDENCE_KEYS strip (Runs tab +0 B vs +183,074 B without it), Gate 6, 17 hostile ids -> 404, 0 network calls: all verified by execution. DEFECT 1: no link from Runs rows/drill sheet to the cycle page (render() in adm",
+    "themes": []
    }
   ],
   "reverts": [],
@@ -1056,19 +1005,19 @@
    {
     "kind": "loop-starved",
     "level": "amber",
-    "title": "3 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-01T05:17, 2026-12-01T06:00, 2026-12-01T08:51. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "title": "2 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-01T23:29, 2026-12-02T03:56. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "regression": 30,
   "grounding": 30,
+  "regression": 26,
   "tests": 23,
-  "tokens": 15,
-  "copy": 14,
-  "security": 12,
+  "tokens": 12,
+  "copy": 11,
+  "security": 11,
   "i18n": 8,
   "performance": 5
  },
@@ -1387,19 +1336,22 @@
  ],
  "outcome_counts": {
   "PENDING": 24,
-  "UNSCOREABLE": 9,
+  "HIT": 2,
   "MISS": 1,
   "OTHER": 6,
-  "PASS": 1,
-  "HIT": 2
+  "UNSCOREABLE": 9,
+  "PASS": 1
  },
  "competitor_patterns": [
   {
    "number": 1639,
    "title": "seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c",
-   "state": "open",
+   "state": "closed",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1639",
    "labels": [
+    "qa-pass",
+    "provenance:trusted",
+    "qa:in-cycle",
     "growth"
    ]
   },

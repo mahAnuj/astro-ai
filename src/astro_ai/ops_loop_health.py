@@ -280,11 +280,13 @@ def _agent_health(agents_now, links) -> dict:
             cards.append({"group": g.strip()[:24], "state": s.strip()[:24]})
         else:
             skipped += 1
+    skipped_text = (f"{skipped} card{'' if skipped == 1 else 's'} skipped: "
+                    "missing group or state") if skipped else ""
     if not cards:
         return {"state": "unavailable",
                 "reason": "unavailable: agent_status returned no agents",
                 "header": "", "note": "", "live_text": "", "skipped": skipped,
-                "skipped_text": "", "href": href, "groups": []}
+                "skipped_text": skipped_text, "href": href, "groups": []}
     order = [g.strip()[:24] for g in (agents_now.get("groups") or [])
              if isinstance(g, str) and g.strip()] if isinstance(agents_now.get("groups"), list) else []
     for c in cards:           # a group the snapshot did not list still gets a row
@@ -295,15 +297,15 @@ def _agent_health(agents_now, links) -> dict:
     live = agents_now.get("live")
     return {
         "state": "ok", "reason": "",
-        "header": f"{len(cards)} cards · {len(groups)} groups",
+        "header": (f"{len(cards)} card{'' if len(cards) == 1 else 's'} · "
+                   f"{len(groups)} group{'' if len(groups) == 1 else 's'}"),
         "note": ("One card, merge, is a workflow, not an agent. architect and the two "
                  "engineers have no run of their own: they read standby while a build "
                  "cycle runs and idle otherwise."),
         "live_text": ("live, read from GitHub" if live is True
                       else "last known, GitHub not read"),
         "skipped": skipped,
-        "skipped_text": (f"{skipped} card{'' if skipped == 1 else 's'} skipped: "
-                         "missing group or state") if skipped else "",
+        "skipped_text": skipped_text,
         "href": href, "groups": groups,
     }
 
@@ -399,6 +401,8 @@ def _sys_website(ops, now: datetime) -> dict:
         state, word = "running", "check running at last collection"
     elif age["hours"] is not None and age["hours"] > PROD_STALE_DAYS * 24:
         state, word = "watch", "stale"
+    elif concl == "success" and age["hours"] is None:
+        state, word = "watch", "passed, run time unknown"
     elif concl == "success":
         state, word = "ok", "last check passed"
     else:

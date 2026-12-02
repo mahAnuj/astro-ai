@@ -51,9 +51,9 @@ on:
     workflows: ["PR gates", "verify-build"]
     types: [completed]
 
-# One at a time PER PR BRANCH AND GATE WORKFLOW. Two pushes in quick succession
-# on one branch fire two of these, and the second would read the state the
-# first is still acting on, so those stay serialised.
+# One at a time PER PR BRANCH AND PATH (green, red, idle; #1290, #1517). Two
+# events on one path in quick succession would read the state the first is
+# still acting on, so those stay serialised.
 #
 # NOT one global group (2026-11-17). GitHub keeps at most ONE pending run per
 # concurrency group and silently CANCELS the older pending one when a third
@@ -64,7 +64,19 @@ on:
 # state, so they need not wait on each other; the per-head marker comment still
 # guards against a double dispatch on one PR.
 concurrency:
-  group: qa-on-green-${{ github.event.workflow_run.head_branch }}-${{ github.event.workflow_run.name }}
+  # PER BRANCH AND PATH (#1290, #1517). Keyed on the workflow name, a red
+  # pr-gates and a red verify-build on one head ran in two groups, both read
+  # "no marker yet" and both dispatched a fix (#1290). Keyed on the branch alone,
+  # a verify-build event cancelled a PENDING green PR-gates run -- GitHub keeps
+  # one pending run per group -- and no QA round was dispatched for that head
+  # (#1517). So: `green` (PR gates passed: the QA-round path), `red` (either
+  # workflow failed: the fix path, serialised so one fix is dispatched), and
+  # `idle` (verify-build passed: nothing to do). A pending run is replaced only
+  # by a newer event on the SAME path for the same branch, which re-reads the head.
+  group: >-
+    qa-on-green-${{ github.event.workflow_run.head_branch }}-${{
+    (github.event.workflow_run.name == 'PR gates' && github.event.workflow_run.conclusion == 'success' && 'green')
+    || (github.event.workflow_run.conclusion == 'success' && 'idle') || 'red' }}
   cancel-in-progress: false
 
 permissions:
@@ -291,7 +303,7 @@ jobs:
           # WHAT THE DISPATCH AIMS AT, and since 2026-11-01 it is two things.
           #
           # `issue/`, `partial/` and `fix/` carry an owning issue by
-          # construction (agent-cycle.md Step 4), and that is the richer aim:
+          # construction (agent-cycle/build.md Step 4), and that is the richer aim:
           # the cycle reads the issue, adopts the branch at Step 2.5, and can
           # finish work that is not built yet. `measurements/` carries no
           # number, and the obvious widening `^[a-z]+/(\d+)` would read run id

@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-01T12:52:23Z",
+  "generated_at": "2026-12-02T05:12:26Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 164,
+  "open": 148,
   "with_ask": 42,
   "by_area": {
-    "UNCLASSIFIED": 68,
+    "UNCLASSIFIED": 56,
     "INFRA": 15,
     "OPS": 11,
-    "SEO": 10,
     "REDESIGN": 10,
+    "SEO": 7,
     "FEATURE": 7,
-    "ANALYTICS": 6,
+    "ANALYTICS": 5,
     "TOKENS": 5,
     "CORPUS": 4,
     "RETRIEVAL": 3,
@@ -32,46 +32,35 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 47,
-    "bug": 46,
+    "untyped": 43,
+    "bug": 34,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 100,
-    "medium": 28,
-    "high": 20,
-    "low": 16
+    "unset": 90,
+    "medium": 26,
+    "high": 18,
+    "low": 14
   },
   "blocked": 6,
   "rows": [
     {
-      "number": 1641,
-      "title": "analytics: ga4-trend.json has no returning users for the previous window, so retention cannot be called up or down",
+      "number": 1652,
+      "title": "QA follow-up: minor items from PR #1650",
       "ask": "",
-      "area": "ANALYTICS",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [],
-      "created": "2026-12-01T10:10:58Z",
-      "updated": "2026-12-01T10:10:58Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1639,
-      "title": "seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 clicks); Drik-style per-festival page, 15 Jan 2027",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
       "labels": [
-        "growth"
+        "bug",
+        "priority:low",
+        "qa"
       ],
-      "created": "2026-12-01T09:17:48Z",
-      "updated": "2026-12-01T10:50:26Z",
+      "created": "2026-12-01T23:16:53Z",
+      "updated": "2026-12-01T23:16:53Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -83,25 +72,11 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-12-01T09:15:26Z",
-      "updated": "2026-12-01T10:54:05Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1637,
-      "title": "seo: low-CTR single-digit-click pages mangal-mars (0.45%, 671 impr), rahu-in-vedic (0.27%, 370), shukra (0.67%) — snippet is generic",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "growth"
-      ],
-      "created": "2026-12-01T09:15:24Z",
-      "updated": "2026-12-01T10:53:42Z",
+      "updated": "2026-12-01T14:38:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -132,22 +107,6 @@
       ],
       "created": "2026-12-01T09:15:20Z",
       "updated": "2026-12-01T10:51:45Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1634,
-      "title": "seo: /learn/7th-lord-placement-marriage-guide/ 2,257 impr at pos 6.9, 1.06% CTR (24 clicks), queries are per-house phrasings",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "provenance:trusted",
-        "growth"
-      ],
-      "created": "2026-12-01T09:15:17Z",
-      "updated": "2026-12-01T12:24:32Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -231,10 +190,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-11-27T23:16:12Z",
-      "updated": "2026-11-27T23:16:12Z",
+      "updated": "2026-12-02T03:55:03Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -298,7 +258,7 @@
         "qa"
       ],
       "created": "2026-11-26T17:29:51Z",
-      "updated": "2026-11-26T17:30:18Z",
+      "updated": "2026-12-02T04:49:37Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -335,7 +295,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-26T03:37:26Z",
-      "updated": "2026-11-30T09:18:45Z",
+      "updated": "2026-12-01T23:35:23Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -371,54 +331,6 @@
       ],
       "created": "2026-11-25T17:37:04Z",
       "updated": "2026-11-30T20:06:16Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1488,
-      "title": "QA follow-up: the dispatched main-red reporter route has no decision record",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "qa"
-      ],
-      "created": "2026-11-25T15:37:34Z",
-      "updated": "2026-11-25T15:37:34Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1487,
-      "title": "QA follow-up: the reporter's lower bound uses the runner clock, not GitHub's",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "qa"
-      ],
-      "created": "2026-11-25T15:37:32Z",
-      "updated": "2026-11-25T15:37:44Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1486,
-      "title": "QA follow-up: the replaced-run check also swallows a timed-out main",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "qa"
-      ],
-      "created": "2026-11-25T15:37:30Z",
-      "updated": "2026-11-25T15:37:30Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -530,7 +442,7 @@
         "seo"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-01T08:58:23Z",
+      "updated": "2026-12-02T05:11:42Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -547,54 +459,6 @@
       ],
       "created": "2026-11-24T05:11:41Z",
       "updated": "2026-11-24T05:31:13Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1415,
-      "title": "QA follow-up: agent-merge head_checks drops an older red gates while a newer same-SHA pr-gates run has no gates job yet (PR #1405)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "qa"
-      ],
-      "created": "2026-11-23T14:48:09Z",
-      "updated": "2026-11-23T14:48:09Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1413,
-      "title": "QA follow-up: agent-merge sweep exits on an unreadable head_checks instead of skipping (PR #1405)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "qa"
-      ],
-      "created": "2026-11-23T14:39:25Z",
-      "updated": "2026-11-23T14:39:25Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1384,
-      "title": "QA follow-up: ask-audit prompt does not say what the new --issue and cap refusals mean (PR #1383)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "qa"
-      ],
-      "created": "2026-11-22T16:42:08Z",
-      "updated": "2026-11-22T16:42:08Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -627,25 +491,7 @@
         "chore"
       ],
       "created": "2026-11-21T22:43:25Z",
-      "updated": "2026-11-27T17:47:40Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1354,
-      "title": "QA follow-up: Abujha finder row says \"universally auspicious\" beside a disclosure that no book names it (PR #1350)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "high",
-      "labels": [
-        "bug",
-        "priority:high",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-21T16:48:26Z",
-      "updated": "2026-12-01T06:03:17Z",
+      "updated": "2026-12-02T01:43:05Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -712,58 +558,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1303,
-      "title": "QA follow-up: comments still cite 'agent-cycle.md Step 4', which now lives in build.md",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "documentation",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-11-20T16:03:20Z",
-      "updated": "2026-11-20T16:03:20Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1299,
-      "title": "QA follow-up: close-on-evidence turns a failed compare call into a silent exit 0",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-11-20T16:03:17Z",
-      "updated": "2026-11-20T16:03:17Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1290,
-      "title": "QA follow-up: qa-on-green's concurrency key includes the workflow name, so two green workflows on one head can each dispatch",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-11-20T16:03:10Z",
-      "updated": "2026-11-20T16:03:10Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1288,
       "title": "QA follow-up: unpaginated comment and file reads in pr_fix_after_qa.py, red_gates.py and agent-merge's chief-wake marker",
       "ask": "",
@@ -780,57 +574,6 @@
       ],
       "created": "2026-11-20T16:03:08Z",
       "updated": "2026-11-28T23:42:14Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1286,
-      "title": "QA follow-up: an API hiccup in agent-merge strips a valid chief-cleared label",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa"
-      ],
-      "created": "2026-11-20T16:03:06Z",
-      "updated": "2026-11-20T16:03:06Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1284,
-      "title": "QA follow-up: main-red-report files [main-red] for runs GitHub cancelled as a replaced pending run",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa"
-      ],
-      "created": "2026-11-20T16:03:05Z",
-      "updated": "2026-11-20T23:47:56Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1283,
-      "title": "QA follow-up: a rename from src/ into measurements/ reads as measurements-only, so build gates skip while the deletion deploys",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "high",
-      "labels": [
-        "bug",
-        "priority:high",
-        "qa"
-      ],
-      "created": "2026-11-20T16:03:04Z",
-      "updated": "2026-11-20T16:03:04Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -865,7 +608,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-20T01:31:13Z",
-      "updated": "2026-11-30T03:51:27Z",
+      "updated": "2026-12-01T16:56:38Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -921,7 +664,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-19T09:53:08Z",
-      "updated": "2026-11-30T16:13:11Z",
+      "updated": "2026-12-01T16:56:37Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -988,7 +731,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-18T02:05:15Z",
-      "updated": "2026-11-25T05:59:26Z",
+      "updated": "2026-12-01T16:52:41Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1080,7 +823,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-11-28T03:10:23Z",
+      "updated": "2026-12-01T23:37:49Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1398,7 +1141,7 @@
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2026-11-30T01:17:10Z",
+      "updated": "2026-12-02T04:28:07Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1905,7 +1648,7 @@
         "needs-evidence"
       ],
       "created": "2026-10-20T08:48:15Z",
-      "updated": "2026-11-24T14:12:41Z",
+      "updated": "2026-12-01T21:52:28Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2695,25 +2438,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-01T12:52:23Z",
+    "generated_at": "2026-12-02T05:12:26Z",
     "window_days": 28,
-    "open_now": 164,
+    "open_now": 148,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-04",
-        "opened": 3,
-        "closed": 3,
-        "net": 0,
-        "open_end": 128,
-        "opened_by": {
-          "loop": 3
-        },
-        "closed_by": {
-          "close-on-evidence": 2,
-          "other": 1
-        }
-      },
       {
         "date": "2026-11-05",
         "opened": 7,
@@ -3115,15 +2844,26 @@
       },
       {
         "date": "2026-12-01",
-        "opened": 8,
-        "closed": 3,
-        "net": 5,
-        "open_end": 164,
+        "opened": 10,
+        "closed": 8,
+        "net": 2,
+        "open_end": 161,
         "opened_by": {
-          "loop": 8
+          "loop": 10
         },
         "closed_by": {
-          "close-on-evidence": 3
+          "close-on-evidence": 8
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "opened": 0,
+        "closed": 13,
+        "net": -13,
+        "open_end": 148,
+        "opened_by": {},
+        "closed_by": {
+          "close-on-evidence": 13
         }
       }
     ],
@@ -3158,11 +2898,6 @@
         "number": 231,
         "closed_at": "2026-11-06T06:14:50Z",
         "closer": "prioritise"
-      },
-      {
-        "number": 262,
-        "closed_at": "2026-11-04T00:22:51Z",
-        "closer": "other"
       },
       {
         "number": 278,
@@ -3407,16 +3142,6 @@
       {
         "number": 666,
         "closed_at": "2026-11-25T17:51:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 678,
-        "closed_at": "2026-11-04T19:00:24Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 709,
-        "closed_at": "2026-11-04T19:12:33Z",
         "closer": "close-on-evidence"
       },
       {
@@ -4255,9 +3980,24 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1283,
+        "closed_at": "2026-12-02T04:58:28Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1284,
+        "closed_at": "2026-12-02T04:58:31Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1285,
         "closed_at": "2026-11-24T03:39:03Z",
         "closer": "other"
+      },
+      {
+        "number": 1286,
+        "closed_at": "2026-12-02T04:58:34Z",
+        "closer": "close-on-evidence"
       },
       {
         "number": 1287,
@@ -4267,6 +4007,11 @@
       {
         "number": 1289,
         "closed_at": "2026-11-27T14:46:06Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1290,
+        "closed_at": "2026-12-02T04:58:38Z",
         "closer": "close-on-evidence"
       },
       {
@@ -4310,6 +4055,11 @@
         "closer": "other"
       },
       {
+        "number": 1299,
+        "closed_at": "2026-12-02T04:58:41Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1300,
         "closed_at": "2026-11-20T20:07:26Z",
         "closer": "close-on-evidence"
@@ -4323,6 +4073,11 @@
         "number": 1302,
         "closed_at": "2026-11-20T19:12:06Z",
         "closer": "other"
+      },
+      {
+        "number": 1303,
+        "closed_at": "2026-12-02T04:58:46Z",
+        "closer": "close-on-evidence"
       },
       {
         "number": 1307,
@@ -4420,6 +4175,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1354,
+        "closed_at": "2026-12-02T04:01:58Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1355,
         "closed_at": "2026-11-25T21:17:54Z",
         "closer": "close-on-evidence"
@@ -4470,6 +4230,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1384,
+        "closed_at": "2026-12-02T04:58:49Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1386,
         "closed_at": "2026-11-22T18:46:49Z",
         "closer": "close-on-evidence"
@@ -4513,6 +4278,16 @@
         "number": 1411,
         "closed_at": "2026-11-23T14:54:57Z",
         "closer": "other"
+      },
+      {
+        "number": 1413,
+        "closed_at": "2026-12-02T04:58:52Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1415,
+        "closed_at": "2026-12-02T04:58:56Z",
+        "closer": "close-on-evidence"
       },
       {
         "number": 1416,
@@ -4612,6 +4387,21 @@
       {
         "number": 1483,
         "closed_at": "2026-11-25T19:34:04Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1486,
+        "closed_at": "2026-12-02T04:58:59Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1487,
+        "closed_at": "2026-12-02T04:59:03Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1488,
+        "closed_at": "2026-12-02T04:59:07Z",
         "closer": "close-on-evidence"
       },
       {
@@ -4773,16 +4563,41 @@
         "number": 1630,
         "closed_at": "2026-12-01T06:11:26Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1634,
+        "closed_at": "2026-12-01T13:15:53Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1637,
+        "closed_at": "2026-12-01T14:44:38Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1639,
+        "closed_at": "2026-12-01T14:14:00Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1641,
+        "closed_at": "2026-12-01T16:51:27Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1646,
+        "closed_at": "2026-12-01T16:56:25Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 13,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
           "merged": 73,
           "median_h": 0.6,
-          "p90_h": 11.4,
+          "p90_h": 32.3,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4803,6 +4618,27 @@
                 },
                 "qa_fails": 0,
                 "pushes": 5
+              }
+            },
+            {
+              "number": 1515,
+              "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-02T04:51:26Z",
+              "hours": 131.8,
+              "why": {
+                "reason": "130.4h waiting for a fix after QA failed (1 QA FAIL); 6 pushes",
+                "primary": "qa_fail",
+                "hours": {
+                  "no_gates": 0.5,
+                  "qa_fail": 130.4,
+                  "gates_running": 0.1,
+                  "awaiting_qa": 0.3,
+                  "awaiting_merge": 0.0,
+                  "held": 0.4
+                },
+                "qa_fails": 1,
+                "pushes": 6
               }
             },
             {
@@ -4861,43 +4697,27 @@
                 "qa_fails": 1,
                 "pushes": 8
               }
-            },
-            {
-              "number": 1405,
-              "title": "agent-merge: superseded and self-authored checks never vote; a red PR never blocks the swe",
-              "author": "mahAnuj",
-              "merged_at": "2026-11-25T14:06:11Z",
-              "hours": 54.8,
-              "why": {
-                "reason": "47.3h QA passed, waiting for the merge; 7.1h waiting for gates to start",
-                "primary": "awaiting_merge",
-                "hours": {
-                  "no_gates": 7.1,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 0.1,
-                  "awaiting_merge": 47.3,
-                  "held": 0.2
-                },
-                "qa_fails": 0,
-                "pushes": 2
-              }
             }
           ],
           "top_reasons": [
             {
-              "reason": "QA passed, waiting for the merge",
-              "prs": 3
-            },
-            {
               "reason": "waiting for gates to start",
               "prs": 2
+            },
+            {
+              "reason": "QA passed, waiting for the merge",
+              "prs": 2
+            },
+            {
+              "reason": "waiting for a fix after QA failed",
+              "prs": 1
             }
           ]
         },
         "28d": {
-          "merged": 365,
+          "merged": 366,
           "median_h": 0.5,
-          "p90_h": 11.0,
+          "p90_h": 11.3,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4918,6 +4738,27 @@
                 },
                 "qa_fails": 0,
                 "pushes": 5
+              }
+            },
+            {
+              "number": 1515,
+              "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-02T04:51:26Z",
+              "hours": 131.8,
+              "why": {
+                "reason": "130.4h waiting for a fix after QA failed (1 QA FAIL); 6 pushes",
+                "primary": "qa_fail",
+                "hours": {
+                  "no_gates": 0.5,
+                  "qa_fail": 130.4,
+                  "gates_running": 0.1,
+                  "awaiting_qa": 0.3,
+                  "awaiting_merge": 0.0,
+                  "held": 0.4
+                },
+                "qa_fails": 1,
+                "pushes": 6
               }
             },
             {
@@ -4976,27 +4817,6 @@
                 "qa_fails": 1,
                 "pushes": 8
               }
-            },
-            {
-              "number": 706,
-              "title": "/ask carries the slow-planet transit block; ask.txt stops committing to yes/no (refs #402)",
-              "author": "claude[bot]",
-              "merged_at": "2026-11-06T22:16:29Z",
-              "hours": 58.9,
-              "why": {
-                "reason": "32.2h held for chief (trust boundary); 20.4h waiting for a QA round; 6 pushes",
-                "primary": "held",
-                "hours": {
-                  "no_gates": 0.6,
-                  "qa_fail": 3.1,
-                  "gates_running": 0.5,
-                  "awaiting_merge": 2.2,
-                  "held": 32.2,
-                  "awaiting_qa": 20.4
-                },
-                "qa_fails": 2,
-                "pushes": 6
-              }
             }
           ],
           "top_reasons": [
@@ -5009,19 +4829,13 @@
               "prs": 2
             },
             {
-              "reason": "held for chief (trust boundary)",
+              "reason": "waiting for a fix after QA failed",
               "prs": 1
             }
           ]
         }
       },
       "days": [
-        {
-          "date": "2026-11-04",
-          "merged": 5,
-          "median_h": 0.2,
-          "max_h": 1.3
-        },
         {
           "date": "2026-11-05",
           "merged": 5,
@@ -5180,58 +4994,64 @@
         },
         {
           "date": "2026-12-01",
+          "merged": 7,
+          "median_h": 0.5,
+          "max_h": 1.0
+        },
+        {
+          "date": "2026-12-02",
           "merged": 2,
-          "median_h": 0.6,
-          "max_h": 0.6
+          "median_h": 131.8,
+          "max_h": 131.8
         }
       ],
       "open": [
         {
-          "number": 1515,
-          "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-          "age_h": 115.8,
-          "waiting_on": "a fix after QA failed",
-          "why": {
-            "reason": "115.4h waiting for a fix after QA failed (1 QA FAIL)",
-            "primary": "qa_fail",
-            "hours": {
-              "no_gates": 0.4,
-              "qa_fail": 115.4
-            },
-            "qa_fails": 1,
-            "pushes": 3
-          }
-        },
-        {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 82.2,
+          "age_h": 98.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "82.2h waiting for gates to start",
+            "reason": "98.6h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 82.2
+              "no_gates": 98.6
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1643,
-          "title": "7th-lord and planets-in-7th pages: query-worded leads, hedge inside each answer (#1634)",
-          "age_h": 0.5,
+          "number": 1650,
+          "title": "ops: Cycle Detail page, slice 3a of #1133 (route, template, links, evidence strip)",
+          "age_h": 7.6,
+          "waiting_on": "merge",
+          "why": {
+            "reason": "6.1h gates red; 1.2h waiting for gates to start; 6 pushes",
+            "primary": "gates_red",
+            "hours": {
+              "no_gates": 1.2,
+              "gates_running": 0.3,
+              "gates_red": 6.1,
+              "qa_fail": 0.0
+            },
+            "qa_fails": 1,
+            "pushes": 6
+          }
+        },
+        {
+          "number": 1654,
+          "title": "ops: Overview wording — website pass with unknown age is watch, plural header, skipped cou",
+          "age_h": 0.1,
           "waiting_on": "gates / QA",
           "why": {
             "reason": "no single wait stood out",
             "primary": "other",
             "hours": {
-              "no_gates": 0.1,
-              "gates_running": 0.1,
-              "awaiting_qa": 0.3
+              "no_gates": 0.1
             },
             "qa_fails": 0,
-            "pushes": 2
+            "pushes": 1
           }
         }
       ]

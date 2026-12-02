@@ -910,8 +910,8 @@ body{font-variant-numeric:tabular-nums}
 /* ── The engineering loop, Agent health, System health (#1133 slice 2c). Tokens only,
    no new one. A state is a dot (a fill) AND its word in text, a glyph in the ring;
    the colour is never the only signal. The grids have no padding (the cells do).
-   Under 640px the ring drops its cadence lines and sets names at 20 user units
-   (about 12px), and the legend under it carries the cadence in text. */
+   Under 640px the ring drops cadence lines and sets names at 20 units (10.8px at
+   375px: the SVG scales by 301/560); the legend has the cadence. */
 .lp-fig{margin:0;padding:16px 20px 0}
 .lp-fig figcaption{margin:8px auto 0;max-width:560px;font-size:13px;line-height:1.5;color:var(--ink-dim);text-align:center}
 .lpr{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;overflow:visible}
@@ -1281,8 +1281,8 @@ body{font-variant-numeric:tabular-nums}
     </ul>
     <p class="sub">{{ AH.note }} <span class="age">{{ AH.live_text }}</span>
       {% if AH.href %}<a href="{{ AH.href }}">Agents &rarr;</a>{% endif %}</p>
-    {% if AH.skipped_text %}<p class="sub" role="status"><b>{{ AH.skipped_text }}.</b></p>{% endif %}
     {% endif %}
+    {% if AH.skipped_text %}<p class="sub" role="status"><b>{{ AH.skipped_text }}.</b></p>{% endif %}
   </section>
 
   <section class="panel lp" id="system-health" aria-labelledby="sh-h">

@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-01T12:53:15Z",
+ "generated_at": "2026-12-02T05:13:18Z",
  "target": 0.6,
  "week": "2026-W49",
- "today_date": "2026-12-01",
+ "today_date": "2026-12-02",
  "today": {
-  "growth": 1,
-  "other": 2,
-  "exempt": 0,
-  "share": 0.333
+  "growth": 0,
+  "other": 1,
+  "exempt": 2,
+  "share": 0.0
  },
  "this_week": {
-  "growth": 1,
-  "other": 4,
-  "exempt": 0,
-  "share": 0.2
+  "growth": 5,
+  "other": 7,
+  "exempt": 2,
+  "share": 0.417
  },
  "this_month": {
-  "growth": 1,
-  "other": 2,
-  "exempt": 0,
-  "share": 0.333
+  "growth": 5,
+  "other": 5,
+  "exempt": 2,
+  "share": 0.5
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-11-18",
-   "growth": 5,
-   "other": 10,
-   "exempt": 0,
-   "share": 0.333
-  },
   {
    "date": "2026-11-19",
    "growth": 0,
@@ -116,28 +109,148 @@
   },
   {
    "date": "2026-12-01",
-   "growth": 1,
-   "other": 2,
+   "growth": 5,
+   "other": 4,
    "exempt": 0,
-   "share": 0.333
+   "share": 0.556
+  },
+  {
+   "date": "2026-12-02",
+   "growth": 0,
+   "other": 1,
+   "exempt": 2,
+   "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 46805397674,
+   "started": "2026-12-02T03:49:34Z",
+   "issue": 1563,
+   "title": "QA follow-up: minor items from PR #1561",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1654,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 46762384854,
+   "started": "2026-12-01T22:41:28Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 1650,
+   "agents": {
+    "qa": 2
+   }
+  },
+  {
+   "run": 46740270700,
+   "started": "2026-12-01T20:40:06Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 1650,
+   "agents": null
+  },
+  {
+   "run": 46693409312,
+   "started": "2026-12-01T16:37:24Z",
+   "issue": 1646,
+   "title": "QA follow-up: minor items from PR #1645",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1648,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46684337098,
+   "started": "2026-12-01T15:52:31Z",
+   "issue": 1641,
+   "title": "analytics: ga4-trend.json has no returning users for the previous window, so retention cannot be called up or down",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1649,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46668207089,
+   "started": "2026-12-01T14:30:38Z",
+   "issue": 1646,
+   "title": "QA follow-up: minor items from PR #1645",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1648,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 46661270759,
+   "started": "2026-12-01T13:53:52Z",
+   "issue": 1637,
+   "title": "seo: low-CTR single-digit-click pages mangal-mars (0.45%, 671 impr), rahu-in-vedic (0.27%, 370), shukra (0.67%) \u2014 snippet is generic",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1647,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46652122077,
+   "started": "2026-12-01T13:01:58Z",
+   "issue": 1639,
+   "title": "seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 clicks); Drik-style per-festival page, 15 Jan 2027",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1645,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46650560659,
+   "started": "2026-12-01T12:52:49Z",
+   "issue": 1634,
+   "title": "seo: /learn/7th-lord-placement-marriage-guide/ 2,257 impr at pos 6.9, 1.06% CTR (24 clicks), queries are per-house phrasings",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1643,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 46637824384,
    "started": "2026-12-01T11:35:01Z",
    "issue": 1634,
    "title": "seo: /learn/7th-lord-placement-marriage-guide/ 2,257 impr at pos 6.9, 1.06% CTR (24 clicks), queries are per-house phrasings",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1643,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 2,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 46580104076,
@@ -496,114 +609,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 46145749467,
-   "started": "2026-11-28T12:39:27Z",
-   "issue": 1464,
-   "title": "QA follow-up: Vivah lagna legend probe doubles the per-row 'lagna windows skipped' warning on a failing page (#1457)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1579,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 46138862060,
-   "started": "2026-11-28T11:13:26Z",
-   "issue": 1464,
-   "title": "QA follow-up: Vivah lagna legend probe doubles the per-row 'lagna windows skipped' warning on a failing page (#1457)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1579,
-   "agents": null
-  },
-  {
-   "run": 46135974460,
-   "started": "2026-11-28T10:36:24Z",
-   "issue": 1324,
-   "title": "notify: muhurat_computed says 'N auspicious of M days' with the non-avoid count, which now over-counts versus the finder page (follow-up to #1322)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1578,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 46115902337,
-   "started": "2026-11-28T06:17:21Z",
-   "issue": 1571,
-   "title": "index status: request_indexing ranks by current impressions, so the year-successor of the top page (gochar-2027, not indexed) can never be listed",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1574,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 46113975897,
-   "started": "2026-11-28T05:51:27Z",
-   "issue": 1505,
-   "title": "QA follow-up: 'we hold' / 'held book' still in finder legend sentences, stale avoid_tithi test name, #1504 evidence block fails (PR #1503)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1577,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 46108290928,
-   "started": "2026-11-28T04:35:53Z",
-   "issue": 1571,
-   "title": "index status: request_indexing ranks by current impressions, so the year-successor of the top page (gochar-2027, not indexed) can never be listed",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1574,
-   "agents": null
-  },
-  {
-   "run": 46101661305,
-   "started": "2026-11-28T03:11:37Z",
-   "issue": 1346,
-   "title": "muhurat: the Abujha override skips Panchak, tithi and nakshatra hard exclusions (vivah 2026-11-21 Revati rated excellent)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1357,
-   "agents": null
-  },
-  {
-   "run": 46100895003,
-   "started": "2026-11-28T03:02:04Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1567,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 46100122943,
-   "started": "2026-11-28T02:51:58Z",
-   "issue": 1559,
-   "title": "QA follow-up: Analytics tab 500s on a daily-series row with no string date (PR #1558)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1564,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -920,22 +925,22 @@
   "ga4_new_users_28d": 751,
   "ga4_sessions_28d": 911,
   "objective_top5": 1,
-  "growth_share_today": 0.333,
-  "growth_share_week": 0.2,
-  "growth_share_month": 0.333
+  "growth_share_today": 0.0,
+  "growth_share_week": 0.417,
+  "growth_share_month": 0.5
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-01",
-   "progress": 0.555,
-   "detail": "1 of 3 cycles on growth, target 60%",
+   "period": "2026-12-02",
+   "progress": 0.0,
+   "detail": "0 of 1 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.442,
+   "progress": 0.63,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -946,8 +951,8 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.2,
-     "progress": 0.063,
+     "current": 0.417,
+     "progress": 1.0,
      "basis": "growth_share_week"
     },
     {
@@ -1141,11 +1146,8 @@
   1437,
   1469,
   1600,
-  1634,
   1635,
   1636,
-  1637,
-  1638,
-  1639
+  1638
  ]
 }
