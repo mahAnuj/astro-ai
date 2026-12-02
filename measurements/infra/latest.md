@@ -1,29 +1,45 @@
-# infra-reviewer report — 2026-11-25
-Focus: free-tier headroom, deploy truth, latency. Read-only; no GCP or workflow changes made. No issues filed.
+# infra-reviewer report, 2026-12-02
 
-## Guidance row
-`measurements/sync/chief-guidance.md` does not exist (measurements/sync has dated files and chief-2026-11-*.md). chief-2026-11-19.md has no infra row. No guidance followed or overridden.
+Focus: free-tier headroom, deploy truth, latency. Every number below was measured this run, except where marked.
 
-## Deploy truth (exact tier) — holds
-- Live /health, this run: revision bhagya-00866-fkf, build_sha 25a17ab55473a682df7af977bc7f8c988bb5ba48. `git log -1` on main is 25a17ab55473a682df7af977bc7f8c988bb5ba48. Exact match, so this commit is live.
-- Last 30 verify-production runs: 30 success, 0 failed (29 workflow_dispatch, 1 schedule). Newest 2026-11-25T02:27Z.
-- Anomaly, not investigated: no `push`-event runs among those 30. Dispatch is probably how the pipeline triggers them, but I did not check this.
-- The trigger itself is unreadable (#568), so the tier is verified from /health and run results only.
-- Stale text, already tracked in #340 (open, last updated 2026-11-10): .github/workflows/verify-production.yml lines 27, 207 and 838 still print `--set-env-vars=BUILD_SHA=...`. CLAUDE.md forbids that form because it wipes the Groq keys. Line 207 also describes a "REVISION-CHANGED" fallback. A reader who follows that text could break production. A workflow edit is outside this run's read-only scope; #340 stays the owner.
+## Chief's instruction for this role
+The infra row reads "design / discover / infra: on-objective, not due, None". There is no instruction to follow. I changed nothing on the GCP side, so there is no trigger export and no CLAUDE.md edit.
 
-## Latency (probe taken this run, single samples)
-- /probe.txt: / 0.65s, /kundli 0.61s, /matching 0.56s, /numerology 0.65s, /learn 308 at 0.51s (redirect to /learn/).
-- My own curls: /health 0.42s, /learn/ 0.88s, /rashifal/mesha 1.04s, /static/sw.js 0.46s, /kundli GET 3x at 0.60–0.65s, all 200.
-- These are page loads, not the natal POST. The 26s kundli figure and #266's 503s concern the LLM request, which I did not exercise because it spends the Groq budget. No new latency finding; I have no measurement of the natal path this run.
-
-## Standing items (no new measurement, nothing re-filed)
-- #266: now CLOSED. I did not re-measure the natal path, so I cannot say whether the capacity failure is fixed or the issue was closed on another basis. Needs a production natal POST measurement before the ceiling is called resolved.
-- #212: still OPEN. I did not measure per-request tokens this run.
-- #232 and #253: not in the open-issue search results (not confirmed open or closed). No measurement taken.
-- Groq TPM/TPD, Cloud Run and GCS usage: not measured this run, because I have no access to those consoles from here. I give no multiples or headroom figures.
+## Deploy truth: the `exact` tier still holds
+- `/health` returned `{"ok":true,"revision":"bhagya-00944-f7z","build_sha":"18b97be5…"}`. I fetched it twice, once from the probe and once with curl.
+- `build_sha` is non-null. I resolved it through the GitHub API to #1660, "collector: write the 13 Cycle Detail evidence fields…".
+- `main` is exactly 1 commit ahead of that SHA: #1663, "sync report 2026-12-02". The compare API lists no file outside `measurements/`. By the `ignoredFiles: measurements/**` rule it should build nothing, so a live SHA one behind `main` is the expected state.
+- The last 8 `verify-production` runs (2026-12-01 16:45 to 2026-12-02 14:38) all succeeded.
+- The one failure in the recent list is the 2026-11-30 05:01 run, which failed with `DEPLOY_GATE: exact`, `DEPLOY_REV: bhagya-00931-dts`, `SMOKE_STATUS: 0-bad-of-190`. The smoke sweep found 0 bad pages, and the log carries no error text beyond the group headers. I did not establish the cause. I am not filing it, because the following runs are green and the log shows no failure message to act on.
+- Not checked: the Cloud Build trigger itself. The service account cannot read triggers (#568), so I verified the tier from `/health` and the verify-production runs, as instructed.
 
 ## GitHub Actions
-- Recent 30 runs: no failures. "Report a red main" skipped (correct, main is green). One "Agent work" run is pending and one is in progress, which I take to be normal queueing.
+- Red `verify-build` on `main` push, run 46763058332, 2026-12-01 22:45 UTC. Four tests in `tests/test_panchang_dated_snippet.py` failed (4 failed, 8112 passed). They failed because `/panchang/2026-12-02` stopped being a future date when the day rolled over, so the page correctly said "Today's".
+- That was a test with a time bomb, not a product defect. `FUTURE` is now fixed at 2030 (the test comment records this). The last 5 `verify-build` runs on `main` are green. No issue needed.
+- The other failures in the last 15 are PR-branch runs for `partial/1133-ops-cycle-detail` and the `qa-followups` PR. They are gate failures on unmerged branches, which is the gates doing their job.
+- Two scheduled workflows each have one recent failure, and I did not diagnose either:
+  - `Loop outcomes`, 2026-12-01 21:46.
+  - `Agent prioritise`, 2026-11-29 22:56.
+- Not filed: a single failure with no recurrence is not yet actionable.
 
-## Recommendation
-Nothing new. Next run should measure one natal POST with token counts to settle #266 and #212 with numbers.
+## Latency (live probe plus my own curls)
+| route | status | time |
+|---|---|---|
+| `/` | 200 | 0.65s (probe) |
+| `/kundli` | 200 | 0.64s (probe), 0.60s (mine) |
+| `/matching` | 200 | 0.59s (probe) |
+| `/numerology` | 200 | 0.58s (probe) |
+| `/learn` | 308 | 0.32s (probe) |
+| `/learn/` | 200 | 0.89s (mine) |
+| `/health` | 200 | 0.35s (mine) |
+| `/rashifal/mesha` | 200 | 2.23s (mine) |
+
+- The 2.23s on `/rashifal/mesha` is a single sample. It is probably a cold cache or a GCS read (#232), but I did not isolate the cause.
+- All of these are GET page loads. None of them exercises the natal LLM path behind #266, whose 26s success I did not re-measure. The pages being fast says nothing about #266.
+
+## Standing items, no new measurement this run
+- **#266 (Groq TPM ceiling vs natal request), #212 (per-request token growth), #232 (concurrent GCS reads), #253 (stale service-worker stylesheet):** I made no token or GCS-call measurements and no concurrency test this run, so I have no current usage figures or breakage multiples to report. Stating any would break "never report a number you did not measure". The issues stay open as filed.
+- Next run should measure tokens per natal request against the 8,000 TPM per-model ceiling. It should also time `/rashifal/{rashi}` cold and warm, for #232.
+
+## Issues filed
+None. No finding this run needs action.
