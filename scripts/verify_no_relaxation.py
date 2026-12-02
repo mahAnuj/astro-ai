@@ -244,7 +244,12 @@ def main(argv: list[str]) -> int:
         print("This is NOT a pass: an unverified diff may be weakening a guardrail.")
         return 2
     try:
-        changed = [l for l in git("diff", "--name-only", f"{base}..HEAD").splitlines() if l]
+        # --no-renames (#1518, #739): with rename detection on, `--name-only` lists only
+        # the NEW name of a moved file, so rule 5 (agent-merge's chain) and rule 7 (this
+        # file, alone) never see the old path in `changed`. Off, a rename is a delete
+        # plus an add and both paths are listed.
+        changed = [l for l in git("diff", "--name-only", "--no-renames",
+                                  f"{base}..HEAD").splitlines() if l]
     except RuntimeError as exc:
         print(f"COULD NOT VERIFY (exit 2) — {exc}")
         print("This is NOT a pass: an unverified diff may be weakening a guardrail.")
