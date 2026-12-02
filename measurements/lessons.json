@@ -1,18 +1,8 @@
 {
- "generated_at": "2026-12-01T22:43:56Z",
+ "generated_at": "2026-12-02T05:15:55Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 649,
-    "at": "2026-11-02T04:48:36Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/649#issuecomment-6569321786",
-    "summary": "QA: FAIL \u2014 verified at `bab8e54d8834a804c613a54cc2ccde2c830bbc7d` QA round (qa:in-cycle, Step 0c) on head bab8e54d (= round-2 fix 16ffd1c4 + a clean merge of main 7439582). Round-1's two defects are FIXED; one new false claim of the same class remains. Behaviour is correct.  FIXED, verified by execu",
-    "themes": [
-     "copy",
-     "regression"
-    ]
-   },
    {
     "number": 642,
     "at": "2026-11-02T12:46:46Z",
@@ -944,6 +934,13 @@
      "copy",
      "performance"
     ]
+   },
+   {
+    "number": 1650,
+    "at": "2026-12-01T23:17:24Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1650#issuecomment-7329162077",
+    "summary": "QA: FAIL \u2014 verified at `da176460cda0c6b7d1ceaffefd3e38c75ad886e1` Route, ops_cycle, EVIDENCE_KEYS strip (Runs tab +0 B vs +183,074 B without it), Gate 6, 17 hostile ids -> 404, 0 network calls: all verified by execution. DEFECT 1: no link from Runs rows/drill sheet to the cycle page (render() in adm",
+    "themes": []
    }
   ],
   "reverts": [],
@@ -1004,14 +1001,22 @@
     "sha": "b500fd9"
    }
   ],
-  "ops_findings": []
+  "ops_findings": [
+   {
+    "kind": "loop-starved",
+    "level": "amber",
+    "title": "2 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-01T23:29, 2026-12-02T03:56. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "where": "/admin/ops"
+   }
+  ]
  },
  "error_themes": {
   "grounding": 30,
-  "regression": 27,
+  "regression": 26,
   "tests": 23,
-  "copy": 12,
   "tokens": 12,
+  "copy": 11,
   "security": 11,
   "i18n": 8,
   "performance": 5
@@ -1330,12 +1335,12 @@
   }
  ],
  "outcome_counts": {
+  "PENDING": 24,
+  "HIT": 2,
   "MISS": 1,
   "OTHER": 6,
   "UNSCOREABLE": 9,
-  "PASS": 1,
-  "PENDING": 24,
-  "HIT": 2
+  "PASS": 1
  },
  "competitor_patterns": [
   {

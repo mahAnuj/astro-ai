@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-01T22:41:45Z",
+ "generated_at": "2026-12-02T05:13:18Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-02",
  "today": {
   "growth": 0,
-  "other": 0,
-  "exempt": 1,
-  "share": null
+  "other": 1,
+  "exempt": 2,
+  "share": 0.0
  },
  "this_week": {
   "growth": 5,
-  "other": 6,
-  "exempt": 1,
-  "share": 0.455
+  "other": 7,
+  "exempt": 2,
+  "share": 0.417
  },
  "this_month": {
   "growth": 5,
-  "other": 4,
-  "exempt": 1,
-  "share": 0.556
+  "other": 5,
+  "exempt": 2,
+  "share": 0.5
  },
  "must_pick_growth": true,
  "days": [
@@ -117,12 +117,38 @@
   {
    "date": "2026-12-02",
    "growth": 0,
-   "other": 0,
-   "exempt": 1,
-   "share": null
+   "other": 1,
+   "exempt": 2,
+   "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 46805397674,
+   "started": "2026-12-02T03:49:34Z",
+   "issue": 1563,
+   "title": "QA follow-up: minor items from PR #1561",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1654,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 46762384854,
+   "started": "2026-12-01T22:41:28Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 1650,
+   "agents": {
+    "qa": 2
+   }
+  },
   {
    "run": 46740270700,
    "started": "2026-12-01T20:40:06Z",
@@ -131,12 +157,7 @@
    "class": "exempt",
    "outcome": "pr open",
    "pr": 1650,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 2,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 46693409312,
@@ -588,28 +609,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 46145749467,
-   "started": "2026-11-28T12:39:27Z",
-   "issue": 1464,
-   "title": "QA follow-up: Vivah lagna legend probe doubles the per-row 'lagna windows skipped' warning on a failing page (#1457)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1579,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 46138862060,
-   "started": "2026-11-28T11:13:26Z",
-   "issue": 1464,
-   "title": "QA follow-up: Vivah lagna legend probe doubles the per-row 'lagna windows skipped' warning on a failing page (#1457)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1579,
-   "agents": null
   }
  ],
  "goals": {
@@ -926,15 +925,16 @@
   "ga4_new_users_28d": 751,
   "ga4_sessions_28d": 911,
   "objective_top5": 1,
-  "growth_share_week": 0.455,
-  "growth_share_month": 0.556
+  "growth_share_today": 0.0,
+  "growth_share_week": 0.417,
+  "growth_share_month": 0.5
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-02",
-   "progress": null,
-   "detail": "0 of 0 cycles on growth, target 60%, 1 exempt",
+   "progress": 0.0,
+   "detail": "0 of 1 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {
@@ -951,7 +951,7 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.455,
+     "current": 0.417,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
