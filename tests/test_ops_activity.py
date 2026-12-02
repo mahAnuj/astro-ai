@@ -355,6 +355,65 @@ def test_a_row_with_no_readable_time_is_left_out_and_counted_not_sorted_to_the_e
     assert A.build(_ops(issues=[_issue(1)]), LINKS, "issues")["skipped_text"] == ""
 
 
+def test_a_row_dated_beyond_the_tolerance_is_left_out_counted_and_never_the_newest():
+    ahead = -48 * 60                       # _t(-n) is n minutes AHEAD of the fixture's now
+    d = A.build(_ops(
+        live=True,
+        cycles=[_cycle(n=10, pr=1), _cycle(n=ahead, pr=900)],
+        shipped=[_merged(2, 20), _merged(901, ahead)],
+        wfs=[_wf("pr-gates.yml", 30), _wf("future.yml", ahead)],
+        failed=[_fail(ahead, "pr-gates", run=903)],
+        issues=[_issue(3, 40), _issue(902, ahead)]), LINKS)
+    assert d["rows"][0]["title"] == "Build cycle on PR #1" and d["rows"][0]["when"] == "10m ago"
+    blob = " ".join(f"{r['href']} {r['title']} {r['iso']}" for r in d["rows"])
+    for gone in ("900", "901", "902", "903", "future", "2026-11-30"):
+        assert gone not in blob, gone
+    assert sorted(_titles(d)) == ["Build cycle on PR #1", "Issue title 3", "PR title 2", "pr-gates"]
+    wf = next(r for r in d["rows"] if r["title"] == "pr-gates")
+    assert (wf["state"], wf["word"], wf["when"]) == ("ok", "last run green", "30m ago")  # not superseded
+    assert d["skipped"] == 5 and d["skipped_text"] == "5 rows left out: dated in the future"
+    assert d["error"] is False and d["state"] == "ok" and d["notes"] == []
+
+
+def test_the_tolerance_keeps_a_row_five_minutes_ahead_and_drops_six():
+    d = A.build(_ops(issues=[_issue(1, -4), _issue(2, -5), _issue(3, -6)]), LINKS, "issues")
+    assert sorted(r["href"][-1] for r in d["rows"]) == ["1", "2"]
+    assert [r["when"] for r in d["rows"]] == ["0m ago", "0m ago"]
+    assert d["skipped"] == 1 and d["skipped_text"] == "1 row left out: dated in the future"
+
+
+def test_unreadable_and_future_rows_are_counted_apart_and_each_named():
+    d = A.build(_ops(issues=[_issue(1, 5), dict(_issue(2), created="garbage"), _issue(3, -600)]),
+                LINKS, "issues")
+    assert [r["href"][-1] for r in d["rows"]] == ["1"]
+    assert d["skipped"] == 2
+    assert d["skipped_text"] == ("1 row left out: no readable time; "
+                                 "1 row left out: dated in the future")
+
+
+@pytest.mark.parametrize("field", ["outcome", "kind"])
+@pytest.mark.parametrize("bad", ["x", {"a": 1}, 5, None])
+def test_an_unhashable_outcome_or_kind_costs_one_row_not_the_source(field, bad):
+    for active in ("agents", "all"):
+        d = A.build(_ops(cycles=[_cycle(n=1, pr=1, **{field: bad}), _cycle(n=2, pr=2)]),
+                    LINKS, active)
+        assert d["error"] is False and d["state"] == "ok" and d["notes"] == [], (active, bad)
+        assert len(d["rows"]) == 2, (active, bad)
+        first, second = d["rows"]
+        if field == "outcome":
+            assert (first["state"], first["word"]) == ("unavailable", "outcome not recognised")
+            assert (second["state"], second["word"]) == ("ok", "shipped")
+        else:
+            assert first["title"] == "Agent cycle on PR #1"
+            assert second["title"] == "Build cycle on PR #2"
+
+
+def test_a_cycle_with_an_enormous_minutes_value_builds_and_shows_no_minutes():
+    d = A.build(_ops(cycles=[_cycle(n=1, pr=1, minutes=10 ** 400)]), LINKS, "agents")
+    assert d["error"] is False and len(d["rows"]) == 1
+    assert " min" not in d["rows"][0]["subtitle"]
+
+
 def test_the_freshness_lines_say_where_each_source_is_as_of_and_whether_today_is_live():
     d = A.build(_ops(live=True), LINKS)
     assert d["as_of"] == "agent cycles 5h ago, workflows 5h ago, issues 2h ago"
