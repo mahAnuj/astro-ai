@@ -218,10 +218,18 @@ def _valid_doc(**kw):
     {"merged_at": "yesterday"},
     {"verify_conclusion": "SUCCESS"},
     {"chief_cleared": "yes"},
-    {"pr": None, "pr_merged": None, "outcome": "failed"},          # evidence on a no-PR row
+    {"pr": None, "pr_merged": None, "outcome": "failed", "owner_helped": None},   # evidence on a no-PR row
 ])
 def test_contradictory_or_malformed_evidence_is_refused(change):
     assert cm.validate_loop(_valid_doc(**change))
+
+
+def test_the_no_pr_case_is_refused_for_the_evidence_alone():
+    doc = _valid_doc(pr=None, pr_merged=None, outcome="failed", owner_helped=None)
+    assert cm.validate_loop(doc) == ["rows[0] carries evidence but names no PR"]
+    for k in cm.EVIDENCE_FIELDS:
+        del doc["rows"][0][k]
+    assert cm.validate_loop(doc) == []
 
 
 def test_a_partial_group_is_refused_but_an_absent_group_is_fine():
@@ -548,7 +556,9 @@ def test_a_row_keeps_what_it_has_and_gains_only_what_it_lacked():
     doc, _ = run_collect(Fake({**_listing(), **world_1650()}), [partial])
     (row,) = doc["rows"]
     assert len(ev(row)) == 13 and cm.validate_loop(doc) == []
-    assert list(ev(row)) == list(cm.EVIDENCE_FIELDS)             # deterministic key order
+    # the ROW's own key order (`ev()` would re-sort it), so the file's bytes do not depend on
+    # which collection filled which key
+    assert [k for k in row if k in cm.EVIDENCE_FIELDS] == list(cm.EVIDENCE_FIELDS)
 
 
 def test_an_existing_value_is_never_overwritten():
