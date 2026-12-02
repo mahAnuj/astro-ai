@@ -2,119 +2,116 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-10-27",
-    "2026-11-23"
+    "2026-11-01",
+    "2026-11-28"
   ],
   "dimensions": [
     "eventName"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "row_count": 23,
+  "row_count": 21,
   "truncated": false,
   "rows": [
     {
       "event": "page_view",
-      "count": 1518
+      "count": 1632
     },
     {
       "event": "session_start",
-      "count": 818
-    },
-    {
-      "event": "user_identified",
-      "count": 687
-    },
-    {
-      "event": "feature_view",
-      "count": 679
+      "count": 910
     },
     {
       "event": "first_visit",
-      "count": 672
+      "count": 751
+    },
+    {
+      "event": "user_identified",
+      "count": 563
+    },
+    {
+      "event": "feature_view",
+      "count": 556
     },
     {
       "event": "user_engagement",
-      "count": 335
+      "count": 378
     },
     {
       "event": "scroll",
-      "count": 206
+      "count": 222
     },
     {
       "event": "ask_answered",
-      "count": 128
-    },
-    {
-      "event": "form_start",
-      "count": 103
-    },
-    {
-      "event": "kundli_generated",
-      "count": 51
+      "count": 117
     },
     {
       "event": "tool_submitted",
-      "count": 47
+      "count": 83
+    },
+    {
+      "event": "form_start",
+      "count": 76
+    },
+    {
+      "event": "kundli_generated",
+      "count": 45
     },
     {
       "event": "cta_click",
-      "count": 23
-    },
-    {
-      "event": "view_search_results",
-      "count": 8
+      "count": 32
     },
     {
       "event": "muhurat_searched",
-      "count": 6
+      "count": 13
+    },
+    {
+      "event": "view_search_results",
+      "count": 11
     },
     {
       "event": "matching_completed",
-      "count": 5
+      "count": 6
     },
     {
       "event": "click",
       "count": 4
     },
     {
+      "event": "dosha_check_completed",
+      "count": 4
+    },
+    {
+      "event": "share",
+      "count": 4
+    },
+    {
+      "event": "numerology_completed",
+      "count": 3
+    },
+    {
       "event": "dasha_deep_dive_viewed",
       "count": 2
     },
     {
-      "event": "dosha_check_completed",
-      "count": 2
-    },
-    {
-      "event": "feedback_sent",
-      "count": 2
-    },
-    {
-      "event": "form_submit",
-      "count": 1
-    },
-    {
       "event": "language_switched",
-      "count": 1
-    },
-    {
-      "event": "share",
-      "count": 1
-    },
-    {
-      "event": "subscribe_completed",
-      "count": 1
+      "count": 2
     }
   ],
-  "events_total": 5300,
-  "coverage_note": "cta_click: 23 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
+  "events_total": 5414,
+  "coverage_note": "cta_click: 32 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
   "cta_click": {
-    "count": 23,
+    "count": 32,
     "split_available": true,
     "rows": [
       {
         "from_path": "(not set)",
         "to_path": "(not set)",
         "count": 8
+      },
+      {
+        "from_path": "/learn/name-numerology-explained/",
+        "to_path": "/numerology",
+        "count": 5
       },
       {
         "from_path": "/learn/career-during-sade-sati/",
@@ -127,9 +124,24 @@
         "count": 2
       },
       {
+        "from_path": "/learn/name-numerology-explained/",
+        "to_path": "/",
+        "count": 2
+      },
+      {
         "from_path": "/learn/sade-sati/",
         "to_path": "/kundli",
         "count": 2
+      },
+      {
+        "from_path": "/learn/sade-sati/",
+        "to_path": "/sade-sati-check",
+        "count": 2
+      },
+      {
+        "from_path": "/learn/career-during-sade-sati/",
+        "to_path": "/sade-sati-check",
+        "count": 1
       },
       {
         "from_path": "/learn/kaal-sarp-dosh/",
@@ -139,11 +151,6 @@
       {
         "from_path": "/learn/manglik-dosh/",
         "to_path": "/",
-        "count": 1
-      },
-      {
-        "from_path": "/learn/name-numerology-explained/",
-        "to_path": "/numerology",
         "count": 1
       },
       {
@@ -162,12 +169,12 @@
         "count": 1
       },
       {
-        "from_path": "/learn/sade-sati/",
-        "to_path": "/sade-sati-check",
+        "from_path": "/learn/saturn-in-10th-house-career/",
+        "to_path": "/kundli",
         "count": 1
       },
       {
-        "from_path": "/learn/saturn-in-10th-house-career/",
+        "from_path": "/learn/sun-in-10th-house-career/",
         "to_path": "/kundli",
         "count": 1
       }
@@ -175,47 +182,47 @@
   },
   "journey_events": {
     "tool_submitted": {
-      "count": 47,
+      "count": 83,
       "since": null,
       "partial_history": null
     },
     "kundli_generated": {
-      "count": 51,
+      "count": 45,
       "since": null,
       "partial_history": null
     },
     "matching_completed": {
-      "count": 5,
-      "since": "2026-11-18",
-      "partial_history": true
-    },
-    "numerology_completed": {
-      "count": 0,
-      "since": "2026-11-18",
-      "partial_history": true
-    },
-    "muhurat_searched": {
       "count": 6,
       "since": "2026-11-18",
       "partial_history": true
     },
+    "numerology_completed": {
+      "count": 3,
+      "since": "2026-11-18",
+      "partial_history": true
+    },
+    "muhurat_searched": {
+      "count": 13,
+      "since": "2026-11-18",
+      "partial_history": true
+    },
     "dosha_check_completed": {
-      "count": 2,
+      "count": 4,
       "since": "2026-11-18",
       "partial_history": true
     },
     "ask_answered": {
-      "count": 128,
+      "count": 117,
       "since": null,
       "partial_history": null
     },
     "subscribe_completed": {
-      "count": 1,
+      "count": 0,
       "since": null,
       "partial_history": null
     },
     "cta_click": {
-      "count": 23,
+      "count": 32,
       "since": "2026-11-03",
       "partial_history": true
     }

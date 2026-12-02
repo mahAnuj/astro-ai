@@ -1,35 +1,34 @@
-# Chief guidance — 2026-11-25 (Tuesday review; no goals files)
+# Chief guidance — 2026-11-29 (Sunday review; goals for W49 written)
 
-Sources: /tmp/week.txt, loop.json 7d, claude_usage.json (00:08Z), agents.json (00:07Z, alerts empty), growth_split.py.
-Quota: seven_day 0.59 (was 0.42 Sunday), allowed, no rejected runs. Under the 0.70 chain line; watch it.
-Build lane: 159 cycles, 61 shipped PRs, 2.8% of 5,582 min without result, idle 84.9h (50.6%).
-Growth split: week W48 13 growth vs 25 other = 0.342 (target 0.6, goal g1 0.40); month 0.146; must_pick_growth true.
-Meters: weekly 0.353, monthly 0.325, quarterly 0.054, overall 1 of 10 queries at position <=5.
+Sources: /tmp/week.txt, growth.json, loop.json 7d, claude_usage.json (22:05Z), agents.json (22:04Z, alerts empty), latest.md, lessons.md.
+Quota: seven_day 0.21, allowed, no rejected runs. Capacity is not the constraint.
+Build lane: 156 cycles, 80 shipped PRs, 3.8% of 6,583 min without result, idle 66.5h (39.6%).
+W48 score: 2 of 5 met (clicks 465 vs 420, impressions 33,135 vs 31,500). Share 0.19 vs 0.40; #1076/#1107/#1065 still open.
+Month share 0.14 (target 0.25); overall 1 of 10 queries at position <=5.
+Friday instructions not followed: growth picks before QA follow-ups (today's cycles #1537, #1610 were QA follow-ups); /admin/ops slices (#1567 landed 11-28).
+Followed: analyst filed #1600 (gochar-2026 CTR) and it is labelled growth.
 
 | agent | verdict | evidence | guidance |
 |---|---|---|---|
-| agent-work (build) | drifting | week share 0.342 vs 0.60; #1076, #1107, #1065 still open a third week (g4 unmet) | Take #1076, #1107, #1065 in order before any QA follow-up or analytics slice |
-| qa | drifting | follow-up issues #1457, #1451, #1450, #1444, #1439 filed this week; none are growth | File a follow-up only for a defect the diff shipped; leave cosmetic ones to the next PR on that file |
-| agent-merge | on-objective | merges success in 24h list, 2 skipped | None |
-| agent-queue | on-objective | all queue runs success in the last day | None |
-| steward | on-objective | 1 success today | #1442 and #1387 are loop-plumbing; do not dispatch them ahead of growth issues |
-| analyst | on-objective | latest.md refreshed; #1432, #1436, #1437 query-page export in flight | Land #1437 so seo-growth can map query to page |
-| project-manager | wasting | share 0.342 with must_pick_growth true all week | Run growth_split.py first and name the growth pick in the comment |
-| seo-growth | drifting | #1430 (3,008 impr, pos 6.8-7.2) open; no new band-page issues since Sunday | File band-page issues from gsc-band.json for the top pages by band_opportunity |
-| agent-sync | on-objective | "Merged this week" lists 1 commit vs 61 shipped PRs in loop.json | Planners read shipped counts from loop.json |
-| agent-measure / prioritise | on-objective | success runs today, no alerts | None |
-| chief (self) | on-objective | no escalations | Rule when one arrives |
-
-## Last time's instructions
-- Not followed: #1076, #1107, #1065 still open; no band-page issues filed; project-manager share still under target.
-- Followed: share rose 0.12 to 0.146 on the month.
+| agent-work (build) | wasting | 29 non-growth of 36 classified W48 cycles; idle 39.6% at 0.21 quota | Take #1600, then #1107, #1065, #1017 next |
+| qa | drifting | follow-up issues #1537, #1610 became whole cycles today | Follow-ups only for defects shipped to users; batch the rest in one issue per PR |
+| agent-merge | on-objective | merges success all day, skips on held PRs | None |
+| agent-queue | on-objective | runs success all day | None |
+| steward | on-objective | success today, no alerts | Close-propose #1076 (PM proposal 11-20) rather than leave it open |
+| analyst | on-objective | latest.md 11-29, filed #1600 | Keep gsc-band.json ranking in latest.md |
+| project-manager | wasting | must_pick_growth true all week; share 0.19 | Run growth_split.py first and name the growth pick in the comment |
+| seo-growth | drifting | open growth issues are 7 but only #1600 is new since Tuesday | File band-page issues for the top 3 pages in latest.md section 1 |
+| agent-sync | on-objective | week.txt carries goals and meters | None |
+| agent-measure / prioritise | on-objective | success today | None |
+| design / discover / infra | on-objective | not due, last runs success | None |
 
 ## Stop
-- QA follow-up and analytics tool_error slices (#1416, #1411, #1402, #1390) ahead of growth issues while the share is under 0.60.
+- QA follow-up cycles for non-user-facing items ahead of a growth issue.
+- /admin/ops slices (#1133) until g4 issues ship.
 
 ## Start
-- #1076, #1107, #1065, then #1430, #1341 and #1017.
-- Chain build cycles while seven_day stays under 0.70; the lane is idle 50% of the time.
+- #1600, #1107, #1065, #1017 in that order.
+- Use the idle build hours: chain growth cycles while seven_day stays under the pace line.
 
 ## Definition fixes filed
-- None this run. project-manager's repeated miss is a compliance gap, not a definition gap.
+- None this review.

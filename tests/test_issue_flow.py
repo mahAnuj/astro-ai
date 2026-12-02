@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -167,6 +168,17 @@ def test_every_closer_is_classified_from_the_closing_comment_not_the_last_one():
     assert d["2026-11-16"]["closed_by"] == {"cannot-reproduce": 1, "main-red-report": 1}
     assert d["2026-11-15"]["closed_by"] == {"close-on-evidence": 1, "prioritise": 1,
                                             "owner": 1, "other": 1}
+
+
+def test_closer_of_reads_cannot_reproduce_only_at_the_start_of_the_closing_comment():
+    # #1296: a closing comment that merely quotes the marker is not a step-0 close.
+    owner = "mahAnuj"
+    assert flow.closer_of(owner, "see CANNOT-REPRODUCE in #5", [], owner) == "owner"
+    assert flow.closer_of("someone", "see CANNOT-REPRODUCE in #5", [], owner) == "other"
+    assert flow.closer_of("claude[bot]", "dup of the CANNOT-REPRODUCE one", [], owner) == "prioritise"
+    assert flow.closer_of("claude[bot]", "**CANNOT-REPRODUCE** \u2014 0/5 passed", [],
+                          owner) == "cannot-reproduce"
+    assert flow.closer_of("someone", "unrelated", ["cannot-reproduce"], owner) == "cannot-reproduce"
 
 
 def test_opened_closed_net_and_the_open_count_walked_back_from_now():
@@ -496,3 +508,40 @@ def test_an_unreadable_pr_gets_no_reason_rather_than_a_guess():
         raise RuntimeError("HTTP 502")
     flow.explain(down, "o/r", rows, PR_NOW)
     assert rows[0]["why"] is None
+
+
+def test_run_gh_turns_a_timeout_into_runtime_error(monkeypatch):
+    """#1297: explain() catches RuntimeError per PR, not subprocess.TimeoutExpired."""
+    def slow(*a, **k):
+        raise subprocess.TimeoutExpired(["gh"], 180)
+    monkeypatch.setattr(flow.subprocess, "run", slow)
+    with pytest.raises(RuntimeError, match="timed out"):
+        flow.run_gh(["api", "repos/o/r/pulls/1"])
+
+
+def test_one_slow_pr_blanks_its_own_why_only(monkeypatch):
+    """#1297: through the REAL run_gh, a timeout on PR 2 leaves PRs 1 and 3 explained."""
+    commit = {"sha": "abc", "commit": {"committer": {"date": "2026-11-19T00:00:00Z"}}}
+    pr = {"created_at": "2026-11-19T00:00:00Z", "merged_at": None}
+    run = {"name": "gates", "started_at": "2026-11-19T00:05:00Z",
+           "completed_at": "2026-11-19T00:30:00Z", "conclusion": "success"}
+
+    def fake_run(cmd, **kw):
+        url = cmd[2]
+        if url.startswith("repos/o/r/pulls/2"):
+            raise subprocess.TimeoutExpired(cmd, 180)
+        if "/commits?" in url:
+            body = [commit]
+        elif "/check-runs" in url:
+            body = {"check_runs": [run]}
+        elif url.endswith(("/comments?per_page=100", "/events?per_page=100")):
+            body = []
+        else:
+            body = pr
+        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(body), stderr="")
+    monkeypatch.setattr(flow.subprocess, "run", fake_run)
+    rows = [{"number": 1}, {"number": 2}, {"number": 3}]
+    flow.explain(flow.run_gh, "o/r", rows, PR_NOW)
+    assert rows[1]["why"] is None
+    for i in (0, 2):
+        assert isinstance(rows[i]["why"], dict) and rows[i]["why"]["reason"]

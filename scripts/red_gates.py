@@ -107,7 +107,7 @@ def decide(gh: Runner, env: dict) -> dict:
     authors = {a.strip() for a in env.get("AGENT_AUTHORS", "").split(",") if a.strip()}
     if branch.startswith("measurements/"):
         return {"action": "none", "why": "a measurement PR self-merges"}
-    prs = json.loads(gh(["api", f"repos/{repo}/pulls?state=open&per_page=100"]))
+    prs = json.loads(gh(["api", "--paginate", f"repos/{repo}/pulls?state=open&per_page=100"]))
     pr = next((p for p in prs if (p.get("head") or {}).get("ref") == branch), None)
     if not pr:
         return {"action": "none", "why": f"no open PR on {branch}"}
@@ -136,11 +136,11 @@ def decide(gh: Runner, env: dict) -> dict:
                     "why": "a flake again on a re-run: an outage, not a blip; left for a human"}
         return {"action": "rerun", "pr": num, "why": "runner flake before any test ran"}
 
-    comments = json.loads(gh(["api", f"repos/{repo}/issues/{num}/comments?per_page=100"]))
+    comments = json.loads(gh(["api", "--paginate", f"repos/{repo}/issues/{num}/comments?per_page=100"]))
     seen = "\n".join(c.get("body") or "" for c in comments)
     names = ", ".join(j.get("name", "?") for j in jobs) or env.get("WORKFLOW_NAME", "gates")
     m = ISSUE_BRANCH.match(branch)
-    files = json.loads(gh(["api", f"repos/{repo}/pulls/{num}/files?per_page=100"]))
+    files = json.loads(gh(["api", "--paginate", f"repos/{repo}/pulls/{num}/files?per_page=100"]))
     touches_wf = any((f.get("filename") or "").startswith(".github/workflows/") for f in files)
     fixes = sum(1 for c in comments if (c.get("body") or "").startswith(FIX_MARK))
     capped = not m and fixes >= MAX_PR_FIXES

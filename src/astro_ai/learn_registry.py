@@ -246,7 +246,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Grahas",
         hero_image="/static/learn/guru-jupiter-in-vedic-astrology/hero.svg",
         read_time="11 min",
-        related=("the-9-grahas-overview", "surya-sun-in-vedic-astrology", "shani-saturn"),
+        related=("the-9-grahas-overview", "surya-sun-in-vedic-astrology", "shani-saturn", "gochar-2027-planetary-transits"),
         faqs=(
             {
                 "q": "Why is Jupiter called the 'Great Benefic'?",
@@ -286,7 +286,8 @@ ARTICLES: tuple[Article, ...] = (
         slug="mangal-mars-in-vedic-astrology",
         title="Mangal (Mars): The Warrior Planet — Energy, Courage, and Manglik",
         summary="Mars is the karaka of courage, physical strength, siblings, and property — and the planet behind the most-searched dosha in Indian astrology. Understanding Mars means understanding your fight, your drive, and your capacity to act decisively when it matters.",
-        seo_description="Mars is the karaka of courage, physical strength, siblings, and property — and the planet behind the most-searched dosha in Indian astrology.",
+        seo_title="Mangal (Mars) in Vedic Astrology: Meaning and Effects",
+        seo_description="Mars (Mangal) is the karaka of courage, physical strength, siblings and property. What it governs, strong versus weak Mars, and its link to Manglik Dosh.",
         category="Grahas",
         hero_image="/static/learn/mangal-mars-in-vedic-astrology/hero.svg",
         read_time="11 min",
@@ -330,7 +331,8 @@ ARTICLES: tuple[Article, ...] = (
         slug="shukra-venus-in-vedic-astrology",
         title="Shukra (Venus): Love, Marriage, Comfort, and the Feminine Principle",
         summary="Venus is the karaka of marriage, romantic love, and material comfort — the planet that decides how much beauty, pleasure, and connection your life holds. Understanding Venus is understanding what you're drawn to and how you experience partnership.",
-        seo_description="Venus is the karaka of marriage, romantic love, and material comfort — the planet that decides how much beauty, pleasure, and connection your life holds.",
+        seo_title="Shukra (Venus) in Vedic Astrology: Meaning and Effects",
+        seo_description="Venus (Shukra) is the karaka of marriage, romantic love and material comfort. What it governs, strong versus weak Venus, Malavya Yoga and Venus Mahadasha.",
         category="Grahas",
         hero_image="/static/learn/shukra-venus-in-vedic-astrology/hero.svg",
         read_time="11 min",
@@ -418,11 +420,12 @@ ARTICLES: tuple[Article, ...] = (
         slug="rahu-in-vedic-astrology",
         title="Rahu: The Dragon's Head — Hunger, Obsession, and Foreign Paths",
         summary="Rahu is a mathematical point, not a physical planet — but its influence on your chart is anything but subtle. Where Rahu sits shapes what you obsessively chase, where you'll travel, what unconventional path calls you, and what your soul came here to explore in this lifetime.",
-        seo_description="Rahu is a mathematical point, not a physical planet — but where it sits shapes what you obsessively chase, where you'll travel, and what path calls you.",
+        seo_title="Rahu in Vedic Astrology: Meaning, Effects and Remedies",
+        seo_description="Rahu is a mathematical point, not a physical planet. What it governs, how it amplifies the house it occupies, Rahu Mahadasha and classical remedies.",
         category="Grahas",
         hero_image="/static/learn/rahu-in-vedic-astrology/hero.svg",
         read_time="11 min",
-        related=("rahu-mahadasha-ketu-antardasha", "ketu-in-vedic-astrology", "the-9-grahas-overview"),
+        related=("rahu-mahadasha-ketu-antardasha", "ketu-in-vedic-astrology", "the-9-grahas-overview", "gochar-2027-planetary-transits"),
         faqs=(
             {
                 "q": "What is Rahu if it's not a physical planet?",
@@ -505,8 +508,19 @@ ARTICLES: tuple[Article, ...] = (
     Article(
         slug="gochar-2026-planetary-transits",
         title="Gochar 2026: The Year's Major Planetary Transits and How They Affect Your Rashi",
-        summary="2026 is a rare year — Jupiter entering exaltation in Cancer in June 2026, Saturn still testing Aquarius/Pisces/Aries Moons via Sade Sati, and the Rahu-Ketu axis shifting into Capricorn-Cancer in late November. Here's what's happening in the sky and what it means for each Moon sign.",
-        seo_description="2026: Jupiter exalts in Cancer in June, Saturn tests Aquarius, Pisces and Aries Moons via Sade Sati, and Rahu-Ketu shift in late November. Each Moon sign.",
+        summary="2026 is a rare year — Jupiter's exaltation in Cancer, Saturn still testing Aquarius/Pisces/Aries Moons via Sade Sati, and the Rahu-Ketu axis shifting into Capricorn-Cancer. Here's what's happening in the sky and what it means for each Moon sign.",
+        # #1600, written 2026-11-29: the old pair opened with a bare "2026". The new pair names
+        # the year, the three planets and "Moon Sign", the differentiator against the generic
+        # "2026 transits" results, and carries no dates. The summary carries no dates either
+        # (#1605): it feeds the Article JSON-LD `description` and the visible lede.
+        # Like the sade-sati pair (#685) these strings have a shelf life: they stay true while
+        # Saturn is in Pisces and retire on 2027-06-03, when Saturn enters Aries (Lahiri; FAQ
+        # "How long is Saturn in Pisces?" below). Revisit in January 2027, after reading the CTR
+        # result: either keep a retrospective title, or point readers at gochar-2027 through
+        # `related`. Phase names are never Arambha/Madhya/Uttara (SOURCES.md records them
+        # UNSOURCED). Pinned by tests/test_learn_gochar_2026_seo.py.
+        seo_title="Gochar 2026: Jupiter, Saturn, Rahu-Ketu by Your Moon Sign",
+        seo_description="Gochar 2026 by Moon sign: Jupiter's exaltation in Cancer, Saturn's Sade Sati on Aquarius, Pisces and Aries Moons, and the Rahu-Ketu shift.",
         category="Concepts",
         hero_image="/static/learn/gochar-2026-planetary-transits/hero.svg",
         read_time="12 min",
@@ -731,7 +745,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "Is Kaal Sarp Dosh in the classical Vedic texts?",
-                "a": "We do not hold Brihat Parashara, Phaladeepika, Brihat Jataka, Saravali or Jataka Parijata, so we cannot say whether they name it. Rao's Lessons on Vedic Astrology, which we do hold, teaches Kala Sarpa as a yoga, calls it highly problematic, and says it usually works up to about age 40. The remedy industry around it is associated in popular accounts with Trimbakeshwar in Maharashtra; we have not traced that to a book we hold.",
+                "a": "We do not hold Brihat Parashara, Phaladeepika, Brihat Jataka, Saravali or Jataka Parijata, so we cannot say whether they name it. Rao's Lessons on Vedic Astrology, which we do hold, teaches Kala Sarpa as a yoga, calls it highly problematic, and says it usually works up to about age 40. We cite no source for any temple or ritual remedy sold around it, Trimbakeshwar included.",
             },
             {
                 "q": "How is Kaal Sarp Dosh formed?",
@@ -773,7 +787,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "Why is Saturn considered the most-feared planet?",
-                "a": "Because Saturn delays gratification, demands discipline, and tests effort over decades. To a culture optimised for quick wins, Saturn feels punitive. Classical Vedic astrology actually treats Saturn as the great teacher — the parent who says no when you want candy. The fear is misplaced; people who respect Saturn don't suffer at his hands.",
+                "a": "Because Saturn delays gratification, demands discipline, and tests effort over decades. To a culture optimised for quick wins, Saturn feels punitive. This site reads Saturn as a teacher — the parent who says no when you want candy — and in our view the fear is out of proportion; that is our reading, not a classical claim.",
             },
             {
                 "q": "What is Shasha Yoga?",
@@ -990,7 +1004,7 @@ ARTICLES: tuple[Article, ...] = (
     Article(
         slug="jupiter-remedies",
         title="Jupiter Remedies: Guru Blessings, Wisdom Practices, Yellow Sapphire Guide",
-        summary="Jupiter (Guru / Brihaspati) is Vedic astrology's great blessing — karaka of wisdom, wealth, children, marriage, and dharma. His remedies are among the safest and most effective. This guide covers mantras, good deeds, deity worship, and honest guidance on yellow sapphire without vendor manipulation.",
+        summary="Jupiter (Guru / Brihaspati) is Vedic astrology's great blessing — karaka of wisdom, wealth, children, marriage, and dharma. His remedies are among the safest and most effective. This guide covers mantras, good deeds, deity worship, and guidance to consult a chart before any yellow sapphire.",
         seo_description="Jupiter (Guru / Brihaspati) remedies: mantras, good deeds, deity worship, and honest guidance on yellow sapphire without vendor manipulation.",
         category="Remedies",
         hero_image="/static/learn/jupiter-remedies/hero.svg",
@@ -1019,7 +1033,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Should I do expensive Guru puja packages?",
-                "a": "Almost never. Genuine Jupiter puja is inexpensive — a simple havan with yellow flowers, ghee, and chick peas offered to Vishnu costs almost nothing. Any priest demanding tens of thousands is selling anxiety, not tradition. Mantras + Chalisa + Vishnu worship + genuine wisdom-seeking cost almost nothing; expensive rituals done without devotion are not what the tradition asks for. The core teaching: remedies are devotional acts, not transactional payments.",
+                "a": "Be cautious of a very large quote for a Jupiter puja package: we hold no source for what a fair price is, so ask what it covers. A simple havan with yellow flowers, ghee, and chick peas offered to Vishnu, mantras, the Chalisa, Vishnu worship and genuine wisdom-seeking are practice, not a held book, and none of them depends on buying a package. In our reading, remedies are devotional acts, not transactional payments.",
             },
         ),
         llm_summary=(
@@ -1036,7 +1050,7 @@ ARTICLES: tuple[Article, ...] = (
     Article(
         slug="mercury-remedies",
         title="Mercury Remedies: Working with Budha's Intellect Through Vishnu Worship",
-        summary="Mercury (Budha) is Vedic astrology's kumara — karaka of intellect, speech, commerce, and the youthful learning mind. Mercury remedies are among the gentlest in the tradition, grounded in respect for scholars, service to students, disciplined speech, and Vishnu worship. This guide covers mantras, good deeds, deity worship, and honest guidance on emerald without vendor manipulation.",
+        summary="Mercury (Budha) is Vedic astrology's kumara — karaka of intellect, speech, commerce, and the youthful learning mind. Mercury remedies are among the gentlest in the tradition, grounded in respect for scholars, service to students, disciplined speech, and Vishnu worship. This guide covers mantras, good deeds, deity worship, and guidance to consult a chart before any emerald.",
         seo_title="Mercury Remedies: Vishnu Worship & Emerald Guide",
         seo_description="Classical Mercury (Budha) remedies — bija mantra, Vishnu worship, Wednesday practices, emerald safety per Ascendant. Honest, no vendor manipulation.",
         category="Remedies",
@@ -1083,7 +1097,7 @@ ARTICLES: tuple[Article, ...] = (
     Article(
         slug="venus-remedies",
         title="Venus Remedies: Working with Shukra's Grace Through Lakshmi Worship",
-        summary="Venus (Shukra) is Vedic astrology's classical bhogakaraka — karaka of marriage, love, beauty, comfort, and the feminine principle. Venus remedies are among the gentlest in the tradition, grounded in respect for the feminine, aesthetic devotion, and Lakshmi worship. This guide covers mantras, good deeds, deity worship, and honest guidance on diamond without vendor manipulation.",
+        summary="Venus (Shukra) is Vedic astrology's classical bhogakaraka — karaka of marriage, love, beauty, comfort, and the feminine principle. Venus remedies are among the gentlest in the tradition, grounded in respect for the feminine, aesthetic devotion, and Lakshmi worship. This guide covers mantras, good deeds, deity worship, and guidance to consult a chart before any diamond.",
         seo_title="Venus Remedies: Lakshmi Worship & Diamond Guide",
         seo_description="Classical Venus (Shukra) remedies — bija mantra, Lakshmi worship, Friday practices, diamond safety per Ascendant. Honest, no vendor manipulation.",
         category="Remedies",
@@ -1175,7 +1189,7 @@ ARTICLES: tuple[Article, ...] = (
     Article(
         slug="saturn-remedies",
         title="Saturn Remedies: The Classical Vedic Approach to Working with Shani",
-        summary="Saturn is Vedic astrology's most-feared planet and the most misunderstood. This guide walks through the genuine classical remedies from Rao's Ch. 34 — mantras, good deeds, deity worship, and the critical warnings about blue sapphire — without the vendor manipulation that dominates online content.",
+        summary="Saturn is Vedic astrology's most-feared planet and the most misunderstood. This guide walks through the genuine classical remedies from Rao's Ch. 34 — mantras, good deeds, deity worship, and the critical warnings about blue sapphire.",
         seo_description="Genuine classical Saturn remedies — mantras, good deeds, deity worship, and the critical warnings about blue sapphire — without the vendor manipulation.",
         category="Remedies",
         hero_image="/static/learn/saturn-remedies/hero.svg",
@@ -1200,7 +1214,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Are expensive Shani puja packages worth it?",
-                "a": "Almost never. Any priest demanding tens of thousands of rupees for a Shani nivaran puja is selling anxiety, not tradition. Genuine remedies are inexpensive — mantras + Chalisa + Vishnu worship + service to elderly costs almost nothing; expensive rituals done without devotion are not what the tradition asks for. The classical framing from Rao: 'Remedies are devotional acts, not transactional payments.' Anyone treating them as 'paying to make the problem go away' misunderstands the tradition and often makes the underlying pattern worse.",
+                "a": "Be cautious of a very large quote for a Shani nivaran puja package: we hold no source for what a fair price is, so ask what it covers. Mantras + Chalisa + Vishnu worship + service to elderly do not depend on buying a package. In our reading, remedies are devotional acts, not transactional payments, so they are not a way to 'pay to make the problem go away'.",
             },
             {
                 "q": "Can Saturn remedies remove my career problems?",
@@ -1247,7 +1261,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Should I do expensive puja for marriage delay?",
-                "a": "Almost never. Any priest asking for tens of thousands of rupees for a 'marriage nivaran puja' is selling anxiety, not tradition. Genuine classical remedies are simple: Venus/Jupiter mantras, appropriate weekday fasting (Friday for Venus, Thursday for Jupiter), offering appropriate coloured flowers, worship of Shiva-Parvati as archetypal marriage. If Manglik-specific, matching with another Manglik partner is the remedy one held antidote list gives — not a puja; that list names no severity condition, and the comparable-strength condition we apply on top is Shubh Bhagya's own, not scripture. Gemstones should never be worn without proper chart consultation.",
+                "a": "Be cautious of a very large quote for a 'marriage nivaran puja': we hold no source for what a fair price is, so ask what it covers. Simple practices people use (practice, not a held book) are Venus/Jupiter mantras, appropriate weekday fasting (Friday for Venus, Thursday for Jupiter), offering appropriate coloured flowers, worship of Shiva-Parvati as archetypal marriage. If Manglik-specific, matching with another Manglik partner is the remedy one held antidote list gives — not a puja; that list names no severity condition, and the comparable-strength condition we apply on top is Shubh Bhagya's own, not scripture. Gemstones should never be worn without proper chart consultation.",
             },
             {
                 "q": "What is Navamsha (D-9) and why does it matter for marriage?",
@@ -1368,7 +1382,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/saturn-in-10th-house-career/hero.svg",
         read_time="11 min",
         last_updated="2026-07",
-        related=("career-not-progressing", "saturn-remedies", "sade-sati"),
+        related=("career-not-progressing", "saturn-remedies", "sade-sati", "gochar-2027-planetary-transits"),
         faqs=(
             {
                 "q": "Is Saturn in the 10th house good or bad for career?",
@@ -1419,7 +1433,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/career-during-sade-sati/hero.svg",
         read_time="11 min",
         last_updated="2026-07",
-        related=("sade-sati", "saturn-remedies", "career-not-progressing"),
+        related=("sade-sati", "saturn-remedies", "career-not-progressing", "gochar-2027-planetary-transits"),
         faqs=(
             {
                 "q": "Does Sade Sati always cause job loss?",
@@ -1443,7 +1457,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "What remedies help career during Sade Sati?",
-                "a": "Universal Saturn practices apply, with a career emphasis. Worship Vishnu daily (especially on Saturdays) — Vishnu, with Brahma, is Saturn's classical deity. Serve elders in your professional environment (Saturn rules seniority; being genuinely useful to older colleagues is direct Saturn karma). Work harder, not less — Saturn rewards effort, not escapism. Donate on Saturdays (black sesame, mustard oil, dark cloth, iron, footwear for the elderly poor). Avoid expensive Shani nivaran puja packages — the vendor manipulation around Sade Sati is enormous and largely ineffective. And never wear blue sapphire without a proper chart consultation — it is Saturn's most powerful gem and, when wrong for the chart, the fastest way to destabilise a difficult transit further.",
+                "a": "Universal Saturn practices apply, with a career emphasis. Worship Vishnu daily (especially on Saturdays) — Vishnu, with Brahma, is Saturn's classical deity. Serve elders in your professional environment (Saturn rules seniority; being genuinely useful to older colleagues is direct Saturn karma). Work harder, not less — Saturn rewards effort, not escapism. Donate on Saturdays (black sesame, mustard oil, dark cloth, iron, footwear for the elderly poor). Be cautious of a very large quote for a Shani nivaran puja package; we hold no source for what a fair price is. And never wear blue sapphire without a proper chart consultation — it is Saturn's most powerful gem and, when wrong for the chart, the fastest way to destabilise a difficult transit further.",
             },
         ),
         llm_summary=(
@@ -1639,7 +1653,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Can Kundali predict visa approval?",
-                "a": "No — this is one of the most important honest limits. What the Kundali shows is whether your natal chart carries a foreign-life signature strong enough to matter, which type of foreign life the signature favours, and which Dasha windows classically activate the yoga. It cannot predict specific visa outcomes — the immigration system is governed by policy, timing, administrative variables, and case-specific factors that no astrological reading accesses. Astrologers who guarantee visa approval or promise a specific country result from a single chart reading are overreaching what classical Vedic tradition actually supports. Foreign-yoga scams are common in this space — be careful with anyone selling certainty on visa outcomes specifically.",
+                "a": "No — this is one of the most important honest limits. What the Kundali shows is whether your natal chart carries a foreign-life signature strong enough to matter, which type of foreign life the signature favours, and which Dasha windows classically activate the yoga. It cannot predict specific visa outcomes — the immigration system is governed by policy, timing, administrative variables, and case-specific factors that no astrological reading accesses. Astrologers who guarantee visa approval or promise a specific country result from a single chart reading are overreaching what classical Vedic tradition actually supports. Be careful with anyone selling certainty on visa outcomes specifically; no reading can promise one.",
             },
             {
                 "q": "Which type of foreign work does my chart show?",
@@ -1972,11 +1986,11 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Should I do an expensive Santan Prapti puja to fix children delay?",
-                "a": "Almost never. The vendor market around fertility-related pujas is one of the most exploitative corners of modern astrology. Any priest asking for tens of thousands of rupees for a 'santan nivaran' ceremony is trading on emotional urgency, not classical tradition. Genuine classical remedies are simple and inexpensive: Santan Gopala mantra recitation, Jupiter propitiation (Thursday fasting, yellow flowers, feeding brahmins), Krishna Balgopala worship, and worship of the deity ruling your 5th lord. If a Pitru pattern is also present, honouring ancestors through Shraddha helps. None of this should cost lakhs.",
+                "a": "Be cautious of a very large quote for a 'santan nivaran' ceremony: we hold no source for what a fair price is, so ask what it covers. Simple practices people use (practice, not a held book) include Santan Gopala mantra recitation, Jupiter propitiation (Thursday fasting, yellow flowers, feeding brahmins), Krishna Balgopala worship, and worship of the deity ruling your 5th lord. If a Pitru pattern is also present, honouring ancestors through Shraddha helps.",
             },
             {
                 "q": "Can Vedic remedies replace IVF or fertility treatment?",
-                "a": "No — and any practitioner who tells you otherwise is not a classical astrologer. Classical Vedic tradition places astrology alongside, not instead of, appropriate medicine. Modern fertility diagnostics identify treatable causes (hormonal, tubal, sperm quality, ovulation timing) that no chart reading can substitute for. The couples we see with the best outcomes usually do both: they work with a good doctor AND they engage classical practices for the 5th house and Jupiter. The two lenses together produce the best results — the doctor reads biology, the chart reads karmic weather, and both matter.",
+                "a": "No — be cautious of any practitioner who tells you otherwise. Astrology sits alongside (our view), not instead of, appropriate medicine. Modern fertility diagnostics identify treatable causes (hormonal, tubal, sperm quality, ovulation timing) that no chart reading can substitute for. The couples we see with the best outcomes usually do both: they work with a good doctor AND they engage classical practices for the 5th house and Jupiter. The two lenses together produce the best results — the doctor reads biology, the chart reads karmic weather, and both matter.",
             },
         ),
         llm_summary=(
@@ -2035,7 +2049,7 @@ ARTICLES: tuple[Article, ...] = (
             '• Kundli suggests SUSCEPTIBILITY — does not diagnose disease; always consult a doctor\n'
             '• Timing: chronic conditions often flare in Sade Sati peak, Saturn/Rahu Mahadashas, or Antardasha of afflicted 6th/8th lord\n'
             '• Safe remedies: strengthen Lagna lord + Sun/Moon; genuine karmic-cleansing practices; NEVER replace medical care with astrology\n'
-            "• Warning: this is heavily exploited — avoid 'cure your disease' astrologers charging large fees"
+            "• Caution: be cautious of anyone promising a cure"
         ),
         qa_status="qa-passed", qa_date="2026-07-30",
     ),
@@ -2148,7 +2162,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "What are the classical remedies for Pitru Dosh?",
-                "a": "The core classical remedies focus on acknowledgment and offering rather than payment: (1) Pitru Paksha shraaddha during the annual 16-day fortnight (typically September-October); (2) Tarpana (water offerings) on Amavasya days, especially Mahalaya Amavasya; (3) Feeding the poor, cows, or crows in ancestors' names; (4) Visits to Gaya, Prayag, or Haridwar for pinda-daan; (5) Family memorials or dedicating charitable work to ancestors. Any priest demanding tens of thousands for 'Pitru Dosh nivaran puja' is selling anxiety, not tradition — genuine Pitri offerings are simple.",
+                "a": "The core classical remedies focus on acknowledgment and offering rather than payment: (1) Pitru Paksha shraaddha during the annual 16-day fortnight (typically September-October); (2) Tarpana (water offerings) on Amavasya days, especially Mahalaya Amavasya; (3) Feeding the poor, cows, or crows in ancestors' names; (4) Visits to Gaya, Prayag, or Haridwar for pinda-daan; (5) Family memorials or dedicating charitable work to ancestors. Be cautious of a very large quote for a 'Pitru Dosh nivaran puja': we hold no source for what a fair price is, so ask what it covers.",
             },
             {
                 "q": "Does Pitru Dosh mean I cannot have children or succeed?",
@@ -2171,7 +2185,7 @@ ARTICLES: tuple[Article, ...] = (
             '• Genuine remedy = actual ancestor honoring, not fear-based puja packages\n'
             "• Safe practices: Amavasya (new moon) tarpan, feeding brahmins/needy in ancestors' names, Gaya Shraddha (once in lifetime)\n"
             '• Every chart with 9th-house affliction is NOT Pitru Dosh — check family history + Dasha context\n'
-            '• Warning: this is heavily exploited by paid astrologers — be cautious of ₹5,000+ puja packages'
+            '• Caution: we hold no source for what a fair price is; be cautious of a very large puja quote'
         ),
         qa_status="qa-passed", qa_date="2026-07-30",
     ),
@@ -2740,7 +2754,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "Which planet in the 7th house is best for marriage?",
-                "a": "In practice, Venus in the 7th house (in her own signs Taurus or Libra) is read as the most benefic placement — it produces Malavya Yoga, one of the five Panch Mahapurush yogas (the sources we work from list marital happiness among its effects), indicating a beautiful and refined spouse, marital happiness, and lifelong prosperity. Jupiter in the 7th is the second-most benefic (wise, dharmic partner and blessings through marriage), with a commonly cited caveat that in a female chart it can indicate late marriage. Waxing Moon in the 7th is also highly favourable — a nurturing, emotionally responsive spouse. The most challenging single-planet placements are Saturn (delay), Rahu (unconventional/foreign, sometimes unstable), Ketu (detachment or separation), and Mars (Manglik friction) — though none of these dooms a marriage; they name specific karmic patterns that need to be worked with.",
+                "a": "The sources we work from do not rank planets for the 7th house; in practice, Venus in the 7th house (in her own signs Taurus or Libra, or exalted in Pisces) is read as the most benefic placement — it produces Malavya Yoga, one of the five Panch Mahapurush yogas (the sources we work from list marital happiness among its effects), indicating a beautiful and refined spouse, marital happiness, and lifelong prosperity. Jupiter in the 7th is the second-most benefic (wise, dharmic partner and blessings through marriage), with a commonly cited caveat that in a female chart it can indicate late marriage. Waxing Moon in the 7th is also highly favourable — a nurturing, emotionally responsive spouse. The most challenging single-planet placements are commonly read as Rahu (unconventional/foreign, sometimes unstable), Ketu (detachment or separation), and Mars (Manglik friction) — though none of these dooms a marriage; they name specific karmic patterns that need to be worked with. Saturn is not on that list: the sources we work from describe Saturn in the 7th as making the person patient and often stable long-term, and delay or an older spouse is how the placement is read in the sources we work from.",
             },
             {
                 "q": "What does Venus in 7th house mean for marriage?",
@@ -2810,7 +2824,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Does 7th lord in 12th house mean foreign spouse?",
-                "a": "Foreign spouse is the usual reading of 7th lord in the 12th, yes — either a partner from a foreign country, or a marriage that results in the native settling abroad, or long periods of the marriage lived in a foreign land. But the 12th (Vyaya Bhava — loss/foreign/spirituality) also carries other readings: spiritual partnership possibility (marriage takes on an ashram-like quality), physical-separation pattern (work-related travel, foreign postings), and the 'bedroom pleasures' theme, since the 12th is associated with bed pleasures (strong physical-intimacy compatibility even if other dimensions feel less settled). The 'foreign spouse' reading is the most common modern expression, but not the only one.",
+                "a": "This is interpretive practice, not a rule the sources we hold state: they do not set out the 7th lord house by house. What they do give is the two pieces the reading is built from — the 7th house governs the spouse and marriage, and the 12th (Vyaya Bhava — expenditure/foreign/moksha) governs foreign residence and long journeys abroad. Putting them together, practitioners commonly read 7th lord in the 12th as a partner from a foreign country, a marriage that results in the native settling abroad, or long periods of the marriage lived in a foreign land; that is an interpretive step, not a sourced rule, so treat it as a possibility rather than a yes. The 12th also carries other readings: spiritual partnership possibility (marriage takes on an ashram-like quality), physical-separation pattern (work-related travel, foreign postings), and the 'bedroom pleasures' theme, since the 12th is associated with pleasures in bed (the sources list this among its significations; reading it as strong physical-intimacy compatibility is an interpretive step, not a sourced rule). The 'foreign spouse' reading is the most common modern expression, but not the only one.",
             },
             {
                 "q": "Which placement of 7th lord is best for happy marriage?",
@@ -2825,7 +2839,8 @@ ARTICLES: tuple[Article, ...] = (
             '• Challenging placements: 6th (conflict, separation risk), 8th (hidden challenges, second-marriage flag), 12th (foreign/separation)\n'
             '• Neutral-with-flavour: 2nd (family wealth), 3rd (courageous spouse), 4th (home-oriented)\n'
             '• Softeners: dignity (own sign/exalted), Jupiter aspect, Dasha timing, D-9 confirmation\n'
-            '• Always confirm with D-9 Navamsha 7th lord before drawing conclusions'
+            '• Always confirm with D-9 Navamsha 7th lord before drawing conclusions\n'
+            '• Per-house 7th lord readings are practice, not a rule the held sources state; there is no sourced rule for love versus arranged marriage, the spouse\'s profession or second marriage'
         ),
         qa_status="qa-passed", qa_date="2026-07-30",
     ),
@@ -2852,7 +2867,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Does Venus in 8th house always mean second marriage?",
-                "a": "No — this is one of the most over-diagnosed placements in commercial astrology. Venus in the 8th in a male chart is a tendency signature (Venus is the karaka of marriage; 8th is the transformation house — the karaka in a transformative house increases probability of marriage transitions). But 'tendency' is not 'certainty'. Many male charts with Venus in the 8th spend their lives in first marriages, particularly when Venus is well-aspected (Jupiter's aspect is strongly protective), in own sign (Taurus or Libra), or when the 7th house itself is otherwise clean. The signature matters when it converges with other signatures (7th lord in 8th, malefics in 7th, weak Jupiter). Alone, it is a probability shift, not a prediction.",
+                "a": "No — a placement alone does not decide it. Venus in the 8th in a male chart is a tendency signature (Venus is the karaka of marriage; 8th is the transformation house — the karaka in a transformative house increases probability of marriage transitions). But 'tendency' is not 'certainty'. Practitioners commonly read it as softer when Venus is well-aspected (Jupiter's aspect), in own sign (Taurus or Libra), or when the 7th house itself is otherwise clean; that is interpretive practice, and the sources we hold say nothing about second marriage. The signature matters when it converges with other signatures (7th lord in 8th, malefics in 7th, weak Jupiter). Alone, it is a probability shift, not a prediction.",
             },
             {
                 "q": "Can Kundli predict divorce?",
@@ -2885,20 +2900,20 @@ ARTICLES: tuple[Article, ...] = (
     # ─── Cycle 8 remedy cluster (#97-102, #107) ───────────────────────
     Article(
         slug="rahu-remedies", title="Rahu Remedies: 7 Classical Practices to Soften a Difficult Rahu",
-        summary="Rahu is Vedic astrology's karaka of ambition, foreignness, and sudden change. When afflicted, produces confusion, foreign complications, and reputation shocks. Classical remedies focus on Beej mantra, Durga worship, Ganesha protection, a research donation or pilgrimage, Saturday charity, and — for severe cases — Trimbakeshwar Nagbali. This guide walks the 7 most classically-cited Rahu remedies with honest expectations for what each does. NO risky gemstones required.",
+        summary="Rahu is Vedic astrology's karaka of ambition, foreignness, and sudden change. When afflicted, produces confusion, foreign complications, and reputation shocks. Classical remedies focus on Beej mantra, Durga worship, Ganesha protection, a research donation or pilgrimage, Saturday charity, and Trimbakeshwar Nagbali (we cite no source for any rule on when it is needed). This guide walks the 7 most classically-cited Rahu remedies with honest expectations for what each does. NO risky gemstones required.",
         seo_title="Rahu Remedies: 7 Classical Practices That Actually Work",
         seo_description="7 classical Rahu remedies — Beej mantra, Durga worship, a research donation or pilgrimage, Saturday charity. Honest, safe, no expensive rituals.",
         category="Grahas", hero_image="/static/learn/rahu-remedies/hero.svg", read_time="10 min", last_updated="2026-07",
         related=("rahu-in-vedic-astrology", "rahu-mahadasha-ketu-antardasha", "kaal-sarp-dosh", "ketu-in-vedic-astrology"),
         faqs=(
-            {"q": "Which is the strongest remedy for Rahu?", "a": "Consistency across multiple practices > intensity of any single one. The classical primary pairing: daily Rahu Beej mantra (108x) + weekly Durga Chalisa on Saturdays + a research donation or pilgrimage when you can. Trimbakeshwar Nagbali is the deepest single ritual but only for severe cases with proper chart confirmation."},
+            {"q": "Which is the strongest remedy for Rahu?", "a": "Consistency across multiple practices > intensity of any single one. The classical primary pairing: daily Rahu Beej mantra (108x) + weekly Durga Chalisa on Saturdays + a research donation or pilgrimage when you can. We cite no source for Trimbakeshwar Nagbali or for any rule on when to do it."},
             {"q": "Can I do Rahu remedies without a gemstone?", "a": "Yes — and it's actually recommended. Rahu's classical gemstone (hessonite) can backfire when Rahu is a functional malefic for your Ascendant. All the practices in this guide (mantra, supporting research or a pilgrimage, charity, Durga worship, Ganesha, Trimbakeshwar) are safe universal remedies that don't require chart analysis."},
             {"q": "How long do Rahu remedies take to show effect?", "a": "Weeks 1-4: mostly building the habit; internal shifts (quieter mind). Months 2-6: perceptible shifts — situations that used to trigger panic feel manageable. Months 6-12: structural shifts — old patterns dissolve. Year 2+: Rahu's underlying karma unfolds; remedies compound. Faster than medication, slower than instant relief."},
-            {"q": "Do I need to visit Trimbakeshwar for Kaal Sarp remedy?", "a": "Only for serious cases: full Kaal Sarp Dosh + active Rahu Mahadasha + repeated life shocks. For most Rahu afflictions, daily mantra + weekly Durga + supporting research or a pilgrimage is sufficient. Be wary of touts, and be cautious of anyone quoting a very large sum; we hold no source for what a fair price is."},
+            {"q": "Do I need to visit Trimbakeshwar for Kaal Sarp remedy?", "a": "We cite no source for any rule on when a Trimbakeshwar visit is needed, so we do not say that you need one. The other practices on this page do not depend on one. Be wary of touts, and be cautious of anyone quoting a very large sum; we hold no source for what a fair price is."},
             {"q": "Can Rahu remedies fix my addiction?", "a": "Remedies are a support layer, not a substitute for professional care. Rahu-driven addictions (substances, phone/gaming, compulsive behaviours) need therapy + medical support if severe. Remedies help by reducing the underlying restless craving over time."},
         ),
         llm_summary=(
-            'Keypoints:\n• Rahu = shadow planet, karaka of ambition, foreignness, obsession, sudden change\n• 7 classical remedies: (1) Rahu Beej mantra "Om Bhraam Bhreem Bhraum Sah Rahave Namah" 108x daily, (2) pilgrimage or research donation, (3) Durga worship (Chalisa, Argala Stotram), (4) Saturday charity (black gram/urad daal, blue clothes, coconut), (5) Ganesha pre-invocation, (6) fasting Saturdays (partial), (7) Trimbakeshwar Nagbali for severe cases\n• Presiding deity: Durga\n• Day: Saturday\n• SAFE — no gemstone needed; hessonite requires chart analysis first\n• Timeline: weeks (habit), 2-6 mo (shifts), 6-12 mo (structural), year 2+ (deep)\n• Anti-exploitation: legitimate Trimbakeshwar Nagbali ₹5-25K; anything quoted in lakhs is scam'
+            'Keypoints:\n• Rahu = shadow planet, karaka of ambition, foreignness, obsession, sudden change\n• 7 classical remedies: (1) Rahu Beej mantra "Om Bhraam Bhreem Bhraum Sah Rahave Namah" 108x daily, (2) pilgrimage or research donation, (3) Durga worship (Chalisa, Argala Stotram), (4) Saturday charity (black gram/urad daal, blue clothes, coconut), (5) Ganesha pre-invocation, (6) fasting Saturdays (partial), (7) Trimbakeshwar Nagbali (no cited rule for when it is needed)\n• Presiding deity: Durga\n• Day: Saturday\n• SAFE — no gemstone needed; hessonite requires chart analysis first\n• Timeline: weeks (habit), 2-6 mo (shifts), 6-12 mo (structural), year 2+ (deep)\n• Cost: no held source prices a remedy; be cautious of a very large quote'
         ),
         qa_status="qa-passed", qa_date="2026-07-30",
     ),
@@ -2958,25 +2973,25 @@ ARTICLES: tuple[Article, ...] = (
     ),
     Article(
         slug="pitru-dosh-remedies", title="Pitru Dosh Remedies: Classical Rituals to Clear Ancestral Karma",
-        summary="Pitru Dosh — ancestral karmic debt — is a popular astrology idea; no book we hold defines it. The traditional remedies are simple: Pitru Paksha shraddha, tarpan (water offering), feeding a Brahmin+cow+crow on death anniversaries, monthly Amavasya practice, and Gaya tri-pindi shraddha for serious cases. This guide walks the traditional remedies and says where to be cautious.",
+        summary="Pitru Dosh — ancestral karmic debt — is a popular astrology idea; no book we hold defines it. The traditional remedies are simple: Pitru Paksha shraddha, tarpan (water offering), feeding a Brahmin+cow+crow on death anniversaries, monthly Amavasya practice, and Gaya tri-pindi shraddha (we cite no source for any rule on when it is needed). This guide walks the traditional remedies and says where to be cautious.",
         seo_title="Pitru Dosh Remedies: Shraddha, Tarpan, Gaya Pilgrimage",
         seo_description="Classical Pitru Dosh remedies — Pitru Paksha shraddha, tarpan, Ganesha worship, Gaya pilgrimage. Every remedy under ₹500 (except optional Gaya trip).",
         category="Doshas", hero_image="/static/learn/pitru-dosh-remedies/hero.svg", read_time="9 min", last_updated="2026-07",
         related=("pitru-dosh", "kaal-sarp-dosh", "sade-sati", "chandra-moon-remedies"),
         faqs=(
-            {"q": "How much does Pitru Dosh puja actually cost?", "a": "All classical remedies in this guide can be done for under ₹500 (except Gaya pilgrimage which costs travel + ₹5-15K for tri-pindi shraddha from Gayawal priests). Be cautious of anyone quoting a very large sum for a 'Pitru Shanti Yagna' or a Kaal Sarp puja."},
+            {"q": "How much does Pitru Dosh puja actually cost?", "a": "We hold no source for what a Pitru Dosh puja should cost, so we give no figure. Be cautious of anyone quoting a very large sum for a 'Pitru Shanti Yagna' or a Kaal Sarp puja, and remember the Gaya pilgrimage adds travel."},
             {"q": "What is Pitru Paksha and when is it?", "a": "The 15-day period preceding Sharad Navratri (typically September). Dedicated to ancestor offerings. Peak remedial window for Pitru Dosh. Minimum practice: daily tarpan facing south with sesame water, feed a Brahmin+cow+crow at least once, avoid celebrations."},
-            {"q": "Do I need to go to Gaya?", "a": "Only for serious Pitru Dosh — chronic career/marriage/children obstacles, repeated pattern across generations. Alternatives if Gaya is not accessible: Trimbakeshwar (Nagbali + Narayan Bali), Kurukshetra during eclipses, Rameshwaram for South Indian traditions. Consistent annual Pitru Paksha observance is often sufficient."},
+            {"q": "Do I need to go to Gaya?", "a": "We cite no source for any rule on when a Gaya visit is needed, so we do not say that you need one. Alternatives if Gaya is not accessible: Trimbakeshwar (Nagbali + Narayan Bali), Kurukshetra during eclipses, Rameshwaram for South Indian traditions. We cite no source for whether annual Pitru Paksha observance is enough on its own."},
             {"q": "How do I know if I really have Pitru Dosh?", "a": "Classical signatures: Sun heavily afflicted by Rahu/Saturn, 9th/12th house lords afflicted, Rahu-Ketu on 9th-3rd or 12th-6th axis. Life patterns: repeated obstacles despite competence, children delayed, money slips through fingers, frequent ancestor-related dreams. Verify with proper chart reading before investing in remedies."},
         ),
         llm_summary=(
-            'Keypoints:\n• Pitru Dosh = ancestral karmic debt (Sun+Rahu/Saturn affliction, 9th/12th house issues)\n• MOST OVER-EXPLOITED category in Indian astrology commerce\n• 6 classical remedies: (1) Pitru Paksha 15-day observance (tarpan, feed Brahmin/cow/crow), (2) annual death anniversary tarpan (Barsi), (3) monthly Amavasya practice, (4) Gaya tri-pindi shraddha for serious cases, (5) Ganesha + Vishnu worship (Ekadashi vrat), (6) serving living elders\n• ALL remedies < ₹500; Gaya adds travel + ₹5-15K\n• Anti-exploitation: anyone quoting ₹50K+ for Pitru Shanti is scamming'
+            'Keypoints:\n• Pitru Dosh = ancestral karmic debt (Sun+Rahu/Saturn affliction, 9th/12th house issues)\n• 6 classical remedies: (1) Pitru Paksha 15-day observance (tarpan, feed Brahmin/cow/crow), (2) annual death anniversary tarpan (Barsi), (3) monthly Amavasya practice, (4) Gaya tri-pindi shraddha (no cited rule for when it is needed), (5) Ganesha + Vishnu worship (Ekadashi vrat), (6) serving living elders\n• Cost: no held source prices a remedy; be cautious of a very large quote; Gaya adds travel'
         ),
         qa_status="qa-passed", qa_date="2026-07-30",
     ),
     Article(
         slug="kaal-sarp-dosh-remedies", title="Kaal Sarp Dosh Remedies: Classical Practices That Actually Work",
-        summary="Kaal Sarp Dosh — all 7 non-shadow planets on one side of the Rahu-Ketu axis — is the most exploited category in Indian astrology commerce. Real remedies are simple: worship of Rahu's and Ketu's own deities (Durga or Narasimha, Ganesha), the combined Rahu+Ketu Beej mantras, and traditional practices such as Nag Panchami observance, Shiva worship on Mondays and the silver serpent offering, with Trimbakeshwar Nagbali for severe cases. This guide walks seven remedies, says which are classical and which are tradition, and keeps strong guardrails against exploitation.",
+        summary="Kaal Sarp Dosh — all 7 non-shadow planets on one side of the Rahu-Ketu axis. Remedies: worship of Rahu's and Ketu's own deities (Durga or Narasimha, Ganesha), the combined Rahu+Ketu Beej mantras, and traditional practices such as Nag Panchami observance, Shiva worship on Mondays and the silver serpent offering, with Trimbakeshwar Nagbali (we cite no source for any rule on when it is needed). This guide walks seven remedies, says which are classical and which are tradition, and keeps strong guardrails against exploitation.",
         seo_title="Kaal Sarp Dosh Remedies: Shiva Puja, Nag Panchami, Trimbakeshwar",
         seo_description="Kaal Sarp Dosh remedies — Rahu and Ketu's deities, Nag Panchami, silver serpent offering, Trimbakeshwar Nagbali. Anti-exploitation guide with cost checks.",
         category="Doshas", hero_image="/static/learn/kaal-sarp-dosh-remedies/hero.svg", read_time="9 min", last_updated="2026-07",
@@ -2985,10 +3000,10 @@ ARTICLES: tuple[Article, ...] = (
             {"q": "How much does Trimbakeshwar Kaal Sarp Puja cost?", "a": "We hold no source for what a Trimbakeshwar puja should cost, so we give no figure. In our view an urgent demand for a large sum is a reason for caution. Go through the temple trust, not touts approaching at the town."},
             {"q": "Is Kaal Sarp Dosh really that serious?", "a": "It's real when all 7 planets are truly between Rahu and Ketu on one semicircle. Check your chart with our free /kaal-sarp-check tool first. Rao, whom we hold, calls the pattern highly problematic and says it usually works to about age 40; it is a specific pattern with named 12 types (Anant, Kulik, Padma, etc.) each with distinct life themes."},
             {"q": "When is Nag Panchami?", "a": "5th day of the bright half of Shravana month (typically August). Traditional annual serpent-worship day, widely kept for KSD. Fast during the day, offer milk to serpent images at temple, perform Nag Devata puja."},
-            {"q": "Can I do KSD remedy at home instead of Trimbakeshwar?", "a": "Yes. Regular worship of Rahu's and Ketu's deities (Durga or Narasimha, Ganesha), Nag Panchami observance, silver serpent offering, and Rahu+Ketu Beej mantras done consistently at home are the accessible starting point; Monday Shiva visits are a devotional tradition you may add. Save the Trimbakeshwar pilgrimage for when you're certain of the diagnosis and have the time to do it well."},
+            {"q": "Can I do KSD remedy at home instead of Trimbakeshwar?", "a": "Yes. Regular worship of Rahu's and Ketu's deities (Durga or Narasimha, Ganesha), Nag Panchami observance, silver serpent offering, and Rahu+Ketu Beej mantras done consistently at home are the accessible starting point; Monday Shiva visits are a devotional tradition you may add. We cite no source for any rule on when a Trimbakeshwar pilgrimage is needed; if you choose to go, give it the time to do it well."},
         ),
         llm_summary=(
-            'Keypoints:\n• Kaal Sarp Dosh = all 7 non-shadow planets on one semicircle of Rahu-Ketu axis\n• MOST EXPLOITED category in astrology commerce; real remedies are cheap\n• 7 remedies; only (1) the deities of Rahu and Ketu and (4) the Beej mantras are classical, the rest is tradition: (1) Rahu: Durga or Narasimha, Ketu: Ganesha (Monday Shiva worship + Om Namah Shivaya 108x is a devotional tradition, not the deity of either node), (2) Nag Panchami annual observance (fast + serpent milk offering), (3) silver serpent offering at Shiva temple or river (₹500-2K, once), (4) Rahu+Ketu Beej mantras combined 108x each, (5) Trimbakeshwar Nagbali Puja ₹5-25K for severe cases, (6) symbolic serpent-serving (donate to reptile rescues), (7) year-long weekly practice\n• Cost sanity: anyone quoting lakhs for KSD Shanti is scamming; ₹15-25K is the ceiling for legitimate Trimbakeshwar puja'
+            'Keypoints:\n• Kaal Sarp Dosh = all 7 non-shadow planets on one semicircle of Rahu-Ketu axis\n• 7 remedies; only (1) the deities of Rahu and Ketu and (4) the Beej mantras are classical, the rest is tradition: (1) Rahu: Durga or Narasimha, Ketu: Ganesha (Monday Shiva worship + Om Namah Shivaya 108x is a devotional tradition, not the deity of either node), (2) Nag Panchami annual observance (fast + serpent milk offering), (3) silver serpent offering at Shiva temple or river (once), (4) Rahu+Ketu Beej mantras combined 108x each, (5) Trimbakeshwar Nagbali Puja (no cited rule for when it is needed), (6) symbolic serpent-serving (donate to reptile rescues), (7) year-long weekly practice\n• Cost: no held source prices a remedy; be cautious of a very large quote'
         ),
         qa_status="qa-passed", qa_date="2026-07-30",
     ),
@@ -3000,7 +3015,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Doshas", hero_image="/static/learn/manglik-remedies/hero.svg", read_time="9 min", last_updated="2026-07",
         related=("manglik-dosh", "mangal-mars-in-vedic-astrology", "mars-remedies", "kundali-matching-ashtakoot-guna-milan"),
         faqs=(
-            {"q": "Is Kumbh Vivah remedy legitimate?", "a": "It is a folk-remedial practice, not a classical one (we have found no classical source for it), offered for severe uncancelled Manglik before marriage — marriage to a clay pot (kumbh) or peepal tree that 'consumes' the first Manglik-marriage karma. Cost ₹2K-10K from legitimate priests. Not universally accepted by modern astrologers; some question efficacy."},
+            {"q": "Is Kumbh Vivah remedy legitimate?", "a": "It is a folk-remedial practice, not a classical one (we have found no classical source for it), offered for severe uncancelled Manglik before marriage — marriage to a clay pot (kumbh) or peepal tree that 'consumes' the first Manglik-marriage karma. We hold no source for what it should cost, so we give no figure. Not universally accepted by modern astrologers; some question efficacy."},
             {"q": "Do I need to check Manglik cancellation before doing remedies?", "a": "YES — this is the most important first step. Use our /manglik-check tool, which checks the commonly listed cancellations it implements (Cancer/Leo Lagna Yogakaraka, Jupiter aspect, own-sign Mars, etc.) and shows which applied. Some charts are cancelled by the commonly listed rules, and one author says much importance need not be given to the dosha."},
             {"q": "Can red coral (Moonga) cancel Manglik?", "a": "Red Coral is Mars's gemstone in Rao's table but can backfire when Mars is a functional malefic for your Ascendant. NEVER wear coral without proper chart analysis. Hanuman worship + Tuesday practices are safe universal remedies that don't need chart verification."},
             {"q": "What if I'm Manglik and my partner is not?", "a": "One held antidote list says that when both partners are Manglik the dosha is cancelled; it names no severity condition. Many retellings add that the two doshas should be of comparable strength, but we have not found that condition in a book we hold, so we treat it as ours: Shubh Bhagya grades Manglik low, moderate or high, counts equal or adjacent grades as comparable, and will not cancel a low against a high. That band is our convention, not scripture. If mismatch: soften with Hanuman practices (or Narasimha, Kartikeya or Rudra, Mars's other deities) + Kumbh Vivah before marriage. Also: many 'mismatch' cases are actually cancelled Manglik in one or both charts — verify with our /manglik-check tool first."},
@@ -3054,7 +3069,7 @@ ARTICLES: tuple[Article, ...] = (
         summary="A Vivah Muhurat is not just a 'good day' — it's a specific window where eight criteria align: Guru + Shukra visibility, no Malamas (Adhik Maas), no Kharmas, no Chaturmas, favourable nakshatra, favourable tithi with no Dagdha yoga, no Panchak, no eclipse. Panchak and the tithi rule are checked against B.V. Raman's Muhurtha; the others are widely followed conventions our finder applies, labelled as such. This guide walks the 2027 rules, seasonal patterns, personal chart intersections, and honest guidance beyond the calendar.",
         seo_title="Vivah Muhurat 2027 — Rules for Wedding Dates",
         seo_description="Vivah Muhurat 2027 — 8 criteria for wedding dates, sourced rules marked apart from convention. Windows: Jan-Feb, mid-Apr to Jun, mid-Nov onwards.",
-        category="Life Questions", hero_image="/static/learn/vivah-muhurat-2027/hero.svg", read_time="8 min", last_updated="2026-07",
+        category="Life Questions", hero_image="/static/learn/vivah-muhurat-2027/hero.svg", read_time="8 min", last_updated="2026-11",
         related=("marriage-timing-kundli", "kundali-matching-ashtakoot-guna-milan", "manglik-dosh", "griha-pravesh-muhurat-2026-2027"),
         faqs=(
             {"q": "Which months in 2027 are best for marriage?", "a": "Jan-Feb 2027 (winter window), mid-Apr to Jun 2027 (spring/summer, most popular — Kharmas/Meenmas runs mid-March to mid-April, so the spring window opens mid-April), and mid-Nov 2027 onwards (post-Chaturmas resumption). Chaturmas (mid-Jul to mid-Nov) is traditionally weddings-restricted. There is no Adhik Maas in 2027, so no intercalary-month blackout applies."},
@@ -3073,7 +3088,7 @@ ARTICLES: tuple[Article, ...] = (
         summary="Griha Pravesh (house-warming) marks entry into a new home. Three kinds of entry are commonly distinguished (Apoorva, Sapoorva, Dwandwa), and this guide uses nine criteria for auspicious dates, labelling which are widely followed conventions rather than rules from the books this site holds. Dates cluster around Nov 2026 (post-Diwali) through May 2027 (pre-Chaturmas). Personal chart matters — this guide walks the criteria, personal factors, and honest guidance on modern practical constraints like builder handover dates.",
         seo_title="Griha Pravesh Muhurat 2026-27 — Auspicious House-Warming Dates",
         seo_description="Griha Pravesh Muhurat 2026-27 — 9 criteria, three types (Apoorva/Sapoorva/Dwandwa), personal factors, guidance on developer handover conflicts.",
-        category="Life Questions", hero_image="/static/learn/griha-pravesh-muhurat-2026-2027/hero.svg", read_time="7 min", last_updated="2026-07",
+        category="Life Questions", hero_image="/static/learn/griha-pravesh-muhurat-2026-2027/hero.svg", read_time="7 min", last_updated="2026-11",
         related=("vivah-muhurat-2027", "gochar-2026-planetary-transits", "kaal-sarp-dosh", "sade-sati"),
         faqs=(
             {"q": "What is the best month for Griha Pravesh in 2027?", "a": "Given the 9 criteria, prime windows are late Nov 2026 (Dev Uthani onwards, peak season), Dec 2026-Feb 2027 (winter window, minus the Kharmas break from mid-December to mid-January), and mid-Apr to Jun 2027 (spring/summer — Kharmas/Meenmas runs mid-March to mid-April, so the spring window opens mid-April). Chaturmas (mid-Jul to mid-Nov) is traditionally avoided. There is no Adhik Maas in 2027, so no intercalary-month blackout applies."},
@@ -3164,6 +3179,38 @@ ARTICLES: tuple[Article, ...] = (
             {"q": "What does it mean if my name number and birth number are the same?", "a": "It is a confidence check on your input, not a promise about your life. The birth number is fixed and reliable while the name is the part a reading can get wrong, so agreement between them indicates you have picked the right name to read. Names that do not agree are entirely ordinary."},
             {"q": "Is numerology part of Vedic astrology?", "a": "No. Numerology as practised with English letters is a modern Western tradition. The foundational Sanskrit Jyotish texts \u2014 Brihat Parashara Hora Shastra, Brihat Jataka, Saravali, Phaladeepika \u2014 do not describe birth-date reduction or English-alphabet name numerology. It can be read alongside a Kundli, but it is not a second opinion on one."},
         ),
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="makar-sankranti-2027",
+        title="Makar Sankranti & Pongal 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Makar Sankranti 2027 is Friday, 15 January 2027 (Drik Panchang, New Delhi), and Pongal falls on the same solar day. The Sun's ingress into Makara is computed here for the evening before; this page states the date, the reckoning and the customs, and no time window.",
+        seo_title="Makar Sankranti & Pongal 2027: Date, 15 January",
+        seo_description="Makar Sankranti 2027 is Friday, 15 January (Drik Panchang, New Delhi). Pongal falls the same solar day. How the date is reckoned and how it is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/makar-sankranti-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("vivah-muhurat-2027", "gochar-2027-planetary-transits", "diwali-muhurat-2026"),
+        faqs=(
+            {
+                "q": "When is Makar Sankranti in 2027?",
+                "a": "Makar Sankranti 2027 is on Friday, 15 January 2027, as listed by Drik Panchang for New Delhi. It is a solar festival, kept on the day of the Sun's entry into Makara (Capricorn) on the sidereal zodiac, so the lunar month conventions do not apply.",
+            },
+            {
+                "q": "Is Makar Sankranti the same day as Pongal?",
+                "a": "Yes. Thai Pongal is the first day of the Tamil month Thai, which opens at the same solar ingress, so in 2027 it is also Friday, 15 January 2027. Pongal runs four days (Bhogi, Thai Pongal, Mattu Pongal and Kaanum Pongal), so Bhogi falls the day before.",
+            },
+            {
+                "q": "Why is the date 15 January in 2027 and not 14 January?",
+                "a": "This site's ephemeris puts the Sun's entry into Makara at about 21:10 IST on the evening before, after sunset in New Delhi, while Drik Panchang lists the festival on the 15th. This page states both facts and does not give a rule joining them.",
+            },
+            {
+                "q": "Does this page give a best time for the bath or the giving?",
+                "a": "No. This site has no sourced time window for the day's rites, so none is given. A regional panchang for your city is the place to read one.",
+            },
+        ),
+        llm_summary="",
         qa_status="unaudited",
     ),
 )

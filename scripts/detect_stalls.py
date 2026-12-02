@@ -114,6 +114,28 @@ def agent_pushable(pr: int) -> bool:
     return not any(q.startswith(".github/workflows/") for q in paths)
 
 
+def issue_is_closed(issue: int) -> bool:
+    """Is the issue a draft's branch names already CLOSED?
+
+    WHY (#1594). `draft-never-readied` routes to "dispatch a cycle at the owning
+    issue", and never asked whether that issue still exists as work. Measured
+    2026-11-29: PR #1568 was a draft whose issue, #1562, had been CLOSED
+    COMPLETED the day before by PR #1567. The steward correctly declined
+    ("overtaken, not stalled"), so `steward-ineffective` fired and woke chief
+    to rule on a defect that no longer existed.
+
+    True ONLY for an exact `CLOSED`. Fails toward reporting: an API error, bad
+    JSON, a non-dict payload or any other state (OPEN, MERGED, a missing key)
+    returns False, because wrongly silencing a real stall hides it while the
+    reverse merely costs a ruling.
+    """
+    try:
+        doc = json.loads(gh("issue", "view", str(issue), "--repo", REPO, "--json", "state"))
+    except Exception:  # noqa: BLE001 - RuntimeError from gh, bad JSON: "could not tell", report the stall
+        return False
+    return isinstance(doc, dict) and doc.get("state") == "CLOSED"
+
+
 #: The one workflow the merge-starvation stall is about. A fix PR touching any
 #: other workflow file proves nothing about why `mergeable-but-open` PRs sit.
 _MERGE_WORKFLOW = ".github/workflows/agent-merge.yml"
@@ -499,9 +521,17 @@ def find_stalls(hours: float) -> list[dict]:
             # /agent-cycle opens the PR in draft BEFORE QA, deliberately, so the
             # work survives the runner. Nothing used to take it out. A draft
             # cannot merge and GitHub reports nothing about why. (PR #303, #321.)
-            stalls.append(dict(kind="draft-never-readied", pr=n, issue=issue, age_h=round(age, 1),
-                               detail=f"draft for {age:.0f}h; gh pr ready was never run",
-                               checks=checks, labels=sorted(labels), agent_pushable=pushable))
+            if issue is not None and issue_is_closed(issue):
+                # Overtaken, not stalled (#1594). A note and not a new kind: main()
+                # exits 1 on ANY stall and exit 1 is what runs the steward, so a
+                # kind would still wake it. Printed, never silent, and the stall
+                # returns on the next run if the issue is reopened.
+                print(f"  (draft #{n}: owning issue #{issue} is CLOSED -- overtaken, "
+                      f"not stalled; close the PR)")
+            else:
+                stalls.append(dict(kind="draft-never-readied", pr=n, issue=issue, age_h=round(age, 1),
+                                   detail=f"draft for {age:.0f}h; gh pr ready was never run",
+                                   checks=checks, labels=sorted(labels), agent_pushable=pushable))
         elif ("needs-human-review" in labels and "qa-pass" in labels
               and "qa-fail" not in labels and "chief-cleared" not in labels and green):
             # `needs-human-review` MEANS "CHIEF DECIDES" -- user, 2026-11-01.

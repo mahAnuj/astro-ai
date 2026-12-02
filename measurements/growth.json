@@ -1,70 +1,28 @@
 {
- "generated_at": "2026-11-26T13:44:47Z",
+ "generated_at": "2026-12-01T22:41:45Z",
  "target": 0.6,
- "week": "2026-W48",
- "today_date": "2026-11-26",
+ "week": "2026-W49",
+ "today_date": "2026-12-02",
  "today": {
   "growth": 0,
-  "other": 8,
-  "exempt": 0,
-  "share": 0.0
+  "other": 0,
+  "exempt": 1,
+  "share": null
  },
  "this_week": {
-  "growth": 14,
-  "other": 43,
-  "exempt": 5,
-  "share": 0.246
+  "growth": 5,
+  "other": 6,
+  "exempt": 1,
+  "share": 0.455
  },
  "this_month": {
-  "growth": 48,
-  "other": 293,
-  "exempt": 5,
-  "share": 0.141
+  "growth": 5,
+  "other": 4,
+  "exempt": 1,
+  "share": 0.556
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-11-13",
-   "growth": 1,
-   "other": 6,
-   "exempt": 0,
-   "share": 0.143
-  },
-  {
-   "date": "2026-11-14",
-   "growth": 0,
-   "other": 26,
-   "exempt": 0,
-   "share": 0.0
-  },
-  {
-   "date": "2026-11-15",
-   "growth": 0,
-   "other": 22,
-   "exempt": 0,
-   "share": 0.0
-  },
-  {
-   "date": "2026-11-16",
-   "growth": 3,
-   "other": 13,
-   "exempt": 0,
-   "share": 0.188
-  },
-  {
-   "date": "2026-11-17",
-   "growth": 5,
-   "other": 21,
-   "exempt": 0,
-   "share": 0.192
-  },
-  {
-   "date": "2026-11-18",
-   "growth": 5,
-   "other": 10,
-   "exempt": 0,
-   "share": 0.333
-  },
   {
    "date": "2026-11-19",
    "growth": 0,
@@ -117,271 +75,89 @@
   {
    "date": "2026-11-26",
    "growth": 0,
-   "other": 8,
+   "other": 10,
    "exempt": 0,
    "share": 0.0
+  },
+  {
+   "date": "2026-11-27",
+   "growth": 1,
+   "other": 17,
+   "exempt": 1,
+   "share": 0.056
+  },
+  {
+   "date": "2026-11-28",
+   "growth": 2,
+   "other": 18,
+   "exempt": 5,
+   "share": 0.1
+  },
+  {
+   "date": "2026-11-29",
+   "growth": 5,
+   "other": 14,
+   "exempt": 0,
+   "share": 0.263
+  },
+  {
+   "date": "2026-11-30",
+   "growth": 0,
+   "other": 2,
+   "exempt": 0,
+   "share": 0.0
+  },
+  {
+   "date": "2026-12-01",
+   "growth": 5,
+   "other": 4,
+   "exempt": 0,
+   "share": 0.556
+  },
+  {
+   "date": "2026-12-02",
+   "growth": 0,
+   "other": 0,
+   "exempt": 1,
+   "share": null
   }
  ],
  "cycles": [
   {
-   "run": 45816156706,
-   "started": "2026-11-26T12:03:48Z",
-   "issue": 1509,
-   "title": "learn pages repeat the home-page claims #1501 removed: 'most lives are better', 'actually aren't Manglik', 'over-diagnosed' - unsourced against the held books",
-   "class": "other",
+   "run": 46740270700,
+   "started": "2026-12-01T20:40:06Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
    "outcome": "pr open",
-   "pr": 1511,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
-  },
-  {
-   "run": 45757085806,
-   "started": "2026-11-26T04:44:14Z",
-   "issue": 1501,
-   "title": "home: worry cards claim 'what the classical texts say' - Kaal Sarp, Manglik and Sade Sati lines are unsourced or contested",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1508,
-   "agents": null
-  },
-  {
-   "run": 45749606081,
-   "started": "2026-11-26T03:32:47Z",
-   "issue": 1497,
-   "title": "QA follow-up: finder dark-half/avoid_tithi legend wording (PR #1496)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1503,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 45739810063,
-   "started": "2026-11-26T02:03:05Z",
-   "issue": 1497,
-   "title": "QA follow-up: finder dark-half/avoid_tithi legend wording (PR #1496)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1503,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
-  },
-  {
-   "run": 45731449633,
-   "started": "2026-11-26T00:49:16Z",
-   "issue": 1344,
-   "title": "QA follow-up: #1342 couple-mode Top pick can be a 'mixed' verdict while a 'good-for-both' day of the same grade exists",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1499,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 45721050663,
-   "started": "2026-11-25T23:23:56Z",
-   "issue": 1344,
-   "title": "QA follow-up: #1342 couple-mode Top pick can be a 'mixed' verdict while a 'good-for-both' day of the same grade exists",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1499,
-   "agents": null
-  },
-  {
-   "run": 45694480094,
-   "started": "2026-11-25T20:23:22Z",
-   "issue": 1355,
-   "title": "QA follow-up: dark-half tithi credit and mixed-status avoid_tithi are labelled unevenly across events (PR #1350)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1496,
-   "agents": null
-  },
-  {
-   "run": 45683260499,
-   "started": "2026-11-25T19:14:45Z",
-   "issue": 1483,
-   "title": "QA follow-up: matching.html and manglik-remedies status list still list comparable severity as a cancellation without saying it is ours (PR #1375)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1493,
-   "agents": null
-  },
-  {
-   "run": 45668368241,
-   "started": "2026-11-25T17:47:04Z",
-   "issue": 1483,
-   "title": "QA follow-up: matching.html and manglik-remedies status list still list comparable severity as a cancellation without saying it is ours (PR #1375)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1493,
-   "agents": null
-  },
-  {
-   "run": 45657790798,
-   "started": "2026-11-25T16:47:48Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1489,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 45646019134,
-   "started": "2026-11-25T15:30:57Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1489,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 45640425832,
-   "started": "2026-11-25T15:01:16Z",
-   "issue": 1346,
-   "title": "muhurat: the Abujha override skips Panchak, tithi and nakshatra hard exclusions (vivah 2026-11-21 Revati rated excellent)",
-   "class": "other",
-   "outcome": "pr open",
-   "pr": 1357,
-   "agents": null
-  },
-  {
-   "run": 45630474309,
-   "started": "2026-11-25T14:06:34Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1474,
-   "agents": {
-    "backend-engineer": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 45624813100,
-   "started": "2026-11-25T13:33:31Z",
-   "issue": 1255,
-   "title": "tokens: 26 of 123 build cycles in 7 days re-entered an issue already in progress \u2014 cut the rework, not the fix rounds",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1475,
-   "agents": {
-    "qa": 2
-   }
-  },
-  {
-   "run": 45614140500,
-   "started": "2026-11-25T12:28:49Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1474,
-   "agents": {
-    "frontend-engineer": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 45603269707,
-   "started": "2026-11-25T11:18:51Z",
-   "issue": 1255,
-   "title": "tokens: 26 of 123 build cycles in 7 days re-entered an issue already in progress \u2014 cut the rework, not the fix rounds",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1475,
-   "agents": null
-  },
-  {
-   "run": 45593061168,
-   "started": "2026-11-25T10:14:29Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1474,
-   "agents": null
-  },
-  {
-   "run": 45550122168,
-   "started": "2026-11-25T04:56:15Z",
-   "issue": 1469,
-   "title": "analytics: muhurat_searched is absent from GA4 in every report \u2014 cannot tell broken from unused (half of #1336's metric)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1472,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 45547131994,
-   "started": "2026-11-25T04:29:33Z",
-   "issue": 1466,
-   "title": "tokens: code-index generator and the look-up-before-you-read agent rule (part of #1256)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1470,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 45536453385,
-   "started": "2026-11-25T02:56:20Z",
-   "issue": 1466,
-   "title": "tokens: code-index generator and the look-up-before-you-read agent rule (part of #1256)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1470,
+   "pr": 1650,
    "agents": {
     "architect": 1,
     "backend-engineer": 2,
-    "project-manager": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 46693409312,
+   "started": "2026-12-01T16:37:24Z",
+   "issue": 1646,
+   "title": "QA follow-up: minor items from PR #1645",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1648,
+   "agents": {
     "qa": 1
    }
   },
   {
-   "run": 45532549739,
-   "started": "2026-11-25T02:23:06Z",
-   "issue": 1457,
-   "title": "QA follow-up: Vivah lagna legend renders with no row blocks when the window computation fails (PR #1455)",
-   "class": "other",
+   "run": 46684337098,
+   "started": "2026-12-01T15:52:31Z",
+   "issue": 1641,
+   "title": "analytics: ga4-trend.json has no returning users for the previous window, so retention cannot be called up or down",
+   "class": "growth",
    "outcome": "shipped",
-   "pr": 1465,
-   "agents": null
-  },
-  {
-   "run": 45526898284,
-   "started": "2026-11-25T01:35:45Z",
-   "issue": 1451,
-   "title": "QA follow-up: PR #1449 page-locations headline states lower-bound counts as exact; encoded names unpinned",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1462,
+   "pr": 1649,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
@@ -390,131 +166,13 @@
    }
   },
   {
-   "run": 45523919175,
-   "started": "2026-11-25T01:11:51Z",
-   "issue": 1387,
-   "title": "detect_stalls: mergeable-but-open PRs starved by a ruled blocked-on-owner workflow defect still oblige an action, waking chief every steward run",
+   "run": 46668207089,
+   "started": "2026-12-01T14:30:38Z",
+   "issue": 1646,
+   "title": "QA follow-up: minor items from PR #1645",
    "class": "other",
    "outcome": "shipped",
-   "pr": 1460,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 45515523924,
-   "started": "2026-11-25T00:07:05Z",
-   "issue": 1387,
-   "title": "detect_stalls: mergeable-but-open PRs starved by a ruled blocked-on-owner workflow defect still oblige an action, waking chief every steward run",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1460,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 45511968192,
-   "started": "2026-11-24T23:40:41Z",
-   "issue": 1450,
-   "title": "QA follow-up: PR #1449 fold_location emits bare-token names, double-encoded path addresses and /r/<id> snapshot ids",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1458,
-   "agents": null
-  },
-  {
-   "run": 45498131461,
-   "started": "2026-11-24T22:09:02Z",
-   "issue": 1026,
-   "title": "muhurat Vivah: apply Rao's Table 79 wedding lagna condition (benefic-owned lagna, clean 7th) as time windows",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1455,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 45486601069,
-   "started": "2026-11-24T21:00:17Z",
-   "issue": 1026,
-   "title": "muhurat Vivah: apply Rao's Table 79 wedding lagna condition (benefic-owned lagna, clean 7th) as time windows",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1455,
-   "agents": null
-  },
-  {
-   "run": 45461507691,
-   "started": "2026-11-24T18:37:19Z",
-   "issue": 1436,
-   "title": "fetch_gsc.py --by query-page: query x page export with coverage_pct (script half of #1432)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1438,
-   "agents": null
-  },
-  {
-   "run": 45403353522,
-   "started": "2026-11-24T13:25:53Z",
-   "issue": 1237,
-   "title": "analytics: no export carries GA4 page_location \u2014 #1066 and #1093 cannot be scored (3 reports in a row)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1449,
-   "agents": null
-  },
-  {
-   "run": 45396211064,
-   "started": "2026-11-24T12:43:04Z",
-   "issue": 1295,
-   "title": "QA follow-up: the Hindi rashifal suffix asks for Sanskrit terms while the prompt asks for everyday, non-Sanskrit-heavy Hindi",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1447,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 45394566362,
-   "started": "2026-11-24T12:32:54Z",
-   "issue": 1070,
-   "title": "analytics: instrument the core funnels",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1446,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 45384585225,
-   "started": "2026-11-24T11:29:06Z",
-   "issue": 1295,
-   "title": "QA follow-up: the Hindi rashifal suffix asks for Sanskrit terms while the prompt asks for everyday, non-Sanskrit-heavy Hindi",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1447,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 45372767475,
-   "started": "2026-11-24T10:13:51Z",
-   "issue": 1070,
-   "title": "analytics: instrument the core funnels",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1446,
+   "pr": 1648,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
@@ -522,13 +180,13 @@
    }
   },
   {
-   "run": 45363615784,
-   "started": "2026-11-24T09:16:24Z",
-   "issue": 1430,
-   "title": "seo: 7th-house pair (3,008 impr, pos 6.8-7.2, 27 clicks) \u2014 planets-in-7th has no answer for an empty 7th house or 'which planet'; body change, not a title test",
+   "run": 46661270759,
+   "started": "2026-12-01T13:53:52Z",
+   "issue": 1637,
+   "title": "seo: low-CTR single-digit-click pages mangal-mars (0.45%, 671 impr), rahu-in-vedic (0.27%, 370), shukra (0.67%) \u2014 snippet is generic",
    "class": "growth",
    "outcome": "shipped",
-   "pr": 1440,
+   "pr": 1647,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
@@ -537,92 +195,438 @@
    }
   },
   {
-   "run": 45356939483,
-   "started": "2026-11-24T08:31:59Z",
-   "issue": 1442,
-   "title": "chief_clear.py counts a superseded failed `gates` run, so a ruled and green PR (#1428) stays held",
+   "run": 46652122077,
+   "started": "2026-12-01T13:01:58Z",
+   "issue": 1639,
+   "title": "seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 clicks); Drik-style per-festival page, 15 Jan 2027",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1645,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46650560659,
+   "started": "2026-12-01T12:52:49Z",
+   "issue": 1634,
+   "title": "seo: /learn/7th-lord-placement-marriage-guide/ 2,257 impr at pos 6.9, 1.06% CTR (24 clicks), queries are per-house phrasings",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1643,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46637824384,
+   "started": "2026-12-01T11:35:01Z",
+   "issue": 1634,
+   "title": "seo: /learn/7th-lord-placement-marriage-guide/ 2,257 impr at pos 6.9, 1.06% CTR (24 clicks), queries are per-house phrasings",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1643,
+   "agents": null
+  },
+  {
+   "run": 46580104076,
+   "started": "2026-12-01T05:02:48Z",
+   "issue": 1630,
+   "title": "QA follow-up: kaal-sarp-dosh-remedies says Trimbakeshwar Nagbali 'works' and 'produces a shift' with no source (from PR #1629)",
    "class": "other",
    "outcome": "shipped",
-   "pr": 1445,
+   "pr": 1631,
+   "agents": null
+  },
+  {
+   "run": 46574207176,
+   "started": "2026-12-01T04:13:43Z",
+   "issue": 1522,
+   "title": "QA follow-up: minor items from PR #1519",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1629,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46350418689,
+   "started": "2026-11-30T03:59:35Z",
+   "issue": 1575,
+   "title": "[CHORE] re-PASS at a new head with qa-pass already present emits no labeled edge; merge waits for the throttled sweep (#1357)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1621,
+   "agents": null
+  },
+  {
+   "run": 46298544451,
+   "started": "2026-11-29T19:01:54Z",
+   "issue": 1537,
+   "title": "QA follow-up: minor items from PR #1536",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1615,
+   "agents": null
+  },
+  {
+   "run": 46293491642,
+   "started": "2026-11-29T18:08:13Z",
+   "issue": 1610,
+   "title": "QA follow-up: minor items from PR #1607",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1612,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46281439511,
+   "started": "2026-11-29T15:59:21Z",
+   "issue": 1610,
+   "title": "QA follow-up: minor items from PR #1607",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1612,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
-    "qa": 1
+    "project-manager": 1
    }
   },
   {
-   "run": 45351443241,
-   "started": "2026-11-24T07:53:06Z",
-   "issue": 1430,
-   "title": "seo: 7th-house pair (3,008 impr, pos 6.8-7.2, 27 clicks) \u2014 planets-in-7th has no answer for an empty 7th house or 'which planet'; body change, not a title test",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1440,
+   "run": 46268551647,
+   "started": "2026-11-29T13:38:45Z",
+   "issue": 1467,
+   "title": "tokens: Read-logging PostToolUse hook and counts-only summary (part of #1256)",
+   "class": "other",
+   "outcome": "nothing",
+   "pr": null,
    "agents": {
-    "qa": 1
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
    }
   },
   {
-   "run": 45343346544,
-   "started": "2026-11-24T06:49:41Z",
-   "issue": 1439,
-   "title": "QA follow-up: test_the_panel_renders_the_evals is date-bombed (fixed NOW vs real clock), red on main since 2026-11-24",
+   "run": 46263932902,
+   "started": "2026-11-29T12:45:32Z",
+   "issue": 1594,
+   "title": "detect_stalls: draft-never-readied fires on a draft whose owning issue is already closed, and steward-ineffective then escalates the steward",
    "class": "other",
    "outcome": "shipped",
-   "pr": 1441,
-   "agents": null
-  },
-  {
-   "run": 45340369099,
-   "started": "2026-11-24T06:25:39Z",
-   "issue": 1430,
-   "title": "seo: 7th-house pair (3,008 impr, pos 6.8-7.2, 27 clicks) \u2014 planets-in-7th has no answer for an empty 7th house or 'which planet'; body change, not a title test",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1440,
-   "agents": null
-  },
-  {
-   "run": 45333086586,
-   "started": "2026-11-24T05:24:23Z",
-   "issue": 1436,
-   "title": "fetch_gsc.py --by query-page: query x page export with coverage_pct (script half of #1432)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1438,
-   "agents": null
-  },
-  {
-   "run": 45326457147,
-   "started": "2026-11-24T04:26:53Z",
-   "issue": 1372,
-   "title": "QA follow-up: chain_cycle quota_reason crashes (AttributeError) on a non-string latest.at / generated_at (PR #1367)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1433,
+   "pr": 1611,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 46261587573,
+   "started": "2026-11-29T12:18:36Z",
+   "issue": 1606,
+   "title": "seo: gochar-2027 was never crawled (Discovered - currently not indexed) and only gochar-2026 links to it \u2014 internal links from the transit articles that rank",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1607,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46258412104,
+   "started": "2026-11-29T11:40:34Z",
+   "issue": 1605,
+   "title": "QA follow-up: minor items from PR #1602",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1608,
+   "agents": null
+  },
+  {
+   "run": 46250214801,
+   "started": "2026-11-29T10:01:10Z",
+   "issue": 1606,
+   "title": "seo: gochar-2027 was never crawled (Discovered - currently not indexed) and only gochar-2026 links to it \u2014 internal links from the transit articles that rank",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1607,
+   "agents": null
+  },
+  {
+   "run": 46228075835,
+   "started": "2026-11-29T05:11:48Z",
+   "issue": 1599,
+   "title": "QA follow-up: Trimbakeshwar 'severe cases' trigger framing remains in headings and summaries (from #1593)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1603,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46226679219,
+   "started": "2026-11-29T04:52:27Z",
+   "issue": 1600,
+   "title": "seo: gochar-2026 is the top page by impressions (3,953 at position 4.7) at 0.81% CTR, a third of comparable pages",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1602,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46220942141,
+   "started": "2026-11-29T03:34:00Z",
+   "issue": 1599,
+   "title": "QA follow-up: Trimbakeshwar 'severe cases' trigger framing remains in headings and summaries (from #1593)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1603,
+   "agents": null
+  },
+  {
+   "run": 46214983000,
+   "started": "2026-11-29T02:16:00Z",
+   "issue": 1600,
+   "title": "seo: gochar-2026 is the top page by impressions (3,953 at position 4.7) at 0.81% CTR, a third of comparable pages",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1602,
+   "agents": null
+  },
+  {
+   "run": 46211694479,
+   "started": "2026-11-29T01:33:02Z",
+   "issue": 1593,
+   "title": "QA follow-up: minor items from PR #1590",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1598,
+   "agents": null
+  },
+  {
+   "run": 46211041684,
+   "started": "2026-11-29T01:24:30Z",
+   "issue": 1423,
+   "title": "QA follow-up: /privacy 7-day deletion promise vs the sign-out record account deletion does not remove (PR #1422)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1596,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46205437561,
+   "started": "2026-11-29T00:14:38Z",
+   "issue": 1423,
+   "title": "QA follow-up: /privacy 7-day deletion promise vs the sign-out record account deletion does not remove (PR #1422)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1596,
+   "agents": null
+  },
+  {
+   "run": 46197496922,
+   "started": "2026-11-28T22:36:21Z",
+   "issue": 1522,
+   "title": "QA follow-up: minor items from PR #1519",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1590,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46194096803,
+   "started": "2026-11-28T21:56:18Z",
+   "issue": 1288,
+   "title": "QA follow-up: unpaginated comment and file reads in pr_fix_after_qa.py, red_gates.py and agent-merge's chief-wake marker",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1591,
+   "agents": null
+  },
+  {
+   "run": 46193673579,
+   "started": "2026-11-28T21:51:07Z",
+   "issue": 1296,
+   "title": "QA follow-up: issue_flow.closer_of counts any closing comment that quotes CANNOT-REPRODUCE, whoever wrote it",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1588,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46184346762,
+   "started": "2026-11-28T20:03:19Z",
+   "issue": 1522,
+   "title": "QA follow-up: minor items from PR #1519",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1590,
+   "agents": null
+  },
+  {
+   "run": 46177317462,
+   "started": "2026-11-28T18:42:36Z",
+   "issue": 1296,
+   "title": "QA follow-up: issue_flow.closer_of counts any closing comment that quotes CANNOT-REPRODUCE, whoever wrote it",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1588,
+   "agents": null
+  },
+  {
+   "run": 46173892159,
+   "started": "2026-11-28T18:04:57Z",
+   "issue": 1427,
+   "title": "QA follow-up: qa_verdict.sh accepts an uppercase --sha that then never binds (PR #1426)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1584,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46162517505,
+   "started": "2026-11-28T15:56:54Z",
+   "issue": 1297,
+   "title": "QA follow-up: issue_flow.explain does not catch subprocess.TimeoutExpired, so one slow gh call blanks the whole trend",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1586,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46161149776,
+   "started": "2026-11-28T15:41:02Z",
+   "issue": 1427,
+   "title": "QA follow-up: qa_verdict.sh accepts an uppercase --sha that then never binds (PR #1426)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1584,
+   "agents": null
+  },
+  {
+   "run": 46159263276,
+   "started": "2026-11-28T15:19:34Z",
+   "issue": 1287,
+   "title": "QA follow-up: chief_clear.py accepts a QA PASS only from claude[bot] and reads one page of comments",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1583,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46152923148,
+   "started": "2026-11-28T14:06:15Z",
+   "issue": 1287,
+   "title": "QA follow-up: chief_clear.py accepts a QA PASS only from claude[bot] and reads one page of comments",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1583,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46148385321,
+   "started": "2026-11-28T13:11:39Z",
+   "issue": 1298,
+   "title": "QA follow-up: hourly_due.py crashes with AttributeError on an unexpected API shape instead of answering due",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1582,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46147251491,
+   "started": "2026-11-28T12:58:14Z",
+   "issue": 1343,
+   "title": "QA follow-up: #1342 leaves two comments and an ARCHITECTURE.md line count describing the pre-#1341 in-tier order",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1581,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46145749467,
+   "started": "2026-11-28T12:39:27Z",
+   "issue": 1464,
+   "title": "QA follow-up: Vivah lagna legend probe doubles the per-row 'lagna windows skipped' warning on a failing page (#1457)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1579,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 46138862060,
+   "started": "2026-11-28T11:13:26Z",
+   "issue": 1464,
+   "title": "QA follow-up: Vivah lagna legend probe doubles the per-row 'lagna windows skipped' warning on a failing page (#1457)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1579,
+   "agents": null
   }
  ],
  "goals": {
   "issue": 1246,
   "levels": {
    "weekly": {
-    "period": "2026-W48",
+    "period": "2026-W49",
     "current": {
-     "week": "2026-W48",
+     "week": "2026-W49",
      "goals": [
       {
        "id": "g1",
-       "goal": "Put most build cycles on growth",
+       "goal": "Put more build cycles on growth",
        "metric": "growth share this week",
        "metric_key": "growth_share_week",
-       "baseline": 0.12,
-       "target": 0.4,
+       "baseline": 0.19,
+       "target": 0.35,
        "issues": []
       },
       {
@@ -630,84 +634,93 @@
        "goal": "Grow search clicks",
        "metric": "GSC clicks, 28 days",
        "metric_key": "gsc_clicks_28d",
-       "baseline": 399,
-       "target": 420,
+       "baseline": 465,
+       "target": 500,
        "issues": [
-        1076,
+        1600,
         1107
        ]
       },
       {
        "id": "g3",
-       "goal": "Grow impressions toward the month's 33,000",
+       "goal": "Grow impressions",
        "metric": "GSC impressions, 28 days",
        "metric_key": "gsc_impressions_28d",
-       "baseline": 29930,
-       "target": 31500,
+       "baseline": 33135,
+       "target": 34500,
        "issues": [
-        1076,
-        1107
-       ]
-      },
-      {
-       "id": "g4",
-       "goal": "Ship the three open SEO fixes",
-       "metric": "share of #1076, #1107, #1065 closed",
-       "baseline": 0,
-       "target": 1,
-       "issues": [
-        1076,
+        1600,
         1107,
         1065
        ]
       },
       {
-       "id": "g5",
-       "goal": "Ship the muhurat finder growth work",
-       "metric": "share of #1017, #1341 closed",
+       "id": "g4",
+       "goal": "Ship the open growth issues",
+       "metric": "share of #1107, #1065, #1600, #1017 closed",
        "baseline": 0,
        "target": 1,
        "issues": [
-        1017,
-        1341
+        1107,
+        1065,
+        1600,
+        1017
+       ]
+      },
+      {
+       "id": "g5",
+       "goal": "Grow visitors toward the month's 800",
+       "metric": "GA4 users, 28 days",
+       "metric_key": "ga4_users_28d",
+       "baseline": 759,
+       "target": 800,
+       "issues": [
+        1600,
+        1469
        ]
       }
      ],
-     "direction": "Week 47 missed its share target while the build lane sat idle 52.7% of the time, so the limit is pick order, not capacity. project-manager runs growth_split.py first and takes #1076, then #1107, then #1065, before any QA follow-up or analytics slice. seo-growth files band-page issues from gsc-band.json (97 pages at position 6-20, 22,357 impressions) so supply does not run out. No goal requires an astrological claim.",
-     "at": "2026-11-22T21:09:26Z",
+     "direction": "W48 missed on pick order, not capacity: 29 of 36 cycles were QA follow-ups, ops slices and plumbing at 0.21 weekly Claude use. project-manager runs growth_split.py first and names the growth pick: #1600 (gochar-2026, 3,953 impressions at 0.81% CTR), then #1107, #1065, #1017, before any QA follow-up that is not a shipped user-facing defect. #1076 has a close proposal since 11-20 and the steward should close it rather than leave it counting against g4 elsewhere. seo-growth files band-page issues from gsc-band.json (99 pages at 6-20, 24,145 impressions), starting with /learn/debilitated-sun-career/, /learn/rahu-mahadasha-ketu-antardasha/ and /learn/jupiter-in-10th-house-career/. December monthly goals are due: set them on the next Sunday review at the latest. No goal requires an astrological claim.",
+     "at": "2026-11-29T22:14:37Z",
      "by": "github-actions[bot]"
     },
     "previous_score": {
-     "week": "2026-W47",
+     "week": "2026-W48",
      "results": [
       {
        "id": "g1",
        "status": "missed",
-       "actual": 0.12,
-       "why": "month share 34 of 284 cycles (0.12), was 0.082 on Friday; the 0.35 week target was not reached and must_pick_growth stayed true"
+       "actual": 0.19,
+       "why": "22 growth vs 94 other cycles Mon-Sun (growth.json days), target 0.40; best day 0.353; must_pick_growth stayed true all week"
       },
       {
        "id": "g2",
        "status": "met",
-       "actual": 399,
-       "why": "GSC clicks 28d 399 vs 395 target (baseline 383)"
+       "actual": 465,
+       "why": "GSC clicks 28d 465 vs 420 target (baseline 399), growth.json metrics"
       },
       {
        "id": "g3",
-       "status": "partial",
-       "actual": 29930,
-       "why": "impressions 28d 29,930 vs 30,500 target (baseline 28,918)"
+       "status": "met",
+       "actual": 33135,
+       "why": "impressions 28d 33,135 vs 31,500 target (baseline 29,930); the month's 33,000 is also passed"
       },
       {
        "id": "g4",
        "status": "missed",
        "actual": "0 of 3",
-       "why": "#1076, #1107 and #1065 are all still open"
+       "why": "#1076, #1107 and #1065 are all still open; #1076 has a project-manager close proposal since 11-20"
+      },
+      {
+       "id": "g5",
+       "status": "partial",
+       "actual": "1 of 2",
+       "why": "#1341 closed, #1017 still open"
       }
      ],
-     "lacking": "growth supply and pick order: 7 open growth issues, but cycles went to QA follow-ups and analytics slices; build lane idle 52.7% (loop.json), so capacity is not the limit",
-     "direction": "Growth issues go first until the weekly share passes 0.35.",
-     "at": "2026-11-22T21:09:25Z",
+     "lacking": "pick order: 29 of 36 classified cycles were non-growth QA follow-ups, ops slices and plumbing while the build lane sat idle 39.6% (loop.json) and weekly Claude use is 0.21; capacity is not the limit",
+     "direction": "Growth issues go first. Search clicks and impressions rose without the three named fixes, so the next goals target the pages already in the 6-20 band.",
+     "at": "2026-11-29T22:14:36Z",
      "by": "github-actions[bot]"
     },
     "history": [
@@ -720,56 +733,20 @@
      {
       "period": "2026-W48",
       "goals": 5,
+      "met": 2,
+      "scored": true
+     },
+     {
+      "period": "2026-W49",
+      "goals": 5,
       "met": 0,
       "scored": false
      }
     ]
    },
    "monthly": {
-    "period": "2026-11",
-    "current": {
-     "month": "2026-11",
-     "goals": [
-      {
-       "id": "m1",
-       "goal": "Grow impressions",
-       "metric": "GSC impressions, 28 days",
-       "metric_key": "gsc_impressions_28d",
-       "baseline": 28918,
-       "target": 33000,
-       "issues": [
-        1076,
-        1107,
-        1071
-       ]
-      },
-      {
-       "id": "m2",
-       "goal": "Grow visitors",
-       "metric": "GA4 users, 28 days",
-       "metric_key": "ga4_users_28d",
-       "baseline": 691,
-       "target": 800,
-       "issues": [
-        1072,
-        1073,
-        1075
-       ]
-      },
-      {
-       "id": "m3",
-       "goal": "Raise the month's growth share",
-       "metric": "growth share this month",
-       "metric_key": "growth_share_month",
-       "baseline": 0.069,
-       "target": 0.25,
-       "issues": []
-      }
-     ],
-     "direction": "The month starts at 16 growth cycles of 231; 0.60 is out of reach before 30 Nov, so the target is 0.25 and December carries the floor.",
-     "at": "2026-11-19T07:40:23Z",
-     "by": "github-actions[bot]"
-    },
+    "period": "2026-12",
+    "current": null,
     "previous_score": null,
     "history": [
      {
@@ -836,15 +813,15 @@
    }
   },
   "current": {
-   "week": "2026-W48",
+   "week": "2026-W49",
    "goals": [
     {
      "id": "g1",
-     "goal": "Put most build cycles on growth",
+     "goal": "Put more build cycles on growth",
      "metric": "growth share this week",
      "metric_key": "growth_share_week",
-     "baseline": 0.12,
-     "target": 0.4,
+     "baseline": 0.19,
+     "target": 0.35,
      "issues": []
     },
     {
@@ -852,122 +829,130 @@
      "goal": "Grow search clicks",
      "metric": "GSC clicks, 28 days",
      "metric_key": "gsc_clicks_28d",
-     "baseline": 399,
-     "target": 420,
+     "baseline": 465,
+     "target": 500,
      "issues": [
-      1076,
+      1600,
       1107
      ]
     },
     {
      "id": "g3",
-     "goal": "Grow impressions toward the month's 33,000",
+     "goal": "Grow impressions",
      "metric": "GSC impressions, 28 days",
      "metric_key": "gsc_impressions_28d",
-     "baseline": 29930,
-     "target": 31500,
+     "baseline": 33135,
+     "target": 34500,
      "issues": [
-      1076,
-      1107
-     ]
-    },
-    {
-     "id": "g4",
-     "goal": "Ship the three open SEO fixes",
-     "metric": "share of #1076, #1107, #1065 closed",
-     "baseline": 0,
-     "target": 1,
-     "issues": [
-      1076,
+      1600,
       1107,
       1065
      ]
     },
     {
-     "id": "g5",
-     "goal": "Ship the muhurat finder growth work",
-     "metric": "share of #1017, #1341 closed",
+     "id": "g4",
+     "goal": "Ship the open growth issues",
+     "metric": "share of #1107, #1065, #1600, #1017 closed",
      "baseline": 0,
      "target": 1,
      "issues": [
-      1017,
-      1341
+      1107,
+      1065,
+      1600,
+      1017
+     ]
+    },
+    {
+     "id": "g5",
+     "goal": "Grow visitors toward the month's 800",
+     "metric": "GA4 users, 28 days",
+     "metric_key": "ga4_users_28d",
+     "baseline": 759,
+     "target": 800,
+     "issues": [
+      1600,
+      1469
      ]
     }
    ],
-   "direction": "Week 47 missed its share target while the build lane sat idle 52.7% of the time, so the limit is pick order, not capacity. project-manager runs growth_split.py first and takes #1076, then #1107, then #1065, before any QA follow-up or analytics slice. seo-growth files band-page issues from gsc-band.json (97 pages at position 6-20, 22,357 impressions) so supply does not run out. No goal requires an astrological claim.",
-   "at": "2026-11-22T21:09:26Z",
+   "direction": "W48 missed on pick order, not capacity: 29 of 36 cycles were QA follow-ups, ops slices and plumbing at 0.21 weekly Claude use. project-manager runs growth_split.py first and names the growth pick: #1600 (gochar-2026, 3,953 impressions at 0.81% CTR), then #1107, #1065, #1017, before any QA follow-up that is not a shipped user-facing defect. #1076 has a close proposal since 11-20 and the steward should close it rather than leave it counting against g4 elsewhere. seo-growth files band-page issues from gsc-band.json (99 pages at 6-20, 24,145 impressions), starting with /learn/debilitated-sun-career/, /learn/rahu-mahadasha-ketu-antardasha/ and /learn/jupiter-in-10th-house-career/. December monthly goals are due: set them on the next Sunday review at the latest. No goal requires an astrological claim.",
+   "at": "2026-11-29T22:14:37Z",
    "by": "github-actions[bot]"
   },
   "previous_score": {
-   "week": "2026-W47",
+   "week": "2026-W48",
    "results": [
     {
      "id": "g1",
      "status": "missed",
-     "actual": 0.12,
-     "why": "month share 34 of 284 cycles (0.12), was 0.082 on Friday; the 0.35 week target was not reached and must_pick_growth stayed true"
+     "actual": 0.19,
+     "why": "22 growth vs 94 other cycles Mon-Sun (growth.json days), target 0.40; best day 0.353; must_pick_growth stayed true all week"
     },
     {
      "id": "g2",
      "status": "met",
-     "actual": 399,
-     "why": "GSC clicks 28d 399 vs 395 target (baseline 383)"
+     "actual": 465,
+     "why": "GSC clicks 28d 465 vs 420 target (baseline 399), growth.json metrics"
     },
     {
      "id": "g3",
-     "status": "partial",
-     "actual": 29930,
-     "why": "impressions 28d 29,930 vs 30,500 target (baseline 28,918)"
+     "status": "met",
+     "actual": 33135,
+     "why": "impressions 28d 33,135 vs 31,500 target (baseline 29,930); the month's 33,000 is also passed"
     },
     {
      "id": "g4",
      "status": "missed",
      "actual": "0 of 3",
-     "why": "#1076, #1107 and #1065 are all still open"
+     "why": "#1076, #1107 and #1065 are all still open; #1076 has a project-manager close proposal since 11-20"
+    },
+    {
+     "id": "g5",
+     "status": "partial",
+     "actual": "1 of 2",
+     "why": "#1341 closed, #1017 still open"
     }
    ],
-   "lacking": "growth supply and pick order: 7 open growth issues, but cycles went to QA follow-ups and analytics slices; build lane idle 52.7% (loop.json), so capacity is not the limit",
-   "direction": "Growth issues go first until the weekly share passes 0.35.",
-   "at": "2026-11-22T21:09:25Z",
+   "lacking": "pick order: 29 of 36 classified cycles were non-growth QA follow-ups, ops slices and plumbing while the build lane sat idle 39.6% (loop.json) and weekly Claude use is 0.21; capacity is not the limit",
+   "direction": "Growth issues go first. Search clicks and impressions rose without the three named fixes, so the next goals target the pages already in the 6-20 band.",
+   "at": "2026-11-29T22:14:36Z",
    "by": "github-actions[bot]"
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 440,
-  "gsc_impressions_28d": 31350,
-  "ga4_users_28d": 723,
-  "ga4_new_users_28d": 672,
-  "ga4_sessions_28d": 820,
+  "gsc_clicks_28d": 480,
+  "gsc_impressions_28d": 34116,
+  "ga4_users_28d": 807,
+  "ga4_new_users_28d": 751,
+  "ga4_sessions_28d": 911,
   "objective_top5": 1,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.246,
-  "growth_share_month": 0.141
+  "growth_share_week": 0.455,
+  "growth_share_month": 0.556
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-11-26",
-   "progress": 0.0,
-   "detail": "0 of 8 cycles on growth, target 60%",
+   "period": "2026-12-02",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%, 1 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
-   "period": "2026-W48",
-   "progress": 0.571,
+   "period": "2026-W49",
+   "progress": 0.63,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
      "id": "g1",
-     "goal": "Put most build cycles on growth",
+     "goal": "Put more build cycles on growth",
      "metric": "growth share this week",
      "metric_key": "growth_share_week",
-     "baseline": 0.12,
-     "target": 0.4,
+     "baseline": 0.19,
+     "target": 0.35,
      "issues": [],
-     "current": 0.246,
-     "progress": 0.45,
+     "current": 0.455,
+     "progress": 1.0,
      "basis": "growth_share_week"
     },
     {
@@ -975,120 +960,77 @@
      "goal": "Grow search clicks",
      "metric": "GSC clicks, 28 days",
      "metric_key": "gsc_clicks_28d",
-     "baseline": 399,
-     "target": 420,
+     "baseline": 465,
+     "target": 500,
      "issues": [
-      1076,
+      1600,
       1107
      ],
-     "current": 440,
-     "progress": 1.0,
+     "current": 480,
+     "progress": 0.429,
      "basis": "gsc_clicks_28d"
     },
     {
      "id": "g3",
-     "goal": "Grow impressions toward the month's 33,000",
+     "goal": "Grow impressions",
      "metric": "GSC impressions, 28 days",
      "metric_key": "gsc_impressions_28d",
-     "baseline": 29930,
-     "target": 31500,
+     "baseline": 33135,
+     "target": 34500,
      "issues": [
-      1076,
-      1107
+      1600,
+      1107,
+      1065
      ],
-     "current": 31350,
-     "progress": 0.904,
+     "current": 34116,
+     "progress": 0.719,
      "basis": "gsc_impressions_28d"
     },
     {
      "id": "g4",
-     "goal": "Ship the three open SEO fixes",
-     "metric": "share of #1076, #1107, #1065 closed",
+     "goal": "Ship the open growth issues",
+     "metric": "share of #1107, #1065, #1600, #1017 closed",
      "metric_key": null,
      "baseline": 0,
      "target": 1,
      "issues": [
-      1076,
       1107,
-      1065
+      1065,
+      1600,
+      1017
      ],
-     "current": "0/3 issues closed",
+     "current": "0/4 issues closed",
      "progress": 0.0,
      "basis": "issues"
     },
     {
      "id": "g5",
-     "goal": "Ship the muhurat finder growth work",
-     "metric": "share of #1017, #1341 closed",
-     "metric_key": null,
-     "baseline": 0,
-     "target": 1,
+     "goal": "Grow visitors toward the month's 800",
+     "metric": "GA4 users, 28 days",
+     "metric_key": "ga4_users_28d",
+     "baseline": 759,
+     "target": 800,
      "issues": [
-      1017,
-      1341
+      1600,
+      1469
      ],
-     "current": "1/2 issues closed",
-     "progress": 0.5,
-     "basis": "issues"
+     "current": 807,
+     "progress": 1.0,
+     "basis": "ga4_users_28d"
     }
    ]
   },
   "monthly": {
    "label": "Monthly goals",
-   "period": "2026-11",
-   "progress": 0.429,
-   "detail": "3 goals, 3 measurable",
-   "goals": [
-    {
-     "id": "m1",
-     "goal": "Grow impressions",
-     "metric": "GSC impressions, 28 days",
-     "metric_key": "gsc_impressions_28d",
-     "baseline": 28918,
-     "target": 33000,
-     "issues": [
-      1076,
-      1107,
-      1071
-     ],
-     "current": 31350,
-     "progress": 0.596,
-     "basis": "gsc_impressions_28d"
-    },
-    {
-     "id": "m2",
-     "goal": "Grow visitors",
-     "metric": "GA4 users, 28 days",
-     "metric_key": "ga4_users_28d",
-     "baseline": 691,
-     "target": 800,
-     "issues": [
-      1072,
-      1073,
-      1075
-     ],
-     "current": 723,
-     "progress": 0.294,
-     "basis": "ga4_users_28d"
-    },
-    {
-     "id": "m3",
-     "goal": "Raise the month's growth share",
-     "metric": "growth share this month",
-     "metric_key": "growth_share_month",
-     "baseline": 0.069,
-     "target": 0.25,
-     "issues": [],
-     "current": 0.141,
-     "progress": 0.398,
-     "basis": "growth_share_month"
-    }
-   ]
+   "period": "2026-12",
+   "progress": null,
+   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
+   "goals": []
   },
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.117,
+   "progress": 0.252,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1118,8 +1060,8 @@
       1071,
       1072
      ],
-     "current": 440,
-     "progress": 0.263,
+     "current": 480,
+     "progress": 0.447,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1130,8 +1072,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 672,
-     "progress": 0.089,
+     "current": 751,
+     "progress": 0.308,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1144,52 +1086,52 @@
    "queries": [
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 340,
+     "impressions": 280,
      "position": 6.3
     },
     {
      "query": "sun debilitated in which sign",
-     "impressions": 319,
-     "position": 7.2
-    },
-    {
-     "query": "sun is debilitated in which sign",
-     "impressions": 155,
-     "position": 6.1
+     "impressions": 267,
+     "position": 7.0
     },
     {
      "query": "jupiter in 10th house",
-     "impressions": 127,
-     "position": 10.6
+     "impressions": 189,
+     "position": 9.7
     },
     {
      "query": "yes",
-     "impressions": 122,
-     "position": 3.8
+     "impressions": 133,
+     "position": 3.7
+    },
+    {
+     "query": "sun is debilitated in which sign",
+     "impressions": 131,
+     "position": 6.1
     },
     {
      "query": "guru in 10th house",
-     "impressions": 98,
-     "position": 8.6
-    },
-    {
-     "query": "10th lord in 6th house",
-     "impressions": 78,
-     "position": 8.6
+     "impressions": 103,
+     "position": 8.2
     },
     {
      "query": "which mahadasha is best for career",
-     "impressions": 67,
-     "position": 8.4
+     "impressions": 75,
+     "position": 8.5
     },
     {
-     "query": "sun debilitated sign",
-     "impressions": 65,
-     "position": 5.8
+     "query": "10th lord in 6th house",
+     "impressions": 69,
+     "position": 8.9
+    },
+    {
+     "query": "sun debilitation degree",
+     "impressions": 64,
+     "position": 6.5
     },
     {
      "query": "sun debilitated",
-     "impressions": 64,
+     "impressions": 50,
      "position": 8.8
     }
    ],
@@ -1202,6 +1144,10 @@
   1076,
   1107,
   1437,
-  1469
+  1469,
+  1600,
+  1635,
+  1636,
+  1638
  ]
 }

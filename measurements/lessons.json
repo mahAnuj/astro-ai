@@ -1,109 +1,8 @@
 {
- "generated_at": "2026-11-26T13:47:23Z",
+ "generated_at": "2026-12-01T22:43:56Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 562,
-    "at": "2026-10-27T16:46:13Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/562#issuecomment-6447897527",
-    "summary": "QA: FAIL \u2014 verified at `87e3bd4` QA round 1 FAIL, one defect: the count '4 of the 7 shortfalls ... PRs #481/#474/#471/#410' in ARCHITECTURE.md (2026-10-27 row) and the comment above KEYWORD_CLOSE_WINDOW is wrong -- the change excuses 5 of 7 (also #394 via PR #454, closed by mahAnuj 1s after the 2026",
-    "themes": []
-   },
-   {
-    "number": 544,
-    "at": "2026-10-30T18:24:03Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/544#issuecomment-6530377333",
-    "summary": "QA: FAIL \u2014 verified at `bf2b17df67f81ba5e8d5a1b283b8ec0fe22f78bb` (round 4, independent, dispatched by chief; I had no hand in this PR)  **One secret read remains, found by execution through the real pipeline. A fix that can be broken is a FAIL.**  ## BLOCKING: a glob that expands to a name equal to",
-    "themes": [
-     "tests",
-     "security"
-    ]
-   },
-   {
-    "number": 565,
-    "at": "2026-10-27T18:41:28Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/565#issuecomment-6450592207",
-    "summary": "QA: FAIL \u2014 verified at `7a946a6debfa7bf56124496ac3431aa928cb8cc3` QA round 1 FAIL, 2 prose defects, code correct. (1) ARCHITECTURE.md:814 'Rejected' list still says the start-pacer is 'built, tested, and disabled... Code retained for if pressure returns' - code is deleted and 'tested' is the claim t",
-    "themes": [
-     "performance"
-    ]
-   },
-   {
-    "number": 564,
-    "at": "2026-10-28T15:52:28Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/564#issuecomment-6473747270",
-    "summary": "## QA verdict: FAIL (round 1, independent) -- head `f0d3f736c4c14f6cae3395601b3f6e7b085609eb`  I had no hand in this PR and read it cold. This is a docs-only change (README +97, `docs/agent-cycle.html` +699), so there is no runtime code, no token budget and no latency claim to measure. Its stated pu",
-    "themes": [
-     "tokens",
-     "security",
-     "copy"
-    ]
-   },
-   {
-    "number": 564,
-    "at": "2026-10-30T18:11:12Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/564#issuecomment-6530091127",
-    "summary": "## QA verdict: FAIL (round 4, independent) \u2014 head `027d734a12102578f5c7c2871526c3b32c9267ce`  Read cold in a fresh detached worktree at the head, then again with current `main` (`ff86145`) merged in. Claims re-derived from `.github/workflows/*`, `.claude/agents/*`, `.claude/commands/*` and `scripts/",
-    "themes": [
-     "tokens",
-     "i18n",
-     "copy"
-    ]
-   },
-   {
-    "number": 550,
-    "at": "2026-10-28T17:54:44Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/550#issuecomment-6476537145",
-    "summary": "QA: FAIL (independent round, provenance `independent`) \u2014 verified at `0b1ffc0f02a04e44c17774dc7c73296704bad721`  All three earlier findings are closed by execution. But the round-2 fix that made `success` reach the reporter introduced a new defect: a red `main` gets its sentinel closed by the next d",
-    "themes": [
-     "tests",
-     "copy"
-    ]
-   },
-   {
-    "number": 635,
-    "at": "2026-11-01T02:37:44Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/635#issuecomment-6552420968",
-    "summary": "QA: FAIL \u2014 verified at `28c70d5a7ce3118168b96aba59f0a3ece62d5624` Change is disclosure-only and clean (1603 passed, mutations (a)-(d) red, 375px ok, 0 tokens) but the same page family still calls the bands classical: templates/matching.html:167, learn/kundali-matching-ashtakoot-guna-milan.html:80-86",
-    "themes": [
-     "grounding"
-    ]
-   },
-   {
-    "number": 645,
-    "at": "2026-11-01T04:32:02Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/645#issuecomment-6553438016",
-    "summary": "QA: FAIL \u2014 verified at `76da6b08a411e1bd356042a34bd20fdc1078e9c0` FAIL (narrow; the code is correct). Finding 1: the kundli call-site guard in routes/kundli.py (_render_natal_for) is unprotected against inversion. Flipping 'if not probe.suppresses_owner_alert(request, \"kundli_generated\")' to 'if pro",
-    "themes": []
-   },
-   {
-    "number": 642,
-    "at": "2026-11-02T12:46:46Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/642#issuecomment-6577506479",
-    "summary": "QA: FAIL \u2014 verified at `95df052b7460a49b3de8a1a518850c1a6b4ae9ba` Fix reproduces-and-resolves the #616 defect (14 new tests pass, 3 mutation rows go red by hand-applied mutation, gates pass), but: (A) the older CONFLICTING arm under 'elif not checks:' in detect_stalls.py is now dead code and its com",
-    "themes": []
-   },
-   {
-    "number": 636,
-    "at": "2026-11-01T20:03:50Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/636#issuecomment-6563169383",
-    "summary": "QA: FAIL \u2014 verified at `f7519a71edf1913793a94e1c230529441d866adb` FAIL: merge turns main red (CITED_BUT_ABSENT entry for verify_workflow_permissions.py in tests/test_chief_proceeds_by_default.py must be deleted); step-level TRUST_BOUNDARY env override bypasses check 2. Full findings in the comment a",
-    "themes": [
-     "security",
-     "regression"
-    ]
-   },
-   {
-    "number": 649,
-    "at": "2026-11-01T16:39:57Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/649#issuecomment-6560809998",
-    "summary": "QA: FAIL \u2014 verified at `91fb30d6dbc1996ff3f96790a8385d3bb8403bd5` QA round (qa:in-cycle, Step 0c) on head 91fb30d. Code is correct and behaviour-neutral; FAIL is for one false claim and one test gap, both small.  PASSED by execution: mode line correct for 8 env combos (loop only for GITHUB_ACTIONS==",
-    "themes": [
-     "tokens",
-     "copy"
-    ]
-   },
    {
     "number": 649,
     "at": "2026-11-02T04:48:36Z",
@@ -115,32 +14,11 @@
     ]
    },
    {
-    "number": 654,
-    "at": "2026-11-01T17:31:16Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/654#issuecomment-6561411678",
-    "summary": "## QA verdict: FAIL (provenance: independent)  Examined SHA: `5ec7dccc812cf6172464b69aaf847ed3434f9ab8` (checked out as a separate worktree; main = 141915b).  **The code is correct and I would pass it. It fails on stale rule text the change disproved, which is an explicit FAIL condition for this rol",
-    "themes": [
-     "tokens",
-     "copy",
-     "regression"
-    ]
-   },
-   {
-    "number": 658,
-    "at": "2026-11-01T17:14:57Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/658#issuecomment-6561219757",
-    "summary": "QA: FAIL \u2014 verified at `07218ffbc7398621dc4859aeb2e2efa724944c32` Round 1 FAIL. Every sentence checked against a render held (7 charts + 300-chart scan: Moon tile, nine-graha Planetary positions with whole-sign houses, Gaja-Kesari listing, /matching koota+Mangal Dosh, /manglik-check 200, no 'compare",
+    "number": 642,
+    "at": "2026-11-02T12:46:46Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/642#issuecomment-6577506479",
+    "summary": "QA: FAIL \u2014 verified at `95df052b7460a49b3de8a1a518850c1a6b4ae9ba` Fix reproduces-and-resolves the #616 defect (14 new tests pass, 3 mutation rows go red by hand-applied mutation, gates pass), but: (A) the older CONFLICTING arm under 'elif not checks:' in detect_stalls.py is now dead code and its com",
     "themes": []
-   },
-   {
-    "number": 660,
-    "at": "2026-11-01T18:38:37Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/660#issuecomment-6562194179",
-    "summary": "QA: FAIL \u2014 verified at `1ed696a5eb0bad1efefbed11598ddef758aec824` qa:in-cycle round 1, examined 1ed696a. The detector fix is correct; one NEW mutation row is a no-op.  DEFECT (scripts/mutate_behaviour_suite.py, new row 'no-op loop: the freshness floor runs before the landed-fix arm again'): the muta",
-    "themes": [
-     "tokens",
-     "regression"
-    ]
    },
    {
     "number": 675,
@@ -1039,10 +917,42 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/1475#issuecomment-7164327212",
     "summary": "QA: FAIL \u2014 verified at `13ec65ebf3f9cc24dd7161c5eaf2f08729182084` DEFECT: pre_qa_check tests theme (check_mutation_rows_live -> _mutation_rows uses ast.literal_eval) raises CannotCompute on any mutation file whose rows use a module constant (_GA, _P, _T); 95 of 263 files in scripts/mutations/ (36%),",
     "themes": []
+   },
+   {
+    "number": 1511,
+    "at": "2026-11-26T13:59:50Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1511#issuecomment-7194127856",
+    "summary": "QA: FAIL \u2014 verified at `b64ae933bd4184b0fb70f35be6d1a34d632cb192` D1 career-during-sade-sati.html still carries outcome claims (L157 'lots of people... better careers', L58/L66 'almost always', L43 'rarely'); test _BANNED lacks those phrases. D2 planets-in-7th-house-marriage.html L74 says sources na",
+    "themes": [
+     "i18n"
+    ]
+   },
+   {
+    "number": 1515,
+    "at": "2026-11-26T17:30:20Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1515#issuecomment-7199131162",
+    "summary": "QA: FAIL \u2014 verified at `240ad0ff233888a2f9e99e9f3d0ef100329bd902` QA FAIL, one blocker, comment-only. .github/workflows/qa-on-green.yml:54 header still says \"One at a time PER PR BRANCH AND GATE WORKFLOW\" but the group key at line 70 is now per branch only (#1290); qa.md names a comment asserting wh",
+    "themes": []
+   },
+   {
+    "number": 1590,
+    "at": "2026-11-28T23:16:57Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1590#issuecomment-7247324713",
+    "summary": "QA: FAIL \u2014 verified at `e5f8e969e3dec88e797c45646f43812413b29a2b` Items 2-7 of #1522 verified (repro 216 on main -> 160 on head; 9/9 mutation rows killed by hand; 408 tests pass; verify_seo_copy 0 failures/101 pages). DEFECT: item 1 is neither fixed nor justified for two asks: (a) ksy_caveat_body_2 ",
+    "themes": [
+     "grounding",
+     "copy",
+     "performance"
+    ]
    }
   ],
   "reverts": [],
   "verify_production_failed": [
+   {
+    "run": 46356903707,
+    "at": "2026-11-30T05:01:48Z",
+    "sha": "eef63b5"
+   },
    {
     "run": 45635418554,
     "at": "2026-11-25T14:33:49Z",
@@ -1094,23 +1004,15 @@
     "sha": "b500fd9"
    }
   ],
-  "ops_findings": [
-   {
-    "kind": "claude-quota",
-    "level": "amber",
-    "title": "Claude weekly quota 89% used",
-    "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
-    "where": "/admin/ops"
-   }
-  ]
+  "ops_findings": []
  },
  "error_themes": {
   "grounding": 30,
-  "regression": 30,
-  "tests": 25,
-  "tokens": 17,
-  "copy": 16,
-  "security": 14,
+  "regression": 27,
+  "tests": 23,
+  "copy": 12,
+  "tokens": 12,
+  "security": 11,
   "i18n": 8,
   "performance": 5
  },
@@ -1152,13 +1054,6 @@
    "headline": "UNSCOREABLE at this traffic: 3 vs 10",
    "at": "2026-11-14T01:16:47Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/329#issuecomment-6869203895"
-  },
-  {
-   "number": 338,
-   "verdict": "PASS",
-   "headline": "PASS",
-   "at": "2026-10-31T00:23:33Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/338#issuecomment-6536437917"
   },
   {
    "number": 426,
@@ -1218,10 +1113,10 @@
   },
   {
    "number": 553,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-01",
-   "at": "2026-11-07T00:38:24Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/553#issuecomment-6699714449"
+   "verdict": "HIT",
+   "headline": "HIT on the number, weakly attributable",
+   "at": "2026-12-01T04:40:34Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/553#issuecomment-7300981431"
   },
   {
    "number": 570,
@@ -1229,13 +1124,6 @@
    "headline": "pending \u2014 not scoreable until the export exists (#782); earliest clean window 2026-12-04",
    "at": "2026-11-08T00:12:32Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/570#issuecomment-6714891831"
-  },
-  {
-   "number": 607,
-   "verdict": "PASS",
-   "headline": "PASS",
-   "at": "2026-10-31T00:23:32Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/607#issuecomment-6536437703"
   },
   {
    "number": 685,
@@ -1278,6 +1166,13 @@
    "headline": "pending \u2014 scoreable from 2026-12-20",
    "at": "2026-11-20T02:04:20Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1069#issuecomment-7028068840"
+  },
+  {
+   "number": 1070,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 scoreable from 2026-12-25; blocked on a file nothing writes",
+   "at": "2026-11-27T03:54:26Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1070#issuecomment-7209365056"
   },
   {
    "number": 1073,
@@ -1337,10 +1232,10 @@
   },
   {
    "number": 1217,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-19",
-   "at": "2026-11-19T02:18:00Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1217#issuecomment-6997657109"
+   "verdict": "OTHER",
+   "headline": "MET",
+   "at": "2026-12-01T10:08:45Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1217#issuecomment-7307739859"
   },
   {
    "number": 1226,
@@ -1411,17 +1306,50 @@
    "headline": "pending \u2014 scoreable from 2026-12-24",
    "at": "2026-11-26T03:47:24Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1416#issuecomment-7182025123"
+  },
+  {
+   "number": 1506,
+   "verdict": "OTHER",
+   "headline": "MET, with a coverage caveat",
+   "at": "2026-12-01T04:41:03Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1506#issuecomment-7300990301"
+  },
+  {
+   "number": 1571,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 scoreable from 2027-02-28",
+   "at": "2026-11-30T02:51:49Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1571#issuecomment-7267382167"
+  },
+  {
+   "number": 1606,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 scoreable from 2026-12-30",
+   "at": "2026-11-30T02:51:48Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1606#issuecomment-7267381904"
   }
  ],
  "outcome_counts": {
   "MISS": 1,
-  "OTHER": 4,
+  "OTHER": 6,
   "UNSCOREABLE": 9,
-  "PASS": 3,
-  "PENDING": 23,
-  "HIT": 1
+  "PASS": 1,
+  "PENDING": 24,
+  "HIT": 2
  },
  "competitor_patterns": [
+  {
+   "number": 1639,
+   "title": "seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c",
+   "state": "closed",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1639",
+   "labels": [
+    "qa-pass",
+    "provenance:trusted",
+    "qa:in-cycle",
+    "growth"
+   ]
+  },
   {
    "number": 835,
    "title": "SEO debilitated-sun-career: 480 impressions on 'which sign' questions, 0 clicks \u2014 answer-first FAQ +",

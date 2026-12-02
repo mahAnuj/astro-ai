@@ -30,7 +30,9 @@ For the last WINDOW_DAYS UTC days, today included (partial):
                    closed issues, so the last comment names the wrong hand.
                      close-on-evidence  "Closed on production evidence"
                      cannot-reproduce   `cannot-reproduce` label, or CANNOT-REPRODUCE
-                                        in the closing comment (/agent-cycle step 0)
+                                        at the START of the closing comment
+                                        (/agent-cycle step 0); a comment that only
+                                        quotes it mid-text is not one
                      main-red-report    "Green again on `main`" -- the red-main
                                         sentinel closing itself; not a fix closing,
                                         so it is kept out of `other`, where it would
@@ -109,7 +111,12 @@ Runner = Callable[[list], str]
 
 
 def run_gh(args: list) -> str:
-    p = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=180)
+    # #1297: a slow gh call must read as one failed read, not escape explain()'s per-PR
+    # catch (it has no TimeoutExpired in its tuple) and blank the whole PR panel.
+    try:
+        p = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=180)
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f"gh {' '.join(args[:2])}: timed out after 180s") from exc
     if p.returncode != 0:
         raise RuntimeError(f"gh {' '.join(args[:2])}: {p.stderr.strip()[:200]}")
     return p.stdout
@@ -163,7 +170,7 @@ def closer_of(actor: str, comment: str, labels: list[str], owner: str) -> str:
     """Which hand closed it, from the closer's login and its closing comment.
     Order matters: the specific markers before the identity fallbacks."""
     head = re.sub(r"[*_`\s]+", " ", comment).strip()
-    if "cannot-reproduce" in labels or "CANNOT-REPRODUCE" in comment:
+    if "cannot-reproduce" in labels or head.startswith("CANNOT-REPRODUCE"):
         return "cannot-reproduce"
     if head.startswith("Closed on production evidence"):
         return "close-on-evidence"

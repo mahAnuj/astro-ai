@@ -44,7 +44,7 @@
 
 <ul>
   {# festival_registry makar-sankranti 2027 = 2027-01-15; sankranti.sankranti_instant(2027,"Makara") -> 2027-01-14 21:10 IST, i.e. after sunset, so observed the next day #}
-  <li><strong>Makar Sankranti</strong> — Friday, Jan 15, 2027. Winter Kharmas ends: the Sun's ingress into Capricorn falls at 21:10 IST the previous evening, so the 15th is the first day of the year clear of Kharmas.</li>
+  <li><strong><a href="/learn/makar-sankranti-2027/">Makar Sankranti</a></strong> — Friday, Jan 15, 2027. Winter Kharmas ends: the Sun's ingress into Capricorn falls at 21:10 IST the previous evening, so the 15th is the first day of the year clear of Kharmas.</li>
   {# sankranti.sankranti_instant(2027,"Meena") -> 2027-03-15 07:00 IST; drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=3 read 2026-08-08: "Meena Sankranti, March 15, 2027, Monday" #}
   <li><strong>Meena Sankranti</strong> — Monday, Mar 15, 2027. Meenmas opens: the Sun enters Pisces at 07:00 IST, before midday, so the 15th itself is already restricted.</li>
   {# sankranti.sankranti_instant(2027,"Mesha") -> 2027-04-14 15:28 IST; drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=4 read 2026-08-08: "Mesha Sankranti, April 14, 2027, Wednesday" #}
@@ -74,7 +74,7 @@
 <h3>6. Favourable tithis + no Dagdha yoga</h3>
 
 {# #1022: knowledge/vedic_reference.md section 29.9 (Raman, Muhurtha, marriage chapter, as paraphrased there) and knowledge/grahas.md Table 79 (Rao, Wedding row: 2, 3, 5, 7, 10, 11, 12, 13, 15) #}
-<p>Our finder credits these tithis (lunar days) for weddings: 2, 3, 5, 7, 10, 11 and 13. It avoids 4 (Chaturthi), 8 (Ashtami), 9 (Navami), 14 (Chaturdashi), Amavasya and Purnima, except in specific regional variants.</p>
+<p>Our finder credits these tithis (lunar days) for weddings: 2, 3, 5, 7, 10, 11 and 13. It avoids 4 (Chaturthi), 6 (Shashti), 8 (Ashtami), 9 (Navami), 14 (Chaturdashi), Amavasya and Purnima, except in specific regional variants.</p>
 
 <p>Two points where the sources differ from a simple &ldquo;both halves&rdquo; list. First, the waning (Krishna paksha) half: B.V. Raman&rsquo;s <em>Muhurtha</em> rejects the dark-half 11th through New Moon for marriage, so our finder excludes a wedding date on the 11th, 12th or 13th tithi of the waning half, while the same tithis in the waxing half still count. Second, the 12th (Dwadashi): Rao&rsquo;s wedding guideline table lists it and Raman&rsquo;s marriage chapter rejects it, so the finder gives the bright-half 12th no credit either way. For the waning-half 2nd to 10th the finder keeps its own list; we have not found a ruling on those for marriage in the sources we hold.</p>
 
@@ -88,22 +88,19 @@
 
 <p>Custom treats solar and lunar eclipses as wedding blockers, and our finder extends the restriction to the day before and the day after. This is a widely followed convention that our finder applies; we have not found an eclipse-day rule or the one-day margin in the books this site holds.</p>
 
-<h2>Abujha Muhurats — universally auspicious days that override calculation</h2>
+<h2>Abujha dates — a regional almanac custom, not a wedding rule</h2>
 
-<p>Certain "swayam-siddha" (self-perfected) days are traditionally treated as universally auspicious for weddings regardless of tithi/nakshatra/weekday — no muhurat calculation needed. For 2027:</p>
+<p>Some regional almanacs list "swayam-siddha" (self-perfected) days, called Abujha Muhurats, that families in parts of North and West India treat as auspicious for beginning something without a separate muhurat calculation. This is a regional custom: no book this site holds names it, so we cannot source it, and our finder does not waive any exclusion for it. Two of the 2027 dates are kept below as calendar observances only:</p>
 
 <ul>
-  {# festival_registry vasant-panchami 2027 = 2027-02-11 (madhyahna); verify_muhurat_tables.DRIK_MUHURAT[2027]["vasant_panchami"] (drikpanchang New Delhi, read 2026-08-07) #}
-  <li><strong>Basant Panchami</strong> — Thursday, Feb 11, 2027 (Magha Shukla Panchami, Saraswati Puja day)</li>
-  {# festival_registry akshaya-tritiya 2027 = 2027-05-09 (madhyahna); verify_muhurat_tables.DRIK_MUHURAT[2027]["akshaya_tritiya"] (drikpanchang New Delhi, read 2026-08-07) #}
+  {# festival_registry akshaya-tritiya 2027 = 2027-05-09 (madhyahna); verify_muhurat_tables.DRIK_MUHURAT[2027]["akshaya_tritiya"] (drikpanchang New Delhi, read 2026-08-07); find_candidates("vivah", "Delhi", date(2027,5,9), 1) -> rating "avoid", flag avoid_tithi (Chaturthi at the finder's noon reading) #}
   <li><strong>Akshaya Tritiya</strong> — Sunday, May 9, 2027 (Vaishakha Shukla Tritiya, "eternal" day)</li>
-  {# lunar_dates.shukla_tithi_date(2027,"Ashadha",9,"sunrise") -> 2027-07-12 — COMPUTED ONLY, no published almanac date obtainable; see muhurat.py "BHADLI NAVAMI SHIPS UNVERIFIED" note #}
-  <li><strong>Bhadli Navami</strong> — Monday, Jul 12, 2027 (Ashadha Shukla Navami; kept in Gujarat, Rajasthan and MP, and the last wedding day of the summer — Chaturmas opens two days later, on Jul 14)</li>
-  {# festival_registry devuthani-ekadashi 2027 = 2027-11-10; verify_muhurat_tables.DRIK_MUHURAT[2027]["devutthana"] (drikpanchang New Delhi, read 2026-08-07) #}
-  <li><strong>Devuthani Ekadashi</strong> — Wednesday, Nov 10, 2027 (Kartika Shukla Ekadashi, Vishnu awakens from Chaturmas)</li>
-  {# festival_registry tulsi-vivah 2027 = 2027-11-11; verify_muhurat_tables.DRIK_MUHURAT[2027]["tulsi_vivah"] (drikpanchang New Delhi, read 2026-08-07) #}
-  <li><strong>Tulsi Vivah</strong> — Thursday, Nov 11, 2027 (ceremonial marriage of Tulsi to Shaligram; extremely auspicious)</li>
+  {# lunar_dates.shukla_tithi_date(2027,"Ashadha",9,"sunrise") -> 2027-07-12 — COMPUTED ONLY, no published almanac date obtainable; see muhurat.py "BHADLI NAVAMI SHIPS UNVERIFIED" note; find_candidates("vivah", "Delhi", date(2027,7,12), 1) -> rating "avoid", flag venus_combust #}
+  <li><strong>Bhadli Navami</strong> — Monday, Jul 12, 2027 (Ashadha Shukla Navami; kept in Gujarat, Rajasthan and MP; Chaturmas opens two days later, on Jul 14)</li>
 </ul>
+
+{# find_candidates("vivah", "Delhi", d, 1) 2026-11-21 run: Basant Panchami 2027-02-11 -> avoid, panchak (Revati); Akshaya Tritiya 2027-05-09 -> avoid, avoid_tithi; Bhadli Navami 2027-07-12 -> avoid, venus_combust; Devuthani Ekadashi 2027-11-10 -> avoid, panchak (Uttara Bhadrapada); Tulsi Vivah 2027-11-11 -> avoid, panchak (Revati) #}
+<p>For New Delhi, our finder marks all five 2027 Abujha dates (the two above, plus Basant Panchami, Devuthani Ekadashi and Tulsi Vivah) as <strong>avoid</strong>: Panchak covers Basant Panchami, Devuthani Ekadashi and Tulsi Vivah, the finder's noon reading puts Akshaya Tritiya on an avoid tithi, and Venus is combust on Bhadli Navami. Take any of these to your family priest before you build a wedding around it.</p>
 
 <p>One honest caveat on Bhadli Navami: we compute that date from its tithi rule rather than reading it off a published almanac. It is a regional Gujarati/Rajasthani observance, and Drik Panchang's New Delhi calendar carries no Bhadli (also Bhadali, Kandarpa) Navami in any year we have fetched — so treat Jul 12 as our computation and not as an almanac-confirmed date, and check it with your family priest before you build a wedding around it. Every other date on this page is confirmed against a published almanac.</p>
 

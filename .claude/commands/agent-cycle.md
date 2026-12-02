@@ -309,7 +309,9 @@ Attempting it wastes the round and ends with the branch unchanged either way.
 1. **Dispatch the QA round.** It reads the diff and judges it against the issue's acceptance
    criteria exactly as it would on any other PR. Reading is not pushing.
 2. **Record the verdict** with `scripts/qa_verdict.sh` (Step 3.5). That script writes the label
-   with `github.token`, not the App token, so it works here. **This is the point of the round:**
+   with `github.token`, not the App token, so it works here. A PASS at a new head re-applies an
+   already-present `qa-pass` (remove, then add), so `agent-merge` starts on a real `labeled` edge
+   instead of waiting for the sweep (#1575). **This is the point of the round:**
    `agent-merge` merges nothing without `qa-pass`, so a workflow PR that gets no verdict is not
    "waiting for a human" — it is unmergeable by anyone until someone labels it by hand. PR #631
    sat green and unjudged for a day on exactly that.

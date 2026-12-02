@@ -49,6 +49,13 @@ _MANGLIK_CHECK_META = (
     "Free Manglik Dosh Check \u2014 instant diagnosis that shows which commonly "
     "listed cancellations applied to your chart. No sign-up. Honest, no upsell."
 )
+# One meta description for the success-path form and the 400 re-render, so the
+# error page cannot drift back to a claim ("classical-source transparency") the
+# page cannot back: we hold none of the classical Sanskrit texts (#1522).
+_KAAL_SARP_CHECK_META = (
+    "Honest Kaal Sarp check: we detect the geometric pattern, and are upfront "
+    "that we cannot say whether the classical Sanskrit texts name Kaal Sarp."
+)
 
 
 # ─── Standalone dosha checkers (issues #109 / #110 / #111) ────────────
@@ -261,21 +268,21 @@ async def sade_sati_check_result(
 async def kaal_sarp_check_form(request: Request) -> HTMLResponse:
     """Standalone Kaal Sarp geometry check (Issue #111).
 
-    Framing rewritten 2026-08-04 after classical-source review:
-    Kaal Sarp Yoga is not defined in BPHS / Brihat Jataka / Saravali /
-    Phaladeepika / Jataka Parijata — it is a 20th-century Indian
-    classification (knowledge/vedic_reference.md §3.2). The form and
-    result page are now honest about this; see _ksy_caveat.html for the
-    top-of-page caveat.
+    Framing rewritten 2026-08-04, and again in #1514: we hold none of BPHS /
+    Brihat Jataka / Saravali / Phaladeepika / Jataka Parijata, so we cannot
+    say whether they name Kaal Sarp; a book we hold (Rao, Lessons) teaches
+    it as a yoga (knowledge/vedic_reference.md §3.4). The old "20th-century
+    Indian classification" claim is not held. The form and result page say
+    only that; see _ksy_caveat.html for the top-of-page caveat.
     """
     return templates.TemplateResponse(
         request, "dosha_check_form.html",
         _dosha_form_ctx(
-            page_title="Kaal Sarp geometry check — honest, classical-source-checked",
-            page_lead="Detect the Kaal Sarp geometry in your chart (all seven non-shadow planets on one side of the Rahu-Ketu axis) with a transparent note about where this classification actually comes from — it is not defined in the classical Sanskrit Jyotish texts we cite elsewhere on this site.",
+            page_title="Kaal Sarp geometry check — honest",
+            page_lead="Detect the Kaal Sarp geometry in your chart (all seven non-shadow planets on one side of the Rahu-Ketu axis) with a plain note on what we can and cannot say about it: we do not hold the classical Sanskrit texts, so we cannot say whether they name Kaal Sarp.",
             form_action="/kaal-sarp-check",
             submit_label="Check the geometry →",
-            meta_desc="Honest Kaal Sarp Yoga check: we detect the geometric pattern, and are upfront that it is a 20th-century Indian classification, not in the classical texts.",
+            meta_desc=_KAAL_SARP_CHECK_META,
             prefill=_prefill_from_cookie(request),
             show_ksy_caveat=True,
         ),
@@ -298,11 +305,11 @@ async def kaal_sarp_check_result(
         return templates.TemplateResponse(
             request, "dosha_check_form.html",
             _dosha_form_ctx(
-                page_title="Kaal Sarp geometry check — honest, classical-source-checked",
-                page_lead="Detect the Kaal Sarp geometry in your chart (all seven non-shadow planets on one side of the Rahu-Ketu axis) with a transparent note about where this classification actually comes from — it is not defined in the classical Sanskrit Jyotish texts we cite elsewhere on this site.",
+                page_title="Kaal Sarp geometry check — honest",
+                page_lead="Detect the Kaal Sarp geometry in your chart (all seven non-shadow planets on one side of the Rahu-Ketu axis) with a plain note on what we can and cannot say about it: we do not hold the classical Sanskrit texts, so we cannot say whether they name Kaal Sarp.",
                 form_action="/kaal-sarp-check",
                 submit_label="Check the geometry →",
-                meta_desc="Honest Kaal Sarp Yoga check with classical-source transparency.",
+                meta_desc=_KAAL_SARP_CHECK_META,
                 prefill={"name": name, "birth_date": birth_date, "birth_time": birth_time, "birth_place": birth_place},
                 error=str(err),
                 show_ksy_caveat=True,

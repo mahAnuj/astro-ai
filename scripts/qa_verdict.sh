@@ -26,6 +26,11 @@
 #   PASS  ->  +qa-pass  -qa-fail   (and `gh pr ready`)
 #   FAIL  ->  +qa-fail  -qa-pass    (and the draft STAYS a draft)
 #
+# A PASS when the PR ALREADY holds `qa-pass` (a new head re-passed) removes and
+# re-adds it on the PR (#1575). A label that is already present makes no
+# `labeled` edge, so the comment alone started nothing and `agent-merge` waited
+# for its throttled sweep (7-9h, measured on PR #1357). The re-add is the edge.
+#
 # That is the END STATE, not the write order. THE COMMENT IS WRITTEN FIRST, then
 # the PR is readied (PASS only), then the labels last (#1285): the label is what
 # starts `agent-merge`, so the comment it binds to must already exist.
@@ -54,6 +59,8 @@
 # the FULL head when the --sha is a prefix of it: `agent-merge` matches the full
 # sha, so an abbreviation written verbatim would never bind (#1285). A FAIL
 # naming a commit that is not the head's prefix is written as given.
+# --sha is case-insensitive and lowercased before the prefix test, so the comment
+# always names lowercase hex, the only form detect_stalls.py's reader accepts (#1427).
 #
 # Usage:
 #   qa_verdict.sh --pr <n> --verdict PASS|FAIL [--issue <n>] [--sha <sha>]
@@ -187,6 +194,8 @@ esac
 # detect_stalls.py's verdict-line reader accepts). Anything shorter is a prefix of
 # nearly every head, so the prefix test below would pass and the comment would
 # then name a sha that binds nothing. The value also goes into a comment body.
+# Uppercase is accepted and lowercased AFTER the check: the case pattern below
+# still sees the raw value, so a newline injected into --sha is still rejected.
 case "$SHA" in
   '') ;;
   *[!0-9a-fA-F]*) echo "qa_verdict.sh: --sha must be 7-40 hex characters, got '$SHA'" >&2; exit 2 ;;
@@ -194,6 +203,9 @@ case "$SHA" in
        echo "qa_verdict.sh: --sha must be 7-40 hex characters, got '$SHA'" >&2; exit 2
      fi ;;
 esac
+# The prefix test against the (lowercase) head is case-sensitive; an uppercase sha
+# would miss it and a FAIL would be written uppercase, unreadable by detect_stalls.
+[ -z "$SHA" ] || SHA=$(printf '%s' "$SHA" | tr A-F a-f)
 
 BRANCH=$(gh pr view "$PR" --repo "$GH_REPO" --json headRefName --jq .headRefName)
 HEAD=$(gh pr view "$PR" --repo "$GH_REPO" --json headRefOid --jq .headRefOid)
@@ -268,6 +280,21 @@ plan_flags() {
 pr_have=$(gh pr view "$PR" --repo "$GH_REPO" --json labels --jq '[.labels[].name]|join(",")')
 pr_flags=$(plan_flags "$pr_have")
 
+# A PASS at a NEW head when `qa-pass` is already on the PR (#1575): plan_flags adds
+# only what is absent, so the label write is empty and no `pull_request_target:
+# labeled` edge fires -- agent-merge then waits for its throttled sweep (7-9h on
+# PR #1357). Remove it here and re-add it in a second call below, which IS an edge.
+# agent-merge listens to `labeled` only (no `unlabeled`), its concurrency group does
+# not cancel in progress, and a window with qa-pass absent fails closed, so the
+# bounce can start a merge only through the re-add. PR side only: the issue's label
+# starts nothing. A FAIL never bounces -- it removes qa-pass for good.
+REAPPLY=0
+if [ "$VERDICT" = PASS ]; then
+  case ",$pr_have," in
+    *",qa-pass,"*) pr_flags="$pr_flags --remove-label qa-pass"; REAPPLY=1 ;;
+  esac
+fi
+
 issue_flags=""
 if [ "$ISSUE" != none ]; then
   issue_have=$(gh issue view "$ISSUE" --repo "$GH_REPO" --json labels \
@@ -288,6 +315,7 @@ echo "qa_verdict: PR #$PR ($BRANCH @ ${HEAD:0:7}) verdict=$VERDICT issue=$ISSUE"
 echo "qa_verdict: mode=$MODE provenance=$PROV"
 echo "  PR labels now: ${pr_have:-none}"
 echo "  PR change:     ${pr_flags:-none needed}"
+[ "$REAPPLY" = 0 ] || echo "  PR re-apply:   qa-pass (fires agent-merge)"
 [ "$ISSUE" = none ] || echo "  issue change:  ${issue_flags:-none needed}"
 
 if [ "$DRY" = 1 ]; then
@@ -305,6 +333,12 @@ fail() { echo "qa_verdict: $1 FAILED — transition is INCOMPLETE" >&2; exit 4; 
 # at any step leaves no label, so a merge cannot start on a half-recorded verdict,
 # and a re-run is safe (labels are planned from the live state, the comment is
 # simply posted again).
+#
+# The bounce (#1575) sits INSIDE the label phase: when the PR already had `qa-pass`
+# the first PR edit removes it and a second call re-adds it, immediately after and
+# before the issue edit. The re-add is the `labeled` edge that starts
+# `agent-merge`; a label that stays put makes none. If the re-add fails, qa-pass
+# is absent and agent-merge fails closed; a re-run restores it.
 #
 # The comment is the audit trail the label cannot carry: which head, and why.
 body="QA: $VERDICT — verified at \`$FULL\`"
@@ -336,6 +370,12 @@ fi
 
 # shellcheck disable=SC2086  # word splitting is the point: these are flag pairs
 [ -z "$pr_flags" ]    || gh pr edit    "$PR"    --repo "$GH_REPO" $pr_flags    || fail "pr edit"
+# The re-add half of the bounce (#1575). Nothing may sit between the two PR calls.
+# A failure here leaves qa-pass OFF the PR (fails closed in agent-merge); re-running
+# this script restores it, because the plan is derived from the live labels.
+[ "$REAPPLY" = 0 ] || gh pr edit "$PR" --repo "$GH_REPO" --add-label qa-pass \
+  || { echo "qa_verdict: qa-pass was removed and NOT re-added; re-run this script to restore it" >&2
+       fail "pr relabel"; }
 # shellcheck disable=SC2086
 [ -z "$issue_flags" ] || gh issue edit "$ISSUE" --repo "$GH_REPO" $issue_flags || fail "issue edit"
 

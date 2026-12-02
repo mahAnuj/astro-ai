@@ -46,10 +46,13 @@ SCORED_HEADING = "What counted for this date"
 NO_POINTS = "No tithi, star or weekday point scored for this date"
 NOON_NOTE = ("Checked at local noon on this date; the Moon's star, the tithi and the yoga can "
              "change later in the day, so confirm the exact hour with your priest.")
-# The auditor's wording, verbatim. The code's own "universally auspicious" is never echoed.
+# The auditor's wording, verbatim (#1346). The code's own "universally auspicious" is never echoed.
+# Before #1346 this said the exclusion checks were NOT run, because the Abujha branch skipped them;
+# they now run first, and an Abujha date that fails one is an ordinary `avoid` row with no note.
 ABUJHA_NOTE = ("Listed as an Abujha date, a regional almanac custom this finder includes; no "
-               "book it holds names it. The usual exclusion checks were not run for this date, "
-               "so confirm the tithi, star and Panchak with your priest or panchang.")
+               "book it holds names it. The finder's usual exclusion checks were run for this "
+               "date and none excluded it. Confirm the tithi, star and Panchak with your priest "
+               "or panchang.")
 
 
 def _r(status: str, sentence: str, file: str | None = None, heading: str | None = None) -> dict:
@@ -170,14 +173,14 @@ REGISTRY: dict[str, dict[str, Any]] = {
             # Worded here: the ruling's convention label plus the Sunday/Friday facts of the
             # `#### Business start` section.
             "business": _vr(SC, "Site convention, not sourced: this finder's own weekday list for "
-                                "a new venture; the books we hold give Sunday no support and call "
-                                "Friday unpropitious for selling.", _BIZ),
+                                "a new venture; the classical texts name no support for Sunday and "
+                                "call Friday unpropitious for selling.", _BIZ),
         },
     },
     "peak_day": {
         "label": "Peak day for this event",
-        "default": _vr(SC, "This finder's own bonus: Budh governs trade; no held text ranks "
-                           "Wednesday for a business start.", _BIZ),
+        "default": _vr(SC, "This finder's own bonus: Budh governs trade; the classical texts do "
+                           "not rank Wednesday for a business start.", _BIZ),
         "events": {
             "vidyarambh": _vr(SC, "This finder's own bonus for Guru's day; the Muhurtha tradition "
                                   "names Wednesday morning as best for beginning study.",
@@ -260,12 +263,12 @@ REGISTRY: dict[str, dict[str, Any]] = {
     },
     "chaturmas": {
         "label": "Not in Chaturmas",
-        "default": _vr(SC, "Chaturmas (Devshayani to Devuthani) is avoided by custom; the books we "
-                           "hold give month rules per event and do not match this window — this "
+        "default": _vr(SC, "Chaturmas (Devshayani to Devuthani) is avoided by custom; the texts "
+                           "give month rules per event and none matches this window — this "
                            "finder's own convention.", _H914),
         "events": {
-            "vivah": _vr(C, "Chaturmas (Devshayani to Devuthani) is avoided by custom; the books "
-                            "we hold give month rules per event and do not match this window — "
+            "vivah": _vr(C, "Chaturmas (Devshayani to Devuthani) is avoided by custom; the texts "
+                            "give month rules per event and none matches this window — "
                             "this finder's own convention.", _H914),
         },
     },
@@ -276,8 +279,8 @@ REGISTRY: dict[str, dict[str, Any]] = {
     },
     "dagdha": {
         "label": "Not a Dagdha tithi-weekday pair",
-        "default": _vr(SC, "Burnt tithi–weekday pairs are an almanac convention; no held text "
-                           "states them.", _H914),
+        "default": _vr(SC, "Burnt tithi–weekday pairs are an almanac convention; the classical "
+                           "texts do not state them.", _H914),
     },
     "jupiter_combust": {
         "label": "Guru not combust",
@@ -326,26 +329,38 @@ REGISTRY: dict[str, dict[str, Any]] = {
         "label": "Not an avoided tithi",
         "default": _r(S, "These tithis are rejected for auspicious work in the Muhurtha "
                          "tradition."),
+        # The bright-half 12th for a wedding (#1022, #1504): a vivah row that reaches the cleared
+        # list on Dwadashi is a Shukla one, because a Krishna Dwadashi is already excluded.
+        "when": {
+            "vivah": {"Dwadashi": _vr(C, "The 12th is contested: the Vedic table lists it for a "
+                                         "wedding, while the Muhurtha tradition's marriage rules "
+                                         "reject it, so this finder neither credits nor excludes it "
+                                         "in the bright half. In the dark half the separate "
+                                         "dark-half rule applies.", _H97)},
+        },
         "events": {
             # #1355 ruling: S -> C, refined by #1497. vivah and griha_pravesh stay contested
             # (the held books differ over Purnima); business is site_convention, because no held
-            # book gives a business tithi rule at all.
+            # book gives a business tithi rule at all. #1504 adds the 6th (both) and the 12th
+            # (griha_pravesh) to the sets; the vivah 12th stays contested and is not in this note.
             "vivah": _vr(C, "These tithis are rejected for auspicious work in the Muhurtha "
-                            "tradition. Purnima is contested: the Vedic table lists it, while "
-                            "the Muhurtha tradition's general list rejects it.", _H97),
-            "griha_pravesh": _vr(C, "The Muhurtha tradition rejects the 4th, 8th, 14th, New Moon "
-                                    "and Full Moon for auspicious work. Purnima is contested: "
-                                    "the Vedic table lists it, while the Muhurtha tradition's "
-                                    "general list rejects it. Navami is this finder's own "
-                                    "addition; neither table rejects it for house entry.",
+                            "tradition, including the 6th for a wedding. Purnima is contested: "
+                            "the Vedic table lists it, while the Muhurtha tradition's general "
+                            "list rejects it.", _H97),
+            "griha_pravesh": _vr(C, "The Muhurtha tradition rejects the 4th, 6th, 8th, 12th, "
+                                    "14th, New Moon and Full Moon for auspicious work. Purnima "
+                                    "is contested: the Vedic table lists it, while the Muhurtha "
+                                    "tradition's general list rejects it. Navami is this "
+                                    "finder's own addition; neither table rejects it for house "
+                                    "entry.",
                                  "#### Griha Pravesh"),
             "namkaran": _vr(C, "These tithis are rejected for auspicious work in the Muhurtha "
                                "tradition. Navami is contested: the figure for it in the Muhurtha "
                                "text is unclear, and the Vedic table does not list it.", _NAK),
-            "business": _vr(SC, "Site convention: no held book gives a business tithi rule. "
+            "business": _vr(SC, "Site convention: no classical text gives a business tithi rule. "
                                 "This finder applies the Muhurtha tradition's general rejection "
                                 "of the 4th, 8th, 14th, New Moon and Full Moon for auspicious "
-                                "work to a new venture, and adds Navami, which no held book "
+                                "work to a new venture, and adds Navami, which no classical text "
                                 "rejects for it.", _H97),
         },
     },
@@ -456,6 +471,12 @@ def _qual(key: str, event: str, *values: str) -> str:
     return next((v for v in values if v in when), "")
 
 
+def _cleared_qual(key: str, event: str, tithi: str) -> str:
+    """The `when` qualifier for a cleared exclusion. Only `avoid_tithi` is keyed on the row's tithi;
+    every other cleared item takes none, so a tithi name can never match another key's entries."""
+    return _qual(key, event, tithi) if key == "avoid_tithi" else ""
+
+
 def _item(key: str, event: str, value: str = "", qual: str = "", against: bool = False) -> Item:
     label = REGISTRY[key]["label"]
     return Item(key, f"{label}: {value}" if value else label,
@@ -512,19 +533,21 @@ def explain(candidate, event_type: str) -> Explanation:
     rules = EVENT_RULES.get(event_type)
     if rules is None or candidate.rating not in AUSPICIOUS_RATINGS:
         return Explanation()
+    # An Abujha row went through `score_event` like any other (#1346): the flag is set only after
+    # every hard exclusion passed, so the cleared list below is true for it. Abujha is listed first,
+    # as the lift that applied, then the soft points, then the Siddha/Ravi boosters.
+    scored: list[Item] = []
     if "abujha_muhurat" in candidate.flags:
-        # The Abujha branch of find_candidates skips every hard exclusion and every booster, so
-        # nothing was cleared and nothing scored. Keyed on the flag: when that branch changes
-        # (#1346) the cleared list follows what ran. tests pin this against today's branch.
-        return Explanation(scored=(_item("abujha_muhurat", event_type),), cleared=(),
-                           note=resolve("abujha_muhurat", event_type)[3])
-    scored = _soft_items(event_type, rules, candidate.tithi, candidate.tithi_paksha,
-                         candidate.nakshatra, candidate.weekday)
+        scored.append(_item("abujha_muhurat", event_type))
+    scored += _soft_items(event_type, rules, candidate.tithi, candidate.tithi_paksha,
+                          candidate.nakshatra, candidate.weekday)
     for prefix, key in _BOOSTERS:
         if any(b.startswith(prefix) for b in candidate.boosters):
             scored.append(_item(key, event_type))
-    cleared = [_item(k, event_type) for k in _applied_hard(rules, candidate.nakshatra)]
-    return Explanation(scored=tuple(scored), cleared=tuple(cleared))
+    cleared = [_item(k, event_type, qual=_cleared_qual(k, event_type, candidate.tithi))
+               for k in _applied_hard(rules, candidate.nakshatra)]
+    note = resolve("abujha_muhurat", event_type)[3] if "abujha_muhurat" in candidate.flags else ""
+    return Explanation(scored=tuple(scored), cleared=tuple(cleared), note=note)
 
 
 def legend(candidates, event_type: str) -> Legend:
@@ -536,6 +559,8 @@ def legend(candidates, event_type: str) -> Legend:
         ex = explain(c, event_type)
         used.update((i.key, i.qual) for i in ex.scored + ex.cleared)
         cleared_shown = cleared_shown or bool(ex.cleared)
+        # The weights entry explains tithi/star/weekday points; an Abujha item alone is a lift,
+        # not a weighted point, so it must not switch that entry on.
         scored_shown = scored_shown or any(i.key != "abujha_muhurat" for i in ex.scored)
     if scored_shown:
         used.add(("soft_scoring_weights", ""))
