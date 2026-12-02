@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T07:01:19Z",
+  "generated_at": "2026-12-02T08:41:42Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 147,
@@ -221,9 +221,11 @@
       "area": "MEASURE",
       "type": "untyped",
       "priority": "unset",
-      "labels": [],
+      "labels": [
+        "growth"
+      ],
       "created": "2026-11-27T03:54:15Z",
-      "updated": "2026-11-27T03:54:15Z",
+      "updated": "2026-12-02T07:24:42Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -407,10 +409,11 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
-        "provenance:trusted"
+        "provenance:trusted",
+        "growth"
       ],
       "created": "2026-11-24T14:00:03Z",
-      "updated": "2026-11-24T18:26:26Z",
+      "updated": "2026-12-02T07:24:41Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -423,10 +426,11 @@
       "priority": "unset",
       "labels": [
         "enhancement",
-        "seo"
+        "seo",
+        "growth"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-02T05:58:50Z",
+      "updated": "2026-12-02T08:40:59Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -439,10 +443,11 @@
       "priority": "unset",
       "labels": [
         "enhancement",
-        "provenance:trusted"
+        "provenance:trusted",
+        "growth"
       ],
       "created": "2026-11-24T05:11:41Z",
-      "updated": "2026-11-24T05:31:13Z",
+      "updated": "2026-12-02T07:24:45Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1001,9 +1006,11 @@
       "area": "AGENT-MEASURE",
       "type": "untyped",
       "priority": "unset",
-      "labels": [],
+      "labels": [
+        "growth"
+      ],
       "created": "2026-11-13T10:59:23Z",
-      "updated": "2026-11-19T02:18:05Z",
+      "updated": "2026-12-02T07:24:44Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2422,7 +2429,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-02T07:01:19Z",
+    "generated_at": "2026-12-02T08:41:42Z",
     "window_days": 28,
     "open_now": 147,
     "merged_open_hours": 24,
@@ -4579,7 +4586,7 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -4704,7 +4711,7 @@
           ]
         },
         "28d": {
-          "merged": 369,
+          "merged": 368,
           "median_h": 0.5,
           "p90_h": 11.3,
           "max_h": 154.6,
@@ -4998,13 +5005,13 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 100.4,
+          "age_h": 102.1,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "100.4h waiting for gates to start",
+            "reason": "102.1h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 100.4
+              "no_gates": 102.1
             },
             "qa_fails": 0,
             "pushes": 1
