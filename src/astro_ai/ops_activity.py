@@ -31,6 +31,11 @@ workflow filename matching `_WF_FILE`, or a static table, so a `javascript:` URL
 lookalike host in a row cannot reach one. The `activity` query value is membership-tested
 in `pick_filter` and never echoed.
 
+A ROW DATED IN THE FUTURE IS LEFT OUT AND COUNTED, never clamped (#1570). A skewed clock or a
+bad collector write would otherwise sort first and print "0m ago", so a wrong row would read as
+the newest event; clamped, it would still rank first. It is counted apart from an unreadable
+time, so the footer says which of the two it was. `FUTURE_SKEW` is the tolerance.
+
 NEVER RAISES. Each source degrades alone; a source that cannot be read is named in a note
 and never rendered as "no activity".
 """
@@ -38,12 +43,11 @@ from __future__ import annotations
 
 import heapq
 import logging
-import math
 import re
 import unicodedata
-from datetime import timezone
+from datetime import timedelta, timezone
 
-from astro_ai.ops_data import GH_REPO, _age, _dict_rows, _ist
+from astro_ai.ops_data import GH_REPO, IST, _age, _dict_rows, _ist
 from astro_ai.ops_loop_health import _link, _loop_rows, _now, _wf_state, _wf_url, _word
 
 log = logging.getLogger(__name__)
@@ -75,6 +79,11 @@ _KIND_LABELS = {
     "issue": "Build cycle", "ranked": "Ranked build cycle", "qa-round": "QA round",
     "fix-pr": "Fix cycle", "unknown": "Agent cycle",
 }
+#: How far ahead of "now" a row's time may be before it is treated as skewed and left out
+#: (#1570). A JUDGEMENT, not a measured figure: loose enough that the few seconds between a
+#: collector's clock and this server's never drop a genuine row, tight enough that a row
+#: hours or days ahead is never listed as the newest event.
+FUTURE_SKEW = timedelta(minutes=5)
 _TYPE = {"agent": "Agent", "workflow": "Workflow", "issue": "Issue"}
 _SOURCE = {"agents": "Agent cycles", "workflows": "Workflows", "issues": "Issues"}
 _EMPTY = {"all": "No activity in the data read", "agents": "No agent activity in the data read",
@@ -156,6 +165,18 @@ def _stamp(ts, now):
     return dt, a["text"], a["at_ist"] or "", dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _future(dt, now) -> bool:
+    """True when `dt` is more than `FUTURE_SKEW` ahead of `now` (strict: exactly on the
+    tolerance is kept). Mirrors `_age`'s `astimezone`, so a naive-offset `now` compares alike."""
+    return dt - now.astimezone(IST) > FUTURE_SKEW
+
+
+def _pick(table, key, default):
+    """`table[key]` or `default`. An unhashable `key` (a list or dict from a malformed
+    loop.json row) is the default, not a TypeError that would fail the whole source (#1570)."""
+    return table.get(key, default) if isinstance(key, str) else default
+
+
 def _row(kind, state, word, title, subtitle, st, href) -> dict:
     dt, when, at_ist, iso = st
     return {"kind": kind, "state": state, "word": word,
@@ -179,8 +200,8 @@ def _newest(cands: list, now) -> list:
 # ---------------------------------------------------------------- makers
 
 def _cycle_row(r: dict, st) -> dict:
-    state, word = _OUTCOMES.get(r.get("outcome"), ("unavailable", "outcome not recognised"))
-    label = _KIND_LABELS.get(r.get("kind"), "Agent cycle")
+    state, word = _pick(_OUTCOMES, r.get("outcome"), ("unavailable", "outcome not recognised"))
+    label = _pick(_KIND_LABELS, r.get("kind"), "Agent cycle")
     targets = []
     if _pos_int(r.get("issue")):
         targets.append(f"issue #{r['issue']}")
@@ -189,7 +210,7 @@ def _cycle_row(r: dict, st) -> dict:
     title = label + (" on " + " and ".join(targets) if targets else "")
     parts = [_text(r.get("workflow"), 40)]
     m = r.get("minutes")
-    if isinstance(m, (int, float)) and not isinstance(m, bool) and math.isfinite(m) and m >= 0:
+    if isinstance(m, (int, float)) and not isinstance(m, bool) and 0 <= m < 10**6:
         parts.append(f"{m:.0f} min")
     return _row("agent", state, word, title, " · ".join(p for p in parts if p), st,
                 _run_url(r.get("pr"), r.get("run"), r.get("workflow")))
@@ -231,8 +252,9 @@ def _issue_row(r: dict, st) -> dict:
 
 
 # -------------------------------------------------------------- builders
-# Each returns ([(datetime, row)], why, skipped): `why` is "" when the source was
+# Each returns ([(datetime, row)], why, skipped, future): `why` is "" when the source was
 # readable, else the reason it was not (never an empty list standing in for "unread").
+# `skipped` counts rows with no readable time, `future` rows dated beyond `FUTURE_SKEW`.
 
 def _agent_rows(ops, now):
     loop = ops.get("loop") if isinstance(ops, dict) else None
@@ -241,12 +263,16 @@ def _agent_rows(ops, now):
     live = isinstance(loop, dict) and loop.get("today_live") is True
     cands, skipped = [], 0
     merged_prs: set[int] = set()
+    future = 0
     if live:
         for r in _dict_rows(loop.get("today_shipped")):
             ts = r.get("merged_at")
             dt = _ist(ts) if isinstance(ts, str) else None
             if dt is None:
                 skipped += 1
+                continue
+            if _future(dt, now):
+                future += 1
                 continue
             if _pos_int(r.get("pr")):
                 merged_prs.add(r["pr"])
@@ -262,8 +288,11 @@ def _agent_rows(ops, now):
         if dt is None:
             skipped += 1
             continue
+        if _future(dt, now):
+            future += 1
+            continue
         cands.append((dt, ts, _cycle_row, r))
-    return _newest(cands, now), ("" if ok else "loop.json not read"), skipped
+    return _newest(cands, now), ("" if ok else "loop.json not read"), skipped, future
 
 
 def _workflow_rows(ops, now):
@@ -273,11 +302,15 @@ def _workflow_rows(ops, now):
     pool: dict = {}
     by_name: dict[str, object] = {}
     skipped = 0
+    future = 0
     for wf, r in rows.items():
         ts = r.get("last_run")
         dt = _ist(ts) if isinstance(ts, str) else None
         if dt is None:
             skipped += 1
+            continue
+        if _future(dt, now):
+            future += 1
             continue
         pool[wf] = (dt, ts, _workflow_row, r)
         name = _text(r.get("display"), 200).casefold() or wf[:-4].casefold()
@@ -289,12 +322,15 @@ def _workflow_rows(ops, now):
             if dt is None:
                 skipped += 1
                 continue
+            if _future(dt, now):
+                future += 1
+                continue      # before it can supersede that workflow's genuine row
             name = _text(r.get("workflow"), 200).casefold()
             key = by_name.get(name, ("live", name))
             if key in pool and not dt > pool[key][0]:
                 continue      # an equal or older failure never replaces a newer last run
             pool[key] = (dt, ts, _failed_row, r)
-    return _newest(list(pool.values()), now), why, skipped
+    return _newest(list(pool.values()), now), why, skipped, future
 
 
 def _issue_rows(ops, now):
@@ -302,13 +338,17 @@ def _issue_rows(ops, now):
     rows = issues.get("rows") if isinstance(issues, dict) else None
     ok = isinstance(issues, dict) and issues.get("ok") is True and isinstance(rows, list)
     cands, skipped = [], 0
+    future = 0
     for r in rows if ok else []:
         dt = _ist(r.get("created")) if isinstance(r, dict) and isinstance(r.get("created"), str) else None
         if dt is None:
             skipped += 1
             continue
+        if _future(dt, now):
+            future += 1
+            continue
         cands.append((dt, r["created"], _issue_row, r))
-    return _newest(cands, now), ("" if ok else "issues.json not read"), skipped
+    return _newest(cands, now), ("" if ok else "issues.json not read"), skipped, future
 
 
 _BUILDERS = {"agents": _agent_rows, "workflows": _workflow_rows, "issues": _issue_rows}
@@ -366,18 +406,21 @@ def build(ops, links, active="all") -> dict:
     try:
         now = _now(ops)
         feeding = list(_BUILDERS) if active == "all" else [active]
-        pairs, whys, skipped, error = [], {}, 0, False
+        pairs, whys, skipped, future, error = [], {}, 0, 0, False
         for name in feeding:
             try:
-                got, why, sk = _BUILDERS[name](ops, now)
+                got, why, sk, fut = _BUILDERS[name](ops, now)
             except Exception as exc:  # noqa: BLE001 - one source failing must not take the others
                 log.warning("recent activity source %s could not be computed: %s", name, exc)
-                got, why, sk, error = [], "could not be computed", 0, True
+                got, why, sk, fut, error = [], "could not be computed", 0, 0, True
             pairs.extend(got)
             skipped += sk
+            future += fut
             if why:
                 whys[name] = why
         rows = [r for _, r in heapq.nlargest(ROWS, pairs, key=lambda p: p[0])]
+        left_out = [f"{n} row{'' if n == 1 else 's'} left out: {what}"
+                    for n, what in ((skipped, "no readable time"), (future, "dated in the future")) if n]
         notes = [f"{_SOURCE[n]}: {whys[n]}." for n in feeding if n in whys]
         if rows:
             state, reason = "ok", ""
@@ -390,9 +433,8 @@ def build(ops, links, active="all") -> dict:
             "state": state, "error": error, "active": active,
             "chips": _chips(links, active), "rows": rows, "reason": reason,
             "empty_text": _EMPTY[active] if state == "empty" else "", "notes": notes,
-            "skipped": skipped,
-            "skipped_text": (f"{skipped} row{'' if skipped == 1 else 's'} left out: "
-                             "no readable time") if skipped else "",
+            "skipped": skipped + future,
+            "skipped_text": "; ".join(left_out),
             "as_of": _as_of(ops), "live_text": _live_text(ops),
             "view_all": _view_all(links, active),
         }

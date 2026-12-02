@@ -132,8 +132,14 @@ MUTATIONS = [
      '''        if dt is None:
             skipped += 1
             continue
+        if _future(dt, now):
+            future += 1
+            continue
         cands.append((dt, r["created"], _issue_row, r))''',
      '''        if dt is None:
+            continue
+        if _future(dt, now):
+            future += 1
             continue
         cands.append((dt, r["created"], _issue_row, r))''',
      "test_a_row_with_no_readable_time_is_left_out_and_counted_not_sorted_to_the_epoch"),

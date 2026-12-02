@@ -135,3 +135,26 @@ page.
 - **Deleting the real-data tests.** The ceiling is the owner's own criterion and the only check
   that sees real data.
 - **A per-day ratchet file.** A second thing to keep in step with the data.
+
+## 2026-12-02 amendment (#1570, from QA of PR #1567)
+
+- **A row dated in the future is left out and counted, never clamped.** A skewed clock or a bad
+  collector write put an issue `created` 48 hours ahead at the top of Recent activity at "0m
+  ago". Clamping it to now would still rank it first, so the row is dropped at all five parse
+  sites (merged `merged_at`, cycle `started`, workflow `last_run`, live failed `started`, issue
+  `created`). A live failed run that is future is dropped before it can supersede a genuine
+  workflow row.
+- **The tolerance is `FUTURE_SKEW`, 5 minutes, a judgement and not a measurement.** It is loose
+  enough that the seconds between the collector's clock and the server's never drop a real row,
+  and strict (`>`), so a row exactly 5 minutes ahead is kept.
+- **Two wordings, one total.** `skipped` stays an int and counts both; `skipped_text` names each
+  cause: "N rows left out: no readable time" and "M rows left out: dated in the future",
+  joined by "; ". No template change.
+- **`kind` is guarded as well as `outcome`.** `_KIND_LABELS.get(list)` raised the same
+  TypeError, so both lookups go through `_pick`: an unhashable value costs that one row
+  ("outcome not recognised", "Agent cycle"), not the Agent source. A `minutes` value too large
+  for a float (`10**400`) no longer raises out of `math.isfinite`; any value outside
+  `0 <= m < 10**6` shows no minutes.
+- **Item 1 (renaming the "245 kb" test) is not done.** `verify_test_floor` reads a rename as a
+  removed test and needs a reviewed Test-Count-Drop ruling; the stale name stays until that is
+  granted. Item 4 was a note and needs no change.
