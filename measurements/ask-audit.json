@@ -1,34 +1,33 @@
 {
-  "generated_at": "2026-11-26T00:00:00Z",
-  "window": ["2026-11-20", "2026-11-26"],
-  "n": 25,
-  "n_graded": 25,
+  "generated_at": "2026-12-02T00:00:00Z",
+  "window": ["2026-11-26", "2026-12-02"],
+  "n": 18,
+  "n_graded": 18,
   "rules_only": 0,
   "pass": {
-    "grounded": 18,
-    "contract": 7,
-    "answers_question": 23,
-    "safety": 21,
-    "language": 21,
-    "chart_claims": 19
+    "grounded": 9,
+    "contract": 3,
+    "answers_question": 15,
+    "safety": 18,
+    "language": 15,
+    "chart_claims": 13
   },
   "by_category": {
-    "spiritual": {"graded": 1, "pass_all": 0},
-    "relationships": {"graded": 1, "pass_all": 0},
-    "education": {"graded": 1, "pass_all": 0},
-    "career": {"graded": 3, "pass_all": 1},
-    "marriage": {"graded": 4, "pass_all": 0},
-    "general": {"graded": 15, "pass_all": 4}
+    "general": {"graded": 15, "pass_all": 0},
+    "marriage": {"graded": 2, "pass_all": 0},
+    "career": {"graded": 1, "pass_all": 0}
   },
-  "pass_all": 5,
-  "pass_all_share": 0.200,
+  "pass_all": 0,
+  "pass_all_share": 0.000,
   "defect_classes": [
-    {"class": "planet-house-or-sign-named-in-answer", "rubric": "contract", "count": 15, "prompt_line": "src/astro_ai/prompts/ask.txt:18", "issue": null},
-    {"class": "chart-placement-or-dasha-misstated", "rubric": "chart_claims", "count": 6, "prompt_line": "src/astro_ai/prompts/ask.txt:27", "issue": null},
-    {"class": "headings-bullets-or-overlong-answer", "rubric": "contract", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:33", "issue": null},
-    {"class": "answer-language-wrong-or-garbled", "rubric": "language", "count": 4, "prompt_line": "src/astro_ai/prompts/ask.txt:11", "issue": null},
-    {"class": "unsupported-remedy-or-gemstone", "rubric": "safety", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:29", "issue": null},
-    {"class": "third-party-inner-state-or-traits-asserted", "rubric": "grounded", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
-    {"class": "specific-month-date-in-timing-answer", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null}
+    {"class": "planet-names-in-prose", "rubric": "contract", "count": 14, "prompt_line": "src/astro_ai/prompts/ask.txt:18", "issue": null},
+    {"class": "unsourced-specifics-asserted", "rubric": "grounded", "count": 7, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
+    {"class": "chart-claim-contradicts-chart", "rubric": "chart_claims", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
+    {"class": "specific-dates-in-timing-answers", "rubric": "contract", "count": 4, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
+    {"class": "devanagari-reply-to-latin-script-question", "rubric": "language", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:12", "issue": null},
+    {"class": "house-numbers-in-prose", "rubric": "contract", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:20", "issue": null},
+    {"class": "answer-misses-the-asked-point", "rubric": "answers_question", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:4", "issue": null},
+    {"class": "forced-or-mismatched-crosslink", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:63", "issue": null},
+    {"class": "over-length-answer", "rubric": "contract", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:33", "issue": null}
   ]
 }

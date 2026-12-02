@@ -2,8 +2,8 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-01",
-    "2026-11-28"
+    "2026-11-02",
+    "2026-11-29"
   ],
   "dimensions": [
     "date"
@@ -14,20 +14,12 @@
   "returning": {
     "status": "ok",
     "user_days": 88,
-    "share_pct": 10.9,
+    "share_pct": 10.6,
     "note": "User-days, not unique people: a person active on three days counts three times, so the share is of daily active users who were returning, not of visitors. Rows whose newVsReturning is (not set) are excluded."
   },
   "admin_status": "ok",
   "admin_note": "admin_sessions counts sessions landing on /admin*. #735 stopped analytics on /admin/* on 2026-11-12, so a nonzero day from then on is internal traffic leaking into the property.",
   "rows": [
-    {
-      "date": "2026-11-01",
-      "active_users": 18,
-      "sessions": 18,
-      "new_users": 16,
-      "returning_users": 2,
-      "admin_sessions": 0
-    },
     {
       "date": "2026-11-02",
       "active_users": 20,
@@ -242,6 +234,14 @@
       "sessions": 50,
       "new_users": 47,
       "returning_users": 1,
+      "admin_sessions": 0
+    },
+    {
+      "date": "2026-11-29",
+      "active_users": 39,
+      "sessions": 40,
+      "new_users": 36,
+      "returning_users": 2,
       "admin_sessions": 0
     }
   ]
