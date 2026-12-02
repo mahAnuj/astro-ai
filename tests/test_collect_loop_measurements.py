@@ -309,7 +309,12 @@ def _row(**kw):
     return row
 
 
-def test_a_frozen_row_is_not_re_fetched_at_all():
+def test_a_frozen_row_is_not_re_fetched_at_all(monkeypatch):
+    # This row has no evidence keys, so the evidence pass (#1133 3b) would read its PR.
+    # The pass has its own tests (test_collect_loop_evidence.py, which also proves a row
+    # that HAS all 13 keys costs nothing); here it is switched off to keep this one about
+    # the run loop.
+    monkeypatch.setattr(cm, "EVIDENCE_BUDGET", 0)
     src = Fake(runs_listing(run(1)))     # no jobs, no pulls: any fetch would be a 404 and show in calls
     # `tokens` present = a snapshot written after the token fields (2026-11-17);
     # `agents` present = written after agents_called (2026-11-19); same rule.
