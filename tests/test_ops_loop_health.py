@@ -259,6 +259,20 @@ def test_unreadable_cards_are_counted_as_skipped_beside_good_ones():
     assert a["skipped_text"] == "2 cards skipped: missing group or state"
 
 
+def test_header_is_singular_for_one_card_and_one_group():
+    a = _build(cards=_cards({"build": ["done"]}))["agents"]
+    assert a["header"] == "1 card · 1 group"
+
+
+@pytest.mark.parametrize("extra,n", [([None], 1), ([None, {"group": "build"}], 2)])
+def test_all_cards_skipped_keeps_the_count_in_the_unavailable_branch(extra, n):
+    a = _build(cards={"agents": extra})["agents"]
+    assert a["state"] == "unavailable"
+    assert a["reason"] == "unavailable: agent_status returned no agents"
+    assert a["skipped"] == n
+    assert a["skipped_text"] == f"{n} card{'' if n == 1 else 's'} skipped: missing group or state"
+
+
 def test_live_false_says_last_known_not_live():
     cards = {**OK_CARDS, "live": False}
     assert _build(cards=cards)["agents"]["live_text"] == "last known, GitHub not read"
@@ -330,6 +344,29 @@ def test_website_row_by_last_conclusion(concl, health, state, word):
              "verify-production.yml" else r for r in _all_green()]
     row = _sys(_build(_ops(loops)), "website")
     assert (row["state"], row["word"]) == (state, word)
+
+
+@pytest.mark.parametrize("last", [None, "", "garbage", 12345])
+def test_website_success_with_no_usable_run_time_is_watch_not_ok(last):
+    # The age is what makes "passed" mean "passed recently": with none, ok would be a claim
+    # the page cannot back (#1563).
+    assert ops_data._age(last if isinstance(last, str) else None, NOW)["hours"] is None
+    loops = [_loop("verify-production.yml", last=last) if r["workflow"] ==
+             "verify-production.yml" else r for r in _all_green()]
+    row = _sys(_build(_ops(loops)), "website")
+    assert (row["state"], row["word"]) == ("watch", "passed, run time unknown")
+    assert "no run time recorded" in row["detail"]
+    assert row["as_of"] == ""
+
+
+def test_website_unknown_run_time_does_not_soften_other_conclusions():
+    for concl, health, want in [("failure", "red", ("bad", "last check failure")),
+                                ("in_progress", "running",
+                                 ("running", "check running at last collection"))]:
+        loops = [_loop("verify-production.yml", health, concl, last=None)
+                 if r["workflow"] == "verify-production.yml" else r for r in _all_green()]
+        row = _sys(_build(_ops(loops)), "website")
+        assert (row["state"], row["word"]) == want
 
 
 def test_website_row_is_stale_after_eight_days_and_not_before():

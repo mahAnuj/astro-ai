@@ -219,6 +219,14 @@ def test_a_fifth_group_appears_from_data_not_from_code(monkeypatch):
     assert "8 cards · 5 groups" in txt and "On request · 1 failed" in txt
 
 
+def test_all_skipped_cards_render_the_count_under_the_unavailable_reason(monkeypatch):
+    _serve(monkeypatch)
+    cards = {"agents": [None, {"group": "build"}], "groups": ["build"]}
+    monkeypatch.setattr(agent_status, "snapshot", lambda *a, **k: cards)
+    txt = _text(_section(_page().text, "agent-health"))
+    assert "No counts are shown" in txt and "2 cards skipped" in txt
+
+
 def test_system_health_has_four_rows_each_with_a_state_word_and_a_link(monkeypatch):
     _serve(monkeypatch)
     sec = _section(_page().text, "system-health")
