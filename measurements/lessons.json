@@ -1,18 +1,8 @@
 {
- "generated_at": "2026-12-02T07:04:31Z",
+ "generated_at": "2026-12-02T08:44:52Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 675,
-    "at": "2026-11-02T17:03:57Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/675#issuecomment-6583198572",
-    "summary": "QA: FAIL \u2014 verified at `33036d45115bac53b50d95d83669061d2ab911a7` FAIL (qa:in-cycle, judge-only round 2, no push attempted). Executed on head 33036d45: full uv run pytest 1933 passed/0 failed; tests/test_cycle_queue.py + test_dispatch_carrier.py green; verify_workflows (19 files), verify_no_relaxati",
-    "themes": [
-     "tokens",
-     "performance"
-    ]
-   },
    {
     "number": 675,
     "at": "2026-11-02T18:33:15Z",
@@ -985,17 +975,25 @@
     "sha": "b500fd9"
    }
   ],
-  "ops_findings": []
+  "ops_findings": [
+   {
+    "kind": "loop-starved",
+    "level": "amber",
+    "title": "3 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-02T05:53, 2026-12-02T07:19, 2026-12-02T08:33. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "where": "/admin/ops"
+   }
+  ]
  },
  "error_themes": {
   "grounding": 30,
   "regression": 26,
   "tests": 23,
-  "tokens": 12,
+  "tokens": 11,
   "security": 11,
   "copy": 10,
   "i18n": 8,
-  "performance": 5
+  "performance": 4
  },
  "repeated_themes": [
   "copy",
