@@ -66,13 +66,28 @@ the merge (the run is dispatched in seconds and takes about 6 minutes) and null 
 
 **Budget.** `GITHUB_TOKEN` allows 1,000 requests an hour per repository. 362 PRs x up to 3
 requests is ~1,090, so a backfill in one run is out. `EVIDENCE_BUDGET = 40` PRs a collection,
-newest first, is at most 120 extra requests. Measured twice on the committed file with the
+unread first, then newest first, is at most 120 extra requests. Measured twice on the committed file with the
 runner's GitHub App token, not the job's `GITHUB_TOKEN` (`gh api`, `GhSource._run` counted): run 1, 119 requests in 64 s
 (40 `pulls`, 39 `comments`, 39 `runs`, 1 run listing), 65 rows across 39 PRs gained evidence,
 323 PRs outstanding; run 2, 119 requests in 63 s, 126 rows with evidence, 284 outstanding.
 Run 2 changed no row that run 1 had filled, and no field outside the 13 keys. The backfill
 completes in about ten collections. Steady state is at most 3 requests per newly settled PR.
 0 LLM tokens, no paid service, no new storage.
+
+**Read order, amended by #1662.** Newest-first alone starves the backfill: a PR merged inside
+`VERIFY_GRACE` with no verify run yet keeps its rows incomplete, so it stays "wanted" and
+sorts to the front every collection, and 40 of them re-read forever while older PRs wait
+(measured by `test_unsettled_prs_do_not_starve_the_backfill`: three collections leave 60,
+60, 60 rows untouched under the old order and 60, 20, 0 under the new). The sort key is now
+`(not touched, newest, pr)`: PRs with no evidence key on any row first, PRs read at least
+once after, each tier newest first. No new persisted field. **Residual:** a PR whose
+`pulls/{n}` read fails every time (a deleted PR, a persistent 404) is never touched, so it
+stays in the unread tier at one request per collection; 40 or more of those would starve the
+backfill again. `evidence_deferred` in the collection stats is the visible signal. A
+non-JSON body from GitHub is now a failed read like any other (`read_evidence` catches
+`ValueError` beside `ApiError`) instead of aborting the collection, and `validate_loop`
+refuses `merged_by`/`merge_via` beside an explicit null `merge_sha`/`merged_at` (absent
+groups stay legal).
 
 **Size.** With the 13 fields at realistic lengths on all 515 PR rows, `loop.json` goes from
 506,333 B to 804,518 B (+298,185 B, +59%; re-measured by filling the 515 PR rows of the committed file and re-dumping with `indent=2`): the worst case, reached only when every PR row is

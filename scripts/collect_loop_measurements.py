@@ -198,7 +198,7 @@ VERIFY_GROUP = EVIDENCE_GROUPS["verify"]
 # PRs read per collection. 362 distinct PRs x up to 3 requests is ~1,090 against
 # GITHUB_TOKEN's 1,000 an hour, so the backfill is bounded: 40 PRs is at most 120
 # requests on top of the collector's ~48 (about 4 more minutes at ~1.9 s each) and the
-# history fills over ~10 collections, newest first. Read at call time; tests patch it.
+# history fills over ~10 collections, unread first, then newest first. Read at call time; tests patch it.
 EVIDENCE_BUDGET = 40
 # A merged PR with no verify-production run on its merge commit is "not collected yet"
 # for this long (the run is dispatched seconds after the merge and takes ~6 minutes),
@@ -331,6 +331,11 @@ def _evidence_errors(where: str, pr, ev: dict) -> list[str]:
             errs.append(f"{where} {name} is half null")
     if "merge_sha" in ev and "merged_at" in ev and (ev["merge_sha"] is None) != (ev["merged_at"] is None):
         errs.append(f"{where} merge_sha and merged_at disagree on whether the PR merged")
+    # Absent groups stay legal (a failed read); only an explicit null contradicts.
+    if ((ev.get("merged_by") is not None or ev.get("merge_via") is not None)
+            and (("merge_sha" in ev and ev["merge_sha"] is None)
+                 or ("merged_at" in ev and ev["merged_at"] is None))):
+        errs.append(f"{where} merged_by/merge_via is set without a merge commit")
     if ev.get("verify_run") is not None and ev.get("merge_sha") is None:
         errs.append(f"{where} verify_* is set without a merge commit")
     if (ev.get("qa_verdict_sha") is not None and ev.get("pr_head_sha") is not None
@@ -941,7 +946,7 @@ def read_evidence(src: Source, pr: int, owner: str, now: datetime, need: set) ->
     written as null, which would turn "could not read" into "none on record"."""
     try:
         d = src.get(f"pulls/{pr}")
-    except ApiError:
+    except (ApiError, ValueError):      # a non-JSON body is a failed read, not a crash (#1662)
         return {}
     out = evidence_pr(d)
     if out is None:
@@ -960,7 +965,7 @@ def read_evidence(src: Source, pr: int, owner: str, now: datetime, need: set) ->
                 runs = resp.get("workflow_runs") if isinstance(resp, dict) else None
             if isinstance(runs, list):
                 out.update(evidence_verify(runs, merge_sha, out.get("merged_at"), now))
-    except ApiError:
+    except (ApiError, ValueError):      # JSONDecodeError is a ValueError (#1662)
         pass
     return out
 
@@ -969,13 +974,18 @@ def add_evidence(src: Source, rows: dict, now: datetime, owner: str) -> tuple[in
     """(evidence keys written, PRs still outstanding). One pass over the merged rows,
     after the run loop: evidence is per PR, and a frozen row skips the loop entirely.
     Open PRs, runs that are not done and failed reads leave rows as they were, so the
-    next collection tries again; `EVIDENCE_BUDGET` bounds the requests of one pass."""
+    next collection tries again; `EVIDENCE_BUDGET` bounds the requests of one pass.
+    PRs with no evidence key on any row are read first, then the ones read at least once,
+    each tier newest first: a PR that stays unsettled (a merge under VERIFY_GRACE with no
+    verify run yet) keeps its rows incomplete, and would otherwise sit at the front of a
+    purely newest-first order and starve the backfill behind it (#1662)."""
     wanted: dict[int, list[int]] = {}
     for run_id, row in rows.items():
         if _is_int(row.get("pr")) and any(k not in row for k in EVIDENCE_FIELDS):
             wanted.setdefault(row["pr"], []).append(run_id)
     newest = lambda pr: max(rows[i]["started"] for i in wanted[pr])  # noqa: E731
-    order = sorted(wanted, key=lambda pr: (newest(pr), pr), reverse=True)
+    touched = lambda pr: any(k in rows[i] for i in wanted[pr] for k in EVIDENCE_FIELDS)  # noqa: E731
+    order = sorted(wanted, key=lambda pr: (not touched(pr), newest(pr), pr), reverse=True)
     written = 0
     for pr in order[:EVIDENCE_BUDGET]:
         need = {k for i in wanted[pr] for k in EVIDENCE_FIELDS if k not in rows[i]}

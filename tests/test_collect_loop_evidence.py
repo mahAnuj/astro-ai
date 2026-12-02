@@ -247,6 +247,25 @@ def test_verify_without_a_merge_commit_is_refused():
     assert any("verify_*" in e for e in cm.validate_loop(doc))
 
 
+def test_merged_by_or_via_without_a_merge_commit_is_refused():
+    # An explicit null contradicts a merger; an ABSENT group does not (#1662).
+    kill = {"merge_sha": None, "merged_at": None, "verify_run": None, "verify_conclusion": None,
+            "verify_at": None}
+    doc = _valid_doc(merged_by="claude[bot]", merge_via=None, **kill)
+    assert any("merged_by/merge_via is set without a merge commit" in e for e in cm.validate_loop(doc))
+    doc = _valid_doc(merged_by=None, merge_via="agent-merge", **kill)
+    assert any("merged_by/merge_via is set without a merge commit" in e for e in cm.validate_loop(doc))
+    doc = _valid_doc(merged_by=None, merge_via=None, **kill)
+    assert cm.validate_loop(doc) == []
+
+
+def test_a_merger_with_the_verify_group_absent_is_not_refused():
+    doc = _valid_doc()
+    for k in cm.VERIFY_GROUP:
+        del doc["rows"][0][k]
+    assert doc["rows"][0]["merged_by"] and cm.validate_loop(doc) == []
+
+
 # --------------------------------------------------------------------------- #
 # evidence_pr
 # --------------------------------------------------------------------------- #
@@ -481,6 +500,42 @@ def test_a_non_list_comments_body_is_unread_not_empty():
     assert not any(k in out for k in cm.EVIDENCE_GROUPS["comment"])
 
 
+def _not_json():
+    return json.JSONDecodeError("Expecting property name", "{not json", 1)
+
+
+def test_a_non_json_pulls_read_returns_nothing_not_a_crash():
+    assert cm.read_evidence(Fake({"pulls/1650": _not_json()}), 1650, OWNER, NOW, ALL) == {}
+
+
+def test_a_non_json_comments_read_leaves_the_comment_group_absent_never_null():
+    out = cm.read_evidence(Fake({**world_1650(), COMMENTS.format(1650): _not_json()}), 1650, OWNER, NOW, ALL)
+    assert out["merge_sha"] == MERGE_1650
+    assert not any(k in out for k in cm.EVIDENCE_GROUPS["comment"])
+    assert not any(k in out for k in cm.VERIFY_GROUP)
+
+
+def test_a_non_json_verify_read_leaves_only_the_verify_group_absent():
+    out = cm.read_evidence(Fake({**world_1650(), VERIFY: _not_json()}), 1650, OWNER, NOW, ALL)
+    assert out["qa_verdict_id"] == 7336634559 and not any(k in out for k in cm.VERIFY_GROUP)
+
+
+def test_the_real_gh_source_turns_a_non_json_body_into_an_empty_read(monkeypatch):
+    monkeypatch.setattr(cm.GhSource, "_run", lambda self, path, extra: "{not json")
+    assert cm.read_evidence(cm.GhSource("o/r"), 1650, OWNER, NOW, ALL) == {}
+
+
+def test_one_unparseable_pr_does_not_abort_the_collection(monkeypatch):
+    monkeypatch.setattr(cm, "EVIDENCE_BUDGET", 40)
+    rows, data = many_prs(3)
+    data = {**data, "pulls/2": _not_json()}
+    doc, stats = run_collect(Fake(data), rows)
+    done = {r["pr"] for r in doc["rows"] if "merge_sha" in r}
+    assert done == {1, 3}
+    assert not any(k in r for r in doc["rows"] if r["pr"] == 2 for k in cm.EVIDENCE_FIELDS)
+    assert cm.validate_loop(doc) == []
+
+
 def many_prs(n, start=1):
     """n rows on n distinct PRs, merged, newest first by number."""
     rows, data = [], {**_listing()}
@@ -521,6 +576,39 @@ def test_the_newest_prs_are_read_first(monkeypatch):
     src = Fake({**_listing(), **{f"pulls/{n}": err() for n in (11, 12, 13)}})
     run_collect(src, rows)
     assert [c for c in src.calls if c.startswith("pulls/")] == ["pulls/12", "pulls/13"]
+
+
+def test_an_unread_pr_is_read_before_a_newer_one_already_touched(monkeypatch):
+    monkeypatch.setattr(cm, "EVIDENCE_BUDGET", 1)
+    rows = [_row(1, pr=11, started="2026-11-01T00:00:00Z"),
+            _row(2, pr=12, started="2026-11-20T00:00:00Z", pr_head_sha=HEAD_1650)]
+    src = Fake({**_listing(), **{f"pulls/{n}": err() for n in (11, 12)}})
+    run_collect(src, rows)
+    assert [c for c in src.calls if c.startswith("pulls/")] == ["pulls/11"]
+
+
+def test_unsettled_prs_do_not_starve_the_backfill(monkeypatch):
+    # 100 PRs merged an hour ago: verify is inside its grace, so no row ever settles and
+    # every one stays "wanted". Newest-first alone re-reads the same 40 forever (#1662).
+    monkeypatch.setattr(cm, "EVIDENCE_BUDGET", 40)
+    rows, data = many_prs(100)
+    merged = (NOW - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for k in list(data):
+        if k.startswith("pulls/"):
+            data[k]["merged_at"] = merged
+        elif k.startswith("actions/workflows/verify"):
+            data[k] = {"workflow_runs": []}
+    untouched = lambda rs: sum(1 for r in rs if not any(k in r for k in cm.EVIDENCE_FIELDS))  # noqa: E731
+    seen = []
+    for _ in range(3):
+        doc, _stats = run_collect(Fake(data), rows)
+        rows = doc["rows"]
+        seen.append(untouched(rows))
+    assert seen == [60, 20, 0]
+    group = cm.EVIDENCE_GROUPS
+    assert all(k in r for r in rows for k in (*group["pr"], *group["comment"]))
+    assert not any(k in r for r in rows for k in cm.VERIFY_GROUP)
+    assert cm.validate_loop(doc) == []
 
 
 def test_two_collections_over_the_same_state_are_byte_identical():
