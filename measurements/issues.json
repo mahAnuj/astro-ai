@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-03T20:14:31Z",
+  "generated_at": "2026-12-03T21:26:54Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 146,
+  "open": 147,
   "with_ask": 42,
   "by_area": {
     "UNCLASSIFIED": 53,
@@ -24,6 +24,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
@@ -33,20 +34,35 @@
   },
   "by_type": {
     "untyped": 43,
-    "bug": 32,
+    "bug": 33,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 91,
+    "unset": 92,
     "medium": 26,
     "high": 18,
     "low": 11
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1684,
+      "title": "[main-red] pr-gates did not pass on main at 45652b4",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-03T21:06:59Z",
+      "updated": "2026-12-03T21:06:59Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1659,
       "title": "agent-merge: chief-cleared ruling check has no author filter (the hold comment satisfies it)",
@@ -853,7 +869,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-15T10:19:17Z",
-      "updated": "2026-11-20T16:43:12Z",
+      "updated": "2026-12-03T20:15:34Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2413,9 +2429,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-03T20:14:31Z",
+    "generated_at": "2026-12-03T21:26:54Z",
     "window_days": 28,
-    "open_now": 146,
+    "open_now": 147,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2832,12 +2848,12 @@
       },
       {
         "date": "2026-12-03",
-        "opened": 2,
+        "opened": 3,
         "closed": 3,
-        "net": -1,
-        "open_end": 146,
+        "net": 0,
+        "open_end": 147,
         "opened_by": {
-          "loop": 2
+          "loop": 3
         },
         "closed_by": {
           "close-on-evidence": 1,
@@ -5014,13 +5030,13 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 27.2,
+          "age_h": 28.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "27.2h waiting for gates to start",
+            "reason": "28.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 27.2
+              "no_gates": 28.4
             },
             "qa_fails": 0,
             "pushes": 1

@@ -1,7 +1,7 @@
 {
   "source": "gsc-url-inspection",
   "site": "sc-domain:shubhagya.com",
-  "generated_at": "2026-12-03T04:27:57Z",
+  "generated_at": "2026-12-03T21:14:57Z",
   "sitemap_url": "https://shubhagya.com/sitemap.xml",
   "git_shallow": false,
   "partial": false,
@@ -21,9 +21,9 @@
     "inspected": 215,
     "not_inspected": 0,
     "errors": 0,
-    "indexed": 162,
-    "not_indexed": 53,
-    "stale": 159,
+    "indexed": 164,
+    "not_indexed": 51,
+    "stale": 158,
     "canonical_mismatch": 0,
     "blocked": 0,
     "unknown": 0
@@ -108,15 +108,6 @@
       "lastCrawlTime": "2026-11-23T09:05:20Z"
     },
     {
-      "url": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
-      "reasons": [
-        "changed after Google's last crawl"
-      ],
-      "impressions": 1168,
-      "changed_at": "2026-11-27T13:54:56Z",
-      "lastCrawlTime": "2026-11-11T20:15:15Z"
-    },
-    {
       "url": "https://shubhagya.com/muhurat/griha-pravesh",
       "reasons": [
         "changed after Google's last crawl"
@@ -124,6 +115,15 @@
       "impressions": 917,
       "changed_at": "2026-11-28T06:22:20Z",
       "lastCrawlTime": "2026-11-08T17:23:32Z"
+    },
+    {
+      "url": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
+      "reasons": [
+        "changed after Google's last crawl"
+      ],
+      "impressions": 804,
+      "changed_at": "2026-11-27T13:54:56Z",
+      "lastCrawlTime": "2026-11-04T05:08:53Z"
     }
   ],
   "rows": [
@@ -992,7 +992,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -1417,7 +1417,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -1942,7 +1942,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -2517,7 +2517,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -3092,7 +3092,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -3367,7 +3367,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -3392,7 +3392,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -3442,7 +3442,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -3491,21 +3491,21 @@
         "src/astro_ai/templates/panchang.html"
       ],
       "status": "inspected",
-      "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
-      "lastCrawlTime": null,
-      "googleCanonical": null,
-      "userCanonical": null,
-      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
-      "not_indexed": true,
-      "canonical_mismatch": null,
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-03T16:34:16Z",
+      "googleCanonical": "https://shubhagya.com/panchang/2027-01-29",
+      "userCanonical": "https://shubhagya.com/panchang/2027-01-29",
+      "robotsTxtState": "ALLOWED",
+      "indexingState": "INDEXING_ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "not_indexed": false,
+      "canonical_mismatch": false,
       "blocked": false,
       "changed_at": "2026-11-23T04:36:21Z",
       "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": null,
-      "stale_reason": "never-crawled"
+      "stale_in_index": false,
+      "stale_reason": null
     },
     {
       "url": "https://shubhagya.com/panchang/2027-01-30",
@@ -3516,21 +3516,21 @@
         "src/astro_ai/templates/panchang.html"
       ],
       "status": "inspected",
-      "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
-      "lastCrawlTime": null,
-      "googleCanonical": null,
-      "userCanonical": null,
-      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexingState": "INDEXING_STATE_UNSPECIFIED",
-      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
-      "not_indexed": true,
-      "canonical_mismatch": null,
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-03T17:29:52Z",
+      "googleCanonical": "https://shubhagya.com/panchang/2027-01-30",
+      "userCanonical": "https://shubhagya.com/panchang/2027-01-30",
+      "robotsTxtState": "ALLOWED",
+      "indexingState": "INDEXING_ALLOWED",
+      "pageFetchState": "SUCCESSFUL",
+      "not_indexed": false,
+      "canonical_mismatch": false,
       "blocked": false,
       "changed_at": "2026-11-23T04:36:21Z",
       "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": null,
-      "stale_reason": "never-crawled"
+      "stale_in_index": false,
+      "stale_reason": null
     },
     {
       "url": "https://shubhagya.com/panchang/2027-01-31",
@@ -4568,7 +4568,7 @@
       "status": "inspected",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-11-11T20:15:15Z",
+      "lastCrawlTime": "2026-12-03T09:33:57Z",
       "googleCanonical": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
       "userCanonical": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
       "robotsTxtState": "ALLOWED",
@@ -4579,7 +4579,7 @@
       "blocked": false,
       "changed_at": "2026-11-27T13:54:56Z",
       "changed_sha": "6872f82573959c3ca8a4db821c73ed9e8e631071",
-      "stale_in_index": true,
+      "stale_in_index": false,
       "stale_reason": null
     },
     {
