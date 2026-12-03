@@ -1,17 +1,8 @@
 {
- "generated_at": "2026-12-03T11:47:43Z",
+ "generated_at": "2026-12-03T14:01:58Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 691,
-    "at": "2026-11-03T11:53:48Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/691#issuecomment-6603105418",
-    "summary": "QA: FAIL \u2014 verified at `c20f9a3137b1be8f8efcca3375d729a0a6fceb5e` BLOCKING 1: scripts/collect_claude_usage.py reads nothing on a GitHub-hosted runner with gh 2.103.2 (also reproduced by the cycle): 'gh api .../actions/jobs/<id>/logs' is refused with 'the response contains terminal escape sequences; ",
-    "themes": [
-     "copy"
-    ]
-   },
    {
     "number": 691,
     "at": "2026-11-03T14:35:59Z",
@@ -960,10 +951,17 @@
   ],
   "ops_findings": [
    {
+    "kind": "loop-last-run-failed",
+    "level": "amber",
+    "title": "pr-gates.yml: last run failed",
+    "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
+    "where": "/admin/ops"
+   },
+   {
     "kind": "loop-starved",
     "level": "amber",
-    "title": "4 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-02T23:30, 2026-12-03T01:50, 2026-12-03T06:04, 2026-12-03T08:40. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "title": "3 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-03T06:04, 2026-12-03T08:40, 2026-12-03T13:09. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]
@@ -973,8 +971,8 @@
   "regression": 25,
   "tests": 23,
   "security": 11,
-  "copy": 10,
   "tokens": 10,
+  "copy": 9,
   "i18n": 8,
   "performance": 4
  },
