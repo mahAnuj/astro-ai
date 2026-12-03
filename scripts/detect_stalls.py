@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import posixpath
 import re
 import subprocess
 import sys
@@ -134,6 +135,63 @@ def issue_is_closed(issue: int) -> bool:
     except Exception:  # noqa: BLE001 - RuntimeError from gh, bad JSON: "could not tell", report the stall
         return False
     return isinstance(doc, dict) and doc.get("state") == "CLOSED"
+
+
+def _utc(iso) -> datetime | None:
+    """Parse an API timestamp to an aware datetime, or None if unreadable. Compared as
+    datetimes, never strings: a `+05:30` offset sorts later as text and earlier in UTC."""
+    try:
+        d = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d if d.tzinfo else None
+
+
+def superseded_measurement_pr(n: int, created_at: str) -> bool:
+    """Is PR `n` a measurements-only PR that a newer `measurement <date>` commit overtook?
+
+    WHY (#1675). Each daily measurement PR carries a snapshot of `measurements/`; once a
+    later one merges, the older PR CONFLICTS and carries nothing main lacks. It was
+    reported `pr-conflicting` (obliged), but `merge_main_into_branch.py` refuses
+    `measurements/**` (exit 2) and no agent may hand-resolve it, so the steward could only
+    decline and `steward-ineffective` woke chief to rule on closed work (PR #1671).
+
+    True ONLY when every file is under `measurements/` AND main has a commit under
+    `measurements/` with a `measurement ` subject committed after the PR was opened.
+    Fails toward reporting: any error, odd shape, empty or truncated file list, path that
+    could leave `measurements/`, or unreadable date returns False -- wrongly silencing a
+    PR that carries `src/` changes hides a real conflict, the reverse costs a ruling.
+    """
+    try:
+        doc = json.loads(gh("pr", "view", str(n), "--repo", REPO, "--json", "files"))
+        files = doc["files"] if isinstance(doc, dict) else None
+        # `gh` returns at most 100 files; a full page may hide a `src/` file past the cut.
+        # An empty list is not "all under measurements/" (all([]) is True).
+        if not isinstance(files, list) or not files or len(files) >= 100:
+            return False
+        for f in files:
+            p = f.get("path") if isinstance(f, dict) else None
+            if not isinstance(p, str) or p.startswith("/") or ".." in p.split("/"):
+                return False
+            if posixpath.normpath(p) != p or not p.startswith("measurements/"):
+                return False
+        opened = _utc(created_at)
+        if opened is None:
+            return False
+        commits = json.loads(gh("api", f"repos/{REPO}/commits?sha=main&path=measurements"
+                                f"&since={created_at}&per_page=30"))
+        if not isinstance(commits, list):
+            return False
+        # `since` is not trusted: re-check the subject and the date client-side.
+        for c in commits:
+            commit = c.get("commit", {})
+            subject = str(commit.get("message", "")).split("\n", 1)[0]
+            when = _utc((commit.get("committer") or {}).get("date"))
+            if subject.startswith("measurement ") and when is not None and when > opened:
+                return True
+        return False
+    except Exception:  # noqa: BLE001 - RuntimeError from gh, bad JSON, odd shape: "could not tell", report it
+        return False
 
 
 #: The one workflow the merge-starvation stall is about. A fix PR touching any
@@ -489,6 +547,13 @@ def find_stalls(hours: float) -> list[dict]:
         m = re.match(r"^(?:issue|partial|fix)/(\d+)", pr["headRefName"] or "")
         issue = int(m.group(1)) if m else None
         labels = {l["name"] for l in pr["labels"]}
+        # Overtaken, not stalled (#1675). Before every arm so both `pr-conflicting`
+        # arms are covered at one site; a note and not a kind for the reason given at
+        # the closed-owner draft arm below (exit 1 runs the steward).
+        if pr.get("mergeable") == "CONFLICTING" and superseded_measurement_pr(n, pr["createdAt"]):
+            print(f"  (PR #{n}: CONFLICTING, measurements-only, superseded by a newer "
+                  f"'measurement <date>' commit on main -- overtaken, not stalled; close the PR)")
+            continue
         # `merge` is agent-merge's own check run; it is not a gate.
         checks = {k: v for k, v in latest_checks(pr["headRefOid"]).items() if k != "merge"}
         green = bool(checks) and all(v == "success" for v in checks.values())
