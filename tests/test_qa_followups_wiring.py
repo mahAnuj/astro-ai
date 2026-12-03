@@ -3,6 +3,7 @@
 chief ruling. Each pins the shape a revert would undo."""
 from __future__ import annotations
 
+import subprocess
 from pathlib import Path
 
 import yaml
@@ -19,12 +20,35 @@ def _runs(name):
     return "\n".join(s.get("run", "") for j in doc["jobs"].values() for s in j.get("steps", []))
 
 
-def test_the_scope_diff_lists_both_sides_of_a_rename():
+def _git(repo, *args):
+    return subprocess.run(
+        ["git", "-c", "user.email=t@t", "-c", "user.name=t", "-c", "commit.gpgsign=false", *args],
+        cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def test_the_scope_diff_lists_both_sides_of_a_rename(tmp_path):
     """#1283: rename detection prints only the new path, so src/ -> measurements/ read as
-    measurements-only and the gates skipped while the merge deleted a shipped file."""
+    measurements-only and the gates skipped while the merge deleted a shipped file.
+
+    #1518 item 2: this ran no git, it only looked for `--no-renames` in the text. It now
+    lifts each workflow's own `changed=$(` line, runs it with bash in a real repo holding a
+    real rename, and reads what it printed. None of the workflow's logic is reimplemented."""
+    repo = tmp_path / "repo"
+    (repo / "src").mkdir(parents=True)
+    _git(repo, "init", "-q", "-b", "main")
+    # Enough body that git's similarity score would call the move a rename.
+    (repo / "src" / "app.py").write_text("print('shipped')\n" * 40)
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "base")
+    base = _git(repo, "rev-parse", "HEAD")
+    (repo / "measurements").mkdir()
+    _git(repo, "mv", "src/app.py", "measurements/app.py")
+    _git(repo, "commit", "-q", "-m", "move out of src")
     for wf in ("pr-gates.yml", "verify-build.yml"):
         line = next(l for l in _runs(wf).splitlines() if "changed=$(" in l and "git diff --name-only" in l)
-        assert "--no-renames" in line, f"{wf}: {line.strip()}"
+        out = subprocess.run(["bash", "-c", f'base={base}; {line.strip()}; printf "%s\\n" "$changed"'],
+                             cwd=repo, check=True, capture_output=True, text=True).stdout.splitlines()
+        assert "src/app.py" in out and "measurements/app.py" in out, f"{wf}: {line.strip()} -> {out}"
 
 
 def test_qa_on_green_serialises_per_branch_not_per_workflow():
