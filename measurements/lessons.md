@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-03T01:59:35Z)
+# Lessons — last 30 days (generated 2026-12-03T04:37:58Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -29,7 +29,7 @@ deterministic, no LLM.
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, MISS 1, OTHER 6, PASS 1, PENDING 25, UNSCOREABLE 9
+counts: HIT 2, MISS 1, OTHER 8, PASS 1, PENDING 25, UNSCOREABLE 9
 - #272: PASS — PASS on shape; the query-level half is NOT MET
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
@@ -68,12 +68,14 @@ counts: HIT 2, MISS 1, OTHER 6, PASS 1, PENDING 25, UNSCOREABLE 9
 - #1325: PENDING — pending — scoreable from 2026-12-22
 - #1336: PENDING — pending — scoreable from 2026-12-22
 - #1400: OTHER — delivered; re-crawl of the ten largest pages is 6 of 10 on the 2026-11-26 capture
+- #1409: OTHER — MET
 - #1411: PENDING — pending — scoreable from 2026-12-24
 - #1416: PENDING — pending — scoreable from 2026-12-24
 - #1506: OTHER — MET, with a coverage caveat
 - #1571: PENDING — pending — scoreable from 2027-02-28
 - #1606: PENDING — pending — scoreable from 2026-12-30
 - #1639: PENDING — pending — scoreable from 2027-01-31
+- #1641: OTHER — MET
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 

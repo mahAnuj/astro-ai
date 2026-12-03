@@ -2,8 +2,8 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-01",
-    "2026-11-28"
+    "2026-11-03",
+    "2026-11-30"
   ],
   "rule": "active users >= max(2 x median, median + 10, 15)",
   "watch_rule": "active users >= median + 10, not a spike",
@@ -13,8 +13,8 @@
     {
       "date": "2026-11-06",
       "active_users": 57,
-      "median": 29,
-      "threshold": 39,
+      "median": 30,
+      "threshold": 40,
       "tier": "watch",
       "explanation": "top source (direct) / (none) (6 sessions) landing on /rashifal/aries; MIXED: 19 of 50 sessions had zero engagement ((not set)/desktop/United States 10, Chrome/desktop/United States 6, Chrome/mobile/United States 3) and look automated; the rest look like real readers; mostly (not set) on desktop in United States",
       "by_source": [
@@ -235,8 +235,8 @@
     {
       "date": "2026-11-15",
       "active_users": 51,
-      "median": 29,
-      "threshold": 39,
+      "median": 30,
+      "threshold": 40,
       "tier": "watch",
       "explanation": "top source google / organic (6 sessions) landing on /learn/rahu-mahadasha-ketu-antardasha/; engaged rate 30%, 52.9s average: looks like real readers; google/organic with flat Search Console clicks usually means Google Discover; compare gsc-discover.json for that date; mostly Chrome on mobile in India",
       "by_source": [
@@ -457,8 +457,8 @@
     {
       "date": "2026-11-28",
       "active_users": 48,
-      "median": 29,
-      "threshold": 39,
+      "median": 30,
+      "threshold": 40,
       "tier": "watch",
       "explanation": "top source (direct) / (none) (2 sessions) landing on /matching; MIXED: 20 of 41 sessions had zero engagement (Chrome/desktop/Singapore 17, Android Webview/mobile/China 2, Chrome/desktop/China 1) and look automated; the rest look like real readers; mostly Chrome on desktop in Singapore",
       "by_source": [
@@ -679,8 +679,8 @@
     {
       "date": "2026-11-10",
       "active_users": 40,
-      "median": 29,
-      "threshold": 39,
+      "median": 30,
+      "threshold": 40,
       "tier": "watch",
       "explanation": "top source (direct) / (none) (5 sessions) landing on /matching; MIXED: 21 of 35 sessions had zero engagement ((not set)/desktop/United States 9, Chrome/desktop/United States 8, Edge/desktop/United States 2) and look automated; the rest look like real readers; mostly (not set) on desktop in United States",
       "by_source": [
