@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-03T17:04:49Z",
+ "generated_at": "2026-12-03T20:18:36Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-11-26T17:04:49Z",
-  "end": "2026-12-03T17:04:49Z",
-  "loop_comments": 645,
-  "on_prs": 279,
-  "prs": 64,
-  "on_issues": 366,
-  "issues": 103,
-  "comments_per_pr": 4.36,
-  "comments_per_issue": 3.55,
+  "start": "2026-11-26T20:18:36Z",
+  "end": "2026-12-03T20:18:36Z",
+  "loop_comments": 631,
+  "on_prs": 262,
+  "prs": 62,
+  "on_issues": 369,
+  "issues": 108,
+  "comments_per_pr": 4.23,
+  "comments_per_issue": 3.42,
   "duplicates": 23,
   "duplicate_rate_pct": 3.6,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 15
+   "ops-finding": 17
   },
-  "via_outbox": 17,
+  "via_outbox": 19,
   "top_threads": [
    {
     "on": "issue",
@@ -26,8 +26,13 @@
     "comments": 26
    },
    {
-    "on": "pr",
-    "number": 1515,
+    "on": "issue",
+    "number": 1254,
+    "comments": 15
+   },
+   {
+    "on": "issue",
+    "number": 1437,
     "comments": 15
    },
    {
@@ -36,20 +41,15 @@
     "comments": 15
    },
    {
-    "on": "issue",
-    "number": 1254,
-    "comments": 14
-   },
-   {
-    "on": "issue",
-    "number": 1437,
-    "comments": 14
+    "on": "pr",
+    "number": 1590,
+    "comments": 13
    }
   ],
   "owner_touched": {
-   "prs": 64,
-   "owner_commented": 0,
-   "pct": 0
+   "prs": 62,
+   "owner_commented": 2,
+   "pct": 3
   },
   "suppressed": {
    "deduped": 0,
@@ -58,33 +58,28 @@
   }
  },
  "previous": {
-  "start": "2026-11-19T17:04:49Z",
-  "end": "2026-11-26T17:04:49Z",
-  "loop_comments": 822,
-  "on_prs": 422,
-  "prs": 81,
-  "on_issues": 400,
-  "issues": 113,
-  "comments_per_pr": 5.21,
-  "comments_per_issue": 3.54,
-  "duplicates": 29,
-  "duplicate_rate_pct": 3.5,
+  "start": "2026-11-19T20:18:36Z",
+  "end": "2026-11-26T20:18:36Z",
+  "loop_comments": 838,
+  "on_prs": 433,
+  "prs": 83,
+  "on_issues": 405,
+  "issues": 116,
+  "comments_per_pr": 5.22,
+  "comments_per_issue": 3.49,
+  "duplicates": 28,
+  "duplicate_rate_pct": 3.3,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 15,
+   "ops-finding": 14,
    "ops-finding-issue": 3
   },
-  "via_outbox": 20,
+  "via_outbox": 19,
   "top_threads": [
    {
     "on": "pr",
     "number": 1375,
     "comments": 20
-   },
-   {
-    "on": "pr",
-    "number": 1262,
-    "comments": 13
    },
    {
     "on": "issue",
@@ -100,10 +95,15 @@
     "on": "pr",
     "number": 1405,
     "comments": 12
+   },
+   {
+    "on": "pr",
+    "number": 1357,
+    "comments": 11
    }
   ],
   "owner_touched": {
-   "prs": 81,
+   "prs": 83,
    "owner_commented": 3,
    "pct": 4
   }

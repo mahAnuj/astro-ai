@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T17:01:20Z",
+  "generated_at": "2026-12-03T20:14:31Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 146,
@@ -227,7 +227,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-26T17:29:51Z",
-      "updated": "2026-12-02T17:31:31Z",
+      "updated": "2026-12-03T18:37:52Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -410,10 +410,11 @@
       "labels": [
         "enhancement",
         "seo",
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-03T06:11:38Z",
+      "updated": "2026-12-03T20:12:52Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -510,7 +511,7 @@
         "chore"
       ],
       "created": "2026-11-21T11:29:41Z",
-      "updated": "2026-12-02T22:26:47Z",
+      "updated": "2026-12-03T18:50:49Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -636,7 +637,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-19T09:53:08Z",
-      "updated": "2026-12-03T12:32:27Z",
+      "updated": "2026-12-03T18:52:55Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -910,7 +911,7 @@
         "chore"
       ],
       "created": "2026-11-14T13:51:32Z",
-      "updated": "2026-11-26T02:09:01Z",
+      "updated": "2026-12-03T20:08:22Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -928,7 +929,7 @@
         "chore"
       ],
       "created": "2026-11-14T13:51:31Z",
-      "updated": "2026-11-26T02:09:00Z",
+      "updated": "2026-12-03T20:08:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1025,7 +1026,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-03T17:00:36Z",
+      "updated": "2026-12-03T20:13:45Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1086,7 +1087,7 @@
         "qa:independent"
       ],
       "created": "2026-11-12T01:26:53Z",
-      "updated": "2026-11-26T02:09:02Z",
+      "updated": "2026-12-03T20:08:23Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1637,7 +1638,7 @@
         "bug"
       ],
       "created": "2026-10-19T09:37:16Z",
-      "updated": "2026-11-26T02:09:04Z",
+      "updated": "2026-12-03T20:08:24Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2412,7 +2413,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-03T17:01:20Z",
+    "generated_at": "2026-12-03T20:14:31Z",
     "window_days": 28,
     "open_now": 146,
     "merged_open_hours": 24,
@@ -4598,14 +4599,14 @@
         "closer": "main-red-report"
       }
     ],
-    "timelines_read": 3,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 61,
-          "median_h": 0.4,
-          "p90_h": 2.1,
+          "merged": 60,
+          "median_h": 0.5,
+          "p90_h": 2.5,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4650,6 +4651,22 @@
               }
             },
             {
+              "number": 1667,
+              "title": "#1518 slice 2: --no-renames in eval_prompts and the mutation harness scoper, with behaviou",
+              "author": "claude[bot]",
+              "merged_at": "2026-12-03T18:37:49Z",
+              "hours": 26.6,
+              "why": {
+                "reason": "26.6h waiting for gates to start",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 26.6
+                },
+                "qa_fails": 0,
+                "pushes": 1
+              }
+            },
+            {
               "number": 1650,
               "title": "ops: Cycle Detail page, slice 3a of #1133 (route, template, links, evidence strip)",
               "author": "claude[bot]",
@@ -4685,22 +4702,6 @@
                 "qa_fails": 0,
                 "pushes": 1
               }
-            },
-            {
-              "number": 1550,
-              "title": "muhurat: Shashti and Dwadashi avoided for Griha Pravesh, Shashti for Vivah (#1504)",
-              "author": "claude[bot]",
-              "merged_at": "2026-11-27T19:46:34Z",
-              "hours": 2.5,
-              "why": {
-                "reason": "2.5h waiting for gates to start",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 2.5
-                },
-                "qa_fails": 0,
-                "pushes": 2
-              }
             }
           ],
           "top_reasons": [
@@ -4719,9 +4720,9 @@
           ]
         },
         "28d": {
-          "merged": 367,
+          "merged": 368,
           "median_h": 0.5,
-          "p90_h": 11.3,
+          "p90_h": 11.4,
           "max_h": 154.6,
           "slowest": [
             {
@@ -5004,48 +5005,26 @@
         },
         {
           "date": "2026-12-03",
-          "merged": 2,
+          "merged": 3,
           "median_h": 0.3,
-          "max_h": 0.3
+          "max_h": 26.6
         }
       ],
       "open": [
         {
-          "number": 1568,
-          "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 134.4,
-          "waiting_on": "gates / QA",
-          "why": {
-            "reason": "134.4h waiting for gates to start",
-            "primary": "no_gates",
-            "hours": {
-              "no_gates": 134.4
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
-        },
-        {
-          "number": 1667,
-          "title": "#1518 slice 2: --no-renames in eval_prompts and the mutation harness scoper, with behaviou",
-          "age_h": 25.0,
-          "waiting_on": "merge",
-          "why": {
-            "reason": "25.0h waiting for gates to start",
-            "primary": "no_gates",
-            "hours": {
-              "no_gates": 25.0
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
-        },
-        {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 23.9,
+          "age_h": 27.2,
           "waiting_on": "gates / QA",
-          "why": null
+          "why": {
+            "reason": "27.2h waiting for gates to start",
+            "primary": "no_gates",
+            "hours": {
+              "no_gates": 27.2
+            },
+            "qa_fails": 0,
+            "pushes": 1
+          }
         }
       ]
     }

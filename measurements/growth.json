@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-03T17:02:20Z",
+ "generated_at": "2026-12-03T20:15:26Z",
  "target": 0.6,
  "week": "2026-W49",
- "today_date": "2026-12-03",
+ "today_date": "2026-12-04",
  "today": {
   "growth": 0,
-  "other": 3,
+  "other": 0,
   "exempt": 0,
-  "share": 0.0
+  "share": null
  },
  "this_week": {
   "growth": 5,
@@ -23,13 +23,6 @@
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-11-20",
-   "growth": 2,
-   "other": 5,
-   "exempt": 0,
-   "share": 0.286
-  },
   {
    "date": "2026-11-21",
    "growth": 15,
@@ -120,6 +113,13 @@
    "other": 3,
    "exempt": 0,
    "share": 0.0
+  },
+  {
+   "date": "2026-12-04",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
   }
  ],
  "cycles": [
@@ -181,7 +181,7 @@
    "issue": 1518,
    "title": "QA follow-up: minor items from PR #1515",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1667,
    "agents": null
   },
@@ -201,7 +201,7 @@
    "issue": 1518,
    "title": "QA follow-up: minor items from PR #1515",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1667,
    "agents": null
   },
@@ -917,16 +917,15 @@
   "ga4_new_users_28d": 780,
   "ga4_sessions_28d": 943,
   "objective_top5": 1,
-  "growth_share_today": 0.0,
   "growth_share_week": 0.227,
   "growth_share_month": 0.25
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-03",
-   "progress": 0.0,
-   "detail": "0 of 3 cycles on growth, target 60%",
+   "period": "2026-12-04",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
