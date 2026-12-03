@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-02T16:16:57Z)
+# Lessons — last 30 days (generated 2026-12-03T01:59:35Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -21,14 +21,15 @@ deterministic, no LLM.
 
 ## Our errors
 
-- QA FAIL verdicts: 102
+- QA FAIL verdicts: 101
 - reverted commits on main: 0
 - failed verify-production runs: 11
-- ops findings now: 0
+- ops findings now: 1
+  - [amber] loop-starved: 3 of the last 4 build cycles built nothing
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, MISS 1, OTHER 6, PASS 1, PENDING 24, UNSCOREABLE 9
+counts: HIT 2, MISS 1, OTHER 6, PASS 1, PENDING 25, UNSCOREABLE 9
 - #272: PASS — PASS on shape; the query-level half is NOT MET
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
@@ -72,6 +73,7 @@ counts: HIT 2, MISS 1, OTHER 6, PASS 1, PENDING 24, UNSCOREABLE 9
 - #1506: OTHER — MET, with a coverage caveat
 - #1571: PENDING — pending — scoreable from 2027-02-28
 - #1606: PENDING — pending — scoreable from 2026-12-30
+- #1639: PENDING — pending — scoreable from 2027-01-31
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 
