@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T21:29:59Z",
+ "generated_at": "2026-12-03T22:46:01Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -927,13 +927,6 @@
    }
   ],
   "ops_findings": [
-   {
-    "kind": "loop-broken",
-    "level": "red",
-    "title": "pr-gates.yml is broken",
-    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
-    "where": "/admin/ops"
-   },
    {
     "kind": "loop-starved",
     "level": "amber",
