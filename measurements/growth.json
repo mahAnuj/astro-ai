@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-03T21:27:36Z",
+ "generated_at": "2026-12-03T22:43:26Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-04",
  "today": {
   "growth": 0,
-  "other": 0,
+  "other": 1,
   "exempt": 0,
-  "share": null
+  "share": 0.0
  },
  "this_week": {
   "growth": 5,
-  "other": 17,
+  "other": 18,
   "exempt": 5,
-  "share": 0.227
+  "share": 0.217
  },
  "this_month": {
   "growth": 5,
-  "other": 15,
+  "other": 16,
   "exempt": 5,
-  "share": 0.25
+  "share": 0.238
  },
  "must_pick_growth": true,
  "days": [
@@ -117,12 +117,26 @@
   {
    "date": "2026-12-04",
    "growth": 0,
-   "other": 0,
+   "other": 1,
    "exempt": 0,
-   "share": null
+   "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 47212823348,
+   "started": "2026-12-03T22:00:55Z",
+   "issue": 1518,
+   "title": "QA follow-up: minor items from PR #1515",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1686,
+   "agents": {
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 47124125081,
    "started": "2026-12-03T14:12:58Z",
@@ -589,18 +603,6 @@
    "outcome": "shipped",
    "pr": 1598,
    "agents": null
-  },
-  {
-   "run": 46211041684,
-   "started": "2026-11-29T01:24:30Z",
-   "issue": 1423,
-   "title": "QA follow-up: /privacy 7-day deletion promise vs the sign-out record account deletion does not remove (PR #1422)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1596,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -917,21 +919,22 @@
   "ga4_new_users_28d": 780,
   "ga4_sessions_28d": 943,
   "objective_top5": 1,
-  "growth_share_week": 0.227,
-  "growth_share_month": 0.25
+  "growth_share_today": 0.0,
+  "growth_share_week": 0.217,
+  "growth_share_month": 0.238
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-04",
-   "progress": null,
-   "detail": "0 of 0 cycles on growth, target 60%",
+   "progress": 0.0,
+   "detail": "0 of 1 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.612,
+   "progress": 0.6,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -942,8 +945,8 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.227,
-     "progress": 0.231,
+     "current": 0.217,
+     "progress": 0.169,
      "basis": "growth_share_week"
     },
     {

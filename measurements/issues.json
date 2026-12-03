@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T21:26:54Z",
+  "generated_at": "2026-12-03T22:42:40Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 147,
@@ -243,7 +243,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-26T17:29:51Z",
-      "updated": "2026-12-03T18:37:52Z",
+      "updated": "2026-12-03T22:41:28Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -430,7 +430,7 @@
         "growth"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-03T20:12:52Z",
+      "updated": "2026-12-03T22:07:11Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1161,7 +1161,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-11-30T22:00:56Z",
+      "updated": "2026-12-03T22:42:11Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2429,7 +2429,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-03T21:26:54Z",
+    "generated_at": "2026-12-03T22:42:40Z",
     "window_days": 28,
     "open_now": 147,
     "merged_open_hours": 24,
@@ -4620,8 +4620,8 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 60,
-          "median_h": 0.5,
+          "merged": 59,
+          "median_h": 0.4,
           "p90_h": 2.5,
           "max_h": 154.6,
           "slowest": [
@@ -4736,7 +4736,7 @@
           ]
         },
         "28d": {
-          "merged": 368,
+          "merged": 367,
           "median_h": 0.5,
           "p90_h": 11.4,
           "max_h": 154.6,
@@ -5030,13 +5030,28 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 28.4,
+          "age_h": 29.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "28.4h waiting for gates to start",
+            "reason": "29.6h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 28.4
+              "no_gates": 29.6
+            },
+            "qa_fails": 0,
+            "pushes": 1
+          }
+        },
+        {
+          "number": 1686,
+          "title": "#1518 item 2: scope-diff wiring test executes the workflow line against a real rename",
+          "age_h": 0.3,
+          "waiting_on": "merge",
+          "why": {
+            "reason": "no single wait stood out",
+            "primary": "other",
+            "hours": {
+              "no_gates": 0.3
             },
             "qa_fails": 0,
             "pushes": 1
