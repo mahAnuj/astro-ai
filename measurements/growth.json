@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T04:35:47Z",
+ "generated_at": "2026-12-03T08:46:52Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-03",
@@ -908,11 +908,11 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 480,
-  "gsc_impressions_28d": 34116,
-  "ga4_users_28d": 807,
-  "ga4_new_users_28d": 751,
-  "ga4_sessions_28d": 911,
+  "gsc_clicks_28d": 494,
+  "gsc_impressions_28d": 35122,
+  "ga4_users_28d": 835,
+  "ga4_new_users_28d": 780,
+  "ga4_sessions_28d": 943,
   "objective_top5": 1,
   "growth_share_week": 0.263,
   "growth_share_month": 0.294
@@ -928,7 +928,7 @@
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.521,
+   "progress": 0.657,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -954,8 +954,8 @@
       1600,
       1107
      ],
-     "current": 480,
-     "progress": 0.429,
+     "current": 494,
+     "progress": 0.829,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -970,8 +970,8 @@
       1107,
       1065
      ],
-     "current": 34116,
-     "progress": 0.719,
+     "current": 35122,
+     "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1002,7 +1002,7 @@
       1600,
       1469
      ],
-     "current": 807,
+     "current": 835,
      "progress": 1.0,
      "basis": "ga4_users_28d"
     }
@@ -1018,7 +1018,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.252,
+   "progress": 0.3,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1048,8 +1048,8 @@
       1071,
       1072
      ],
-     "current": 480,
-     "progress": 0.447,
+     "current": 494,
+     "progress": 0.512,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1060,8 +1060,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 751,
-     "progress": 0.308,
+     "current": 780,
+     "progress": 0.389,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1074,53 +1074,53 @@
    "queries": [
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 280,
-     "position": 6.3
-    },
-    {
-     "query": "sun debilitated in which sign",
-     "impressions": 267,
-     "position": 7.0
-    },
-    {
-     "query": "jupiter in 10th house",
-     "impressions": 189,
-     "position": 9.7
-    },
-    {
-     "query": "yes",
-     "impressions": 133,
-     "position": 3.7
-    },
-    {
-     "query": "sun is debilitated in which sign",
-     "impressions": 131,
+     "impressions": 256,
      "position": 6.1
     },
     {
-     "query": "guru in 10th house",
-     "impressions": 103,
-     "position": 8.2
+     "query": "sun debilitated in which sign",
+     "impressions": 245,
+     "position": 6.9
     },
     {
-     "query": "which mahadasha is best for career",
-     "impressions": 75,
-     "position": 8.5
-    },
-    {
-     "query": "10th lord in 6th house",
-     "impressions": 69,
+     "query": "jupiter in 10th house",
+     "impressions": 220,
      "position": 8.9
     },
     {
+     "query": "yes",
+     "impressions": 137,
+     "position": 3.8
+    },
+    {
+     "query": "sun is debilitated in which sign",
+     "impressions": 111,
+     "position": 5.6
+    },
+    {
+     "query": "guru in 10th house",
+     "impressions": 90,
+     "position": 8.3
+    },
+    {
+     "query": "which mahadasha is best for career",
+     "impressions": 80,
+     "position": 8.5
+    },
+    {
      "query": "sun debilitation degree",
-     "impressions": 64,
+     "impressions": 65,
      "position": 6.5
     },
     {
+     "query": "10th lord in 6th house",
+     "impressions": 62,
+     "position": 8.9
+    },
+    {
      "query": "sun debilitated",
-     "impressions": 50,
-     "position": 8.8
+     "impressions": 45,
+     "position": 9.0
     }
    ],
    "goals": []
