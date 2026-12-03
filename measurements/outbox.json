@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-03T11:47:27Z",
+ "generated_at": "2026-12-03T14:01:42Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-11-26T11:47:27Z",
-  "end": "2026-12-03T11:47:27Z",
-  "loop_comments": 632,
-  "on_prs": 278,
-  "prs": 63,
-  "on_issues": 354,
-  "issues": 100,
-  "comments_per_pr": 4.41,
-  "comments_per_issue": 3.54,
-  "duplicates": 22,
-  "duplicate_rate_pct": 3.5,
+  "start": "2026-11-26T14:01:42Z",
+  "end": "2026-12-03T14:01:42Z",
+  "loop_comments": 637,
+  "on_prs": 277,
+  "prs": 64,
+  "on_issues": 360,
+  "issues": 101,
+  "comments_per_pr": 4.33,
+  "comments_per_issue": 3.56,
+  "duplicates": 23,
+  "duplicate_rate_pct": 3.6,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 15
+   "ops-finding": 14
   },
-  "via_outbox": 17,
+  "via_outbox": 16,
   "top_threads": [
    {
     "on": "issue",
@@ -37,17 +37,17 @@
    },
    {
     "on": "issue",
-    "number": 1437,
+    "number": 1254,
     "comments": 14
    },
    {
     "on": "issue",
-    "number": 1254,
-    "comments": 13
+    "number": 1437,
+    "comments": 14
    }
   ],
   "owner_touched": {
-   "prs": 63,
+   "prs": 64,
    "owner_commented": 0,
    "pct": 0
   },
@@ -58,23 +58,23 @@
   }
  },
  "previous": {
-  "start": "2026-11-19T11:47:27Z",
-  "end": "2026-11-26T11:47:27Z",
-  "loop_comments": 817,
-  "on_prs": 420,
-  "prs": 80,
-  "on_issues": 397,
+  "start": "2026-11-19T14:01:42Z",
+  "end": "2026-11-26T14:01:42Z",
+  "loop_comments": 821,
+  "on_prs": 423,
+  "prs": 81,
+  "on_issues": 398,
   "issues": 112,
-  "comments_per_pr": 5.25,
-  "comments_per_issue": 3.54,
+  "comments_per_pr": 5.22,
+  "comments_per_issue": 3.55,
   "duplicates": 29,
   "duplicate_rate_pct": 3.5,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 14,
+   "ops-finding": 15,
    "ops-finding-issue": 3
   },
-  "via_outbox": 19,
+  "via_outbox": 20,
   "top_threads": [
    {
     "on": "pr",
@@ -103,7 +103,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 80,
+   "prs": 81,
    "owner_commented": 3,
    "pct": 4
   }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T11:44:09Z",
+  "generated_at": "2026-12-03T13:58:45Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 148,
@@ -33,8 +33,8 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 44,
-    "bug": 33,
+    "untyped": 43,
+    "bug": 34,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
@@ -53,11 +53,14 @@
       "title": "detect_stalls: a superseded measurements/* PR is reported as an obliged stall (PR #1671)",
       "ask": "",
       "area": "DETECT_STALLS",
-      "type": "untyped",
+      "type": "bug",
       "priority": "unset",
-      "labels": [],
+      "labels": [
+        "bug",
+        "provenance:trusted"
+      ],
       "created": "2026-12-03T08:47:47Z",
-      "updated": "2026-12-03T08:47:47Z",
+      "updated": "2026-12-03T13:56:17Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -189,7 +192,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-28T18:15:22Z",
-      "updated": "2026-12-02T05:58:49Z",
+      "updated": "2026-12-03T13:57:27Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -611,7 +614,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-20T01:31:13Z",
-      "updated": "2026-12-02T05:15:33Z",
+      "updated": "2026-12-03T12:32:26Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -667,7 +670,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-19T09:53:08Z",
-      "updated": "2026-12-03T00:01:17Z",
+      "updated": "2026-12-03T12:32:27Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2443,7 +2446,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-03T11:44:09Z",
+    "generated_at": "2026-12-03T13:58:45Z",
     "window_days": 28,
     "open_now": 148,
     "merged_open_hours": 24,
@@ -5025,13 +5028,13 @@
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 129.1,
+          "age_h": 131.3,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "129.1h waiting for gates to start",
+            "reason": "131.3h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 129.1
+              "no_gates": 131.3
             },
             "qa_fails": 0,
             "pushes": 1
@@ -5040,13 +5043,13 @@
         {
           "number": 1667,
           "title": "#1518 slice 2: --no-renames in eval_prompts and the mutation harness scoper, with behaviou",
-          "age_h": 19.7,
+          "age_h": 21.9,
           "waiting_on": "merge",
           "why": {
-            "reason": "19.7h waiting for gates to start",
+            "reason": "21.9h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 19.7
+              "no_gates": 21.9
             },
             "qa_fails": 0,
             "pushes": 1
@@ -5055,7 +5058,14 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 18.6,
+          "age_h": 20.9,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 1678,
+          "title": "detect_stalls: a CONFLICTING measurements-only PR overtaken by a newer measurement commit ",
+          "age_h": 0.1,
           "waiting_on": "gates / QA",
           "why": null
         }
