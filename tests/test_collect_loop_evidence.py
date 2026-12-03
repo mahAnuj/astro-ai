@@ -611,6 +611,47 @@ def test_unsettled_prs_do_not_starve_the_backfill(monkeypatch):
     assert cm.validate_loop(doc) == []
 
 
+def _open_rows(prs, data):
+    """Rows on `prs` that are still open and newer than anything many_prs makes."""
+    rows = []
+    for pr in prs:
+        rows.append(_row(run=10_000 + pr, pr=pr, started=f"2026-11-{20 + pr:02d}T00:00:00Z",
+                         pr_merged=False, outcome="pr open", owner_helped=None))
+        data[f"pulls/{pr}"] = {"state": "open"}
+    return rows
+
+
+def test_open_prs_do_not_starve_the_backfill(monkeypatch):
+    # An open PR reads as nothing and is never "touched", so it sorted FIRST on every
+    # collection: budget-many open PRs were re-read forever and the closed ones never were (#1666).
+    monkeypatch.setattr(cm, "EVIDENCE_BUDGET", 3)
+    rows, data = many_prs(3)
+    rows += _open_rows((4, 5, 6), data)
+    src = Fake(data)
+    doc, stats = run_collect(src, rows)
+    assert sorted(c for c in src.calls if c.startswith("pulls/")) == ["pulls/1", "pulls/2", "pulls/3"]
+    by_pr = {r["pr"]: r for r in doc["rows"]}
+    assert all(len(ev(by_pr[n])) == 13 for n in (1, 2, 3))
+    assert not any(k in by_pr[n] for n in (4, 5, 6) for k in cm.EVIDENCE_FIELDS)
+    assert stats["evidence_deferred"] == 3
+    src2 = Fake(data)
+    doc2, stats2 = run_collect(src2, doc["rows"])
+    assert sorted(c for c in src2.calls if c.startswith("pulls/")) == ["pulls/4", "pulls/5", "pulls/6"]
+    assert stats2["evidence_deferred"] == 3
+    assert cm.validate_loop(doc2) == []
+
+
+def test_an_open_pr_is_demoted_not_excluded(monkeypatch):
+    monkeypatch.setattr(cm, "EVIDENCE_BUDGET", 3)
+    rows, data = many_prs(1)
+    rows += _open_rows((2,), data)
+    src = Fake(data)
+    doc, stats = run_collect(src, rows)
+    assert sorted(c for c in src.calls if c.startswith("pulls/")) == ["pulls/1", "pulls/2"]
+    assert stats["evidence_deferred"] == 1
+    assert cm.validate_loop(doc) == []
+
+
 def test_two_collections_over_the_same_state_are_byte_identical():
     world = {**_listing(), **world_1650()}
     rows = [_row(1001), _row(1002, kind="qa-round", outcome="judged", owner_helped=None)]

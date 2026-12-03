@@ -83,7 +83,11 @@ sorts to the front every collection, and 40 of them re-read forever while older 
 once after, each tier newest first. No new persisted field. **Residual:** a PR whose
 `pulls/{n}` read fails every time (a deleted PR, a persistent 404) is never touched, so it
 stays in the unread tier at one request per collection; 40 or more of those would starve the
-backfill again. `evidence_deferred` in the collection stats is the visible signal. A
+backfill again. An open PR is in the unread tier too (`evidence_pr` returns None and nothing
+is written), so it used to sort first on every collection; it now sorts behind every closed
+PR (#1666, `order.sort(key=is_open)`), and is demoted rather than excluded, so a stale
+"pr open" row is still read once nothing else waits. The deferred count includes open PRs
+by design. `evidence_deferred` in the collection stats is the visible signal. A
 non-JSON body from GitHub is now a failed read like any other (`read_evidence` catches
 `ValueError` beside `ApiError`) instead of aborting the collection, and `validate_loop`
 refuses `merged_by`/`merge_via` beside an explicit null `merge_sha`/`merged_at` (absent
