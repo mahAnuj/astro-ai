@@ -677,6 +677,12 @@ def test_the_strip_holds_for_every_tab_byte_for_byte(tmp_path, monkeypatch):
     monkeypatch.setattr(ops_data, "LIVE_TODAY", False)
     committed = ROOT / "measurements"
     doc = json.loads((committed / "loop.json").read_text())
+    # The committed file now carries evidence on rows the collector has already filled, so
+    # the "plain" side must have the keys removed or the +200 KB precondition below measures
+    # only the rows still empty (131 KB at 71b92fe1, red on main). #1675's PR met this.
+    for r in doc["rows"]:
+        for k in cm.EVIDENCE_FIELDS:
+            r.pop(k, None)
     filled = copy.deepcopy(doc)
     full = dict(zip(cm.EVIDENCE_FIELDS, [
         HEAD_1650, 7336634559, "2026-12-02T06:06:03Z", "claude[bot]", HEAD_1650, MERGE_1650, MERGED,
