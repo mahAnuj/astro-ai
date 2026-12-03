@@ -1,15 +1,8 @@
 {
- "generated_at": "2026-12-02T16:16:57Z",
+ "generated_at": "2026-12-03T01:59:35Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 688,
-    "at": "2026-11-03T04:13:59Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/688#issuecomment-6595277375",
-    "summary": "QA: FAIL \u2014 verified at `46c66e16b8289f36788ced247598a43f6cfa7998` Round 1 (qa:in-cycle) FAIL. Executed: 47 new tests pass (0 skipped), verify_behaviour 2141 pass, 9 verify gates exit 0, 4 mutations caught, Hindi (?lang=hi, same /learn/ paths) OK, privacy OK, ?v= fingerprint OK. DEFECT: listener excl",
-    "themes": []
-   },
    {
     "number": 691,
     "at": "2026-11-03T11:53:48Z",
@@ -965,7 +958,15 @@
     "sha": "b500fd9"
    }
   ],
-  "ops_findings": []
+  "ops_findings": [
+   {
+    "kind": "loop-starved",
+    "level": "amber",
+    "title": "3 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-02T19:11, 2026-12-02T23:30, 2026-12-03T01:50. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "where": "/admin/ops"
+   }
+  ]
  },
  "error_themes": {
   "grounding": 30,
@@ -1288,15 +1289,22 @@
    "headline": "pending \u2014 scoreable from 2026-12-30",
    "at": "2026-11-30T02:51:48Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1606#issuecomment-7267381904"
+  },
+  {
+   "number": 1639,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 scoreable from 2027-01-31",
+   "at": "2026-12-02T17:00:42Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1639#issuecomment-7352770403"
   }
  ],
  "outcome_counts": {
-  "PENDING": 24,
-  "HIT": 2,
+  "PENDING": 25,
   "MISS": 1,
   "OTHER": 6,
   "UNSCOREABLE": 9,
-  "PASS": 1
+  "PASS": 1,
+  "HIT": 2
  },
  "competitor_patterns": [
   {

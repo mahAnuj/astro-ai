@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-02T16:12:39Z",
+  "generated_at": "2026-12-03T01:56:06Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 149,
+  "open": 147,
   "with_ask": 42,
   "by_area": {
-    "UNCLASSIFIED": 55,
+    "UNCLASSIFIED": 54,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
@@ -24,7 +24,6 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "MAIN-RED": 1,
     "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
@@ -34,35 +33,20 @@
   },
   "by_type": {
     "untyped": 43,
-    "bug": 35,
+    "bug": 33,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 92,
+    "unset": 91,
     "medium": 26,
     "high": 18,
-    "low": 13
+    "low": 12
   },
   "blocked": 6,
   "rows": [
-    {
-      "number": 1668,
-      "title": "[main-red] pr-gates did not pass on main at 6d7b67e",
-      "ask": "",
-      "area": "MAIN-RED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2026-12-02T16:04:36Z",
-      "updated": "2026-12-02T16:04:36Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
     {
       "number": 1666,
       "title": "QA follow-up: minor items from PR #1664",
@@ -91,7 +75,7 @@
         "bug"
       ],
       "created": "2026-12-02T13:00:55Z",
-      "updated": "2026-12-02T13:00:55Z",
+      "updated": "2026-12-02T17:41:11Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -134,10 +118,11 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-12-01T09:15:20Z",
-      "updated": "2026-12-02T05:31:06Z",
+      "updated": "2026-12-02T18:03:44Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -191,23 +176,6 @@
       ],
       "created": "2026-11-28T18:15:22Z",
       "updated": "2026-12-02T05:58:49Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1570,
-      "title": "QA follow-up: minor items from PR #1567",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-11-28T03:09:29Z",
-      "updated": "2026-11-28T03:09:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -276,7 +244,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-26T17:29:51Z",
-      "updated": "2026-12-02T16:07:13Z",
+      "updated": "2026-12-02T17:31:31Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -462,7 +430,7 @@
         "growth"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-02T08:40:59Z",
+      "updated": "2026-12-02T18:08:18Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -559,7 +527,7 @@
         "chore"
       ],
       "created": "2026-11-21T11:29:41Z",
-      "updated": "2026-11-25T14:36:40Z",
+      "updated": "2026-12-02T22:26:47Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -685,7 +653,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-19T09:53:08Z",
-      "updated": "2026-12-01T16:56:37Z",
+      "updated": "2026-12-03T00:01:17Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -863,7 +831,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-15T20:41:37Z",
-      "updated": "2026-11-21T20:48:22Z",
+      "updated": "2026-12-02T23:36:02Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -922,7 +890,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-15T10:10:28Z",
-      "updated": "2026-11-28T12:32:40Z",
+      "updated": "2026-12-02T23:36:03Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -996,7 +964,7 @@
         "growth"
       ],
       "created": "2026-11-14T13:09:28Z",
-      "updated": "2026-11-25T17:52:54Z",
+      "updated": "2026-12-02T23:36:04Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1164,7 +1132,7 @@
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2026-12-02T08:41:48Z",
+      "updated": "2026-12-03T01:55:04Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2461,26 +2429,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-02T16:12:39Z",
+    "generated_at": "2026-12-03T01:56:06Z",
     "window_days": 28,
-    "open_now": 149,
+    "open_now": 147,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-05",
-        "opened": 7,
-        "closed": 2,
-        "net": 5,
-        "open_end": 133,
-        "opened_by": {
-          "loop": 6,
-          "ops": 1
-        },
-        "closed_by": {
-          "close-on-evidence": 1,
-          "owner": 1
-        }
-      },
       {
         "date": "2026-11-06",
         "opened": 12,
@@ -2881,16 +2834,26 @@
       {
         "date": "2026-12-02",
         "opened": 4,
-        "closed": 16,
-        "net": -12,
-        "open_end": 149,
+        "closed": 18,
+        "net": -14,
+        "open_end": 147,
         "opened_by": {
           "loop": 4
         },
         "closed_by": {
           "close-on-evidence": 15,
-          "other": 1
+          "main-red-report": 1,
+          "other": 2
         }
+      },
+      {
+        "date": "2026-12-03",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 147,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -3028,11 +2991,6 @@
       {
         "number": 463,
         "closed_at": "2026-11-09T00:59:21Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 466,
-        "closed_at": "2026-11-05T21:47:20Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3189,11 +3147,6 @@
         "number": 716,
         "closed_at": "2026-11-10T12:29:51Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 719,
-        "closed_at": "2026-11-05T10:30:24Z",
-        "closer": "owner"
       },
       {
         "number": 726,
@@ -4536,6 +4489,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1570,
+        "closed_at": "2026-12-02T19:26:06Z",
+        "closer": "other"
+      },
+      {
         "number": 1571,
         "closed_at": "2026-11-28T06:36:26Z",
         "closer": "close-on-evidence"
@@ -4629,6 +4587,11 @@
         "number": 1662,
         "closed_at": "2026-12-02T15:52:08Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1668,
+        "closed_at": "2026-12-02T17:06:41Z",
+        "closer": "main-red-report"
       }
     ],
     "timelines_read": 2,
@@ -4636,8 +4599,8 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 66,
-          "median_h": 0.5,
+          "merged": 63,
+          "median_h": 0.4,
           "p90_h": 2.1,
           "max_h": 154.6,
           "slowest": [
@@ -4752,7 +4715,7 @@
           ]
         },
         "28d": {
-          "merged": 370,
+          "merged": 368,
           "median_h": 0.5,
           "p90_h": 11.3,
           "max_h": 154.6,
@@ -4873,12 +4836,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-05",
-          "merged": 5,
-          "median_h": 0.2,
-          "max_h": 1.3
-        },
         {
           "date": "2026-11-06",
           "merged": 9,
@@ -5037,22 +4994,28 @@
         },
         {
           "date": "2026-12-02",
-          "merged": 7,
-          "median_h": 0.5,
+          "merged": 8,
+          "median_h": 0.6,
           "max_h": 131.8
+        },
+        {
+          "date": "2026-12-03",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 1568,
           "title": "ops: Overview ships the top 50 open issues, not all — main is red on the byte cap (#1562)",
-          "age_h": 109.6,
+          "age_h": 119.3,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "109.6h waiting for gates to start",
+            "reason": "119.3h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 109.6
+              "no_gates": 119.3
             },
             "qa_fails": 0,
             "pushes": 1
@@ -5061,17 +5024,24 @@
         {
           "number": 1667,
           "title": "#1518 slice 2: --no-renames in eval_prompts and the mutation harness scoper, with behaviou",
-          "age_h": 0.1,
+          "age_h": 9.9,
           "waiting_on": "merge",
           "why": {
-            "reason": "no single wait stood out",
-            "primary": "other",
+            "reason": "9.9h waiting for gates to start",
+            "primary": "no_gates",
             "hours": {
-              "no_gates": 0.1
+              "no_gates": 9.9
             },
             "qa_fails": 0,
             "pushes": 1
           }
+        },
+        {
+          "number": 1670,
+          "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
+          "age_h": 8.8,
+          "waiting_on": "gates / QA",
+          "why": null
         }
       ]
     }

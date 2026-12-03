@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-02T16:13:51Z",
+ "generated_at": "2026-12-03T01:56:59Z",
  "target": 0.6,
  "week": "2026-W49",
- "today_date": "2026-12-02",
+ "today_date": "2026-12-03",
  "today": {
   "growth": 0,
-  "other": 5,
-  "exempt": 5,
-  "share": 0.0
+  "other": 0,
+  "exempt": 0,
+  "share": null
  },
  "this_week": {
   "growth": 5,
-  "other": 11,
+  "other": 14,
   "exempt": 5,
-  "share": 0.312
+  "share": 0.263
  },
  "this_month": {
   "growth": 5,
-  "other": 9,
+  "other": 12,
   "exempt": 5,
-  "share": 0.357
+  "share": 0.294
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-11-19",
-   "growth": 0,
-   "other": 6,
-   "exempt": 0,
-   "share": 0.0
-  },
   {
    "date": "2026-11-20",
    "growth": 2,
@@ -117,12 +110,59 @@
   {
    "date": "2026-12-02",
    "growth": 0,
-   "other": 5,
+   "other": 8,
    "exempt": 5,
    "share": 0.0
+  },
+  {
+   "date": "2026-12-03",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
   }
  ],
  "cycles": [
+  {
+   "run": 46939096219,
+   "started": "2026-12-02T18:21:55Z",
+   "issue": 1570,
+   "title": "QA follow-up: minor items from PR #1567",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1672,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 46932705839,
+   "started": "2026-12-02T17:17:32Z",
+   "issue": 1518,
+   "title": "QA follow-up: minor items from PR #1515",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1667,
+   "agents": {}
+  },
+  {
+   "run": 46923280302,
+   "started": "2026-12-02T16:12:06Z",
+   "issue": 1668,
+   "title": "[main-red] pr-gates did not pass on main at 6d7b67e",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1670,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 46915215787,
    "started": "2026-12-02T15:29:30Z",
@@ -131,12 +171,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 1667,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 46905289040,
@@ -568,38 +603,6 @@
    "outcome": "shipped",
    "pr": 1591,
    "agents": null
-  },
-  {
-   "run": 46193673579,
-   "started": "2026-11-28T21:51:07Z",
-   "issue": 1296,
-   "title": "QA follow-up: issue_flow.closer_of counts any closing comment that quotes CANNOT-REPRODUCE, whoever wrote it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1588,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 46184346762,
-   "started": "2026-11-28T20:03:19Z",
-   "issue": 1522,
-   "title": "QA follow-up: minor items from PR #1519",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1590,
-   "agents": null
-  },
-  {
-   "run": 46177317462,
-   "started": "2026-11-28T18:42:36Z",
-   "issue": 1296,
-   "title": "QA follow-up: issue_flow.closer_of counts any closing comment that quotes CANNOT-REPRODUCE, whoever wrote it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1588,
-   "agents": null
   }
  ],
  "goals": {
@@ -916,22 +919,21 @@
   "ga4_new_users_28d": 751,
   "ga4_sessions_28d": 911,
   "objective_top5": 1,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.312,
-  "growth_share_month": 0.357
+  "growth_share_week": 0.263,
+  "growth_share_month": 0.294
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-02",
-   "progress": 0.0,
-   "detail": "0 of 5 cycles on growth, target 60%, 5 exempt",
+   "period": "2026-12-03",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.582,
+   "progress": 0.521,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -942,8 +944,8 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.312,
-     "progress": 0.763,
+     "current": 0.263,
+     "progress": 0.456,
      "basis": "growth_share_week"
     },
     {
