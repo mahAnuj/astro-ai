@@ -1,31 +1,8 @@
 {
- "generated_at": "2026-12-03T14:01:58Z",
+ "generated_at": "2026-12-03T17:05:07Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 691,
-    "at": "2026-11-03T14:35:59Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/691#issuecomment-6606616073",
-    "summary": "QA: FAIL \u2014 verified at `e46dbd95fa04f3692c7c0ac3815f520d95066f05` QA: FAIL at e46dbd9 (round 2). Round-1 findings are FIXED (2015b27): --allow-escape-sequences with unknown-flag fallback, fetch/parse warnings split, 'one per free lane' wording. PASSED by execution: full pytest 2268 pass rc=0; verify",
-    "themes": [
-     "regression"
-    ]
-   },
-   {
-    "number": 693,
-    "at": "2026-11-03T15:27:32Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/693#issuecomment-6607845855",
-    "summary": "QA: FAIL \u2014 verified at `f9433693e1a295d5fa5a9daa17f2e5f4ac91c4bb` Round 1 (qa:in-cycle). Behaviour verified by execution and green: Jinja if-block claim reproduced (before: /kundli AND /r/{id} both og:image=/kundli/card 1080x1920; after: both /static/og/default.png 1200x630, IHDR matches, twitter:im",
-    "themes": []
-   },
-   {
-    "number": 693,
-    "at": "2026-11-03T15:36:32Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/693#issuecomment-6608059818",
-    "summary": "QA: FAIL \u2014 verified at `de1444188bee9adf7a2873a16bc6c924c65127b1` Round 2 (qa:in-cycle). Round-1's two stale comments verified fixed; commit de14441 is comment-only (4 pages byte-identical, sha256 equal), pytest 2192 passed rc=0, test_floor/css_build/redesign_tokens/contrast pass. FAIL on one more s",
-    "themes": []
-   },
    {
     "number": 701,
     "at": "2026-11-04T00:13:30Z",
@@ -951,24 +928,17 @@
   ],
   "ops_findings": [
    {
-    "kind": "loop-last-run-failed",
-    "level": "amber",
-    "title": "pr-gates.yml: last run failed",
-    "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
-    "where": "/admin/ops"
-   },
-   {
     "kind": "loop-starved",
     "level": "amber",
-    "title": "3 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-03T06:04, 2026-12-03T08:40, 2026-12-03T13:09. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "title": "2 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-03T14:49, 2026-12-03T16:56. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
   "grounding": 30,
-  "regression": 25,
+  "regression": 24,
   "tests": 23,
   "security": 11,
   "tokens": 10,
