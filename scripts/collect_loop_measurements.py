@@ -978,7 +978,11 @@ def add_evidence(src: Source, rows: dict, now: datetime, owner: str) -> tuple[in
     PRs with no evidence key on any row are read first, then the ones read at least once,
     each tier newest first: a PR that stays unsettled (a merge under VERIFY_GRACE with no
     verify run yet) keeps its rows incomplete, and would otherwise sit at the front of a
-    purely newest-first order and starve the backfill behind it (#1662)."""
+    purely newest-first order and starve the backfill behind it (#1662). Open PRs sort last
+    within that (#1666), because they never settle: `read_evidence` returns nothing for one
+    until it closes, so EVIDENCE_BUDGET open PRs would otherwise be re-read at the front of
+    every collection and starve the closed PRs behind them. Demoted, not excluded: a stale
+    "pr open" row is still read once nothing else waits."""
     wanted: dict[int, list[int]] = {}
     for run_id, row in rows.items():
         if _is_int(row.get("pr")) and any(k not in row for k in EVIDENCE_FIELDS):
@@ -986,6 +990,9 @@ def add_evidence(src: Source, rows: dict, now: datetime, owner: str) -> tuple[in
     newest = lambda pr: max(rows[i]["started"] for i in wanted[pr])  # noqa: E731
     touched = lambda pr: any(k in rows[i] for i in wanted[pr] for k in EVIDENCE_FIELDS)  # noqa: E731
     order = sorted(wanted, key=lambda pr: (not touched(pr), newest(pr), pr), reverse=True)
+    # `all`, not `any`: one merged row proves the PR closed. A stable sort keeps the tier order above.
+    is_open = lambda pr: all(rows[i]["outcome"] == "pr open" for i in wanted[pr])  # noqa: E731
+    order.sort(key=is_open)
     written = 0
     for pr in order[:EVIDENCE_BUDGET]:
         need = {k for i in wanted[pr] for k in EVIDENCE_FIELDS if k not in rows[i]}
