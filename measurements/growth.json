@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T01:56:59Z",
+ "generated_at": "2026-12-03T04:35:47Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-03",
@@ -146,7 +146,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 1667,
-   "agents": {}
+   "agents": null
   },
   {
    "run": 46923280302,
@@ -156,12 +156,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 1670,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 46915215787,

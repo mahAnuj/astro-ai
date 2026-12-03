@@ -3,43 +3,59 @@
   "property": "543505751",
   "mode": "trend",
   "window": [
-    "2026-11-01",
-    "2026-11-28"
+    "2026-11-03",
+    "2026-11-30"
   ],
   "window_prev": [
-    "2026-10-04",
-    "2026-10-31"
+    "2026-10-06",
+    "2026-11-02"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
   "totals": {
     "current": {
-      "sessions": 909,
-      "active_users": 761,
-      "new_users": 751,
-      "engaged_sessions": 385,
-      "engagement_seconds": 100521
+      "sessions": 939,
+      "active_users": 789,
+      "new_users": 780,
+      "engaged_sessions": 387,
+      "engagement_seconds": 101182
     },
     "previous": {
-      "sessions": 489,
-      "active_users": 377,
-      "new_users": 368,
-      "engaged_sessions": 213,
-      "engagement_seconds": 49202
+      "sessions": 508,
+      "active_users": 398,
+      "new_users": 388,
+      "engaged_sessions": 225,
+      "engagement_seconds": 51028
     },
     "delta": {
-      "sessions": 420,
-      "active_users": 384,
-      "new_users": 383,
-      "engaged_sessions": 172,
-      "engagement_seconds": 51319
+      "sessions": 431,
+      "active_users": 391,
+      "new_users": 392,
+      "engaged_sessions": 162,
+      "engagement_seconds": 50154
     },
     "delta_pct": {
-      "sessions": 85.9,
-      "active_users": 101.9,
-      "new_users": 104.1,
-      "engaged_sessions": 80.8,
-      "engagement_seconds": 104.3
+      "sessions": 84.8,
+      "active_users": 98.2,
+      "new_users": 101.0,
+      "engaged_sessions": 72.0,
+      "engagement_seconds": 98.3
     }
+  },
+  "returning": {
+    "current": {
+      "status": "ok",
+      "user_days": 87,
+      "active_user_days": 868,
+      "share_pct": 10.0
+    },
+    "previous": {
+      "status": "ok",
+      "user_days": 77,
+      "active_user_days": 467,
+      "share_pct": 16.5
+    },
+    "share_delta_pp": -6.5,
+    "note": "User-days, not unique people: a person active on three days counts three times, so the share is of daily active users who were returning, not of visitors. Rows whose newVsReturning is (not set) are excluded from user_days and kept in active_user_days."
   },
   "channels_now": 3,
   "channels_prev": 4,
@@ -48,32 +64,32 @@
     {
       "channel": "Organic Search",
       "current": {
-        "sessions": 593,
-        "active_users": 479,
-        "new_users": 472,
-        "engaged_sessions": 332,
-        "engagement_seconds": 85387
+        "sessions": 612,
+        "active_users": 493,
+        "new_users": 486,
+        "engaged_sessions": 336,
+        "engagement_seconds": 87172
       },
       "previous": {
-        "sessions": 250,
-        "active_users": 207,
-        "new_users": 204,
-        "engaged_sessions": 129,
-        "engagement_seconds": 31420
+        "sessions": 262,
+        "active_users": 219,
+        "new_users": 215,
+        "engaged_sessions": 142,
+        "engagement_seconds": 32724
       },
       "delta": {
-        "sessions": 343,
-        "active_users": 272,
-        "new_users": 268,
-        "engaged_sessions": 203,
-        "engagement_seconds": 53967
+        "sessions": 350,
+        "active_users": 274,
+        "new_users": 271,
+        "engaged_sessions": 194,
+        "engagement_seconds": 54448
       },
       "delta_pct": {
-        "sessions": 137.2,
-        "active_users": 131.4,
-        "new_users": 131.4,
-        "engaged_sessions": 157.4,
-        "engagement_seconds": 171.8
+        "sessions": 133.6,
+        "active_users": 125.1,
+        "new_users": 126.0,
+        "engaged_sessions": 136.6,
+        "engagement_seconds": 166.4
       },
       "is_new": false,
       "is_gone": false
@@ -81,32 +97,32 @@
     {
       "channel": "Direct",
       "current": {
-        "sessions": 311,
-        "active_users": 277,
-        "new_users": 274,
-        "engaged_sessions": 52,
-        "engagement_seconds": 15131
+        "sessions": 322,
+        "active_users": 290,
+        "new_users": 288,
+        "engaged_sessions": 49,
+        "engagement_seconds": 13894
       },
       "previous": {
-        "sessions": 214,
-        "active_users": 149,
-        "new_users": 148,
+        "sessions": 222,
+        "active_users": 158,
+        "new_users": 157,
         "engaged_sessions": 71,
-        "engagement_seconds": 15093
+        "engagement_seconds": 15615
       },
       "delta": {
-        "sessions": 97,
-        "active_users": 128,
-        "new_users": 126,
-        "engaged_sessions": -19,
-        "engagement_seconds": 38
+        "sessions": 100,
+        "active_users": 132,
+        "new_users": 131,
+        "engaged_sessions": -22,
+        "engagement_seconds": -1721
       },
       "delta_pct": {
-        "sessions": 45.3,
-        "active_users": 85.9,
-        "new_users": 85.1,
-        "engaged_sessions": -26.8,
-        "engagement_seconds": 0.3
+        "sessions": 45.0,
+        "active_users": 83.5,
+        "new_users": 83.4,
+        "engaged_sessions": -31.0,
+        "engagement_seconds": -11.0
       },
       "is_new": false,
       "is_gone": false
@@ -114,11 +130,11 @@
     {
       "channel": "AI Assistant",
       "current": {
-        "sessions": 5,
-        "active_users": 5,
-        "new_users": 5,
-        "engaged_sessions": 0,
-        "engagement_seconds": 3
+        "sessions": 6,
+        "active_users": 6,
+        "new_users": 6,
+        "engaged_sessions": 1,
+        "engagement_seconds": 116
       },
       "previous": {
         "sessions": 19,
@@ -128,18 +144,18 @@
         "engagement_seconds": 2140
       },
       "delta": {
-        "sessions": -14,
-        "active_users": -11,
-        "new_users": -9,
-        "engaged_sessions": -12,
-        "engagement_seconds": -2137
+        "sessions": -13,
+        "active_users": -10,
+        "new_users": -8,
+        "engaged_sessions": -11,
+        "engagement_seconds": -2024
       },
       "delta_pct": {
-        "sessions": -73.7,
-        "active_users": -68.8,
-        "new_users": -64.3,
-        "engaged_sessions": -100.0,
-        "engagement_seconds": -99.9
+        "sessions": -68.4,
+        "active_users": -62.5,
+        "new_users": -57.1,
+        "engaged_sessions": -91.7,
+        "engagement_seconds": -94.6
       },
       "is_new": false,
       "is_gone": false

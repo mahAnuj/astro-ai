@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T01:59:35Z",
+ "generated_at": "2026-12-03T04:37:58Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -1256,6 +1256,13 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1400#issuecomment-7182024756"
   },
   {
+   "number": 1409,
+   "verdict": "OTHER",
+   "headline": "MET",
+   "at": "2026-12-03T04:31:39Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1409#issuecomment-7367745627"
+  },
+  {
    "number": 1411,
    "verdict": "PENDING",
    "headline": "pending \u2014 scoreable from 2026-12-24",
@@ -1296,12 +1303,19 @@
    "headline": "pending \u2014 scoreable from 2027-01-31",
    "at": "2026-12-02T17:00:42Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1639#issuecomment-7352770403"
+  },
+  {
+   "number": 1641,
+   "verdict": "OTHER",
+   "headline": "MET",
+   "at": "2026-12-03T04:31:38Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1641#issuecomment-7367745338"
   }
  ],
  "outcome_counts": {
   "PENDING": 25,
   "MISS": 1,
-  "OTHER": 6,
+  "OTHER": 8,
   "UNSCOREABLE": 9,
   "PASS": 1,
   "HIT": 2
