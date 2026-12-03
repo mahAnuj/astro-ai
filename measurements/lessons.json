@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T20:18:53Z",
+ "generated_at": "2026-12-03T21:29:59Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -928,6 +928,13 @@
   ],
   "ops_findings": [
    {
+    "kind": "loop-broken",
+    "level": "red",
+    "title": "pr-gates.yml is broken",
+    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
+    "where": "/admin/ops"
+   },
+   {
     "kind": "loop-starved",
     "level": "amber",
     "title": "3 of the last 4 build cycles built nothing",
@@ -987,10 +994,10 @@
   },
   {
    "number": 426,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-03",
-   "at": "2026-11-08T00:12:31Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/426#issuecomment-6714891661"
+   "verdict": "MISS",
+   "headline": "MISS on guard (b)",
+   "at": "2026-12-03T21:18:21Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/426#issuecomment-7392587484"
   },
   {
    "number": 508,
@@ -1281,10 +1288,10 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 25,
-  "MISS": 1,
+  "MISS": 2,
   "OTHER": 8,
   "UNSCOREABLE": 9,
+  "PENDING": 24,
   "PASS": 1,
   "HIT": 2
  },

@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-03T20:18:53Z)
+# Lessons — last 30 days (generated 2026-12-03T21:29:59Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -24,17 +24,18 @@ deterministic, no LLM.
 - QA FAIL verdicts: 97
 - reverted commits on main: 0
 - failed verify-production runs: 11
-- ops findings now: 1
+- ops findings now: 2
+  - [red] loop-broken: pr-gates.yml is broken
   - [amber] loop-starved: 3 of the last 4 build cycles built nothing
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, MISS 1, OTHER 8, PASS 1, PENDING 25, UNSCOREABLE 9
+counts: HIT 2, MISS 2, OTHER 8, PASS 1, PENDING 24, UNSCOREABLE 9
 - #272: PASS — PASS on shape; the query-level half is NOT MET
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
-- #426: PENDING — pending — scoreable from 2026-12-03
+- #426: MISS — MISS on guard (b)
 - #508: PENDING — pending — scoreable from 2026-12-04
 - #513: UNSCOREABLE — unscoreable at this traffic
 - #514: UNSCOREABLE — unscoreable at this traffic
