@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T22:42:40Z",
+  "generated_at": "2026-12-04T04:05:57Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 147,
@@ -13,8 +13,8 @@
     "FEATURE": 7,
     "ANALYTICS": 5,
     "TOKENS": 5,
+    "AGENT-MERGE": 4,
     "CORPUS": 4,
-    "AGENT-MERGE": 3,
     "RETRIEVAL": 3,
     "CHORE": 3,
     "AGENT-MEASURE": 2,
@@ -24,7 +24,6 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "MAIN-RED": 1,
     "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
@@ -33,8 +32,8 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 43,
-    "bug": 33,
+    "untyped": 44,
+    "bug": 32,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
@@ -49,19 +48,19 @@
   "blocked": 6,
   "rows": [
     {
-      "number": 1684,
-      "title": "[main-red] pr-gates did not pass on main at 45652b4",
+      "number": 1687,
+      "title": "agent-merge: the pull_request_target labeled leg ends in startup_failure since 2026-12-03 14:11Z (no job, no log); workflow_run and sweep still merge",
       "ask": "",
-      "area": "MAIN-RED",
-      "type": "bug",
+      "area": "AGENT-MERGE",
+      "type": "untyped",
       "priority": "unset",
       "labels": [
-        "bug"
+        "needs-evidence"
       ],
-      "created": "2026-12-03T21:06:59Z",
-      "updated": "2026-12-03T21:06:59Z",
+      "created": "2026-12-03T22:43:41Z",
+      "updated": "2026-12-04T01:02:38Z",
       "blocked": false,
-      "needs_evidence": false
+      "needs_evidence": true
     },
     {
       "number": 1659,
@@ -243,7 +242,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-26T17:29:51Z",
-      "updated": "2026-12-03T22:41:28Z",
+      "updated": "2026-12-03T22:48:33Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -430,7 +429,7 @@
         "growth"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-03T22:07:11Z",
+      "updated": "2026-12-04T03:16:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -831,7 +830,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-15T20:41:37Z",
-      "updated": "2026-12-02T23:36:02Z",
+      "updated": "2026-12-03T22:49:01Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2429,27 +2428,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-03T22:42:40Z",
+    "generated_at": "2026-12-04T04:05:57Z",
     "window_days": 28,
     "open_now": 147,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-06",
-        "opened": 12,
-        "closed": 23,
-        "net": -11,
-        "open_end": 122,
-        "opened_by": {
-          "audit": 7,
-          "loop": 5
-        },
-        "closed_by": {
-          "close-on-evidence": 2,
-          "prioritise": 20,
-          "other": 1
-        }
-      },
       {
         "date": "2026-11-07",
         "opened": 5,
@@ -2848,18 +2831,27 @@
       },
       {
         "date": "2026-12-03",
-        "opened": 3,
-        "closed": 3,
+        "opened": 4,
+        "closed": 4,
         "net": 0,
         "open_end": 147,
         "opened_by": {
-          "loop": 3
+          "loop": 4
         },
         "closed_by": {
           "close-on-evidence": 1,
-          "main-red-report": 1,
+          "main-red-report": 2,
           "other": 1
         }
+      },
+      {
+        "date": "2026-12-04",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 147,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -2890,21 +2882,6 @@
         "closer": "other"
       },
       {
-        "number": 231,
-        "closed_at": "2026-11-06T06:14:50Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 278,
-        "closed_at": "2026-11-06T15:22:01Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 279,
-        "closed_at": "2026-11-06T06:31:59Z",
-        "closer": "prioritise"
-      },
-      {
         "number": 308,
         "closed_at": "2026-11-11T19:02:43Z",
         "closer": "close-on-evidence"
@@ -2920,29 +2897,9 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 350,
-        "closed_at": "2026-11-06T15:21:58Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 354,
-        "closed_at": "2026-11-06T06:31:56Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 361,
-        "closed_at": "2026-11-06T06:14:55Z",
-        "closer": "prioritise"
-      },
-      {
         "number": 366,
         "closed_at": "2026-11-12T02:52:40Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 367,
-        "closed_at": "2026-11-06T06:32:02Z",
-        "closer": "prioritise"
       },
       {
         "number": 379,
@@ -2965,16 +2922,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 392,
-        "closed_at": "2026-11-06T15:21:54Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 399,
-        "closed_at": "2026-11-06T06:30:37Z",
-        "closer": "prioritise"
-      },
-      {
         "number": 429,
         "closed_at": "2026-11-07T20:28:07Z",
         "closer": "close-on-evidence"
@@ -2982,11 +2929,6 @@
       {
         "number": 433,
         "closed_at": "2026-11-13T23:02:39Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 446,
-        "closed_at": "2026-11-06T15:27:28Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3000,16 +2942,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 475,
-        "closed_at": "2026-11-06T06:13:59Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 485,
-        "closed_at": "2026-11-06T15:21:56Z",
-        "closer": "prioritise"
-      },
-      {
         "number": 490,
         "closed_at": "2026-11-13T11:11:43Z",
         "closer": "close-on-evidence"
@@ -3020,38 +2952,13 @@
         "closer": "prioritise"
       },
       {
-        "number": 508,
-        "closed_at": "2026-11-06T06:13:56Z",
-        "closer": "prioritise"
-      },
-      {
         "number": 513,
         "closed_at": "2026-11-07T14:38:16Z",
         "closer": "close-on-evidence"
       },
       {
-        "number": 518,
-        "closed_at": "2026-11-06T18:32:25Z",
-        "closer": "other"
-      },
-      {
-        "number": 523,
-        "closed_at": "2026-11-06T06:14:52Z",
-        "closer": "prioritise"
-      },
-      {
         "number": 528,
         "closed_at": "2026-11-09T12:10:47Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 553,
-        "closed_at": "2026-11-06T15:21:51Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 557,
-        "closed_at": "2026-11-06T15:21:48Z",
         "closer": "prioritise"
       },
       {
@@ -3110,26 +3017,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 610,
-        "closed_at": "2026-11-06T06:13:54Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 618,
-        "closed_at": "2026-11-06T06:13:51Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 628,
-        "closed_at": "2026-11-06T06:13:49Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 644,
-        "closed_at": "2026-11-06T15:21:46Z",
-        "closer": "prioritise"
-      },
-      {
         "number": 666,
         "closed_at": "2026-11-25T17:51:43Z",
         "closer": "close-on-evidence"
@@ -3158,16 +3045,6 @@
         "number": 726,
         "closed_at": "2026-11-08T20:59:38Z",
         "closer": "prioritise"
-      },
-      {
-        "number": 727,
-        "closed_at": "2026-11-06T15:21:43Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 731,
-        "closed_at": "2026-11-06T04:05:13Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 732,
@@ -4613,14 +4490,19 @@
         "number": 1680,
         "closed_at": "2026-12-03T15:20:24Z",
         "closer": "main-red-report"
+      },
+      {
+        "number": 1684,
+        "closed_at": "2026-12-03T23:12:03Z",
+        "closer": "main-red-report"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 59,
+          "merged": 58,
           "median_h": 0.4,
           "p90_h": 2.5,
           "max_h": 154.6,
@@ -4736,7 +4618,7 @@
           ]
         },
         "28d": {
-          "merged": 367,
+          "merged": 366,
           "median_h": 0.5,
           "p90_h": 11.4,
           "max_h": 154.6,
@@ -4857,12 +4739,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-06",
-          "merged": 9,
-          "median_h": 0.5,
-          "max_h": 58.9
-        },
         {
           "date": "2026-11-07",
           "merged": 16,
@@ -5021,37 +4897,28 @@
         },
         {
           "date": "2026-12-03",
-          "merged": 3,
-          "median_h": 0.3,
+          "merged": 4,
+          "median_h": 0.4,
           "max_h": 26.6
+        },
+        {
+          "date": "2026-12-04",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 29.6,
+          "age_h": 35.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "29.6h waiting for gates to start",
+            "reason": "35.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 29.6
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
-        },
-        {
-          "number": 1686,
-          "title": "#1518 item 2: scope-diff wiring test executes the workflow line against a real rename",
-          "age_h": 0.3,
-          "waiting_on": "merge",
-          "why": {
-            "reason": "no single wait stood out",
-            "primary": "other",
-            "hours": {
-              "no_gates": 0.3
+              "no_gates": 35.0
             },
             "qa_fails": 0,
             "pushes": 1
