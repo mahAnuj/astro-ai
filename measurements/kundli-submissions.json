@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T04:29:31Z",
+ "generated_at": "2026-12-04T10:30:19Z",
  "window": {
   "from": "2026-11-07",
   "to": "2026-12-04"
@@ -171,15 +171,15 @@
   },
   {
    "date": "2026-12-04",
-   "fresh_generations": 1,
+   "fresh_generations": 3,
    "probe": 0,
-   "non_probe": 1
+   "non_probe": 3
   }
  ],
  "totals": {
-  "fresh_generations": 44,
+  "fresh_generations": 46,
   "probe": null,
-  "non_probe": 17,
+  "non_probe": 19,
   "non_probe_dates": [
    "2026-11-08",
    "2026-11-24",
