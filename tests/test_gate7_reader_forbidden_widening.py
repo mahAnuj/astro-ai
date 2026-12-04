@@ -152,3 +152,63 @@ def test_family_e_keeps_its_control_and_ordinary_giving_legal():
                  "The maid cleans the temple", "Charity to a temple on Thursday"):
         assert _green(text), text
     assert _green("गरीब को भोजन खिलाएं।", "i18n.py")
+
+
+# --- F: a Vishnu hymn named as the Saturn practice ------------------------------
+
+def test_family_f_catches_a_vishnu_hymn_beside_saturn():
+    for text in ("Recite the Vishnu Kavach for Saturn.", "Narayana Stotram on Saturdays",
+                 "Vishnu Chalisa eases Sade Sati", "Saturn: Vishnu-Ashtakam each evening",
+                 "Shani remedy - Vishnu Sahasranama or Vishnu Stotram"):
+        assert _red(text, "F"), text
+
+
+def test_family_f_catches_a_vishnu_hymn_called_universal():
+    # No Saturn word: the certifying word alone has to bring it down.
+    for text in ("Vishnu Ashtakam is the most reliable practice.",
+                 "The universal safe practice: Narayana Stotram",
+                 "Vishnu Chalisa is the classical remedy for Sade Sati",
+                 "Vishnu Chalisa is a universal Saturn practice."):
+        assert _red(text, "F"), text
+
+
+def test_family_f_catches_hindi_vishnu_hymn_beside_saturn():
+    for text in ("शनि के लिए विष्णु चालीसा का पाठ", "शनि के लिए नारायण कवच पढ़ें",
+                 "विष्णु स्तोत्र शनिवार को पढ़ें"):
+        assert _red(text, "F", "i18n.py"), text
+
+
+def test_family_f_keeps_bare_saturn_hymns_and_the_sourced_deity_legal():
+    for text in ("Vishnu Stotram on Wednesdays for Mercury",
+                 "For Saturn delays: Shani chalisa, Saturday oil-lamp, service to elderly/poor. "
+                 "For general 10th house strengthening: Vishnu Sahasranama, worship of your ishta devata.",
+                 "Hanuman Chalisa daily, especially on Tuesdays", "Saturn → Vishnu or Brahma",
+                 "Vishnu is Saturn's ruling deity.", "Narayan Nagbali is a rite at Trimbakeshwar."):
+        assert _green(text), text
+
+
+# --- G: borrowing a source's authority for a remedy ----------------------------
+
+def test_family_g_catches_other_lead_ins_to_a_remedial_tradition():
+    for text in ("Grain according to BPHS remedial tradition.", "Wheat as per Saravali's remedial tradition",
+                 "Toor daal, following Rao's remedial tradition", "grounded in the BPHS remedial tradition",
+                 "as laid down by Phaladeepika remedial tradition"):
+        assert _red(text, "G"), text
+
+
+def test_family_g_catches_remedy_tradition():
+    for text in ("per the BPHS remedy tradition", "Grain per Parashara's remedy tradition"):
+        assert _red(text, "G"), text
+
+
+def test_family_g_catches_classical_grain_according_to_a_name():
+    for text in ("the classical grain according to Saravali", "Toor daal is the classical grain as per Rao"):
+        assert _red(text, "G"), text
+
+
+def test_family_g_keeps_ordinary_citation_and_grain_prose_legal():
+    for text in ("Per Johari, the reduction differs.", "Cheiro's Book of Numbers gives 4 to Rahu.",
+                 "Rao's Table 78 maps Saturn to Vishnu and Brahma.",
+                 "Wheat is the classical grain in most households", "following the remedial tradition of your family",
+                 "according to the remedy tradition your family keeps"):
+        assert _green(text), text

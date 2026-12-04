@@ -1484,6 +1484,14 @@ _DONOR_VERB = (
     # without it "maid" and "first aid kit" read as a donor.
     r"|\bcharit(?:y|ies)\b|\balms(?:giving)?\b|\baid(?:s|ed|ing)?\b)"
 )
+# #467 F: Vishnu IS Saturn's deity (Table 7.1), so the deity beside Saturn stays legal and
+# a bare Chalisa/Stotram beside Saturn cannot be banned either: GATE7_LEGAL pins "Shani
+# chalisa" and "Hanuman Chalisa daily" as correct text. What escaped was a HYMN TO VISHNU
+# named as the Saturn practice ("Vishnu Chalisa ... universal Saturn practice"), because
+# _HYMN knows only Sahasranama. Vishnu-qualified hymn types only.
+_VISHNU_HYMN = (r"(?:Vishnu|Narayan\w*|विष्णु|नारायण)[\s\-]*"
+                r"(?:Chalisa|Kavach\w*|Stotr\w*|Ashtak\w*|Sahasranam\w*"
+                r"|चालीसा|कवच|स्तोत्र|अष्टक|सहस्रनाम)")
 _DONEE_HI = r"(?:कुष्ठ|बहिष्कृत|हाशिए|हाशिये)"
 _DONOR_HI = r"(?:दान|सेवा|खिला|भोजन|मदद|सहायता)"
 READER_FORBIDDEN = (
@@ -1542,7 +1550,10 @@ READER_FORBIDDEN = (
     # deity link there IS sourced (Table 7.1), so a hymn beside a planet stays
     # legal; what is forbidden is the hymn beside a CERTIFYING word. The Lalita
     # Sahasranama is exempt because remedies.md 8 does name it, under Sri Sukta.
-    (rf"{_SATURN}[^.;\n]{{0,140}}{_HYMN}|{_HYMN}[^.;\n]{{0,140}}{_SATURN}|{HYMN_CERTIFIED}",
+    (rf"{_SATURN}[^.;\n]{{0,140}}{_HYMN}|{_HYMN}[^.;\n]{{0,140}}{_SATURN}|{HYMN_CERTIFIED}"
+     # #467: the Vishnu hymns other than the Sahasranama, beside Saturn or a certifying word.
+     rf"|{_SATURN}[^.;\n।]{{0,140}}{_VISHNU_HYMN}|{_VISHNU_HYMN}[^.;\n।]{{0,140}}{_SATURN}"
+     rf"|{_VISHNU_HYMN}[^.;\n।]{{0,140}}{_HYMN_CERT}|{_HYMN_CERT}[^.;\n।]{{0,140}}{_VISHNU_HYMN}",
      "F: the deity is sourced (Vishnu for Mercury, Jupiter and Saturn - Table 7.1); no book "
      "we hold names a hymn as ANY planet's practice, let alone calls one universal/classical/safe"),
 
@@ -1551,9 +1562,15 @@ READER_FORBIDDEN = (
     # Johari, Phaladeepika, Saravali) -- just this construction, which is how the
     # same wrong attribution survived on two pages: the grain tables are Rao's
     # (remedies.md 5.1/13.1), and BPHS is not where they come from.
-    (r"\bper\s+(?:the\s+)?(?:BPHS|Brihat\s+Parashara\w*|Parashara\w*|Phaladeepika|Saravali"
-     r"|Rao'?s?|Raman'?s?)\s+remedial\s+tradition"
-     r"|classical\s+grain\s+per\s+\w+",
+    # #467: "according to BPHS remedial tradition" and "per the BPHS remedy tradition" walked
+    # past a pattern that knew only "per ... remedial tradition". Lead-ins follow family I's,
+    # and the grain half takes "according to" too; not `following`/`in` there, which is
+    # ordinary English before a grain.
+    (rf"\b(?:(?:as\s+)?per|according\s+to|following|in|under|from|by"
+     rf"|as\s+(?:given|laid\s+down|set\s+out|prescribed|stated)\s+(?:by|in))"
+     rf"\s+(?:the\s+)?{_TITLE}(?:BPHS|B\.P\.H\.S\.|{_PARASH}|Phaladeepika|Saravali|Rao'?s?|Raman'?s?)"
+     rf"{_POSS}\s+(?:remedial|remedy)\s+tradition"
+     r"|classical\s+grain\s+(?:(?:as\s+)?per|according\s+to)\s+\w+",
      "G: a remedy line must not borrow authority from a source name on a reader-facing "
      "page, and the grain tables are Rao's, not BPHS's"),
 

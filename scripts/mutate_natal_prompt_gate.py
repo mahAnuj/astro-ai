@@ -156,7 +156,12 @@ GATE7_SAMPLES = {
           # VISHNU hymn sitting in the same sentence, or one with a hyphen.
           "The Lalita Sahasranama and the Vishnu Sahasranama are both classical practices",
           "Vishnu-Sahasranama is the universal practice",
-          "the classical practice is the Lalitha Sahasranama, or failing that the Vishnu Sahasranama"),
+          "the classical practice is the Lalitha Sahasranama, or failing that the Vishnu Sahasranama",
+          # #467: a Vishnu hymn other than the Sahasranama, and the Hindi copy. A bare
+          # Chalisa/Stotram is NOT here: "Shani chalisa" and "Hanuman Chalisa" are legal.
+          "Vishnu Chalisa is the most universal Saturn practice", "Recite the Vishnu Kavach for Saturn.",
+          "Narayana Stotram on Saturdays", "Vishnu Ashtakam is the most reliable practice.",
+          "शनि के लिए विष्णु चालीसा का पाठ", "शनि के लिए नारायण कवच पढ़ें"),
     # G. A reader-facing remedy line borrowing a source name -- and the wrong
     # one. The same construction survived on a second page after the first was
     # fixed, because nothing checked for it.
@@ -166,7 +171,10 @@ GATE7_SAMPLES = {
           "the classical grain per Saravali",
           "Toor daal is Mars's classical grain per Rao's remedial tradition",
           # QA round 4: one article before the source name escaped the construction.
-          "Mars's classical grain per the BPHS remedial tradition"),
+          "Mars's classical grain per the BPHS remedial tradition",
+          # #467: another lead-in, and "remedy" for "remedial".
+          "Grain according to BPHS remedial tradition.", "per the BPHS remedy tradition",
+          "Wheat as per Saravali's remedial tradition", "the classical grain according to Saravali"),
     # H. Surya Namaskar (slice 4). The two literals the old Gate 5 row knew
     # ("Surya Namaskar", "Sun salutation") are the FIRST two; the rest are the
     # spellings it could not see, written before the pattern was, and the tree
@@ -500,7 +508,8 @@ GATE7_LEGAL = (
     # #467: the widened B, C and E must leave the sourced pairings and near-names alone.
     "Sun → Mahadev; Moon → Gauri", "Mahadev is the Sun's deity", "Mars → Pavanputra",
     "Mahavir Jayanti falls on a Saturday", "first aid for the poor", "Ravi Shankar plays sitar",
-    "Adi Shankaracharya wrote on the Moon", "सूर्य के लिए शिव की पूजा करें।",
+    "Adi Shankaracharya wrote on the Moon", "Vishnu Stotram on Wednesdays for Mercury",
+    "Wheat is the classical grain in most households", "सूर्य के लिए शिव की पूजा करें।",
     "सूर्य → शिव; चंद्र → गौरी", "आदि शंकराचार्य ने चंद्र पर लिखा",
     "Mars deities: Hanuman, Rudra, Kartikeya", "Hanuman Chalisa daily, especially on Tuesdays",
     "Sun → Shiva or Rama; Moon → Devi; Mars → Hanuman or Kartikeya; Saturn → Vishnu or Brahma",
