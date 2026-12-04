@@ -85,8 +85,11 @@ surname versus deity, and the Sun lookahead restates `remedies.md` §7.1 (Sun is
   करें`, the same with `तथा`, `चंद्रमा ... महादेव ...`, `... सूर्य के लिए शिव की पूजा`, `चंद्र: शिव
   की उपासना और सूर्य के लिए राम`, `चंद्र -> शिव और सूर्य के लिए राम`). The rule is now: only an
   optional `की पूजा` / `की उपासना` may sit between the name and `सूर्य के लिए`
-  (`(?!(?:\s*की\s*(?:पूजा|उपासना))?\s*सूर्य\s*के\s*लिए)`). A verb or a conjunction (करें, और, तथा)
-  means `सूर्य के लिए` opens the next clause. Measured: those six are red again; the bare
+  (`(?!(?:[ \t]*की[ \t]*(?:पूजा|उपासना))?[ \t]*सूर्य[ \t]*के[ \t]*लिए)`). A verb or a conjunction
+  (करें, और, तथा) means `सूर्य के लिए` opens the next clause. **The lookahead is same-line** (`[ \t]`,
+  never `\s`, as in the English twin): the Moon window stops at a line break, so `चंद्र के लिए शिव की
+  पूजा` / newline / `सूर्य के लिए राम की पूजा` and the same across two `<li>` items are red. QA found the
+  `\s` form green on c3a869f3 (red on origin/main). Measured: the six sentences above are red again; the bare
   `चंद्र के लिए शिव की पूजा सूर्य के लिए` and both #1707 Hindi legal samples stay green.
 
 Stated fail-opens:
@@ -102,6 +105,12 @@ Stated fail-opens:
   blind spot). Hindi `चंद्र के लिए शिव की पूजा सूर्य के लिए` is now green: in Hindi word order
   `सूर्य के लिए` after the name can open the next clause. No live i18n or template text uses either
   shape (Gate 7: 0 hits in 5,837 units), so only hypothetical output is exposed.
+- **Found by QA on c3a869f3.** (a) A no-connector run-on `चंद्र के लिए शिव की पूजा सूर्य के लिए राम` is
+  accepted green as the bare shape above (nothing between the name and `सूर्य के लिए` to tell the two
+  clauses apart). (b) The gate blanks tags to spaces (`_blank_tags`), so two adjacent elements with no
+  newline between them (`<li>चंद्र के लिए शिव</li><li>सूर्य के लिए राम</li>`, and the English
+  `<li>Moon -> Shiva</li><li>for the Sun: Rama</li>`) can read as one line and go green; with a newline
+  between the elements they are red in both languages.
 - The honorifics are case-sensitive (`Shankar BHAGWAN`, `Shankar Bhagwanji` stay green), and
   `Shiva Ji for the Sun` / `Shankar Bhagwan for the Sun` stay red (conservative false reds).
 - Correction to the sentence above: Lord and Bhagwan appear in the gate only as an optional prefix

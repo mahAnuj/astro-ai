@@ -189,8 +189,13 @@ def test_family_b_for_the_sun_exception_is_tight():
                  "चंद्रमा के लिए महादेव की पूजा करें और सूर्य के लिए राम की पूजा",
                  "चंद्र के लिए शिव की पूजा करें और सूर्य के लिए शिव की पूजा",
                  "चंद्र: शिव की उपासना और सूर्य के लिए राम",
-                 "चंद्र -> शिव और सूर्य के लिए राम"):
+                 "चंद्र -> शिव और सूर्य के लिए राम",
+                 # the Moon window stops at a line break, so the lookahead must too (QA, c3a869f3)
+                 "चंद्र के लिए शिव की पूजा\nसूर्य के लिए राम की पूजा",
+                 "चंद्र के लिए शिव\n\nसूर्य के लिए राम",
+                 gate._blank_tags("<li>चंद्र के लिए शिव की पूजा</li>\n<li>सूर्य के लिए राम की पूजा</li>")):
         assert _red(text, "B", "i18n.py"), text
+    assert _red("Moon -> Shiva\nfor the Sun: Rama", "B")
 
 
 def test_family_b_hindi_has_a_shiva_before_the_moon_shape():

@@ -1483,7 +1483,9 @@ _SUN = r"(?:Sun|Surya)\b"
 # only the object marker and puja/upasana may sit between them: a verb or a conjunction
 # (करें, और, तथा) means सूर्य के लिए opens the NEXT clause and Shiva was the Moon's.
 _NOT_FOR_SUN = rf"(?!\w*[ \t]+for[ \t]+(?:the[ \t]+)?{_SUN})"
-_NOT_FOR_SUN_HI = r"(?!(?:\s*की\s*(?:पूजा|उपासना))?\s*सूर्य\s*के\s*लिए)"
+# Same line only ([ \t], never \s): the Moon window stops at a newline, so a सूर्य के लिए on the
+# next line or <li> is a new sentence, not this name's (QA, c3a869f3).
+_NOT_FOR_SUN_HI = r"(?!(?:[ \t]*की[ \t]*(?:पूजा|उपासना))?[ \t]*सूर्य[ \t]*के[ \t]*लिए)"
 _MILK_HI = r"(?:दूध|दुग्ध)"
 _HANU = (r"(?:Hanuman|Bajrang\w*|Maruti|Anjaneya|हनुमान"
          r"|Pavan[\s-]*putra|Pawan[\s-]*putra|Sankat[\s-]*mochan|Anjani[\s-]*(?:putra|suta|nandan)"
