@@ -114,7 +114,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Concepts",
         hero_image="/static/learn/vimshottari-dasha-explained/hero.svg",
         read_time="10 min",
-        related=("rahu-mahadasha-ketu-antardasha", "sun-mahadasha", "shani-saturn"),
+        related=("rahu-mahadasha-ketu-antardasha", "sun-mahadasha", "shani-saturn", "chandra-moon-in-vedic-astrology"),
         faqs=(
             {
                 "q": "How is Vimshottari Dasha calculated?",
@@ -246,7 +246,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Grahas",
         hero_image="/static/learn/guru-jupiter-in-vedic-astrology/hero.svg",
         read_time="11 min",
-        related=("the-9-grahas-overview", "surya-sun-in-vedic-astrology", "shani-saturn", "gochar-2027-planetary-transits"),
+        related=("the-9-grahas-overview", "surya-sun-in-vedic-astrology", "shani-saturn", "gochar-2027-planetary-transits", "santan-prapti-children-in-kundli"),
         faqs=(
             {
                 "q": "Why is Jupiter called the 'Great Benefic'?",
@@ -602,7 +602,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Concepts",
         hero_image="/static/learn/kundali-matching-ashtakoot-guna-milan/hero.svg",
         read_time="11 min",
-        related=("manglik-dosh", "shukra-venus-in-vedic-astrology", "guru-jupiter-in-vedic-astrology"),
+        related=("manglik-dosh", "shukra-venus-in-vedic-astrology", "guru-jupiter-in-vedic-astrology", "chandra-moon-in-vedic-astrology"),
         faqs=(
             {
                 "q": "What is Ashtakoot Guna Milan?",
@@ -968,7 +968,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Nakshatras",
         hero_image="/static/learn/krittika-nakshatra/hero.svg",
         read_time="7 min",
-        related=("ashwini-nakshatra", "bharani-nakshatra", "surya-sun-in-vedic-astrology"),
+        related=("ashwini-nakshatra", "bharani-nakshatra", "surya-sun-in-vedic-astrology", "pushya-nakshatra"),
         faqs=(
             {
                 "q": "How do I know if I have Moon in Krittika nakshatra?",
@@ -1009,7 +1009,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Remedies",
         hero_image="/static/learn/jupiter-remedies/hero.svg",
         read_time="12 min",
-        related=("saturn-remedies", "guru-jupiter-in-vedic-astrology", "gajakesari-yoga"),
+        related=("saturn-remedies", "guru-jupiter-in-vedic-astrology", "gajakesari-yoga", "santan-prapti-children-in-kundli"),
         faqs=(
             {
                 "q": "Is yellow sapphire safe to wear for anyone?",
@@ -2150,7 +2150,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Doshas",
         hero_image="/static/learn/pitru-dosh/hero.svg",
         read_time="9 min",
-        related=("kaal-sarp-dosh", "manglik-dosh", "surya-sun-in-vedic-astrology"),
+        related=("kaal-sarp-dosh", "manglik-dosh", "surya-sun-in-vedic-astrology", "santan-prapti-children-in-kundli"),
         faqs=(
             {
                 "q": "How do I know if I have Pitru Dosh in my chart?",
@@ -2238,7 +2238,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Nakshatras",
         hero_image="/static/learn/chitra-nakshatra/hero.svg",
         read_time="8 min",
-        related=("hasta-nakshatra", "mangal-mars-in-vedic-astrology", "swati-nakshatra"),
+        related=("hasta-nakshatra", "mangal-mars-in-vedic-astrology", "swati-nakshatra", "pushya-nakshatra"),
         faqs=(
             {
                 "q": "How do I know if I have Moon in Chitra nakshatra?",
