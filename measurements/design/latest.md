@@ -1,54 +1,63 @@
-# Design audit: shubhagya.com, 2026-11-27
+# Design audit — shubhagya.com — 2026-12-04
 
-Live build `7b0ee2f` (/health `build_sha` matches HEAD). Stylesheet check: the live `app.css` hash `963961b6` equals the tree's, and the pages reference `?v=963961b6`. There is no stale-CSS repeat of #253.
+Audited live, not the templates. Production `/health` reports `build_sha 461c4cc`, which is the current `main` HEAD. Screenshots came from headless Chromium at 375 px wide.
 
-**Chief guidance:** `measurements/sync/chief-guidance.md` (2026-11-25) has no Design row. There was no instruction to follow or refuse. Its growth bias (#1076, #1107, #1065, #1430) is SEO work, not design.
+**Chief guidance.** The design row of `measurements/sync/chief-guidance.md` reads "on-objective / not due / None". It carries no instruction, so nothing conflicted and nothing was overridden.
 
-**Method limits:**
-- Screenshots came from headless Chromium at 375x667. I did not run desktop or tablet widths.
-- I did not measure contrast numerically; the `verify_contrast.py` gate covers templates only.
-- I filed no performance finding.
+**Does it work?** Yes. `/`, `/kundli`, `/matching` and `/numerology` return 200 in 0.6–0.7 s. `/learn` returns a 308 to `/learn/`, which returns 200. No 5xx, so there is no Engineering bug to route (#266 is not showing).
 
-## Works-check (before any design claim)
-| Page | HTTP | Time |
-|---|---|---|
-| / | 200 | 0.60s |
-| /kundli | 200 | 0.78s |
-| /matching | 200 | 0.54s |
-| /numerology | 200 | 0.72s |
-| /learn | 308 to /learn/ (200) | 0.32s |
+**Stale-stylesheet check (#253).** The page references `/static/css/app.css?v=47035029`, a content-hash version. The live file is byte-identical to `src/astro_ai/static/css/app.css` in the tree. It is served with `cache-control: public, max-age=31536000, immutable`. HTML is `no-store`. Returning visitors cannot be stuck on an old stylesheet while that holds.
 
-No 503s and no Engineering bugs to hand over. I did not submit the forms, so the Groq-backed result paths are untested. The /learn 308 is already in #1107.
+**Result: 0 new issues filed, 1 evidence comment on an existing issue.** I found nothing I could back with a number. The labels `ui`, `skill:ui-fixer` and `design-proposal` did not appear in `gh label list` output, so I did not file for that reason as well.
 
-## /
-- **Saw:** the birth-details form is first, with the panchang strip above it. The H1 falls below the fold at 375x667. The Name field is autofocused.
-- **Filed:** nothing new. Autofocus is already #1269.
-- **Rejected:** moving the H1 above the form. I have no CTR or funnel number to beat, and the page leads with the form on purpose. This is the #244 trap.
+**Limits of this audit.** I did not measure contrast ratios; `verify_contrast.py` is the gate for that. The 375 px view was captured at one viewport height only. Rival coverage is thin: astrosage.com/free/kundli.asp returned 404 and astro-seek.com returned 403, so nothing is claimed from those two. Only drikpanchang.com and the astrosage.com homepage were fetched.
 
-## /kundli
-- **Saw:** a clean single card, with labelled fields about 293px wide. The H1 is three lines but readable.
+## `/` (home)
+- **Saw (375 px):**
+  - The Rahu Kaal / Abhijit / Tithi strip sits at the top and the birth-details form sits above the H1.
+  - The primary CTA is "Get my free Kundli instantly →", a dark button with good contrast.
+  - The stats tiles are readable and the bottom tab bar is clear.
+  - The Name field is autofocused and shows a focus ring.
+- **Filed:** nothing new. The autofocus problem is #1269 (open, not fixed). I commented on it with the live evidence.
+- **Rejected:**
+  - A hero redesign. The home page ranks and I have no CTR or funnel number to beat. #244 warns against exactly this.
+  - Reordering the form below the H1. Form-first looks deliberate, and #198 and #1269 already own that area.
+  - The "78 explainers / Sidereal Lahiri" tiles as vanity. There is no metric to test them against.
+- **Rival:** drikpanchang.com (https://www.drikpanchang.com/) leads with a full panchang summary (tithi, nakshatra, yoga, karana, festival) under a title, then tool grids. We already put a compact version of this in the top strip, so there is no gap to file.
+
+## `/kundli`
+- **Saw (375 px):** the H1 is followed by a four-field form (Name optional, date, time, place), a clear CTA and a helper line about birth-time accuracy.
+  - Layout and spacing are clean.
+  - The intro paragraph below the form is centered at body size across about 8 lines. Left-aligned would read slightly easier, but that is polish with no measurable effect.
 - **Filed:** nothing.
-- **Rival:** AstroSage (https://astrosage.com/kundli/, fetched; /free/kundli.asp returned 404) shows a long nav block first, a "Kundli" H1, then a form with Gender, a Day/Month/Year split, Hrs/Min/Sec, and hidden advanced settings (ayanamsa, chart style, KP number). Our form has four fields, a privacy line under the title, and a "free instantly" button. We already do better on friction. AstroSage's one edge is exposing ayanamsa and chart style. That is a product decision, not a design one, so I filed nothing.
+- **Rejected:**
+  - An "I don't know my birth time" control. The need is real: the helper text says "ask family", and the only fallback copy sits in `kundli_landing.html:146` (noon convention, unreliable ascendant). Adding a control would change what chart gets computed, which is a product and rule decision for Backend, Product and `astro-auditor`. It is not a UI fix. astrosage.com's homepage form (Name, Sex, Date, Time, Place, plus advanced settings) has no such control either, so there is no rival evidence that it matters. Worth `product-manager` considering if funnel data shows drop-off at the time field.
+  - Centering-alignment polish, for lack of a metric.
+- **Rival:** astrosage.com (https://www.astrosage.com/) puts a Name / Sex / Date / Time / Place form on the homepage, with place entry that requires at least 3 characters. We ask for one field fewer (no Sex). Our form is simpler and the "Advanced Settings" block is something we should not copy.
 
-## /matching
-- **Saw:** two nested bordered cards, so the inputs are about 290px wide. Name is autofocused, which opens the keyboard over the form.
-- **Filed:** #1529 (`ui`, `skill:ui-fixer`). It flattens the inner card below `sm`. The metric is form-start to submit rate at 375px. I told it to wait for #1076, the position 4.2 to 7.8 drop, so the two are not confused.
-- **Rejected:** a wizard that splits Person 1 and Person 2. That is a redesign of a page whose ranking is already falling, with no baseline.
+## `/matching`
+- **Saw (375 px):** two stacked person blocks with a heart divider, a clear CTA, and an H1 with an "eight-fold, max 36" subtitle. The Name field is autofocused here too, and the keyboard would push the content up. Spacing is consistent. The form is long on a phone (8 fields), which is inherent to the task.
+- **Filed:** nothing new. The autofocus is covered by #1269.
+- **Rejected:** a collapsible "Person 2". It would add interaction cost and there is no drop-off number showing people abandon at Person 2.
 
-## /numerology
-- **Saw:** a yellow "modern Western tradition, not classical Jyotish" notice above the H1, then the form.
+## `/numerology`
+- **Saw (375 px):**
+  - The yellow "Numerology is a modern Western tradition, not classical Vedic Jyotish" note sits above the H1 and pushes the title and form down by about 150 px.
+  - The form has two fields and a clear CTA.
+  - The explainer card below is readable.
 - **Filed:** nothing.
-- **Rejected:** moving or shrinking the notice. It is an authenticity disclosure tied to the "100% true" objective. A conversion gain does not outweigh it.
-- **Noted, not measured:** the grey subtitle on cream looks light. I did not compute a ratio. Run `verify_contrast.py` before anyone files it.
+- **Rejected:** moving or shrinking the disclosure. It is the honesty note chief and the owner care about, and the page is not a measured problem. Moving it would need chief's agreement and a number.
 
-## /learn
-- **Saw:** a dark hero, a search box, and category chips with counts (77 articles). Good. The mobile bottom nav overlaps the chip row at the fold, which is normal for a scrollable page.
+## `/learn`
+- **Saw (375 px):**
+  - A dark hero, a search box, and nine category chips that wrap to 4 rows.
+  - A single-column list of 78 cards, each with an SVG hero.
+  - All 79 images use `loading="lazy"`. The page is 290 KB raw and 58 KB gzipped. Alt text is present on every image.
+  - The images have no `width`/`height` attributes. I did not measure layout shift and the cards may reserve their own height, so I make no claim there.
 - **Filed:** nothing.
-- **Rival:** Drik Panchang (https://www.drikpanchang.com/, fetched) leads with a live clock and today's panchang, and uses a grouped side menu for tools. Our home panchang strip does a smaller version of the same. Nothing to copy beyond what exists.
+- **Rejected:**
+  - Making the chips a single horizontally scrolled row. It would save about 130 px before the first card, but it is a visible restructuring of a page that already ranks, and I have no CTR or scroll-depth number.
+  - Adding `width`/`height` to images, because there is no CLS measurement behind it.
 
-## Site-wide
-- **Filed:** #1530 (`ui`, `skill:ui-fixer`). The bottom-nav "Ask" icon is a fullwidth "？" (U+FF1F). It renders as an empty box in headless Linux Chromium and depends on a CJK font fallback. Real-device impact is unknown, and the issue says so.
-
-## Not filed
-- No `design-proposal`: no finding needs a human eye without a CTR or funnel baseline.
-- Rival comparison covered two sites (Drik Panchang and AstroSage). I did not fetch others.
+## Next time
+The design lead needs one funnel number to file anything useful. The analyst's GA4 data on form-start rate per page, split by mobile, would let the autofocus test in #1269 and any `/kundli` time-field test be sized properly.
