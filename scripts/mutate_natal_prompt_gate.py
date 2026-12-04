@@ -89,7 +89,14 @@ GATE7_SAMPLES = {
           "offer milk to Shivling", "pour milk over a Shivalinga", "offer white flowers or milk at Shiva temples",
           "water/milk offerings to Shiva", "milk (abhishek) to the Shivalinga",
           "Moon is a deep devotee of Shiva", "Moon (Chandra) Remedies: Shiva Puja", "Moon → Shiva",
-          "Shiva abhishek every Monday with cow milk"),
+          "Shiva abhishek every Monday with cow milk",
+          # #467: the epithets, the comma after "Moon", Shiva before "for the Moon", and
+          # Devanagari. The first escaped at d72ace9 although `Mahadev` is Shiva.
+          "For the Moon, worship Mahadev on Mondays.", "For the Moon, worship Shiva on Mondays.",
+          "Worship Shiva for the Moon.", "Pour milk to Mahadev on Mondays", "Moon → Shankar",
+          "Moon (Chandra) Remedies: Bholenath puja",
+          "चंद्र के लिए शिव को दूध चढ़ाएं", "चंद्र के लिए शिव की पूजा करें।",
+          "चंद्र के लिए, महादेव की पूजा करें।", "शिव को दूध चढ़ाएं।"),
     "C": ("Hanuman is the only deity classical texts say can intercede with Shani",
           "Saturn → Hanuman", "Hanuman Chalisa on Saturdays", "Bajrangbali for Sade Sati",
           "Hanuman is Shani's protector", "Daily Hanuman worship to ease Saturn",
@@ -97,7 +104,11 @@ GATE7_SAMPLES = {
           # the first run's window stopped at a full stop and missed both of these
           "Hanuman Chalisa is a 40-verse hymn. Recited daily, especially Tuesdays and Saturdays.",
           "Any priest selling a Shani nivaran puja is selling anxiety. Mantras + Chalisa + Hanuman worship cost nothing.",
-          "हनुमान चालीसा एक स्तोत्र है। इसे शनिवार को पढ़ें।"),
+          "हनुमान चालीसा एक स्तोत्र है। इसे शनिवार को पढ़ें।",
+          # #467: Hanuman under his other names, and in Devanagari.
+          "For Saturn, pray to Pavanputra every week.", "Sankat Mochan on Saturdays",
+          "Anjaniputra for Sade Sati", "Mahaveer for Shani",
+          "शनि के लिए बजरंगबली की पूजा करें", "शनि के लिए संकट मोचन का पाठ"),
     "D": ("Donate blankets, sesame oil, or grey cloth", "sesame-oil lamp", "Sesame  Oil", "til oil",
           "teel-oil", "Til ka tel", "gingelly oil", "तिल का तेल"),
     "E": ("Serve outsiders", "service to outsiders", "serving the marginalised",
@@ -108,7 +119,10 @@ GATE7_SAMPLES = {
           # sweep passed. The nouns, not the verbs, were the gap.
           "Offer to lepers, outcasts, or homeless on Saturday sunset.",
           "Donations to leper colonies are classical Saturn remedies",
-          "serve the outcastes on a Saturday"),
+          "serve the outcastes on a Saturday",
+          # #467: the donor is a noun, not a verb, and the Hindi copy.
+          "Charity to lepers on Saturday is advised.", "Alms for the outcasts",
+          "कुष्ठ रोगियों को दान दें", "हाशिए पर रहने वालों की सेवा करें"),
     # F. Introduced by this slice while retiring family C: Vishnu is Saturn's
     # deity (Table 7.1) and that part is right, but a HYMN was then named as the
     # practice and RANKED, in nine reader-facing places. One sentence apart is
@@ -483,6 +497,11 @@ GATE7_SAMPLES = {
 # tables, Shiva as the Sun's deity, and the Kaal Sarp practices (a different,
 # out-of-slice practice - not Moon -> Shiva) are all legal.
 GATE7_LEGAL = (
+    # #467: the widened B, C and E must leave the sourced pairings and near-names alone.
+    "Sun → Mahadev; Moon → Gauri", "Mahadev is the Sun's deity", "Mars → Pavanputra",
+    "Mahavir Jayanti falls on a Saturday", "first aid for the poor", "Ravi Shankar plays sitar",
+    "Adi Shankaracharya wrote on the Moon", "सूर्य के लिए शिव की पूजा करें।",
+    "सूर्य → शिव; चंद्र → गौरी", "आदि शंकराचार्य ने चंद्र पर लिखा",
     "Mars deities: Hanuman, Rudra, Kartikeya", "Hanuman Chalisa daily, especially on Tuesdays",
     "Sun → Shiva or Rama; Moon → Devi; Mars → Hanuman or Kartikeya; Saturn → Vishnu or Brahma",
     "Sun → Shiva, Moon → Devi, Mars → Hanuman, Saturn → Vishnu",

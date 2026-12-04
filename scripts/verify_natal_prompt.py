@@ -1443,7 +1443,28 @@ SRC = REPO_ROOT / "src" / "astro_ai"
 # literals that were found (QA measured 17 of 38 spelling variants slipping
 # past the first Gate 5 patterns): hyphen/space-agnostic, singular/plural,
 # Devanagari where i18n.py carries a Hindi copy.
-_HANU = r"(?:Hanuman|Bajrang\w*|Maruti|Anjaneya|हनुमान)"
+# #467: the retired claims came back under epithets and in Devanagari, and a family
+# keyed on the one famous name missed them. Every list below restates remedies.md 7.1
+# (the planet-to-deity table, l.303-316): Sun -> Shiva, Moon -> Gauri/Lalita/Saraswati/
+# Krishna, Mars -> Hanuman/Rudra/Kartikeya/Narasimha, Saturn -> Vishnu/Brahma. NOT in
+# the Shiva list: Rudra (Mars's) and Parameswara (Jupiter's), which 7.1 gives to other
+# planets. NOT in the Hanuman list: Kesari (Gajakesari yoga, 34 hits) and a bare
+# Mahavir/महावीर (the Tirthankara; Mahavir Jayanti is on the festival pages).
+# Python's \b and \w stop at a Devanagari vowel sign (बजरंगबली -> बजर), so the Hindi
+# patterns use neither; _DEV is the letters-and-signs range WITHOUT the danda U+0964,
+# which `[ऀ-ॿ]` would swallow and so carry a window across a sentence end.
+# Nukta letters (कोढ़, U+095D versus U+0922 U+093C) are left out: one glyph, two spellings.
+_DEV = "\u0900-\u0963\u0966-\u097f"
+_SHIVA = (r"(?:Shiv|Mahadev|Mahadeo|Shankar(?:a|ji)?\b|Shambhu|Bhole\s*nath"
+          r"|Neel\s*kanth|Nilkanth|Nilakanth)")
+_SHIVA_HI = (rf"(?:शिव|महादेव|शंकर(?:जी)?(?![{_DEV}])|शङ्कर(?:जी)?(?![{_DEV}])|शम्भु|शंभु"
+             r"|भोलेनाथ|भोले\s*नाथ|नीलकंठ|नीलकण्ठ)")
+_MOON_HI = r"(?:चंद्र|चन्द्र)"
+_MILK_HI = r"(?:दूध|दुग्ध)"
+_HANU = (r"(?:Hanuman|Bajrang\w*|Maruti|Anjaneya|हनुमान"
+         r"|Pavan[\s-]*putra|Pawan[\s-]*putra|Sankat[\s-]*mochan|Anjani[\s-]*(?:putra|suta|nandan)"
+         r"|Maha(?:bir|vir|veer)\b(?!\s*(?:Jayanti|Swami|Jain|Tirthankar))"
+         r"|बजरंग|पवन\s*पुत्र|पवनपुत्र|संकट\s*मोचन|संकटमोचन)")
 _SATURN = r"(?:Shani|Saturn|Saturday|Sade[- ]Sati|शनि)"
 # A window must not run across an arrow or a ';' - "Mars -> Hanuman; ...;
 # Saturn -> Vishnu" is the correct table and must stay legal. Tags are blanked
@@ -1458,15 +1479,34 @@ _HANUMAN_SATURN = (
 _DONOR_VERB = (
     r"(?:serv(?:e|es|ed|ing|ice|ices)|support(?:s|ing)?|help(?:s|ing)?"
     r"|donat(?:e|es|ed|ing|ion|ions)|feed(?:s|ing)?|offer(?:s|ed|ing|ings)?"
-    r"|giv(?:e|es|ing)|gave)"
+    r"|giv(?:e|es|ing)|gave"
+    # #467: "Charity to lepers" has no donor VERB, so the noun is one too. \b on aid:
+    # without it "maid" and "first aid kit" read as a donor.
+    r"|\bcharit(?:y|ies)\b|\balms(?:giving)?\b|\baid(?:s|ed|ing)?\b)"
 )
+_DONEE_HI = r"(?:कुष्ठ|बहिष्कृत|हाशिए|हाशिये)"
+_DONOR_HI = r"(?:दान|सेवा|खिला|भोजन|मदद|सहायता)"
 READER_FORBIDDEN = (
     (r"red[- ]*lentils?|masoor|masur|मसूर",
      "A: Sun's grain is wheat, Mars's is toor daal; red lentil is in no book we hold"),
     (MILK_TO_SHIVA
-     + r"|milk\s*(?:\(abhishek\))?\s+(?:at|to|over|on)\s+(?:a\s+|the\s+)?(?:Lord\s+)?Shiv"
-     + r"|Shiv\w*\s+(?:abhishek\w*|puja)[^.;\n]{0,40}\bmilk"
-     + r"|\b(?:Moon|Chandra)\b(?:\s*(?:→|->)\s*|(?:(?!→|->)[^.\n;,]){0,40}?)\bShiv",
+     # #467: the epithets (Mahadev, Shankar, ...) and the comma. The Moon window used to
+     # stop at a comma, so "For the Moon, worship Shiva on Mondays." was green with the
+     # plain name, never mind an epithet; and "Worship Shiva for the Moon." had no
+     # Shiva-before-Moon shape at all.
+     + rf"|milk[\s-]+(?:offerings?|abhishek(?:a|am)?|bath)\s+(?:to|of|for)\s+(?:Lord\s+|Bhagwan\s+)?{_SHIVA}"
+     + rf"|(?:offer|offering|pour|pouring)\s+(?:of\s+)?milk\s+(?:to|on|over)\s+(?:Lord\s+|Bhagwan\s+)?{_SHIVA}"
+     + rf"|milk\s*(?:\(abhishek\))?\s+(?:at|to|over|on|for)\s+(?:a\s+|the\s+)?(?:Lord\s+)?{_SHIVA}"
+     + rf"|{_SHIVA}\w*\s+(?:abhishek\w*|puja)[^.;\n]{{0,40}}\bmilk"
+     + rf"|\b(?:Moon|Chandra)\b(?:\s*(?:→|->)\s*|(?:(?!→|->)[^.\n;,]){{0,40}}?)\b{_SHIVA}"
+     + rf"|\b(?:Moon|Chandra)\b\s*,\s*(?:(?!→|->)[^.\n;]){{0,40}}?\b{_SHIVA}"
+     + rf"|\b{_SHIVA}[^.;\n,]{{0,30}}?\bfor\s+(?:the\s+)?(?:Moon|Chandra)\b"
+     # Hindi (i18n.py): milk and Shiva either way round, and the Moon before Shiva with or
+     # without one comma. Windows stop at the danda; the arrow guard keeps
+     # "चंद्र -> गौरी, सूर्य -> शिव" (the table) legal, as in English.
+     + rf"|{_MILK_HI}[^.;\n।,]{{0,40}}{_SHIVA_HI}|{_SHIVA_HI}[^.;\n।,]{{0,40}}{_MILK_HI}"
+     + rf"|{_MOON_HI}(?:\s*(?:→|->)\s*|(?:(?!→|->)[^.;\n।,]){{0,40}}){_SHIVA_HI}"
+     + rf"|{_MOON_HI}(?:(?!→|->)[^.;\n।,]){{0,40}},(?:(?!→|->)[^.;\n।]){{0,40}}{_SHIVA_HI}",
      "B: Moon -> Gauri, Lalita, Saraswati, Krishna; Shiva is the Sun's (Table 78)"),
     (_HANUMAN_SATURN,
      "C: Saturn -> Vishnu, Brahma; Hanuman only via Mars with Saturnine influence "
@@ -1485,7 +1525,8 @@ READER_FORBIDDEN = (
     # this slice was filed about -- "Offer to lepers, outcasts, or homeless on
     # Saturday sunset" -- reinstated green. Widened to the whole family.
     (rf"{_DONOR_VERB}(?:\s+(?:to|of|for))?\s+(?:[\w'-]+[\s/,]+){{0,4}}?"
-     rf"(?:outsiders?|marginali[sz]ed|lepers?|outcast\w*)",
+     rf"(?:outsiders?|marginali[sz]ed|lepers?|outcast\w*)"
+     rf"|{_DONOR_HI}[^.;\n।]{{0,40}}{_DONEE_HI}|{_DONEE_HI}[^.;\n।]{{0,40}}{_DONOR_HI}",
      "E: unsourced; Rao's Rahu deed is a donation to a research organisation or a "
      "pilgrimage, and Saturn's is physical labour and manual labourers"),
 

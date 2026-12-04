@@ -1,0 +1,73 @@
+"""#467: Gate 7 (READER_FORBIDDEN) catches the retired claims under an epithet, after a
+comma and in Devanagari.
+
+2026-12-04. Each row reverts ONE fragment of the widened patterns in
+scripts/verify_natal_prompt.py and names the test in
+tests/test_gate7_reader_forbidden_widening.py that must go red. The test feeds the gate
+tiny units, so a gate that stops catching a spelling fails here and not on a live page."""
+
+_F = "scripts/verify_natal_prompt.py"
+_T = "tests/test_gate7_reader_forbidden_widening.py"
+
+MUTATIONS = [
+    ("#467 B: Mahadev and Mahadeo drop out of the Shiva list, so 'milk to Mahadev' is legal again",
+     _F,
+     'r"(?:Shiv|Mahadev|Mahadeo|Shankar(?:a|ji)?\\b|Shambhu|Bhole\\s*nath"',
+     'r"(?:Shiv|Shankar(?:a|ji)?\\b|Shambhu|Bhole\\s*nath"',
+     "test_family_b_catches_shiva_epithets"),
+    ("#467 B: the Moon window stops at a comma again, so 'For the Moon, worship Shiva' is legal",
+     _F,
+     '     + rf"|\\b(?:Moon|Chandra)\\b\\s*,\\s*(?:(?!→|->)[^.\\n;]){{0,40}}?\\b{_SHIVA}"\n',
+     '',
+     "test_family_b_catches_shiva_after_a_comma_on_the_moon"),
+    ("#467 B: no Shiva-before-'for the Moon' shape, so 'Worship Shiva for the Moon' is legal",
+     _F,
+     '     + rf"|\\b{_SHIVA}[^.;\\n,]{{0,30}}?\\bfor\\s+(?:the\\s+)?(?:Moon|Chandra)\\b"\n',
+     '',
+     "test_family_b_catches_shiva_before_for_the_moon"),
+    ("#467 B: no Hindi Moon -> Shiva, so 'चंद्र के लिए शिव की पूजा' is legal",
+     _F,
+     '     + rf"|{_MOON_HI}(?:\\s*(?:→|->)\\s*|(?:(?!→|->)[^.;\\n।,]){{0,40}}){_SHIVA_HI}"\n',
+     '',
+     "test_family_b_catches_hindi_moon_to_shiva"),
+    ("#467 B: no Hindi Moon-comma-Shiva, so 'चंद्र के लिए, महादेव की पूजा' is legal",
+     _F,
+     '+ rf"|{_MOON_HI}(?:(?!→|->)[^.;\\n।,]){{0,40}},(?:(?!→|->)[^.;\\n।]){{0,40}}{_SHIVA_HI}",',
+     ',',
+     "test_family_b_catches_hindi_moon_to_shiva"),
+    ("#467 B: no Hindi milk-and-Shiva either way round, so 'शिव को दूध चढ़ाएं' is legal",
+     _F,
+     '     + rf"|{_MILK_HI}[^.;\\n।,]{{0,40}}{_SHIVA_HI}|{_SHIVA_HI}[^.;\\n।,]{{0,40}}{_MILK_HI}"\n',
+     '',
+     "test_family_b_catches_hindi_milk_to_shiva"),
+    ("#467 C: Pavanputra, Sankat Mochan and Anjani-putra drop out of the Hanuman list",
+     _F,
+     'r"|Pavan[\\s-]*putra|Pawan[\\s-]*putra|Sankat[\\s-]*mochan|Anjani[\\s-]*(?:putra|suta|nandan)"',
+     'r""',
+     "test_family_c_catches_hanuman_epithets_for_saturn"),
+    ("#467 C: Mahavir drops out of the Hanuman list, so 'Mahavir for Saturn' is legal",
+     _F,
+     'r"|Maha(?:bir|vir|veer)\\b(?!\\s*(?:Jayanti|Swami|Jain|Tirthankar))"',
+     'r""',
+     "test_family_c_catches_hanuman_epithets_for_saturn"),
+    ("#467 C: Mahavir loses its Jayanti/Swami/Jain lookahead, so the festival page reads as Hanuman",
+     _F,
+     '\\b(?!\\s*(?:Jayanti|Swami|Jain|Tirthankar))',
+     '\\b',
+     "test_family_c_does_not_read_the_tirthankara_as_hanuman"),
+    ("#467 C: no Devanagari Hanuman epithets, so 'शनि के लिए बजरंगबली' is legal",
+     _F,
+     'r"|बजरंग|पवन\\s*पुत्र|पवनपुत्र|संकट\\s*मोचन|संकटमोचन)")',
+     'r")")',
+     "test_family_c_catches_hindi_hanuman_epithets_for_saturn"),
+    ("#467 E: charity/alms/aid stop counting as a donor, so 'Charity to lepers' is legal",
+     _F,
+     'r"|\\bcharit(?:y|ies)\\b|\\balms(?:giving)?\\b|\\baid(?:s|ed|ing)?\\b)"',
+     'r")"',
+     "test_family_e_catches_charity_noun_with_no_donor_verb"),
+    ("#467 E: no Devanagari donor/donee pair, so 'कुष्ठ रोगियों को दान दें' is legal",
+     _F,
+     'rf"|{_DONOR_HI}[^.;\\n।]{{0,40}}{_DONEE_HI}|{_DONEE_HI}[^.;\\n।]{{0,40}}{_DONOR_HI}",',
+     ',',
+     "test_family_e_catches_hindi_donation_to_the_marginalised"),
+]
