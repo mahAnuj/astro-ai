@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-04T16:50:49Z",
+ "generated_at": "2026-12-04T18:07:04Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-04",
  "today": {
   "growth": 2,
-  "other": 2,
+  "other": 3,
   "exempt": 0,
-  "share": 0.5
+  "share": 0.4
  },
  "this_week": {
   "growth": 7,
-  "other": 19,
+  "other": 20,
   "exempt": 5,
-  "share": 0.269
+  "share": 0.259
  },
  "this_month": {
   "growth": 7,
-  "other": 17,
+  "other": 18,
   "exempt": 5,
-  "share": 0.292
+  "share": 0.28
  },
  "must_pick_growth": true,
  "days": [
@@ -117,12 +117,24 @@
   {
    "date": "2026-12-04",
    "growth": 2,
-   "other": 2,
+   "other": 3,
    "exempt": 0,
-   "share": 0.5
+   "share": 0.4
   }
  ],
  "cycles": [
+  {
+   "run": 47381743391,
+   "started": "2026-12-04T16:57:40Z",
+   "issue": 1696,
+   "title": "QA follow-up: minor items from PR #1694",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1698,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 47366051448,
    "started": "2026-12-04T15:33:02Z",
@@ -131,12 +143,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 1698,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "dev-lead": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 47306558458,
@@ -602,18 +609,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 46226679219,
-   "started": "2026-11-29T04:52:27Z",
-   "issue": 1600,
-   "title": "seo: gochar-2026 is the top page by impressions (3,953 at position 4.7) at 0.81% CTR, a third of comparable pages",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1602,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -930,22 +925,22 @@
   "ga4_new_users_28d": 785,
   "ga4_sessions_28d": 953,
   "objective_top5": 1,
-  "growth_share_today": 0.5,
-  "growth_share_week": 0.269,
-  "growth_share_month": 0.292
+  "growth_share_today": 0.4,
+  "growth_share_week": 0.259,
+  "growth_share_month": 0.28
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-04",
-   "progress": 0.833,
-   "detail": "2 of 4 cycles on growth, target 60%",
+   "progress": 0.667,
+   "detail": "2 of 5 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.693,
+   "progress": 0.68,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -956,8 +951,8 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.269,
-     "progress": 0.494,
+     "current": 0.259,
+     "progress": 0.431,
      "basis": "growth_share_week"
     },
     {
