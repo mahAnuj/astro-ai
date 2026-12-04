@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-04T21:04:07Z)
+# Lessons — last 30 days (generated 2026-12-04T23:24:39Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -28,8 +28,7 @@ deterministic, no LLM.
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 10, PASS 1, PENDING 25, UNSCOREABLE 9
-- #272: PASS — PASS on shape; the query-level half is NOT MET
+counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 10, PENDING 25, UNSCOREABLE 9
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10

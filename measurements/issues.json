@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T21:01:16Z",
+  "generated_at": "2026-12-04T23:22:02Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 148,
@@ -48,8 +48,8 @@
   "blocked": 6,
   "rows": [
     {
-      "number": 1703,
-      "title": "QA follow-up: minor items from PR #1702",
+      "number": 1707,
+      "title": "QA follow-up: minor items from PR #1705",
       "ask": "",
       "area": "UNCLASSIFIED",
       "type": "bug",
@@ -60,8 +60,8 @@
         "qa",
         "provenance:trusted"
       ],
-      "created": "2026-12-04T19:28:18Z",
-      "updated": "2026-12-04T20:30:08Z",
+      "created": "2026-12-04T21:21:52Z",
+      "updated": "2026-12-04T21:31:07Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -464,7 +464,7 @@
         "growth"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-04T16:56:54Z",
+      "updated": "2026-12-04T23:21:24Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2448,7 +2448,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-04T21:01:16Z",
+    "generated_at": "2026-12-04T23:22:02Z",
     "window_days": 28,
     "open_now": 148,
     "merged_open_hours": 24,
@@ -2866,15 +2866,15 @@
       },
       {
         "date": "2026-12-04",
-        "opened": 6,
-        "closed": 5,
+        "opened": 7,
+        "closed": 6,
         "net": 1,
         "open_end": 148,
         "opened_by": {
-          "loop": 6
+          "loop": 7
         },
         "closed_by": {
-          "close-on-evidence": 4,
+          "close-on-evidence": 5,
           "main-red-report": 1
         }
       }
@@ -4542,18 +4542,23 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1703,
+        "closed_at": "2026-12-04T21:37:04Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1704,
         "closed_at": "2026-12-04T20:15:01Z",
         "closer": "main-red-report"
       }
     ],
-    "timelines_read": 3,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
           "merged": 50,
-          "median_h": 0.5,
+          "median_h": 0.6,
           "p90_h": 2.9,
           "max_h": 154.6,
           "slowest": [
@@ -4670,7 +4675,7 @@
         "28d": {
           "merged": 364,
           "median_h": 0.5,
-          "p90_h": 11.0,
+          "p90_h": 10.5,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4953,8 +4958,8 @@
         },
         {
           "date": "2026-12-04",
-          "merged": 4,
-          "median_h": 1.1,
+          "merged": 5,
+          "median_h": 1.0,
           "max_h": 2.9
         }
       ],
@@ -4962,31 +4967,31 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 51.9,
+          "age_h": 54.3,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "51.9h waiting for gates to start",
+            "reason": "54.3h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 51.9
+              "no_gates": 54.3
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1705,
-          "title": "Gate 7 family B stops at the Sun, reads Shankar as a name, adds Hindi Shiva-before-Moon an",
-          "age_h": 0.5,
+          "number": 1708,
+          "title": "issue/1707 gate7 shankar honorifics sun order",
+          "age_h": 0.1,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "0.5h waiting for gates to start",
-            "primary": "no_gates",
+            "reason": "no single wait stood out",
+            "primary": "other",
             "hours": {
-              "no_gates": 0.5
+              "no_gates": 0.1
             },
             "qa_fails": 0,
-            "pushes": 1
+            "pushes": 2
           }
         }
       ]
