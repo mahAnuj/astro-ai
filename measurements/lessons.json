@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T21:04:07Z",
+ "generated_at": "2026-12-04T23:24:39Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -914,13 +914,6 @@
  ],
  "outcomes": [
   {
-   "number": 272,
-   "verdict": "PASS",
-   "headline": "PASS on shape; the query-level half is NOT MET",
-   "at": "2026-11-05T01:18:33Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/272#issuecomment-6646928325"
-  },
-  {
    "number": 276,
    "verdict": "OTHER",
    "headline": "BAR MET, not attributable to the CTA",
@@ -1279,12 +1272,11 @@
   }
  ],
  "outcome_counts": {
-  "PASS": 1,
-  "OTHER": 10,
   "MISS": 2,
-  "UNSCOREABLE": 9,
   "INCONCLUSIVE": 2,
   "HIT": 3,
+  "UNSCOREABLE": 9,
+  "OTHER": 10,
   "PENDING": 25
  },
  "competitor_patterns": [
