@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T04:05:45Z",
+  "generated_at": "2026-12-04T05:01:03Z",
   "rows": [
     {
       "owner_helped": null,
@@ -26874,39 +26874,39 @@
   ],
   "waste": {
     "days": 7,
-    "cycles": 139,
+    "cycles": 138,
     "minutes_by_outcome": {
-      "shipped": 4011.4,
+      "shipped": 3990.7,
       "pr open": 64.7,
       "judged": 48.8,
       "nothing": 497.8,
       "failed": 64.8,
       "unknown": 0.0
     },
-    "minutes_total": 4687.5,
+    "minutes_total": 4666.8,
     "minutes_without_result": 562.6,
-    "share_without_result": 0.12,
-    "shipped_prs": 56,
-    "build_idle_hours": 97.4,
-    "build_idle_share": 0.58
+    "share_without_result": 0.121,
+    "shipped_prs": 55,
+    "build_idle_hours": 97.7,
+    "build_idle_share": 0.582
   },
   "tokens": {
     "days": 7,
-    "runs": 139,
-    "measured": 137,
+    "runs": 138,
+    "measured": 136,
     "total": {
-      "tokens": 526611370,
-      "input": 15238,
-      "output": 5396824,
-      "cache_read": 477502770,
-      "cache_write": 43696538,
-      "cost_list_usd": 226.56
+      "tokens": 521256039,
+      "input": 15068,
+      "output": 5325777,
+      "cache_read": 472576575,
+      "cache_write": 43338619,
+      "cost_list_usd": 224.32
     },
     "median_by_outcome": {
       "shipped": {
-        "runs": 80,
-        "tokens": 4398932,
-        "cost_list_usd": 2.07
+        "runs": 79,
+        "tokens": 4347000,
+        "cost_list_usd": 2.05
       },
       "pr open": {
         "runs": 1,
@@ -26929,16 +26929,16 @@
         "cost_list_usd": 3.03
       }
     },
-    "median_cycle": 3007326,
+    "median_cycle": 3003728,
     "median_qa_round": 918790,
-    "merged_prs": 56,
-    "per_merged_pr": 9403774,
-    "cost_list_usd_per_merged_pr": 4.05,
+    "merged_prs": 55,
+    "per_merged_pr": 9477383,
+    "cost_list_usd_per_merged_pr": 4.08,
     "previous": {
-      "runs": 146,
-      "measured": 146,
-      "merged_prs": 73,
-      "per_merged_pr": 10515220
+      "runs": 147,
+      "measured": 147,
+      "merged_prs": 74,
+      "per_merged_pr": 10445492
     }
   },
   "agents": {

@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-04T04:08:41Z)
+# Lessons — last 30 days (generated 2026-12-04T05:03:44Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -29,13 +29,13 @@ deterministic, no LLM.
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, MISS 2, OTHER 8, PASS 1, PENDING 24, UNSCOREABLE 9
+counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 10, PASS 1, PENDING 23, UNSCOREABLE 9
 - #272: PASS — PASS on shape; the query-level half is NOT MET
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
 - #426: MISS — MISS on guard (b)
-- #508: PENDING — pending — scoreable from 2026-12-04
+- #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #513: UNSCOREABLE — unscoreable at this traffic
 - #514: UNSCOREABLE — unscoreable at this traffic
 - #515: UNSCOREABLE — unscoreable at this traffic
@@ -43,9 +43,10 @@ counts: HIT 2, MISS 2, OTHER 8, PASS 1, PENDING 24, UNSCOREABLE 9
 - #523: UNSCOREABLE — unscoreable at this traffic
 - #528: PENDING — pending — scoreable from 2026-12-10
 - #553: HIT — HIT on the number, weakly attributable
-- #570: PENDING — pending — not scoreable until the export exists (#782); earliest clean window 2026-12-04
-- #685: PENDING — pending — scoreable from 2026-12-04
+- #570: HIT — HIT on the presence test; the "received a click" denominator is unmeasured
+- #685: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — and not a pass
 - #735: PENDING — pending — scoreable from 2026-12-12
+- #782: OTHER — MET
 - #835: PENDING — pending — scoreable from 2026-12-14
 - #843: UNSCOREABLE — not scoreable from GA4/GSC
 - #1066: PENDING — pending — scoreable from 2026-12-16; the metric needs an export that does not exist
@@ -59,6 +60,7 @@ counts: HIT 2, MISS 2, OTHER 8, PASS 1, PENDING 24, UNSCOREABLE 9
 - #1093: PENDING — pending — scoreable from 2026-12-16; the metric needs an export that does not exist
 - #1115: OTHER — MET
 - #1178: UNSCOREABLE — not scoreable from GA4/GSC
+- #1208: OTHER — MET
 - #1217: OTHER — MET
 - #1226: PENDING — pending — scoreable from 2026-12-19
 - #1229: PENDING — pending — scoreable from 2026-12-19
@@ -74,6 +76,8 @@ counts: HIT 2, MISS 2, OTHER 8, PASS 1, PENDING 24, UNSCOREABLE 9
 - #1506: OTHER — MET, with a coverage caveat
 - #1571: PENDING — pending — scoreable from 2027-02-28
 - #1606: PENDING — pending — scoreable from 2026-12-30
+- #1634: PENDING — pending — scoreable from 2027-01-01
+- #1637: PENDING — pending — scoreable from 2027-01-01
 - #1639: PENDING — pending — scoreable from 2027-01-31
 - #1641: OTHER — MET
 
