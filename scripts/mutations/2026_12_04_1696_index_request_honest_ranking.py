@@ -1,0 +1,36 @@
+"""A short request-indexing list keeps its ask-first lift, and the panel shows both windows (#1696)."""
+
+_F = "scripts/fetch_index_status.py"
+
+MUTATIONS = [
+    ("index status: the lifted cut drops the limit // 2 floor, so limits 2 and 3 lift nothing",
+     _F,
+     '(first + lost)[:max(limit - 2, limit // 2)]',
+     '(first + lost)[:max(limit - 2, 0)]',
+     "test_request_indexing_small_limits_still_lift_an_ask_first_page"),
+    ("ops view: the previous window is dropped from each listed page",
+     "src/astro_ai/ops_data.py",
+     '"impressions_prev": _int_or_none(r.get("impressions_prev")),',
+     '"impressions_prev": None,',
+     "test_impressions_prev_passes_through_as_an_int_and_anything_else_is_none"),
+    ("ops view: a bool passes for an impressions count",
+     "src/astro_ai/ops_data.py",
+     'return v if isinstance(v, int) and not isinstance(v, bool) else None',
+     'return v if isinstance(v, int) else None',
+     "test_impressions_prev_passes_through_as_an_int_and_anything_else_is_none"),
+    ("ops page: the Prev. window column is gone",
+     "src/astro_ai/templates/admin_ops.html",
+     '<th>Impr.</th><th>Prev. window</th>',
+     '<th>Impr.</th>',
+     "test_the_page_shows_a_lost_page_with_its_previous_window"),
+    ("ops page: the previous window cell is blank",
+     "src/astro_ai/templates/admin_ops.html",
+     "{{ r.impressions_prev if r.impressions_prev is not none else '—' }}",
+     "—",
+     "test_the_page_shows_a_lost_page_with_its_previous_window"),
+    ("ops page: the heading stops saying the ranking spans both windows",
+     "src/astro_ai/templates/admin_ops.html",
+     'by demand (most impressions in either window first)',
+     'by demand (most impressions first)',
+     "test_the_page_shows_a_lost_page_with_its_previous_window"),
+]

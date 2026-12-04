@@ -404,8 +404,10 @@ def rank_requests(rows: list[dict], limit: int = 10, today=None) -> list[dict]:
     first = [p for p in picked if p[2]][:limit // 2]
     # A page that lost all its impressions (#1692) sorts by its old demand, but 37 stale pages
     # with more impressions still sat above it: lift up to LOST_MAX, and keep two slots for stale.
+    # The floor of limit // 2 (#1696): `limit - 2` alone is 0 at limit 2, which dropped the
+    # ask-first lift #1571 gave a small list; limit 2 lifts one, limit 10 still lifts 8.
     lost = [p for p in picked if _lost(p[0]) and p not in first][:LOST_MAX]
-    lifted = (first + lost)[:max(limit - 2, 0)]
+    lifted = (first + lost)[:max(limit - 2, limit // 2)]
     rest = [p for p in picked if p not in lifted]
     picked = [(r, why) for r, why, _ in lifted + rest]
     return [{"url": r["url"], "reasons": why, "impressions": r.get("impressions"),

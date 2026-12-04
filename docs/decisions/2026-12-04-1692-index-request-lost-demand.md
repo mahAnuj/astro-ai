@@ -9,9 +9,14 @@
 pages in #1690 (`pushya-nakshatra`, `jupiter-remedies`, `santan-prapti-children-in-kundli`,
 `chandra-moon-in-vedic-astrology`) had 183, 66, 38 and 36 impressions in the previous window
 and 0 in the current one, so a page fell off the list at the moment it dropped out of the
-index. Replayed over the committed `measurements/index-status.json` rows enriched from
-`measurements/gsc-trend-page.json`: a sort-key change alone ranks them 17, 28, 36 and 37 of 182,
-so a key change cannot reach a 10-row list. A lifted tier is required.
+index. Replayed (#1696) over the committed `measurements/index-status.json` rows, each given
+`impressions_prev` from `measurements/gsc-trend-page.json` via `load_impressions(...,
+"impressions_prev")`, then the stale-or-not-indexed set the picker builds (inspected, not blocked,
+not canonical mismatch: 182 of 215 rows, 4 of them ask-first next-year pages): a sort-key change
+alone, ordered by `_demand`, then priority, then URL, ranks the four pages 18, 29, 37 and 38 of
+182. With the ask-first tier in front of that sort (the order the shipped code puts them in),
+22, 33, 40 and 41. Either way a key change cannot reach a 10-row list, so a lifted tier is
+required.
 
 ## The rule
 
@@ -23,6 +28,8 @@ so a key change cannot reach a 10-row list. A lifted tier is required.
 - At most `LOST_MAX = 4` lost pages are lifted, behind the ask-first (next-year) tier. The
   lifted tier (ask-first plus lost) is cut to `limit - 2`, so two of the ten slots always go to
   stale pages. Ask-first keeps its own cap of `limit // 2`.
+- The cut is `max(limit - 2, limit // 2)` (#1696), so a small limit still lifts: limit 2 lifts one
+  ask-first page, as before #1692, limit 1 lifts none, and limit 10 is unchanged at 8.
 - `impressions_prev` comes from `gsc-trend-page.json` beside the impressions file, so no flag
   and no workflow change. A missing, malformed or wrong-shape file gives `None` for every row:
   the ranking is current-window only, as before, with exit status unchanged. The document
@@ -30,7 +37,8 @@ so a key change cannot reach a 10-row list. A lifted tier is required.
 
 ## Rejected
 
-- **Sort key alone.** Ranks the four pages 17, 28, 36, 37 (above).
+- **Sort key alone.** Ranks the four pages 18, 29, 37, 38 of 182, or 22, 33, 40, 41 behind the
+  ask-first tier (above).
 - **A `--impressions-prev` flag or a workflow edit.** The sibling file is already written by the
   same collector job; a flag adds a second path to keep in step, and workflow edits are outside
   what an engineer can author.

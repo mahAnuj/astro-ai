@@ -430,6 +430,24 @@ def test_request_indexing_lifts_not_indexed_pages_that_lost_their_impressions():
     assert sum(u.startswith("stale-") for u in urls) == 2 and len(got) == 10
 
 
+def test_request_indexing_small_limits_still_lift_an_ask_first_page():
+    # `limit - 2` alone lifted nothing at limit 2 or 3, so a short list lost the #1571 ask-first
+    # page behind stale pages with impressions (#1696)
+    t = date(2026, 11, 28)
+    stale = [_row(f"stale-{i:02d}", 500 + i, stale=True) for i in range(12)]
+    asks = [_row(f"{BASE}/learn/next-2027-{i}/", 0, not_indexed=True) for i in range(3)]
+    rows = stale + asks
+    for limit in (2, 3):
+        urls = [g["url"] for g in fis.rank_requests(rows, limit=limit, today=t)]
+        assert len(urls) == limit and urls[0] == f"{BASE}/learn/next-2027-0/", limit
+        assert urls[1:] == ["stale-11", "stale-10"][:limit - 1], limit   # only one lifted at these limits
+    assert len(fis.rank_requests(rows, limit=1, today=t)) == 1           # no lift, no crash
+    # limit 10 is what it was: the 3 ask-first pages, then the 7 highest-impression stale pages
+    urls = [g["url"] for g in fis.rank_requests(rows, today=t)]
+    assert urls[:3] == [f"{BASE}/learn/next-2027-{i}/" for i in range(3)]
+    assert urls[3:] == [f"stale-{i:02d}" for i in range(11, 4, -1)]
+
+
 def test_a_lost_page_needs_not_indexed_a_zero_now_and_a_known_positive_before():
     def urls(*rows):
         return [g["url"] for g in fis.rank_requests([_row(f"stale-{i}", 900, stale=True) for i in range(12)]

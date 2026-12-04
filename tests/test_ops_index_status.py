@@ -159,7 +159,19 @@ def test_malformed_items_are_dropped_not_fatal(mdir):
                                {"url": BASE + "/ok", "reasons": "not a list", "impressions": "many"}]
     _put(mdir, doc)
     v = ops_data._index_view(NOW)
-    assert v["pages"] == [{"url": BASE + "/ok", "reasons": [], "impressions": None}]
+    assert v["pages"] == [{"url": BASE + "/ok", "reasons": [], "impressions": None,
+                           "impressions_prev": None}]
+
+
+def test_impressions_prev_passes_through_as_an_int_and_anything_else_is_none(mdir):
+    doc = _collected_doc()
+    doc["request_indexing"] = [
+        {"url": f"{BASE}/p{i}", "reasons": ["not indexed: x"], "impressions": 0, "impressions_prev": v}
+        for i, v in enumerate([183, 0, "183", True, None, 1.5])]
+    doc["request_indexing"].append({"url": f"{BASE}/absent", "reasons": ["not indexed: x"]})
+    _put(mdir, doc)
+    got = [i["impressions_prev"] for i in ops_data._index_view(NOW)["pages"]]
+    assert got == [183, 0, None, None, None, None, None]
 
 
 def test_partial_and_its_reason_come_through(mdir):
@@ -242,3 +254,20 @@ def test_strings_from_the_file_are_escaped(client, monkeypatch, tmp_path, mdir):
     assert HOSTILE not in s and "</textarea>" in s
     assert s.count("</textarea>") == 1, "a URL containing </textarea> must not close the box"
     assert "&lt;script&gt;x&lt;/script&gt;" in s
+
+
+def test_the_page_shows_a_lost_page_with_its_previous_window(client, monkeypatch, tmp_path, mdir):
+    doc = _collected_doc()
+    doc["request_indexing"] = [
+        {"url": f"{BASE}/learn/pushya-nakshatra/", "impressions": 0, "impressions_prev": 183,
+         "reasons": ["not indexed: Crawled - currently not indexed",
+                     "lost its impressions: 183 in the previous window, 0 now"]},
+        {"url": f"{BASE}/learn/no-trend/", "impressions": 4, "reasons": ["not indexed: x"]}]
+    _put(mdir, doc)
+    s = _page(client, monkeypatch, tmp_path)
+    assert "most impressions in either window first" in s
+    assert "<th>Impr.</th><th>Prev. window</th>" in s
+    row = s[s.index("pushya-nakshatra"): s.index("</tr>", s.index("pushya-nakshatra"))]
+    assert '<td class="c">0</td>' in row and '<td class="c">183</td>' in row
+    row = s[s.index("no-trend"): s.index("</tr>", s.index("no-trend"))]
+    assert '<td class="c">4</td>' in row and '<td class="c">—</td>' in row
