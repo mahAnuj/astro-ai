@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-04T16:49:57Z",
+  "generated_at": "2026-12-04T18:06:05Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 148,
+  "open": 149,
   "with_ask": 42,
   "by_area": {
-    "UNCLASSIFIED": 54,
+    "UNCLASSIFIED": 55,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
@@ -33,7 +33,7 @@
   },
   "by_type": {
     "untyped": 44,
-    "bug": 33,
+    "bug": 34,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
@@ -43,10 +43,27 @@
     "unset": 92,
     "medium": 26,
     "high": 18,
-    "low": 12
+    "low": 13
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1700,
+      "title": "QA follow-up: minor items from PR #1698",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-04T17:32:25Z",
+      "updated": "2026-12-04T17:32:25Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1696,
       "title": "QA follow-up: minor items from PR #1694",
@@ -58,10 +75,12 @@
         "bug",
         "priority:low",
         "qa",
-        "provenance:trusted"
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-04T10:22:32Z",
-      "updated": "2026-12-04T15:38:04Z",
+      "updated": "2026-12-04T17:33:05Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -447,7 +466,7 @@
         "growth"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-04T10:29:46Z",
+      "updated": "2026-12-04T16:56:54Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1533,10 +1552,11 @@
       "type": "bug",
       "priority": "unset",
       "labels": [
-        "bug"
+        "bug",
+        "provenance:trusted"
       ],
       "created": "2026-10-21T05:17:49Z",
-      "updated": "2026-11-10T08:53:55Z",
+      "updated": "2026-12-04T17:59:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2446,9 +2466,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-04T16:49:57Z",
+    "generated_at": "2026-12-04T18:06:05Z",
     "window_days": 28,
-    "open_now": 148,
+    "open_now": 149,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2864,12 +2884,12 @@
       },
       {
         "date": "2026-12-04",
-        "opened": 3,
+        "opened": 4,
         "closed": 2,
-        "net": 1,
-        "open_end": 148,
+        "net": 2,
+        "open_end": 149,
         "opened_by": {
-          "loop": 3
+          "loop": 4
         },
         "closed_by": {
           "close-on-evidence": 2
@@ -4944,13 +4964,13 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 47.7,
+          "age_h": 49.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "47.7h waiting for gates to start",
+            "reason": "49.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 47.7
+              "no_gates": 49.0
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4959,13 +4979,13 @@
         {
           "number": 1698,
           "title": "#1696: small request-indexing limits keep the ask-first lift; ops panel shows the previous",
-          "age_h": 0.1,
-          "waiting_on": "gates / QA",
+          "age_h": 1.4,
+          "waiting_on": "merge",
           "why": {
-            "reason": "no single wait stood out",
-            "primary": "other",
+            "reason": "1.4h waiting for gates to start",
+            "primary": "no_gates",
             "hours": {
-              "no_gates": 0.1
+              "no_gates": 1.4
             },
             "qa_fails": 0,
             "pushes": 1
