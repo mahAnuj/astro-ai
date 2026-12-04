@@ -2375,7 +2375,7 @@ body{font-variant-numeric:tabular-nums}
         Canonical-mismatch and blocked pages are counted but not listed: "Request indexing" does not fix them.
       </p>
       {% if X.pages %}
-      <div class="lbl" style="margin:18px 0 9px">Request indexing · {{ X.pages|length }} page{{ '' if X.pages|length == 1 else 's' }}, most impressions first</div>
+      <div class="lbl" style="margin:18px 0 9px">Request indexing · {{ X.pages|length }} page{{ '' if X.pages|length == 1 else 's' }}, by demand (most impressions in either window first)</div>
       <div class="tscroll" role="region" aria-label="Pages to request indexing for"><table class="loops">
         <thead><tr><th>Page</th><th>Why</th><th>Impr.</th></tr></thead>
         <tbody>

@@ -20,6 +20,12 @@ that render it, and flags:
 and precomputes `request_indexing`, the top 10 worth asking Google to recrawl.
 A not-indexed /learn page whose slug names NEXT year (#1571) is listed first, at most
 five of the ten: it has no impressions yet, so impressions alone would never surface it.
+Rows rank by the larger of this window's and the previous window's impressions (#1692), and a
+not-indexed page that HAD impressions and now has none is lifted behind them, at most four, with
+two slots always left for stale pages: ranking by the current window alone hid a page at the
+moment it dropped out of the index, which is exactly when it most needs a recrawl. The previous
+window is read from `gsc-trend-page.json` beside the impressions file; without it the ranking is
+current-window only, as before.
 Google has no API to REQUEST indexing for ordinary pages (the Indexing API covers
 JobPosting and BroadcastEvent only), so the last click is the owner's: GSC ->
 URL Inspection -> Request indexing, about 10 a day.
@@ -74,6 +80,7 @@ API = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
 SITE = "sc-domain:shubhagya.com"
 SITEMAP_URL = "https://shubhagya.com/sitemap.xml"
 DAILY_LIMIT = 2000
+LOST_MAX = 4  # lost-demand pages lifted into the list (#1692); stale pages keep the rest
 SITEMAP_TIMEOUT = 30
 
 TPL = "src/astro_ai/templates/"
@@ -283,7 +290,7 @@ def _empty_verdict() -> dict:
 
 
 def run(entries: list[dict], site: str, bearer: str, root: Path,
-        impressions: dict | None = None) -> dict:
+        impressions: dict | None = None, impressions_prev: dict | None = None) -> dict:
     """Inspect every entry in order. Returns {rows, partial, partial_reason, calls, shallow}.
 
     Raises FirstCallError when the first call is a 400/401/403.
@@ -298,6 +305,7 @@ def run(entries: list[dict], site: str, bearer: str, root: Path,
         files = route_files(path)
         row = {"url": url, "path": path, "sitemap_priority": e.get("priority"),
                "impressions": None if impressions is None else impressions.get(url, 0),
+               "impressions_prev": None if impressions_prev is None else impressions_prev.get(url, 0),
                "source_files": files, "status": "not_inspected", **_empty_verdict(),
                "changed_at": None, "changed_sha": None,
                "stale_in_index": None, "stale_reason": None}
@@ -357,6 +365,18 @@ def _names_year(url: str, year: int) -> bool:
     return len(parts) == 2 and parts[0] == "learn" and re.search(rf"(?<!\d){year}(?!\d)", parts[1]) is not None
 
 
+def _demand(r: dict) -> int:
+    """The larger of this window's and the previous window's impressions (#1692)."""
+    return max(r.get("impressions") or 0, r.get("impressions_prev") or 0)
+
+
+def _lost(r: dict) -> bool:
+    """Not indexed, with impressions before and none now. None (unknown) is never lost."""
+    now, prev = r.get("impressions"), r.get("impressions_prev")
+    return (r.get("not_indexed") is True and isinstance(now, int) and now == 0
+            and isinstance(prev, int) and prev > 0)
+
+
 def rank_requests(rows: list[dict], limit: int = 10, today=None) -> list[dict]:
     # The next-year successor of a year-bound article (#1571) has no impressions
     # to rank by, so it sank below the stale pages and was never asked for.
@@ -374,15 +394,22 @@ def rank_requests(rows: list[dict], limit: int = 10, today=None) -> list[dict]:
             if _names_year(r["url"], year):
                 reasons.append(f"names {year}: ask before it has impressions")
                 ask_first = True
+            if _lost(r):
+                reasons.append(f"lost its impressions: {r['impressions_prev']} in the previous window, 0 now")
         if reasons:
             picked.append((r, reasons, ask_first))
-    picked.sort(key=lambda p: (-(p[0].get("impressions") or 0),
+    picked.sort(key=lambda p: (-_demand(p[0]),
                                -(p[0].get("sitemap_priority") or 0), p[0]["url"]))
     # Capped at half the list so a year-end batch of new pages cannot hide every stale page.
     first = [p for p in picked if p[2]][:limit // 2]
-    rest = [p for p in picked if p not in first]
-    picked = [(r, why) for r, why, _ in first + rest]
+    # A page that lost all its impressions (#1692) sorts by its old demand, but 37 stale pages
+    # with more impressions still sat above it: lift up to LOST_MAX, and keep two slots for stale.
+    lost = [p for p in picked if _lost(p[0]) and p not in first][:LOST_MAX]
+    lifted = (first + lost)[:max(limit - 2, 0)]
+    rest = [p for p in picked if p not in lifted]
+    picked = [(r, why) for r, why, _ in lifted + rest]
     return [{"url": r["url"], "reasons": why, "impressions": r.get("impressions"),
+             "impressions_prev": r.get("impressions_prev"),
              "changed_at": r.get("changed_at"), "lastCrawlTime": r.get("lastCrawlTime")}
             for r, why in picked[:limit]]
 
@@ -404,17 +431,21 @@ def counts(rows: list[dict]) -> dict:
     }
 
 
-def load_impressions(path: Path) -> dict | None:
-    """{url -> impressions} from a fetch_gsc.py page export, or None if unreadable."""
+def load_impressions(path: Path, field: str = "impressions") -> dict | None:
+    """{url -> `field`} from a fetch_gsc.py page export, or None if unreadable.
+
+    `field` is "impressions_prev" for the trend export's previous window (#1692).
+    """
     try:
         doc = json.loads(Path(path).read_text(encoding="utf-8"))
-        return {r["page"]: int(r["impressions"]) for r in doc["rows"]}
+        return {r["page"]: int(r[field]) for r in doc["rows"]}
     except (OSError, ValueError, KeyError, TypeError):
         return None
 
 
 def build_doc(result: dict, site: str, sitemap_url: str, impressions: dict | None,
-              impressions_source: str | None, limit_urls: int | None = None) -> dict:
+              impressions_source: str | None, limit_urls: int | None = None,
+              impressions_prev_source: str | None = None) -> dict:
     rows = result["rows"]
     matched = None
     if impressions is not None:
@@ -430,6 +461,7 @@ def build_doc(result: dict, site: str, sitemap_url: str, impressions: dict | Non
         "partial": result["partial"], "partial_reason": result["partial_reason"],
         "quota": {"calls": result["calls"], "limit_per_day": DAILY_LIMIT},
         "impressions_source": impressions_source, "impressions_matched": matched,
+        "impressions_prev_source": impressions_prev_source,
         "note": NOTE, "counts": counts(rows), "request_indexing": rank_requests(rows),
         "rows": rows,
     }
@@ -476,8 +508,19 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError:
             imp_source = str(imp_path)
 
+    # The previous window lives in the trend export beside the current one (#1692). A missing or
+    # malformed file is None: the ranking degrades to current-window only and the run goes on.
+    prev_path = imp_path.with_name("gsc-trend-page.json")
+    impressions_prev = load_impressions(prev_path, "impressions_prev")
+    prev_source = None
+    if impressions_prev is not None:
+        try:
+            prev_source = prev_path.resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            prev_source = str(prev_path)
+
     try:
-        result = run(entries, args.site, token(), root, impressions)
+        result = run(entries, args.site, token(), root, impressions, impressions_prev)
     except FirstCallError as e:
         print(f"fetch_index_status: first inspection refused, nothing written: {e}",
               file=sys.stderr)
@@ -489,7 +532,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print(json.dumps(build_doc(result, args.site, args.sitemap_url, impressions, imp_source,
-                               args.limit_urls), indent=2))
+                               args.limit_urls, prev_source), indent=2))
     return 0
 
 

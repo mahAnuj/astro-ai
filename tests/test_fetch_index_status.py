@@ -327,8 +327,9 @@ def test_a_transient_failure_is_retried_once_then_recorded_as_an_error(repo):
 # --- ranking and counts --------------------------------------------------------
 
 def _row(url, imp, prio=0.7, stale=None, not_indexed=None, mismatch=None, blocked=False,
-         status="inspected"):
-    return {"url": url, "status": status, "impressions": imp, "sitemap_priority": prio,
+         status="inspected", prev=None):
+    return {"url": url, "status": status, "impressions": imp, "impressions_prev": prev,
+            "sitemap_priority": prio,
             "stale_in_index": stale, "not_indexed": not_indexed, "canonical_mismatch": mismatch,
             "blocked": blocked, "verdict": "PASS" if not_indexed is False else None,
             "coverageState": "Crawled - currently not indexed", "changed_at": "c",
@@ -343,7 +344,8 @@ def test_request_indexing_ranks_by_impressions_then_priority_then_url_and_caps_a
     assert [g["url"] for g in got[:3]] == ["u14", "u13", "u12"]
     ranked_fives = [g["url"] for g in fis.rank_requests(rows, limit=99) if g["impressions"] == 5]
     assert ranked_fives == ["b-high", "u05", "a-low"]
-    assert set(got[0]) == {"url", "reasons", "impressions", "changed_at", "lastCrawlTime"}
+    assert set(got[0]) == {"url", "reasons", "impressions", "impressions_prev", "changed_at",
+                          "lastCrawlTime"}
 
 
 def test_request_indexing_leaves_out_what_requesting_cannot_fix():
@@ -391,6 +393,78 @@ def test_request_indexing_asks_for_a_not_indexed_next_year_learn_page_before_sta
     assert fis.rank_requests([_row(g27, 0, not_indexed=True, stale=None)], today=today)[0]["url"] == g27
 
 
+def test_request_indexing_ranks_by_the_larger_of_this_and_the_previous_window():
+    # 500 last window and 0 now outranks 100 now and 0 before: demand is the max of the two (#1692)
+    rows = [_row("gone", 0, stale=True, prev=500), _row("small", 100, stale=True, prev=0)]
+    assert [g["url"] for g in fis.rank_requests(rows)] == ["gone", "small"]
+    assert [g["url"] for g in fis.rank_requests(rows[::-1])] == ["gone", "small"]
+
+
+def test_request_indexing_lifts_not_indexed_pages_that_lost_their_impressions():
+    stale = [_row(f"stale-{i:02d}", 500 + i, stale=True) for i in range(15)]
+    lost = [_row(f"lost-{n}", 0, not_indexed=True, prev=n) for n in (183, 66, 38, 36, 20, 10)]
+    got = fis.rank_requests(stale + lost)
+    urls = [g["url"] for g in got]
+    assert len(got) == 10
+    # exactly the four highest-prev lost rows, in prev order, ahead of every stale page
+    assert urls[:4] == ["lost-183", "lost-66", "lost-38", "lost-36"]
+    assert "lost-20" not in urls and "lost-10" not in urls
+    assert got[0]["reasons"][-1] == "lost its impressions: 183 in the previous window, 0 now"
+    assert got[0]["impressions"] == 0 and got[0]["impressions_prev"] == 183
+    assert sum(u.startswith("stale-") for u in urls) == 6 >= 2
+    assert not any("lost its impressions" in r for g in got[4:] for r in g["reasons"])
+
+    # ask-first rows keep the front of the list; lost rows follow them
+    t = date(2026, 11, 28)
+    asks = [_row(f"{BASE}/learn/next-2027-{i}/", 0, not_indexed=True) for i in range(2)]
+    urls = [g["url"] for g in fis.rank_requests(stale + lost + asks, today=t)]
+    assert set(urls[:2]) == {a["url"] for a in asks}
+    assert urls[2:6] == ["lost-183", "lost-66", "lost-38", "lost-36"]
+
+    # the lifted cap: five year pages + four lost pages is 8 lifted and 2 stale, never 9 and 1
+    years = [_row(f"{BASE}/learn/next-2027-{i}/", 0, not_indexed=True) for i in range(5)]
+    got = fis.rank_requests(stale + lost[:4] + years, today=t)
+    urls = [g["url"] for g in got]
+    assert sum("2027" in u for u in urls) == 5
+    assert sum(u.startswith("lost-") for u in urls) == 3
+    assert sum(u.startswith("stale-") for u in urls) == 2 and len(got) == 10
+
+
+def test_a_lost_page_needs_not_indexed_a_zero_now_and_a_known_positive_before():
+    def urls(*rows):
+        return [g["url"] for g in fis.rank_requests([_row(f"stale-{i}", 900, stale=True) for i in range(12)]
+                                                    + list(rows))][:3]
+    lost_reason = lambda g: any("lost its impressions" in r for r in g["reasons"])  # noqa: E731
+    cases = [
+        _row("some-now", 5, not_indexed=True, prev=183),           # still has impressions
+        _row("indexed", 0, not_indexed=False, stale=True, prev=183),
+        _row("unknown-verdict", 0, not_indexed=None, stale=True, prev=183),
+        _row("blocked", 0, not_indexed=True, blocked=True, prev=183),
+        _row("mismatch", 0, not_indexed=True, mismatch=True, prev=183),
+        _row("unreached", 0, not_indexed=True, status="not_inspected", prev=183),
+        _row("no-impressions-file", None, not_indexed=True, prev=183),   # None is unknown, not zero
+        _row("no-prev", 0, not_indexed=True, prev=None),
+        _row("zero-prev", 0, not_indexed=True, prev=0),
+    ]
+    for c in cases:
+        assert c["url"] not in urls(c), c["url"]
+        assert not any(lost_reason(g) for g in fis.rank_requests([c]))
+    # "some-now" is not-indexed with 5 now / 183 before: listed by demand (behind the 900s), not lifted
+    got = [g["url"] for g in fis.rank_requests([_row(f"stale-{i}", 900, stale=True) for i in range(12)]
+                                               + [cases[0]], limit=99)]
+    assert got[-1] == "some-now"
+
+
+def test_run_copies_impressions_prev_onto_each_row_and_none_when_there_is_no_trend(repo):
+    fis.post = fake_post({BASE + "/learn/sade-sati/": resp(), BASE + "/rashifal": resp()})
+    ents = entries("/learn/sade-sati/", "/rashifal")
+    rows = fis.run(ents, SITE, "tok", repo, {BASE + "/rashifal": 3},
+                   {BASE + "/learn/sade-sati/": 183})["rows"]
+    assert [(r["impressions"], r["impressions_prev"]) for r in rows] == [(0, 183), (3, 0)]
+    rows = fis.run(ents, SITE, "tok", repo, None, None)["rows"]
+    assert [r["impressions_prev"] for r in rows] == [None, None]
+
+
 def test_counts_partition_the_rows_and_indexed_means_an_inspected_pass():
     rows = [_row("a", 1, not_indexed=False), _row("b", 1, not_indexed=True),
             _row("c", 1), _row("d", 1, status="not_inspected"), _row("e", 1, status="error")]
@@ -432,6 +506,40 @@ def test_main_writes_one_document_with_the_designed_keys(repo, tmp_path, capsys,
     assert [r["url"] for r in doc["request_indexing"]] == [sade, grid]
     for phrase in ("base.html", "i18n.py", "learn_registry.py", "/rashifal", "/panchang"):
         assert phrase in doc["note"]
+
+
+def _main_doc(repo, tmp_path, capsys, monkeypatch, trend=None):
+    sade = BASE + "/learn/sade-sati/"
+    fis.post = fake_post({sade: resp(verdict="FAIL", crawl="2026-11-12T00:00:00Z",
+                                     coverage="Crawled - currently not indexed")})
+    monkeypatch.setattr(fis, "token", lambda: "tok")
+    imp = tmp_path / "gsc-all.json"
+    imp.write_text(json.dumps({"rows": []}))
+    sibling = tmp_path / "gsc-trend-page.json"
+    if trend is not None:
+        sibling.write_text(trend)
+    rc = fis.main(["--sitemap-file", str(_sitemap_file(tmp_path, ["/learn/sade-sati/"])),
+                   "--impressions", str(imp), "--root", str(repo)])
+    return rc, json.loads(capsys.readouterr().out)
+
+
+def test_main_reads_the_previous_window_from_the_trend_file_beside_the_impressions(
+        repo, tmp_path, capsys, monkeypatch):
+    sade = BASE + "/learn/sade-sati/"
+    rc, doc = _main_doc(repo, tmp_path, capsys, monkeypatch)
+    assert rc == 0 and doc["impressions_prev_source"] is None
+    assert doc["rows"][0]["impressions_prev"] is None
+
+    trend = json.dumps({"rows": [{"page": sade, "impressions": 0, "impressions_prev": 183}]})
+    rc, doc = _main_doc(repo, tmp_path, capsys, monkeypatch, trend=trend)
+    assert rc == 0 and doc["impressions_prev_source"] == str(tmp_path / "gsc-trend-page.json")
+    assert doc["rows"][0]["impressions_prev"] == 183
+    assert "lost its impressions: 183 in the previous window, 0 now" in doc["request_indexing"][0]["reasons"]
+
+    for bad in ("{not json", json.dumps([1, 2]), json.dumps({"rows": [{"page": sade}]})):
+        rc, doc = _main_doc(repo, tmp_path, capsys, monkeypatch, trend=bad)
+        assert rc == 0 and doc["impressions_prev_source"] is None
+        assert doc["rows"][0]["impressions_prev"] is None
 
 
 def test_same_site_keeps_only_http_urls_on_the_sitemaps_own_host():
