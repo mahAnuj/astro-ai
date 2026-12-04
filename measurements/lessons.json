@@ -1,18 +1,8 @@
 {
- "generated_at": "2026-12-03T22:46:01Z",
+ "generated_at": "2026-12-04T04:08:41Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 701,
-    "at": "2026-11-04T00:13:30Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/701#issuecomment-6618861197",
-    "summary": "QA: FAIL \u2014 verified at `aa5877c5c363d1f21157b1292333f97652dbf5ab` Round 1 (verified by execution at aa5877c). The deletion itself is correct: file dead (no loader, no dynamic name), rashifal_subtitle used only by it, /rashifal and /hi/rashifal 200 on branch and main, /rashifal/aries 503 identically ",
-    "themes": [
-     "grounding",
-     "tests"
-    ]
-   },
    {
     "number": 704,
     "at": "2026-11-04T07:38:37Z",
@@ -931,15 +921,15 @@
     "kind": "loop-starved",
     "level": "amber",
     "title": "3 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-03T14:49, 2026-12-03T16:56, 2026-12-03T20:05. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "detail": "Empty cycles started 2026-12-03T22:42, 2026-12-04T03:10, 2026-12-04T03:59. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "grounding": 30,
+  "grounding": 29,
   "regression": 24,
-  "tests": 23,
+  "tests": 22,
   "security": 11,
   "tokens": 10,
   "copy": 9,
@@ -1281,11 +1271,11 @@
   }
  ],
  "outcome_counts": {
-  "MISS": 2,
-  "OTHER": 8,
-  "UNSCOREABLE": 9,
   "PENDING": 24,
   "PASS": 1,
+  "OTHER": 8,
+  "MISS": 2,
+  "UNSCOREABLE": 9,
   "HIT": 2
  },
  "competitor_patterns": [
