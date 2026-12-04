@@ -1455,11 +1455,22 @@ SRC = REPO_ROOT / "src" / "astro_ai"
 # which `[ऀ-ॿ]` would swallow and so carry a window across a sentence end.
 # Nukta letters (कोढ़, U+095D versus U+0922 U+093C) are left out: one glyph, two spellings.
 _DEV = "\u0900-\u0963\u0966-\u097f"
-_SHIVA = (r"(?:Shiv|Mahadev|Mahadeo|Shankar(?:a|ji)?\b|Shambhu|Bhole\s*nath"
+# #1703: bare "Shankar" is also a surname ("Ravi Shankar", "Shankar Dayal Sharma"). Not
+# Shiva when "Ravi " precedes it or a capitalised word follows (the Ji/weekday words
+# excepted: "Shankar Ji", "Shankar Monday"). (?-i:) because the scan is IGNORECASE and
+# [A-Z] would otherwise take every following word. [ \t], never \s, so it stays on a line.
+_SHANKAR = (r"(?<!Ravi )Shankar(?:a|ji)?\b(?![ \t]+(?-i:(?!Ji\b|(?:Mon|Tues|Wednes|Thurs"
+            r"|Fri|Satur|Sun)day)[A-Z]))")
+_SHIVA = (rf"(?:Shiv|Mahadev|Mahadeo|{_SHANKAR}|Shambhu|Bhole\s*nath"
           r"|Neel\s*kanth|Nilkanth|Nilakanth)")
 _SHIVA_HI = (rf"(?:शिव|महादेव|शंकर(?:जी)?(?![{_DEV}])|शङ्कर(?:जी)?(?![{_DEV}])|शम्भु|शंभु"
              r"|भोलेनाथ|भोले\s*नाथ|नीलकंठ|नीलकण्ठ)")
-_MOON_HI = r"(?:चंद्र|चन्द्र)"
+# चाँद is the colloquial Moon (#1703); the lookahead keeps चाँदी (silver) and चाँदनी out.
+_MOON_HI = rf"(?:चंद्र|चन्द्र|चाँद(?![{_DEV}])|चांद(?![{_DEV}]))"
+# #1703: Sun is the Shiva row of remedies.md 7.1, so a window running from the Moon (or
+# Shiva) across "for the Sun" / "सूर्य" is the table, not the retired claim. "Sunday" must
+# not stop it (\b after Sun), and Hindi stops at सूर्य, never at रवि (रविवार).
+_SUN = r"(?:Sun|Surya)\b"
 _MILK_HI = r"(?:दूध|दुग्ध)"
 _HANU = (r"(?:Hanuman|Bajrang\w*|Maruti|Anjaneya|हनुमान"
          r"|Pavan[\s-]*putra|Pawan[\s-]*putra|Sankat[\s-]*mochan|Anjani[\s-]*(?:putra|suta|nandan)"
@@ -1506,15 +1517,17 @@ READER_FORBIDDEN = (
      + rf"|(?:offer|offering|pour|pouring)\s+(?:of\s+)?milk\s+(?:to|on|over)\s+(?:Lord\s+|Bhagwan\s+)?{_SHIVA}"
      + rf"|milk\s*(?:\(abhishek\))?\s+(?:at|to|over|on|for)\s+(?:a\s+|the\s+)?(?:Lord\s+)?{_SHIVA}"
      + rf"|{_SHIVA}\w*\s+(?:abhishek\w*|puja)[^.;\n]{{0,40}}\bmilk"
-     + rf"|\b(?:Moon|Chandra)\b(?:\s*(?:→|->)\s*|(?:(?!→|->)[^.\n;,]){{0,40}}?)\b{_SHIVA}"
-     + rf"|\b(?:Moon|Chandra)\b\s*,\s*(?:(?!→|->)[^.\n;]){{0,40}}?\b{_SHIVA}"
-     + rf"|\b{_SHIVA}[^.;\n,]{{0,30}}?\bfor\s+(?:the\s+)?(?:Moon|Chandra)\b"
+     + rf"|\b(?:Moon|Chandra)\b(?:\s*(?:→|->)\s*|(?:(?!→|->|\b{_SUN})[^.\n;,]){{0,40}}?)\b{_SHIVA}"
+     + rf"|\b(?:Moon|Chandra)\b\s*,\s*(?:(?!→|->|\b{_SUN})[^.\n;]){{0,40}}?\b{_SHIVA}"
+     + rf"|\b{_SHIVA}(?:(?!\b{_SUN})[^.;\n,]){{0,30}}?\bfor\s+(?:the\s+)?(?:Moon|Chandra)\b"
      # Hindi (i18n.py): milk and Shiva either way round, and the Moon before Shiva with or
      # without one comma. Windows stop at the danda; the arrow guard keeps
      # "चंद्र -> गौरी, सूर्य -> शिव" (the table) legal, as in English.
      + rf"|{_MILK_HI}[^.;\n।,]{{0,40}}{_SHIVA_HI}|{_SHIVA_HI}[^.;\n।,]{{0,40}}{_MILK_HI}"
-     + rf"|{_MOON_HI}(?:\s*(?:→|->)\s*|(?:(?!→|->)[^.;\n।,]){{0,40}}){_SHIVA_HI}"
-     + rf"|{_MOON_HI}(?:(?!→|->)[^.;\n।,]){{0,40}},(?:(?!→|->)[^.;\n।]){{0,40}}{_SHIVA_HI}",
+     + rf"|{_MOON_HI}(?:\s*(?:→|->)\s*|(?:(?!→|->|सूर्य)[^.;\n।,]){{0,40}}){_SHIVA_HI}"
+     + rf"|{_MOON_HI}(?:(?!→|->|सूर्य)[^.;\n।,]){{0,40}},(?:(?!→|->|सूर्य)[^.;\n।]){{0,40}}{_SHIVA_HI}"
+     # #1703: the Hindi twin of "Worship Shiva for the Moon" (it was green in Devanagari).
+     + rf"|{_SHIVA_HI}(?:(?!सूर्य)[^.;\n।,]){{0,30}}?{_MOON_HI}(?:मा)?\s*के\s*लिए",
      "B: Moon -> Gauri, Lalita, Saraswati, Krishna; Shiva is the Sun's (Table 78)"),
     (_HANUMAN_SATURN,
      "C: Saturn -> Vishnu, Brahma; Hanuman only via Mars with Saturnine influence "
