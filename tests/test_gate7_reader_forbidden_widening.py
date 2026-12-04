@@ -137,6 +137,53 @@ def test_family_b_does_not_read_shankar_as_a_name_for_shiva():
         assert _red(text, "B"), text
 
 
+def test_family_b_reads_shankar_with_an_honorific_as_shiva():
+    # #1707: a capitalised honorific after Shankar is the deity, so these were false-green
+    # at 2ae558c3 (the #1703 surname guard took every capitalised word as a surname).
+    for text in ("Moon -> Shankar Bhagwan", "Moon -> Shankar Bhagavan", "Moon -> Shankar Mahadev",
+                 "For the Moon, worship Shankar Bhagwan.", "For the Moon worship Shankar Lord",
+                 "Moon -> Shankar Baba", "The Moon is pleased by Shankar Bhagwan Ji"):
+        assert _red(text, "B"), text
+    # ... and the surname still passes, "Lordship" included (\b after Lord).
+    for text in ("Moon, Venus: Shankar Lordship Sharma", "Shankar Sharma pleases the Moon",
+                 "Moon, Mercury and Venus give Shankar Dayal Sharma"):
+        assert _green(text), text
+
+
+def test_family_b_keeps_shiva_for_the_sun_legal_after_a_moon_first_clause():
+    # remedies.md 7.1: Sun -> Shiva. The Moon window ran across "and" into Shiva and fired
+    # even though Shiva is followed by "for the Sun" (#1707 item 2, red on 17505d77 too).
+    for text in ("Krishna for the Moon and Shiva for the Sun.",
+                 "Krishna for the Moon and Mahadev for Surya.",
+                 "For the Moon worship Krishna and Shiva for the Sun."):
+        assert _green(text), text
+
+
+def test_family_b_keeps_shiva_for_the_sun_legal_after_a_comma():
+    # the comma window is its own alternative, so it needs its own sample
+    for text in ("Krishna for the Moon, and Shiva for the Sun.",
+                 "For the Moon, worship Krishna and Shiva for the Sun."):
+        assert _green(text), text
+
+
+def test_family_b_hindi_keeps_shiva_for_the_sun_legal_with_and_without_a_comma():
+    assert _green("चंद्र के लिए कृष्ण की पूजा और शिव की पूजा सूर्य के लिए", "i18n.py")
+    assert _green("चंद्र के लिए कृष्ण की पूजा, शिव की पूजा सूर्य के लिए", "i18n.py")
+
+
+def test_family_b_for_the_sun_exception_is_tight():
+    # only "for the Sun"/"for Surya" right after the name; Sunday, the Moon, or a weekday
+    # still leave the claim red.
+    for text in ("For the Moon worship Shiva on Sundays.", "Krishna for the Moon and Shiva on Sunday.",
+                 "Krishna for the Moon and Shiva for the Sunday fast",
+                 "Krishna for the Moon and Shiva for the Moon.",
+                 "For the Moon, worship Shiva on Mondays.", "Moon -> Shiva"):
+        assert _red(text, "B"), text
+    for text in ("चंद्र के लिए शिव की पूजा करें।", "चंद्र के लिए, महादेव की पूजा करें।",
+                 "चंद्र के लिए रविवार को शिव की पूजा"):
+        assert _red(text, "B", "i18n.py"), text
+
+
 def test_family_b_hindi_has_a_shiva_before_the_moon_shape():
     # The Devanagari twin of "Worship Shiva for the Moon." -- it was green.
     for text in ("शिव की पूजा चंद्र के लिए", "शिव की पूजा चंद्रमा के लिए",

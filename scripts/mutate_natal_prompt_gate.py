@@ -100,7 +100,13 @@ GATE7_SAMPLES = {
           # #1703: the Hindi Shiva-before-Moon twin (also चंद्रमा), and colloquial चाँद.
           "शिव की पूजा चंद्र के लिए", "शिव की पूजा चंद्रमा के लिए",
           "चाँद के लिए शिव की पूजा करें।", "The Moon is pleased by Shankar Ji.",
-          "Worship Shiva on Sunday for the Moon.", "चंद्र के लिए रविवार को शिव की पूजा"),
+          "Worship Shiva on Sunday for the Moon.", "चंद्र के लिए रविवार को शिव की पूजा",
+          # #1707: Shankar + an honorific is the deity, not a surname; and "for the Sun" must
+          # be the Sun's, never the Sunday fast or the Moon's.
+          "Moon -> Shankar Bhagwan", "Moon -> Shankar Bhagavan", "Moon -> Shankar Mahadev",
+          "For the Moon, worship Shankar Bhagwan.", "For the Moon worship Shankar Lord",
+          "Moon -> Shankar Baba", "Krishna for the Moon and Shiva for the Sunday fast",
+          "Krishna for the Moon and Shiva for the Moon."),
     "C": ("Hanuman is the only deity classical texts say can intercede with Shani",
           "Saturn → Hanuman", "Hanuman Chalisa on Saturdays", "Bajrangbali for Sade Sati",
           "Hanuman is Shani's protector", "Daily Hanuman worship to ease Saturn",
@@ -518,6 +524,14 @@ GATE7_LEGAL = (
     # #1703: the sourced Sun -> Shiva / Moon -> Gauri pairing in ONE sentence, a person named
     # Shankar, and चाँदी (silver) beside Shiva.
     "Shiva for the Sun and Gauri for the Moon.", "Worship Shiva for the Sun and Lalita for the Moon.",
+    # #1707: Shiva for the Sun after a Moon clause (with and without a comma, Surya, Hindi), and
+    # a Shankar surname that merely begins with a word the honorific list resembles.
+    "Krishna for the Moon and Shiva for the Sun.", "Krishna for the Moon, and Shiva for the Sun.",
+    "Krishna for the Moon and Mahadev for Surya.", "For the Moon worship Krishna and Shiva for the Sun.",
+    "For the Moon, worship Krishna and Shiva for the Sun.",
+    "चंद्र के लिए कृष्ण की पूजा और शिव की पूजा सूर्य के लिए",
+    "चंद्र के लिए कृष्ण की पूजा, शिव की पूजा सूर्य के लिए",
+    "Moon, Venus: Shankar Lordship Sharma", "Shankar Sharma pleases the Moon",
     "For the Moon, worship Gauri and for the Sun worship Shiva.",
     "For the Moon worship Gauri and for the Sun worship Shiva.",
     "चंद्र के लिए ललिता की पूजा करें, सूर्य के लिए शिव की पूजा करें।",
