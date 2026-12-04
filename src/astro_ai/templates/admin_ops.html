@@ -2377,13 +2377,14 @@ body{font-variant-numeric:tabular-nums}
       {% if X.pages %}
       <div class="lbl" style="margin:18px 0 9px">Request indexing · {{ X.pages|length }} page{{ '' if X.pages|length == 1 else 's' }}, by demand (most impressions in either window first)</div>
       <div class="tscroll" role="region" aria-label="Pages to request indexing for"><table class="loops">
-        <thead><tr><th>Page</th><th>Why</th><th>Impr.</th></tr></thead>
+        <thead><tr><th>Page</th><th>Why</th><th>Impr.</th><th>Prev. window</th></tr></thead>
         <tbody>
         {% for r in X.pages %}
           <tr>
             <td class="w mono">{{ r.url }}</td>
             <td class="w">{{ r.reasons|join('; ') }}</td>
             <td class="c">{{ r.impressions if r.impressions is not none else '—' }}</td>
+            <td class="c">{{ r.impressions_prev if r.impressions_prev is not none else '—' }}</td>
           </tr>
         {% endfor %}
         </tbody>

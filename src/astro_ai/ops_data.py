@@ -1082,6 +1082,11 @@ _INDEX_COUNT_KEYS = ("total", "inspected", "indexed", "not_indexed", "stale",
                      "not_inspected")
 
 
+def _int_or_none(v):
+    """An impressions count from a fetched file: an int, never a bool (True is an int to Python)."""
+    return v if isinstance(v, int) and not isinstance(v, bool) else None
+
+
 def _index_view(now: datetime | None = None) -> dict:
     """Google index status, passed through from `index-status.json` (#1065).
 
@@ -1114,8 +1119,10 @@ def _index_view(now: datetime | None = None) -> dict:
                 "url": r["url"],
                 "reasons": [x for x in (why if isinstance(why, list) else [])
                             if isinstance(x, str)],
-                "impressions": (r["impressions"]
-                                if isinstance(r.get("impressions"), int) else None),
+                "impressions": _int_or_none(r.get("impressions")),
+                # The previous window (#1696): the list ranks by the larger of the two, so a
+                # page at 0 now needs the window it ranked on beside it.
+                "impressions_prev": _int_or_none(r.get("impressions_prev")),
             })
             if len(items) == INDEX_LIST_MAX:
                 break
