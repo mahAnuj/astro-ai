@@ -89,6 +89,16 @@ Stated fail-opens:
 - **Baba is the least certain.** A surname Baba after Shankar would be a false green on a deity
   form; the cost is accepted because the deity reading is the commoner one.
 - `Shiva puja for the Sun` after a Moon clause stays red (the exception is tight).
+- **Found by QA on f74af994, measured, unstated until now** (each was red before #1707):
+  `For the Moon worship Shiva for the Sun and Moon` and `Krishna for the Moon and Shiva for the Sun
+  and Moon` are now green (`Worship Shiva for the Sun and the Moon` was already green: the same
+  blind spot). Hindi `चंद्र के लिए शिव की पूजा सूर्य के लिए` is now green: in Hindi word order
+  `सूर्य के लिए` after the name can open the next clause. No live i18n or template text uses either
+  shape (Gate 7: 0 hits in 5,837 units), so only hypothetical output is exposed.
+- The honorifics are case-sensitive (`Shankar BHAGWAN`, `Shankar Bhagwanji` stay green), and
+  `Shiva Ji for the Sun` / `Shankar Bhagwan for the Sun` stay red (conservative false reds).
+- Correction to the sentence above: Lord and Bhagwan appear in the gate only as an optional prefix
+  in the milk rows, not as standalone Shiva epithets; Mahadev and Mahadeo are in `_SHIVA`.
 
 Rejected: a surname table (lags the next name); a recursive `_SHANKAR` (the guard would have to
 re-enter itself); stopping the Moon window at `and` (`For the Moon worship Krishna and Shiva` is
