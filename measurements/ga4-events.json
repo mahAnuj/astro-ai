@@ -2,8 +2,8 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-03",
-    "2026-11-30"
+    "2026-11-04",
+    "2026-12-01"
   ],
   "dimensions": [
     "eventName"
@@ -14,23 +14,23 @@
   "rows": [
     {
       "event": "page_view",
-      "count": 1664
+      "count": 1669
     },
     {
       "event": "session_start",
-      "count": 942
+      "count": 952
     },
     {
       "event": "first_visit",
-      "count": 780
+      "count": 785
     },
     {
       "event": "user_identified",
-      "count": 525
+      "count": 503
     },
     {
       "event": "feature_view",
-      "count": 518
+      "count": 496
     },
     {
       "event": "user_engagement",
@@ -38,23 +38,23 @@
     },
     {
       "event": "scroll",
-      "count": 220
+      "count": 218
     },
     {
       "event": "ask_answered",
-      "count": 108
+      "count": 100
     },
     {
       "event": "tool_submitted",
-      "count": 92
+      "count": 96
     },
     {
       "event": "form_start",
-      "count": 69
+      "count": 62
     },
     {
       "event": "kundli_generated",
-      "count": 42
+      "count": 43
     },
     {
       "event": "cta_click",
@@ -62,7 +62,7 @@
     },
     {
       "event": "muhurat_searched",
-      "count": 21
+      "count": 22
     },
     {
       "event": "view_search_results",
@@ -73,6 +73,10 @@
       "count": 7
     },
     {
+      "event": "share",
+      "count": 5
+    },
+    {
       "event": "click",
       "count": 4
     },
@@ -81,12 +85,8 @@
       "count": 4
     },
     {
-      "event": "share",
-      "count": 4
-    },
-    {
       "event": "numerology_completed",
-      "count": 3
+      "count": 4
     },
     {
       "event": "dasha_deep_dive_viewed",
@@ -97,7 +97,7 @@
       "count": 2
     }
   ],
-  "events_total": 5440,
+  "events_total": 5407,
   "coverage_note": "cta_click: 32 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
   "cta_click": {
     "count": 32,
@@ -182,12 +182,12 @@
   },
   "journey_events": {
     "tool_submitted": {
-      "count": 92,
+      "count": 96,
       "since": null,
       "partial_history": null
     },
     "kundli_generated": {
-      "count": 42,
+      "count": 43,
       "since": null,
       "partial_history": null
     },
@@ -197,12 +197,12 @@
       "partial_history": true
     },
     "numerology_completed": {
-      "count": 3,
+      "count": 4,
       "since": "2026-11-18",
       "partial_history": true
     },
     "muhurat_searched": {
-      "count": 21,
+      "count": 22,
       "since": "2026-11-18",
       "partial_history": true
     },
@@ -212,7 +212,7 @@
       "partial_history": true
     },
     "ask_answered": {
-      "count": 108,
+      "count": 100,
       "since": null,
       "partial_history": null
     },
