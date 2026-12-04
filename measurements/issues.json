@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-04T05:01:10Z",
+  "generated_at": "2026-12-04T11:06:01Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 148,
   "with_ask": 42,
   "by_area": {
-    "UNCLASSIFIED": 53,
+    "UNCLASSIFIED": 54,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
-    "SEO": 8,
+    "SEO": 7,
     "FEATURE": 7,
     "ANALYTICS": 5,
     "TOKENS": 5,
@@ -32,33 +32,35 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 45,
-    "bug": 32,
+    "untyped": 44,
+    "bug": 33,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 93,
+    "unset": 92,
     "medium": 26,
     "high": 18,
-    "low": 11
+    "low": 12
   },
   "blocked": 6,
   "rows": [
     {
-      "number": 1690,
-      "title": "seo: four /learn pages that served 323 impressions in 2026-10-07..11-03 serve 0 in 2026-11-04..12-01 and are 'Crawled - currently not indexed'",
+      "number": 1696,
+      "title": "QA follow-up: minor items from PR #1694",
       "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
       "labels": [
-        "growth"
+        "bug",
+        "priority:low",
+        "qa"
       ],
-      "created": "2026-12-04T04:58:13Z",
-      "updated": "2026-12-04T04:58:28Z",
+      "created": "2026-12-04T10:22:32Z",
+      "updated": "2026-12-04T10:22:32Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -444,7 +446,7 @@
         "growth"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-04T03:16:29Z",
+      "updated": "2026-12-04T10:29:46Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -611,7 +613,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-20T01:31:13Z",
-      "updated": "2026-12-03T12:32:26Z",
+      "updated": "2026-12-04T10:04:11Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2443,7 +2445,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-04T05:01:10Z",
+    "generated_at": "2026-12-04T11:06:01Z",
     "window_days": 28,
     "open_now": 148,
     "merged_open_hours": 24,
@@ -2861,14 +2863,16 @@
       },
       {
         "date": "2026-12-04",
-        "opened": 1,
-        "closed": 0,
+        "opened": 3,
+        "closed": 2,
         "net": 1,
         "open_end": 148,
         "opened_by": {
-          "loop": 1
+          "loop": 3
         },
-        "closed_by": {}
+        "closed_by": {
+          "close-on-evidence": 2
+        }
       }
     ],
     "merged_open": [],
@@ -4512,15 +4516,25 @@
         "number": 1684,
         "closed_at": "2026-12-03T23:12:03Z",
         "closer": "main-red-report"
+      },
+      {
+        "number": 1690,
+        "closed_at": "2026-12-04T09:40:35Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1692,
+        "closed_at": "2026-12-04T10:38:02Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 58,
-          "median_h": 0.4,
+          "merged": 55,
+          "median_h": 0.5,
           "p90_h": 2.5,
           "max_h": 154.6,
           "slowest": [
@@ -4635,9 +4649,9 @@
           ]
         },
         "28d": {
-          "merged": 366,
+          "merged": 364,
           "median_h": 0.5,
-          "p90_h": 11.4,
+          "p90_h": 11.0,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4920,22 +4934,22 @@
         },
         {
           "date": "2026-12-04",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 2,
+          "median_h": 0.6,
+          "max_h": 0.6
         }
       ],
       "open": [
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 35.9,
+          "age_h": 42.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "35.9h waiting for gates to start",
+            "reason": "42.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 35.9
+              "no_gates": 42.0
             },
             "qa_fails": 0,
             "pushes": 1

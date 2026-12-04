@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-04T05:03:44Z)
+# Lessons — last 30 days (generated 2026-12-04T11:09:55Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -14,22 +14,22 @@ deterministic, no LLM.
 - **grounding** — 29 QA FAIL(s): #706, #713, #747, #772, #815, #833, #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 8 QA FAIL(s): #737, #815, #875, #1057, #1150, #1511
 - **performance** — 4 QA FAIL(s): #747, #815, #1590
-- **regression** — 24 QA FAIL(s): #704, #712, #737, #745, #747, #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262
+- **regression** — 23 QA FAIL(s): #712, #737, #745, #747, #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262
 - **security** — 11 QA FAIL(s): #712, #747, #841, #846, #1000, #1150, #1162, #1167, #1169
 - **tests** — 22 QA FAIL(s): #713, #747, #754, #801, #804, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
 - **tokens** — 10 QA FAIL(s): #747, #815, #841, #846, #913, #1000, #1105, #1173, #1210
 
 ## Our errors
 
-- QA FAIL verdicts: 96
+- QA FAIL verdicts: 94
 - reverted commits on main: 0
 - failed verify-production runs: 11
 - ops findings now: 1
-  - [amber] loop-starved: 3 of the last 4 build cycles built nothing
+  - [amber] loop-starved: 2 of the last 4 build cycles built nothing
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 10, PASS 1, PENDING 23, UNSCOREABLE 9
+counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 10, PASS 1, PENDING 25, UNSCOREABLE 9
 - #272: PASS — PASS on shape; the query-level half is NOT MET
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
@@ -80,6 +80,8 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 10, PASS 1, PENDING 23, UNSCOREABLE
 - #1637: PENDING — pending — scoreable from 2027-01-01
 - #1639: PENDING — pending — scoreable from 2027-01-31
 - #1641: OTHER — MET
+- #1690: PENDING — pending — scoreable from 2027-01-31
+- #1692: PENDING — pending — the first capture that runs the merged code
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 

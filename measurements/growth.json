@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-04T05:01:48Z",
+ "generated_at": "2026-12-04T11:06:58Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-04",
  "today": {
-  "growth": 0,
+  "growth": 2,
   "other": 1,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.667
  },
  "this_week": {
-  "growth": 5,
+  "growth": 7,
   "other": 18,
   "exempt": 5,
-  "share": 0.217
+  "share": 0.28
  },
  "this_month": {
-  "growth": 5,
+  "growth": 7,
   "other": 16,
   "exempt": 5,
-  "share": 0.238
+  "share": 0.304
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,43 @@
   },
   {
    "date": "2026-12-04",
-   "growth": 0,
+   "growth": 2,
    "other": 1,
    "exempt": 0,
-   "share": 0.0
+   "share": 0.667
   }
  ],
  "cycles": [
+  {
+   "run": 47306558458,
+   "started": "2026-12-04T09:26:38Z",
+   "issue": 1692,
+   "title": "index-status: request_indexing ranks by current impressions, so pages that lost all impressions sink off the list (sub-issue of #1690)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1694,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 47297503905,
+   "started": "2026-12-04T08:26:08Z",
+   "issue": 1690,
+   "title": "seo: four /learn pages that served 323 impressions in 2026-10-07..11-03 serve 0 in 2026-11-04..12-01 and are 'Crawled - currently not indexed'",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1693,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 47212823348,
    "started": "2026-12-03T22:00:55Z",
@@ -579,26 +609,6 @@
    "outcome": "shipped",
    "pr": 1603,
    "agents": null
-  },
-  {
-   "run": 46214983000,
-   "started": "2026-11-29T02:16:00Z",
-   "issue": 1600,
-   "title": "seo: gochar-2026 is the top page by impressions (3,953 at position 4.7) at 0.81% CTR, a third of comparable pages",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1602,
-   "agents": null
-  },
-  {
-   "run": 46211694479,
-   "started": "2026-11-29T01:33:02Z",
-   "issue": 1593,
-   "title": "QA follow-up: minor items from PR #1590",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1598,
-   "agents": null
   }
  ],
  "goals": {
@@ -909,28 +919,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 494,
-  "gsc_impressions_28d": 35122,
-  "ga4_users_28d": 835,
-  "ga4_new_users_28d": 780,
-  "ga4_sessions_28d": 943,
+  "gsc_clicks_28d": 499,
+  "gsc_impressions_28d": 35838,
+  "ga4_users_28d": 841,
+  "ga4_new_users_28d": 785,
+  "ga4_sessions_28d": 953,
   "objective_top5": 1,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.217,
-  "growth_share_month": 0.238
+  "growth_share_today": 0.667,
+  "growth_share_week": 0.28,
+  "growth_share_month": 0.304
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-04",
-   "progress": 0.0,
-   "detail": "0 of 1 cycles on growth, target 60%",
+   "progress": 1.0,
+   "detail": "2 of 3 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.6,
+   "progress": 0.707,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -941,8 +951,8 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.217,
-     "progress": 0.169,
+     "current": 0.28,
+     "progress": 0.563,
      "basis": "growth_share_week"
     },
     {
@@ -956,8 +966,8 @@
       1600,
       1107
      ],
-     "current": 494,
-     "progress": 0.829,
+     "current": 499,
+     "progress": 0.971,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -972,7 +982,7 @@
       1107,
       1065
      ],
-     "current": 35122,
+     "current": 35838,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -1004,7 +1014,7 @@
       1600,
       1469
      ],
-     "current": 835,
+     "current": 841,
      "progress": 1.0,
      "basis": "ga4_users_28d"
     }
@@ -1020,7 +1030,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.3,
+   "progress": 0.313,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1050,8 +1060,8 @@
       1071,
       1072
      ],
-     "current": 494,
-     "progress": 0.512,
+     "current": 499,
+     "progress": 0.535,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1062,8 +1072,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 780,
-     "progress": 0.389,
+     "current": 785,
+     "progress": 0.403,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1076,28 +1086,28 @@
    "queries": [
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 256,
-     "position": 6.1
-    },
-    {
-     "query": "sun debilitated in which sign",
-     "impressions": 245,
-     "position": 6.9
+     "impressions": 242,
+     "position": 5.9
     },
     {
      "query": "jupiter in 10th house",
-     "impressions": 220,
-     "position": 8.9
+     "impressions": 230,
+     "position": 8.5
+    },
+    {
+     "query": "sun debilitated in which sign",
+     "impressions": 224,
+     "position": 6.5
     },
     {
      "query": "yes",
-     "impressions": 137,
+     "impressions": 144,
      "position": 3.8
     },
     {
      "query": "sun is debilitated in which sign",
-     "impressions": 111,
-     "position": 5.6
+     "impressions": 101,
+     "position": 5.2
     },
     {
      "query": "guru in 10th house",
@@ -1116,13 +1126,13 @@
     },
     {
      "query": "10th lord in 6th house",
-     "impressions": 62,
-     "position": 8.9
+     "impressions": 61,
+     "position": 9.0
     },
     {
-     "query": "sun debilitated",
-     "impressions": 45,
-     "position": 9.0
+     "query": "sun mahadasha",
+     "impressions": 46,
+     "position": 10.3
     }
    ],
    "goals": []
@@ -1142,7 +1152,6 @@
   1600,
   1635,
   1636,
-  1638,
-  1690
+  1638
  ]
 }

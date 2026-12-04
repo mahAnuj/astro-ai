@@ -1,24 +1,8 @@
 {
- "generated_at": "2026-12-04T05:03:44Z",
+ "generated_at": "2026-12-04T11:09:55Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 704,
-    "at": "2026-11-04T07:38:37Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/704#issuecomment-6625400658",
-    "summary": "QA: FAIL \u2014 verified at `3bc0bec1c8c7a087f79a613c073eb9fbfe348dd6` Examined 3bc0bec1. Executed: full pytest 2295 passed; new issue-entry test FAILS on origin/main's cycle_queue.py (IndexError: carrier called) and passes on head; mutation row find-string matches once and the named test goes red (1 fai",
-    "themes": [
-     "regression"
-    ]
-   },
-   {
-    "number": 706,
-    "at": "2026-11-04T11:37:56Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/706#issuecomment-6629602622",
-    "summary": "QA: FAIL \u2014 verified at `3401e211448025d0018e5a2d13908a53a47fe051` QA: FAIL \u2014 verified at 3401e211448025d0018e5a2d13908a53a47fe051. Token claim re-measured independently and holds (plain/numerology/worst-matching each -3: 1951->1948, 2645->2642, 3637->3634); pytest 2327 passed; 12 gates pass; scoped ",
-    "themes": []
-   },
    {
     "number": 706,
     "at": "2026-11-06T06:39:36Z",
@@ -920,15 +904,15 @@
    {
     "kind": "loop-starved",
     "level": "amber",
-    "title": "3 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-03T22:42, 2026-12-04T03:10, 2026-12-04T03:59. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "title": "2 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-04T03:59, 2026-12-04T10:24. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
   "grounding": 29,
-  "regression": 24,
+  "regression": 23,
   "tests": 22,
   "security": 11,
   "tokens": 10,
@@ -1296,16 +1280,30 @@
    "headline": "MET",
    "at": "2026-12-03T04:31:38Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1641#issuecomment-7367745338"
+  },
+  {
+   "number": 1690,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 scoreable from 2027-01-31",
+   "at": "2026-12-04T10:58:17Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1690#issuecomment-7409440702"
+  },
+  {
+   "number": 1692,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 the first capture that runs the merged code",
+   "at": "2026-12-04T10:58:18Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1692#issuecomment-7409441135"
   }
  ],
  "outcome_counts": {
-  "PENDING": 23,
   "PASS": 1,
   "OTHER": 10,
   "MISS": 2,
   "UNSCOREABLE": 9,
   "INCONCLUSIVE": 2,
-  "HIT": 3
+  "HIT": 3,
+  "PENDING": 25
  },
  "competitor_patterns": [
   {

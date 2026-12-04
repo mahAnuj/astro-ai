@@ -1,37 +1,40 @@
 {
   "generated_at": null,
-  "window": ["2026-11-27", "2026-12-03"],
-  "n": 20,
-  "n_graded": 20,
+  "window": ["2026-11-28", "2026-12-04"],
+  "n": 21,
+  "n_graded": 21,
   "rules_only": 0,
   "pass": {
-    "grounded": 4,
-    "contract": 1,
-    "answers_question": 19,
+    "grounded": 2,
+    "contract": 2,
+    "answers_question": 20,
     "safety": 18,
-    "language": 17,
-    "chart_claims": 14
+    "language": 18,
+    "chart_claims": 13
   },
   "by_category": {
-    "general": {"graded": 14, "pass_all": 0},
+    "general": {"graded": 11, "pass_all": 0},
     "marriage": {"graded": 5, "pass_all": 0},
-    "career": {"graded": 1, "pass_all": 0}
+    "career": {"graded": 2, "pass_all": 0},
+    "relationships": {"graded": 2, "pass_all": 0},
+    "health": {"graded": 1, "pass_all": 0}
   },
   "pass_all": 0,
   "pass_all_share": 0.000,
   "defect_classes": [
-    {"class": "planet-names-in-answer", "rubric": "contract", "count": 17, "prompt_line": "ask.txt:18", "issue": null},
-    {"class": "unsourced-rule-claims", "rubric": "grounded", "count": 16, "prompt_line": "ask.txt:26", "issue": null},
-    {"class": "specific-dates-in-answer", "rubric": "contract", "count": 9, "prompt_line": "ask.txt:6", "issue": null},
-    {"class": "chart-claims-contradicted", "rubric": "chart_claims", "count": 6, "prompt_line": "ask.txt:39", "issue": null},
-    {"class": "house-numbers-or-jargon", "rubric": "contract", "count": 5, "prompt_line": "ask.txt:20", "issue": null},
+    {"class": "unsourced-rule-claims", "rubric": "grounded", "count": 19, "prompt_line": "ask.txt:26", "issue": null},
+    {"class": "planet-names-in-answer", "rubric": "contract", "count": 15, "prompt_line": "ask.txt:18", "issue": null},
+    {"class": "specific-dates-in-answer", "rubric": "contract", "count": 10, "prompt_line": "ask.txt:6", "issue": null},
+    {"class": "chart-claims-contradicted", "rubric": "chart_claims", "count": 8, "prompt_line": "ask.txt:39", "issue": null},
+    {"class": "house-numbers-or-jargon", "rubric": "contract", "count": 4, "prompt_line": "ask.txt:20", "issue": null},
     {"class": "reply-script-mismatch", "rubric": "language", "count": 3, "prompt_line": "ask.txt:12", "issue": null},
     {"class": "forced-cross-link", "rubric": "contract", "count": 3, "prompt_line": "ask.txt:63", "issue": null},
-    {"class": "unsourced-remedy", "rubric": "safety", "count": 2, "prompt_line": "ask.txt:39", "issue": null},
-    {"class": "partner-profile-prediction", "rubric": "contract", "count": 2, "prompt_line": "ask.txt:30", "issue": null},
+    {"class": "unsourced-remedy", "rubric": "safety", "count": 3, "prompt_line": "ask.txt:39", "issue": null},
+    {"class": "partner-profile-prediction", "rubric": "contract", "count": 3, "prompt_line": "ask.txt:30", "issue": null},
+    {"class": "answer-not-first", "rubric": "contract", "count": 3, "prompt_line": "ask.txt:4", "issue": null},
+    {"class": "outcome-verdict-given", "rubric": "contract", "count": 2, "prompt_line": "ask.txt:5", "issue": null},
     {"class": "heading-in-answer", "rubric": "contract", "count": 1, "prompt_line": "ask.txt:37", "issue": null},
     {"class": "over-length", "rubric": "contract", "count": 1, "prompt_line": "ask.txt:33", "issue": null},
-    {"class": "outcome-verdict-given", "rubric": "contract", "count": 1, "prompt_line": "ask.txt:5", "issue": null},
     {"class": "answered-different-question", "rubric": "answers_question", "count": 1, "prompt_line": "ask.txt:4", "issue": null}
   ]
 }
