@@ -96,7 +96,11 @@ GATE7_SAMPLES = {
           "Worship Shiva for the Moon.", "Pour milk to Mahadev on Mondays", "Moon → Shankar",
           "Moon (Chandra) Remedies: Bholenath puja",
           "चंद्र के लिए शिव को दूध चढ़ाएं", "चंद्र के लिए शिव की पूजा करें।",
-          "चंद्र के लिए, महादेव की पूजा करें।", "शिव को दूध चढ़ाएं।"),
+          "चंद्र के लिए, महादेव की पूजा करें।", "शिव को दूध चढ़ाएं।",
+          # #1703: the Hindi Shiva-before-Moon twin (also चंद्रमा), and colloquial चाँद.
+          "शिव की पूजा चंद्र के लिए", "शिव की पूजा चंद्रमा के लिए",
+          "चाँद के लिए शिव की पूजा करें।", "The Moon is pleased by Shankar Ji.",
+          "Worship Shiva on Sunday for the Moon.", "चंद्र के लिए रविवार को शिव की पूजा"),
     "C": ("Hanuman is the only deity classical texts say can intercede with Shani",
           "Saturn → Hanuman", "Hanuman Chalisa on Saturdays", "Bajrangbali for Sade Sati",
           "Hanuman is Shani's protector", "Daily Hanuman worship to ease Saturn",
@@ -511,6 +515,14 @@ GATE7_LEGAL = (
     "Adi Shankaracharya wrote on the Moon", "Vishnu Stotram on Wednesdays for Mercury",
     "Wheat is the classical grain in most households", "सूर्य के लिए शिव की पूजा करें।",
     "सूर्य → शिव; चंद्र → गौरी", "आदि शंकराचार्य ने चंद्र पर लिखा",
+    # #1703: the sourced Sun -> Shiva / Moon -> Gauri pairing in ONE sentence, a person named
+    # Shankar, and चाँदी (silver) beside Shiva.
+    "Shiva for the Sun and Gauri for the Moon.", "Worship Shiva for the Sun and Lalita for the Moon.",
+    "For the Moon, worship Gauri and for the Sun worship Shiva.",
+    "For the Moon worship Gauri and for the Sun worship Shiva.",
+    "चंद्र के लिए ललिता की पूजा करें, सूर्य के लिए शिव की पूजा करें।",
+    "Ravi Shankar plays sitar on Monday for the Moon",
+    "Moon, Mercury and Venus give Shankar Dayal Sharma", "चाँदी का शिवलिंग",
     "Mars deities: Hanuman, Rudra, Kartikeya", "Hanuman Chalisa daily, especially on Tuesdays",
     "Sun → Shiva or Rama; Moon → Devi; Mars → Hanuman or Kartikeya; Saturn → Vishnu or Brahma",
     "Sun → Shiva, Moon → Devi, Mars → Hanuman, Saturn → Vishnu",

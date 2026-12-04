@@ -103,6 +103,57 @@ def test_family_b_keeps_its_control_and_the_sourced_shiva_pairings_legal():
         assert _green(text, "i18n.py"), text
 
 
+# --- B, #1703: the sourced Sun -> Shiva / Moon -> Gauri pairing in ONE sentence -----
+
+def test_family_b_stops_at_the_sun_so_the_sourced_pairing_stays_legal():
+    # remedies.md 7.1: Sun -> Shiva, Moon -> Gauri/Lalita/Saraswati/Krishna. All four were
+    # red at e8f05fc0 (PR #1702) and green before it.
+    for text in ("Shiva for the Sun and Gauri for the Moon.",
+                 "Worship Shiva for the Sun and Lalita for the Moon.",
+                 "For the Moon, worship Gauri and for the Sun worship Shiva.",
+                 "For the Moon worship Gauri and for the Sun worship Shiva.",
+                 "For the Moon worship Gauri and for Surya worship Shiva."):
+        assert _green(text), text
+    assert _green("चंद्र के लिए ललिता की पूजा करें, सूर्य के लिए शिव की पूजा करें।", "i18n.py")
+    # the same pairing with no comma, so the window that has none must stop too
+    assert _green("चंद्र के लिए ललिता की पूजा और सूर्य के लिए शिव की पूजा।", "i18n.py")
+
+
+def test_family_b_sun_stop_does_not_swallow_sunday_or_ravivar():
+    # "Sun" is a word, not a prefix: Sunday is the Sun's DAY, not the Sun in the sentence,
+    # and रवि must not be a stop (रविवार) -- the stop is सूर्य only.
+    assert _red("Worship Shiva on Sunday for the Moon.", "B")
+    assert _red("For the Moon, worship Shiva on Sundays.", "B")
+    assert _red("चंद्र के लिए रविवार को शिव की पूजा", "B", "i18n.py")
+
+
+def test_family_b_does_not_read_shankar_as_a_name_for_shiva():
+    for text in ("Ravi Shankar plays sitar on Monday for the Moon",
+                 "Moon, Mercury and Venus give Shankar Dayal Sharma"):
+        assert _green(text), text
+    # ... while the deity, bare or with an honorific or a weekday, is still caught.
+    for text in ("The Moon is pleased by Shankar.", "Moon → Shankar Ji",
+                 "Worship Shankar for the Moon.", "For the Moon, worship Shankar Monday."):
+        assert _red(text, "B"), text
+
+
+def test_family_b_hindi_has_a_shiva_before_the_moon_shape():
+    # The Devanagari twin of "Worship Shiva for the Moon." -- it was green.
+    for text in ("शिव की पूजा चंद्र के लिए", "शिव की पूजा चंद्रमा के लिए",
+                 "महादेव की आराधना चाँद के लिए करें"):
+        assert _red(text, "B", "i18n.py"), text
+    # ... and the sourced order stays legal: Shiva for the Sun, the Moon after it.
+    assert _green("शिव की पूजा सूर्य के लिए और चंद्र के लिए गौरी की", "i18n.py")
+
+
+def test_family_b_hindi_catches_colloquial_chand_and_not_silver():
+    for text in ("चाँद के लिए शिव की पूजा करें।", "चांद के लिए, महादेव की पूजा करें।"):
+        assert _red(text, "B", "i18n.py"), text
+    # चाँदी (silver) and चाँदनी (moonlight) begin with the same letters.
+    assert _green("चाँदी का शिवलिंग", "i18n.py")
+    assert _green("चाँदनी रात में शिव मंदिर", "i18n.py")
+
+
 # --- C: Saturn -> Hanuman ------------------------------------------------------
 
 def test_family_c_catches_hanuman_epithets_for_saturn():
