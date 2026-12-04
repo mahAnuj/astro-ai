@@ -79,8 +79,15 @@ surname versus deity, and the Sun lookahead restates `remedies.md` §7.1 (Sun is
   name. Tight on purpose: `Shiva puja for the Sun` stays red.
 - **The Hindi twin was needed and measured.** `चंद्र के लिए कृष्ण की पूजा और शिव की पूजा सूर्य के
   लिए` was red before the change (same shape). `_NOT_FOR_SUN_HI` follows `{_SHIVA_HI}` in the two
-  Hindi Moon-before-Shiva windows; no `\b` around Devanagari. Its 20-character gap is untempered:
-  it is a bound, not a parse, and a longer gap would reach the next clause.
+  Hindi Moon-before-Shiva windows; no `\b` around Devanagari. **Tightened after QA on 5a8d2836:**
+  the first form allowed any 20 characters between the name and `सूर्य के लिए`, which turned six
+  genuine Moon -> Shiva claims green (`चंद्र के लिए शिव की पूजा करें और सूर्य के लिए राम की पूजा
+  करें`, the same with `तथा`, `चंद्रमा ... महादेव ...`, `... सूर्य के लिए शिव की पूजा`, `चंद्र: शिव
+  की उपासना और सूर्य के लिए राम`, `चंद्र -> शिव और सूर्य के लिए राम`). The rule is now: only an
+  optional `की पूजा` / `की उपासना` may sit between the name and `सूर्य के लिए`
+  (`(?!(?:\s*की\s*(?:पूजा|उपासना))?\s*सूर्य\s*के\s*लिए)`). A verb or a conjunction (करें, और, तथा)
+  means `सूर्य के लिए` opens the next clause. Measured: those six are red again; the bare
+  `चंद्र के लिए शिव की पूजा सूर्य के लिए` and both #1707 Hindi legal samples stay green.
 
 Stated fail-opens:
 

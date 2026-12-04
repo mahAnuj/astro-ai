@@ -106,7 +106,12 @@ GATE7_SAMPLES = {
           "Moon -> Shankar Bhagwan", "Moon -> Shankar Bhagavan", "Moon -> Shankar Mahadev",
           "For the Moon, worship Shankar Bhagwan.", "For the Moon worship Shankar Lord",
           "Moon -> Shankar Baba", "Krishna for the Moon and Shiva for the Sunday fast",
-          "Krishna for the Moon and Shiva for the Moon."),
+          "Krishna for the Moon and Shiva for the Moon.",
+          # QA on 5a8d2836: a verb or conjunction between the name and सूर्य के लिए means the
+          # Sun clause is the NEXT one; Shiva was the Moon's.
+          "चंद्र के लिए शिव की पूजा करें और सूर्य के लिए राम की पूजा करें",
+          "चंद्र के लिए शिव की पूजा करें तथा सूर्य के लिए राम की पूजा करें",
+          "चंद्र -> शिव और सूर्य के लिए राम"),
     "C": ("Hanuman is the only deity classical texts say can intercede with Shani",
           "Saturn → Hanuman", "Hanuman Chalisa on Saturdays", "Bajrangbali for Sade Sati",
           "Hanuman is Shani's protector", "Daily Hanuman worship to ease Saturn",

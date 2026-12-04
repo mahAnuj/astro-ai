@@ -1478,9 +1478,12 @@ _SUN = r"(?:Sun|Surya)\b"
 # #1707: the same table read the other way round: "Krishna for the Moon and Shiva for the Sun"
 # has Shiva for the Sun, so the Moon window must not fire when "for the Sun"/"for Surya"
 # immediately follows the Shiva name (tight: "Shiva puja for the Sun" stays red). Hindi twin
-# below: no \b around Devanagari, the gap is 20 characters and untempered.
+# below: no \b around Devanagari. QA found its first form (any 20 characters between the name
+# and सूर्य के लिए) read "चंद्र के लिए शिव की पूजा करें और सूर्य के लिए राम" as the table, so
+# only the object marker and puja/upasana may sit between them: a verb or a conjunction
+# (करें, और, तथा) means सूर्य के लिए opens the NEXT clause and Shiva was the Moon's.
 _NOT_FOR_SUN = rf"(?!\w*[ \t]+for[ \t]+(?:the[ \t]+)?{_SUN})"
-_NOT_FOR_SUN_HI = r"(?![^.;\n।,]{0,20}?सूर्य\s*के\s*लिए)"
+_NOT_FOR_SUN_HI = r"(?!(?:\s*की\s*(?:पूजा|उपासना))?\s*सूर्य\s*के\s*लिए)"
 _MILK_HI = r"(?:दूध|दुग्ध)"
 _HANU = (r"(?:Hanuman|Bajrang\w*|Maruti|Anjaneya|हनुमान"
          r"|Pavan[\s-]*putra|Pawan[\s-]*putra|Sankat[\s-]*mochan|Anjani[\s-]*(?:putra|suta|nandan)"

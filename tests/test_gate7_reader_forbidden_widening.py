@@ -182,6 +182,15 @@ def test_family_b_for_the_sun_exception_is_tight():
     for text in ("चंद्र के लिए शिव की पूजा करें।", "चंद्र के लिए, महादेव की पूजा करें।",
                  "चंद्र के लिए रविवार को शिव की पूजा"):
         assert _red(text, "B", "i18n.py"), text
+    # Hindi: only "की पूजा/उपासना" may sit between the name and सूर्य के लिए. A verb or a
+    # conjunction means सूर्य के लिए opens the next clause, so Shiva was the Moon's (QA, 5a8d2836).
+    for text in ("चंद्र के लिए शिव की पूजा करें और सूर्य के लिए राम की पूजा करें",
+                 "चंद्र के लिए शिव की पूजा करें तथा सूर्य के लिए राम की पूजा करें",
+                 "चंद्रमा के लिए महादेव की पूजा करें और सूर्य के लिए राम की पूजा",
+                 "चंद्र के लिए शिव की पूजा करें और सूर्य के लिए शिव की पूजा",
+                 "चंद्र: शिव की उपासना और सूर्य के लिए राम",
+                 "चंद्र -> शिव और सूर्य के लिए राम"):
+        assert _red(text, "B", "i18n.py"), text
 
 
 def test_family_b_hindi_has_a_shiva_before_the_moon_shape():
