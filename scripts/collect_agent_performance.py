@@ -44,6 +44,15 @@ Comments no pattern claims are COUNTED and reported as `unmatched`, never
 dropped. A parser that silently matches 40% of its input looks identical to one
 that matches all of it.
 
+WORKFLOW RUNS (#1133 slice 4a)
+------------------------------
+A second, separate file, `measurements/workflow-runs.json`, holds per-workflow
+run counts over 1, 7 and 30 days, the declared triggers, whether LOOP_PAUSED
+gates the workflow, the LOOP_PAUSED value the collector was handed, and the
+latest `verify-production` runs. It is written AFTER agents.json and can never
+fail or delay it. The design and the probes behind it are in
+docs/decisions/2026-12-05-ops-workflow-runs-collector.md.
+
 Stdlib plus the `gh` CLI. Zero LLM calls.
 """
 
@@ -51,9 +60,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
 import re
 import subprocess
 import sys
+import time
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -417,11 +429,479 @@ def yield_view(loop_path: Path) -> dict:
     }
 
 
+# ── workflow runs (#1133 slice 4a) ──────────────────────────────────────────
+
+#: Trailing windows in days, each ending at the collector's one `now`. The file
+#: carries them and the validator checks them, so cutting this to (1, 7) -- the
+#: documented fallback if the crawl costs too much -- needs no other change.
+WINDOWS = (1, 7, 30)
+DEPLOY_ROWS = 20
+DEPLOY_WORKFLOW = "verify-production.yml"
+#: agent-merge merges with GITHUB_TOKEN and dispatches verify-production itself;
+#: the weekly `schedule` run is a drift check, not a deploy.
+DEPLOY_EVENTS = ("push", "workflow_dispatch")
+#: gh requests that spend quota, per collection. The rate_limit read is free and
+#: not counted. GITHUB_TOKEN is 1,000/h per repository and shared with pr-gates,
+#: agent-merge and the queue, so a crawl that cannot finish inside this stops.
+RUNS_BUDGET = 260
+RATE_FLOOR = 250
+RUNS_SECONDS = 420
+#: Listing stops returning rows after 1,000 results per search (page 10 holds
+#: the last 100); `total_count` itself caps at 2,500. Probed 2026-12-05.
+SEARCH_CAP = 1000
+PAGE = 100
+MAX_SPLIT_DEPTH = 6
+
+#: The closed vocabulary for "not read". No gh stderr ever reaches the file.
+WHY = frozenset({"budget", "rate", "api", "truncated", "mismatch", "invalid"})
+#: The one fixed sentence a missing LOOP_PAUSED is reported with.
+PAUSED_ABSENT = "not passed to the collector"
+
+#: Every run lands in exactly one bucket, so the five sum to `total` by
+#: construction. `startup_failure` is a real, frequent conclusion here
+#: (agent-merge) and `status=` cannot filter on it, so it is bucketed by hand.
+#: `cancelled` stays out of `failure`: most are concurrency supersedes.
+BUCKETS = ("success", "failure", "cancelled", "skipped", "other")
+CONCLUSION_BUCKET = {
+    "success": "success",
+    "failure": "failure", "timed_out": "failure", "startup_failure": "failure",
+    "cancelled": "cancelled",
+    "skipped": "skipped",
+}
+
+#: One table for what well-formed means, used by the producer and the validator.
+WF_KEY = re.compile(r"[A-Za-z0-9._-]{1,80}\.yml")
+TRIGGER = re.compile(r"[a-z_]{1,32}")
+WORD = re.compile(r"[a-z_]{1,24}")
+SHA40 = re.compile(r"[0-9a-f]{40}")
+ISO_Z = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
+#: ops_activity.RUN_ID_DIGITS; the Cycle Detail route accepts no longer id.
+RUN_ID_DIGITS = 18
+
+#: Only ints, words and ids are requested. No run name, title, branch or actor,
+#: so text a pull-request author controls cannot reach the file.
+RUNS_JQ = ('{total: .total_count, runs: [.workflow_runs[] | '
+           '{id, run_attempt, conclusion, status, created_at}]}')
+DEPLOY_JQ = ('[.workflow_runs[] | '
+             '{id, head_sha, event, status, conclusion, created_at, updated_at}]')
+
+
+class RunsStop(Exception):
+    """A workflow could not be counted. `.why` is a word from WHY, never gh's text."""
+
+    def __init__(self, why: str):
+        super().__init__(why)
+        self.why = why
+
+
+def _fmt(dt: datetime) -> str:
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _ts(s) -> datetime | None:
+    if not isinstance(s, str) or not ISO_Z.fullmatch(s):
+        return None
+    try:
+        return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def _int(v, lo: int = 0) -> bool:
+    return type(v) is int and v >= lo       # a bool is not a count
+
+
+def _run_id(v) -> bool:
+    return type(v) is int and 0 < v < 10 ** RUN_ID_DIGITS
+
+
+class Crawl:
+    """The request meter. Every quota-spending call goes through `page`/`spend`."""
+
+    def __init__(self, repo: str, clock=time.monotonic):
+        self.repo, self.clock = repo, clock
+        self.requests = 0
+        self.started = clock()
+
+    def spend(self) -> None:
+        if self.requests >= RUNS_BUDGET or self.clock() - self.started > RUNS_SECONDS:
+            raise RunsStop("budget")
+        self.requests += 1
+
+    def rate_low(self) -> bool:
+        """Is the shared token under RATE_FLOOR? An unreadable meter says no."""
+        try:
+            left = int(gh("api", "rate_limit", "--jq", ".resources.core.remaining").strip())
+        except (RuntimeError, ValueError, OSError):
+            return False
+        return left < RATE_FLOOR
+
+    def page(self, workflow: str, start: str, end: str, n: int) -> tuple[int, list]:
+        self.spend()
+        try:
+            doc = gh_json("api", f"repos/{self.repo}/actions/workflows/{workflow}/runs"
+                                 f"?per_page={PAGE}&page={n}&created={start}..{end}",
+                          "--jq", RUNS_JQ)
+        except (RuntimeError, ValueError, OSError):
+            raise RunsStop("api")
+        if (not isinstance(doc, dict) or not _int(doc.get("total"))
+                or not isinstance(doc.get("runs"), list)):
+            raise RunsStop("invalid")
+        return doc["total"], doc["runs"]
+
+
+def list_range(crawl: Crawl, workflow: str, start: str, end: str,
+               first: tuple[int, list] | None = None, depth: int = 0) -> tuple[list, int]:
+    """(runs, total_count) for runs created in [start, end], both inclusive.
+
+    `created=A..B` with full timestamps is exact to the second at both ends
+    (probed 2026-12-05), so two disjoint halves [a, mid] and [mid+1s, b] lose and
+    repeat nothing. A range over the 1,000-result search cap is bisected rather
+    than truncated; past MAX_SPLIT_DEPTH it is `truncated`, never a short count.
+    """
+    total, runs = first if first is not None else crawl.page(workflow, start, end, 1)
+    if total > SEARCH_CAP:
+        a, b = _ts(start), _ts(end)
+        if depth >= MAX_SPLIT_DEPTH or a is None or b is None or b <= a:
+            raise RunsStop("truncated")
+        mid = a + (b - a) // 2
+        lo_runs, lo_total = list_range(crawl, workflow, start, _fmt(mid), None, depth + 1)
+        hi_runs, hi_total = list_range(crawl, workflow, _fmt(mid + timedelta(seconds=1)),
+                                       end, None, depth + 1)
+        return lo_runs + hi_runs, lo_total + hi_total
+    out = list(runs)
+    for n in range(2, math.ceil(total / PAGE) + 1):
+        out += crawl.page(workflow, start, end, n)[1]
+    return out, total
+
+
+def count_windows(runs: list, now: datetime) -> dict:
+    """Counts per window from the listed runs. A malformed run is `invalid`, not skipped."""
+    counts = {str(n): {"total": 0, **{b: 0 for b in BUCKETS}, "reran": 0} for n in WINDOWS}
+    for r in runs:
+        if not isinstance(r, dict) or not _run_id(r.get("id")) or not _int(r.get("run_attempt"), 1):
+            raise RunsStop("invalid")
+        created = _ts(r.get("created_at"))
+        conclusion = r.get("conclusion")
+        if created is None or not (conclusion is None or isinstance(conclusion, str)):
+            raise RunsStop("invalid")
+        bucket = CONCLUSION_BUCKET.get(conclusion, "other")
+        for n in WINDOWS:
+            if created >= now - timedelta(days=n):
+                c = counts[str(n)]
+                c["total"] += 1
+                c[bucket] += 1
+                if r["run_attempt"] > 1:
+                    c["reran"] += 1
+    return counts
+
+
+def workflow_counts(crawl: Crawl, workflow: str, now: datetime,
+                    first: tuple[int, list]) -> dict:
+    start = _fmt(now - timedelta(days=max(WINDOWS)))
+    runs, total = list_range(crawl, workflow, start, _fmt(now), first)
+    by_id = {}
+    for r in runs:
+        if isinstance(r, dict):
+            by_id[r.get("id")] = r
+    # Distinct ids must equal what the API says the ranges hold: a short or a
+    # repeated page is a wrong count, and `null` is the honest answer to it.
+    if len(by_id) != total:
+        raise RunsStop("mismatch")
+    return count_windows(list(by_id.values()), now)
+
+
+def _top_level_block(text: str, key: str) -> list[str] | None:
+    """The indented lines under a top-level `key:` (comments and blanks dropped)."""
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        if re.match(rf"^[\"']?{key}[\"']?:", ln):
+            out = []
+            for nxt in lines[i + 1:]:
+                if nxt.strip() == "" or nxt.lstrip().startswith("#"):
+                    continue
+                if not nxt[0].isspace():
+                    break
+                out.append(nxt)
+            return out
+    return None
+
+
+def read_triggers(text: str | None) -> list[str] | None:
+    """Declared triggers in file order, or None when they cannot be read.
+
+    A line regex, not a YAML parse, for the reason `CRON_LINE` gives: the `commit`
+    job has no PyYAML. `None` and `[]` are different statements, so an unreadable
+    `on:` is never reported as "no triggers". tests/test_collect_agent_runs.py
+    compares this with yaml.safe_load over every workflow in the tree.
+    """
+    if text is None:
+        return None
+    head = re.search(r"^[\"']?on[\"']?:[ \t]*([^#\n]*?)[ \t]*(?:#.*)?$", text, re.M)
+    if head is None:
+        return None
+    inline = head.group(1)
+    if inline:
+        names = ([x.strip() for x in inline[1:-1].split(",")]
+                 if inline.startswith("[") and inline.endswith("]") else [inline])
+    else:
+        block = _top_level_block(text, "on")
+        if not block:
+            return None
+        base = len(block[0]) - len(block[0].lstrip())
+        names = [m.group(1) for ln in block
+                 if (m := re.match(rf"^ {{{base}}}([A-Za-z_]+):", ln))]
+    return names if names and all(TRIGGER.fullmatch(n) for n in names) else None
+
+
+def read_pausable(text: str | None) -> bool | None:
+    """Does some job carry a job-level `if:` naming vars.LOOP_PAUSED? None: unreadable."""
+    if text is None:
+        return None
+    block = _top_level_block(text, "jobs")
+    if block is None:
+        return None
+    i = 0
+    while i < len(block):
+        m = re.match(r"^ {4}if:\s*(.*)$", block[i])
+        i += 1
+        if not m:
+            continue
+        body = m.group(1)
+        if re.fullmatch(r"[>|][+-]?", body.strip()):    # a folded or literal block
+            while i < len(block) and (len(block[i]) - len(block[i].lstrip())) > 4:
+                body += "\n" + block[i]
+                i += 1
+        if "vars.LOOP_PAUSED" in body:
+            return True
+    return False
+
+
+def read_loop_paused(environ, read_at: str) -> dict:
+    """LOOP_PAUSED as the collector was handed it: true, false, or unknown (null).
+
+    The job token cannot read repository variables (403), so the only no-secret
+    path is the workflow passing `${{ vars.LOOP_PAUSED }}` in. Absent is NOT
+    "not paused". An empty string is what an unset variable expands to. No
+    trimming, matching dispatch_cycle.sh and the expressions (#1289).
+    """
+    if "LOOP_PAUSED" not in environ:
+        return {"value": None, "read_at": read_at, "why": PAUSED_ABSENT}
+    return {"value": environ["LOOP_PAUSED"].lower() == "true", "read_at": read_at, "why": None}
+
+
+def _deploy_row(r) -> dict | None:
+    """The cleaned row, or None. The validator re-uses this: well-formed means unchanged
+    (so an extra key in a written row is a problem there, and dropped here)."""
+    if not isinstance(r, dict):
+        return None
+    row = {k: r.get(k) for k in ("id", "head_sha", "event", "status", "conclusion",
+                                 "created_at", "updated_at")}
+    ok = (_run_id(row["id"])
+          and isinstance(row["head_sha"], str) and SHA40.fullmatch(row["head_sha"])
+          and row["event"] in DEPLOY_EVENTS
+          and isinstance(row["status"], str) and WORD.fullmatch(row["status"])
+          and (row["conclusion"] is None
+               or (isinstance(row["conclusion"], str) and WORD.fullmatch(row["conclusion"])))
+          and _ts(row["created_at"]) and _ts(row["updated_at"]))
+    return row if ok else None
+
+
+def read_deployments(crawl: Crawl) -> dict | None:
+    """The latest verify-production runs on a push or a dispatch, newest first.
+
+    None, never [], when the read fails: an empty list would say "nothing was
+    deployed". A malformed row is dropped and counted, never repaired.
+    """
+    try:
+        crawl.spend()
+        rows = gh_json("api", f"repos/{crawl.repo}/actions/workflows/{DEPLOY_WORKFLOW}/runs"
+                              f"?per_page=50", "--jq", DEPLOY_JQ)
+    except (RunsStop, RuntimeError, ValueError, OSError):
+        return None
+    if not isinstance(rows, list):
+        return None
+    keep, dropped = [], 0
+    for r in rows:
+        if not isinstance(r, dict) or r.get("event") not in DEPLOY_EVENTS:
+            continue
+        row = _deploy_row(r)
+        if row is None:
+            dropped += 1
+        else:
+            keep.append(row)
+    keep.sort(key=lambda x: x["created_at"], reverse=True)
+    return {"workflow": DEPLOY_WORKFLOW, "runs": keep[:DEPLOY_ROWS], "dropped": dropped}
+
+
+def _workflow_text(name: str) -> str | None:
+    try:
+        return (WORKFLOWS / name).read_text()
+    except OSError:
+        return None
+
+
+def build_runs(repo: str, names: list[str], now: datetime, environ=None,
+               clock=time.monotonic) -> dict:
+    """The whole workflow-runs document. One `now`; every window ends at it."""
+    environ = os.environ if environ is None else environ
+    now = now.replace(microsecond=0)
+    stamp = _fmt(now)
+    crawl = Crawl(repo, clock)
+    deployments = read_deployments(crawl)         # one request, first: the budget cannot starve it
+    names = [n for n in dict.fromkeys(names) if WF_KEY.fullmatch(n)]
+    workflows = {}
+    for n in names:
+        text = _workflow_text(n)
+        workflows[n] = {"triggers": read_triggers(text), "pausable": read_pausable(text),
+                        "counts": None, "why": None}
+
+    # Pass 1: page 1 of the 30-day range for each, so pass 2 can go cheapest-first
+    # and a budget cut drops the largest workflows rather than an arbitrary few.
+    start, firsts = _fmt(now - timedelta(days=max(WINDOWS))), {}
+    low = crawl.rate_low()
+    for n in names:
+        if low:
+            workflows[n]["why"] = "rate"
+            continue
+        try:
+            firsts[n] = crawl.page(n, start, stamp, 1)
+        except RunsStop as stop:
+            workflows[n]["why"] = stop.why
+    # Pass 2.
+    ordered = sorted(firsts, key=lambda n: (firsts[n][0], n))
+    for i, n in enumerate(ordered):
+        if crawl.rate_low():
+            for rest in ordered[i:]:
+                workflows[rest]["why"] = "rate"
+            break
+        try:
+            workflows[n]["counts"] = workflow_counts(crawl, n, now, firsts[n])
+        except RunsStop as stop:
+            workflows[n]["why"] = stop.why
+
+    why = next((w["why"] for w in workflows.values() if w["why"]), "api")
+    read = any(w["counts"] is not None for w in workflows.values())
+    return {
+        "generated_at": stamp,
+        "ok": read,
+        "why": None if read else why,
+        "windows": list(WINDOWS),
+        "requests": crawl.requests,
+        "workflows": workflows,
+        "loop_paused": read_loop_paused(environ, stamp),
+        "deployments": deployments,
+    }
+
+
+def failed_runs(stamp: str, why: str, requests: int = 0, environ=None) -> dict:
+    """The document for a collection that produced nothing usable.
+
+    Written instead of nothing: a silently missing file reads as "the collector
+    never ran", which is a different fact from "it ran and could not read".
+    """
+    environ = os.environ if environ is None else environ
+    return {"generated_at": stamp, "ok": False, "why": why, "windows": list(WINDOWS),
+            "requests": requests, "workflows": {},
+            "loop_paused": read_loop_paused(environ, stamp), "deployments": None}
+
+
+def validate_runs(doc) -> list[str]:
+    """Problems with a workflow-runs document; empty means well-formed."""
+    if not isinstance(doc, dict):
+        return ["document is not an object"]
+    errs = []
+    if _ts(doc.get("generated_at")) is None:
+        errs.append("generated_at is not a timestamp")
+    if doc.get("windows") != list(WINDOWS):
+        errs.append("windows is not the collector's WINDOWS")
+    if not _int(doc.get("requests")):
+        errs.append("requests is not a non-negative int")
+    if type(doc.get("ok")) is not bool:
+        errs.append("ok is not a bool")
+    elif doc["ok"] != (doc.get("why") is None):
+        errs.append("ok and why disagree")
+    if doc.get("why") is not None and doc.get("why") not in WHY:
+        errs.append("why is outside the vocabulary")
+    wfs = doc.get("workflows")
+    if not isinstance(wfs, dict):
+        errs.append("workflows is not an object")
+        wfs = {}
+    for name, w in wfs.items():
+        where = f"workflows[{name!r}]"
+        if not isinstance(name, str) or not WF_KEY.fullmatch(name):
+            errs.append(f"{where} key is not a workflow file name")
+        if not isinstance(w, dict):
+            errs.append(f"{where} is not an object")
+            continue
+        t = w.get("triggers")
+        if t is not None and (not isinstance(t, list)
+                              or any(not isinstance(x, str) or not TRIGGER.fullmatch(x) for x in t)):
+            errs.append(f"{where} triggers malformed")
+        if w.get("pausable") is not None and type(w.get("pausable")) is not bool:
+            errs.append(f"{where} pausable is not a bool or null")
+        counts = w.get("counts")
+        if counts is None:
+            if w.get("why") not in WHY:
+                errs.append(f"{where} has no counts and no why from the vocabulary")
+            continue
+        if w.get("why") is not None:
+            errs.append(f"{where} has counts and a why")
+        errs.extend(_count_errors(where, counts))
+    lp = doc.get("loop_paused")
+    if (not isinstance(lp, dict) or lp.get("value") not in (None, True, False)
+            or (lp.get("value") is not None and type(lp.get("value")) is not bool)
+            or _ts(lp.get("read_at")) is None
+            or (lp.get("why") is None) != (lp.get("value") is not None)
+            or lp.get("why") not in (None, PAUSED_ABSENT)):
+        errs.append("loop_paused malformed")
+    errs.extend(_deploy_errors(doc.get("deployments")))
+    return errs
+
+
+def _count_errors(where: str, counts) -> list[str]:
+    if not isinstance(counts, dict) or list(counts) != [str(n) for n in WINDOWS]:
+        return [f"{where} counts do not have exactly the WINDOWS keys"]
+    errs, totals = [], []
+    for n, c in counts.items():
+        w = f"{where}.counts[{n}]"
+        keys = ("total", *BUCKETS, "reran")
+        if not isinstance(c, dict) or set(c) != set(keys) or not all(_int(c[k]) for k in keys):
+            errs.append(f"{w} is not non-negative ints under {keys}")
+            continue
+        if sum(c[b] for b in BUCKETS) != c["total"]:
+            errs.append(f"{w} buckets do not sum to total")
+        if c["reran"] > c["total"]:
+            errs.append(f"{w} reran exceeds total")
+        totals.append(c["total"])
+    if totals != sorted(totals):
+        errs.append(f"{where} windows are not nested (totals must not fall as the window grows)")
+    return errs
+
+
+def _deploy_errors(dep) -> list[str]:
+    if dep is None:
+        return []
+    if not isinstance(dep, dict) or dep.get("workflow") != DEPLOY_WORKFLOW:
+        return ["deployments malformed"]
+    rows = dep.get("runs")
+    if not isinstance(rows, list) or len(rows) > DEPLOY_ROWS or not _int(dep.get("dropped")):
+        return ["deployments.runs malformed or over DEPLOY_ROWS"]
+    errs = [f"deployments.runs[{i}] malformed" for i, r in enumerate(rows) if _deploy_row(r) != r]
+    stamps = [r.get("created_at") for r in rows if isinstance(r, dict)]
+    if not errs and stamps != sorted(stamps, reverse=True):
+        errs.append("deployments.runs is not newest first")
+    return errs
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--repo", default="mahAnuj/astro-ai")
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--out", default="measurements/agents.json")
+    # The existing workflow step passes only --repo and --out, so the default is
+    # what runs in production; no workflow edit is needed to collect this.
+    ap.add_argument("--runs-out", default="measurements/workflow-runs.json")
     args = ap.parse_args(argv)
 
     now = datetime.now(timezone.utc)
@@ -444,6 +924,31 @@ def main(argv: list[str] | None = None) -> int:
           f"delivery {doc['delivery'].get('yield_pct')}% yield; "
           f"{doc['agents']['unmatched_count']} of "
           f"{doc['agents']['comments_by_agents']} agent comments unmatched")
+
+    # AFTER agents.json, and walled off: nothing below can fail or delay it.
+    try:
+        runs = build_runs(args.repo, [r["workflow"] for r in doc["loops"]], now)
+    except Exception as exc:  # noqa: BLE001 -- the one place a bad crawl must not escape
+        print(f"::warning::workflow runs not collected: {type(exc).__name__}", file=sys.stderr)
+        runs = failed_runs(doc["generated_at"], "api")
+    problems = validate_runs(runs)
+    if problems:
+        for p in problems[:10]:
+            print(f"::warning::workflow-runs invalid: {p}", file=sys.stderr)
+        runs = failed_runs(doc["generated_at"], "invalid", runs.get("requests", 0))
+    try:
+        runs_out = Path(args.runs_out)
+        runs_out.parent.mkdir(parents=True, exist_ok=True)
+        runs_out.write_text(json.dumps(runs, indent=2, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        print(f"::warning::workflow-runs not written: {type(exc).__name__}", file=sys.stderr)
+        return 0
+    wfs = runs["workflows"]
+    nulls = Counter(w["why"] for w in wfs.values() if w["counts"] is None)
+    print(f"{runs_out}: {runs['requests']} requests; "
+          f"{sum(w['counts'] is not None for w in wfs.values())} of {len(wfs)} workflows read"
+          f"{'; not read ' + str(dict(nulls)) if nulls else ''}; ok={runs['ok']}"
+          f"{'' if runs['ok'] else ' why=' + str(runs['why'])}")
     return 0
 
 
