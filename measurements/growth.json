@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-05T12:53:13Z",
+ "generated_at": "2026-12-05T17:36:48Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-05",
  "today": {
   "growth": 2,
-  "other": 8,
-  "exempt": 2,
-  "share": 0.2
+  "other": 13,
+  "exempt": 3,
+  "share": 0.133
  },
  "this_week": {
   "growth": 9,
-  "other": 29,
-  "exempt": 7,
-  "share": 0.237
+  "other": 34,
+  "exempt": 8,
+  "share": 0.209
  },
  "this_month": {
   "growth": 9,
-  "other": 27,
-  "exempt": 7,
-  "share": 0.25
+  "other": 32,
+  "exempt": 8,
+  "share": 0.22
  },
  "must_pick_growth": true,
  "days": [
@@ -117,20 +117,36 @@
   {
    "date": "2026-12-05",
    "growth": 2,
-   "other": 8,
-   "exempt": 2,
-   "share": 0.2
+   "other": 13,
+   "exempt": 3,
+   "share": 0.133
   }
  ],
  "cycles": [
   {
-   "run": 47512778006,
-   "started": "2026-12-05T11:06:48Z",
-   "issue": 967,
-   "title": null,
+   "run": 47539953542,
+   "started": "2026-12-05T16:05:27Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 1726,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 47533951157,
+   "started": "2026-12-05T15:03:12Z",
+   "issue": 1719,
+   "title": "measurement PRs #1713 and #1715: auto-merge enabled, all gates green, CLEAN, never merged (9-11h); measurements/ on main frozen since 12-04 23:25Z",
    "class": "other",
    "outcome": "pr open",
-   "pr": 1718,
+   "pr": 1725,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
@@ -139,16 +155,78 @@
    }
   },
   {
+   "run": 47529471109,
+   "started": "2026-12-05T14:15:16Z",
+   "issue": 967,
+   "title": "[INFRA] natal verdict surfaces: notify alert, /admin/readings, weekly rate, snapshot coverage (#327 rest)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1724,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 47528906377,
+   "started": "2026-12-05T14:09:25Z",
+   "issue": 1700,
+   "title": "QA follow-up: minor items from PR #1698",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1722,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 47523109367,
+   "started": "2026-12-05T13:05:36Z",
+   "issue": 1700,
+   "title": "QA follow-up: minor items from PR #1698",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1722,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 47521944839,
+   "started": "2026-12-05T12:52:19Z",
+   "issue": 967,
+   "title": "[INFRA] natal verdict surfaces: notify alert, /admin/readings, weekly rate, snapshot coverage (#327 rest)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1718,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 47512778006,
+   "started": "2026-12-05T11:06:48Z",
+   "issue": 967,
+   "title": "[INFRA] natal verdict surfaces: notify alert, /admin/readings, weekly rate, snapshot coverage (#327 rest)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1718,
+   "agents": null
+  },
+  {
    "run": 47512083073,
    "started": "2026-12-05T10:58:52Z",
    "issue": 1712,
    "title": "QA follow-up: workflow-runs crawl has 2.7% margin under RUNS_SECONDS (PR #1711)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1717,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 47505213023,
@@ -156,13 +234,9 @@
    "issue": 1712,
    "title": "QA follow-up: workflow-runs crawl has 2.7% margin under RUNS_SECONDS (PR #1711)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1717,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 47504531130,
@@ -537,89 +611,6 @@
    "outcome": "shipped",
    "pr": 1650,
    "agents": null
-  },
-  {
-   "run": 46693409312,
-   "started": "2026-12-01T16:37:24Z",
-   "issue": 1646,
-   "title": "QA follow-up: minor items from PR #1645",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1648,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 46684337098,
-   "started": "2026-12-01T15:52:31Z",
-   "issue": 1641,
-   "title": "analytics: ga4-trend.json has no returning users for the previous window, so retention cannot be called up or down",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1649,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 46668207089,
-   "started": "2026-12-01T14:30:38Z",
-   "issue": 1646,
-   "title": "QA follow-up: minor items from PR #1645",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1648,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
-  },
-  {
-   "run": 46661270759,
-   "started": "2026-12-01T13:53:52Z",
-   "issue": 1637,
-   "title": "seo: low-CTR single-digit-click pages mangal-mars (0.45%, 671 impr), rahu-in-vedic (0.27%, 370), shukra (0.67%) \u2014 snippet is generic",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1647,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 46652122077,
-   "started": "2026-12-01T13:01:58Z",
-   "issue": 1639,
-   "title": "seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 clicks); Drik-style per-festival page, 15 Jan 2027",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1645,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 46650560659,
-   "started": "2026-12-01T12:52:49Z",
-   "issue": 1634,
-   "title": "seo: /learn/7th-lord-placement-marriage-guide/ 2,257 impr at pos 6.9, 1.06% CTR (24 clicks), queries are per-house phrasings",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1643,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -936,22 +927,22 @@
   "ga4_new_users_28d": 785,
   "ga4_sessions_28d": 953,
   "objective_top5": 1,
-  "growth_share_today": 0.2,
-  "growth_share_week": 0.237,
-  "growth_share_month": 0.25
+  "growth_share_today": 0.133,
+  "growth_share_week": 0.209,
+  "growth_share_month": 0.22
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-05",
-   "progress": 0.333,
-   "detail": "2 of 10 cycles on growth, target 60%, 2 exempt",
+   "progress": 0.222,
+   "detail": "2 of 15 cycles on growth, target 60%, 3 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.653,
+   "progress": 0.618,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -962,8 +953,8 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.237,
-     "progress": 0.294,
+     "current": 0.209,
+     "progress": 0.119,
      "basis": "growth_share_week"
     },
     {
