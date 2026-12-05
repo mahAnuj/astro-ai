@@ -160,7 +160,8 @@ src/astro_ai/
   rashifal_derive.py 144  /rashifal/{rashi} reading cut from the cached combined text (#268)
   reading_quality.py 148  deterministic verdict on a fresh natal reading vs natal.txt's own bans; log-only, recorded
                         as q_* on the form_kundli event, or on a `natal_snapshot_verdict` event for a
-                        snapshot-route generation (#967); never blocks (#327 slice 1, #966)
+                        snapshot-route generation (#967), and as one QUALITY line on the `kundli_generated`
+                        alert (#967); never blocks (#327 slice 1, #966)
   matching.py      1,056  Ashtakoota 36-guna
   i18n.py          1,220  en/hi, symmetric key sets — enforced by
                         tests/test_i18n_symmetry.py (added 2026-10-05). The
@@ -180,7 +181,8 @@ src/astro_ai/
                         (docs/decisions/2026-11-27-http-5xx-per-route.md)
   identity.py         65  keyed HMAC identity hash for events and alerts, from a subkey of
                         ASTRO_AI_COOKIE_SECRET (#255); unlike chart.fingerprint_chart it is a secret
-  notify.py          382  Telegram alerts — diagnostics only for kundli/matching/dosha/numerology (#255)
+  notify.py          418  Telegram alerts — diagnostics only for kundli/matching/dosha/numerology (#255);
+                        kundli alert carries one QUALITY line of counts and kind names (#967)
   routes/            27 files — 24 declare a router, 67 handlers (see §1)
   knowledge/*.md     classical source material — the authority for astrological claims
   prompts/*.txt      11 LLM prompt templates

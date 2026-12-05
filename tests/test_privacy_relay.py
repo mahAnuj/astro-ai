@@ -145,6 +145,10 @@ def test_kundli_relay_is_a_diagnostic_not_an_identity(
     for rashi in (lagna, moon, sun):
         assert rashi in text, f"{rashi!r} missing from:\n{text}"
     assert "cache=miss" in text
+    # #967: one QUALITY line -- the stub body has two sections, so the verdict is
+    # a fail, and it says so without printing a word of the reading.
+    (quality,) = [ln for ln in text.splitlines() if "QUALITY" in ln]
+    assert "fail" in quality and "2 sections" in quality, quality
 
 
 def test_matching_relay_is_a_diagnostic_not_an_identity(

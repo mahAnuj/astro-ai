@@ -120,6 +120,22 @@ FORMATTER_CALLS = {
         lagna="Mesha", moon="Vrishabha", sun="Mithuna", lang="en",
         key="ab12cd34", model="llama-3", tokens=1234, latency_s=1.5,
         cache="miss"),
+    # #967: the QUALITY line, in each of its shapes. The `_without` suffix is
+    # split off before the formatter is looked up, so these all call
+    # `kundli_generated`.
+    "kundli_generated_without_a_fault": dict(
+        lagna="Mesha", moon="Vrishabha", sun="Mithuna", lang="en",
+        key="ab12cd34", quality={"q_ok": True, "q_sections": 7, "q_banned": {},
+                                 "q_words": 1012, "q_manglik": False}),
+    "kundli_generated_without_a_passing_verdict": dict(
+        lagna="Mesha", moon="Vrishabha", sun="Mithuna", lang="en",
+        key="ab12cd34", quality={"q_ok": False, "q_sections": 7,
+                                 "q_banned": {"house_number": 1, "forbidden_phrase": 2},
+                                 "q_words": 1184, "q_manglik": True}),
+    "kundli_generated_without_a_hindi_rating": dict(
+        lagna="Mesha", moon="Vrishabha", sun="Mithuna", lang="hi",
+        key="ab12cd34", quality={"q_ok": False, "q_sections": 7, "q_banned": {},
+                                 "q_words": None, "q_manglik": False}),
     "matching_done": dict(
         groom_moon="Mesha", bride_moon="Kanya", total_score="28", lang="en",
         groom_key="ab12cd34", bride_key="ef56ab78"),
