@@ -67,7 +67,8 @@ log = logging.getLogger(__name__)
 #: Files this page reads, in the order the template presents them.
 FILES = ("loop.json", "cost.json", "issues.json", "agents.json",
          "ga4-daily.json", "gsc-daily.json",
-         "gsc-trend-page.json", "gsc-trend-query.json", "index-status.json", "growth.json")
+         "gsc-trend-page.json", "gsc-trend-query.json", "index-status.json", "growth.json",
+         "workflow-runs.json")
 
 #: Committed `main` of the repository the agents work in. Raw content, so no
 #: API token and no API rate limit — raw.githubusercontent.com is a CDN.
