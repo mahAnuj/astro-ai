@@ -1,17 +1,8 @@
 {
- "generated_at": "2026-12-04T23:24:39Z",
+ "generated_at": "2026-12-05T13:01:49Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 706,
-    "at": "2026-11-06T06:39:36Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/706#issuecomment-6678887458",
-    "summary": "QA: FAIL \u2014 verified at `0be26aa830ef50332dd47fa8933fa309837d3691` Round on the merge result (main merged twice since the last PASS at b9077f6). ONE defect, doc-only: ARCHITECTURE.md module tree has two llm.py rows (line 141 '1,538 ... (re-measured 2026-11-04)' from this PR's older base, line 144 '1,",
-    "themes": [
-     "grounding"
-    ]
-   },
    {
     "number": 737,
     "at": "2026-11-06T03:35:11Z",
@@ -20,6 +11,15 @@
     "themes": [
      "i18n",
      "regression"
+    ]
+   },
+   {
+    "number": 706,
+    "at": "2026-11-06T06:39:36Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/706#issuecomment-6678887458",
+    "summary": "QA: FAIL \u2014 verified at `0be26aa830ef50332dd47fa8933fa309837d3691` Round on the merge result (main merged twice since the last PASS at b9077f6). ONE defect, doc-only: ARCHITECTURE.md module tree has two llm.py rows (line 141 '1,538 ... (re-measured 2026-11-04)' from this PR's older base, line 144 '1,",
+    "themes": [
+     "grounding"
     ]
    },
    {
@@ -830,6 +830,26 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/1650#issuecomment-7329162077",
     "summary": "QA: FAIL \u2014 verified at `da176460cda0c6b7d1ceaffefd3e38c75ad886e1` Route, ops_cycle, EVIDENCE_KEYS strip (Runs tab +0 B vs +183,074 B without it), Gate 6, 17 hostile ids -> 404, 0 network calls: all verified by execution. DEFECT 1: no link from Runs rows/drill sheet to the cycle page (render() in adm",
     "themes": []
+   },
+   {
+    "number": 1708,
+    "at": "2026-12-04T23:32:44Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1708#issuecomment-7427198711",
+    "summary": "QA: FAIL \u2014 verified at `5a8d2836d9c5928ad5b876cba86616e629e35273` qa:in-cycle. Items 1 and 2 of #1707 verified fixed (Moon->Shankar Bhagwan/Mahadev/Lord now red; 'Krishna for the Moon and Shiva for the Sun.' now green; 32 tests pass; 11/11 #1707 mutation rows killed; live tree 0 hits over 5,837 unit",
+    "themes": [
+     "i18n",
+     "regression"
+    ]
+   },
+   {
+    "number": 1708,
+    "at": "2026-12-04T23:52:49Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1708#issuecomment-7427587410",
+    "summary": "QA: FAIL \u2014 verified at `c3a869f3dbd21f80250792a5a5fe31ec8095379c` qa:in-cycle round 2. Round-1 defect fixed (six Hindi sentences red again; issue items 1 and 2 fixed; 32 tests pass; verify_natal_prompt PASS 0 hits; old-lookahead and empty-lookahead mutation rows both killed). NEW DEFECT: _NOT_FOR_SU",
+    "themes": [
+     "i18n",
+     "regression"
+    ]
    }
   ],
   "reverts": [],
@@ -890,16 +910,24 @@
     "sha": "b500fd9"
    }
   ],
-  "ops_findings": []
+  "ops_findings": [
+   {
+    "kind": "loop-starved",
+    "level": "amber",
+    "title": "2 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-05T10:51, 2026-12-05T11:38. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "where": "/admin/ops"
+   }
+  ]
  },
  "error_themes": {
   "grounding": 29,
-  "regression": 22,
+  "regression": 24,
   "tests": 22,
+  "i18n": 10,
   "tokens": 10,
   "security": 10,
   "copy": 9,
-  "i18n": 8,
   "performance": 4
  },
  "repeated_themes": [
@@ -1265,19 +1293,19 @@
   },
   {
    "number": 1692,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 the first capture that runs the merged code",
-   "at": "2026-12-04T10:58:18Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1692#issuecomment-7409441135"
+   "verdict": "OTHER",
+   "headline": "MET",
+   "at": "2026-12-05T03:11:29Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1692#issuecomment-7430862264"
   }
  ],
  "outcome_counts": {
   "MISS": 2,
+  "OTHER": 11,
+  "UNSCOREABLE": 9,
   "INCONCLUSIVE": 2,
   "HIT": 3,
-  "UNSCOREABLE": 9,
-  "OTHER": 10,
-  "PENDING": 25
+  "PENDING": 24
  },
  "competitor_patterns": [
   {
