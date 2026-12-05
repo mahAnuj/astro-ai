@@ -19,7 +19,8 @@ KEYS = [k for k, _ in ops_tabs.TABS]
 # Every file ops_data fetches: FILES plus the three read outside that tuple.
 ALL_FILES = ("agents.json", "claude_usage.json", "cost.json", "ga4-daily.json", "growth.json",
              "gsc-daily.json", "gsc-trend-page.json", "gsc-trend-query.json",
-             "index-status.json", "issues.json", "loop.json", "outbox.json")
+             "index-status.json", "issues.json", "loop.json", "outbox.json",
+             "workflow-runs.json")
 # Valid JSON that is not an object. "[]" and "null" are falsy, "[1]" / '"x"' / "5" / "true" are not,
 # which is the case `if not doc` let through.
 NON_OBJECTS = ["[1]", '"x"', "5", "[]", "null", "true"]
