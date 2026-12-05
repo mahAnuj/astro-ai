@@ -1,6 +1,125 @@
 {
-  "generated_at": "2026-12-04T23:21:51Z",
+  "generated_at": "2026-12-05T01:46:46Z",
   "rows": [
+    {
+      "owner_helped": null,
+      "run": 47462284374,
+      "workflow": "agent-work",
+      "date": "2026-12-05",
+      "started": "2026-12-05T01:35:12Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "minutes": 11.4,
+      "issue": null,
+      "pr": null,
+      "pr_merged": null,
+      "outcome": "nothing",
+      "attribution": "receipt",
+      "kind": "ranked",
+      "tokens_input": 19,
+      "tokens_output": 3881,
+      "tokens_cache_read": 619385,
+      "tokens_cache_write": 65720,
+      "cost_list_usd": 0.3637,
+      "model": "claude-sonnet-5-5",
+      "turns": 11,
+      "agents_called": {}
+    },
+    {
+      "owner_helped": null,
+      "run": 47460530080,
+      "workflow": "agent-work",
+      "date": "2026-12-05",
+      "started": "2026-12-05T01:19:05Z",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "minutes": 25.2,
+      "issue": 1133,
+      "pr": 1711,
+      "pr_merged": false,
+      "outcome": "pr open",
+      "attribution": "receipt",
+      "kind": "issue",
+      "tokens_input": 103,
+      "tokens_output": 29997,
+      "tokens_cache_read": 3164548,
+      "tokens_cache_write": 291605,
+      "cost_list_usd": 1.4379,
+      "model": "claude-sonnet-5-5",
+      "turns": 15,
+      "agents_called": {
+        "qa": 1
+      }
+    },
+    {
+      "owner_helped": null,
+      "run": 47451564691,
+      "workflow": "agent-work",
+      "date": "2026-12-05",
+      "started": "2026-12-05T00:03:43Z",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "minutes": 74.7,
+      "issue": 1133,
+      "pr": 1711,
+      "pr_merged": false,
+      "outcome": "pr open",
+      "attribution": "receipt",
+      "kind": "ranked",
+      "tokens_input": 322,
+      "tokens_output": 192565,
+      "tokens_cache_read": 14131558,
+      "tokens_cache_write": 893338,
+      "cost_list_usd": 5.7358,
+      "model": "claude-sonnet-5-5",
+      "turns": 24,
+      "agents_called": {
+        "architect": 1,
+        "backend-engineer": 1,
+        "project-manager": 1,
+        "qa": 1
+      }
+    },
+    {
+      "owner_helped": false,
+      "run": 47446202094,
+      "workflow": "agent-work",
+      "date": "2026-12-04",
+      "started": "2026-12-04T23:22:25Z",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "minutes": 40.4,
+      "issue": 1707,
+      "pr": 1708,
+      "pr_merged": true,
+      "outcome": "shipped",
+      "attribution": "receipt",
+      "kind": "issue",
+      "tokens_input": 206,
+      "tokens_output": 75564,
+      "tokens_cache_read": 4730904,
+      "tokens_cache_write": 395259,
+      "cost_list_usd": 2.3306,
+      "model": "claude-sonnet-5-5",
+      "turns": 19,
+      "agents_called": {
+        "backend-engineer": 2,
+        "qa": 3
+      },
+      "qa_verdict_sha": "0ca45a4339d3d0e6c0326973d496195c46944014",
+      "qa_verdict_id": 7427780429,
+      "qa_verdict_at": "2026-12-05T00:02:14Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "0ca45a4339d3d0e6c0326973d496195c46944014",
+      "merge_sha": "32da518b809b7e26bcd9cca3547994703c1070f4",
+      "merged_at": "2026-12-05T00:07:59Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 47452119630,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-05T00:13:15Z"
+    },
     {
       "owner_helped": null,
       "run": 47436266608,
@@ -28,7 +147,7 @@
       }
     },
     {
-      "owner_helped": null,
+      "owner_helped": false,
       "run": 47428266706,
       "workflow": "agent-work",
       "date": "2026-12-04",
@@ -38,23 +157,30 @@
       "minutes": 110.6,
       "issue": 1707,
       "pr": 1708,
-      "pr_merged": false,
-      "outcome": "pr open",
+      "pr_merged": true,
+      "outcome": "shipped",
       "attribution": "receipt",
       "kind": "ranked",
+      "turns": 18,
       "tokens_input": 291,
       "tokens_output": 107806,
       "tokens_cache_read": 9291682,
       "tokens_cache_write": 1252805,
       "cost_list_usd": 5.393,
       "model": "claude-sonnet-5-5",
-      "turns": 18,
-      "agents_called": {
-        "architect": 1,
-        "backend-engineer": 1,
-        "project-manager": 1,
-        "qa": 1
-      }
+      "qa_verdict_sha": "0ca45a4339d3d0e6c0326973d496195c46944014",
+      "qa_verdict_id": 7427780429,
+      "qa_verdict_at": "2026-12-05T00:02:14Z",
+      "qa_verdict_by": "claude[bot]",
+      "pr_head_sha": "0ca45a4339d3d0e6c0326973d496195c46944014",
+      "merge_sha": "32da518b809b7e26bcd9cca3547994703c1070f4",
+      "merged_at": "2026-12-05T00:07:59Z",
+      "merged_by": "github-actions[bot]",
+      "merge_via": "agent-merge",
+      "chief_cleared": false,
+      "verify_run": 47452119630,
+      "verify_conclusion": "success",
+      "verify_at": "2026-12-05T00:13:15Z"
     },
     {
       "owner_helped": false,
@@ -27371,44 +27497,44 @@
   ],
   "waste": {
     "days": 7,
-    "cycles": 133,
+    "cycles": 135,
     "minutes_by_outcome": {
-      "shipped": 3433.4,
-      "pr open": 175.3,
+      "shipped": 3498.1,
+      "pr open": 164.6,
       "judged": 48.8,
-      "nothing": 648.9,
-      "failed": 64.8,
+      "nothing": 660.3,
+      "failed": 0.0,
       "unknown": 0.0
     },
-    "minutes_total": 4371.2,
-    "minutes_without_result": 713.7,
-    "share_without_result": 0.163,
-    "shipped_prs": 47,
-    "build_idle_hours": 103.5,
-    "build_idle_share": 0.616
+    "minutes_total": 4371.8,
+    "minutes_without_result": 660.3,
+    "share_without_result": 0.151,
+    "shipped_prs": 48,
+    "build_idle_hours": 103.6,
+    "build_idle_share": 0.617
   },
   "tokens": {
     "days": 7,
-    "runs": 133,
-    "measured": 131,
+    "runs": 135,
+    "measured": 133,
     "total": {
-      "tokens": 452907304,
-      "input": 13312,
-      "output": 4745813,
-      "cache_read": 406823579,
-      "cache_write": 41324600,
-      "cost_list_usd": 206.47
+      "tokens": 450636723,
+      "input": 13353,
+      "output": 4794629,
+      "cache_read": 404378038,
+      "cache_write": 41450703,
+      "cost_list_usd": 207.24
     },
     "median_by_outcome": {
       "shipped": {
-        "runs": 68,
-        "tokens": 4405106,
+        "runs": 69,
+        "tokens": 4463212,
         "cost_list_usd": 2.13
       },
       "pr open": {
-        "runs": 2,
-        "tokens": 8615763,
-        "cost_list_usd": 4.01
+        "runs": 3,
+        "tokens": 6578942,
+        "cost_list_usd": 2.62
       },
       "judged": {
         "runs": 5,
@@ -27416,40 +27542,35 @@
         "cost_list_usd": 0.35
       },
       "nothing": {
-        "runs": 55,
-        "tokens": 1607196,
+        "runs": 56,
+        "tokens": 1598102,
         "cost_list_usd": 0.82
-      },
-      "failed": {
-        "runs": 1,
-        "tokens": 8115585,
-        "cost_list_usd": 3.03
       }
     },
     "median_cycle": 2607411,
     "median_qa_round": 918790,
-    "merged_prs": 47,
-    "per_merged_pr": 9636326,
-    "cost_list_usd_per_merged_pr": 4.39,
+    "merged_prs": 48,
+    "per_merged_pr": 9388265,
+    "cost_list_usd_per_merged_pr": 4.32,
     "previous": {
-      "runs": 152,
-      "measured": 152,
-      "merged_prs": 81,
-      "per_merged_pr": 10737374
+      "runs": 151,
+      "measured": 151,
+      "merged_prs": 80,
+      "per_merged_pr": 10930620
     }
   },
   "agents": {
     "runs_read": {
-      "7d": 102,
-      "30d": 594
+      "7d": 105,
+      "30d": 597
     },
     "by_agent": {
       "architect": {
         "7d": 25,
         "30d": 71,
-        "last_run": 47428266706,
-        "last_started": "2026-12-04T21:24:11Z",
-        "last_issue": 1707
+        "last_run": 47451564691,
+        "last_started": "2026-12-05T00:03:43Z",
+        "last_issue": 1133
       },
       "astro-auditor": {
         "7d": 0,
@@ -27459,11 +27580,11 @@
         "last_issue": 1497
       },
       "backend-engineer": {
-        "7d": 22,
-        "30d": 60,
-        "last_run": 47428266706,
-        "last_started": "2026-12-04T21:24:11Z",
-        "last_issue": 1707
+        "7d": 23,
+        "30d": 61,
+        "last_run": 47451564691,
+        "last_started": "2026-12-05T00:03:43Z",
+        "last_issue": 1133
       },
       "chief": {
         "7d": 0,
@@ -27510,16 +27631,16 @@
       "project-manager": {
         "7d": 61,
         "30d": 274,
-        "last_run": 47436266608,
-        "last_started": "2026-12-04T22:14:17Z",
-        "last_issue": null
+        "last_run": 47451564691,
+        "last_started": "2026-12-05T00:03:43Z",
+        "last_issue": 1133
       },
       "qa": {
-        "7d": 40,
-        "30d": 331,
-        "last_run": 47428266706,
-        "last_started": "2026-12-04T21:24:11Z",
-        "last_issue": 1707
+        "7d": 42,
+        "30d": 333,
+        "last_run": 47460530080,
+        "last_started": "2026-12-05T01:19:05Z",
+        "last_issue": 1133
       }
     }
   }
