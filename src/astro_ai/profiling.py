@@ -39,6 +39,11 @@ log = logging.getLogger(__name__)
 
 _CACHE_TTL_SECONDS = 3600  # re-aggregate at most once per hour per (days, today)
 
+# Written only by POST /kundli/snapshot when its own call_fn ran (#967): the
+# natal verdict of a reading born in the snapshot route. Counts and kind names
+# only; read by `natal_quality`, deliberately NOT by the activity totals.
+NATAL_SNAPSHOT_EVENT = "natal_snapshot_verdict"
+
 # Sentinel cities the parser recognises — the free-text birth_place field
 # has enormous variation ("Delhi", "New Delhi, India", "Delhi NCR",
 # "delhi, india, 110001"). This dict maps normalised prefixes to a canonical
@@ -188,8 +193,9 @@ def natal_quality(kundlis: list[dict[str, Any]]) -> dict[str, Any]:
     `reading_quality` says a Hindi pass rate must not be published (its banned
     terms are Latin words, so Hindi UNDERCOUNTS), so those events are counted
     as `hindi_excluded`, not rated. An event with no `q_ok` is `unchecked`:
-    written before #969, a cached re-view, a snapshot-route generation (#967),
-    or a checker that raised.
+    written before #969, a cached re-view of a pre-#969 reading, or a checker
+    that raised on the render path. A snapshot-route generation arrives as a
+    `natal_snapshot_verdict` event with the same q_* keys (#967).
     """
     rows: dict[tuple[str, str], dict[str, Any]] = {}
     kinds: Counter[str] = Counter()
@@ -277,6 +283,9 @@ def audience_summary(*, days: int = 30, force_refresh: bool = False) -> dict[str
     kundlis = events.recent(types=["form_kundli"], days=days, limit=10_000)
     asks = events.recent(types=["form_ask"], days=days, limit=10_000)
     matches = events.recent(types=["form_matching"], days=days, limit=10_000)
+    # #967: rated with `kundlis` but never part of them -- they would inflate the
+    # totals, funnel, age and city, which count form_kundli activity.
+    snap_verdicts = events.recent(types=[NATAL_SNAPSHOT_EVENT], days=days, limit=10_000)
     all_events = kundlis + asks + matches
 
     # ----- Kundli-derived: age + city -----
@@ -351,7 +360,7 @@ def audience_summary(*, days: int = 30, force_refresh: bool = False) -> dict[str
         "ask_categories": _to_list(cat_hist),
         "ask_contexts": _to_list(ctx_hist),
         "ask_cache_hit_pct": _pct(ask_cache_hits, len(asks)),
-        "natal_quality": natal_quality(kundlis),
+        "natal_quality": natal_quality(kundlis + snap_verdicts),
         "funnel": {
             "unique_emails": unique_emails,
             "kundli_only": kundli_only,

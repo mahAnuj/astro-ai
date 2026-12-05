@@ -96,6 +96,30 @@ def test_audience_summary_carries_the_block(monkeypatch):
     assert out["natal_quality"]["checked"] == 1
 
 
+def test_audience_summary_rates_snapshot_verdicts_with_the_form_kundli_ones(monkeypatch):
+    """#967: counted in the rate, not in the activity. The snapshot event is a
+    verdict only -- it would inflate totals, funnel, age and city if it joined the
+    `form_kundli` list."""
+    snap = {**_ev(W46, False, banned={"planet": 1}), "type": profiling.NATAL_SNAPSHOT_EVENT}
+    seen_types = []
+
+    def _recent(types, days, limit):
+        seen_types.append(types)
+        if types == ["form_kundli"]:
+            return [_ev(W46, True)]
+        if types == [profiling.NATAL_SNAPSHOT_EVENT]:
+            return [snap]
+        return []
+
+    monkeypatch.setattr(profiling.storage, "get_json", lambda k: None)
+    monkeypatch.setattr(profiling.storage, "put_json", lambda *a, **k: None, raising=False)
+    monkeypatch.setattr(profiling.events, "recent", _recent)
+    out = profiling.audience_summary(days=30, force_refresh=True)
+    assert [profiling.NATAL_SNAPSHOT_EVENT] in seen_types
+    assert out["natal_quality"]["checked"] == 2 and out["natal_quality"]["passed"] == 1
+    assert out["totals"]["form_kundli"] == 1, "a snapshot verdict was counted as activity"
+
+
 # ─── the rendered page ────────────────────────────────────────────────────
 
 

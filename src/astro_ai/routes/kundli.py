@@ -31,7 +31,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
 from astro_ai import cache, email_sender, events, notify, probe, snapshots, storage, users
 from astro_ai.identity import identity_key, short_key
-from astro_ai.profiling import coarse_profile
+from astro_ai.profiling import NATAL_SNAPSHOT_EVENT, coarse_profile
 from astro_ai import providers as llm_providers
 from astro_ai.chart import (
     ChartError,
@@ -102,6 +102,39 @@ def _natal_cache_keys(details: BirthDetails, *, lang: str) -> tuple[str, str]:
         f"natal:{chart_fp}:n={name_fp}:{lang}:{prompt_fp}",
         f"llm/natal/{lang}/{prompt_fp}/{chart_fp}.{name_fp}.txt",
     )
+
+
+def _natal_verdict_keys(text: str, *, n_sections: int, name: str, lang: str,
+                        manglik: bool) -> dict:
+    """The `q_*` keys of a deterministic verdict on a freshly generated natal
+    reading (#327), logged as a side effect; `{}` when the checker raises.
+
+    One helper for the render path and the snapshot path (#967) so the two can
+    never disagree about what a verdict is. It stays HERE, not in
+    `reading_quality.py`: the tests patch `kundli_routes.check_natal_reading`, and
+    moving the call would turn those patches into no-ops that go green for the
+    wrong reason. `n_sections` is passed in so the reading is parsed once.
+
+    Counts and kind names only: the matched terms go to the log, the seeker's
+    prose and name go nowhere. A checker that raises costs the keys, not the page.
+    """
+    try:
+        _verdict = check_natal_reading(text, n_sections=n_sections, name=name, lang=lang)
+        _q = {
+            "q_ok": _verdict["ok"], "q_sections": _verdict["sections"],
+            "q_banned": banned_by_kind(_verdict), "q_words": _verdict["words"],
+            "q_manglik": manglik,
+        }
+        log.log(
+            logging.INFO if _verdict["ok"] else logging.WARNING,
+            "natal verdict ok=%s sections=%s words=%s lang=%s banned=%s",
+            _verdict["ok"], _verdict["sections"], _verdict["words"], lang,
+            sorted({f"{h['kind']}:{h['term']}" for h in _verdict["banned"]}),
+        )
+        return _q
+    except Exception as err:  # noqa: BLE001 — a measurement never breaks the page
+        log.warning("natal verdict failed: %s", type(err).__name__)
+        return {}
 
 
 def natal_blob_keys(details: BirthDetails) -> list[str]:
@@ -384,26 +417,13 @@ async def _render_natal_for(request: Request, details: BirthDetails,
         # #327: a deterministic verdict on the reading against natal.txt's own
         # bans, recorded and logged, NEVER acted on. Fresh generations only --
         # a cached re-view was checked when it was generated -- and the
-        # snapshot route's generations are not covered (#967). Counts and kind
-        # names only: the matched terms go to the log, the seeker's prose and
-        # name go nowhere. A checker that raises costs the keys, not the page.
-        _q: dict = {}
-        try:
-            _verdict = check_natal_reading(
-                reading_text, n_sections=len(sections), name=details.name, lang=lang)
-            _q = {
-                "q_ok": _verdict["ok"], "q_sections": _verdict["sections"],
-                "q_banned": banned_by_kind(_verdict), "q_words": _verdict["words"],
-                "q_manglik": bool(flags.manglik),
-            }
-            log.log(
-                logging.INFO if _verdict["ok"] else logging.WARNING,
-                "natal verdict ok=%s sections=%s words=%s lang=%s banned=%s",
-                _verdict["ok"], _verdict["sections"], _verdict["words"], lang,
-                sorted({f"{h['kind']}:{h['term']}" for h in _verdict["banned"]}),
-            )
-        except Exception as err:  # noqa: BLE001 — a measurement never breaks the page
-            log.warning("natal verdict failed: %s", type(err).__name__)
+        # snapshot route's generations arrive as their own event type from
+        # `create_kundli_snapshot` (#967). Counts and kind names only: the
+        # matched terms go to the log, the seeker's prose and name go nowhere.
+        # A checker that raises costs the keys, not the page.
+        _q = _natal_verdict_keys(
+            reading_text, n_sections=len(sections), name=details.name, lang=lang,
+            manglik=bool(flags.manglik))
         events.record(
             type="form_kundli",
             email=(_u_natal.email if _u_natal else ""),
@@ -684,6 +704,18 @@ async def create_kundli_snapshot(request: Request) -> JSONResponse:
 
     if reading_text is None:
         # Anonymous or no saved reading — synth from cache (or LLM if missed).
+        # Same fired-flag as GET /kundli: the only construct that answers "did a
+        # model run for THIS request" across SQLite, GCS and a self-healing
+        # re-generate. Never a pre-read of the durable tier (#144).
+        _gen = {"fired": False}
+
+        def _generate() -> str:
+            _gen["fired"] = True
+            return generate_reading(
+                details, chart=chart, flags=flags, life_chapters=life_chapters,
+                prompt_path=PROMPT_PATH, lang=lang, dasha_state=dasha_state,
+            )
+
         try:
             chart = compute_chart(details.birth_date, details.birth_time, details.birth_place)
             flags = compute_vedic_flags(chart)
@@ -692,10 +724,7 @@ async def create_kundli_snapshot(request: Request) -> JSONResponse:
             cache_key, durable_key = _natal_cache_keys(details, lang=lang)
             reading_text = _cached(
                 cache_key, route="natal", lang=lang, ttl_days=None,
-                call_fn=lambda: generate_reading(
-                    details, chart=chart, flags=flags, life_chapters=life_chapters,
-                    prompt_path=PROMPT_PATH, lang=lang, dasha_state=dasha_state,
-                ),
+                call_fn=_generate,
                 # Same durable blob the render path writes — a seeker sharing a
                 # reading they already viewed must not pay to generate it again.
                 durable_key=durable_key,
@@ -707,6 +736,23 @@ async def create_kundli_snapshot(request: Request) -> JSONResponse:
                 {"ok": False, "error": "reading_unavailable"},
                 status_code=502,
             )
+        # #967: a reading born here never reaches GET /kundli's verdict (that
+        # route then hits the cache), so it is checked here, once, and filed under
+        # its own event type -- NOT `form_kundli`, which is the activity record
+        # (funnel, trust bar, GA4 reconciliation) and pairs with an owner alert
+        # this route does not fire. Before `snapshots.create`: the generation cost
+        # tokens whether or not the share link then fails. Counts only: no
+        # identity, email, birth fields or name (#255). No event when the checker
+        # raised -- an event without a verdict is noise the rate cannot use.
+        if _gen["fired"]:
+            q = _natal_verdict_keys(
+                reading_text, n_sections=len(parse_sectioned_reading(reading_text)),
+                name=details.name, lang=lang, manglik=bool(flags.manglik))
+            if q:
+                events.record(
+                    type=NATAL_SNAPSHOT_EVENT,
+                    data={"lang": lang, "model": llm_providers.last_used_model(), **q},
+                )
 
     birth_details_dict = {
         "name": details.name or "",
