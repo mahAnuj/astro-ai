@@ -159,7 +159,8 @@ src/astro_ai/
                         block; the first runtime read of knowledge/ (#399)
   rashifal_derive.py 144  /rashifal/{rashi} reading cut from the cached combined text (#268)
   reading_quality.py 148  deterministic verdict on a fresh natal reading vs natal.txt's own bans; log-only, recorded
-                        as q_* on the form_kundli event, never blocks (#327 slice 1, #966)
+                        as q_* on the form_kundli event, or on a `natal_snapshot_verdict` event for a
+                        snapshot-route generation (#967); never blocks (#327 slice 1, #966)
   matching.py      1,056  Ashtakoota 36-guna
   i18n.py          1,220  en/hi, symmetric key sets — enforced by
                         tests/test_i18n_symmetry.py (added 2026-10-05). The

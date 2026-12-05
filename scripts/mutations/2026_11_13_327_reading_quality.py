@@ -75,7 +75,7 @@ MUTATIONS = [
      "test_a_fresh_render_carries_the_verdict_and_a_cached_review_runs_no_check"),
     ("#966: a raising checker is no longer contained (the page 500s)",
      "src/astro_ai/routes/kundli.py",
-     "        except Exception as err:  # noqa: BLE001 — a measurement never breaks the page",
-     "        except ZeroDivisionError as err:  # noqa: BLE001 — a measurement never breaks the page",
+     "    except Exception as err:  # noqa: BLE001 — a measurement never breaks the page",
+     "    except ZeroDivisionError as err:  # noqa: BLE001 — a measurement never breaks the page",
      "test_a_raising_checker_still_serves_the_page_and_writes_the_event"),
 ]
