@@ -1,0 +1,1187 @@
+{
+  "generated_at": "2026-12-05T00:23:14Z",
+  "ok": true,
+  "why": null,
+  "windows": [
+    1,
+    7,
+    30
+  ],
+  "requests": 196,
+  "workflows": {
+    "agent-design.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 5,
+          "success": 5,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "agent-discover.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 4,
+          "success": 4,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "agent-infra.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 4,
+          "success": 4,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "agent-measure.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_run",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 8,
+          "success": 8,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 53,
+          "success": 53,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 222,
+          "success": 221,
+          "failure": 0,
+          "cancelled": 1,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "agent-merge.yml": {
+      "triggers": [
+        "workflow_run",
+        "pull_request_target",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": false,
+      "counts": {
+        "1": {
+          "total": 79,
+          "success": 49,
+          "failure": 13,
+          "cancelled": 0,
+          "skipped": 17,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 592,
+          "success": 437,
+          "failure": 25,
+          "cancelled": 18,
+          "skipped": 112,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 4187,
+          "success": 3480,
+          "failure": 51,
+          "cancelled": 95,
+          "skipped": 561,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "agent-prioritise.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 4,
+          "success": 4,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 28,
+          "success": 27,
+          "failure": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 67,
+          "success": 62,
+          "failure": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "agent-queue.yml": {
+      "triggers": [
+        "workflow_run",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 119,
+          "success": 116,
+          "failure": 0,
+          "cancelled": 3,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 838,
+          "success": 814,
+          "failure": 2,
+          "cancelled": 22,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 2304,
+          "success": 2224,
+          "failure": 21,
+          "cancelled": 59,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "agent-research.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 4,
+          "success": 4,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "agent-steward.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_run",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 7,
+          "success": 7,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 46,
+          "success": 46,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 256,
+          "success": 239,
+          "failure": 5,
+          "cancelled": 12,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "agent-sync.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 3,
+          "success": 3,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 12,
+          "success": 12,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "agent-work.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 19,
+          "success": 18,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 1,
+          "reran": 0
+        },
+        "7": {
+          "total": 134,
+          "success": 131,
+          "failure": 0,
+          "cancelled": 2,
+          "skipped": 0,
+          "other": 1,
+          "reran": 0
+        },
+        "30": {
+          "total": 692,
+          "success": 687,
+          "failure": 2,
+          "cancelled": 2,
+          "skipped": 0,
+          "other": 1,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "close-on-evidence.yml": {
+      "triggers": [
+        "workflow_run",
+        "workflow_dispatch"
+      ],
+      "pausable": false,
+      "counts": {
+        "1": {
+          "total": 6,
+          "success": 6,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 49,
+          "success": 47,
+          "failure": 1,
+          "cancelled": 0,
+          "skipped": 1,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 368,
+          "success": 355,
+          "failure": 1,
+          "cancelled": 0,
+          "skipped": 12,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "loop-outcomes.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": false,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 1,
+          "success": 0,
+          "failure": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 4,
+          "success": 0,
+          "failure": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "main-red-report.yml": {
+      "triggers": [
+        "workflow_run",
+        "workflow_dispatch"
+      ],
+      "pausable": false,
+      "counts": {
+        "1": {
+          "total": 35,
+          "success": 15,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 20,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 265,
+          "success": 109,
+          "failure": 0,
+          "cancelled": 4,
+          "skipped": 152,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 1506,
+          "success": 375,
+          "failure": 0,
+          "cancelled": 6,
+          "skipped": 1125,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "pr-gates.yml": {
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch",
+        "push",
+        "schedule"
+      ],
+      "pausable": false,
+      "counts": {
+        "1": {
+          "total": 35,
+          "success": 34,
+          "failure": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 264,
+          "success": 236,
+          "failure": 12,
+          "cancelled": 16,
+          "skipped": 0,
+          "other": 0,
+          "reran": 3
+        },
+        "30": {
+          "total": 1731,
+          "success": 1445,
+          "failure": 97,
+          "cancelled": 189,
+          "skipped": 0,
+          "other": 0,
+          "reran": 10
+        }
+      },
+      "why": null
+    },
+    "qa-on-green.yml": {
+      "triggers": [
+        "workflow_run"
+      ],
+      "pausable": false,
+      "counts": {
+        "1": {
+          "total": 57,
+          "success": 57,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 422,
+          "success": 422,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 2439,
+          "success": 2417,
+          "failure": 4,
+          "cancelled": 18,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "rashifal-generate.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": false,
+      "counts": {
+        "1": {
+          "total": 1,
+          "success": 1,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 6,
+          "success": 6,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 30,
+          "success": 30,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "verify-build.yml": {
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "pausable": false,
+      "counts": {
+        "1": {
+          "total": 28,
+          "success": 28,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 205,
+          "success": 190,
+          "failure": 15,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 1397,
+          "success": 1333,
+          "failure": 64,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 5
+        }
+      },
+      "why": null
+    },
+    "verify-production.yml": {
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": false,
+      "counts": {
+        "1": {
+          "total": 6,
+          "success": 6,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 50,
+          "success": 49,
+          "failure": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 382,
+          "success": 361,
+          "failure": 11,
+          "cancelled": 10,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "zz-probe-dup.yml": {
+      "triggers": null,
+      "pausable": null,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "zz-probe-jobs.yml": {
+      "triggers": null,
+      "pausable": null,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "zz-probe-s3.yml": {
+      "triggers": null,
+      "pausable": null,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "zz-probe-x0.yml": {
+      "triggers": null,
+      "pausable": null,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "zz-probe-x1.yml": {
+      "triggers": null,
+      "pausable": null,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "zz-probe-x3.yml": {
+      "triggers": null,
+      "pausable": null,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "zz-probe-x4.yml": {
+      "triggers": null,
+      "pausable": null,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
+    "zz-probe-y0.yml": {
+      "triggers": null,
+      "pausable": null,
+      "counts": {
+        "1": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 0,
+          "success": 0,
+          "failure": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    }
+  },
+  "loop_paused": {
+    "value": null,
+    "read_at": "2026-12-05T00:23:14Z",
+    "why": "not passed to the collector"
+  },
+  "deployments": {
+    "workflow": "verify-production.yml",
+    "runs": [
+      {
+        "id": 47452119630,
+        "head_sha": "32da518b809b7e26bcd9cca3547994703c1070f4",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-05T00:08:04Z",
+        "updated_at": "2026-12-05T00:13:15Z"
+      },
+      {
+        "id": 47429357733,
+        "head_sha": "d4b9b1676c26096b2eee60eef95fae184c0607f3",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T21:31:00Z",
+        "updated_at": "2026-12-04T21:36:22Z"
+      },
+      {
+        "id": 47410298636,
+        "head_sha": "175eae0345504464a1654a46712a9839981a38a4",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T19:37:52Z",
+        "updated_at": "2026-12-04T19:43:29Z"
+      },
+      {
+        "id": 47410214017,
+        "head_sha": "210ce819e8e5d48cfd65735e071dfbc3534d57f9",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T19:37:21Z",
+        "updated_at": "2026-12-04T19:42:28Z"
+      },
+      {
+        "id": 47316742742,
+        "head_sha": "1f0edd19642fdbe0ffe924f8d1bf19cd8cbb1365",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T10:31:35Z",
+        "updated_at": "2026-12-04T10:37:17Z"
+      },
+      {
+        "id": 47307655479,
+        "head_sha": "461c4cc14a84bd3e1523b357e6f3ca8e0b6aa646",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T09:33:38Z",
+        "updated_at": "2026-12-04T09:39:49Z"
+      },
+      {
+        "id": 47221218527,
+        "head_sha": "6b7cb26674521ee7414b1a5e8658d35612f0949f",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T22:48:36Z",
+        "updated_at": "2026-12-03T22:54:31Z"
+      },
+      {
+        "id": 47175978198,
+        "head_sha": "38a84c533a12aaff6c3d8104098a6257b14a5eb5",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T18:37:55Z",
+        "updated_at": "2026-12-03T18:43:35Z"
+      },
+      {
+        "id": 47132557562,
+        "head_sha": "11ec9d413313ec878141b9082892c00681bae8df",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T14:56:37Z",
+        "updated_at": "2026-12-03T15:02:15Z"
+      },
+      {
+        "id": 47124062312,
+        "head_sha": "c634a748b698687e35acfc795c0a121f87913399",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T14:12:37Z",
+        "updated_at": "2026-12-03T14:18:35Z"
+      },
+      {
+        "id": 46951824905,
+        "head_sha": "f4d26963c56c80720a3f4a6b801065aac20606e2",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T19:26:13Z",
+        "updated_at": "2026-12-02T19:31:53Z"
+      },
+      {
+        "id": 46918301911,
+        "head_sha": "6d7b67e3ccfcfeafc56b9039b90a6794e08618bc",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T15:44:35Z",
+        "updated_at": "2026-12-02T15:51:12Z"
+      },
+      {
+        "id": 46904956372,
+        "head_sha": "18b97be579841bf28fd46989a486c75150b428f9",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T14:38:30Z",
+        "updated_at": "2026-12-02T14:44:41Z"
+      },
+      {
+        "id": 46822058320,
+        "head_sha": "3017cfb59188999af787dc962054ff64199e2e13",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T06:06:28Z",
+        "updated_at": "2026-12-02T06:12:22Z"
+      },
+      {
+        "id": 46819665338,
+        "head_sha": "51927f39926746a6dc7e373e418705262ad6441f",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T05:47:16Z",
+        "updated_at": "2026-12-02T05:52:50Z"
+      },
+      {
+        "id": 46816643559,
+        "head_sha": "4cd30dd70471043bce984ef6cce01a1b5159f08b",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T05:22:32Z",
+        "updated_at": "2026-12-02T05:28:41Z"
+      },
+      {
+        "id": 46812860322,
+        "head_sha": "339c7dcadf681445e8df6222d4499a4cd5126ada",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T04:51:30Z",
+        "updated_at": "2026-12-02T04:57:41Z"
+      },
+      {
+        "id": 46809398933,
+        "head_sha": "0bc51d7bb308e97a3a31d35266b085c36224161a",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-02T04:22:34Z",
+        "updated_at": "2026-12-02T04:27:59Z"
+      },
+      {
+        "id": 46695808987,
+        "head_sha": "2f24711b4e9288bfa8d076ce39895f793632fe74",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T16:49:21Z",
+        "updated_at": "2026-12-01T16:55:28Z"
+      },
+      {
+        "id": 46694956525,
+        "head_sha": "749b98704e3e2c24a23707ef0dad084c1e741532",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T16:45:05Z",
+        "updated_at": "2026-12-01T16:50:32Z"
+      }
+    ],
+    "dropped": 0
+  }
+}
