@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-05T17:36:02Z",
+  "generated_at": "2026-12-05T18:07:45Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 148,
+  "open": 147,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 53,
+    "UNCLASSIFIED": 52,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
@@ -33,14 +33,14 @@
   },
   "by_type": {
     "untyped": 45,
-    "bug": 32,
+    "bug": 31,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 93,
+    "unset": 92,
     "medium": 26,
     "high": 18,
     "low": 11
@@ -59,22 +59,6 @@
       ],
       "created": "2026-12-05T14:24:58Z",
       "updated": "2026-12-05T14:24:58Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1719,
-      "title": "measurement PRs #1713 and #1715: auto-merge enabled, all gates green, CLEAN, never merged (9-11h); measurements/ on main frozen since 12-04 23:25Z",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "provenance:trusted"
-      ],
-      "created": "2026-12-05T12:54:31Z",
-      "updated": "2026-12-05T15:44:41Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -860,7 +844,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-05T16:18:07Z",
+      "updated": "2026-12-05T17:57:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -879,7 +863,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-15T20:41:37Z",
-      "updated": "2026-12-05T12:51:25Z",
+      "updated": "2026-12-05T18:00:07Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2446,9 +2430,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-05T17:36:02Z",
+    "generated_at": "2026-12-05T18:07:45Z",
     "window_days": 28,
-    "open_now": 148,
+    "open_now": 147,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2864,14 +2848,14 @@
       {
         "date": "2026-12-05",
         "opened": 5,
-        "closed": 5,
-        "net": 0,
-        "open_end": 148,
+        "closed": 6,
+        "net": -1,
+        "open_end": 147,
         "opened_by": {
           "loop": 5
         },
         "closed_by": {
-          "close-on-evidence": 4,
+          "close-on-evidence": 5,
           "main-red-report": 1
         }
       }
@@ -4509,17 +4493,22 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1719,
+        "closed_at": "2026-12-05T17:58:05Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1721,
         "closed_at": "2026-12-05T13:46:00Z",
         "closer": "main-red-report"
       }
     ],
-    "timelines_read": 4,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 46,
+          "merged": 47,
           "median_h": 0.6,
           "p90_h": 2.4,
           "max_h": 131.8,
@@ -4636,7 +4625,7 @@
           ]
         },
         "28d": {
-          "merged": 362,
+          "merged": 363,
           "median_h": 0.5,
           "p90_h": 9.7,
           "max_h": 154.6,
@@ -4921,8 +4910,8 @@
         },
         {
           "date": "2026-12-05",
-          "merged": 7,
-          "median_h": 1.0,
+          "merged": 8,
+          "median_h": 1.2,
           "max_h": 2.3
         }
       ],
@@ -4930,30 +4919,23 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 72.5,
+          "age_h": 73.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "72.5h waiting for gates to start",
+            "reason": "73.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 72.5
+              "no_gates": 73.0
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1725,
-          "title": "Reap stranded measurement PRs on the next publish (#1719)",
-          "age_h": 1.9,
-          "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
           "number": 1726,
           "title": "Workflows tab: run-mix ring, Workflows table, Deployments list (#1133 slice 4b)",
-          "age_h": 0.5,
-          "waiting_on": "gates / QA",
+          "age_h": 1.0,
+          "waiting_on": "merge",
           "why": null
         }
       ]

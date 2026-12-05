@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-05T17:36:48Z",
+ "generated_at": "2026-12-05T18:08:32Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-05",
  "today": {
   "growth": 2,
-  "other": 13,
-  "exempt": 3,
-  "share": 0.133
+  "other": 14,
+  "exempt": 4,
+  "share": 0.125
  },
  "this_week": {
   "growth": 9,
-  "other": 34,
-  "exempt": 8,
-  "share": 0.209
+  "other": 35,
+  "exempt": 9,
+  "share": 0.205
  },
  "this_month": {
   "growth": 9,
-  "other": 32,
-  "exempt": 8,
-  "share": 0.22
+  "other": 33,
+  "exempt": 9,
+  "share": 0.214
  },
  "must_pick_growth": true,
  "days": [
@@ -117,12 +117,36 @@
   {
    "date": "2026-12-05",
    "growth": 2,
-   "other": 13,
-   "exempt": 3,
-   "share": 0.133
+   "other": 14,
+   "exempt": 4,
+   "share": 0.125
   }
  ],
  "cycles": [
+  {
+   "run": 47549505974,
+   "started": "2026-12-05T17:43:37Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 1726,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 47548778343,
+   "started": "2026-12-05T17:35:58Z",
+   "issue": 1719,
+   "title": "measurement PRs #1713 and #1715: auto-merge enabled, all gates green, CLEAN, never merged (9-11h); measurements/ on main frozen since 12-04 23:25Z",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1725,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 47539953542,
    "started": "2026-12-05T16:05:27Z",
@@ -131,13 +155,7 @@
    "class": "exempt",
    "outcome": "pr open",
    "pr": 1726,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 47533951157,
@@ -145,14 +163,9 @@
    "issue": 1719,
    "title": "measurement PRs #1713 and #1715: auto-merge enabled, all gates green, CLEAN, never merged (9-11h); measurements/ on main frozen since 12-04 23:25Z",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1725,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 47529471109,
@@ -591,26 +604,6 @@
    "outcome": "shipped",
    "pr": 1654,
    "agents": null
-  },
-  {
-   "run": 46762384854,
-   "started": "2026-12-01T22:41:28Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1650,
-   "agents": null
-  },
-  {
-   "run": 46740270700,
-   "started": "2026-12-01T20:40:06Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1650,
-   "agents": null
   }
  ],
  "goals": {
@@ -927,22 +920,22 @@
   "ga4_new_users_28d": 785,
   "ga4_sessions_28d": 953,
   "objective_top5": 1,
-  "growth_share_today": 0.133,
-  "growth_share_week": 0.209,
-  "growth_share_month": 0.22
+  "growth_share_today": 0.125,
+  "growth_share_week": 0.205,
+  "growth_share_month": 0.214
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-05",
-   "progress": 0.222,
-   "detail": "2 of 15 cycles on growth, target 60%, 3 exempt",
+   "progress": 0.208,
+   "detail": "2 of 16 cycles on growth, target 60%, 4 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.618,
+   "progress": 0.613,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -953,8 +946,8 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.209,
-     "progress": 0.119,
+     "current": 0.205,
+     "progress": 0.094,
      "basis": "growth_share_week"
     },
     {
