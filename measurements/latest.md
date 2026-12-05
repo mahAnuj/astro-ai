@@ -1,28 +1,28 @@
-# Analyst report — 2026-12-04
+# Analyst report — 2026-12-05
 
-Every number below was read this run from the `/tmp` exports (plus `gh` and `git` for issues, runs and commits). "Not determined" means the files do not say; it does not mean zero.
+Every number below was read this run from the `/tmp` exports (plus `gh`, `git`, and three read-only GETs against production). "Not determined" means the files do not say; it does not mean zero.
 
-**Windows.** **W** = 2026-11-04 → 2026-12-01 (28 days, last 3 excluded). **P** = 2026-10-07 → 2026-11-03 (the 28 days before). Anything on another window says so.
+**Windows.** **W** = 2026-11-05 → 2026-12-02 (28 days, last 3 excluded). **P** = 2026-10-08 → 2026-11-04 (the 28 days before). Anything on another window says so.
 
 ## 0. What each export covered
 
 | file | dimension | window | coverage | note |
 |---|---|---|---|---|
-| `gsc-band.json` | page, position 6–20 | W | 100% of 35,838 impressions fetched; **98 rows emitted = 25,497 impressions = 71%** | not truncated |
-| `gsc-all.json` | page | W | 100% (131 rows, 35,945 page-row impressions vs 35,838 property total) | **page rows, not queries**: it cannot name queries |
-| `gsc-trend-page.json` | page | W vs P | 100% of W | page-row sums: W 35,945 / P 18,821 impressions, W 499 / P 205 clicks |
-| `gsc-trend-query.json` | query | W vs P | **15%**: 1,298 queries, 5,304 impressions, 46 clicks | Google withholds the rest |
-| `gsc-daily.json` | date | W | 100% | 28 of 28 days |
-| `ga4.json` | landing × channel | W | 100% of 949 sessions; 178 rows, 119 landings (109 paths after folding query strings) | not truncated |
-| `ga4-daily.json` | date | W | 28 of 28 days with traffic | daily rows sum to 953 sessions vs 949 in `ga4.json` (0.4%, known; probably sessions spanning midnight, unconfirmed) |
-| `ga4-trend.json` | totals, channel | W vs P | totals only; channels: 3 now, 4 before | returning block `status: ok` for both windows |
-| `ga4-events.json` | eventName | W | 21 event names, not truncated | `cta_click` exists only from 2026-11-03, so the whole of W is post-event |
-| `ga4-anomalies.json` | spike days | W | 28 days checked | **0 spikes, 4 watch days** |
+| `gsc-band.json` | page, position 6–20 | W | 100% of 36,315 impressions fetched; **95 rows emitted = 24,655 impressions = 68%** | not truncated |
+| `gsc-all.json` | page | W | 100% (131 rows, 36,427 page-row impressions vs 36,315 property total) | page rows, not queries: it cannot name queries |
+| `gsc-trend-page.json` | page | W vs P | 100% of W | page-row sums: W 36,427 imp / 514 clicks; P 19,641 imp / 217 clicks |
+| `gsc-trend-query.json` | query | W vs P | **15%**: 1,338 queries, 5,367 visible impressions, 49 clicks | Google withholds the rest |
+| `gsc-daily.json` | date | W | 100%, 28 of 28 days | |
+| `ga4.json` | landing × channel | W | 100% of 964 sessions; 179 rows, 121 landings (110 paths after folding query strings and slashes) | not truncated |
+| `ga4-daily.json` | date | W | 28 of 28 days with traffic | daily rows sum to 968 sessions vs 964 in `ga4.json` (0.4%, same gap as the last three reports) |
+| `ga4-trend.json` | totals, channel | W vs P | totals; 3 channels now, 4 before | returning block `status: ok` for both windows |
+| `ga4-events.json` | eventName | W | 21 event names, not truncated | `cta_click` exists only from 2026-11-03, so all of W is post-event |
+| `ga4-anomalies.json` | spike days | W | 28 days checked | **0 spikes, 5 watch days** |
 | `gsc-discover.json` | Discover | W | 0 clicks, 0 impressions on all 28 days | |
 | `verify-first.json` | busiest pages | W | 10 pages | |
-| `measure/llm-usage.json` | LLM calls | **7 days to 2026-12-04** (generated 10:30Z) | 7 of 7 days of 5xx recorded | a different window from W |
-| `measure/kundli-submissions.json` | server-side fresh kundlis | 2026-11-07 → 2026-12-04, UTC, today partial | 12 non-probe days | |
-| `measure/index-status.json` | URL Inspection | capture 2026-12-04T10:54Z | 215 of 215 sitemap URLs, 0 errors | |
+| `measure/llm-usage.json` | LLM calls, 5xx | 7 days, 2026-11-29 → 12-05 (generated 12-05 02:45Z) | 7 of 7 days of 5xx recorded | a different window from W |
+| `measure/kundli-submissions.json` | server-side fresh kundlis | 2026-11-08 → 12-05 (UTC, today partial) | 12 non-probe days listed | |
+| `measure/index-status.json` | URL Inspection | capture 2026-12-05T03:07Z | 215 of 215 sitemap URLs, 0 errors | |
 
 ## 1. The band, against the objective
 
@@ -30,94 +30,102 @@ Objective (`OBJECTIVE.md`): *move the 6–20 position band into the top 5 on the
 
 | measure (GSC `page`, W) | value |
 |---|---|
-| pages at position 6–20 | 98, **25,497 impressions** (71% of the fetch), 356 clicks, **1.40% CTR** (weighted) |
-| the ten highest-impression **pages** at average position ≤ 5.0 | **1 of 10** (`gochar-2026-planetary-transits`, 4.5) |
-| the objective as worded (ten highest-impression **queries**) | **not determinable**: the query export sees 15% of impressions, so the ten cannot be named. The largest visible query at position ≤ 5 is "yes" (144 impressions, 3.8), which is not an astrology query |
+| pages at position 6–20 | 95 rows, **24,655 impressions** (68% of the property's 36,315), 350 clicks, **1.42% CTR** (weighted) |
+| the ten highest-impression **pages** at average position ≤ 5.0 | **1 of 10** (`gochar-2026-planetary-transits`, 4.5). `career-during-sade-sati` is 5.5 |
+| the objective as worded (ten highest-impression **queries**) | **not determinable**: the query export sees 15% of impressions, so the ten cannot be named. The largest visible query at position ≤ 5 is "yes" (143 impressions, 3.8), which is not an astrology query |
 
-Band list, ranked by the file's `band_opportunity` (page mode: position is the page's average across its queries). Top 12 of 98:
+Band list, ranked by the file's `band_opportunity` (page mode: position is the page's average across its queries). Top 12 of 95:
 
 | page | impressions | clicks | CTR | avg position |
 |---|---:|---:|---:|---:|
-| `/learn/jupiter-in-10th-house-career/` | 2,787 | 37 | 1.33% | 6.7 |
-| `/learn/debilitated-sun-career/` | 2,358 | 13 | 0.55% | 6.3 |
-| `/learn/7th-lord-placement-marriage-guide/` | 2,596 | 33 | 1.27% | 6.9 |
-| `/learn/planets-in-7th-house-marriage/` | 2,140 | 19 | 0.89% | 6.4 |
-| `/learn/sade-sati/` | 2,004 | 16 | 0.80% | **11.7** |
-| `/learn/rahu-mahadasha-ketu-antardasha/` | 2,437 | 45 | 1.85% | 6.7 |
-| `/learn/panch-mahapurush-yoga/` | 1,237 | 17 | 1.37% | 7.4 |
-| `/learn/mangal-mars-in-vedic-astrology/` | 687 | 3 | 0.44% | 7.9 |
-| `/learn/saturn-in-10th-house-career/` | 857 | 14 | 1.63% | 7.1 |
-| `/learn/sun-in-10th-house-career/` | 689 | 9 | 1.31% | 6.0 |
-| `/learn/rahu-in-vedic-astrology/` | 473 | 1 | 0.21% | 8.1 |
-| `/muhurat/griha-pravesh` | 957 | 38 | 3.97% | 6.4 |
+| `/learn/jupiter-in-10th-house-career/` | 2,843 | 38 | 1.34% | 6.7 |
+| `/learn/debilitated-sun-career/` | 2,310 | 14 | 0.61% | 6.3 |
+| `/learn/7th-lord-placement-marriage-guide/` | 2,674 | 36 | 1.35% | 6.9 |
+| `/learn/planets-in-7th-house-marriage/` | 2,136 | 19 | 0.89% | 6.5 |
+| `/learn/sade-sati/` | 2,011 | 18 | 0.90% | **11.8** |
+| `/learn/rahu-mahadasha-ketu-antardasha/` | 2,340 | 46 | 1.97% | 6.7 |
+| `/learn/panch-mahapurush-yoga/` | 1,222 | 16 | 1.31% | 7.5 |
+| `/learn/saturn-in-10th-house-career/` | 890 | 15 | 1.69% | 7.2 |
+| `/learn/mangal-mars-in-vedic-astrology/` | 695 | 4 | 0.58% | 7.9 |
+| `/learn/rahu-in-vedic-astrology/` | 510 | 1 | 0.20% | 8.0 |
+| `/learn/sun-mahadasha/` | 685 | 15 | 2.19% | 6.7 |
+| `/learn/manglik-dosh/` | 515 | 5 | 0.97% | 7.5 |
 
-**CTR outliers** (position ≤ 8.1, ≥ 300 impressions, CTR under the band's weighted 1.40%): `debilitated-sun-career` 0.55% on 2,358 (largest gap in clicks among non-top-5 pages), `planets-in-7th-house-marriage` 0.89% on 2,140 (#1635 open), `mangal-mars` 0.44% on 687, `rahu-in-vedic-astrology` 0.21% on 473, `shukra-venus` 0.83% on 480, `manglik-dosh` 0.97% on 515. `gochar-2026` sits at position 4.5 with **0.65% on 4,600** (30 clicks), the largest absolute click gap (#1600 open). These are title/meta problems, not content problems, if the position holds; I do not propose the edit.
+**CTR outliers** (position ≤ 8.2, ≥ 300 impressions, CTR under the band's weighted 1.42%): `debilitated-sun-career` 0.61% on 2,310 (14 clicks, the largest gap in clicks among non-top-5 pages), `planets-in-7th-house-marriage` 0.89% on 2,136 (#1635 open), `mangal-mars` 0.58% on 695, `rahu-in-vedic-astrology` 0.20% on 510, `shukra-venus` 0.84% on 475, `manglik-dosh` 0.97% on 515, `kundali-matching-ashtakoot-guna-milan` 1.09% on 366. `gochar-2026` sits at position 4.5 with **0.62% on 4,840** (30 clicks), the largest absolute click gap on the site (#1600 open). Title/meta problems, not content problems, if the position holds; I do not propose the edit.
 
-**Decay and position movers** (page rows, W vs P, pages with ≥ 100 impressions in P):
+**Decay and position movers** (page rows, W vs P):
 
 | page | impressions P → W | clicks P → W | position P → W | note |
 |---|---|---|---|---|
-| `/learn/sade-sati/` | 1,873 → 2,004 | 12 → 16 | **6.5 → 11.7** | impressions up, position down 5.2: see #426, #685 |
-| `/matching` | 347 → 111 | 2 → 3 | **4.3 → 11.2** | fell out of the top 5; #508 and #1076 |
-| `/learn/rahu-mahadasha-ketu-antardasha/` | 3,178 → 2,437 | 39 → 45 | 6.8 → 6.7 | **−741 impressions (−23%) at a flat position**; the top page by clicks; cause not determined |
-| `/learn/pushya-nakshatra/` | 183 → 0 | 2 → 0 | 7.3 → none | `Crawled - currently not indexed` (#1690) |
-| `/learn/jupiter-remedies/` | 66 → 0 | 0 → 0 | 6.9 → none | `Crawled - currently not indexed` (#1690) |
-| `/learn/vimshottari-dasha-explained/` | 187 → 440 | 1 → 3 | 7.1 → 9.5 | more impressions at a worse average; not determined |
+| `/learn/sade-sati/` | 1,897 → 2,011 | 11 → 18 | **6.5 → 11.8** | impressions up while position fell 5.3 |
+| `/matching` | 351 → 111 | 2 → 3 | **4.4 → 11.1** | fell out of the top 5 (#508, #1076) |
+| `/learn/rahu-mahadasha-ketu-antardasha/` | 3,263 → 2,340 | 41 → 46 | 6.7 → 6.7 | **−923 impressions (−28.3%) at a flat position**; the top page by clicks; cause not determined |
+| `/learn/vimshottari-dasha-explained/` | 200 → 439 | 1 → 3 | 7.1 → 9.5 | more impressions at a worse average |
+| `/learn/sun-mahadasha/` | 104 → 685 | 3 → 15 | 5.0 → 6.7 | new demand, position slipped |
+| `/learn/pushya-nakshatra/` | 181 → 0 | 2 → 0 | 7.3 → none | `Crawled - currently not indexed` (#1690) |
+| `/learn/jupiter-remedies/` | 61 → 0 | 0 → 0 | 7.0 → none | same |
+| `/learn/santan-prapti-children-in-kundli/` | 36 → 0 | 0 → 0 | 6.7 → none | same |
+| `/learn/chandra-moon-in-vedic-astrology/` | 33 → 0 | 0 → 0 | 7.0 → none | same |
 
-Site-level: `gsc-daily.json` shows average position **8.8, 8.3, 9.4 on 2026-11-28, 11-29, 11-30** against 6.0–7.4 on each of the other 25 days (7.3 on 12-01), on the three highest-impression days of W (1,475–1,745). Cause not determined. A per-day page export (#953) settles it.
+Site-level: `gsc-daily.json` average position was **8.8, 8.3, 9.4 on 2026-11-28, 11-29, 11-30** against 6.0–7.4 on each of the 25 days before, and **7.3 on 12-01, 6.8 on 12-02**. The dip lasted three days and is gone. Cause not determined (a per-day page export, #953, would date it).
 
 ## 2. Scores — issues closed in the last 45 days with a `thesis:` and a `metric:`
 
-Scope: 413 issues closed since 2026-10-20; excluding "QA follow-up" items, 57 carry a metric that mentions search or analytics words; I read each one's comment trail before writing anything. A clean window starts after the deploy (PR merge) date. Everything below that already has a verdict **was not re-posted**: nothing moved the verdict.
+Scope: issues closed since 2026-10-21 whose body has both lines. Most "QA follow-up" items carry the lines for test or tooling metrics, not for search or analytics, and are not scored here. I read each scoreable issue's comment trail before writing. A window is clean only when its start (today − 31 = 2026-11-04) is on or after the deploy.
 
-### Scored, verdict stands (posted earlier; re-read against this run's files)
+### Posted this run
 
-| issue | deploy | predicted | actual (W) | verdict | posted |
-|---|---|---|---|---|---|
-| **#426** sade-sati date fix, guard (b) | PR #673, 2026-11-02 | position within ±1 of 6.2; impressions not down > 20% | position **11.7** (outside), impressions 2,004 (held) | **MISS on the guard** | 2026-12-03 |
-| **#685** sade-sati title names three Moon signs | PR #690, 2026-11-03 | CTR ≥ 1.2% on ≥ 1,200 impressions, position within ±1 of 6.4 | **0.80%** (16 / 2,004), position **11.7** | **INCONCLUSIVE** by its own rule; not a pass (CTR +0.16 pt on both baselines) | 2026-12-04 |
-| **#508** `/matching` title/meta | PR #696, 2026-11-03 | CTR ≥ 1.0% on ≥ 300 impressions, position within ±1.5 of 4.3 | 2.70% on **111** impressions (3 clicks), position **11.2** | **INCONCLUSIVE**; the ranking it started from is gone | 2026-12-04 |
-| **#553** panch-mahapurush `/kundli` link | PR #615, 2026-10-31 | `pages_per_session` ≥ 1.30 on ≥ 10 organic sessions | this run's W: **1.79 on 19** organic sessions (9 engaged) | **HIT on the number, weakly attributable** (1 tracked `cta_click`, 4-session baseline) | 2026-12-01 |
-| **#570** `cta_click` on in-article links | PR #688, 2026-11-03 | event rows by `from_path`/`to_path` for `/learn/*`; was 0 | **24 events from 11 distinct `/learn/` articles** (32 total); **8 of 32 (25%) have both paths `(not set)`** | **HIT on presence**; the "received a click" denominator is unmeasurable | 2026-12-04 |
-| #782, #1208, #1217, #1277, #1115, #1236, #1641, #1506, #1178, #843 | various | export / measurement metrics | earlier runs scored them MET / HIT / not scoreable from GA4/GSC | no change this run | earlier |
+| issue | deploy | predicted | actual | verdict |
+|---|---|---|---|---|
+| **#1692** request-indexing list ranks by demand across two windows | PR #1694, 2026-12-04 10:31Z | `request_indexing` in the next capture holds ≥ 3 of the 4 stalled paths; tests pin the ordering | capture 2026-12-05T03:07Z, built from `559288be` (contains #1694): **4 of 4** at ranks 5–8 of 10, each "lost its impressions"; `tests/test_fetch_index_status.py` has two tests for the new ranking (read, not run) | **MET** (structural read). It does not show the four pages are back in the index: all four are still `Crawled - currently not indexed`, last crawls 2026-09-18 → 10-29, none after the #1693 deploy. That is #1690's metric, not this one. Posted once: https://github.com/mahAnuj/astro-ai/issues/1692#issuecomment-7430862264 |
 
-**The misses, as plainly as the hits.** Three title/meta or date edits on band pages (#685, #508, #426) have **no hit in this window**: each of the two pages is at a worse position than at deploy (sade-sati 6.5 → 11.7, matching 4.3 → 11.2), and the one CTR figure that rose (matching 2.70%) rests on 3 clicks. I cannot attribute the position falls to the edits: stacked ships, crawl lag and a query-mix change (section 3) each fit. I also cannot show the edits were harmless. The family "retitle a band page" has no measured gain in this repo so far; #311's earlier read was 0.79% against a 1.5% bar.
+### Scored earlier, verdict stands (re-read against this run's files, not re-posted)
 
-### Pending — set as timers (the line is in `/tmp/analyst-timers.txt`)
+| issue | deploy | predicted | actual (W) | verdict |
+|---|---|---|---|---|
+| **#426** sade-sati date fix, guard (b) | PR #673, 2026-11-02 | position within ±1 of 6.2; impressions not down > 20% | position **11.8**, impressions 2,011 (held) | **MISS on the guard** |
+| **#685** sade-sati title names three Moon signs | PR #690, 2026-11-03 | CTR ≥ 1.2% on ≥ 1,200 impressions, position within ±1 of 6.4 | **0.90%** (18 / 2,011), position **11.8** (was 0.80% / 16 last read; +0.10 pt is not material) | **INCONCLUSIVE** by its own rule; not a pass |
+| **#508** `/matching` title/meta | PR #696, 2026-11-03 | CTR ≥ 1.0% on ≥ 300 impressions, position within ±1.5 of 4.3 | 2.70% on **111** impressions (3 clicks), position **11.1** | **INCONCLUSIVE**; the ranking it started from is gone |
+| **#553** panch-mahapurush `/kundli` link | PR #615, 2026-10-31 | `pages_per_session` ≥ 1.30 on ≥ 10 organic sessions | **1.83 on 18** organic sessions (8 engaged) | **HIT on the number, weakly attributable**: 1 tracked `cta_click` from that page, 4-session baseline |
+| **#570** `cta_click` on in-article links | PR #688, 2026-11-03 | event rows by `from_path`/`to_path` for `/learn/*`; was 0 | **34 events; 26 from 12 distinct `/learn/*` articles; 8 of 34 (24%) have both paths `(not set)`** | **HIT on presence**; the "received a click" denominator is unmeasurable |
+| #782, #1208, #1217, #1277, #1115, #1236, #1641, #1506, #1178, #843 | various | export / measurement metrics | scored in earlier runs | no change this run |
 
-Every one of these has a "pending — scoreable from …" note already on the issue, except the two new rows, where I posted it this run.
+**The misses, as plainly as the hits.** Three title/meta or date edits on band pages (#685, #508, #426) have **no hit** in a clean window: `sade-sati` is at 11.8 from 6.5 and `/matching` at 11.1 from 4.4, and the one CTR that rose (matching 2.70%) rests on 3 clicks. The family "retitle a band page" has no measured gain in this repo so far (#311's earlier read was 0.79% against a 1.5% bar). I cannot attribute the position falls to the edits: stacked ships, crawl lag and a query-mix change (section 3) each fit. I also cannot show the edits were harmless. The one new MET this run (#1692) is a ranking function working on a list, not a traffic result.
+
+### Pending — timers written to `/tmp/analyst-timers.txt` (25 lines)
+
+The "scoreable from" date of each is the one on the issue's own earlier pending note (read this run). #1692 is dropped (scored above); #1637 is added (its note was missing from the timer set).
 
 | issue | scoreable from | what it waits for |
 |---|---|---|
 | #518 | 2026-12-07 | lead-to-tool routes on `/learn`; `pages_per_session` ≥ 2.0 |
-| #528 | 2026-12-10 | `/ask` `q=` landing rows 1 → 0 |
-| #735 | 2026-12-12 | admin landings 14 → 0 (see section 4, `admin_sessions` already 0 from 11-12 through 12-01 in W) |
-| #835 | 2026-12-14 | debilitated-sun query clicks ≥ 6 (baseline 0 on 480) |
+| #528 | 2026-12-10 | `/ask` `q=` landing rows |
+| #735 | 2026-12-12 | admin landings (see section 4: `admin_sessions` 0 on every day 11-12 → 12-02) |
+| #835 | 2026-12-14 | debilitated-sun query clicks ≥ 6 (page CTR now 0.61% on 2,310; window still holds the deploy) |
 | #1066, #1093 | 2026-12-16 | **cannot be scored: no GA4 `page_location` export** (#1237, #1448 open) |
-| #1073, #1074, #1075 | 2026-12-17 | jupiter-10th, panchang dated titles (floor at risk), rahu-ketu intents |
-| #1068, #1071 (guard), #1072 | 2026-12-18 | #1068: server-side count vs `kundli_generated` — see section 4, ratio not computable; #1071 main metric 2027-02-28 (timer `score-1071-main`) |
-| #1226, #1229 | 2026-12-19 | #1226: `tool_submitted` has 96 events and no per-tool split in this export, so "6 of 9 tools" cannot be read; #1229: `language_switched` 2, `share` 5, `login` absent from the 21 event names, `subscribe_completed` 0 — not MET on this read, window not clean |
+| #1073, #1074, #1075 | 2026-12-17 | jupiter-10th, panchang dated titles (150-impression floor at risk), rahu-ketu intents |
+| #1068, #1071 (guard), #1072 | 2026-12-18 | #1068 ratio: see section 4. #1071 main metric already has its own timer (`score-1071-main`, 2027-02-28) |
+| #1226, #1229 | 2026-12-19 | `tool_submitted` has no per-tool split in this export; `language_switched` 2, `share` 5, `subscribe_completed` 0, `login` absent |
 | #1322, #1325, #1336 | 2026-12-22 | muhurat finder ships |
 | #1411, #1416 | 2026-12-24 | `tool_error` markers |
 | #1070 | 2026-12-25 | funnel instrumentation |
-| #1606 | 2026-12-30 | gochar-2027 indexed |
-| #1639 | 2027-01-31 | Makar Sankranti 2027 impressions |
-| **#1690** (new note, posted this run) | 2027-01-31 | the four stalled pages "Submitted and indexed" and ≥ 150 impressions in 2027-01-01..01-28. State today: **all four still `Crawled - currently not indexed`, no `lastCrawlTime` later than the #1693 deploy (merged 2026-12-04 09:33Z)** |
-| **#1692** (new note, posted this run) | 2026-12-05 | next capture holds ≥ 3 of the 4 paths in `request_indexing`. This run's capture was made from checkout `17ba55b3`, which does not contain #1694 (merged 10:31Z); it holds **0 of 4**: baseline, not a miss |
+| #1606 | 2026-12-30 | gochar-2027 indexed (timer already set 12-01) |
+| #1637 | 2027-01-01 | pooled CTR on mangal-mars, shukra-venus, rahu-in-vedic. Pooled baseline now **9 clicks / 1,680 impressions = 0.54%** (W holds 2 days after the 12-01 deploy, so still baseline) |
+| #1639, #1690 | 2027-01-31 | Makar Sankranti 2027 impressions; the four stalled pages indexed |
 | #1571 | 2027-02-28 | gochar-2027 impressions |
 
-Not scoreable at this traffic (earlier note stands): #843 (14 sessions in 28 days).
+Not scoreable at this traffic (earlier note stands): #843.
 
 ## 3. Confounds, before any delta above
 
 | confound | what the files say |
 |---|---|
-| Concurrent ships | **609 commits** on `origin/main` since 2026-11-04, 87 of them touching `templates/learn` or `learn_registry.py`. In W the five biggest band pages each took 4–9 template edits (`jupiter-in-10th-house-career` 9, `planets-in-7th-house-marriage` 9, `debilitated-sun-career` 6, `7th-lord-placement-marriage-guide` 5, `rahu-mahadasha-ketu-antardasha` 4). **I cannot attribute any page-level movement to one ship.** |
-| Index lag | `index-status.json`: 163 of 215 URLs "Submitted and indexed", 52 not (27 crawled-not-indexed, 18 discovered-not-indexed, 7 unknown); **157 flagged "changed after Google's last crawl"** (the file notes commit staleness overstates `/rashifal*` and `/panchang*`). `sade-sati` last crawled 2026-11-20 and changed 2026-11-26; `7th-lord-placement-marriage-guide` crawled 11-23, changed 12-01. A title Google has not re-fetched cannot have moved CTR. |
-| Seasonality | `festival_registry.py` places no festival inside W that the pages above are about. `gochar-2026` is year-bound and alone is **+3,908 of the +17,124 page-row impression gain (22.8%)**. No year-earlier window exists, so the seasonal share is **not determined**. |
-| Was the page reachable? | `verify-production.yml`, last 30 runs (2026-11-29 02:23Z → 2026-12-04 10:31Z): **29 success, 1 failure** (2026-11-30 05:01Z, `eef63b5`). The last run, 2026-12-04, succeeded. LLM fallbacks 0 and HTTP 5xx 0 over 2026-11-28 → 12-04. I did not probe individual pages. |
-| Sample size | Page-level CTR deltas on ≤ 20 clicks (every band row below 45 clicks) move with 1–2 clicks. `/matching` is 3 clicks. |
-| Query mix | `gsc-trend-query.json` (coverage 15%) shows 121 sade-sati queries now, mostly at positions 20–67 ("astrology sade sati" 28 at 66.0, "next sade sati" 26 at 59.4), 0 clicks. They would pull a page-average position down while impressions rise. I cannot tie them to a page: no query × page export exists in this run (#1432, #1437 open). |
+| Concurrent ships | **615 commits** on `origin/main` since 2026-11-05, **87** touching `templates/learn` or `learn_registry.py`. Template edits in that period: `jupiter-in-10th-house-career` 9, `planets-in-7th-house-marriage` 9, `debilitated-sun-career` 6, `7th-lord-placement-marriage-guide` 5, `gochar-2026` 5, `sade-sati` 4, `rahu-mahadasha-ketu-antardasha` 4. **I cannot attribute any page-level movement to one ship.** |
+| Index lag | `index-status.json`: 165 of 215 "Submitted and indexed", 50 not (27 crawled-not-indexed, 16 discovered-not-indexed, 7 unknown), **153 flagged changed after Google's last crawl** (the file notes commit staleness overstates `/rashifal*` and `/panchang*`). Examples among the top pages: `sade-sati` crawled 11-20, changed 11-26; `7th-lord-placement-marriage-guide` crawled 11-23, changed 12-01; `planets-in-7th-house-marriage` 11-25 / 12-01; `griha-pravesh` 11-08 / 11-28. A title Google has not re-fetched cannot have moved CTR. |
+| Seasonality | `festival_registry.upcoming()` returns no festival inside W for these pages' topics. `gochar-2026` is year-bound and alone is **+4,093 of the +16,786 page-row impression gain (24.4%)**. No year-earlier window exists, so the seasonal share is **not determined**. |
+| Was the page reachable? | `verify-production.yml`, last 30 runs (2026-11-29 18:26Z → 2026-12-05 01:52Z): **29 success, 1 failure** (2026-11-30 05:01Z, `eef63b5`). LLM fallbacks 0 and HTTP 5xx 0 over 2026-11-29 → 12-05. I did not probe individual article pages (I did GET `/muhurat`, `/dasha`, `/sitemap.xml`: 200). |
+| Sample size | Every band row is under 50 clicks; page CTR deltas move with 1–2 clicks. `/matching` is 3 clicks. |
+| Query mix | `gsc-trend-query.json` (15% coverage) shows 126 visible sade-sati queries with 375 impressions, mostly at positions 21–66 and 0 clicks ("astrology sade sati" 28 at 66.0, "next sade sati" 26 at 59.4). They would pull a page-average position down while impressions rise. No query × page export exists (#1432, #1437 open), so I cannot tie them to the page. |
 
 ## 4. The owner's levers
 
@@ -125,119 +133,133 @@ Not scoreable at this traffic (earlier note stands): #843 (14 sessions in 28 day
 
 | measure | W | P | change | source |
 |---|---:|---:|---:|---|
-| GA4 sessions | **949** | 510 | **+86.1%** | `ga4-trend.json`, total, 100% |
-| GA4 active users | 795 | 402 | +97.8% | same |
-| GA4 new users | 785 | 395 | +98.7% | same |
-| GA4 engaged sessions | 386 (40.7%) | 229 (44.9%) | +68.6% | same |
-| GA4 engagement seconds per session | 105 | 103 | ≈ flat | 100,085 / 949 vs 52,583 / 510 |
-| GSC impressions (page-row sums) | **35,945** | 18,821 | **+91.0%** | `gsc-trend-page.json` |
-| GSC clicks (page-row sums) | **499** | 205 | **+143.4%** | same |
-| GSC CTR | 1.39% | 1.09% | +0.30 pt | clicks / impressions |
+| GA4 sessions | **964** | 529 | **+82.2%** | `ga4-trend.json` total, 100% |
+| GA4 active users | 810 | 417 | +94.2% | same |
+| GA4 new users | 802 | 410 | +95.6% | same |
+| GA4 engaged sessions | 384 (39.8%) | 240 (45.4%) | +60.0% | same |
+| GA4 engagement seconds per session | 105 | 100 | ≈ flat | 101,372 / 964 vs 52,897 / 529 |
+| GSC impressions (page-row sums) | **36,427** | 19,641 | **+85.5%** | `gsc-trend-page.json` |
+| GSC clicks | **514** | 217 | **+136.9%** | same |
+| GSC CTR | 1.41% | 1.10% | +0.31 pt | clicks / impressions |
 
-| channel (GA4, `by_channel`; users not additive) | sessions W | sessions P | engaged W | engaged P |
+| channel (GA4 `by_channel`; users not additive) | sessions W | sessions P | engaged W | engaged P |
 |---|---:|---:|---:|---:|
-| Organic Search | **618** (+130.6%) | 268 | 336 (54.4%) | 148 (55.2%) |
-| Direct | **326** (+46.2%) | 223 | **48 (14.7%)** | 70 (31.4%) |
-| AI Assistant | 6 (−60.0%) | 15 | 1 | 11 |
+| Organic Search | **627** (+123.1%) | 281 | 338 (53.9%) | 157 (55.9%) |
+| Direct | **331** (+44.5%) | 229 | **44 (13.3%)** | 73 (31.9%) |
+| AI Assistant | 6 (−60.0%) | 15 | 1 | 10 |
 | Unassigned | 0 | 5 | 0 | 1 |
 
-- **Growth is organic search.** Organic is 350 of the 439 added sessions (80%). Direct grew too, but its engaged share halved (14.7% vs 31.4%): the weakest cohort and the part that contains the automated traffic below (#1364 open).
-- **Which pages** (page-row impression change P → W): `gochar-2026` +3,908 (692 → 4,600), `7th-lord-placement-marriage-guide` +1,753, `planets-in-7th-house-marriage` +1,686, `jupiter-in-10th-house-career` +1,649, `muhurat/griha-pravesh` +901 (56 → 957), `saturn-in-10th-house-career` +751, `career-during-sade-sati` +678, `panch-mahapurush-yoga` +655. `/learn/*` is 33,200 of 35,945 page-row impressions (92%).
-- **Structural or seasonal: not determined.** No year-earlier window, 609 commits in W. What the data does show: the growth sits on article pages already at position 5–8 and is concentrated in a handful of pages.
-- **Inside W the second half is not higher in sessions:** GA4 daily sessions 488 (11-04 → 11-17) vs 465 (11-18 → 12-01); GSC impressions 16,388 vs 19,450, clicks 243 vs 256. Impressions are rising; sessions are flat.
-- **Returning users (user-days, not people).** `ga4-daily.json`: 89 returning user-days, 10.6%, status ok. `ga4-trend.json`: **W 89 of 875 = 10.2%, P 75 of 470 = 16.0%, change −5.8 points**, both windows status ok with ≥ 50 user-days, so I call the returning share **down**: the new audience is overwhelmingly first-visit (785 new users of 795).
-- **Discover: 0 clicks and 0 impressions on all 28 days.** No Discover traffic exists to explain any day.
-- **`admin_sessions`:** 2 on 11-04, 3 on 11-05, 2 on 11-09 (all before 2026-11-12, expected); **0 on every day from 11-12 through 12-01**. No internal-traffic leak after the #735 cutoff; nothing to file.
+- **Growth is organic search.** Organic is 346 of the 435 added sessions (80%). Direct grew too, but its engaged share fell from 31.9% to 13.3%: the weakest cohort, and the one that contains the automated-looking traffic below (#1364 open).
+- **Which pages** (page-row impressions P → W): `gochar-2026` +4,093 (747 → 4,840), `7th-lord-placement-marriage-guide` +1,732, `planets-in-7th-house-marriage` +1,620, `jupiter-in-10th-house-career` +1,611, `muhurat/griha-pravesh` +926 (77 → 1,003), `saturn-in-10th-house-career` +781, `sun-in-10th-house-career` +691 (27 → 718), `panch-mahapurush-yoga` +609, `career-during-sade-sati` +598, `sun-mahadasha` +581. `/learn/*` carries the large majority of impressions.
+- **Structural or seasonal: not determined.** No year-earlier window, 615 commits in W. The data shows growth on article pages already at position 5–8, concentrated in a handful of pages.
+- **Inside W:** GA4 sessions 477 (11-05 → 11-18) vs 491 (11-19 → 12-02): flat. GSC impressions 15,946 vs 20,369 and clicks 239 vs 275. Impressions are rising; sessions are not.
+- **Returning users (user-days, not people).** `ga4-daily.json`: 88 returning user-days, 10.3%, status ok. `ga4-trend.json`: **W 88 of 891 = 9.9%, P 77 of 487 = 15.8%, change −5.9 points**, both windows status ok with ≥ 50 user-days, so I call the returning share **down**: 802 of 810 active users are new.
+- **Discover: 0 clicks and 0 impressions on all 28 days.**
+- **`admin_sessions`:** 3 on 11-05 and 2 on 11-09 (both before the 2026-11-12 cutoff); **0 on every day from 11-12 through 12-02**. No internal-traffic leak after #735; nothing to file.
 
-**Every day in `watch` (0 spikes; 4 watch days, threshold median 30 + 10 = 40 active users):**
+**Every day in `watch` (0 spikes; 5 watch days, bar = median 30 + 10 = 40 active users):**
 
 | date | active users | source / landing | engagement | verdict | search / Discover that date |
 |---|---:|---|---|---|---|
-| 2026-11-06 | 57 | direct → `/rashifal/aries` (6 sessions, 17% engaged, 3.5 s); 10 desktop sessions with browser `(not set)` from the United States at 0% engaged | 19 of 50 sessions zero-engagement | **mixed: part automated** | GSC 17 clicks (flat); Discover 0 |
-| 2026-11-10 | 40 | direct → `/matching` (5 sessions, 0% engaged), `/numerology` (4); 21 of 35 zero-engagement, US desktop; bing → `/numerology` 4 sessions at 0% | | **mixed: part automated** | GSC 14 clicks; Discover 0 |
-| 2026-11-15 | 51 | google / organic → `/learn/rahu-mahadasha-ketu-antardasha/` (6 sessions, 83% engaged, 242 s), Chrome mobile India; plus direct 5 sessions to `/panchang/2026-12-02` at 0% engaged (1.6 s) and **Chrome mobile China 9 sessions at 0%** | | **real readers plus automated direct traffic** | GSC 14 clicks, Discover 0, so the "flat clicks means Discover" reading does not apply; cause of the organic share not determined |
-| 2026-11-28 | 48 | direct → `/matching` (2); **Chrome desktop Singapore 17 sessions at 0% engaged**; 20 of 41 zero-engagement | | **mixed: ~49% looks automated** | GSC 16 clicks; Discover 0; the same day the site-level GSC position fell to 8.8 |
+| 2026-11-06 | 57 | direct → `/rashifal/aries` (6 sessions, 17% engaged, 3.5 s); 10 desktop sessions with browser `(not set)` from the United States | 19 of 50 sessions zero-engagement | **mixed: part automated** | GSC 17 clicks (flat); Discover 0 |
+| 2026-11-10 | 40 | direct → `/matching` (5 sessions, 0% engaged), `/numerology` (4); bing → `/numerology` 4 at 0% | 21 of 35 zero-engagement, US desktop | **mixed: part automated** | GSC 14 clicks; Discover 0 |
+| 2026-11-15 | 51 | google / organic → `/learn/rahu-mahadasha-ketu-antardasha/` (6 sessions, 83% engaged, 242 s), mobile India; plus direct 5 sessions to `/panchang/2026-12-02` at 0% (1.6 s) | | **real readers plus automated-looking direct traffic** | GSC 14 clicks; Discover 0, so the "flat clicks means Discover" reading does not apply; cause of the organic share not determined |
+| 2026-11-28 | 48 | direct → `/matching` (2); **Chrome desktop Singapore 17 sessions at 0% engaged** | 20 of 41 zero-engagement | **mixed: ~49% looks automated** | GSC 16 clicks; Discover 0; the day the GSC site-level position fell to 8.8 |
+| 2026-12-02 | 43 | google / organic → `/learn/7th-lord-placement-marriage-guide/` (4 sessions, 25% engaged, 6 s) and `jupiter-in-10th-house-career` (4); **Chrome desktop Singapore 6, Chrome desktop China 3** at zero engagement | 16 of 41 zero-engagement | **mixed: ~39% looks automated; the rest real readers** | GSC **29 clicks** on 1,717 impressions (second-highest of W after 11-23); Discover 0. The anomaly note's "flat clicks means Discover" does not apply |
 
-Automated traffic is **not growth**. Three of four watch days carry zero-engagement direct sessions aimed at tool pages (`/matching`, `/numerology`, `/kundli`). Separately, `gsc-daily.json` has **36 clicks on 2026-11-23** (every other day of W is 8–27; CTR 2.86%); GA4 had 38 active users that day, under the watch bar, so there is no breakdown. Cause not determined.
+Automated-looking traffic is **not growth**. Four of five watch days carry zero-engagement sessions from US/Singapore/China desktop browsers. Separately, `gsc-daily.json` has **36 clicks on 2026-11-23** (every other day of W is 8–29; CTR 2.86%); GA4 had 38 active users that day, under the watch bar, so there is no breakdown. Cause not determined.
 
 ### Lever 2 — Where time is spent (W, `verify-first.json` and `ga4.json`)
 
 | page (landing) | sessions | engaged rate | avg engagement | GSC impressions | GSC position |
 |---|---:|---:|---:|---:|---:|
-| `/muhurat/griha-pravesh` | 47 | **87%** | 86 s | 957 | 6.4 |
-| `/learn/rahu-mahadasha-ketu-antardasha` | 60 | 53% | 122 s | 2,438 | 6.7 |
-| `/` | 54 | 59% | **246 s** | 232 | 5.4 |
-| `/learn/10th-lord-in-6th-house-career` | 31 | 68% | 173 s | 731 | 7.1 |
-| `/learn/career-during-sade-sati` | 36 | 53% | 244 s | 1,454 | 5.4 |
-| `/learn/jupiter-in-10th-house-career` | 45 | **40%** | **60 s** | 2,787 | 6.7 |
-| `/learn/7th-lord-placement-marriage-guide` | 51 | **33%** | **52 s** | 2,596 | 6.9 |
-| `/learn/gochar-2026-planetary-transits` | 44 | **32%** | **36 s** | 4,600 | 4.5 |
-| `/learn/sade-sati` | 25 | 52% | 205 s | 2,004 | 11.7 |
-| `/learn/panch-mahapurush-yoga` | 31 | 35% | 181 s | 1,237 | 7.4 |
+| `/muhurat/griha-pravesh` | 48 | **88%** | 92 s | 1,003 | 6.6 |
+| `/` | 57 | 54% | **230 s** | 235 | 5.5 |
+| `/learn/rahu-mahadasha-ketu-antardasha` | 56 | 54% | 127 s | 2,341 | 6.7 |
+| `/learn/jupiter-in-10th-house-career` | 49 | **39%** | **59 s** | 2,843 | 6.7 |
+| `/learn/career-during-sade-sati` | 36 | 53% | 245 s | 1,432 | 5.5 |
+| `/learn/10th-lord-in-6th-house-career` | 28 | 68% | 179 s | 726 | 7.1 |
+| `/learn/7th-lord-placement-marriage-guide` | 53 | **32%** | **49 s** | 2,674 | 6.9 |
+| `/learn/gochar-2026-planetary-transits` | 44 | **32%** | **34 s** | 4,840 | 4.5 |
+| `/learn/sade-sati` | 25 | 52% | 205 s | 2,011 | 11.8 |
+| `/learn/rahu-mahadasha-career-problems` | 22 | 45% | 185 s | 1,161 | 5.8 |
 
-- The three pages that gained the most impressions and clicks (`gochar-2026`, `jupiter-in-10th`, `7th-lord`) hold readers worst: 32–40% engaged, 36–60 s. They are where search sends people and where people leave.
-- Pages per session by group (landing groups, sessions-weighted, `ga4.json`): `/` 4.5; `/learn/*` 669 sessions at 1.1–2.4 per article; `/kundli` 2.71, `/numerology` 1.26, `/matching` **1.00 and 2 of 15 sessions engaged**.
-- Tool funnels visible in the events (W, `ga4-events.json`): `tool_submitted` 96, `ask_answered` 100, `form_start` 62, `kundli_generated` 43, `muhurat_searched` 22, `matching_completed` 7, `numerology_completed` 4, `dosha_check_completed` 4, `cta_click` 32, `share` 5, `subscribe_completed` **0**, `login` not among the 21 event names. `tool_submitted` has no per-tool split in this export. `matching_completed`, `numerology_completed`, `muhurat_searched` and `dosha_check_completed` began 2026-11-18, so they are partial history.
-- **In-article tool clicks (`cta_click`, W):** 32 total, 24 from `/learn/*` across 11 articles, 8 with both paths unset. By destination from the split: `/numerology` 5, `/` 8 (3 + 2 + 2 + 1), `/kundli` 5, `/sade-sati-check` 3, `/dasha` 2, `/kaal-sarp-check` 1. Against 669 `/learn/*` landing sessions this is not a rate (the event is not session-scoped).
-- **Server-side fresh kundlis** (`kundli-submissions.json`): 19 non-probe generations over the 12 days listed in `non_probe_dates` (11-08, 11-24 → 12-04). **Ratio to GA4 `kundli_generated` is not computable**: the GA4 window starts 11-04 and the collector's `window.from` is 11-07, and only 12 of W's 28 days are non-probe-marked. I do not divide `fresh_generations` (46) by GA4's 43.
+- The three pages that gained the most impressions (`gochar-2026`, `jupiter-in-10th`, `7th-lord`) hold readers worst: 32–39% engaged, 34–59 s. They are where search sends people and where people leave (#1638 open).
+- By landing group (sessions-weighted, `ga4.json`): `/learn/*` **672 sessions, 39% engaged, 1.61 pages per session, 107 s per session**; `/muhurat*` 65, **75% engaged**, 2.20; `/` 57, 4.28 pages per session; `/rashifal*` 26, 27% engaged; `/kundli` 21, 2.71; `/numerology` 19, 1.26; `/panchang*` 18, 17% engaged; `/matching` 15, **1.00 pages per session, 2 of 15 engaged**; `(not set)` landing 14 sessions at 0% engaged.
+- Tool funnels in the events (W, `ga4-events.json`): `tool_submitted` 105, `ask_answered` 102, `form_start` 61, `kundli_generated` 44, `muhurat_searched` 24, `matching_completed` 7, `numerology_completed` 4, `dosha_check_completed` 4, `cta_click` 34, `share` 5, `language_switched` 2, `subscribe_completed` **0**; `login` is not among the 21 event names. `tool_submitted` has no per-tool split in this export. `matching_completed`, `numerology_completed`, `muhurat_searched` and `dosha_check_completed` began 2026-11-18 (partial history).
+- **In-article tool clicks (`cta_click`, W):** 34 total, 26 from `/learn/*` across 12 articles, 8 with both paths unset. By destination: `/` 10, `/numerology` 5, `/kundli` 5, `/sade-sati-check` 3, `/dasha` 2, `/kaal-sarp-check` 1, unset 8. Against 672 `/learn/*` landing sessions this is not a rate (the event is not session-scoped).
+- **Server-side fresh kundlis** (`kundli-submissions.json`, 2026-11-08 → 12-04, known days): 50 fresh generations; 27 non-probe over the 12 days in `non_probe_dates`. **Ratio to GA4 `kundli_generated` (44) is not computable**: the GA4 window starts 11-05 and the collector's `window.from` is 11-08, and only 10 of W's 28 days (11-08, 11-24 → 12-02) are non-probe-marked. I do not divide `fresh_generations` by GA4.
+- **New: 11 fresh non-probe kundlis on 2026-12-04**, against 0–3 on every other known day from 11-08 to 12-03. GA4 has no row for 12-04 (W ends 12-02), so I cannot say whether the 11 are people or automated. See Lever 3.
 
 ### Lever 3 — Errors
 
 | source | window | finding |
 |---|---|---|
-| LLM fallbacks (`llm-usage.json`) | 7 days to 2026-12-04 | **0** (no reasons) |
-| HTTP 5xx per route | 2026-11-28 → 2026-12-04, 7 of 7 days recorded | **0** on every route |
-| LLM calls | same 7 days | 122 calls, 79 cache hits (**64%**), 43 misses; 256,555 input and 37,938 output tokens |
-| by route | same | `natal` 62 calls / 80% hits / 6,717 tokens per measured call; `rashifal` 28 / 92% / 4,379; `ask` 21 / **0%** / 1,995; `today` 5 / 40%; `monthly` 4 / 25%; `matching` 2 / 0% |
-| Token ceiling | peak day 2026-12-02 | `peak_day_measured_tokens` **136,460 = 68% of the ~200,000 TPD ceiling**. The file does not attribute it to a route; I cannot say which route drove it. #925 ("peak day used 83%") is open. `peak_day_tokens` (13,640) is the cache layer's figure and the measured one is the one to read |
-| `verify-production.yml` | last 30 runs, 11-29 → 12-04 | 29 success, 1 failure (2026-11-30 05:01Z, `eef63b5`); last run 12-04 10:31Z success |
+| LLM fallbacks (`llm-usage.json`) | 7 days, 2026-11-29 → 12-05 | **0** (no reasons) |
+| HTTP 5xx per route | same, 7 of 7 days recorded | **0** on every route |
+| LLM calls | same | 144 calls, 85 cache hits (**59%**), 59 misses; 313,429 input and 50,197 output tokens |
+| by route | same | `natal` 71 calls / 76% hits / 6,674 tokens per measured call (17 measured); `ask` 29 / **0%** / 2,005; `rashifal` 28 / 92% / 4,379; `today` 5 / 40%; `monthly` 5 / 20%; `yearly` 4 / 50%; `dasha_deep_dive` 1; `matching` 1 |
+| Token ceiling | peak day **2026-12-04** | `peak_day_measured_tokens` **137,884 = 68.9% of the ~200,000 TPD ceiling**. The file does not attribute it to a route. It coincides with the 11 fresh kundlis that day; if each cost the natal average (6,674), that is about 73,000 of the 137,884: an estimate, not a measurement. `peak_day_tokens` (23,872) is the cache layer's figure; the measured one is the one to read. #925 is open |
+| `verify-production.yml` | last 30 runs, 11-29 → 12-05 | 29 success, 1 failure (2026-11-30 05:01Z, `eef63b5`) |
 
-No route has errors or fallbacks in these windows. `ask` has a 0% cache hit rate by design (personal questions); it is 21 of 122 calls and 41,912 input tokens.
+No route has errors or fallbacks in these windows. `ask` has a 0% hit rate by design (personal questions) and is 29 of 144 calls. Headroom on the peak day is 31%; a burst of automated kundli submissions is the way it would be spent, and I cannot rule that in or out.
 
 ### Lever 4 — Search demand (partial: query coverage 15%)
 
-No query → page map exists in this run (#1432, #1437 open), so "queries with no page" is **not determinable** and I propose no page. Existing pages are named where the topic is clear.
+No query → page map exists in this run (#1432, #1437 open), so "queries with no page" is **not determinable** and I propose no page. Existing pages are named where the topic is clear. Queries below are visible queries at positions 5–20 in W (`gsc-trend-query.json`).
 
-| theme | visible demand (`gsc-trend-query.json`, W, queries 5–20) | existing page |
+| theme | visible demand (W; P in brackets) | existing page |
 |---|---|---|
-| Rahu mahadasha / Ketu antardasha | "rahu mahadasha ketu antardasha" 242 at 5.9 (8 clicks; P: 351 at 8.6), four more variants 31–45 each at 6.3–10.5 | `rahu-mahadasha-ketu-antardasha` (ranks; −23% impressions) |
-| Jupiter in the 10th | "jupiter in 10th house" 230 at 8.5, "guru in 10th house" 90 at 8.3, "jupiter 10th house" 41 at 9.6, "jupiter in pisces 10th house" 36 at 7.1 | `jupiter-in-10th-house-career` (40% engaged, 60 s) |
-| Debilitated Sun | "sun debilitated in which sign" 224 at 6.5 (1 click), "sun is debilitated in which sign" 101 at 5.2 (0 clicks), "sun debilitation degree" 65 at 6.5 (new) | `debilitated-sun-career` (0.55% CTR; #835 pending 12-14) |
-| Mahadasha for career | "which mahadasha is best for career" 80 at 8.5 (P: 12) | `vimshottari-dasha-explained` (#1072 pending 12-18) |
-| 10th lord in 6th | 61 at 9.0 | `10th-lord-in-6th-house-career` |
-| 7th lord placements | "7th lord in 12th house love or arranged marriage" 37 at 5.7, "7th lord in 12th house spouse profession" 27 at 9.7 | `7th-lord-placement-marriage-guide`; possible overlap with `planets-in-7th-house-marriage` (not measurable without a query → page map) |
-| Sade Sati long tail | "sade sati comes after how many years" 29 at 21.0, "astrology sade sati" 28 at 66.0, "next sade sati" 26 at 59.4, "sade sati periods" 25 at 47.3 | `sade-sati`, `career-during-sade-sati` exist; I cannot tie the queries to one |
-| Brand | "bhagya chart" 41 at 5.7 (3 clicks), "bhagya kundali astrology" 12 at 6.1 | home / tools |
-| Panchang by date | "2 dec 2026 panchang" 10 at 8.4, "2 december 2026 panchang" 9 at 8.6 | `/panchang/2026-12-02` had **142 impressions at position 9.8** in W; it is not a registry date, reason for the demand not determined |
-| Griha pravesh | "griha pravesh date" 9 at 16.1; several "griha pravesh … 2027" at 3.0 with 1–3 impressions each | `/muhurat/griha-pravesh` (957 at 6.4, 38 clicks); `griha-pravesh-muhurat-2026-2027` is **not indexed** |
+| Jupiter in the 10th | "jupiter in 10th house" 243 at 8.4 (65 at 10.4), "guru in 10th house" 89 at 8.1, "jupiter 10th house" 46 at 9.5, "jupiter in pisces 10th house" 35 at 7.0 | `jupiter-in-10th-house-career` (ranks; 39% engaged, 59 s) |
+| Rahu mahadasha / Ketu antardasha | "rahu mahadasha ketu antardasha" 238 at 5.9 (341 at 8.5), "…and ketu antardasha effects" 48 at 7.6 | `rahu-mahadasha-ketu-antardasha` (ranks; −28% impressions) |
+| Sun debilitated | "sun debilitated in which sign" 204 at 6.6 (188 at 8.1), "sun is debilitated in which sign" 99 at 5.2, "sun debilitation degree" 65 at 6.5 (new) | `debilitated-sun-career` (0.61% CTR; #835 pending) |
+| Mahadasha for career | "which mahadasha is best for career" 79 at 8.5 (15) | `vimshottari-dasha-explained` (#1072 pending) |
+| 10th lord in 6th | "10th lord in 6th house" 56 at 9.0 | `10th-lord-in-6th-house-career` |
+| 7th lord placements | "7th lord in 12th house love or arranged marriage" 38 at 5.7 (2 at 8.5), "…spouse meeting" 28 at 8.1 | `7th-lord-placement-marriage-guide`; overlap with `planets-in-7th-house-marriage` not measurable without a query → page map |
+| Sun mahadasha | "sun mahadasha" 46 at 10.3 (3 at 8.0) | `sun-mahadasha` (685 impressions, 15 clicks) |
+| Sade Sati | 126 visible queries, 375 impressions, most at positions 21–66, 0 clicks | `sade-sati` (average 11.8) |
+| Panchang by date | "2 dec 2026 panchang" 10 at 8.4, "2 december 2026 panchang" 9 at 8.6 | `/panchang/{date}` (dated titles, #1074) |
+| Manglik | "does manglik dosha gets cancelled after 30 years" 17 at 8.1 | `manglik-dosh` (0.97% CTR on 515) |
 
-Pages that vanished from GSC between windows (P ≥ 50 impressions → 0): `pushya-nakshatra` (183), `jupiter-remedies` (66); both read "Crawled - currently not indexed" (#1690).
+### Lever 5 — Content opportunities
 
-### Lever 5 — Content opportunities (next 6–8 weeks: 2026-12-04 → 2027-01-29, dates read from `festival_registry.py`; I did not re-verify the sources)
+Festival dates are from `festival_registry.upcoming(2026-12-05)`; the registry is the source and I computed no date myself.
 
-| date | festival (registry) | page that exists |
-|---|---|---|
-| 2026-12-14 | Vivah Panchami | **none** (`learn_article_for` returns none) |
-| 2026-12-20 | Gita Jayanti (Mokshada Ekadashi) | **none** |
-| 2026-12-23 | Dattatreya Jayanti (Margashirsha Purnima) | **none** |
-| 2027-01-15 | Makar Sankranti and Pongal | `makar-sankranti-2027` exists; **"Discovered - currently not indexed"**, 0 impressions (#1639 pending) |
+| date | festival | existing page | visible query demand (W, 15% coverage) |
+|---|---|---|---|
+| 2026-12-14 | Vivah Panchami | none in `/learn`; `/festivals` calendar only | none among the 1,338 visible queries |
+| 2026-12-20 | Gita Jayanti | none; `/festivals` | none visible |
+| 2026-12-23 | Dattatreya Jayanti | none; `/festivals` | none visible |
+| 2027-01-15 | Makar Sankranti and Pongal | `/learn/makar-sankranti-2027` (not indexed: "Discovered - currently not indexed", #1639 pending); no Pongal-specific page | none visible |
+| 2027-02-11 | Vasant Panchami (just past the 8-week horizon) | none; `/festivals` | none visible |
 
-- **No query for Vivah Panchami, Gita Jayanti or Dattatreya Jayanti is visible in the partial query export**; I cannot say whether demand exists. This is a gap in the measurement, not evidence of no demand. I name no new page.
-- **Annual pages whose year is ending or not yet found:** `gochar-2026` is the top page by impressions (4,600 at 4.5, 32% engaged) and its successor `gochar-2027-planetary-transits` is **unknown to Google** (no `lastCrawlTime`); `vivah-muhurat-2027` is "Crawled - currently not indexed" (5 impressions); `griha-pravesh-muhurat-2026-2027` is "Crawled - currently not indexed", crawled 2026-08-09, changed 11-28; `diwali-muhurat-2026` carries 69 impressions at 11.3 after the festival has passed.
-- The index file's own `request_indexing` ranking lists those four year pages first (then the six largest stale pages).
+- `/festivals` (the calendar all of these live on today): 262 impressions at position 36.1 (31.0 in P), 0 clicks. Its position fell 5.1.
+- **Absence of a visible query is not absence of demand**: the query export sees 15%. I do not propose a page; product-manager decides, and `/learn` already has the festival pattern.
+- **Annual pages whose year is ending (26 days left):** `gochar-2026` is the top page by impressions (4,840 at 4.5, 32% engaged, 34 s). Its successor `gochar-2027-planetary-transits` is "Discovered - currently not indexed" with no `lastCrawlTime` and 0 impressions (rank 3 in `request_indexing`). `vivah-muhurat-2027` is "Crawled - currently not indexed" (52 → 3 impressions, last crawled 2026-10-01, changed 12-01). `griha-pravesh-muhurat-2026-2027` is "Crawled - currently not indexed", last crawled 2026-08-09.
 
-### Lever 6 — Index status (capture 2026-12-04T10:54Z)
+### Lever 6 — Index status (`index-status.json`, capture 2026-12-05T03:07Z, 215 of 215 inspected)
 
 | measure | value |
 |---|---|
-| inspected / errors | 215 / 0 (quota 215 of 2,000 calls) |
-| Submitted and indexed | 163 |
-| not indexed | 52: 27 "Crawled - currently not indexed", 18 "Discovered - currently not indexed", 7 "URL is unknown to Google" |
-| not indexed by area | `/learn` 28, `/panchang` 20, `/muhurat` 2, `/dasha` 1, `/hi` 1 |
-| flagged changed after Google's last crawl | 157 |
-| canonical mismatches / blocked | 0 / 0 |
+| Submitted and indexed | **165** of 215 |
+| Not indexed | **50**: 27 crawled-not-indexed, 16 discovered-not-indexed, 7 unknown to Google |
+| Changed after Google's last crawl | **153** (overstates `/rashifal*` and `/panchang*`, per the file) |
+| `canonical_mismatch`, `blocked`, errors | 0, 0, 0 |
 
-Not indexed, ranked by impressions: `ashwini-nakshatra` 42, `swati-nakshatra` 17, `marriage-delayed` 12, `rohini-nakshatra` 10, `ketu-remedies` 9, `dhana-yoga-wealth-combinations` 9. Stale pages by value (impressions, last crawl → last change): `7th-lord-placement-marriage-guide` 2,596 (11-23 → 12-01), `planets-in-7th-house-marriage` 2,140 (11-25 → 12-01), `sade-sati` 2,004 (11-20 → 11-26), `career-during-sade-sati` 1,454 (11-23 → 11-27), `muhurat/griha-pravesh` 957 (**11-08** → 11-28), `saturn-in-10th-house-career` 857 (11-04 → 11-27). The impressions-largest pages carry unseen edits, and the three most stale by gap are the ones with unscored title or copy ships.
+Not-indexed pages ranked by `max(impressions, previous window)`:
+
+| page | impressions W / P | state | last crawl | changed |
+|---|---|---|---|---|
+| `/learn/pushya-nakshatra/` | 0 / 181 | crawled, not indexed | 2026-10-29 | 11-14 |
+| `/learn/ashwini-nakshatra/` | 37 / 69 | crawled, not indexed | 2026-09-18 | 11-01 |
+| `/learn/jupiter-remedies/` | 0 / 61 | crawled, not indexed | 2026-09-18 | 11-27 |
+| `/learn/rohini-nakshatra/` | 8 / 54 | crawled, not indexed | 2026-10-06 | 11-06 |
+| `/learn/vivah-muhurat-2027/` | 3 / 52 | crawled, not indexed | 2026-10-01 | 12-01 |
+| `/learn/santan-prapti-children-in-kundli/` | 0 / 36 | crawled, not indexed | 2026-09-18 | 11-27 |
+
+- **New this run: `/muhurat` and `/dasha` are among the 7 "URL is unknown to Google"** (the other five are future-dated `/panchang/2027-01-*` and `2027-02-*` pages, expected). Both are in `sitemap.xml` at priority 0.7, return 200, carry `index, follow` and a self canonical (GET on 2026-12-05). Neither has a GSC impression in W. Filed as **#1714**.
+- The four pages of #1690 have **no `lastCrawlTime` after the #1693 deploy** (2026-12-04 09:33Z): last crawls 09-18, 09-18, 10-10, 10-29.
+- Counts against the 2026-12-04 report: indexed 163 → 165, not indexed 52 → 50, stale 157 → 153. I did not diff row by row, so which URLs moved is not determined.
 
 ### Lever 7 — Measurement gaps (this run against `2026-12-01.md`, `2026-12-03.md`, `2026-12-04.md`)
 
@@ -247,30 +269,33 @@ Not indexed, ranked by impressions: `ashwini-nakshatra` 42, `swati-nakshatra` 17
 | per-day page export, so deploys and the 11-28 position dip cannot be dated | yes | #953, #1076 (open) | covered |
 | GA4 `page_location`, so #1066 and #1093 cannot be scored | yes | #1237, #1448 (open) | covered |
 | Direct channel's automated share cannot be sized | yes | #1364 (open) | covered |
-| daily GA4 rows sum to 953 vs 949 sessions | yes | none | not filed: 0.4%, does not change a conclusion |
-| which route drove the 136,460-token peak day | this run and 12-04 only | #925 (open) | covered |
+| daily GA4 rows sum to 968 vs 964 sessions | yes (0.4% each time) | none | not filed: does not change a conclusion |
+| which route drove the peak token day | recent reports | #925 (open) | covered; this run adds the 11-kundli coincidence on 12-04 |
+| GA4 has no data for the most recent 3 days, so a burst on 12-04 (11 kundlis) cannot be classified | new this run | none | **not filed**: not in three reports. If it recurs, the existing GA4 lag is the cause, not a missing export |
+| which URLs are "unknown to Google" were unnamed in reports | no (named now) | **#1714 filed** | filed |
 
-**No issue filed for a gap this run: every repeated gap has an open issue.** No other issue filed.
+**One issue filed this run: #1714.** Every repeated measurement gap already has an open issue.
 
 ## 5. Posted / written this run
 
-| item | where |
+| what | where |
 |---|---|
-| pending note, scoreable from 2027-01-31 | #1690 (comment 7409440702) |
-| pending note, first capture that runs #1694 | #1692 (comment 7409441135) |
-| 26 timer lines (every issue still pending, plus `score-1071-main`) | `/tmp/analyst-timers.txt` |
-| no score re-posted | #426, #685, #508, #553, #570 and the measurement ones already carry their verdict |
+| #1692 verdict, MET | https://github.com/mahAnuj/astro-ai/issues/1692#issuecomment-7430862264 |
+| Issue #1714: `/muhurat` and `/dasha` unknown to Google, with Evidence Block | https://github.com/mahAnuj/astro-ai/issues/1714 |
+| Timer lines for 25 pending issues | `/tmp/analyst-timers.txt` |
+| This report | `/tmp/report.md` |
+
+No other comment was posted: every other scored issue's verdict is unchanged or its window is not clean. The only live requests I made were three GETs (`/muhurat`, `/dasha`, `/sitemap.xml`); nothing was submitted.
 
 ## 6. What I could not determine, and the one measurement that settles each
 
-| not determined | the measurement |
+| not determined | settles it |
 |---|---|
-| the objective's ten highest-impression **queries** and their positions | a query × page export over W (#1432, #1437) |
-| whether the title edits (#685, #508) moved CTR at a fixed position | a per-day page export (#953) so each page splits at its deploy and at Google's re-crawl |
-| why `/matching` and `sade-sati` fell in position, and why site position dipped 11-28 → 11-30 | the same per-day export; `index-status.json` shows `sade-sati` last crawled 11-20, so the cause may be index-side |
-| structural vs seasonal share of the +91% impressions | a window from a year earlier (does not exist for this site) |
-| size of the automated share of Direct (326 sessions, 14.7% engaged) | an automation flag on sessions (#1364) |
-| which route drove the 136,460-token peak (12-02) | a per-route daily token split in `llm-usage.json` |
-| whether #1690's four pages return | a capture on or after 2026-12-18, then GSC window 2027-01-01..01-28 |
-| demand for Vivah Panchami, Gita Jayanti, Dattatreya Jayanti | a query export with higher coverage, or a query × page export |
-| `kundli_generated` vs server-side ratio | a GA4 window that falls inside `non_probe_dates` (the collector's maximum of 30 days back starts after the GA4 window does) |
+| Whether the ten highest-impression queries are in the top 5 | a query × page export with full coverage (#1432, #1437); today's query export is 15% |
+| When each page-level ship moved its page | per-day page export (#953) |
+| Structural vs seasonal growth | a year-earlier window, which does not exist; or 8+ more weeks of the same series |
+| Why `rahu-mahadasha-ketu-antardasha` lost 28% of impressions at a flat position | per-day page export, or query × page export |
+| Whether the 12-04 burst of 11 fresh kundlis, and the 137,884-token peak, are people or automated | GA4 landing/browser rows for 12-04 once they leave the 3-day lag (next run with a window ending ≥ 12-04); the server event log by client |
+| Why Google has not discovered `/muhurat` and `/dasha` | a URL Inspection live test by someone with Search Console access (#1714, AC1) |
+| The Direct channel's automated share | #1364 |
+| Whether `/learn/*` readers on the three weakest pages leave because of the page or because of the audience | per-session exit and scroll by landing; not exported |

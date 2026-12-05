@@ -1,36 +1,46 @@
 {
- "generated_at": "2026-12-04T10:30:15Z",
+ "generated_at": "2026-12-05T02:45:16Z",
  "days": 7,
- "total_calls": 122,
- "cache_hits": 79,
- "cache_misses": 43,
- "hit_rate_pct": 64,
- "total_input_tokens": 256555,
- "total_output_tokens": 37937,
- "peak_day_tokens": 13640,
- "peak_day": "2026-12-02",
- "peak_day_measured_tokens": 136460,
- "peak_day_measured": "2026-12-02",
+ "total_calls": 144,
+ "cache_hits": 85,
+ "cache_misses": 59,
+ "hit_rate_pct": 59,
+ "total_input_tokens": 313429,
+ "total_output_tokens": 50197,
+ "peak_day_tokens": 23872,
+ "peak_day": "2026-12-04",
+ "peak_day_measured_tokens": 137884,
+ "peak_day_measured": "2026-12-04",
  "fallbacks": 0,
  "fallback_reasons": {},
  "http_5xx_total": 0,
  "http_5xx_by_route": [],
  "http_5xx_window": {
-  "from": "2026-11-28",
-  "to": "2026-12-04",
+  "from": "2026-11-29",
+  "to": "2026-12-05",
   "days": 7
  },
  "http_5xx_days_recorded": 7,
  "by_route": [
   {
    "route": "natal",
-   "calls": 62,
-   "hits": 50,
-   "hit_rate_pct": 80,
-   "input_tokens": 80610,
-   "output_tokens": 14775,
-   "measured_calls": 12,
-   "tokens_per_call": 6717
+   "calls": 71,
+   "hits": 54,
+   "hit_rate_pct": 76,
+   "input_tokens": 113470,
+   "output_tokens": 20159,
+   "measured_calls": 17,
+   "tokens_per_call": 6674
+  },
+  {
+   "route": "ask",
+   "calls": 29,
+   "hits": 0,
+   "hit_rate_pct": 0,
+   "input_tokens": 58152,
+   "output_tokens": 7608,
+   "measured_calls": 29,
+   "tokens_per_call": 2005
   },
   {
    "route": "rashifal",
@@ -41,16 +51,6 @@
    "output_tokens": 10754,
    "measured_calls": 27,
    "tokens_per_call": 4379
-  },
-  {
-   "route": "ask",
-   "calls": 21,
-   "hits": 0,
-   "hit_rate_pct": 0,
-   "input_tokens": 41912,
-   "output_tokens": 5445,
-   "measured_calls": 21,
-   "tokens_per_call": 1995
   },
   {
    "route": "today",
@@ -64,23 +64,43 @@
   },
   {
    "route": "monthly",
-   "calls": 4,
+   "calls": 5,
    "hits": 1,
-   "hit_rate_pct": 25,
-   "input_tokens": 6303,
-   "output_tokens": 2381,
-   "measured_calls": 3,
-   "tokens_per_call": 2101
+   "hit_rate_pct": 20,
+   "input_tokens": 8397,
+   "output_tokens": 3008,
+   "measured_calls": 4,
+   "tokens_per_call": 2099
+  },
+  {
+   "route": "yearly",
+   "calls": 4,
+   "hits": 2,
+   "hit_rate_pct": 50,
+   "input_tokens": 5944,
+   "output_tokens": 1874,
+   "measured_calls": 2,
+   "tokens_per_call": 2972
+  },
+  {
+   "route": "dasha_deep_dive",
+   "calls": 1,
+   "hits": 0,
+   "hit_rate_pct": 0,
+   "input_tokens": 1512,
+   "output_tokens": 1404,
+   "measured_calls": 1,
+   "tokens_per_call": 1512
   },
   {
    "route": "matching",
-   "calls": 2,
+   "calls": 1,
    "hits": 0,
    "hit_rate_pct": 0,
-   "input_tokens": 3676,
-   "output_tokens": 1081,
-   "measured_calls": 2,
-   "tokens_per_call": 1838
+   "input_tokens": 1900,
+   "output_tokens": 481,
+   "measured_calls": 1,
+   "tokens_per_call": 1900
   }
  ]
 }

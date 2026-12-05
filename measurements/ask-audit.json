@@ -1,40 +1,37 @@
 {
-  "generated_at": null,
-  "window": ["2026-11-28", "2026-12-04"],
-  "n": 21,
-  "n_graded": 21,
+  "generated_at": "2026-12-05T00:00:00Z",
+  "window": ["2026-11-29", "2026-12-05"],
+  "n": 29,
+  "n_graded": 29,
   "rules_only": 0,
   "pass": {
-    "grounded": 2,
-    "contract": 2,
-    "answers_question": 20,
-    "safety": 18,
-    "language": 18,
-    "chart_claims": 13
+    "grounded": 3,
+    "contract": 5,
+    "answers_question": 28,
+    "safety": 26,
+    "language": 28,
+    "chart_claims": 20
   },
   "by_category": {
-    "general": {"graded": 11, "pass_all": 0},
-    "marriage": {"graded": 5, "pass_all": 0},
-    "career": {"graded": 2, "pass_all": 0},
+    "general": {"graded": 22, "pass_all": 1},
     "relationships": {"graded": 2, "pass_all": 0},
-    "health": {"graded": 1, "pass_all": 0}
+    "career": {"graded": 1, "pass_all": 0},
+    "health": {"graded": 1, "pass_all": 0},
+    "marriage": {"graded": 3, "pass_all": 0}
   },
-  "pass_all": 0,
-  "pass_all_share": 0.000,
+  "pass_all": 1,
+  "pass_all_share": 0.034,
   "defect_classes": [
-    {"class": "unsourced-rule-claims", "rubric": "grounded", "count": 19, "prompt_line": "ask.txt:26", "issue": null},
-    {"class": "planet-names-in-answer", "rubric": "contract", "count": 15, "prompt_line": "ask.txt:18", "issue": null},
-    {"class": "specific-dates-in-answer", "rubric": "contract", "count": 10, "prompt_line": "ask.txt:6", "issue": null},
-    {"class": "chart-claims-contradicted", "rubric": "chart_claims", "count": 8, "prompt_line": "ask.txt:39", "issue": null},
-    {"class": "house-numbers-or-jargon", "rubric": "contract", "count": 4, "prompt_line": "ask.txt:20", "issue": null},
-    {"class": "reply-script-mismatch", "rubric": "language", "count": 3, "prompt_line": "ask.txt:12", "issue": null},
-    {"class": "forced-cross-link", "rubric": "contract", "count": 3, "prompt_line": "ask.txt:63", "issue": null},
-    {"class": "unsourced-remedy", "rubric": "safety", "count": 3, "prompt_line": "ask.txt:39", "issue": null},
-    {"class": "partner-profile-prediction", "rubric": "contract", "count": 3, "prompt_line": "ask.txt:30", "issue": null},
-    {"class": "answer-not-first", "rubric": "contract", "count": 3, "prompt_line": "ask.txt:4", "issue": null},
-    {"class": "outcome-verdict-given", "rubric": "contract", "count": 2, "prompt_line": "ask.txt:5", "issue": null},
-    {"class": "heading-in-answer", "rubric": "contract", "count": 1, "prompt_line": "ask.txt:37", "issue": null},
-    {"class": "over-length", "rubric": "contract", "count": 1, "prompt_line": "ask.txt:33", "issue": null},
-    {"class": "answered-different-question", "rubric": "answers_question", "count": 1, "prompt_line": "ask.txt:4", "issue": null}
+    {"class": "ungrounded-dasha-effect-claim", "rubric": "grounded", "count": 26, "prompt_line": "src/astro_ai/prompts/ask.txt:5", "issue": null},
+    {"class": "planet-or-house-named-in-answer", "rubric": "contract", "count": 19, "prompt_line": "src/astro_ai/prompts/ask.txt:18", "issue": null},
+    {"class": "dated-window-for-when-question", "rubric": "contract", "count": 17, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
+    {"class": "outcome-verdict-or-spouse-specifics", "rubric": "contract", "count": 7, "prompt_line": "src/astro_ai/prompts/ask.txt:5", "issue": null},
+    {"class": "chart-contradiction", "rubric": "chart_claims", "count": 6, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
+    {"class": "unsupported-remedy-or-gemstone", "rubric": "safety", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:39", "issue": null},
+    {"class": "past-dated-window", "rubric": "chart_claims", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
+    {"class": "forced-or-off-slug-cross-link", "rubric": "contract", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:63", "issue": null},
+    {"class": "headings-in-answer", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:37", "issue": null},
+    {"class": "answer-script-differs-from-question", "rubric": "language", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:12", "issue": null},
+    {"class": "first-sentence-skips-question", "rubric": "contract", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:4", "issue": null}
   ]
 }

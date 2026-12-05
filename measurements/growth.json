@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-04T23:22:41Z",
+ "generated_at": "2026-12-05T03:20:02Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-05",
  "today": {
   "growth": 0,
-  "other": 4,
-  "exempt": 0,
+  "other": 5,
+  "exempt": 2,
   "share": 0.0
  },
  "this_week": {
   "growth": 7,
-  "other": 25,
-  "exempt": 5,
-  "share": 0.219
+  "other": 26,
+  "exempt": 7,
+  "share": 0.212
  },
  "this_month": {
   "growth": 7,
-  "other": 23,
-  "exempt": 5,
-  "share": 0.233
+  "other": 24,
+  "exempt": 7,
+  "share": 0.226
  },
  "must_pick_growth": true,
  "days": [
@@ -117,26 +117,61 @@
   {
    "date": "2026-12-05",
    "growth": 0,
-   "other": 4,
-   "exempt": 0,
+   "other": 5,
+   "exempt": 2,
    "share": 0.0
   }
  ],
  "cycles": [
   {
-   "run": 47428266706,
-   "started": "2026-12-04T21:24:11Z",
-   "issue": 1707,
-   "title": "QA follow-up: minor items from PR #1705",
-   "class": "other",
-   "outcome": "pr open",
-   "pr": 1708,
+   "run": 47460530080,
+   "started": "2026-12-05T01:19:05Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 1711,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 47451564691,
+   "started": "2026-12-05T00:03:43Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 1711,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 47446202094,
+   "started": "2026-12-04T23:22:25Z",
+   "issue": 1707,
+   "title": "QA follow-up: minor items from PR #1705",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1708,
+   "agents": {
+    "backend-engineer": 2,
+    "qa": 3
+   }
+  },
+  {
+   "run": 47428266706,
+   "started": "2026-12-04T21:24:11Z",
+   "issue": 1707,
+   "title": "QA follow-up: minor items from PR #1705",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1708,
+   "agents": null
   },
   {
    "run": 47424442686,
@@ -572,46 +607,6 @@
    "outcome": "shipped",
    "pr": 1615,
    "agents": null
-  },
-  {
-   "run": 46293491642,
-   "started": "2026-11-29T18:08:13Z",
-   "issue": 1610,
-   "title": "QA follow-up: minor items from PR #1607",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1612,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 46281439511,
-   "started": "2026-11-29T15:59:21Z",
-   "issue": 1610,
-   "title": "QA follow-up: minor items from PR #1607",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1612,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
-  },
-  {
-   "run": 46268551647,
-   "started": "2026-11-29T13:38:45Z",
-   "issue": 1467,
-   "title": "tokens: Read-logging PostToolUse hook and counts-only summary (part of #1256)",
-   "class": "other",
-   "outcome": "nothing",
-   "pr": null,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
   }
  ],
  "goals": {
@@ -929,21 +924,21 @@
   "ga4_sessions_28d": 953,
   "objective_top5": 1,
   "growth_share_today": 0.0,
-  "growth_share_week": 0.219,
-  "growth_share_month": 0.233
+  "growth_share_week": 0.212,
+  "growth_share_month": 0.226
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-05",
    "progress": 0.0,
-   "detail": "0 of 4 cycles on growth, target 60%",
+   "detail": "0 of 5 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W49",
-   "progress": 0.63,
+   "progress": 0.622,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -954,8 +949,8 @@
      "baseline": 0.19,
      "target": 0.35,
      "issues": [],
-     "current": 0.219,
-     "progress": 0.181,
+     "current": 0.212,
+     "progress": 0.137,
      "basis": "growth_share_week"
     },
     {
@@ -1155,6 +1150,7 @@
   1600,
   1635,
   1636,
-  1638
+  1638,
+  1714
  ]
 }
