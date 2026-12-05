@@ -26,7 +26,8 @@ Privacy (#255): the four birth-data alerts -- `kundli_generated`,
 send a diagnostic (rashi names, model, tokens, latency, cache state) and an
 8-hex `identity.short_key`, which lets the owner find the matching event
 without the alert saying whose it is. Name, birth date/time/place and email
-are never passed to them.
+are never passed to them. `kundli_generated` also carries one QUALITY line (#967):
+a verdict and counts, with kind names only -- never a matched term or any prose.
 
 These formatters STILL carry PII, and templates/privacy.html discloses it:
   - ask_submitted      question text + signed-in email
@@ -54,7 +55,7 @@ import asyncio
 import logging
 import os
 import time
-from typing import Optional
+from typing import Mapping, Optional
 
 import httpx
 
@@ -188,6 +189,38 @@ def _cost_line(lang: str, model: str, tokens: Optional[int],
     return "🌐 " + " · ".join(bits) if bits else ""
 
 
+def _quality_line(lang: str, quality: Optional[Mapping]) -> str:
+    """The deterministic verdict on a fresh natal reading (#327, #967), as counts
+    and kind names only -- never a matched term, the seeker's prose or their name.
+
+    `quality` is `_natal_verdict_keys`' dict as-is; `{}` or None means the
+    checker raised, printed `unchecked` rather than omitted so the owner can tell
+    "not checked" from "line missing". A non-English reading is `not rated`, the
+    same rule as `profiling.natal_quality`'s `hindi_excluded`: the banned terms
+    are Latin words, so a Hindi pass would be a measurement of nothing.
+
+    Never raises: this runs inside the request that renders the Kundli.
+    """
+    try:
+        if not quality or not isinstance(quality.get("q_ok"), bool):
+            return "🧪 QUALITY unchecked"
+        sections = quality.get("q_sections")
+        if str(lang or "en") != "en":
+            return f"🧪 QUALITY not rated · {int(sections)} sections"
+        bits = ["pass" if quality["q_ok"] is True else "fail",
+                f"{int(sections)} sections", f"{int(quality['q_words']):,} words"]
+        banned = quality.get("q_banned")
+        kinds = {str(k).replace("_", " "): n
+                 for k, n in (banned.items() if isinstance(banned, Mapping) else ())
+                 # bool is an int subclass; a count is a positive int and nothing else.
+                 if isinstance(n, int) and not isinstance(n, bool) and n > 0}
+        bits += [f"{k}={n}" for k, n in sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0]))]
+        return "🧪 QUALITY " + " · ".join(bits)
+    except Exception as err:  # noqa: BLE001 — a diagnostic never breaks the page
+        log.warning("quality line failed: %s", type(err).__name__)
+        return "🧪 QUALITY unchecked"
+
+
 def _compose(*lines: str) -> str:
     return "\n".join(line for line in lines if line)
 
@@ -196,15 +229,18 @@ def kundli_generated(
     *, lagna: str, moon: str, sun: str, lang: str, key: str,
     model: str = "", tokens: Optional[int] = None,
     latency_s: Optional[float] = None, cache: str = "miss",
+    quality: Optional[Mapping] = None,
 ) -> None:
     """/reading → new Kundli generated. A diagnostic, not an identity (#255).
 
     `key` is `identity.short_key(...)`. The dedup key is built from it, so no
-    birth detail or email sits in the in-memory dict either.
+    birth detail or email sits in the in-memory dict either. `quality` is the
+    `_natal_verdict_keys` dict; see `_quality_line`.
     """
     notify(
         _compose("🕉  Kundli generated", _rashi_line(lagna, moon, sun),
                  _cost_line(lang, model, tokens, latency_s, cache),
+                 _quality_line(lang, quality),
                  f"🔖 {key}" if key else ""),
         dedup_key=f"kundli:{key}",
     )

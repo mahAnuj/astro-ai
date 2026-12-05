@@ -397,6 +397,18 @@ async def _render_natal_for(request: Request, details: BirthDetails,
         _id_full = identity_key(
             details.name, details.birth_date, details.birth_time, details.birth_place)
         _model = llm_providers.last_used_model()
+        # #327: a deterministic verdict on the reading against natal.txt's own
+        # bans, recorded and logged, NEVER acted on. Fresh generations only --
+        # a cached re-view was checked when it was generated -- and the
+        # snapshot route's generations arrive as their own event type from
+        # `create_kundli_snapshot` (#967). Counts and kind names only: the
+        # matched terms go to the log, the seeker's prose and name go nowhere.
+        # A checker that raises costs the keys, not the page. Computed BEFORE the
+        # owner alert, which prints it as one QUALITY line (#967), and whether or
+        # not the alert is suppressed: the event below needs it either way.
+        _q = _natal_verdict_keys(
+            reading_text, n_sections=len(sections), name=details.name, lang=lang,
+            manglik=bool(flags.manglik))
         # The production verifier reaches this through POST /reading -> 303 ->
         # GET /kundli with a cookie jar, on every push to `main` (#618). It
         # declares itself with `X-Bhagya-Probe`, and this alert is one of the
@@ -413,17 +425,8 @@ async def _render_natal_for(request: Request, details: BirthDetails,
                 key=short_key(_id_full), model=_model,
                 tokens=llm_providers.last_used_tokens(),
                 latency_s=_generated["secs"],
+                quality=_q,
             )
-        # #327: a deterministic verdict on the reading against natal.txt's own
-        # bans, recorded and logged, NEVER acted on. Fresh generations only --
-        # a cached re-view was checked when it was generated -- and the
-        # snapshot route's generations arrive as their own event type from
-        # `create_kundli_snapshot` (#967). Counts and kind names only: the
-        # matched terms go to the log, the seeker's prose and name go nowhere.
-        # A checker that raises costs the keys, not the page.
-        _q = _natal_verdict_keys(
-            reading_text, n_sections=len(sections), name=details.name, lang=lang,
-            manglik=bool(flags.manglik))
         events.record(
             type="form_kundli",
             email=(_u_natal.email if _u_natal else ""),
