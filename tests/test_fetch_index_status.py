@@ -431,8 +431,10 @@ def test_request_indexing_lifts_not_indexed_pages_that_lost_their_impressions():
 
 
 def test_request_indexing_small_limits_still_lift_an_ask_first_page():
-    # `limit - 2` alone lifted nothing at limit 2 or 3, so a short list lost the #1571 ask-first
-    # page behind stale pages with impressions (#1696)
+    # `limit - 2` alone lifted nothing at limit 2 (it is 0 there), so a short list lost the #1571
+    # ask-first page behind stale pages with impressions (#1696). Limit 3 already lifts one page
+    # (max(3 - 2, 0) = 1) with or without the `limit // 2` floor, so the limit-3 iteration guards
+    # that the floor does not change it.
     t = date(2026, 11, 28)
     stale = [_row(f"stale-{i:02d}", 500 + i, stale=True) for i in range(12)]
     asks = [_row(f"{BASE}/learn/next-2027-{i}/", 0, not_indexed=True) for i in range(3)]
