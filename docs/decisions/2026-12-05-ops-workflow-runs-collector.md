@@ -45,22 +45,27 @@ Probes the design rests on:
 | | measured | plan's estimate / ceiling |
 |---|---|---|
 | quota-spending requests (the file's `requests`) | **196** | ~200-230 estimated; `RUNS_BUDGET` 260 |
-| the crawl's wall clock | **381 s** | 90-240 s estimated; `RUNS_SECONDS` 420 |
+| the crawl's wall clock | **381 s** (PR author), **408.5 s** (measured by QA on PR #1711) | 90-240 s estimated; `RUNS_SECONDS` 600 (was 420) |
 | the whole script, incl. the existing ~115 requests | 7 min 35 s | none |
 | `workflow-runs.json` | **26,472 B** (27 workflows, 20 deployments) | ~20-25 KB |
 | workflows read | 27 of 27 | |
 
 The budget held, so the plan's fallback was **not** applied. **The wall clock is the thin part:**
 a full 100-row page costs ~2 s server-side (a `per_page=1` call costs ~0.34 s), the crawl is
-serial, and 381 s leaves 39 s of margin before a slow day nulls the largest workflows with
-`why: "budget"`. That outcome is safe (null, never a short count) but it would blank the
-agent-merge row. Options, in order of cost, none applied here:
+serial, and 381 s (408.5 s as QA measured it) left 39 s (11.5 s) of margin before a slow day
+nulls the largest workflows with `why: "budget"`. That outcome is safe (null, never a short count) but it would blank the
+agent-merge row. Options, in order of cost:
 
 1. `WINDOWS = (1, 7)`: measured **52 requests, 81.5 s, 21,252 B**, no other change (the crawl
    range, the validator and the file's `windows` all read it). Loses the 30 d donut.
 2. Raise `RUNS_SECONDS`: the `commit` job has no step timeout and the step is `continue-on-error`.
 3. The plan's section 7 escalation: carry completed UTC days forward, recrawl two days (~25
    requests). Stateful, so not v1.
+
+**Update 2026-12-05 (#1712):** option 2 was applied: `RUNS_SECONDS` is now 600, at least 1.4x
+the slowest measured crawl (408.5 s), pinned by
+`test_the_wall_clock_ceiling_keeps_headroom_over_the_measured_crawl`. Option 1 stays rejected
+(it loses the 30 d donut) and option 3 stays deferred.
 
 The rate floor (`RATE_FLOOR = 250` of the shared 1,000/h `GITHUB_TOKEN` budget) could not be
 measured from here; the App token's meter fell by about 500 during the two crawls.
@@ -129,8 +134,8 @@ PAT or an App token (a new secret and scope, owner act #3); inferring a pause fr
 
 ## Tests
 
-`tests/test_collect_agent_runs.py` (101 tests, hermetic: an in-memory GitHub that applies the
-probed inclusive range, the 1,000 listing cap and the 2,500 `total_count` cap) and 18 mutation rows
+`tests/test_collect_agent_runs.py` (102 tests, hermetic: an in-memory GitHub that applies the
+probed inclusive range, the 1,000 listing cap and the 2,500 `total_count` cap) and 19 mutation rows
 in `scripts/mutations/2026_12_05_1133_ops_workflow_runs_collector.py`, each re-breaking a guard
 and naming the test that goes red. The tab renders within 64 B with and without the file, because
 nothing reads it until 4b.

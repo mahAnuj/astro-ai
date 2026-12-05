@@ -268,10 +268,19 @@ def test_the_request_budget_nulls_the_largest_and_is_never_exceeded(gh, monkeypa
 
 
 def test_the_wall_clock_is_a_budget_too(gh):
-    t = iter(range(0, 10_000, 100))
+    t = iter(range(0, 100_000, int(cap.RUNS_SECONDS / 4)))   # four reads exceed the ceiling, whatever it is
     runs = [mk(i, at(10 + i)) for i in range(1, 451)]          # five pages, so the clock is read mid-crawl
     doc = build(gh(GitHub({"a.yml": runs})), ["a.yml"], clock=lambda: next(t))
     assert doc["workflows"]["a.yml"]["why"] == "budget"
+
+
+# Measured by QA on PR #1711 (the PR author measured 381 s). The ceiling must stay well above
+# the slowest crawl seen, or a slow day nulls the largest workflow with why "budget".
+MEASURED_CRAWL_S = 408.5
+
+
+def test_the_wall_clock_ceiling_keeps_headroom_over_the_measured_crawl():
+    assert cap.RUNS_SECONDS >= 1.4 * MEASURED_CRAWL_S
 
 
 def test_a_rate_limit_below_the_floor_stops_the_rest_and_says_rate(gh):

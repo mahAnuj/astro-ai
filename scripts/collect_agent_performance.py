@@ -443,9 +443,12 @@ DEPLOY_EVENTS = ("push", "workflow_dispatch")
 #: gh requests that spend quota, per collection. The rate_limit read is free and
 #: not counted. GITHUB_TOKEN is 1,000/h per repository and shared with pr-gates,
 #: agent-merge and the queue, so a crawl that cannot finish inside this stops.
+#: RUNS_SECONDS is the wall-clock ceiling: the crawl measured 381 s (PR #1711
+#: author) and 408.5 s (QA on PR #1711), so the ceiling is at least 1.4x the
+#: slower figure; 420 left 11.5 s of margin and could null the largest workflow.
 RUNS_BUDGET = 260
 RATE_FLOOR = 250
-RUNS_SECONDS = 420
+RUNS_SECONDS = 600
 #: Listing stops returning rows after 1,000 results per search (page 10 holds
 #: the last 100); `total_count` itself caps at 2,500. Probed 2026-12-05.
 SEARCH_CAP = 1000
