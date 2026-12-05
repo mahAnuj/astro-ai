@@ -55,6 +55,30 @@
 # PR when both checks go green. Waiting would hold a runner ~9 minutes per run,
 # eight times a day, and turn every slow gate into a red loop.
 #
+# A QUEUED AUTO-MERGE THAT NEVER FIRES IS REAPED BY THE NEXT PUBLISH (#1719)
+# --------------------------------------------------------------------------
+# Auto-merge is a queue entry, not a guarantee. On 2026-12-05 #1713 and #1715
+# stayed open with auto-merge queued while #1720 merged past them, and
+# `measurements/` on `main` sat 13.6 hours stale. Once a later publish rewrites
+# the same files the stranded PRs go `dirty`, and a queued auto-merge on a
+# conflicted PR never fires, so they would have stayed open forever. The cause
+# of the original stall was never established; this is a mitigation for the
+# class, run at the start of every publish (including the `nothing to publish`
+# exit) by `reap_stale_measurement_prs` below. Its contract:
+#   * candidates: open, head `measurements/*` in THIS repository (not a fork),
+#     authored by `shubhagya-publisher[bot]`, older than 60 minutes, not this
+#     run's branch; at most 5 per run.
+#   * the PR's diff must be `measurements/**` only (previous names included);
+#     any other path, or a diff it could not read, leaves the PR untouched.
+#   * `clean` and every check `success` (the same read auto_merge() makes) ->
+#     squash-merged, pinned to the head SHA it read.
+#   * `dirty` -> closed with a comment; its content was superseded by a later
+#     publish and stays recoverable from refs/pull/N/head. Only this closes.
+#   * anything else (blocked, unstable, behind, unknown, draft) is left alone.
+# A PR opened with the `github.token` fallback is authored by
+# `github-actions[bot]` and is ignored on purpose; every caller prefers the
+# publisher App's token. The reaper is best-effort and never fails a publish.
+#
 # USAGE
 #   publish_measurements.sh --path measurements/sync --title "sync report"
 #   publish_measurements.sh --path measurements --title "measurement" --dry-run
@@ -129,18 +153,127 @@ stamp=$(date -u +%Y-%m-%d)
 git config user.name  "shubhagya-agent"
 git config user.email "agent@users.noreply.github.com"
 
-git add -- "${PATHS[@]}"
-if git diff --cached --quiet; then
-  echo "nothing to publish: ${PATHS[*]} unchanged since the last run"
-  exit 0
-fi
-
 # The branch name carries the run id, so two loops publishing in the same
 # minute cannot collide and a stranded branch names the run that made it.
 # NOT `feat/**` and NOT `issue/*`: `pr-gates` fires on a push to `feat/**`
 # (a second, redundant run) and `agent-merge` sweeps open `issue/*` PRs
 # looking for a `qa-pass` label it will never find on one of these.
 branch="measurements/${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
+
+# Same read auto_merge()'s direct-merge branch makes, and shared with the reaper
+# so the two cannot drift: name=status:conclusion per check run, EVERY one must
+# have concluded success, and none at all means refuse (#322 -- "clean" is also
+# what GitHub calls a PR that carries no checks). Not a command substitution:
+# it sets GATE_STATES and GATE_NOTGREEN for the caller's message.
+#   0 every check is success   1 no check reported (or the read failed)
+#   2 at least one check is not success
+# `per_page=100` because the default 30 would let a green first page hide a
+# failing check on the second.
+gates_green() {
+  GATE_STATES=$(gh api "repos/$GH_REPO/commits/$1/check-runs?per_page=100" \
+                  --jq '.check_runs[] | "\(.name)=\(.status):\(.conclusion // "pending")"' || true)
+  GATE_NOTGREEN=""
+  if [ -z "$GATE_STATES" ]; then return 1; fi
+  GATE_NOTGREEN=$(printf '%s\n' "$GATE_STATES" | grep -v ":success$" || true)
+  if [ -n "$GATE_NOTGREEN" ]; then return 2; fi
+  return 0
+}
+
+REAP_MIN_AGE_MIN=60                           # not an env knob: a young PR may still be merging
+REAP_MAX_PER_RUN=5
+REAP_AUTHOR="shubhagya-publisher[bot]"        # REST form; `gh pr list --json author` says app/shubhagya-publisher
+
+# Merge or close the measurement PRs that auto-merge stranded (#1719). See the
+# header for the contract. BEST-EFFORT, like the tidy-up at the end of the
+# script: it never calls `fail` or `exit`, because exit 1 means "could not
+# publish" and a reaper that cannot reach GitHub must not turn a good publish
+# red. It is called with `||` below, which suspends `set -e` inside it -- so
+# every `gh` call is tested explicitly here and a failure is `continue` or
+# `return 0`, never left to abort.
+reap_stale_measurement_prs() {
+  local cutoff cands n view pstate draft mstate sha files f bad rc state done_n=0
+  cutoff=$(date -u -d "-${REAP_MIN_AGE_MIN} minutes" +%Y-%m-%dT%H:%M:%SZ) || return 0
+
+  # created_at is ISO-8601 UTC, so a string compare orders it correctly.
+  if ! cands=$(gh api --paginate "repos/$GH_REPO/pulls?state=open&per_page=100" --jq \
+      ".[] | select((.head.ref | startswith(\"measurements/\")) and .head.repo.full_name == \"$GH_REPO\" and .user.login == \"$REAP_AUTHOR\" and .head.ref != \"$branch\" and .created_at < \"$cutoff\") | .number" 2>/dev/null); then
+    echo "::warning::reaper: could not list open PRs; skipped"
+    return 0
+  fi
+
+  for n in $cands; do
+    case "$n" in *[!0-9]*|"") continue ;; esac
+    if [ "$done_n" -ge "$REAP_MAX_PER_RUN" ]; then break; fi
+    done_n=$((done_n + 1))
+
+    if ! view=$(gh api "repos/$GH_REPO/pulls/$n" --jq \
+        '"\(.state) \(.draft) \(.mergeable_state // "null") \(.head.sha)"' 2>/dev/null); then
+      echo "::warning::reaper: could not read #$n; left alone"; continue
+    fi
+    read -r pstate draft mstate sha <<< "$view"
+    if [ "$pstate" != "open" ] || [ "$draft" = "true" ] || [ -z "$sha" ]; then continue; fi
+
+    # Fail closed: a diff it cannot read, or one that is empty, is not provably
+    # measurements-only. `previous_filename` is read too, because a rename OUT of
+    # src/ reports only its new name under `filename`.
+    if ! files=$(gh api --paginate "repos/$GH_REPO/pulls/$n/files?per_page=100" --jq \
+        '.[] | .filename, (.previous_filename // empty)' 2>/dev/null) || [ -z "$files" ]; then
+      echo "::warning::reaper: could not read the file list of #$n; left alone"; continue
+    fi
+    bad=""
+    while IFS= read -r f; do
+      case "$f" in
+        ..|../*|*/..|*/../*|/*) bad="$f"; break ;;
+        measurements/*)         ;;
+        *)                      bad="$f"; break ;;
+      esac
+    done <<< "$files"
+    if [ -n "$bad" ]; then
+      echo "::notice::reaper: #$n touches '$bad' outside measurements/; left alone"; continue
+    fi
+
+    case "$mstate" in
+      clean)
+        rc=0; gates_green "$sha" || rc=$?
+        if [ "$rc" -ne 0 ]; then
+          echo "::notice::reaper: #$n is clean but its checks are not all green (rc=$rc); left alone"; continue
+        fi
+        # --match-head-commit: the SHA whose checks were just read is the one merged.
+        if run gh pr merge "$n" --repo "$GH_REPO" --squash --delete-branch --match-head-commit "$sha"; then
+          echo "::notice::reaper: merged stale #$n (every gate on $sha was green)"
+        else
+          # auto-merge may have landed it between the read and the merge
+          state=$(gh pr view "$n" --repo "$GH_REPO" --json state --jq .state 2>/dev/null || true)
+          if [ "$state" = "MERGED" ]; then
+            echo "::notice::reaper: #$n had already merged"
+          else
+            echo "::warning::reaper: merge of #$n was refused (state '${state:-unknown}'); left open"
+          fi
+        fi
+        ;;
+      dirty)
+        if run gh pr close "$n" --repo "$GH_REPO" --delete-branch --comment \
+"Closed by scripts/publish_measurements.sh (#1719): this measurement PR conflicts with main, so its queued auto-merge can never fire, and a later publish has already superseded its content. Head was $sha; it stays recoverable from refs/pull/$n/head."; then
+          echo "::notice::reaper: closed conflicted #$n (head $sha)"
+        else
+          echo "::warning::reaper: could not close #$n; left open"
+        fi
+        ;;
+      *)
+        echo "::notice::reaper: #$n is '$mstate'; left alone"
+        ;;
+    esac
+  done
+  return 0
+}
+
+reap_stale_measurement_prs || echo "::warning::reaper failed; the publish continues"
+
+git add -- "${PATHS[@]}"
+if git diff --cached --quiet; then
+  echo "nothing to publish: ${PATHS[*]} unchanged since the last run"
+  exit 0
+fi
 
 run git checkout -b "$branch"
 run git commit -q -m "$TITLE $stamp
@@ -217,7 +350,7 @@ done
 # a human. This adds no authority the branch protection does not already have
 # -- it refuses in cases protection would allow.
 auto_merge() {
-  local out attempt sha states notgreen
+  local out attempt sha rc
 
   for attempt in 1 2 3; do
     if [ "$DRY_RUN" = "1" ]; then
@@ -246,18 +379,14 @@ auto_merge() {
         sha=$(gh pr view "$branch" --repo "$GH_REPO" --json headRefOid --jq .headRefOid || true)
         [ -n "$sha" ] || fail "could not read the head SHA of $branch; the PR is open and needs a hand"
 
-        # Same shape as agent-merge.yml's `Gates green?`: name=status:conclusion
-        # per check run, and EVERY one must have concluded success.
-        states=$(gh api "repos/$GH_REPO/commits/$sha/check-runs" \
-                   --jq '.check_runs[] | "\(.name)=\(.status):\(.conclusion // "pending")"' || true)
-        printf '  %s\n' $states
-
-        if [ -z "$states" ]; then
+        # Same shape as agent-merge.yml's `Gates green?`; see gates_green().
+        rc=0; gates_green "$sha" || rc=$?
+        printf '  %s\n' "$GATE_STATES"
+        if [ "$rc" = 1 ]; then
           fail "no checks reported for $sha on $branch (#322). NOT merging unverified; dispatch the gates by hand: gh workflow run pr-gates.yml --ref $branch"
         fi
-        notgreen=$(printf '%s\n' $states | grep -v ":success$" || true)
-        if [ -n "$notgreen" ]; then
-          fail "not every check on $branch is green, so it was not merged — the PR is open and needs a hand. blocking: $(printf '%s ' $notgreen)"
+        if [ "$rc" = 2 ]; then
+          fail "not every check on $branch is green, so it was not merged — the PR is open and needs a hand. blocking: $(printf '%s ' "$GATE_NOTGREEN")"
         fi
 
         run gh pr merge --repo "$GH_REPO" --squash --delete-branch "$branch" \
