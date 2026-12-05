@@ -3,7 +3,7 @@
 _F = "scripts/fetch_index_status.py"
 
 MUTATIONS = [
-    ("index status: the lifted cut drops the limit // 2 floor, so limits 2 and 3 lift nothing",
+    ("index status: the lifted cut drops the limit // 2 floor, so limit 2 lifts nothing",
      _F,
      '(first + lost)[:max(limit - 2, limit // 2)]',
      '(first + lost)[:max(limit - 2, 0)]',
