@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-05T12:52:34Z",
+  "generated_at": "2026-12-05T17:36:02Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 149,
+  "open": 148,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 54,
+    "UNCLASSIFIED": 53,
     "INFRA": 15,
     "OPS": 11,
     "REDESIGN": 10,
@@ -33,20 +33,51 @@
   },
   "by_type": {
     "untyped": 45,
-    "bug": 33,
+    "bug": 32,
     "enhancement": 31,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 92,
-    "medium": 27,
+    "unset": 93,
+    "medium": 26,
     "high": 18,
-    "low": 12
+    "low": 11
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1723,
+      "title": "[INFRA] /admin/readings: view one stored natal reading and its verdict (#967 item 2)",
+      "ask": "",
+      "area": "INFRA",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "provenance:trusted"
+      ],
+      "created": "2026-12-05T14:24:58Z",
+      "updated": "2026-12-05T14:24:58Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1719,
+      "title": "measurement PRs #1713 and #1715: auto-merge enabled, all gates green, CLEAN, never merged (9-11h); measurements/ on main frozen since 12-04 23:25Z",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug",
+        "provenance:trusted"
+      ],
+      "created": "2026-12-05T12:54:31Z",
+      "updated": "2026-12-05T15:44:41Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1714,
       "title": "seo: /muhurat and /dasha are 'URL is unknown to Google' (in sitemap, indexable, 0 impressions) — 2026-12-05",
@@ -62,43 +93,6 @@
       ],
       "created": "2026-12-05T03:12:26Z",
       "updated": "2026-12-05T09:44:15Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1712,
-      "title": "QA follow-up: workflow-runs crawl has 2.7% margin under RUNS_SECONDS (PR #1711)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-05T01:43:09Z",
-      "updated": "2026-12-05T11:05:48Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1700,
-      "title": "QA follow-up: minor items from PR #1698",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-12-04T17:32:25Z",
-      "updated": "2026-12-04T19:31:40Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -866,7 +860,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-05T01:52:05Z",
+      "updated": "2026-12-05T16:18:07Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1038,22 +1032,6 @@
       "needs_evidence": false
     },
     {
-      "number": 967,
-      "title": "[INFRA] natal verdict surfaces: notify alert, /admin/readings, weekly rate, snapshot coverage (#327 rest)",
-      "ask": "",
-      "area": "INFRA",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "category:technical",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-13T21:55:04Z",
-      "updated": "2026-11-13T23:27:42Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 953,
       "title": "agent-measure: call fetch_gsc.py --page-daily and commit the export (follow-up to #490)",
       "ask": "",
@@ -1186,7 +1164,7 @@
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2026-12-04T23:22:11Z",
+      "updated": "2026-12-05T15:11:02Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2468,9 +2446,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-05T12:52:34Z",
+    "generated_at": "2026-12-05T17:36:02Z",
     "window_days": 28,
-    "open_now": 149,
+    "open_now": 148,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2885,15 +2863,16 @@
       },
       {
         "date": "2026-12-05",
-        "opened": 2,
-        "closed": 1,
-        "net": 1,
-        "open_end": 149,
+        "opened": 5,
+        "closed": 5,
+        "net": 0,
+        "open_end": 148,
         "opened_by": {
-          "loop": 2
+          "loop": 5
         },
         "closed_by": {
-          "close-on-evidence": 1
+          "close-on-evidence": 4,
+          "main-red-report": 1
         }
       }
     ],
@@ -3267,6 +3246,11 @@
       {
         "number": 966,
         "closed_at": "2026-11-13T22:43:54Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 967,
+        "closed_at": "2026-12-05T16:00:51Z",
         "closer": "close-on-evidence"
       },
       {
@@ -4500,6 +4484,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1700,
+        "closed_at": "2026-12-05T14:28:23Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1703,
         "closed_at": "2026-12-04T21:37:04Z",
         "closer": "close-on-evidence"
@@ -4513,15 +4502,25 @@
         "number": 1707,
         "closed_at": "2026-12-05T00:13:59Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1712,
+        "closed_at": "2026-12-05T13:12:40Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1721,
+        "closed_at": "2026-12-05T13:46:00Z",
+        "closer": "main-red-report"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 4,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
           "merged": 46,
-          "median_h": 0.5,
+          "median_h": 0.6,
           "p90_h": 2.4,
           "max_h": 131.8,
           "slowest": [
@@ -4637,7 +4636,7 @@
           ]
         },
         "28d": {
-          "merged": 361,
+          "merged": 362,
           "median_h": 0.5,
           "p90_h": 9.7,
           "max_h": 154.6,
@@ -4922,38 +4921,38 @@
         },
         {
           "date": "2026-12-05",
-          "merged": 3,
-          "median_h": 0.9,
-          "max_h": 1.0
+          "merged": 7,
+          "median_h": 1.0,
+          "max_h": 2.3
         }
       ],
       "open": [
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 67.8,
+          "age_h": 72.5,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "67.8h waiting for gates to start",
+            "reason": "72.5h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 67.8
+              "no_gates": 72.5
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1717,
-          "title": "#1712: raise the workflow-runs crawl ceiling RUNS_SECONDS 420 -> 600",
-          "age_h": 2.0,
-          "waiting_on": "merge",
+          "number": 1725,
+          "title": "Reap stranded measurement PRs on the next publish (#1719)",
+          "age_h": 1.9,
+          "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 1718,
-          "title": "Natal verdict for readings born in POST /kundli/snapshot (#967 item 4)",
-          "age_h": 1.1,
+          "number": 1726,
+          "title": "Workflows tab: run-mix ring, Workflows table, Deployments list (#1133 slice 4b)",
+          "age_h": 0.5,
           "waiting_on": "gates / QA",
           "why": null
         }
