@@ -1,9 +1,11 @@
 """#1133 slice 4a: the workflow-runs collector. One area file, a literal list. Every row names
 the test (tests/test_collect_agent_runs.py) that must go red when the guard is removed.
 
-Not here, and why: `RUNS_BUDGET`, `RATE_FLOOR` and `RUNS_SECONDS` as numbers (they are policy,
-measured in the decision record; the guard that matters is that each is consulted at all, rows
-12 and 13); the window tuple itself (the validator reads it from the same constant, so a change
+Not here, and why: `RUNS_BUDGET` and `RATE_FLOOR` as numbers (they are policy, measured in the
+decision record; the guard that matters is that each is consulted at all, rows 12 and 13).
+`RUNS_SECONDS` is consulted at all by row 12, and its lower bound is pinned by
+test_the_wall_clock_ceiling_keeps_headroom_over_the_measured_crawl (#1712). The window tuple
+itself is not mutated either (the validator reads it from the same constant, so a change
 cannot make the file disagree with its checker)."""
 
 C = "scripts/collect_agent_performance.py"
@@ -101,4 +103,9 @@ MUTATIONS = [
      "names = [n for n in dict.fromkeys(names) if WF_KEY.fullmatch(n)]",
      "names = list(dict.fromkeys(names))",
      "test_a_workflow_name_that_is_not_a_file_name_is_never_requested"),
+    ("#1712: RUNS_SECONDS drops back to 420, so a 408.5 s crawl has 11.5 s of margin and a slow day nulls the largest workflow",
+     C,
+     "RUNS_SECONDS = 600",
+     "RUNS_SECONDS = 420",
+     "test_the_wall_clock_ceiling_keeps_headroom_over_the_measured_crawl"),
 ]
