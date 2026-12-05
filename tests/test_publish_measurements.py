@@ -159,7 +159,12 @@ def test_nothing_to_publish_is_success_not_failure(tmp_path):
     assert r.returncode == 0, r.stdout + r.stderr
     assert "nothing to publish" in r.stdout
     assert "gh pr create" not in r.stdout, "it opened a PR for an empty diff"
-    assert not (tmp_path / "gh.log").exists(), "it called gh for an empty diff"
+    # The reaper (#1719) runs before the empty-diff exit, so `gh` IS called -- but
+    # only to read. A mutation or a PR for an empty diff is still a defect.
+    ghlog = tmp_path / "gh.log"
+    calls = ghlog.read_text().splitlines() if ghlog.exists() else []
+    assert all(c.startswith("gh api ") for c in calls), (
+        f"it did more than read for an empty diff: {calls}")
 
 
 def test_a_changed_file_is_pushed_opened_gated_and_set_to_auto_merge(tmp_path):

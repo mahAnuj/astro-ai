@@ -1,0 +1,42 @@
+"""#1719: the publish script's reaper merges or closes measurement PRs that auto-merge stranded.
+Each row removes one guard the reaper keeps between the publisher's token and a PR it must not
+touch. Exercised by tests/test_publish_measurements_automerge.py. One area file, a literal list
+(test_mutation_tables.py requires it)."""
+
+MUTATIONS = [
+    ("#1719: reaper drops the measurements-only diff guard (src/ PRs get merged)",
+     "scripts/publish_measurements.sh",
+     '        *)                      bad="$f"; break ;;\n',
+     '        *)                      ;;\n',
+     "test_a_pr_that_touches_anything_outside_measurements_is_never_reaped"),
+    ("#1719: reaper stops reading previous_filename (a rename out of src/ passes)",
+     "scripts/publish_measurements.sh",
+     "'.[] | .filename, (.previous_filename // empty)'",
+     "'.[] | .filename'",
+     "test_a_pr_that_touches_anything_outside_measurements_is_never_reaped"),
+    ("#1719: reaper merges without pinning the head SHA it read the checks of",
+     "scripts/publish_measurements.sh",
+     '--squash --delete-branch --match-head-commit "$sha"; then',
+     '--squash --delete-branch; then',
+     "test_an_old_clean_green_measurements_only_pr_is_merged_pinned_to_its_head"),
+    ("#1719: reaper closes a blocked PR as well as a dirty one",
+     "scripts/publish_measurements.sh",
+     '      dirty)\n',
+     '      dirty|blocked)\n',
+     "test_only_clean_merges_and_only_dirty_closes"),
+    ("#1719: reaper age threshold 0 (races a fresh PR's own auto-merge)",
+     "scripts/publish_measurements.sh",
+     'REAP_MIN_AGE_MIN=60 ',
+     'REAP_MIN_AGE_MIN=0 ',
+     "test_a_pr_younger_than_the_threshold_is_left_to_its_own_auto_merge"),
+    ("#1719: reaper stops checking who authored the PR",
+     "scripts/publish_measurements.sh",
+     'and .user.login == \\"$REAP_AUTHOR\\" ',
+     '',
+     "test_only_the_publishers_own_same_repo_measurement_prs_are_candidates"),
+    ("#1719: reaper stops refusing fork heads",
+     "scripts/publish_measurements.sh",
+     'and .head.repo.full_name == \\"$GH_REPO\\" ',
+     '',
+     "test_only_the_publishers_own_same_repo_measurement_prs_are_candidates"),
+]
