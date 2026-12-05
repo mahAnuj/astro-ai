@@ -1012,6 +1012,40 @@ body{font-variant-numeric:tabular-nums}
 .kpi .df{font-size:12px;line-height:1.5;color:var(--ink-dim)}
 .kpi .src{margin-top:auto;padding-top:4px;font-family:var(--mono)}
 </style>
+{% if tab == 'workflows' %}<style>
+/* ── Workflows tab: Workflow runs, Workflows, Deployments (#1133 slice 4b). Tokens only,
+   no new one, no Tailwind class. The ring's arcs take their stroke from the dict
+   (`style="stroke:var(--shipped)"`), the legend repeats label, count and percent beside
+   every swatch, so colour is never the only signal. The ring and its legend wrap by width
+   (375px is one column); the tables sit in .tscroll and scroll inside themselves. */
+.wf-fig{margin:0}
+.wf-ring-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.wf-ring{flex:none;display:block;width:180px;height:180px;overflow:visible}
+.wf-ring circle{fill:none;stroke-width:5}
+.wf-ring .wf-track{stroke:var(--line-2)}
+.wf-ring text{text-anchor:middle;fill:var(--ink)}
+.wf-ring .wf-n{font:700 8px var(--ui)}
+.wf-ring .wf-u{font:400 3.2px var(--ui);fill:var(--ink-dim)}
+.wf-leg{flex:1 1 220px;min-width:0;list-style:none;margin:0;padding:0}
+.wf-leg>li{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid var(--line-2);font-size:13px}
+.wf-leg>li:first-child{border-top:0}
+.wf-sw{flex:none;box-sizing:border-box;width:11px;height:11px;border-radius:2px;align-self:center}
+.wf-leg .wf-l{flex:1 1 auto;min-width:0;font-weight:600;color:var(--ink)}
+.wf-leg .wf-c{font:400 13px var(--mono);color:var(--ink)}
+.wf-leg .wf-p{flex:0 0 3.5em;text-align:right;font:400 12px var(--mono);color:var(--ink-mute)}
+.wf-fig figcaption{margin-top:14px;font-size:13px;line-height:1.5;color:var(--ink-dim);max-width:78ch}
+.wf-bar{margin:0 0 12px}
+.wf-bar .winsel{margin-left:0;display:flex;flex-wrap:wrap;width:fit-content;max-width:100%}
+.wf-bar .win{white-space:nowrap}
+/* Trigger and Runs may wrap (a push+PR workflow lists four triggers); Last run stays on one line. */
+.wf-t td.c{white-space:normal}
+.wf-t td.lr{white-space:nowrap}
+.wf-t .wf-s{display:block;margin-top:3px;font:400 12px var(--ui);color:var(--ink-dim);white-space:normal}
+.wf-t .chip,.wf-d .chip{margin-left:6px}
+.wf-d td:nth-child(4) .chip{margin-left:0}
+/* On a phone the table scrolls inside .tscroll rather than stacking each trigger on its own line. */
+@media (max-width:640px){.wf-t td.c{white-space:nowrap}}
+</style>{% endif %}
 </head>
 <body>
 
@@ -2227,6 +2261,135 @@ body{font-variant-numeric:tabular-nums}
 {% endif %}
 
 {% if tab == 'workflows' %}
+  {# ── Workflow runs, Workflows and Deployments (#1133 slice 4b). `workflows` is
+     ops_workflows.build(), computed by the route for this tab only and FULLY
+     pre-computed: no arithmetic and no literal number inside an expression here, every
+     figure is printed as given. The ring is plain SVG circles with the dict's
+     stroke-dasharray strings; it has role="img", an aria-label that lists the values,
+     a .vh table with the same numbers and a visible caption. The three h2s render in
+     EVERY state (ok / unavailable / invalid / file absent) and the body degrades inside
+     them, so a later `{"ok": false}` cannot take a panel off the page. The filter and
+     window chips are plain server links (.winsel/.win, aria-current), no script. An
+     href is printed only when the dict's href is non-empty. Every string here came out
+     of a file fetched over the network: autoescaped, none of it marked safe.
+     The word "cycle" appears ONLY in a Deployments cycle cell (td.wf-cyc) or its
+     unavailable note (p.wf-cyc-note): the ring counts workflow runs, not cycles.
+     A deployment row is a verify-production RUN, never described as "deployed". #}
+  {% if workflows %}
+  {% set W = workflows %}
+  {% set D = W.donut %}
+  <section class="panel pk wf" id="wf-runs" aria-labelledby="wfr-h">
+    <h2 id="wfr-h">Workflow runs <span class="lbl">{{ W.window.label }}</span>{% if W.as_of %}
+      <span class="age {{ 'stale' if W.stale }}" title="from measurements/workflow-runs.json, ending {{ W.window.ends_iso or 'an unreadable time' }}">{{ W.as_of }}</span>{% endif %}</h2>
+    <div class="body">
+    {% if D.state != 'ok' %}
+      <p class="sub" role="status"><b>{{ D.reason }}.</b> The ring is unavailable, not zero.</p>
+    {% else %}
+      <div class="wf-bar"><span class="winsel" role="group" aria-label="Window for workflow runs">
+        {%- for l in W.window.links %}
+        <a class="win{{ ' on' if l.current }}" href="{{ l.href }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a>
+        {%- endfor %}
+      </span></div>
+      <figure class="wf-fig">
+        <div class="wf-ring-wrap">
+          <svg class="wf-ring" viewBox="0 0 {{ D.ring.size }} {{ D.ring.size }}" role="img" aria-label="{{ D.aria }}">
+            <circle class="wf-track" cx="{{ D.ring.cx }}" cy="{{ D.ring.cy }}" r="{{ D.ring.r }}"/>
+            {%- if not D.ring.empty %}{% for s in D.segments %}{% if s.arc %}
+            <circle cx="{{ D.ring.cx }}" cy="{{ D.ring.cy }}" r="{{ D.ring.r }}" style="stroke:{{ s.fill }}" stroke-dasharray="{{ s.dash }} {{ s.gap }}" stroke-dashoffset="{{ s.offset }}"><title>{{ s.title }}: {{ s.count }}</title></circle>
+            {%- endif %}{% endfor %}{% endif %}
+            <text class="wf-n" x="{{ D.ring.cx }}" y="{{ D.ring.cy }}">{{ D.total }}</text>
+            <text class="wf-u" x="{{ D.ring.cx }}" y="{{ D.ring.cy }}" dy="4.6">runs</text>
+          </svg>
+          <ul class="wf-leg">
+            {%- for s in D.segments %}
+            <li title="{{ s.title }}"><span class="wf-sw" aria-hidden="true" style="background:{{ s.fill }}"></span><span class="wf-l">{{ s.label }}</span><span class="wf-c">{{ s.count }}</span><span class="wf-p">{{ s.pct_text }}</span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <div class="vh"><table>
+          <caption>{{ D.caption }}</caption>
+          <thead><tr><th scope="col">Outcome</th><th scope="col">Workflow runs</th><th scope="col">Share</th></tr></thead>
+          <tbody>{% for s in D.segments %}<tr><th scope="row">{{ s.label }}</th><td>{{ s.count }}</td><td>{{ s.pct_text }}</td></tr>{% endfor %}
+          <tr><th scope="row">Total</th><td>{{ D.total }}</td><td>{{ D.read_text }}</td></tr></tbody>
+        </table></div>
+        <figcaption>{{ D.caption }} Source: <code>{{ D.source }}</code>{% if D.as_of %}, {{ D.as_of }}{% endif %}.</figcaption>
+      </figure>
+      <p class="sub"><b>{{ D.total_text }}</b> across {{ D.read_text }}; {{ D.reran_text }}.</p>
+      {% if W.window.note %}<p class="sub" role="status">{{ W.window.note }}</p>{% endif %}
+      {%- if D.not_read %}
+      <p class="sub" role="status"><b>Not read, left out of the ring (not counted as 0):</b>
+        {% for n in D.not_read %}{{ n.name }} ({{ n.why_text }}){{ '; ' if not loop.last }}{% endfor %}.</p>
+      {%- endif %}
+      {%- if D.invalid %}
+      <p class="sub" role="status"><b>Counts invalid, left out and not repaired:</b>
+        {% for n in D.invalid %}{{ n.name }}{{ ', ' if not loop.last }}{% endfor %}.</p>
+      {%- endif %}
+    {% endif %}
+    </div>
+  </section>
+
+  {% set T = W.table %}
+  <section class="panel pk wf" id="wf-table" aria-labelledby="wft-h">
+    <h2 id="wft-h">Workflows <span class="lbl">{{ T.n_all }} listed</span></h2>
+    <div class="body">
+    {% if T.state != 'ok' %}
+      <p class="sub" role="status"><b>{{ T.reason }}.</b> No rows are shown, not zero.</p>
+    {% else %}
+      <div class="wf-bar"><span class="winsel" role="group" aria-label="Filter workflows by pause state">
+        {%- for c in T.filters %}
+        <a class="win{{ ' on' if c.current }}"{% if c.current %} aria-current="true"{% endif %} href="{{ c.href }}">{{ c.label }}</a>
+        {%- endfor %}
+      </span></div>
+      <p class="sub" role="status" style="margin:0 0 12px">{{ T.paused.note }}</p>
+      {% if T.rows %}
+      <div class="tscroll" role="region" aria-label="Workflows" tabindex="0"><table class="loops wf-t">
+        <thead><tr><th>Workflow</th><th>Trigger</th><th>Last run</th><th>Runs</th><th>Status</th></tr></thead>
+        <tbody>
+        {%- for r in T.rows %}
+          {#- one line per row: this block ships once per workflow, so its whitespace is bytes -#}
+          <tr><td class="w">{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</td><td class="c">{{ r.triggers }}</td><td class="c lr">{% if r.last.iso %}<time datetime="{{ r.last.iso }}">{{ r.last.text }}</time>{% else %}{{ r.last.text }}{% endif %}{% if r.last.word %}<span class="chip {{ {'ok': 'v-ok', 'watch': 'v-reporting', 'bad': 'v-broken'}.get(r.last.state, 'v-not-due-yet') }}">{{ r.last.word }}</span>{% endif %}</td><td class="c">{{ r.runs.text }}</td><td>{{ r.status.word }}{% if r.status.sub %}<span class="wf-s">{{ r.status.sub }}</span>{% endif %}</td></tr>
+        {%- endfor %}
+        </tbody>
+      </table></div>
+      {% else %}
+      <p class="sub" role="status">{{ T.empty_text }}</p>
+      {% endif %}
+      {% if T.hidden_note %}<p class="sub" role="status">{{ T.hidden_note }}</p>{% endif %}
+      <p class="sub">Runs are workflow runs in the {{ W.window.label }}, the same numbers as the ring above. Status
+        is the <code>LOOP_PAUSED</code> variable as the collector read it; a workflow that never reads it says so.
+        Source: <code>{{ D.source }}</code> and <code>measurements/agents.json</code>.</p>
+    {% endif %}
+    </div>
+  </section>
+
+  {% set P = W.deployments %}
+  <section class="panel pk wf" id="wf-deployments" aria-labelledby="dep-h">
+    <h2 id="dep-h">Deployments{% if P.label %} <span class="lbl">{{ P.label }}</span>{% endif %}</h2>
+    <div class="body">
+    {% if P.state != 'ok' %}
+      <p class="sub" role="status"><b>{{ P.reason }}.</b> No runs are shown, not zero.</p>
+    {% elif P.rows %}
+      <div class="tscroll" role="region" aria-label="verify-production runs" tabindex="0"><table class="loops wf-d">
+        <thead><tr><th>When</th><th>Commit</th><th>Event</th><th>Result</th><th>Link</th></tr></thead>
+        <tbody>
+        {%- for r in P.rows %}
+          {#- one line per row: this block ships once per run, so its whitespace is bytes -#}
+          <tr><td class="c"><time datetime="{{ r.iso }}">{{ r.at_ist }}</time></td><td class="c">{% if r.sha_url %}<a href="{{ r.sha_url }}">{{ r.sha }}</a>{% else %}{{ r.sha }}{% endif %}</td><td class="c">{{ r.event }}</td><td>{% if r.url %}<a href="{{ r.url }}" title="Open this run on GitHub">{% endif %}<span class="chip {{ {'ok': 'v-ok', 'watch': 'v-reporting', 'bad': 'v-broken'}.get(r.conclusion.state, 'v-not-due-yet') }}">{{ r.conclusion.word }}</span>{% if r.url %}</a>{% endif %}</td><td class="wf-cyc">{% if r.cycle.state == 'linked' and r.cycle.href %}<a href="{{ r.cycle.href }}">{{ r.cycle.text }}</a>{% else %}{{ r.cycle.text }}{% endif %}</td></tr>
+        {%- endfor %}
+        </tbody>
+      </table></div>
+    {% else %}
+      <p class="sub" role="status">No verify-production runs in the file.</p>
+    {% endif %}
+    {% if P.sub %}<p class="sub">{{ P.sub }}</p>{% endif %}
+    {%- for n in P.notes %}
+    <p class="sub{{ ' wf-cyc-note' if n.startswith('cycle links') }}" role="status">{{ n }}</p>
+    {%- endfor %}
+    <p class="sub">The last <code>verify-production</code> runs, newest first, not a window. Source: <code>{{ D.source }}</code>.</p>
+    </div>
+  </section>
+  {% endif %}
+
   {# ── Team. Liveness first, then yield, then who did what. ───────────────
      Liveness leads because a loop that never runs cannot produce bad work to
      grade, and a yield figure over zero runs reads as a flawless 0 of 0. #}
