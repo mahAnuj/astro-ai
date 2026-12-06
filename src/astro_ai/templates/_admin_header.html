@@ -2,7 +2,7 @@
    Included at the top of every /admin/* template, just below _nav.html.
 
    Context expected (set via {% set %} in the calling template):
-     - active_tab: "usage" | "activity" | "subscribers" | "feedback"
+     - active_tab: "usage" | "activity" | "subscribers" | "feedback" | "readings"
 
    Each tab is a full link, not JS-toggled — plays nice with browser
    back/forward, keyboard nav, and screen readers. Active tab gets a
@@ -29,6 +29,7 @@
         ('insights',    '/admin/insights',    'Insights',    '👥'),
         ('subscribers', '/admin/subscribers', 'Subscribers', '✉'),
         ('feedback',    '/admin/feedback',    'Feedback',    '💬'),
+        ('readings',    '/admin/readings',    'Readings',    '📖'),
       ] %}
       {% for slug, url, label, icon in _tabs %}
       <a href="{{ url }}"

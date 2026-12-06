@@ -1,0 +1,158 @@
+{# /admin/readings — one stored natal reading and its quality verdict (#1723).
+
+   Context (the template computes nothing; see the plan's section 5):
+     result  None | {lang_code, rated, ok, sections, expected, words, kinds, terms, parts, key8}
+     error   fixed string, "" when none
+     notice  fixed string, "" when none
+
+   SECURITY: the stored reading is LLM output and the model is told to use the seeker's NAME,
+   which a visitor controls, so the text can carry markup. Everything here is plain {{ }}
+   (autoescape is pinned for .html). Never |safe, never Markup, no user text in the title.
+   The form posts: birth data in a URL would land in the access log, history and Referer. #}
+{% extends "base.html" %}
+
+{% block title %}Admin · Readings &mdash; Shubh Bhagya{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+{% set active_page = "" %}
+{% set active_tab = "readings" %}
+{% include "_nav.html" %}
+{% include "_admin_header.html" %}
+
+<main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+
+  <header>
+    <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-2">Stored reading</h1>
+    <p class="text-sm text-bhagya-muted">Enter the birth data and name exactly as the visitor did. The name is part of the stored key. Nothing is generated, logged or saved.</p>
+  </header>
+
+  <form method="post" action="/admin/readings"
+        class="bg-white border border-bhagya-line p-5 sm:p-6">
+    <div class="space-y-4">
+      <label class="block">
+        <span class="text-sm font-semibold text-bhagya-ink-soft">Name <span class="text-bhagya-muted-2 font-normal">(optional)</span></span>
+        <input type="text" name="name" maxlength="200" autocomplete="off"
+               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+      </label>
+      <label class="block">
+        <span class="text-sm font-semibold text-bhagya-ink-soft">Birth date</span>
+        <input type="date" name="birth_date" required
+               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+      </label>
+      <label class="block">
+        <span class="text-sm font-semibold text-bhagya-ink-soft">Birth time <span class="text-bhagya-muted-2 font-normal">(24-hour, local)</span></span>
+        <input type="time" name="birth_time" required
+               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+      </label>
+      <label class="block">
+        <span class="text-sm font-semibold text-bhagya-ink-soft">Birth place</span>
+        <input type="text" name="birth_place" required maxlength="200" autocomplete="off"
+               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+      </label>
+      <label class="block">
+        <span class="text-sm font-semibold text-bhagya-ink-soft">Language of the reading</span>
+        <select name="lang"
+                class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded bg-white text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </label>
+    </div>
+    <button type="submit" class="mt-6 w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors">
+      Look up the stored reading →
+    </button>
+  </form>
+
+  {% if error %}
+  <section class="bg-white border border-bhagya-line p-5 sm:p-6" role="alert">
+    <p class="text-sm text-bhagya-sindoor">{{ error }}</p>
+  </section>
+  {% endif %}
+
+  {% if notice %}
+  <section class="bg-white border border-bhagya-line p-5 sm:p-6">
+    <p class="text-sm text-bhagya-muted">{{ notice }}</p>
+  </section>
+  {% endif %}
+
+  {% if result %}
+  <section class="bg-white border border-bhagya-line p-5 sm:p-6">
+    <h2 class="font-marcellus text-2xl text-bhagya-ink mb-2">Verdict</h2>
+    {% if result.rated %}
+    <p class="text-sm text-bhagya-ink">
+      <strong class="font-marcellus text-2xl {% if result.ok %}text-emerald-800{% else %}text-bhagya-sindoor{% endif %}">{% if result.ok %}Pass{% else %}Fail{% endif %}</strong>
+      <span class="tabular-nums">&middot; {{ result.sections }} of {{ result.expected }} sections &middot; {{ result.words }} words</span>
+    </p>
+    {% else %}
+    <p class="text-sm text-bhagya-ink">Not rated (Hindi: the banned terms are Latin words, so this list undercounts).
+      <span class="tabular-nums">{{ result.sections }} of {{ result.expected }} sections.</span></p>
+    {% endif %}
+    <p class="text-sm text-bhagya-muted mt-2">Current rules applied to the stored text, not the verdict recorded at generation.</p>
+    <p class="text-sm text-bhagya-muted mt-2">Chart key, as printed in the Telegram alert and the event log: <span class="font-mono text-bhagya-ink">{{ result.key8 }}</span></p>
+
+    {% if result.kinds %}
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-xs uppercase text-bhagya-muted border-b border-bhagya-line">
+            <th class="pb-1.5 pr-3">Kind</th>
+            <th class="pb-1.5">Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for kind, count in result.kinds %}
+          <tr class="border-b border-bhagya-line-2">
+            <td class="py-1.5 pr-3 text-bhagya-ink">{{ kind }}</td>
+            <td class="py-1.5 text-bhagya-ink tabular-nums">{{ count }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if result.terms %}
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-xs uppercase text-bhagya-muted border-b border-bhagya-line">
+            <th class="pb-1.5 pr-3">Kind</th>
+            <th class="pb-1.5">Term</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for kind, term in result.terms %}
+          <tr class="border-b border-bhagya-line-2">
+            <td class="py-1.5 pr-3 text-bhagya-muted">{{ kind }}</td>
+            <td class="py-1.5 text-bhagya-ink">{{ term }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if result.parts %}
+    <h3 class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mt-5 mb-1">Sections present</h3>
+    <ol class="text-sm text-bhagya-ink">
+      {% for title, body in result.parts %}
+      <li class="py-1.5 border-b border-bhagya-line-2">{{ title }}</li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </section>
+
+  <section class="bg-white border border-bhagya-line p-5 sm:p-6 space-y-5">
+    <h2 class="font-marcellus text-2xl text-bhagya-ink">Stored text</h2>
+    {% for title, body in result.parts %}
+    <div>
+      <h3 class="font-marcellus text-xl text-bhagya-ink mb-1">{{ title }}</h3>
+      <p class="text-sm text-bhagya-ink-soft whitespace-pre-wrap">{{ body }}</p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+</main>
+{% endblock %}
