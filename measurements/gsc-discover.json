@@ -2,23 +2,13 @@
   "source": "gsc",
   "type": "discover",
   "window": [
-    "2026-11-04",
-    "2026-12-01"
+    "2026-11-06",
+    "2026-12-03"
   ],
   "note": "Discover is not in the search report; GA4 counts its visits as google / organic",
   "total_clicks": 0,
   "total_impressions": 0,
   "days": [
-    {
-      "date": "2026-11-04",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-11-05",
-      "clicks": 0,
-      "impressions": 0
-    },
     {
       "date": "2026-11-06",
       "clicks": 0,
@@ -146,6 +136,16 @@
     },
     {
       "date": "2026-12-01",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-02",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-03",
       "clicks": 0,
       "impressions": 0
     }
