@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-06T18:07:54Z)
+# Lessons — last 30 days (generated 2026-12-06T19:22:19Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -16,12 +16,12 @@ deterministic, no LLM.
 - **performance** — 3 QA FAIL(s): #815, #1590
 - **regression** — 21 QA FAIL(s): #747, #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
 - **security** — 10 QA FAIL(s): #747, #841, #846, #1000, #1150, #1162, #1167, #1169
-- **tests** — 22 QA FAIL(s): #713, #747, #754, #801, #804, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
+- **tests** — 21 QA FAIL(s): #713, #747, #801, #804, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
 - **tokens** — 10 QA FAIL(s): #747, #815, #841, #846, #913, #1000, #1105, #1173, #1210
 
 ## Our errors
 
-- QA FAIL verdicts: 87
+- QA FAIL verdicts: 86
 - reverted commits on main: 0
 - failed verify-production runs: 11
 - ops findings now: 1
