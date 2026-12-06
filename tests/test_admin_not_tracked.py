@@ -48,7 +48,7 @@ def test_control_public_page_still_carries_the_ids(tracked_client):
     assert _config(r.text) == {"ga4": GA4, "clarity": CLARITY}
 
 
-@pytest.mark.parametrize("path", ["/admin", "/admin/ops", "/admin/activity"])
+@pytest.mark.parametrize("path", ["/admin", "/admin/ops", "/admin/activity", "/admin/readings"])
 def test_admin_401_carries_no_provider_id(tracked_client, path):
     r = tracked_client.get(path)
     assert r.status_code == 401

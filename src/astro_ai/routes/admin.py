@@ -5,6 +5,8 @@ Owns:
     GET /admin              landing dashboard: KPIs, LLM spend, community counts
     GET /admin/usage        301 to /admin (the old URL, merged 2026-08-06)
     GET /admin/activity     recent kundli / ask / matching submissions + errors
+    GET /admin/readings     the lookup form for one stored natal reading (#1723)
+    POST /admin/readings    that reading and its quality verdict, by birth data
     GET /admin/insights     audience-shape aggregates (issue #140)
     GET /admin/ops          agent-loop control room (issue #335)
     GET /admin/subscribers  full Rashifal-email subscriber list
@@ -24,11 +26,12 @@ from __future__ import annotations
 import asyncio
 import json
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from astro_ai import agent_status, cache, events, feedback, ops_activity, ops_cycle, ops_data, ops_kpis, ops_loop_health, ops_tabs, ops_trends, ops_workflows, subscribers, users
-from astro_ai.routes.deps import _lang, require_admin, templates
+from astro_ai.routes.deps import _lang, _no_cdn_cache, require_admin, templates
+from astro_ai.session import SUPPORTED_LANGS
 
 router = APIRouter()
 
@@ -127,6 +130,95 @@ async def admin_activity(request: Request, days: int = 7, limit: int = 200) -> H
             "totals": totals,
         },
     )
+
+
+# Fixed strings only: nothing the admin typed is ever echoed back (#1723).
+_READINGS_BAD_INPUT = ("Birth date, birth time and birth place are required, the language must be "
+                       "English or Hindi, and no field may be longer than 200 characters.")
+_READINGS_NOT_FOUND = (
+    "No stored reading under this key. Three causes look the same from here: the data was typed "
+    "differently (the name is part of the key), the reading was generated under an earlier prompt "
+    "version, or the bucket could not be reached (a read failure and an absent blob both come back "
+    "empty).")
+
+
+def _readings_page(request: Request, status: int = 200, *, result=None, error: str = "",
+                   notice: str = "") -> HTMLResponse:
+    """One response shape for every outcome of /admin/readings: private, no-store."""
+    return _no_cdn_cache(templates.TemplateResponse(
+        request, "admin_readings.html",
+        {"lang": _lang(request), "result": result, "error": error, "notice": notice},
+        status_code=status,
+    ))
+
+
+@router.get("/admin/readings", response_class=HTMLResponse, dependencies=[Depends(require_admin)])
+async def admin_readings_form(request: Request) -> HTMLResponse:
+    """The lookup form. Takes no query string: birth data in a URL would land in
+    the access log, browser history and Referer, so the lookup is a POST."""
+    return _readings_page(request)
+
+
+@router.post("/admin/readings", response_class=HTMLResponse, dependencies=[Depends(require_admin)])
+async def admin_readings(
+    request: Request,
+    name: str = Form(default=""),
+    birth_date: str = Form(default=""),
+    birth_time: str = Form(default=""),
+    birth_place: str = Form(default=""),
+    lang: str = Form(default=""),
+) -> HTMLResponse:
+    """One stored natal reading and its quality verdict, found by birth data (#1723).
+
+    The admin types the birth data and name; the blob path is rebuilt with the
+    SAME helper `/kundli` writes it with, so the two cannot drift. There is no
+    chart-to-blob index and none can exist (`identity_key` is a keyed HMAC and
+    `storage.py` cannot list), so the data has to be typed. Read-only and free: one
+    GCS GET, no LLM call, no write, and no field, key or text is logged. Calls
+    `storage.get` directly, never `_durable_get`, whose miss memo would make the
+    live instance skip the bucket for a key this probe had just asked about.
+
+    The verdict is the CURRENT rules applied to the stored text; `/kundli`'s `q_*`
+    keys were computed with the rules at generation time.
+    """
+    from astro_ai import storage
+    from astro_ai.identity import identity_key, short_key
+    from astro_ai.llm import BirthDetails, parse_sectioned_reading
+    from astro_ai.reading_quality import EXPECTED_SECTIONS, banned_by_kind, check_natal_reading
+    from astro_ai.routes.kundli import _natal_cache_keys
+
+    fields = (name, birth_date, birth_time, birth_place, lang)
+    if (lang not in SUPPORTED_LANGS
+            or not (birth_date.strip() and birth_time.strip() and birth_place.strip())
+            or any(len(f) > 200 for f in fields)):
+        return _readings_page(request, 400, error=_READINGS_BAD_INPUT)
+
+    # Built exactly as `POST /reading` builds it (strip name and place, date/time raw).
+    details = BirthDetails(name=name.strip(), birth_date=birth_date,
+                           birth_time=birth_time, birth_place=birth_place.strip())
+    key = _natal_cache_keys(details, lang=lang)[1]
+    text = await asyncio.to_thread(storage.get, key)
+    if not text or not text.strip():
+        return _readings_page(request, notice=_READINGS_NOT_FOUND)
+
+    parts = parse_sectioned_reading(text)
+    verdict = check_natal_reading(text, n_sections=len(parts), name=details.name, lang=lang)
+    kinds = sorted(banned_by_kind(verdict).items(), key=lambda kv: (-kv[1], kv[0]))
+    terms = list(dict.fromkeys((h["kind"], h["term"]) for h in verdict["banned"]))[:50]
+    return _readings_page(request, result={
+        "lang_code": lang,
+        # Hindi: the banned terms are Latin words, so a Hindi verdict is "not rated".
+        "rated": lang == "en",
+        "ok": verdict["ok"],
+        "sections": verdict["sections"],
+        "expected": EXPECTED_SECTIONS,
+        "words": verdict["words"],
+        "kinds": kinds,
+        "terms": terms,
+        "parts": parts,
+        "key8": short_key(identity_key(
+            details.name, details.birth_date, details.birth_time, details.birth_place)),
+    })
 
 
 @router.get("/admin/insights", response_class=HTMLResponse, dependencies=[Depends(require_admin)])

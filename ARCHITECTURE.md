@@ -30,7 +30,7 @@ trust the number.
 |---|---|---|
 | Python | measured | `find src -name '*.py' \| xargs cat \| wc -l` |
 | top-level modules | measured | `ls src/astro_ai/*.py \| wc -l` |
-| route handlers | 71 | `grep -rhoE '^@router\.(get\|post\|put\|delete\|patch\|head\|options)\(' src/astro_ai/routes/*.py \| wc -l` |
+| route handlers | 73 | `grep -rhoE '^@router\.(get\|post\|put\|delete\|patch\|head\|options)\(' src/astro_ai/routes/*.py \| wc -l` |
 | modules declaring a router | 25 | `grep -ln '^router = APIRouter' src/astro_ai/routes/*.py \| wc -l` |
 | top-level templates | measured | `ls src/astro_ai/templates/*.html \| wc -l` |
 | `/learn` articles | measured | `ls src/astro_ai/templates/learn/*.html \| wc -l` |
@@ -162,6 +162,7 @@ src/astro_ai/
                         as q_* on the form_kundli event, or on a `natal_snapshot_verdict` event for a
                         snapshot-route generation (#967), and as one QUALITY line on the `kundli_generated`
                         alert (#967); never blocks (#327 slice 1, #966)
+                        viewable per chart at `/admin/readings`, which re-checks the stored blob (#1723)
   matching.py      1,056  Ashtakoota 36-guna
   i18n.py          1,220  en/hi, symmetric key sets — enforced by
                         tests/test_i18n_symmetry.py (added 2026-10-05). The
@@ -311,6 +312,8 @@ reading" and silently meant English.
   It is an **unkeyed fingerprint, not a secret**: the input space is small and it is a GCS
   path component. Never put it in the events log or a Telegram alert; `identity.identity_key`
   (keyed HMAC, #255) is the one that may leave the app.
+  `/admin/readings` (#1723) is a second READER of the natal blob, through `kundli._natal_cache_keys`:
+  it takes birth data by POST, rebuilds this path and never stores or logs a fingerprint or a key.
 - **`fingerprint_name` (#818)** — the seeker's NAME as a key segment, `n=<12 hex>`, or `anon` when
   blank. `fingerprint_chart` leaves the name out on purpose (twins and repeat visits share a
   reading), but the natal, outlook, today and matching prompts all send it and may use it in the
