@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T22:06:32Z",
+  "generated_at": "2026-12-06T01:41:23Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 147,
@@ -55,10 +55,12 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
-        "provenance:trusted"
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-05T14:24:58Z",
-      "updated": "2026-12-05T20:24:28Z",
+      "updated": "2026-12-06T01:40:51Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1148,7 +1150,7 @@
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2026-12-05T19:14:55Z",
+      "updated": "2026-12-05T22:06:43Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2430,26 +2432,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-05T22:06:32Z",
+    "generated_at": "2026-12-06T01:41:23Z",
     "window_days": 28,
     "open_now": 147,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-08",
-        "opened": 5,
-        "closed": 5,
-        "net": 0,
-        "open_end": 115,
-        "opened_by": {
-          "loop": 4,
-          "ops": 1
-        },
-        "closed_by": {
-          "close-on-evidence": 3,
-          "prioritise": 2
-        }
-      },
       {
         "date": "2026-11-09",
         "opened": 8,
@@ -2858,6 +2845,15 @@
           "close-on-evidence": 5,
           "main-red-report": 1
         }
+      },
+      {
+        "date": "2026-12-06",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 147,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -2958,11 +2954,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 593,
-        "closed_at": "2026-11-08T14:49:00Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 594,
         "closed_at": "2026-11-09T23:50:13Z",
         "closer": "close-on-evidence"
@@ -3008,18 +2999,8 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 726,
-        "closed_at": "2026-11-08T20:59:38Z",
-        "closer": "prioritise"
-      },
-      {
         "number": 735,
         "closed_at": "2026-11-11T02:43:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 739,
-        "closed_at": "2026-11-08T02:28:26Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3040,16 +3021,6 @@
       {
         "number": 782,
         "closed_at": "2026-11-09T01:04:44Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 794,
-        "closed_at": "2026-11-08T17:34:04Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 795,
-        "closed_at": "2026-11-08T20:59:36Z",
         "closer": "prioritise"
       },
       {
@@ -4508,9 +4479,9 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 45,
+          "merged": 42,
           "median_h": 0.6,
-          "p90_h": 2.4,
+          "p90_h": 2.3,
           "max_h": 131.8,
           "slowest": [
             {
@@ -4588,24 +4559,19 @@
               }
             },
             {
-              "number": 1590,
-              "title": "Kaal Sarp copy: stop claiming absence/association vedic_reference.md does not record (refs",
+              "number": 1717,
+              "title": "#1712: raise the workflow-runs crawl ceiling RUNS_SECONDS 420 -> 600",
               "author": "shubhagya-publisher[bot]",
-              "merged_at": "2026-11-29T00:12:12Z",
-              "hours": 2.4,
+              "merged_at": "2026-12-05T13:06:49Z",
+              "hours": 2.3,
               "why": {
-                "reason": "1.5h waiting for gates to start",
+                "reason": "2.3h waiting for gates to start",
                 "primary": "no_gates",
                 "hours": {
-                  "no_gates": 1.5,
-                  "qa_fail": 0.3,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 0.2,
-                  "awaiting_merge": 0.0,
-                  "held": 0.3
+                  "no_gates": 2.3
                 },
-                "qa_fails": 1,
-                "pushes": 2
+                "qa_fails": 0,
+                "pushes": 1
               }
             }
           ],
@@ -4625,9 +4591,9 @@
           ]
         },
         "28d": {
-          "merged": 360,
+          "merged": 357,
           "median_h": 0.5,
-          "p90_h": 9.8,
+          "p90_h": 9.5,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4746,12 +4712,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-08",
-          "merged": 11,
-          "median_h": 0.3,
-          "max_h": 47.2
-        },
         {
           "date": "2026-11-09",
           "merged": 17,
@@ -4913,23 +4873,36 @@
           "merged": 9,
           "median_h": 1.2,
           "max_h": 2.3
+        },
+        {
+          "date": "2026-12-06",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 77.0,
+          "age_h": 80.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "77.0h waiting for gates to start",
+            "reason": "80.6h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 77.0
+              "no_gates": 80.6
             },
             "qa_fails": 0,
             "pushes": 1
           }
+        },
+        {
+          "number": 1730,
+          "title": "/admin/readings: view one stored natal reading and its verdict (#1723)",
+          "age_h": 0.1,
+          "waiting_on": "merge",
+          "why": null
         }
       ]
     }
