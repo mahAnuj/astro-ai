@@ -1,8 +1,17 @@
 {
- "generated_at": "2026-12-06T16:27:15Z",
+ "generated_at": "2026-12-06T18:07:54Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
+   {
+    "number": 754,
+    "at": "2026-11-06T18:17:11Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/754#issuecomment-6692099132",
+    "summary": "QA: FAIL \u2014 verified at `43ad056391d42420a2f0044d03e3d8ab7c8958e0` Round 1: content verified against real renders (stubbed LLM prose only), 2572 passed, 0 articles without a tool route, mutations caught, analytics.js scoping correct. FAIL on one defect: pr-gates red \u2014 verify_test_floor, tests/test_ct",
+    "themes": [
+     "tests"
+    ]
+   },
    {
     "number": 747,
     "at": "2026-11-07T03:20:22Z",
@@ -32,15 +41,6 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/747#issuecomment-6717682230",
     "summary": "QA: FAIL \u2014 verified at 72720878f96959c905a75dec3a810d47dd389e58  Independent, judge-only round (qa:independent). Head confirmed 72720878f before and after; no push, no edit. The PR has no linked issue, author is the repo owner, so no provenance:outsider path applies. `data/` is not present on this r",
     "themes": []
-   },
-   {
-    "number": 754,
-    "at": "2026-11-06T18:17:11Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/754#issuecomment-6692099132",
-    "summary": "QA: FAIL \u2014 verified at `43ad056391d42420a2f0044d03e3d8ab7c8958e0` Round 1: content verified against real renders (stubbed LLM prose only), 2572 passed, 0 articles without a tool route, mutations caught, analytics.js scoping correct. FAIL on one defect: pr-gates red \u2014 verify_test_floor, tests/test_ct",
-    "themes": [
-     "tests"
-    ]
    },
    {
     "number": 764,
