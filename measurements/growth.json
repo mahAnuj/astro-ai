@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T01:41:58Z",
+ "generated_at": "2026-12-06T02:37:55Z",
  "target": 0.6,
  "week": "2026-W49",
  "today_date": "2026-12-06",
@@ -129,15 +129,9 @@
    "issue": 1723,
    "title": "[INFRA] /admin/readings: view one stored natal reading and its verdict (#967 item 2)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1730,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 47549505974,

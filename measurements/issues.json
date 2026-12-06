@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-06T01:41:23Z",
+  "generated_at": "2026-12-06T02:36:58Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 147,
+  "open": 146,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 52,
-    "INFRA": 15,
+    "INFRA": 14,
     "OPS": 11,
     "REDESIGN": 10,
     "SEO": 8,
@@ -32,7 +32,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 45,
+    "untyped": 44,
     "bug": 31,
     "enhancement": 31,
     "chore": 26,
@@ -40,30 +40,13 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 92,
+    "unset": 91,
     "medium": 26,
     "high": 18,
     "low": 11
   },
   "blocked": 6,
   "rows": [
-    {
-      "number": 1723,
-      "title": "[INFRA] /admin/readings: view one stored natal reading and its verdict (#967 item 2)",
-      "ask": "",
-      "area": "INFRA",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-05T14:24:58Z",
-      "updated": "2026-12-06T01:40:51Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
     {
       "number": 1714,
       "title": "seo: /muhurat and /dasha are 'URL is unknown to Google' (in sitemap, indexable, 0 impressions) — 2026-12-05",
@@ -865,7 +848,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-15T20:41:37Z",
-      "updated": "2026-12-05T22:06:01Z",
+      "updated": "2026-12-06T01:43:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2432,9 +2415,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-06T01:41:23Z",
+    "generated_at": "2026-12-06T02:36:58Z",
     "window_days": 28,
-    "open_now": 147,
+    "open_now": 146,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2849,11 +2832,13 @@
       {
         "date": "2026-12-06",
         "opened": 0,
-        "closed": 0,
-        "net": 0,
-        "open_end": 147,
+        "closed": 1,
+        "net": -1,
+        "open_end": 146,
         "opened_by": {},
-        "closed_by": {}
+        "closed_by": {
+          "close-on-evidence": 1
+        }
       }
     ],
     "merged_open": [],
@@ -4472,9 +4457,14 @@
         "number": 1721,
         "closed_at": "2026-12-05T13:46:00Z",
         "closer": "main-red-report"
+      },
+      {
+        "number": 1723,
+        "closed_at": "2026-12-06T01:55:58Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -4876,33 +4866,26 @@
         },
         {
           "date": "2026-12-06",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 1,
+          "median_h": 0.2,
+          "max_h": 0.2
         }
       ],
       "open": [
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 80.6,
+          "age_h": 81.5,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "80.6h waiting for gates to start",
+            "reason": "81.5h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 80.6
+              "no_gates": 81.5
             },
             "qa_fails": 0,
             "pushes": 1
           }
-        },
-        {
-          "number": 1730,
-          "title": "/admin/readings: view one stored natal reading and its verdict (#1723)",
-          "age_h": 0.1,
-          "waiting_on": "merge",
-          "why": null
         }
       ]
     }

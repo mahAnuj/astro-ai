@@ -1,36 +1,46 @@
 {
- "generated_at": "2026-12-04T10:30:15Z",
+ "generated_at": "2026-12-06T02:01:55Z",
  "days": 7,
- "total_calls": 122,
- "cache_hits": 79,
- "cache_misses": 43,
- "hit_rate_pct": 64,
- "total_input_tokens": 256555,
- "total_output_tokens": 37937,
- "peak_day_tokens": 13640,
- "peak_day": "2026-12-02",
- "peak_day_measured_tokens": 136460,
- "peak_day_measured": "2026-12-02",
+ "total_calls": 153,
+ "cache_hits": 90,
+ "cache_misses": 63,
+ "hit_rate_pct": 58,
+ "total_input_tokens": 326238,
+ "total_output_tokens": 51206,
+ "peak_day_tokens": 23872,
+ "peak_day": "2026-12-04",
+ "peak_day_measured_tokens": 137884,
+ "peak_day_measured": "2026-12-04",
  "fallbacks": 0,
  "fallback_reasons": {},
  "http_5xx_total": 0,
  "http_5xx_by_route": [],
  "http_5xx_window": {
-  "from": "2026-11-28",
-  "to": "2026-12-04",
+  "from": "2026-11-30",
+  "to": "2026-12-06",
   "days": 7
  },
  "http_5xx_days_recorded": 7,
  "by_route": [
   {
    "route": "natal",
-   "calls": 62,
-   "hits": 50,
-   "hit_rate_pct": 80,
-   "input_tokens": 80610,
-   "output_tokens": 14775,
-   "measured_calls": 12,
-   "tokens_per_call": 6717
+   "calls": 77,
+   "hits": 59,
+   "hit_rate_pct": 76,
+   "input_tokens": 120303,
+   "output_tokens": 21365,
+   "measured_calls": 18,
+   "tokens_per_call": 6683
+  },
+  {
+   "route": "ask",
+   "calls": 34,
+   "hits": 0,
+   "hit_rate_pct": 0,
+   "input_tokens": 68128,
+   "output_tokens": 8798,
+   "measured_calls": 34,
+   "tokens_per_call": 2003
   },
   {
    "route": "rashifal",
@@ -43,16 +53,6 @@
    "tokens_per_call": 4379
   },
   {
-   "route": "ask",
-   "calls": 21,
-   "hits": 0,
-   "hit_rate_pct": 0,
-   "input_tokens": 41912,
-   "output_tokens": 5445,
-   "measured_calls": 21,
-   "tokens_per_call": 1995
-  },
-  {
    "route": "today",
    "calls": 5,
    "hits": 2,
@@ -63,24 +63,34 @@
    "tokens_per_call": 1932
   },
   {
+   "route": "yearly",
+   "calls": 4,
+   "hits": 2,
+   "hit_rate_pct": 50,
+   "input_tokens": 5944,
+   "output_tokens": 1874,
+   "measured_calls": 2,
+   "tokens_per_call": 2972
+  },
+  {
    "route": "monthly",
    "calls": 4,
    "hits": 1,
    "hit_rate_pct": 25,
-   "input_tokens": 6303,
-   "output_tokens": 2381,
+   "input_tokens": 6297,
+   "output_tokens": 2276,
    "measured_calls": 3,
-   "tokens_per_call": 2101
+   "tokens_per_call": 2099
   },
   {
-   "route": "matching",
-   "calls": 2,
+   "route": "dasha_deep_dive",
+   "calls": 1,
    "hits": 0,
    "hit_rate_pct": 0,
-   "input_tokens": 3676,
-   "output_tokens": 1081,
-   "measured_calls": 2,
-   "tokens_per_call": 1838
+   "input_tokens": 1512,
+   "output_tokens": 1404,
+   "measured_calls": 1,
+   "tokens_per_call": 1512
   }
  ]
 }
