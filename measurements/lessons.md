@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-06T02:47:57Z)
+# Lessons — last 30 days (generated 2026-12-06T11:49:14Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -11,21 +11,21 @@ deterministic, no LLM.
 ## Repeated error themes: act on these
 
 - **copy** — 9 QA FAIL(s): #815, #833, #841, #884, #960, #1000, #1077, #1590
-- **grounding** — 29 QA FAIL(s): #706, #713, #747, #772, #815, #833, #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
+- **grounding** — 28 QA FAIL(s): #713, #747, #772, #815, #833, #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 9 QA FAIL(s): #815, #875, #1057, #1150, #1511, #1708
-- **performance** — 4 QA FAIL(s): #747, #815, #1590
-- **regression** — 23 QA FAIL(s): #745, #747, #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
+- **performance** — 3 QA FAIL(s): #815, #1590
+- **regression** — 21 QA FAIL(s): #747, #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
 - **security** — 10 QA FAIL(s): #747, #841, #846, #1000, #1150, #1162, #1167, #1169
 - **tests** — 22 QA FAIL(s): #713, #747, #754, #801, #804, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
 - **tokens** — 10 QA FAIL(s): #747, #815, #841, #846, #913, #1000, #1105, #1173, #1210
 
 ## Our errors
 
-- QA FAIL verdicts: 94
+- QA FAIL verdicts: 88
 - reverted commits on main: 0
 - failed verify-production runs: 11
 - ops findings now: 1
-  - [amber] loop-starved: 3 of the last 4 build cycles built nothing
+  - [amber] loop-starved: 4 of the last 4 build cycles built nothing
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
