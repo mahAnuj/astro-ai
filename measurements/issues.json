@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T02:36:58Z",
+  "generated_at": "2026-12-06T11:39:56Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 146,
@@ -848,7 +848,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-15T20:41:37Z",
-      "updated": "2026-12-06T01:43:20Z",
+      "updated": "2026-12-06T11:39:22Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2415,7 +2415,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-06T02:36:58Z",
+    "generated_at": "2026-12-06T11:39:56Z",
     "window_days": 28,
     "open_now": 146,
     "merged_open_hours": 24,
@@ -4464,14 +4464,14 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 42,
+          "merged": 40,
           "median_h": 0.6,
-          "p90_h": 2.3,
+          "p90_h": 2.9,
           "max_h": 131.8,
           "slowest": [
             {
@@ -4581,9 +4581,9 @@
           ]
         },
         "28d": {
-          "merged": 357,
+          "merged": 349,
           "median_h": 0.5,
-          "p90_h": 9.5,
+          "p90_h": 9.2,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4875,13 +4875,13 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 81.5,
+          "age_h": 90.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "81.5h waiting for gates to start",
+            "reason": "90.6h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 81.5
+              "no_gates": 90.6
             },
             "qa_fails": 0,
             "pushes": 1

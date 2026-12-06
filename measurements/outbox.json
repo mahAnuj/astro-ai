@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-06T02:47:41Z",
+ "generated_at": "2026-12-06T11:49:02Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-11-29T02:47:41Z",
-  "end": "2026-12-06T02:47:41Z",
-  "loop_comments": 520,
-  "on_prs": 195,
-  "prs": 45,
-  "on_issues": 325,
-  "issues": 95,
-  "comments_per_pr": 4.33,
-  "comments_per_issue": 3.42,
-  "duplicates": 21,
-  "duplicate_rate_pct": 4.0,
+  "start": "2026-11-29T11:49:02Z",
+  "end": "2026-12-06T11:49:02Z",
+  "loop_comments": 498,
+  "on_prs": 185,
+  "prs": 43,
+  "on_issues": 313,
+  "issues": 94,
+  "comments_per_pr": 4.3,
+  "comments_per_issue": 3.33,
+  "duplicates": 19,
+  "duplicate_rate_pct": 3.8,
   "sent_by_kind": {
    "growth-goals": 2,
    "ops-finding": 17
@@ -38,18 +38,18 @@
    {
     "on": "issue",
     "number": 1107,
-    "comments": 12
+    "comments": 15
    },
    {
     "on": "issue",
-    "number": 1254,
+    "number": 1518,
     "comments": 10
    }
   ],
   "owner_touched": {
-   "prs": 46,
+   "prs": 44,
    "owner_commented": 2,
-   "pct": 4
+   "pct": 5
   },
   "suppressed": {
    "deduped": 0,
@@ -58,28 +58,23 @@
   }
  },
  "previous": {
-  "start": "2026-11-22T02:47:41Z",
-  "end": "2026-11-29T02:47:41Z",
-  "loop_comments": 852,
-  "on_prs": 433,
-  "prs": 93,
-  "on_issues": 419,
-  "issues": 126,
-  "comments_per_pr": 4.66,
-  "comments_per_issue": 3.33,
-  "duplicates": 28,
-  "duplicate_rate_pct": 3.3,
+  "start": "2026-11-22T11:49:02Z",
+  "end": "2026-11-29T11:49:02Z",
+  "loop_comments": 827,
+  "on_prs": 418,
+  "prs": 91,
+  "on_issues": 409,
+  "issues": 125,
+  "comments_per_pr": 4.59,
+  "comments_per_issue": 3.27,
+  "duplicates": 25,
+  "duplicate_rate_pct": 3.0,
   "sent_by_kind": {
    "growth-goals": 2,
    "ops-finding": 14
   },
   "via_outbox": 16,
   "top_threads": [
-   {
-    "on": "pr",
-    "number": 1375,
-    "comments": 20
-   },
    {
     "on": "pr",
     "number": 1357,
@@ -91,18 +86,23 @@
     "comments": 17
    },
    {
+    "on": "issue",
+    "number": 1254,
+    "comments": 13
+   },
+   {
     "on": "pr",
     "number": 1590,
     "comments": 13
    },
    {
     "on": "pr",
-    "number": 1405,
+    "number": 1375,
     "comments": 12
    }
   ],
   "owner_touched": {
-   "prs": 93,
+   "prs": 91,
    "owner_commented": 1,
    "pct": 1
   }
