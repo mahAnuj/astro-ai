@@ -1,17 +1,8 @@
 {
- "generated_at": "2026-12-06T18:07:54Z",
+ "generated_at": "2026-12-06T19:22:19Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 754,
-    "at": "2026-11-06T18:17:11Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/754#issuecomment-6692099132",
-    "summary": "QA: FAIL \u2014 verified at `43ad056391d42420a2f0044d03e3d8ab7c8958e0` Round 1: content verified against real renders (stubbed LLM prose only), 2572 passed, 0 articles without a tool route, mutations caught, analytics.js scoping correct. FAIL on one defect: pr-gates red \u2014 verify_test_floor, tests/test_ct",
-    "themes": [
-     "tests"
-    ]
-   },
    {
     "number": 747,
     "at": "2026-11-07T03:20:22Z",
@@ -848,14 +839,14 @@
     "kind": "loop-starved",
     "level": "amber",
     "title": "4 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-06T03:44, 2026-12-06T07:48, 2026-12-06T11:34, 2026-12-06T16:07. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "detail": "Empty cycles started 2026-12-06T07:48, 2026-12-06T11:34, 2026-12-06T16:07, 2026-12-06T19:04. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
   "grounding": 28,
-  "tests": 22,
+  "tests": 21,
   "regression": 21,
   "tokens": 10,
   "security": 10,
@@ -1233,9 +1224,9 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 24,
   "INCONCLUSIVE": 2,
   "HIT": 3,
+  "PENDING": 24,
   "UNSCOREABLE": 9,
   "MISS": 2,
   "OTHER": 11
