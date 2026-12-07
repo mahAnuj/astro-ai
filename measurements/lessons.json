@@ -1,18 +1,8 @@
 {
- "generated_at": "2026-12-07T20:48:11Z",
+ "generated_at": "2026-12-07T23:10:21Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 747,
-    "at": "2026-11-07T23:05:06Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/747#issuecomment-6714232348",
-    "summary": "QA: FAIL \u2014 verified at `58fb41d76aeb41bc55a97605b351af089eb32ada`  INDEPENDENT, judge-only round (qa:independent). I had no hand in this change; I did not rely on the earlier in-cycle PASS or the PR body. Head confirmed with `gh pr view 747 --json headRefOid` before and after. Nothing pushed, no fix",
-    "themes": [
-     "security",
-     "regression"
-    ]
-   },
    {
     "number": 747,
     "at": "2026-11-08T05:22:04Z",
@@ -817,12 +807,12 @@
  },
  "error_themes": {
   "grounding": 26,
-  "regression": 20,
   "tests": 20,
-  "security": 9,
+  "regression": 19,
   "copy": 9,
   "tokens": 9,
   "i18n": 9,
+  "security": 8,
   "performance": 3
  },
  "repeated_themes": [
