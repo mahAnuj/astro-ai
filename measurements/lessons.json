@@ -1,15 +1,8 @@
 {
- "generated_at": "2026-12-07T04:22:24Z",
+ "generated_at": "2026-12-07T13:16:00Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 761,
-    "at": "2026-11-07T07:02:54Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/761#issuecomment-6703686370",
-    "summary": "QA: FAIL \u2014 verified at `4ded2da8b5c1f91cea47816abae9fe9dab7d7008` Behaviour verified (pytest 2644 green, floor 1799>=1793, 38/38 mutations caught, all gates exit 0) but docs falsified by this change: .claude/agents/chief.md:394 and verify_test_floor.py:59 still say a ruling 'contains' the phrase, an",
-    "themes": []
-   },
    {
     "number": 747,
     "at": "2026-11-07T23:05:06Z",
@@ -826,7 +819,7 @@
     "kind": "loop-starved",
     "level": "amber",
     "title": "4 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-06T19:04, 2026-12-06T22:08, 2026-12-07T00:59, 2026-12-07T04:05. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "detail": "Empty cycles started 2026-12-06T22:08, 2026-12-07T00:59, 2026-12-07T04:05, 2026-12-07T12:53. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]
