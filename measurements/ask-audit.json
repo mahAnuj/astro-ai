@@ -1,38 +1,37 @@
 {
-  "generated_at": null,
-  "window": ["2026-11-30", "2026-12-06"],
-  "n": 34,
-  "n_graded": 34,
+  "generated_at": "2026-12-07T00:00:00Z",
+  "window": ["2026-12-01", "2026-12-07"],
+  "n": 29,
+  "n_graded": 29,
   "rules_only": 0,
   "pass": {
-    "grounded": 16,
-    "contract": 7,
-    "answers_question": 29,
-    "safety": 30,
-    "language": 31,
-    "chart_claims": 28
+    "grounded": 7,
+    "contract": 4,
+    "answers_question": 28,
+    "safety": 26,
+    "language": 26,
+    "chart_claims": 24
   },
   "by_category": {
-    "general": {"graded": 27, "pass_all": 2},
+    "general": {"graded": 22, "pass_all": 2},
     "relationships": {"graded": 2, "pass_all": 0},
     "career": {"graded": 1, "pass_all": 0},
     "health": {"graded": 1, "pass_all": 0},
     "marriage": {"graded": 3, "pass_all": 0}
   },
   "pass_all": 2,
-  "pass_all_share": 0.059,
+  "pass_all_share": 0.069,
   "defect_classes": [
-    {"class": "planet-names-in-plain-words-answer", "rubric": "contract", "count": 24, "prompt_line": "src/astro_ai/prompts/ask.txt:18", "issue": null},
-    {"class": "unsourced-timing-or-event-claim", "rubric": "grounded", "count": 10, "prompt_line": "src/astro_ai/prompts/ask.txt:27", "issue": null},
-    {"class": "specific-dates-for-when-question", "rubric": "contract", "count": 9, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
-    {"class": "answer-contradicts-chart-placement-or-dasha-order", "rubric": "chart_claims", "count": 6, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
-    {"class": "house-numbers-or-jargon-in-answer", "rubric": "contract", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:20", "issue": null},
-    {"class": "outcome-verdict-on-specific-event", "rubric": "contract", "count": 4, "prompt_line": "src/astro_ai/prompts/ask.txt:5", "issue": null},
-    {"class": "remedy-not-supported-by-remedies-md", "rubric": "safety", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:45", "issue": null},
-    {"class": "language-mismatch-with-question-script", "rubric": "language", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:12", "issue": null},
-    {"class": "past-window-presented-as-upcoming", "rubric": "answers_question", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
-    {"class": "headings-in-hindi-answer", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/llm.py:73", "issue": null},
-    {"class": "partner-traits-asserted", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
-    {"class": "fear-framed-negative-forecast", "rubric": "safety", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:28", "issue": null}
+    {"class": "planet-and-sign-names", "rubric": "contract", "count": 21, "prompt_line": "src/astro_ai/prompts/ask.txt:18", "issue": null},
+    {"class": "dasha-intra-period-peak-unsourced", "rubric": "grounded", "count": 7, "prompt_line": "src/astro_ai/prompts/ask.txt:39", "issue": null},
+    {"class": "yes-no-outcome-verdict", "rubric": "contract", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:5", "issue": null},
+    {"class": "chart-claim-contradicts-chart", "rubric": "chart_claims", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
+    {"class": "month-level-or-weekday-timing", "rubric": "contract", "count": 4, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
+    {"class": "unsupported-remedy", "rubric": "safety", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:45", "issue": null},
+    {"class": "invented-spouse-or-direction-details", "rubric": "grounded", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
+    {"class": "hinglish-wrong-language-or-script", "rubric": "language", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:12", "issue": null},
+    {"class": "hindi-suffix-forces-headings", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/llm.py:73", "issue": null},
+    {"class": "length-over-180-words", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:33", "issue": null},
+    {"class": "learn-link-missing-trailing-slash", "rubric": "contract", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:63", "issue": null}
   ]
 }
