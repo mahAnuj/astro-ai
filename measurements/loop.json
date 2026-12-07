@@ -1,6 +1,32 @@
 {
-  "generated_at": "2026-12-07T13:03:53Z",
+  "generated_at": "2026-12-07T20:37:45Z",
   "rows": [
+    {
+      "owner_helped": null,
+      "run": 47911902729,
+      "workflow": "agent-work",
+      "date": "2026-12-07",
+      "started": "2026-12-07T20:29:02Z",
+      "trigger": "schedule",
+      "conclusion": "success",
+      "minutes": 8.5,
+      "issue": null,
+      "pr": null,
+      "pr_merged": null,
+      "outcome": "nothing",
+      "attribution": "receipt",
+      "kind": "ranked",
+      "tokens_input": 66,
+      "tokens_output": 36104,
+      "tokens_cache_read": 2355697,
+      "tokens_cache_write": 196020,
+      "cost_list_usd": 1.1886,
+      "model": "claude-sonnet-5-5",
+      "turns": 9,
+      "agents_called": {
+        "project-manager": 1
+      }
+    },
     {
       "owner_helped": null,
       "run": 47824801761,
@@ -28487,33 +28513,33 @@
   ],
   "waste": {
     "days": 7,
-    "cycles": 113,
+    "cycles": 111,
     "minutes_by_outcome": {
       "shipped": 2414.4,
       "pr open": 64.7,
       "judged": 22.2,
-      "nothing": 663.1,
+      "nothing": 654.0,
       "failed": 0.0,
       "unknown": 0.0
     },
-    "minutes_total": 3164.4,
-    "minutes_without_result": 663.1,
-    "share_without_result": 0.21,
+    "minutes_total": 3155.3,
+    "minutes_without_result": 654.0,
+    "share_without_result": 0.207,
     "shipped_prs": 32,
-    "build_idle_hours": 121.7,
-    "build_idle_share": 0.725
+    "build_idle_hours": 121.9,
+    "build_idle_share": 0.726
   },
   "tokens": {
     "days": 7,
-    "runs": 113,
-    "measured": 112,
+    "runs": 111,
+    "measured": 110,
     "total": {
-      "tokens": 410428754,
-      "input": 11269,
-      "output": 4254403,
-      "cache_read": 372868053,
-      "cache_write": 33295029,
-      "cost_list_usd": 175.76
+      "tokens": 406057309,
+      "input": 11170,
+      "output": 4233832,
+      "cache_read": 368731576,
+      "cache_write": 33080731,
+      "cost_list_usd": 174.39
     },
     "median_by_outcome": {
       "shipped": {
@@ -28532,27 +28558,27 @@
         "cost_list_usd": 0.35
       },
       "nothing": {
-        "runs": 58,
-        "tokens": 1628652,
-        "cost_list_usd": 0.83
+        "runs": 56,
+        "tokens": 1688702,
+        "cost_list_usd": 0.84
       }
     },
-    "median_cycle": 2557915,
+    "median_cycle": 2587887,
     "median_qa_round": 918790,
     "merged_prs": 32,
-    "per_merged_pr": 12825899,
-    "cost_list_usd_per_merged_pr": 5.49,
+    "per_merged_pr": 12689291,
+    "cost_list_usd_per_merged_pr": 5.45,
     "previous": {
-      "runs": 146,
-      "measured": 145,
-      "merged_prs": 75,
-      "per_merged_pr": 9386797
+      "runs": 143,
+      "measured": 142,
+      "merged_prs": 71,
+      "per_merged_pr": 9763462
     }
   },
   "agents": {
     "runs_read": {
-      "7d": 91,
-      "30d": 583
+      "7d": 89,
+      "30d": 574
     },
     "by_agent": {
       "architect": {
@@ -28578,21 +28604,21 @@
       },
       "chief": {
         "7d": 0,
-        "30d": 11,
+        "30d": 10,
         "last_run": 44192795443,
         "last_started": "2026-11-17T22:43:24Z",
         "last_issue": 1163
       },
       "engineer": {
         "7d": 0,
-        "30d": 67,
+        "30d": 66,
         "last_run": 44378576254,
         "last_started": "2026-11-18T19:15:28Z",
         "last_issue": 1226
       },
       "frontend-engineer": {
         "7d": 3,
-        "30d": 30,
+        "30d": 29,
         "last_run": 47498046960,
         "last_started": "2026-12-05T08:14:17Z",
         "last_issue": 1714
@@ -28619,15 +28645,15 @@
         "last_issue": 818
       },
       "project-manager": {
-        "7d": 59,
-        "30d": 273,
-        "last_run": 47824801761,
-        "last_started": "2026-12-07T12:53:59Z",
+        "7d": 58,
+        "30d": 268,
+        "last_run": 47911902729,
+        "last_started": "2026-12-07T20:29:02Z",
         "last_issue": null
       },
       "qa": {
         "7d": 28,
-        "30d": 314,
+        "30d": 304,
         "last_run": 47548778343,
         "last_started": "2026-12-05T17:35:58Z",
         "last_issue": 1719

@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-07T13:04:59Z",
+ "generated_at": "2026-12-07T20:38:38Z",
  "target": 0.6,
  "week": "2026-W50",
- "today_date": "2026-12-07",
+ "today_date": "2026-12-08",
  "today": {
   "growth": 0,
   "other": 0,
@@ -23,13 +23,6 @@
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-11-24",
-   "growth": 6,
-   "other": 11,
-   "exempt": 0,
-   "share": 0.353
-  },
   {
    "date": "2026-11-25",
    "growth": 2,
@@ -116,6 +109,13 @@
   },
   {
    "date": "2026-12-07",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
+  },
+  {
+   "date": "2026-12-08",
    "growth": 0,
    "other": 0,
    "exempt": 0,
@@ -991,7 +991,7 @@
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-07",
+   "period": "2026-12-08",
    "progress": null,
    "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []

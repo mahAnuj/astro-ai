@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T13:16:00Z",
+ "generated_at": "2026-12-07T20:48:11Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -19,15 +19,6 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/747#issuecomment-6717682230",
     "summary": "QA: FAIL \u2014 verified at 72720878f96959c905a75dec3a810d47dd389e58  Independent, judge-only round (qa:independent). Head confirmed 72720878f before and after; no push, no edit. The PR has no linked issue, author is the repo owner, so no provenance:outsider path applies. `data/` is not present on this r",
     "themes": []
-   },
-   {
-    "number": 772,
-    "at": "2026-11-07T17:03:26Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/772#issuecomment-6710362191",
-    "summary": "QA: FAIL \u2014 verified at `168db86c5c90d5a556a1c8a986102a4c7cfdb6d0` Round 1: all gates/behaviour pass (verify_numerology_copy PASS, 31 self-test rows caught; pytest 2653 passed; verify_no_relaxation PASS; EN+HI render checked; 6 independent mutations all red). One FAIL item: stale comment numerology.h",
-    "themes": [
-     "grounding"
-    ]
    },
    {
     "number": 801,
@@ -819,13 +810,13 @@
     "kind": "loop-starved",
     "level": "amber",
     "title": "4 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-06T22:08, 2026-12-07T00:59, 2026-12-07T04:05, 2026-12-07T12:53. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "detail": "Empty cycles started 2026-12-07T00:59, 2026-12-07T04:05, 2026-12-07T12:53, 2026-12-07T20:29. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "grounding": 27,
+  "grounding": 26,
   "regression": 20,
   "tests": 20,
   "security": 9,
@@ -1204,9 +1195,9 @@
   }
  ],
  "outcome_counts": {
-  "UNSCOREABLE": 9,
   "MISS": 3,
   "OTHER": 11,
+  "UNSCOREABLE": 9,
   "INCONCLUSIVE": 2,
   "HIT": 3,
   "PENDING": 23
