@@ -2,8 +2,8 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-06",
-    "2026-12-03"
+    "2026-11-07",
+    "2026-12-04"
   ],
   "dimensions": [
     "eventName"
@@ -14,27 +14,27 @@
   "rows": [
     {
       "event": "page_view",
-      "count": 1724
+      "count": 1782
     },
     {
       "event": "session_start",
-      "count": 972
+      "count": 951
     },
     {
       "event": "first_visit",
-      "count": 808
+      "count": 783
     },
     {
       "event": "user_identified",
-      "count": 445
+      "count": 391
     },
     {
       "event": "feature_view",
-      "count": 443
+      "count": 389
     },
     {
       "event": "user_engagement",
-      "count": 399
+      "count": 384
     },
     {
       "event": "scroll",
@@ -42,23 +42,23 @@
     },
     {
       "event": "tool_submitted",
-      "count": 111
+      "count": 140
     },
     {
       "event": "ask_answered",
-      "count": 102
-    },
-    {
-      "event": "form_start",
-      "count": 55
+      "count": 113
     },
     {
       "event": "kundli_generated",
-      "count": 41
+      "count": 54
+    },
+    {
+      "event": "form_start",
+      "count": 52
     },
     {
       "event": "cta_click",
-      "count": 34
+      "count": 36
     },
     {
       "event": "muhurat_searched",
@@ -74,7 +74,7 @@
     },
     {
       "event": "share",
-      "count": 5
+      "count": 7
     },
     {
       "event": "dosha_check_completed",
@@ -85,11 +85,11 @@
       "count": 4
     },
     {
-      "event": "click",
-      "count": 2
+      "event": "dasha_deep_dive_viewed",
+      "count": 3
     },
     {
-      "event": "dasha_deep_dive_viewed",
+      "event": "click",
       "count": 2
     },
     {
@@ -97,26 +97,31 @@
       "count": 2
     }
   ],
-  "events_total": 5413,
-  "coverage_note": "cta_click: 34 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
+  "events_total": 5357,
+  "coverage_note": "cta_click: 36 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
   "cta_click": {
-    "count": 34,
+    "count": 36,
     "split_available": true,
     "rows": [
-      {
-        "from_path": "(not set)",
-        "to_path": "(not set)",
-        "count": 5
-      },
       {
         "from_path": "/learn/name-numerology-explained/",
         "to_path": "/numerology",
         "count": 5
       },
       {
+        "from_path": "(not set)",
+        "to_path": "(not set)",
+        "count": 4
+      },
+      {
         "from_path": "/learn/career-during-sade-sati/",
         "to_path": "/",
         "count": 4
+      },
+      {
+        "from_path": "/learn/chronic-health-issues-kundli/",
+        "to_path": "/",
+        "count": 2
       },
       {
         "from_path": "/learn/krittika-nakshatra/",
@@ -126,6 +131,11 @@
       {
         "from_path": "/learn/name-numerology-explained/",
         "to_path": "/",
+        "count": 2
+      },
+      {
+        "from_path": "/learn/rahu-mahadasha-career-problems/",
+        "to_path": "/dasha",
         "count": 2
       },
       {
@@ -141,11 +151,6 @@
       {
         "from_path": "/learn/career-during-sade-sati/",
         "to_path": "/sade-sati-check",
-        "count": 1
-      },
-      {
-        "from_path": "/learn/chronic-health-issues-kundli/",
-        "to_path": "/",
         "count": 1
       },
       {
@@ -180,7 +185,7 @@
       },
       {
         "from_path": "/learn/rahu-mahadasha-career-problems/",
-        "to_path": "/dasha",
+        "to_path": "/ask",
         "count": 1
       },
       {
@@ -202,12 +207,12 @@
   },
   "journey_events": {
     "tool_submitted": {
-      "count": 111,
+      "count": 140,
       "since": null,
       "partial_history": null
     },
     "kundli_generated": {
-      "count": 41,
+      "count": 54,
       "since": null,
       "partial_history": null
     },
@@ -232,7 +237,7 @@
       "partial_history": true
     },
     "ask_answered": {
-      "count": 102,
+      "count": 113,
       "since": null,
       "partial_history": null
     },
@@ -242,7 +247,7 @@
       "partial_history": null
     },
     "cta_click": {
-      "count": 34,
+      "count": 36,
       "since": "2026-11-03",
       "partial_history": false
     }
