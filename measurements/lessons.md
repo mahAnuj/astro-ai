@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-06T22:23:49Z)
+# Lessons — last 30 days (generated 2026-12-07T01:14:17Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -24,12 +24,13 @@ deterministic, no LLM.
 - QA FAIL verdicts: 86
 - reverted commits on main: 0
 - failed verify-production runs: 11
-- ops findings now: 1
+- ops findings now: 2
+  - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
   - [amber] loop-starved: 4 of the last 4 build cycles built nothing
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 11, PENDING 24, UNSCOREABLE 9
+counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 11, PENDING 23, UNSCOREABLE 9
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
@@ -38,7 +39,6 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 11, PENDING 24, UNSCOREABLE 9
 - #513: UNSCOREABLE — unscoreable at this traffic
 - #514: UNSCOREABLE — unscoreable at this traffic
 - #515: UNSCOREABLE — unscoreable at this traffic
-- #518: PENDING — pending — scoreable from 2026-12-07
 - #523: UNSCOREABLE — unscoreable at this traffic
 - #528: PENDING — pending — scoreable from 2026-12-10
 - #553: HIT — HIT on the number, weakly attributable
