@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T02:49:31Z",
+ "generated_at": "2026-12-07T04:13:56Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-07",
@@ -980,12 +980,12 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 512,
-  "gsc_impressions_28d": 36454,
-  "ga4_users_28d": 861,
-  "ga4_new_users_28d": 808,
-  "ga4_sessions_28d": 973,
-  "objective_top5": 1,
+  "gsc_clicks_28d": 514,
+  "gsc_impressions_28d": 37251,
+  "ga4_users_28d": 834,
+  "ga4_new_users_28d": 783,
+  "ga4_sessions_28d": 950,
+  "objective_top5": 2,
   "growth_share_month": 0.209
  },
  "meters": {
@@ -999,7 +999,7 @@
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W50",
-   "progress": 0.0,
+   "progress": 0.111,
    "detail": "5 goals, 4 measurable",
    "goals": [
     {
@@ -1025,8 +1025,8 @@
       1635,
       1600
      ],
-     "current": 512,
-     "progress": 0.0,
+     "current": 514,
+     "progress": 0.053,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1041,8 +1041,8 @@
       1714,
       1065
      ],
-     "current": 36454,
-     "progress": 0.0,
+     "current": 37251,
+     "progress": 0.39,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1073,7 +1073,7 @@
       1638,
       1469
      ],
-     "current": 808,
+     "current": 783,
      "progress": 0.0,
      "basis": "ga4_new_users_28d"
     }
@@ -1082,7 +1082,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-12",
-   "progress": 0.0,
+   "progress": 0.292,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -1096,8 +1096,8 @@
       1635,
       1600
      ],
-     "current": 512,
-     "progress": 0.0,
+     "current": 514,
+     "progress": 0.023,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1112,8 +1112,8 @@
       1714,
       1065
      ],
-     "current": 36454,
-     "progress": 0.0,
+     "current": 37251,
+     "progress": 0.144,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1127,7 +1127,7 @@
       1638,
       1107
      ],
-     "current": 808,
+     "current": 783,
      "progress": 0.0,
      "basis": "ga4_new_users_28d"
     },
@@ -1142,8 +1142,8 @@
       1076,
       1107
      ],
-     "current": 1,
-     "progress": 0.0,
+     "current": 2,
+     "progress": 1.0,
      "basis": "objective_top5"
     }
    ]
@@ -1151,7 +1151,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.354,
+   "progress": 0.445,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1166,8 +1166,8 @@
       1107,
       1074
      ],
-     "current": 1,
-     "progress": 0.0,
+     "current": 2,
+     "progress": 0.333,
      "basis": "objective_top5"
     },
     {
@@ -1181,8 +1181,8 @@
       1071,
       1072
      ],
-     "current": 512,
-     "progress": 0.594,
+     "current": 514,
+     "progress": 0.604,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1193,8 +1193,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 808,
-     "progress": 0.467,
+     "current": 783,
+     "progress": 0.397,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1202,38 +1202,38 @@
   "overall": {
    "label": "Objective: top-10 queries ranking top 5",
    "period": "quarter lever (OBJECTIVE.md)",
-   "progress": 0.1,
-   "detail": "1 of 10 highest-impression queries at position \u2264 5",
+   "progress": 0.2,
+   "detail": "2 of 10 highest-impression queries at position \u2264 5",
    "queries": [
     {
      "query": "jupiter in 10th house",
-     "impressions": 242,
+     "impressions": 245,
      "position": 8.5
     },
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 224,
-     "position": 5.9
+     "impressions": 204,
+     "position": 6.0
     },
     {
      "query": "sun debilitated in which sign",
-     "impressions": 203,
-     "position": 6.6
+     "impressions": 196,
+     "position": 6.5
     },
     {
      "query": "yes",
-     "impressions": 143,
-     "position": 3.8
+     "impressions": 147,
+     "position": 3.7
     },
     {
      "query": "guru in 10th house",
-     "impressions": 93,
-     "position": 8.2
+     "impressions": 102,
+     "position": 8.5
     },
     {
      "query": "sun is debilitated in which sign",
-     "impressions": 93,
-     "position": 5.1
+     "impressions": 85,
+     "position": 4.7
     },
     {
      "query": "which mahadasha is best for career",
@@ -1243,17 +1243,17 @@
     {
      "query": "sun debilitation degree",
      "impressions": 67,
-     "position": 6.5
-    },
-    {
-     "query": "10th lord in 6th house",
-     "impressions": 55,
-     "position": 9.1
+     "position": 6.4
     },
     {
      "query": "jupiter 10th house",
-     "impressions": 47,
+     "impressions": 53,
      "position": 9.5
+    },
+    {
+     "query": "10th lord in 6th house",
+     "impressions": 50,
+     "position": 9.1
     }
    ],
    "goals": []

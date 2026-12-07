@@ -1,20 +1,14 @@
 {
- "generated_at": "2026-12-07T02:57:01Z",
+ "generated_at": "2026-12-07T04:22:24Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
    {
-    "number": 747,
-    "at": "2026-11-07T03:20:22Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/747#issuecomment-6701568046",
-    "summary": "QA: FAIL \u2014 verified at `90f302113ab39f2dd1948b6bfdc0dbc5342ffd28` (qa:independent)  Independent, judge-only round on the merge head. I had no hand in the work and read it cold. A FAIL blocks. Everything below was executed in my own worktree of the head unless marked otherwise.  ## BLOCKING: outsider",
-    "themes": [
-     "grounding",
-     "tokens",
-     "tests",
-     "security",
-     "regression"
-    ]
+    "number": 761,
+    "at": "2026-11-07T07:02:54Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/761#issuecomment-6703686370",
+    "summary": "QA: FAIL \u2014 verified at `4ded2da8b5c1f91cea47816abae9fe9dab7d7008` Behaviour verified (pytest 2644 green, floor 1799>=1793, 38/38 mutations caught, all gates exit 0) but docs falsified by this change: .claude/agents/chief.md:394 and verify_test_floor.py:59 still say a ruling 'contains' the phrase, an",
+    "themes": []
    },
    {
     "number": 747,
@@ -31,20 +25,6 @@
     "at": "2026-11-08T05:22:04Z",
     "url": "https://github.com/mahAnuj/astro-ai/pull/747#issuecomment-6717682230",
     "summary": "QA: FAIL \u2014 verified at 72720878f96959c905a75dec3a810d47dd389e58  Independent, judge-only round (qa:independent). Head confirmed 72720878f before and after; no push, no edit. The PR has no linked issue, author is the repo owner, so no provenance:outsider path applies. `data/` is not present on this r",
-    "themes": []
-   },
-   {
-    "number": 764,
-    "at": "2026-11-07T03:26:23Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/764#issuecomment-6701632091",
-    "summary": "QA: FAIL \u2014 verified at `b5b9c6eb9c2658b56114bfc32271db2560825e13` Round 1 (in-cycle). Fix verified by execution: lagna 28.35067 on main/Thread/ThreadPool(6 tasks)/Starlette def route on branch vs 27.46746 on main; 365-day panchang 0 differing days on branch (47 on main). FAIL on two counts: (1) test",
-    "themes": []
-   },
-   {
-    "number": 761,
-    "at": "2026-11-07T07:02:54Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/761#issuecomment-6703686370",
-    "summary": "QA: FAIL \u2014 verified at `4ded2da8b5c1f91cea47816abae9fe9dab7d7008` Behaviour verified (pytest 2644 green, floor 1799>=1793, 38/38 mutations caught, all gates exit 0) but docs falsified by this change: .claude/agents/chief.md:394 and verify_test_floor.py:59 still say a ruling 'contains' the phrase, an",
     "themes": []
    },
    {
@@ -846,18 +826,18 @@
     "kind": "loop-starved",
     "level": "amber",
     "title": "4 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-06T16:07, 2026-12-06T19:04, 2026-12-06T22:08, 2026-12-07T00:59. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "detail": "Empty cycles started 2026-12-06T19:04, 2026-12-06T22:08, 2026-12-07T00:59, 2026-12-07T04:05. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "grounding": 28,
-  "tests": 21,
-  "regression": 21,
-  "tokens": 10,
-  "security": 10,
+  "grounding": 27,
+  "regression": 20,
+  "tests": 20,
+  "security": 9,
   "copy": 9,
+  "tokens": 9,
   "i18n": 9,
   "performance": 3
  },
