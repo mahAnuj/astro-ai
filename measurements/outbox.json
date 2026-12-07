@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-07T04:22:13Z",
+ "generated_at": "2026-12-07T13:15:47Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-11-30T04:22:13Z",
-  "end": "2026-12-07T04:22:13Z",
-  "loop_comments": 460,
-  "on_prs": 166,
-  "prs": 38,
-  "on_issues": 294,
-  "issues": 89,
-  "comments_per_pr": 4.37,
-  "comments_per_issue": 3.3,
-  "duplicates": 19,
-  "duplicate_rate_pct": 4.1,
+  "start": "2026-11-30T13:15:47Z",
+  "end": "2026-12-07T13:15:47Z",
+  "loop_comments": 450,
+  "on_prs": 162,
+  "prs": 37,
+  "on_issues": 288,
+  "issues": 90,
+  "comments_per_pr": 4.38,
+  "comments_per_issue": 3.2,
+  "duplicates": 17,
+  "duplicate_rate_pct": 3.8,
   "sent_by_kind": {
    "growth-goals": 3,
-   "ops-finding": 17
+   "ops-finding": 15
   },
-  "via_outbox": 20,
+  "via_outbox": 18,
   "top_threads": [
    {
     "on": "issue",
@@ -47,7 +47,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 39,
+   "prs": 38,
    "owner_commented": 2,
    "pct": 5
   },
@@ -58,22 +58,22 @@
   }
  },
  "previous": {
-  "start": "2026-11-23T04:22:13Z",
-  "end": "2026-11-30T04:22:13Z",
-  "loop_comments": 793,
-  "on_prs": 392,
-  "prs": 87,
-  "on_issues": 401,
-  "issues": 121,
-  "comments_per_pr": 4.51,
+  "start": "2026-11-23T13:15:47Z",
+  "end": "2026-11-30T13:15:47Z",
+  "loop_comments": 774,
+  "on_prs": 380,
+  "prs": 85,
+  "on_issues": 394,
+  "issues": 119,
+  "comments_per_pr": 4.47,
   "comments_per_issue": 3.31,
-  "duplicates": 25,
-  "duplicate_rate_pct": 3.2,
+  "duplicates": 24,
+  "duplicate_rate_pct": 3.1,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 14
+   "ops-finding": 16
   },
-  "via_outbox": 16,
+  "via_outbox": 18,
   "top_threads": [
    {
     "on": "pr",
@@ -88,7 +88,7 @@
    {
     "on": "issue",
     "number": 1254,
-    "comments": 13
+    "comments": 14
    },
    {
     "on": "pr",
@@ -98,11 +98,11 @@
    {
     "on": "pr",
     "number": 1405,
-    "comments": 12
+    "comments": 11
    }
   ],
   "owner_touched": {
-   "prs": 87,
+   "prs": 85,
    "owner_commented": 1,
    "pct": 1
   }

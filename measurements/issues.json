@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T04:13:18Z",
+  "generated_at": "2026-12-07T13:04:06Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 146,
@@ -1043,7 +1043,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-03T20:13:45Z",
+      "updated": "2026-12-07T04:13:32Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2205,7 +2205,7 @@
         "provenance:trusted"
       ],
       "created": "2026-08-08T18:59:03Z",
-      "updated": "2026-11-09T23:50:24Z",
+      "updated": "2026-12-07T13:03:27Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2415,7 +2415,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-07T04:13:18Z",
+    "generated_at": "2026-12-07T13:04:06Z",
     "window_days": 28,
     "open_now": 146,
     "merged_open_hours": 24,
@@ -4402,7 +4402,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 35,
+          "merged": 34,
           "median_h": 0.6,
           "p90_h": 2.9,
           "max_h": 131.8,
@@ -4514,9 +4514,9 @@
           ]
         },
         "28d": {
-          "merged": 340,
+          "merged": 333,
           "median_h": 0.5,
-          "p90_h": 9.2,
+          "p90_h": 7.4,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4808,13 +4808,13 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 107.1,
+          "age_h": 116.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "107.1h waiting for gates to start",
+            "reason": "116.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 107.1
+              "no_gates": 116.0
             },
             "qa_fails": 0,
             "pushes": 1
