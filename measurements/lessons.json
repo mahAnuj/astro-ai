@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T07:41:30Z",
+ "generated_at": "2026-12-08T14:20:36Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -790,10 +790,24 @@
     "where": "/admin/ops"
    },
    {
+    "kind": "loop-idle",
+    "level": "amber",
+    "title": "Build lane idle 75% of the last 7d",
+    "detail": "126.3h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "where": "/admin/ops"
+   },
+   {
     "kind": "loop-starved",
     "level": "amber",
     "title": "4 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-07T20:29, 2026-12-08T00:22, 2026-12-08T03:52, 2026-12-08T06:21. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "detail": "Empty cycles started 2026-12-08T03:52, 2026-12-08T06:21, 2026-12-08T08:03, 2026-12-08T14:03. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "where": "/admin/ops"
+   },
+   {
+    "kind": "outbox-noise",
+    "level": "amber",
+    "title": "Loop comment noise rose: duplicate rate 2.5% -> 4.0%",
+    "detail": "401 loop comments in the last 7d against 691 the window before; busiest threads #1437 (24), #1133 (21), #1107 (18). 16 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
