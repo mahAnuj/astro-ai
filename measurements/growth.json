@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T07:30:59Z",
+ "generated_at": "2026-12-08T14:09:09Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-08",
@@ -980,11 +980,11 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 514,
-  "gsc_impressions_28d": 37251,
-  "ga4_users_28d": 834,
-  "ga4_new_users_28d": 783,
-  "ga4_sessions_28d": 950,
+  "gsc_clicks_28d": 531,
+  "gsc_impressions_28d": 38120,
+  "ga4_users_28d": 874,
+  "ga4_new_users_28d": 822,
+  "ga4_sessions_28d": 998,
   "objective_top5": 2,
   "growth_share_month": 0.209
  },
@@ -999,7 +999,7 @@
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W50",
-   "progress": 0.111,
+   "progress": 0.377,
    "detail": "5 goals, 4 measurable",
    "goals": [
     {
@@ -1025,8 +1025,8 @@
       1635,
       1600
      ],
-     "current": 514,
-     "progress": 0.053,
+     "current": 531,
+     "progress": 0.5,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1041,8 +1041,8 @@
       1714,
       1065
      ],
-     "current": 37251,
-     "progress": 0.39,
+     "current": 38120,
+     "progress": 0.814,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1073,8 +1073,8 @@
       1638,
       1469
      ],
-     "current": 783,
-     "progress": 0.0,
+     "current": 822,
+     "progress": 0.194,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1082,7 +1082,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-12",
-   "progress": 0.292,
+   "progress": 0.397,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -1096,8 +1096,8 @@
       1635,
       1600
      ],
-     "current": 514,
-     "progress": 0.023,
+     "current": 531,
+     "progress": 0.216,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1112,8 +1112,8 @@
       1714,
       1065
      ],
-     "current": 37251,
-     "progress": 0.144,
+     "current": 38120,
+     "progress": 0.3,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1127,8 +1127,8 @@
       1638,
       1107
      ],
-     "current": 783,
-     "progress": 0.0,
+     "current": 822,
+     "progress": 0.073,
      "basis": "ga4_new_users_28d"
     },
     {
@@ -1151,7 +1151,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.445,
+   "progress": 0.507,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1181,8 +1181,8 @@
       1071,
       1072
      ],
-     "current": 514,
-     "progress": 0.604,
+     "current": 531,
+     "progress": 0.682,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1193,8 +1193,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 783,
-     "progress": 0.397,
+     "current": 822,
+     "progress": 0.506,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1207,53 +1207,53 @@
    "queries": [
     {
      "query": "jupiter in 10th house",
-     "impressions": 245,
+     "impressions": 247,
      "position": 8.5
     },
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 204,
-     "position": 6.0
+     "impressions": 200,
+     "position": 6.1
     },
     {
      "query": "sun debilitated in which sign",
-     "impressions": 196,
+     "impressions": 193,
      "position": 6.5
     },
     {
      "query": "yes",
-     "impressions": 147,
+     "impressions": 146,
      "position": 3.7
     },
     {
      "query": "guru in 10th house",
-     "impressions": 102,
-     "position": 8.5
+     "impressions": 106,
+     "position": 8.3
     },
     {
      "query": "sun is debilitated in which sign",
-     "impressions": 85,
+     "impressions": 83,
      "position": 4.7
     },
     {
      "query": "which mahadasha is best for career",
-     "impressions": 73,
-     "position": 8.4
+     "impressions": 71,
+     "position": 8.3
     },
     {
      "query": "sun debilitation degree",
-     "impressions": 67,
+     "impressions": 61,
      "position": 6.4
     },
     {
      "query": "jupiter 10th house",
-     "impressions": 53,
+     "impressions": 55,
      "position": 9.5
     },
     {
-     "query": "10th lord in 6th house",
-     "impressions": 50,
-     "position": 9.1
+     "query": "rahu mahadasha and ketu antardasha effects",
+     "impressions": 51,
+     "position": 7.8
     }
    ],
    "goals": []
