@@ -205,21 +205,19 @@ _DECLARED: tuple[Festival, ...] = (
         rule="Magha Shukla Panchami",
         observance_window="madhyahna",
         significance=(
-            "Vasant Panchami falls on the fifth tithi of Magha's waxing fortnight and opens the "
-            "spring season in the Hindu reckoning. The day belongs to Saraswati — speech, learning, "
-            "music and the arts — and by long custom some regional almanacs list it as an abujha "
-            "muhurat, a day taken as favourable. That is an almanac custom, not a rule in the books "
-            "this site holds, so for a wedding or griha pravesh still confirm the tithi, star and "
-            "Panchak with your priest or panchang. Children are "
-            "traditionally given their first letters on it, books and instruments are set before the "
-            "goddess, and the mustard fields in bloom lend the day its yellow."
+            "Vasant Panchami falls on the fifth tithi of Magha's waxing fortnight. The day belongs "
+            "to Saraswati — speech, learning, music and the arts. Regional almanac custom lists it "
+            "as an abujha muhurat, a day taken as favourable; no book this site holds names it, so "
+            "for a wedding or griha pravesh confirm the tithi, star and Panchak with your priest or "
+            "panchang. Children are traditionally given their first letters on it, books and "
+            "instruments are set before the goddess, and the mustard fields in bloom lend the day "
+            "its yellow."
         ),
         observance=(
-            "Wear yellow and offer yellow flowers, saffron rice or kesari sweets to Saraswati in the "
-            "forenoon, where the puja is classically placed. Books, pens, instruments and the tools "
-            "of one's study are placed before the image and left unused for the day as a mark of "
-            "respect. No fast is required, though many keep a light satvik diet. New learning — and "
-            "a child's first writing lesson — is begun today."
+            "Wear yellow and offer yellow flowers, saffron rice or kesari sweets to Saraswati. "
+            "Books, pens, instruments and the tools of one's study are placed before the image and "
+            "left unused for the day as a mark of respect. It is a custom to begin a child's first "
+            "writing lesson on the day."
         ),
     ),
     Festival(
