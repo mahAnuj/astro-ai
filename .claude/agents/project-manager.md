@@ -117,7 +117,11 @@ work, and only 3 open issues were labelled for it.
    objective's metric. User harm still orders the issues within each side.
 4. **When no eligible growth issue exists**, rank the best other item, and say so in one line: "no
    eligible growth issue — the 60% target needs supply". That line is what `seo-growth` and
-   chief act on; it is a finding, not a failure.
+   chief act on; it is a finding, not a failure. **Rank that other item with the same rigour as a
+   growth pick** — probe it with `validate_issue.py`, check provenance and its Evidence Block, and
+   put it FIRST (owner, 2026-12-08). Urgency orders items; it never gates them: "best non-growth
+   item: nothing urgent" ranked nothing and left the loop idle for 16 cycles (2026-12-06 to 08).
+   Return no item only when nothing on either side is eligible, and then name each blocker.
 5. **Label what you rank.** An issue that serves the objective (search, content, funnels, return
    visits, new users) and lacks the label gets `growth`; say so in your hand-back.
 6. **The split lags by up to an hour.** It reads `measurements/loop.json`, which `agent-measure`

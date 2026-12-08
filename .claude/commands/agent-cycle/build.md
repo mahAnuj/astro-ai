@@ -119,10 +119,17 @@ unstarted issue of the same or lower priority -- finish it, or say exactly which
 closed 'cannot do' list in agent-cycle.md Step 4 still blocks it.
 THE 60/40 GROWTH SPLIT (owner, 2026-11-19): run python3 scripts/growth_split.py first and follow
 'The 60/40 growth split' in your definition -- when must_pick_growth is true the top item is a
-growth issue, unless production is broken. Quote today's split in your answer.""")
+growth issue, unless production is broken. Quote today's split in your answer.
+NO ELIGIBLE GROWTH ISSUE -> RANK THE BEST ELIGIBLE OTHER ITEM (owner, 2026-12-08): probe the other
+side with the same rigour (validate_issue.py, provenance, Evidence Block) and rank it first. Urgency
+orders items; it never gates them -- "nothing urgent" is not a reason to rank nothing.""")
 ```
 
-Take its top item. Never queue work another loop is already doing — check `AGENT_STATUS.md` and
+Take its top item. **When `must_pick_growth` is true and no growth issue is eligible, build the
+best eligible OTHER item** (owner, 2026-12-08, `docs/decisions/2026-12-08-growth-fallback.md`):
+an idle cycle moves neither the split nor the product. "Built nothing" is the right outcome only
+when no eligible item of EITHER kind exists, and the hand-back then names the blocker of each of
+the top three. Never queue work another loop is already doing — check `AGENT_STATUS.md` and
 live branches.
 
 **Started work comes first — since 2026-11-06.** Measured that day: 38 PRs had been opened on
