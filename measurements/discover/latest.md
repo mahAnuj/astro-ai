@@ -1,50 +1,56 @@
-# /discover report — 2026-12-01
+# /discover report — 2026-12-08
 
-Order followed: analyst data (`/tmp/gsc-band.json`, `/tmp/ga4.json`, `/tmp/measure/report.md`), `lessons.md` and `chief-guidance.md`. Then `seo-growth` (foreground), then `product-manager` (foreground). I did not do either role's work myself.
+Windows: GSC/GA4 exports 2026-11-08 → 2026-12-05; the analyst's report (2026-12-07) uses 2026-11-07 → 12-04. Both are cited as given.
 
-## What the numbers say (window 2026-11-01 → 11-28, analyst's figures)
-- Site: 34,116 impressions, 480 clicks (CTR 1.41%). GA4 sessions 489 → 909 against the previous 28 days. Organic Search supplies 82% of the added sessions.
-- The 6–20 band holds 101 pages, 24,311 impressions and 337 clicks (CTR 1.39%). Only 1 of the 10 highest-impression pages is at position ≤ 5.
-- The ten top *queries* cannot be named, because the query export covers only 14% of impressions (#1432).
-- Four spike days each carry an automated block of sessions. Direct traffic lost engaged sessions (#1364).
-- Most CTR edits are pending and not scoreable until 12-03 → 12-17: #426, #508, #685, #835, #1073, #1075.
-- Lessons applied:
-  - #311 (title edit) is a MISS. Title edits on pages with a pending edit were not repeated.
-  - #508 is already contradicted on position, so no `/matching` title edit.
-- Chief guidance (seo-growth row): "File band-page issues for the top 3 pages in latest.md section 1". The top 3 pages already carry pending edits (#835, #1073, #1075), so seo-growth took the next band pages with no pending edit. I judged this consistent with the guidance's intent and it conflicts with no gate.
+## What the numbers say
+- Growth is real and organic. Sessions rose 588 → 945 (+60.7%). GSC clicks rose 245 → 514 and impressions 21,046 → 37,251. Organic Search sessions doubled (313 → 630).
+- Direct traffic is not growth. It had 312 sessions at 11.9% engaged (#1364 open).
+- 92% of impressions are `/learn/*`. Most of the band is stuck at position 6–8 with CTR around 1%.
+- Query coverage is only 15%, so the ten highest-impression queries cannot be named (#1432 / #1437). This is the largest blocker to judging the objective.
+- Lessons applied. #518 (MISS), #426 (MISS) and #311 (MISS) are all content, CTA or title edits on band pages. Nothing in this run repeats that kind of change. The one place it would have, sade-sati, was held back for that reason (see #1748).
+- Chief guidance (2026-12-06): growth issues first, in the order #1107, #1635, #1600, #1065, then #1636 and #1714. Nothing found this run outranks them. I followed that guidance. It conflicts with no gate and no rule in CLAUDE.md.
 
-## Filed (6, all labelled `growth`; I checked each exists and is open)
-| # | issue | one-line why |
+## Dispatches (both foreground, as the command file requires)
+1. `seo-growth` ran first. It filed 2 issues and made 2 comments.
+2. `product-manager` ran second with seo-growth's findings. It filed **0 issues**.
+
+## Filed this run
+| # | What | Why |
 |---|---|---|
-| 1636 | Indexing: vivah-muhurat-2027, griha-pravesh-muhurat-2026-2027 not indexed; gochar-2027 unknown to Google | An unindexed page cannot rank, in wedding season. The sibling tool page has 845 impressions at 3.91% CTR. Needs a Search Console request, which is a human act. |
-| 1634 | /learn/7th-lord-placement-marriage-guide/: 2,257 impr, 1.06% CTR, pos 6.9 | Answer-first leads in the visible per-house query wording. No title re-edit, because the title changed 11-24 after Google's 11-23 crawl. |
-| 1635 | /learn/planets-in-7th-house-marriage/: 2,059 impr, 0.97% CTR, pos 6.4 | The page does not answer "which/best planet" or stellium queries. A "best planet" claim ships only if sourced in `knowledge/*.md`, otherwise it is `[UNSOURCED]` and dropped. |
-| 1637 | mangal-mars, rahu-in-vedic, shukra: 0.27–0.67% CTR | Generic titles with no `seo_title`. Judge the three pooled (1,489 impr, 7 clicks), since single pages are indicative only. |
-| 1638 | Funnel: short-stay top landings | Organic engagement is about 45–50%. Direct zero-engagement sessions inflate the short stays, so no redesign was filed. The real gap is no next step on the article, which ties to #518 and #1364. |
-| 1639 | /learn/makar-sankranti-2027/ (Makar Sankranti and Pongal, 2027-01-15) | Competitor pattern (Drik Panchang, one page per festival). Hub `/festivals` is at pos 41.7 with 232 impr and 0 clicks. Date checked on Drik's 2027 calendar on 12-01. Corpus is `[UNSOURCED]` for any punya-kaal or phala claim, so the page states the date, source and convention only. 0 tokens per request. |
+| #1748 | sade-sati fell from position 6.5 to 11.8 while impressions rose | Part of the drop is a query-mix effect: new definitional queries sit at positions 21–66. The first step is a head-versus-tail query split, a measurement, not a content edit. |
+| #1749 | December festival pages: Vivah Panchami 12-14, Gita Jayanti 12-20, Dattatreya Jayanti 12-23 | The advice in it is **do not rush** these pages. Demand is not determinable. Makar Sankranti 2027 is still unindexed 6 days after shipping. Queue 2027 dated pages about 6 weeks ahead. |
 
-Not filed as new: #1600 already covers the gochar-2026 CTR.
+Commented rather than re-filed:
+- #1600: gochar-2026 has 5,190 impressions at position 4.3 and loses relevance after 12-31, and gochar-2027 is unindexed. The proposal is to request indexing now and add a "see 2027" link from 2026-12-20.
+- #1638: the jupiter-in-10th cluster. The title already carries the query words, and the head queries sit at 8.5–9.5 against a page average of 6.7. No title edit is proposed. Hold until #1073 scores on 12-17.
 
-## Deliberately not filed
-- **Vivah Panchami 12-14, Gita Jayanti 12-20, Dattatreya Jayanti 12-23.** Dates match Drik's 2026 page, checked 12-01. 13–22 days is too short to be crawled and indexed. No demand is visible, and the `/festivals` hub covers them. #1636 shows the existing dated pages are not indexing.
-- **Kalabhairav Jayanti.** It was today, with no demand visible.
-- **Jupiter-in-10th queries without "career" (pos 9.7–10.7).** #1073 (deployed 11-16, scoreable 12-17) targets exactly these. A title edit on this page is the #311 MISS kind.
-- **"bhagya chart" (35 impr, 3 clicks).** Volume is too low to measure.
-- **Sun-debilitated, rahu-ketu, 10th-lord-6th, cheiro numerology, yelinati-sani queries.** Pages exist and the analyst said "none". #835, #1075 and others are pending. A new page would cannibalise.
-- **"yes" (133 impr).** Not an astrology query.
-- **"which mahadasha is best for career" and "vimshottari dasha" (pos 36.8, 12 impr).** #1072 is pending and the volume is too low.
-- **Diwali-2026 rollover and a 2027 Diwali page.** There are 70 impressions and the festival is 11 months away.
-- **/matching.** The analyst advised no further title edit until #1076 dates the onset.
-- **Measurement-gap items from the analyst (§9).** Each repeated gap already has an open issue (#1432, #1364, #953/#1076, #1272). The two new gaps (5xx coverage, prior-window returning users) are below the analyst's own filing bar.
-- **Other rival patterns.** None had enough evidence for a full Evidence Block.
+I checked that #1748 and #1749 are open and labelled `growth`. I did not independently re-read the two comments' text.
 
-## Limits of this run (stated, not hidden)
-- **No social pass.** `WebSearch` was not available to the product-manager, so there is no r/vedicastrology, r/astrology, Quora or X evidence. No social claim is made anywhere. This is a gap to fix in the environment.
-- **`data/` was absent from this checkout.** No source books were present, so only `knowledge/*.md` was searched. Any "unsourced" finding rests on a partial corpus, and the issues mark corpus `[UNSOURCED]` conservatively.
-- **Rival evidence is WebFetch only.** Several guessed Drik and AstroSage URLs returned 404, and the Google SERP fetch returned nothing.
-- **Query-level evidence covers 14% of impressions.**
-- **Weekly-goal id.** The weekly-goal id was not set on the issues, because the `weekly-goals` comment was not read. Someone should add it.
-- **Subagent outputs.** I received both subagent reports in full. Issue existence and labels were verified with `gh`. The issue bodies' Evidence Blocks were not re-audited by me.
+## Analyst inbox: one line per item
+- **jupiter-in-10th cluster:** not filed. Covered by the #1638 comment.
+- **sun debilitated in which sign / degree:** not filed. #835 scores 12-14. The page already states Libra, 10° and the degree (lines 7, 12 and 25 of `debilitated-sun-career.html`, per product-manager). Another edit would make #835 unscoreable.
+- **which mahadasha is best for career:** not filed. #1072's window is clean on 12-18.
+- **rahu-mahadasha-ketu-antardasha, −37.6% impressions at flat position:** not filed. Cause not determinable without #953 and #1432. The page renders, and its head query's position improved from 8.1 to 6.0.
+- **sun mahadasha, position 10.3:** not filed. One query on a partial export, while the page sits at 6.6.
+- **7th lord in 12th house, love or arranged:** not filed. Two pages already answer it, and a third would be a parallel page.
+- **bhagya chart:** not filed. A brand query that needs no content.
+- **/matching 4.7 → 11.2:** not filed. #1076 is open.
+- **Vivah Panchami, Gita Jayanti, Dattatreya Jayanti:** #1749.
+- **Makar Sankranti 2027:** not filed. The page exists (#1645) but is Discovered-not-indexed. #1065 and #1636 track it.
+- **Vasant Panchami 2027-02-11:** not filed. 66 days out with no demand evidence. Queue about 6 weeks ahead.
+- **gochar-2026 / gochar-2027:** #1600, #1606 and #1071.
+- **vivah-muhurat-2027, griha-pravesh, pushya-nakshatra, jupiter-remedies, santan-prapti, chandra (crawled-not-indexed):** not filed. #1636 and #1065.
 
-## Next scoring
-Pending timers from the analyst (not re-filed here): #426 12-03, #508 and #685 12-04, #518 12-07, #835 12-14, #1073 and #1075 12-17. #1636 is a precondition for scoring anything on the two muhurat pages.
+## Not filed, and why
+- **No competitor-pattern issues.** The WebFetch of one astrosage page returned 404, and a Google results page returned no organic results. No rival URL was fetched, and a pattern claim needs a URL. The only existing pattern issues are #1639 and #835 (both closed).
+- **No social observations.** reddit.com is blocked for WebFetch, and product-manager had no WebSearch tool in this run. I have no r/vedicastrology, r/astrology or Quora evidence, and I won't invent any. The rival and social steps of the command were therefore not completed.
+- **No content issues.** `data/` is absent in this checkout, so no source book was present. A corpus field could only read `[UNSOURCED]` without a line range. `src/astro_ai/knowledge/*.md` is present but is not the books. #1030 is the relevant open issue.
+- **No tool-route or CTA work.** #518 missed, and its primary click metric is unmeasured until #1534.
+- **No new measurement issues.** #1432, #1437, #953, #1534 and #1364 already cover every gap.
+- **No LLM-token features proposed.** Every candidate was static content or SEO at 0 Groq tokens.
+
+## What would change next week's output
+1. **Fix the discovery environment.** Give the runner WebSearch and a fetchable path to reddit.com, or accept that rival and social discovery will keep producing nothing. Two runs of that are a pattern worth a decision.
+2. **Ship #1432 / #1437** (query × page export). It is the highest-value measurement fix and would let ranking claims be judged against the objective.
+3. **Build the existing growth queue** rather than adding to it: #1107, #1635, #1600, #1065, #1636, #1714. The growth share was 0.20 against a 0.60 floor in W49.
+4. **Next scoring dates:** #835 on 12-14, #1073 / #1074 / #1075 on 12-17, #1072 on 12-18. Hold edits to those pages until they score.
