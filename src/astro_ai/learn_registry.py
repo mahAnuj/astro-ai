@@ -3213,6 +3213,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="vasant-panchami-2027",
+        title="Vasant Panchami 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Vasant Panchami 2027 is Thursday, 11 February 2027 (Drik Panchang, New Delhi), Magha Shukla Panchami. This page states the date, how it is reckoned, when Panchami runs by this site's ephemeris and how the day is kept, with no time window for the puja.",
+        seo_title="Vasant Panchami 2027: Date, 11 February",
+        seo_description="Vasant Panchami 2027 is Thursday, 11 February (Drik Panchang, New Delhi), Magha Shukla Panchami. How the date is reckoned and how the day is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/vasant-panchami-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("vivah-muhurat-2027", "makar-sankranti-2027", "gochar-2027-planetary-transits"),
+        faqs=(
+            {
+                "q": "When is Vasant Panchami in 2027?",
+                "a": "Vasant Panchami 2027 is on Thursday, 11 February 2027, as listed by Drik Panchang for New Delhi. It falls on the fifth tithi of Magha's waxing fortnight, Magha Shukla Panchami, and the date is the same whether a region counts months purnimanta or amanta.",
+            },
+            {
+                "q": "Is Basant Panchami the same festival?",
+                "a": "Yes. Basant Panchami is another spelling of the same day, and it is also kept as Saraswati Puja. In 2027 both fall on Thursday, 11 February 2027.",
+            },
+            {
+                "q": "Can I hold a wedding or griha pravesh on Vasant Panchami 2027?",
+                "a": "Not on the strength of this page. For New Delhi, this site's muhurat finder reads the Moon in Revati, a Panchak nakshatra, on 11 February 2027 and marks the day avoid for weddings. Confirm the tithi, the star and Panchak with your family priest or your panchang before planning either.",
+            },
+            {
+                "q": "Does this page give a puja time?",
+                "a": "No. This site has no sourced time window for the day's puja, so none is given. A regional panchang for your city is the place to read one.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
