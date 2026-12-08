@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Vasant Panchami 2027: a ring of yellow blossoms around an open book, with a
+     dashed ring and a few stars. Purely illustrative: it states no date, time
+     or verdict. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Vasant Panchami 2027 — a ring of yellow blossoms around an open book">
+  <defs>
+    <radialGradient id="aura-vp27" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F1E7D8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloom-vp27" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="160" cy="160" r="150" fill="url(#aura-vp27)"/>
+
+  <!-- Stars -->
+  <g fill="#9E2B25" opacity="0.4">
+    <circle cx="45"  cy="55"  r="1.5"/>
+    <circle cx="275" cy="70"  r="2"/>
+    <circle cx="55"  cy="260" r="1.5"/>
+    <circle cx="285" cy="245" r="1.5"/>
+    <circle cx="20"  cy="165" r="1"/>
+    <circle cx="300" cy="170" r="1"/>
+  </g>
+
+  <!-- Dashed ring -->
+  <circle cx="160" cy="160" r="118" fill="none" stroke="#9E2B25" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
+
+  <!-- Blossom ring: eight blossoms, each five petals around a centre -->
+  <g fill="url(#bloom-vp27)" opacity="0.85">
+    <g transform="translate(160 50)">
+      <ellipse cx="0" cy="-7" rx="4" ry="7"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(288)"/>
+    </g>
+    <g transform="translate(238 82)">
+      <ellipse cx="0" cy="-7" rx="4" ry="7"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(288)"/>
+    </g>
+    <g transform="translate(270 160)">
+      <ellipse cx="0" cy="-7" rx="4" ry="7"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(288)"/>
+    </g>
+    <g transform="translate(238 238)">
+      <ellipse cx="0" cy="-7" rx="4" ry="7"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(288)"/>
+    </g>
+    <g transform="translate(160 270)">
+      <ellipse cx="0" cy="-7" rx="4" ry="7"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(288)"/>
+    </g>
+    <g transform="translate(82 238)">
+      <ellipse cx="0" cy="-7" rx="4" ry="7"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(288)"/>
+    </g>
+    <g transform="translate(50 160)">
+      <ellipse cx="0" cy="-7" rx="4" ry="7"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(288)"/>
+    </g>
+    <g transform="translate(82 82)">
+      <ellipse cx="0" cy="-7" rx="4" ry="7"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(288)"/>
+    </g>
+  </g>
+  <g fill="#78350f">
+    <circle cx="160" cy="50" r="2"/><circle cx="238" cy="82" r="2"/><circle cx="270" cy="160" r="2"/><circle cx="238" cy="238" r="2"/>
+    <circle cx="160" cy="270" r="2"/><circle cx="82" cy="238" r="2"/><circle cx="50" cy="160" r="2"/><circle cx="82" cy="82" r="2"/>
+  </g>
+
+  <!-- Open book -->
+  <path d="M160 130 C142 118 112 118 94 126 L94 202 C112 194 142 194 160 206 Z" fill="#fef3c7" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M160 130 C178 118 208 118 226 126 L226 202 C208 194 178 194 160 206 Z" fill="#F1E7D8" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke="#a16207" stroke-width="2" stroke-linecap="round" opacity="0.7">
+    <line x1="109" y1="144" x2="144" y2="148"/>
+    <line x1="109" y1="160" x2="144" y2="164"/>
+    <line x1="109" y1="176" x2="144" y2="180"/>
+    <line x1="176" y1="148" x2="211" y2="144"/>
+    <line x1="176" y1="164" x2="211" y2="160"/>
+    <line x1="176" y1="180" x2="211" y2="176"/>
+  </g>
+
+  <!-- Label -->
+  <text x="160" y="296" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#78716c" letter-spacing="2">VASANT PANCHAMI</text>
+</svg>
