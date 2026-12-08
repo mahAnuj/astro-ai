@@ -2,47 +2,47 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-07",
-    "2026-12-04"
+    "2026-11-08",
+    "2026-12-05"
   ],
   "dimensions": [
     "eventName"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "row_count": 21,
+  "row_count": 22,
   "truncated": false,
   "rows": [
     {
       "event": "page_view",
-      "count": 1782
+      "count": 1831
     },
     {
       "event": "session_start",
-      "count": 951
+      "count": 1000
     },
     {
       "event": "first_visit",
-      "count": 783
-    },
-    {
-      "event": "user_identified",
-      "count": 391
-    },
-    {
-      "event": "feature_view",
-      "count": 389
+      "count": 822
     },
     {
       "event": "user_engagement",
-      "count": 384
+      "count": 400
+    },
+    {
+      "event": "user_identified",
+      "count": 375
+    },
+    {
+      "event": "feature_view",
+      "count": 373
     },
     {
       "event": "scroll",
-      "count": 218
+      "count": 224
     },
     {
       "event": "tool_submitted",
-      "count": 140
+      "count": 149
     },
     {
       "event": "ask_answered",
@@ -50,23 +50,23 @@
     },
     {
       "event": "kundli_generated",
-      "count": 54
+      "count": 50
     },
     {
       "event": "form_start",
-      "count": 52
+      "count": 45
     },
     {
       "event": "cta_click",
-      "count": 36
+      "count": 32
     },
     {
       "event": "muhurat_searched",
-      "count": 24
+      "count": 26
     },
     {
       "event": "view_search_results",
-      "count": 11
+      "count": 12
     },
     {
       "event": "matching_completed",
@@ -77,11 +77,11 @@
       "count": 7
     },
     {
-      "event": "dosha_check_completed",
-      "count": 4
+      "event": "numerology_completed",
+      "count": 5
     },
     {
-      "event": "numerology_completed",
+      "event": "dosha_check_completed",
       "count": 4
     },
     {
@@ -95,23 +95,22 @@
     {
       "event": "language_switched",
       "count": 2
+    },
+    {
+      "event": "tool_error",
+      "count": 1
     }
   ],
-  "events_total": 5357,
-  "coverage_note": "cta_click: 36 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
+  "events_total": 5483,
+  "coverage_note": "cta_click: 32 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
   "cta_click": {
-    "count": 36,
+    "count": 32,
     "split_available": true,
     "rows": [
       {
         "from_path": "/learn/name-numerology-explained/",
         "to_path": "/numerology",
         "count": 5
-      },
-      {
-        "from_path": "(not set)",
-        "to_path": "(not set)",
-        "count": 4
       },
       {
         "from_path": "/learn/career-during-sade-sati/",
@@ -207,12 +206,12 @@
   },
   "journey_events": {
     "tool_submitted": {
-      "count": 140,
+      "count": 149,
       "since": null,
       "partial_history": null
     },
     "kundli_generated": {
-      "count": 54,
+      "count": 50,
       "since": null,
       "partial_history": null
     },
@@ -222,12 +221,12 @@
       "partial_history": true
     },
     "numerology_completed": {
-      "count": 4,
+      "count": 5,
       "since": "2026-11-18",
       "partial_history": true
     },
     "muhurat_searched": {
-      "count": 24,
+      "count": 26,
       "since": "2026-11-18",
       "partial_history": true
     },
@@ -247,7 +246,7 @@
       "partial_history": null
     },
     "cta_click": {
-      "count": 36,
+      "count": 32,
       "since": "2026-11-03",
       "partial_history": false
     }
