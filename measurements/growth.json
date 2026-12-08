@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T20:16:53Z",
+ "generated_at": "2026-12-08T21:27:25Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-09",
@@ -129,16 +129,9 @@
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1757,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 47589675088,
