@@ -182,6 +182,24 @@ jobs:
           uv run python scripts/fetch_gsc.py --days 28 --by date      > /tmp/gsc-daily.json
           uv run python scripts/fetch_gsc.py --days 28 --trend --by page  > /tmp/gsc-trend-page.json
           uv run python scripts/fetch_gsc.py --days 28 --trend --by query > /tmp/gsc-trend-query.json
+          # The four exports whose scripts were built and never called (#1437,
+          # #953, #1534, #1448): the loop cannot author this file (#421), so
+          # the analyst said "not measured" for each, run after run. All
+          # NON-FATAL: none has run against the live property from CI yet, and a
+          # failure leaves the file absent (read as "not measured"), never zero.
+          # Query x page: which page serves each visible query (#1432).
+          uv run python scripts/fetch_gsc.py --days 28 --by query-page > /tmp/gsc-query-page.json \
+            || { echo "::warning::GSC query x page export failed; absent this run (#1437)"; rm -f /tmp/gsc-query-page.json; }
+          # Page x date: score a page-level ship from its own deploy date (#490).
+          uv run python scripts/fetch_gsc.py --days 28 --page-daily > /tmp/gsc-page-daily.json \
+            || { echo "::warning::GSC page x date export failed; absent this run (#953)"; rm -f /tmp/gsc-page-daily.json; }
+          # Landing x event: what visitors did after landing (#1226, #1070).
+          uv run python scripts/fetch_ga4.py --days 28 --journeys > /tmp/ga4-journeys.json \
+            || { echo "::warning::GA4 journeys export failed; absent this run (#1534)"; rm -f /tmp/ga4-journeys.json; }
+          # Query-string SHAPES still reaching GA4 (#1237): values are folded
+          # away in fetch_ga4.py, so this file carries no visitor data.
+          uv run python scripts/fetch_ga4.py --days 28 --page-locations > /tmp/ga4-page-locations.json \
+            || { echo "::warning::GA4 page-location export failed; absent this run (#1448)"; rm -f /tmp/ga4-page-locations.json; }
           {
             echo "### Window"
             jq -r '.window | "\(.[0]) to \(.[1])"' /tmp/ga4.json
@@ -257,6 +275,14 @@ jobs:
               /tmp/verify-first.json     the busiest pages by engaged sessions, with their
                                          impressions and serving module; may be absent
               /tmp/measure/llm-usage.json the app's LLM calls, cache hits, tokens per route
+              /tmp/gsc-query-page.json   each visible query with the page that serves it
+                                         (#1432; states its coverage_pct); may be absent
+              /tmp/gsc-page-daily.json   page x date clicks/impressions, to score a page from
+                                         its deploy date (#490); may be absent
+              /tmp/ga4-journeys.json     landing page x event, split by tool/type/mode where
+                                         registered (#1070); may be absent
+              /tmp/ga4-page-locations.json  query-string shapes still reaching GA4 (#1237);
+                                         may be absent
             All are written by the steps above (the optional ones only when their
             export succeeded; absent means not measured, never zero). Until 2026-11-06 this list
             named only the first three, and runs reported decay as "not determinable"
@@ -394,6 +420,8 @@ jobs:
           cp -f /tmp/ga4-events.json /tmp/measure/ 2>/dev/null || true
           cp -f /tmp/ga4-anomalies.json /tmp/gsc-discover.json /tmp/measure/ 2>/dev/null || true
           cp -f /tmp/ga4-trend.json /tmp/measure/ 2>/dev/null || true
+          cp -f /tmp/gsc-query-page.json /tmp/gsc-page-daily.json \
+                /tmp/ga4-journeys.json /tmp/ga4-page-locations.json /tmp/measure/ 2>/dev/null || true
           date -u +%Y-%m-%dT%H:%M:%SZ > /tmp/measure/generated-at.txt
 
       # ---- The weekly /ask answer audit (#1167) -------------------------------

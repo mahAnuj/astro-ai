@@ -99,9 +99,8 @@ rows -- and `coverage_note` says so. Every truncation at LIMIT is reported.
 change deployed: it stays null, and `partial_history` is then null (unknown), never
 false, until someone records the deploy.
 
-NOT WIRED INTO CI. Calling this from .github/workflows/agent-measure.yml is a
-workflow edit the App token cannot push (#421); it is a separate owner or session
-act, to bundle with #1205's step.
+Wired into CI on 2026-12-08: `agent-measure.yml` writes /tmp/ga4-journeys.json
+(non-fatal) and persists it to measurements/ (#1534).
 
 --cohorts SIZES THE AUTOMATED SHARE OF EACH CHANNEL (#1364)
 ----------------------------------------------------------
@@ -124,7 +123,7 @@ rounded to 2 places), where this is a window-wide count meant to be quoted. Coho
 (`small_cohort_sessions` says how many sessions that leaves unjudged). `engaged_rate` is
 recomputed from sums, never averaged over cohorts.
 
-NOT WIRED INTO CI, like --journeys: `agent-measure.yml` does not call it, and that is a
+NOT WIRED INTO CI (unlike --journeys, since 2026-12-08): `agent-measure.yml` does not call it, and that is a
 workflow edit the App token cannot push (#421). Nor is it yet mentioned in
 `.claude/agents/analyst.md` (that edit was denied by the harness); both are follow-ups on #1364,
 so until then the analyst only has this export when someone runs it by hand.
@@ -153,8 +152,8 @@ read ~1% and look like a failed fetch.
 A zero proves the fix only when the window starts after the fix's deploy date (this file
 does not know those dates), and GA4 can threshold low-volume rows, so a zero can understate.
 
-NOT WIRED INTO CI, like --journeys and --cohorts: calling this from agent-measure.yml is a
-workflow edit the App token cannot push (#421). Wiring it is a separate sub-issue of #1237.
+Wired into CI on 2026-12-08: `agent-measure.yml` writes /tmp/ga4-page-locations.json
+(non-fatal) and persists it to measurements/ (#1448).
 """
 
 from __future__ import annotations

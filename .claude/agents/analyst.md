@@ -35,6 +35,13 @@ does not write it yet (AC3 of #782 pending), so never quote an events number fro
 `/tmp/ga4-events.json`; say it is not in this run. Its `cta_click.count` of 0 is a measurement, and
 `split_available: false` means the total stands but the split is unread (read `coverage_note`).
 
+Four more exports arrive from `agent-measure` when they succeed, each absent (not zero) when they fail:
+`/tmp/gsc-query-page.json` (each visible query with its serving page; partial like `--by query`, so
+state its `coverage_pct`), `/tmp/gsc-page-daily.json` (page x date, to score a page from its deploy
+date), `/tmp/ga4-journeys.json` (landing x event; a split with `status: "unregistered"` is unread, not
+zero) and `/tmp/ga4-page-locations.json` (query-string **shapes**, never values). A zero in
+`ga4-page-locations.json` proves a privacy fix only for a window starting after that fix deployed.
+
 Both exports state their own coverage: read `coverage_pct` and `coverage_note` **before** any
 number. `fetch_gsc.py` defaults to `--by page` (~101% of impressions); `--by query` is a partial view
 (~9% — Google withholds anonymised queries, and that 91% cannot be recovered), so never conclude
