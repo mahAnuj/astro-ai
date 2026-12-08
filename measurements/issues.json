@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T00:28:34Z",
+  "generated_at": "2026-12-08T03:57:46Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 146,
@@ -382,7 +382,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-25T03:58:08Z",
-      "updated": "2026-11-28T03:30:45Z",
+      "updated": "2026-12-08T03:57:13Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2415,7 +2415,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-08T00:28:34Z",
+    "generated_at": "2026-12-08T03:57:46Z",
     "window_days": 28,
     "open_now": 146,
     "merged_open_hours": 24,
@@ -4745,13 +4745,13 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 127.4,
+          "age_h": 130.9,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "127.4h waiting for gates to start",
+            "reason": "130.9h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 127.4
+              "no_gates": 130.9
             },
             "qa_fails": 0,
             "pushes": 1
