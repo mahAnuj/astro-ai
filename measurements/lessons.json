@@ -1,17 +1,8 @@
 {
- "generated_at": "2026-12-08T21:37:03Z",
+ "generated_at": "2026-12-08T23:14:28Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 804,
-    "at": "2026-11-08T23:04:03Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/804#issuecomment-6728402249",
-    "summary": "QA: FAIL \u2014 verified at `a8ffaeefa3e2e6c3332f2f8621caf4ddb66a38e3` Round 1 (independent dispatch, qa:in-cycle). Tree exits 0, 16 tests + 10 rows pass, each row red for the right reason, 10/10 caught by the scoped sweep (CONTROL not certifiable: #803 time-windowed failure). FAILS: (1) 'https://api.gro",
-    "themes": [
-     "tests"
-    ]
-   },
    {
     "number": 804,
     "at": "2026-11-08T23:27:38Z",
@@ -789,29 +780,22 @@
     "kind": "loop-idle",
     "level": "amber",
     "title": "Build lane idle 77% of the last 7d",
-    "detail": "129.6h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "detail": "129.5h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    },
    {
     "kind": "loop-starved",
     "level": "amber",
-    "title": "3 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-08T14:03, 2026-12-08T16:01, 2026-12-08T20:19. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
-    "where": "/admin/ops"
-   },
-   {
-    "kind": "outbox-noise",
-    "level": "amber",
-    "title": "Loop comment noise rose: duplicate rate 2.4% -> 3.8%",
-    "detail": "418 loop comments in the last 7d against 700 the window before; busiest threads #1437 (24), #1133 (20), #1107 (18). 18 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "2 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-08T16:01, 2026-12-08T20:19. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
   "grounding": 26,
-  "tests": 19,
   "regression": 19,
+  "tests": 18,
   "copy": 9,
   "tokens": 9,
   "i18n": 9,
