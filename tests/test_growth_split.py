@@ -433,3 +433,24 @@ def test_a_fresh_issue_is_created_once_and_every_file_lands_on_it(tmp_path):
     creates = [c for c in gh.calls if "-X" in c and any(a.endswith("/issues") for a in c)]
     posts = [c for c in gh.calls if "-X" in c and any(a.endswith("/issues/99/comments") for a in c)]
     assert len(creates) == 1 and len(posts) == 3
+
+
+def test_no_eligible_growth_issue_falls_back_to_other_work():
+    """Owner, 2026-12-08 (docs/decisions/2026-12-08-growth-fallback.md): with must_pick_growth
+    true and no eligible growth issue, the loop builds the best eligible OTHER item. Between
+    2026-12-06 and 12-08 sixteen cycles in a row built nothing, because the build prompt said
+    only "the top item is a growth issue" and the ranking left the other side as "nothing
+    urgent". The fallback must be in the prompt the cycle actually sends, not only in the
+    project-manager's definition, which already had a weaker form of it."""
+    build = (ROOT / ".claude" / "commands" / "agent-cycle" / "build.md").read_text()
+    step2 = build.split("## Step 2")[1].split("## Step 3")[0]
+    prompt = step2.split('prompt="""')[1].split('""")')[0]
+    assert "RANK THE BEST ELIGIBLE OTHER ITEM" in prompt, "the ranking prompt must carry the fallback"
+    assert "never gates them" in prompt, "urgency must not gate the other side"
+    assert "build the" in step2 and "best eligible OTHER item" in step2, \
+        "the cycle itself must build the other item, not stop"
+    pm = (ROOT / ".claude" / "agents" / "project-manager.md").read_text()
+    assert "same rigour as a" in pm and "it never gates them" in pm
+    claude_md = (ROOT / "CLAUDE.md").read_text()
+    assert "best eligible OTHER issue is built, never nothing" in claude_md
+    assert (ROOT / "docs" / "decisions" / "2026-12-08-growth-fallback.md").exists()
