@@ -202,6 +202,18 @@ jobs:
           prompt: |
             /prioritise
 
+            DISPATCH project-manager IN THE FOREGROUND AND WAIT FOR IT (2026-12-08).
+            When prioritise.md says to dispatch project-manager, call the Agent tool
+            with `run_in_background: false`, wait for its full report, and write
+            /tmp/report.md BEFORE your turn ends. Never end your turn while a
+            sub-agent is still running: this job ends with your turn and the
+            sub-agent dies with it. That failed this loop four Sundays running (15,
+            22, 29 Nov, 6 Dec: "the project-manager agent is running in the
+            background ... I don't have any results yet", 2 turns, no report), so
+            delivered issues stayed open and the build loop stood down on them for
+            a week. If a dispatch comes back without a result, do its work yourself
+            under the project-manager definition rather than ending empty.
+
             Follow .claude/commands/prioritise.md and the project-manager agent
             definition exactly.
 

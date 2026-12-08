@@ -853,10 +853,14 @@ jobs:
           # written BEFORE the dispatch and keyed on the head SHA, so a re-run
           # on the same commit never wakes it twice; a new commit earns one.
           # Before the "already labelled" exit below, which a push survives.
-          woke=$(gh api "repos/$GH_REPO/issues/$PR_NUMBER/comments?per_page=100" \
-                   --jq "[.[] | select(.user.login == \"github-actions[bot]\")
-                              | select(.body | startswith(\"agent-merge: chief woken at $PR_SHA\"))] | length" \
-                   2>/dev/null || echo unreadable)
+          # Every page (#1288): one page of 100 hid a marker on a long thread, so
+          # chief was woken again on each run. One id per matching comment, counted
+          # once across pages; a failed read prints "unreadable", never 0.
+          woke=$( { gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments?per_page=100" \
+                     --jq ".[] | select(.user.login == \"github-actions[bot]\")
+                              | select(.body | startswith(\"agent-merge: chief woken at $PR_SHA\")) | .id" \
+                     2>/dev/null || echo FAILED; } \
+                  | awk '/^FAILED$/ {bad=1; next} NF {n++} END {if (bad) print "unreadable"; else print n+0}')
           case "$woke" in
             0)
               if gh pr comment "$PR_NUMBER" --repo "$GH_REPO" \
