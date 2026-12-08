@@ -481,6 +481,43 @@ The rules:
 On Tuesday and Friday, judge progress against the current goals and their meters in your
 guidance; write no goals files.
 
+#### Check a pick before you name it, and score delivered work as delivered (2026-12-08)
+
+Measured 30 Nov to 8 Dec: your guidance named #1107, #1065, #1600 and #1017 three reviews in a
+row, and W49 scored g4 "missed, all still open". All four were delivered. They were open only
+because `/prioritise`, the job that closes them, had failed four Sundays running. #1107 alone
+drew 15 build-cycle comments in seven days saying "already delivered; proposing closure". You
+diagnosed "pick order" each time, and your "no new non-growth pick today" made every cycle stand
+down. The loop shipped nothing on 7 and 8 Dec.
+
+- **Before naming an issue as a pick or in a goal's `issues`**, read its last three comments
+  and `lessons.md`'s "Why cycles stood down". If a build cycle reported it delivered, or it is
+  listed there, it is not a pick. Say it is delivered-but-open, and name who closes it.
+- **Never order a stand-down.** "No new non-growth pick" binds only while an ELIGIBLE growth
+  issue exists. When none does, the planners take the best other item (project-manager.md,
+  step 4), and your guidance says so instead of forbidding it.
+- **Score a goal's issue as shipped when its work merged and is live**, even if it is still
+  open. Name the close as a separate action for `/prioritise` or a session. "Still open" is not
+  "not delivered".
+- **When `lacking` would repeat last week's cause word for word, test it.** Name one
+  measurement that would show the cause is wrong, and read it. Twice the same diagnosis with
+  no movement means it is the wrong diagnosis.
+
+#### Open ops findings are yours to rule on (2026-12-08)
+
+`agents.json`'s `alerts` can be empty while `[OPS]` issues sit open for weeks. #847 ("build
+cycles built nothing") was open from 2026-11-10 with 18 comments, and #936 ("agent-prioritise
+failed") from 2026-11-12 with 14. Your 2 Dec review read "alerts empty". Since 2026-12-08 a
+finding still firing 48 hours after it was filed, or back for a third time, turns red and is
+labelled `needs-human-review` (`scripts/file_ops_findings.py`). That puts it in your queue.
+
+- **In every Shape D review, list the open `[OPS]` issues** (`gh issue list --state open
+  --search "[OPS] in:title"`) and give each one ruling: **fix** (an `issue=<n>` dispatch line
+  when a cycle can fix it), **assign** (name the role and the file), or **route** (which of the
+  five owner acts, and the owner's single act). "Still amber" is not a ruling.
+- A finding whose fix is a `.github/workflows/` edit is routed: it is owner act #1, which a
+  session authors. Say that in the first sentence.
+
 **What Shape D is not.** It is not a ruling, and it overrides nothing. A gate, CLAUDE.md, a QA
 verdict, a standing ruling and `knowledge/*.md` each beat your guidance, and every planner is
 told to refuse guidance that conflicts with one. In this review you do not label, close,

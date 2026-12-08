@@ -119,7 +119,11 @@ unstarted issue of the same or lower priority -- finish it, or say exactly which
 closed 'cannot do' list in agent-cycle.md Step 4 still blocks it.
 THE 60/40 GROWTH SPLIT (owner, 2026-11-19): run python3 scripts/growth_split.py first and follow
 'The 60/40 growth split' in your definition -- when must_pick_growth is true the top item is a
-growth issue, unless production is broken. Quote today's split in your answer.""")
+growth issue, unless production is broken. Quote today's split in your answer.
+WHEN NO GROWTH ISSUE IS ELIGIBLE (step 4 of that section): check the top ten open non-growth
+issues for real, in priority order, and rank the first that passes. "Nothing to build" needs those
+ten listed, each with the check it failed. Never stand down on chief's guidance alone, and skip
+any issue lessons.md lists under "Why cycles stood down".""")
 ```
 
 Take its top item. Never queue work another loop is already doing — check `AGENT_STATUS.md` and

@@ -114,6 +114,9 @@ permission from the top-level session to the loop. What has NOT changed:
   *"split everyday work into 60% growth and 40% other work ... CEO should monitor if weekly goals
   are met"*). `project-manager` runs `scripts/growth_split.py` before every ranking and picks a
   growth issue when `must_pick_growth` says so; production breakage is exempt and goes first.
+  **When no growth issue is eligible, the cycle takes the best non-growth item, after checking
+  the top ten for real; it never stands down on guidance alone** (2026-12-08: more than 50 empty
+  cycles from 30 Nov to 8 Dec).
   `chief`'s **Sunday** review (weeks are Mon–Sun, IST) posts weekly, monthly and quarterly goals
   on the `weekly-goals` issue; `/admin/ops` meters them.
   `docs/decisions/2026-11-19-growth-goals-and-split.md`.

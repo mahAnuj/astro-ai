@@ -74,7 +74,8 @@ class FakeGh:
             # The API's own `creator=` filter, honoured as GitHub does: drop it
             # from the URL and every author's issue comes back.
             m = re.search(r"[?&]creator=([^&]+)", args[2])
-            return "\n".join(json.dumps({"number": k, "body": v["body"]})
+            return "\n".join(json.dumps({"number": k, "body": v["body"], "labels": v["labels"],
+                                         "created_at": v.get("created_at", "")})
                              for k, v in self.issues.items() if m is None or v["by"] == m.group(1))
         raise AssertionError(args)
 
@@ -206,3 +207,45 @@ def test_a_red_finding_is_filed_at_priority_high():
     fo.carry(gh, REPO, [F(kind="loop-broken", level="red", title="agent-work failed 3 runs")], "t1")
     (i,) = gh.issues.values()
     assert "priority:high" in i["labels"]
+
+
+# --- escalation (2026-12-08) -----------------------------------------------------------------
+
+from datetime import datetime, timezone   # noqa: E402
+
+NOW = datetime(2026, 12, 8, 12, 0, tzinfo=timezone.utc)
+
+
+def test_an_amber_finding_still_firing_after_48h_turns_red_and_joins_chiefs_queue():
+    """#847 sat amber from 2026-11-10 with 18 amber/cleared comments and nobody acted."""
+    gh = FakeGh()
+    fo.carry(gh, REPO, [F()], "t1", now_dt=NOW)
+    (n,) = gh.issues
+    gh.issues[n]["created_at"] = "2026-12-06T11:00:00Z"            # 49h before NOW
+    s = fo.carry(gh, REPO, [F()], "t2", now_dt=NOW)
+    i = gh.issues[n]
+    assert s["updated"] == 1 and "Escalated to RED: open 2d 1h" in i["comments"][-1]
+    assert "needs-human-review" in i["labels"] and "priority:high" in i["labels"]
+    assert "priority:medium" not in i["labels"]
+
+
+def test_a_finding_back_for_the_third_time_escalates_even_when_young():
+    gh = FakeGh()
+    for t in ("t1", "c1", "t2", "c2"):
+        fo.carry(gh, REPO, [] if t.startswith("c") else [F()], t, now_dt=NOW)
+    (n,) = gh.issues
+    gh.issues[n]["created_at"] = "2026-12-08T10:00:00Z"
+    fo.carry(gh, REPO, [F()], "t3", now_dt=NOW)
+    assert "back 2 times after clearing" in gh.issues[n]["comments"][-1]
+    assert "needs-human-review" in gh.issues[n]["labels"]
+
+
+def test_a_young_finding_that_returned_once_stays_amber():
+    gh = FakeGh()
+    for t in ("t1", "c1"):
+        fo.carry(gh, REPO, [] if t.startswith("c") else [F()], t, now_dt=NOW)
+    (n,) = gh.issues
+    gh.issues[n]["created_at"] = "2026-12-08T10:00:00Z"
+    fo.carry(gh, REPO, [F()], "t2", now_dt=NOW)
+    assert "Escalated" not in gh.issues[n]["comments"][-1]
+    assert "needs-human-review" not in gh.issues[n]["labels"]

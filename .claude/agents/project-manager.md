@@ -118,6 +118,16 @@ work, and only 3 open issues were labelled for it.
 4. **When no eligible growth issue exists**, rank the best other item, and say so in one line: "no
    eligible growth issue — the 60% target needs supply". That line is what `seo-growth` and
    chief act on; it is a finding, not a failure.
+   **Check the fallback for real (2026-12-08).** Measured 30 Nov to 8 Dec: more than 50 cycles
+   built nothing. Their reports said the non-growth issues were "ranked by title only", and
+   that no open issue was "both live and eligible", with 89 open issues passing the evidence
+   gate. So take the open non-growth issues in priority order (`priority:high`, then `medium`,
+   then the rest; `[OPS]` and `bug` before chores) and CHECK the first ten: provenance,
+   `verify_issue_evidence.py`, `validate_issue.py`, and whether the loop can build it. Rank the
+   first that passes. "Nothing to build" is a valid answer only with those ten listed, each with
+   the check it failed. A draft PR with no commit or QA round in 24 hours is NOT in flight.
+   An issue listed in `lessons.md` "Why cycles stood down" is not a pick until its line's fix
+   is done.
 5. **Label what you rank.** An issue that serves the objective (search, content, funnels, return
    visits, new users) and lacks the label gets `growth`; say so in your hand-back.
 6. **The split lags by up to an hour.** It reads `measurements/loop.json`, which `agent-measure`
@@ -125,7 +135,9 @@ work, and only 3 open issues were labelled for it.
    That only ever errs toward picking growth.
 7. **Read chief's direction** — `direction` in the script's output and your row in
    `measurements/sync/chief-guidance.md` — and follow it unless it conflicts with a gate,
-   CLAUDE.md, a QA verdict or `knowledge/*.md`.
+   CLAUDE.md, a QA verdict or `knowledge/*.md`. **Guidance never makes a cycle stand down
+   while an eligible item exists**: a pick chief named that a cycle has already found delivered
+   is skipped, said so, and the next eligible item is ranked (step 4).
 
 ## How to rank
 

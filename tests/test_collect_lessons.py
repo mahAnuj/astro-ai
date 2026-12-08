@@ -208,3 +208,30 @@ def test_a_trusted_title_is_printed_as_one_plain_line():
     out = cl.safe_title(raw)
     assert "\n" not in out and not any(ch in out for ch in "`*<>[]#")
     assert len(cl.safe_title("x" * 500)) == 100
+
+
+# --- stand-downs (2026-12-08) ----------------------------------------------------------------
+
+def test_an_issue_cycles_keep_standing_down_on_becomes_a_lesson_with_its_fix():
+    """30 Nov - 8 Dec: 50+ empty cycles wrote 'already delivered; proposing closure' on chief's
+    picks, and the ledger learned nothing from them."""
+    rows = [C(1107, "agent-cycle 2026-11-05: already delivered; proposing closure, not closing.",
+              at=f"2026-11-0{d}T0{h}:00:00Z") for d, h in ((3, 1), (4, 2), (5, 3))]
+    rows += [C(1437, "This cycle built nothing: the work is a .github/workflows/ edit (owner act #1).",
+               at=f"2026-11-0{d}T05:00:00Z") for d in (3, 4, 5)]
+    rows += [C(1748, "built nothing, needs-evidence", at="2026-11-05T06:00:00Z")]          # once: below the bar
+    rows += [C(999, "already delivered", at="2026-10-20T00:00:00Z")]                       # outside 7 days
+    rows += [C(1107, "already delivered", user="drive-by")]                                 # not the loop
+    doc = collect(FakeGh(comments=rows))
+    sd = doc["stand_downs"]
+    assert [(r["number"], r["count"], r["reason"]) for r in sd["by_issue"]] == [
+        (1107, 3, "already delivered"), (1437, 3, "needs a workflow edit")]
+    md = cl.render(doc)
+    assert "## Why cycles stood down (last 7 days): act on these" in md
+    assert "- #1107: 3 cycles stood down on it (already delivered) — close it with evidence" in md
+    assert "#1748" not in md.split("## Why cycles stood down")[1].split("## Our errors")[0]
+
+
+def test_an_ordinary_comment_is_not_a_stand_down():
+    doc = collect(FakeGh(comments=[C(5, "QA: PASS — verified at abc", at=f"2026-11-0{d}T01:00:00Z") for d in (3, 4, 5)]))
+    assert doc["stand_downs"]["by_issue"] == [] and doc["stand_downs"]["comments"] == 0
