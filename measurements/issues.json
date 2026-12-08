@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T21:26:42Z",
+  "generated_at": "2026-12-08T23:04:49Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 145,
+  "open": 146,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 52,
@@ -17,13 +17,13 @@
     "CORPUS": 4,
     "RETRIEVAL": 3,
     "CHORE": 3,
+    "FESTIVALS": 2,
     "AGENT-MEASURE": 2,
     "MATCHING": 2,
     "NUMEROLOGY": 2,
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "FESTIVALS": 1,
     "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
@@ -33,7 +33,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 45,
+    "untyped": 46,
     "bug": 31,
     "enhancement": 29,
     "chore": 26,
@@ -41,13 +41,28 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 91,
+    "unset": 92,
     "medium": 26,
     "high": 17,
     "low": 11
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1764,
+      "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
+      "ask": "",
+      "area": "FESTIVALS",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "provenance:trusted"
+      ],
+      "created": "2026-12-08T23:03:09Z",
+      "updated": "2026-12-08T23:03:09Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1761,
       "title": "QA follow-up: minor items from PR #1753",
@@ -89,10 +104,12 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
-        "provenance:trusted"
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-08T20:15:11Z",
-      "updated": "2026-12-08T20:15:11Z",
+      "updated": "2026-12-08T23:03:07Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2387,9 +2404,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-08T21:26:42Z",
+    "generated_at": "2026-12-08T23:04:49Z",
     "window_days": 28,
-    "open_now": 145,
+    "open_now": 146,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2790,12 +2807,12 @@
       },
       {
         "date": "2026-12-08",
-        "opened": 5,
+        "opened": 6,
         "closed": 6,
-        "net": -1,
-        "open_end": 145,
+        "net": 0,
+        "open_end": 146,
         "opened_by": {
-          "loop": 5
+          "loop": 6
         },
         "closed_by": {
           "owner": 6
@@ -4458,7 +4475,7 @@
           ]
         },
         "28d": {
-          "merged": 320,
+          "merged": 317,
           "median_h": 0.5,
           "p90_h": 8.5,
           "max_h": 154.6,
@@ -4752,13 +4769,13 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 148.4,
+          "age_h": 150.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "148.4h waiting for gates to start",
+            "reason": "150.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 148.4
+              "no_gates": 150.0
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4767,14 +4784,21 @@
         {
           "number": 1753,
           "title": "agent-measure: wire the four built-but-uncalled exports (#1437, #953, #1534, #1448)",
-          "age_h": 5.8,
+          "age_h": 7.5,
           "waiting_on": "chief (trust boundary)",
           "why": null
         },
         {
           "number": 1755,
           "title": "Unstall the loop: rigorous non-growth fallback, chief checks its picks, ops findings escal",
-          "age_h": 5.5,
+          "age_h": 7.2,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 1763,
+          "title": "Vasant Panchami /festivals copy: drop five ruled-out sentences (#1758)",
+          "age_h": 0.6,
           "waiting_on": "merge",
           "why": null
         }

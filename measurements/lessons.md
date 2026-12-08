@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-08T21:37:03Z)
+# Lessons — last 30 days (generated 2026-12-08T23:14:28Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -16,19 +16,18 @@ deterministic, no LLM.
 - **performance** — 3 QA FAIL(s): #815, #1590
 - **regression** — 19 QA FAIL(s): #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
 - **security** — 8 QA FAIL(s): #841, #846, #1000, #1150, #1162, #1167, #1169
-- **tests** — 19 QA FAIL(s): #713, #804, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
+- **tests** — 18 QA FAIL(s): #713, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
 - **tokens** — 9 QA FAIL(s): #815, #841, #846, #913, #1000, #1105, #1173, #1210
 
 ## Our errors
 
-- QA FAIL verdicts: 79
+- QA FAIL verdicts: 78
 - reverted commits on main: 0
 - failed verify-production runs: 12
-- ops findings now: 4
+- ops findings now: 3
   - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
   - [amber] loop-idle: Build lane idle 77% of the last 7d
-  - [amber] loop-starved: 3 of the last 4 build cycles built nothing
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 2.4% -> 3.8%
+  - [amber] loop-starved: 2 of the last 4 build cycles built nothing
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
