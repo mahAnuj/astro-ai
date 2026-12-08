@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T22:59:19Z",
+  "generated_at": "2026-12-08T00:28:34Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 146,
@@ -447,7 +447,7 @@
         "growth"
       ],
       "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-07T04:12:50Z",
+      "updated": "2026-12-08T00:27:56Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2415,28 +2415,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-07T22:59:19Z",
+    "generated_at": "2026-12-08T00:28:34Z",
     "window_days": 28,
     "open_now": 146,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-10",
-        "opened": 7,
-        "closed": 11,
-        "net": -4,
-        "open_end": 107,
-        "opened_by": {
-          "audit": 1,
-          "loop": 5,
-          "ops": 1
-        },
-        "closed_by": {
-          "close-on-evidence": 7,
-          "prioritise": 3,
-          "owner": 1
-        }
-      },
       {
         "date": "2026-11-11",
         "opened": 12,
@@ -2832,6 +2815,15 @@
         "open_end": 146,
         "opened_by": {},
         "closed_by": {}
+      },
+      {
+        "date": "2026-12-08",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 146,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -2892,31 +2884,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 503,
-        "closed_at": "2026-11-10T08:55:08Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 560,
-        "closed_at": "2026-11-10T08:55:11Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 580,
-        "closed_at": "2026-11-10T08:55:13Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 582,
-        "closed_at": "2026-11-10T20:14:55Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 583,
-        "closed_at": "2026-11-10T18:03:13Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 584,
         "closed_at": "2026-11-11T00:03:16Z",
         "closer": "close-on-evidence"
@@ -2932,18 +2899,8 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 605,
-        "closed_at": "2026-11-10T21:36:10Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 666,
         "closed_at": "2026-11-25T17:51:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 713,
-        "closed_at": "2026-11-10T05:14:40Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2957,29 +2914,14 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 716,
-        "closed_at": "2026-11-10T12:29:51Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 735,
         "closed_at": "2026-11-11T02:43:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 759,
-        "closed_at": "2026-11-10T21:40:21Z",
         "closer": "close-on-evidence"
       },
       {
         "number": 819,
         "closed_at": "2026-11-11T22:10:24Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 826,
-        "closed_at": "2026-11-10T17:10:40Z",
-        "closer": "owner"
       },
       {
         "number": 835,
@@ -2989,11 +2931,6 @@
       {
         "number": 838,
         "closed_at": "2026-11-18T16:04:29Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 843,
-        "closed_at": "2026-11-10T16:43:27Z",
         "closer": "close-on-evidence"
       },
       {
@@ -4514,9 +4451,9 @@
           ]
         },
         "28d": {
-          "merged": 331,
+          "merged": 330,
           "median_h": 0.5,
-          "p90_h": 7.4,
+          "p90_h": 8.1,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4635,12 +4572,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-10",
-          "merged": 17,
-          "median_h": 0.4,
-          "max_h": 5.0
-        },
         {
           "date": "2026-11-11",
           "merged": 18,
@@ -4802,19 +4733,25 @@
           "merged": 0,
           "median_h": null,
           "max_h": null
+        },
+        {
+          "date": "2026-12-08",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 125.9,
+          "age_h": 127.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "125.9h waiting for gates to start",
+            "reason": "127.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 125.9
+              "no_gates": 127.4
             },
             "qa_fails": 0,
             "pushes": 1
