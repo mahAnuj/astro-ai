@@ -166,7 +166,8 @@
     } catch (err) { /* analytics must never break the page */ }
     window.gtag('config', cfg.ga4, gaCfg);
     // hx-boost swaps pages without reloading this script.
-    document.addEventListener('htmx:pushedIntoHistory', function () { syncLocation(); });
+    // (The listener is handed an Event; syncLocation reads only a string url.)
+    document.addEventListener('htmx:pushedIntoHistory', syncLocation);
     // #1771: that listener runs AFTER history.pushState, and GA4's own history-
     // change page_view is hooked on pushState, so on its own it left a window in
     // which GA4 could read /ask?q=<question> or /panchang?city=<place>. Set
@@ -197,9 +198,11 @@
     // Back/forward restores a URL with no pushState call and no htmx event at all
     // (location is already the restored URL when popstate fires). Registered by this
     // file, before gtag.js has loaded, so it runs ahead of GA4's own listener.
-    window.addEventListener('popstate', function () {
-      try { syncLocation(); } catch (err) { /* analytics must never break the page */ }
-    });
+    try {
+      window.addEventListener('popstate', function () {
+        try { syncLocation(); } catch (err) { /* analytics must never break the page */ }
+      });
+    } catch (err) { /* analytics must never break the page */ }
   }
 
   // ── Microsoft Clarity bootstrap ──────────────────────────────────────
