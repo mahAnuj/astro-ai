@@ -41,10 +41,10 @@ _DRIVER = r"""
 const fs = require('fs'), vm = require('vm');
 const src = fs.readFileSync(process.argv[2], 'utf8');
 const spec = JSON.parse(fs.readFileSync(0, 'utf8'));
-const calls = [], listeners = [];
+const calls = [], listeners = [], winListeners = [], histCalls = [], autoHits = [];
 const ctx = { URL, console };
 ctx.window = ctx;
-ctx.BHAGYA_ANALYTICS_CONFIG = { ga4: 'G-TEST', clarity: '' };
+ctx.BHAGYA_ANALYTICS_CONFIG = { ga4: spec.ga4 === undefined ? 'G-TEST' : spec.ga4, clarity: '' };
 const loc = { origin: spec.origin, href: spec.origin + spec.path };
 Object.defineProperty(loc, 'pathname', { get: () => new URL(loc.href).pathname });
 ctx.location = loc;
@@ -54,27 +54,116 @@ ctx.document = {
   createElement: () => ({}), head: { appendChild() {} },
   getElementsByTagName: () => [], getElementById: () => null,
 };
+// #1771: a stub History. Like the real one it moves `location` when a URL is given
+// (same origin only), and it records every call so a test can see that the page's own
+// navigation still ran with the arguments, `this` and return value it was given.
+ctx.history = {};
+const origHist = {};
+for (const name of ['pushState', 'replaceState']) {
+  origHist[name] = ctx.history[name] = function (state, title, url) {
+    histCalls.push({ name, thisIsHistory: this === ctx.history, argc: arguments.length,
+                     url: url === undefined ? '<undefined>' : url === null ? '<null>' : String(url) });
+    if (url !== undefined && url !== null) {
+      const next = new URL(url, loc.href);
+      if (next.origin === loc.origin) loc.href = next.href;
+    }
+    return 'ret-' + name;
+  };
+}
+ctx.addEventListener = (t, f) => winListeners.push([t, f]);
+ctx.removeEventListener = (t, f) => {
+  const i = winListeners.findIndex(l => l[0] === t && l[1] === f);
+  if (i >= 0) winListeners.splice(i, 1);
+};
+const seen = () => (ctx.dataLayer || []).map(a => Array.prototype.slice.call(a));
+// What GA4 would send as page_location for a hit raised right now: the last
+// page_location in a `config` or `set` command, else the real URL.
+const effective = () => {
+  let v = loc.href;
+  for (const c of seen()) {
+    if (c[0] === 'config' && c[2] && c[2].page_location) v = c[2].page_location;
+    if (c[0] === 'set' && c[1] && c[1].page_location) v = c[1].page_location;
+  }
+  return v;
+};
+// A GA4 mimic: gtag.js hooks history.pushState/replaceState and popstate and raises
+// its automatic history-change page_view, reading the URL SYNCHRONOUSLY (the worst
+// case). It loads async, so by default it is installed AFTER analytics.js has run;
+// `gaFirst` installs the history hooks before it. Its popstate listener is always
+// registered after ours (we append the gtag <script>, so it cannot run before us).
+function installGa4History() {
+  for (const name of ['pushState', 'replaceState']) {
+    const orig = ctx.history[name];
+    ctx.history[name] = function () {
+      const r = orig.apply(this, arguments);
+      autoHits.push({ kind: name, href: loc.href, effective: effective() });
+      return r;
+    };
+  }
+}
+function installGa4Popstate() {
+  ctx.addEventListener('popstate', () =>
+    autoHits.push({ kind: 'popstate', href: loc.href, effective: effective() }));
+}
+if (spec.gaFirst) installGa4History();
 vm.createContext(ctx);
 vm.runInContext(src, ctx);
-// The real gtag pushes into dataLayer; read it back as the sequence of calls.
-const seen = () => (ctx.dataLayer || []).map(a => Array.prototype.slice.call(a));
-const out = { thrown: [] };
+// Taken before the GA4 mimic hooks history, so it is analytics.js's doing alone.
+const unwrapped = ['pushState', 'replaceState'].map(n => ctx.history[n] === origHist[n]);
+if (!spec.gaFirst) installGa4History();
+installGa4Popstate();
+if (spec.gtagThrowsOnSet) {
+  const real = ctx.gtag;
+  ctx.gtag = function (cmd) { if (cmd === 'set') throw new Error('gtag exploded'); return real.apply(this, arguments); };
+}
+const out = { thrown: [], listenerErrors: [] };
+// A DOM dispatches to every listener and swallows a throw in one; mirror that.
+const fire = (list, type) => {
+  for (const [t, f] of list.slice())
+    if (t === type) { try { f({}); } catch (e) { out.listenerErrors.push(String(e)); } }
+};
 try {
   out.initial = seen();
+  out.unwrapped = unwrapped;
   if (spec.navigateTo) {
     loc.href = spec.origin + spec.navigateTo;
-    if (!spec.noHistoryEvent)
-      for (const [t, f] of listeners) if (t === 'htmx:pushedIntoHistory') f({});
+    if (!spec.noHistoryEvent) fire(listeners, 'htmx:pushedIntoHistory');
     out.afterNav = seen();
-    if (!spec.noHistoryEvent)
-      for (const [t, f] of listeners) if (t === 'htmx:pushedIntoHistory') f({});
+    if (!spec.noHistoryEvent) fire(listeners, 'htmx:pushedIntoHistory');
     out.afterSecondNav = seen();
   }
+  // #1771: navigations done the way a browser and htmx do them, in htmx's order:
+  // beforeHistoryUpdate, history.pushState, pushedIntoHistory. `popstate` moves
+  // location first, then fires the window listeners.
+  out.afterNavs = [];
+  for (const nav of (spec.navs || [])) {
+    const to = nav.to;
+    if (nav.via === 'popstate') {
+      loc.href = new URL(to, loc.href).href;
+      fire(winListeners, 'popstate');
+    } else {
+      const name = nav.via === 'replace' ? 'replaceState' : 'pushState';
+      let arg = to;
+      if (nav.urlKind === 'omit') arg = undefined;
+      else if (nav.urlKind === 'null') arg = null;
+      else if (nav.urlKind === 'URL') arg = new URL(to, loc.href);
+      else if (nav.urlKind === 'about') arg = 'about:blank';
+      if (nav.via === 'push') fire(listeners, 'htmx:beforeHistoryUpdate');
+      const args = nav.urlKind === 'omit' ? [{}, ''] : [{}, '', arg];
+      out.ret = ctx.history[name].apply(ctx.history, args);
+      if (nav.via === 'push') fire(listeners, 'htmx:pushedIntoHistory');
+    }
+    out.afterNavs.push(seen());
+  }
+  out.autoHits = autoHits;
+  out.histCalls = histCalls;
+  out.finalHref = loc.href;
   if (spec.trackAfterNav) {
     ctx.Analytics.track('ask_answered', { category: 'love', lang: 'en' });
     out.afterTrack = seen();
   }
   if (spec.pageView) { ctx.Analytics.pageView(); out.afterPageView = seen(); }
+  out.final = seen();
 } catch (e) { out.thrown.push(String(e)); }
 process.stdout.write(JSON.stringify(out));
 """
@@ -316,3 +405,110 @@ def test_referrer_carrying_the_unsubscribe_link_is_sent_without_it(tmp_path):
 @pytest.mark.parametrize("path", ["/unsubscribe", "/unsubscribe?c=x"])
 def test_unsubscribe_urls_without_pii_get_no_override(tmp_path, path):
     assert "page_location" not in _config(_run(tmp_path, path)["initial"])
+
+
+# ─── #1771: GA4's own history-change page_view fires on history.pushState ─────
+# Every earlier test sets `location.href` by hand and THEN calls our listener, i.e. it
+# models a world where our `gtag('set', {page_location})` always precedes any read by
+# GA4. A boosted submit does not: htmx calls history.pushState (location is now
+# /ask?q=...) and only afterwards raises htmx:pushedIntoHistory, and GA4's enhanced-
+# measurement history-change page_view is hooked on that same pushState. So the
+# question could be read by GA4 before syncLocation ran. These tests run a GA4 mimic
+# that reads the URL synchronously in its pushState/popstate hook (the worst case) and
+# assert the page_location it WOULD send. They show ordering only: what real GA4 does
+# with `set page_location` for its automatic hit is not something Node can show.
+
+ASK_DIRTY = f"/ask?q={QUESTION}&c=love"
+SENTINELS = ("relstionship", "unlikely", "Varanasi", "q=", "city=")
+
+
+def _clean_blob(out):
+    blob = json.dumps({"initial": out["initial"], "final": out["final"],
+                       "hits": [h["effective"] for h in out["autoHits"]]})
+    for s in SENTINELS:
+        assert s not in blob, (s, blob)
+
+
+def _sets(calls):
+    return [c for c in calls if c[0] == "set" and "page_location" in c[1]]
+
+
+@pytest.mark.parametrize("gafirst", [False, True])
+def test_boosted_ask_push_never_shows_the_question_to_ga4_history_hit(tmp_path, gafirst):
+    out = _run(tmp_path, "/ask", gaFirst=gafirst,
+               navs=[{"via": "push", "to": ASK_DIRTY}])
+    assert out["autoHits"][0]["href"] == f"{ORIGIN}{ASK_DIRTY}"   # the real URL is dirty
+    assert out["autoHits"][0]["effective"] == f"{ORIGIN}/ask?c=love"
+    _clean_blob(out)
+
+
+@pytest.mark.parametrize("gafirst", [False, True])
+def test_boosted_panchang_push_never_shows_the_city_to_ga4_history_hit(tmp_path, gafirst):
+    out = _run(tmp_path, "/panchang", gaFirst=gafirst,
+               navs=[{"via": "push", "to": f"/panchang?city={CITY}"}])
+    assert out["autoHits"][0]["effective"] == f"{ORIGIN}/panchang"
+    _clean_blob(out)
+
+
+def test_popstate_restore_of_an_ask_answer_is_clean(tmp_path):
+    """Back to /ask?q=... runs no htmx and no analytics.js code of ours except the
+    popstate listener. Then forward away again resets once."""
+    out = _run(tmp_path, "/kundli", navs=[{"via": "popstate", "to": ASK_DIRTY},
+                                          {"via": "popstate", "to": "/kundli"}])
+    assert out["autoHits"][0]["href"] == f"{ORIGIN}{ASK_DIRTY}"
+    assert out["autoHits"][0]["effective"] == f"{ORIGIN}/ask?c=love"
+    assert out["autoHits"][1]["effective"] == f"{ORIGIN}/kundli"
+    assert [c[1] for c in _sets(out["final"])] == [
+        {"page_location": f"{ORIGIN}/ask?c=love"}, {"page_location": f"{ORIGIN}/kundli"}]
+    _clean_blob(out)
+
+
+def test_replace_state_with_a_dirty_url_is_clean(tmp_path):
+    out = _run(tmp_path, "/ask", navs=[{"via": "replace", "to": ASK_DIRTY}])
+    assert out["autoHits"][0]["kind"] == "replaceState"
+    assert out["autoHits"][0]["effective"] == f"{ORIGIN}/ask?c=love"
+    _clean_blob(out)
+
+
+def test_leaving_a_dirty_page_resets_for_the_target_not_the_old_url(tmp_path):
+    out = _run(tmp_path, ASK_DIRTY, navs=[{"via": "push", "to": "/kundli"}])
+    assert out["autoHits"][0]["effective"] == f"{ORIGIN}/kundli"
+    _clean_blob(out)
+
+
+def test_a_plain_navigation_sends_no_set_at_all(tmp_path):
+    out = _run(tmp_path, "/kundli", navs=[{"via": "push", "to": "/learn/sade-sati/"}])
+    assert _sets(out["final"]) == []
+    assert out["autoHits"][0]["effective"] == f"{ORIGIN}/learn/sade-sati/"
+
+
+def test_a_dirty_push_sends_one_set_not_two(tmp_path):
+    """syncLocation(target) already `set` it, so the later pushedIntoHistory and
+    the next track() are no-ops: no extra traffic on the wire."""
+    out = _run(tmp_path, "/ask", navs=[{"via": "push", "to": ASK_DIRTY}],
+               trackAfterNav=True)
+    assert len(_sets(out["afterTrack"])) == 1, _sets(out["afterTrack"])
+
+
+@pytest.mark.parametrize("kind", ["omit", "null", "URL", "relative", "about"])
+def test_the_pages_own_history_call_is_passed_through_untouched(tmp_path, kind):
+    out = _run(tmp_path, "/kundli", navs=[{"via": "push", "to": "/learn/x/", "urlKind": kind}])
+    h = [c for c in out["histCalls"]]
+    assert len(h) == 1 and h[0]["name"] == "pushState" and h[0]["thisIsHistory"] is True
+    assert h[0]["argc"] == (2 if kind == "omit" else 3)
+    assert out["ret"] == "ret-pushState"
+    assert _sets(out["final"]) == []          # nothing was `set` for a non-page target
+
+
+def test_analytics_off_leaves_history_unwrapped(tmp_path):
+    out = _run(tmp_path, "/ask", ga4="", navs=[{"via": "push", "to": ASK_DIRTY}])
+    assert out["unwrapped"] == [True, True]
+    assert _sets(out["final"]) == []
+
+
+def test_a_gtag_that_throws_never_breaks_navigation(tmp_path):
+    out = _run(tmp_path, "/ask", gtagThrowsOnSet=True,
+               navs=[{"via": "push", "to": ASK_DIRTY}, {"via": "replace", "to": "/kundli"}])
+    assert [h["name"] for h in out["histCalls"]] == ["pushState", "replaceState"]
+    assert out["finalHref"] == f"{ORIGIN}/kundli"
+    assert out["ret"] == "ret-replaceState"
