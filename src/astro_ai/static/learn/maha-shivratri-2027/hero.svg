@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Maha Shivratri 2027: a night disc holding a thin waning crescent and a few
+     stars, inside a dashed ring. Purely illustrative: it states no date, time
+     or verdict. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Maha Shivratri 2027 — a night sky with a thin waning crescent and a few stars">
+  <defs>
+    <radialGradient id="aura-ms27" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#FAF6EF" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F1E7D8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FAF6EF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="night-ms27" cx="0.5" cy="0.45" r="0.65">
+      <stop offset="0%" stop-color="#2a2038"/>
+      <stop offset="100%" stop-color="#140F1C"/>
+    </radialGradient>
+    <mask id="crescent-ms27">
+      <rect width="320" height="320" fill="#000"/>
+      <circle cx="160" cy="160" r="46" fill="#fff"/>
+      <circle cx="176" cy="154" r="42" fill="#000"/>
+    </mask>
+  </defs>
+
+  <circle cx="160" cy="160" r="150" fill="url(#aura-ms27)"/>
+
+  <!-- Outer stars -->
+  <g fill="#9E2B25" opacity="0.4">
+    <circle cx="45"  cy="55"  r="1.5"/>
+    <circle cx="275" cy="70"  r="2"/>
+    <circle cx="55"  cy="260" r="1.5"/>
+    <circle cx="285" cy="245" r="1.5"/>
+    <circle cx="20"  cy="165" r="1"/>
+    <circle cx="300" cy="170" r="1"/>
+  </g>
+
+  <!-- Dashed ring -->
+  <circle cx="160" cy="160" r="118" fill="none" stroke="#9E2B25" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
+
+  <!-- Night disc -->
+  <circle cx="160" cy="160" r="104" fill="url(#night-ms27)"/>
+  <circle cx="160" cy="160" r="104" fill="none" stroke="#C8A44D" stroke-width="2" opacity="0.8"/>
+
+  <!-- Stars inside the disc -->
+  <g fill="#FAF6EF">
+    <circle cx="110" cy="105" r="1.8" opacity="0.9"/>
+    <circle cx="214" cy="112" r="1.4" opacity="0.8"/>
+    <circle cx="228" cy="176" r="1.8" opacity="0.9"/>
+    <circle cx="196" cy="226" r="1.4" opacity="0.7"/>
+    <circle cx="104" cy="196" r="1.4" opacity="0.8"/>
+    <circle cx="136" cy="238" r="1.2" opacity="0.7"/>
+    <circle cx="182" cy="92"  r="1.2" opacity="0.7"/>
+  </g>
+
+  <!-- Thin waning crescent -->
+  <rect width="320" height="320" fill="#FAF6EF" mask="url(#crescent-ms27)" opacity="0.95"/>
+
+  <!-- Label -->
+  <text x="160" y="296" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#78716c" letter-spacing="2">MAHA SHIVRATRI</text>
+</svg>
