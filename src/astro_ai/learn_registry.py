@@ -3277,6 +3277,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="holi-2027",
+        title="Holi 2027: Date, Holika Dahan, How It Is Reckoned, How It Is Kept",
+        summary="Holi 2027 is Monday, 22 March 2027 and Holika Dahan is the evening before, Sunday, 21 March 2027 (Drik Panchang, New Delhi). This page states both dates, how they are reckoned, which Purnima day is which, when the Purnima runs by this site's ephemeris and how the days are kept, with no time window for the fire.",
+        seo_title="Holi 2027: Date, 22 March and Holika Dahan",
+        seo_description="Holi 2027 is Monday, 22 March, with Holika Dahan on Sunday, 21 March (Drik Panchang, New Delhi). How the dates are reckoned and how they are kept.",
+        category="Life Questions",
+        hero_image="/static/learn/holi-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("maha-shivratri-2027", "vasant-panchami-2027", "makar-sankranti-2027"),
+        faqs=(
+            {
+                "q": "When is Holi in 2027?",
+                "a": "Holi 2027 is on Monday, 22 March 2027, as listed by Drik Panchang for New Delhi. It is the day of colours, the morning after the bonfire of Holika Dahan.",
+            },
+            {
+                "q": "When is Holika Dahan in 2027?",
+                "a": "Holika Dahan 2027 is on the evening of Sunday, 21 March 2027, as listed by Drik Panchang for New Delhi, the evening before Holi. Drik prints it against Phalguna Shukla Purnima.",
+            },
+            {
+                "q": "Is the Purnima on 21 or 22 March 2027?",
+                "a": "It touches both days. By this site's ephemeris the Purnima begins at about 18:22 IST on the Sunday and ends at about 16:14 IST on the Monday (computed here, not Drik Panchang's). By the sunrise rule the Purnima day is the Monday, and Drik Panchang lists the fire on the Sunday evening.",
+            },
+            {
+                "q": "Does this page give a Holika Dahan muhurat?",
+                "a": "No. This site has no sourced time window for the fire, so none is given. The only clock times here are the Purnima start and end and the sunset, computed on this site; a regional panchang for your city is the place to read a muhurat.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
