@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-09T05:19:48Z)
+# Lessons — last 30 days (generated 2026-12-09T17:38:07Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -11,27 +11,34 @@ deterministic, no LLM.
 ## Repeated error themes: act on these
 
 - **copy** — 8 QA FAIL(s): #833, #841, #884, #960, #1000, #1077, #1590
-- **grounding** — 26 QA FAIL(s): #713, #815, #833, #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
-- **i18n** — 8 QA FAIL(s): #815, #875, #1057, #1150, #1511, #1708
-- **performance** — 3 QA FAIL(s): #815, #1590
-- **regression** — 19 QA FAIL(s): #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
+- **grounding** — 25 QA FAIL(s): #713, #833, #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
+- **i18n** — 6 QA FAIL(s): #875, #1057, #1150, #1511, #1708
+- **regression** — 18 QA FAIL(s): #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
 - **security** — 8 QA FAIL(s): #841, #846, #1000, #1150, #1162, #1167, #1169
 - **tests** — 18 QA FAIL(s): #713, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
-- **tokens** — 8 QA FAIL(s): #815, #841, #846, #913, #1000, #1105, #1173, #1210
+- **tokens** — 7 QA FAIL(s): #841, #846, #913, #1000, #1105, #1173, #1210
+
+## Why cycles stood down (last 7 days): act on these
+
+30 stand-down comments; reasons: already delivered 24, needs a workflow edit 3, fails the evidence check 2, other 1
+- #1107: 14 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
+- #1437: 3 cycles stood down on it (needs a workflow edit) — a session authors the workflow half; chief routes it
+
+Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 74
+- QA FAIL verdicts: 72
 - reverted commits on main: 0
 - failed verify-production runs: 12
 - ops findings now: 3
   - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
-  - [amber] loop-idle: Build lane idle 77% of the last 7d
-  - [amber] loop-starved: 2 of the last 4 build cycles built nothing
+  - [amber] loop-idle: Build lane idle 79% of the last 7d
+  - [amber] cycle-tokens: Claude tokens per merged PR rose 61% in 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 11, PENDING 23, UNSCOREABLE 5
+counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 11, PENDING 26, UNSCOREABLE 5
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
@@ -46,6 +53,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 11, PENDING 23, UNSCOREABLE 5
 - #782: OTHER — MET
 - #835: PENDING — pending — scoreable from 2026-12-14
 - #843: UNSCOREABLE — not scoreable from GA4/GSC
+- #1017: PENDING — pending — scoreable from 2026-12-26
 - #1066: PENDING — pending — scoreable from 2026-12-16; the metric needs an export that does not exist
 - #1069: PENDING — pending — scoreable from 2026-12-20
 - #1070: PENDING — pending — scoreable from 2026-12-25; blocked on a file nothing writes
@@ -70,8 +78,10 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 11, PENDING 23, UNSCOREABLE 5
 - #1409: OTHER — MET
 - #1411: PENDING — pending — scoreable from 2026-12-24
 - #1416: PENDING — pending — scoreable from 2026-12-24
+- #1430: PENDING — pending — scoreable from 2026-12-25
 - #1506: OTHER — MET, with a coverage caveat
 - #1571: PENDING — pending — scoreable from 2027-02-28
+- #1600: PENDING — pending — scoreable from 2026-12-30
 - #1606: PENDING — pending — scoreable from 2026-12-30
 - #1634: PENDING — pending — scoreable from 2027-01-01
 - #1637: PENDING — pending — scoreable from 2027-01-01
