@@ -205,6 +205,10 @@ def test_route_is_200_with_both_dates_weekdays_source_and_speakable_body(client)
     assert f"Holi is on {holi}" in text
     assert f"Holika Dahan, the bonfire the evening before, is on {dahan}" in text
     assert f"Holika Dahan is on {dahan}" in text
+    # The tithi at each morning's sunrise, pinned whole: the bare names also occur elsewhere on the
+    # page, so a swapped tithi in this sentence alone would pass the phrase check below.
+    assert ("the tithi at Sunday\u2019s sunrise is Shukla Chaturdashi, at Monday\u2019s sunrise it is "
+            "Purnima, and at Tuesday\u2019s sunrise it is Pratipada") in text
     for phrase in ("Phalguna Shukla Purnima", "purnimanta", "amanta", "fifteenth tithi",
                    "Shukla Chaturdashi", "Pratipada", "running at sunrise"):
         assert phrase in text, phrase
@@ -267,7 +271,7 @@ def test_neighbouring_days_are_named_by_weekday_only_and_no_year_list_is_printed
     assert set(re.findall(r"\b(\d{1,2}) March\b", text)) == {str(_holi().day), str(_dahan().day)}
 
 
-def test_customs_are_described_as_customs(client):
+def test_holi_customs_are_described_as_customs(client):
     text = _text(client)
     assert _STANDING in text
     # One mention each: the name Rangwali, the food, the story.
@@ -281,7 +285,7 @@ def test_customs_are_described_as_customs(client):
 
 
 @pytest.mark.parametrize("where", ["template", "registry"])
-def test_banned_phrases_are_absent(where, client):
+def test_holi_banned_phrases_are_absent(where, client):
     body = _visible_template_text() if where == "template" else _registry_text()
     assert not BANNED.search(body), BANNED.search(body).group(0)
     assert not BANNED_REASONS.search(body), BANNED_REASONS.search(body).group(0)
@@ -292,7 +296,7 @@ def test_banned_phrases_are_absent(where, client):
     assert "Phalguna" in rendered
 
 
-def test_registry_sentences_the_auditor_ruled_out_are_not_reused():
+def test_holi_registry_sentences_the_auditor_ruled_out_are_not_reused():
     for banned in ("victory of good over evil", "arrival of spring", "closes the winter",
                    "in the prescribed window", "traditionally applied", "levelling of age",
                    "the colours belong to", "Some keep a light fast",
@@ -301,7 +305,7 @@ def test_registry_sentences_the_auditor_ruled_out_are_not_reused():
         assert banned not in _registry_text()
 
 
-def test_the_entry_stays_out_of_the_llm_path():
+def test_holi_entry_stays_out_of_the_llm_path():
     a = _article()
     assert a.llm_summary == ""
     assert a.qa_status == "unaudited"
@@ -326,7 +330,7 @@ def test_faqs_state_the_registry_dates_and_the_muhurat_answer():
         assert "2026" not in f["a"] and "2028" not in f["a"]
 
 
-def test_page_links_the_hub_the_panchang_and_the_sibling_date(client):
+def test_holi_page_links_the_hub_the_panchang_and_the_sibling_date(client):
     html = _article_element(_page(client))
     for href in ("/festivals", "/panchang", "/learn/maha-shivratri-2027/"):
         assert f'href="{href}"' in html
