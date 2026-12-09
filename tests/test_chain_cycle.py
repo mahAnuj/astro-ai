@@ -317,7 +317,7 @@ class IdleGh(FakeGh):
 
     def __call__(self, args):
         url = next((a for a in args if a.startswith("repos/")), "")
-        if args[0] == "api" and "agent-work.yml/runs?status=completed&per_page=20" in url:
+        if args[0] == "api" and "agent-work.yml/runs?per_page=20" in url:
             return json.dumps({"workflow_runs": self.finished})
         if args[0] == "api" and "agent-work.yml/runs?status=completed&per_page=1" in url:
             return json.dumps({"workflow_runs": []})
@@ -416,3 +416,16 @@ def test_the_week_starts_with_a_burst_and_ends_at_the_ceiling():
 
 def test_a_reading_with_no_reset_time_is_judged_by_the_ceiling_alone():
     assert cc.quota_reason({**USAGE, "latest": {"seven_day": 0.65, "status": "allowed"}}, NOW) is None
+
+
+def test_the_idle_restart_sees_a_run_that_finished_a_minute_ago():
+    """2026-12-02 17:32-18:16Z: the `status=completed` listing lagged, an hours-old run came
+    back, and the lane restarted a minute after each empty cycle (9 in 44 minutes)."""
+    gh = IdleGh([_build("2026-11-06T11:52:00Z", "2026-11-06T11:59:00Z"),
+                 _build("2026-11-06T03:00:00Z", "2026-11-06T03:30:00Z")])
+    assert "1m ago" in cc.idle_reason(gh, REPO, USAGE, NOW)
+
+
+def test_a_newest_build_run_still_running_is_not_an_idle_lane():
+    run = {**_build("2026-11-06T11:50:00Z", "2026-11-06T11:59:00Z"), "status": "in_progress"}
+    assert "in_progress" in cc.idle_reason(IdleGh([run]), REPO, USAGE, NOW)

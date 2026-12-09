@@ -115,7 +115,9 @@ permission from the top-level session to the loop. What has NOT changed:
   are met"*). `project-manager` runs `scripts/growth_split.py` before every ranking and picks a
   growth issue when `must_pick_growth` says so; production breakage is exempt and goes first.
   **No eligible growth issue means the best eligible OTHER issue is built, never nothing**
-  (owner, 2026-12-08: *"do both 2 and 3"*; `docs/decisions/2026-12-08-growth-fallback.md`).
+  (owner, 2026-12-08: *"do both 2 and 3"*; `docs/decisions/2026-12-08-growth-fallback.md`). The
+  other side is probed, never ranked by title, and guidance alone never makes a cycle stand down
+  (`docs/decisions/2026-12-08-loop-unstall.md`).
   `chief`'s **Sunday** review (weeks are Mon–Sun, IST) posts weekly, monthly and quarterly goals
   on the `weekly-goals` issue; `/admin/ops` meters them.
   `docs/decisions/2026-11-19-growth-goals-and-split.md`.

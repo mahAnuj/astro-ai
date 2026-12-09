@@ -331,8 +331,14 @@ def gave_a_verdict(gh: Runner, repo: str, since: datetime) -> bool:
 
 
 def last_build_run(gh: Runner, repo: str) -> dict | None:
-    """The newest finished non-QA agent-work run, or None."""
-    out = gh(["api", f"repos/{repo}/actions/workflows/agent-work.yml/runs?status=completed&per_page=20"])
+    """The newest non-QA agent-work run, WHATEVER its status, or None.
+
+    NO `status=completed` FILTER (2026-12-08). That filtered listing lags a run
+    that has just finished by minutes, so it handed back a run from hours before
+    and the idle restart fired about a minute after each empty cycle: 9 empty
+    cycles in 44 minutes on 2026-12-02 (17:32-18:16Z), against a 240-minute
+    wait. The unfiltered list is newest-first; `idle_reason` reads its status."""
+    out = gh(["api", f"repos/{repo}/actions/workflows/agent-work.yml/runs?per_page=20"])
     for r in json.loads(out).get("workflow_runs") or []:
         if not (r.get("display_title") or "").startswith(QA_TITLE):
             return r
@@ -358,6 +364,8 @@ def idle_reason(gh: Runner, repo: str, usage: dict | None, now: datetime) -> str
     last = last_build_run(gh, repo)
     if last is None:
         return None
+    if last.get("status") not in (None, "completed"):
+        return f"the newest build run is {last.get('status')}"
     ended = _ts(last.get("updated_at") or last["run_started_at"])
     wait = IDLE_RESTART
     if not produced_something(gh, repo, _ts(last["run_started_at"])):

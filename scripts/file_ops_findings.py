@@ -44,7 +44,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Callable
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -102,7 +102,7 @@ def _set_priority(gh: Runner, repo: str, number: int, level: str) -> None:
 def open_findings(gh: Runner, repo: str) -> dict[str, dict]:
     """kind -> {number, state, cleared} for every open ops-finding issue."""
     raw = gh(["api", "--paginate", f"repos/{repo}/issues?state=open&creator={WRITER}&per_page=100",
-              "--jq", '.[] | select(.pull_request == null) | {number, body}'])
+              "--jq", '.[] | select(.pull_request == null) | {number, body, created_at, labels: [.labels[]?.name]}'])
     out: dict[str, dict] = {}
     for line in raw.splitlines():
         if not line.strip():
@@ -111,22 +111,60 @@ def open_findings(gh: Runner, repo: str) -> dict[str, dict]:
         m = _KIND.search(i.get("body") or "")
         if m and m.group(1) not in out:
             s = _STATE.search(i.get("body") or "")
-            out[m.group(1)] = {"number": i["number"], "state": s.group(1) if s else ""}
+            out[m.group(1)] = {"number": i["number"], "state": s.group(1) if s else "",
+                               "created_at": i.get("created_at") or "", "labels": i.get("labels") or []}
     return out
 
 
 def last_comment_state(gh: Runner, repo: str, number: int) -> tuple[str | None, bool]:
     """(the newest ops-state recorded in a comment, whether the newest marker is CLEARED)."""
+    state, cleared, _ = comment_history(gh, repo, number)
+    return state, cleared
+
+
+def comment_history(gh: Runner, repo: str, number: int) -> tuple[str | None, bool, int]:
+    """(newest ops-state, whether the newest marker is CLEARED, how many times the
+    finding RETURNED after a cleared marker)."""
     raw = gh(["api", "--paginate", f"repos/{repo}/issues/{number}/comments?per_page=100",
               "--jq", f'.[] | select(.user.login == "{WRITER}") | .body'])
-    state, cleared = None, False
+    state, cleared, returns = None, False, 0
     for body in raw.split("\x00") if "\x00" in raw else [raw]:
         for m in re.finditer(r"<!-- ops-state: (.*?) -->|" + re.escape(CLEARED), body):
             if m.group(0) == CLEARED:
                 cleared = True
             else:
+                if cleared:
+                    returns += 1
                 state, cleared = m.group(1), False
-    return state, cleared
+    return state, cleared, returns
+
+
+#: ESCALATION (owner, 2026-12-08: "yes go ahead"). An amber finding nobody acts on
+#: is noise with a timestamp: #847 ("build cycles built nothing") sat open from
+#: 2026-11-10 with 18 amber/cleared comments and #936 ("agent-prioritise failed")
+#: from 2026-11-12 with 14, while the loop shipped nothing on 7-8 Dec. A finding
+#: still firing ESCALATE_AFTER after its issue opened, or back for the
+#: ESCALATE_RETURNS-th time after clearing, turns RED and joins chief's queue
+#: (`needs-human-review`), whose review must rule on it: fix, assign, or route to
+#: the owner (chief.md, "Open ops findings").
+ESCALATE_AFTER = timedelta(hours=48)
+ESCALATE_RETURNS = 2
+HOLD = "needs-human-review"
+
+
+def escalation(f: dict, cur: dict, returns: int, now: datetime) -> str | None:
+    """Why this still-firing finding escalates, or None."""
+    if f.get("level") == "red":
+        return None
+    try:
+        age = now - datetime.strptime(cur.get("created_at") or "", "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except ValueError:
+        age = timedelta(0)
+    if age >= ESCALATE_AFTER:
+        return f"open {age.days}d {age.seconds // 3600}h and still firing"
+    if returns >= ESCALATE_RETURNS:
+        return f"back {returns} times after clearing"
+    return None
 
 
 #: Exempts the issue from the traffic fields of the evidence gate; the label
@@ -192,7 +230,7 @@ def _send(o: "outbox.Outcome", stats: dict, counted: str) -> None:
 
 def carry(gh: Runner, repo: str, findings: list[dict], now: str,
           keep_prefix: str | None = None, scope: str = "ops",
-          box: "outbox.Outbox | None" = None) -> dict:
+          box: "outbox.Outbox | None" = None, now_dt: datetime | None = None) -> dict:
     """`keep_prefix`: kinds that were NOT read this run (the app watcher could not
     reach the bucket). Their open issues are left untouched rather than told
     'cleared' -- an unreadable source is not a clean one.
@@ -217,8 +255,20 @@ def carry(gh: Runner, repo: str, findings: list[dict], now: str,
             _send(box.create_issue(KIND_ISSUE, f"[OPS] {f['title']}", body_for(f, now, scope), labels),
                   stats, "filed")
             continue
-        last, cleared = last_comment_state(gh, repo, cur["number"])
+        last, cleared, returns = comment_history(gh, repo, cur["number"])
+        # Firing now after a cleared marker is itself a return.
+        why = escalation(f, cur, returns + (1 if cleared else 0), now_dt or datetime.now(timezone.utc))
+        if why:
+            f = {**f, "level": "red", "detail": (
+                f"**Escalated to RED: {why}.** Nothing the loop does has cleared it, so it is in "
+                f"`chief`'s queue now (`{HOLD}`): chief rules on it at its next review -- fix it, "
+                f"assign it, or name the owner's act.\n\n{f['detail']}")}
         prev = last or cur["state"]
+        if why and HOLD not in (cur.get("labels") or []):
+            try:
+                gh(["api", "-X", "POST", f"repos/{repo}/issues/{cur['number']}/labels", "-f", f"labels[]={HOLD}"])
+            except RuntimeError:
+                pass
         if _same(prev, _state(f)) and not cleared:
             stats["unchanged"] += 1
             continue
@@ -269,7 +319,8 @@ def main(argv: list[str], gh: Runner = run_gh, now: datetime | None = None) -> i
             print(f"app health not read ({app.get('why', 'no file')}); app-* issues left as they are")
     stamp = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%MZ")
     try:
-        stats = carry(gh, a.repo, findings, stamp, keep_prefix=keep, scope=a.scope)
+        stats = carry(gh, a.repo, findings, stamp, keep_prefix=keep, scope=a.scope,
+                      now_dt=now or datetime.now(timezone.utc))
     except (RuntimeError, ValueError) as exc:
         print(f"::error::ops findings could not be filed: {exc}")
         return 1

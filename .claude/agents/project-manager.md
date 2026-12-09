@@ -122,6 +122,12 @@ work, and only 3 open issues were labelled for it.
    put it FIRST (owner, 2026-12-08). Urgency orders items; it never gates them: "best non-growth
    item: nothing urgent" ranked nothing and left the loop idle for 16 cycles (2026-12-06 to 08).
    Return no item only when nothing on either side is eligible, and then name each blocker.
+   **Probe, never rank by title (2026-12-08).** More than 50 empty cycles from 30 Nov to 8 Dec
+   reported the non-growth issues "ranked by title only". Take them in priority order
+   (`priority:high`, then `medium`, then the rest; `[OPS]` and `bug` before chores) and probe at
+   least the first ten. "Nothing to build" lists those ten, each with the check it failed. A draft
+   PR with no commit or QA round in 24 hours is NOT in flight. An issue listed in `lessons.md`
+   "Why cycles stood down" is not a pick until its line's fix is done.
 5. **Label what you rank.** An issue that serves the objective (search, content, funnels, return
    visits, new users) and lacks the label gets `growth`; say so in your hand-back.
 6. **The split lags by up to an hour.** It reads `measurements/loop.json`, which `agent-measure`
@@ -129,7 +135,9 @@ work, and only 3 open issues were labelled for it.
    That only ever errs toward picking growth.
 7. **Read chief's direction** — `direction` in the script's output and your row in
    `measurements/sync/chief-guidance.md` — and follow it unless it conflicts with a gate,
-   CLAUDE.md, a QA verdict or `knowledge/*.md`.
+   CLAUDE.md, a QA verdict or `knowledge/*.md`. **Guidance never makes a cycle stand down
+   while an eligible item exists**: a pick chief named that a cycle has already found delivered
+   is skipped, said so, and the next eligible item is ranked (step 4).
 
 ## How to rank
 

@@ -185,6 +185,53 @@ def themes_of(text: str) -> list[str]:
     return [name for name, kws in THEMES.items() if any(k in t for k in kws)]
 
 
+#: STAND-DOWNS (owner, 2026-12-08). More than 50 build cycles from 2026-11-30 to
+#: 2026-12-08 stood down, most of them writing the same reason ("chief's picks are
+#: already delivered", "the rest needs a workflow edit"), and none of it reached this
+#: ledger: it learned only from QA FAILs and analyst scores. A cycle that stands down
+#: comments on the issue it checked, so the stand-downs are already in the comments
+#: read below. Grouped by issue, an issue cited STANDDOWN_AT+ times in
+#: STANDDOWN_DAYS is a lesson with an owner, never a pick again.
+STANDDOWN_DAYS = 7
+STANDDOWN_AT = 3
+_STANDDOWN = re.compile(r"\b(built nothing|no build (?:started|was started)|nothing (?:left )?to build|"
+                        r"already (?:delivered|shipped)|proposing clos(?:e|ure)|stood down|standing down)\b", re.I)
+STANDDOWN_REASONS = (   # first match wins; the owner of the fix follows the colon in render()
+    ("already delivered", re.compile(r"already (?:delivered|shipped)|nothing left to build|proposing clos", re.I)),
+    ("needs a workflow edit", re.compile(r"\.github/workflows|workflow (?:edit|half)|owner act #?1|cannot push", re.I)),
+    ("needs the owner", re.compile(r"owner(?:'s)? act|owner must|request indexing", re.I)),
+    ("fails the evidence check", re.compile(r"evidence block|verify_issue_evidence|needs-evidence", re.I)),
+    ("unsourced claim", re.compile(r"unsourced", re.I)),
+)
+STANDDOWN_OWNER = {
+    "already delivered": "close it with evidence (`/prioritise`, or a session); never pick it again",
+    "needs a workflow edit": "a session authors the workflow half; chief routes it",
+    "needs the owner": "chief names the owner's single act",
+    "fails the evidence check": "the evidence retrofit, or seo-growth re-files it",
+    "unsourced claim": "astro-auditor sources it in knowledge/*.md, or the item is dropped",
+    "other": "chief rules on it",
+}
+
+
+def stand_downs(mine: list[dict], now: datetime) -> dict:
+    """Bot comments that record a build cycle standing down, grouped by issue."""
+    since = (now - timedelta(days=STANDDOWN_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    per: dict[int, list[str]] = {}
+    for c in mine:
+        body = c.get("body") or ""
+        if (c.get("created_at") or "") < since or not _STANDDOWN.search(body):
+            continue
+        num = int(str(c.get("issue_url", "")).rsplit("/", 1)[-1] or 0)
+        reason = next((r for r, rx in STANDDOWN_REASONS if rx.search(body)), "other")
+        per.setdefault(num, []).append(reason)
+    by_issue = [{"number": n, "count": len(rs), "reason": Counter(rs).most_common(1)[0][0]}
+                for n, rs in per.items() if n and len(rs) >= STANDDOWN_AT]
+    by_issue.sort(key=lambda r: (-r["count"], r["number"]))
+    return {"window_days": STANDDOWN_DAYS, "comments": sum(len(r) for r in per.values()),
+            "reasons": dict(Counter(r for rs in per.values() for r in rs).most_common()),
+            "by_issue": by_issue}
+
+
 def collect(gh: Runner, repo: str, now: datetime, ops_findings: list[dict]) -> dict:
     since = (now - timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     # NEWEST FIRST: oldest-first with a page cap silently reads only the start of
@@ -254,6 +301,7 @@ def collect(gh: Runner, repo: str, now: datetime, ops_findings: list[dict]) -> d
         "outcomes": sorted(latest_verdict.values(), key=lambda v: v["number"]),
         "outcome_counts": dict(outcome_counts),
         "competitor_patterns": competitors,
+        "stand_downs": stand_downs(mine, now),
     }
 
 
@@ -274,6 +322,18 @@ def render(doc: dict) -> str:
                          + ", ".join(f"#{n}" for n in nums))
     else:
         lines.append("- none at or above the repeat threshold")
+    sd = doc.get("stand_downs") or {}
+    lines += ["", f"## Why cycles stood down (last {sd.get('window_days', STANDDOWN_DAYS)} days): act on these", ""]
+    if sd.get("by_issue"):
+        lines.append(f"{sd['comments']} stand-down comments; reasons: "
+                     + ", ".join(f"{k} {v}" for k, v in sd["reasons"].items()))
+        for r in sd["by_issue"]:
+            lines.append(f"- #{r['number']}: {r['count']} cycles stood down on it ({r['reason']}) — "
+                         f"{STANDDOWN_OWNER.get(r['reason'], STANDDOWN_OWNER['other'])}")
+        lines += ["", "Ranking an issue listed here again, without the fix its line names, repeats a "
+                  "cycle that already built nothing."]
+    else:
+        lines.append(f"- no issue cited by {STANDDOWN_AT}+ stand-downs")
     lines += ["", "## Our errors", "",
               f"- QA FAIL verdicts: {len(e['qa_fail'])}",
               f"- reverted commits on main: {len(e['reverts'])}"

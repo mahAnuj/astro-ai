@@ -122,7 +122,10 @@ THE 60/40 GROWTH SPLIT (owner, 2026-11-19): run python3 scripts/growth_split.py 
 growth issue, unless production is broken. Quote today's split in your answer.
 NO ELIGIBLE GROWTH ISSUE -> RANK THE BEST ELIGIBLE OTHER ITEM (owner, 2026-12-08): probe the other
 side with the same rigour (validate_issue.py, provenance, Evidence Block) and rank it first. Urgency
-orders items; it never gates them -- "nothing urgent" is not a reason to rank nothing.""")
+orders items; it never gates them -- "nothing urgent" is not a reason to rank nothing. Probe at least
+the top ten, never rank by title; "nothing to build" lists those ten with the check each failed.
+Never stand down on chief's guidance alone, and skip any issue lessons.md lists under "Why cycles
+stood down".""")
 ```
 
 Take its top item. **When `must_pick_growth` is true and no growth issue is eligible, build the
