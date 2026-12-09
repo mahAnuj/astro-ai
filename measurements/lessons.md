@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-08T23:14:28Z)
+# Lessons — last 30 days (generated 2026-12-09T01:24:02Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -21,7 +21,7 @@ deterministic, no LLM.
 
 ## Our errors
 
-- QA FAIL verdicts: 78
+- QA FAIL verdicts: 77
 - reverted commits on main: 0
 - failed verify-production runs: 12
 - ops findings now: 3
@@ -31,17 +31,13 @@ deterministic, no LLM.
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 11, PENDING 23, UNSCOREABLE 9
+counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 11, PENDING 23, UNSCOREABLE 5
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
-- #513: UNSCOREABLE — unscoreable at this traffic
-- #514: UNSCOREABLE — unscoreable at this traffic
-- #515: UNSCOREABLE — unscoreable at this traffic
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
-- #523: UNSCOREABLE — unscoreable at this traffic
 - #528: PENDING — pending — scoreable from 2026-12-10
 - #553: HIT — HIT on the number, weakly attributable
 - #570: HIT — HIT on the presence test; the "received a click" denominator is unmeasured

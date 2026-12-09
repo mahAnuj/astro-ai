@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T23:04:49Z",
+  "generated_at": "2026-12-09T01:12:48Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 146,
+  "open": 145,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 52,
@@ -17,13 +17,13 @@
     "CORPUS": 4,
     "RETRIEVAL": 3,
     "CHORE": 3,
-    "FESTIVALS": 2,
     "AGENT-MEASURE": 2,
     "MATCHING": 2,
     "NUMEROLOGY": 2,
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "FESTIVALS": 1,
     "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
@@ -33,7 +33,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 46,
+    "untyped": 45,
     "bug": 31,
     "enhancement": 29,
     "chore": 26,
@@ -41,7 +41,7 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 92,
+    "unset": 91,
     "medium": 26,
     "high": 17,
     "low": 11
@@ -59,7 +59,7 @@
         "provenance:trusted"
       ],
       "created": "2026-12-08T23:03:09Z",
-      "updated": "2026-12-08T23:03:09Z",
+      "updated": "2026-12-09T01:07:27Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -95,23 +95,6 @@
       "updated": "2026-12-08T20:27:19Z",
       "blocked": false,
       "needs_evidence": true
-    },
-    {
-      "number": 1758,
-      "title": "festivals: vasant-panchami registry copy asserts spring-season, abujha-favourable and 'classically' forenoon puja, all unsourced",
-      "ask": "",
-      "area": "FESTIVALS",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-08T20:15:11Z",
-      "updated": "2026-12-08T23:03:07Z",
-      "blocked": false,
-      "needs_evidence": false
     },
     {
       "number": 1749,
@@ -609,7 +592,7 @@
         "chore"
       ],
       "created": "2026-11-21T11:29:41Z",
-      "updated": "2026-12-03T18:50:49Z",
+      "updated": "2026-12-08T23:49:57Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2404,29 +2387,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-08T23:04:49Z",
+    "generated_at": "2026-12-09T01:12:48Z",
     "window_days": 28,
-    "open_now": 146,
+    "open_now": 145,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-11",
-        "opened": 12,
-        "closed": 17,
-        "net": -5,
-        "open_end": 102,
-        "opened_by": {
-          "audit": 1,
-          "loop": 10,
-          "ops": 1
-        },
-        "closed_by": {
-          "close-on-evidence": 14,
-          "main-red-report": 1,
-          "owner": 1,
-          "other": 1
-        }
-      },
       {
         "date": "2026-11-12",
         "opened": 11,
@@ -2808,34 +2773,29 @@
       {
         "date": "2026-12-08",
         "opened": 6,
-        "closed": 6,
-        "net": 0,
-        "open_end": 146,
+        "closed": 7,
+        "net": -1,
+        "open_end": 145,
         "opened_by": {
           "loop": 6
         },
         "closed_by": {
+          "close-on-evidence": 1,
           "owner": 6
         }
+      },
+      {
+        "date": "2026-12-09",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 145,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
     "closed_rows": [
-      {
-        "number": 219,
-        "closed_at": "2026-11-11T01:23:26Z",
-        "closer": "other"
-      },
-      {
-        "number": 308,
-        "closed_at": "2026-11-11T19:02:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 309,
-        "closed_at": "2026-11-11T12:03:23Z",
-        "closer": "close-on-evidence"
-      },
       {
         "number": 310,
         "closed_at": "2026-11-18T16:04:27Z",
@@ -2844,11 +2804,6 @@
       {
         "number": 366,
         "closed_at": "2026-11-12T02:52:40Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 380,
-        "closed_at": "2026-11-11T00:44:31Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2877,43 +2832,13 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 584,
-        "closed_at": "2026-11-11T00:03:16Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 595,
         "closed_at": "2026-11-12T16:21:24Z",
         "closer": "close-on-evidence"
       },
       {
-        "number": 596,
-        "closed_at": "2026-11-11T07:15:46Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 666,
         "closed_at": "2026-11-25T17:51:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 714,
-        "closed_at": "2026-11-11T03:55:00Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 715,
-        "closed_at": "2026-11-11T02:20:53Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 735,
-        "closed_at": "2026-11-11T02:43:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 819,
-        "closed_at": "2026-11-11T22:10:24Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2927,29 +2852,14 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 852,
-        "closed_at": "2026-11-11T04:11:34Z",
-        "closer": "owner"
-      },
-      {
         "number": 856,
         "closed_at": "2026-11-18T17:21:54Z",
         "closer": "close-on-evidence"
       },
       {
-        "number": 865,
-        "closed_at": "2026-11-11T01:16:14Z",
-        "closer": "main-red-report"
-      },
-      {
         "number": 868,
         "closed_at": "2026-11-13T15:34:50Z",
         "closer": "prioritise"
-      },
-      {
-        "number": 871,
-        "closed_at": "2026-11-11T05:35:38Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 876,
@@ -2962,28 +2872,8 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 883,
-        "closed_at": "2026-11-11T05:07:24Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 885,
-        "closed_at": "2026-11-11T05:59:40Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 889,
         "closed_at": "2026-11-18T16:04:32Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 893,
-        "closed_at": "2026-11-11T11:36:16Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 896,
-        "closed_at": "2026-11-11T12:20:19Z",
         "closer": "close-on-evidence"
       },
       {
@@ -4355,16 +4245,21 @@
         "number": 1723,
         "closed_at": "2026-12-06T01:55:58Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1758,
+        "closed_at": "2026-12-08T23:17:25Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 30,
-          "median_h": 0.9,
-          "p90_h": 8.5,
+          "merged": 31,
+          "median_h": 0.7,
+          "p90_h": 4.8,
           "max_h": 131.8,
           "slowest": [
             {
@@ -4475,7 +4370,7 @@
           ]
         },
         "28d": {
-          "merged": 317,
+          "merged": 316,
           "median_h": 0.5,
           "p90_h": 8.5,
           "max_h": 154.6,
@@ -4596,12 +4491,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-11",
-          "merged": 18,
-          "median_h": 0.4,
-          "max_h": 10.5
-        },
         {
           "date": "2026-11-12",
           "merged": 15,
@@ -4760,22 +4649,28 @@
         },
         {
           "date": "2026-12-08",
-          "merged": 3,
+          "merged": 4,
           "median_h": 4.7,
           "max_h": 4.8
+        },
+        {
+          "date": "2026-12-09",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 150.0,
+          "age_h": 152.1,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "150.0h waiting for gates to start",
+            "reason": "152.1h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 150.0
+              "no_gates": 152.1
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4784,21 +4679,14 @@
         {
           "number": 1753,
           "title": "agent-measure: wire the four built-but-uncalled exports (#1437, #953, #1534, #1448)",
-          "age_h": 7.5,
+          "age_h": 9.6,
           "waiting_on": "chief (trust boundary)",
           "why": null
         },
         {
           "number": 1755,
           "title": "Unstall the loop: rigorous non-growth fallback, chief checks its picks, ops findings escal",
-          "age_h": 7.2,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 1763,
-          "title": "Vasant Panchami /festivals copy: drop five ruled-out sentences (#1758)",
-          "age_h": 0.6,
+          "age_h": 9.3,
           "waiting_on": "merge",
           "why": null
         }
