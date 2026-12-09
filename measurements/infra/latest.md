@@ -1,45 +1,48 @@
-# infra-reviewer report, 2026-12-02
+# infra-reviewer report — 2026-12-09
+Focus: free-tier headroom, deploy truth, latency. Read-only run; no GCP or workflow changes made.
 
-Focus: free-tier headroom, deploy truth, latency. Every number below was measured this run, except where marked.
+## Chief guidance
+`measurements/sync/chief-guidance.md` exists, but a grep for `infra`, `deploy` and `latency` found no row for this role. I had no instruction to follow or override.
 
-## Chief's instruction for this role
-The infra row reads "design / discover / infra: on-objective, not due, None". There is no instruction to follow. I changed nothing on the GCP side, so there is no trigger export and no CLAUDE.md edit.
+## Deploy truth (measured this run)
+- `/health` returned `ok:true`, revision `bhagya-00969-2wm`, `build_sha=02773f8c6aceb231d9282a21541132aacffcea68`. I fetched it twice and the values matched.
+- The `exact` tier still holds: `build_sha` is non-null.
+- That commit is "Vasant Panchami /festivals copy..." (#1763), committed 2026-12-08T23:11Z.
+- `main` is 3 commits ahead of it, and none of the 3 touch `src/`, `pyproject.toml`, `uv.lock` or `README.md`. Those are the paths the Dockerfile copies, so production is current. The check was `gh api compare`; the local clone is shallow.
+- I could not read the Cloud Build trigger (#568), so I verified the tier from `/health` and the verify-production runs only.
 
-## Deploy truth: the `exact` tier still holds
-- `/health` returned `{"ok":true,"revision":"bhagya-00944-f7z","build_sha":"18b97be5…"}`. I fetched it twice, once from the probe and once with curl.
-- `build_sha` is non-null. I resolved it through the GitHub API to #1660, "collector: write the 13 Cycle Detail evidence fields…".
-- `main` is exactly 1 commit ahead of that SHA: #1663, "sync report 2026-12-02". The compare API lists no file outside `measurements/`. By the `ignoredFiles: measurements/**` rule it should build nothing, so a live SHA one behind `main` is the expected state.
-- The last 8 `verify-production` runs (2026-12-01 16:45 to 2026-12-02 14:38) all succeeded.
-- The one failure in the recent list is the 2026-11-30 05:01 run, which failed with `DEPLOY_GATE: exact`, `DEPLOY_REV: bhagya-00931-dts`, `SMOKE_STATUS: 0-bad-of-190`. The smoke sweep found 0 bad pages, and the log carries no error text beyond the group headers. I did not establish the cause. I am not filing it, because the following runs are green and the log shows no failure message to act on.
-- Not checked: the Cloud Build trigger itself. The service account cannot read triggers (#568), so I verified the tier from `/health` and the verify-production runs, as instructed.
+## verify-production runs (last 30)
+- 28 workflow_dispatch successes, 1 workflow_dispatch failure and 1 schedule success.
+- The failure, run 48153434043 on 2026-12-08, was `DEPLOY_GATE: timeout` ("No new revision appeared... inconclusive, not green"). A rerun at 20:25 and later runs passed. This is transient and needs no action.
+- **Doc drift:** `infra-reviewer.md` says the workflow runs "daily at 06:17 UTC". The workflow has `cron: '17 6 * * 1'`, which is weekly on Mondays.
+- The two scheduled runs I could see started 2026-11-30T19:17Z and 2026-12-07T19:39Z, about 13 hours after the cron time. That matches CLAUDE.md's note that GitHub's cron is not a clock. It means the weekly sweep can lag by half a day, so nobody should read it as a daily uptime signal.
+- There are no `push`-event runs in the last 30. Runs appear to be dispatched rather than push-triggered. I did not investigate why.
 
-## GitHub Actions
-- Red `verify-build` on `main` push, run 46763058332, 2026-12-01 22:45 UTC. Four tests in `tests/test_panchang_dated_snippet.py` failed (4 failed, 8112 passed). They failed because `/panchang/2026-12-02` stopped being a future date when the day rolled over, so the page correctly said "Today's".
-- That was a test with a time bomb, not a product defect. `FUTURE` is now fixed at 2030 (the test comment records this). The last 5 `verify-build` runs on `main` are green. No issue needed.
-- The other failures in the last 15 are PR-branch runs for `partial/1133-ops-cycle-detail` and the `qa-followups` PR. They are gate failures on unmerged branches, which is the gates doing their job.
-- Two scheduled workflows each have one recent failure, and I did not diagnose either:
-  - `Loop outcomes`, 2026-12-01 21:46.
-  - `Agent prioritise`, 2026-11-29 22:56.
-- Not filed: a single failure with no recurrence is not yet actionable.
+## Latency (probe at /tmp/probe.txt, plus my own curls)
+| route | status | probe | my curl |
+|---|---|---|---|
+| / | 200 | 0.53s | 0.53s |
+| /kundli | 200 | 0.56s | 0.46s |
+| /matching | 200 | 0.61s | not re-measured |
+| /numerology | 200 | 0.74s | not re-measured |
+| /learn | 308 | 0.28s | not re-measured |
+| /learn/ | not in probe | not in probe | 200, 0.61s |
+| /health | not in probe | not in probe | 200, 0.35s |
 
-## Latency (live probe plus my own curls)
-| route | status | time |
-|---|---|---|
-| `/` | 200 | 0.65s (probe) |
-| `/kundli` | 200 | 0.64s (probe), 0.60s (mine) |
-| `/matching` | 200 | 0.59s (probe) |
-| `/numerology` | 200 | 0.58s (probe) |
-| `/learn` | 308 | 0.32s (probe) |
-| `/learn/` | 200 | 0.89s (mine) |
-| `/health` | 200 | 0.35s (mine) |
-| `/rashifal/mesha` | 200 | 2.23s (mine) |
+- These are GETs of the form page, so none of them exercises the natal LLM path. They say nothing about the 26s kundli latency in the role brief. That needs a POST, which would spend Groq tokens, and I did not run one.
+- `/learn` returns a 308 redirect. It is expected, but a cold link to `/learn` costs an extra round trip.
 
-- The 2.23s on `/rashifal/mesha` is a single sample. It is probably a cold cache or a GCS read (#232), but I did not isolate the cause.
-- All of these are GET page loads. None of them exercises the natal LLM path behind #266, whose 26s success I did not re-measure. The pages being fast says nothing about #266.
+## Free-tier headroom
+I did not measure Groq TPM, TPD, Cloud Run or GCS usage this run. I had no quota or billing access and made no LLM calls. I am not stating ceilings or usage figures, because the brief says never to report a number I did not measure. The numbers in the CLAUDE.md token-budget section (8,000 TPM per model, 200,000 TPD) are its figures, not mine.
 
-## Standing items, no new measurement this run
-- **#266 (Groq TPM ceiling vs natal request), #212 (per-request token growth), #232 (concurrent GCS reads), #253 (stale service-worker stylesheet):** I made no token or GCS-call measurements and no concurrency test this run, so I have no current usage figures or breakage multiples to report. Stating any would break "never report a number you did not measure". The issues stay open as filed.
-- Next run should measure tokens per natal request against the 8,000 TPM per-model ceiling. It should also time `/rashifal/{rashi}` cold and warm, for #232.
+## Standing issues (state from `gh issue view`)
+- #266 was CLOSED on 2026-10-21, though the brief lists it as standing. I did not re-test whether /kundli still returns 503 intermittently.
+- #212 is OPEN. #232 and #253 are CLOSED. The brief lists all four as standing work, so it is stale on three of them.
+- The only open one is the per-request token measurement gap.
 
-## Issues filed
-None. No finding this run needs action.
+## Recommendations
+None that need an issue. Nothing measured this run is breached or trending toward a ceiling.
+Two follow-ups for a run with the right access:
+1. Fix the "daily" claim in `infra-reviewer.md` to weekly (Monday cron, observed lag ~13h). It is a `.claude/agents/` edit and needs normal gates.
+2. Run an authenticated measurement of Groq headroom and POST /kundli latency, which is what the 26s concern needs. It should be one deliberate run, since it spends the free-tier tokens it is measuring.
+Both stay inside the free tier. I filed no issues.
