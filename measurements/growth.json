@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-09T01:13:46Z",
+ "generated_at": "2026-12-09T05:58:58Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-09",
  "today": {
-  "growth": 1,
+  "growth": 3,
   "other": 2,
   "exempt": 0,
-  "share": 0.333
+  "share": 0.6
  },
  "this_week": {
-  "growth": 1,
+  "growth": 3,
   "other": 2,
   "exempt": 0,
-  "share": 0.333
+  "share": 0.6
  },
  "this_month": {
-  "growth": 10,
+  "growth": 12,
   "other": 36,
   "exempt": 9,
-  "share": 0.217
+  "share": 0.25
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,41 @@
   },
   {
    "date": "2026-12-09",
-   "growth": 1,
+   "growth": 3,
    "other": 2,
    "exempt": 0,
-   "share": 0.333
+   "share": 0.6
   }
  ],
  "cycles": [
+  {
+   "run": 48235169382,
+   "started": "2026-12-09T05:19:46Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1769,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 48225272726,
+   "started": "2026-12-09T04:01:24Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1769,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 48201437249,
    "started": "2026-12-09T01:03:04Z",
@@ -575,28 +603,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 46898625880,
-   "started": "2026-12-02T14:05:32Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1660,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 46884355962,
-   "started": "2026-12-02T12:45:40Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1660,
-   "agents": null
   }
  ],
  "goals": {
@@ -981,22 +987,22 @@
   "ga4_new_users_28d": 822,
   "ga4_sessions_28d": 998,
   "objective_top5": 2,
-  "growth_share_today": 0.333,
-  "growth_share_week": 0.333,
-  "growth_share_month": 0.217
+  "growth_share_today": 0.6,
+  "growth_share_week": 0.6,
+  "growth_share_month": 0.25
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-09",
-   "progress": 0.555,
-   "detail": "1 of 3 cycles on growth, target 60%",
+   "progress": 1.0,
+   "detail": "3 of 5 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W50",
-   "progress": 0.585,
+   "progress": 0.652,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1007,8 +1013,8 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.333,
-     "progress": 0.665,
+     "current": 0.6,
+     "progress": 1.0,
      "basis": "growth_share_week"
     },
     {

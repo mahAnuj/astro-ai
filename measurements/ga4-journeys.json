@@ -1,0 +1,557 @@
+{
+  "source": "ga4",
+  "property": "543505751",
+  "mode": "journeys",
+  "window": [
+    "2026-11-09",
+    "2026-12-06"
+  ],
+  "dimensions": [
+    "landingPage",
+    "eventName"
+  ],
+  "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
+  "row_count": 76,
+  "truncated": false,
+  "landing_count": 23,
+  "event_totals": {
+    "tool_submitted": 159,
+    "kundli_generated": 53,
+    "matching_completed": 7,
+    "numerology_completed": 5,
+    "muhurat_searched": 32,
+    "dosha_check_completed": 4,
+    "ask_answered": 108,
+    "subscribe_completed": 0,
+    "cta_click": 32
+  },
+  "events": {
+    "tool_submitted": {
+      "since": null,
+      "partial_history": null
+    },
+    "kundli_generated": {
+      "since": null,
+      "partial_history": null
+    },
+    "matching_completed": {
+      "since": "2026-11-18",
+      "partial_history": true
+    },
+    "numerology_completed": {
+      "since": "2026-11-18",
+      "partial_history": true
+    },
+    "muhurat_searched": {
+      "since": "2026-11-18",
+      "partial_history": true
+    },
+    "dosha_check_completed": {
+      "since": "2026-11-18",
+      "partial_history": true
+    },
+    "ask_answered": {
+      "since": null,
+      "partial_history": null
+    },
+    "subscribe_completed": {
+      "since": null,
+      "partial_history": null
+    },
+    "cta_click": {
+      "since": "2026-11-03",
+      "partial_history": false
+    }
+  },
+  "rows": [
+    {
+      "landing": "/",
+      "event": "ask_answered",
+      "sessions": 23,
+      "event_count": 63
+    },
+    {
+      "landing": "/",
+      "event": "tool_submitted",
+      "sessions": 18,
+      "event_count": 58
+    },
+    {
+      "landing": "/muhurat/griha-pravesh",
+      "event": "tool_submitted",
+      "sessions": 16,
+      "event_count": 30
+    },
+    {
+      "landing": "/muhurat/griha-pravesh",
+      "event": "muhurat_searched",
+      "sessions": 16,
+      "event_count": 29
+    },
+    {
+      "landing": "/",
+      "event": "kundli_generated",
+      "sessions": 12,
+      "event_count": 20
+    },
+    {
+      "landing": "/kundli",
+      "event": "tool_submitted",
+      "sessions": 3,
+      "event_count": 11
+    },
+    {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "tool_submitted",
+      "sessions": 3,
+      "event_count": 8
+    },
+    {
+      "landing": "/learn/chronic-health-issues-kundli",
+      "event": "tool_submitted",
+      "sessions": 2,
+      "event_count": 7
+    },
+    {
+      "landing": "/learn/name-numerology-explained",
+      "event": "cta_click",
+      "sessions": 2,
+      "event_count": 7
+    },
+    {
+      "landing": "/kundli",
+      "event": "ask_answered",
+      "sessions": 2,
+      "event_count": 6
+    },
+    {
+      "landing": "/kundli",
+      "event": "kundli_generated",
+      "sessions": 5,
+      "event_count": 6
+    },
+    {
+      "landing": "/learn/panch-mahapurush-yoga",
+      "event": "tool_submitted",
+      "sessions": 2,
+      "event_count": 6
+    },
+    {
+      "landing": "/learn/saturn-in-10th-house-career",
+      "event": "ask_answered",
+      "sessions": 1,
+      "event_count": 6
+    },
+    {
+      "landing": "/ask",
+      "event": "ask_answered",
+      "sessions": 2,
+      "event_count": 5
+    },
+    {
+      "landing": "/ask",
+      "event": "tool_submitted",
+      "sessions": 2,
+      "event_count": 5
+    },
+    {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "cta_click",
+      "sessions": 5,
+      "event_count": 5
+    },
+    {
+      "landing": "/learn/chronic-health-issues-kundli",
+      "event": "ask_answered",
+      "sessions": 2,
+      "event_count": 5
+    },
+    {
+      "landing": "/learn/krittika-nakshatra",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 5
+    },
+    {
+      "landing": "/learn/manglik-dosh",
+      "event": "tool_submitted",
+      "sessions": 2,
+      "event_count": 5
+    },
+    {
+      "landing": "/learn/name-numerology-explained",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 5
+    },
+    {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "kundli_generated",
+      "sessions": 3,
+      "event_count": 4
+    },
+    {
+      "landing": "/learn/chronic-health-issues-kundli",
+      "event": "cta_click",
+      "sessions": 2,
+      "event_count": 4
+    },
+    {
+      "landing": "/learn/mars-remedies",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 4
+    },
+    {
+      "landing": "/learn/panch-mahapurush-yoga",
+      "event": "ask_answered",
+      "sessions": 2,
+      "event_count": 4
+    },
+    {
+      "landing": "/learn/sade-sati",
+      "event": "cta_click",
+      "sessions": 4,
+      "event_count": 4
+    },
+    {
+      "landing": "/learn/sade-sati",
+      "event": "kundli_generated",
+      "sessions": 2,
+      "event_count": 4
+    },
+    {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "ask_answered",
+      "sessions": 1,
+      "event_count": 3
+    },
+    {
+      "landing": "/learn/career-not-progressing",
+      "event": "ask_answered",
+      "sessions": 1,
+      "event_count": 3
+    },
+    {
+      "landing": "/learn/career-not-progressing",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 3
+    },
+    {
+      "landing": "/learn/krittika-nakshatra",
+      "event": "ask_answered",
+      "sessions": 1,
+      "event_count": 3
+    },
+    {
+      "landing": "/learn/krittika-nakshatra",
+      "event": "kundli_generated",
+      "sessions": 2,
+      "event_count": 3
+    },
+    {
+      "landing": "/learn/mars-remedies",
+      "event": "ask_answered",
+      "sessions": 1,
+      "event_count": 3
+    },
+    {
+      "landing": "/learn/mercury-remedies",
+      "event": "ask_answered",
+      "sessions": 1,
+      "event_count": 3
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
+      "event": "kundli_generated",
+      "sessions": 2,
+      "event_count": 3
+    },
+    {
+      "landing": "/numerology",
+      "event": "numerology_completed",
+      "sessions": 3,
+      "event_count": 3
+    },
+    {
+      "landing": "/numerology",
+      "event": "tool_submitted",
+      "sessions": 3,
+      "event_count": 3
+    },
+    {
+      "landing": "/",
+      "event": "matching_completed",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/chronic-health-issues-kundli",
+      "event": "kundli_generated",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/krittika-nakshatra",
+      "event": "cta_click",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/manglik-dosh",
+      "event": "matching_completed",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/name-numerology-explained",
+      "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/name-numerology-explained",
+      "event": "numerology_completed",
+      "sessions": 1,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/panch-mahapurush-yoga",
+      "event": "kundli_generated",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-career-problems",
+      "event": "ask_answered",
+      "sessions": 1,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-career-problems",
+      "event": "cta_click",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-career-problems",
+      "event": "kundli_generated",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/sade-sati",
+      "event": "dosha_check_completed",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/sade-sati",
+      "event": "tool_submitted",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/muhurat/vidyarambh",
+      "event": "muhurat_searched",
+      "sessions": 1,
+      "event_count": 2
+    },
+    {
+      "landing": "/muhurat/vidyarambh",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 2
+    },
+    {
+      "landing": "/",
+      "event": "cta_click",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/kundli",
+      "event": "matching_completed",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "dosha_check_completed",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/kaal-sarp-dosh",
+      "event": "cta_click",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/krittika-nakshatra",
+      "event": "matching_completed",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/manglik-dosh",
+      "event": "ask_answered",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/manglik-dosh",
+      "event": "cta_click",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/manglik-dosh",
+      "event": "dosha_check_completed",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/manglik-dosh",
+      "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/mars-remedies",
+      "event": "cta_click",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/mars-remedies",
+      "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/mercury-remedies",
+      "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/name-numerology-explained",
+      "event": "ask_answered",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/panch-mahapurush-yoga",
+      "event": "cta_click",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-career-problems",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
+      "event": "cta_click",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/saturn-in-10th-house-career",
+      "event": "cta_click",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/saturn-in-10th-house-career",
+      "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/sun-in-10th-house-career",
+      "event": "cta_click",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/sun-in-10th-house-career",
+      "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/sun-in-10th-house-career",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/matching",
+      "event": "matching_completed",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/matching",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/muhurat/namkaran",
+      "event": "muhurat_searched",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/muhurat/namkaran",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 1
+    }
+  ],
+  "splits": {
+    "tool": {
+      "dimension": "customEvent:tool",
+      "events": [
+        "tool_submitted"
+      ],
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "status": "unregistered"
+    },
+    "event_type": {
+      "dimension": "customEvent:event_type",
+      "events": [
+        "muhurat_searched"
+      ],
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "status": "unregistered"
+    },
+    "mode": {
+      "dimension": "customEvent:mode",
+      "events": [
+        "muhurat_searched"
+      ],
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "status": "unregistered"
+    }
+  },
+  "coverage_note": "`sessions` per landing x event are NOT additive across events: one session that submits and then completes is counted in both rows, so never add sessions over different events (over landings, for one event, they are additive: a session has one landing); split tool: NOT available, GA4 answered HTTP 400 for customEvent:tool, i.e. it is not registered as a custom dimension (GA4 Admin > Custom definitions, an owner step on #1070); the landing x event rows are still valid; split event_type: NOT available, GA4 answered HTTP 400 for customEvent:event_type, i.e. it is not registered as a custom dimension (GA4 Admin > Custom definitions, an owner step on #1070); the landing x event rows are still valid; split mode: NOT available, GA4 answered HTTP 400 for customEvent:mode, i.e. it is not registered as a custom dimension (GA4 Admin > Custom definitions, an owner step on #1070); the landing x event rows are still valid; a zero for an event before its `since` is not a measurement; partial_history marks the events whose window starts earlier; events with since null have no verified start date here (tool_submitted: from #1226's deploy, not recorded); a zero for them is not yet a measurement"
+}

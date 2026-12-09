@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T01:12:48Z",
+  "generated_at": "2026-12-09T05:58:02Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 145,
+  "open": 146,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 52,
@@ -17,6 +17,7 @@
     "CORPUS": 4,
     "RETRIEVAL": 3,
     "CHORE": 3,
+    "PRIVACY": 2,
     "AGENT-MEASURE": 2,
     "MATCHING": 2,
     "NUMEROLOGY": 2,
@@ -27,27 +28,41 @@
     "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
-    "PRIVACY": 1,
     "ASK": 1,
     "TASK": 1,
     "BLOCKER": 1
   },
   "by_type": {
     "untyped": 45,
-    "bug": 31,
+    "bug": 32,
     "enhancement": 29,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 91,
+    "unset": 92,
     "medium": 26,
     "high": 17,
     "low": 11
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1771,
+      "title": "privacy: 129 GA4 events in 2026-11-09..12-06 carry the /ask question (q=) in page_location, 87 distinct URLs, after #801 — date split unknown",
+      "ask": "",
+      "area": "PRIVACY",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-09T05:53:27Z",
+      "updated": "2026-12-09T05:53:27Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1764,
       "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
@@ -59,7 +74,7 @@
         "provenance:trusted"
       ],
       "created": "2026-12-08T23:03:09Z",
-      "updated": "2026-12-09T01:07:27Z",
+      "updated": "2026-12-09T04:15:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -105,11 +120,12 @@
       "priority": "unset",
       "labels": [
         "qa-pass",
+        "provenance:trusted",
         "qa:in-cycle",
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-08T20:24:36Z",
+      "updated": "2026-12-09T05:38:54Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -529,7 +545,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-22T00:57:54Z",
-      "updated": "2026-11-23T02:40:57Z",
+      "updated": "2026-12-09T05:53:39Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -576,7 +592,7 @@
         "chore"
       ],
       "created": "2026-11-21T16:27:59Z",
-      "updated": "2026-12-08T20:16:10Z",
+      "updated": "2026-12-09T01:12:56Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -734,7 +750,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-19T02:17:38Z",
-      "updated": "2026-11-24T14:23:37Z",
+      "updated": "2026-12-09T05:53:38Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2387,9 +2403,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-09T01:12:48Z",
+    "generated_at": "2026-12-09T05:58:02Z",
     "window_days": 28,
-    "open_now": 145,
+    "open_now": 146,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2786,11 +2802,13 @@
       },
       {
         "date": "2026-12-09",
-        "opened": 0,
+        "opened": 1,
         "closed": 0,
-        "net": 0,
-        "open_end": 145,
-        "opened_by": {},
+        "net": 1,
+        "open_end": 146,
+        "opened_by": {
+          "loop": 1
+        },
         "closed_by": {}
       }
     ],
@@ -4252,37 +4270,16 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 31,
-          "median_h": 0.7,
+          "merged": 27,
+          "median_h": 0.9,
           "p90_h": 4.8,
-          "max_h": 131.8,
+          "max_h": 26.6,
           "slowest": [
-            {
-              "number": 1515,
-              "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-02T04:51:26Z",
-              "hours": 131.8,
-              "why": {
-                "reason": "130.4h waiting for a fix after QA failed (1 QA FAIL); 6 pushes",
-                "primary": "qa_fail",
-                "hours": {
-                  "no_gates": 0.5,
-                  "qa_fail": 130.4,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 0.3,
-                  "awaiting_merge": 0.0,
-                  "held": 0.4
-                },
-                "qa_fails": 1,
-                "pushes": 6
-              }
-            },
             {
               "number": 1667,
               "title": "#1518 slice 2: --no-renames in eval_prompts and the mutation harness scoper, with behaviou",
@@ -4352,16 +4349,28 @@
                 "qa_fails": 0,
                 "pushes": 2
               }
+            },
+            {
+              "number": 1698,
+              "title": "#1696: small request-indexing limits keep the ask-first lift; ops panel shows the previous",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-04T19:37:47Z",
+              "hours": 2.9,
+              "why": {
+                "reason": "2.9h waiting for gates to start",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 2.9
+                },
+                "qa_fails": 0,
+                "pushes": 1
+              }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 3
-            },
-            {
-              "reason": "waiting for a fix after QA failed",
-              "prs": 1
+              "prs": 4
             },
             {
               "reason": "gates red",
@@ -4370,7 +4379,7 @@
           ]
         },
         "28d": {
-          "merged": 316,
+          "merged": 307,
           "median_h": 0.5,
           "p90_h": 8.5,
           "max_h": 154.6,
@@ -4664,29 +4673,28 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 152.1,
+          "age_h": 156.9,
           "waiting_on": "gates / QA",
-          "why": {
-            "reason": "152.1h waiting for gates to start",
-            "primary": "no_gates",
-            "hours": {
-              "no_gates": 152.1
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
+          "why": null
         },
         {
           "number": 1753,
           "title": "agent-measure: wire the four built-but-uncalled exports (#1437, #953, #1534, #1448)",
-          "age_h": 9.6,
+          "age_h": 14.4,
           "waiting_on": "chief (trust boundary)",
           "why": null
         },
         {
           "number": 1755,
           "title": "Unstall the loop: rigorous non-growth fallback, chief checks its picks, ops findings escal",
-          "age_h": 9.3,
+          "age_h": 14.1,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 1769,
+          "title": "Maha Shivratri 2027 /learn page: date, reckoning, what is not claimed (refs #1749)",
+          "age_h": 0.8,
           "waiting_on": "merge",
           "why": null
         }
