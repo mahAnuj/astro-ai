@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-09T17:27:01Z",
+  "generated_at": "2026-12-09T23:33:23Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 146,
+  "open": 149,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 53,
+    "UNCLASSIFIED": 56,
     "INFRA": 14,
     "OPS": 11,
     "REDESIGN": 10,
@@ -33,7 +33,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 45,
+    "untyped": 48,
     "bug": 32,
     "enhancement": 29,
     "chore": 26,
@@ -41,13 +41,52 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 91,
+    "unset": 94,
     "medium": 23,
     "high": 21,
     "low": 11
   },
   "blocked": 9,
   "rows": [
+    {
+      "number": 1779,
+      "title": "festivals slice 4 of #1764: Kaal Sarp, menstruation and pitru claims, and worship-time observance_window values",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-09T22:12:53Z",
+      "updated": "2026-12-09T22:13:09Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1778,
+      "title": "festivals slice 3 of #1764: 'classically' / 'No fast' / 'prescribed window' body copy on 10 rows",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-09T22:12:52Z",
+      "updated": "2026-12-09T22:13:07Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1777,
+      "title": "festivals slice 2 of #1764: unsourced astrological claims in note_en/note_hi (LLM path)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-09T22:12:51Z",
+      "updated": "2026-12-09T22:12:51Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1774,
       "title": "QA follow-up: Clarity records /ask?q= and /panchang?city= page URLs; only GA4 page_location is sanitised (PR #1773)",
@@ -76,7 +115,7 @@
         "provenance:trusted"
       ],
       "created": "2026-12-08T23:03:09Z",
-      "updated": "2026-12-09T04:15:29Z",
+      "updated": "2026-12-09T22:55:51Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -127,7 +166,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-09T16:26:54Z",
+      "updated": "2026-12-09T23:14:35Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2408,24 +2447,24 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-09T17:27:01Z",
+    "generated_at": "2026-12-09T23:33:23Z",
     "window_days": 28,
-    "open_now": 146,
+    "open_now": 149,
     "merged_open_hours": 24,
     "days": [
       {
         "date": "2026-11-12",
-        "opened": 11,
-        "closed": 11,
+        "opened": 12,
+        "closed": 12,
         "net": 0,
         "open_end": 102,
         "opened_by": {
           "audit": 1,
-          "loop": 8,
+          "loop": 9,
           "ops": 2
         },
         "closed_by": {
-          "close-on-evidence": 7,
+          "close-on-evidence": 8,
           "main-red-report": 2,
           "owner": 2
         }
@@ -2807,12 +2846,12 @@
       },
       {
         "date": "2026-12-09",
-        "opened": 2,
+        "opened": 5,
         "closed": 1,
-        "net": 1,
-        "open_end": 146,
+        "net": 4,
+        "open_end": 149,
         "opened_by": {
-          "loop": 2
+          "loop": 5
         },
         "closed_by": {
           "close-on-evidence": 1
@@ -2924,6 +2963,11 @@
       {
         "number": 921,
         "closed_at": "2026-11-12T04:10:27Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 924,
+        "closed_at": "2026-11-12T11:24:29Z",
         "closer": "close-on-evidence"
       },
       {
@@ -4282,13 +4326,13 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
           "merged": 28,
-          "median_h": 1.0,
+          "median_h": 1.1,
           "p90_h": 16.8,
           "max_h": 160.3,
           "slowest": [
@@ -4344,6 +4388,22 @@
               }
             },
             {
+              "number": 1775,
+              "title": "Holi 2027 /learn page and Holika Dahan date-gate source (refs #1749)",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-09T23:14:32Z",
+              "hours": 5.8,
+              "why": {
+                "reason": "5.8h waiting for gates to start; 4 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 5.8
+                },
+                "qa_fails": 0,
+                "pushes": 4
+              }
+            },
+            {
               "number": 1754,
               "title": "Growth split: no eligible growth issue means build the best other issue, never nothing",
               "author": "mahAnuj",
@@ -4357,23 +4417,6 @@
                 },
                 "qa_fails": 0,
                 "pushes": 1
-              }
-            },
-            {
-              "number": 1756,
-              "title": "Workflows the loop cannot author: /prioritise waits for its sub-agent; five exports reach ",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-08T20:58:35Z",
-              "hours": 4.7,
-              "why": {
-                "reason": "4.2h waiting for gates to start; 0.5h held for chief (trust boundary)",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 4.2,
-                  "held": 0.5
-                },
-                "qa_fails": 0,
-                "pushes": 2
               }
             }
           ],
@@ -4389,7 +4432,7 @@
           ]
         },
         "28d": {
-          "merged": 305,
+          "merged": 304,
           "median_h": 0.6,
           "p90_h": 11.0,
           "max_h": 160.3,
@@ -4668,25 +4711,25 @@
         },
         {
           "date": "2026-12-09",
-          "merged": 4,
-          "median_h": 16.8,
+          "merged": 5,
+          "median_h": 5.8,
           "max_h": 160.3
         }
       ],
       "open": [
         {
-          "number": 1775,
-          "title": "partial/1749 holi 2027",
-          "age_h": 0.0,
+          "number": 1780,
+          "title": "Festival copy slice 1: customs stated as customs, card says almanac reckoning (#1764)",
+          "age_h": 0.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "no single wait stood out; 4 pushes",
-            "primary": "other",
+            "reason": "0.6h waiting for gates to start",
+            "primary": "no_gates",
             "hours": {
-              "no_gates": 0.0
+              "no_gates": 0.6
             },
             "qa_fails": 0,
-            "pushes": 4
+            "pushes": 1
           }
         }
       ]
