@@ -3213,6 +3213,70 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="vasant-panchami-2027",
+        title="Vasant Panchami 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Vasant Panchami 2027 is Thursday, 11 February 2027 (Drik Panchang, New Delhi), Magha Shukla Panchami. This page states the date, how it is reckoned, when Panchami runs by this site's ephemeris and how the day is kept, with no time window for the puja.",
+        seo_title="Vasant Panchami 2027: Date, 11 February",
+        seo_description="Vasant Panchami 2027 is Thursday, 11 February (Drik Panchang, New Delhi), Magha Shukla Panchami. How the date is reckoned and how the day is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/vasant-panchami-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("vivah-muhurat-2027", "makar-sankranti-2027", "gochar-2027-planetary-transits"),
+        faqs=(
+            {
+                "q": "When is Vasant Panchami in 2027?",
+                "a": "Vasant Panchami 2027 is on Thursday, 11 February 2027, as listed by Drik Panchang for New Delhi. It falls on the fifth tithi of Magha's waxing fortnight, Magha Shukla Panchami, and the date is the same whether a region counts months purnimanta or amanta.",
+            },
+            {
+                "q": "Is Basant Panchami the same festival?",
+                "a": "Yes. Basant Panchami is another spelling of the same day, and it is also kept as Saraswati Puja. In 2027 both fall on Thursday, 11 February 2027.",
+            },
+            {
+                "q": "Can I hold a wedding or griha pravesh on Vasant Panchami 2027?",
+                "a": "Not on the strength of this page. For New Delhi, this site's muhurat finder reads the Moon in Revati, a Panchak nakshatra, on 11 February 2027 and marks the day avoid for weddings. Confirm the tithi, the star and Panchak with your family priest or your panchang before planning either.",
+            },
+            {
+                "q": "Does this page give a puja time?",
+                "a": "No. This site has no sourced time window for the day's puja, so none is given. A regional panchang for your city is the place to read one.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="maha-shivratri-2027",
+        title="Maha Shivratri 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Maha Shivratri 2027 is Saturday, 6 March 2027 (Drik Panchang, New Delhi), Phalguna Krishna Chaturdashi. This page states the date, how it is reckoned, which night it is, when Chaturdashi runs by this site's ephemeris and how the night is kept, with no time window for the puja.",
+        seo_title="Maha Shivratri 2027: Date, 6 March",
+        seo_description="Maha Shivratri 2027 is Saturday, 6 March (Drik Panchang, New Delhi), Phalguna Krishna Chaturdashi. How the date is reckoned and how the night is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/maha-shivratri-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("vasant-panchami-2027", "makar-sankranti-2027", "gochar-2027-planetary-transits"),
+        faqs=(
+            {
+                "q": "When is Maha Shivratri in 2027?",
+                "a": "Maha Shivratri 2027 is on Saturday, 6 March 2027, as listed by Drik Panchang for New Delhi. It falls on Krishna Chaturdashi, the fourteenth tithi of the waning fortnight, and the observance is the night that begins on that Saturday evening and runs into Sunday.",
+            },
+            {
+                "q": "Which night is Maha Shivratri in 2027?",
+                "a": "The Saturday night. By this site's ephemeris, Chaturdashi runs from about 12:04 IST on Saturday to about 13:47 IST the following day (computed here, not Drik Panchang's), so it is the tithi running at the middle of that night. The Friday night falls on Trayodashi and the Sunday night on Amavasya.",
+            },
+            {
+                "q": "Is Maha Shivratri in Phalguna or Magha?",
+                "a": "Both names are used for the same night. It is Phalguna Krishna Chaturdashi when months are counted purnimanta, which is how Drik Panchang prints it, and Magha Krishna Chaturdashi when they are counted amanta.",
+            },
+            {
+                "q": "Does this page give a puja time?",
+                "a": "No. This site has no sourced time window for the night's puja, so none is given. The only clock times here are computed on this site; a regional panchang for your city is the place to read a puja time.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 

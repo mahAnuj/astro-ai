@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-08T14:20:36Z)
+# Lessons — last 30 days (generated 2026-12-09T05:19:48Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,39 +10,34 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **copy** — 9 QA FAIL(s): #815, #833, #841, #884, #960, #1000, #1077, #1590
+- **copy** — 8 QA FAIL(s): #833, #841, #884, #960, #1000, #1077, #1590
 - **grounding** — 26 QA FAIL(s): #713, #815, #833, #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
-- **i18n** — 9 QA FAIL(s): #815, #875, #1057, #1150, #1511, #1708
+- **i18n** — 8 QA FAIL(s): #815, #875, #1057, #1150, #1511, #1708
 - **performance** — 3 QA FAIL(s): #815, #1590
 - **regression** — 19 QA FAIL(s): #815, #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
 - **security** — 8 QA FAIL(s): #841, #846, #1000, #1150, #1162, #1167, #1169
-- **tests** — 20 QA FAIL(s): #713, #801, #804, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
-- **tokens** — 9 QA FAIL(s): #815, #841, #846, #913, #1000, #1105, #1173, #1210
+- **tests** — 18 QA FAIL(s): #713, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
+- **tokens** — 8 QA FAIL(s): #815, #841, #846, #913, #1000, #1105, #1173, #1210
 
 ## Our errors
 
-- QA FAIL verdicts: 80
+- QA FAIL verdicts: 74
 - reverted commits on main: 0
-- failed verify-production runs: 11
-- ops findings now: 4
+- failed verify-production runs: 12
+- ops findings now: 3
   - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
-  - [amber] loop-idle: Build lane idle 75% of the last 7d
-  - [amber] loop-starved: 4 of the last 4 build cycles built nothing
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 2.5% -> 4.0%
+  - [amber] loop-idle: Build lane idle 77% of the last 7d
+  - [amber] loop-starved: 2 of the last 4 build cycles built nothing
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 11, PENDING 23, UNSCOREABLE 9
+counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 11, PENDING 23, UNSCOREABLE 5
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
-- #513: UNSCOREABLE — unscoreable at this traffic
-- #514: UNSCOREABLE — unscoreable at this traffic
-- #515: UNSCOREABLE — unscoreable at this traffic
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
-- #523: UNSCOREABLE — unscoreable at this traffic
 - #528: PENDING — pending — scoreable from 2026-12-10
 - #553: HIT — HIT on the number, weakly attributable
 - #570: HIT — HIT on the presence test; the "received a click" denominator is unmeasured

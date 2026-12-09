@@ -1,52 +1,101 @@
 {
-  "generated_at": "2026-12-08T14:08:05Z",
+  "generated_at": "2026-12-09T05:10:36Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 148,
+  "open": 145,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 52,
     "INFRA": 14,
     "OPS": 11,
-    "SEO": 10,
     "REDESIGN": 10,
+    "SEO": 7,
     "FEATURE": 7,
-    "ANALYTICS": 5,
+    "AGENT-MERGE": 5,
     "TOKENS": 5,
-    "AGENT-MERGE": 4,
+    "ANALYTICS": 4,
     "CORPUS": 4,
     "RETRIEVAL": 3,
     "CHORE": 3,
     "AGENT-MEASURE": 2,
-    "PRIVACY": 2,
     "MATCHING": 2,
     "NUMEROLOGY": 2,
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "FESTIVALS": 1,
     "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
+    "PRIVACY": 1,
     "ASK": 1,
     "TASK": 1,
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 46,
+    "untyped": 45,
     "bug": 31,
-    "enhancement": 31,
+    "enhancement": 29,
     "chore": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 93,
+    "unset": 91,
     "medium": 26,
-    "high": 18,
+    "high": 17,
     "low": 11
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 1764,
+      "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
+      "ask": "",
+      "area": "FESTIVALS",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "provenance:trusted"
+      ],
+      "created": "2026-12-08T23:03:09Z",
+      "updated": "2026-12-09T04:15:29Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1761,
+      "title": "QA follow-up: minor items from PR #1753",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-08T20:45:24Z",
+      "updated": "2026-12-08T20:45:24Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1759,
+      "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
+      "ask": "",
+      "area": "AGENT-MERGE",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "provenance:trusted",
+        "needs-evidence"
+      ],
+      "created": "2026-12-08T20:18:52Z",
+      "updated": "2026-12-08T20:27:19Z",
+      "blocked": false,
+      "needs_evidence": true
+    },
     {
       "number": 1749,
       "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
@@ -55,13 +104,15 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
-        "needs-evidence",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-08T14:07:23Z",
+      "updated": "2026-12-09T04:15:28Z",
       "blocked": false,
-      "needs_evidence": true
+      "needs_evidence": false
     },
     {
       "number": 1748,
@@ -108,7 +159,7 @@
         "needs-evidence"
       ],
       "created": "2026-12-03T22:43:41Z",
-      "updated": "2026-12-05T07:55:59Z",
+      "updated": "2026-12-08T20:18:58Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -159,22 +210,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1635,
-      "title": "seo: /learn/planets-in-7th-house-marriage/ 2,059 impr at pos 6.4, 0.97% CTR (20 clicks), no pending edit",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "provenance:trusted",
-        "growth"
-      ],
-      "created": "2026-12-01T09:15:20Z",
-      "updated": "2026-12-02T18:03:44Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1622,
       "title": "QA follow-up: minor items from PR #1621",
       "ask": "",
@@ -188,24 +223,6 @@
       ],
       "created": "2026-11-30T04:53:22Z",
       "updated": "2026-12-03T14:57:57Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1600,
-      "title": "seo: gochar-2026 is the top page by impressions (3,953 at position 4.7) at 0.81% CTR, a third of comparable pages",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth"
-      ],
-      "created": "2026-11-29T02:15:26Z",
-      "updated": "2026-12-08T06:40:06Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -560,7 +577,7 @@
         "chore"
       ],
       "created": "2026-11-21T16:27:59Z",
-      "updated": "2026-11-23T19:32:28Z",
+      "updated": "2026-12-09T01:12:56Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -576,7 +593,7 @@
         "chore"
       ],
       "created": "2026-11-21T11:29:41Z",
-      "updated": "2026-12-03T18:50:49Z",
+      "updated": "2026-12-08T23:49:57Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -612,23 +629,6 @@
       ],
       "created": "2026-11-20T16:03:08Z",
       "updated": "2026-11-28T23:42:14Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1272,
-      "title": "analytics: no export carries the server-side kundli submission count — #1068 cannot be scored (3 reports in a row)",
-      "ask": "",
-      "area": "ANALYTICS",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-11-20T02:04:36Z",
-      "updated": "2026-11-23T11:37:45Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -825,25 +825,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1163,
-      "title": "privacy: /subscribe response time tells an anonymous caller whether an email is subscribed (follow-up to #1159)",
-      "ask": "",
-      "area": "PRIVACY",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-11-17T09:03:13Z",
-      "updated": "2026-11-17T23:30:19Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1133,
       "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) — umbrella",
       "ask": "",
@@ -923,27 +904,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1065,
-      "title": "seo: track index status per sitemap URL (URL Inspection API), flag pages changed after Google's last crawl, and list which to request indexing for",
-      "ask": "",
-      "area": "SEO",
-      "type": "enhancement",
-      "priority": "high",
-      "labels": [
-        "enhancement",
-        "seo",
-        "category:technical",
-        "priority:high",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-11-15T10:10:28Z",
-      "updated": "2026-12-02T23:36:03Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1030,
       "title": "corpus: research runs never fetch the books — add fetch_corpus.py --fetch to agent-research, and decide where the owned copies live",
       "ask": "Workflow (a session or the owner authors it; the App token cannot push workflows, #421): add uv run python scripts/fetch_corpus.py --fetch before \"Which books are present\" in",
@@ -995,25 +955,6 @@
       ],
       "created": "2026-11-14T13:51:31Z",
       "updated": "2026-12-03T20:08:20Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1017,
-      "title": "Muhurat Finder: what \"the best results\" means — ranked top pick, honest count, usable local window, explained factors, shareable (umbrella over the muhurat rule audit)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "enhancement",
-      "priority": "unset",
-      "labels": [
-        "enhancement",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth"
-      ],
-      "created": "2026-11-14T13:09:28Z",
-      "updated": "2026-12-02T23:36:04Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1373,7 +1314,7 @@
         "chore"
       ],
       "created": "2026-11-03T20:55:15Z",
-      "updated": "2026-11-14T03:36:23Z",
+      "updated": "2026-12-08T20:16:08Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1657,7 +1598,7 @@
         "needs-evidence"
       ],
       "created": "2026-10-20T08:48:15Z",
-      "updated": "2026-12-01T21:52:28Z",
+      "updated": "2026-12-08T14:49:25Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2447,29 +2388,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-08T14:08:05Z",
+    "generated_at": "2026-12-09T05:10:36Z",
     "window_days": 28,
-    "open_now": 148,
+    "open_now": 145,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-11",
-        "opened": 12,
-        "closed": 17,
-        "net": -5,
-        "open_end": 102,
-        "opened_by": {
-          "audit": 1,
-          "loop": 10,
-          "ops": 1
-        },
-        "closed_by": {
-          "close-on-evidence": 14,
-          "main-red-report": 1,
-          "owner": 1,
-          "other": 1
-        }
-      },
       {
         "date": "2026-11-12",
         "opened": 11,
@@ -2850,33 +2773,30 @@
       },
       {
         "date": "2026-12-08",
-        "opened": 2,
-        "closed": 0,
-        "net": 2,
-        "open_end": 148,
+        "opened": 6,
+        "closed": 7,
+        "net": -1,
+        "open_end": 145,
         "opened_by": {
-          "loop": 2
+          "loop": 6
         },
+        "closed_by": {
+          "close-on-evidence": 1,
+          "owner": 6
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 145,
+        "opened_by": {},
         "closed_by": {}
       }
     ],
     "merged_open": [],
     "closed_rows": [
-      {
-        "number": 219,
-        "closed_at": "2026-11-11T01:23:26Z",
-        "closer": "other"
-      },
-      {
-        "number": 308,
-        "closed_at": "2026-11-11T19:02:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 309,
-        "closed_at": "2026-11-11T12:03:23Z",
-        "closer": "close-on-evidence"
-      },
       {
         "number": 310,
         "closed_at": "2026-11-18T16:04:27Z",
@@ -2885,11 +2805,6 @@
       {
         "number": 366,
         "closed_at": "2026-11-12T02:52:40Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 380,
-        "closed_at": "2026-11-11T00:44:31Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2918,43 +2833,13 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 584,
-        "closed_at": "2026-11-11T00:03:16Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 595,
         "closed_at": "2026-11-12T16:21:24Z",
         "closer": "close-on-evidence"
       },
       {
-        "number": 596,
-        "closed_at": "2026-11-11T07:15:46Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 666,
         "closed_at": "2026-11-25T17:51:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 714,
-        "closed_at": "2026-11-11T03:55:00Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 715,
-        "closed_at": "2026-11-11T02:20:53Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 735,
-        "closed_at": "2026-11-11T02:43:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 819,
-        "closed_at": "2026-11-11T22:10:24Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2968,29 +2853,14 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 852,
-        "closed_at": "2026-11-11T04:11:34Z",
-        "closer": "owner"
-      },
-      {
         "number": 856,
         "closed_at": "2026-11-18T17:21:54Z",
         "closer": "close-on-evidence"
       },
       {
-        "number": 865,
-        "closed_at": "2026-11-11T01:16:14Z",
-        "closer": "main-red-report"
-      },
-      {
         "number": 868,
         "closed_at": "2026-11-13T15:34:50Z",
         "closer": "prioritise"
-      },
-      {
-        "number": 871,
-        "closed_at": "2026-11-11T05:35:38Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 876,
@@ -3003,28 +2873,8 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 883,
-        "closed_at": "2026-11-11T05:07:24Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 885,
-        "closed_at": "2026-11-11T05:59:40Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 889,
         "closed_at": "2026-11-18T16:04:32Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 893,
-        "closed_at": "2026-11-11T11:36:16Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 896,
-        "closed_at": "2026-11-11T12:20:19Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3203,6 +3053,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1017,
+        "closed_at": "2026-12-08T15:45:11Z",
+        "closer": "owner"
+      },
+      {
         "number": 1018,
         "closed_at": "2026-11-15T05:29:01Z",
         "closer": "close-on-evidence"
@@ -3305,6 +3160,11 @@
       {
         "number": 1062,
         "closed_at": "2026-11-17T18:12:22Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1065,
+        "closed_at": "2026-12-08T15:45:13Z",
         "closer": "owner"
       },
       {
@@ -3503,6 +3363,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1163,
+        "closed_at": "2026-12-08T15:45:21Z",
+        "closer": "owner"
+      },
+      {
         "number": 1167,
         "closed_at": "2026-11-18T05:56:44Z",
         "closer": "close-on-evidence"
@@ -3641,6 +3506,11 @@
         "number": 1268,
         "closed_at": "2026-11-22T09:18:55Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1272,
+        "closed_at": "2026-12-08T15:45:16Z",
+        "closer": "owner"
       },
       {
         "number": 1274,
@@ -4228,6 +4098,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1600,
+        "closed_at": "2026-12-08T15:45:08Z",
+        "closer": "owner"
+      },
+      {
         "number": 1605,
         "closed_at": "2026-11-29T12:50:34Z",
         "closer": "close-on-evidence"
@@ -4256,6 +4131,11 @@
         "number": 1634,
         "closed_at": "2026-12-01T13:15:53Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1635,
+        "closed_at": "2026-12-08T15:45:18Z",
+        "closer": "owner"
       },
       {
         "number": 1637,
@@ -4366,6 +4246,11 @@
         "number": 1723,
         "closed_at": "2026-12-06T01:55:58Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1758,
+        "closed_at": "2026-12-08T23:17:25Z",
+        "closer": "close-on-evidence"
       }
     ],
     "timelines_read": 0,
@@ -4373,32 +4258,11 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 30,
+          "merged": 29,
           "median_h": 0.7,
-          "p90_h": 8.5,
-          "max_h": 131.8,
+          "p90_h": 4.8,
+          "max_h": 26.6,
           "slowest": [
-            {
-              "number": 1515,
-              "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-02T04:51:26Z",
-              "hours": 131.8,
-              "why": {
-                "reason": "130.4h waiting for a fix after QA failed (1 QA FAIL); 6 pushes",
-                "primary": "qa_fail",
-                "hours": {
-                  "no_gates": 0.5,
-                  "qa_fail": 130.4,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 0.3,
-                  "awaiting_merge": 0.0,
-                  "held": 0.4
-                },
-                "qa_fails": 1,
-                "pushes": 6
-              }
-            },
             {
               "number": 1667,
               "title": "#1518 slice 2: --no-renames in eval_prompts and the mutation harness scoper, with behaviou",
@@ -4437,6 +4301,39 @@
               }
             },
             {
+              "number": 1754,
+              "title": "Growth split: no eligible growth issue means build the best other issue, never nothing",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-08T20:25:31Z",
+              "hours": 4.8,
+              "why": {
+                "reason": "4.8h waiting for gates to start",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 4.8
+                },
+                "qa_fails": 0,
+                "pushes": 1
+              }
+            },
+            {
+              "number": 1756,
+              "title": "Workflows the loop cannot author: /prioritise waits for its sub-agent; five exports reach ",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-08T20:58:35Z",
+              "hours": 4.7,
+              "why": {
+                "reason": "4.2h waiting for gates to start; 0.5h held for chief (trust boundary)",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 4.2,
+                  "held": 0.5
+                },
+                "qa_fails": 0,
+                "pushes": 2
+              }
+            },
+            {
               "number": 1698,
               "title": "#1696: small request-indexing limits keep the ask-first lift; ops panel shows the previous",
               "author": "shubhagya-publisher[bot]",
@@ -4451,32 +4348,12 @@
                 "qa_fails": 0,
                 "pushes": 1
               }
-            },
-            {
-              "number": 1717,
-              "title": "#1712: raise the workflow-runs crawl ceiling RUNS_SECONDS 420 -> 600",
-              "author": "shubhagya-publisher[bot]",
-              "merged_at": "2026-12-05T13:06:49Z",
-              "hours": 2.3,
-              "why": {
-                "reason": "2.3h waiting for gates to start",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 2.3
-                },
-                "qa_fails": 0,
-                "pushes": 1
-              }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 3
-            },
-            {
-              "reason": "waiting for a fix after QA failed",
-              "prs": 1
+              "prs": 4
             },
             {
               "reason": "gates red",
@@ -4485,9 +4362,9 @@
           ]
         },
         "28d": {
-          "merged": 325,
+          "merged": 310,
           "median_h": 0.5,
-          "p90_h": 8.1,
+          "p90_h": 8.5,
           "max_h": 154.6,
           "slowest": [
             {
@@ -4606,12 +4483,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-11",
-          "merged": 18,
-          "median_h": 0.4,
-          "max_h": 10.5
-        },
         {
           "date": "2026-11-12",
           "merged": 15,
@@ -4770,6 +4641,12 @@
         },
         {
           "date": "2026-12-08",
+          "merged": 4,
+          "median_h": 4.7,
+          "max_h": 4.8
+        },
+        {
+          "date": "2026-12-09",
           "merged": 0,
           "median_h": null,
           "max_h": null
@@ -4779,17 +4656,30 @@
         {
           "number": 1670,
           "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-          "age_h": 141.0,
+          "age_h": 156.1,
           "waiting_on": "gates / QA",
-          "why": {
-            "reason": "141.0h waiting for gates to start",
-            "primary": "no_gates",
-            "hours": {
-              "no_gates": 141.0
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
+          "why": null
+        },
+        {
+          "number": 1753,
+          "title": "agent-measure: wire the four built-but-uncalled exports (#1437, #953, #1534, #1448)",
+          "age_h": 13.6,
+          "waiting_on": "chief (trust boundary)",
+          "why": null
+        },
+        {
+          "number": 1755,
+          "title": "Unstall the loop: rigorous non-growth fallback, chief checks its picks, ops findings escal",
+          "age_h": 13.3,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 1769,
+          "title": "partial/1749 maha shivratri 2027",
+          "age_h": 0.0,
+          "waiting_on": "gates / QA",
+          "why": null
         }
       ]
     }

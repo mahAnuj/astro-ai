@@ -1,0 +1,67 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# customs: registry/known customs, unverified against a book. The festival itself is UNSOURCED in knowledge/vedic_reference.md (L3117), so "How the night is kept" is written as customs only. #}
+{# date: Maha Shivratri, Saturday 6 March 2027 -- Drik Panchang, New Delhi (NCT), IST, purnimanta; printed
+   'Phalguna, Krishna Chaturdashi'. Read 2026-12-09 at
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?geoname-id=1261481&month=3&year=2027 and the
+   year view ...?year=2027. Drik's own date-time page (Nishita time, Chaturdashi minutes) could NOT be read (404 on
+   guessed paths), so the times below are this repo's ephemeris only. festival_registry maha-shivratri
+   dates[2027] = 2027-03-06 (astro-auditor ruling, #1749).
+   Re-run, do not trust this line (chart._tithi_at, 0-based index: 27 Trayodashi, 28 Krishna Chaturdashi, 29 Amavasya):
+     chart._tithi_at(chart.julian_day_utc(dt))[0] bisected to <= 0.5 s:
+       index 27 -> 28 at 2027-03-06 12:04:02 IST (start); index 28 -> 29 at 2027-03-07 13:46:51 IST (end),
+       printed here rounded to the nearest minute, so 13:46:51 prints 13:47 (truncation would give 13:46)
+     midpoint of night = sunset + (next sunrise - sunset) / 2, via
+       chart._sunrise_sunset(day, 28.6139, 77.2090, ZoneInfo("Asia/Kolkata")):
+       Friday night (sunset 5 Mar 18:23:31 -> sunrise 6 Mar 06:41:16) -> 00:32:23, index 27, Trayodashi
+       Saturday night (18:24:08 -> 06:40:11) -> 00:32:09 on the following day, index 28, Chaturdashi
+       Sunday night (18:24:45 -> 06:39:06) -> 00:31:55, index 29, Amavasya
+     lunar_dates.nija_month(2027, "Magha") -> 2027-02-07 .. 2027-03-08 (amanta), so the night is Magha Krishna
+       Chaturdashi in amanta and Phalguna Krishna Chaturdashi in purnimanta.
+   Chaturdashi as the fourteenth tithi of Krishna paksha: Rao Table 3, knowledge/vedic_reference.md L2123-2147
+   (row "14th | 29th | Chaturdasi"). #}
+{# No puja window is printed. No year list is printed (2026 and 2028 dates not audited). The neighbouring nights
+   are named by weekday only: a digit date for them fails scripts/verify_learn_article_dates.py (strict article). #}
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Maha Shivratri 2027 falls on <strong>Saturday, 6 March 2027 (Drik Panchang, New Delhi)</strong>. It is Phalguna, Krishna Chaturdashi, the fourteenth tithi of the waning fortnight, and the observance is the night that begins on that Saturday evening and runs into Sunday. This page gives the date, how it is reckoned, which night it is, when the Chaturdashi tithi runs by this site&rsquo;s ephemeris, and how the night is kept. It gives no time window for the puja, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise and sunset in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and the middle of the night moves a little with sunset from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Maha Shivratri 2027 is on <strong>Saturday, 6 March 2027 (Drik Panchang, New Delhi)</strong>, in IST, on the purnimanta reckoning, where the day is printed as &ldquo;Phalguna, Krishna Chaturdashi&rdquo;. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry. A regional panchang may list a different day, so check the one your family follows.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Maha Shivratri falls on Krishna Chaturdashi. Chaturdashi is the fourteenth tithi counted from the new moon, and Krishna is the waning fortnight, so this is the fourteenth tithi of the dark half of the month. Only Amavasya, the new moon, comes after it.</p>
+
+<p>The month name depends on the convention. Counted purnimanta, as Drik Panchang prints it, the night is Phalguna, Krishna Chaturdashi. Counted amanta, the same night is Magha Krishna Chaturdashi. The night and the date are the same either way; only the month name differs.</p>
+
+<p>This site&rsquo;s ephemeris reads Maha Shivratri&rsquo;s Chaturdashi tithi as starting at about 12:04 IST on Saturday, 6 March 2027 and ending at about 13:47 IST on the following day, a Sunday. These times are computed here, not Drik&rsquo;s, and they are rounded to the nearest minute; another almanac may differ by a minute.</p>
+
+<p>Because the tithi begins around midday on the Saturday and runs through that night, the observance is the night of Saturday, 6 March, running into Sunday. This site&rsquo;s festival table names the observance window nishita (midnight); taking the middle of the night between sunset and sunrise as an approximation made on this site, not a sourced hour, that point falls at about 00:32 IST in Delhi on this night, and Chaturdashi is the tithi running then. At the same point on the Friday night before it, the tithi is Trayodashi, the thirteenth; on the Sunday night after it, it is Amavasya, the new moon.</p>
+
+<h2>How the night is kept</h2>
+
+<p>These are customs, described as they are kept, and this page makes no claim about what any of them achieves.</p>
+
+<ul>
+  <li><strong>Shiva.</strong> The night is kept as the night of Shiva.</li>
+  <li><strong>A fast.</strong> Many keep a fast through the day.</li>
+  <li><strong>A vigil.</strong> Some keep an all-night vigil.</li>
+  <li><strong>A chant.</strong> Om Namah Shivaya is chanted.</li>
+</ul>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a time window for the puja, and it does not say what the night is good for. This site has no sourced statement of either, and a window that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Chaturdashi start and end times and the midpoint of the night are this site&rsquo;s own computation. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>, and to see a sibling date computed the same way, read <a href="/learn/vasant-panchami-2027/">Vasant Panchami 2027</a>.</p>
+</div>
+
+{% endblock %}

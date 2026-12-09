@@ -1,0 +1,112 @@
+"""#1749: /learn/vasant-panchami-2027/ -- one date, one source, a computed Panchami window, the finder's reading.
+
+Each row breaks one claim the page or its registry entry makes (the date moved off the registry
+row, the source dropped, a Panchami clock time moved off the ephemeris, the finder's `avoid` flipped
+to an endorsement, a banned phrase or a puja window added, a year list added, the LLM path opened,
+an inbound or outbound link removed) and names the test in
+tests/test_vasant_panchami_2027_claims.py that must go red. Written with the page so the gate is
+proven able to fail, not assumed."""
+
+_T = "src/astro_ai/templates/learn/vasant-panchami-2027.html"
+_V = "src/astro_ai/templates/learn/vivah-muhurat-2027.html"
+_R = "src/astro_ai/learn_registry.py"
+
+_PAGE = "test_route_is_200_with_the_registry_date_weekday_source_and_speakable_body"
+_CLOCK = "test_the_panchami_start_and_end_on_the_page_are_the_ephemeris_rounded_to_the_minute"
+_FINDER = "test_the_finder_reading_the_page_quotes_is_the_finders_output"
+_NOENDORSE = "test_the_page_does_not_endorse_a_wedding_or_give_a_puja_time"
+_BASANT = "test_basant_appears_once_as_a_spelling_and_no_year_list_is_printed"
+_FAQ = "test_faqs_state_the_registry_date_and_the_wedding_answer_defers_to_the_finder"
+
+MUTATIONS = [
+    ("#1749: In-short callout moves the festival to Wednesday, 10 February 2027",
+     _T,
+     "<strong>Thursday, 11 February 2027</strong> (Drik Panchang, New Delhi). It is Magha",
+     "<strong>Wednesday, 10 February 2027</strong> (Drik Panchang, New Delhi). It is Magha",
+     _PAGE),
+    ("#1749: In-short callout drops the city from the source",
+     _T,
+     "<strong>Thursday, 11 February 2027</strong> (Drik Panchang, New Delhi). It is Magha",
+     "<strong>Thursday, 11 February 2027</strong> (Drik Panchang). It is Magha",
+     _PAGE),
+    ("#1749: the Panchami end is typed an hour off the ephemeris",
+     _T,
+     "and ending at about 03:19 IST on the following morning, a Friday",
+     "and ending at about 04:19 IST on the following morning, a Friday",
+     _CLOCK),
+    ("#1749: the Panchami start is typed as the evening of the 11th",
+     _T,
+     "as starting at about 03:05 IST on Thursday, 11 February 2027",
+     "as starting at about 15:05 IST on Thursday, 11 February 2027",
+     _CLOCK),
+    ("#1749: the finder's avoid is flipped to a good reading",
+     _T,
+     "marks the day <strong>avoid</strong> for weddings",
+     "marks the day <strong>good</strong> for weddings",
+     _FINDER),
+    ("#1749: the page says the Moon is in Revati all day, which the ephemeris contradicts",
+     _T,
+     "finder reads the Moon in Revati on Vasant Panchami, 11 February 2027",
+     "finder reads the Moon in Revati all day on Vasant Panchami, 11 February 2027",
+     _FINDER),
+    ("#1749: the wedding paragraph endorses the day instead of declining to",
+     _T,
+     "Do not read this page as saying the day suits either.",
+     "Read this page as saying the day suits either.",
+     _NOENDORSE),
+    ("#1749: a puja time window is added to the closing callout",
+     _T,
+     "It does not give a time window for the puja, and it does not say",
+     "The puja window is 07:00 am to 12:30 pm, and it does not say",
+     _NOENDORSE),
+    ("#1749: an auspiciousness claim is added to the page",
+     _T,
+     "These are customs, described as they are kept, and this page makes no claim about what any of them achieves.",
+     "These are customs, described as they are kept, and this auspicious page claims they achieve much.",
+     "test_banned_phrases_are_absent"),
+    ("#1749: an abujha claim is added to the Saraswati Puja custom",
+     _T,
+     "The day is traditionally kept as the worship of Saraswati",
+     "The day is taken as an abujha day and is traditionally kept as the worship of Saraswati",
+     "test_banned_phrases_are_absent"),
+    ("#1749: the Basant spelling is stated twice",
+     _T,
+     "The name is also spelt Basant Panchami.",
+     "The name is also spelt Basant Panchami, or Basant Panchami.",
+     _BASANT),
+    ("#1749: a 2028 date is added from a reckoning the corpus does not source",
+     _T,
+     "A regional panchang may list a different day, so check the one your family follows.",
+     "A regional panchang may list a different day, so check the one your family follows. In 2028 it is Monday, 31 January 2028.",
+     _BASANT),
+    ("#1749: the registry FAQ moves the festival to Wednesday, 10 February 2027",
+     _R,
+     "Vasant Panchami 2027 is on Thursday, 11 February 2027, as listed by Drik Panchang",
+     "Vasant Panchami 2027 is on Wednesday, 10 February 2027, as listed by Drik Panchang",
+     _FAQ),
+    ("#1749: the registry wedding FAQ endorses the day",
+     _R,
+     "\"a\": \"Not on the strength of this page. For New Delhi",
+     "\"a\": \"Yes, it suits a wedding. For New Delhi",
+     _FAQ),
+    ("#1749: the registry entry opens the LLM path with a summary",
+     _R,
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"maha-shivratri-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Vasant Panchami 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"maha-shivratri-2027\"",
+     "test_the_entry_stays_out_of_the_llm_path"),
+    ("#1749: the Vivah Muhurat 2027 page loses its link to the new page",
+     _V,
+     "plus <a href=\"/learn/vasant-panchami-2027/\">Basant Panchami</a>, Devuthani",
+     "plus Basant Panchami, Devuthani",
+     "test_vivah_page_links_to_this_one_on_words"),
+    ("#1749: the page loses its link to the Makar Sankranti 2027 page",
+     _T,
+     "read <a href=\"/learn/makar-sankranti-2027/\">Makar Sankranti 2027</a>",
+     "read Makar Sankranti 2027",
+     "test_page_links_the_hub_the_wedding_guide_the_panchang_and_the_sibling_date"),
+    ("#1749: the page loses its link to the Panchang",
+     _T,
+     "<a href=\"/panchang\">Open the Panchang</a>",
+     "Open the Panchang",
+     "test_page_links_the_hub_the_wedding_guide_the_panchang_and_the_sibling_date"),
+]

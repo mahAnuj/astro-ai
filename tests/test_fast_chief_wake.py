@@ -73,10 +73,14 @@ def _boundary_run():
 def _wake(tmp_path, already):
     b = tmp_path / "bin"
     b.mkdir()
+    # Since #1288 the read pages through every comment and prints one id per marker;
+    # a failed read is "unreadable". `already` is that count, or a non-number for a failure.
+    marker = (f"for i in $(seq 1 {already}); do echo $((1000 + i)); done"
+              if isinstance(already, int) else "exit 1")
     (b / "gh").write_text(f"""#!/usr/bin/env bash
 echo "gh $*" >> {tmp_path}/calls
 case "$*" in
-  *"/comments"*) echo '{already}' ;;
+  *"/comments"*) {marker} ;;
   *) : ;;
 esac
 """)
