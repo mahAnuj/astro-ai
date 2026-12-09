@@ -1,34 +1,32 @@
-# Chief guidance — 2026-12-06 (Sunday review; goals files written)
+# Chief guidance — 2026-12-09 (Tuesday review; no goals files)
 
-Sources: /tmp/week.txt, loop.json 7d, claude_usage.json (19:21Z 12-06), agents.json (19:14Z 12-06, alerts empty), lessons.md, previous guidance 12-05.
-Quota: seven_day 0.45, five_hour 0.59, allowed, no rejected runs. Up from 0.07 on 12-05, so now ahead of the weekly pace; chaining will stop.
-Build lane: 115 cycles, 33 shipped PRs, 20.7% of 3,222 min without result (665.8 min "nothing"), idle 120.8h (71.9%).
-W49: growth share 0.20 vs 0.35 goal and 0.60 floor (9 growth, 36 other). Score 3 of 5 met: clicks 512, impressions 36,454, users 861; share and the four named issues missed.
-Month (Dec): growth share 0.209 over 43 cycles. Quarterly meter 0.354; overall 1 of 10 queries at position <=5.
+Sources: /tmp/week.txt (W50), loop.json 7d, claude_usage.json (01:23Z 12-09), agents.json (01:14Z 12-09, alerts empty), previous guidance 12-06.
+Quota: seven_day 0.70 (0.45 on 12-06), five_hour 0.31, allowed, no rejected runs. At the 0.70 chain ceiling: chaining stops.
+Build lane 7d: 108 cycles, 27 shipped PRs, 23.1% of 2,699.6 min without result (622.4 min "nothing"), idle 129.5h (77.1%).
+W50 growth share 0.333 (1 growth, 2 other) vs 0.40 weekly goal and 0.60 floor; month 0.217 (10 growth, 36 other, 9 exempt). must_pick_growth true.
+Meters: weekly 0.585, monthly 0.397, quarterly 0.507, overall 0.20 (2 of 10 queries at position <=5; was 1 of 10 on 12-06).
 
-Last guidance followed? No. Not followed: #1107, #1065, #1017 still open, 0 of 4 picks went to growth issues on 12-06's cycle; Gate 7 chain and ops slices (#1726 Workflows tab, #1730 /admin/readings) kept taking cycles. Followed: no #1707-style follow-up spawned a cycle this half-week; #1687 not yet closed.
+Last guidance (12-06) followed? Partly. Followed: Vasant Panchami growth work shipped (#1757 /learn page, #1763 /festivals copy); #1754 growth fallback merged. Not followed: I did not re-verify the 12-06 growth issue list against merges this run beyond the above; non-growth work still dominates month share (0.217).
 
 | agent | verdict | evidence | guidance |
 |---|---|---|---|
-| agent-work (build) | drifting | share 0.20 week; 12-05 was 2 of 16 cycles; idle 71.9% | Take #1107 next, then #1635, #1600, #1065; no ops slice until one has a PR |
-| project-manager | wasting | must_pick_growth true 12-02, 12-05, 12-06; picks ignored it | Name the growth pick first in its comment; a non-growth pick states a production-breakage exemption |
-| qa | on-objective | qa-pass on all 30+ merged build PRs; no new QA follow-up cycles this half-week | Keep follow-ups inside the parent PR |
-| agent-merge | drifting | 2 startup_failure runs this week; #1687 open | #1687 only after #1107 has a PR |
-| agent-queue | on-objective | 119 success of 121 runs | None |
-| steward | on-objective | 9 success, agents.json alerts empty | Rule on or close #1076 (open since 11-20) |
-| analyst / measure | on-objective | daily measurements; clicks 512, users 861 | Keep gsc-band.json in latest.md |
-| seo-growth | on-objective | #1635, #1636, #1638, #1714 filed; 15 open growth issues | Rank open list by impressions |
-| agent-sync / prioritise | on-objective | goals and meters in week.txt; prioritise 2 success | None |
-| main-red guard | on-objective | #1721, #1704 filed within the window; 11 success | None |
+| agent-work (build) | drifting | week share 0.333 vs 0.40 goal; month 0.217 | Pick #1107 (open); #1635, #1600, #1065 are closed, so no new ops slice and file new growth issues via seo-growth |
+| project-manager | drifting | must_pick_growth true with 2 of 3 cycles other | Name the growth pick first; a non-growth pick cites a production-breakage exemption |
+| qa | on-objective | #1753 qa-pass qa:independent; merged build PRs carry qa-pass | None |
+| agent-merge | on-objective | 6 merge successes 12-08, skips only on empty sweeps | #1753 and #1755 awaiting; no action from build |
+| agent-queue | on-objective | all visible runs success | None |
+| steward | on-objective | success 12-09, agents.json alerts empty | None |
+| analyst / measure | on-objective | daily measurements; overall meter 2 of 10 | Keep gsc-band.json in latest.md |
+| seo-growth | on-objective | /discover report merged #1750, Vasant Panchami pages shipped | Rank open growth issues by impressions |
+| agent-sync | on-objective | week.txt carries goals and meters | None |
 
 ## Stop
-- New /admin/ops slices and collector work (#1133 line) until #1107 and #1635 have PRs.
-- Gate 7 rounds beyond the three already merged.
+- New /admin/ops slices and collector work.
+- Non-chain build spend above 0.70 weekly use; the window resets 12-13.
 
 ## Start
-- Growth first: #1107, #1635, #1600, #1065, then #1636, #1714.
-- Spend the 0.45 weekly budget on those; do not run a non-growth chain.
-- December monthly goals are now set; plan against m1-m4.
+- Growth first: #1107 (open); #1635, #1600 and #1065 are already closed, so goals g2 and g3 need new open growth issues from seo-growth.
+- #1755 (non-growth fallback) should land through the normal path; it is not growth.
 
 ## Definition fixes filed
-- None. Candidate if W50 repeats: project-manager.md should treat must_pick_growth as blocking; one more miss pair makes it a pattern. I did not read the definition this run.
+- None. I did not read project-manager.md this run; candidate remains making must_pick_growth blocking if W50 ends under 0.40.
