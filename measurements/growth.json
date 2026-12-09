@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-08T23:05:31Z",
+ "generated_at": "2026-12-09T01:13:46Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-09",
  "today": {
   "growth": 1,
-  "other": 1,
+  "other": 2,
   "exempt": 0,
-  "share": 0.5
+  "share": 0.333
  },
  "this_week": {
   "growth": 1,
-  "other": 1,
+  "other": 2,
   "exempt": 0,
-  "share": 0.5
+  "share": 0.333
  },
  "this_month": {
   "growth": 10,
-  "other": 35,
+  "other": 36,
   "exempt": 9,
-  "share": 0.222
+  "share": 0.217
  },
  "must_pick_growth": true,
  "days": [
@@ -117,26 +117,35 @@
   {
    "date": "2026-12-09",
    "growth": 1,
-   "other": 1,
+   "other": 2,
    "exempt": 0,
-   "share": 0.5
+   "share": 0.333
   }
  ],
  "cycles": [
+  {
+   "run": 48201437249,
+   "started": "2026-12-09T01:03:04Z",
+   "issue": 1764,
+   "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
+   "class": "other",
+   "outcome": "nothing",
+   "pr": null,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 2,
+    "project-manager": 1
+   }
+  },
   {
    "run": 48174223128,
    "started": "2026-12-08T22:14:38Z",
    "issue": 1758,
    "title": "festivals: vasant-panchami registry copy asserts spring-season, abujha-favourable and 'classically' forenoon puja, all unsourced",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1763,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48140284831,
@@ -588,18 +597,6 @@
    "outcome": "shipped",
    "pr": 1660,
    "agents": null
-  },
-  {
-   "run": 46818671429,
-   "started": "2026-12-02T05:39:11Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1650,
-   "agents": {
-    "project-manager": 1
-   }
   }
  ],
  "goals": {
@@ -984,22 +981,22 @@
   "ga4_new_users_28d": 822,
   "ga4_sessions_28d": 998,
   "objective_top5": 2,
-  "growth_share_today": 0.5,
-  "growth_share_week": 0.5,
-  "growth_share_month": 0.222
+  "growth_share_today": 0.333,
+  "growth_share_week": 0.333,
+  "growth_share_month": 0.217
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-09",
-   "progress": 0.833,
-   "detail": "1 of 2 cycles on growth, target 60%",
+   "progress": 0.555,
+   "detail": "1 of 3 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W50",
-   "progress": 0.652,
+   "progress": 0.585,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1010,8 +1007,8 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.5,
-     "progress": 1.0,
+     "current": 0.333,
+     "progress": 0.665,
      "basis": "growth_share_week"
     },
     {
