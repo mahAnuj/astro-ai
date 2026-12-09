@@ -1,34 +1,8 @@
 {
- "generated_at": "2026-12-09T01:24:02Z",
+ "generated_at": "2026-12-09T05:19:48Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 810,
-    "at": "2026-11-09T02:43:50Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/810#issuecomment-6730978619",
-    "summary": "QA: FAIL \u2014 verified at `a72c85b5c2463a63259a641a1d74b1b902890c63` The re-mint cannot run in the agent step: ACTIONS_ID_TOKEN_REQUEST_URL/TOKEN are absent from the Bash subprocess env in this very job (Agent work / cycle); 'python3 scripts/claude_token.py' there exits 1 'no ACTIONS_ID_TOKEN_REQUEST_U",
-    "themes": []
-   },
-   {
-    "number": 815,
-    "at": "2026-11-09T03:08:31Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/815#issuecomment-6731276599",
-    "summary": "QA: FAIL \u2014 verified at `02645554ab1a481b6774ce98e27d7c792d5138b8` The rashi-level opening_style in llm.py _RASHI_ANCHORS (lines 873-897) is untouched and is sent in the SAME user message as the rewritten opening moves (llm.py:1167: 'THE RASHI'S OWN CHARACTER (express the opening move in THIS charact",
-    "themes": [
-     "copy"
-    ]
-   },
-   {
-    "number": 815,
-    "at": "2026-11-09T03:42:19Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/815#issuecomment-6731691358",
-    "summary": "QA: FAIL \u2014 verified at `9eba97408a452258c687647e3a9bcbc16f34da97` Round on the fix pushed since the 02645554a FAIL. The earlier defects are gone: opening_style, _OPENING_MOVES and 'concrete image' no longer appear in src/ and the live Cancer message (EN and HI) asks the model to assert nothing about",
-    "themes": [
-     "tokens",
-     "i18n"
-    ]
-   },
    {
     "number": 815,
     "at": "2026-11-09T07:10:35Z",
@@ -773,7 +747,7 @@
     "kind": "loop-idle",
     "level": "amber",
     "title": "Build lane idle 77% of the last 7d",
-    "detail": "129.5h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "detail": "129.7h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    },
    {
@@ -789,9 +763,9 @@
   "grounding": 26,
   "regression": 19,
   "tests": 18,
-  "copy": 9,
-  "tokens": 9,
-  "i18n": 9,
+  "i18n": 8,
+  "tokens": 8,
+  "copy": 8,
   "security": 8,
   "performance": 3
  },
