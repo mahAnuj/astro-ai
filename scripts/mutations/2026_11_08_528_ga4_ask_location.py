@@ -21,7 +21,7 @@ MUTATIONS = [
      "test_urls_without_q_get_no_override"),
     ("#528: the override is never reset after an hx-boost navigation",
      "src/astro_ai/static/analytics.js",
-     "      window.gtag('set', { page_location: location.href });\n",
+     "      window.gtag('set', { page_location: cur });\n",
      "",
      "test_override_is_reset_once_after_a_boosted_navigation"),
     ("#528: the manual pageView sends the raw URL again",

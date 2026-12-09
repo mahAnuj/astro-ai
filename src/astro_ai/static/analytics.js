@@ -49,6 +49,10 @@
  * carried no behaviour. GA4's own page_view (history-change enhanced measurement)
  * already covers every page; user properties are set once, below, by the
  * bootstrap from window.BHAGYA_USER_PROPS (base.html), never as an event.
+ * That history-change page_view is hooked on history.pushState, which htmx calls
+ * BEFORE it raises htmx:pushedIntoHistory, so the GA4 page_location is made
+ * q/city-free for the TARGET url before pushState runs, not after (#1771; see the
+ * history wrappers in the GA4 bootstrap).
  *
  * Add a new event by adding a method here — keep templates dumb.
  *
@@ -94,7 +98,9 @@
       return found ? u.toString() : url;
     } catch (err) { return url; }
   }
-  function gaLocation() { return stripQ(location.href); }
+  // `url` defaults to the page's current URL; the history wrappers pass the URL
+  // the page is ABOUT to be on. The one sanitiser either way -- never a second.
+  function gaLocation(url) { return stripQ(typeof url === 'string' ? url : location.href); }
 
   // Keep GA4's page_location `q`-free, and put it back when we leave. Called
   // before EVERY event and after every hx-boost history push, because a boosted
@@ -102,14 +108,18 @@
   // file: the config call below never sees that URL, and an event such as
   // `ask_answered` would carry GA4's default, document.location.href, i.e. the
   // question (QA round 1 on #528). Sends nothing unless the value changes.
-  function syncLocation() {
+  // `url` is the (absolute) URL to keep GA4's page_location right FOR; anything
+  // that is not a string -- notably the Event object a listener is handed -- means
+  // the current location.href (#1771).
+  function syncLocation(url) {
     if (!window.gtag) return;
-    var loc = gaLocation(), dirty = loc !== location.href;
+    var cur = typeof url === 'string' ? url : location.href;
+    var loc = gaLocation(cur), dirty = loc !== cur;
     if (dirty && loc !== gaSet) {
       window.gtag('set', { page_location: loc });
       gaSet = loc;
     } else if (!dirty && gaSet !== null) {
-      window.gtag('set', { page_location: location.href });
+      window.gtag('set', { page_location: cur });
       gaSet = null;
     }
   }
@@ -156,7 +166,43 @@
     } catch (err) { /* analytics must never break the page */ }
     window.gtag('config', cfg.ga4, gaCfg);
     // hx-boost swaps pages without reloading this script.
+    // (The listener is handed an Event; syncLocation reads only a string url.)
     document.addEventListener('htmx:pushedIntoHistory', syncLocation);
+    // #1771: that listener runs AFTER history.pushState, and GA4's own history-
+    // change page_view is hooked on pushState, so on its own it left a window in
+    // which GA4 could read /ask?q=<question> or /panchang?city=<place>. Set
+    // page_location for the TARGET url BEFORE the original pushState/replaceState
+    // runs. The set can never come late: GA4 can only read the new URL after the
+    // original returns, so whichever of the two wrappers is outer, ours is queued
+    // first. The original is ALWAYS called, with its own `this` and arguments, and
+    // whatever it returns is returned: this part may fail, the navigation may not.
+    // Only a same-origin target is synced (a bad one makes pushState throw anyway,
+    // and a `set` to about:blank would be a wrong reset). The URL is never logged.
+    ['pushState', 'replaceState'].forEach(function (name) {
+      try {
+        var hist = window.history, orig = hist && hist[name];
+        if (typeof orig !== 'function' || orig.bhagyaGa4Wrapped) return;
+        var wrapped = function (state, title, url) {
+          try {
+            if (url !== undefined && url !== null) {
+              var target = new URL(url, location.href);
+              if (target.origin === location.origin) syncLocation(target.href);
+            }
+          } catch (err) { /* analytics must never break navigation */ }
+          return orig.apply(this, arguments);
+        };
+        wrapped.bhagyaGa4Wrapped = true;
+        hist[name] = wrapped;
+      } catch (err) { /* analytics must never break the page */ }
+    });
+    // Back/forward restores a URL with no pushState call and no htmx event at all
+    // (location is already the restored URL when popstate fires). Registered by this
+    // file, before gtag.js has loaded, so it runs ahead of GA4's own listener.
+    try {
+      window.addEventListener('popstate', function () {
+        try { syncLocation(); } catch (err) { /* analytics must never break the page */ }
+      });
+    } catch (err) { /* analytics must never break the page */ }
   }
 
   // ── Microsoft Clarity bootstrap ──────────────────────────────────────
