@@ -65,7 +65,8 @@ A `Source` answers one question: "what date is <name> in <year>?".
   `ComputedSource` - a callable that COMPUTES the date from the ephemeris:
       `muhurat._ABUJHA_RULES` via `muhurat._abujha_days` (Akshaya Tritiya,
       Basant Panchami, Bhadli Navami, Devuthani Ekadashi, and Tulsi Vivah as
-      Devuthani + 1, exactly as `_abujha_days` derives it), and
+      Devuthani + 1, exactly as `_abujha_days` derives it), the registry's
+      Holi row minus one day for Holika Dahan, and
       `sankranti.sankranti_date` for the Dhanu / Makar / Meena / Mesha
       sankrantis.
 
@@ -351,6 +352,20 @@ def _abujha_resolver(name: str) -> Callable[[int], date | None]:
     return resolve
 
 
+def _holika_dahan_resolver(year: int) -> date | None:
+    """Holika Dahan = the registry's Holi row minus one day.
+
+    Holi (Rangwali) is the morning AFTER the Dahan evening: that is the
+    registry's own `significance` text for the row and the definition of the
+    two-day festival, not an astronomical rule, so no evening-selection rule is
+    stated or implied (the auditor found none this repo can state, #1749).
+    Drik Panchang, New Delhi, lists it that way in both years it was read:
+    Tue 3 / Wed 4 March 2026 and Sun 21 / Mon 22 March 2027.
+    """
+    iso = _BY_SLUG["holi"].dates.get(year)
+    return date.fromisoformat(iso) - timedelta(days=1) if iso else None
+
+
 def _sankranti_resolver(rashi: str) -> Callable[[int], date | None]:
     def resolve(year: int) -> date | None:
         return sankranti.sankranti_date(year, rashi)
@@ -371,6 +386,7 @@ def computed_sources() -> dict[str, ComputedSource]:
     already answers for it. `sankranti` supplies the four sankranti names plus
     the spellings in `sankranti._ALIASES` ("Makar" alongside "Makara"), so that
     the spelling the articles and the registry use is the spelling looked up.
+    Holika Dahan is the registry's Holi row minus one day.
     """
     sources: dict[str, ComputedSource] = {}
 
@@ -378,6 +394,10 @@ def computed_sources() -> dict[str, ComputedSource]:
     abujha_names.append("Tulsi Vivah")
     for name in abujha_names:
         sources[name.lower()] = ComputedSource(name, _abujha_resolver(name))
+
+    # The registry has no "Holika Dahan" row (the festival is one row, Holi),
+    # so a page naming the Dahan date could not be attributed at all.
+    sources["holika dahan"] = ComputedSource("Holika Dahan", _holika_dahan_resolver)
 
     for rashi in _SANKRANTI_RASHIS:
         src = ComputedSource(f"{rashi} Sankranti", _sankranti_resolver(rashi))
@@ -1559,7 +1579,7 @@ def main() -> int:
     print("Learn article date verification")
     print(f"  articles : {LEARN_DIR.relative_to(REPO_ROOT)}/*.html")
     print("  registry : src/astro_ai/festival_registry.py")
-    print("  computed : muhurat._ABUJHA_RULES (+ Tulsi Vivah), sankranti.sankranti_date")
+    print("  computed : muhurat._ABUJHA_RULES (+ Tulsi Vivah), Holika Dahan = registry Holi - 1 day, sankranti.sankranti_date")
     print(f"  years    : {', '.join(str(y) for y in festival_registry.DATA_YEARS)}")
     print(f"  sources  : {n_registry} registry + {n_computed} computed, "
           f"reached by {len(SOURCES)} name(s)/alias(es)")

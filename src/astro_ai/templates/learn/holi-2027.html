@@ -1,0 +1,75 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# customs: known customs, unverified against a book. The festival itself is UNSOURCED in knowledge/*.md (zero hits for holi, holika, dahan, prahlad, braj, rangwali, gujiya, thandai, harvest), so "How Holi is kept" is written as customs only. #}
+{# dates: Holi, Monday 22 March 2027, and Holika Dahan, Sunday 21 March 2027 -- Drik Panchang, New Delhi (NCT), IST,
+   purnimanta. Drik printed Holika Dahan (and Chhoti Holi) on the Sunday against 'Phalguna, Shukla Purnima', and
+   Holi on the Monday. Read on the audit date for #1749 at
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?geoname-id=1261481&month=3&year=2027 and the
+   year view ...?year=2027. Drik's own Holika Dahan muhurat page could NOT be read (404 on guessed paths), so the
+   times below are this repo's ephemeris only. festival_registry holi dates[2027] = 2027-03-22 (astro-auditor
+   ruling, #1749); Holika Dahan is that row minus one day (scripts/verify_learn_article_dates.py, computed source).
+   Re-run, do not trust this line (chart._tithi_at, 0-based index: 13 Shukla Chaturdashi, 14 Purnima, 15 Pratipada):
+     chart._tithi_at(chart.julian_day_utc(dt))[0] bisected to <= 0.5 s:
+       index 13 -> 14 at 2027-03-21 18:22:03 IST (start); index 14 -> 15 at 2027-03-22 16:13:49 IST (end),
+       printed here rounded to the nearest minute, so 16:13:49 prints 16:14 (truncation would give 16:13)
+     chart._sunrise_sunset(day, 28.6139, 77.2090, ZoneInfo("Asia/Kolkata")): Sunday sunset 18:32:59 prints 18:33
+       (truncation would give 18:32); the Purnima begins 10 min 56 s before it, "about eleven minutes".
+     tithi at each sunrise: Sunday index 13, Monday index 14, Tuesday index 15.
+     lunar_dates.nija_month(2027, "Phalguna") -> 2027-03-09 .. 2027-04-06 (amanta).
+   Purnima as the fifteenth tithi, Shukla as the waxing fortnight: Rao Table 3, knowledge/vedic_reference.md
+   L2123-2147. Which day a tithi belongs to (running at sunrise): the same file, section 29.6, L2374-2386.
+   Purnimanta against amanta: the same file, L2406-2416. #}
+{# No time window for the fire is printed and no rule for choosing the evening is given: the registry rule string is
+   ambiguous for this year and Drik's selection rule is not in the corpus. No year list is printed (other years were
+   not audited). The neighbouring days are named by weekday only: a digit date for them fails
+   scripts/verify_learn_article_dates.py (strict article). #}
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Holi 2027 is on <strong>Monday, 22 March 2027 (Drik Panchang, New Delhi)</strong>, the day of colours that follows the fire. This page gives the two dates, how they are reckoned, which Purnima day is which, and how the days are kept.</p>
+  <p>Holika Dahan, the bonfire the evening before, is on <strong>Sunday, 21 March 2027 (Drik Panchang, New Delhi)</strong>. It gives no time window for the fire, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise and sunset in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunset moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The two dates, and where they come from</h2>
+
+<p>Holi is on <strong>Monday, 22 March 2027 (Drik Panchang, New Delhi)</strong>, in IST, on the purnimanta reckoning, where Drik prints the day as Holi. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Holika Dahan is on <strong>Sunday, 21 March 2027 (Drik Panchang, New Delhi)</strong>, the evening before. Drik prints it as Phalguna Shukla Purnima. A regional panchang may list a different evening, so check the one your family follows.</p>
+
+<h2>How the dates are reckoned</h2>
+
+<p>Purnima is the fifteenth tithi counted from the new moon: the full moon, and the last tithi of the waxing, Shukla, fortnight. Shukla Chaturdashi, the fourteenth, comes just before it.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise. By that rule the tithi at Sunday&rsquo;s sunrise is Shukla Chaturdashi, at Monday&rsquo;s sunrise it is Purnima, and at Tuesday&rsquo;s sunrise it is Pratipada, the first tithi of the waning fortnight.</p>
+
+<p>This site&rsquo;s ephemeris reads the Phalguna Purnima, the tithi of Holika Dahan, as beginning at about 18:22 IST on Sunday, 21 March 2027, about eleven minutes before sunset at about 18:33 IST, and ending at about 16:14 IST on the following day, a Monday. These times are computed here, not Drik&rsquo;s, and they are rounded to the nearest minute; another almanac may differ by a minute.</p>
+
+<p>So on Sunday the Purnima has begun by sunset, and on Monday it has ended by sunset; Monday is the day on which it is running at sunrise.</p>
+
+<p>This page gives no rule for choosing the evening of Holika Dahan: the dates are Drik Panchang&rsquo;s for New Delhi, and an almanac that chooses the other evening cannot be ruled out.</p>
+
+<p>The month name depends on the convention. Counted purnimanta, as Drik Panchang prints it, this full moon is Phalguna Shukla Purnima. Counted amanta, it is the same full moon and carries the same name; only the fortnight after it is named differently, Chaitra&rsquo;s in the purnimanta count and still Phalguna&rsquo;s in the amanta count.</p>
+
+<h2>How Holi is kept</h2>
+
+<p>These are customs, described as they are kept, and this page makes no claim about what any of them achieves.</p>
+
+<ul>
+  <li><strong>The fire.</strong> A bonfire is lit in the evening and people gather round it; offerings of grain and coconut are common.</li>
+  <li><strong>The story.</strong> The story told of Prahlad and Holika is the one most often linked to the fire.</li>
+  <li><strong>The colours.</strong> The next day, Rangwali Holi, is for colour, water and visiting.</li>
+  <li><strong>The food.</strong> Gujiya and thandai are the customary foods.</li>
+</ul>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a time window for the fire or a muhurat, it does not give a rule for choosing the evening, and it does not say what the day is good for. This site has no sourced statement of any of these, and a window that differs by city is better read from a local panchang than from a general page. It does not read the day as a time to start anything. The dates are Drik Panchang&rsquo;s for New Delhi. The Purnima start and end times and the sunset are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>, and to see a sibling date computed the same way, read <a href="/learn/maha-shivratri-2027/">Maha Shivratri 2027</a>.</p>
+</div>
+
+{% endblock %}
