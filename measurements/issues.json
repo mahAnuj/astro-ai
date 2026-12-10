@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-09T23:33:23Z",
+  "generated_at": "2026-12-10T00:11:05Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 149,
+  "open": 151,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 56,
+    "UNCLASSIFIED": 57,
     "INFRA": 14,
-    "OPS": 11,
+    "OPS": 12,
     "REDESIGN": 10,
     "SEO": 7,
     "FEATURE": 7,
@@ -34,20 +34,53 @@
   },
   "by_type": {
     "untyped": 48,
-    "bug": 32,
+    "bug": 33,
     "enhancement": 29,
-    "chore": 26,
+    "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
     "unset": 94,
-    "medium": 23,
+    "medium": 24,
     "high": 21,
-    "low": 11
+    "low": 12
   },
   "blocked": 9,
   "rows": [
+    {
+      "number": 1783,
+      "title": "QA follow-up: minor items from PR #1780",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-09T23:54:11Z",
+      "updated": "2026-12-09T23:54:26Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1781,
+      "title": "[OPS] Claude tokens per merged PR rose 61% in 7d",
+      "ask": "",
+      "area": "OPS",
+      "type": "chore",
+      "priority": "medium",
+      "labels": [
+        "priority:medium",
+        "chore"
+      ],
+      "created": "2026-12-09T23:33:27Z",
+      "updated": "2026-12-09T23:33:27Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1779,
       "title": "festivals slice 4 of #1764: Kaal Sarp, menstruation and pitru claims, and worship-time observance_window values",
@@ -112,10 +145,12 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
-        "provenance:trusted"
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-08T23:03:09Z",
-      "updated": "2026-12-09T22:55:51Z",
+      "updated": "2026-12-10T00:03:48Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1164,7 +1199,7 @@
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2026-12-09T09:04:40Z",
+      "updated": "2026-12-09T23:33:30Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2447,28 +2482,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-09T23:33:23Z",
+    "generated_at": "2026-12-10T00:11:05Z",
     "window_days": 28,
-    "open_now": 149,
+    "open_now": 151,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-12",
-        "opened": 12,
-        "closed": 12,
-        "net": 0,
-        "open_end": 102,
-        "opened_by": {
-          "audit": 1,
-          "loop": 9,
-          "ops": 2
-        },
-        "closed_by": {
-          "close-on-evidence": 8,
-          "main-red-report": 2,
-          "owner": 2
-        }
-      },
       {
         "date": "2026-11-13",
         "opened": 13,
@@ -2846,16 +2864,26 @@
       },
       {
         "date": "2026-12-09",
-        "opened": 5,
+        "opened": 7,
         "closed": 1,
-        "net": 4,
-        "open_end": 149,
+        "net": 6,
+        "open_end": 151,
         "opened_by": {
-          "loop": 5
+          "loop": 6,
+          "ops": 1
         },
         "closed_by": {
           "close-on-evidence": 1
         }
+      },
+      {
+        "date": "2026-12-10",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 151,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -2863,16 +2891,6 @@
       {
         "number": 310,
         "closed_at": "2026-11-18T16:04:27Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 366,
-        "closed_at": "2026-11-12T02:52:40Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 381,
-        "closed_at": "2026-11-12T19:11:26Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2893,11 +2911,6 @@
       {
         "number": 490,
         "closed_at": "2026-11-13T11:11:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 595,
-        "closed_at": "2026-11-12T16:21:24Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2926,23 +2939,8 @@
         "closer": "prioritise"
       },
       {
-        "number": 876,
-        "closed_at": "2026-11-12T17:28:21Z",
-        "closer": "owner"
-      },
-      {
-        "number": 879,
-        "closed_at": "2026-11-12T02:15:06Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 889,
         "closed_at": "2026-11-18T16:04:32Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 903,
-        "closed_at": "2026-11-12T02:31:23Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2951,39 +2949,9 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 912,
-        "closed_at": "2026-11-12T17:47:40Z",
-        "closer": "owner"
-      },
-      {
-        "number": 919,
-        "closed_at": "2026-11-12T02:24:37Z",
-        "closer": "main-red-report"
-      },
-      {
-        "number": 921,
-        "closed_at": "2026-11-12T04:10:27Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 924,
-        "closed_at": "2026-11-12T11:24:29Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 924,
-        "closed_at": "2026-11-12T11:24:29Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 929,
         "closed_at": "2026-11-20T15:28:45Z",
         "closer": "prioritise"
-      },
-      {
-        "number": 935,
-        "closed_at": "2026-11-12T17:53:05Z",
-        "closer": "main-red-report"
       },
       {
         "number": 941,
@@ -4548,12 +4516,6 @@
       },
       "days": [
         {
-          "date": "2026-11-12",
-          "merged": 15,
-          "median_h": 9.5,
-          "max_h": 27.1
-        },
-        {
           "date": "2026-11-13",
           "merged": 12,
           "median_h": 0.3,
@@ -4714,22 +4676,29 @@
           "merged": 5,
           "median_h": 5.8,
           "max_h": 160.3
+        },
+        {
+          "date": "2026-12-10",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 1780,
           "title": "Festival copy slice 1: customs stated as customs, card says almanac reckoning (#1764)",
-          "age_h": 0.6,
-          "waiting_on": "gates / QA",
+          "age_h": 1.3,
+          "waiting_on": "merge",
           "why": {
-            "reason": "0.6h waiting for gates to start",
+            "reason": "1.2h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 0.6
+              "no_gates": 1.2,
+              "gates_running": 0.0
             },
             "qa_fails": 0,
-            "pushes": 1
+            "pushes": 2
           }
         }
       ]
