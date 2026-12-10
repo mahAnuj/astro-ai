@@ -8,7 +8,10 @@ phrase added, a fifth custom added, a year list added, the LLM path opened, an i
 link removed) and names the test in tests/test_ram_navami_2027_claims.py that must go red. Written
 with the page so the gate is proven able to fail, not assumed. The Ugadi row on the LLM path is
 re-anchored in 2026_12_10_1749_ugadi_gudi_padwa_2027.py, because this entry is now appended after
-Ugadi."""
+Ugadi. This row's own LLM anchor was likewise re-anchored (slice 6, Hanuman Jayanti) to end at the
+next Article's slug, because `def all_articles` no longer follows the Ram entry, and the time-window
+FAQ row is anchored on the Ram-only sentence before it, because the Hanuman Jayanti answer is word for word
+the same."""
 
 _T = "src/astro_ai/templates/learn/ram-navami-2027.html"
 _U = "src/astro_ai/templates/learn/ugadi-gudi-padwa-2027.html"
@@ -27,6 +30,7 @@ _FAQ = "test_ram_faqs_state_the_registry_date_and_the_no_window_answer"
 _LINKS = "test_ram_page_links_the_hub_the_panchang_and_the_sibling_date"
 _LLM = "test_ram_entry_stays_out_of_the_llm_path"
 _UGADI = "test_ram_ugadi_page_links_to_this_one_on_words"
+_HANUMAN = "test_ram_page_links_hanuman_on_words"
 
 _CB = "(Drik Panchang, New Delhi)</strong>"
 _STANDING = ("These are customs, described as they are kept, and this page makes no claim about "
@@ -190,13 +194,13 @@ MUTATIONS = [
      _FAQ),
     ("#1749 ram-navami: the registry time-window FAQ stops declining",
      _R,
-     "\"a\": \"No. This site has no sourced time window for any rite",
-     "\"a\": \"Yes. This site gives the time window for any rite",
+     "Ram Navami in 2027, with no tradition named beside it; a local panchang for your city is the reference for yours.\",\n            },\n            {\n                \"q\": \"Does this page give a time window for any rite?\",\n                \"a\": \"No. This site has no sourced time window for any rite",
+     "Ram Navami in 2027, with no tradition named beside it; a local panchang for your city is the reference for yours.\",\n            },\n            {\n                \"q\": \"Does this page give a time window for any rite?\",\n                \"a\": \"Yes. This site gives the time window for any rite",
      _FAQ),
     ("#1749 ram-navami: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Ram Navami 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"hanuman-jayanti-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Ram Navami 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"hanuman-jayanti-2027\"",
      _LLM),
     ("#1749 ram-navami: the Ugadi 2027 page loses its link to the new page",
      _U,
@@ -213,4 +217,9 @@ MUTATIONS = [
      "<a href=\"/panchang\">Open the Panchang</a>",
      "Open the Panchang",
      _LINKS),
+    ("#1749 ram-navami: the sentence linking Hanuman Jayanti 2027 is removed from the closing callout",
+     _T,
+     " For the fifteenth tithi of the same bright fortnight, read <a href=\"/learn/hanuman-jayanti-2027/\">Hanuman Jayanti 2027</a>.",
+     "",
+     _HANUMAN),
 ]
