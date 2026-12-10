@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T06:32:58Z",
+ "generated_at": "2026-12-10T09:53:53Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -677,17 +677,24 @@
     "where": "/admin/ops"
    },
    {
+    "kind": "claude-quota",
+    "level": "amber",
+    "title": "Claude weekly quota 85% used",
+    "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "where": "/admin/ops"
+   },
+   {
     "kind": "loop-idle",
     "level": "amber",
     "title": "Build lane idle 77% of the last 7d",
-    "detail": "129.5h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "detail": "129.4h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    },
    {
     "kind": "cycle-tokens",
     "level": "amber",
     "title": "Claude tokens per merged PR rose 56% in 7d",
-    "detail": "15,108,743 tokens per merged PR (25 PRs) against 9,663,309 the window before (59 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
+    "detail": "15,132,833 tokens per merged PR (25 PRs) against 9,691,277 the window before (59 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
     "where": "/admin/ops"
    }
   ]
@@ -816,6 +823,13 @@
    "headline": "pending \u2014 scoreable from 2026-12-26",
    "at": "2026-12-09T05:52:56Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1017#issuecomment-7541854798"
+  },
+  {
+   "number": 1065,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 scoreable from 2026-12-20",
+   "at": "2026-12-10T09:39:32Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1065#issuecomment-7581708917"
   },
   {
    "number": 1066,
@@ -1073,7 +1087,7 @@
  "outcome_counts": {
   "UNSCOREABLE": 5,
   "OTHER": 12,
-  "PENDING": 26,
+  "PENDING": 27,
   "MISS": 3,
   "INCONCLUSIVE": 2,
   "HIT": 3
