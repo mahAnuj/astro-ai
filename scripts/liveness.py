@@ -33,6 +33,14 @@ Findings are the shape `file_ops_findings.py` files (`kind`, `level`, `title`,
 they get one issue per kind, a comment only when the finding changes, and one
 "cleared" comment when it goes.
 
+ONE WRITE, ON PURPOSE (#1759). Everything above is an API read, with a single
+exception: when `ready-unmerged` is found the hourly run dispatches one
+`agent-merge` sweep itself (`dispatch_merge_sweep`). agent-merge's scheduled runs
+came 6-11h apart and its `labeled` leg is a startup_failure (#1687), so PR #1795
+sat `qa-pass` and unmerged while this check named it and nothing acted. It is
+off unless `main(dispatch_merge=True)`, which only the `__main__` block sets, and
+only under GitHub Actions.
+
 API cost per run, measured against the shape of the calls: one paginated read
 of the last week's comments (~15 pages), the open PRs, one page each of
 agent-work, agent-measure, PR gates and verify-build runs, one runs lookup per
@@ -63,6 +71,12 @@ READY_STALE = timedelta(hours=6)
 RED_STALE = timedelta(hours=2)
 #: The two workflows whose red runs red_gates.py handles (qa-on-green's
 #: `workflow_run` list). Matched by `name:`, newest run per head.
+AGENT_MERGE = "agent-merge.yml"
+#: Run states that mean a sweep is already waiting. agent-merge's concurrency group
+#: keeps ONE pending run and `cancel-in-progress` is false, so a dispatch over a
+#: waiting run cancels it and gains nothing. `in_progress` is NOT here: a dispatch
+#: queues behind a running sweep, which is the one that may predate the PASS.
+PENDING = {"queued", "pending", "waiting", "requested"}
 GATE_WORKFLOWS = {"pr-gates.yml": "PR gates", "verify-build.yml": "verify-build"}
 _RUN = re.compile(r"run `(\d+)`")
 _BRANCH_ISSUE = re.compile(r"^(?:issue|partial|fix)/(\d+)-")
@@ -233,8 +247,9 @@ def find(gh: Runner, repo: str, now: datetime, authors: set[str]) -> list[dict]:
             "title": f"{len(ready)} PR(s) ready but unmerged after {_hours(READY_STALE)}",
             "detail": ("Gates green on the head, a trusted `QA: PASS` naming it, no `qa-fail`, "
                        "and no hold left:\n\n" + "\n".join(f"- {s}" for s in ready) + "\n\n"
-                       "**Lever:** agent-merge should have merged these. Dispatch "
-                       "`gh workflow run agent-merge.yml --ref main` and read why it refuses "
+                       "**Lever:** agent-merge should have merged these. This hourly run "
+                       "dispatches one `agent-merge.yml` sweep itself (#1759); if they are "
+                       "still here next hour, read why it refuses "
                        "(`gh run list --workflow agent-merge.yml`): size, a stale pass, or a "
                        "check it cannot see.")})
     if red:
@@ -249,7 +264,37 @@ def find(gh: Runner, repo: str, now: datetime, authors: set[str]) -> list[dict]:
     return findings
 
 
-def main(argv: list[str], gh: Runner = cycle_queue.run_gh, now: datetime | None = None) -> int:
+def dispatch_merge_sweep(gh: Runner, repo: str) -> None:
+    """Start one `agent-merge` sweep for the PRs `ready-unmerged` named (#1759).
+
+    The sweep re-reads every merge condition from the API, so this cannot merge
+    anything the cron would have refused; it only removes the wait. Same command
+    as chief_clear.dispatch_sweep (#759), plus a guard that one does not need:
+    this runs every hour while a PR stays stuck, so it must not cancel a sweep
+    that is already waiting (see PENDING). Warning-only throughout: the findings
+    are already written and still fail the run, which is what files the issue.
+    """
+    try:
+        runs = _json(gh, f"repos/{repo}/actions/workflows/{AGENT_MERGE}/runs?per_page=20")
+        waiting = [r for r in runs.get("workflow_runs") or [] if r.get("status") in PENDING]
+    except (RuntimeError, ValueError) as exc:
+        # Unreadable is not "a sweep is waiting": dispatch rather than strand the PR.
+        print(f"::warning::could not read agent-merge runs ({exc}); dispatching anyway")
+        waiting = []
+    if waiting:
+        print(f"an agent-merge sweep is already waiting (run {waiting[0].get('id')}); not dispatching")
+        return
+    try:
+        gh(["workflow", "run", AGENT_MERGE, "--repo", repo, "--ref", "main"])
+    except (RuntimeError, ValueError) as exc:
+        print(f"::warning::ready PR(s) found, but could not dispatch agent-merge ({exc}); "
+              f"the next scheduled sweep will reach them")
+    else:
+        print("dispatched one agent-merge sweep for the ready PR(s)")
+
+
+def main(argv: list[str], gh: Runner = cycle_queue.run_gh, now: datetime | None = None,
+         dispatch_merge: bool = False) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", help="write the findings JSON here (default: stdout)")
     a = ap.parse_args(argv[1:])
@@ -273,8 +318,11 @@ def main(argv: list[str], gh: Runner = cycle_queue.run_gh, now: datetime | None 
         print(doc)
     for f in findings:
         print(f"{f['level'].upper()} {f['kind']}: {f['title']}", file=sys.stderr)
+    if dispatch_merge and any(f["kind"] == "ready-unmerged" for f in findings):
+        dispatch_merge_sweep(gh, repo)
     return 1 if findings else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    # Only under GitHub Actions: an env check inside main() would fire under pytest in CI.
+    sys.exit(main(sys.argv, dispatch_merge=os.environ.get("GITHUB_ACTIONS") == "true"))

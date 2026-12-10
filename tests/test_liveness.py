@@ -40,7 +40,11 @@ class Api:
         self.queue: list[dict] = []          # repo comment feed (queue entries)
         self.comments: dict[int, list[dict]] = {}
         self.prs: list[dict] = []
-        self.runs = {"agent-work.yml": [], "agent-measure.yml": [], "pr-gates.yml": [], "verify-build.yml": []}
+        self.runs = {"agent-work.yml": [], "agent-measure.yml": [], "pr-gates.yml": [], "verify-build.yml": [],
+                     "agent-merge.yml": []}
+        self.dispatches: list[list[str]] = []    # `gh workflow run ...` calls (#1759)
+        self.dispatch_error: str | None = None   # make `workflow run` fail
+        self.merge_runs_error: str | None = None  # make the agent-merge runs read fail
         self._id = 0
         self.old_runs: list[dict] = []       # gate runs older than the shared page
 
@@ -65,6 +69,13 @@ class Api:
                               "updated_at": ago(age), "name": lv.GATE_WORKFLOWS[wf]})
 
     def __call__(self, args):
+        if args[:2] == ["workflow", "run"]:
+            if self.dispatch_error:
+                raise RuntimeError(self.dispatch_error)
+            self.dispatches.append(args)
+            return ""
+        if args[0] == "api" and "/actions/workflows/agent-merge.yml/" in args[1] and self.merge_runs_error:
+            raise RuntimeError(self.merge_runs_error)
         if args[:2] == ["api", "--paginate"] and "/issues/comments?" in args[2]:
             return "\n".join(json.dumps(c) for c in self.queue)
         if args[:2] == ["api", "--paginate"]:
@@ -128,7 +139,7 @@ def test_ready_unmerged_fires_after_6h_and_clears_when_merged():
     _ready(api)
     f = kinds(api)["ready-unmerged"]
     assert "PR #1127 at `aaaaaaa`" in f["detail"] and f["level"] == "red"
-    assert "agent-merge" in f["detail"]
+    assert "agent-merge" in f["detail"] and "dispatches one `agent-merge.yml` sweep itself" in f["detail"]
     api.prs.clear()                                 # merged: no longer open
     assert "ready-unmerged" not in kinds(api)
 
@@ -304,3 +315,99 @@ def test_main_exit_codes(monkeypatch, tmp_path):
     def down(args):
         raise RuntimeError("api down")
     assert lv.main(["liveness.py", "--out", str(out)], gh=down, now=NOW) == 2
+
+
+# ------------------------------------------- the hourly run dispatches a sweep (#1759)
+#
+# agent-merge's scheduled runs came 6-11h apart and its `labeled` leg is a
+# startup_failure (#1687), so a PR with a PASS on its head sat open while this
+# check named it. The sweep re-reads every merge condition, so dispatching it
+# cannot merge anything the cron would have refused.
+
+def _run(api, tmp_path, monkeypatch, **kw):
+    monkeypatch.setenv("GH_REPO", REPO)
+    out = tmp_path / "l.json"
+    code = lv.main(["liveness.py", "--out", str(out)], gh=api, now=NOW, **kw)
+    return code, out
+
+
+def _sweep(api):
+    return [d for d in api.dispatches if d[:3] == ["workflow", "run", "agent-merge.yml"]]
+
+
+def test_one_sweep_is_dispatched_however_many_PRs_are_ready(monkeypatch, tmp_path):
+    api = Api()
+    _ready(api, 1)
+    api.pr(2, head=OLD, labels=("qa-pass",))
+    api.gate("pr-gates.yml", OLD, "success", age=9)
+    api.say(2, f"QA: PASS — verified at `{OLD}`", age=8)
+    assert len(kinds(api)["ready-unmerged"]["targets"]) == 2
+    code, _ = _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert code == 1
+    assert api.dispatches == [["workflow", "run", "agent-merge.yml", "--repo", REPO, "--ref", "main"]]
+
+
+def test_no_sweep_without_a_ready_unmerged_finding(monkeypatch, tmp_path):
+    api = Api()
+    assert _run(api, tmp_path, monkeypatch, dispatch_merge=True)[0] == 0
+    api.entry("pr", 649, on=649, age=7)                         # inbox-stale
+    api.pr(900, ref="feat/thing")
+    api.gate("pr-gates.yml", H, "failure", age=3)               # red-unhandled
+    assert set(kinds(api)) == {"inbox-stale", "red-unhandled"}
+    assert _run(api, tmp_path, monkeypatch, dispatch_merge=True)[0] == 1
+    assert api.dispatches == []
+
+
+def test_no_sweep_unless_dispatch_merge_is_passed(monkeypatch, tmp_path):
+    """Off by default, so a test or a local run never starts a workflow."""
+    api = Api()
+    _ready(api)
+    assert _run(api, tmp_path, monkeypatch)[0] == 1
+    assert api.dispatches == []
+
+
+def test_a_waiting_sweep_is_not_cancelled_but_a_running_one_is_queued_behind(monkeypatch, tmp_path):
+    """agent-merge keeps ONE pending run per concurrency group and does not
+    cancel in-progress ones: a dispatch over a waiting run would cancel it."""
+    for status in ("queued", "pending", "waiting", "requested"):
+        api = Api()
+        _ready(api)
+        api.runs["agent-merge.yml"] = [{"id": 5, "status": "completed"}, {"id": 6, "status": status}]
+        assert _run(api, tmp_path, monkeypatch, dispatch_merge=True)[0] == 1
+        assert api.dispatches == [], status
+    api = Api()
+    _ready(api)
+    api.runs["agent-merge.yml"] = [{"id": 6, "status": "in_progress"}, {"id": 5, "status": "completed"}]
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert len(_sweep(api)) == 1, "a running sweep may predate the PASS; queue behind it"
+
+
+def test_a_failed_dispatch_warns_and_still_reports_the_finding(monkeypatch, tmp_path, capsys):
+    api = Api()
+    _ready(api)
+    api.dispatch_error = "HTTP 403"
+    code, out = _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert code == 1, "the finding still fails the run, which is what files the issue"
+    assert [f["kind"] for f in json.loads(out.read_text())["findings"]] == ["ready-unmerged"]
+    assert "::warning::" in capsys.readouterr().out
+
+
+def test_nothing_is_dispatched_when_the_API_could_not_be_read(monkeypatch, tmp_path):
+    api = Api()
+    _ready(api)
+
+    def down(args):
+        if args[:2] == ["workflow", "run"]:
+            api.dispatches.append(args)
+        raise RuntimeError("api down")
+    assert _run(down, tmp_path, monkeypatch, dispatch_merge=True)[0] == 2
+    assert api.dispatches == []
+
+
+def test_an_unreadable_runs_list_still_dispatches(monkeypatch, tmp_path, capsys):
+    api = Api()
+    _ready(api)
+    api.merge_runs_error = "HTTP 502"
+    assert _run(api, tmp_path, monkeypatch, dispatch_merge=True)[0] == 1
+    assert len(_sweep(api)) == 1
+    assert "::warning::" in capsys.readouterr().out
