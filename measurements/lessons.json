@@ -1,35 +1,8 @@
 {
- "generated_at": "2026-12-10T12:31:34Z",
+ "generated_at": "2026-12-10T20:04:17Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 846,
-    "at": "2026-11-10T15:46:19Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/846#issuecomment-6771895123",
-    "summary": "QA: FAIL \u2014 verified at f819079d38a27d36e65619c270987724d88e175b  Independent round (cold read, by execution). One defect, in the injection path the round was asked to check. Everything else holds.  **FAIL: `scripts/wait_for_run.py` writes an unsanitised value to `$GITHUB_ENV`.** It strips only `\\n`:",
-    "themes": [
-     "tokens",
-     "tests",
-     "security"
-    ]
-   },
-   {
-    "number": 853,
-    "at": "2026-11-10T18:03:19Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/853#issuecomment-6775144063",
-    "summary": "QA: FAIL \u2014 verified at `678c304bd020ce7daedf20247b8efac067210e12` Two defects, both small; the core change passed. (1) Mutation row 7 ('unread run record reads as no run recorded again', initial=None -> initial={} in ops_data._rashifal_runs) cannot go red: its named test test_an_unread_record_is_loa",
-    "themes": []
-   },
-   {
-    "number": 859,
-    "at": "2026-11-10T19:27:00Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/859#issuecomment-6777087157",
-    "summary": "QA: FAIL \u2014 verified at `73b36252b42230952236a40999833654fb9dac9c` One defect: src/astro_ai/routes/rashifal.py:235 (_chandra_bala_today docstring) still says 'BPHS: 1,3,6,7,10,11 strong / 4,8,12 weak' \u2014 the weak set is now {2,4,5,8,9,12} and BPHS was withdrawn as the source. Everything else held: \u00a72A",
-    "themes": [
-     "grounding"
-    ]
-   },
    {
     "number": 875,
     "at": "2026-11-11T01:52:28Z",
@@ -647,7 +620,7 @@
    {
     "kind": "claude-quota",
     "level": "amber",
-    "title": "Claude weekly quota 86% used",
+    "title": "Claude weekly quota 89% used",
     "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
@@ -655,26 +628,26 @@
     "kind": "loop-idle",
     "level": "amber",
     "title": "Build lane idle 75% of the last 7d",
-    "detail": "126.2h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "detail": "125.9h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    },
    {
     "kind": "cycle-tokens",
     "level": "amber",
-    "title": "Claude tokens per merged PR rose 58% in 7d",
-    "detail": "14,759,108 tokens per merged PR (27 PRs) against 9,330,768 the window before (59 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
+    "title": "Claude tokens per merged PR rose 70% in 7d",
+    "detail": "15,465,909 tokens per merged PR (25 PRs) against 9,109,213 the window before (59 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "grounding": 18,
+  "grounding": 17,
   "regression": 16,
-  "tests": 15,
-  "security": 7,
-  "tokens": 6,
+  "tests": 14,
   "i18n": 6,
+  "security": 6,
   "copy": 5,
+  "tokens": 5,
   "performance": 1
  },
  "repeated_themes": [
@@ -1053,10 +1026,10 @@
   }
  ],
  "outcome_counts": {
-  "UNSCOREABLE": 5,
   "OTHER": 12,
   "PENDING": 27,
   "MISS": 3,
+  "UNSCOREABLE": 5,
   "INCONCLUSIVE": 2,
   "HIT": 3
  },

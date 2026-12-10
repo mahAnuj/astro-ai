@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-10T12:22:28Z",
+ "generated_at": "2026-12-10T19:54:17Z",
  "target": 0.6,
  "week": "2026-W50",
- "today_date": "2026-12-10",
+ "today_date": "2026-12-11",
  "today": {
-  "growth": 5,
-  "other": 5,
+  "growth": 0,
+  "other": 0,
   "exempt": 0,
-  "share": 0.5
+  "share": null
  },
  "this_week": {
-  "growth": 10,
-  "other": 8,
+  "growth": 11,
+  "other": 9,
   "exempt": 0,
-  "share": 0.556
+  "share": 0.55
  },
  "this_month": {
-  "growth": 19,
-  "other": 42,
+  "growth": 20,
+  "other": 43,
   "exempt": 9,
-  "share": 0.311
+  "share": 0.317
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-11-27",
-   "growth": 1,
-   "other": 17,
-   "exempt": 1,
-   "share": 0.056
-  },
   {
    "date": "2026-11-28",
    "growth": 2,
@@ -116,13 +109,48 @@
   },
   {
    "date": "2026-12-10",
-   "growth": 5,
-   "other": 5,
+   "growth": 6,
+   "other": 6,
    "exempt": 0,
    "share": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
   }
  ],
  "cycles": [
+  {
+   "run": 48609373991,
+   "started": "2026-12-10T17:52:15Z",
+   "issue": 1790,
+   "title": "QA follow-up: festivals ram-navami registry copy asserts unsourced scripture timing and a Navratri 'nine days earlier' that is wrong for 2027 (PR #1788)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1797,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 48546216198,
+   "started": "2026-12-10T12:30:07Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1795,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 48532358287,
    "started": "2026-12-10T11:08:39Z",
@@ -131,13 +159,7 @@
    "class": "growth",
    "outcome": "pr open",
    "pr": 1795,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 48520718383,
@@ -564,33 +586,6 @@
    "outcome": "shipped",
    "pr": 1705,
    "agents": null
-  },
-  {
-   "run": 47400874226,
-   "started": "2026-12-04T18:44:12Z",
-   "issue": 467,
-   "title": "Gate 7 is literal-bound: QA measured 18 of 20 plausible rewrites escaping, and families B, E, F do not fire on Devanagari at all",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1702,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 47388416962,
-   "started": "2026-12-04T17:34:16Z",
-   "issue": 467,
-   "title": "Gate 7 is literal-bound: QA measured 18 of 20 plausible rewrites escaping, and families B, E, F do not fire on Devanagari at all",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1702,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -975,16 +970,15 @@
   "ga4_new_users_28d": 865,
   "ga4_sessions_28d": 1038,
   "objective_top5": 2,
-  "growth_share_today": 0.5,
-  "growth_share_week": 0.556,
-  "growth_share_month": 0.311
+  "growth_share_week": 0.55,
+  "growth_share_month": 0.317
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-10",
-   "progress": 0.833,
-   "detail": "5 of 10 cycles on growth, target 60%",
+   "period": "2026-12-11",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1001,7 +995,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.556,
+     "current": 0.55,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
