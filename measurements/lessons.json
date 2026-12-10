@@ -1,57 +1,8 @@
 {
- "generated_at": "2026-12-10T00:19:51Z",
+ "generated_at": "2026-12-10T02:45:35Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 833,
-    "at": "2026-11-10T00:24:12Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/833#issuecomment-6755237164",
-    "summary": "QA: FAIL \u2014 verified at `3e372959926c1191edce5cc5db6b4340c21d4091` Code verified by execution: base-vs-HEAD finder run (11-17 loses 'panchak'; 11-18/19/21 keep it), _is_panchak over 27x4, exactly 8 changed dates 2026-11-01..2027-12-31 re-derived, pytest 3262 passed, scoped mutation 5/5 caught, /muhur",
-    "themes": [
-     "grounding"
-    ]
-   },
-   {
-    "number": 833,
-    "at": "2026-11-10T00:36:40Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/833#issuecomment-6755444175",
-    "summary": "QA: FAIL \u2014 verified at `8af1f9b148542de9b3ddca71d78e36a7131763e4` Round on the fix since the 3e37295 FAIL (delta 3e37295..8af1f9b: vedic_reference.md, learn template comment, ARCHITECTURE.md; muhurat.py/tests/mutation rows unchanged so the earlier 5/5 mutation result stands). All four prior findings",
-    "themes": [
-     "grounding",
-     "copy"
-    ]
-   },
-   {
-    "number": 833,
-    "at": "2026-11-10T00:40:48Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/833#issuecomment-6755510347",
-    "summary": "QA: FAIL \u2014 verified at `8af1f9b148542de9b3ddca71d78e36a7131763e4` Round 2 (diff 3e37295..8af1f9b only; round-1 code verification not redone). Findings (a)-(d), the header and 05:55 (engine 05:55:08) all confirmed fixed; gates green (verify_no_relaxation, architecture_counts 9,508, rule_citations, le",
-    "themes": [
-     "grounding",
-     "copy"
-    ]
-   },
-   {
-    "number": 833,
-    "at": "2026-11-10T00:57:51Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/833#issuecomment-6755780564",
-    "summary": "QA: FAIL \u2014 verified at 392ba8e56d8d9908a531bb9dc63a5748911afd26  Independent cold round (`qa:independent`). Head confirmed as exactly 392ba8e before and during the round. `resolve_provenance.py 713 --repo mahAnuj/astro-ai` exit 0 (TRUSTED, author is the repo's own App).  **Why FAIL: the one claim th",
-    "themes": [
-     "grounding",
-     "tests"
-    ]
-   },
-   {
-    "number": 713,
-    "at": "2026-11-10T00:59:33Z",
-    "url": "https://github.com/mahAnuj/astro-ai/issues/713#issuecomment-6755806647",
-    "summary": "QA: FAIL \u2014 verified at 392ba8e56d8d9908a531bb9dc63a5748911afd26  Independent cold round (`qa:independent`). Head confirmed as exactly 392ba8e before and during the round. `resolve_provenance.py 713 --repo mahAnuj/astro-ai` exit 0 (TRUSTED, author is the repo's own App).  **Why FAIL: the one claim th",
-    "themes": [
-     "grounding",
-     "tests"
-    ]
-   },
    {
     "number": 841,
     "at": "2026-11-10T10:57:27Z",
@@ -724,25 +675,25 @@
     "kind": "loop-idle",
     "level": "amber",
     "title": "Build lane idle 78% of the last 7d",
-    "detail": "131.8h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "detail": "130.6h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    },
    {
     "kind": "cycle-tokens",
     "level": "amber",
-    "title": "Claude tokens per merged PR rose 58% in 7d",
-    "detail": "14,938,094 tokens per merged PR (23 PRs) against 9,431,258 the window before (62 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
+    "title": "Claude tokens per merged PR rose 67% in 7d",
+    "detail": "15,807,987 tokens per merged PR (23 PRs) against 9,462,439 the window before (61 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "grounding": 25,
-  "tests": 18,
+  "grounding": 20,
   "regression": 18,
-  "copy": 8,
+  "tests": 16,
   "security": 8,
   "tokens": 7,
+  "copy": 6,
   "i18n": 6,
   "performance": 1
  },
