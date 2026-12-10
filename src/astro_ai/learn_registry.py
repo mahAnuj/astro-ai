@@ -3373,6 +3373,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="hanuman-jayanti-2027",
+        title="Hanuman Jayanti 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Hanuman Jayanti 2027 is on Tuesday, 20 April 2027 (Drik Panchang, New Delhi), Chaitra Shukla Purnima. This page states the date, how it is reckoned, which day the Purnima belongs to, when it runs by this site's ephemeris and how the day is kept, with no time window for any rite.",
+        seo_title="Hanuman Jayanti 2027: Date, 20 April",
+        seo_description="Hanuman Jayanti 2027 is on Tuesday, 20 April (Drik Panchang, New Delhi), Chaitra Shukla Purnima. How the date is reckoned and how the day is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/hanuman-jayanti-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("ram-navami-2027", "ugadi-gudi-padwa-2027", "holi-2027"),
+        faqs=(
+            {
+                "q": "When is Hanuman Jayanti in 2027?",
+                "a": "Hanuman Jayanti 2027 is on Tuesday, 20 April 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Chaitra, Shukla Purnima, the fifteenth tithi of the waxing fortnight.",
+            },
+            {
+                "q": "Which day is the Purnima day in 2027?",
+                "a": "Tuesday. By this site's ephemeris the Purnima begins at about 04:52 IST on Tuesday and ends at about 03:57 IST on Wednesday (computed here, not Drik Panchang's). It is running at Tuesday's sunrise, at about 05:51 IST, and at neither Monday's nor Wednesday's.",
+            },
+            {
+                "q": "Does Drik Panchang print more than one date for Hanuman Jayanti in 2027?",
+                "a": "For New Delhi, no. Drik Panchang prints one date for Hanuman Jayanti in 2027, with no tradition named beside it; a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "Does this page give a time window for any rite?",
+                "a": "No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 

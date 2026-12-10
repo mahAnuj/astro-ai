@@ -25,8 +25,9 @@ the year view ...?geoname-id=1261481&year=2027 and the day page for 15/04/2027. 
 audit are WebFetch summaries, not raw HTML. Drik prints ONE unqualified Rama Navami entry for 2027 but a
 Smarta and an ISKCON entry for 2026 and for 2028; that is why the page carries one 2027-only sentence
 saying Drik prints one date and asserts no tradition. Drik's day page printed 'Navami upto 01:20 PM' and
-'Madhyahna 12:21 PM'; both are the same instants this repo computes (13:21:24, 12:21:32) truncated, so
-neither is printed. Corpus: Rao Table 3 (knowledge/vedic_reference.md L2123-2147), the 12 degree
+'Madhyahna 12:21 PM'; the 12:21 PM is this repo's 12:21:32 truncated, but the 01:20 PM is NOT the 13:21:24
+truncated (that would read 01:21 PM): Drik's end time is earlier than ours, and Drik end times run about
+a minute early (Correction 2026-12-10, found in the Hanuman Jayanti slice), so neither is printed. Corpus: Rao Table 3 (knowledge/vedic_reference.md L2123-2147), the 12 degree
 definition (L2106-2112), the sunrise rule (section 29.6, L2374-2389), amanta against purnimanta
 (L2406-2419), Rao 1.3.12 on the panchanga (L2079-2097).
 """
@@ -94,6 +95,13 @@ _MIDDAY = ("This site’s festival table names the observance window madhyahna (
            "midpoint between sunrise and sunset as an approximation made on this site, not a sourced "
            "hour, that point falls at about {mid} IST on Thursday, and Navami is still running at it "
            "and ends about an hour later.")
+# The one sentence on this page that may name Hanuman: the inbound link to the next slice. RAM_EXTRA bans
+# `hanuman|jayanti` (the festival is out of scope for THIS page), so the banned-phrase scan removes exactly
+# this constant sentence first, asserts it occurs once, and then scans what is left with the regex unchanged.
+_HANUMAN_SENTENCE = (
+    'For the fifteenth tithi of the same bright fortnight, read '
+    '<a href="/learn/hanuman-jayanti-2027/">Hanuman Jayanti 2027</a>.'
+)
 _CUSTOMS = (
     "The day is kept as the birthday of Rama.",
     "Many keep a fast through the day.",
@@ -365,11 +373,18 @@ def test_ram_customs_are_described_as_customs(client):
 
 @pytest.mark.parametrize("where", ["template", "registry"])
 def test_ram_banned_phrases_are_absent(where, client):
-    body = _visible_template_text() if where == "template" else _registry_text()
+    # Strip only the pinned inbound sentence (one occurrence, in the template and in the rendered
+    # article), never loosen the regex: `hanuman` must not occur anywhere else.
+    assert _template_source().count(_HANUMAN_SENTENCE) == 1
+    body = (_visible_template_text().replace(_HANUMAN_SENTENCE, "") if where == "template"
+            else _registry_text())
     assert not BANNED.search(body), BANNED.search(body).group(0)
     assert not BANNED_REASONS.search(body), BANNED_REASONS.search(body).group(0)
     assert not BANNED_CLAIMS.search(body), BANNED_CLAIMS.search(body).group(0)
-    rendered = _text(client)
+    raw = _article_element(_page(client))
+    assert raw.count(_HANUMAN_SENTENCE) == 1
+    rendered = _html.unescape(_squash(raw.replace(_HANUMAN_SENTENCE, "")))
+    assert "hanuman" not in rendered.lower() and "hanuman" not in body.lower()
     assert not BANNED.search(rendered), BANNED.search(rendered).group(0)
     assert not BANNED_REASONS.search(rendered), BANNED_REASONS.search(rendered).group(0)
     # Positive controls: the patterns do scan real text. The month name and the festival name must not
@@ -442,6 +457,16 @@ def test_ram_ugadi_page_links_to_this_one_on_words():
     # The appended sentence must not disturb what the Ugadi page's own tests pin: no digit date and
     # no second Navratri on it.
     assert not re.search(r"\d{1,2} April", sentence) and "Navratri" not in sentence
+
+
+def test_ram_page_links_hanuman_on_words():
+    src = _template_source()
+    assert _HANUMAN_SENTENCE in src
+    # Dateless and one sentence, like the Ugadi -> Ram link: no digit date, so it adds no claim for the
+    # date gate to attribute.
+    assert not re.search(r"\d{1,2} April", _HANUMAN_SENTENCE)
+    tail = src.split("see the <a href=\"/festivals\">festivals page</a>.", 1)[1]
+    assert tail.lstrip().startswith(_HANUMAN_SENTENCE)
 
 
 def test_ram_the_page_has_its_hero_on_disk_and_references_it(client):
