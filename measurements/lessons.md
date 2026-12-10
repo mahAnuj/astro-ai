@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-10T02:45:35Z)
+# Lessons — last 30 days (generated 2026-12-10T04:51:48Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -30,22 +30,22 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 - QA FAIL verdicts: 67
 - reverted commits on main: 0
-- failed verify-production runs: 12
+- failed verify-production runs: 13
 - ops findings now: 3
   - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
   - [amber] loop-idle: Build lane idle 78% of the last 7d
-  - [amber] cycle-tokens: Claude tokens per merged PR rose 67% in 7d
+  - [amber] cycle-tokens: Claude tokens per merged PR rose 53% in 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 11, PENDING 26, UNSCOREABLE 5
+counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 26, UNSCOREABLE 5
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
-- #528: PENDING — pending — scoreable from 2026-12-10
+- #528: OTHER — MET on the stated metric; the thesis is NOT met — 130 events still carried the question in `page_location`
 - #553: HIT — HIT on the number, weakly attributable
 - #570: HIT — HIT on the presence test; the "received a click" denominator is unmeasured
 - #685: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — and not a pass
@@ -89,6 +89,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 11, PENDING 26, UNSCOREABLE 5
 - #1641: OTHER — MET
 - #1690: PENDING — pending — scoreable from 2027-01-31
 - #1692: OTHER — MET
+- #1771: PENDING — pending — scoreable from 2027-01-09
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 

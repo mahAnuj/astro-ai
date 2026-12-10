@@ -2,121 +2,131 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-08",
-    "2026-12-05"
+    "2026-11-10",
+    "2026-12-07"
   ],
   "dimensions": [
     "landingPagePlusQueryString",
     "sessionDefaultChannelGroup"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "total_sessions": 995,
-  "rows_sessions": 995,
+  "total_sessions": 1035,
+  "rows_sessions": 1035,
   "coverage_pct": 100,
-  "row_count": 178,
-  "landing_count": 121,
+  "row_count": 186,
+  "landing_count": 125,
   "truncated": false,
-  "coverage_note": "rows account for 100% of the property's 995 sessions",
+  "coverage_note": "rows account for 100% of the property's 1035 sessions",
   "rows": [
-    {
-      "landing": "/learn/rahu-mahadasha-ketu-antardasha/",
-      "channel": "Organic Search",
-      "sessions": 52,
-      "bounce_rate": 0.4423,
-      "pages_per_session": 1.58,
-      "active_users": 40,
-      "engaged_sessions": 29,
-      "engagement_seconds": 6911
-    },
-    {
-      "landing": "/learn/jupiter-in-10th-house-career/",
-      "channel": "Organic Search",
-      "sessions": 46,
-      "bounce_rate": 0.5,
-      "pages_per_session": 1.09,
-      "active_users": 39,
-      "engaged_sessions": 23,
-      "engagement_seconds": 3253
-    },
     {
       "landing": "/learn/7th-lord-placement-marriage-guide/",
       "channel": "Organic Search",
-      "sessions": 45,
-      "bounce_rate": 0.5333,
-      "pages_per_session": 1.29,
-      "active_users": 40,
-      "engaged_sessions": 21,
-      "engagement_seconds": 2920
+      "sessions": 50,
+      "bounce_rate": 0.52,
+      "pages_per_session": 1.26,
+      "active_users": 44,
+      "engaged_sessions": 24,
+      "engagement_seconds": 4200
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-ketu-antardasha/",
+      "channel": "Organic Search",
+      "sessions": 47,
+      "bounce_rate": 0.4468,
+      "pages_per_session": 1.6,
+      "active_users": 36,
+      "engaged_sessions": 26,
+      "engagement_seconds": 6143
     },
     {
       "landing": "/muhurat/griha-pravesh",
       "channel": "Organic Search",
-      "sessions": 45,
-      "bounce_rate": 0.1111,
-      "pages_per_session": 2.22,
-      "active_users": 45,
-      "engaged_sessions": 40,
-      "engagement_seconds": 4355
+      "sessions": 44,
+      "bounce_rate": 0.2045,
+      "pages_per_session": 2.16,
+      "active_users": 43,
+      "engaged_sessions": 35,
+      "engagement_seconds": 3859
     },
     {
-      "landing": "/",
-      "channel": "Direct",
-      "sessions": 37,
-      "bounce_rate": 0.4865,
-      "pages_per_session": 3.84,
-      "active_users": 21,
-      "engaged_sessions": 19,
-      "engagement_seconds": 7053
+      "landing": "/learn/jupiter-in-10th-house-career/",
+      "channel": "Organic Search",
+      "sessions": 41,
+      "bounce_rate": 0.4878,
+      "pages_per_session": 1.1,
+      "active_users": 36,
+      "engaged_sessions": 21,
+      "engagement_seconds": 2802
     },
     {
       "landing": "/learn/career-during-sade-sati/",
       "channel": "Organic Search",
-      "sessions": 31,
-      "bounce_rate": 0.4839,
-      "pages_per_session": 2.29,
-      "active_users": 25,
-      "engaged_sessions": 16,
-      "engagement_seconds": 7412
+      "sessions": 34,
+      "bounce_rate": 0.4412,
+      "pages_per_session": 2.68,
+      "active_users": 27,
+      "engaged_sessions": 19,
+      "engagement_seconds": 8792
+    },
+    {
+      "landing": "/",
+      "channel": "Direct",
+      "sessions": 33,
+      "bounce_rate": 0.4545,
+      "pages_per_session": 3.82,
+      "active_users": 21,
+      "engaged_sessions": 18,
+      "engagement_seconds": 6522
     },
     {
       "landing": "/learn/10th-lord-in-6th-house-career/",
       "channel": "Organic Search",
-      "sessions": 29,
-      "bounce_rate": 0.3103,
-      "pages_per_session": 2.38,
-      "active_users": 24,
+      "sessions": 28,
+      "bounce_rate": 0.2857,
+      "pages_per_session": 1.89,
+      "active_users": 23,
       "engaged_sessions": 20,
-      "engagement_seconds": 4947
+      "engagement_seconds": 3923
     },
     {
       "landing": "/learn/chronic-health-issues-kundli/",
       "channel": "Organic Search",
-      "sessions": 29,
-      "bounce_rate": 0.5862,
-      "pages_per_session": 1.86,
-      "active_users": 23,
+      "sessions": 26,
+      "bounce_rate": 0.5385,
+      "pages_per_session": 1.96,
+      "active_users": 20,
       "engaged_sessions": 12,
       "engagement_seconds": 3481
     },
     {
       "landing": "/learn/gochar-2026-planetary-transits/",
       "channel": "Organic Search",
-      "sessions": 25,
-      "bounce_rate": 0.52,
-      "pages_per_session": 1.2,
-      "active_users": 25,
-      "engaged_sessions": 12,
-      "engagement_seconds": 1413
+      "sessions": 26,
+      "bounce_rate": 0.5,
+      "pages_per_session": 1.19,
+      "active_users": 26,
+      "engaged_sessions": 13,
+      "engagement_seconds": 1453
     },
     {
-      "landing": "/learn/planets-in-7th-house-marriage/",
+      "landing": "/learn/saturn-in-10th-house-career/",
+      "channel": "Organic Search",
+      "sessions": 22,
+      "bounce_rate": 0.5455,
+      "pages_per_session": 1.55,
+      "active_users": 19,
+      "engaged_sessions": 10,
+      "engagement_seconds": 5351
+    },
+    {
+      "landing": "/",
       "channel": "Organic Search",
       "sessions": 19,
-      "bounce_rate": 0.6316,
-      "pages_per_session": 1.53,
-      "active_users": 17,
-      "engaged_sessions": 7,
-      "engagement_seconds": 1338
+      "bounce_rate": 0.2632,
+      "pages_per_session": 7.74,
+      "active_users": 13,
+      "engaged_sessions": 14,
+      "engagement_seconds": 6817
     },
     {
       "landing": "/learn/sade-sati/",
@@ -126,17 +136,27 @@
       "pages_per_session": 2.47,
       "active_users": 17,
       "engaged_sessions": 13,
-      "engagement_seconds": 5088
+      "engagement_seconds": 5021
     },
     {
-      "landing": "/",
+      "landing": "/learn/planets-in-7th-house-marriage/",
+      "channel": "Organic Search",
+      "sessions": 18,
+      "bounce_rate": 0.6111,
+      "pages_per_session": 1.06,
+      "active_users": 16,
+      "engaged_sessions": 7,
+      "engagement_seconds": 332
+    },
+    {
+      "landing": "/learn/debilitated-sun-career/",
       "channel": "Organic Search",
       "sessions": 16,
-      "bounce_rate": 0.1875,
-      "pages_per_session": 8.88,
-      "active_users": 11,
-      "engaged_sessions": 13,
-      "engagement_seconds": 6734
+      "bounce_rate": 0.25,
+      "pages_per_session": 1.19,
+      "active_users": 16,
+      "engaged_sessions": 12,
+      "engagement_seconds": 2753
     },
     {
       "landing": "/learn/panch-mahapurush-yoga/",
@@ -159,34 +179,34 @@
       "engagement_seconds": 3022
     },
     {
-      "landing": "/learn/debilitated-sun-career/",
-      "channel": "Organic Search",
-      "sessions": 15,
-      "bounce_rate": 0.2667,
-      "pages_per_session": 1.2,
-      "active_users": 15,
-      "engaged_sessions": 11,
-      "engagement_seconds": 2255
-    },
-    {
-      "landing": "/learn/saturn-in-10th-house-career/",
-      "channel": "Organic Search",
-      "sessions": 15,
-      "bounce_rate": 0.4,
-      "pages_per_session": 1.8,
-      "active_users": 15,
-      "engaged_sessions": 9,
-      "engagement_seconds": 4948
-    },
-    {
       "landing": "/learn/sun-mahadasha/",
       "channel": "Organic Search",
+      "sessions": 16,
+      "bounce_rate": 0.625,
+      "pages_per_session": 1.12,
+      "active_users": 15,
+      "engaged_sessions": 6,
+      "engagement_seconds": 239
+    },
+    {
+      "landing": "/numerology",
+      "channel": "Organic Search",
+      "sessions": 15,
+      "bounce_rate": 0.5333,
+      "pages_per_session": 1.33,
+      "active_users": 15,
+      "engaged_sessions": 7,
+      "engagement_seconds": 2589
+    },
+    {
+      "landing": "/learn/gochar-2026-planetary-transits/",
+      "channel": "Direct",
       "sessions": 14,
-      "bounce_rate": 0.6429,
-      "pages_per_session": 1.14,
-      "active_users": 13,
-      "engaged_sessions": 5,
-      "engagement_seconds": 184
+      "bounce_rate": 0.9286,
+      "pages_per_session": 1.0,
+      "active_users": 14,
+      "engaged_sessions": 1,
+      "engagement_seconds": 19
     },
     {
       "landing": "(not set)",
@@ -194,39 +214,39 @@
       "sessions": 13,
       "bounce_rate": 1.0,
       "pages_per_session": 0.0,
-      "active_users": 12,
+      "active_users": 10,
       "engaged_sessions": 0,
       "engagement_seconds": 4
-    },
-    {
-      "landing": "/learn/gochar-2026-planetary-transits/",
-      "channel": "Direct",
-      "sessions": 13,
-      "bounce_rate": 0.9231,
-      "pages_per_session": 1.0,
-      "active_users": 13,
-      "engaged_sessions": 1,
-      "engagement_seconds": 18
     },
     {
       "landing": "/learn/mercury-remedies/",
       "channel": "Organic Search",
       "sessions": 13,
       "bounce_rate": 0.3077,
-      "pages_per_session": 2.08,
+      "pages_per_session": 2.0,
       "active_users": 12,
       "engaged_sessions": 9,
-      "engagement_seconds": 3984
+      "engagement_seconds": 2887
     },
     {
-      "landing": "/numerology",
+      "landing": "/panchang",
       "channel": "Organic Search",
       "sessions": 13,
-      "bounce_rate": 0.4615,
-      "pages_per_session": 1.38,
-      "active_users": 13,
-      "engaged_sessions": 7,
-      "engagement_seconds": 2586
+      "bounce_rate": 0.5385,
+      "pages_per_session": 3.15,
+      "active_users": 2,
+      "engaged_sessions": 6,
+      "engagement_seconds": 2257
+    },
+    {
+      "landing": "/kundli",
+      "channel": "Direct",
+      "sessions": 12,
+      "bounce_rate": 0.8333,
+      "pages_per_session": 1.25,
+      "active_users": 12,
+      "engaged_sessions": 2,
+      "engagement_seconds": 564
     },
     {
       "landing": "/learn/panch-mahapurush-yoga/",
@@ -239,44 +259,14 @@
       "engagement_seconds": 1959
     },
     {
-      "landing": "/kundli",
-      "channel": "Direct",
-      "sessions": 11,
-      "bounce_rate": 0.9091,
-      "pages_per_session": 1.27,
-      "active_users": 11,
-      "engaged_sessions": 1,
-      "engagement_seconds": 550
-    },
-    {
       "landing": "/learn/7th-lord-placement-marriage-guide/",
-      "channel": "Direct",
-      "sessions": 11,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 11,
-      "engaged_sessions": 0,
-      "engagement_seconds": 3
-    },
-    {
-      "landing": "/panchang",
-      "channel": "Organic Search",
-      "sessions": 11,
-      "bounce_rate": 0.5455,
-      "pages_per_session": 2.82,
-      "active_users": 2,
-      "engaged_sessions": 5,
-      "engagement_seconds": 1549
-    },
-    {
-      "landing": "/learn/rahu-in-vedic-astrology/",
       "channel": "Direct",
       "sessions": 10,
       "bounce_rate": 1.0,
       "pages_per_session": 1.0,
       "active_users": 10,
       "engaged_sessions": 0,
-      "engagement_seconds": 2
+      "engagement_seconds": 3
     },
     {
       "landing": "/matching",
@@ -289,6 +279,56 @@
       "engagement_seconds": 11
     },
     {
+      "landing": "/learn/gochar-2027-planetary-transits/",
+      "channel": "Direct",
+      "sessions": 9,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 9,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
+    },
+    {
+      "landing": "/learn/name-numerology-explained/",
+      "channel": "Organic Search",
+      "sessions": 9,
+      "bounce_rate": 0.2222,
+      "pages_per_session": 3.33,
+      "active_users": 9,
+      "engaged_sessions": 7,
+      "engagement_seconds": 3064
+    },
+    {
+      "landing": "/learn/planets-in-7th-house-marriage/",
+      "channel": "Direct",
+      "sessions": 9,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 9,
+      "engaged_sessions": 0,
+      "engagement_seconds": 12
+    },
+    {
+      "landing": "/learn/rahu-in-vedic-astrology/",
+      "channel": "Direct",
+      "sessions": 9,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 9,
+      "engaged_sessions": 0,
+      "engagement_seconds": 2
+    },
+    {
+      "landing": "/learn/sun-in-10th-house-career/",
+      "channel": "Organic Search",
+      "sessions": 9,
+      "bounce_rate": 0.4444,
+      "pages_per_session": 1.78,
+      "active_users": 9,
+      "engaged_sessions": 5,
+      "engagement_seconds": 537
+    },
+    {
       "landing": "/kundli",
       "channel": "Organic Search",
       "sessions": 8,
@@ -299,7 +339,17 @@
       "engagement_seconds": 2888
     },
     {
-      "landing": "/learn/gochar-2027-planetary-transits/",
+      "landing": "/learn/marriage-mahadasha-timing/",
+      "channel": "Organic Search",
+      "sessions": 8,
+      "bounce_rate": 0.375,
+      "pages_per_session": 1.25,
+      "active_users": 8,
+      "engaged_sessions": 5,
+      "engagement_seconds": 264
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-career-problems/",
       "channel": "Direct",
       "sessions": 8,
       "bounce_rate": 1.0,
@@ -309,24 +359,34 @@
       "engagement_seconds": 0
     },
     {
-      "landing": "/learn/planets-in-7th-house-marriage/",
+      "landing": "/learn/sade-sati/",
       "channel": "Direct",
       "sessions": 8,
       "bounce_rate": 1.0,
       "pages_per_session": 1.0,
       "active_users": 8,
       "engaged_sessions": 0,
-      "engagement_seconds": 12
+      "engagement_seconds": 1
     },
     {
-      "landing": "/learn/sun-in-10th-house-career/",
+      "landing": "/learn/shukra-venus-in-vedic-astrology/",
+      "channel": "Direct",
+      "sessions": 8,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 8,
+      "engaged_sessions": 0,
+      "engagement_seconds": 1
+    },
+    {
+      "landing": "/rashifal",
       "channel": "Organic Search",
       "sessions": 8,
-      "bounce_rate": 0.5,
-      "pages_per_session": 1.75,
-      "active_users": 8,
-      "engaged_sessions": 4,
-      "engagement_seconds": 376
+      "bounce_rate": 0.375,
+      "pages_per_session": 2.12,
+      "active_users": 2,
+      "engaged_sessions": 5,
+      "engagement_seconds": 2358
     },
     {
       "landing": "/today",
@@ -349,6 +409,16 @@
       "engagement_seconds": 461
     },
     {
+      "landing": "/learn/chronic-health-issues-kundli/",
+      "channel": "Direct",
+      "sessions": 7,
+      "bounce_rate": 0.8571,
+      "pages_per_session": 1.0,
+      "active_users": 7,
+      "engaged_sessions": 1,
+      "engagement_seconds": 9
+    },
+    {
       "landing": "/learn/debilitated-sun-career/",
       "channel": "Direct",
       "sessions": 7,
@@ -357,16 +427,6 @@
       "active_users": 7,
       "engaged_sessions": 2,
       "engagement_seconds": 19
-    },
-    {
-      "landing": "/learn/jupiter-in-10th-house-career/",
-      "channel": "Direct",
-      "sessions": 7,
-      "bounce_rate": 0.8571,
-      "pages_per_session": 1.43,
-      "active_users": 7,
-      "engaged_sessions": 1,
-      "engagement_seconds": 17
     },
     {
       "landing": "/learn/manglik-dosh/",
@@ -379,34 +439,14 @@
       "engagement_seconds": 1206
     },
     {
-      "landing": "/learn/marriage-mahadasha-timing/",
+      "landing": "/muhurat/vidyarambh",
       "channel": "Organic Search",
       "sessions": 7,
       "bounce_rate": 0.4286,
-      "pages_per_session": 1.29,
-      "active_users": 7,
+      "pages_per_session": 1.14,
+      "active_users": 6,
       "engaged_sessions": 4,
-      "engagement_seconds": 168
-    },
-    {
-      "landing": "/learn/sade-sati/",
-      "channel": "Direct",
-      "sessions": 7,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 7,
-      "engaged_sessions": 0,
-      "engagement_seconds": 0
-    },
-    {
-      "landing": "/rashifal",
-      "channel": "Organic Search",
-      "sessions": 7,
-      "bounce_rate": 0.4286,
-      "pages_per_session": 2.14,
-      "active_users": 2,
-      "engaged_sessions": 4,
-      "engagement_seconds": 2348
+      "engagement_seconds": 135
     },
     {
       "landing": "/rashifal/aquarius",
@@ -419,26 +459,6 @@
       "engagement_seconds": 37
     },
     {
-      "landing": "/learn/10th-lord-in-6th-house-career/",
-      "channel": "Direct",
-      "sessions": 6,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 6,
-      "engaged_sessions": 0,
-      "engagement_seconds": 0
-    },
-    {
-      "landing": "/learn/chronic-health-issues-kundli/",
-      "channel": "Direct",
-      "sessions": 6,
-      "bounce_rate": 0.8333,
-      "pages_per_session": 1.0,
-      "active_users": 6,
-      "engaged_sessions": 1,
-      "engagement_seconds": 9
-    },
-    {
       "landing": "/learn/financial-struggles/",
       "channel": "Direct",
       "sessions": 6,
@@ -449,27 +469,37 @@
       "engagement_seconds": 0
     },
     {
+      "landing": "/learn/job-or-business-kundli-guide/",
+      "channel": "Direct",
+      "sessions": 6,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 6,
+      "engaged_sessions": 0,
+      "engagement_seconds": 2
+    },
+    {
+      "landing": "/learn/jupiter-in-10th-house-career/",
+      "channel": "Direct",
+      "sessions": 6,
+      "bounce_rate": 0.8333,
+      "pages_per_session": 1.5,
+      "active_users": 6,
+      "engaged_sessions": 1,
+      "engagement_seconds": 17
+    },
+    {
       "landing": "/learn/mangal-mars-in-vedic-astrology/",
       "channel": "Organic Search",
       "sessions": 6,
-      "bounce_rate": 0.1667,
+      "bounce_rate": 0.3333,
       "pages_per_session": 1.0,
       "active_users": 6,
-      "engaged_sessions": 5,
-      "engagement_seconds": 385
-    },
-    {
-      "landing": "/learn/name-numerology-explained/",
-      "channel": "Organic Search",
-      "sessions": 6,
-      "bounce_rate": 0.3333,
-      "pages_per_session": 4.5,
-      "active_users": 6,
       "engaged_sessions": 4,
-      "engagement_seconds": 2306
+      "engagement_seconds": 193
     },
     {
-      "landing": "/learn/rahu-mahadasha-career-problems/",
+      "landing": "/learn/marriage-mahadasha-timing/",
       "channel": "Direct",
       "sessions": 6,
       "bounce_rate": 1.0,
@@ -479,27 +509,17 @@
       "engagement_seconds": 0
     },
     {
-      "landing": "/learn/shukra-venus-in-vedic-astrology/",
+      "landing": "/festivals",
       "channel": "Direct",
-      "sessions": 6,
+      "sessions": 5,
       "bounce_rate": 1.0,
       "pages_per_session": 1.0,
-      "active_users": 6,
-      "engaged_sessions": 0,
-      "engagement_seconds": 1
-    },
-    {
-      "landing": "/muhurat/vidyarambh",
-      "channel": "Organic Search",
-      "sessions": 6,
-      "bounce_rate": 0.3333,
-      "pages_per_session": 1.17,
       "active_users": 5,
-      "engaged_sessions": 4,
-      "engagement_seconds": 135
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
     },
     {
-      "landing": "/festivals",
+      "landing": "/learn/10th-lord-in-6th-house-career/",
       "channel": "Direct",
       "sessions": 5,
       "bounce_rate": 1.0,
@@ -519,6 +539,16 @@
       "engagement_seconds": 78
     },
     {
+      "landing": "/learn/ardra-nakshatra/",
+      "channel": "Direct",
+      "sessions": 5,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 5,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
+    },
+    {
       "landing": "/learn/guru-jupiter-in-vedic-astrology/",
       "channel": "Direct",
       "sessions": 5,
@@ -529,24 +559,14 @@
       "engagement_seconds": 0
     },
     {
-      "landing": "/learn/job-or-business-kundli-guide/",
-      "channel": "Direct",
-      "sessions": 5,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 5,
-      "engaged_sessions": 0,
-      "engagement_seconds": 2
-    },
-    {
-      "landing": "/learn/kaal-sarp-dosh/",
+      "landing": "/learn/kundali-matching-ashtakoot-guna-milan/",
       "channel": "Organic Search",
       "sessions": 5,
-      "bounce_rate": 0.6,
-      "pages_per_session": 1.4,
-      "active_users": 4,
-      "engaged_sessions": 2,
-      "engagement_seconds": 399
+      "bounce_rate": 0.2,
+      "pages_per_session": 1.2,
+      "active_users": 5,
+      "engaged_sessions": 4,
+      "engagement_seconds": 141
     },
     {
       "landing": "/learn/magha-nakshatra/",
@@ -569,6 +589,36 @@
       "engagement_seconds": 980
     },
     {
+      "landing": "/learn/marriage-timing-kundli/",
+      "channel": "Direct",
+      "sessions": 5,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 5,
+      "engaged_sessions": 0,
+      "engagement_seconds": 3
+    },
+    {
+      "landing": "/matching",
+      "channel": "Organic Search",
+      "sessions": 5,
+      "bounce_rate": 0.4,
+      "pages_per_session": 1.6,
+      "active_users": 5,
+      "engaged_sessions": 3,
+      "engagement_seconds": 970
+    },
+    {
+      "landing": "/muhurat/namkaran",
+      "channel": "Organic Search",
+      "sessions": 5,
+      "bounce_rate": 0.4,
+      "pages_per_session": 1.6,
+      "active_users": 5,
+      "engaged_sessions": 3,
+      "engagement_seconds": 130
+    },
+    {
       "landing": "/panchang/2026-12-02",
       "channel": "Direct",
       "sessions": 5,
@@ -577,16 +627,6 @@
       "active_users": 5,
       "engaged_sessions": 0,
       "engagement_seconds": 8
-    },
-    {
-      "landing": "/about",
-      "channel": "Direct",
-      "sessions": 4,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 4,
-      "engaged_sessions": 0,
-      "engagement_seconds": 0
     },
     {
       "landing": "/dasha",
@@ -609,24 +649,34 @@
       "engagement_seconds": 480
     },
     {
+      "landing": "/learn/dhana-yoga-wealth-combinations/",
+      "channel": "Direct",
+      "sessions": 4,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 4,
+      "engaged_sessions": 0,
+      "engagement_seconds": 1
+    },
+    {
       "landing": "/learn/griha-pravesh-muhurat-2026-2027/",
+      "channel": "Direct",
+      "sessions": 4,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 4,
+      "engaged_sessions": 0,
+      "engagement_seconds": 1
+    },
+    {
+      "landing": "/learn/kaal-sarp-dosh/",
       "channel": "Organic Search",
       "sessions": 4,
       "bounce_rate": 0.75,
       "pages_per_session": 1.0,
-      "active_users": 4,
+      "active_users": 3,
       "engaged_sessions": 1,
-      "engagement_seconds": 38
-    },
-    {
-      "landing": "/learn/kundali-matching-ashtakoot-guna-milan/",
-      "channel": "Organic Search",
-      "sessions": 4,
-      "bounce_rate": 0.25,
-      "pages_per_session": 1.25,
-      "active_users": 4,
-      "engaged_sessions": 3,
-      "engagement_seconds": 116
+      "engagement_seconds": 99
     },
     {
       "landing": "/learn/saturn-in-10th-house-career/",
@@ -639,44 +689,24 @@
       "engagement_seconds": 0
     },
     {
-      "landing": "/learn/vimshottari-dasha-explained/",
+      "landing": "/learn/saturn-remedies/",
       "channel": "Organic Search",
       "sessions": 4,
       "bounce_rate": 0.75,
-      "pages_per_session": 1.0,
+      "pages_per_session": 1.5,
       "active_users": 4,
       "engaged_sessions": 1,
-      "engagement_seconds": 111
+      "engagement_seconds": 178
     },
     {
-      "landing": "/matching",
-      "channel": "Organic Search",
+      "landing": "/learn/sun-in-10th-house-career/",
+      "channel": "Direct",
       "sessions": 4,
-      "bounce_rate": 0.5,
+      "bounce_rate": 1.0,
       "pages_per_session": 1.0,
       "active_users": 4,
-      "engaged_sessions": 2,
-      "engagement_seconds": 656
-    },
-    {
-      "landing": "/muhurat",
-      "channel": "Organic Search",
-      "sessions": 4,
-      "bounce_rate": 0.5,
-      "pages_per_session": 5.25,
-      "active_users": 2,
-      "engaged_sessions": 2,
-      "engagement_seconds": 646
-    },
-    {
-      "landing": "/muhurat/namkaran",
-      "channel": "Organic Search",
-      "sessions": 4,
-      "bounce_rate": 0.5,
-      "pages_per_session": 1.25,
-      "active_users": 4,
-      "engaged_sessions": 2,
-      "engagement_seconds": 104
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
     },
     {
       "landing": "/numerology",
@@ -719,16 +749,6 @@
       "engagement_seconds": 29
     },
     {
-      "landing": "/learn/budha-mercury-in-vedic-astrology/",
-      "channel": "Organic Search",
-      "sessions": 3,
-      "bounce_rate": 0.3333,
-      "pages_per_session": 4.0,
-      "active_users": 2,
-      "engaged_sessions": 2,
-      "engagement_seconds": 659
-    },
-    {
       "landing": "/learn/chandra-moon-in-vedic-astrology/",
       "channel": "Direct",
       "sessions": 3,
@@ -749,26 +769,6 @@
       "engagement_seconds": 254
     },
     {
-      "landing": "/learn/dhana-yoga-wealth-combinations/",
-      "channel": "Direct",
-      "sessions": 3,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 3,
-      "engaged_sessions": 0,
-      "engagement_seconds": 1
-    },
-    {
-      "landing": "/learn/gochar-2026-planetary-transits/?hl=en-GB",
-      "channel": "Direct",
-      "sessions": 3,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 3,
-      "engaged_sessions": 0,
-      "engagement_seconds": 2
-    },
-    {
       "landing": "/learn/gochar-2026-planetary-transits/?hl=en-IN",
       "channel": "Direct",
       "sessions": 3,
@@ -780,13 +780,13 @@
     },
     {
       "landing": "/learn/griha-pravesh-muhurat-2026-2027/",
-      "channel": "Direct",
+      "channel": "Organic Search",
       "sessions": 3,
-      "bounce_rate": 1.0,
+      "bounce_rate": 0.6667,
       "pages_per_session": 1.0,
       "active_users": 3,
-      "engaged_sessions": 0,
-      "engagement_seconds": 0
+      "engaged_sessions": 1,
+      "engagement_seconds": 32
     },
     {
       "landing": "/learn/krittika-nakshatra/",
@@ -823,10 +823,10 @@
       "channel": "Organic Search",
       "sessions": 3,
       "bounce_rate": 0.0,
-      "pages_per_session": 6.33,
+      "pages_per_session": 6.0,
       "active_users": 3,
       "engaged_sessions": 3,
-      "engagement_seconds": 481
+      "engagement_seconds": 525
     },
     {
       "landing": "/learn/mercury-remedies/",
@@ -839,14 +839,34 @@
       "engagement_seconds": 2
     },
     {
-      "landing": "/learn/sun-in-10th-house-career/",
+      "landing": "/learn/rahu-mahadasha-ketu-antardasha/",
       "channel": "Direct",
       "sessions": 3,
       "bounce_rate": 1.0,
       "pages_per_session": 1.0,
       "active_users": 3,
       "engaged_sessions": 0,
-      "engagement_seconds": 0
+      "engagement_seconds": 10
+    },
+    {
+      "landing": "/learn/the-9-grahas-overview/",
+      "channel": "Organic Search",
+      "sessions": 3,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 3,
+      "engaged_sessions": 0,
+      "engagement_seconds": 5
+    },
+    {
+      "landing": "/learn/vimshottari-dasha-explained/",
+      "channel": "Organic Search",
+      "sessions": 3,
+      "bounce_rate": 0.6667,
+      "pages_per_session": 1.0,
+      "active_users": 3,
+      "engaged_sessions": 1,
+      "engagement_seconds": 111
     },
     {
       "landing": "/monthly",
@@ -859,6 +879,16 @@
       "engagement_seconds": 6
     },
     {
+      "landing": "/muhurat",
+      "channel": "Organic Search",
+      "sessions": 3,
+      "bounce_rate": 0.0,
+      "pages_per_session": 7.33,
+      "active_users": 2,
+      "engaged_sessions": 3,
+      "engagement_seconds": 948
+    },
+    {
       "landing": "/panchang/2026-12-04",
       "channel": "Organic Search",
       "sessions": 3,
@@ -867,16 +897,6 @@
       "active_users": 1,
       "engaged_sessions": 2,
       "engagement_seconds": 87
-    },
-    {
-      "landing": "/terms",
-      "channel": "Direct",
-      "sessions": 3,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 3,
-      "engaged_sessions": 0,
-      "engagement_seconds": 0
     },
     {
       "landing": "/?needs_chart=yearly",
@@ -889,14 +909,14 @@
       "engagement_seconds": 0
     },
     {
-      "landing": "/admin/ops",
+      "landing": "/about",
       "channel": "Direct",
       "sessions": 2,
-      "bounce_rate": 0.5,
+      "bounce_rate": 1.0,
       "pages_per_session": 1.0,
-      "active_users": 1,
-      "engaged_sessions": 1,
-      "engagement_seconds": 4
+      "active_users": 2,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
     },
     {
       "landing": "/ask?c=career",
@@ -909,14 +929,24 @@
       "engagement_seconds": 139
     },
     {
-      "landing": "/learn/ardra-nakshatra/",
+      "landing": "/learn/budha-mercury-in-vedic-astrology/",
+      "channel": "Organic Search",
+      "sessions": 2,
+      "bounce_rate": 0.5,
+      "pages_per_session": 2.5,
+      "active_users": 2,
+      "engaged_sessions": 1,
+      "engagement_seconds": 105
+    },
+    {
+      "landing": "/learn/career-not-progressing/",
       "channel": "Direct",
       "sessions": 2,
       "bounce_rate": 1.0,
       "pages_per_session": 1.0,
       "active_users": 2,
       "engaged_sessions": 0,
-      "engagement_seconds": 0
+      "engagement_seconds": 1
     },
     {
       "landing": "/learn/career-not-progressing/",
@@ -927,6 +957,16 @@
       "active_users": 2,
       "engaged_sessions": 2,
       "engagement_seconds": 1399
+    },
+    {
+      "landing": "/learn/gochar-2026-planetary-transits/?hl=en-GB",
+      "channel": "Direct",
+      "sessions": 2,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 2,
+      "engaged_sessions": 0,
+      "engagement_seconds": 2
     },
     {
       "landing": "/learn/gochar-2027-planetary-transits/",
@@ -989,16 +1029,6 @@
       "engagement_seconds": 279
     },
     {
-      "landing": "/learn/marriage-mahadasha-timing/",
-      "channel": "Direct",
-      "sessions": 2,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 2,
-      "engaged_sessions": 0,
-      "engagement_seconds": 0
-    },
-    {
       "landing": "/learn/mars-remedies/",
       "channel": "Direct",
       "sessions": 2,
@@ -1049,14 +1079,14 @@
       "engagement_seconds": 289
     },
     {
-      "landing": "/learn/rahu-mahadasha-ketu-antardasha/",
+      "landing": "/learn/rahu-remedies/",
       "channel": "Direct",
       "sessions": 2,
       "bounce_rate": 1.0,
       "pages_per_session": 1.0,
       "active_users": 2,
       "engaged_sessions": 0,
-      "engagement_seconds": 9
+      "engagement_seconds": 0
     },
     {
       "landing": "/learn/rohini-nakshatra/",
@@ -1079,14 +1109,14 @@
       "engagement_seconds": 1
     },
     {
-      "landing": "/learn/saturn-remedies/",
-      "channel": "Organic Search",
+      "landing": "/learn/saturn-in-10th-house-career/",
+      "channel": "AI Assistant",
       "sessions": 2,
-      "bounce_rate": 0.5,
-      "pages_per_session": 2.0,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
       "active_users": 2,
-      "engaged_sessions": 1,
-      "engagement_seconds": 178
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
     },
     {
       "landing": "/learn/shukra-venus-in-vedic-astrology/",
@@ -1107,16 +1137,6 @@
       "active_users": 2,
       "engaged_sessions": 0,
       "engagement_seconds": 1
-    },
-    {
-      "landing": "/learn/the-9-grahas-overview/",
-      "channel": "Organic Search",
-      "sessions": 2,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 2,
-      "engaged_sessions": 0,
-      "engagement_seconds": 0
     },
     {
       "landing": "/learn/venus-remedies/",
@@ -1149,28 +1169,8 @@
       "engagement_seconds": 296
     },
     {
-      "landing": "/panchang/2026-11-10",
-      "channel": "Organic Search",
-      "sessions": 2,
-      "bounce_rate": 0.5,
-      "pages_per_session": 2.0,
-      "active_users": 2,
-      "engaged_sessions": 1,
-      "engagement_seconds": 14
-    },
-    {
       "landing": "/panchang/2026-12-02",
       "channel": "Organic Search",
-      "sessions": 2,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 2,
-      "engaged_sessions": 0,
-      "engagement_seconds": 0
-    },
-    {
-      "landing": "/privacy",
-      "channel": "Direct",
       "sessions": 2,
       "bounce_rate": 1.0,
       "pages_per_session": 1.0,
@@ -1197,6 +1197,16 @@
       "active_users": 1,
       "engaged_sessions": 1,
       "engagement_seconds": 75
+    },
+    {
+      "landing": "/terms",
+      "channel": "Direct",
+      "sessions": 2,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 2,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
     },
     {
       "landing": "(not set)",
@@ -1247,6 +1257,16 @@
       "active_users": 1,
       "engaged_sessions": 0,
       "engagement_seconds": 6
+    },
+    {
+      "landing": "/hi/rashifal",
+      "channel": "Organic Search",
+      "sessions": 1,
+      "bounce_rate": 0.0,
+      "pages_per_session": 2.0,
+      "active_users": 1,
+      "engaged_sessions": 1,
+      "engagement_seconds": 86
     },
     {
       "landing": "/hi/rashifal/aquarius",
@@ -1359,17 +1379,7 @@
       "engagement_seconds": 86
     },
     {
-      "landing": "/learn/career-not-progressing/",
-      "channel": "Direct",
-      "sessions": 1,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 1,
-      "engaged_sessions": 0,
-      "engagement_seconds": 1
-    },
-    {
-      "landing": "/learn/diwali-muhurat-2026/",
+      "landing": "/learn/budha-mercury-in-vedic-astrology/",
       "channel": "Direct",
       "sessions": 1,
       "bounce_rate": 1.0,
@@ -1380,13 +1390,13 @@
     },
     {
       "landing": "/learn/diwali-muhurat-2026/",
-      "channel": "Organic Search",
+      "channel": "Direct",
       "sessions": 1,
-      "bounce_rate": 0.0,
+      "bounce_rate": 1.0,
       "pages_per_session": 1.0,
       "active_users": 1,
-      "engaged_sessions": 1,
-      "engagement_seconds": 16
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
     },
     {
       "landing": "/learn/foreign-career-yoga-kundli/",
@@ -1410,6 +1420,16 @@
     },
     {
       "landing": "/learn/gochar-2026-planetary-transits/?hl=te-IN",
+      "channel": "Direct",
+      "sessions": 1,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 1,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
+    },
+    {
+      "landing": "/learn/gochar-2026/",
       "channel": "Direct",
       "sessions": 1,
       "bounce_rate": 1.0,
@@ -1499,6 +1519,16 @@
       "engagement_seconds": 0
     },
     {
+      "landing": "/learn/makar-sankranti-2027/",
+      "channel": "Organic Search",
+      "sessions": 1,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 1,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
+    },
+    {
       "landing": "/learn/mangal-mars-in-vedic-astrology/",
       "channel": "Direct",
       "sessions": 1,
@@ -1510,6 +1540,16 @@
     },
     {
       "landing": "/learn/manglik-remedies/",
+      "channel": "Direct",
+      "sessions": 1,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 1,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
+    },
+    {
+      "landing": "/learn/marriage-delayed/",
       "channel": "Direct",
       "sessions": 1,
       "bounce_rate": 1.0,
@@ -1569,6 +1609,16 @@
       "engagement_seconds": 0
     },
     {
+      "landing": "/learn/punarvasu-nakshatra/",
+      "channel": "Direct",
+      "sessions": 1,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 1,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
+    },
+    {
       "landing": "/learn/pushya-nakshatra/",
       "channel": "Direct",
       "sessions": 1,
@@ -1589,18 +1639,8 @@
       "engagement_seconds": 1
     },
     {
-      "landing": "/learn/rahu-remedies/",
-      "channel": "Direct",
-      "sessions": 1,
-      "bounce_rate": 1.0,
-      "pages_per_session": 1.0,
-      "active_users": 1,
-      "engaged_sessions": 0,
-      "engagement_seconds": 0
-    },
-    {
-      "landing": "/learn/saturn-in-10th-house-career/",
-      "channel": "AI Assistant",
+      "landing": "/learn/sade-sati/?googsrc=ai-uk",
+      "channel": "Organic Search",
       "sessions": 1,
       "bounce_rate": 1.0,
       "pages_per_session": 1.0,
@@ -1659,6 +1699,16 @@
       "engagement_seconds": 0
     },
     {
+      "landing": "/learn/uttara-phalguni-nakshatra/",
+      "channel": "Direct",
+      "sessions": 1,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 1,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
+    },
+    {
       "landing": "/learn/venus-remedies/",
       "channel": "Organic Search",
       "sessions": 1,
@@ -1667,6 +1717,16 @@
       "active_users": 1,
       "engaged_sessions": 1,
       "engagement_seconds": 172
+    },
+    {
+      "landing": "/learn/vimshottari-dasha-explained/?f_link_type=f_linkinlinenote&flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiIwNGY5NjE5YTQ2MWZiZGQwLWQyYzVkODFhNDI5NDZkOWIifQ%3D%3D&webview_progress_bar=1&show_loading=0&push_animated=1&theme=light",
+      "channel": "Direct",
+      "sessions": 1,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 1,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
     },
     {
       "landing": "/learn/vivah-muhurat-2027/",
@@ -1719,6 +1779,16 @@
       "engagement_seconds": 0
     },
     {
+      "landing": "/muhurat/griha-pravesh?hl=te-IN",
+      "channel": "Direct",
+      "sessions": 1,
+      "bounce_rate": 0.0,
+      "pages_per_session": 2.0,
+      "active_users": 1,
+      "engaged_sessions": 1,
+      "engagement_seconds": 136
+    },
+    {
       "landing": "/muhurat/namkaran",
       "channel": "Direct",
       "sessions": 1,
@@ -1761,6 +1831,16 @@
     {
       "landing": "/panchang/2026-12-18",
       "channel": "Organic Search",
+      "sessions": 1,
+      "bounce_rate": 1.0,
+      "pages_per_session": 1.0,
+      "active_users": 1,
+      "engaged_sessions": 0,
+      "engagement_seconds": 0
+    },
+    {
+      "landing": "/privacy",
+      "channel": "Direct",
       "sessions": 1,
       "bounce_rate": 1.0,
       "pages_per_session": 1.0,
