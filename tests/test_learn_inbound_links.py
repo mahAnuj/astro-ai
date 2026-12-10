@@ -76,7 +76,7 @@ def _inbound_edges() -> dict[str, set[str]]:
 def test_the_registry_has_the_77_articles_the_issue_counted():
     # If this moves, the issue's "every one of the 77" moved with it; the graph
     # test below still holds for any N, this only keeps the number honest.
-    assert len(_registry()) == 81
+    assert len(_registry()) == 82
 
 
 def test_every_article_has_an_inbound_link_other_than_the_index():

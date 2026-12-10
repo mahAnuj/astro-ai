@@ -3309,6 +3309,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="ugadi-gudi-padwa-2027",
+        title="Ugadi and Gudi Padwa 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Ugadi and Gudi Padwa 2027 are on Wednesday, 7 April 2027 (Drik Panchang, New Delhi), Chaitra Shukla Pratipada. This page states the date, how it is reckoned, which day the Pratipada belongs to, when it runs by this site's ephemeris and how the day is kept, with no time window for any rite.",
+        seo_title="Ugadi and Gudi Padwa 2027: Date, 7 April",
+        seo_description="Ugadi and Gudi Padwa 2027 are on Wednesday, 7 April (Drik Panchang, New Delhi), Chaitra Shukla Pratipada. How the date is reckoned and how the day is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/ugadi-gudi-padwa-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("holi-2027", "maha-shivratri-2027", "makar-sankranti-2027"),
+        faqs=(
+            {
+                "q": "When are Ugadi and Gudi Padwa in 2027?",
+                "a": "Ugadi and Gudi Padwa 2027 are on Wednesday, 7 April 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Chaitra, Shukla Pratipada, the first tithi of the waxing fortnight.",
+            },
+            {
+                "q": "Which day is the Pratipada day in 2027?",
+                "a": "Wednesday. By this site's ephemeris the Pratipada begins at about 05:21 IST on Wednesday and ends at about 04:29 IST the following day, a Thursday (computed here, not Drik Panchang's). It is running at Wednesday's sunrise, at about 06:05 IST, and at neither Tuesday's nor Thursday's.",
+            },
+            {
+                "q": "Is the month Chaitra in both the amanta and purnimanta counts?",
+                "a": "Yes for this day. Drik Panchang prints it as Chaitra, Shukla Pratipada under both counts, and this site's calendar follows the amanta month.",
+            },
+            {
+                "q": "Does this page give a time window for the gudi or the pachadi?",
+                "a": "No. This site has no sourced time window for raising the gudi, for the pachadi or for any rite, so none is given. The only clock times here are computed on this site; a regional panchang for your city is the place to read a time.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
