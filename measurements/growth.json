@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-10T09:44:45Z",
+ "generated_at": "2026-12-10T12:22:28Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-10",
  "today": {
-  "growth": 4,
-  "other": 3,
+  "growth": 5,
+  "other": 5,
   "exempt": 0,
-  "share": 0.571
+  "share": 0.5
  },
  "this_week": {
-  "growth": 9,
-  "other": 6,
+  "growth": 10,
+  "other": 8,
   "exempt": 0,
-  "share": 0.6
+  "share": 0.556
  },
  "this_month": {
-  "growth": 18,
-  "other": 40,
+  "growth": 19,
+  "other": 42,
   "exempt": 9,
-  "share": 0.31
+  "share": 0.311
  },
  "must_pick_growth": true,
  "days": [
@@ -116,24 +116,64 @@
   },
   {
    "date": "2026-12-10",
-   "growth": 4,
-   "other": 3,
+   "growth": 5,
+   "other": 5,
    "exempt": 0,
-   "share": 0.571
+   "share": 0.5
   }
  ],
  "cycles": [
+  {
+   "run": 48532358287,
+   "started": "2026-12-10T11:08:39Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1795,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 48520718383,
+   "started": "2026-12-10T10:01:57Z",
+   "issue": 1777,
+   "title": "festivals slice 2 of #1764: unsourced astrological claims in note_en/note_hi (LLM path)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1792,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 48501229114,
+   "started": "2026-12-10T08:04:40Z",
+   "issue": 1777,
+   "title": "festivals slice 2 of #1764: unsourced astrological claims in note_en/note_hi (LLM path)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1792,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 48488282060,
    "started": "2026-12-10T06:33:12Z",
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1788,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48478822665,
@@ -141,7 +181,7 @@
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1788,
    "agents": null
   },
@@ -551,41 +591,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 47381743391,
-   "started": "2026-12-04T16:57:40Z",
-   "issue": 1696,
-   "title": "QA follow-up: minor items from PR #1694",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1698,
-   "agents": null
-  },
-  {
-   "run": 47366051448,
-   "started": "2026-12-04T15:33:02Z",
-   "issue": 1696,
-   "title": "QA follow-up: minor items from PR #1694",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1698,
-   "agents": null
-  },
-  {
-   "run": 47306558458,
-   "started": "2026-12-04T09:26:38Z",
-   "issue": 1692,
-   "title": "index-status: request_indexing ranks by current impressions, so pages that lost all impressions sink off the list (sub-issue of #1690)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1694,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -970,16 +975,16 @@
   "ga4_new_users_28d": 865,
   "ga4_sessions_28d": 1038,
   "objective_top5": 2,
-  "growth_share_today": 0.571,
-  "growth_share_week": 0.6,
-  "growth_share_month": 0.31
+  "growth_share_today": 0.5,
+  "growth_share_week": 0.556,
+  "growth_share_month": 0.311
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-10",
-   "progress": 0.952,
-   "detail": "4 of 7 cycles on growth, target 60%",
+   "progress": 0.833,
+   "detail": "5 of 10 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -996,7 +1001,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.6,
+     "current": 0.556,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
