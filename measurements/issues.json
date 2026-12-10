@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T00:11:05Z",
+  "generated_at": "2026-12-10T02:37:01Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 151,
@@ -201,7 +201,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-09T23:14:35Z",
+      "updated": "2026-12-10T01:29:37Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2482,7 +2482,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-10T00:11:05Z",
+    "generated_at": "2026-12-10T02:37:01Z",
     "window_days": 28,
     "open_now": 151,
     "merged_open_hours": 24,
@@ -4400,9 +4400,9 @@
           ]
         },
         "28d": {
-          "merged": 304,
+          "merged": 299,
           "median_h": 0.6,
-          "p90_h": 11.0,
+          "p90_h": 8.1,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4688,18 +4688,27 @@
         {
           "number": 1780,
           "title": "Festival copy slice 1: customs stated as customs, card says almanac reckoning (#1764)",
-          "age_h": 1.3,
+          "age_h": 3.7,
           "waiting_on": "merge",
           "why": {
-            "reason": "1.2h waiting for gates to start",
-            "primary": "no_gates",
+            "reason": "2.2h QA passed, waiting for the merge; 1.2h waiting for gates to start",
+            "primary": "awaiting_merge",
             "hours": {
               "no_gates": 1.2,
-              "gates_running": 0.0
+              "gates_running": 0.1,
+              "awaiting_qa": 0.1,
+              "awaiting_merge": 2.2
             },
             "qa_fails": 0,
             "pushes": 2
           }
+        },
+        {
+          "number": 1785,
+          "title": "Ugadi / Gudi Padwa 2027 /learn page (slice 4 of #1749)",
+          "age_h": 0.4,
+          "waiting_on": "gates / QA",
+          "why": null
         }
       ]
     }

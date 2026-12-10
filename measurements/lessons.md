@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-10T00:19:51Z)
+# Lessons — last 30 days (generated 2026-12-10T02:45:35Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,12 +10,12 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **copy** — 8 QA FAIL(s): #833, #841, #884, #960, #1000, #1077, #1590
-- **grounding** — 25 QA FAIL(s): #713, #833, #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
+- **copy** — 6 QA FAIL(s): #841, #884, #960, #1000, #1077, #1590
+- **grounding** — 20 QA FAIL(s): #841, #845, #859, #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 6 QA FAIL(s): #875, #1057, #1150, #1511, #1708
 - **regression** — 18 QA FAIL(s): #841, #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
 - **security** — 8 QA FAIL(s): #841, #846, #1000, #1150, #1162, #1167, #1169
-- **tests** — 18 QA FAIL(s): #713, #833, #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
+- **tests** — 16 QA FAIL(s): #841, #846, #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
 - **tokens** — 7 QA FAIL(s): #841, #846, #913, #1000, #1105, #1173, #1210
 
 ## Why cycles stood down (last 7 days): act on these
@@ -28,13 +28,13 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 72
+- QA FAIL verdicts: 67
 - reverted commits on main: 0
 - failed verify-production runs: 12
 - ops findings now: 3
   - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
   - [amber] loop-idle: Build lane idle 78% of the last 7d
-  - [amber] cycle-tokens: Claude tokens per merged PR rose 58% in 7d
+  - [amber] cycle-tokens: Claude tokens per merged PR rose 67% in 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
