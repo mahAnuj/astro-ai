@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-10T06:32:58Z)
+# Lessons — last 30 days (generated 2026-12-10T09:53:53Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -30,14 +30,15 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 67
 - reverted commits on main: 0
 - failed verify-production runs: 13
-- ops findings now: 3
+- ops findings now: 4
   - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
+  - [amber] claude-quota: Claude weekly quota 85% used
   - [amber] loop-idle: Build lane idle 77% of the last 7d
   - [amber] cycle-tokens: Claude tokens per merged PR rose 56% in 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 26, UNSCOREABLE 5
+counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 27, UNSCOREABLE 5
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
@@ -53,6 +54,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 26, UNSCOREABLE 5
 - #835: PENDING — pending — scoreable from 2026-12-14
 - #843: UNSCOREABLE — not scoreable from GA4/GSC
 - #1017: PENDING — pending — scoreable from 2026-12-26
+- #1065: PENDING — pending — scoreable from 2026-12-20
 - #1066: PENDING — pending — scoreable from 2026-12-16; the metric needs an export that does not exist
 - #1069: PENDING — pending — scoreable from 2026-12-20
 - #1070: PENDING — pending — scoreable from 2026-12-25; blocked on a file nothing writes
