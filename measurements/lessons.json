@@ -1,40 +1,8 @@
 {
- "generated_at": "2026-12-10T09:53:53Z",
+ "generated_at": "2026-12-10T12:31:34Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 841,
-    "at": "2026-11-10T10:57:27Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/841#issuecomment-6765547146",
-    "summary": "QA: FAIL \u2014 verified at `397efde5f4c92d19559aeee81c942094c675ad69` FAIL: the starvation trigger does not fire on the data that motivated it. Nothing was found wrong with safety or permissions; the defects are in whether the headline mechanism works. (1) chain_cycle.py never runs after a chain-dispatc",
-    "themes": [
-     "regression"
-    ]
-   },
-   {
-    "number": 841,
-    "at": "2026-11-10T11:48:43Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/841#issuecomment-6766519886",
-    "summary": "QA: FAIL \u2014 verified at `cce5129291ffe725d9f4a9dbefc4e932ee6646ef`  Independent round, no hand in the work. One defect, a stale claim in shipped text. Everything else I could execute held.  **FAIL reason (qa.md: \"a comment left asserting something the change disproved\")** The PR's own decision doc sa",
-    "themes": [
-     "grounding",
-     "tokens",
-     "tests",
-     "security",
-     "copy",
-     "regression"
-    ]
-   },
-   {
-    "number": 845,
-    "at": "2026-11-10T11:59:28Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/845#issuecomment-6766725382",
-    "summary": "QA: FAIL \u2014 verified at `6f8b059c92cdbc86a447311c782856d04ba04924` In-cycle QA round. Everything executable passed (AST of muhurat.py identical to merge-base d72ace9, gate + 9 self-test rows red, 20 tests, 4 mutation rows 8/8 caught twice, other gates, /muhurat and /panchang byte-identical). One defe",
-    "themes": [
-     "grounding"
-    ]
-   },
    {
     "number": 846,
     "at": "2026-11-10T15:46:19Z",
@@ -679,34 +647,34 @@
    {
     "kind": "claude-quota",
     "level": "amber",
-    "title": "Claude weekly quota 85% used",
+    "title": "Claude weekly quota 86% used",
     "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {
     "kind": "loop-idle",
     "level": "amber",
-    "title": "Build lane idle 77% of the last 7d",
-    "detail": "129.4h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "title": "Build lane idle 75% of the last 7d",
+    "detail": "126.2h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    },
    {
     "kind": "cycle-tokens",
     "level": "amber",
-    "title": "Claude tokens per merged PR rose 56% in 7d",
-    "detail": "15,132,833 tokens per merged PR (25 PRs) against 9,691,277 the window before (59 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
+    "title": "Claude tokens per merged PR rose 58% in 7d",
+    "detail": "14,759,108 tokens per merged PR (27 PRs) against 9,330,768 the window before (59 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "grounding": 20,
-  "regression": 18,
-  "tests": 16,
-  "security": 8,
-  "tokens": 7,
-  "copy": 6,
+  "grounding": 18,
+  "regression": 16,
+  "tests": 15,
+  "security": 7,
+  "tokens": 6,
   "i18n": 6,
+  "copy": 5,
   "performance": 1
  },
  "repeated_themes": [

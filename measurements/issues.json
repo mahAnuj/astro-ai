@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T09:44:04Z",
+  "generated_at": "2026-12-10T12:21:46Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 152,
@@ -32,21 +32,38 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 48,
-    "bug": 34,
+    "untyped": 47,
+    "bug": 35,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 94,
+    "unset": 93,
     "medium": 24,
     "high": 22,
-    "low": 12
+    "low": 13
   },
   "blocked": 9,
   "rows": [
+    {
+      "number": 1794,
+      "title": "QA follow-up: minor items from PR #1792",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-10T10:10:34Z",
+      "updated": "2026-12-10T10:11:11Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1791,
       "title": "seo: /learn/rahu-mahadasha-ketu-antardasha/ fell from about 152 to 58 impressions a day from 2026-11-15 and has not recovered, at flat position (GSC 2026-11-10..12-07)",
@@ -140,21 +157,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1777,
-      "title": "festivals slice 2 of #1764: unsourced astrological claims in note_en/note_hi (LLM path)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "provenance:trusted"
-      ],
-      "created": "2026-12-09T22:12:51Z",
-      "updated": "2026-12-10T08:11:57Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1774,
       "title": "QA follow-up: Clarity records /ask?q= and /panchang?city= page URLs; only GA4 page_location is sanitised (PR #1773)",
       "ask": "",
@@ -218,7 +220,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-10T06:45:46Z",
+      "updated": "2026-12-10T11:21:43Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -348,7 +350,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-28T18:15:22Z",
-      "updated": "2026-12-03T14:57:59Z",
+      "updated": "2026-12-10T12:20:25Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -417,7 +419,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-26T17:29:51Z",
-      "updated": "2026-12-05T10:55:29Z",
+      "updated": "2026-12-10T12:15:11Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2499,7 +2501,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-10T09:44:04Z",
+    "generated_at": "2026-12-10T12:21:46Z",
     "window_days": 28,
     "open_now": 152,
     "merged_open_hours": 24,
@@ -2895,15 +2897,16 @@
       },
       {
         "date": "2026-12-10",
-        "opened": 2,
-        "closed": 1,
+        "opened": 3,
+        "closed": 2,
         "net": 1,
         "open_end": 152,
         "opened_by": {
-          "loop": 2
+          "loop": 3
         },
         "closed_by": {
-          "close-on-evidence": 1
+          "close-on-evidence": 1,
+          "other": 1
         }
       }
     ],
@@ -4318,16 +4321,21 @@
         "number": 1771,
         "closed_at": "2026-12-09T08:45:22Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1777,
+        "closed_at": "2026-12-10T10:14:00Z",
+        "closer": "other"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 30,
+          "merged": 32,
           "median_h": 1.1,
-          "p90_h": 16.8,
+          "p90_h": 5.8,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4426,7 +4434,7 @@
           ]
         },
         "28d": {
-          "merged": 298,
+          "merged": 299,
           "median_h": 0.6,
           "p90_h": 7.4,
           "max_h": 160.3,
@@ -4705,25 +4713,25 @@
         },
         {
           "date": "2026-12-10",
-          "merged": 2,
-          "median_h": 4.0,
+          "merged": 4,
+          "median_h": 3.9,
           "max_h": 4.0
         }
       ],
       "open": [
         {
-          "number": 1788,
-          "title": "Ram Navami 2027 /learn page (slice 5 of #1749)",
-          "age_h": 3.4,
-          "waiting_on": "merge",
+          "number": 1795,
+          "title": "partial/1749 hanuman jayanti 2027",
+          "age_h": 0.0,
+          "waiting_on": "gates / QA",
           "why": {
-            "reason": "3.4h waiting for gates to start; 4 pushes",
-            "primary": "no_gates",
+            "reason": "no single wait stood out; 5 pushes",
+            "primary": "other",
             "hours": {
-              "no_gates": 3.4
+              "no_gates": 0.0
             },
             "qa_fails": 0,
-            "pushes": 4
+            "pushes": 5
           }
         }
       ]
