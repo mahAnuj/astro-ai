@@ -1,13 +1,13 @@
 {
   "source": "gsc-url-inspection",
   "site": "sc-domain:shubhagya.com",
-  "generated_at": "2026-12-10T04:35:17Z",
+  "generated_at": "2026-12-10T09:35:01Z",
   "sitemap_url": "https://shubhagya.com/sitemap.xml",
   "git_shallow": false,
   "partial": false,
   "partial_reason": null,
   "quota": {
-    "calls": 219,
+    "calls": 220,
     "limit_per_day": 2000
   },
   "impressions_source": "/tmp/gsc-all.json",
@@ -24,7 +24,7 @@
     "errors": 0,
     "indexed": 170,
     "not_indexed": 49,
-    "stale": 143,
+    "stale": 139,
     "canonical_mismatch": 0,
     "blocked": 0,
     "unknown": 0
@@ -313,7 +313,7 @@
       "status": "inspected",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-11-21T21:01:43Z",
+      "lastCrawlTime": "2026-12-10T06:58:35Z",
       "googleCanonical": "https://shubhagya.com/manglik-check",
       "userCanonical": "https://shubhagya.com/manglik-check",
       "robotsTxtState": "ALLOWED",
@@ -324,7 +324,7 @@
       "blocked": false,
       "changed_at": "2026-11-25T14:10:09Z",
       "changed_sha": "7ae19ad98f2796832b38f53ce81fb638ce44f2d2",
-      "stale_in_index": true,
+      "stale_in_index": false,
       "stale_reason": null
     },
     {
@@ -626,7 +626,7 @@
       "status": "inspected",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-10-23T13:08:47Z",
+      "lastCrawlTime": "2026-12-10T06:34:41Z",
       "googleCanonical": "https://shubhagya.com/muhurat/vivah",
       "userCanonical": "https://shubhagya.com/muhurat/vivah",
       "robotsTxtState": "ALLOWED",
@@ -637,7 +637,7 @@
       "blocked": false,
       "changed_at": "2026-12-05T09:44:10Z",
       "changed_sha": "285ee9b729559d343598b2f6e20b93176952855e",
-      "stale_in_index": true,
+      "stale_in_index": false,
       "stale_reason": null
     },
     {
@@ -812,7 +812,7 @@
       "status": "inspected",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-11-08T10:09:24Z",
+      "lastCrawlTime": "2026-12-10T06:18:38Z",
       "googleCanonical": "https://shubhagya.com/rashifal/taurus",
       "userCanonical": "https://shubhagya.com/rashifal/taurus",
       "robotsTxtState": "ALLOWED",
@@ -823,7 +823,7 @@
       "blocked": false,
       "changed_at": "2026-11-18T23:22:43Z",
       "changed_sha": "8c3f4eb27f193b379fe57367c98917e417fec42d",
-      "stale_in_index": true,
+      "stale_in_index": false,
       "stale_reason": null
     },
     {
@@ -2033,7 +2033,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -3047,7 +3047,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -3828,7 +3828,7 @@
       "status": "inspected",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-10-25T22:09:01Z",
+      "lastCrawlTime": "2026-12-10T06:45:10Z",
       "googleCanonical": "https://shubhagya.com/learn/guru-jupiter-in-vedic-astrology/",
       "userCanonical": "https://shubhagya.com/learn/guru-jupiter-in-vedic-astrology/",
       "robotsTxtState": "ALLOWED",
@@ -3839,7 +3839,7 @@
       "blocked": false,
       "changed_at": "2026-11-14T10:10:05Z",
       "changed_sha": "b91f7cb8e7265d876fce060d7829c7b97a2d7107",
-      "stale_in_index": true,
+      "stale_in_index": false,
       "stale_reason": null
     },
     {
@@ -5725,7 +5725,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
