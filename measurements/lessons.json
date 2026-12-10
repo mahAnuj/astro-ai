@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T04:51:48Z",
+ "generated_at": "2026-12-10T06:32:58Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -679,15 +679,15 @@
    {
     "kind": "loop-idle",
     "level": "amber",
-    "title": "Build lane idle 78% of the last 7d",
-    "detail": "130.4h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "title": "Build lane idle 77% of the last 7d",
+    "detail": "129.5h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    },
    {
     "kind": "cycle-tokens",
     "level": "amber",
-    "title": "Claude tokens per merged PR rose 53% in 7d",
-    "detail": "14,624,822 tokens per merged PR (25 PRs) against 9,577,774 the window before (60 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
+    "title": "Claude tokens per merged PR rose 56% in 7d",
+    "detail": "15,108,743 tokens per merged PR (25 PRs) against 9,663,309 the window before (59 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
     "where": "/admin/ops"
    }
   ]
@@ -1071,9 +1071,9 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 26,
   "UNSCOREABLE": 5,
   "OTHER": 12,
+  "PENDING": 26,
   "MISS": 3,
   "INCONCLUSIVE": 2,
   "HIT": 3
@@ -1106,9 +1106,9 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 22,
+  "comments": 21,
   "reasons": {
-   "already delivered": 16,
+   "already delivered": 15,
    "needs a workflow edit": 3,
    "fails the evidence check": 2,
    "other": 1
@@ -1118,11 +1118,6 @@
     "number": 1107,
     "count": 10,
     "reason": "already delivered"
-   },
-   {
-    "number": 1437,
-    "count": 3,
-    "reason": "needs a workflow edit"
    }
   ]
  }

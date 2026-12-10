@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-10T04:51:48Z)
+# Lessons — last 30 days (generated 2026-12-10T06:32:58Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -20,9 +20,8 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-22 stand-down comments; reasons: already delivered 16, needs a workflow edit 3, fails the evidence check 2, other 1
+21 stand-down comments; reasons: already delivered 15, needs a workflow edit 3, fails the evidence check 2, other 1
 - #1107: 10 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
-- #1437: 3 cycles stood down on it (needs a workflow edit) — a session authors the workflow half; chief routes it
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
@@ -33,8 +32,8 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - failed verify-production runs: 13
 - ops findings now: 3
   - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
-  - [amber] loop-idle: Build lane idle 78% of the last 7d
-  - [amber] cycle-tokens: Claude tokens per merged PR rose 53% in 7d
+  - [amber] loop-idle: Build lane idle 77% of the last 7d
+  - [amber] cycle-tokens: Claude tokens per merged PR rose 56% in 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
