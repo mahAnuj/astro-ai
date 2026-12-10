@@ -119,7 +119,16 @@ def test_the_same_window_twice_is_served_from_cache():
 @pytest.mark.parametrize("q,expected", [("1", "1"), ("7", "7"), ("30", "30")])
 def test_the_heading_states_the_window_it_is_showing(q, expected):
     h = _page(q).text
-    assert re.search(rf"last {expected} d", h), f"heading does not say {expected}d"
+    # The selector link for the window being shown is the one carrying
+    # aria-current. It renders whether or not any token was recorded; the old
+    # "last N d" text came only from the trend chart's aria-label, which is
+    # omitted for a window with no per-day figures, so this test passed or
+    # failed on what an earlier test happened to write to the local store
+    # (it failed in isolation, on main, and in the mutation harness's control
+    # run right after UTC midnight).
+    assert re.search(
+        rf'href="\?window={expected}&amp;tab=[^"]*"[^>]*aria-current="true"', h
+    ), f"the selector does not mark the {expected}d window as the one shown"
 
 
 @pytest.mark.parametrize("junk", ["abc", "", "-1", "3650", "7; DROP TABLE"])

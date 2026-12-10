@@ -136,8 +136,8 @@ _DECLARED: tuple[Festival, ...] = (
         slug="makar-sankranti",
         name_en="Makar Sankranti",
         name_hi="मकर संक्रान्ति",
-        note_en="Sun enters Capricorn — Uttarayana begins. Auspicious for new starts, charity, and bathing in holy rivers.",
-        note_hi="सूर्य का मकर राशि में प्रवेश — उत्तरायण आरम्भ। नए कार्य, दान और पवित्र नदियों में स्नान के लिए शुभ।",
+        note_en="Sun enters Capricorn — Uttarayana begins. Bathing in a river, charity and til-gur are the customs of the day.",
+        note_hi="सूर्य का मकर राशि में प्रवेश — उत्तरायण आरम्भ। नदी-स्नान, दान और तिल-गुड़ इस दिन की प्रथाएँ हैं।",
         dates={2026: "2026-01-14", 2027: "2027-01-15", 2028: "2028-01-15"},
         rule="solar — Sun enters Capricorn",
         observance_window="sunrise",
@@ -145,17 +145,14 @@ _DECLARED: tuple[Festival, ...] = (
             "Makar Sankranti marks the Sun's entry into Capricorn and the start of Uttarayana, "
             "the northward half of the solar year. Unlike most Hindu festivals it follows the solar "
             "calendar, which is why it holds steady around mid-January while the lunar festivals "
-            "drift. Classically the day is read as a turning of the light — the nights begin to "
-            "shorten, and what is associated with beginnings, giving and gratitude is held to carry "
-            "further. It is kept under many names across the country: Pongal in the south, Uttarayan "
+            "drift. It is kept under many names across the country: Pongal in the south, Uttarayan "
             "in Gujarat, Magh Bihu in Assam."
         ),
         observance=(
             "Bathe early, at a river if you can reach one, and offer arghya to the Sun at sunrise. "
             "Til (sesame) and gur (jaggery) are the day's foods — eaten, and given away as til-gur "
             "laddoos with the customary line about speaking sweetly. Donating grain, blankets, ghee "
-            "or sesame is traditional. No fast is prescribed; this is a feast day, and kite-flying "
-            "is the north-western custom."
+            "or sesame is traditional. Kite-flying is the custom in the north-west of the country."
         ),
         # Shares its date with Pongal in all three years — the same solar
         # moment under two names. Leads, as the pan-Indian name.
@@ -190,7 +187,7 @@ _DECLARED: tuple[Festival, ...] = (
             "boiling over is the point, not an accident. The first serving goes to Surya on "
             "a banana leaf with sugarcane, a turmeric plant tied to the pot, and the "
             "season's fruit. A kolam is drawn at the threshold before dawn. Cattle are "
-            "bathed, painted and garlanded on Mattu Pongal. It is a feast; no fast is kept."
+            "bathed, painted and garlanded on Mattu Pongal."
         ),
         # Behind Makar Sankranti on the date they always share.
         priority=20,
@@ -199,24 +196,23 @@ _DECLARED: tuple[Festival, ...] = (
         slug="vasant-panchami",
         name_en="Vasant Panchami",
         name_hi="वसन्त पञ्चमी",
-        note_en="Saraswati Puja — honour the goddess of learning, music, and arts. Wear yellow.",
-        note_hi="सरस्वती पूजा — ज्ञान, संगीत और कला की देवी का सम्मान। पीले वस्त्र धारण करें।",
+        note_en="Saraswati Puja — traditionally kept as the worship of Saraswati, goddess of learning and the arts. Yellow is the colour of the day.",
+        note_hi="सरस्वती पूजा — परम्परा से ज्ञान और कला की देवी सरस्वती की पूजा का दिन। पीला इस दिन का रंग है, और पीले वस्त्र पहनने की प्रथा है।",
         dates={2026: "2026-01-23", 2027: "2027-02-11", 2028: "2028-01-31"},
         rule="Magha Shukla Panchami",
         observance_window="madhyahna",
         significance=(
-            "Vasant Panchami falls on the fifth tithi of Magha's waxing fortnight. The day belongs "
-            "to Saraswati — speech, learning, music and the arts. Regional almanac custom lists it "
+            "Vasant Panchami falls on the fifth tithi of Magha's waxing fortnight. The day is "
+            "traditionally kept as the worship of Saraswati, the goddess of learning and the arts. "
+            "Regional almanac custom lists it "
             "as an abujha muhurat, a day taken as favourable; no book this site holds names it, so "
             "for a wedding or griha pravesh confirm the tithi, star and Panchak with your priest or "
-            "panchang. Children are traditionally given their first letters on it, books and "
-            "instruments are set before the goddess, and the mustard fields in bloom lend the day "
-            "its yellow."
+            "panchang."
         ),
         observance=(
-            "Wear yellow and offer yellow flowers, saffron rice or kesari sweets to Saraswati. "
-            "Books, pens, instruments and the tools of one's study are placed before the image and "
-            "left unused for the day as a mark of respect. It is a custom to begin a child's first "
+            "Yellow is the colour of the day, and it is traditional to wear it. "
+            "Books, pens and musical instruments are traditionally set before the goddess. "
+            "It is a custom to begin a child's first "
             "writing lesson on the day."
         ),
     ),
@@ -224,25 +220,18 @@ _DECLARED: tuple[Festival, ...] = (
         slug="maha-shivratri",
         name_en="Maha Shivratri",
         name_hi="महा शिवरात्रि",
-        note_en="The great night of Shiva. Fast, chant Om Namah Shivaya, stay awake for the four prahar of night worship.",
-        note_hi="शिव की महानिशा। व्रत रखें, ॐ नमः शिवाय का जाप करें, चारों प्रहर जागरण करें।",
+        note_en="Maha Shivratri — kept as the night of Shiva. Many keep a fast, some an all-night vigil, and Om Namah Shivaya is chanted.",
+        note_hi="महा शिवरात्रि — शिव की रात्रि के रूप में मनाई जाती है। कई लोग व्रत रखते हैं, कुछ रात भर जागरण करते हैं, और ॐ नमः शिवाय का जाप किया जाता है।",
         dates={2026: "2026-02-15", 2027: "2027-03-06", 2028: "2028-02-23"},
         rule="Phalguna Krishna Chaturdashi",
         observance_window="nishita (midnight)",
         significance=(
-            "Maha Shivratri falls on the fourteenth tithi of Phalguna's waning fortnight — the dark "
-            "night just before the new moon — and is the greatest of the twelve monthly Shivratris. "
-            "The classical framing is that the night itself is the point: Shiva is honoured in the "
-            "deep hours rather than at midday, and the Puranas tie the night variously to his "
-            "marriage with Parvati and to the appearance of the jyotirlinga. In practice it is a "
-            "night of stillness and repetition rather than celebration. The mood is inward."
+            "Maha Shivratri falls on Krishna Chaturdashi, the fourteenth tithi of the waning "
+            "fortnight, the one before Amavasya. The night is kept as the night of Shiva."
         ),
         observance=(
-            "A fast is kept, from nirjala to a phalahar diet of fruit and milk. Abhishek of the "
-            "Shivling with water, milk, honey and bel patra is the central act, classically repeated "
-            "in each of the four prahars of the night, with the nishita kala near midnight held "
-            "most valuable. Om Namah Shivaya or the Mahamrityunjaya is chanted through the vigil. "
-            "The fast is broken next morning after the final puja."
+            "Many keep a fast through the day. Some keep an all-night vigil. "
+            "Om Namah Shivaya is chanted."
         ),
     ),
     Festival(
