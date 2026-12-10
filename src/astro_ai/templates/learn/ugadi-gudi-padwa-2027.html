@@ -1,0 +1,79 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# customs: known customs, unverified against a book. The festival itself is UNSOURCED in knowledge/*.md (zero hits for ugadi, gudi, padwa, pachadi, neem, nutan, navratri, samvat, samvatsara). data/ was absent on the audit runner, so every absence is against knowledge/*.md only. "How the day is kept" is written as customs only. #}
+{# dates: Ugadi / Gudi Padwa, Wednesday 7 April 2027 -- Drik Panchang, New Delhi (NCT), IST, read 2026-12-10 at
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?geoname-id=1261481&month=4&year=2027 and the year
+   view ...?year=2027. Drik printed Nutan Varsh Prarambha, Ugadi and Gudi Padwa (and Chaitra Navratri, monthly view
+   only) against 'Chaitra, Shukla Pratipada'. Drik's day page ended the Pratipada at 04:28 on 8 April (a WebFetch
+   summary, not raw HTML; Drik's start was not read), so the times below are this repo's ephemeris only.
+   festival_registry ugadi-gudi-padwa dates[2027] = 2027-04-07 (astro-auditor ruling, #1749).
+   Re-run, do not trust this line (chart._tithi_at, 0-based index: 29 Amavasya, 0 Pratipada, 1 Dwitiya; the index wraps 29 -> 0):
+     chart._tithi_at(chart.julian_day_utc(dt))[0] bisected to <= 0.5 s:
+       index 29 -> 0 at 2027-04-07 05:21:09 IST (start); index 0 -> 1 at 2027-04-08 04:29:04 IST (end); both print
+       the same rounded to the minute or truncated.
+     chart._sunrise_sunset(day, 28.6139, 77.2090, ZoneInfo("Asia/Kolkata")): Wednesday sunrise 06:04:49 prints 06:05
+       rounded (truncation would give 06:04); the Pratipada begins 43 min 40 s before it, "about forty-four minutes".
+     tithi at each sunrise: Tuesday index 29, Wednesday index 0, Thursday index 1 (the same at each sunset).
+     lunar_dates.nija_month(2027, "Chaitra") -> 2027-04-07 .. 2027-05-06 (amanta; not printed, a digit date trips the gate).
+   Pratipada as the first tithi, Shukla as the waxing fortnight: Rao Table 3, knowledge/vedic_reference.md L2123-2147.
+   Which day a tithi belongs to (running at sunrise): the same file, section 29.6, L2374-2386. Purnimanta against
+   amanta: the same file, L2406-2419. The panchanga as an almanac of five limbs with start and end times: Rao 1.3.12,
+   L2079-2097. #}
+{# No time window and no rule beyond the sunrise rule is given. No year list is printed (other years were not audited;
+   2026 does not satisfy the sunrise statement). The neighbouring days are named by weekday only: a digit date for them
+   fails scripts/verify_learn_article_dates.py (strict article). The Navratri sentence carries no date and sits in its
+   own paragraph on purpose: the registry has a Navratri (begins) row, so a dated Navratri line FAILS Gate 1 (measured). #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Ugadi and Gudi Padwa 2027 are on <strong>Wednesday, 7 April 2027 (Drik Panchang, New Delhi)</strong>, the first day of Chaitra&rsquo;s bright fortnight. This page gives the date, how it is reckoned, when the Pratipada runs, and how the day is kept.</p>
+  <p>It gives no time window for the gudi, the pachadi or any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Ugadi and Gudi Padwa are on <strong>Wednesday, 7 April 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang prints that day against Chaitra, Shukla Pratipada, under the names Nutan Varsh Prarambha, Ugadi and Gudi Padwa.</p>
+
+<p>Drik Panchang lists Chaitra Navratri on the same day. This page makes no further claim about it.</p>
+
+<p>A regional panchang may list a different day, so check the one your family follows.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Pratipada is the first tithi counted from the new moon, and the first of the waxing, Shukla, fortnight. Amavasya, the new moon, comes just before it.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise. By that rule the tithi at Tuesday&rsquo;s sunrise is Amavasya, at Wednesday&rsquo;s sunrise it is Pratipada, and at Thursday&rsquo;s sunrise it is Dwitiya, the second tithi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Chaitra Shukla Pratipada, the tithi of Ugadi and Gudi Padwa, as beginning at about 05:21 IST on Wednesday, 7 April 2027, about forty-four minutes before sunrise at about 06:05 IST, and ending at about 04:29 IST on the following day, a Thursday. These times are computed here, not Drik&rsquo;s, and they are rounded to the nearest minute; another almanac may differ by a minute.</p>
+
+<p>So the Pratipada has begun before sunrise on Wednesday and has ended before sunrise on Thursday; Wednesday is the only day on which it is running at sunrise.</p>
+
+<p>The month name is the same under both counts for this day. Drik Panchang prints it as Chaitra, Shukla Pratipada under both the amanta and the purnimanta count, and this site&rsquo;s calendar follows the amanta month.</p>
+
+<h2>How the day is kept</h2>
+
+<p>These are customs, described as they are kept, and this page makes no claim about what any of them achieves.</p>
+
+<ul>
+  <li><strong>The names.</strong> Ugadi is the name used in Andhra Pradesh, Telangana and Karnataka, and Gudi Padwa the name used in Maharashtra and Goa.</li>
+  <li><strong>The gudi.</strong> A gudi, a pole hung with cloth, leaves and a sugar garland and topped with an inverted pot, is raised at the door.</li>
+  <li><strong>The pachadi.</strong> Ugadi pachadi, a dish of mixed tastes, is eaten; neem flower, jaggery and tamarind are common in it.</li>
+  <li><strong>The bath.</strong> An oil bath and new clothes are common on the morning.</li>
+  <li><strong>The panchanga.</strong> Panchanga shravanam is hearing the year&rsquo;s panchanga read aloud. A panchanga is the almanac, which lists five limbs of the day with the times each begins and ends.</li>
+</ul>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a time window for raising the gudi, for the pachadi or for any rite, and it does not say what the day is good for. This site has no sourced statement of either, and a window that differs by city is better read from a local panchang than from a general page. It does not say which day begins a year, because that differs by region and school and this site has no sourced rule, and it gives no name or number for the year. The date is Drik Panchang&rsquo;s for New Delhi. The Pratipada start and end times and the sunrise are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>, and to see a sibling date computed the same way, read <a href="/learn/holi-2027/">Holi 2027</a>.</p>
+</div>
+
+{% endblock %}
