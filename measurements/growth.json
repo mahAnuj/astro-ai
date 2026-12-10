@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-10T04:42:50Z",
+ "generated_at": "2026-12-10T06:23:58Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-10",
  "today": {
-  "growth": 2,
+  "growth": 3,
   "other": 3,
   "exempt": 0,
-  "share": 0.4
+  "share": 0.5
  },
  "this_week": {
-  "growth": 7,
+  "growth": 8,
   "other": 6,
   "exempt": 0,
-  "share": 0.538
+  "share": 0.571
  },
  "this_month": {
-  "growth": 16,
+  "growth": 17,
   "other": 40,
   "exempt": 9,
-  "share": 0.286
+  "share": 0.298
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,28 @@
   },
   {
    "date": "2026-12-10",
-   "growth": 2,
+   "growth": 3,
    "other": 3,
    "exempt": 0,
-   "share": 0.4
+   "share": 0.5
   }
  ],
  "cycles": [
+  {
+   "run": 48478822665,
+   "started": "2026-12-10T05:20:44Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1788,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 48457934994,
    "started": "2026-12-10T02:37:11Z",
@@ -579,16 +594,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 47212823348,
-   "started": "2026-12-03T22:00:55Z",
-   "issue": 1518,
-   "title": "QA follow-up: minor items from PR #1515",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1686,
-   "agents": null
   }
  ],
  "goals": {
@@ -967,28 +972,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 531,
-  "gsc_impressions_28d": 38120,
-  "ga4_users_28d": 874,
-  "ga4_new_users_28d": 822,
-  "ga4_sessions_28d": 998,
+  "gsc_clicks_28d": 539,
+  "gsc_impressions_28d": 39590,
+  "ga4_users_28d": 913,
+  "ga4_new_users_28d": 865,
+  "ga4_sessions_28d": 1038,
   "objective_top5": 2,
-  "growth_share_today": 0.4,
-  "growth_share_week": 0.538,
-  "growth_share_month": 0.286
+  "growth_share_today": 0.5,
+  "growth_share_week": 0.571,
+  "growth_share_month": 0.298
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-10",
-   "progress": 0.667,
-   "detail": "2 of 5 cycles on growth, target 60%",
+   "progress": 0.833,
+   "detail": "3 of 6 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W50",
-   "progress": 0.652,
+   "progress": 0.851,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -999,7 +1004,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.538,
+     "current": 0.571,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1014,8 +1019,8 @@
       1635,
       1600
      ],
-     "current": 531,
-     "progress": 0.5,
+     "current": 539,
+     "progress": 0.711,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1030,8 +1035,8 @@
       1714,
       1065
      ],
-     "current": 38120,
-     "progress": 0.814,
+     "current": 39590,
+     "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1062,8 +1067,8 @@
       1638,
       1469
      ],
-     "current": 822,
-     "progress": 0.194,
+     "current": 865,
+     "progress": 0.792,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1071,7 +1076,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-12",
-   "progress": 0.397,
+   "progress": 0.542,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -1085,8 +1090,8 @@
       1635,
       1600
      ],
-     "current": 531,
-     "progress": 0.216,
+     "current": 539,
+     "progress": 0.307,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1101,8 +1106,8 @@
       1714,
       1065
      ],
-     "current": 38120,
-     "progress": 0.3,
+     "current": 39590,
+     "progress": 0.565,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1116,8 +1121,8 @@
       1638,
       1107
      ],
-     "current": 822,
-     "progress": 0.073,
+     "current": 865,
+     "progress": 0.297,
      "basis": "ga4_new_users_28d"
     },
     {
@@ -1140,7 +1145,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.507,
+   "progress": 0.559,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1170,8 +1175,8 @@
       1071,
       1072
      ],
-     "current": 531,
-     "progress": 0.682,
+     "current": 539,
+     "progress": 0.719,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1182,8 +1187,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 822,
-     "progress": 0.506,
+     "current": 865,
+     "progress": 0.625,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1196,53 +1201,53 @@
    "queries": [
     {
      "query": "jupiter in 10th house",
-     "impressions": 247,
-     "position": 8.5
-    },
-    {
-     "query": "rahu mahadasha ketu antardasha",
-     "impressions": 200,
-     "position": 6.1
+     "impressions": 265,
+     "position": 8.4
     },
     {
      "query": "sun debilitated in which sign",
-     "impressions": 193,
+     "impressions": 187,
      "position": 6.5
     },
     {
+     "query": "rahu mahadasha ketu antardasha",
+     "impressions": 165,
+     "position": 6.3
+    },
+    {
      "query": "yes",
-     "impressions": 146,
-     "position": 3.7
+     "impressions": 142,
+     "position": 3.8
     },
     {
      "query": "guru in 10th house",
-     "impressions": 106,
-     "position": 8.3
+     "impressions": 112,
+     "position": 8.5
     },
     {
      "query": "sun is debilitated in which sign",
-     "impressions": 83,
-     "position": 4.7
+     "impressions": 79,
+     "position": 4.6
     },
     {
      "query": "which mahadasha is best for career",
-     "impressions": 71,
+     "impressions": 70,
      "position": 8.3
     },
     {
-     "query": "sun debilitation degree",
+     "query": "jupiter 10th house",
      "impressions": 61,
+     "position": 9.4
+    },
+    {
+     "query": "sun debilitation degree",
+     "impressions": 52,
      "position": 6.4
     },
     {
-     "query": "jupiter 10th house",
-     "impressions": 55,
-     "position": 9.5
-    },
-    {
-     "query": "rahu mahadasha and ketu antardasha effects",
+     "query": "sun mahadasha",
      "impressions": 51,
-     "position": 7.8
+     "position": 10.7
     }
    ],
    "goals": []
