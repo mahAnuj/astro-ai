@@ -3341,6 +3341,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="ram-navami-2027",
+        title="Ram Navami 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Ram Navami 2027 is on Thursday, 15 April 2027 (Drik Panchang, New Delhi), Chaitra Shukla Navami. This page states the date, how it is reckoned, which day the Navami belongs to, when it runs by this site's ephemeris and how the day is kept, with no time window for any rite.",
+        seo_title="Ram Navami 2027: Date, 15 April",
+        seo_description="Ram Navami 2027 is on Thursday, 15 April (Drik Panchang, New Delhi), Chaitra Shukla Navami. How the date is reckoned and how the day is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/ram-navami-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("ugadi-gudi-padwa-2027", "holi-2027", "maha-shivratri-2027"),
+        faqs=(
+            {
+                "q": "When is Ram Navami in 2027?",
+                "a": "Ram Navami 2027 is on Thursday, 15 April 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Chaitra, Shukla Navami, the ninth tithi of the waxing fortnight.",
+            },
+            {
+                "q": "Which day is the Navami day in 2027?",
+                "a": "Thursday. By this site's ephemeris the Navami begins at about 15:24 IST on Wednesday and ends at about 13:21 IST on Thursday (computed here, not Drik Panchang's). It is running at Thursday's sunrise, at about 05:56 IST, and at neither Wednesday's nor Friday's.",
+            },
+            {
+                "q": "Does Drik Panchang print more than one date for Ram Navami in 2027?",
+                "a": "For New Delhi, no. Drik Panchang prints one date for Ram Navami in 2027, with no tradition named beside it; a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "Does this page give a time window for any rite?",
+                "a": "No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 

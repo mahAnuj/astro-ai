@@ -7,7 +7,9 @@ rule added, a date put on the Navratri sentence, a banned phrase added, a year l
 path opened, an inbound or outbound link removed) and names the test in
 tests/test_ugadi_gudi_padwa_2027_claims.py that must go red. Written with the page so the gate is
 proven able to fail, not assumed. The Holi row on the LLM path is re-anchored in
-2026_12_09_1749_holi_2027.py, because this entry is now appended after Holi."""
+2026_12_09_1749_holi_2027.py, because this entry is now appended after Holi. The llm_summary row
+below is in turn re-anchored to end at the ram-navami-2027 Article, which is now appended after
+this one (scripts/mutations/2026_12_10_1749_ram_navami_2027.py carries the row for that entry)."""
 
 _T = "src/astro_ai/templates/learn/ugadi-gudi-padwa-2027.html"
 _H = "src/astro_ai/templates/learn/holi-2027.html"
@@ -183,8 +185,8 @@ MUTATIONS = [
      _FAQ),
     ("#1749 ugadi: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Ugadi and Gudi Padwa 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"ram-navami-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Ugadi and Gudi Padwa 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"ram-navami-2027\"",
      _LLM),
     ("#1749 ugadi: the Holi 2027 page loses its link to the new page",
      _H,
