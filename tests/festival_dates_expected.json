@@ -345,7 +345,7 @@
     {
       "a": "ugadi-gudi-padwa", "b": "ram-navami", "tithis": 8, "min_days": 6, "max_days": 9,
       "same_lunar_month": true,
-      "why": "Chaitra Shukla Pratipada -> Chaitra Shukla Navami, 8 tithis in the same bright fortnight. Ugadi opens the same nine days Ram Navami closes."
+      "why": "Chaitra Shukla Pratipada -> Chaitra Shukla Navami, 8 tithis in the same bright fortnight."
     },
     {
       "a": "ram-navami", "b": "hanuman-jayanti", "tithis": 6, "min_days": 4, "max_days": 8,

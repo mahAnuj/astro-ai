@@ -305,19 +305,13 @@ _DECLARED: tuple[Festival, ...] = (
         rule="Chaitra Shukla Navami",
         observance_window="madhyahna",
         significance=(
-            "Ram Navami marks the birth of Rama on the ninth tithi of Chaitra's bright fortnight, at "
-            "midday, and closes the Chaitra Navratri that begins nine days earlier. Both the Valmiki "
-            "Ramayana and the Ramcharitmanas place the birth in the madhyahna hours, which is why "
-            "this festival is fixed by midday rather than by midnight as at Janmashtami. The day is "
-            "read as dharma taking human form, and the qualities remembered are steadiness, "
-            "restraint and keeping one's word rather than conquest."
+            "Ram Navami falls on the ninth tithi of Chaitra's bright fortnight. The day is kept as "
+            "the birthday of Rama."
         ),
         observance=(
-            "A fast is commonly kept from sunrise until the midday puja and taken as phalahar. The "
-            "birth is celebrated at noon with a cradle ceremony; panakam — jaggery and pepper "
-            "sherbet — and kosambari are offered as prasad in the south. Reciting or listening to "
-            "the Balkand or the Sundarkand is traditional, as is visiting a Rama temple. Grains, "
-            "onion and garlic are set aside for the day."
+            "These are customs, described as they are kept. Many keep a fast through the day. The "
+            "story of Rama is read or heard. A Rama temple is visited, and in some homes and "
+            "temples a cradle is rocked."
         ),
     ),
     Festival(
