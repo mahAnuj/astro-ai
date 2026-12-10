@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-09T23:34:02Z",
+ "generated_at": "2026-12-10T00:11:41Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-10",
  "today": {
   "growth": 0,
-  "other": 1,
+  "other": 3,
   "exempt": 0,
   "share": 0.0
  },
  "this_week": {
   "growth": 5,
-  "other": 4,
+  "other": 6,
   "exempt": 0,
-  "share": 0.556
+  "share": 0.455
  },
  "this_month": {
   "growth": 14,
-  "other": 38,
+  "other": 40,
   "exempt": 9,
-  "share": 0.269
+  "share": 0.259
  },
  "must_pick_growth": true,
  "days": [
@@ -117,12 +117,34 @@
   {
    "date": "2026-12-10",
    "growth": 0,
-   "other": 1,
+   "other": 3,
    "exempt": 0,
    "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 48436410662,
+   "started": "2026-12-10T00:04:45Z",
+   "issue": 1764,
+   "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1780,
+   "agents": {}
+  },
+  {
+   "run": 48431612129,
+   "started": "2026-12-09T23:33:35Z",
+   "issue": 1764,
+   "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1780,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 48415411748,
    "started": "2026-12-09T22:00:19Z",
@@ -131,13 +153,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 1780,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48363365779,
@@ -580,31 +596,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 47109580228,
-   "started": "2026-12-03T12:50:29Z",
-   "issue": 1675,
-   "title": "detect_stalls: a superseded measurements/* PR is reported as an obliged stall (PR #1671)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1678,
-   "agents": null
-  },
-  {
-   "run": 46939096219,
-   "started": "2026-12-02T18:21:55Z",
-   "issue": 1570,
-   "title": "QA follow-up: minor items from PR #1567",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1672,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -990,15 +981,15 @@
   "ga4_sessions_28d": 998,
   "objective_top5": 2,
   "growth_share_today": 0.0,
-  "growth_share_week": 0.556,
-  "growth_share_month": 0.269
+  "growth_share_week": 0.455,
+  "growth_share_month": 0.259
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-10",
    "progress": 0.0,
-   "detail": "0 of 1 cycles on growth, target 60%",
+   "detail": "0 of 3 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1015,7 +1006,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.556,
+     "current": 0.455,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
