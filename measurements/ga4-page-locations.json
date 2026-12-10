@@ -1,0 +1,315 @@
+{
+  "source": "ga4",
+  "property": "543505751",
+  "mode": "page-locations",
+  "window": [
+    "2026-11-10",
+    "2026-12-07"
+  ],
+  "dimensions": [
+    "pageLocation"
+  ],
+  "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
+  "events_with_query": 453,
+  "total_events": 5467,
+  "query_share_pct": 8.3,
+  "rows_events": 453,
+  "coverage_pct": 100,
+  "row_count": 139,
+  "truncated": false,
+  "other_row_data_loss": false,
+  "shape_count": 16,
+  "headline": "453 of 5467 events (8.3%) carry a query string in page_location; watched params city=16, email=0, token=0, q=130",
+  "watch": {
+    "q": {
+      "events": 130,
+      "shapes": 2,
+      "top_paths": [
+        {
+          "path": "/ask",
+          "events": 130
+        }
+      ]
+    },
+    "city": {
+      "events": 16,
+      "shapes": 2,
+      "top_paths": [
+        {
+          "path": "/panchang",
+          "events": 15
+        },
+        {
+          "path": "/muhurat",
+          "events": 1
+        }
+      ]
+    },
+    "email": {
+      "events": 0,
+      "shapes": 0,
+      "top_paths": []
+    },
+    "token": {
+      "events": 0,
+      "shapes": 0,
+      "top_paths": []
+    }
+  },
+  "watch_note": "events, not pageviews. A zero proves a fix only if the window starts after that fix's deploy date, and GA4 can threshold low-volume rows, so a zero can understate",
+  "by_param": [
+    {
+      "param": "c",
+      "events": 327,
+      "shapes": 4
+    },
+    {
+      "param": "q",
+      "events": 130,
+      "shapes": 2
+    },
+    {
+      "param": "needs_chart",
+      "events": 40,
+      "shapes": 1
+    },
+    {
+      "param": "hl",
+      "events": 39,
+      "shapes": 4
+    },
+    {
+      "param": "ctx",
+      "events": 36,
+      "shapes": 3
+    },
+    {
+      "param": "city",
+      "events": 16,
+      "shapes": 2
+    },
+    {
+      "param": "theme",
+      "events": 13,
+      "shapes": 2
+    },
+    {
+      "param": "loader_name",
+      "events": 10,
+      "shapes": 1
+    },
+    {
+      "param": "need_sec_link",
+      "events": 10,
+      "shapes": 1
+    },
+    {
+      "param": "sec_link_scene",
+      "events": 10,
+      "shapes": 1
+    },
+    {
+      "param": "use_xbridge3",
+      "events": 10,
+      "shapes": 1
+    },
+    {
+      "param": "utm_source",
+      "events": 7,
+      "shapes": 1
+    },
+    {
+      "param": "f_link_type",
+      "events": 3,
+      "shapes": 1
+    },
+    {
+      "param": "flow_extra",
+      "events": 3,
+      "shapes": 1
+    },
+    {
+      "param": "googsrc",
+      "events": 3,
+      "shapes": 1
+    },
+    {
+      "param": "push_animated",
+      "events": 3,
+      "shapes": 1
+    },
+    {
+      "param": "show_loading",
+      "events": 3,
+      "shapes": 1
+    },
+    {
+      "param": "webview_progress_bar",
+      "events": 3,
+      "shapes": 1
+    },
+    {
+      "param": "days",
+      "events": 1,
+      "shapes": 1
+    },
+    {
+      "param": "event",
+      "events": 1,
+      "shapes": 1
+    },
+    {
+      "param": "start",
+      "events": 1,
+      "shapes": 1
+    }
+  ],
+  "rows": [
+    {
+      "path": "/ask",
+      "params": [
+        "c"
+      ],
+      "events": 180,
+      "locations": 8
+    },
+    {
+      "path": "/ask",
+      "params": [
+        "c",
+        "q"
+      ],
+      "events": 119,
+      "locations": 90
+    },
+    {
+      "path": "/",
+      "params": [
+        "needs_chart"
+      ],
+      "events": 40,
+      "locations": 4
+    },
+    {
+      "path": "/learn/gochar-2026-planetary-transits",
+      "params": [
+        "hl"
+      ],
+      "events": 28,
+      "locations": 3
+    },
+    {
+      "path": "/ask",
+      "params": [
+        "c",
+        "ctx"
+      ],
+      "events": 17,
+      "locations": 4
+    },
+    {
+      "path": "/panchang",
+      "params": [
+        "city"
+      ],
+      "events": 15,
+      "locations": 9
+    },
+    {
+      "path": "/ask",
+      "params": [
+        "c",
+        "ctx",
+        "q"
+      ],
+      "events": 11,
+      "locations": 10
+    },
+    {
+      "path": "/learn/planets-in-7th-house-marriage",
+      "params": [
+        "loader_name",
+        "need_sec_link",
+        "sec_link_scene",
+        "theme",
+        "use_xbridge3"
+      ],
+      "events": 10,
+      "locations": 1
+    },
+    {
+      "path": "/ask",
+      "params": [
+        "ctx"
+      ],
+      "events": 8,
+      "locations": 3
+    },
+    {
+      "path": "/learn/gochar-2027-planetary-transits",
+      "params": [
+        "utm_source"
+      ],
+      "events": 7,
+      "locations": 1
+    },
+    {
+      "path": "/learn/jupiter-in-10th-house-career",
+      "params": [
+        "hl"
+      ],
+      "events": 4,
+      "locations": 1
+    },
+    {
+      "path": "/learn/kundali-matching-ashtakoot-guna-milan",
+      "params": [
+        "hl"
+      ],
+      "events": 4,
+      "locations": 1
+    },
+    {
+      "path": "/learn/sade-sati",
+      "params": [
+        "googsrc"
+      ],
+      "events": 3,
+      "locations": 1
+    },
+    {
+      "path": "/learn/vimshottari-dasha-explained",
+      "params": [
+        "f_link_type",
+        "flow_extra",
+        "push_animated",
+        "show_loading",
+        "theme",
+        "webview_progress_bar"
+      ],
+      "events": 3,
+      "locations": 1
+    },
+    {
+      "path": "/muhurat/griha-pravesh",
+      "params": [
+        "hl"
+      ],
+      "events": 3,
+      "locations": 1
+    },
+    {
+      "path": "/muhurat",
+      "params": [
+        "city",
+        "days",
+        "event",
+        "start"
+      ],
+      "events": 1,
+      "locations": 1
+    }
+  ],
+  "rows_omitted": 0,
+  "coverage_note": "these are EVENTS, not pageviews: a page_view, a scroll and a click on one URL count three times"
+}

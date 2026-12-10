@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-10T02:37:35Z",
+ "generated_at": "2026-12-10T04:42:50Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-10",
  "today": {
-  "growth": 1,
+  "growth": 2,
   "other": 3,
   "exempt": 0,
-  "share": 0.25
+  "share": 0.4
  },
  "this_week": {
-  "growth": 6,
+  "growth": 7,
   "other": 6,
   "exempt": 0,
-  "share": 0.5
+  "share": 0.538
  },
  "this_month": {
-  "growth": 15,
+  "growth": 16,
   "other": 40,
   "exempt": 9,
-  "share": 0.273
+  "share": 0.286
  },
  "must_pick_growth": true,
  "days": [
@@ -116,29 +116,34 @@
   },
   {
    "date": "2026-12-10",
-   "growth": 1,
+   "growth": 2,
    "other": 3,
    "exempt": 0,
-   "share": 0.25
+   "share": 0.4
   }
  ],
  "cycles": [
+  {
+   "run": 48457934994,
+   "started": "2026-12-10T02:37:11Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1785,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 48447553911,
    "started": "2026-12-10T01:20:30Z",
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1785,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48436410662,
@@ -146,7 +151,7 @@
    "issue": 1764,
    "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1780,
    "agents": null
   },
@@ -156,7 +161,7 @@
    "issue": 1764,
    "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1780,
    "agents": null
   },
@@ -166,7 +171,7 @@
    "issue": 1764,
    "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1780,
    "agents": null
   },
@@ -584,21 +589,6 @@
    "outcome": "shipped",
    "pr": 1686,
    "agents": null
-  },
-  {
-   "run": 47124125081,
-   "started": "2026-12-03T14:12:58Z",
-   "issue": 1666,
-   "title": "QA follow-up: minor items from PR #1664",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1681,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -983,16 +973,16 @@
   "ga4_new_users_28d": 822,
   "ga4_sessions_28d": 998,
   "objective_top5": 2,
-  "growth_share_today": 0.25,
-  "growth_share_week": 0.5,
-  "growth_share_month": 0.273
+  "growth_share_today": 0.4,
+  "growth_share_week": 0.538,
+  "growth_share_month": 0.286
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-10",
-   "progress": 0.417,
-   "detail": "1 of 4 cycles on growth, target 60%",
+   "progress": 0.667,
+   "detail": "2 of 5 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1009,7 +999,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.5,
+     "current": 0.538,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

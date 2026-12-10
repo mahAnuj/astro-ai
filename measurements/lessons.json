@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T02:45:35Z",
+ "generated_at": "2026-12-10T04:51:48Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -603,6 +603,11 @@
   "reverts": [],
   "verify_production_failed": [
    {
+    "run": 48460296281,
+    "at": "2026-12-10T02:54:59Z",
+    "sha": "a32d000"
+   },
+   {
     "run": 48153434043,
     "at": "2026-12-08T20:24:39Z",
     "sha": "0872bf3"
@@ -675,14 +680,14 @@
     "kind": "loop-idle",
     "level": "amber",
     "title": "Build lane idle 78% of the last 7d",
-    "detail": "130.6h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "detail": "130.4h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    },
    {
     "kind": "cycle-tokens",
     "level": "amber",
-    "title": "Claude tokens per merged PR rose 67% in 7d",
-    "detail": "15,807,987 tokens per merged PR (23 PRs) against 9,462,439 the window before (61 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
+    "title": "Claude tokens per merged PR rose 53% in 7d",
+    "detail": "14,624,822 tokens per merged PR (25 PRs) against 9,577,774 the window before (60 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
     "where": "/admin/ops"
    }
   ]
@@ -751,10 +756,10 @@
   },
   {
    "number": 528,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-10",
-   "at": "2026-11-11T01:00:56Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/528#issuecomment-6783779120"
+   "verdict": "OTHER",
+   "headline": "MET on the stated metric; the thesis is NOT met \u2014 130 events still carried the question in `page_location`",
+   "at": "2026-12-10T04:39:30Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/528#issuecomment-7575236358"
   },
   {
    "number": 553,
@@ -1056,13 +1061,20 @@
    "headline": "MET",
    "at": "2026-12-05T03:11:29Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1692#issuecomment-7430862264"
+  },
+  {
+   "number": 1771,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 scoreable from 2027-01-09",
+   "at": "2026-12-10T04:39:31Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1771#issuecomment-7575236657"
   }
  ],
  "outcome_counts": {
   "PENDING": 26,
   "UNSCOREABLE": 5,
+  "OTHER": 12,
   "MISS": 3,
-  "OTHER": 11,
   "INCONCLUSIVE": 2,
   "HIT": 3
  },
