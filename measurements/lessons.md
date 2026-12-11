@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-11T01:20:35Z)
+# Lessons — last 30 days (generated 2026-12-11T02:51:38Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -11,8 +11,8 @@ deterministic, no LLM.
 ## Repeated error themes: act on these
 
 - **copy** — 5 QA FAIL(s): #884, #960, #1000, #1077, #1590
-- **grounding** — 17 QA FAIL(s): #875, #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
-- **i18n** — 6 QA FAIL(s): #875, #1057, #1150, #1511, #1708
+- **grounding** — 16 QA FAIL(s): #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
+- **i18n** — 5 QA FAIL(s): #1057, #1150, #1511, #1708
 - **regression** — 16 QA FAIL(s): #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
 - **security** — 6 QA FAIL(s): #1000, #1150, #1162, #1167, #1169
 - **tests** — 14 QA FAIL(s): #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
@@ -27,13 +27,13 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 61
+- QA FAIL verdicts: 60
 - reverted commits on main: 0
 - failed verify-production runs: 12
 - ops findings now: 3
-  - [amber] loop-last-run-failed: agent-prioritise.yml, pr-gates.yml: last run failed
-  - [amber] claude-quota: Claude weekly quota 91% used
-  - [amber] cycle-tokens: Claude tokens per merged PR rose 64% in 7d
+  - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
+  - [amber] claude-quota: Claude weekly quota 92% used
+  - [amber] cycle-tokens: Claude tokens per merged PR rose 59% in 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 

@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-11T01:11:51Z",
+ "generated_at": "2026-12-11T02:43:28Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-11",
  "today": {
-  "growth": 1,
+  "growth": 2,
   "other": 5,
   "exempt": 0,
-  "share": 0.167
+  "share": 0.286
  },
  "this_week": {
-  "growth": 12,
+  "growth": 13,
   "other": 14,
   "exempt": 0,
-  "share": 0.462
+  "share": 0.481
  },
  "this_month": {
-  "growth": 21,
+  "growth": 22,
   "other": 48,
   "exempt": 9,
-  "share": 0.304
+  "share": 0.314
  },
  "must_pick_growth": true,
  "days": [
@@ -116,29 +116,34 @@
   },
   {
    "date": "2026-12-11",
-   "growth": 1,
+   "growth": 2,
    "other": 5,
    "exempt": 0,
-   "share": 0.167
+   "share": 0.286
   }
  ],
  "cycles": [
+  {
+   "run": 48688087497,
+   "started": "2026-12-11T01:11:35Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1801,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 48675195572,
    "started": "2026-12-10T23:44:07Z",
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1801,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48656121025,
@@ -566,21 +571,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 47498046960,
-   "started": "2026-12-05T08:14:17Z",
-   "issue": 1714,
-   "title": "seo: /muhurat and /dasha are 'URL is unknown to Google' (in sitemap, indexable, 0 impressions) \u2014 2026-12-05",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1716,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -965,16 +955,16 @@
   "ga4_new_users_28d": 865,
   "ga4_sessions_28d": 1038,
   "objective_top5": 2,
-  "growth_share_today": 0.167,
-  "growth_share_week": 0.462,
-  "growth_share_month": 0.304
+  "growth_share_today": 0.286,
+  "growth_share_week": 0.481,
+  "growth_share_month": 0.314
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-11",
-   "progress": 0.278,
-   "detail": "1 of 6 cycles on growth, target 60%",
+   "progress": 0.477,
+   "detail": "2 of 7 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -991,7 +981,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.462,
+     "current": 0.481,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
