@@ -545,15 +545,12 @@ _DECLARED: tuple[Festival, ...] = (
         rule="Shravana Shukla Panchami",
         observance_window="sunrise",
         significance=(
-            "The fifth tithi of Shravana's bright fortnight belongs to the great Nagas — "
-            "Ananta, Vasuki, Takshaka, Karkotaka and the rest named in the Puranas. The "
-            "timing is not arbitrary: this is the peak of the monsoon, when flooded burrows "
-            "drive snakes into fields and houses, so the reverence has always been practical "
-            "as well as devotional. In jyotish the day is the one usually prescribed for "
-            "Kaal Sarp yoga and for Rahu-Ketu remedies, since the two nodes are the chhaya "
-            "grahas classically figured as the head and tail of a serpent. In Braj the story "
-            "kept is Krishna dancing on Kaliya, which the tradition reads as subduing rather "
-            "than destroying. The date shown here is the Shravana Shukla Panchami kept "
+            "The fifth tithi of Shravana's bright fortnight belongs to the Nagas of tradition — "
+            "Ananta, Vasuki, Takshaka, Karkotaka and the rest. The timing is often "
+            "explained by the monsoon, when flooded burrows drive snakes into fields and "
+            "houses, which makes the reverence practical as well as devotional. In Braj the "
+            "story told is Krishna dancing on Kaliya, often read as subduing rather than "
+            "destroying. The date shown here is the Shravana Shukla Panchami kept "
             "across most of the country. Gujarat follows the amanta reckoning and observes "
             "Nag Pancham a fortnight later, on the Krishna Paksha Panchami of the same "
             "Shravana month — the tithi the purnimanta calendars used elsewhere in this "
@@ -562,8 +559,8 @@ _DECLARED: tuple[Festival, ...] = (
         ),
         observance=(
             "Bathe early and offer milk, water, haldi, durva and lotus at an anthill, a Naga "
-            "image or the serpent at a Shiva temple — the classical offering goes to the "
-            "image or the burrow, never poured on a live snake. Naga figures are drawn at "
+            "image or the serpent at a Shiva temple. Offerings are made at the anthill or "
+            "the image, not to a live snake. Naga figures are drawn at "
             "the doorway in haldi, chandan or cowdung. Digging the earth, ploughing and "
             "cutting are traditionally set aside for the day so nothing underground is "
             "disturbed. Many eat once, keeping to kheer, rice and satvik food."
@@ -613,7 +610,7 @@ _DECLARED: tuple[Festival, ...] = (
         note_hi="बहन भाई की कलाई पर राखी बाँधती है, प्रेम और आजीवन रक्षा का वचन।",
         dates={2026: "2026-08-28", 2027: "2027-08-17", 2028: "2028-08-05"},
         rule="Shravana Purnima",
-        observance_window="aparahna, after bhadra ends",
+        observance_window="aparahna",
         significance=(
             "Raksha Bandhan falls on the Shravana full moon. A sister ties a rakhi on her brother's "
             "wrist and he takes up her protection — though the older sense of the raksha sutra is "
@@ -743,22 +740,18 @@ _DECLARED: tuple[Festival, ...] = (
             "Jamadagni and Vasishtha — with Arundhati honoured alongside them. Note that it "
             "is a different day from Nag Panchami, which is the Shravana Shukla Panchami a "
             "lunar month earlier; the shared tithi number is the only thing the two have in "
-            "common. It is kept largely by women, classically as a prayaschitta vrat — an "
-            "act of purification for anything done inadvertently during the days of "
-            "menstruation, when the older codes set a woman apart from the household's "
-            "ritual work. Read plainly it is a day of gratitude to the rishis who carried "
-            "the knowledge, and its position two days after Ganesh Chaturthi puts it inside "
+            "common. It is kept largely by women as a vrat. It is a day of gratitude to "
+            "the rishis who carried the knowledge, and its position two days after Ganesh Chaturthi puts it inside "
             "the busiest week of the Bhadrapada calendar. In Nepal and among Nepali "
             "communities it closes the Teej sequence that begins with Haritalika."
         ),
         observance=(
             "The day opens with a ritual bath, traditionally using datiwan — the apamarga "
             "twig — with earth, cowdung and til, taken at a river where one is within reach. "
-            "The Sapta Rishi are then worshipped at madhyahna on a clean square, with "
-            "arghya, dhoop, flowers and the Arundhati sahita Saptarishi mantra. The vrat's "
-            "distinguishing rule is the food: only what the plough has not turned, so no "
-            "grain sown with bullock or tractor — sama ke chawal, moraiyo, milk, fruit, "
-            "curd and vegetables that grow without tillage. One meal is taken, after the "
+            "By custom the Sapta Rishi are worshipped at midday on a clean square with "
+            "flowers and arghya. Many keep the day on food grown without the plough — "
+            "sama ke chawal, moraiyo, milk, fruit, curd and vegetables that grow without "
+            "tillage. One meal is taken, after the "
             "puja, and the fast broken the same day."
         ),
         # Behind Ganesh Chaturthi on 2027-09-04, the year Shukla Chaturthi and
@@ -805,7 +798,7 @@ _DECLARED: tuple[Festival, ...] = (
     #
     # ONE ROW, THE START DATE ONLY — deliberate, decided at dev-lead level; do not
     # "fix" this into a duration. `Festival.dates` holds one date per year and there
-    # is no duration concept in this module. Pitru Paksha runs sixteen days and
+    # is no duration concept in this module. Pitru Paksha runs a fortnight and
     # crosses a Gregorian month boundary (late September into October in 2026), so a
     # shaded multi-day band would have to render across two separate blocks of
     # `month_grid` — materially harder than it looks, and the grid renderer only just
@@ -816,8 +809,8 @@ _DECLARED: tuple[Festival, ...] = (
         slug="pitru-paksha",
         name_en="Pitru Paksha (begins)",
         name_hi="पितृ पक्ष (आरम्भ)",
-        note_en="The sixteen days of shraddha begin — offer tarpan to the ancestors on the tithi each of them died. No new beginnings until it closes.",
-        note_hi="सोलह दिवसीय श्राद्ध पक्ष आरम्भ — पितरों को उनकी तिथि पर तर्पण करें। इस अवधि में नया शुभ कार्य नहीं।",
+        note_en="The shraddha fortnight begins — kept as the time for remembering the ancestors, each one's tarpan on the tithi of their death.",
+        note_hi="श्राद्ध पक्ष आरम्भ — पूर्वजों के स्मरण का समय; प्रत्येक पितर का तर्पण उनकी मृत्यु-तिथि पर किया जाता है।",
         dates={2026: "2026-09-27", 2027: "2027-09-16", 2028: "2028-09-04"},
         # `rule` names this row's own tithi and nothing else. It deliberately does
         # not spell out the full-moon day it follows: Gate B of
@@ -826,30 +819,28 @@ _DECLARED: tuple[Festival, ...] = (
         # Bhadrapada full moon here would make the gate demand this row sit ON that
         # full moon. The relationship is described in `significance` instead.
         rule="Ashwina Krishna Pratipada (purnimanta), the tithi that opens the shraddha fortnight",
-        observance_window="aparahna (kutup muhurat)",
+        observance_window="aparahna, Pratipada prevailing",
         significance=(
-            "Pitru Paksha is the fortnight the tradition gives back to the dead — sixteen "
-            "days from the tithi after Bhadrapada Purnima to the Ashwina Amavasya that "
-            "closes it. The almanac marks the opening on Ashwina Krishna Pratipada; the "
+            "Pitru Paksha is the fortnight the tradition gives back to the dead — from "
+            "the tithi after Bhadrapada Purnima to the Ashwina Amavasya that closes it. The almanac marks the opening on Ashwina Krishna Pratipada; the "
             "Purnima immediately before it carries its own Purnima Shraddha, which is why "
             "the period is often described as beginning a day earlier than the calendar "
             "prints it. Each ancestor's rites are performed on the tithi corresponding to "
             "the day they died, so within the fortnight a household's own dates matter more "
-            "than the fortnight's. The classical view is that the pitrs are near during "
-            "these days and that what is offered reaches them, which is why the tone is "
-            "obligation and remembrance rather than mourning. The last day, Sarva Pitru "
+            "than the fortnight's. The fortnight is kept as the time for remembering the "
+            "dead; the tone is obligation and remembrance rather than mourning. The last day, Sarva Pitru "
             "Amavasya, gathers everyone left out — it has its own entry here. Note that "
             "this hub marks the start date only; the observance runs the full fortnight."
         ),
         observance=(
-            "Tarpan with water, black sesame and kusha grass is offered facing south, in "
-            "the aparahna hours — the kutup muhurat around midday is the classical window — "
-            "on the tithi belonging to each ancestor. Pind daan of rice follows where the "
+            "By common practice, tarpan with water, black sesame and kusha grass is "
+            "offered facing south in the afternoon (aparahna) hours, on the tithi "
+            "belonging to each ancestor. Pind daan of rice follows where the "
             "family keeps it. Portions are set aside for the crow, the cow, the dog and the "
             "fire before the household eats, and a brahmana or a guest is fed and given "
-            "cloth. Through the fortnight the customary restraint holds: no marriage, no "
-            "griha pravesh, no new vehicle or major purchase, no new venture begun. Onion, "
-            "garlic and non-vegetarian food are set aside; hair and nails are left uncut. "
+            "cloth. Many also keep restraints through the fortnight — no marriage, griha "
+            "pravesh, new vehicle or major purchase, no new venture; onion, garlic and "
+            "non-vegetarian food are set aside; hair and nails are left uncut. "
             "None of this is mourning — it is a debt being paid on time."
         ),
         # A period marker, not a day. It must never outrank a named single-day
@@ -870,24 +861,25 @@ _DECLARED: tuple[Festival, ...] = (
         note_hi="पितृ पक्ष का अन्तिम दिन — सभी पितरों का श्राद्ध, उनका भी जिनकी तिथि ज्ञात नहीं।",
         dates={2026: "2026-10-10", 2027: "2027-09-29", 2028: "2028-09-18"},
         rule="Ashwina Krishna Amavasya (purnimanta), closing Pitru Paksha",
-        observance_window="aparahna (kutup muhurat)",
+        observance_window="aparahna, Amavasya prevailing",
         significance=(
             "The amavasya that closes the fortnight of Pitru Paksha. Shraddha through that "
             "fortnight is normally offered on the tithi an ancestor died; this last day "
-            "gathers all of them at once, which is why it is called Sarva Pitru — and why it "
-            "is the day that covers anyone whose date was never written down, who died away "
-            "from home, or whose rites were never completed. In Bengal the same dawn is "
+            "gathers all of them at once, which is why it is called Sarva Pitru — and, by "
+            "custom, it is also the day kept for anyone whose date was never written down, "
+            "who died away from home, or whose rites were never completed. In Bengal the same dawn is "
             "Mahalaya, when the Devi is invoked and the count to Durga Puja begins, so the "
             "fortnight given to the dead hands straight over to the fortnight given to the "
             "Goddess. The tone is obligation quietly discharged rather than mourning."
         ),
         observance=(
-            "Tarpan is offered with water, black sesame and kusha grass, facing south, in "
-            "the aparahna hours — the kutup muhurat around midday is the classical window. "
+            "By common practice, tarpan is offered with water, black sesame and kusha "
+            "grass, facing south, in the afternoon (aparahna) hours. "
             "Pind daan of rice follows. Portions are set aside for the crow, the cow, the "
             "dog and the fire before anyone in the house eats, and a brahmana or a guest is "
-            "fed and given cloth. Speak the names aloud if you know them. The fortnight's "
-            "restraint — no new purchases, no auspicious beginnings — ends with this day."
+            "fed and given cloth. Speak the names aloud if you know them. Many who keep "
+            "the fortnight's restraints (no new purchases, no new beginnings) end them "
+            "with this day."
         ),
     ),
     Festival(
@@ -1048,7 +1040,7 @@ _DECLARED: tuple[Festival, ...] = (
         note_hi="दीपों का त्यौहार — सायंकाल लक्ष्मी पूजा से समृद्धि का स्वागत। घर साफ करें, दीये जलाएँ।",
         dates={2026: "2026-11-08", 2027: "2027-10-29", 2028: "2028-10-17"},
         rule="Kartika Amavasya (purnimanta) = Ashwina Amavasya (amanta)",
-        observance_window="pradosh (dusk), Lakshmi Puja",
+        observance_window="pradosh (dusk), Amavasya prevailing",
         significance=(
             "Diwali falls on the Kartika Amavasya — the darkest night of the month in the purnimanta "
             "reckoning, which the amanta calendar names Ashwina Amavasya. Same night, two names. The "
@@ -1084,7 +1076,7 @@ _DECLARED: tuple[Festival, ...] = (
         note_hi="छोटी दीवाली — प्रातःकाल अभ्यंग स्नान और द्वार पर दक्षिणमुखी यम दीपक। कुछ वर्षों में यह दीपावली के दिन ही पड़ती है।",
         dates={2026: "2026-11-08", 2027: "2027-10-28", 2028: "2028-10-17"},
         rule="Kartika Krishna Chaturdashi (purnimanta)",
-        observance_window="pre-dawn, Chaturdashi prevailing at Chandrodaya (Abhyanga Snan)",
+        observance_window="pre-dawn, Chaturdashi prevailing",
         significance=(
             "The fourteenth tithi of Kartika's dark fortnight, the day before Amavasya, "
             "remembers Krishna and Satyabhama killing Narakasura and releasing the sixteen "
@@ -1171,7 +1163,7 @@ _DECLARED: tuple[Festival, ...] = (
         note_hi="जल में खड़े होकर पहले अस्ताचल और फिर उदयाचल सूर्य को अर्घ्य — पञ्चाङ्ग का कठिनतम व्रत।",
         dates={2026: "2026-11-15", 2027: "2027-11-04", 2028: "2028-10-23"},
         rule="Kartika Shukla Shashthi",
-        observance_window="sandhya arghya at sunset, then usha arghya at sunrise",
+        observance_window="sunset, Shashthi prevailing",
         significance=(
             "Chhath is kept on the sixth tithi of Kartika's bright fortnight for Surya and "
             "for Chhathi Maiya, whom the tradition names as his sister and the protector of "

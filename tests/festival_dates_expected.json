@@ -149,7 +149,7 @@
     "raksha-bandhan": {
       "name_en": "Raksha Bandhan",
       "rule": "Shravana Purnima",
-      "observance_window": "aparahna, after bhadra ends",
+      "observance_window": "aparahna",
       "tithi_based": true,
       "dates": {"2026": "2026-08-28", "2027": "2027-08-17", "2028": "2028-08-05"}
     },
@@ -194,7 +194,7 @@
     "pitru-paksha": {
       "name_en": "Pitru Paksha (begins)",
       "rule": "Ashwina Krishna Pratipada (purnimanta), the tithi that opens the shraddha fortnight",
-      "observance_window": "aparahna (kutup muhurat)",
+      "observance_window": "aparahna, Pratipada prevailing",
       "tithi_based": true,
       "note": "START DATE ONLY — the registry has one date per year and no duration concept, so this follows the navratri precedent ('Navratri (begins)'). Read off the Drik year calendar and the New Delhi monthly calendar, both printing 'Pitrupaksha Begins' against Ashwina Krishna Pratipada. The fortnight closes on Sarva Pitru Amavasya, which is the separate mahalaya-amavasya row 13-14 days later.",
       "dates": {"2026": "2026-09-27", "2027": "2027-09-16", "2028": "2028-09-04"}
@@ -202,7 +202,7 @@
     "mahalaya-amavasya": {
       "name_en": "Mahalaya Amavasya (Sarva Pitru)",
       "rule": "Ashwina Krishna Amavasya (purnimanta), closing Pitru Paksha",
-      "observance_window": "aparahna (kutup muhurat)",
+      "observance_window": "aparahna, Amavasya prevailing",
       "tithi_based": true,
       "note": "Drik prints it as 'Sarva Pitru Amavasya'. Purnimanta naming is consistent with Drik's own 'Pitrupaksha Begins = Ashwina Krishna Pratipada'.",
       "dates": {"2026": "2026-10-10", "2027": "2027-09-29", "2028": "2028-09-18"}
@@ -247,14 +247,14 @@
     "diwali": {
       "name_en": "Diwali (Deepavali)",
       "rule": "Kartika Amavasya (purnimanta) = Ashwina Amavasya (amanta)",
-      "observance_window": "pradosh (dusk), Lakshmi Puja",
+      "observance_window": "pradosh (dusk), Amavasya prevailing",
       "tithi_based": true,
       "dates": {"2026": "2026-11-08", "2027": "2027-10-29", "2028": "2028-10-17"}
     },
     "narak-chaturdashi": {
       "name_en": "Narak Chaturdashi (Choti Diwali)",
       "rule": "Kartika Krishna Chaturdashi (purnimanta)",
-      "observance_window": "pre-dawn, Chaturdashi prevailing at Chandrodaya (Abhyanga Snan)",
+      "observance_window": "pre-dawn, Chaturdashi prevailing",
       "tithi_based": true,
       "note": "SHARES Diwali's date in 2026 (both 8 November) and again in 2028 (both 17 October); falls one day before Diwali in 2027 (28 vs 29 October). Fixed by the Chaturdashi prevailing before dawn, not at sunrise, which is why it can land on the same Gregorian date as Diwali. Read twice on two Drik pages — this collision is the load-bearing claim of the expansion.",
       "dates": {"2026": "2026-11-08", "2027": "2027-10-28", "2028": "2028-10-17"}
@@ -276,7 +276,7 @@
     "chhath-puja": {
       "name_en": "Chhath Puja",
       "rule": "Kartika Shukla Shashthi",
-      "observance_window": "sandhya arghya at sunset, then usha arghya at sunrise",
+      "observance_window": "sunset, Shashthi prevailing",
       "tithi_based": true,
       "note": "The date shipped is the Shashthi (sandhya arghya), day three of four; the usha arghya that ends the vrat is the following morning.",
       "dates": {"2026": "2026-11-15", "2027": "2027-11-04", "2028": "2028-10-23"}
