@@ -1,0 +1,83 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# customs: known customs, unverified against a book. The festival itself is UNSOURCED in knowledge/*.md (the one hit for the name is vedic_reference.md section 29.14, which records the term ABSENT from all four held books). data/ was absent on the audit runner, so every absence is against knowledge/*.md only, not against the seven books. "How the day is kept" is written as two customs only, with no list of items, reason, origin, hour, rule or region, and the regional sentence is conditional and names no date, region or school. #}
+{# dates: Sunday 9 May 2027 -- Drik Panchang, New Delhi (geoname-id 1261481), IST, read 2026-12-10 by astro-auditor
+   (WebFetch summaries, not raw HTML):
+     day page  https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=09/05/2027
+               festivals include the page's festival, "Shukla Tritiya upto 09:03 AM". The Saturday page lists the
+               neighbouring Jayanti and not this festival; the Saturday Dwitiya ends 11:42 AM.
+     monthly   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?geoname-id=1261481&month=5&year=2027
+               the Saturday is listed with the Jayanti, "Vaishakha, Shukla Tritiya"; the Sunday with this festival,
+               "Vaishakha, Shukla Tritiya"; the Monday lists nothing.
+   festival_registry akshaya-tritiya dates[2027] = 2027-05-09. The registry row's own copy (note_en, significance,
+   observance, observance_window, rule comment) is NOT reused: it carries an abujha claim, a reason, a Puranic claim, a
+   daan list and a wrong 2027 window, all UNSOURCED or wrong (tracked in #1764).
+   Re-run, do not trust this line (chart._tithi_at, 0-based index: 1 Dwitiya, 2 Tritiya, 3 Chaturthi), bisected to <= 0.5 s:
+     index 1 -> 2 on Saturday at 11:43:17 IST (start; rounds to 11:43, truncation agrees);
+     index 2 -> 3 on Sunday at 09:03:44 IST (end; ROUNDS to 09:04, truncation would print 09:03, and Drik prints 09:03 AM,
+       so this page's value is a minute LATER than Drik's printed one; the "computed here, not Drik's" sentence is load-bearing).
+     tithi at each sunrise: Saturday index 1 (Dwitiya), Sunday 2 (Tritiya), Monday 3 (Chaturthi).
+     Sunday sunrise 05:34:26 is 4 s from the 05:35 rounding boundary and Drik prints 05:35, so NO sunrise clock time is printed;
+     the sunrise rule needs only the order: Saturday's sunrise before the start, Sunday's between start and end, Monday's after the end.
+   The madhyahna reading does NOT give this Sunday (the tithi at the midday instant is Tritiya on the Saturday; the repo's
+   "madhyahna" reckoning returns the Sunday only by its fall-back), so no midday or forenoon rule is claimed: the page states
+   the one sourced rule, the sunrise rule. Tritiya as the third tithi of Shukla: Rao Table 3, knowledge/vedic_reference.md
+   L2123-2147. The 12 degree definition: section 29.1, L2106-2112. Which day a tithi belongs to and that a tithi can span two
+   civil days: section 29.6, L2374-2389. Amanta against purnimanta: L2406-2419. #}
+{# No time window and no rule beyond the sunrise rule is given. No gift list, reason, origin, text, regional or graha claim is
+   made (auditor, sections 3 and 4). No year list is printed (2026 and 2028 were not audited). The neighbouring days are
+   named by weekday only: a digit date for them fails scripts/verify_learn_article_dates.py (strict article), and the one
+   sentence naming the neighbouring Jayanti carries no digit date and the dated sentences never name it. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Akshaya Tritiya 2027 is on <strong>Sunday, 9 May 2027 (Drik Panchang, New Delhi)</strong>, the Tritiya of Vaishakha&rsquo;s bright fortnight. This page gives the date, how it is reckoned, when the Tritiya runs, and how the day is kept.</p>
+  <p>It gives no time window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Akshaya Tritiya is on <strong>Sunday, 9 May 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang prints the day against Vaishakha, Shukla Tritiya. The name Akshaya is usually translated &ldquo;undiminishing&rdquo;.</p>
+
+<p>Drik Panchang for New Delhi lists Parashurama Jayanti on the Saturday before and Akshaya Tritiya on this Sunday.</p>
+
+<p>The sunrise rule explained below gives the same Sunday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Tritiya is the third tithi of the waxing, Shukla, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Saturday&rsquo;s sunrise is Dwitiya, at Sunday&rsquo;s sunrise it is Tritiya, and at Monday&rsquo;s sunrise it is Chaturthi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Tritiya as beginning at about 11:43 IST on Saturday and ending at about 09:04 IST on Sunday. These times are computed here, not Drik&rsquo;s, and they are rounded to the nearest minute; another almanac may differ by a minute or two.</p>
+
+<p>So the Tritiya had not begun at Saturday&rsquo;s sunrise, was running at Sunday&rsquo;s, and had ended before Monday&rsquo;s; Sunday is the only day on which it is running at sunrise.</p>
+
+<p>Drik Panchang prints it as Vaishakha, Shukla Tritiya, and this site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries the same month name under both counts; this page follows the amanta count.</p>
+
+<h2>How the day is kept</h2>
+
+<p>These are customs, described as they are kept, and this page makes no claim about what any of them achieves.</p>
+
+<ul>
+  <li>Gifts are given.</li>
+  <li>Gold is bought.</li>
+</ul>
+
+<p>If your family or region keeps the day on another date, follow your own panchang; this page gives the New Delhi date Drik prints.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a time window for any rite, and it does not say what the day is good for. This site has no sourced statement of either, and a window that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Tritiya start and end times are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>. For the fifteenth tithi of the previous bright fortnight, read <a href="/learn/hanuman-jayanti-2027/">Hanuman Jayanti 2027</a>.</p>
+</div>
+
+{% endblock %}

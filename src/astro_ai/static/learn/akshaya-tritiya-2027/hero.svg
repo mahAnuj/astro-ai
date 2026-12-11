@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Akshaya Tritiya 2027: a thin waxing crescent above a round pot with a small lid
+     on a threshold line, on a night disc inside a dashed ring. Purely
+     illustrative: it states no date, time or verdict and shows no figure. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title-at27 desc-at27" aria-label="Akshaya Tritiya 2027 — a thin crescent moon above a pot">
+  <title id="title-at27">Akshaya Tritiya 2027</title>
+  <desc id="desc-at27">A thin waxing crescent moon above a round pot with a small lid, standing on a threshold line inside a dashed ring.</desc>
+  <defs>
+    <radialGradient id="aura-at27" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#FAF6EF" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F1E7D8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FAF6EF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="night-at27" cx="0.5" cy="0.6" r="0.65">
+      <stop offset="0%" stop-color="#2a2038"/>
+      <stop offset="100%" stop-color="#140F1C"/>
+    </radialGradient>
+    <radialGradient id="moonglow-at27" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#F1E7D8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#F1E7D8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon-at27" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF6EF"/>
+      <stop offset="100%" stop-color="#E7D7B8"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="160" cy="160" r="150" fill="url(#aura-at27)"/>
+
+  <!-- Outer dots -->
+  <g fill="#9E2B25" opacity="0.4">
+    <circle cx="45"  cy="55"  r="1.5"/>
+    <circle cx="275" cy="70"  r="2"/>
+    <circle cx="55"  cy="260" r="1.5"/>
+    <circle cx="285" cy="245" r="1.5"/>
+    <circle cx="20"  cy="165" r="1"/>
+    <circle cx="300" cy="170" r="1"/>
+  </g>
+
+  <!-- Dashed ring -->
+  <circle cx="160" cy="160" r="118" fill="none" stroke="#9E2B25" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
+
+  <!-- Night disc -->
+  <circle cx="160" cy="160" r="104" fill="url(#night-at27)"/>
+  <circle cx="160" cy="160" r="104" fill="none" stroke="#C8A44D" stroke-width="2" opacity="0.8"/>
+
+  <!-- Thin waxing crescent with a soft halo: a circle minus an offset circle, drawn as one path -->
+  <circle cx="160" cy="122" r="52" fill="url(#moonglow-at27)"/>
+  <path d="M160 90 A32 32 0 0 0 160 154 A36 36 0 0 1 160 90 Z" fill="url(#moon-at27)"/>
+
+  <!-- A round pot with a small lid -->
+  <path d="M140 188 C 126 200 128 230 148 234 L172 234 C 192 230 194 200 180 188 Z" fill="#E7D7B8"/>
+  <path d="M146 188 C 150 180 170 180 174 188 Z" fill="#C8A44D"/>
+  <circle cx="160" cy="178" r="4" fill="#C8A44D"/>
+
+  <!-- Threshold line -->
+  <line x1="98" y1="234" x2="222" y2="234" stroke="#C8A44D" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+</svg>

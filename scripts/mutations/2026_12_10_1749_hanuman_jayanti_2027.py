@@ -9,7 +9,10 @@ the LLM path opened, an inbound or outbound link removed) and names the test in
 tests/test_hanuman_jayanti_2027_claims.py (or tests/test_ram_navami_2027_claims.py for the inbound
 sentence) that must go red. Written with the page so the gate is proven able to fail, not assumed. This
 entry is appended after Ram Navami, so the Ram LLM-path row is re-anchored in
-2026_12_10_1749_ram_navami_2027.py to end at the next Article's slug, as Ugadi's was."""
+2026_12_10_1749_ram_navami_2027.py to end at the next Article's slug, as Ugadi's was. Likewise this
+file's own time-window FAQ and LLM-path rows were re-anchored (slice 7, Akshaya Tritiya) to end at
+the next Article's slug, because `def all_articles` no longer follows the Hanuman entry; the FAQ row's
+tail is Hanuman-only because it ends at the Akshaya slug, so it still matches once."""
 
 _T = "src/astro_ai/templates/learn/hanuman-jayanti-2027.html"
 _RAMT = "src/astro_ai/templates/learn/ram-navami-2027.html"
@@ -27,6 +30,7 @@ _FAQ = "test_hj_faqs_state_the_registry_date_and_the_no_window_answer"
 _LINKS = "test_hj_page_links_the_hub_the_panchang_and_the_ram_page_and_nothing_electional"
 _LLM = "test_hj_entry_stays_out_of_the_llm_path"
 _INBOUND = "test_hj_ram_page_links_to_this_one_on_words"
+_AKSHAYA = "test_hj_page_links_akshaya_on_words"
 
 _CB = "(Drik Panchang, New Delhi)</strong>"
 _STANDING = ("These are customs, described as they are kept, and this page makes no claim about "
@@ -221,17 +225,27 @@ MUTATIONS = [
      _FAQ),
     ("#1749 hanuman-jayanti: the registry time-window FAQ stops declining",
      _R,
-     "reference for yours.\",\n            },\n            {\n                \"q\": \"Does this page give a time window for any rite?\",\n                \"a\": \"No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time.\",\n            },\n        ),\n        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "reference for yours.\",\n            },\n            {\n                \"q\": \"Does this page give a time window for any rite?\",\n                \"a\": \"Yes. This site gives the time window for any rite.\",\n            },\n        ),\n        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "reference for yours.\",\n            },\n            {\n                \"q\": \"Does this page give a time window for any rite?\",\n                \"a\": \"No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time.\",\n            },\n        ),\n        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"akshaya-tritiya-2027\"",
+     "reference for yours.\",\n            },\n            {\n                \"q\": \"Does this page give a time window for any rite?\",\n                \"a\": \"Yes. This site gives the time window for any rite.\",\n            },\n        ),\n        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"akshaya-tritiya-2027\"",
      _FAQ),
     ("#1749 hanuman-jayanti: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Hanuman Jayanti 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"akshaya-tritiya-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Hanuman Jayanti 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"akshaya-tritiya-2027\"",
      _LLM),
     ("#1749 hanuman-jayanti: the Ram Navami 2027 page loses its link to the new page",
      _RAMT,
      "For the fifteenth tithi of the same bright fortnight, read <a href=\"/learn/hanuman-jayanti-2027/\">Hanuman Jayanti 2027</a>.",
      "For the fifteenth tithi of the same bright fortnight, read Hanuman Jayanti 2027.",
      _INBOUND),
+    ("#1749 hanuman-jayanti: the sentence linking Akshaya Tritiya 2027 is removed from the closing callout",
+     _T,
+     " For the third tithi of the next bright fortnight, read <a href=\"/learn/akshaya-tritiya-2027/\">Akshaya Tritiya 2027</a>.",
+     "",
+     _AKSHAYA),
+    ("#1749 hanuman-jayanti: a stray Akshaya remark is added beside the pinned sentence",
+     _T,
+     "For the other dates this site tracks,",
+     "Akshaya Tritiya is also in this fortnight. For the other dates this site tracks,",
+     _BANNED),
 ]
