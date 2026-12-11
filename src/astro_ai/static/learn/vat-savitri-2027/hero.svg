@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Vat Savitri Vrat 2027: a banyan tree with hanging aerial roots on a threshold
+     line, beneath a dark moon drawn as a faint dashed outline only (the new moon),
+     on a night disc inside a dashed ring. Purely illustrative: it states no date,
+     time or verdict, shows no figure and carries no text. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title-vs27 desc-vs27" aria-label="Vat Savitri Vrat 2027 — a banyan tree under a dark moon">
+  <title id="title-vs27">Vat Savitri Vrat 2027</title>
+  <desc id="desc-vs27">A banyan tree with a rounded crown and thin hanging roots, standing on a threshold line beneath a dark moon drawn as a faint dashed outline, inside a dashed ring.</desc>
+  <defs>
+    <radialGradient id="aura-vs27" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#FAF6EF" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F1E7D8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FAF6EF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="night-vs27" cx="0.5" cy="0.6" r="0.65">
+      <stop offset="0%" stop-color="#2a2038"/>
+      <stop offset="100%" stop-color="#140F1C"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="160" cy="160" r="150" fill="url(#aura-vs27)"/>
+
+  <!-- Outer dots -->
+  <g fill="#9E2B25" opacity="0.4">
+    <circle cx="45"  cy="55"  r="1.5"/>
+    <circle cx="275" cy="70"  r="2"/>
+    <circle cx="55"  cy="260" r="1.5"/>
+    <circle cx="285" cy="245" r="1.5"/>
+    <circle cx="20"  cy="165" r="1"/>
+    <circle cx="300" cy="170" r="1"/>
+  </g>
+
+  <!-- Dashed ring -->
+  <circle cx="160" cy="160" r="118" fill="none" stroke="#9E2B25" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
+
+  <!-- Night disc -->
+  <circle cx="160" cy="160" r="104" fill="url(#night-vs27)"/>
+  <circle cx="160" cy="160" r="104" fill="none" stroke="#C8A44D" stroke-width="2" opacity="0.8"/>
+
+  <!-- Dark moon: a faint dashed outline only, no bright crescent -->
+  <circle cx="214" cy="100" r="18" fill="none" stroke="#E7D7B8" stroke-width="1.5" opacity="0.5" stroke-dasharray="2 4"/>
+
+  <!-- Banyan: hanging aerial roots, a broad trunk and a wide rounded crown -->
+  <g stroke="#E7D7B8" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8">
+    <path d="M104 168 L104 228"/>
+    <path d="M124 176 L124 234"/>
+    <path d="M196 176 L196 234"/>
+    <path d="M216 168 L216 228"/>
+  </g>
+  <path d="M146 234 C 154 222 156 206 154 172 L166 172 C 164 206 166 222 174 234 Z" fill="#E7D7B8"/>
+  <path d="M88 160 C 84 128 118 108 160 108 C 202 108 236 128 232 160 C 230 176 214 182 196 176 C 184 184 172 184 160 178 C 148 184 136 184 124 176 C 106 182 90 176 88 160 Z" fill="#E7D7B8" opacity="0.92"/>
+
+  <!-- Threshold line -->
+  <line x1="98" y1="234" x2="222" y2="234" stroke="#C8A44D" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+</svg>

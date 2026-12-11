@@ -3437,6 +3437,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="vat-savitri-2027",
+        title="Vat Savitri Vrat 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Vat Savitri Vrat 2027 is on Friday, 4 June 2027 (Drik Panchang, New Delhi), Jyeshtha Krishna Amavasya under the purnimanta count. This page states the date, how it is reckoned, which day the Amavasya belongs to, when it runs by this site's ephemeris and how the day is kept, with no time window for any rite.",
+        seo_title="Vat Savitri Vrat 2027: Date, 4 June",
+        seo_description="Vat Savitri Vrat 2027 is on Friday, 4 June (Drik Panchang, New Delhi), Jyeshtha Amavasya. How the date is reckoned and how the day is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/vat-savitri-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("akshaya-tritiya-2027", "hanuman-jayanti-2027", "ram-navami-2027"),
+        faqs=(
+            {
+                "q": "When is Vat Savitri Vrat in 2027?",
+                "a": "Vat Savitri Vrat 2027 is on Friday, 4 June 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Jyeshtha, Krishna Amavasya, the purnimanta name; under the amanta count the same Amavasya is Vaishakha, and the day is the same under both.",
+            },
+            {
+                "q": "Which day is the Amavasya day in 2027?",
+                "a": "Friday. By this site's ephemeris the Amavasya begins at about 04:06 IST on Friday and ends at about 01:10 IST on Saturday (computed here, not Drik Panchang's). It is running at Friday's sunrise, and at neither Thursday's nor Saturday's.",
+            },
+            {
+                "q": "Can one Amavasya touch two days?",
+                "a": "Yes, a tithi can span two civil days. This Amavasya begins on Friday before sunrise and ends on Saturday, so it touches both; this site gives the day on which it is running at sunrise, which is Friday; a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "Does this page give a time window for any rite?",
+                "a": "No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 

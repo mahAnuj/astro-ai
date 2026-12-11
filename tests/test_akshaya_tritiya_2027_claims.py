@@ -36,6 +36,10 @@ https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=
 https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?geoname-id=1261481&month=5&year=2027.
 Corpus: Rao Table 3 (knowledge/vedic_reference.md L2123-2147), the 12 degree definition (L2106-2112), the
 sunrise rule (section 29.6, L2374-2389), amanta against purnimanta (L2406-2419).
+
+Slice 8 (Vat Savitri Vrat 2027) appended one dateless sentence to this page's closing callout, after the
+Hanuman one (`_VAT_SENTENCE`); it is pinned once, in position, with no digit date, and its link is added
+to the href set. Nothing in the banned scan was loosened for it: it trips no regex, so it is not stripped.
 """
 from __future__ import annotations
 
@@ -121,6 +125,8 @@ _HANUMAN_SENTENCE = ('For the fifteenth tithi of the previous bright fortnight, 
                      '<a href="/learn/hanuman-jayanti-2027/">Hanuman Jayanti 2027</a>.')
 _INBOUND = ('For the third tithi of the next bright fortnight, read '
             '<a href="/learn/akshaya-tritiya-2027/">Akshaya Tritiya 2027</a>.')
+_VAT_SENTENCE = ('For the new moon of the next waning fortnight, read '
+                 '<a href="/learn/vat-savitri-2027/">Vat Savitri Vrat 2027</a>.')
 _TEXT_STRIPS = (_STANDING, *_CUSTOMS, _GLOSS, _SPLIT, _REGIONAL)
 
 
@@ -485,13 +491,14 @@ def test_at_faqs_state_the_registry_date_and_the_no_window_answer():
 
 def test_at_page_links_the_hub_the_panchang_and_hanuman_and_nothing_electional(client):
     html = _article_element(_page(client))
-    for href in ("/festivals", "/panchang", "/learn/hanuman-jayanti-2027/"):
+    for href in ("/festivals", "/panchang", "/learn/hanuman-jayanti-2027/", "/learn/vat-savitri-2027/"):
         assert f'href="{href}"' in html
     # The closing link is on dateless words, the same shape as Hanuman -> Ram.
     assert _HANUMAN_SENTENCE in _template_source()
     assert not re.search(r"\d", _HANUMAN_SENTENCE.replace("2027", "").replace("-", ""))
     # Not an electional or a graha page: no finder, no remedies, no Saturn or Mars page.
-    assert set(re.findall(r'href="(/[^"]*)"', html)) == {"/festivals", "/panchang", "/learn/hanuman-jayanti-2027/"}
+    assert set(re.findall(r'href="(/[^"]*)"', html)) == {
+        "/festivals", "/panchang", "/learn/hanuman-jayanti-2027/", "/learn/vat-savitri-2027/"}
     lowered = html.lower()
     for word in ("vivah", "muhurat", "remed", "saturn", "mars", "manglik", "abujha"):
         assert word not in lowered, word
@@ -502,6 +509,16 @@ def test_at_hanuman_page_links_to_this_one_on_words():
     assert src.count(_INBOUND) == 1
     # The appended sentence must not disturb what the Hanuman page's own tests pin: no digit date.
     assert not re.search(r"\d{1,2} (April|May)", _INBOUND)
+
+
+def test_at_page_links_vat_savitri_on_words():
+    src = _template_source()
+    assert src.count(_VAT_SENTENCE) == 1
+    # Same paragraph, directly after the Hanuman sentence, so the closing callout reads in date order.
+    assert f"{_HANUMAN_SENTENCE} {_VAT_SENTENCE}</p>" in src
+    # Dateless: no digit but the year in the link text, and no digit date for a neighbouring fortnight.
+    assert not re.search(r"\d", _VAT_SENTENCE.replace("2027", "").replace("-", ""))
+    assert not re.search(r"\d{1,2} (May|June)", _VAT_SENTENCE)
 
 
 def test_at_the_page_has_its_hero_on_disk_and_references_it(client):

@@ -1,0 +1,94 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# customs: known customs, unverified against a book. The festival itself is UNSOURCED in knowledge/*.md (0 hits for savitri, satyavan, vat, nirjala, shani jayanti, vat purnima, darsha, anvadhan; the only banyan hit is Rohini's nakshatra symbol, vedic_reference.md L1672, which says nothing about the festival). data/ was absent on the audit runner, so every absence is against knowledge/*.md only, not against the seven books. "How the day is kept" is written as two customs only, with no list of items, reason, origin, hour, rule, story or region, and the regional sentence is conditional and names no date, region or school. #}
+{# dates: Friday 4 June 2027 -- Drik Panchang, New Delhi (geoname-id 1261481), IST, read 2026-12-11 by astro-auditor
+   (WebFetch summaries, not raw HTML):
+     day page  https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=04/06/2027
+               lists the page's festival, Shani Jayanti, Darsha Amavasya, Anvadhan; "Amavasya upto 01:09 AM, Jun 05";
+               "Vaishakha - Amanta", "Jyeshtha - Purnimanta", "Krishna Paksha". The Saturday page (05/06/2027) has no entry
+               for this festival; the Thursday page (03/06/2027) lists Masik Karthigai and Masik Shivaratri.
+     monthly   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?geoname-id=1261481&month=6&year=2027
+               "Vat Savitri Vrat / June 4, 2027, Friday / Jyeshtha, Krishna Amavasya"; "Shani Jayanti / June 4, 2027,
+               Friday / Jyeshtha, Krishna Amavasya"; 3 and 5 June carry no entry.
+     shani     https://www.drikpanchang.com/festivals/shani-jayanti/shani-jayanti-date-time.html?geoname-id=1261481&year=2027
+               "Amavasya Tithi Begins - 04:05 AM on Jun 04, 2027", "Ends - 01:09 AM on Jun 05, 2027"; both the purnimanta
+               and the amanta counts give the same day.
+   festival_registry vat-savitri dates[2027] = 2027-06-04. The registry row's own copy (note_en, note_hi, significance,
+   observance, observance_window) is NOT reused: it carries the Savitri-Yama story, a banyan reason, regions, a nirjala
+   fast, 108 circuits, a cotton thread and soaked chana, all UNSOURCED (tracked in #1764).
+   Drik prints 04:05 and 01:09; this page prints 04:06 and 01:10, one minute later in each case, hence the disclaimer
+   sentence "computed here, not Drik's ... may differ by a minute or two".
+   Re-run, do not trust this line (chart._tithi_at, 0-based index: 27 Trayodashi, 28 Chaturdashi, 29 Amavasya, 0 Pratipada),
+   bisected to <= 0.25 s, New Delhi:
+     index 28 -> 29 on Friday 2027-06-04 at 04:05:39 IST (start; ROUNDS to 04:06, truncation would print 04:05 = Drik's);
+     index 29 -> 0 on Saturday 2027-06-05 at 01:10:22 IST (end; rounds and truncates to 01:10; the calendar day is SATURDAY);
+     sunrises Thursday 05:23:12, Friday 05:23:03, Saturday 05:22:54; tithi at sunrise 27 / 29 / 0 (Trayodashi, Amavasya,
+     Pratipada). Chaturdashi has no sunrise of its own, so it is never named as a day's tithi. adhik_maas.intercalary_months(2027)
+     is empty: no Adhik month. No sunrise clock time is printed (Saturday's 05:22:54 rounds and truncates differently).
+   Month naming: the Vaishakha amanta month runs 2027-05-07 to 2027-06-04, so the day is amanta Vaishakha Amavasya = purnimanta
+   Jyeshtha Krishna Amavasya. Under the amanta count "Jyeshtha Amavasya" 2027 is Sunday 4 July, which Drik does not list for
+   this festival: that is why the convention paragraph says the name differs, and slice 7's "same month name under both counts"
+   sentence is NOT used here (false for this fortnight).
+   No Vat Purnima digit date: scripts/verify_learn_article_dates.py has no source for it (Gate 3), and the Purnima runs at two
+   sunrises (Drik lists it on Friday 18 June). The sentence about it is dateless and attributed to Drik.
+   Amavasya as the thirtieth tithi, last of Krishna Paksha: Rao Table 3, knowledge/vedic_reference.md L2123-2147 and the paksha rule
+   L2118-2121. The 12 degree definition: section 29.1, L2106-2112. Which day a tithi belongs to and that a tithi can span two civil
+   days: section 29.6, L2374-2389. Amanta against purnimanta: L2406-2419. #}
+{# No time window and no rule beyond the sunrise rule is given. No story, reason, origin, text, regional, benefit or graha claim is
+   made (auditor ruling 2026-12-11, sections 3 and 4). No year list is printed (2026 and 2028 were not audited). The neighbouring
+   days are named by weekday only: a digit date for them fails scripts/verify_learn_article_dates.py (strict article). #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Vat Savitri Vrat 2027 is on <strong>Friday, 4 June 2027 (Drik Panchang, New Delhi)</strong>, the Amavasya of the waning fortnight of Jyeshtha under the purnimanta count. This page gives the date, how it is reckoned, when the Amavasya runs, and how the day is kept.</p>
+  <p>It gives no time window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Vat Savitri Vrat is on <strong>Friday, 4 June 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang prints the day against Jyeshtha, Krishna Amavasya. Vat is the word for the banyan tree.</p>
+
+<p>Drik Panchang for New Delhi also lists Shani Jayanti on this Friday.</p>
+
+<p>Drik Panchang for New Delhi also lists a Vat Purnima Vrat on the Jyeshtha Purnima, about a fortnight later. This page gives the Amavasya date only.</p>
+
+<p>The sunrise rule explained below gives the same Friday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Amavasya is the thirtieth tithi, the new moon, and the last tithi of the waning fortnight, Krishna Paksha. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Thursday&rsquo;s sunrise is Trayodashi, at Friday&rsquo;s sunrise it is Amavasya, and at Saturday&rsquo;s sunrise it is Pratipada.</p>
+
+<p>This site&rsquo;s ephemeris reads the Amavasya as beginning at about 04:06 IST on Friday and ending at about 01:10 IST on Saturday. These times are computed here, not Drik&rsquo;s, and they are rounded to the nearest minute; another almanac may differ by a minute or two.</p>
+
+<p>So the Amavasya had begun before Friday&rsquo;s sunrise, was running at it, and had ended before Saturday&rsquo;s; Friday is the only day on which it is running at sunrise.</p>
+
+<p>This page follows the purnimanta month name (Jyeshtha), the sunrise rule and New Delhi. Under the purnimanta count, in which a month ends with the end of the waxing fortnight, this waning fortnight belongs to Jyeshtha. Under the amanta count, which opens a month at the new moon, the same Amavasya ends the month of Vaishakha, and Drik Panchang prints it as Vaishakha there. The day is the same under both counts.</p>
+
+<h2>How the day is kept</h2>
+
+<p>These are customs, described as they are kept, and this page makes no claim about what any of them achieves.</p>
+
+<ul>
+  <li>A fast is kept.</li>
+  <li>A banyan tree is circled.</li>
+</ul>
+
+<p>If your family or region keeps the day on another date, follow your own panchang; this page gives the New Delhi date Drik prints.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a time window for any rite, and it does not say what the day is good for. This site has no sourced statement of either, and a window that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Amavasya start and end times are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>. For the third tithi of the previous bright fortnight, read <a href="/learn/akshaya-tritiya-2027/">Akshaya Tritiya 2027</a>.</p>
+</div>
+
+{% endblock %}
