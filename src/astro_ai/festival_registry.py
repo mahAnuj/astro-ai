@@ -149,7 +149,7 @@ _DECLARED: tuple[Festival, ...] = (
             "in Gujarat, Magh Bihu in Assam."
         ),
         observance=(
-            "Bathe early, at a river if you can reach one, and offer arghya to the Sun at sunrise. "
+            "Traditionally the day begins with an early bath, at a river where one can be reached, and an offering of water to the Sun. "
             "Til (sesame) and gur (jaggery) are the day's foods — eaten, and given away as til-gur "
             "laddoos with the customary line about speaking sweetly. Donating grain, blankets, ghee "
             "or sesame is traditional. Kite-flying is the custom in the north-west of the country."
@@ -175,19 +175,18 @@ _DECLARED: tuple[Festival, ...] = (
             "Thai Pongal opens the Tamil month of Thai on the day the Sun turns into "
             "Capricorn, which is the same solar moment as Makar Sankranti — the two are one "
             "event under two names, and that is why both hold steady in mid-January while "
-            "the lunar festivals drift. The festival is a thanksgiving to Surya, to the rain "
-            "and to the cattle for the harvest just taken in, and it runs four days: Bhogi "
+            "the lunar festivals drift. The festival is a thanksgiving for the harvest just "
+            "taken in, in which Surya and the cattle are honoured, and it runs four days: Bhogi "
             "for discarding what is finished, Thai Pongal for the Sun, Mattu Pongal for the "
-            "cattle, Kaanum Pongal for visiting. Thai pirandhaal vazhi pirakkum — when Thai "
-            "is born, a way opens — is the line the month carries."
+            "cattle, Kaanum Pongal for visiting. 'Thai pirandhaal vazhi pirakkum', a Tamil saying "
+            "meaning 'when Thai is born, a way opens', is the line the month carries."
         ),
         observance=(
-            "New rice is cooked with milk and jaggery in a clay pot set outdoors at sunrise, "
-            "and the moment it boils over the household calls out Pongalo Pongal; the "
-            "boiling over is the point, not an accident. The first serving goes to Surya on "
-            "a banana leaf with sugarcane, a turmeric plant tied to the pot, and the "
-            "season's fruit. A kolam is drawn at the threshold before dawn. Cattle are "
-            "bathed, painted and garlanded on Mattu Pongal."
+            "In many Tamil households new rice is cooked with milk and jaggery in a clay pot "
+            "set outdoors, and the moment it boils over the family calls out Pongalo Pongal. "
+            "By household custom the first serving is offered to Surya, often on a banana leaf "
+            "with sugarcane and a turmeric plant tied to the pot; practice varies. A kolam is "
+            "drawn at the threshold. Cattle are bathed and garlanded on Mattu Pongal."
         ),
         # Behind Makar Sankranti on the date they always share.
         priority=20,
@@ -535,8 +534,8 @@ _DECLARED: tuple[Festival, ...] = (
         slug="nag-panchami",
         name_en="Nag Panchami",
         name_hi="नाग पञ्चमी",
-        note_en="Naga Panchami — the day is kept as serpent worship; milk is offered at the Naga image or anthill.",
-        note_hi="नाग पंचमी — नाग पूजा का दिन; नाग प्रतिमा या बाँबी पर दूध अर्पित किया जाता है।",
+        note_en="Kept as the worship of the Nagas; by custom, milk is offered at a Naga image or an anthill.",
+        note_hi="नागों की पूजा का दिन; प्रथा के अनुसार नाग प्रतिमा या बाँबी पर दूध अर्पित किया जाता है।",
         dates={2026: "2026-08-17", 2027: "2027-08-06", 2028: "2028-07-26"},
         rule="Shravana Shukla Panchami",
         observance_window="sunrise",
@@ -950,8 +949,8 @@ _DECLARED: tuple[Festival, ...] = (
         slug="sharad-purnima",
         name_en="Sharad Purnima (Kojagari)",
         name_hi="शरद पूर्णिमा (कोजागरी)",
-        note_en="Ashwina full moon (Kojagari Purnima) — kheer is left in the moonlight, and many stay awake for Lakshmi.",
-        note_hi="आश्विन पूर्णिमा (कोजागरी) — खीर चाँदनी में रखी जाती है और कई लोग लक्ष्मी हेतु जागरण करते हैं।",
+        note_en="The Ashwina full moon night; by custom kheer is left in the moonlight, and many keep the Kojagari night vigil (jagaran) for Lakshmi.",
+        note_hi="आश्विन पूर्णिमा की रात; प्रथा के अनुसार खीर चाँदनी में रखी जाती है और कई लोग लक्ष्मी हेतु कोजागरी जागरण करते हैं।",
         dates={2026: "2026-10-25", 2027: "2027-10-14", 2028: "2028-10-02"},
         rule="Ashwina Purnima",
         observance_window="moonrise to nishita",
