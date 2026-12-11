@@ -67,7 +67,7 @@ _WINDOWS = {
     "chhath-puja": "sunset, Shashthi prevailing",
     "pitru-paksha": "aparahna, Pratipada prevailing",
     "mahalaya-amavasya": "aparahna, Amavasya prevailing",
-    "raksha-bandhan": "aparahna",
+    "raksha-bandhan": "sunrise, Purnima prevailing",
 }
 
 _EXPECTED_JSON = Path(__file__).parent / "festival_dates_expected.json"
@@ -133,8 +133,12 @@ def test_no_observance_window_reads_as_a_worship_time():
 
 @pytest.mark.parametrize("slug", sorted(_WINDOWS))
 def test_gate_b_window_prefix_unchanged(slug):
-    """verify_lunar_observances.py Gate B tightens any window starting 'sunrise' to offset (0,); none of the six may."""
-    assert not _row(slug).observance_window.startswith("sunrise"), slug
+    """verify_lunar_observances.py Gate B tightens any window starting 'sunrise' to offset (0,).
+
+    Only raksha-bandhan may start with it (#1807: Purnima prevails at sunrise on all three dates, checked 3 of
+    3 against Drik and by recompute, so Gate B demanding offset 0 is true); the other five must not."""
+    starts = _row(slug).observance_window.startswith("sunrise")
+    assert starts == (slug == "raksha-bandhan"), slug
 
 
 @pytest.mark.parametrize("slug", sorted(_NEEDLES))

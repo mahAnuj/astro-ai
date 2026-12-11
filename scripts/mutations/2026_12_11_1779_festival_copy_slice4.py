@@ -125,7 +125,7 @@ MUTATIONS = [
      _WINDOW),
     ("#1779: raksha-bandhan window names Bhadra again",
      _REG,
-     "rule=\"Shravana Purnima\",\n        observance_window=\"aparahna\",",
+     "rule=\"Shravana Purnima\",\n        observance_window=\"sunrise, Purnima prevailing\",",
      "rule=\"Shravana Purnima\",\n        observance_window=\"aparahna, after bhadra ends\",",
      _WINDOW),
     ("#1779: the expected table keeps the old chhath window, so JSON and registry diverge",
