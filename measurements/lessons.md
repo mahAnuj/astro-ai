@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-11T11:28:30Z)
+# Lessons — last 30 days (generated 2026-12-11T13:38:13Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -30,7 +30,8 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 57
 - reverted commits on main: 0
 - failed verify-production runs: 12
-- ops findings now: 0
+- ops findings now: 1
+  - [amber] cycle-tokens: Claude tokens per merged PR rose 53% in 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
