@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-10T19:53:23Z",
+  "generated_at": "2026-12-11T01:11:01Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 152,
+  "open": 151,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 58,
@@ -11,8 +11,8 @@
     "REDESIGN": 10,
     "SEO": 8,
     "FEATURE": 7,
-    "AGENT-MERGE": 5,
     "TOKENS": 5,
+    "AGENT-MERGE": 4,
     "ANALYTICS": 4,
     "CORPUS": 4,
     "RETRIEVAL": 3,
@@ -32,7 +32,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 47,
+    "untyped": 46,
     "bug": 35,
     "enhancement": 29,
     "chore": 27,
@@ -40,13 +40,30 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 93,
-    "high": 23,
+    "unset": 92,
     "medium": 23,
-    "low": 13
+    "high": 22,
+    "low": 14
   },
   "blocked": 10,
   "rows": [
+    {
+      "number": 1800,
+      "title": "QA follow-up: minor items from PR #1799",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-10T22:19:57Z",
+      "updated": "2026-12-10T22:20:04Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1794,
       "title": "QA follow-up: minor items from PR #1792",
@@ -77,24 +94,6 @@
       ],
       "created": "2026-12-10T09:41:10Z",
       "updated": "2026-12-10T09:41:19Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1790,
-      "title": "QA follow-up: festivals ram-navami registry copy asserts unsourced scripture timing and a Navratri 'nine days earlier' that is wrong for 2027 (PR #1788)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "high",
-      "labels": [
-        "bug",
-        "priority:high",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-12-10T06:45:06Z",
-      "updated": "2026-12-10T17:57:52Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -192,22 +191,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1759,
-      "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
-      "ask": "",
-      "area": "AGENT-MERGE",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "provenance:trusted",
-        "needs-evidence"
-      ],
-      "created": "2026-12-08T20:18:52Z",
-      "updated": "2026-12-08T20:27:19Z",
-      "blocked": false,
-      "needs_evidence": true
-    },
-    {
       "number": 1749,
       "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
       "ask": "",
@@ -221,7 +204,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-10T12:51:57Z",
+      "updated": "2026-12-11T00:54:28Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -704,7 +687,7 @@
         "chore"
       ],
       "created": "2026-11-21T11:29:41Z",
-      "updated": "2026-12-09T08:32:09Z",
+      "updated": "2026-12-10T22:43:25Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2503,26 +2486,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-10T19:53:23Z",
+    "generated_at": "2026-12-11T01:11:01Z",
     "window_days": 28,
-    "open_now": 152,
+    "open_now": 151,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-13",
-        "opened": 13,
-        "closed": 10,
-        "net": 3,
-        "open_end": 105,
-        "opened_by": {
-          "loop": 12,
-          "ops": 1
-        },
-        "closed_by": {
-          "close-on-evidence": 9,
-          "prioritise": 1
-        }
-      },
       {
         "date": "2026-11-14",
         "opened": 34,
@@ -2899,17 +2867,26 @@
       },
       {
         "date": "2026-12-10",
-        "opened": 3,
-        "closed": 2,
-        "net": 1,
-        "open_end": 152,
+        "opened": 4,
+        "closed": 4,
+        "net": 0,
+        "open_end": 151,
         "opened_by": {
-          "loop": 3
+          "loop": 4
         },
         "closed_by": {
-          "close-on-evidence": 1,
-          "other": 1
+          "close-on-evidence": 2,
+          "other": 2
         }
+      },
+      {
+        "date": "2026-12-11",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 151,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -2920,33 +2897,13 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 433,
-        "closed_at": "2026-11-13T23:02:39Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 457,
-        "closed_at": "2026-11-13T20:58:50Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 467,
         "closed_at": "2026-12-04T19:43:18Z",
         "closer": "close-on-evidence"
       },
       {
-        "number": 490,
-        "closed_at": "2026-11-13T11:11:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 666,
         "closed_at": "2026-11-25T17:51:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 835,
-        "closed_at": "2026-11-13T00:34:49Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2958,11 +2915,6 @@
         "number": 856,
         "closed_at": "2026-11-18T17:21:54Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 868,
-        "closed_at": "2026-11-13T15:34:50Z",
-        "closer": "prioritise"
       },
       {
         "number": 889,
@@ -2978,31 +2930,6 @@
         "number": 929,
         "closed_at": "2026-11-20T15:28:45Z",
         "closer": "prioritise"
-      },
-      {
-        "number": 941,
-        "closed_at": "2026-11-13T03:40:44Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 943,
-        "closed_at": "2026-11-13T16:02:03Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 944,
-        "closed_at": "2026-11-13T15:39:50Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 959,
-        "closed_at": "2026-11-13T19:48:09Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 966,
-        "closed_at": "2026-11-13T22:43:54Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 967,
@@ -4315,6 +4242,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1759,
+        "closed_at": "2026-12-10T22:35:45Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1764,
         "closed_at": "2026-12-10T03:08:32Z",
         "closer": "close-on-evidence"
@@ -4328,15 +4260,20 @@
         "number": 1777,
         "closed_at": "2026-12-10T10:14:00Z",
         "closer": "other"
+      },
+      {
+        "number": 1790,
+        "closed_at": "2026-12-10T22:30:13Z",
+        "closer": "other"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 29,
-          "median_h": 1.1,
+          "merged": 31,
+          "median_h": 1.2,
           "p90_h": 5.8,
           "max_h": 160.3,
           "slowest": [
@@ -4376,6 +4313,22 @@
               }
             },
             {
+              "number": 1795,
+              "title": "partial/1749 hanuman jayanti 2027",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-10T22:29:41Z",
+              "hours": 10.1,
+              "why": {
+                "reason": "10.1h waiting for gates to start; 5 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 10.1
+                },
+                "qa_fails": 0,
+                "pushes": 5
+              }
+            },
+            {
               "number": 1775,
               "title": "Holi 2027 /learn page and Holika Dahan date-gate source (refs #1749)",
               "author": "shubhagya-publisher[bot]",
@@ -4406,23 +4359,6 @@
                 "qa_fails": 0,
                 "pushes": 1
               }
-            },
-            {
-              "number": 1756,
-              "title": "Workflows the loop cannot author: /prioritise waits for its sub-agent; five exports reach ",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-08T20:58:35Z",
-              "hours": 4.7,
-              "why": {
-                "reason": "4.2h waiting for gates to start; 0.5h held for chief (trust boundary)",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 4.2,
-                  "held": 0.5
-                },
-                "qa_fails": 0,
-                "pushes": 2
-              }
             }
           ],
           "top_reasons": [
@@ -4437,9 +4373,9 @@
           ]
         },
         "28d": {
-          "merged": 293,
+          "merged": 295,
           "median_h": 0.6,
-          "p90_h": 6.4,
+          "p90_h": 6.6,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4552,12 +4488,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-13",
-          "merged": 12,
-          "median_h": 0.3,
-          "max_h": 2.7
-        },
         {
           "date": "2026-11-14",
           "merged": 23,
@@ -4716,33 +4646,32 @@
         },
         {
           "date": "2026-12-10",
-          "merged": 4,
-          "median_h": 3.9,
-          "max_h": 4.0
+          "merged": 7,
+          "median_h": 2.6,
+          "max_h": 10.1
+        },
+        {
+          "date": "2026-12-11",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
-          "number": 1795,
-          "title": "partial/1749 hanuman jayanti 2027",
-          "age_h": 7.5,
-          "waiting_on": "merge",
+          "number": 1801,
+          "title": "Akshaya Tritiya 2027 /learn page (slice 7 of #1749)",
+          "age_h": 0.4,
+          "waiting_on": "gates / QA",
           "why": {
-            "reason": "7.5h waiting for gates to start; 5 pushes",
-            "primary": "no_gates",
+            "reason": "no single wait stood out; 5 pushes",
+            "primary": "other",
             "hours": {
-              "no_gates": 7.5
+              "no_gates": 0.4
             },
             "qa_fails": 0,
             "pushes": 5
           }
-        },
-        {
-          "number": 1797,
-          "title": "Ram Navami festival card: copy stops asserting unsourced scripture timing and a wrong Navr",
-          "age_h": 0.0,
-          "waiting_on": "gates / QA",
-          "why": null
         }
       ]
     }
