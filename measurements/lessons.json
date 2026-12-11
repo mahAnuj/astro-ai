@@ -1,15 +1,8 @@
 {
- "generated_at": "2026-12-11T05:56:14Z",
+ "generated_at": "2026-12-11T08:29:09Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 891,
-    "at": "2026-11-11T06:38:37Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/891#issuecomment-6788977028",
-    "summary": "QA: FAIL \u2014 verified at `e58a2cbf157ca0587d2e83e283744772b80c5947` Independent-of-author round (qa:in-cycle). Original defect reproduced on bc25d83 (banner [12,505,363,571] covers home CTA centre, both iOS and beforeinstallprompt paths); fixed before scroll (CTA hit-tests as itself). DEFECT: scroll t",
-    "themes": []
-   },
    {
     "number": 913,
     "at": "2026-11-12T00:48:30Z",
@@ -579,24 +572,10 @@
   ],
   "ops_findings": [
    {
-    "kind": "loop-last-run-failed",
-    "level": "amber",
-    "title": "agent-prioritise.yml: last run failed",
-    "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
-    "where": "/admin/ops"
-   },
-   {
-    "kind": "claude-quota",
-    "level": "amber",
-    "title": "Claude weekly quota 94% used",
-    "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
-    "where": "/admin/ops"
-   },
-   {
     "kind": "cycle-tokens",
     "level": "amber",
-    "title": "Claude tokens per merged PR rose 62% in 7d",
-    "detail": "15,102,783 tokens per merged PR (28 PRs) against 9,308,144 the window before (56 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
+    "title": "Claude tokens per merged PR rose 59% in 7d",
+    "detail": "14,978,376 tokens per merged PR (29 PRs) against 9,406,591 the window before (55 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
     "where": "/admin/ops"
    }
   ]
