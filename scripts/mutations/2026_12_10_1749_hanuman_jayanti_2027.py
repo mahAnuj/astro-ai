@@ -30,6 +30,7 @@ _FAQ = "test_hj_faqs_state_the_registry_date_and_the_no_window_answer"
 _LINKS = "test_hj_page_links_the_hub_the_panchang_and_the_ram_page_and_nothing_electional"
 _LLM = "test_hj_entry_stays_out_of_the_llm_path"
 _INBOUND = "test_hj_ram_page_links_to_this_one_on_words"
+_AKSHAYA = "test_hj_page_links_akshaya_on_words"
 
 _CB = "(Drik Panchang, New Delhi)</strong>"
 _STANDING = ("These are customs, described as they are kept, and this page makes no claim about "
@@ -237,4 +238,14 @@ MUTATIONS = [
      "For the fifteenth tithi of the same bright fortnight, read <a href=\"/learn/hanuman-jayanti-2027/\">Hanuman Jayanti 2027</a>.",
      "For the fifteenth tithi of the same bright fortnight, read Hanuman Jayanti 2027.",
      _INBOUND),
+    ("#1749 hanuman-jayanti: the sentence linking Akshaya Tritiya 2027 is removed from the closing callout",
+     _T,
+     " For the third tithi of the next bright fortnight, read <a href=\"/learn/akshaya-tritiya-2027/\">Akshaya Tritiya 2027</a>.",
+     "",
+     _AKSHAYA),
+    ("#1749 hanuman-jayanti: a stray Akshaya remark is added beside the pinned sentence",
+     _T,
+     "For the other dates this site tracks,",
+     "Akshaya Tritiya is also in this fortnight. For the other dates this site tracks,",
+     _BANNED),
 ]

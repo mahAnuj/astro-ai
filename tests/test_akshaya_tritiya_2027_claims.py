@@ -283,6 +283,7 @@ def test_at_route_is_200_with_the_date_weekday_source_and_speakable_body(client)
     for phrase in ("Vaishakha, Shukla Tritiya", "amanta", "purnimanta", "running at sunrise",
                    "third tithi of the waxing, Shukla, fortnight",
                    "changes by exactly 12 degrees", "a tithi can span two civil days",
+                   "The waxing fortnight carries the same month name under both counts",
                    f"{sun:%A} is the only day on which it is running at sunrise"):
         assert phrase in text, phrase
     # learn_article_base.html wraps the body in <article class="... speakable-body ...">, not a div.
