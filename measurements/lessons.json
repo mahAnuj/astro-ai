@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T20:04:17Z",
+ "generated_at": "2026-12-11T01:20:35Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -602,40 +602,28 @@
     "run": 43152675934,
     "at": "2026-11-12T04:07:14Z",
     "sha": "3f1b798"
-   },
-   {
-    "run": 42868967144,
-    "at": "2026-11-10T17:50:03Z",
-    "sha": "b500fd9"
    }
   ],
   "ops_findings": [
    {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-prioritise.yml: last run failed",
+    "title": "agent-prioritise.yml, pr-gates.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    },
    {
     "kind": "claude-quota",
     "level": "amber",
-    "title": "Claude weekly quota 89% used",
+    "title": "Claude weekly quota 91% used",
     "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
-    "where": "/admin/ops"
-   },
-   {
-    "kind": "loop-idle",
-    "level": "amber",
-    "title": "Build lane idle 75% of the last 7d",
-    "detail": "125.9h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    },
    {
     "kind": "cycle-tokens",
     "level": "amber",
-    "title": "Claude tokens per merged PR rose 70% in 7d",
-    "detail": "15,465,909 tokens per merged PR (25 PRs) against 9,109,213 the window before (59 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
+    "title": "Claude tokens per merged PR rose 64% in 7d",
+    "detail": "14,961,947 tokens per merged PR (27 PRs) against 9,099,910 the window before (58 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
     "where": "/admin/ops"
    }
   ]
@@ -1026,9 +1014,9 @@
   }
  ],
  "outcome_counts": {
-  "OTHER": 12,
   "PENDING": 27,
   "MISS": 3,
+  "OTHER": 12,
   "UNSCOREABLE": 5,
   "INCONCLUSIVE": 2,
   "HIT": 3
@@ -1061,9 +1049,9 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 21,
+  "comments": 19,
   "reasons": {
-   "already delivered": 15,
+   "already delivered": 13,
    "needs a workflow edit": 3,
    "fails the evidence check": 2,
    "other": 1
@@ -1071,7 +1059,7 @@
   "by_issue": [
    {
     "number": 1107,
-    "count": 10,
+    "count": 9,
     "reason": "already delivered"
    }
   ]

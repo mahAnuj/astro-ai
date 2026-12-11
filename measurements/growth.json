@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-10T19:54:17Z",
+ "generated_at": "2026-12-11T01:11:51Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-11",
  "today": {
-  "growth": 0,
-  "other": 0,
+  "growth": 1,
+  "other": 5,
   "exempt": 0,
-  "share": null
+  "share": 0.167
  },
  "this_week": {
-  "growth": 11,
-  "other": 9,
+  "growth": 12,
+  "other": 14,
   "exempt": 0,
-  "share": 0.55
+  "share": 0.462
  },
  "this_month": {
-  "growth": 20,
-  "other": 43,
+  "growth": 21,
+  "other": 48,
   "exempt": 9,
-  "share": 0.317
+  "share": 0.304
  },
  "must_pick_growth": true,
  "days": [
@@ -116,28 +116,97 @@
   },
   {
    "date": "2026-12-11",
-   "growth": 0,
-   "other": 0,
+   "growth": 1,
+   "other": 5,
    "exempt": 0,
-   "share": null
+   "share": 0.167
   }
  ],
  "cycles": [
+  {
+   "run": 48675195572,
+   "started": "2026-12-10T23:44:07Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1801,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 48656121025,
+   "started": "2026-12-10T21:52:00Z",
+   "issue": 1759,
+   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1799,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 48653749293,
+   "started": "2026-12-10T21:39:11Z",
+   "issue": 1759,
+   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1799,
+   "agents": {}
+  },
+  {
+   "run": 48651681893,
+   "started": "2026-12-10T21:28:14Z",
+   "issue": 1759,
+   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1799,
+   "agents": {}
+  },
+  {
+   "run": 48649776093,
+   "started": "2026-12-10T21:18:05Z",
+   "issue": 1790,
+   "title": "QA follow-up: festivals ram-navami registry copy asserts unsourced scripture timing and a Navratri 'nine days earlier' that is wrong for 2027 (PR #1788)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1797,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 48634110158,
+   "started": "2026-12-10T19:56:45Z",
+   "issue": 1759,
+   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1799,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 48609373991,
    "started": "2026-12-10T17:52:15Z",
    "issue": 1790,
    "title": "QA follow-up: festivals ram-navami registry copy asserts unsourced scripture timing and a Navratri 'nine days earlier' that is wrong for 2027 (PR #1788)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1797,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48546216198,
@@ -145,11 +214,9 @@
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1795,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48532358287,
@@ -157,7 +224,7 @@
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1795,
    "agents": null
   },
@@ -514,78 +581,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 47460530080,
-   "started": "2026-12-05T01:19:05Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1711,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 47451564691,
-   "started": "2026-12-05T00:03:43Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1711,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 47446202094,
-   "started": "2026-12-04T23:22:25Z",
-   "issue": 1707,
-   "title": "QA follow-up: minor items from PR #1705",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1708,
-   "agents": {
-    "backend-engineer": 2,
-    "qa": 3
-   }
-  },
-  {
-   "run": 47428266706,
-   "started": "2026-12-04T21:24:11Z",
-   "issue": 1707,
-   "title": "QA follow-up: minor items from PR #1705",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1708,
-   "agents": null
-  },
-  {
-   "run": 47424442686,
-   "started": "2026-12-04T21:01:23Z",
-   "issue": 1703,
-   "title": "QA follow-up: minor items from PR #1702",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1705,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 47410300798,
-   "started": "2026-12-04T19:37:53Z",
-   "issue": 1703,
-   "title": "QA follow-up: minor items from PR #1702",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1705,
-   "agents": null
   }
  ],
  "goals": {
@@ -970,15 +965,16 @@
   "ga4_new_users_28d": 865,
   "ga4_sessions_28d": 1038,
   "objective_top5": 2,
-  "growth_share_week": 0.55,
-  "growth_share_month": 0.317
+  "growth_share_today": 0.167,
+  "growth_share_week": 0.462,
+  "growth_share_month": 0.304
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-11",
-   "progress": null,
-   "detail": "0 of 0 cycles on growth, target 60%",
+   "progress": 0.278,
+   "detail": "1 of 6 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -995,7 +991,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.55,
+     "current": 0.462,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
