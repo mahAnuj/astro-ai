@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -35,6 +36,11 @@ def ago(hours: float) -> str:
     return (NOW - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _err(e: str | Exception) -> Exception:
+    """An Exception instance is raised as given; a string is a RuntimeError (what run_gh raises)."""
+    return e if isinstance(e, Exception) else RuntimeError(e)
+
+
 class Api:
     def __init__(self):
         self.queue: list[dict] = []          # repo comment feed (queue entries)
@@ -43,8 +49,8 @@ class Api:
         self.runs = {"agent-work.yml": [], "agent-measure.yml": [], "pr-gates.yml": [], "verify-build.yml": [],
                      "agent-merge.yml": []}
         self.dispatches: list[list[str]] = []    # `gh workflow run ...` calls (#1759)
-        self.dispatch_error: str | None = None   # make `workflow run` fail
-        self.merge_runs_error: str | None = None  # make the agent-merge runs read fail
+        self.dispatch_error: str | Exception | None = None   # make `workflow run` fail
+        self.merge_runs_error: str | Exception | None = None  # make the agent-merge runs read fail
         self._id = 0
         self.old_runs: list[dict] = []       # gate runs older than the shared page
 
@@ -71,11 +77,11 @@ class Api:
     def __call__(self, args):
         if args[:2] == ["workflow", "run"]:
             if self.dispatch_error:
-                raise RuntimeError(self.dispatch_error)
+                raise _err(self.dispatch_error)
             self.dispatches.append(args)
             return ""
         if args[0] == "api" and "/actions/workflows/agent-merge.yml/" in args[1] and self.merge_runs_error:
-            raise RuntimeError(self.merge_runs_error)
+            raise _err(self.merge_runs_error)
         if args[:2] == ["api", "--paginate"] and "/issues/comments?" in args[2]:
             return "\n".join(json.dumps(c) for c in self.queue)
         if args[:2] == ["api", "--paginate"]:
@@ -408,6 +414,25 @@ def test_an_unreadable_runs_list_still_dispatches(monkeypatch, tmp_path, capsys)
     api = Api()
     _ready(api)
     api.merge_runs_error = "HTTP 502"
+    assert _run(api, tmp_path, monkeypatch, dispatch_merge=True)[0] == 1
+    assert len(_sweep(api)) == 1
+    assert "::warning::" in capsys.readouterr().out
+
+
+def test_a_timed_out_dispatch_warns_and_still_reports_the_finding(monkeypatch, tmp_path, capsys):
+    api = Api()
+    _ready(api)
+    api.dispatch_error = subprocess.TimeoutExpired(["gh"], 120)
+    code, out = _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert code == 1, "the finding still fails the run, which is what files the issue"
+    assert [f["kind"] for f in json.loads(out.read_text())["findings"]] == ["ready-unmerged"]
+    assert "::warning::" in capsys.readouterr().out
+
+
+def test_a_timed_out_runs_read_still_dispatches(monkeypatch, tmp_path, capsys):
+    api = Api()
+    _ready(api)
+    api.merge_runs_error = subprocess.TimeoutExpired(["gh"], 120)
     assert _run(api, tmp_path, monkeypatch, dispatch_merge=True)[0] == 1
     assert len(_sweep(api)) == 1
     assert "::warning::" in capsys.readouterr().out
