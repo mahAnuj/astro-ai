@@ -124,3 +124,19 @@ def test_effects_are_not_attributed_to_classical_texts(client):
 
 def test_summary_does_not_recommend_mustard_oil(client):
     assert "mustard oil" not in get_article(SLUG).llm_summary
+
+
+def test_how_often_h2_heads_the_2_3_times_paragraph(client):
+    """#1748: the 2-3-times paragraph answers "how often", so it sits under that question as
+    an H2, and the classical callout (which answers the Sade Sati definition) sits above it.
+    Checks order only; the paragraph's wording is held by the tests above."""
+    page = _page(client)
+    h2 = "<h2>How often does Sade Sati come?</h2>"
+    assert page.count(h2) == 1
+    at = page.index(h2)
+    assert page.index("<h2>What is Sade Sati?</h2>") < at < page.index("<h2>The three phases")
+    fragment = page.index("2-3 times in a lifetime")
+    assert at < fragment < page.index("<h2", at + len(h2))
+    callout = page.index("What the classical texts say")
+    assert page.rfind('<div class="callout callout-classic">', 0, callout) != -1
+    assert callout < at
