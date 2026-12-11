@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T01:11:01Z",
+  "generated_at": "2026-12-11T02:42:54Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 151,
@@ -204,7 +204,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-11T00:54:28Z",
+      "updated": "2026-12-11T02:09:54Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1112,7 +1112,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-09T09:04:31Z",
+      "updated": "2026-12-11T02:22:36Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1412,7 +1412,7 @@
         "chore"
       ],
       "created": "2026-11-03T20:55:15Z",
-      "updated": "2026-12-09T09:04:36Z",
+      "updated": "2026-12-11T02:22:40Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2486,7 +2486,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-11T01:11:01Z",
+    "generated_at": "2026-12-11T02:42:54Z",
     "window_days": 28,
     "open_now": 151,
     "merged_open_hours": 24,
@@ -4267,13 +4267,13 @@
         "closer": "other"
       }
     ],
-    "timelines_read": 2,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 31,
-          "median_h": 1.2,
+          "merged": 32,
+          "median_h": 1.4,
           "p90_h": 5.8,
           "max_h": 160.3,
           "slowest": [
@@ -4373,7 +4373,7 @@
           ]
         },
         "28d": {
-          "merged": 295,
+          "merged": 296,
           "median_h": 0.6,
           "p90_h": 6.6,
           "max_h": 160.3,
@@ -4652,28 +4652,12 @@
         },
         {
           "date": "2026-12-11",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 1,
+          "median_h": 1.4,
+          "max_h": 1.4
         }
       ],
-      "open": [
-        {
-          "number": 1801,
-          "title": "Akshaya Tritiya 2027 /learn page (slice 7 of #1749)",
-          "age_h": 0.4,
-          "waiting_on": "gates / QA",
-          "why": {
-            "reason": "no single wait stood out; 5 pushes",
-            "primary": "other",
-            "hours": {
-              "no_gates": 0.4
-            },
-            "qa_fails": 0,
-            "pushes": 5
-          }
-        }
-      ]
+      "open": []
     }
   }
 }
