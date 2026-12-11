@@ -55,6 +55,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -69,14 +70,18 @@ KINDS = ("inbox-stale", "ready-unmerged", "red-unhandled")
 INBOX_STALE = timedelta(hours=6)
 READY_STALE = timedelta(hours=6)
 RED_STALE = timedelta(hours=2)
-#: The two workflows whose red runs red_gates.py handles (qa-on-green's
-#: `workflow_run` list). Matched by `name:`, newest run per head.
+#: The workflow the hourly run dispatches (#1759).
 AGENT_MERGE = "agent-merge.yml"
 #: Run states that mean a sweep is already waiting. agent-merge's concurrency group
 #: keeps ONE pending run and `cancel-in-progress` is false, so a dispatch over a
 #: waiting run cancels it and gains nothing. `in_progress` is NOT here: a dispatch
 #: queues behind a running sweep, which is the one that may predate the PASS.
 PENDING = {"queued", "pending", "waiting", "requested"}
+#: What a `gh` call can raise: RuntimeError (non-zero exit), ValueError (bad JSON) and
+#: TimeoutExpired, because cycle_queue.run_gh times out at 120s (#1800).
+_GH_ERRORS = (RuntimeError, ValueError, subprocess.TimeoutExpired)
+#: The two workflows whose red runs red_gates.py handles (qa-on-green's
+#: `workflow_run` list). Matched by `name:`, newest run per head.
 GATE_WORKFLOWS = {"pr-gates.yml": "PR gates", "verify-build.yml": "verify-build"}
 _RUN = re.compile(r"run `(\d+)`")
 _BRANCH_ISSUE = re.compile(r"^(?:issue|partial|fix)/(\d+)-")
@@ -277,7 +282,7 @@ def dispatch_merge_sweep(gh: Runner, repo: str) -> None:
     try:
         runs = _json(gh, f"repos/{repo}/actions/workflows/{AGENT_MERGE}/runs?per_page=20")
         waiting = [r for r in runs.get("workflow_runs") or [] if r.get("status") in PENDING]
-    except (RuntimeError, ValueError) as exc:
+    except _GH_ERRORS as exc:
         # Unreadable is not "a sweep is waiting": dispatch rather than strand the PR.
         print(f"::warning::could not read agent-merge runs ({exc}); dispatching anyway")
         waiting = []
@@ -286,7 +291,7 @@ def dispatch_merge_sweep(gh: Runner, repo: str) -> None:
         return
     try:
         gh(["workflow", "run", AGENT_MERGE, "--repo", repo, "--ref", "main"])
-    except (RuntimeError, ValueError) as exc:
+    except _GH_ERRORS as exc:
         print(f"::warning::ready PR(s) found, but could not dispatch agent-merge ({exc}); "
               f"the next scheduled sweep will reach them")
     else:
