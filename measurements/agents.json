@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T02:43:52Z",
+  "generated_at": "2026-12-11T05:48:44Z",
   "repo": "mahAnuj/astro-ai",
   "window_days": 30,
   "loops": [
@@ -10,7 +10,7 @@
         "00 20 * * 4"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -26,7 +26,7 @@
         "00 20 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -42,7 +42,7 @@
         "00 19 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -59,11 +59,11 @@
         "23 09 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
-      "runs_scheduled": 25,
+      "runs_scheduled": 24,
       "runs_total": 100,
-      "last_run": "2026-12-11T02:42:40Z",
+      "last_run": "2026-12-11T05:47:30Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "not-due-yet"
@@ -77,7 +77,7 @@
       "slots_due": null,
       "runs_scheduled": 2,
       "runs_total": 100,
-      "last_run": "2026-12-11T02:10:02Z",
+      "last_run": "2026-12-11T05:17:31Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -89,7 +89,7 @@
         "00 17 * * 0"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 70,
@@ -105,10 +105,10 @@
       "cadence_error": "only a fixed minute and hour are supported: '17 * * * *'",
       "schedule_since": null,
       "slots_due": null,
-      "runs_scheduled": 2,
+      "runs_scheduled": 1,
       "runs_total": 100,
-      "last_run": "2026-12-11T02:24:29Z",
-      "last_conclusion": "in_progress",
+      "last_run": "2026-12-11T05:47:30Z",
+      "last_conclusion": "pending",
       "last_run_health": "running",
       "verdict": "on-demand"
     },
@@ -119,7 +119,7 @@
         "00 19 * * 3"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
       "runs_scheduled": 5,
       "runs_total": 5,
@@ -137,9 +137,9 @@
       "slots_due": null,
       "runs_scheduled": 14,
       "runs_total": 100,
-      "last_run": "2026-12-11T02:22:14Z",
-      "last_conclusion": "success",
-      "last_run_health": "green",
+      "last_run": "2026-12-11T05:47:30Z",
+      "last_conclusion": "in_progress",
+      "last_run_health": "running",
       "verdict": "on-demand"
     },
     {
@@ -151,7 +151,7 @@
         "23 15 * * 0"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
       "runs_scheduled": 11,
       "runs_total": 13,
@@ -172,14 +172,14 @@
         "00 19 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
-      "slots_due": 0,
-      "runs_scheduled": 42,
+      "schedule_since": "2026-12-11T02:52:47Z",
+      "slots_due": 1,
+      "runs_scheduled": 43,
       "runs_total": 100,
-      "last_run": "2026-12-11T01:11:35Z",
-      "last_conclusion": "success",
-      "last_run_health": "green",
-      "verdict": "not-due-yet"
+      "last_run": "2026-12-11T05:47:56Z",
+      "last_conclusion": "in_progress",
+      "last_run_health": "running",
+      "verdict": "ok"
     },
     {
       "workflow": "close-on-evidence.yml",
@@ -202,7 +202,7 @@
         "30 03 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -220,9 +220,9 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-11T02:10:00Z",
-      "last_conclusion": "success",
-      "last_run_health": "green",
+      "last_run": "2026-12-11T05:17:31Z",
+      "last_conclusion": "skipped",
+      "last_run_health": "amber",
       "verdict": "on-demand"
     },
     {
@@ -232,11 +232,11 @@
         "47 20 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
       "runs_scheduled": 3,
       "runs_total": 100,
-      "last_run": "2026-12-11T02:09:59Z",
+      "last_run": "2026-12-11T05:09:45Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "not-due-yet"
@@ -250,7 +250,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-11T02:09:38Z",
+      "last_run": "2026-12-11T05:17:31Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -262,7 +262,7 @@
         "17 06 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
       "runs_scheduled": 28,
       "runs_total": 28,
@@ -280,7 +280,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-11T02:01:01Z",
+      "last_run": "2026-12-11T05:09:45Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -292,7 +292,7 @@
         "17 06 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-11T02:09:50Z",
+      "schedule_since": "2026-12-11T02:52:47Z",
       "slots_due": 0,
       "runs_scheduled": 2,
       "runs_total": 100,
@@ -416,53 +416,39 @@
   ],
   "delivery": {
     "ok": true,
-    "cycles": 929,
+    "cycles": 930,
     "outcomes": {
       "shipped": 538,
       "judged": 195,
       "nothing": 172,
       "failed": 20,
-      "unknown": 4
+      "unknown": 4,
+      "pr open": 1
     },
     "yield_pct": 58,
     "median_minutes": 19.1,
-    "minutes_total": 26765.1,
-    "minutes_per_shipped": 49.7
+    "minutes_total": 26859.5,
+    "minutes_per_shipped": 49.9
   },
   "agents": {
     "window_days": 30,
-    "comments_total": 3438,
-    "comments_by_agents": 1585,
-    "comments_by_automation": 1787,
+    "comments_total": 3374,
+    "comments_by_agents": 1555,
+    "comments_by_automation": 1754,
     "by_agent": {
-      "qa": 564,
-      "agent-cycle": 361,
+      "qa": 548,
+      "agent-cycle": 351,
       "architect": 56,
-      "chief": 55,
       "analyst": 55,
-      "project-manager": 41,
+      "chief": 52,
+      "project-manager": 42,
       "steward": 29,
       "seo-growth": 2,
       "backend-engineer": 1
     },
-    "unmatched_count": 421,
+    "unmatched_count": 419,
     "unmatched_pct": 27,
     "unmatched_sample": [
-      {
-        "issue": "878",
-        "at": "2026-11-11T03:27:49Z",
-        "head": "**Follow-ups filed:** #879 (Tara names vs Raman L892-914; 'avoid only when both avoid' uns"
-      },
-      {
-        "issue": "596",
-        "at": "2026-11-11T03:46:23Z",
-        "head": "Agent cycle (2026-11-11), started. Provenance: trusted (resolve_provenance exit 0). Eviden"
-      },
-      {
-        "issue": "596",
-        "at": "2026-11-11T04:14:55Z",
-        "head": "Agent cycle (2026-11-11), landed on PR #882 (branch issue/596-form-control-accessible-name"
-      },
       {
         "issue": "893",
         "at": "2026-11-11T11:24:07Z",
@@ -487,12 +473,27 @@
         "issue": "908",
         "at": "2026-11-12T02:02:01Z",
         "head": "**Agent cycle, 2026-11-12: PR #916 opened (`closes #908`), QA PASS bound to 5f86b86, `agen"
+      },
+      {
+        "issue": "892",
+        "at": "2026-11-12T02:05:50Z",
+        "head": "**steward** — kind: `mergeable-but-open` (stale `qa-pass`), head `e010b5a7b042cad075915f3a"
+      },
+      {
+        "issue": "911",
+        "at": "2026-11-12T02:05:52Z",
+        "head": "**steward** — update at 2026-11-12 ~02:10Z, kind: `mergeable-but-open`. New information si"
+      },
+      {
+        "issue": "900",
+        "at": "2026-11-12T04:00:48Z",
+        "head": "**steward** — kind `no-qa-verdict`, head `af03357`. Gates and build-gates are green (pr-ga"
       }
     ],
     "qa": {
-      "issues_with_a_verdict": 352,
-      "issues_reaching_pass": 349,
-      "first_submission_failed": 43,
+      "issues_with_a_verdict": 344,
+      "issues_reaching_pass": 341,
+      "first_submission_failed": 41,
       "first_submission_fail_pct": 12,
       "rounds_per_issue": {
         "1058": [
@@ -652,16 +653,6 @@
           "PASS",
           "PASS"
         ],
-        "878": [
-          "PASS",
-          "PASS",
-          "PASS"
-        ],
-        "884": [
-          "FAIL",
-          "PASS",
-          "PASS"
-        ],
         "891": [
           "FAIL",
           "PASS",
@@ -800,22 +791,6 @@
         "1756": [
           "PASS",
           "PASS",
-          "PASS"
-        ],
-        "880": [
-          "PASS",
-          "PASS"
-        ],
-        "882": [
-          "PASS",
-          "PASS"
-        ],
-        "888": [
-          "PASS",
-          "PASS"
-        ],
-        "890": [
-          "FAIL",
           "PASS"
         ],
         "892": [
@@ -998,19 +973,10 @@
           "PASS",
           "PASS"
         ],
-        "853": [
+        "882": [
           "PASS"
         ],
-        "714": [
-          "PASS"
-        ],
-        "886": [
-          "PASS"
-        ],
-        "887": [
-          "PASS"
-        ],
-        "871": [
+        "880": [
           "PASS"
         ],
         "895": [
@@ -1029,6 +995,9 @@
           "PASS"
         ],
         "909": [
+          "PASS"
+        ],
+        "884": [
           "PASS"
         ],
         "922": [
