@@ -24,6 +24,10 @@ any time window for any rite and every divine or moral claim are banned from the
 entry; template and registry text are scanned separately. `muhurat` appears nowhere on the page, not even
 in a denial, and Rikta is not mentioned (auditor ruling, /tmp/audit-1749-hanuman-jayanti.md).
 
+The closing callout also carries a second dateless inbound sentence, to the Akshaya Tritiya 2027 page
+(`_AKSHAYA_SENTENCE`, slice 7). `akshaya` is in `_BANNED_RAM`, so exactly that sentence is stripped from the
+template and rendered scans, pinned once each, and the regex is not loosened.
+
 Date source (Drik Panchang, New Delhi (NCT), IST): Hanuman Jayanti, Tuesday 20 April 2027, printed against
 'Chaitra, Shukla Purnima'. Read 2026-12-10 (astro-auditor, WebFetch summaries, not raw HTML) at
 https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?geoname-id=1261481&month=4&year=2027,
@@ -111,6 +115,10 @@ _RAM_SENTENCE = ('For the ninth tithi of the same bright fortnight, read '
                  '<a href="/learn/ram-navami-2027/">Ram Navami 2027</a>.')
 _INBOUND = ('For the fifteenth tithi of the same bright fortnight, read '
             '<a href="/learn/hanuman-jayanti-2027/">Hanuman Jayanti 2027</a>.')
+# The closing callout's second dateless link, to the next festival (Vaishakha Shukla Tritiya). `akshaya` is in
+# _BANNED_RAM, so the banned-phrase scan strips exactly this sentence (never loosening the regex).
+_AKSHAYA_SENTENCE = ('For the third tithi of the next bright fortnight, read '
+                     '<a href="/learn/akshaya-tritiya-2027/">Akshaya Tritiya 2027</a>.')
 
 
 def _hj_iso() -> str:
@@ -375,12 +383,19 @@ def _strip_allowed(text: str) -> str:
 
 @pytest.mark.parametrize("where", ["template", "registry"])
 def test_hj_banned_phrases_are_absent(where, client):
-    body = _visible_template_text() if where == "template" else _registry_text()
+    # Strip only the pinned inbound sentence (one occurrence in the template and one in the rendered
+    # article), never the regex: `akshaya` must not occur anywhere else.
+    assert _template_source().count(_AKSHAYA_SENTENCE) == 1
+    body = (_visible_template_text().replace(_AKSHAYA_SENTENCE, "") if where == "template"
+            else _registry_text())
     body = _strip_allowed(_html.unescape(body))
     assert not BANNED.search(body), BANNED.search(body).group(0)
     assert not BANNED_REASONS.search(body), BANNED_REASONS.search(body).group(0)
     assert not BANNED_CLAIMS.search(body), BANNED_CLAIMS.search(body).group(0)
-    rendered = _strip_allowed(_text(client))
+    raw = _article_element(_page(client))
+    assert raw.count(_AKSHAYA_SENTENCE) == 1
+    rendered = _strip_allowed(_html.unescape(_squash(raw.replace(_AKSHAYA_SENTENCE, ""))))
+    assert "akshaya" not in rendered.lower() and "akshaya" not in body.lower()
     assert not BANNED.search(rendered), BANNED.search(rendered).group(0)
     assert not BANNED_REASONS.search(rendered), BANNED_REASONS.search(rendered).group(0)
     # Outside the festival's own name, the customs and the regional sentence, the deity is not named.
@@ -446,16 +461,26 @@ def test_hj_faqs_state_the_registry_date_and_the_no_window_answer():
 
 def test_hj_page_links_the_hub_the_panchang_and_the_ram_page_and_nothing_electional(client):
     html = _article_element(_page(client))
-    for href in ("/festivals", "/panchang", "/learn/ram-navami-2027/"):
+    for href in ("/festivals", "/panchang", "/learn/ram-navami-2027/", "/learn/akshaya-tritiya-2027/"):
         assert f'href="{href}"' in html
     # The closing link is on dateless words, the same shape as Ram -> Ugadi.
     assert _RAM_SENTENCE in _template_source()
     assert not re.search(r"\d", _RAM_SENTENCE.replace("2027", "").replace("-", ""))
     # Not an electional or a graha page: no finder, no remedies, no Saturn or Mars page.
-    assert set(re.findall(r'href="(/[^"]*)"', html)) == {"/festivals", "/panchang", "/learn/ram-navami-2027/"}
+    assert set(re.findall(r'href="(/[^"]*)"', html)) == {
+        "/festivals", "/panchang", "/learn/ram-navami-2027/", "/learn/akshaya-tritiya-2027/"}
     lowered = html.lower()
     for word in ("vivah", "muhurat", "remed", "saturn", "mars", "manglik"):
         assert word not in lowered, word
+
+
+def test_hj_page_links_akshaya_on_words():
+    src = _template_source()
+    assert src.count(_AKSHAYA_SENTENCE) == 1
+    # Dateless, so the date-attribution gate has nothing to attribute (the Ram sentence is the precedent).
+    assert not re.search(r"\d{1,2} (April|May)", _AKSHAYA_SENTENCE)
+    # The Ram sentence, then this one, are the tail of the closing paragraph.
+    assert src.split(_RAM_SENTENCE, 1)[1].lstrip().startswith(_AKSHAYA_SENTENCE)
 
 
 def test_hj_ram_page_links_to_this_one_on_words():

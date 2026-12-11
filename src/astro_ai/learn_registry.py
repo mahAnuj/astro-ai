@@ -3405,6 +3405,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="akshaya-tritiya-2027",
+        title="Akshaya Tritiya 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Akshaya Tritiya 2027 is on Sunday, 9 May 2027 (Drik Panchang, New Delhi), Vaishakha Shukla Tritiya. This page states the date, how it is reckoned, which day the Tritiya belongs to, when it runs by this site's ephemeris and how the day is kept, with no time window for any rite.",
+        seo_title="Akshaya Tritiya 2027: Date, 9 May",
+        seo_description="Akshaya Tritiya 2027 is on Sunday, 9 May (Drik Panchang, New Delhi), Vaishakha Shukla Tritiya. How the date is reckoned and how the day is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/akshaya-tritiya-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("hanuman-jayanti-2027", "ram-navami-2027", "ugadi-gudi-padwa-2027"),
+        faqs=(
+            {
+                "q": "When is Akshaya Tritiya in 2027?",
+                "a": "Akshaya Tritiya 2027 is on Sunday, 9 May 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Vaishakha, Shukla Tritiya, the third tithi of the waxing fortnight.",
+            },
+            {
+                "q": "Which day is the Tritiya day in 2027?",
+                "a": "Sunday. By this site's ephemeris the Tritiya begins at about 11:43 IST on Saturday and ends at about 09:04 IST on Sunday (computed here, not Drik Panchang's). It is running at Sunday's sunrise, and at neither Saturday's nor Monday's.",
+            },
+            {
+                "q": "Can one Tritiya touch two days?",
+                "a": "Yes, a tithi can span two civil days. This Tritiya begins on Saturday after sunrise and ends on Sunday, so it touches both; this site gives the day on which it is running at sunrise, which is Sunday; a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "Does this page give a time window for any rite?",
+                "a": "No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
