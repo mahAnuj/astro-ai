@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-11T02:51:38Z)
+# Lessons — last 30 days (generated 2026-12-11T05:56:14Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,30 +10,30 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **copy** — 5 QA FAIL(s): #884, #960, #1000, #1077, #1590
+- **copy** — 4 QA FAIL(s): #960, #1000, #1077, #1590
 - **grounding** — 16 QA FAIL(s): #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 5 QA FAIL(s): #1057, #1150, #1511, #1708
-- **regression** — 16 QA FAIL(s): #884, #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
+- **regression** — 15 QA FAIL(s): #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
 - **security** — 6 QA FAIL(s): #1000, #1150, #1162, #1167, #1169
 - **tests** — 14 QA FAIL(s): #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
 - **tokens** — 5 QA FAIL(s): #913, #1000, #1105, #1173, #1210
 
 ## Why cycles stood down (last 7 days): act on these
 
-19 stand-down comments; reasons: already delivered 13, needs a workflow edit 3, fails the evidence check 2, other 1
+18 stand-down comments; reasons: already delivered 13, fails the evidence check 2, needs a workflow edit 2, other 1
 - #1107: 9 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 60
+- QA FAIL verdicts: 58
 - reverted commits on main: 0
 - failed verify-production runs: 12
 - ops findings now: 3
   - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
-  - [amber] claude-quota: Claude weekly quota 92% used
-  - [amber] cycle-tokens: Claude tokens per merged PR rose 59% in 7d
+  - [amber] claude-quota: Claude weekly quota 94% used
+  - [amber] cycle-tokens: Claude tokens per merged PR rose 62% in 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 

@@ -1,25 +1,8 @@
 {
- "generated_at": "2026-12-11T02:51:38Z",
+ "generated_at": "2026-12-11T05:56:14Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 884,
-    "at": "2026-11-11T04:40:16Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/884#issuecomment-6787196420",
-    "summary": "QA: FAIL \u2014 verified at `e08df198e67e24500f2ee396387f67643ae9c006` Finder sentence 'the days he says to avoid (the 1st, 3rd, 5th and 7th) are the ones marked avoid' is false for the 1st: Janma is graded ok for the personal match and the bride, avoid only for a Vivah groom; it also contradicts the par",
-    "themes": [
-     "copy",
-     "regression"
-    ]
-   },
-   {
-    "number": 890,
-    "at": "2026-11-11T05:45:23Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/890#issuecomment-6788162805",
-    "summary": "QA: FAIL \u2014 verified at `b1ac4c5a7b215289c081730c9e4a8be963e0d734` Round 1 (qa:in-cycle): verdicts unchanged over all 81 position pairs (0 diffs), full suite 3870 passed, 5 mutation rows red, no conflict with #884, gates green. ONE defect: the new paragraph says 'check each partner's own Tara chip' b",
-    "themes": []
-   },
    {
     "number": 891,
     "at": "2026-11-11T06:38:37Z",
@@ -605,27 +588,27 @@
    {
     "kind": "claude-quota",
     "level": "amber",
-    "title": "Claude weekly quota 92% used",
+    "title": "Claude weekly quota 94% used",
     "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {
     "kind": "cycle-tokens",
     "level": "amber",
-    "title": "Claude tokens per merged PR rose 59% in 7d",
-    "detail": "14,545,718 tokens per merged PR (28 PRs) against 9,154,476 the window before (57 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
+    "title": "Claude tokens per merged PR rose 62% in 7d",
+    "detail": "15,102,783 tokens per merged PR (28 PRs) against 9,308,144 the window before (56 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "regression": 16,
   "grounding": 16,
+  "regression": 15,
   "tests": 14,
   "security": 6,
-  "copy": 5,
   "tokens": 5,
   "i18n": 5,
+  "copy": 4,
   "performance": 1
  },
  "repeated_themes": [
@@ -1039,11 +1022,11 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 19,
+  "comments": 18,
   "reasons": {
    "already delivered": 13,
-   "needs a workflow edit": 3,
    "fails the evidence check": 2,
+   "needs a workflow edit": 2,
    "other": 1
   },
   "by_issue": [
