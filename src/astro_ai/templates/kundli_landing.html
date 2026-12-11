@@ -34,11 +34,12 @@
      way; only the reading order of the two paragraphs differs for sighted
      keyboard users. The orders are negative so the sections below keep their
      default 0 and stay after the hero. #}
-<main id="main-content" class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10 max-sm:flex max-sm:flex-col">
+{# #1810: below sm the H1, card padding and heading, field spacing, input padding and button margin are trimmed; each is paired with the previous value at sm:, so delete a pair together #}
+<main id="main-content" class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-8 sm:py-12 space-y-10 max-sm:flex max-sm:flex-col">
 
   {# HERO — H1 + intro + form #}
   <header class="text-center space-y-4 max-sm:contents">
-    <h1 class="font-marcellus text-3xl sm:text-4xl md:text-5xl text-bhagya-ink max-sm:order-[-4]">
+    <h1 class="font-marcellus text-2xl sm:text-4xl md:text-5xl text-bhagya-ink max-sm:order-[-4]">
       Free Vedic Janma Kundli — Instant, Honest, No Signup
     </h1>
     <p class="text-lg text-bhagya-ink-soft max-w-2xl mx-auto leading-relaxed max-sm:order-[-2] max-sm:!mt-6">
@@ -53,35 +54,35 @@
 
   {# FORM #}
   <form method="post" action="/reading" id="kundli-form" data-tool="kundli"
-        class="bg-white border border-bhagya-line p-6 sm:p-8 scroll-mt-20 max-sm:order-[-3] max-sm:!mt-6">
-    <h2 class="font-marcellus text-2xl text-bhagya-ink mb-1">Start with your birth details</h2>
-    <p class="text-sm text-bhagya-muted mb-5">All four fields take a few seconds. Your details are used to compute your chart and are kept in your browser cookie.</p>
+        class="bg-white border border-bhagya-line p-4 sm:p-8 scroll-mt-20 max-sm:order-[-3] max-sm:!mt-4">
+    <h2 class="font-marcellus text-xl sm:text-2xl text-bhagya-ink mb-1">Start with your birth details</h2>
+    <p class="text-sm text-bhagya-muted mb-3 sm:mb-5">All four fields take a few seconds. Your details are used to compute your chart and are kept in your browser cookie.</p>
 
-    <div class="space-y-4">
+    <div class="space-y-3 sm:space-y-4">
       <label class="block">
         <span class="text-sm font-semibold text-bhagya-ink-soft">Name <span class="text-bhagya-muted-2 font-normal">(optional)</span></span>
         <input type="text" name="name" placeholder="e.g. Priya" autocomplete="name"
-               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1 sm:mt-1.5 w-full px-3 py-2.5 sm:py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
       <label class="block">
         <span class="text-sm font-semibold text-bhagya-ink-soft">Birth date</span>
         <input type="date" name="birth_date" required autocomplete="bday"
-               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1 sm:mt-1.5 w-full px-3 py-2.5 sm:py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
       <label class="block">
         <span class="text-sm font-semibold text-bhagya-ink-soft">Birth time <span class="text-bhagya-muted-2 font-normal">(24-hour, local at birthplace)</span></span>
         <input type="time" name="birth_time" required
-               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1 sm:mt-1.5 w-full px-3 py-2.5 sm:py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
       <label class="block">
         <span class="text-sm font-semibold text-bhagya-ink-soft">Birth place <span class="text-bhagya-muted-2 font-normal">(city, country)</span></span>
         <input type="text" name="birth_place" placeholder="e.g. Mumbai, India" required autocomplete="address-level2"
-               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1 sm:mt-1.5 w-full px-3 py-2.5 sm:py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
     </div>
 
     <button type="submit"
-            class="mt-6 w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors">
+            class="mt-4 sm:mt-6 w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors">
       Get my free Kundli instantly →
     </button>
     <p class="text-xs text-bhagya-muted mt-3 text-center">
