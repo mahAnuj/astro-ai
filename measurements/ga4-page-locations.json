@@ -3,41 +3,41 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-10",
-    "2026-12-07"
+    "2026-11-11",
+    "2026-12-08"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 453,
-  "total_events": 5467,
-  "query_share_pct": 8.3,
-  "rows_events": 453,
+  "events_with_query": 451,
+  "total_events": 5558,
+  "query_share_pct": 8.1,
+  "rows_events": 451,
   "coverage_pct": 100,
-  "row_count": 139,
+  "row_count": 143,
   "truncated": false,
   "other_row_data_loss": false,
   "shape_count": 16,
-  "headline": "453 of 5467 events (8.3%) carry a query string in page_location; watched params city=16, email=0, token=0, q=130",
+  "headline": "451 of 5558 events (8.1%) carry a query string in page_location; watched params city=22, email=0, token=0, q=132",
   "watch": {
     "q": {
-      "events": 130,
+      "events": 132,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 130
+          "events": 132
         }
       ]
     },
     "city": {
-      "events": 16,
+      "events": 22,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/panchang",
-          "events": 15
+          "events": 21
         },
         {
           "path": "/muhurat",
@@ -60,12 +60,12 @@
   "by_param": [
     {
       "param": "c",
-      "events": 327,
+      "events": 328,
       "shapes": 4
     },
     {
       "param": "q",
-      "events": 130,
+      "events": 132,
       "shapes": 2
     },
     {
@@ -74,18 +74,18 @@
       "shapes": 1
     },
     {
-      "param": "hl",
-      "events": 39,
-      "shapes": 4
-    },
-    {
       "param": "ctx",
       "events": 36,
       "shapes": 3
     },
     {
+      "param": "hl",
+      "events": 30,
+      "shapes": 4
+    },
+    {
       "param": "city",
-      "events": 16,
+      "events": 22,
       "shapes": 2
     },
     {
@@ -170,7 +170,7 @@
       "params": [
         "c"
       ],
-      "events": 180,
+      "events": 179,
       "locations": 8
     },
     {
@@ -179,8 +179,8 @@
         "c",
         "q"
       ],
-      "events": 119,
-      "locations": 90
+      "events": 121,
+      "locations": 91
     },
     {
       "path": "/",
@@ -191,11 +191,19 @@
       "locations": 4
     },
     {
+      "path": "/panchang",
+      "params": [
+        "city"
+      ],
+      "events": 21,
+      "locations": 12
+    },
+    {
       "path": "/learn/gochar-2026-planetary-transits",
       "params": [
         "hl"
       ],
-      "events": 28,
+      "events": 19,
       "locations": 3
     },
     {
@@ -206,14 +214,6 @@
       ],
       "events": 17,
       "locations": 4
-    },
-    {
-      "path": "/panchang",
-      "params": [
-        "city"
-      ],
-      "events": 15,
-      "locations": 9
     },
     {
       "path": "/ask",

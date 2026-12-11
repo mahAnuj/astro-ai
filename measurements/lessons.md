@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-11T10:15:56Z)
+# Lessons — last 30 days (generated 2026-12-11T11:28:30Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -30,12 +30,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 57
 - reverted commits on main: 0
 - failed verify-production runs: 12
-- ops findings now: 1
-  - [amber] cycle-tokens: Claude tokens per merged PR rose 60% in 7d
+- ops findings now: 0
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 27, UNSCOREABLE 5
+counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 28, UNSCOREABLE 5
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
@@ -87,6 +86,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 27, UNSCOREABLE 5
 - #1641: OTHER — MET
 - #1690: PENDING — pending — scoreable from 2027-01-31
 - #1692: OTHER — MET
+- #1748: PENDING — pending — scoreable from 2027-01-11
 - #1771: PENDING — pending — scoreable from 2027-01-09
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.

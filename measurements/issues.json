@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T10:06:53Z",
+  "generated_at": "2026-12-11T11:18:52Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 151,
+  "open": 149,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 58,
+    "UNCLASSIFIED": 56,
     "INFRA": 14,
     "OPS": 12,
     "REDESIGN": 10,
@@ -32,8 +32,8 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 44,
-    "bug": 36,
+    "untyped": 43,
+    "bug": 35,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
@@ -41,9 +41,9 @@
     "ui": 1
   },
   "by_priority": {
-    "unset": 91,
+    "unset": 90,
     "medium": 23,
-    "high": 22,
+    "high": 21,
     "low": 15
   },
   "blocked": 10,
@@ -74,10 +74,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-12-11T08:17:25Z",
-      "updated": "2026-12-11T08:17:25Z",
+      "updated": "2026-12-11T11:06:38Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -162,40 +163,6 @@
       ],
       "created": "2026-12-09T23:33:27Z",
       "updated": "2026-12-09T23:33:27Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1778,
-      "title": "festivals slice 3 of #1764: 'classically' / 'No fast' / 'prescribed window' body copy on 10 rows",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-09T22:12:52Z",
-      "updated": "2026-12-11T10:06:16Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1774,
-      "title": "QA follow-up: Clarity records /ask?q= and /panchang?city= page URLs; only GA4 page_location is sanitised (PR #1773)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "high",
-      "labels": [
-        "bug",
-        "priority:high",
-        "qa"
-      ],
-      "created": "2026-12-09T08:30:07Z",
-      "updated": "2026-12-09T08:30:07Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1105,7 +1072,7 @@
         "chore"
       ],
       "created": "2026-11-13T03:30:48Z",
-      "updated": "2026-12-10T12:22:00Z",
+      "updated": "2026-12-11T10:07:03Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1122,7 +1089,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-11T05:47:59Z",
+      "updated": "2026-12-11T10:07:04Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2496,9 +2463,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-11T10:06:53Z",
+    "generated_at": "2026-12-11T11:18:52Z",
     "window_days": 28,
-    "open_now": 151,
+    "open_now": 149,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2892,14 +2859,14 @@
       {
         "date": "2026-12-11",
         "opened": 2,
-        "closed": 2,
-        "net": 0,
-        "open_end": 151,
+        "closed": 4,
+        "net": -2,
+        "open_end": 149,
         "opened_by": {
           "loop": 2
         },
         "closed_by": {
-          "close-on-evidence": 2
+          "close-on-evidence": 4
         }
       }
     ],
@@ -4276,9 +4243,19 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1774,
+        "closed_at": "2026-12-11T10:58:57Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1777,
         "closed_at": "2026-12-10T10:14:00Z",
         "closer": "other"
+      },
+      {
+        "number": 1778,
+        "closed_at": "2026-12-11T10:21:54Z",
+        "closer": "close-on-evidence"
       },
       {
         "number": 1779,
@@ -4296,7 +4273,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 34,
+          "merged": 35,
           "median_h": 1.2,
           "p90_h": 5.8,
           "max_h": 160.3,
@@ -4397,7 +4374,7 @@
           ]
         },
         "28d": {
-          "merged": 296,
+          "merged": 297,
           "median_h": 0.6,
           "p90_h": 6.6,
           "max_h": 160.3,
@@ -4676,28 +4653,12 @@
         },
         {
           "date": "2026-12-11",
-          "merged": 4,
-          "median_h": 1.1,
+          "merged": 6,
+          "median_h": 0.4,
           "max_h": 1.4
         }
       ],
-      "open": [
-        {
-          "number": 1812,
-          "title": "Festival copy slice 3: drop unsourced 'classically' / 'No fast' / 'prescribed' from 11 row",
-          "age_h": 0.0,
-          "waiting_on": "merge",
-          "why": {
-            "reason": "no single wait stood out",
-            "primary": "other",
-            "hours": {
-              "no_gates": 0.0
-            },
-            "qa_fails": 0,
-            "pushes": 2
-          }
-        }
-      ]
+      "open": []
     }
   }
 }
