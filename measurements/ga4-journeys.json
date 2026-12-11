@@ -3,8 +3,8 @@
   "property": "543505751",
   "mode": "journeys",
   "window": [
-    "2026-11-10",
-    "2026-12-07"
+    "2026-11-11",
+    "2026-12-08"
   ],
   "dimensions": [
     "landingPage",
@@ -15,15 +15,15 @@
   "truncated": false,
   "landing_count": 24,
   "event_totals": {
-    "tool_submitted": 172,
-    "kundli_generated": 55,
+    "tool_submitted": 181,
+    "kundli_generated": 57,
     "matching_completed": 7,
     "numerology_completed": 5,
-    "muhurat_searched": 36,
+    "muhurat_searched": 38,
     "dosha_check_completed": 5,
-    "ask_answered": 109,
+    "ask_answered": 108,
     "subscribe_completed": 0,
-    "cta_click": 31
+    "cta_click": 33
   },
   "events": {
     "tool_submitted": {
@@ -66,33 +66,33 @@
   "rows": [
     {
       "landing": "/",
-      "event": "ask_answered",
-      "sessions": 22,
-      "event_count": 58
+      "event": "tool_submitted",
+      "sessions": 20,
+      "event_count": 60
     },
     {
       "landing": "/",
-      "event": "tool_submitted",
-      "sessions": 18,
-      "event_count": 58
+      "event": "ask_answered",
+      "sessions": 22,
+      "event_count": 54
     },
     {
       "landing": "/muhurat/griha-pravesh",
       "event": "tool_submitted",
-      "sessions": 17,
-      "event_count": 31
+      "sessions": 18,
+      "event_count": 33
     },
     {
       "landing": "/muhurat/griha-pravesh",
       "event": "muhurat_searched",
-      "sessions": 17,
-      "event_count": 30
+      "sessions": 18,
+      "event_count": 32
     },
     {
       "landing": "/",
       "event": "kundli_generated",
-      "sessions": 12,
-      "event_count": 20
+      "sessions": 13,
+      "event_count": 21
     },
     {
       "landing": "/learn/career-during-sade-sati",
@@ -109,31 +109,31 @@
     {
       "landing": "/learn/chronic-health-issues-kundli",
       "event": "tool_submitted",
-      "sessions": 2,
-      "event_count": 7
+      "sessions": 3,
+      "event_count": 11
     },
     {
-      "landing": "/learn/name-numerology-explained",
-      "event": "cta_click",
-      "sessions": 2,
-      "event_count": 7
+      "landing": "/learn/chronic-health-issues-kundli",
+      "event": "ask_answered",
+      "sessions": 3,
+      "event_count": 8
     },
     {
       "landing": "/kundli",
       "event": "ask_answered",
       "sessions": 2,
-      "event_count": 6
-    },
-    {
-      "landing": "/kundli",
-      "event": "kundli_generated",
-      "sessions": 5,
       "event_count": 6
     },
     {
       "landing": "/learn/career-during-sade-sati",
       "event": "ask_answered",
       "sessions": 2,
+      "event_count": 6
+    },
+    {
+      "landing": "/learn/name-numerology-explained",
+      "event": "cta_click",
+      "sessions": 1,
       "event_count": 6
     },
     {
@@ -161,6 +161,12 @@
       "event_count": 5
     },
     {
+      "landing": "/kundli",
+      "event": "kundli_generated",
+      "sessions": 4,
+      "event_count": 5
+    },
+    {
       "landing": "/learn/career-during-sade-sati",
       "event": "cta_click",
       "sessions": 5,
@@ -174,8 +180,8 @@
     },
     {
       "landing": "/learn/chronic-health-issues-kundli",
-      "event": "ask_answered",
-      "sessions": 2,
+      "event": "cta_click",
+      "sessions": 3,
       "event_count": 5
     },
     {
@@ -195,12 +201,6 @@
       "event": "tool_submitted",
       "sessions": 1,
       "event_count": 5
-    },
-    {
-      "landing": "/learn/chronic-health-issues-kundli",
-      "event": "cta_click",
-      "sessions": 2,
-      "event_count": 4
     },
     {
       "landing": "/learn/mars-remedies",
@@ -236,6 +236,12 @@
       "landing": "/learn/career-not-progressing",
       "event": "tool_submitted",
       "sessions": 1,
+      "event_count": 3
+    },
+    {
+      "landing": "/learn/chronic-health-issues-kundli",
+      "event": "kundli_generated",
+      "sessions": 3,
       "event_count": 3
     },
     {
@@ -317,13 +323,13 @@
       "event_count": 2
     },
     {
-      "landing": "/learn/chronic-health-issues-kundli",
-      "event": "kundli_generated",
+      "landing": "/learn/krittika-nakshatra",
+      "event": "cta_click",
       "sessions": 2,
       "event_count": 2
     },
     {
-      "landing": "/learn/krittika-nakshatra",
+      "landing": "/learn/manglik-dosh",
       "event": "cta_click",
       "sessions": 2,
       "event_count": 2
@@ -378,6 +384,24 @@
     },
     {
       "landing": "/learn/sade-sati",
+      "event": "tool_submitted",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/sun-in-10th-house-career",
+      "event": "cta_click",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/sun-in-10th-house-career",
+      "event": "kundli_generated",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/sun-in-10th-house-career",
       "event": "tool_submitted",
       "sessions": 2,
       "event_count": 2
@@ -426,12 +450,6 @@
     },
     {
       "landing": "/learn/manglik-dosh",
-      "event": "cta_click",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
-      "landing": "/learn/manglik-dosh",
       "event": "dosha_check_completed",
       "sessions": 1,
       "event_count": 1
@@ -499,24 +517,6 @@
     {
       "landing": "/learn/saturn-in-10th-house-career",
       "event": "kundli_generated",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
-      "landing": "/learn/sun-in-10th-house-career",
-      "event": "cta_click",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
-      "landing": "/learn/sun-in-10th-house-career",
-      "event": "kundli_generated",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
-      "landing": "/learn/sun-in-10th-house-career",
-      "event": "tool_submitted",
       "sessions": 1,
       "event_count": 1
     },

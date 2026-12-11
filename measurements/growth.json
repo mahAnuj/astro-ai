@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-11T10:07:32Z",
+ "generated_at": "2026-12-11T11:19:34Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-11",
  "today": {
   "growth": 5,
-  "other": 7,
+  "other": 8,
   "exempt": 0,
-  "share": 0.417
+  "share": 0.385
  },
  "this_week": {
   "growth": 16,
-  "other": 16,
+  "other": 17,
   "exempt": 0,
-  "share": 0.5
+  "share": 0.485
  },
  "this_month": {
   "growth": 25,
-  "other": 50,
+  "other": 51,
   "exempt": 9,
-  "share": 0.333
+  "share": 0.329
  },
  "must_pick_growth": true,
  "days": [
@@ -117,26 +117,36 @@
   {
    "date": "2026-12-11",
    "growth": 5,
-   "other": 7,
+   "other": 8,
    "exempt": 0,
-   "share": 0.417
+   "share": 0.385
   }
  ],
  "cycles": [
   {
-   "run": 48755590124,
-   "started": "2026-12-11T09:35:55Z",
-   "issue": 1778,
-   "title": "festivals slice 3 of #1764: 'classically' / 'No fast' / 'prescribed window' body copy on 10 rows",
+   "run": 48760692440,
+   "started": "2026-12-11T10:07:52Z",
+   "issue": 1774,
+   "title": "QA follow-up: Clarity records /ask?q= and /panchang?city= page URLs; only GA4 page_location is sanitised (PR #1773)",
    "class": "other",
-   "outcome": "pr open",
-   "pr": 1812,
+   "outcome": "shipped",
+   "pr": 1814,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 48755590124,
+   "started": "2026-12-11T09:35:55Z",
+   "issue": 1778,
+   "title": "festivals slice 3 of #1764: 'classically' / 'No fast' / 'prescribed window' body copy on 10 rows",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1812,
+   "agents": null
   },
   {
    "run": 48743847623,
@@ -564,21 +574,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 47523109367,
-   "started": "2026-12-05T13:05:36Z",
-   "issue": 1700,
-   "title": "QA follow-up: minor items from PR #1698",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1722,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -963,16 +958,16 @@
   "ga4_new_users_28d": 865,
   "ga4_sessions_28d": 1038,
   "objective_top5": 2,
-  "growth_share_today": 0.417,
-  "growth_share_week": 0.5,
-  "growth_share_month": 0.333
+  "growth_share_today": 0.385,
+  "growth_share_week": 0.485,
+  "growth_share_month": 0.329
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-11",
-   "progress": 0.695,
-   "detail": "5 of 12 cycles on growth, target 60%",
+   "progress": 0.642,
+   "detail": "5 of 13 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -989,7 +984,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.5,
+     "current": 0.485,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

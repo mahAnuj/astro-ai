@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T10:15:56Z",
+ "generated_at": "2026-12-11T11:28:30Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -570,15 +570,7 @@
     "sha": "3f1b798"
    }
   ],
-  "ops_findings": [
-   {
-    "kind": "cycle-tokens",
-    "level": "amber",
-    "title": "Claude tokens per merged PR rose 60% in 7d",
-    "detail": "15,061,102 tokens per merged PR (29 PRs) against 9,417,344 the window before (55 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
-    "where": "/admin/ops"
-   }
-  ]
+  "ops_findings": []
  },
  "error_themes": {
   "grounding": 16,
@@ -958,6 +950,13 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1692#issuecomment-7430862264"
   },
   {
+   "number": 1748,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 scoreable from 2027-01-11",
+   "at": "2026-12-11T11:15:19Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1748#issuecomment-7618645769"
+  },
+  {
    "number": 1771,
    "verdict": "PENDING",
    "headline": "pending \u2014 scoreable from 2027-01-09",
@@ -966,7 +965,7 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 27,
+  "PENDING": 28,
   "MISS": 3,
   "OTHER": 12,
   "UNSCOREABLE": 5,
