@@ -247,13 +247,12 @@ _DECLARED: tuple[Festival, ...] = (
             "Holi runs over two days: Holika Dahan on the night of the Phalguna full moon, and "
             "Rangwali Holi — the colours — the following morning. The bonfire recalls Prahlad, who "
             "walked out of the fire his aunt Holika could not survive; the colours belong to Krishna "
-            "and the Braj country. Classically the festival closes the winter and opens the harvest "
-            "season, and its licence — the levelling of age, rank and formality for a morning — is "
-            "part of the observance rather than a departure from it."
+            "and the Braj country. Its licence — the levelling of age, rank and formality for a "
+            "morning — is part of the observance rather than a departure from it."
         ),
         observance=(
-            "On Holika Dahan evening the pyre is lit in the prescribed window after sunset, avoiding "
-            "bhadra; people circle it and offer grain, coconut and the new harvest. The next morning "
+            "On Holika Dahan evening, by custom, the pyre is lit after sunset and clear of bhadra, "
+            "as the almanac gives it; people circle it and offer grain, coconut and the new harvest. The next morning "
             "is for colour, water and visiting, with gujiya and thandai as the customary foods. Some "
             "keep a light fast until the Dahan is done. Ash from the fire is traditionally applied "
             "to the forehead the following day."
@@ -362,14 +361,14 @@ _DECLARED: tuple[Festival, ...] = (
             "priest or panchang. A reason often given is the Sun's exaltation in Aries. The "
             "Puranas hang several beginnings on it: Parashurama's appearance, Vyasa "
             "beginning to dictate the Mahabharata to Ganesha, the Akshaya Patra given to "
-            "Draupadi, Sudama's handful of rice. The classical instruction on the day is "
-            "about giving; buying gold is a later commercial custom laid over that."
+            "Draupadi, Sudama's handful of rice. Giving is the day's customary act; buying "
+            "gold is also done."
         ),
         observance=(
             "Many begin what has been waiting on this day by custom — a business, a build, "
             "a course of study; for a wedding or griha pravesh still confirm the tithi, star "
             "and Panchak. Daan is the "
-            "prescribed act, and the traditional list is seasonal and unglamorous: water, "
+            "customary act, and the traditional list is seasonal and unglamorous: water, "
             "a pot, curd-rice, sattu, grain, an umbrella, footwear, a fan. Lakshmi-Narayana "
             "are worshipped with tulsi and yellow flowers, many keeping a light fast until "
             "the puja is done. In Braj the Banke Bihari's feet are visible only today."
@@ -428,20 +427,17 @@ _DECLARED: tuple[Festival, ...] = (
             "On the tenth tithi of Jyeshtha's bright fortnight Ganga is held to have come "
             "down from Shiva's hair to the plain, after Bhagiratha's tapasya, to carry his "
             "ancestors' ashes. Ten is the number the day is built on: the tenth tithi, and "
-            "the dasha-hara of the name — the ten faults, three of the body, four of speech "
-            "and three of the mind, that the classical texts say a bath today addresses. "
+            "the dasha of its name. "
             "This is not the autumn Dussehra; the two share a word and nothing else. It "
             "falls in the hottest stretch of the year, which is why water, shade and cooling "
             "food are what the day asks you to give away."
         ),
         observance=(
             "Bathe in the Ganga if you can reach her, and if not add a little Ganga jal to "
-            "your water and take the name — the tradition is explicit that the remembrance "
-            "carries where the river does not. Offer arghya facing the stream at midday and "
+            "your water and take the name. Offer arghya facing the stream at midday and "
             "float a lamp at dusk. Give away ten of things: ten lamps, ten fruits, ten "
             "measures of grain, sesame, and the season's daan of water pots, hand fans, "
-            "sattu and sherbet. No fast is prescribed; the day is one of giving rather than "
-            "abstaining."
+            "sattu and sherbet. Giving is the day's custom."
         ),
     ),
     # verified 2026-08-08 · computed FIRST, not typed:
@@ -508,8 +504,8 @@ _DECLARED: tuple[Festival, ...] = (
         observance_window="sunrise",
         significance=(
             "Guru Purnima falls on the Ashadha full moon and is kept as the day Vyasa was born — and "
-            "in the Buddhist reckoning, the day of the first sermon at Sarnath. The classical sense "
-            "of guru is wider than teacher: anyone through whom something was genuinely transmitted, "
+            "in the Buddhist reckoning, the day of the first sermon at Sarnath. A guru is "
+            "understood widely: anyone through whom something was genuinely transmitted, "
             "spiritual, scholastic or parental. The day also opens Chaturmas, the four monsoon "
             "months when monastics traditionally stay in one place and study rather than travel, "
             "which is why learning and reverence share this date."
@@ -599,7 +595,7 @@ _DECLARED: tuple[Festival, ...] = (
             "banana leaf in a fixed order, ending in payasam. Onakkodi, new clothes, are "
             "given to the household. Small clay figures of Mahabali and Vamana are set at "
             "the pookalam and honoured. Vallamkali boat races, Thiruvathira kali and "
-            "Pulikali fill the day. No fast is kept."
+            "Pulikali fill the day."
         ),
     ),
     Festival(
@@ -672,7 +668,7 @@ _DECLARED: tuple[Festival, ...] = (
         observance=(
             "Install the murti in the madhyahna window with pranapratishtha, then shodashopachar "
             "puja. Modak — twenty-one by custom — durva grass in odd numbers and red flowers are the "
-            "offerings; the Ganapati Atharvashirsha is the classical recitation. Aarti twice daily "
+            "offerings; the Ganapati Atharvashirsha is commonly recited. Aarti twice daily "
             "for as long as the murti stays, whether that is a day and a half, five days or ten. "
             "Visarjan closes it. Looking at the moon on Chaturthi night is traditionally avoided."
         ),
@@ -894,13 +890,13 @@ _DECLARED: tuple[Festival, ...] = (
         significance=(
             "Sharad Navratri begins on the first tithi of Ashwina's bright fortnight and runs nine "
             "nights, each given to one of the nine forms of Durga, closing at Dussehra on the tenth. "
-            "This is the autumn Navratri, the most widely kept of the four in the year. Classically "
-            "it is a stretch of discipline as much as of celebration — the fast, the daily paath and "
+            "This is the autumn Navratri, the most widely kept of the four in the year. It is kept "
+            "as a stretch of discipline as much as of celebration — the fast, the daily paath and "
             "the restraint on food and diversion are the frame, and the garba and dandiya of the "
             "evenings sit inside that frame rather than replace it."
         ),
         observance=(
-            "Ghatasthapana on the first morning, within the prescribed pratipada window, sets a clay "
+            "Ghatasthapana on the first morning, within the pratipada window the almanac gives, sets a clay "
             "pot with sown barley that is watered daily. Many keep the full nine-day fast on kuttu "
             "or singhara flour, sendha namak, fruit and milk, avoiding grains, onion and garlic. The "
             "Durga Saptashati or the Durga Chalisa is read each day. Kanya pujan on Ashtami or "
@@ -926,8 +922,7 @@ _DECLARED: tuple[Festival, ...] = (
             "traditionally begun on it."
         ),
         observance=(
-            "The observance window is aparahna, the late afternoon, when the Ravana effigies burn "
-            "and Shami puja and Aparajita puja are performed. Tools, books, vehicles and instruments "
+            "The Ravana effigies are burned and Shami puja and Aparajita puja are performed. Tools, books, vehicles and instruments "
             "are honoured in the ayudha puja, and children are traditionally started on their "
             "letters. Many begin a journey, a business or something new on this day by custom; for a "
             "wedding or griha pravesh still confirm the tithi, star and Panchak. Exchanging apta leaves as symbolic gold is the Maharashtrian custom."
@@ -949,9 +944,7 @@ _DECLARED: tuple[Festival, ...] = (
         rule="Ashwina Purnima",
         observance_window="moonrise to nishita",
         significance=(
-            "The Ashwina full moon is the one night of the year the classical texts say the "
-            "Moon shows all sixteen of its kalas, with the monsoon just cleared and the air "
-            "at its most transparent. It is also Kojagari Purnima — ko jagarti, who is "
+            "The Ashwina full moon is Kojagari Purnima — ko jagarti, who is "
             "awake — the night Lakshmi is said to move about and to give to whoever she "
             "finds still up, which is why the vigil rather than the puja is the substance of "
             "it. In Braj the same night holds the Maharaas of Krishna and the gopis. Because "
@@ -1050,9 +1043,9 @@ _DECLARED: tuple[Festival, ...] = (
             "background than they would against any other."
         ),
         observance=(
-            "Lakshmi Puja is performed in the pradosh window at dusk, with a sthir lagna preferred "
-            "where the almanac offers one. Clean the house first — the classical instruction is that "
-            "Lakshmi enters where things are in order. Offer lotus, kamal gatta, batasha and kheel, "
+            "The almanac gives a pradosh window at dusk for the Lakshmi Puja, and a sthir lagna "
+            "where it offers one. Clean the house first; it is the custom to welcome Lakshmi into "
+            "a tidy home. Offer lotus, kamal gatta, batasha and kheel, "
             "and light diyas at the threshold, at the tulsi and at every doorway, leaving one to "
             "burn through the night. Account books are opened afresh."
         ),
@@ -1112,9 +1105,9 @@ _DECLARED: tuple[Festival, ...] = (
         significance=(
             "Govardhan Puja falls on the first tithi of Kartika's bright fortnight, the day after "
             "Diwali. It remembers Krishna lifting Mount Govardhan on one finger for seven days to "
-            "shelter Braj from Indra's rain, and the lesson drawn classically is a plain one about "
-            "where sustenance actually comes from — the hill, the cattle, the land — rather than "
-            "about the miracle itself. In Braj and Gujarat it is also Annakut, the mountain of food, "
+            "shelter Braj from Indra's rain, and a lesson often drawn is where "
+            "sustenance comes from — the hill, the cattle, the land — rather than "
+            "the miracle itself. In Braj and Gujarat it is also Annakut, the mountain of food, "
             "and in Gujarat it begins the new year."
         ),
         observance=(
