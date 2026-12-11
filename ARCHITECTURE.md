@@ -1092,10 +1092,21 @@ Dated, with the evidence. **Check here before proposing a change.**
   replay of public `/learn` pages shows layout, clicks and scroll but no text; heatmaps and click
   data are unaffected. Re-introducing an allowlist needs a browser-level test of the boost path, as
   `scripts/verify_lang_switch_browser.py` does for `<html lang>` (the 2026-10-05 row above).
-  `privacy.html` says so, and only when `CLARITY_PROJECT_ID` is set. **Still unknown:** whether
-  production sets that id, and whether Clarity honours the attribute on every element (browser-side; a
-  replay has to be watched). **Not covered by the mask:** attributes. The signed-in nav chip's `title`
-  carries the email, and a Clarity replay of attribute values is unverified. Masking blanks text only.
+  `privacy.html` says so, and only when `CLARITY_PROJECT_ID` is set. **Measured 2026-12-11 (#1774):**
+  `/`, `/panchang?city=Delhi`, `/ask?q=test`, `/muhurat` and `/matching` on production all rendered
+  `clarity: ""` (`ga4: "G-YFBCN0PP8C"`) in `window.BHAGYA_ANALYTICS_CONFIG`, so **Clarity is not loaded
+  in production**: the id comes from env `CLARITY_PROJECT_ID` (`routes/deps.py:381`, `base.html:127`)
+  and `analytics.js` loads Clarity only if `cfg.clarity` is set. **Still unknown**, and moot while the
+  id is unset: whether Clarity honours the attribute on every element (browser-side; a replay has to be
+  watched). **Not covered by the mask:** attributes. The signed-in nav chip's `title` carries the email,
+  and a Clarity replay of attribute values is unverified. Masking blanks text only.
+  **If the id is ever set** (#1774, #1773): Clarity records the page URL, so `/ask?q=<question>` and
+  `/panchang?city=<place>` would reach a third party, and `data-clarity-mask` masks text, not URLs or
+  attributes. A `base.html` path-conditional `_clarity_id` does NOT work and must not be re-proposed:
+  `hx-boost` keeps the live page and Clarity follows client-side URL changes, so a visitor landing on
+  `/learn/` and then boosting to `/ask?q=` is still recorded. The options are a browser-tested
+  client-side guard in `analytics.js`, a Clarity project-side URL setting (unverified here), or keeping
+  the question out of the URL (a product decision: a proposal for `chief`, not an agent's call).
 - **The access logs record `GET /ask?q=<the question>` and `GET /panchang?city=<city>`.** The uvicorn
   access log and Cloud Run's request log both do. For `/ask` it is not only a hand-typed address:
   `POST /ask` answers with a 303 to `/ask?q=<question>&c=...`, so every question is in the URL of its
