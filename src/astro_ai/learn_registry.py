@@ -771,7 +771,7 @@ ARTICLES: tuple[Article, ...] = (
             '• Rao (Lessons, held) teaches Kala Sarpa as a yoga, calls it highly problematic, and says it usually works to about age 40; BPHS, Phaladeepika etc. are not held, so their silence is unverified\n'
             '• Modern astrologers report themes: obstacles despite effort, career struggles, ancestral karmic burden\n'
             '• Healthy scepticism recommended — do not accept an expensive puja on the strength of Kaal Sarp alone\n'
-            '• Safe remedies (if you feel it applies): Kaal Bhairava worship, Nag Panchami observance, ancestral tarpan'
+            '• Customs some people add (we cite no source that they affect it): Kaal Bhairava worship, Nag Panchami observance, ancestral tarpan'
         ),
         qa_status="qa-passed", qa_date="2026-07-30",
     ),
@@ -2999,7 +2999,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {"q": "How much does Trimbakeshwar Kaal Sarp Puja cost?", "a": "We hold no source for what a Trimbakeshwar puja should cost, so we give no figure. In our view an urgent demand for a large sum is a reason for caution. Go through the temple trust, not touts approaching at the town."},
             {"q": "Is Kaal Sarp Dosh really that serious?", "a": "It's real when all 7 planets are truly between Rahu and Ketu on one semicircle. Check your chart with our free /kaal-sarp-check tool first. Rao, whom we hold, calls the pattern highly problematic and says it usually works to about age 40; it is a specific pattern with named 12 types (Anant, Kulik, Padma, etc.) each with distinct life themes."},
-            {"q": "When is Nag Panchami?", "a": "5th day of the bright half of Shravana month (typically August). Traditional annual serpent-worship day, widely kept for KSD. Fast during the day, offer milk to serpent images at temple, perform Nag Devata puja."},
+            {"q": "When is Nag Panchami?", "a": "5th day of the bright half of Shravana month (typically August). Traditional annual serpent-worship day. Some add it to Kaal Sarp remedies as a custom; we cite no source for that tie. Fast during the day, offer milk to serpent images at temple, perform Nag Devata puja."},
             {"q": "Can I do KSD remedy at home instead of Trimbakeshwar?", "a": "Yes. Regular worship of Rahu's and Ketu's deities (Durga or Narasimha, Ganesha), Nag Panchami observance, silver serpent offering, and Rahu+Ketu Beej mantras done consistently at home are the accessible starting point; Monday Shiva visits are a devotional tradition you may add. We cite no source for any rule on when a Trimbakeshwar pilgrimage is needed; if you choose to go, give it the time to do it well."},
         ),
         llm_summary=(

@@ -598,6 +598,18 @@ _DECLARED: tuple[Festival, ...] = (
             "Pulikali fill the day."
         ),
     ),
+    # verified 2026-12-11 · Drik Panchang, New Delhi — one page per year,
+    # https://www.drikpanchang.com/festivals/raksha-bandhan/raksha-bandhan-date-time.html?year=2026
+    # (and ?year=2027, ?year=2028). Dates 2026-08-28, 2027-08-17, 2028-08-05 match 3 of 3.
+    # Purnima ends 28 Aug 09:48, 17 Aug 12:58 and 5 Aug 13:39 respectively, and Drik's
+    # rakhi window runs from sunrise to that end. Tithi confirmed independently
+    # (pyswisseph, verify_lunar_observances._tithi_idx_at): Purnima prevails at sunrise
+    # on all three dates, which is why the window is the sunrise rule and not aparahna
+    # (Purnima has ended before aparahna on all three). Drik prints no Bhadra times, so
+    # none is claimed. The Drik fetch was a model-summarised read, not raw HTML: a second
+    # reader should re-check the three pages. 2028 is close (Purnima end 13:39 against a
+    # computed aparahna start 13:47), so "ended before aparahna" is definition-sensitive;
+    # "Purnima at sunrise" is not.
     Festival(
         slug="raksha-bandhan",
         name_en="Raksha Bandhan",
@@ -606,7 +618,7 @@ _DECLARED: tuple[Festival, ...] = (
         note_hi="बहन भाई की कलाई पर राखी बाँधती है, प्रेम और आजीवन रक्षा का वचन।",
         dates={2026: "2026-08-28", 2027: "2027-08-17", 2028: "2028-08-05"},
         rule="Shravana Purnima",
-        observance_window="aparahna",
+        observance_window="sunrise, Purnima prevailing",
         significance=(
             "Raksha Bandhan falls on the Shravana full moon. A sister ties a rakhi on her brother's "
             "wrist and he takes up her protection — though the older sense of the raksha sutra is "
@@ -616,9 +628,9 @@ _DECLARED: tuple[Festival, ...] = (
             "otherwise goes unspoken all year."
         ),
         observance=(
-            "The tying is done in the aparahna hours and, importantly, only after bhadra has ended — "
-            "a bhadra-period tying is traditionally avoided, so the almanac's window matters more "
-            "here than for most festivals. The sister performs aarti, applies tilak, ties the thread "
+            "Almanacs advise against tying the thread during bhadra, so the tying window they "
+            "print starts once it has ended; on these dates it runs from sunrise to the end of "
+            "Purnima. By common practice, the sister performs aarti, applies tilak, ties the thread "
             "on the right wrist and feeds him something sweet; he gives a gift in return. Many "
             "sisters keep a light fast until the rakhi is tied."
         ),
@@ -831,13 +843,13 @@ _DECLARED: tuple[Festival, ...] = (
         observance=(
             "By common practice, tarpan with water, black sesame and kusha grass is "
             "offered facing south in the afternoon (aparahna) hours, on the tithi "
-            "belonging to each ancestor. Pind daan of rice follows where the "
-            "family keeps it. Portions are set aside for the crow, the cow, the dog and the "
-            "fire before the household eats, and a brahmana or a guest is fed and given "
-            "cloth. Many also keep restraints through the fortnight — no marriage, griha "
+            "belonging to each ancestor. By the same practice, families that keep it also "
+            "give pind of rice, set aside portions for the crow, the cow, the dog and the "
+            "fire before eating, and feed a brahmana or a guest. Many also keep "
+            "restraints through the fortnight — no marriage, griha "
             "pravesh, new vehicle or major purchase, no new venture; onion, garlic and "
             "non-vegetarian food are set aside; hair and nails are left uncut. "
-            "None of this is mourning — it is a debt being paid on time."
+            "None of this is mourning."
         ),
         # A period marker, not a day. It must never outrank a named single-day
         # observance it lands beside, and in particular must not displace
@@ -871,9 +883,9 @@ _DECLARED: tuple[Festival, ...] = (
         observance=(
             "By common practice, tarpan is offered with water, black sesame and kusha "
             "grass, facing south, in the afternoon (aparahna) hours. "
-            "Pind daan of rice follows. Portions are set aside for the crow, the cow, the "
-            "dog and the fire before anyone in the house eats, and a brahmana or a guest is "
-            "fed and given cloth. Speak the names aloud if you know them. Many who keep "
+            "By the same practice, pind of rice follows, portions are set aside for the crow, "
+            "the cow, the dog and the fire before anyone in the house eats, and a brahmana "
+            "or a guest is fed. Many speak the names aloud when they know them. Many who keep "
             "the fortnight's restraints (no new purchases, no new beginnings) end them "
             "with this day."
         ),
