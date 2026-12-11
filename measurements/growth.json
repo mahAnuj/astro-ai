@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-11T05:48:21Z",
+ "generated_at": "2026-12-11T08:19:37Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-11",
  "today": {
-  "growth": 3,
-  "other": 5,
+  "growth": 4,
+  "other": 6,
   "exempt": 0,
-  "share": 0.375
+  "share": 0.4
  },
  "this_week": {
-  "growth": 14,
-  "other": 14,
+  "growth": 15,
+  "other": 15,
   "exempt": 0,
   "share": 0.5
  },
  "this_month": {
-  "growth": 23,
-  "other": 48,
+  "growth": 24,
+  "other": 49,
   "exempt": 9,
-  "share": 0.324
+  "share": 0.329
  },
  "must_pick_growth": true,
  "days": [
@@ -116,29 +116,50 @@
   },
   {
    "date": "2026-12-11",
-   "growth": 3,
-   "other": 5,
+   "growth": 4,
+   "other": 6,
    "exempt": 0,
-   "share": 0.375
+   "share": 0.4
   }
  ],
  "cycles": [
+  {
+   "run": 48735762484,
+   "started": "2026-12-11T07:22:16Z",
+   "issue": 1779,
+   "title": "festivals slice 4 of #1764: Kaal Sarp, menstruation and pitru claims, and worship-time observance_window values",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1806,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 48723372830,
+   "started": "2026-12-11T05:47:56Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1804,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 48711555109,
    "started": "2026-12-11T04:13:03Z",
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1804,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48688087497,
@@ -556,26 +577,6 @@
    "outcome": "shipped",
    "pr": 1718,
    "agents": null
-  },
-  {
-   "run": 47512083073,
-   "started": "2026-12-05T10:58:52Z",
-   "issue": 1712,
-   "title": "QA follow-up: workflow-runs crawl has 2.7% margin under RUNS_SECONDS (PR #1711)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1717,
-   "agents": null
-  },
-  {
-   "run": 47505213023,
-   "started": "2026-12-05T09:37:34Z",
-   "issue": 1712,
-   "title": "QA follow-up: workflow-runs crawl has 2.7% margin under RUNS_SECONDS (PR #1711)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1717,
-   "agents": null
   }
  ],
  "goals": {
@@ -960,16 +961,16 @@
   "ga4_new_users_28d": 865,
   "ga4_sessions_28d": 1038,
   "objective_top5": 2,
-  "growth_share_today": 0.375,
+  "growth_share_today": 0.4,
   "growth_share_week": 0.5,
-  "growth_share_month": 0.324
+  "growth_share_month": 0.329
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-11",
-   "progress": 0.625,
-   "detail": "3 of 8 cycles on growth, target 60%",
+   "progress": 0.667,
+   "detail": "4 of 10 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {

@@ -1,45 +1,21 @@
 {
- "generated_at": "2026-12-11T05:55:46Z",
+ "generated_at": "2026-12-11T08:28:22Z",
  "window_hours": 48,
  "latest": {
-  "workflow": "agent-work",
-  "run": 48711555109,
-  "at": "2026-12-11T04:13:03Z",
-  "five_hour": 0.2,
-  "seven_day": 0.94,
-  "status": "allowed_warning",
+  "workflow": "agent-prioritise",
+  "run": 48743806526,
+  "at": "2026-12-11T08:19:34Z",
+  "five_hour": 0.23,
+  "seven_day": 0.03,
+  "status": "allowed",
   "resets": {
-   "five_hour": 1796970600,
-   "seven_day": 1796968800
+   "five_hour": 1796988600,
+   "seven_day": 1797573600
   }
  },
  "peak_seven_day": 0.94,
  "rejected_runs": [],
  "readings": [
-  {
-   "workflow": "agent-work",
-   "run": 48656121025,
-   "at": "2026-12-10T21:52:00Z",
-   "five_hour": 0.03,
-   "seven_day": 0.9,
-   "status": "allowed_warning",
-   "resets": {
-    "five_hour": 1796952600,
-    "seven_day": 1796968800
-   }
-  },
-  {
-   "workflow": "agent-work",
-   "run": 48675195572,
-   "at": "2026-12-10T23:44:07Z",
-   "five_hour": 0.21,
-   "seven_day": 0.91,
-   "status": "allowed_warning",
-   "resets": {
-    "five_hour": 1796952600,
-    "seven_day": 1796968800
-   }
-  },
   {
    "workflow": "agent-work",
    "run": 48688087497,
@@ -62,6 +38,42 @@
    "resets": {
     "five_hour": 1796970600,
     "seven_day": 1796968800
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 48723372830,
+   "at": "2026-12-11T05:47:56Z",
+   "five_hour": 0.21,
+   "seven_day": 0.94,
+   "status": "allowed_warning",
+   "resets": {
+    "five_hour": 1796970600,
+    "seven_day": 1797573600
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 48735762484,
+   "at": "2026-12-11T07:22:16Z",
+   "five_hour": 0.21,
+   "seven_day": 0.03,
+   "status": "allowed",
+   "resets": {
+    "five_hour": 1796988600,
+    "seven_day": 1797573600
+   }
+  },
+  {
+   "workflow": "agent-prioritise",
+   "run": 48743806526,
+   "at": "2026-12-11T08:19:34Z",
+   "five_hour": 0.23,
+   "seven_day": 0.03,
+   "status": "allowed",
+   "resets": {
+    "five_hour": 1796988600,
+    "seven_day": 1797573600
    }
   }
  ]

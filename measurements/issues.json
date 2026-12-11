@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T05:47:45Z",
+  "generated_at": "2026-12-11T08:18:44Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 151,
+  "open": 152,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 58,
+    "UNCLASSIFIED": 59,
     "INFRA": 14,
     "OPS": 12,
     "REDESIGN": 10,
@@ -33,7 +33,7 @@
   },
   "by_type": {
     "untyped": 46,
-    "bug": 35,
+    "bug": 36,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
@@ -43,10 +43,27 @@
     "unset": 92,
     "medium": 23,
     "high": 22,
-    "low": 14
+    "low": 15
   },
   "blocked": 10,
   "rows": [
+    {
+      "number": 1807,
+      "title": "QA follow-up: minor items from PR #1806",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-11T08:17:25Z",
+      "updated": "2026-12-11T08:17:25Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1800,
       "title": "QA follow-up: minor items from PR #1799",
@@ -137,9 +154,13 @@
       "area": "UNCLASSIFIED",
       "type": "untyped",
       "priority": "unset",
-      "labels": [],
+      "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
+      ],
       "created": "2026-12-09T22:12:53Z",
-      "updated": "2026-12-09T22:13:09Z",
+      "updated": "2026-12-11T08:18:00Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -204,7 +225,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-11T04:21:53Z",
+      "updated": "2026-12-11T06:13:18Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1112,7 +1133,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-11T02:22:36Z",
+      "updated": "2026-12-11T05:47:59Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2486,9 +2507,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-11T05:47:45Z",
+    "generated_at": "2026-12-11T08:18:44Z",
     "window_days": 28,
-    "open_now": 151,
+    "open_now": 152,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2881,11 +2902,13 @@
       },
       {
         "date": "2026-12-11",
-        "opened": 0,
+        "opened": 1,
         "closed": 0,
-        "net": 0,
-        "open_end": 151,
-        "opened_by": {},
+        "net": 1,
+        "open_end": 152,
+        "opened_by": {
+          "loop": 1
+        },
         "closed_by": {}
       }
     ],
@@ -4272,8 +4295,8 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 32,
-          "median_h": 1.4,
+          "merged": 33,
+          "median_h": 1.2,
           "p90_h": 5.8,
           "max_h": 160.3,
           "slowest": [
@@ -4373,7 +4396,7 @@
           ]
         },
         "28d": {
-          "merged": 294,
+          "merged": 295,
           "median_h": 0.6,
           "p90_h": 6.6,
           "max_h": 160.3,
@@ -4652,25 +4675,25 @@
         },
         {
           "date": "2026-12-11",
-          "merged": 1,
+          "merged": 2,
           "median_h": 1.4,
           "max_h": 1.4
         }
       ],
       "open": [
         {
-          "number": 1804,
-          "title": "Vat Savitri Vrat 2027 /learn page (slice 8 of #1749)",
-          "age_h": 0.6,
-          "waiting_on": "gates / QA",
+          "number": 1806,
+          "title": "Festival copy slice 4: Kaal Sarp, menstruation, pitru claims; six windows as date selector",
+          "age_h": 0.1,
+          "waiting_on": "merge",
           "why": {
-            "reason": "0.6h waiting for gates to start; 4 pushes",
-            "primary": "no_gates",
+            "reason": "no single wait stood out",
+            "primary": "other",
             "hours": {
-              "no_gates": 0.6
+              "no_gates": 0.1
             },
             "qa_fails": 0,
-            "pushes": 4
+            "pushes": 1
           }
         }
       ]
