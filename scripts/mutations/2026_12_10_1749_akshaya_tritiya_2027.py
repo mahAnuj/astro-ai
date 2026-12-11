@@ -9,9 +9,12 @@ a reason, a list of gifts, a regional split, a Saturn link, a banned word such a
 LLM path opened, an inbound or outbound link removed) and names the test in
 tests/test_akshaya_tritiya_2027_claims.py (or tests/test_hanuman_jayanti_2027_claims.py for the Hanuman
 page's inbound sentence) that must go red. Written with the page so the gate is proven able to fail, not
-assumed. This entry is the LAST Article in the registry, so its LLM-path anchor ends at `def all_articles`.
-The Hanuman time-window FAQ row is word for word the same answer as this entry's, so the registry FAQ row
-here is anchored on the Akshaya-only tail before it."""
+assumed. This entry is no longer the last Article (Vat Savitri Vrat 2027 follows it, slice 8), so its
+LLM-path row was re-anchored to end at the next Article's slug, as Hanuman's was; the new Vat Savitri file
+(2026_12_11_1749_vat_savitri_2027.py) now owns the `def all_articles` anchor. The Hanuman time-window FAQ
+row is word for word the same answer as this entry's, so the registry FAQ row here is anchored on the
+Akshaya-only tail before it. The slice-8 inbound sentence on this page is pinned by
+test_at_page_links_vat_savitri_on_words and has its own row below."""
 
 _T = "src/astro_ai/templates/learn/akshaya-tritiya-2027.html"
 _HT = "src/astro_ai/templates/learn/hanuman-jayanti-2027.html"
@@ -32,6 +35,7 @@ _FAQ = "test_at_faqs_state_the_registry_date_and_the_no_window_answer"
 _LINKS = "test_at_page_links_the_hub_the_panchang_and_hanuman_and_nothing_electional"
 _LLM = "test_at_entry_stays_out_of_the_llm_path"
 _INBOUND = "test_at_hanuman_page_links_to_this_one_on_words"
+_VAT_SENT = "test_at_page_links_vat_savitri_on_words"
 
 _CB = "(Drik Panchang, New Delhi)</strong>"
 _STANDING = ("These are customs, described as they are kept, and this page makes no claim about "
@@ -273,12 +277,17 @@ MUTATIONS = [
      _SEO),
     ("#1749 akshaya-tritiya: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Akshaya Tritiya 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"vat-savitri-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Akshaya Tritiya 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"vat-savitri-2027\"",
      _LLM),
     ("#1749 akshaya-tritiya: the Hanuman Jayanti 2027 page loses its link to the new page",
      _HT,
      "For the third tithi of the next bright fortnight, read <a href=\"/learn/akshaya-tritiya-2027/\">Akshaya Tritiya 2027</a>.",
      "For the third tithi of the next bright fortnight, read Akshaya Tritiya 2027.",
      _INBOUND),
+    ("#1749 akshaya-tritiya: the page loses its link to the Vat Savitri Vrat 2027 page",
+     _T,
+     "For the new moon of the next waning fortnight, read <a href=\"/learn/vat-savitri-2027/\">Vat Savitri Vrat 2027</a>.",
+     "For the new moon of the next waning fortnight, read Vat Savitri Vrat 2027.",
+     _VAT_SENT),
 ]
