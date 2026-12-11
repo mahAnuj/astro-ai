@@ -9,10 +9,12 @@
 On main the issue's repro `grep -n -i -E 'Kaal Sarp|prayaschitta|pitrs are near|kutup' src/astro_ai/festival_registry.py`
 printed 7 lines (nag-panchami "prescribed for Kaal Sarp yoga and for Rahu-Ketu remedies"; rishi-panchami
 "prayaschitta vrat ... menstruation ... older codes"; pitru-paksha "the pitrs are near", the "kutup muhurat"
-window and body; mahalaya-amavasya the same two). After: 0 lines. `grep -rn -i kutup` over `src/`, `tests/`,
-`scripts/` (excluding the mutation table) also prints 0, which needed `tests/festival_dates_expected.json`
-to move in the same commit (its two `aparahna (kutup muhurat)` values, pinned equal to the registry by
-`test_each_observance_window_matches_the_expected_table`).
+window and body; mahalaya-amavasya the same two). After: 0 lines. `grep -rn -i kutup src tests scripts | grep -v
+scripts/mutations` prints 5 lines, all in `tests/test_festival_copy_1779.py` (the banned-word list and its
+docstring, L7, L10, L42, L45, L127 on main at `b5fe2bf1`); `src/`, the registry and
+`tests/festival_dates_expected.json` print 0. The 0 in the JSON needed it to move in the same commit (its two
+`aparahna (kutup muhurat)` values, pinned equal to the registry by
+`test_each_observance_window_matches_the_expected_table`). (Corrected from "also prints 0", #1807 item 1.)
 
 Wording is the astro-auditor's (ruling on #1779, section 1), applied as written, with these engineer-chosen
 edges the auditor left open:
