@@ -126,6 +126,17 @@ the 413 taught us about.
       label after "phase" that is not written in vedic_reference.md Sec 2.1-2.2.
       Imports chart.py (needs swisseph, no ephemeris files), unlike Gates 1-7.
 
+  Gate 9 - a /learn page may not point at a practice it has no heading for.
+      #464: Gate 7 asks "does this string appear?"; QA pasted "monthly service
+      is sufficient" onto a page with no service section and it stayed green,
+      because the defect is a RELATION (this text -> a section of its page).
+      Two constructions, a closed phrase list: a POINTER ("the puja described
+      above") and a SUFFICIENCY claim ("a monthly service is sufficient"). The
+      referent must be an <h2>-<h4> heading of the same article, never a body
+      word (the Ketu page says "worldly service" and has no service section).
+      FAQ answers are scanned too: they render in the accordion and again in
+      the FAQPage JSON-LD. Recall is exactly the listed constructions.
+
 Exit 0 = PASS, 1 = FAIL. No network, no API key, no ephemeris files — it reads
 the tree (and Gate 8 imports chart.py), so it runs anywhere and belongs in the
 `verify_*` sweep.
@@ -1966,6 +1977,130 @@ def gate_8_sade_sati_phase_names(prompt_lines=None, panel_titles=None, reference
     return ok
 
 
+# --- Gate 9 ------------------------------------------------------------------
+# #464. A reference to a practice "on this page" needs a heading on this page that
+# names it. Not `remedies` / `practices` (the page's own subject, in every heading, so
+# they find a referent trivially) and not `path` / `service` / `gem` as pointer nouns
+# (ordinary words: "career path below", "government service").
+_PRACTICE_NOUNS = ("puja", "pooja", "havan", "homa", "yajna", "yagya", "anushthan",
+                   "mantra", "japa", "jaap", "stotra", "vrat", "fast", "daan",
+                   "donation", "yantra", "ritual", "chalisa")
+# `service` is safe only after a frequency: "monthly service" cannot be government service.
+_FREQ_EXTRA_NOUNS = ("service", "fasting", "recitation")
+_POINT_WORDS = r"above|earlier|below|later|on\s+this\s+page|in\s+this\s+(?:page|article|guide)"
+_FREQUENCIES = r"monthly|weekly|daily|yearly|annual|fortnightly|one-time|single|once-a-\w+"
+_SUFFICIENCY_WORDS = "sufficient|enough|adequate"
+_PRACTICE_RE = "(?:" + "|".join(_PRACTICE_NOUNS) + ")s?"
+_FREQ_NOUN_RE = "(?:" + "|".join(_PRACTICE_NOUNS + _FREQ_EXTRA_NOUNS) + ")s?"
+_WORD = r"(?:[\w\'\u2019-]+\s+)"
+_POINTER_RE = (
+    rf"\b(?:(?:the|this|that|these|those|our)\s+|see\s+(?:the\s+)?){_WORD}{{0,2}}?"
+    rf"(?P<noun>{_PRACTICE_RE})(?:\s+(?:section|list|table|box|note))?"
+    r"(?:\s+(?:described|mentioned|listed|outlined|given|explained|covered|detailed|discussed))?"
+    rf"\s+(?P<point>{_POINT_WORDS})\b")
+_SUFFICIENCY_RE = (
+    rf"\b(?:{_FREQUENCIES})\s+{_WORD}?(?P<noun>{_FREQ_NOUN_RE})\s+"
+    rf"(?:(?:is|are|will\s+be|would\s+be|should\s+be)\s+)?(?:{_SUFFICIENCY_WORDS})\b")
+_NOUN_ALIASES = {"pooja": "puja", "jaap": "japa", "yagya": "yajna"}
+
+
+def _gate9_norm(word: str) -> str:
+    word = word.lower()
+    for alias, canon in _NOUN_ALIASES.items():
+        word = word.replace(alias, canon)
+    return word
+
+
+def learn_pages(root: Path | None = None):
+    """[(slug, where, blanked text, [(offset, heading text)])] for every /learn template.
+
+    Headings come from the RAW html; `_blank_tags` keeps the length, so a heading's
+    offset is also its offset in the blanked text the phrases are matched in.
+    """
+    root = root or SRC
+    pages = []
+    for path in sorted((root / "templates" / "learn").glob("*.html")):
+        raw = path.read_text(encoding="utf-8")
+        headings = [(m.start(), re.sub(r"<[^>]*>", " ", m.group(2)).lower())
+                    for m in re.finditer(r"<h([234])\b[^>]*>(.*?)</h\1>", raw, re.S | re.I)]
+        pages.append((path.stem, f"templates/learn/{path.name}:1", _blank_tags(raw), headings))
+    return pages
+
+
+def learn_faq_strings(root: Path | None = None):
+    """[(slug, where, text)] for every FAQ question and answer in learn_registry.py.
+
+    The answer is rendered in the accordion and in the FAQPage JSON-LD (#464), so
+    both strings of each pair are read, each with the slug of its own article.
+    """
+    root = root or SRC
+    tree = ast.parse((root / "learn_registry.py").read_text(encoding="utf-8"))
+    out = []
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Call) and getattr(node.func, "id", None) == "Article"):
+            continue
+        kw = {k.arg: k.value for k in node.keywords}
+        slug, faqs = kw.get("slug"), kw.get("faqs")
+        if not (isinstance(slug, ast.Constant) and isinstance(faqs, (ast.Tuple, ast.List))):
+            continue
+        for item in faqs.elts:
+            if not isinstance(item, ast.Dict):
+                continue
+            for key, val in zip(item.keys, item.values):
+                if (isinstance(key, ast.Constant) and key.value in ("q", "a")
+                        and isinstance(val, ast.Constant) and isinstance(val.value, str)):
+                    out.append((slug.value, f"learn_registry.py:{val.lineno}", val.value))
+    return out
+
+
+def _has_referent(noun: str, point: str, start: int, end: int, headings, anywhere: bool) -> bool:
+    stem = _gate9_norm(noun)[:4]
+    point = re.sub(r"\s+", " ", point.lower())
+    if anywhere or point not in ("above", "earlier", "below", "later"):
+        near = [h for _, h in headings]
+    elif point in ("above", "earlier"):
+        near = [h for off, h in headings if off < start]
+    else:
+        near = [h for off, h in headings if off > end]
+    return any(stem in _gate9_norm(h) for h in near)
+
+
+def gate_9_no_dangling_page_references(pages=None, faqs=None) -> bool:
+    """`pages` is [(slug, where, text, headings)], `faqs` [(slug, where, text)]; default is the
+    real tree. The parameters let the test and `mutate_behaviour_suite.py` feed a re-broken one."""
+    print("Gate 9 - a /learn page names no practice it has no heading for (#464)")
+    pages = list(learn_pages() if pages is None else pages)
+    faqs = list(learn_faq_strings() if faqs is None else faqs)
+    ok = True
+    by_slug = {slug: headings for slug, _, _, headings in pages}
+    orphans = sorted({slug for slug, _, _ in faqs} - set(by_slug))
+    if not pages or not faqs or orphans:
+        ok = False
+        _fail(f"scanned {len(pages)} pages and {len(faqs)} FAQ strings, FAQ slugs with no "
+              f"page: {orphans} - this gate is checking nothing there (an empty or moved "
+              f"tree must fail, not pass)")
+    units = [(slug, where, text, headings, False) for slug, where, text, headings in pages]
+    units += [(slug, where, text, by_slug.get(slug, []), True) for slug, where, text in faqs]
+    checked = 0
+    for slug, where, text, headings, anywhere in units:
+        path, _, base = where.rpartition(":")
+        for pattern in (_POINTER_RE, _SUFFICIENCY_RE):
+            for m in re.finditer(pattern, text, flags=re.IGNORECASE):
+                checked += 1
+                point = m.groupdict().get("point") or ""
+                if _has_referent(m.group("noun"), point, m.start(), m.end(), headings, anywhere):
+                    continue
+                ok = False
+                line = int(base) + text.count("\n", 0, m.start())
+                _fail(f"{path}:{line} matched {' '.join(m.group(0).split())[:60]!r} - refers to "
+                      f"a {_gate9_norm(m.group('noun'))} on this page, which has no heading naming it")
+    if ok:
+        print(f"  ok    {len(pages)} pages, {len(faqs)} FAQ strings, {checked} referring "
+              f"phrases checked: each has a heading on its page")
+    return ok
+
+
+
 def main() -> int:
     if not PROMPT.exists():
         print(f"FAIL: {PROMPT} does not exist")
@@ -1981,6 +2116,7 @@ def main() -> int:
         gate_6_no_retired_claims_in_summaries(),
         gate_7_no_retired_claims_on_reader_surfaces(),
         gate_8_sade_sati_phase_names(),
+        gate_9_no_dangling_page_references(),
     ]
     print()
     if all(results):
