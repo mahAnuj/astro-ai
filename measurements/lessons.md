@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-12T02:44:01Z)
+# Lessons — last 30 days (generated 2026-12-12T04:47:04Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -30,12 +30,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 56
 - reverted commits on main: 0
 - failed verify-production runs: 13
-- ops findings now: 1
-  - [amber] cycle-tokens: Claude tokens per merged PR rose 52% in 7d
+- ops findings now: 0
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 27, UNSCOREABLE 5
+counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 14, PENDING 27, UNSCOREABLE 5
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
@@ -46,6 +45,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 27, UNSCOREABLE 5
 - #553: HIT — HIT on the number, weakly attributable
 - #570: HIT — HIT on the presence test; the "received a click" denominator is unmeasured
 - #685: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — and not a pass
+- #735: OTHER — MET — the tag no longer boots on admin pages
 - #782: OTHER — MET
 - #835: PENDING — pending — scoreable from 2026-12-14
 - #843: UNSCOREABLE — not scoreable from GA4/GSC
@@ -72,6 +72,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 27, UNSCOREABLE 5
 - #1325: PENDING — pending — scoreable from 2026-12-22
 - #1336: PENDING — pending — scoreable from 2026-12-22
 - #1400: OTHER — delivered; re-crawl of the ten largest pages is 6 of 10 on the 2026-11-26 capture
+- #1408: OTHER — MET
 - #1409: OTHER — MET
 - #1411: PENDING — pending — scoreable from 2026-12-24
 - #1416: PENDING — pending — scoreable from 2026-12-24

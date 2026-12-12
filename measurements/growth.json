@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-12T02:35:19Z",
+ "generated_at": "2026-12-12T04:39:17Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-12",
  "today": {
   "growth": 2,
-  "other": 4,
+  "other": 7,
   "exempt": 0,
-  "share": 0.333
+  "share": 0.222
  },
  "this_week": {
   "growth": 18,
-  "other": 26,
+  "other": 29,
   "exempt": 0,
-  "share": 0.409
+  "share": 0.383
  },
  "this_month": {
   "growth": 27,
-  "other": 60,
+  "other": 63,
   "exempt": 9,
-  "share": 0.31
+  "share": 0.3
  },
  "must_pick_growth": true,
  "days": [
@@ -117,23 +117,62 @@
   {
    "date": "2026-12-12",
    "growth": 2,
-   "other": 4,
+   "other": 7,
    "exempt": 0,
-   "share": 0.333
+   "share": 0.222
   }
  ],
  "cycles": [
+  {
+   "run": 48928128143,
+   "started": "2026-12-12T03:58:51Z",
+   "issue": 1560,
+   "title": "QA follow-up: minor items from PR #1558",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1832,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 48927121240,
+   "started": "2026-12-12T03:47:52Z",
+   "issue": 1828,
+   "title": "liveness: dispatch the agent-merge sweep soon after QA PASS, not 6h after (dead labeled leg, #1687)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1830,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 48918282612,
+   "started": "2026-12-12T02:17:46Z",
+   "issue": 1828,
+   "title": "liveness: dispatch the agent-merge sweep soon after QA PASS, not 6h after (dead labeled leg, #1687)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1830,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 48913203570,
    "started": "2026-12-12T01:30:06Z",
    "issue": 1825,
    "title": "Gate 7 family C: the Hanuman 'popular/folk' exemption is a keyword check a self-contradicting sentence can satisfy (split from #464)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1826,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48903588308,
@@ -141,7 +180,7 @@
    "issue": 1825,
    "title": "Gate 7 family C: the Hanuman 'popular/folk' exemption is a keyword check a self-contradicting sentence can satisfy (split from #464)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1826,
    "agents": null
   },
@@ -151,7 +190,7 @@
    "issue": 464,
    "title": "Gate 7 cannot catch an FAQ naming a practice its page lacks \u2014 QA pasted the fixed defect back and the gate stayed green (#398 F2)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1823,
    "agents": null
   },
@@ -176,7 +215,7 @@
    "issue": 464,
    "title": "Gate 7 cannot catch an FAQ naming a practice its page lacks \u2014 QA pasted the fixed defect back and the gate stayed green (#398 F2)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1823,
    "agents": null
   },
@@ -528,43 +567,6 @@
    "class": "growth",
    "outcome": "shipped",
    "pr": 1775,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 48345403218,
-   "started": "2026-12-09T16:09:24Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1775,
-   "agents": null
-  },
-  {
-   "run": 48252741679,
-   "started": "2026-12-09T07:31:36Z",
-   "issue": 1771,
-   "title": "privacy: 129 GA4 events in 2026-11-09..12-06 carry the /ask question (q=) in page_location, 87 distinct URLs, after #801 \u2014 date split unknown",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1773,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 48235169382,
-   "started": "2026-12-09T05:19:46Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1769,
    "agents": {
     "qa": 1
    }
@@ -952,22 +954,22 @@
   "ga4_new_users_28d": 886,
   "ga4_sessions_28d": 1064,
   "objective_top5": 2,
-  "growth_share_today": 0.333,
-  "growth_share_week": 0.409,
-  "growth_share_month": 0.31
+  "growth_share_today": 0.222,
+  "growth_share_week": 0.383,
+  "growth_share_month": 0.3
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-12",
-   "progress": 0.555,
-   "detail": "2 of 6 cycles on growth, target 60%",
+   "progress": 0.37,
+   "detail": "2 of 9 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W50",
-   "progress": 0.95,
+   "progress": 0.933,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -978,8 +980,8 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.409,
-     "progress": 1.0,
+     "current": 0.383,
+     "progress": 0.915,
      "basis": "growth_share_week"
     },
     {
@@ -1240,6 +1242,7 @@
   1638,
   1714,
   1749,
-  1791
+  1791,
+  1834
  ]
 }

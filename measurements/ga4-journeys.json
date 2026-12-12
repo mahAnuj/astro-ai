@@ -3,27 +3,27 @@
   "property": "543505751",
   "mode": "journeys",
   "window": [
-    "2026-11-11",
-    "2026-12-08"
+    "2026-11-12",
+    "2026-12-09"
   ],
   "dimensions": [
     "landingPage",
     "eventName"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "row_count": 80,
+  "row_count": 82,
   "truncated": false,
-  "landing_count": 24,
+  "landing_count": 25,
   "event_totals": {
-    "tool_submitted": 181,
+    "tool_submitted": 188,
     "kundli_generated": 57,
     "matching_completed": 7,
-    "numerology_completed": 5,
-    "muhurat_searched": 38,
+    "numerology_completed": 6,
+    "muhurat_searched": 41,
     "dosha_check_completed": 5,
     "ask_answered": 108,
     "subscribe_completed": 0,
-    "cta_click": 33
+    "cta_click": 32
   },
   "events": {
     "tool_submitted": {
@@ -67,8 +67,8 @@
     {
       "landing": "/",
       "event": "tool_submitted",
-      "sessions": 20,
-      "event_count": 60
+      "sessions": 22,
+      "event_count": 62
     },
     {
       "landing": "/",
@@ -79,20 +79,20 @@
     {
       "landing": "/muhurat/griha-pravesh",
       "event": "tool_submitted",
-      "sessions": 18,
-      "event_count": 33
+      "sessions": 19,
+      "event_count": 35
     },
     {
       "landing": "/muhurat/griha-pravesh",
       "event": "muhurat_searched",
-      "sessions": 18,
-      "event_count": 32
+      "sessions": 19,
+      "event_count": 34
     },
     {
       "landing": "/",
       "event": "kundli_generated",
-      "sessions": 13,
-      "event_count": 21
+      "sessions": 15,
+      "event_count": 23
     },
     {
       "landing": "/learn/career-during-sade-sati",
@@ -167,18 +167,6 @@
       "event_count": 5
     },
     {
-      "landing": "/learn/career-during-sade-sati",
-      "event": "cta_click",
-      "sessions": 5,
-      "event_count": 5
-    },
-    {
-      "landing": "/learn/career-during-sade-sati",
-      "event": "kundli_generated",
-      "sessions": 4,
-      "event_count": 5
-    },
-    {
       "landing": "/learn/chronic-health-issues-kundli",
       "event": "cta_click",
       "sessions": 3,
@@ -203,6 +191,18 @@
       "event_count": 5
     },
     {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "cta_click",
+      "sessions": 4,
+      "event_count": 4
+    },
+    {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "kundli_generated",
+      "sessions": 3,
+      "event_count": 4
+    },
+    {
       "landing": "/learn/mars-remedies",
       "event": "tool_submitted",
       "sessions": 1,
@@ -224,6 +224,30 @@
       "landing": "/learn/sade-sati",
       "event": "kundli_generated",
       "sessions": 2,
+      "event_count": 4
+    },
+    {
+      "landing": "/muhurat",
+      "event": "muhurat_searched",
+      "sessions": 2,
+      "event_count": 4
+    },
+    {
+      "landing": "/muhurat",
+      "event": "tool_submitted",
+      "sessions": 2,
+      "event_count": 4
+    },
+    {
+      "landing": "/numerology",
+      "event": "numerology_completed",
+      "sessions": 4,
+      "event_count": 4
+    },
+    {
+      "landing": "/numerology",
+      "event": "tool_submitted",
+      "sessions": 4,
       "event_count": 4
     },
     {
@@ -266,36 +290,6 @@
       "landing": "/learn/mercury-remedies",
       "event": "ask_answered",
       "sessions": 1,
-      "event_count": 3
-    },
-    {
-      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
-      "event": "kundli_generated",
-      "sessions": 2,
-      "event_count": 3
-    },
-    {
-      "landing": "/muhurat",
-      "event": "muhurat_searched",
-      "sessions": 1,
-      "event_count": 3
-    },
-    {
-      "landing": "/muhurat",
-      "event": "tool_submitted",
-      "sessions": 1,
-      "event_count": 3
-    },
-    {
-      "landing": "/numerology",
-      "event": "numerology_completed",
-      "sessions": 3,
-      "event_count": 3
-    },
-    {
-      "landing": "/numerology",
-      "event": "tool_submitted",
-      "sessions": 3,
       "event_count": 3
     },
     {
@@ -443,6 +437,24 @@
       "event_count": 1
     },
     {
+      "landing": "/learn/magha-nakshatra",
+      "event": "cta_click",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/magha-nakshatra",
+      "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/magha-nakshatra",
+      "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
       "landing": "/learn/manglik-dosh",
       "event": "ask_answered",
       "sessions": 1,
@@ -498,7 +510,7 @@
     },
     {
       "landing": "/learn/rahu-mahadasha-ketu-antardasha",
-      "event": "cta_click",
+      "event": "kundli_generated",
       "sessions": 1,
       "event_count": 1
     },
