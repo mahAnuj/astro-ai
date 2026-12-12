@@ -25,7 +25,12 @@ Every conflict resolved by hand on 2026-10-20 — across #412, #418, #419 and
 
   scripts/mutate_behaviour_suite.py  both sides' mutation rows. UNION, never
                                      drop: `verify_no_relaxation.py` fails on a
-                                     falling row count, and it is right to.
+                                     falling row count, and it is right to. A
+                                     line-wise union is only valid over WHOLE
+                                     rows, so each hunk side must be whole
+                                     5-tuple rows, the result is validated as a
+                                     table of 5-tuples, and a conflict that fell
+                                     inside one row is refused (#460).
 
   scripts/verify_behaviour.py        EXPECTED_TESTS is an absolute BACKSTOP that
                                      PRs no longer edit (#446), so a conflict
@@ -60,14 +65,15 @@ EXIT CODES, so a caller can route on them:
   0  merged, every check green. Pushed if --push was given.
   1  merged, but a check failed. The merge is left in the working tree with its
      commit NOT made, so an agent or a human can look at what the merge broke.
-  2  refused: a conflict outside the three mechanical classes. Merge aborted,
-     tree restored.
+  2  refused: a conflict outside the three mechanical classes, or one that falls
+     INSIDE a single mutation row (#460). Merge aborted, tree restored.
   3  could not run: dirty tree, detached HEAD, no such branch, git failure.
   4  nothing to do: already up to date.
 """
 from __future__ import annotations
 
 import argparse
+import ast
 import re
 import subprocess
 import sys
@@ -82,6 +88,11 @@ MECHANICAL = ("ARCHITECTURE.md",
               "scripts/verify_behaviour.py")
 
 _DATED_ROW = re.compile(r"^\| 20\d\d-\d\d-\d\d ")
+
+
+class Refused(RuntimeError):
+    """A conflict this script must not resolve. A subclass of RuntimeError so one
+    `except` in main() also covers the malformed-hunk error from hunks()."""
 
 
 def git(*args: str, check: bool = True) -> str:
@@ -159,11 +170,75 @@ def resolve_union_dated(text: str, mark: str) -> str:
     return text
 
 
+def _require_whole_rows(side: str, who: str, line: int) -> None:
+    """Refuse a conflict hunk side that is not made of WHOLE 5-tuple rows (#460).
+
+    The union below concatenates the two sides line by line, which is only valid
+    when each side is a run of complete rows. A conflict inside one row -- or
+    inside one implicit-concatenated string of a row, where the halves are string
+    constants and the union still yields a well-formed 5-tuple with a garbage
+    anchor -- is caught here, because the post-union width check cannot see it.
+    An empty side is fine."""
+    try:
+        elts = ast.parse("[" + side + "]", mode="eval").body.elts
+    except SyntaxError:
+        elts = None
+    if elts is not None and all(isinstance(e, ast.Tuple) and len(e.elts) == 5 for e in elts):
+        return
+    label = None
+    if elts:
+        label = next((n.value for n in ast.walk(elts[0])
+                      if isinstance(n, ast.Constant) and isinstance(n.value, str)), None)
+    where = repr(label) if label is not None else f"line {line}"
+    raise Refused(f"the {who} side of the conflict at {where} is not whole 5-tuple "
+                  "rows -- a conflict fell inside one row")
+
+
+def _require_five_tuples(text: str) -> None:
+    """Refuse a resolved mutation table with a row that is not a 5-tuple (#460).
+
+    Defence in depth behind `_require_whole_rows`: whole-row hunks that sit
+    inside an OPEN row still union into a nested or wrong-width row, which
+    `ast.parse` accepts. On 2026-10-20 that made a SEVEN-element row, the row
+    count rose so `verify_no_relaxation.py` passed, and nothing unpacked the
+    table until the anchor pre-flight happened to. This checks the result is a
+    module-level `MUTATIONS` list of 5-tuples, and nothing more.
+    """
+    try:
+        tree = ast.parse(text)
+    except SyntaxError as err:
+        raise Refused("a conflict inside a mutation row left the table "
+                      f"unparseable (line {err.lineno})") from err
+    table = next((n.value for n in tree.body
+                  if isinstance(n, ast.Assign)
+                  and any(isinstance(t, ast.Name) and t.id == "MUTATIONS"
+                          for t in n.targets)), None)
+    if not isinstance(table, (ast.List, ast.Tuple)):
+        raise Refused("the resolved file has no module-level `MUTATIONS = [...]` literal")
+    for row in table.elts:
+        if isinstance(row, ast.Tuple) and len(row.elts) == 5:
+            continue
+        k = len(row.elts) if isinstance(row, ast.Tuple) else "a non-tuple"
+        first = row.elts[0] if isinstance(row, ast.Tuple) and row.elts else None
+        label = first.value if isinstance(first, ast.Constant) and isinstance(first.value, str) else "?"
+        raise Refused(f"mutation row {label!r} (line {row.lineno}) has {k} elements, "
+                      "not 5 -- a conflict fell inside one row")
+
+
 def resolve_union(text: str, mark: str) -> str:
-    """Both sides, in order, nothing dropped. For a mutation table."""
-    for a, m, b, ours, theirs in reversed(hunks(text, mark)):
+    """Both sides, in order, nothing dropped. For a mutation table.
+
+    Each hunk side must be whole 5-tuple rows and the result must be a table of
+    5-tuples; otherwise raises `Refused` rather than writing a malformed row."""
+    found = hunks(text, mark)
+    for a, m, b, ours, theirs in found:
+        line = text.count("\n", 0, a) + 1
+        _require_whole_rows(ours, "ours", line)
+        _require_whole_rows(theirs, "theirs", line)
+    for a, m, b, ours, theirs in reversed(found):
         end = text.index("\n", b + 1) + 1
         text = text[:a] + ours + theirs + text[end:]
+    _require_five_tuples(text)
     return text
 
 
@@ -259,9 +334,21 @@ def main(argv: list[str]) -> int:
     # Git writes `>>>>>>> origin/main` as the closing marker, so the hunk parser
     # is given the ref and prefixes it itself.
     mark = args.base
-    for f in conflicted():
-        p = ROOT / f
-        p.write_text(RESOLVERS[f](p.read_text(), mark))
+    files = conflicted()
+    # Resolve every file IN MEMORY before writing or adding any, so a refusal
+    # never leaves a half-resolved file staged (#460). Before this an exception
+    # here was a raw traceback, exit 1, and a half-merged tree.
+    resolved: dict[str, str] = {}
+    try:
+        for f in files:
+            resolved[f] = RESOLVERS[f]((ROOT / f).read_text(), mark)
+    except RuntimeError as exc:
+        print(f"REFUSED — {f}: {exc}")
+        print("\nResolve that row by hand; this script only unions whole rows.")
+        git("merge", "--abort", check=False)
+        return 2
+    for f in files:
+        (ROOT / f).write_text(resolved[f])
         print(f"  resolved {f}  ({RESOLVERS[f].__name__})")
         git("add", f)
 
