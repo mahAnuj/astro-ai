@@ -70,8 +70,11 @@ def _build_fixtures() -> dict:
 
 
 # Rebuilt for every test by `_fresh_fixtures`; these bindings only make the names exist at import.
-GOOD, UNREADABLE, INT_STARTED, MIXED = (
-    _build_fixtures()[k] for k in ("GOOD", "UNREADABLE", "INT_STARTED", "MIXED"))
+_INITIAL = _build_fixtures()
+GOOD = _INITIAL["GOOD"]
+UNREADABLE = _INITIAL["UNREADABLE"]
+INT_STARTED = _INITIAL["INT_STARTED"]
+MIXED = _INITIAL["MIXED"]
 
 
 @pytest.fixture(autouse=True)
