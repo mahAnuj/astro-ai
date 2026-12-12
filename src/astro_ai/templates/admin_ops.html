@@ -1046,6 +1046,48 @@ body{font-variant-numeric:tabular-nums}
 /* On a phone the table scrolls inside .tscroll rather than stacking each trigger on its own line. */
 @media (max-width:640px){.wf-t td.c{white-space:nowrap}}
 </style>{% endif %}
+{#- Agents tab: Agent roster and Loop scorecards (#1133 slice 5). Tokens only: no literal colour,
+    no new token, no Tailwind class. Its own tab-gated <style>, so the six other tabs do not pay
+    for it (appended to the shared block it would). verify_contrast gate 6 reads only the FIRST
+    <style>, so tests/test_ops_agents_page.py checks this one. The tables are not `.loops`: that
+    class forces an uppercase 11px style onto every <th>, and a metric name must read as a name.
+    Cells are styled by position, because a class on every cell ships 32 times. A state is the
+    word beside the dot and a metric has no good/bad colour: no source states a benchmark. 375px:
+    both tables scroll inside their .tscroll, the chips wrap, nothing widens the page. -#}
+{% if tab == 'agents' %}<style>
+.as-bar{margin:0 0 12px}
+.as-bar .winsel{margin-left:0;display:flex;flex-wrap:wrap;width:fit-content;max-width:100%}
+.as-bar .win{white-space:nowrap}
+.as-t{width:100%;border-collapse:collapse;font-size:13px}
+.as-t th,.as-t td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+.as-t thead th{vertical-align:bottom;font:600 11px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+.as-t tbody tr:last-child>*{border-bottom:0}
+.as-t tbody th{font:600 13px/1.4 var(--ui);color:var(--ink)}
+.as-t a{color:var(--link)}
+.as-t a:hover{color:var(--link-hover)}
+.as-src{margin-left:6px;font:400 12px/1.4 var(--mono);color:var(--ink-mute)}
+.rs-t{min-width:560px}
+.rs-t td:nth-child(1){white-space:normal}
+.rs-t td:nth-child(2),.rs-t td:nth-child(4){font:400 12px/1.4 var(--mono);color:var(--ink-dim)}
+.rs-t td:nth-child(4){white-space:normal}
+.rs-s{--st:var(--nothing-text);display:inline-flex;align-items:baseline;gap:8px;font:600 12px/1.4 var(--mono);color:var(--ink)}
+.rs-s i{flex:none;box-sizing:border-box;width:9px;height:9px;border-radius:50%;background:var(--st);align-self:center}
+.rs-s.building{--st:var(--st-building)} .rs-s.running{--st:var(--st-running)} .rs-s.queued{--st:var(--judged)}
+.rs-s.blocked{--st:var(--open)} .rs-s.waiting{--st:var(--judged)} .rs-s.done{--st:var(--shipped)}
+.rs-s.failed{--st:var(--failed)} .rs-s.idle{--st:var(--nothing-text)}
+.rs-s.standby{--st:var(--st-running)} .rs-s.standby i{background:transparent;border:2px solid var(--st)}
+.sc-loop{margin-top:24px}
+.sc-loop h3{margin:0;font:650 15px/1.3 var(--ui);color:var(--ink)}
+.sc-loop h3 .lbl{margin-left:8px}
+.sc-loop>.sub{margin:6px 0 10px}
+.sc-t{min-width:900px}
+.sc-t td:nth-child(2){font:600 13px/1.4 var(--mono);color:var(--ink)}
+.sc-t tr.m-nm td:nth-child(2),.sc-t tr.m-na td:nth-child(2),.sc-t tr.m-unavail td:nth-child(2){font-weight:400;color:var(--ink-dim)}
+.sc-t td:nth-child(3),.sc-t td:nth-child(4){white-space:normal;min-width:120px;color:var(--ink-dim)}
+.sc-t td:nth-child(5){white-space:normal;min-width:260px;max-width:360px;font-size:12px;line-height:1.5;color:var(--ink-dim)}
+.sc-t td:nth-child(6){white-space:normal;min-width:84px;font-size:12px;color:var(--ink-mute)}
+@media (max-width:640px){.rs-t td:nth-child(4){white-space:nowrap}}
+</style>{% endif %}
 </head>
 <body>
 
@@ -1144,6 +1186,91 @@ body{font-variant-numeric:tabular-nums}
   <p class="clear"><b>No agent status to show.</b> <code>agent_status.snapshot</code> returned no agents,
     so this tab has nothing to draw. It is blank, not idle.</p>
   {% endif %}
+
+  {# ── Agent roster and Loop scorecards (#1133 slice 5). `agents_tab` is
+     ops_agents.build(), computed by the route for this tab only and FULLY
+     pre-computed: no arithmetic and no literal number inside an expression here,
+     every figure is printed as given (a metric that is not measurable prints the
+     dict's words, never 0). Both h2s render in EVERY state (ok / unavailable /
+     invalid / file absent) and the body degrades inside them, so a later bad file
+     cannot take a panel off the page. Chips and window links are plain server links,
+     no script; an href is printed only from the dict, which builds each one as
+     `?tab=agents&...`. Every string came out of a file or a closed table:
+     autoescaped, none of it marked safe, and a class is built only from a closed
+     set (agent state, metric state, loop kind). A state is a word beside the dot,
+     never a colour alone, and no metric carries a good/bad colour: no source states
+     a benchmark. Table rows are one line each (whitespace ships once per row). #}
+  {% set T = agents_tab %}
+  <section class="panel pk rs" id="agent-roster" aria-labelledby="ro-h">
+    <h2 id="ro-h">Agent roster{% if T and T.roster.state == 'ok' %} <span class="lbl">{{ T.roster.n_all }} agents</span>{% endif %}</h2>
+    <div class="body">
+    {% if not T %}
+      <p class="sub" role="status"><b>The roster was not computed.</b> It is unavailable, not empty.</p>
+    {% elif T.roster.state != 'ok' %}
+      <p class="sub" role="status"><b>{{ T.roster.reason }}.</b> No rows are shown, not zero.</p>
+    {% else %}
+      <div class="as-bar"><span class="winsel" role="group" aria-label="Filter the roster by group">
+        {%- for c in T.roster.filters %}
+        <a class="win{{ ' on' if c.current }}"{% if c.current %} aria-current="true"{% endif %} href="{{ c.href }}">{{ c.label }}</a>
+        {%- endfor %}
+      </span></div>
+      {% if T.roster.rows %}
+      <div class="tscroll" role="region" aria-label="Agent roster" tabindex="0"><table class="as-t rs-t">
+        <thead><tr><th>Agent</th><th>Group</th><th>State</th><th>Last activity</th></tr></thead>
+        <tbody>
+        {%- for r in T.roster.rows -%}
+          <tr><td>{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</td><td>{{ r.group }}</td><td><span class="rs-s {{ r.state }}"><i aria-hidden="true"></i>{{ r.state_word }}</span></td><td>{{ r.last.text }}{% if r.last.source %} <span class="as-src">{{ r.last.source }}</span>{% endif %}</td></tr>
+        {%- endfor %}
+        </tbody>
+      </table></div>
+      {% else %}
+      <p class="sub" role="status">{{ T.roster.empty_text }}</p>
+      {% endif %}
+      <p class="sub">The same cards as Agents right now, as of page load. Last activity is the later of the status
+        snapshot and the agent's last <code>agent-work</code> cycle. It is the only per-agent figure there is:
+        success, retry, regression and cost are not measurable per agent.</p>
+    {% endif %}
+    </div>
+  </section>
+
+  <section class="panel pk sc" id="agent-scorecards" aria-labelledby="sc-h">
+    <h2 id="sc-h">Loop scorecards{% if T and T.state == 'ok' %} <span class="lbl">{{ T.window.label }}</span>
+      <span class="age" title="from measurements/loop.json, ending {{ T.window.ends_iso }}">to {{ T.window.ends_text }}</span>{% endif %}</h2>
+    <div class="body">
+    {% if not T %}
+      <p class="sub" role="status"><b>The scorecards were not computed.</b> They are unavailable, not zero.</p>
+    {% elif T.state != 'ok' %}
+      <p class="sub" role="status"><b>{{ T.reason }}.</b> The scorecards are unavailable, not zero.</p>
+    {% else %}
+      <div class="as-bar"><span class="winsel" role="group" aria-label="Window for the loop scorecards">
+        {%- for l in T.window.links %}
+        <a class="win{{ ' on' if l.current }}" href="{{ l.href }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a>
+        {%- endfor %}
+      </span></div>
+      {% if T.window.note %}<p class="sub" role="status">{{ T.window.note }}</p>{% endif %}
+      <p class="sub">One card per loop, never pooled: the loops differ in what a task is, how long a run takes and
+        what counts as success.</p>
+      {% for Lp in T.loops %}
+      <section class="sc-loop" id="loop-{{ Lp.key }}" aria-labelledby="sc-{{ Lp.key }}">
+        <h3 id="sc-{{ Lp.key }}">{{ Lp.label }} <span class="lbl">{{ Lp.n }} in the window</span></h3>
+        <p class="sub">{{ Lp.what }}</p>
+        <div class="tscroll" role="region" aria-label="{{ Lp.label }}: metrics" tabindex="0"><table class="as-t sc-t">
+          <thead><tr><th>Metric</th><th>Value</th><th>n</th><th>Window</th><th>Definition</th><th>Per agent</th></tr></thead>
+          <tbody>
+          {%- for m in Lp.metrics -%}
+            <tr class="m-{{ m.state }}"><th scope="row">{{ m.label }}</th><td>{{ m.value_text }}</td><td>{{ m.n_text }}</td><td>{{ m.window_text }}</td><td>{{ m.definition }}</td><td>{{ m.per_agent }}</td></tr>
+          {%- endfor %}
+          </tbody>
+        </table></div>
+      </section>
+      {% endfor %}
+      <p class="sub" role="status">{{ T.unclassified.text }}</p>
+      {% if T.skipped.n %}<p class="sub" role="status">{{ T.skipped.text }}</p>{% endif %}
+      <p class="sub" role="status">{{ T.regression_repo.text }}</p>
+      <p class="sub">{{ T.billing_note }}. Sources: {% for src in T.sources %}<code>{{ src }}</code>{{ ', ' if not loop.last }}{% endfor %}.</p>
+    {% endif %}
+    </div>
+  </section>
 {% endif %}
 
 {% if tab == 'overview' %}
@@ -2746,6 +2873,7 @@ body{font-variant-numeric:tabular-nums}
   <section class="panel" id="issue-flow">
     <h2>Issue flow <span class="lbl">UTC days · last {{ F.window_days if F and F.window_days else 28 }}{% if F %} · {{ F.age.text }}{% endif %}</span></h2>
     <div class="body">
+    {% if F and F.skipped_days %}<p class="lbl" style="color:var(--open)">{{ F.skipped_days }} day{{ '' if F.skipped_days == 1 else 's' }} left out of the chart and the counts: unreadable counts in issues.json.</p>{% endif %}
     {% if F and F.error %}
       <p class="none">The trend could not be collected on the last run: <code>{{ F.error }}</code>.
         The backlog below is unaffected.</p>
@@ -2754,7 +2882,6 @@ body{font-variant-numeric:tabular-nums}
     {% elif F %}
       <p class="flow-reading">{{ F.reading }}</p>
       {% if F.truncated %}<p class="lbl" style="color:var(--open)">A page cap cut the read short ({{ F.truncated|join(', ') }}): the counts are a floor.</p>{% endif %}
-      {% if F.skipped_days %}<p class="lbl" style="color:var(--open)">{{ F.skipped_days }} day{{ '' if F.skipped_days == 1 else 's' }} left out of the chart and the counts: unreadable counts in issues.json.</p>{% endif %}
       {% set G = F.chart %}
       <svg class="dchart flow" viewBox="0 0 {{ G.w }} {{ G.h }}" role="img"
            aria-label="Issues opened and closed per day, with the open count at the end of each day, last {{ G.cols|length }} days. The numbers are in the table below.">

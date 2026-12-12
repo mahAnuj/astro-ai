@@ -29,7 +29,7 @@ import json
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from astro_ai import agent_status, cache, events, feedback, ops_activity, ops_cycle, ops_data, ops_kpis, ops_loop_health, ops_tabs, ops_trends, ops_workflows, subscribers, users
+from astro_ai import agent_status, cache, events, feedback, ops_activity, ops_agents, ops_cycle, ops_data, ops_kpis, ops_loop_health, ops_tabs, ops_trends, ops_workflows, subscribers, users
 from astro_ai.routes.deps import _lang, _no_cdn_cache, require_admin, templates
 from astro_ai.session import SUPPORTED_LANGS
 
@@ -244,7 +244,7 @@ async def admin_insights(request: Request, days: int = 30,
 
 @router.get("/admin/ops", response_class=HTMLResponse,
             dependencies=[Depends(require_admin)])
-async def admin_ops(request: Request, window: str = "", day: str = "", tab: str = "", activity: str = "", wf: str = "") -> HTMLResponse:
+async def admin_ops(request: Request, window: str = "", day: str = "", tab: str = "", activity: str = "", wf: str = "", grp: str = "") -> HTMLResponse:
     """The agent team's control room — what the loop did, costs, and the backlog.
 
     Mostly the committed `measurements/*.json` files via `ops_data`, which
@@ -268,7 +268,7 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
 
     `?activity=` picks the Recent activity chip on Overview (All, Agents, Workflows,
     Issues); an unknown value shows All. `?wf=` does the same for the Workflows tab's
-    All / Active / Paused chips.
+    All / Active / Paused chips, and `?grp=` for the Agents tab's group chips.
     """
     # `window` is the Token budget / App health span in days. Validated inside
     # `snapshot`, against an explicit set: an unknown value falls back to the
@@ -349,6 +349,16 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
         runs_doc = await asyncio.to_thread(ops_data._fetch, "workflow-runs.json")
         loop_doc = await asyncio.to_thread(ops_data._fetch, "loop.json")
         workflows = ops_workflows.build(ops, runs_doc, loop_doc, flt=ops_workflows.pick_filter(wf))
+    # The Agents tab's roster and per-loop scorecards (#1133 slice 5) are that tab's alone, read
+    # the same way and for the same reason as the Workflows tab's: `loop.json` is the RAW doc (the
+    # snapshot's copy has the verify_/merge_ keys stripped) and `lessons.json` is read here, never
+    # in `snapshot()`, which runs for all seven tabs. `grp` is a string that `build` membership-
+    # tests against the groups present and never echoes. 0 GitHub API calls, 0 LLM tokens.
+    agents_tab = None
+    if tab == "agents":
+        loop_doc = await asyncio.to_thread(ops_data._fetch, "loop.json")
+        lessons_doc = await asyncio.to_thread(ops_data._fetch, "lessons.json")
+        agents_tab = ops_agents.build(ops, agents_now, loop_doc, lessons_doc, grp=grp)
     # Each tab ships only what its own drill-downs read (#1133): the whole blob
     # was 438,553 B on every tab. ops_tabs.BLOB_KEYS is the table.
     client = ops_tabs.blob_for(tab, full)
@@ -365,6 +375,7 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
             "loop_health": loop_health,
             "activity": recent,
             "workflows": workflows,
+            "agents_tab": agents_tab,
             "tab_links": tab_links,
             "tabs_health": tabs_health,
             # </script> inside a JSON string would end the block early.

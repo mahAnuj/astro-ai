@@ -375,3 +375,17 @@ def test_a_float_count_day_is_dropped_on_purpose_and_counted():
     days = _days(10)
     days[4]["closed"] = 2.5
     assert _flow({"trend": {"days": days}})["skipped_days"] == 1
+
+
+def test_the_empty_window_still_names_a_dropped_day(tmp_path):
+    """#1833: nine zero days and one unreadable day is an "empty" window, and the empty branch
+    used to be the one place the dropped-day sentence did not print."""
+    days = [_day(f"2026-11-{i + 1:02d}", opened=0, closed=0, open_end=10, net=0) for i in range(9)]
+    days.append(None)
+    _write(tmp_path, "issues.json", _trend(days))
+    r = _page("backlog")
+    assert r.status_code == 200
+    p = _panel(r.text)
+    assert "No issues opened or closed" in p
+    assert "1 day left out of the chart and the counts" in p
+    assert p.count("left out of the chart and the counts") == 1
