@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T08:35:52Z",
+ "generated_at": "2026-12-12T11:29:12Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -505,6 +505,16 @@
     "themes": [
      "tests"
     ]
+   },
+   {
+    "number": 1838,
+    "at": "2026-12-12T09:24:23Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1838#issuecomment-7649098631",
+    "summary": "QA: FAIL \u2014 verified at `e61b85d017218c45d8b147d1d11f6ed1be859ef3` DEFECT: src/astro_ai/templates/admin_ops.html lines 1218 and 1257 emit <table class=\"loops as-t ...\">; the comment at line 1052 and docs/decisions/2026-12-12-ops-agents-scorecard.md line 90 say the scorecard tables are NOT .loops (tha",
+    "themes": [
+     "tests",
+     "regression"
+    ]
    }
   ],
   "reverts": [],
@@ -578,9 +588,9 @@
   "ops_findings": []
  },
  "error_themes": {
+  "regression": 16,
   "grounding": 16,
-  "regression": 15,
-  "tests": 14,
+  "tests": 15,
   "security": 6,
   "tokens": 5,
   "i18n": 5,
@@ -1012,9 +1022,9 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 22,
+  "comments": 23,
   "reasons": {
-   "already delivered": 14,
+   "already delivered": 15,
    "fails the evidence check": 3,
    "other": 3,
    "needs a workflow edit": 2
@@ -1023,6 +1033,11 @@
    {
     "number": 1107,
     "count": 7,
+    "reason": "already delivered"
+   },
+   {
+    "number": 1133,
+    "count": 3,
     "reason": "already delivered"
    }
   ]

@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-12T08:28:13Z",
+ "generated_at": "2026-12-12T11:21:55Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-12",
  "today": {
   "growth": 2,
   "other": 8,
-  "exempt": 1,
+  "exempt": 2,
   "share": 0.2
  },
  "this_week": {
   "growth": 18,
   "other": 30,
-  "exempt": 1,
+  "exempt": 2,
   "share": 0.375
  },
  "this_month": {
   "growth": 27,
   "other": 64,
-  "exempt": 10,
+  "exempt": 11,
   "share": 0.297
  },
  "must_pick_growth": true,
@@ -118,25 +118,33 @@
    "date": "2026-12-12",
    "growth": 2,
    "other": 8,
-   "exempt": 1,
+   "exempt": 2,
    "share": 0.2
   }
  ],
  "cycles": [
+  {
+   "run": 48954573750,
+   "started": "2026-12-12T08:52:14Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 1838,
+   "agents": {
+    "frontend-engineer": 1,
+    "qa": 2
+   }
+  },
   {
    "run": 48946222584,
    "started": "2026-12-12T07:18:27Z",
    "issue": 1133,
    "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
    "class": "exempt",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1838,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 48930961098,
@@ -568,16 +576,6 @@
    "outcome": "shipped",
    "pr": 1780,
    "agents": null
-  },
-  {
-   "run": 48431612129,
-   "started": "2026-12-09T23:33:35Z",
-   "issue": 1764,
-   "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1780,
-   "agents": null
   }
  ],
  "goals": {
@@ -971,7 +969,7 @@
    "label": "Today: growth share of build cycles",
    "period": "2026-12-12",
    "progress": 0.333,
-   "detail": "2 of 10 cycles on growth, target 60%, 1 exempt",
+   "detail": "2 of 10 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {
