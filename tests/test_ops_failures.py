@@ -50,7 +50,7 @@ def test_top_level_keys_and_the_four_categories_in_order():
 def test_the_qa_total_is_the_row_count_and_each_theme_equals_error_themes():
     c = _cats(F.build(OPS30, LESSONS, GATE, RUNS))["qa"]
     rows = LESSONS["errors"]["qa_fail"]
-    assert c["total"] == len(rows) == 57
+    assert c["total"] == len(rows) and len(rows) > 0   # live file: the count moves daily, never pin it
     by = {cl["key"]: cl["n"] for cl in c["clusters"]}
     for theme, n in LESSONS["error_themes"].items():
         assert by[theme] == n, theme
