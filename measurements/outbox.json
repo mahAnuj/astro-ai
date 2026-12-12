@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-12T18:22:58Z",
+ "generated_at": "2026-12-12T23:39:28Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-05T18:22:58Z",
-  "end": "2026-12-12T18:22:58Z",
-  "loop_comments": 429,
-  "on_prs": 188,
-  "prs": 42,
+  "start": "2026-12-05T23:39:28Z",
+  "end": "2026-12-12T23:39:28Z",
+  "loop_comments": 427,
+  "on_prs": 186,
+  "prs": 41,
   "on_issues": 241,
-  "issues": 70,
-  "comments_per_pr": 4.48,
-  "comments_per_issue": 3.44,
+  "issues": 71,
+  "comments_per_pr": 4.54,
+  "comments_per_issue": 3.39,
   "duplicates": 11,
   "duplicate_rate_pct": 2.6,
   "sent_by_kind": {
@@ -48,28 +48,28 @@
    }
   ],
   "owner_touched": {
-   "prs": 42,
+   "prs": 41,
    "owner_commented": 1,
    "pct": 2
   },
   "suppressed": {
    "deduped": 0,
-   "capped": 13,
+   "capped": 12,
    "failed": 0
   }
  },
  "previous": {
-  "start": "2026-11-28T18:22:58Z",
-  "end": "2026-12-05T18:22:58Z",
-  "loop_comments": 551,
-  "on_prs": 218,
+  "start": "2026-11-28T23:39:28Z",
+  "end": "2026-12-05T23:39:28Z",
+  "loop_comments": 542,
+  "on_prs": 211,
   "prs": 48,
-  "on_issues": 333,
+  "on_issues": 331,
   "issues": 99,
-  "comments_per_pr": 4.54,
-  "comments_per_issue": 3.36,
+  "comments_per_pr": 4.4,
+  "comments_per_issue": 3.34,
   "duplicates": 21,
-  "duplicate_rate_pct": 3.8,
+  "duplicate_rate_pct": 3.9,
   "sent_by_kind": {
    "growth-goals": 2,
    "ops-finding": 17
@@ -78,13 +78,13 @@
   "top_threads": [
    {
     "on": "issue",
-    "number": 1133,
+    "number": 1437,
     "comments": 21
    },
    {
     "on": "issue",
-    "number": 1437,
-    "comments": 20
+    "number": 1133,
+    "comments": 21
    },
    {
     "on": "pr",
@@ -92,14 +92,14 @@
     "comments": 15
    },
    {
-    "on": "pr",
-    "number": 1590,
-    "comments": 13
+    "on": "issue",
+    "number": 1107,
+    "comments": 11
    },
    {
-    "on": "issue",
-    "number": 1254,
-    "comments": 11
+    "on": "pr",
+    "number": 1590,
+    "comments": 10
    }
   ],
   "owner_touched": {

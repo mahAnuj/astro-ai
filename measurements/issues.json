@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-12T18:15:01Z",
+  "generated_at": "2026-12-12T23:31:43Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 150,
+  "open": 151,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 57,
@@ -23,6 +23,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
@@ -33,37 +34,52 @@
   },
   "by_type": {
     "untyped": 43,
-    "bug": 37,
+    "bug": 38,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 88,
-    "medium": 23,
+    "unset": 89,
     "high": 22,
-    "low": 17
+    "medium": 22,
+    "low": 18
   },
   "blocked": 11,
   "rows": [
     {
-      "number": 1847,
-      "title": "QA follow-up: tests/test_ops_failures_route.py pins the live verify-production row count (13), will turn main red",
+      "number": 1852,
+      "title": "QA follow-up: minor items from PR #1851",
       "ask": "",
       "area": "UNCLASSIFIED",
       "type": "bug",
-      "priority": "medium",
+      "priority": "low",
       "labels": [
         "bug",
-        "priority:medium",
-        "qa",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-12T23:31:08Z",
+      "updated": "2026-12-12T23:31:08Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1850,
+      "title": "[main-red] pr-gates did not pass on main at 3cc1f68",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug",
         "qa-pass",
         "provenance:trusted",
         "qa:in-cycle"
       ],
-      "created": "2026-12-12T13:37:53Z",
-      "updated": "2026-12-12T18:14:21Z",
+      "created": "2026-12-12T18:48:50Z",
+      "updated": "2026-12-12T23:31:13Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2494,9 +2510,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-12T18:15:01Z",
+    "generated_at": "2026-12-12T23:31:43Z",
     "window_days": 28,
-    "open_now": 150,
+    "open_now": 151,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2886,17 +2902,17 @@
       },
       {
         "date": "2026-12-12",
-        "opened": 8,
-        "closed": 7,
-        "net": 1,
-        "open_end": 150,
+        "opened": 10,
+        "closed": 8,
+        "net": 2,
+        "open_end": 151,
         "opened_by": {
-          "loop": 8
+          "loop": 10
         },
         "closed_by": {
           "close-on-evidence": 4,
           "main-red-report": 2,
-          "other": 1
+          "other": 2
         }
       }
     ],
@@ -4226,6 +4242,11 @@
         "number": 1844,
         "closed_at": "2026-12-12T14:15:10Z",
         "closer": "main-red-report"
+      },
+      {
+        "number": 1847,
+        "closed_at": "2026-12-12T18:23:47Z",
+        "closer": "other"
       }
     ],
     "timelines_read": 1,
@@ -4234,7 +4255,7 @@
       "windows": {
         "7d": {
           "merged": 36,
-          "median_h": 1.2,
+          "median_h": 1.1,
           "p90_h": 8.5,
           "max_h": 160.3,
           "slowest": [
@@ -4613,7 +4634,7 @@
         },
         {
           "date": "2026-12-12",
-          "merged": 8,
+          "merged": 9,
           "median_h": 1.0,
           "max_h": 6.7
         }
@@ -4622,22 +4643,22 @@
         {
           "number": 1819,
           "title": "liveness: catch TimeoutExpired in dispatch_merge_sweep; move GATE_WORKFLOWS comment (#1800",
-          "age_h": 22.9,
+          "age_h": 28.1,
           "waiting_on": "merge",
           "why": {
-            "reason": "22.9h waiting for gates to start",
+            "reason": "28.1h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 22.9
+              "no_gates": 28.1
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1848,
-          "title": "Stop pinning the live verify-production row count in ops-failures tests (#1847)",
-          "age_h": 0.2,
+          "number": 1851,
+          "title": "tests: rebuild ops fixtures per test so they survive IST midnight (#1850)",
+          "age_h": 0.1,
           "waiting_on": "merge",
           "why": null
         }
