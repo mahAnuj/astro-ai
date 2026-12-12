@@ -1,15 +1,8 @@
 {
- "generated_at": "2026-12-12T01:28:56Z",
+ "generated_at": "2026-12-12T02:44:01Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 916,
-    "at": "2026-11-12T01:50:58Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/916#issuecomment-6812016924",
-    "summary": "QA: FAIL \u2014 verified at `ca718fa0aa372e0390d7d3f721873eca6738415e` Claim 1 FAIL: data-clarity-mask on <body> is lost on hx-boost navigation (htmx swaps body innerHTML and discards the response <body> attributes; demonstrated in jsdom with htmx 2.0.4: /learn/ -> boosted click -> /kundli leaves body ma",
-    "themes": []
-   },
    {
     "number": 913,
     "at": "2026-11-12T17:58:33Z",
@@ -578,7 +571,7 @@
     "kind": "cycle-tokens",
     "level": "amber",
     "title": "Claude tokens per merged PR rose 52% in 7d",
-    "detail": "13,928,425 tokens per merged PR (30 PRs) against 9,161,266 the window before (50 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
+    "detail": "13,856,216 tokens per merged PR (30 PRs) against 9,088,636 the window before (50 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
     "where": "/admin/ops"
    }
   ]
@@ -672,13 +665,6 @@
    "headline": "INCONCLUSIVE by the issue's own rule \u2014 and not a pass",
    "at": "2026-12-04T04:56:36Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/685#issuecomment-7401813840"
-  },
-  {
-   "number": 735,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-12",
-   "at": "2026-11-12T02:08:37Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/735#issuecomment-6812290654"
   },
   {
    "number": 782,
@@ -976,7 +962,7 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 28,
+  "PENDING": 27,
   "MISS": 3,
   "OTHER": 12,
   "UNSCOREABLE": 5,
@@ -1011,17 +997,17 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 21,
+  "comments": 20,
   "reasons": {
-   "already delivered": 14,
+   "already delivered": 12,
    "fails the evidence check": 3,
-   "needs a workflow edit": 2,
-   "other": 2
+   "other": 3,
+   "needs a workflow edit": 2
   },
   "by_issue": [
    {
     "number": 1107,
-    "count": 9,
+    "count": 7,
     "reason": "already delivered"
    }
   ]

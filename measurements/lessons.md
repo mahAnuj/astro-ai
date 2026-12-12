@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-12T01:28:56Z)
+# Lessons — last 30 days (generated 2026-12-12T02:44:01Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -20,14 +20,14 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-21 stand-down comments; reasons: already delivered 14, fails the evidence check 3, needs a workflow edit 2, other 2
-- #1107: 9 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
+20 stand-down comments; reasons: already delivered 12, fails the evidence check 3, other 3, needs a workflow edit 2
+- #1107: 7 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 57
+- QA FAIL verdicts: 56
 - reverted commits on main: 0
 - failed verify-production runs: 13
 - ops findings now: 1
@@ -35,7 +35,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 28, UNSCOREABLE 5
+counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 27, UNSCOREABLE 5
 - #276: OTHER — BAR MET, not attributable to the CTA
 - #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
@@ -46,7 +46,6 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 28, UNSCOREABLE 5
 - #553: HIT — HIT on the number, weakly attributable
 - #570: HIT — HIT on the presence test; the "received a click" denominator is unmeasured
 - #685: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — and not a pass
-- #735: PENDING — pending — scoreable from 2026-12-12
 - #782: OTHER — MET
 - #835: PENDING — pending — scoreable from 2026-12-14
 - #843: UNSCOREABLE — not scoreable from GA4/GSC
