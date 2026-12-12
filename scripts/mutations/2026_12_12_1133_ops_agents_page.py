@@ -80,4 +80,10 @@ MUTATIONS = [
     ("#1133 agents page: a token the page never defines in the second <style>",
      T, ".as-t a{color:var(--link)}", ".as-t a{color:var(--link-text)}",
      "test_the_agents_style_block_is_tokens_only_and_every_token_is_defined"),
+    ("#1133 agents page: the scorecard table takes `.loops` back, so every metric name is uppercase 12px dim",
+     T, '<table class="as-t sc-t">', '<table class="loops as-t sc-t">',
+     "test_the_roster_and_scorecard_tables_are_not_dot_loops"),
+    ("#1133 agents page: the roster table takes `.loops` back",
+     T, '<table class="as-t rs-t">', '<table class="loops as-t rs-t">',
+     "test_the_roster_and_scorecard_tables_are_not_dot_loops"),
 ]

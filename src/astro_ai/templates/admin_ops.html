@@ -1215,7 +1215,7 @@ body{font-variant-numeric:tabular-nums}
         {%- endfor %}
       </span></div>
       {% if T.roster.rows %}
-      <div class="tscroll" role="region" aria-label="Agent roster" tabindex="0"><table class="loops as-t rs-t">
+      <div class="tscroll" role="region" aria-label="Agent roster" tabindex="0"><table class="as-t rs-t">
         <thead><tr><th>Agent</th><th>Group</th><th>State</th><th>Last activity</th></tr></thead>
         <tbody>
         {%- for r in T.roster.rows -%}
@@ -1254,7 +1254,7 @@ body{font-variant-numeric:tabular-nums}
       <section class="sc-loop" id="loop-{{ Lp.key }}" aria-labelledby="sc-{{ Lp.key }}">
         <h3 id="sc-{{ Lp.key }}">{{ Lp.label }} <span class="lbl">{{ Lp.n }} in the window</span></h3>
         <p class="sub">{{ Lp.what }}</p>
-        <div class="tscroll" role="region" aria-label="{{ Lp.label }}: metrics" tabindex="0"><table class="loops as-t sc-t">
+        <div class="tscroll" role="region" aria-label="{{ Lp.label }}: metrics" tabindex="0"><table class="as-t sc-t">
           <thead><tr><th>Metric</th><th>Value</th><th>n</th><th>Window</th><th>Definition</th><th>Per agent</th></tr></thead>
           <tbody>
           {%- for m in Lp.metrics -%}

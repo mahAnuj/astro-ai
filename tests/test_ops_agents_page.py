@@ -195,6 +195,15 @@ def test_every_metric_row_has_a_definition_an_n_a_window_and_per_agent(page):
             assert len(definition) > 40, (kind, r)
 
 
+def test_the_roster_and_scorecard_tables_are_not_dot_loops(page):
+    """`.loops th` (plus the !important label rule) forces an uppercase 12px dim style onto every th,
+    so a metric name would read "TASK SUCCESS". These tables must carry `as-t` and never `loops`."""
+    tables = re.findall(r'<table class="([^"]*)"', _section(page, "agent-roster") + _section(page, "agent-scorecards"))
+    assert len(tables) == 1 + 4                      # the roster, then one scorecard per loop
+    for cls in tables:
+        assert "as-t" in cls.split() and "loops" not in cls.split(), cls
+
+
 def test_the_header_names_the_six_columns(page):
     sc = _section(page, "agent-scorecards")
     head = re.search(r"<thead>(.*?)</thead>", sc, re.S).group(1)
