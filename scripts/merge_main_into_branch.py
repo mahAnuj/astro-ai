@@ -27,9 +27,10 @@ Every conflict resolved by hand on 2026-10-20 — across #412, #418, #419 and
                                      drop: `verify_no_relaxation.py` fails on a
                                      falling row count, and it is right to. A
                                      line-wise union is only valid over WHOLE
-                                     rows, so the result is validated as a table
-                                     of 5-tuples and a conflict that fell inside
-                                     one row is refused (#460).
+                                     rows, so each hunk side must be whole
+                                     5-tuple rows, the result is validated as a
+                                     table of 5-tuples, and a conflict that fell
+                                     inside one row is refused (#460).
 
   scripts/verify_behaviour.py        EXPECTED_TESTS is an absolute BACKSTOP that
                                      PRs no longer edit (#446), so a conflict
@@ -169,15 +170,39 @@ def resolve_union_dated(text: str, mark: str) -> str:
     return text
 
 
-def _require_five_tuples(text: str) -> None:
-    """Refuse a mutation table with a row that is not a 5-tuple (#460).
+def _require_whole_rows(side: str, who: str, line: int) -> None:
+    """Refuse a conflict hunk side that is not made of WHOLE 5-tuple rows (#460).
 
-    A line-wise union is only valid when a hunk holds WHOLE rows. When the
-    conflict falls inside one row, the union keeps both sides' lines of it: on
-    2026-10-20 that made a SEVEN-element row, which `ast.parse` accepts, the row
+    The union below concatenates the two sides line by line, which is only valid
+    when each side is a run of complete rows. A conflict inside one row -- or
+    inside one implicit-concatenated string of a row, where the halves are string
+    constants and the union still yields a well-formed 5-tuple with a garbage
+    anchor -- is caught here, because the post-union width check cannot see it.
+    An empty side is fine."""
+    try:
+        elts = ast.parse("[" + side + "]", mode="eval").body.elts
+    except SyntaxError:
+        elts = None
+    if elts is not None and all(isinstance(e, ast.Tuple) and len(e.elts) == 5 for e in elts):
+        return
+    label = None
+    if elts:
+        label = next((n.value for n in ast.walk(elts[0])
+                      if isinstance(n, ast.Constant) and isinstance(n.value, str)), None)
+    where = repr(label) if label is not None else f"line {line}"
+    raise Refused(f"the {who} side of the conflict at {where} is not whole 5-tuple "
+                  "rows -- a conflict fell inside one row")
+
+
+def _require_five_tuples(text: str) -> None:
+    """Refuse a resolved mutation table with a row that is not a 5-tuple (#460).
+
+    Defence in depth behind `_require_whole_rows`: whole-row hunks that sit
+    inside an OPEN row still union into a nested or wrong-width row, which
+    `ast.parse` accepts. On 2026-10-20 that made a SEVEN-element row, the row
     count rose so `verify_no_relaxation.py` passed, and nothing unpacked the
-    table until the anchor pre-flight happened to. A same-length mismatch (one
-    side's `old` beside the other's `new`) would not even raise there.
+    table until the anchor pre-flight happened to. This checks the result is a
+    module-level `MUTATIONS` list of 5-tuples, and nothing more.
     """
     try:
         tree = ast.parse(text)
@@ -203,9 +228,14 @@ def _require_five_tuples(text: str) -> None:
 def resolve_union(text: str, mark: str) -> str:
     """Both sides, in order, nothing dropped. For a mutation table.
 
-    Valid only over whole rows, so the result is checked and a conflict that
-    fell inside one row raises `Refused` instead of producing a malformed one."""
-    for a, m, b, ours, theirs in reversed(hunks(text, mark)):
+    Each hunk side must be whole 5-tuple rows and the result must be a table of
+    5-tuples; otherwise raises `Refused` rather than writing a malformed row."""
+    found = hunks(text, mark)
+    for a, m, b, ours, theirs in found:
+        line = text.count("\n", 0, a) + 1
+        _require_whole_rows(ours, "ours", line)
+        _require_whole_rows(theirs, "theirs", line)
+    for a, m, b, ours, theirs in reversed(found):
         end = text.index("\n", b + 1) + 1
         text = text[:a] + ours + theirs + text[end:]
     _require_five_tuples(text)

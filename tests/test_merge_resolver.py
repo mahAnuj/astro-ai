@@ -99,39 +99,90 @@ def test_whole_row_hunks_still_union():
     assert [r.elts[0].value for r in rows] == ["kept", "ours", "theirs"]
 
 
-# The issue's own repro: each side edits two lines of ONE row, so the union keeps
-# all four and the row has seven elements.
+# The issue's own repro: each side edits two lines of ONE row, so the union would keep
+# all four and the row would have seven elements. The hunk sides are not whole rows.
 _INTRA_ROW = (
     'MUTATIONS = [\n    ("row",\n     "src/a.py",\n<<<<<<< HEAD\n'
     "     'x = f(days)',\n     'x = g(days)',\n=======\n"
     "     'x = f()',\n     'x = g()',\n>>>>>>> origin/main\n"
     '     "test_x"),\n]\n')
 
+_WHOLE = '("{0}", "src/a.py", "old", "new", "test_{0}"),\n'
 
-def test_a_conflict_inside_one_row_is_refused_naming_the_row():
-    with pytest.raises(mmib.Refused, match="row") as seven:
+
+def test_a_conflict_inside_one_row_is_refused_naming_the_hunk():
+    with pytest.raises(mmib.Refused, match="fell inside one row") as exc:
         mmib.resolve_union(_INTRA_ROW, MARK)
-    assert "'row'" in str(seven.value) and "7 elements" in str(seven.value)
-    # Too FEW is refused too: one side's lines are empty, so the row is a 4-tuple.
-    four = (_INTRA_ROW.replace("     'x = f(days)',\n     'x = g(days)',\n", "")
-            .replace("     'x = g()',\n", ""))
-    with pytest.raises(mmib.Refused, match="4 elements"):
-        mmib.resolve_union(four, MARK)
-    # A conflict that leaves the table unparseable is refused, not written.
+    assert "ours side" in str(exc.value) and "'x = f(days)'" in str(exc.value)
+    # THEIRS is checked too: ours is whole rows, theirs is half a row.
+    theirs_bad = ("MUTATIONS = [\n<<<<<<< HEAD\n" + _WHOLE.format("a")
+                  + "=======\n    'half', 'a row',\n>>>>>>> origin/main\n]\n")
+    with pytest.raises(mmib.Refused, match="theirs side") as exc:
+        mmib.resolve_union(theirs_bad, MARK)
+    assert "'half'" in str(exc.value)
+    # A side that does not even parse is named by its line in the file.
     broken = ('MUTATIONS = [\n    ("row", "src/a.py",\n<<<<<<< HEAD\n'
               "     f(days\n=======\n     'x = f()',\n>>>>>>> origin/main\n"
               '     "test_x"),\n]\n')
-    with pytest.raises(mmib.Refused, match="unparseable"):
+    with pytest.raises(mmib.Refused, match=r"ours side of the conflict at line 3"):
         mmib.resolve_union(broken, MARK)
 
 
-def test_main_refuses_with_exit_2_and_aborts(tmp_path, monkeypatch, capsys):
-    """Exit 2 and `git merge --abort`, with the file never written or added:
-    before #460 this was a raw traceback, exit 1 and a half-merged tree."""
-    name = "scripts/mutate_behaviour_suite.py"
-    f = tmp_path / name
-    f.parent.mkdir(parents=True)
-    f.write_text(_INTRA_ROW)
+def test_a_conflict_inside_an_implicit_concatenated_string_is_refused():
+    """Repro A and B: the halves of one string are string constants, the union is
+    a well-formed 5-tuple with a garbage anchor, and a width check cannot see it."""
+    a = ('MUTATIONS = [\n    ("x", "src/a.py",\n<<<<<<< HEAD\n'
+         '     "x = f(days, "\n=======\n     "x = f(), "\n>>>>>>> origin/main\n'
+         '     "y = 1", "y = 2", "test_x"),\n]\n')
+    with pytest.raises(mmib.Refused, match="fell inside one row"):
+        mmib.resolve_union(a, MARK)
+    b = ('MUTATIONS = [\n    ("x", "src/a.py", "old",\n<<<<<<< HEAD\n'
+         "     'new'\n=======\n     'new2',\n>>>>>>> origin/main\n"
+         '     "test_x"),\n]\n')
+    with pytest.raises(mmib.Refused, match="fell inside one row"):
+        mmib.resolve_union(b, MARK)
+
+
+def test_whole_row_hunks_inside_an_open_row_are_refused_by_the_post_check():
+    """Each hunk side IS whole 5-tuple rows, so `_require_whole_rows` passes, and
+    the union nests them in the open row. Only `_require_five_tuples` sees it."""
+    def table(ours, theirs):
+        return ('MUTATIONS = [\n    ("label",\n<<<<<<< HEAD\n'
+                + "".join(_WHOLE.format(x) for x in ours) + "=======\n"
+                + "".join(_WHOLE.format(x) for x in theirs)
+                + '>>>>>>> origin/main\n    "x"),\n]\n')
+    with pytest.raises(mmib.Refused, match="7 elements") as seven:
+        mmib.resolve_union(table("ab", "cde"), MARK)
+    assert "'label'" in str(seven.value)
+    # Too FEW is refused too.
+    with pytest.raises(mmib.Refused, match="4 elements"):
+        mmib.resolve_union(table("a", "b"), MARK)
+    # A conflict that leaves the table unparseable is refused, not written.
+    unclosed = ('MUTATIONS = [\n    ("label",\n<<<<<<< HEAD\n' + _WHOLE.format("a")
+                + "=======\n" + _WHOLE.format("b") + ">>>>>>> origin/main\n]\n")
+    with pytest.raises(mmib.Refused, match="unparseable"):
+        mmib.resolve_union(unclosed, MARK)
+
+
+def test_a_resolved_file_without_a_mutations_list_is_refused():
+    with pytest.raises(mmib.Refused, match="no module-level `MUTATIONS"):
+        mmib.resolve_union("OTHER = [1]\n", MARK)
+    with pytest.raises(mmib.Refused, match="no module-level `MUTATIONS"):
+        mmib.resolve_union("MUTATIONS = 5\n", MARK)
+
+
+def test_a_non_tuple_row_is_refused():
+    with pytest.raises(mmib.Refused, match="non-tuple") as exc:
+        mmib.resolve_union('MUTATIONS = [\n    "just a string",\n]\n', MARK)
+    assert "not 5" in str(exc.value)
+
+
+def _run_main(tmp_path, monkeypatch, files: dict[str, str]):
+    """Drive main() against a fake git whose conflicted files are `files`."""
+    for name, body in files.items():
+        f = tmp_path / name
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(body)
     calls: list[tuple[str, ...]] = []
 
     def fake_git(*args, check=True):
@@ -144,15 +195,47 @@ def test_main_refuses_with_exit_2_and_aborts(tmp_path, monkeypatch, capsys):
 
     monkeypatch.setattr(mmib, "ROOT", tmp_path)
     monkeypatch.setattr(mmib, "git", fake_git)
-    monkeypatch.setattr(mmib, "conflicted", lambda: [name])
+    monkeypatch.setattr(mmib, "conflicted", lambda: list(files))
     monkeypatch.setattr(
         mmib.subprocess, "run",
         lambda *a, **k: subprocess.CompletedProcess(a, 1, stdout="CONFLICT\n", stderr=""))
-    assert mmib.main([]) == 2
+    return mmib.main([]), calls
+
+
+def test_main_refuses_with_exit_2_and_aborts(tmp_path, monkeypatch, capsys):
+    """Exit 2 and `git merge --abort`, with the file never written or added:
+    before #460 this was a raw traceback, exit 1 and a half-merged tree."""
+    name = "scripts/mutate_behaviour_suite.py"
+    rc, calls = _run_main(tmp_path, monkeypatch, {name: _INTRA_ROW})
+    assert rc == 2
     assert ("merge", "--abort") in [c[:2] for c in calls]
-    assert "'row'" in capsys.readouterr().out
-    assert f.read_text() == _INTRA_ROW, "a refused file must not be rewritten"
+    assert "'x = f(days)'" in capsys.readouterr().out
+    assert (tmp_path / name).read_text() == _INTRA_ROW, "a refused file must not be rewritten"
     assert not [c for c in calls if c and c[0] == "add"], "a refused file must not be staged"
+
+
+def test_main_writes_nothing_when_a_later_file_is_refused(tmp_path, monkeypatch, capsys):
+    """Every file is resolved IN MEMORY first: a clean first file must not be
+    written or staged when the second is refused."""
+    ok_name, bad_name = "scripts/verify_behaviour.py", "scripts/mutate_behaviour_suite.py"
+    ok_body = "A = 1\n<<<<<<< HEAD\nB = 2\n=======\nB = 3\n>>>>>>> origin/main\n"
+    rc, calls = _run_main(tmp_path, monkeypatch, {ok_name: ok_body, bad_name: _INTRA_ROW})
+    assert rc == 2
+    assert (tmp_path / ok_name).read_text() == ok_body, "the clean file was written before the refusal"
+    assert not [c for c in calls if c and c[0] == "add"], "a file was staged before the refusal"
+    assert ("merge", "--abort") in [c[:2] for c in calls]
+    assert "REFUSED" in capsys.readouterr().out
+
+
+def test_main_turns_a_malformed_hunk_into_exit_2(tmp_path, monkeypatch, capsys):
+    """`hunks()` raises a plain RuntimeError for a hunk with no separator; main()
+    must report it as a refusal, not a traceback."""
+    name = "scripts/mutate_behaviour_suite.py"
+    body = "MUTATIONS = [\n<<<<<<< HEAD\n" + _WHOLE.format("a") + ">>>>>>> origin/main\n]\n"
+    rc, calls = _run_main(tmp_path, monkeypatch, {name: body})
+    assert rc == 2
+    assert ("merge", "--abort") in [c[:2] for c in calls]
+    assert "REFUSED" in capsys.readouterr().out
 
 
 def test_several_hunks_in_one_file_are_all_found():
