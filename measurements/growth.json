@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-12T13:19:32Z",
+ "generated_at": "2026-12-12T18:15:38Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-12",
  "today": {
-  "growth": 3,
-  "other": 8,
+  "growth": 4,
+  "other": 9,
   "exempt": 4,
-  "share": 0.273
+  "share": 0.308
  },
  "this_week": {
-  "growth": 19,
-  "other": 30,
+  "growth": 20,
+  "other": 31,
   "exempt": 4,
-  "share": 0.388
+  "share": 0.392
  },
  "this_month": {
-  "growth": 28,
-  "other": 64,
+  "growth": 29,
+  "other": 65,
   "exempt": 13,
-  "share": 0.304
+  "share": 0.309
  },
  "must_pick_growth": true,
  "days": [
@@ -116,29 +116,49 @@
   },
   {
    "date": "2026-12-12",
-   "growth": 3,
-   "other": 8,
+   "growth": 4,
+   "other": 9,
    "exempt": 4,
-   "share": 0.273
+   "share": 0.308
   }
  ],
  "cycles": [
+  {
+   "run": 49006439318,
+   "started": "2026-12-12T17:52:36Z",
+   "issue": 1847,
+   "title": "QA follow-up: tests/test_ops_failures_route.py pins the live verify-production row count (13), will turn main red",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1848,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 48978976358,
+   "started": "2026-12-12T13:19:07Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1845,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 48972795410,
    "started": "2026-12-12T12:12:53Z",
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1845,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 2,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48969389011,
@@ -567,26 +587,6 @@
     "backend-engineer": 1,
     "project-manager": 1
    }
-  },
-  {
-   "run": 48488282060,
-   "started": "2026-12-10T06:33:12Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1788,
-   "agents": null
-  },
-  {
-   "run": 48478822665,
-   "started": "2026-12-10T05:20:44Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1788,
-   "agents": null
   }
  ],
  "goals": {
@@ -971,22 +971,22 @@
   "ga4_new_users_28d": 900,
   "ga4_sessions_28d": 1081,
   "objective_top5": 1,
-  "growth_share_today": 0.273,
-  "growth_share_week": 0.388,
-  "growth_share_month": 0.304
+  "growth_share_today": 0.308,
+  "growth_share_week": 0.392,
+  "growth_share_month": 0.309
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-12",
-   "progress": 0.455,
-   "detail": "3 of 11 cycles on growth, target 60%, 4 exempt",
+   "progress": 0.513,
+   "detail": "4 of 13 cycles on growth, target 60%, 4 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W50",
-   "progress": 0.927,
+   "progress": 0.931,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -997,8 +997,8 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.388,
-     "progress": 0.94,
+     "current": 0.392,
+     "progress": 0.96,
      "basis": "growth_share_week"
     },
     {
