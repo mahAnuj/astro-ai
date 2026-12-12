@@ -3,23 +3,23 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-11",
-    "2026-12-08"
+    "2026-11-12",
+    "2026-12-09"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 451,
-  "total_events": 5558,
-  "query_share_pct": 8.1,
-  "rows_events": 451,
+  "events_with_query": 436,
+  "total_events": 5551,
+  "query_share_pct": 7.9,
+  "rows_events": 436,
   "coverage_pct": 100,
-  "row_count": 143,
+  "row_count": 142,
   "truncated": false,
   "other_row_data_loss": false,
-  "shape_count": 16,
-  "headline": "451 of 5558 events (8.1%) carry a query string in page_location; watched params city=22, email=0, token=0, q=132",
+  "shape_count": 15,
+  "headline": "436 of 5551 events (7.9%) carry a query string in page_location; watched params city=22, email=0, token=0, q=132",
   "watch": {
     "q": {
       "events": 132,
@@ -80,38 +80,13 @@
     },
     {
       "param": "hl",
-      "events": 30,
+      "events": 25,
       "shapes": 4
     },
     {
       "param": "city",
       "events": 22,
       "shapes": 2
-    },
-    {
-      "param": "theme",
-      "events": 13,
-      "shapes": 2
-    },
-    {
-      "param": "loader_name",
-      "events": 10,
-      "shapes": 1
-    },
-    {
-      "param": "need_sec_link",
-      "events": 10,
-      "shapes": 1
-    },
-    {
-      "param": "sec_link_scene",
-      "events": 10,
-      "shapes": 1
-    },
-    {
-      "param": "use_xbridge3",
-      "events": 10,
-      "shapes": 1
     },
     {
       "param": "utm_source",
@@ -140,6 +115,11 @@
     },
     {
       "param": "show_loading",
+      "events": 3,
+      "shapes": 1
+    },
+    {
+      "param": "theme",
       "events": 3,
       "shapes": 1
     },
@@ -199,14 +179,6 @@
       "locations": 12
     },
     {
-      "path": "/learn/gochar-2026-planetary-transits",
-      "params": [
-        "hl"
-      ],
-      "events": 19,
-      "locations": 3
-    },
-    {
       "path": "/ask",
       "params": [
         "c",
@@ -214,6 +186,14 @@
       ],
       "events": 17,
       "locations": 4
+    },
+    {
+      "path": "/learn/gochar-2026-planetary-transits",
+      "params": [
+        "hl"
+      ],
+      "events": 14,
+      "locations": 3
     },
     {
       "path": "/ask",
@@ -224,18 +204,6 @@
       ],
       "events": 11,
       "locations": 10
-    },
-    {
-      "path": "/learn/planets-in-7th-house-marriage",
-      "params": [
-        "loader_name",
-        "need_sec_link",
-        "sec_link_scene",
-        "theme",
-        "use_xbridge3"
-      ],
-      "events": 10,
-      "locations": 1
     },
     {
       "path": "/ask",

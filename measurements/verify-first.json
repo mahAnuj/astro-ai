@@ -1,8 +1,8 @@
 {
   "source": "busiest_pages.py",
   "window": [
-    "2026-11-11",
-    "2026-12-08"
+    "2026-11-12",
+    "2026-12-09"
   ],
   "basis": "GA4 engagedSessions",
   "rows": [
@@ -11,75 +11,75 @@
       "sessions": 49,
       "engaged_sessions": 37.0,
       "engaged_rate": 0.76,
-      "avg_engagement_seconds": 82,
-      "gsc_impressions": 1064,
-      "gsc_clicks": 37,
+      "avg_engagement_seconds": 83,
+      "gsc_impressions": 1076,
+      "gsc_clicks": 36,
       "gsc_position": 6.7,
       "serves": "routes/muhurat.py, muhurat.py"
     },
     {
       "path": "/",
-      "sessions": 61,
-      "engaged_sessions": 33.0,
-      "engaged_rate": 0.54,
-      "avg_engagement_seconds": 228,
-      "gsc_impressions": 263,
-      "gsc_clicks": 16,
+      "sessions": 62,
+      "engaged_sessions": 35.0,
+      "engaged_rate": 0.56,
+      "avg_engagement_seconds": 229,
+      "gsc_impressions": 265,
+      "gsc_clicks": 17,
       "gsc_position": 5.9,
       "serves": "routes/home.py -> templates/index.html"
     },
     {
       "path": "/learn/rahu-mahadasha-ketu-antardasha",
-      "sessions": 51,
-      "engaged_sessions": 27.0,
-      "engaged_rate": 0.53,
-      "avg_engagement_seconds": 123,
-      "gsc_impressions": 1799,
-      "gsc_clicks": 37,
-      "gsc_position": 7.1,
+      "sessions": 52,
+      "engaged_sessions": 26.0,
+      "engaged_rate": 0.5,
+      "avg_engagement_seconds": 114,
+      "gsc_impressions": 1712,
+      "gsc_clicks": 35,
+      "gsc_position": 7.2,
       "serves": "templates/learn/rahu-mahadasha-ketu-antardasha.html"
+    },
+    {
+      "path": "/learn/7th-lord-placement-marriage-guide",
+      "sessions": 65,
+      "engaged_sessions": 25.0,
+      "engaged_rate": 0.38,
+      "avg_engagement_seconds": 67,
+      "gsc_impressions": 3788,
+      "gsc_clicks": 53,
+      "gsc_position": 6.8,
+      "serves": "templates/learn/7th-lord-placement-marriage-guide.html"
     },
     {
       "path": "/learn/jupiter-in-10th-house-career",
       "sessions": 52,
       "engaged_sessions": 25.0,
       "engaged_rate": 0.48,
-      "avg_engagement_seconds": 62,
-      "gsc_impressions": 3418,
+      "avg_engagement_seconds": 65,
+      "gsc_impressions": 3531,
       "gsc_clicks": 45,
       "gsc_position": 6.7,
       "serves": "templates/learn/jupiter-in-10th-house-career.html"
     },
     {
-      "path": "/learn/7th-lord-placement-marriage-guide",
-      "sessions": 62,
-      "engaged_sessions": 24.0,
-      "engaged_rate": 0.39,
-      "avg_engagement_seconds": 68,
-      "gsc_impressions": 3622,
-      "gsc_clicks": 49,
-      "gsc_position": 6.9,
-      "serves": "templates/learn/7th-lord-placement-marriage-guide.html"
-    },
-    {
       "path": "/learn/career-during-sade-sati",
-      "sessions": 39,
-      "engaged_sessions": 21.0,
+      "sessions": 41,
+      "engaged_sessions": 22.0,
       "engaged_rate": 0.54,
-      "avg_engagement_seconds": 273,
-      "gsc_impressions": 1566,
+      "avg_engagement_seconds": 246,
+      "gsc_impressions": 1574,
       "gsc_clicks": 39,
       "gsc_position": 5.3,
       "serves": "templates/learn/career-during-sade-sati.html"
     },
     {
       "path": "/learn/10th-lord-in-6th-house-career",
-      "sessions": 34,
+      "sessions": 33,
       "engaged_sessions": 21.0,
-      "engaged_rate": 0.62,
-      "avg_engagement_seconds": 117,
+      "engaged_rate": 0.64,
+      "avg_engagement_seconds": 131,
       "gsc_impressions": 762,
-      "gsc_clicks": 29,
+      "gsc_clicks": 26,
       "gsc_position": 7.0,
       "serves": "templates/learn/10th-lord-in-6th-house-career.html"
     },
@@ -89,21 +89,10 @@
       "engaged_sessions": 17.0,
       "engaged_rate": 0.68,
       "avg_engagement_seconds": 135,
-      "gsc_impressions": 2164,
+      "gsc_impressions": 2105,
       "gsc_clicks": 18,
       "gsc_position": 6.2,
       "serves": "templates/learn/debilitated-sun-career.html"
-    },
-    {
-      "path": "/learn/gochar-2026-planetary-transits",
-      "sessions": 49,
-      "engaged_sessions": 15.0,
-      "engaged_rate": 0.31,
-      "avg_engagement_seconds": 31,
-      "gsc_impressions": 5813,
-      "gsc_clicks": 28,
-      "gsc_position": 4.2,
-      "serves": "templates/learn/gochar-2026-planetary-transits.html"
     },
     {
       "path": "/learn/chronic-health-issues-kundli",
@@ -111,10 +100,21 @@
       "engaged_sessions": 15.0,
       "engaged_rate": 0.43,
       "avg_engagement_seconds": 123,
-      "gsc_impressions": 697,
-      "gsc_clicks": 23,
+      "gsc_impressions": 684,
+      "gsc_clicks": 22,
       "gsc_position": 4.6,
       "serves": "templates/learn/chronic-health-issues-kundli.html"
+    },
+    {
+      "path": "/learn/gochar-2026-planetary-transits",
+      "sessions": 46,
+      "engaged_sessions": 14.0,
+      "engaged_rate": 0.3,
+      "avg_engagement_seconds": 32,
+      "gsc_impressions": 5864,
+      "gsc_clicks": 26,
+      "gsc_position": 4.1,
+      "serves": "templates/learn/gochar-2026-planetary-transits.html"
     }
   ]
 }

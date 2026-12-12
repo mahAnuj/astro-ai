@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T02:44:01Z",
+ "generated_at": "2026-12-12T04:47:04Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -566,15 +566,7 @@
     "sha": "3f1b798"
    }
   ],
-  "ops_findings": [
-   {
-    "kind": "cycle-tokens",
-    "level": "amber",
-    "title": "Claude tokens per merged PR rose 52% in 7d",
-    "detail": "13,856,216 tokens per merged PR (30 PRs) against 9,088,636 the window before (50 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
-    "where": "/admin/ops"
-   }
-  ]
+  "ops_findings": []
  },
  "error_themes": {
   "grounding": 16,
@@ -665,6 +657,13 @@
    "headline": "INCONCLUSIVE by the issue's own rule \u2014 and not a pass",
    "at": "2026-12-04T04:56:36Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/685#issuecomment-7401813840"
+  },
+  {
+   "number": 735,
+   "verdict": "OTHER",
+   "headline": "MET \u2014 the tag no longer boots on admin pages",
+   "at": "2026-12-12T04:34:02Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/735#issuecomment-7644494517"
   },
   {
    "number": 782,
@@ -849,6 +848,13 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1400#issuecomment-7182024756"
   },
   {
+   "number": 1408,
+   "verdict": "OTHER",
+   "headline": "MET",
+   "at": "2026-12-12T04:36:16Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1408#issuecomment-7644529723"
+  },
+  {
    "number": 1409,
    "verdict": "OTHER",
    "headline": "MET",
@@ -964,7 +970,7 @@
  "outcome_counts": {
   "PENDING": 27,
   "MISS": 3,
-  "OTHER": 12,
+  "OTHER": 14,
   "UNSCOREABLE": 5,
   "INCONCLUSIVE": 2,
   "HIT": 3
