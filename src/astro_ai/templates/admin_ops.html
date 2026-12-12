@@ -2754,6 +2754,7 @@ body{font-variant-numeric:tabular-nums}
     {% elif F %}
       <p class="flow-reading">{{ F.reading }}</p>
       {% if F.truncated %}<p class="lbl" style="color:var(--open)">A page cap cut the read short ({{ F.truncated|join(', ') }}): the counts are a floor.</p>{% endif %}
+      {% if F.skipped_days %}<p class="lbl" style="color:var(--open)">{{ F.skipped_days }} day{{ '' if F.skipped_days == 1 else 's' }} left out of the chart and the counts: unreadable counts in issues.json.</p>{% endif %}
       {% set G = F.chart %}
       <svg class="dchart flow" viewBox="0 0 {{ G.w }} {{ G.h }}" role="img"
            aria-label="Issues opened and closed per day, with the open count at the end of each day, last {{ G.cols|length }} days. The numbers are in the table below.">

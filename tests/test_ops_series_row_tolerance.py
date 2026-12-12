@@ -295,3 +295,83 @@ def test_when_only_dateless_rows_exist_the_series_says_no_data(tmp_path):
     r = _page("analytics")
     assert r.status_code == 200 and "987654" not in r.text
     assert "measurements/gsc-daily.json</code> is missing or has no rows" in r.text
+
+
+# --- #1560: a row dropped from a panel is counted on that panel -----------------------------
+
+def _organic_text(tmp_path, traffic):
+    from astro_ai import ops_kpis, ops_trends
+    o = {"today_ist": "2026-11-25", "loop": {"ok": False}, "agents": {"ok": True, "agents": {}},
+         "traffic": traffic, "issue_flow": {"days": [], "age": {"text": "2h ago"}}, "ages": {}}
+    t = ops_trends.build(o, ops_kpis.build(o), ops_tabs.tab_links("overview", 7, ""))
+    return next(m for m in t["metrics"] if m["key"] == "organic")["n_text"]
+
+
+def _fourteen_gsc():
+    from datetime import date, timedelta
+    return [{"date": (date(2026, 11, 24) - timedelta(days=i)).isoformat(),
+             "impressions": 5, "clicks": 10} for i in range(14)]
+
+
+def test_gsc_dropped_counts_the_non_dict_rows_and_gsc_rows_stays_dict_only(tmp_path):
+    _write(tmp_path, "gsc-daily.json", _gsc(_good_gsc() + [None, 7, "x", {"impressions": 1}]))
+    t = _traffic()
+    assert t["gsc_dropped"] == 3
+    assert len(t["gsc_rows"]) == 3 and all(isinstance(r, dict) for r in t["gsc_rows"])
+
+
+def test_gsc_dropped_is_zero_for_a_missing_file_and_a_non_list_rows(tmp_path):
+    assert _traffic()["gsc_dropped"] == 0
+    _write(tmp_path, "gsc-daily.json", _gsc("abc"))
+    assert _traffic()["gsc_dropped"] == 0
+    _write(tmp_path, "gsc-daily.json", _gsc(_good_gsc()))
+    assert _traffic()["gsc_dropped"] == 0
+
+
+def test_ops_trends_footer_counts_the_null_gsc_rows_the_view_stripped(tmp_path):
+    _write(tmp_path, "gsc-daily.json", _gsc(_fourteen_gsc() + [None, None]))
+    assert "2 row(s) skipped" in _organic_text(tmp_path, _traffic())
+    _write(tmp_path, "gsc-daily.json", _gsc(_fourteen_gsc() + [None, {"impressions": 1}, None]))
+    assert "3 row(s) skipped" in _organic_text(tmp_path, _traffic())
+
+
+@pytest.mark.parametrize("junk", [None, "3", True, -1, 2.5, [1]])
+def test_a_junk_gsc_dropped_leaves_the_footer_count_unchanged(tmp_path, junk):
+    _write(tmp_path, "gsc-daily.json", _gsc(_fourteen_gsc() + [{"impressions": 1}]))
+    tr = {**_traffic(), "gsc_dropped": junk}
+    assert "1 row(s) skipped" in _organic_text(tmp_path, tr)
+
+
+def _panel(html):
+    i = html.index('id="issue-flow"')
+    return html[i: html.index("</section>", i)]
+
+
+def test_the_backlog_panel_says_how_many_trend_days_were_left_out(tmp_path):
+    days = _days(10)
+    days[2] = None
+    days[5]["closed"] = "x"
+    _write(tmp_path, "issues.json", _trend(days))
+    r = _page("backlog")
+    assert r.status_code == 200
+    assert "2 days left out of the chart and the counts" in _panel(r.text)
+
+
+def test_the_backlog_panel_uses_the_singular_for_one_day(tmp_path):
+    days = _days(10)
+    days[2] = None
+    _write(tmp_path, "issues.json", _trend(days))
+    assert "1 day left out of the chart" in _panel(_page("backlog").text)
+
+
+def test_the_backlog_panel_is_silent_when_no_day_was_left_out(tmp_path):
+    _write(tmp_path, "issues.json", _trend(_days(10)))
+    r = _page("backlog")
+    assert r.status_code == 200
+    assert "left out of the chart" not in _panel(r.text)
+
+
+def test_a_float_count_day_is_dropped_on_purpose_and_counted():
+    days = _days(10)
+    days[4]["closed"] = 2.5
+    assert _flow({"trend": {"days": days}})["skipped_days"] == 1

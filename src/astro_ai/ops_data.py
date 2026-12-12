@@ -911,6 +911,11 @@ def _traffic_view() -> dict:
 
     ga4_rows = _dict_rows(ga4.get("rows"))
     gsc_rows = _dict_rows(gsc.get("rows"))
+    # The non-dict entries _dict_rows just stripped. ops_trends._daily counts skipped rows
+    # on the list it is handed, which is now already clean, so the count travels beside it
+    # (#1560) and ops_trends adds it back to its "N row(s) skipped" footer.
+    gsc_raw = gsc.get("rows")
+    gsc_dropped = (len(gsc_raw) - len(gsc_rows)) if isinstance(gsc_raw, list) else 0
     # A series row is plotted only if it can be placed on the axis: the x-tick prints
     # `date[5:]`, so a dict with no string date was a 500 on the Analytics tab (#1559).
     # The raw lists stay in "ga4_rows"/"gsc_rows": ops_trends counts its own skipped rows.
@@ -946,6 +951,7 @@ def _traffic_view() -> dict:
         "clicks_total": sum(_num(r.get("clicks")) for r in gsc_dated),
         "ga4_rows": ga4_rows,
         "gsc_rows": gsc_rows,
+        "gsc_dropped": gsc_dropped,
         "pages": movers(pages, "page"),
         "queries": movers(queries, "query"),
     }
@@ -2426,6 +2432,8 @@ def _clean_flow_days(days: list) -> tuple[list[dict], int]:
     the `_loop_view` `skipped_rows` pattern (#1492)."""
     kept, skipped = [], 0
     for d in days:
+        # A float count (`closed: 2.5`) is dropped on purpose: the generator writes integers.
+        # ops_trends._int accepts a whole float and _is_int does not, deliberately (#1560).
         if (not isinstance(d, dict) or not isinstance(d.get("date"), str)
                 or not all(_is_int(d.get(k)) for k in ("opened", "closed", "open_end", "net"))):
             skipped += 1
