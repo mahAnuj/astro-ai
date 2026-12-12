@@ -17,7 +17,8 @@ from astro_ai import agent_status, ops_data, ops_tabs
 
 KEYS = [k for k, _ in ops_tabs.TABS]
 # Every file ops_data fetches: FILES plus the three read outside that tuple.
-ALL_FILES = ("agents.json", "claude_usage.json", "cost.json", "ga4-daily.json", "growth.json",
+ALL_FILES = ("agents.json", "claude_usage.json", "cost.json", "ga4-daily.json", "gate_failures.json",
+             "growth.json",
              "gsc-daily.json", "gsc-trend-page.json", "gsc-trend-query.json",
              "index-status.json", "issues.json", "lessons.json", "loop.json", "outbox.json",
              "workflow-runs.json")

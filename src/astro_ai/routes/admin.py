@@ -29,7 +29,7 @@ import json
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from astro_ai import agent_status, cache, events, feedback, ops_activity, ops_agents, ops_cycle, ops_data, ops_kpis, ops_loop_health, ops_tabs, ops_trends, ops_workflows, subscribers, users
+from astro_ai import agent_status, cache, events, feedback, ops_activity, ops_agents, ops_cycle, ops_data, ops_failures, ops_kpis, ops_loop_health, ops_tabs, ops_trends, ops_workflows, subscribers, users
 from astro_ai.routes.deps import _lang, _no_cdn_cache, require_admin, templates
 from astro_ai.session import SUPPORTED_LANGS
 
@@ -359,6 +359,17 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
         loop_doc = await asyncio.to_thread(ops_data._fetch, "loop.json")
         lessons_doc = await asyncio.to_thread(ops_data._fetch, "lessons.json")
         agents_tab = ops_agents.build(ops, agents_now, loop_doc, lessons_doc, grp=grp)
+    # The Monitoring tab's failure intelligence (#1133 slice 6) is that tab's alone, read the same
+    # way and for the same reason as the two tabs above: three files through `_fetch` (disk, then
+    # the CDN; 300 s cache), never in `snapshot()`, which runs for all seven tabs. `ops["app"]` is
+    # the App health dict `snapshot()` already holds, so its numbers follow `?window=` / `?day=`.
+    # 0 GitHub API calls, 0 GCS reads beyond `snapshot()`'s own, 0 LLM tokens.
+    failures = None
+    if tab == "monitoring":
+        lessons_doc = await asyncio.to_thread(ops_data._fetch, "lessons.json")
+        gate_doc = await asyncio.to_thread(ops_data._fetch, "gate_failures.json")
+        runs_doc = await asyncio.to_thread(ops_data._fetch, "workflow-runs.json")
+        failures = ops_failures.build(ops, lessons_doc, gate_doc, runs_doc)
     # Each tab ships only what its own drill-downs read (#1133): the whole blob
     # was 438,553 B on every tab. ops_tabs.BLOB_KEYS is the table.
     client = ops_tabs.blob_for(tab, full)
@@ -376,6 +387,7 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
             "activity": recent,
             "workflows": workflows,
             "agents_tab": agents_tab,
+            "failures": failures,
             "tab_links": tab_links,
             "tabs_health": tabs_health,
             # </script> inside a JSON string would end the block early.

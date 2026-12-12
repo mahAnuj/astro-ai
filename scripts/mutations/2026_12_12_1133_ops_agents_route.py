@@ -27,6 +27,7 @@ MUTATIONS = [
      'wf: str = \"\", grp: int = 0) -> HTMLResponse:',
      "test_an_unknown_grp_or_window_is_200_never_a_422"),
     ("#1133 agents route: lessons.json is not among the files that locate measurements/",
-     "src/astro_ai/ops_data.py", '"workflow-runs.json", "lessons.json")', '"workflow-runs.json")',
+     "src/astro_ai/ops_data.py", '"workflow-runs.json", "lessons.json", "gate_failures.json")',
+     '"workflow-runs.json", "gate_failures.json")',
      "test_the_new_file_is_in_the_files_that_find_the_measurements_dir"),
 ]

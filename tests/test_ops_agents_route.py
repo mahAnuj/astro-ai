@@ -183,7 +183,12 @@ def test_the_agents_tab_makes_no_network_call(seen, tmp_path, monkeypatch):
     assert calls == [] and seen[0]["state"] == "ok" and seen[0]["regression_repo"]["state"] == "ok"
 
 
-@pytest.mark.parametrize("tab", OTHER)
+# Monitoring reads lessons.json too since #1133 slice 6 (the failure view), so it is not one of the
+# tabs that must stay clear of it; `tests/test_ops_failures_route.py` pins that read.
+NO_LESSONS = [t for t in OTHER if t != "monitoring"]
+
+
+@pytest.mark.parametrize("tab", NO_LESSONS)
 def test_the_other_six_tabs_do_not_compute_or_read_the_new_file(seen, monkeypatch, tab):
     asked = []
     real = ops_data._fetch
@@ -210,7 +215,7 @@ def test_the_other_six_tabs_are_the_same_size_with_or_without_the_file(seen, mon
     with_file = sizes()
     monkeypatch.setattr(ops_data, "_fetch", lambda n: None if n == "lessons.json" else real(n))
     without = sizes()
-    for t in OTHER:
+    for t in NO_LESSONS:
         assert abs(with_file[t] - without[t]) <= 64, (t, with_file[t], without[t])
     assert with_file["overview"] <= ops_tabs.OVERVIEW_MAX_BYTES
 
