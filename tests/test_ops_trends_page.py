@@ -51,17 +51,25 @@ def _row(offset: int, outcome: str, *, kind: str = "ranked", pr: int | None = No
             "tokens_cache_write": 4, "cost_list_usd": 1.0}
 
 
-# Current window = today-7 .. today-1. Offset -4 has NO row at all: "no runs".
-ROWS = [
-    _row(-7, "shipped", pr=201),
-    _row(-6, "shipped", pr=201),                      # the same PR again: counts on -7 only
-    _row(-5, "shipped", pr=202), _row(-5, "shipped", pr=205),
-    _row(-3, "failed"),                               # ran, shipped nothing: a real 0
-    _row(-2, "judged", kind="qa-round", pr=201),
-    _row(-1, "shipped", pr=203),
-    _row(0, "shipped", pr=204),                       # today: partial, in neither window
-    _row(-12, "shipped", pr=190),                     # previous window
-]
+def _build_fixtures() -> dict:
+    """Rows dated from NOW. The app reads its "last 7 complete IST days" window at request
+    time, so a fixture frozen at import time goes a day stale if the process crosses IST
+    midnight (18:30Z) before the test runs (#1850); `_fresh_fixtures` rebuilds it per test."""
+    # Current window = today-7 .. today-1. Offset -4 has NO row at all: "no runs".
+    return {"ROWS": [
+        _row(-7, "shipped", pr=201),
+        _row(-6, "shipped", pr=201),                      # the same PR again: counts on -7 only
+        _row(-5, "shipped", pr=202), _row(-5, "shipped", pr=205),
+        _row(-3, "failed"),                               # ran, shipped nothing: a real 0
+        _row(-2, "judged", kind="qa-round", pr=201),
+        _row(-1, "shipped", pr=203),
+        _row(0, "shipped", pr=204),                       # today: partial, in neither window
+        _row(-12, "shipped", pr=190),                     # previous window
+    ]}
+
+
+# Rebuilt for every test by `_fresh_fixtures`; this binding only makes the name exist at import.
+ROWS = _build_fixtures()["ROWS"]
 RPI = {"201": ["PASS"], "202": ["PASS"], "205": ["FAIL"], "203": ["PASS"], "190": ["PASS"]}
 
 # Written out by hand from the rows above, oldest day first:
@@ -99,6 +107,17 @@ def _issues_doc() -> dict:
     return {"generated_at": (datetime.now(timezone.utc) - timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "trend": {"generated_at": (datetime.now(timezone.utc) - timedelta(hours=5))
                       .strftime("%Y-%m-%dT%H:%M:%SZ"), "days": days}}
+
+
+@pytest.fixture(autouse=True)
+def _fresh_fixtures(monkeypatch):
+    # The tests look these names up in module globals at call time, so no call site changes.
+    for k, v in _build_fixtures().items():
+        monkeypatch.setitem(globals(), k, v)
+
+
+def test_fixtures_are_rebuilt_for_every_test(request):
+    assert "_fresh_fixtures" in request.fixturenames
 
 
 @pytest.fixture(autouse=True)
