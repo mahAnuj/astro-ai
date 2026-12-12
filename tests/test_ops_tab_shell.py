@@ -27,7 +27,7 @@ KEYS = [k for k, _ in ops_tabs.TABS]
 PANELS = {
     "overview": ["Results", "The engineering loop", "Agent health", "System health", "PRs shipped", "Key metrics", "Recent activity", "Goals and agent decisions",
                  "Where the loop's time went"],
-    "agents": ["Agents right now"],
+    "agents": ["Agents right now", "Agent roster", "Loop scorecards"],
     "workflows": ["Workflow runs", "Workflows", "Deployments", "Team"],
     "runs": ["The loop, day by day", "PR merge time"],
     "backlog": ["Issue flow", "Backlog"],

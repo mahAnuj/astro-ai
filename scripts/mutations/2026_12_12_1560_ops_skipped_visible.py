@@ -5,7 +5,7 @@ _D = "src/astro_ai/ops_data.py"
 _T = "src/astro_ai/ops_trends.py"
 _H = "src/astro_ai/templates/admin_ops.html"
 
-_LINE = ("      {% if F.skipped_days %}<p class=\"lbl\" style=\"color:var(--open)\">{{ F.skipped_days }} "
+_LINE = ("    {% if F and F.skipped_days %}<p class=\"lbl\" style=\"color:var(--open)\">{{ F.skipped_days }} "
          "day{{ '' if F.skipped_days == 1 else 's' }} left out of the chart and the counts: "
          "unreadable counts in issues.json.</p>{% endif %}\n")
 
@@ -19,7 +19,7 @@ MUTATIONS = [
      '        "gsc_dropped": 0,\n',
      "test_gsc_dropped_counts_the_non_dict_rows_and_gsc_rows_stays_dict_only"),
     ("#1560: the skipped-days line prints even when no day was left out",
-     _H, "{% if F.skipped_days %}<p class=\"lbl\"", "{% if True %}<p class=\"lbl\"",
+     _H, "{% if F and F.skipped_days %}<p class=\"lbl\"", "{% if True %}<p class=\"lbl\"",
      "test_the_backlog_panel_is_silent_when_no_day_was_left_out"),
     ("#1560: the skipped-days line is deleted, so a dropped trend day is silent again",
      _H, _LINE, "",
