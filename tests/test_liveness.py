@@ -323,6 +323,9 @@ def test_main_exit_codes(monkeypatch, tmp_path):
 # startup_failure (#1687), so a PR with a PASS on its head sat open while this
 # check named it. The sweep re-reads every merge condition, so dispatching it
 # cannot merge anything the cron would have refused.
+#
+# #1828: the dispatch no longer waits for the 6h finding. It goes out SWEEP_AFTER (1h)
+# after the PASS, on the same readiness conditions, with or without a finding.
 
 def _run(api, tmp_path, monkeypatch, **kw):
     monkeypatch.setenv("GH_REPO", REPO)
@@ -411,3 +414,113 @@ def test_an_unreadable_runs_list_still_dispatches(monkeypatch, tmp_path, capsys)
     assert _run(api, tmp_path, monkeypatch, dispatch_merge=True)[0] == 1
     assert len(_sweep(api)) == 1
     assert "::warning::" in capsys.readouterr().out
+
+
+# ------------------------------------- the sweep follows the PASS by 1h, not 6h (#1828)
+
+def _due(api, now=NOW):
+    due: list[int] = []
+    lv.find(api, REPO, now, AUTHORS, due)
+    return due
+
+
+def test_sweep_is_dispatched_at_2h_with_no_finding(monkeypatch, tmp_path):
+    api = Api()
+    _ready(api, pass_age=2)
+    assert "ready-unmerged" not in kinds(api)
+    code, _ = _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert code == 0, "a dispatch without a finding is a clean run"
+    assert len(_sweep(api)) == 1 and len(api.dispatches) == 1
+
+
+def test_find_fills_due_only_past_SWEEP_AFTER():
+    for age, expect in ((0.5, []), (1.0, []), (1.5, [1127])):
+        api = Api()
+        _ready(api, pass_age=age)
+        assert _due(api) == expect, age
+
+
+def test_no_sweep_under_an_hour(monkeypatch, tmp_path):
+    api = Api()
+    _ready(api, pass_age=0.5)
+    assert _run(api, tmp_path, monkeypatch, dispatch_merge=True)[0] == 0
+    assert api.dispatches == []
+
+
+def test_a_held_PR_is_not_swept_until_chief_cleared_its_head(monkeypatch, tmp_path):
+    api = Api()
+    _ready(api, pass_age=2, labels=("qa-pass", "needs-human-review"))
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert api.dispatches == [], "a hold is chief's, not a stall"
+    api.prs[0]["labels"].append({"name": "chief-cleared"})
+    api.say(1127, f"chief-cleared at {OLD}")                      # a different head
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert api.dispatches == []
+    api.say(1127, f"Ruling: chief-cleared at {H}")
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert len(_sweep(api)) == 1
+
+
+def test_nothing_not_ready_is_swept_at_2h(monkeypatch, tmp_path):
+    def fresh():
+        api = Api()
+        _ready(api, pass_age=2)
+        return api
+
+    cases = {}
+    api = fresh(); api.prs[0]["labels"].append({"name": "qa-fail"}); cases["qa-fail"] = api
+    api = fresh(); api.runs["pr-gates.yml"].clear(); api.gate("pr-gates.yml", H, "failure", age=3)
+    cases["red gates"] = api
+    api = Api(); api.pr(1, labels=("qa-pass",)); api.gate("pr-gates.yml", H, "success")
+    api.say(1, f"QA: PASS — verified at `{OLD}`", age=2); cases["PASS names an old head"] = api
+    api = Api(); api.pr(1, labels=("qa-pass",)); api.gate("pr-gates.yml", H, "success")
+    api.say(1, f"QA: PASS — verified at `{H}`", login="someone", age=2); cases["a stranger's PASS"] = api
+    api = Api(); api.pr(2, labels=("qa-pass",), login="outsider"); api.gate("pr-gates.yml", H, "success")
+    api.say(2, f"QA: PASS — verified at `{H}`", age=2); cases["outside author"] = api
+    api = Api(); api.pr(3, ref="measurements/1-1", labels=("qa-pass",), login="shubhagya-publisher[bot]")
+    api.gate("pr-gates.yml", H, "success"); api.say(3, f"QA: PASS — verified at `{H}`", age=2)
+    cases["measurements PR"] = api
+    for name, api in cases.items():
+        _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+        assert api.dispatches == [], name
+
+
+def test_a_waiting_sweep_is_not_cancelled_at_2h(monkeypatch, tmp_path):
+    for status in ("queued", "pending", "waiting", "requested"):
+        api = Api()
+        _ready(api, pass_age=2)
+        api.runs["agent-merge.yml"] = [{"id": 5, "status": "completed"}, {"id": 6, "status": status}]
+        assert _run(api, tmp_path, monkeypatch, dispatch_merge=True)[0] == 0
+        assert api.dispatches == [], status
+    api = Api()
+    _ready(api, pass_age=2)
+    api.runs["agent-merge.yml"] = [{"id": 6, "status": "in_progress"}]
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert len(_sweep(api)) == 1
+
+
+def test_a_failed_dispatch_at_2h_warns_and_exits_0(monkeypatch, tmp_path, capsys):
+    api = Api()
+    _ready(api, pass_age=2)
+    api.dispatch_error = "HTTP 403"
+    assert _run(api, tmp_path, monkeypatch, dispatch_merge=True)[0] == 0
+    assert "::warning::" in capsys.readouterr().out
+
+
+def test_ready_finding_is_silent_between_1h_and_6h_and_fires_after():
+    for age in (2, 5.9):
+        api = Api()
+        _ready(api, pass_age=age)
+        assert "ready-unmerged" not in kinds(api), age
+        assert _due(api) == [1127], age
+    api = Api()
+    _ready(api, pass_age=6.1)
+    assert "ready-unmerged" in kinds(api)
+    assert _due(api) == [1127]
+
+
+def test_no_sweep_at_2h_unless_dispatch_merge_is_passed(monkeypatch, tmp_path):
+    api = Api()
+    _ready(api, pass_age=2)
+    assert _run(api, tmp_path, monkeypatch)[0] == 0
+    assert api.dispatches == []

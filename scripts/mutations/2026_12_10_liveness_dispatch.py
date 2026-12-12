@@ -7,7 +7,7 @@ tests/test_liveness.py."""
 MUTATIONS = [
     ("liveness: a sweep is dispatched for any finding, not only ready-unmerged",
      "scripts/liveness.py",
-     '    if dispatch_merge and any(f["kind"] == "ready-unmerged" for f in findings):',
+     "    if dispatch_merge and due:",
      "    if dispatch_merge and findings:",
      "test_no_sweep_without_a_ready_unmerged_finding"),
     ("liveness: a waiting agent-merge run is not recognised, so the dispatch cancels it",
