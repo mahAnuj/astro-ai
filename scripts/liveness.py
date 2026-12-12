@@ -34,12 +34,18 @@ they get one issue per kind, a comment only when the finding changes, and one
 "cleared" comment when it goes.
 
 ONE WRITE, ON PURPOSE (#1759). Everything above is an API read, with a single
-exception: when `ready-unmerged` is found the hourly run dispatches one
-`agent-merge` sweep itself (`dispatch_merge_sweep`). agent-merge's scheduled runs
-came 6-11h apart and its `labeled` leg is a startup_failure (#1687), so PR #1795
-sat `qa-pass` and unmerged while this check named it and nothing acted. It is
-off unless `main(dispatch_merge=True)`, which only the `__main__` block sets, and
-only under GitHub Actions.
+exception: the hourly run dispatches one `agent-merge` sweep itself
+(`dispatch_merge_sweep`). agent-merge's scheduled runs came 6-11h apart and its
+`labeled` leg is a startup_failure (#1687), so PR #1795 sat `qa-pass` and
+unmerged while this check named it and nothing acted. It is off unless
+`main(dispatch_merge=True)`, which only the `__main__` block sets, and only under
+GitHub Actions.
+
+WHEN THE SWEEP GOES OUT (#1828). It fires SWEEP_AFTER (1h) after the PASS, not
+READY_STALE (6h): `find()` collects every PR that meets the readiness conditions
+and is past SWEEP_AFTER into `due`, and `main()` dispatches if `due` is non-empty.
+That is independent of the finding, so a dispatch can now happen with exit code 0
+and no finding; the finding still waits READY_STALE, because it files an issue.
 
 API cost per run, measured against the shape of the calls: one paginated read
 of the last week's comments (~15 pages), the open PRs, one page each of
@@ -68,6 +74,10 @@ Runner = Callable[[list[str]], str]
 KINDS = ("inbox-stale", "ready-unmerged", "red-unhandled")
 INBOX_STALE = timedelta(hours=6)
 READY_STALE = timedelta(hours=6)
+#: When the recovery sweep goes out after a PASS (#1828). Deliberately lower than
+#: READY_STALE: a sweep is cheap and idempotent, a finding files an issue. The
+#: hourly run is the clock, so a value under 1h would gain nothing.
+SWEEP_AFTER = timedelta(hours=1)
 RED_STALE = timedelta(hours=2)
 #: The two workflows whose red runs red_gates.py handles (qa-on-green's
 #: `workflow_run` list). Matched by `name:`, newest run per head.
@@ -183,7 +193,8 @@ def _handled(es: list[cycle_queue.Entry], pr: dict, status: dict[str, str]) -> b
     return False
 
 
-def find(gh: Runner, repo: str, now: datetime, authors: set[str]) -> list[dict]:
+def find(gh: Runner, repo: str, now: datetime, authors: set[str],
+         due: list[int] | None = None) -> list[dict]:
     owner = repo.split("/")[0]
     trusted = {"claude[bot]", owner}
     es = cycle_queue.entries(gh, repo, now)
@@ -224,9 +235,13 @@ def find(gh: Runner, repo: str, now: datetime, authors: set[str]) -> list[dict]:
             cleared = "chief-cleared" in labels and any(
                 f"chief-cleared at {head}" in (c.get("body") or "") for c in comments
                 if c.get("login") in trusted)
-            if when and (not held or cleared) and now - when > READY_STALE:
-                ready.append(f"PR #{num} at `{head[:7]}`: QA PASS {_hours(now - when)} ago, gates "
-                             f"green{', chief-cleared' if held else ''}")
+            if when and (not held or cleared):
+                age = now - when
+                if age > SWEEP_AFTER and due is not None:
+                    due.append(num)
+                if age > READY_STALE:
+                    ready.append(f"PR #{num} at `{head[:7]}`: QA PASS {_hours(now - when)} ago, gates "
+                                 f"green{', chief-cleared' if held else ''}")
         elif failed:
             red_at = max(_ts(r.get("updated_at") or r["created_at"]) for r in failed)
             if now - red_at <= RED_STALE or _handled(es, pr, status):
@@ -248,8 +263,9 @@ def find(gh: Runner, repo: str, now: datetime, authors: set[str]) -> list[dict]:
             "detail": ("Gates green on the head, a trusted `QA: PASS` naming it, no `qa-fail`, "
                        "and no hold left:\n\n" + "\n".join(f"- {s}" for s in ready) + "\n\n"
                        "**Lever:** agent-merge should have merged these. This hourly run "
-                       "dispatches one `agent-merge.yml` sweep itself (#1759); if they are "
-                       "still here next hour, read why it refuses "
+                       "dispatches one `agent-merge.yml` sweep itself (#1759) once a PASS is "
+                       "over an hour old (#1828), so a PR still listed at "
+                       f"{_hours(READY_STALE)} means agent-merge refused it; read why "
                        "(`gh run list --workflow agent-merge.yml`): size, a stale pass, or a "
                        "check it cannot see.")})
     if red:
@@ -305,8 +321,9 @@ def main(argv: list[str], gh: Runner = cycle_queue.run_gh, now: datetime | None 
     authors = {a for a in os.environ.get("AGENT_AUTHORS", "").split(",") if a} or {
         "claude[bot]", "github-actions[bot]", "shubhagya-publisher[bot]", repo.split("/")[0]}
     now = now or datetime.now(timezone.utc)
+    due: list[int] = []
     try:
-        findings = find(gh, repo, now, authors)
+        findings = find(gh, repo, now, authors, due)
     except (RuntimeError, ValueError, KeyError) as exc:
         print(f"::error::liveness could not read the API: {exc}")
         return 2
@@ -318,7 +335,7 @@ def main(argv: list[str], gh: Runner = cycle_queue.run_gh, now: datetime | None 
         print(doc)
     for f in findings:
         print(f"{f['level'].upper()} {f['kind']}: {f['title']}", file=sys.stderr)
-    if dispatch_merge and any(f["kind"] == "ready-unmerged" for f in findings):
+    if dispatch_merge and due:
         dispatch_merge_sweep(gh, repo)
     return 1 if findings else 0
 
