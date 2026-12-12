@@ -11,9 +11,12 @@ a regional split, a Saturn link, a bare Savitri or a story, a neighbouring date 
 path opened, an inbound or outbound link removed) and names the test in
 tests/test_vat_savitri_2027_claims.py (or tests/test_akshaya_tritiya_2027_claims.py for the Akshaya
 page's inbound sentence) that must go red. Written with the page so the gate is proven able to fail, not
-assumed. This entry is the LAST Article in the registry, so its LLM-path anchor ends at
-`def all_articles`. The time-window FAQ row is word for word the same answer as the Hanuman and Akshaya
-entries', so the registry FAQ row here is anchored on the Vat-only tail before it."""
+assumed. This entry is no longer the last Article (Ganga Dussehra 2027 follows it, slice 9), so its
+LLM-path row was re-anchored to end at the next Article's slug, as Akshaya's was; the new Ganga Dussehra
+file (2026_12_12_1749_ganga_dussehra_2027.py) owns the `def all_articles` anchor. The time-window FAQ
+row is word for word the same answer as the Hanuman and Akshaya entries', so the registry FAQ row here is
+anchored on the Vat-only tail before it. The slice-9 inbound sentence on this page is pinned by
+test_vs_page_links_ganga_dussehra_on_words and has its own rows at the end."""
 
 _T = "src/astro_ai/templates/learn/vat-savitri-2027.html"
 _AT = "src/astro_ai/templates/learn/akshaya-tritiya-2027.html"
@@ -40,6 +43,7 @@ _LINKS = "test_vs_page_links_the_hub_the_panchang_and_akshaya_and_nothing_electi
 _LLM = "test_vs_entry_stays_out_of_the_llm_path"
 _HERO = "test_vs_the_page_has_its_hero_on_disk_and_references_it"
 _AKS_LINK = "test_vs_akshaya_page_links_to_this_one_on_words"
+_GD_SENT_T = "test_vs_page_links_ganga_dussehra_on_words"
 
 _CB = "(Drik Panchang, New Delhi)</strong>"
 _STANDING = ("These are customs, described as they are kept, and this page makes no claim about "
@@ -51,6 +55,8 @@ _PURN_SENT = ("Drik Panchang for New Delhi also lists a Vat Purnima Vrat on the 
               "fortnight later. This page gives the Amavasya date only.")
 _VAT_LINK = ("For the new moon of the next waning fortnight, read "
              "<a href=\"/learn/vat-savitri-2027/\">Vat Savitri Vrat 2027</a>.")
+_GD_LINK = ("For the tenth tithi of the next bright fortnight, read "
+            "<a href=\"/learn/ganga-dussehra-2027/\">Ganga Dussehra 2027</a>.")
 
 MUTATIONS = [
     ("#1749 vat-savitri: In-short callout moves the date to Saturday, 5 June 2027",
@@ -415,8 +421,8 @@ MUTATIONS = [
      _HERO),
     ("#1749 vat-savitri: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Vat Savitri Vrat 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"ganga-dussehra-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Vat Savitri Vrat 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"ganga-dussehra-2027\"",
      _LLM),
     ("#1749 vat-savitri: the Akshaya Tritiya 2027 page loses its link to the new page",
      _AT,
@@ -429,4 +435,15 @@ MUTATIONS = [
      "For the new moon of the next waning fortnight, 4 June, read "
      "<a href=\"/learn/vat-savitri-2027/\">Vat Savitri Vrat 2027</a>.",
      _AKS_LINK),
+    ("#1749 vat-savitri: the page loses its link to the Ganga Dussehra 2027 page",
+     _T,
+     _GD_LINK,
+     "For the tenth tithi of the next bright fortnight, read Ganga Dussehra 2027.",
+     _GD_SENT_T),
+    ("#1749 vat-savitri: the Ganga Dussehra 2027 sentence gains a digit date",
+     _T,
+     _GD_LINK,
+     "For the tenth tithi of the next bright fortnight, 13 June, read "
+     "<a href=\"/learn/ganga-dussehra-2027/\">Ganga Dussehra 2027</a>.",
+     _GD_SENT_T),
 ]

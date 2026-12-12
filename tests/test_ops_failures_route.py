@@ -99,7 +99,7 @@ def test_real_files_reach_the_build_and_equal_the_files(seen):
     d = seen[0]
     cats = {c["key"]: c for c in d["categories"]}
     lessons = json.loads((ROOT / "measurements" / "lessons.json").read_text())
-    assert cats["qa"]["total"] == len(lessons["errors"]["qa_fail"]) == 57
+    assert cats["qa"]["total"] == len(lessons["errors"]["qa_fail"]) > 0  # live file: never pin the count
     assert cats["regression"]["total"] == 13
     runs = json.loads((ROOT / "measurements" / "workflow-runs.json").read_text())
     assert cats["workflow"]["total"] == sum(
