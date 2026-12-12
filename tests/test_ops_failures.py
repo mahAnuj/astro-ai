@@ -79,12 +79,19 @@ def test_members_equal_the_count_unless_capped_and_the_cap_says_so():
 
 def test_production_regression_is_verify_production_plus_reverts():
     e = LESSONS["errors"]
+    vp, rv = e["verify_production_failed"], e["reverts"]
     c = _cats(F.build(OPS30, LESSONS, GATE, RUNS))["regression"]
-    assert c["total"] == len(e["verify_production_failed"]) + len(e["reverts"]) == 13
-    assert {cl["key"]: cl["n"] for cl in c["clusters"]} == {"verify-production": 13, "reverts": 0}
-    runs = {r["run"] for r in e["verify_production_failed"]}
-    urls = {m["url"] for m in c["clusters"][0]["members"]}
-    assert urls == {f"{PREFIX}actions/runs/{r}" for r in runs}
+    assert c["total"] == len(vp) + len(rv)                # live file: the count moves daily, never pin it
+    assert {cl["key"]: cl["n"] for cl in c["clusters"]} == {"verify-production": len(vp),
+                                                            "reverts": len(rv)}
+    assert c["clusters"][0]["key"] == "verify-production"
+    want = {f"{PREFIX}actions/runs/{r['run']}" for r in vp}
+    members = c["clusters"][0]["members"]
+    got = {m["url"] for m in members}
+    # members are capped at F.MAX_MEMBERS, newest first, so never assert equality past the cap
+    assert len(members) == min(len(vp), F.MAX_MEMBERS) and got <= want
+    if len(vp) <= F.MAX_MEMBERS:
+        assert got == want
 
 
 def test_workflow_total_equals_an_independent_recompute():
