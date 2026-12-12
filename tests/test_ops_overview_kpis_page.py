@@ -52,22 +52,30 @@ def _row(offset: int, outcome: str, *, kind: str = "ranked", pr: int | None = No
             "tokens_cache_write": 4, "cost_list_usd": usd}
 
 
-# Current window = today-7 .. today-1; previous = today-14 .. today-8.
-ROWS = [
-    _row(-7, "shipped", pr=201, usd=2.0),
-    _row(-6, "shipped", pr=201, usd=1.0, kind="issue"),      # a second cycle on the same PR
-    _row(-5, "shipped", pr=202, usd=3.0),
-    _row(-4, "nothing", usd=0.5),
-    _row(-3, "failed", usd=0.5),
-    _row(-2, "judged", kind="qa-round", pr=201, usd=1.0),
-    _row(-1, "shipped", pr=203, usd=1.0),
-    _row(-12, "shipped", pr=190, usd=2.0),                  # previous window
-    _row(-11, "shipped", pr=191, usd=2.0),
-    _row(-10, "nothing", usd=1.0),
-    _row(-9, "judged", kind="qa-round", pr=190, usd=1.0),
-    _row(0, "shipped", pr=204, usd=50.0),                   # today: partial, in neither window
-    _row(-30, "unknown", kind="unknown", usd=0.1),          # the file's first row
-]
+def _build_fixtures() -> dict:
+    """Rows dated from NOW. The app reads its "last 7 complete IST days" window at request
+    time, so a fixture frozen at import time goes a day stale if the process crosses IST
+    midnight (18:30Z) before the test runs (#1850); `_fresh_fixtures` rebuilds it per test."""
+    # Current window = today-7 .. today-1; previous = today-14 .. today-8.
+    return {"ROWS": [
+        _row(-7, "shipped", pr=201, usd=2.0),
+        _row(-6, "shipped", pr=201, usd=1.0, kind="issue"),      # a second cycle on the same PR
+        _row(-5, "shipped", pr=202, usd=3.0),
+        _row(-4, "nothing", usd=0.5),
+        _row(-3, "failed", usd=0.5),
+        _row(-2, "judged", kind="qa-round", pr=201, usd=1.0),
+        _row(-1, "shipped", pr=203, usd=1.0),
+        _row(-12, "shipped", pr=190, usd=2.0),                  # previous window
+        _row(-11, "shipped", pr=191, usd=2.0),
+        _row(-10, "nothing", usd=1.0),
+        _row(-9, "judged", kind="qa-round", pr=190, usd=1.0),
+        _row(0, "shipped", pr=204, usd=50.0),                   # today: partial, in neither window
+        _row(-30, "unknown", kind="unknown", usd=0.1),          # the file's first row
+    ]}
+
+
+# Rebuilt for every test by `_fresh_fixtures`; this binding only makes the name exist at import.
+ROWS = _build_fixtures()["ROWS"]
 RPI = {"201": ["PASS", "FAIL"], "202": ["FAIL", "PASS"], "203": ["PASS"],
        "190": ["PASS"], "191": ["PASS"]}
 
@@ -94,6 +102,17 @@ def _recompute(rows: list[dict], rpi: dict, today: str) -> dict:
             "cost": (f"${sum(r['cost_list_usd'] for r in inside) / len(prs):,.2f}", len(prs)),
             "prs": (str(len(prs)), len(prs)),
             "rows": len(inside)}
+
+
+@pytest.fixture(autouse=True)
+def _fresh_fixtures(monkeypatch):
+    # The tests look these names up in module globals at call time, so no call site changes.
+    for k, v in _build_fixtures().items():
+        monkeypatch.setitem(globals(), k, v)
+
+
+def test_fixtures_are_rebuilt_for_every_test(request):
+    assert "_fresh_fixtures" in request.fixturenames
 
 
 @pytest.fixture(autouse=True)
