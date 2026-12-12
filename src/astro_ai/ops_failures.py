@@ -1,0 +1,402 @@
+"""The Monitoring tab's failure intelligence on /admin/ops (#1133 slice 6).
+
+PURE, and it READS NOTHING of its own: `build(ops, lessons_doc, gate_doc, runs_doc, now=)`
+takes the dict `ops_data.snapshot()` already assembled and the three parsed measurement files
+the route fetched through `ops_data._fetch` (300 s in-process cache), so the tab adds 0 GitHub
+calls, 0 GCS ops and 0 LLM tokens beyond what `snapshot()` already spends. The template gets a
+FULLY PRE-COMPUTED dict, every key present in every state, and does no arithmetic (the
+`ops_agents` / `ops_workflows` rule).
+
+THE CONTEXT KEY. `routes/admin.py` passes this dict to `admin_ops.html` as `failures`, and only
+on `?tab=monitoring` (None on the other six tabs). Shape, top level:
+  state       "ok" | "unavailable"   ("ok" when at least one category could be read)
+  reason      "" or one sentence saying why not ok
+  window      {days, label, as_of}   the chart is 30 days; `as_of` is lessons.json's collection time
+  categories  [{key, label, state, total, total_text, reason, caption, window_text, source,
+                clusters:[{key, label, n, recurring, shown, note, members:[{label, url, at, n}]}],
+                not_read:[str], link}]    four, always, in this order
+  unclassified {label, text, items:[str]}   categories no source records, named and never counted
+  gate        {state, text, open_prs, red_prs, rows:[{test, prs:[{n, url}]}], as_of, caption}
+  sources     [str]
+A category `state` is one of ok | unavailable | not_charted_at_this_window, a closed set the
+template styles from. Every href is `?tab=...` or `https://github.com/<GH_REPO>/...`.
+
+THE FOUR CATEGORIES, and where each number comes from:
+  QA rejection           len(lessons.errors.qa_fail). A FAIL can carry several themes, so the
+                         clusters OVERLAP and do not sum to the total: the total is the row
+                         count, never the sum of the themes (66 theme tags over 57 rows).
+  Production regression  verify_production_failed + reverts.
+  Workflow failure       workflow-runs.json `workflows[*].counts["30"].failure`, through
+                         `ops_workflows._visible`. NOT agents.json: `agents.loops` keeps only the
+                         last conclusion of each loop, so it cannot yield a count.
+  App error              `ops["app"]["errors"]`. NOT "LLM provider error": every `error` event is
+                         written by `routes/llm_support._fire_error_alert`, called from the
+                         except branch of each LLM-backed route, and it records ANY exception
+                         raised there (a rejected chart input included), not only a provider
+                         failure. It follows the page's `?window=` / `?day=`, so it is charted
+                         only at the 30-day window, and otherwise says so and draws nothing.
+
+NOT CLASSIFIED: tool/API failure, duplicate execution and timeout. No source records them, so
+they are named with no number: a figure there would be invented.
+
+NULL IS NEVER ZERO. A file that is absent, not an object, or whose list is not a list gives
+`unavailable`, never 0. A workflow whose count is not an integer is listed as not read and left
+out of the total. "Nothing recorded" is never "no errors". Gate failures are a snapshot of the
+OPEN PRs now, not a 30-day window, so they are a short list and not a bar.
+
+HREF SAFETY. Every URL is built from `GH_REPO` plus an integer, or is a file-supplied URL that
+starts with `https://github.com/<GH_REPO>/` and holds only URL characters; anything else is
+dropped. Row text comes from comments and test names: it is passed through as text for the
+template's autoescape, trimmed, and never trusted as markup.
+
+NEVER RAISES. Each category fails on its own; `build` ends in a last-resort try/except that
+returns the fully-keyed blank dict.
+"""
+from __future__ import annotations
+
+import logging
+import re
+from typing import Any
+
+from astro_ai.ops_data import GH_REPO, _dict_rows, _ist
+from astro_ai.ops_workflows import _visible
+
+log = logging.getLogger(__name__)
+
+WINDOW_DAYS = 30
+WINDOW_LABEL = "last 30 days"
+_REPO_URL = f"https://github.com/{GH_REPO}/"
+_URL_OK = re.compile(re.escape(_REPO_URL) + r"[A-Za-z0-9._~/#?=&%:@+\-]{0,300}")
+_THEME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 _\-]{0,31}")
+_SHA = re.compile(r"[0-9a-f]{7,40}")
+_WORKFLOW_FILE = re.compile(r"[A-Za-z0-9._\-]{1,80}")
+
+#: Caps, stated beside every capped list so the page never implies the shown rows are all.
+MAX_MEMBERS = 25
+MAX_SOURCES = 8
+MAX_GATE_ROWS = 10
+_TEXT_MAX = 160
+
+#: Named, never counted: no source records them (the architect's plan, #1133 slice 6).
+UNCLASSIFIED = ("Tool / API failure", "Duplicate execution", "Timeout")
+UNCLASSIFIED_TEXT = "not classified yet: no source records it"
+
+SOURCES = ("measurements/lessons.json", "measurements/workflow-runs.json",
+           "measurements/gate_failures.json", "App health (the events log)")
+
+_OVERLAP_CAPTION = ("a FAIL can carry several themes; clusters do not sum to the category")
+
+
+def _is_int(v: Any) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool) and v >= 0
+
+
+def _text(v: Any, limit: int = _TEXT_MAX) -> str:
+    """A row string as short single-line text, or "". Never markup: the template escapes it."""
+    if not isinstance(v, str):
+        return ""
+    s = " ".join(v.split())
+    s = "".join(ch for ch in s if ch.isprintable())
+    return s if len(s) <= limit else s[: limit - 1].rstrip() + "…"
+
+
+def _safe_url(url: Any, fallback: str | None = None) -> str | None:
+    """`url` only when it is on this repository's GitHub, else `fallback` (itself built here)."""
+    if isinstance(url, str) and _URL_OK.fullmatch(url):
+        return url
+    return fallback
+
+
+def _pr_url(n: Any) -> str | None:
+    return f"{_REPO_URL}pull/{n}" if _is_int(n) and n > 0 else None
+
+
+def _run_url(n: Any) -> str | None:
+    return f"{_REPO_URL}actions/runs/{n}" if _is_int(n) and n > 0 else None
+
+
+def _cat(key: str, label: str, state: str = "unavailable", reason: str = "", **kw) -> dict:
+    d = {"key": key, "label": label, "state": state, "total": None, "total_text": "unavailable",
+         "reason": reason, "caption": "", "window_text": WINDOW_LABEL, "source": "",
+         "clusters": [], "not_read": [], "link": ""}
+    d.update(kw)
+    return d
+
+
+def _unavailable(key: str, label: str, reason: str, source: str) -> dict:
+    return _cat(key, label, "unavailable", reason, source=source)
+
+
+# ------------------------------------------------------------------ QA rejection
+
+def _qa_themes(row: dict) -> list[str]:
+    t = row.get("themes")
+    if not isinstance(t, list):
+        return []
+    out: list[str] = []
+    for x in t:
+        if isinstance(x, str) and _THEME.fullmatch(x) and x not in out:
+            out.append(x)
+    return out
+
+
+def _qa_member(row: dict) -> dict:
+    n = row.get("number")
+    summary = _text(row.get("summary"))
+    head = f"#{n}" if _is_int(n) and n > 0 else "a PR"
+    at = row.get("at") if isinstance(row.get("at"), str) else ""
+    return {"label": f"{head}: {summary}" if summary else head,
+            "url": _safe_url(row.get("url"), _pr_url(n)), "at": _text(at, 32), "n": None}
+
+
+def _qa(lessons) -> dict:
+    key, label, src = "qa", "QA rejection", "measurements/lessons.json (errors.qa_fail)"
+    errors = lessons.get("errors") if isinstance(lessons, dict) else None
+    rows_raw = errors.get("qa_fail") if isinstance(errors, dict) else None
+    if not isinstance(rows_raw, list):
+        return _unavailable(key, label, "lessons.json is absent or its QA-FAIL list is "
+                            "unreadable; that is not zero", src)
+    rows = _dict_rows(rows_raw)
+    repeated = lessons.get("repeated_themes")
+    recurring = {t for t in repeated if isinstance(t, str)} if isinstance(repeated, list) else set()
+    by_theme: dict[str, list[dict]] = {}
+    untagged: list[dict] = []
+    for r in rows:
+        themes = _qa_themes(r)
+        if not themes:
+            untagged.append(r)
+        for t in themes:
+            by_theme.setdefault(t, []).append(r)
+
+    def cluster(k: str, lab: str, members: list[dict], rec: bool) -> dict:
+        ordered = sorted(members, key=lambda r: str(r.get("at") or ""), reverse=True)
+        shown = [_qa_member(r) for r in ordered[:MAX_MEMBERS]]
+        note = (f"newest {len(shown)} of {len(members)} shown" if len(members) > len(shown) else "")
+        return {"key": k, "label": lab, "n": len(members), "recurring": rec,
+                "shown": len(shown), "note": note, "members": shown}
+
+    clusters = [cluster(t, t, m, t in recurring)
+                for t, m in sorted(by_theme.items(), key=lambda kv: (-len(kv[1]), kv[0]))]
+    if untagged:
+        clusters.append(cluster("untagged", "untagged", untagged, False))
+    skipped = len(rows_raw) - len(rows)
+    reason = f"{skipped} row(s) that were not objects were left out" if skipped else ""
+    wd = lessons.get("window_days")
+    win = WINDOW_LABEL if wd == WINDOW_DAYS else (
+        f"last {wd} days (lessons.json's own window)" if _is_int(wd) and wd else WINDOW_LABEL)
+    return _cat(key, label, "ok", reason, total=len(rows), total_text=str(len(rows)),
+                caption=_OVERLAP_CAPTION, window_text=win, source=src, clusters=clusters)
+
+
+# ------------------------------------------------------- Production regression
+
+def _vp_member(row: dict) -> dict:
+    run = row.get("run")
+    sha = row.get("sha") if isinstance(row.get("sha"), str) and _SHA.fullmatch(row.get("sha")) else ""
+    head = f"run {run}" if _is_int(run) and run > 0 else "a verify-production run"
+    return {"label": f"{head} at {sha}" if sha else head, "url": _run_url(run),
+            "at": _text(row.get("at"), 32), "n": None}
+
+
+def _revert_member(row: dict) -> dict:
+    sha = row.get("sha") if isinstance(row.get("sha"), str) and _SHA.fullmatch(row.get("sha")) else ""
+    msg = _text(row.get("message"))
+    # `{sha, message}` is ASSUMED from scripts/collect_lessons.py: the committed file has no row.
+    url = f"{_REPO_URL}commit/{sha}" if sha else None
+    return {"label": " ".join(x for x in (sha, msg) if x) or "a reverted commit", "url": url,
+            "at": _text(row.get("at"), 32), "n": None}
+
+
+def _regression(lessons) -> dict:
+    key, label, src = "regression", "Production regression", "measurements/lessons.json"
+    errors = lessons.get("errors") if isinstance(lessons, dict) else None
+    vp = errors.get("verify_production_failed") if isinstance(errors, dict) else None
+    rv = errors.get("reverts") if isinstance(errors, dict) else None
+    if not isinstance(vp, list) or not isinstance(rv, list):
+        # one list unread would understate the total, so neither is totalled
+        return _unavailable(key, label, "lessons.json is absent or one of its two lists "
+                            "(verify_production_failed, reverts) is unreadable; that is not "
+                            "zero", src)
+    vp_rows, rv_rows = _dict_rows(vp), _dict_rows(rv)
+
+    def cl(k, lab, members):
+        shown = members[:MAX_MEMBERS]
+        note = f"newest {len(shown)} of {len(members)} shown" if len(members) > len(shown) else ""
+        return {"key": k, "label": lab, "n": len(members), "recurring": False,
+                "shown": len(shown), "note": note, "members": shown}
+
+    vp_m = [_vp_member(r) for r in sorted(vp_rows, key=lambda r: str(r.get("at") or ""),
+                                          reverse=True)]
+    rv_m = [_revert_member(r) for r in rv_rows]
+    total = len(vp_rows) + len(rv_rows)
+    return _cat(key, label, "ok", "", total=total, total_text=str(total), source=src,
+                caption="a failed verify-production run and a reverted commit are counted "
+                        "separately and added",
+                clusters=[cl("verify-production", "verify-production failed", vp_m),
+                          cl("reverts", "reverted commits", rv_m)])
+
+
+# ------------------------------------------------------------- Workflow failure
+
+def _workflow_failures(runs) -> dict:
+    key, label, src = "workflow", "Workflow failure", "measurements/workflow-runs.json"
+    wfs = runs.get("workflows") if isinstance(runs, dict) else None
+    if not isinstance(wfs, dict) or runs.get("ok") is False:
+        return _unavailable(key, label, "workflow-runs.json is absent, unreadable or reports "
+                            "that it could not read; that is not zero", src)
+    members: list[dict] = []
+    not_read: list[str] = []
+    read = 0
+    for name in sorted(wfs, key=str):
+        if not _visible(name):
+            continue
+        w = wfs[name]
+        counts = w.get("counts") if isinstance(w, dict) else None
+        c30 = counts.get(str(WINDOW_DAYS)) if isinstance(counts, dict) else None
+        n = c30.get("failure") if isinstance(c30, dict) else None
+        shown = name if _WORKFLOW_FILE.fullmatch(name) else _text(name, 40)
+        if not _is_int(n):
+            not_read.append(shown)
+            continue
+        read += 1
+        if n:
+            members.append({"label": shown, "url": "?tab=workflows", "at": "", "n": n})
+    if not read:
+        return _unavailable(key, label, "no workflow's 30-day count could be read; that is "
+                            "not zero", src)
+    members.sort(key=lambda m: (-m["n"], m["label"]))
+    total = sum(m["n"] for m in members)
+    cl = [{"key": "workflows", "label": "workflows with a failed run", "n": len(members),
+           "recurring": False, "shown": len(members), "note": "", "members": members}]
+    reason = (f"{len(not_read)} workflow(s) not read and left out of the total, not counted as 0"
+              if not_read else "")
+    return _cat(key, label, "ok", reason, total=total, total_text=str(total), source=src,
+                caption="failed runs, not distinct failures: a run that was re-run counts "
+                        "once per attempt that failed",
+                clusters=cl, not_read=not_read, link="?tab=workflows")
+
+
+# --------------------------------------------------------------------- App error
+
+def _app_error(ops) -> dict:
+    key, label, src = "app", "App error (LLM-backed routes)", "App health (the events log)"
+    app = ops.get("app") if isinstance(ops, dict) else None
+    if not isinstance(app, dict) or app.get("ok") is not True or app.get("measured") is not True \
+            or not _is_int(app.get("errors")):
+        return _unavailable(key, label, "App health recorded nothing for this window (no store, "
+                            "or no calls): that is not zero errors", src)
+    days = app.get("days")
+    picked = bool(app.get("day"))
+    if picked or days != WINDOW_DAYS:
+        what = "the picked day" if picked else f"{days} days"
+        return _cat(key, label, "not_charted_at_this_window",
+                    f"counted over {what} in App health; open window=30 to chart it",
+                    source=src, total_text="not charted", link="?tab=monitoring&window=30",
+                    window_text=("the picked day" if picked else f"last {days} days"))
+    total = app["errors"]
+    pairs = []
+    for p in app.get("sources") if isinstance(app.get("sources"), (list, tuple)) else []:
+        if isinstance(p, (list, tuple)) and len(p) == 2 and isinstance(p[0], str) \
+                and _is_int(p[1]):
+            pairs.append((_text(p[0], 60) or "?", p[1]))
+    pairs = pairs[:MAX_SOURCES]
+    cl = [{"key": "sources", "label": f"top {len(pairs)} of {total} events, by source",
+           "n": sum(n for _, n in pairs), "recurring": False, "shown": len(pairs), "note": "",
+           "members": [{"label": s, "url": None, "at": "", "n": n} for s, n in pairs]}]
+    return _cat(key, label, "ok", "", total=total, total_text=str(total), source=src,
+                caption=f"top {MAX_SOURCES} sources by event count; the total is every error "
+                        "event in the window",
+                clusters=cl if pairs else [])
+
+
+# --------------------------------------------------------------- Gate failures
+
+def _gate(gate_doc) -> dict:
+    base = {"state": "unavailable", "text": "unavailable: gate_failures.json is absent or "
+            "unreadable; that is not none red", "open_prs": None, "red_prs": None, "rows": [],
+            "as_of": "", "caption": "open PRs now, a snapshot and not a 30-day window"}
+    if not isinstance(gate_doc, dict):
+        return base
+    red = gate_doc.get("red_prs")
+    rows_raw = gate_doc.get("by_test")
+    if not isinstance(red, list) or not isinstance(rows_raw, list):
+        return base
+    fetch_failed = gate_doc.get("fetch_failed")
+    if not _is_int(fetch_failed):
+        return base
+    rows = []
+    for r in _dict_rows(rows_raw):
+        test = _text(r.get("test"), 120)
+        prs = r.get("prs")
+        nums = sorted({p for p in prs if _is_int(p) and p > 0}) if isinstance(prs, list) else []
+        if test:
+            rows.append({"test": test, "prs": [{"n": p, "url": _pr_url(p)} for p in nums]})
+    stamp = _ist(gate_doc.get("generated_at")) if isinstance(gate_doc.get("generated_at"), str) \
+        else None
+    n_red = len([p for p in red if _is_int(p)])
+    out = dict(base, rows=rows[:MAX_GATE_ROWS], red_prs=n_red,
+               open_prs=gate_doc.get("open_prs") if _is_int(gate_doc.get("open_prs")) else None,
+               as_of=stamp.strftime("%Y-%m-%d %H:%M IST") if stamp else "")
+    if fetch_failed:
+        out.update(state="logs_not_fetched",
+                   text=f"logs not fetched for {fetch_failed} failed job(s): this is not none red")
+    elif rows:
+        more = f"; {len(rows) - MAX_GATE_ROWS} more not shown" if len(rows) > MAX_GATE_ROWS else ""
+        out.update(state="red", text=f"{len(rows)} failing test(s) across {n_red} red PR(s){more}")
+    elif n_red:
+        out.update(state="red_unnamed",
+                   text=f"{n_red} open PR(s) red; no failing test name was read from the logs")
+    else:
+        out.update(state="none_red", text="none red")
+    return out
+
+
+# --------------------------------------------------------------------- build
+
+def _blank(reason: str, as_of: str = "") -> dict:
+    cats = [_unavailable("qa", "QA rejection", reason, ""),
+            _unavailable("regression", "Production regression", reason, ""),
+            _unavailable("workflow", "Workflow failure", reason, ""),
+            _unavailable("app", "App error (LLM-backed routes)", reason, "")]
+    return {"state": "unavailable", "reason": reason,
+            "window": {"days": WINDOW_DAYS, "label": WINDOW_LABEL, "as_of": as_of},
+            "categories": cats,
+            "unclassified": {"label": "Not classified yet", "text": UNCLASSIFIED_TEXT,
+                             "items": list(UNCLASSIFIED)},
+            "gate": _gate(None), "sources": list(SOURCES)}
+
+
+def build(ops, lessons_doc, gate_doc, runs_doc, now=None) -> dict:
+    """The Monitoring tab's failure-intelligence dict; never raises (see the module docstring).
+    `now` is accepted for the pattern's sake and unused: every figure is as of its own file."""
+    try:
+        stamp = _ist(lessons_doc.get("generated_at")) if isinstance(lessons_doc, dict) \
+            and isinstance(lessons_doc.get("generated_at"), str) else None
+        as_of = stamp.strftime("%Y-%m-%d %H:%M IST") if stamp else ""
+        cats = []
+        for key, label, fn, arg in (
+                ("qa", "QA rejection", _qa, lessons_doc),
+                ("regression", "Production regression", _regression, lessons_doc),
+                ("workflow", "Workflow failure", _workflow_failures, runs_doc),
+                ("app", "App error (LLM-backed routes)", _app_error, ops)):
+            try:
+                cats.append(fn(arg))
+            except Exception:  # noqa: BLE001 - one category failing must not take the rest down
+                log.debug("ops_failures: %s failed", key, exc_info=True)
+                cats.append(_unavailable(key, label, "this category could not be computed", ""))
+        try:
+            gate = _gate(gate_doc)
+        except Exception:  # noqa: BLE001
+            log.debug("ops_failures: gate failed", exc_info=True)
+            gate = _gate(None)
+        ok = [c for c in cats if c["state"] == "ok"]
+        return {"state": "ok" if ok else "unavailable",
+                "reason": "" if ok else "none of the four failure categories could be read",
+                "window": {"days": WINDOW_DAYS, "label": WINDOW_LABEL, "as_of": as_of},
+                "categories": cats,
+                "unclassified": {"label": "Not classified yet", "text": UNCLASSIFIED_TEXT,
+                                 "items": list(UNCLASSIFIED)},
+                "gate": gate, "sources": list(SOURCES)}
+    except Exception:  # noqa: BLE001 - the page never fails
+        log.debug("ops_failures.build failed", exc_info=True)
+        return _blank("the failure view could not be computed")
