@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-12T11:21:55Z",
+ "generated_at": "2026-12-12T13:19:32Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-12",
  "today": {
-  "growth": 2,
+  "growth": 3,
   "other": 8,
-  "exempt": 2,
-  "share": 0.2
+  "exempt": 4,
+  "share": 0.273
  },
  "this_week": {
-  "growth": 18,
+  "growth": 19,
   "other": 30,
-  "exempt": 2,
-  "share": 0.375
+  "exempt": 4,
+  "share": 0.388
  },
  "this_month": {
-  "growth": 27,
+  "growth": 28,
   "other": 64,
-  "exempt": 11,
-  "share": 0.297
+  "exempt": 13,
+  "share": 0.304
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,56 @@
   },
   {
    "date": "2026-12-12",
-   "growth": 2,
+   "growth": 3,
    "other": 8,
-   "exempt": 2,
-   "share": 0.2
+   "exempt": 4,
+   "share": 0.273
   }
  ],
  "cycles": [
+  {
+   "run": 48972795410,
+   "started": "2026-12-12T12:12:53Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1845,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 2,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 48969389011,
+   "started": "2026-12-12T11:35:09Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 1841,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 48960834490,
+   "started": "2026-12-12T10:01:17Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 1841,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 48954573750,
    "started": "2026-12-12T08:52:14Z",
@@ -544,38 +587,6 @@
    "outcome": "shipped",
    "pr": 1788,
    "agents": null
-  },
-  {
-   "run": 48457934994,
-   "started": "2026-12-10T02:37:11Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1785,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 48447553911,
-   "started": "2026-12-10T01:20:30Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1785,
-   "agents": null
-  },
-  {
-   "run": 48436410662,
-   "started": "2026-12-10T00:04:45Z",
-   "issue": 1764,
-   "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1780,
-   "agents": null
   }
  ],
  "goals": {
@@ -960,22 +971,22 @@
   "ga4_new_users_28d": 900,
   "ga4_sessions_28d": 1081,
   "objective_top5": 1,
-  "growth_share_today": 0.2,
-  "growth_share_week": 0.375,
-  "growth_share_month": 0.297
+  "growth_share_today": 0.273,
+  "growth_share_week": 0.388,
+  "growth_share_month": 0.304
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-12",
-   "progress": 0.333,
-   "detail": "2 of 10 cycles on growth, target 60%, 2 exempt",
+   "progress": 0.455,
+   "detail": "3 of 11 cycles on growth, target 60%, 4 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W50",
-   "progress": 0.914,
+   "progress": 0.927,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -986,8 +997,8 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.375,
-     "progress": 0.875,
+     "current": 0.388,
+     "progress": 0.94,
      "basis": "growth_share_week"
     },
     {
