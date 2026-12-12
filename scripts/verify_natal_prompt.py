@@ -1546,7 +1546,8 @@ READER_FORBIDDEN = (
      "B: Moon -> Gauri, Lalita, Saraswati, Krishna; Shiva is the Sun's (Table 78)"),
     (_HANUMAN_SATURN,
      "C: Saturn -> Vishnu, Brahma; Hanuman only via Mars with Saturnine influence "
-     "- unless the sentence labels it popular/folk tradition AND names the Mars route"),
+     "- unless a sentence calls it a popular/folk tradition AND denies classical status, "
+     "followed by a sentence naming the Mars route (#1825)"),
     (r"sesame(?:[- ]+seeds?)?[- ]+oil|(?:\btil|\bteel|\btila|gingelly)[- ]+oil"
      r"|\btil(?:\s+ka)?\s+tel\b|oil\s+of\s+sesame|तिल\s*(?:का|के)\s*तेल"
      # The oil was the only literal, so the CROSS-ASSIGNMENT underneath it walked
@@ -1736,7 +1737,21 @@ _HANUMAN_ROW = 2
 # entry is blanked before the check, so the correct table stays legal.
 _SATURN_TABLE_ENTRY = re.compile(
     rf"{_SATURN}\s*(?:→|->)\s*(?!{_HANU})\w+(?:\s+(?:or|and)\s+\w+)*", re.IGNORECASE)
-_HONEST_LABEL = (r"popular|folk", r"\bMars\b")
+# #1825: the one exemption to family C is a SHAPE, not two keywords. The bare
+# "popular|folk" + "Mars" test passed "Hanuman worship is the classical Saturn remedy, not
+# folk at all. Mars has nothing to do with it." because both words were on the line. A
+# sentence now passes only by SAYING the right thing: a label sentence that names the practice
+# a popular/folk tradition AND denies its classical status, then a later sentence that names
+# the Mars route as a route. Hindi and i18n.py have no such paragraph, so they fail closed.
+_LABEL = re.compile(
+    r"\b(?:is|are|as|called|calls\s+it)\s+an?\s+(?:popular|folk)(?:\s+[\w-]+){0,2}"
+    r"\s+(?:tradition|practice|belief|custom)\b", re.IGNORECASE)
+_DISCLAIM = re.compile(
+    r"\bnot\s+an?\s+classical\b|\bnot\s+scripture\b|\bnot\s+(?:the\s+)?Saturn\s+remedy\b"
+    r"|\bdo\s+not\s+mistake\s+it\b", re.IGNORECASE)
+_ROUTE = re.compile(
+    r"\b(?:through|via)\s+Mars\b|\bMars\s+(?:carries|with)\s+Saturnine\b", re.IGNORECASE)
+_SENT = re.compile(r"[^.;!?]+(?:[.;!?]+|$)")
 
 # What a surface is: (path-relative-to-src, kind). Every group must contribute
 # at least one unit, or the gate is looking at nothing.
@@ -1819,11 +1834,24 @@ def numerology_remedy_fields(root: Path | None = None):
 
 
 def _labelled_honestly(text: str, start: int, end: int) -> bool:
-    """True if the line(s) holding the match call it popular/folk AND name Mars."""
+    """True if the match sits inside the honest paragraph's shape (#1825): a label sentence
+    L (popular/folk label AND a denial of classical status), a later sentence M naming the
+    Mars route, and the match within sentences [L-1 .. M+1] of its line. A wrong claim
+    appended or prepended to that paragraph on the same line therefore stays red."""
     a = text.rfind("\n", 0, start) + 1
     b = text.find("\n", end)
     line = text[a: len(text) if b < 0 else b]
-    return all(re.search(p, line, flags=re.IGNORECASE) for p in _HONEST_LABEL)
+    sents = [(m.start(), m.end(), m.group(0)) for m in _SENT.finditer(line)]
+    labels = [i for i, (_, _, t) in enumerate(sents) if _LABEL.search(t) and _DISCLAIM.search(t)]
+    routes = [i for i, (_, _, t) in enumerate(sents) if _ROUTE.search(t)]
+    pos = start - a
+    for l in labels:
+        for m in routes:
+            if m > l:
+                lo, hi = max(l - 1, 0), min(m + 1, len(sents) - 1)
+                if sents[lo][0] <= pos < sents[hi][1]:
+                    return True
+    return False
 
 
 def _hanuman_saturn_same_line(text: str):
