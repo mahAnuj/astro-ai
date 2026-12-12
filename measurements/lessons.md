@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-11T20:22:54Z)
+# Lessons — last 30 days (generated 2026-12-12T01:28:56Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -15,7 +15,7 @@ deterministic, no LLM.
 - **i18n** — 5 QA FAIL(s): #1057, #1150, #1511, #1708
 - **regression** — 15 QA FAIL(s): #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
 - **security** — 6 QA FAIL(s): #1000, #1150, #1162, #1167, #1169
-- **tests** — 14 QA FAIL(s): #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
+- **tests** — 13 QA FAIL(s): #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
 - **tokens** — 5 QA FAIL(s): #913, #1000, #1105, #1173, #1210
 
 ## Why cycles stood down (last 7 days): act on these
@@ -27,11 +27,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 58
+- QA FAIL verdicts: 57
 - reverted commits on main: 0
-- failed verify-production runs: 12
+- failed verify-production runs: 13
 - ops findings now: 1
-  - [amber] cycle-tokens: Claude tokens per merged PR rose 61% in 7d
+  - [amber] cycle-tokens: Claude tokens per merged PR rose 52% in 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
