@@ -3469,6 +3469,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="ganga-dussehra-2027",
+        title="Ganga Dussehra 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Ganga Dussehra 2027 is on Sunday, 13 June 2027 (Drik Panchang, New Delhi), Jyeshtha Shukla Dashami. This page states the date, how it is reckoned, which day the Dashami belongs to, when it runs by this site's ephemeris and how the day is kept, with no time window for any rite.",
+        seo_title="Ganga Dussehra 2027: Date, 13 June",
+        seo_description="Ganga Dussehra 2027 is on Sunday, 13 June (Drik Panchang, New Delhi), Jyeshtha Shukla Dashami. How the date is reckoned and how the day is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/ganga-dussehra-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("vat-savitri-2027", "akshaya-tritiya-2027", "hanuman-jayanti-2027"),
+        faqs=(
+            {
+                "q": "When is Ganga Dussehra in 2027?",
+                "a": "Ganga Dussehra 2027 is on Sunday, 13 June 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Jyeshtha, Shukla Dashami; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+            },
+            {
+                "q": "Which day is the Dashami day in 2027?",
+                "a": "Sunday. By this site's ephemeris the Dashami begins in the early hours of Sunday and ends just after 2 am on Monday (computed here, not Drik Panchang's). It is running at Sunday's sunrise, and at neither Saturday's nor Monday's.",
+            },
+            {
+                "q": "Can one Dashami touch two days?",
+                "a": "Yes, a tithi can span two civil days. This Dashami begins on Sunday before sunrise and ends on Monday, so it touches both; this site gives the day on which it is running at sunrise, which is Sunday; a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "Does this page give a time window for any rite?",
+                "a": "No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
