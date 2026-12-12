@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-11T20:14:13Z",
+ "generated_at": "2026-12-12T01:21:16Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-12",
  "today": {
-  "growth": 1,
-  "other": 0,
+  "growth": 2,
+  "other": 3,
   "exempt": 0,
-  "share": 1.0
+  "share": 0.4
  },
  "this_week": {
-  "growth": 17,
-  "other": 22,
+  "growth": 18,
+  "other": 25,
   "exempt": 0,
-  "share": 0.436
+  "share": 0.419
  },
  "this_month": {
-  "growth": 26,
-  "other": 56,
+  "growth": 27,
+  "other": 59,
   "exempt": 9,
-  "share": 0.317
+  "share": 0.314
  },
  "must_pick_growth": true,
  "days": [
@@ -116,27 +116,78 @@
   },
   {
    "date": "2026-12-12",
-   "growth": 1,
-   "other": 0,
+   "growth": 2,
+   "other": 3,
    "exempt": 0,
-   "share": 1.0
+   "share": 0.4
   }
  ],
  "cycles": [
+  {
+   "run": 48903588308,
+   "started": "2026-12-12T00:09:20Z",
+   "issue": 1825,
+   "title": "Gate 7 family C: the Hanuman 'popular/folk' exemption is a keyword check a self-contradicting sentence can satisfy (split from #464)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1826,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 48889634550,
+   "started": "2026-12-11T22:30:38Z",
+   "issue": 464,
+   "title": "Gate 7 cannot catch an FAQ naming a practice its page lacks \u2014 QA pasted the fixed defect back and the gate stayed green (#398 F2)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1823,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 48880881540,
+   "started": "2026-12-11T21:36:18Z",
+   "issue": 1810,
+   "title": "[UI] /kundli mobile 375x667: submit CTA sits ~130px below the fold; H1 takes 3 lines and card heading wraps to 2",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1824,
+   "agents": {
+    "architect": 1,
+    "chief": 1,
+    "frontend-engineer": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 48866570396,
+   "started": "2026-12-11T20:13:46Z",
+   "issue": 464,
+   "title": "Gate 7 cannot catch an FAQ naming a practice its page lacks \u2014 QA pasted the fixed defect back and the gate stayed green (#398 F2)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1823,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 48855360465,
    "started": "2026-12-11T19:10:40Z",
    "issue": 1810,
    "title": "[UI] /kundli mobile 375x667: submit CTA sits ~130px below the fold; H1 takes 3 lines and card heading wraps to 2",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1821,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 2
-   }
+   "agents": null
   },
   {
    "run": 48844939230,
@@ -146,11 +197,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 1819,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 48795530660,
@@ -158,11 +205,9 @@
    "issue": 1783,
    "title": "QA follow-up: minor items from PR #1780",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1817,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48792511131,
@@ -170,11 +215,9 @@
    "issue": 1807,
    "title": "QA follow-up: minor items from PR #1806",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1816,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48777768837,
@@ -182,7 +225,7 @@
    "issue": 1783,
    "title": "QA follow-up: minor items from PR #1780",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1817,
    "agents": null
   },
@@ -192,7 +235,7 @@
    "issue": 1807,
    "title": "QA follow-up: minor items from PR #1806",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1816,
    "agents": null
   },
@@ -533,50 +576,6 @@
    "class": "growth",
    "outcome": "shipped",
    "pr": 1769,
-   "agents": null
-  },
-  {
-   "run": 48201437249,
-   "started": "2026-12-09T01:03:04Z",
-   "issue": 1764,
-   "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
-   "class": "other",
-   "outcome": "nothing",
-   "pr": null,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 2,
-    "project-manager": 1
-   }
-  },
-  {
-   "run": 48174223128,
-   "started": "2026-12-08T22:14:38Z",
-   "issue": 1758,
-   "title": "festivals: vasant-panchami registry copy asserts spring-season, abujha-favourable and 'classically' forenoon puja, all unsourced",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1763,
-   "agents": null
-  },
-  {
-   "run": 48140284831,
-   "started": "2026-12-08T19:17:23Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1757,
-   "agents": null
-  },
-  {
-   "run": 47589675088,
-   "started": "2026-12-06T00:47:51Z",
-   "issue": 1723,
-   "title": "[INFRA] /admin/readings: view one stored natal reading and its verdict (#967 item 2)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1730,
    "agents": null
   }
  ],
@@ -962,16 +961,16 @@
   "ga4_new_users_28d": 886,
   "ga4_sessions_28d": 1064,
   "objective_top5": 2,
-  "growth_share_today": 1.0,
-  "growth_share_week": 0.436,
-  "growth_share_month": 0.317
+  "growth_share_today": 0.4,
+  "growth_share_week": 0.419,
+  "growth_share_month": 0.314
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-12",
-   "progress": 1.0,
-   "detail": "1 of 1 cycles on growth, target 60%",
+   "progress": 0.667,
+   "detail": "2 of 5 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -988,7 +987,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.436,
+     "current": 0.419,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1250,7 +1249,6 @@
   1638,
   1714,
   1749,
-  1791,
-  1810
+  1791
  ]
 }
