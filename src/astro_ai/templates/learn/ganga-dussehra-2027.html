@@ -1,0 +1,80 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# customs: known customs, unverified against a book. The festival itself is UNSOURCED in knowledge/*.md (0 hits for bhagirath, descent, arghya, sattu, nirjala, ganga saptami, madhyahna, and for dussehra as the festival). data/ was absent on the audit runner, so every absence is against knowledge/*.md only, not against the seven books. "How the day is kept" is written as two customs only, with no list of items, reason, origin, hour, rule, story or region, and the regional sentence is conditional and names no date, region or school. #}
+{# dates: Sunday 13 June 2027 -- Drik Panchang, New Delhi, IST, read by astro-auditor 2026-12-12 (WebFetch summaries, not raw HTML;
+   no URL was handed to the engineer, so none is written here). festival_registry ganga-dussehra dates[2027] = 2027-06-13,
+   rule "Jyeshtha Shukla Dashami". The registry row's own copy (significance, observance) is NOT reused: it carries the
+   descent story, a count of ten, a heat reason and lists of items, all UNSOURCED (tracked in #1764).
+   Re-run, do not trust this line (chart._tithi_at, 0-based Shukla index: 8 Navami, 9 Dashami, 10 Ekadashi), bisected, New Delhi:
+     index 8 -> 9 on Sunday 2027-06-13 at 02:44:33 IST (start);
+     index 9 -> 10 on Monday 2027-06-14 at 02:12:37 IST (end);
+     tithi at sunrise Saturday / Sunday / Monday = 8 / 9 / 10 (sunrise Sunday 05:22:37); at 12:00 IST Saturday / Sunday / Monday = 8 / 9 / 10;
+     adhik_maas.intercalary_months(2027) == () (no Adhik month).
+   Drik prints 02:43 and 02:11: ours run about two minutes later on each edge. That is why NO clock time is printed; the page
+   says "the early hours of Sunday" and "just after 2 am on Monday", and the claims test pins those words with inequalities.
+   No sunrise, sunset or midday clause is printed: sunrise already picks Sunday uniquely, and madhyahna is not in the corpus.
+   No digit date for the neighbours (strict article, scripts/verify_learn_article_dates.py): Nirjala Ekadashi and the
+   Ganga Saptami are named dateless and attributed to Drik. No year list: 2026 and 2028 were not audited.
+   Corpus lines in knowledge/vedic_reference.md: Dashami as the tenth tithi, Rao Table 3, L2123-2147; paksha, L2118-2121; the 12 degree
+   definition, section 29.1, L2106-2112; which day a tithi belongs to and that a tithi can span two civil days, section 29.6, L2374-2389;
+   amanta against purnimanta, L2406-2419. #}
+{# No time window and no rule beyond the sunrise rule is given. No story, reason, origin, text, regional, benefit or graha claim is
+   made (auditor ruling 2026-12-12). The name is always "Ganga Dussehra", never the bare word, which the date gate attributes to
+   the autumn festival. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Ganga Dussehra 2027 is on <strong>Sunday, 13 June 2027 (Drik Panchang, New Delhi)</strong>, the Dashami of Jyeshtha&rsquo;s bright fortnight. This page gives the date, how it is reckoned, when the Dashami runs, and how the day is kept.</p>
+  <p>It gives no time window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Ganga Dussehra is on <strong>Sunday, 13 June 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang prints the day against Jyeshtha, Shukla Dashami.</p>
+
+<p>Dashami is the tenth tithi of the fortnight. By tradition the name Ganga Dussehra is tied to that tenth tithi; the word dasha in it is not a planetary period.</p>
+
+<p>Drik Panchang for New Delhi lists Nirjala Ekadashi on the Monday after.</p>
+
+<p>Drik Panchang for New Delhi also lists a Ganga Saptami, a different observance, on the Saptami of Vaishakha&rsquo;s bright fortnight, about a month earlier. This page gives the Dashami date only.</p>
+
+<p>The sunrise rule explained below gives the same Sunday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Dashami is the tenth tithi of the waxing, Shukla, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Saturday&rsquo;s sunrise is Navami, at Sunday&rsquo;s sunrise it is Dashami, and at Monday&rsquo;s sunrise it is Ekadashi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Dashami as beginning in the early hours of Sunday and ending just after 2 am on Monday. These times are computed here, not Drik&rsquo;s; another almanac may differ by a few minutes.</p>
+
+<p>So the Dashami had begun before Sunday&rsquo;s sunrise, was running at it, and had ended before Monday&rsquo;s; Sunday is the only day on which it is running at sunrise.</p>
+
+<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries the same month name under both counts, so Jyeshtha Shukla Dashami is the same day under either; this page follows the amanta count.</p>
+
+<h2>How the day is kept</h2>
+
+<p>These are customs, described as they are kept, and this page makes no claim about what any of them achieves.</p>
+
+<ul>
+  <li>A bath is taken in a river.</li>
+  <li>Things are given away.</li>
+</ul>
+
+<p>If your family or region keeps the day on another date, follow your own panchang; this page gives the New Delhi date Drik prints.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a time window for any rite, and it does not say what the day is good for. This site has no sourced statement of either, and a window that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Dashami start and end times are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>. For the new moon of the previous waning fortnight, read <a href="/learn/vat-savitri-2027/">Vat Savitri Vrat 2027</a>.</p>
+</div>
+
+{% endblock %}
