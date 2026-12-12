@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-12T11:21:20Z",
+  "generated_at": "2026-12-12T13:18:59Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 148,
+  "open": 150,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 55,
+    "UNCLASSIFIED": 56,
     "INFRA": 14,
     "OPS": 12,
     "REDESIGN": 10,
@@ -23,6 +23,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
@@ -33,20 +34,52 @@
   },
   "by_type": {
     "untyped": 43,
-    "bug": 35,
+    "bug": 37,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 88,
+    "unset": 89,
     "high": 22,
     "medium": 22,
-    "low": 16
+    "low": 17
   },
   "blocked": 11,
   "rows": [
+    {
+      "number": 1844,
+      "title": "[main-red] pr-gates did not pass on main at 6293c0c",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-12T12:52:32Z",
+      "updated": "2026-12-12T12:52:32Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1843,
+      "title": "QA follow-up: minor items from PR #1841",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-12T12:03:05Z",
+      "updated": "2026-12-12T12:03:05Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1834,
       "title": "analytics: GA4 custom dimensions tool / event_type / mode are unregistered, so no per-tool funnel number can be read (blocks #1070, #1226, #1411, #1416)",
@@ -203,7 +236,7 @@
         "chore"
       ],
       "created": "2026-12-09T23:33:27Z",
-      "updated": "2026-12-12T08:27:35Z",
+      "updated": "2026-12-12T11:27:05Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -238,7 +271,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-11T06:13:18Z",
+      "updated": "2026-12-12T13:01:16Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -934,10 +967,10 @@
         "design-proposal",
         "qa-pass",
         "provenance:trusted",
-        "qa:in-cycle"
+        "qa:independent"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-12T09:57:29Z",
+      "updated": "2026-12-12T12:26:33Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2457,9 +2490,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-12T11:21:20Z",
+    "generated_at": "2026-12-12T13:18:59Z",
     "window_days": 28,
-    "open_now": 148,
+    "open_now": 150,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2849,12 +2882,12 @@
       },
       {
         "date": "2026-12-12",
-        "opened": 5,
+        "opened": 7,
         "closed": 6,
-        "net": -1,
-        "open_end": 148,
+        "net": 1,
+        "open_end": 150,
         "opened_by": {
-          "loop": 5
+          "loop": 7
         },
         "closed_by": {
           "close-on-evidence": 4,
@@ -4186,13 +4219,13 @@
         "closer": "main-red-report"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 39,
-          "median_h": 1.4,
+          "merged": 38,
+          "median_h": 1.2,
           "p90_h": 8.5,
           "max_h": 160.3,
           "slowest": [
@@ -4292,7 +4325,7 @@
           ]
         },
         "28d": {
-          "merged": 281,
+          "merged": 282,
           "median_h": 0.6,
           "p90_h": 7.4,
           "max_h": 160.3,
@@ -4571,8 +4604,8 @@
         },
         {
           "date": "2026-12-12",
-          "merged": 6,
-          "median_h": 1.5,
+          "merged": 7,
+          "median_h": 1.0,
           "max_h": 6.7
         }
       ],
@@ -4580,17 +4613,24 @@
         {
           "number": 1819,
           "title": "liveness: catch TimeoutExpired in dispatch_merge_sweep; move GATE_WORKFLOWS comment (#1800",
-          "age_h": 16.0,
+          "age_h": 17.9,
           "waiting_on": "merge",
           "why": {
-            "reason": "16.0h waiting for gates to start",
+            "reason": "17.9h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 16.0
+              "no_gates": 17.9
             },
             "qa_fails": 0,
             "pushes": 1
           }
+        },
+        {
+          "number": 1845,
+          "title": "Ganga Dussehra 2027 /learn page (slice 9 of #1749)",
+          "age_h": 0.4,
+          "waiting_on": "gates / QA",
+          "why": null
         }
       ]
     }
