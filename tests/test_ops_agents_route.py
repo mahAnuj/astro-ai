@@ -118,6 +118,16 @@ def test_real_files_reach_the_template_as_the_agents_tab_key(seen):
     assert d["regression_repo"]["vp_failed"] == len(lessons["errors"]["verify_production_failed"])
     assert d["regression_repo"]["reverts"] == len(lessons["errors"]["reverts"])
     assert d["roster"]["n_all"] == 2
+    # the regression rate needs verify_conclusion, which `snapshot()`'s loop copy has stripped:
+    # it is measurable only if the route handed the build the RAW file
+    from datetime import datetime, timedelta
+    cut = datetime.strptime(loop["generated_at"], "%Y-%m-%dT%H:%M:%SZ") - timedelta(days=7)
+    judged = [r for r in loop["rows"] if r["kind"] == "ranked" and r["outcome"] == "shipped"
+              and datetime.strptime(r["started"], "%Y-%m-%dT%H:%M:%SZ") >= cut
+              and r.get("verify_conclusion") in ("success", "failure")]
+    assert judged, "the committed file has no judged ranked cycle in the window; pick another"
+    reg = {m["key"]: m for m in d["loops"][0]["metrics"]}["regression"]
+    assert reg["state"] in ("ok", "few") and f"of {len(judged)} shipped cycles" in reg["n_text"]
 
 
 def test_the_window_param_reaches_the_build(seen):
