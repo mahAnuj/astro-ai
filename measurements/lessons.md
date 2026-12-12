@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-12T13:26:43Z)
+# Lessons — last 30 days (generated 2026-12-12T18:23:05Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -15,24 +15,23 @@ deterministic, no LLM.
 - **i18n** — 5 QA FAIL(s): #1057, #1150, #1511, #1708
 - **regression** — 16 QA FAIL(s): #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708, #1838
 - **security** — 6 QA FAIL(s): #1000, #1150, #1162, #1167, #1169
-- **tests** — 15 QA FAIL(s): #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212, #1836, #1838
-- **tokens** — 5 QA FAIL(s): #913, #1000, #1105, #1173, #1210
+- **tests** — 14 QA FAIL(s): #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212, #1836, #1838
+- **tokens** — 4 QA FAIL(s): #1000, #1105, #1173, #1210
 
 ## Why cycles stood down (last 7 days): act on these
 
-22 stand-down comments; reasons: already delivered 15, other 3, needs a workflow edit 2, fails the evidence check 2
-- #1107: 7 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
+21 stand-down comments; reasons: already delivered 14, other 3, needs a workflow edit 2, fails the evidence check 2
+- #1107: 6 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 - #1133: 3 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 58
+- QA FAIL verdicts: 57
 - reverted commits on main: 0
 - failed verify-production runs: 13
-- ops findings now: 1
-  - [amber] loop-last-run-failed: pr-gates.yml: last run failed
+- ops findings now: 0
 
 ## Our outcomes (analyst verdicts, latest per issue)
 

@@ -1,18 +1,8 @@
 {
- "generated_at": "2026-12-12T13:26:43Z",
+ "generated_at": "2026-12-12T18:23:05Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 913,
-    "at": "2026-11-12T17:58:33Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/913#issuecomment-6831651536",
-    "summary": "QA: FAIL \u2014 verified at 5cf43c91dac9f20fcda035bb7b571a4397c57990 (independent round, cold read, by execution)  One defect, documentation-grade but a named FAIL condition in qa.md (\"a comment left asserting something the change disproved\"). Everything behavioural passed.  ## The defect  The change del",
-    "themes": [
-     "tokens",
-     "tests"
-    ]
-   },
    {
     "number": 951,
     "at": "2026-11-13T06:46:33Z",
@@ -585,24 +575,16 @@
     "sha": "3f1b798"
    }
   ],
-  "ops_findings": [
-   {
-    "kind": "loop-last-run-failed",
-    "level": "amber",
-    "title": "pr-gates.yml: last run failed",
-    "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
-    "where": "/admin/ops"
-   }
-  ]
+  "ops_findings": []
  },
  "error_themes": {
   "regression": 16,
   "grounding": 16,
-  "tests": 15,
+  "tests": 14,
   "security": 6,
-  "tokens": 5,
   "i18n": 5,
   "copy": 4,
+  "tokens": 4,
   "performance": 1
  },
  "repeated_themes": [
@@ -1030,9 +1012,9 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 22,
+  "comments": 21,
   "reasons": {
-   "already delivered": 15,
+   "already delivered": 14,
    "other": 3,
    "needs a workflow edit": 2,
    "fails the evidence check": 2
@@ -1040,7 +1022,7 @@
   "by_issue": [
    {
     "number": 1107,
-    "count": 7,
+    "count": 6,
     "reason": "already delivered"
    },
    {
