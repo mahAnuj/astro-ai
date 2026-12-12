@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-12T01:21:16Z",
+ "generated_at": "2026-12-12T02:35:19Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-12",
  "today": {
   "growth": 2,
-  "other": 3,
+  "other": 4,
   "exempt": 0,
-  "share": 0.4
+  "share": 0.333
  },
  "this_week": {
   "growth": 18,
-  "other": 25,
+  "other": 26,
   "exempt": 0,
-  "share": 0.419
+  "share": 0.409
  },
  "this_month": {
   "growth": 27,
-  "other": 59,
+  "other": 60,
   "exempt": 9,
-  "share": 0.314
+  "share": 0.31
  },
  "must_pick_growth": true,
  "days": [
@@ -117,12 +117,24 @@
   {
    "date": "2026-12-12",
    "growth": 2,
-   "other": 3,
+   "other": 4,
    "exempt": 0,
-   "share": 0.4
+   "share": 0.333
   }
  ],
  "cycles": [
+  {
+   "run": 48913203570,
+   "started": "2026-12-12T01:30:06Z",
+   "issue": 1825,
+   "title": "Gate 7 family C: the Hanuman 'popular/folk' exemption is a keyword check a self-contradicting sentence can satisfy (split from #464)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1826,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 48903588308,
    "started": "2026-12-12T00:09:20Z",
@@ -131,11 +143,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 1826,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 48889634550,
@@ -145,9 +153,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 1823,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48880881540,
@@ -172,12 +178,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 1823,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 48855360465,
@@ -567,16 +568,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 48225272726,
-   "started": "2026-12-09T04:01:24Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1769,
-   "agents": null
   }
  ],
  "goals": {
@@ -961,16 +952,16 @@
   "ga4_new_users_28d": 886,
   "ga4_sessions_28d": 1064,
   "objective_top5": 2,
-  "growth_share_today": 0.4,
-  "growth_share_week": 0.419,
-  "growth_share_month": 0.314
+  "growth_share_today": 0.333,
+  "growth_share_week": 0.409,
+  "growth_share_month": 0.31
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-12",
-   "progress": 0.667,
-   "detail": "2 of 5 cycles on growth, target 60%",
+   "progress": 0.555,
+   "detail": "2 of 6 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -987,7 +978,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.419,
+     "current": 0.409,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
