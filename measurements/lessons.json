@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T04:47:04Z",
+ "generated_at": "2026-12-12T08:35:52Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -496,6 +496,15 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/1820#issuecomment-7633212554",
     "summary": "QA: FAIL \u2014 verified at `3a271b1a9d09d61c1d11a0872ace8bb50f3e08cc` qa:in-cycle. Code, CSS, desktop identity (640x800/1280x800 rects identical), inputs >=46px, 9437 tests, css build/contrast/tokens gates all pass; CTA top 798->634 at 375x667 (metric top<=667 met). DEFECT: PR body says closes #1810 but",
     "themes": []
+   },
+   {
+    "number": 1836,
+    "at": "2026-12-12T04:55:55Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1836#issuecomment-7644849071",
+    "summary": "QA: FAIL \u2014 verified at `0d9807d25df9318a22ea69bc5fdf96fe09a0e0ce` DEFECT 1: an intra-row conflict inside an implicit-concatenated string (or a side with no trailing comma) still yields a well-formed 5-tuple with a garbage anchor; validator checks arity only, hunks are not checked for whole rows. FIX",
+    "themes": [
+     "tests"
+    ]
    }
   ],
   "reverts": [],
@@ -571,7 +580,7 @@
  "error_themes": {
   "grounding": 16,
   "regression": 15,
-  "tests": 13,
+  "tests": 14,
   "security": 6,
   "tokens": 5,
   "i18n": 5,
@@ -1003,9 +1012,9 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 20,
+  "comments": 22,
   "reasons": {
-   "already delivered": 12,
+   "already delivered": 14,
    "fails the evidence check": 3,
    "other": 3,
    "needs a workflow edit": 2
