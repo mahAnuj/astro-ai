@@ -84,8 +84,10 @@ def _fresh_fixtures(monkeypatch):
         monkeypatch.setitem(globals(), k, v)
 
 
-def test_fixtures_are_rebuilt_for_every_test(request):
-    assert "_fresh_fixtures" in request.fixturenames
+def test_fixtures_are_rebuilt_for_every_test():
+    # Identity, not equality: a rebuilt fixture equals the import-time one, so only `is not` shows
+    # that `_fresh_fixtures` actually rebound the name for this test.
+    assert all(globals()[n] is not _INITIAL[n] for n in _INITIAL)
 
 
 @pytest.fixture(autouse=True)
