@@ -13,8 +13,11 @@ or neighbouring date, the registry date, FAQ and SEO copy, the hero, the LLM pat
 inbound link removed) and names the test in tests/test_ganga_dussehra_2027_claims.py that must go red.
 Written with the page so the gate is proven able to fail, not assumed.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that
-anchor (the Vat file's row ends at this slug instead). The time-window FAQ answer is word for word the same
+This entry is no longer the last Article (Devshayani Ekadashi 2027 follows it, slice 10), so its LLM-path
+row was re-anchored to end at the next Article's slug, as Vat's was; the new Devshayani file
+(2026_12_13_1749_devshayani_ekadashi_2027.py) owns the `def all_articles` anchor. The slice-10 inbound
+sentence on this page is pinned by test_gd_page_links_the_hub_the_panchang_and_vat_and_nothing_electional
+and has its own rows at the end. The time-window FAQ answer is word for word the same
 as four earlier entries', so that registry row is anchored on the Ganga-only tail before it. The
 festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file (#1764)."""
 
@@ -58,6 +61,8 @@ _ROUNDING = "another almanac may differ by a few minutes."
 _GD_LINK = ("For the tenth tithi of the next bright fortnight, read "
             "<a href=\"/learn/ganga-dussehra-2027/\">Ganga Dussehra 2027</a>.")
 _VAT_OUT = ("read <a href=\"/learn/vat-savitri-2027/\">Vat Savitri Vrat 2027</a>.")
+_DE_LINK = ("For the Ekadashi of the Ashadha bright fortnight, about a month later, read "
+            "<a href=\"/learn/devshayani-ekadashi-2027/\">Devshayani Ekadashi 2027</a>.")
 
 MUTATIONS = [
     ("#1749 ganga-dussehra: In-short callout moves the date to Monday, 14 June 2027",
@@ -347,7 +352,18 @@ MUTATIONS = [
      _HERO),
     ("#1749 ganga-dussehra: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Ganga Dussehra 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"devshayani-ekadashi-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Ganga Dussehra 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"devshayani-ekadashi-2027\"",
      _LLM),
+    ("#1749 ganga-dussehra: the page loses its link to the Devshayani Ekadashi 2027 page",
+     _T,
+     _DE_LINK,
+     "For the Ekadashi of the Ashadha bright fortnight, about a month later, read Devshayani Ekadashi 2027.",
+     _LINKS),
+    ("#1749 ganga-dussehra: the Devshayani Ekadashi 2027 sentence gains a digit date",
+     _T,
+     _DE_LINK,
+     "For the Ekadashi of the Ashadha bright fortnight, about a month later, 14 July, read "
+     "<a href=\"/learn/devshayani-ekadashi-2027/\">Devshayani Ekadashi 2027</a>.",
+     _LINKS),
 ]

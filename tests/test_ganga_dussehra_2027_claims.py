@@ -139,6 +139,10 @@ _REGIONAL = ("If your family or region keeps the day on another date, follow you
              "this page gives the New Delhi date Drik prints.")
 _VAT_SENTENCE = ('For the new moon of the previous waning fortnight, read '
                  '<a href="/learn/vat-savitri-2027/">Vat Savitri Vrat 2027</a>.')
+# Slice 10's inbound sentence, dateless and digit-free except the page's own year; it does not repeat the
+# word "Nirjala" (pinned once above), and the Ekadashi it points at is named only by its page title.
+_DE_SENTENCE = ('For the Ekadashi of the Ashadha bright fortnight, about a month later, read '
+                '<a href="/learn/devshayani-ekadashi-2027/">Devshayani Ekadashi 2027</a>.')
 # Pinned count of the exact festival name in the body: the callout, the first paragraph under the first
 # heading and the gloss. The rendered <article> carries the same three (the registry title and FAQ render
 # outside it, into the JSON-LD), so a stray fourth mention in the body turns the test red.
@@ -621,13 +625,17 @@ def test_gd_faqs_state_the_registry_date_and_the_no_window_answer():
 
 def test_gd_page_links_the_hub_the_panchang_and_vat_and_nothing_electional(client):
     html = _article_element(_page(client))
-    for href in ("/festivals", "/panchang", "/learn/vat-savitri-2027/"):
+    for href in ("/festivals", "/panchang", "/learn/vat-savitri-2027/", "/learn/devshayani-ekadashi-2027/"):
         assert f'href="{href}"' in html
-    # The outbound link is on dateless words, pinned once in the source.
+    # The outbound links are on dateless words, each pinned once in the source.
     assert _template_source().count(_VAT_SENTENCE) == 1
     assert not re.search(r"\d", _VAT_SENTENCE.replace("2027", "").replace("-", ""))
+    assert _template_source().count(_DE_SENTENCE) == 1
+    assert not re.search(r"\d", _DE_SENTENCE.replace("2027", "").replace("-", ""))
+    assert "nirjala" not in _DE_SENTENCE.lower()
     # Not an electional or a graha page: no finder, no remedies, no Saturn or Mars page.
-    assert set(re.findall(r'href="(/[^"]*)"', html)) == {"/festivals", "/panchang", "/learn/vat-savitri-2027/"}
+    assert set(re.findall(r'href="(/[^"]*)"', html)) == {
+        "/festivals", "/panchang", "/learn/vat-savitri-2027/", "/learn/devshayani-ekadashi-2027/"}
     lowered = html.lower()
     for word in ("vivah", "muhurat", "remed", "saturn", "mars", "manglik", "abujha"):
         assert word not in lowered, word
