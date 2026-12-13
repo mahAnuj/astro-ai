@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-13T01:24:11Z)
+# Lessons — last 30 days (generated 2026-12-13T04:34:21Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -20,8 +20,8 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-17 stand-down comments; reasons: already delivered 10, other 3, needs a workflow edit 2, fails the evidence check 2
-- #1107: 5 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
+16 stand-down comments; reasons: already delivered 9, other 3, needs a workflow edit 2, fails the evidence check 2
+- #1107: 4 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 - #1133: 3 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
@@ -35,9 +35,8 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 14, PENDING 27, UNSCOREABLE 5
+counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 14, PENDING 26, UNSCOREABLE 5
 - #276: OTHER — BAR MET, not attributable to the CTA
-- #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
@@ -48,7 +47,6 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 14, PENDING 27, UNSCOREABLE 5
 - #685: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — and not a pass
 - #735: OTHER — MET — the tag no longer boots on admin pages
 - #782: OTHER — MET
-- #835: PENDING — pending — scoreable from 2026-12-14
 - #843: UNSCOREABLE — not scoreable from GA4/GSC
 - #1017: PENDING — pending — scoreable from 2026-12-26
 - #1065: PENDING — pending — scoreable from 2026-12-20
