@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-13T09:29:45Z",
+ "generated_at": "2026-12-13T11:11:01Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-13",
  "today": {
-  "growth": 4,
+  "growth": 5,
   "other": 2,
   "exempt": 0,
-  "share": 0.667
+  "share": 0.714
  },
  "this_week": {
-  "growth": 24,
+  "growth": 25,
   "other": 33,
   "exempt": 4,
-  "share": 0.421
+  "share": 0.431
  },
  "this_month": {
-  "growth": 33,
+  "growth": 34,
   "other": 67,
   "exempt": 13,
-  "share": 0.33
+  "share": 0.337
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
   {
    "date": "2026-11-30",
@@ -116,13 +116,29 @@
   },
   {
    "date": "2026-12-13",
-   "growth": 4,
+   "growth": 5,
    "other": 2,
    "exempt": 0,
-   "share": 0.667
+   "share": 0.714
   }
  ],
  "cycles": [
+  {
+   "run": 49095304391,
+   "started": "2026-12-13T09:55:17Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1863,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 49084094215,
    "started": "2026-12-13T07:52:54Z",
@@ -564,18 +580,6 @@
    "outcome": "shipped",
    "pr": 1799,
    "agents": {}
-  },
-  {
-   "run": 48649776093,
-   "started": "2026-12-10T21:18:05Z",
-   "issue": 1790,
-   "title": "QA follow-up: festivals ram-navami registry copy asserts unsourced scripture timing and a Navratri 'nine days earlier' that is wrong for 2027 (PR #1788)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1797,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -954,28 +958,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 548,
-  "gsc_impressions_28d": 40628,
-  "ga4_users_28d": 946,
-  "ga4_new_users_28d": 900,
-  "ga4_sessions_28d": 1081,
+  "gsc_clicks_28d": 551,
+  "gsc_impressions_28d": 40988,
+  "ga4_users_28d": 953,
+  "ga4_new_users_28d": 905,
+  "ga4_sessions_28d": 1090,
   "objective_top5": 1,
-  "growth_share_today": 0.667,
-  "growth_share_week": 0.421,
-  "growth_share_month": 0.33
+  "growth_share_today": 0.714,
+  "growth_share_week": 0.431,
+  "growth_share_month": 0.337
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-13",
    "progress": 1.0,
-   "detail": "4 of 6 cycles on growth, target 60%",
+   "detail": "5 of 7 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W50",
-   "progress": 0.939,
+   "progress": 0.95,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -986,7 +990,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.421,
+     "current": 0.431,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1001,8 +1005,8 @@
       1635,
       1600
      ],
-     "current": 548,
-     "progress": 0.947,
+     "current": 551,
+     "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1017,7 +1021,7 @@
       1714,
       1065
      ],
-     "current": 40628,
+     "current": 40988,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -1049,7 +1053,7 @@
       1638,
       1469
      ],
-     "current": 900,
+     "current": 905,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     }
@@ -1058,7 +1062,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-12",
-   "progress": 0.41,
+   "progress": 0.442,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -1072,8 +1076,8 @@
       1635,
       1600
      ],
-     "current": 548,
-     "progress": 0.409,
+     "current": 551,
+     "progress": 0.443,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1088,8 +1092,8 @@
       1714,
       1065
      ],
-     "current": 40628,
-     "progress": 0.753,
+     "current": 40988,
+     "progress": 0.818,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1103,8 +1107,8 @@
       1638,
       1107
      ],
-     "current": 900,
-     "progress": 0.479,
+     "current": 905,
+     "progress": 0.505,
      "basis": "ga4_new_users_28d"
     },
     {
@@ -1127,7 +1131,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.494,
+   "progress": 0.503,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1157,8 +1161,8 @@
       1071,
       1072
      ],
-     "current": 548,
-     "progress": 0.76,
+     "current": 551,
+     "progress": 0.774,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1169,8 +1173,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 900,
-     "progress": 0.722,
+     "current": 905,
+     "progress": 0.736,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1183,38 +1187,38 @@
    "queries": [
     {
      "query": "jupiter in 10th house",
-     "impressions": 300,
-     "position": 8.3
+     "impressions": 303,
+     "position": 8.1
     },
     {
      "query": "sun debilitated in which sign",
-     "impressions": 170,
-     "position": 6.3
+     "impressions": 162,
+     "position": 6.6
     },
     {
      "query": "yes",
-     "impressions": 136,
-     "position": 3.6
+     "impressions": 129,
+     "position": 3.5
     },
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 135,
-     "position": 6.7
+     "impressions": 128,
+     "position": 7.0
     },
     {
      "query": "guru in 10th house",
-     "impressions": 116,
+     "impressions": 115,
      "position": 8.3
+    },
+    {
+     "query": "sun is debilitated in which sign",
+     "impressions": 73,
+     "position": 5.2
     },
     {
      "query": "which mahadasha is best for career",
      "impressions": 72,
      "position": 8.3
-    },
-    {
-     "query": "sun is debilitated in which sign",
-     "impressions": 72,
-     "position": 5.1
     },
     {
      "query": "jupiter 10th house",
@@ -1223,13 +1227,13 @@
     },
     {
      "query": "7th house lord saturn in 12th house spouse",
-     "impressions": 52,
-     "position": 8.3
+     "impressions": 57,
+     "position": 8.4
     },
     {
-     "query": "bhagya chart",
-     "impressions": 52,
-     "position": 5.4
+     "query": "rashifal",
+     "impressions": 55,
+     "position": 41.0
     }
    ],
    "goals": []
