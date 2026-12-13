@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Raksha Bandhan 2027: fifteen rays and fifteen dots (15 of each), one for each tithi of
+     the waxing fortnight, spaced evenly around a small diamond, on a night disc inside a
+     dashed ring. Purely illustrative: it states no date, time or verdict. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title-rb27 desc-rb27" aria-label="Raksha Bandhan 2027 — fifteen rays around a diamond">
+  <title id="title-rb27">Raksha Bandhan 2027</title>
+  <desc id="desc-rb27">Fifteen short rays and fifteen dots spaced evenly around a small diamond, on a dark disc inside a dashed ring.</desc>
+  <defs>
+    <radialGradient id="aura-rb27" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#FAF6EF" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F1E7D8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FAF6EF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="night-rb27" cx="0.5" cy="0.6" r="0.65">
+      <stop offset="0%" stop-color="#2a2038"/>
+      <stop offset="100%" stop-color="#140F1C"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="160" cy="160" r="150" fill="url(#aura-rb27)"/>
+
+  <!-- Outer dots -->
+  <g fill="#9E2B25" opacity="0.4">
+    <circle cx="45"  cy="55"  r="1.5"/>
+    <circle cx="275" cy="70"  r="2"/>
+    <circle cx="55"  cy="260" r="1.5"/>
+    <circle cx="285" cy="245" r="1.5"/>
+    <circle cx="20"  cy="165" r="1"/>
+    <circle cx="300" cy="170" r="1"/>
+  </g>
+
+  <!-- Dashed ring -->
+  <circle cx="160" cy="160" r="118" fill="none" stroke="#9E2B25" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
+
+  <!-- Night disc -->
+  <circle cx="160" cy="160" r="104" fill="url(#night-rb27)"/>
+  <circle cx="160" cy="160" r="104" fill="none" stroke="#C8A44D" stroke-width="2" opacity="0.8"/>
+
+  <!-- Fifteen rays -->
+  <g stroke="#E7D7B8" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85">
+    <path d="M160.0 102.0 L160.0 74.0"/>
+    <path d="M183.6 107.0 L195.0 81.4"/>
+    <path d="M203.1 121.2 L223.9 102.5"/>
+    <path d="M215.2 142.1 L241.8 133.4"/>
+    <path d="M217.7 166.1 L245.5 169.0"/>
+    <path d="M210.2 189.0 L234.5 203.0"/>
+    <path d="M194.1 206.9 L210.5 229.6"/>
+    <path d="M172.1 216.7 L177.9 244.1"/>
+    <path d="M147.9 216.7 L142.1 244.1"/>
+    <path d="M125.9 206.9 L109.5 229.6"/>
+    <path d="M109.8 189.0 L85.5 203.0"/>
+    <path d="M102.3 166.1 L74.5 169.0"/>
+    <path d="M104.8 142.1 L78.2 133.4"/>
+    <path d="M116.9 121.2 L96.1 102.5"/>
+    <path d="M136.4 107.0 L125.0 81.4"/>
+  </g>
+
+  <!-- Fifteen dots -->
+  <g fill="#E7D7B8" opacity="0.6">
+    <circle cx="160.0" cy="64.0" r="2.2"/>
+    <circle cx="199.0" cy="72.3" r="2.2"/>
+    <circle cx="231.3" cy="95.8" r="2.2"/>
+    <circle cx="251.3" cy="130.3" r="2.2"/>
+    <circle cx="255.5" cy="170.0" r="2.2"/>
+    <circle cx="243.1" cy="208.0" r="2.2"/>
+    <circle cx="216.4" cy="237.7" r="2.2"/>
+    <circle cx="180.0" cy="253.9" r="2.2"/>
+    <circle cx="140.0" cy="253.9" r="2.2"/>
+    <circle cx="103.6" cy="237.7" r="2.2"/>
+    <circle cx="76.9" cy="208.0" r="2.2"/>
+    <circle cx="64.5" cy="170.0" r="2.2"/>
+    <circle cx="68.7" cy="130.3" r="2.2"/>
+    <circle cx="88.7" cy="95.8" r="2.2"/>
+    <circle cx="121.0" cy="72.3" r="2.2"/>
+  </g>
+
+  <!-- Centre diamond -->
+  <path d="M160 142 L178 160 L160 178 L142 160 Z" fill="#C8A44D" opacity="0.9"/>
+</svg>
