@@ -10,9 +10,12 @@ registry copy reused, the FAQ and SEO copy, the hero, the LLM path opened, an ou
 removed or given a digit date) and names the test in tests/test_raksha_bandhan_2027_claims.py that must go
 red. Written with the page so the gate is proven able to fail, not assumed.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that
-anchor (the Devshayani Ekadashi file's row ends at this slug instead). The festival_registry.py rows only
-mutate the sandbox copy; the slice does not edit that file (#1764)."""
+This entry is no longer the last Article (Ganesh Chaturthi 2027 follows it, slice 12), so its LLM-path row was
+re-anchored to end at the next Article's slug, as the Devshayani file's was; the new Ganesh Chaturthi file
+(2026_12_13_1749_ganesh_chaturthi_2027.py) owns the `def all_articles` anchor. The slice-12 inbound sentence
+on this page is pinned by test_rb_page_links_the_hub_the_panchang_and_devshayani_and_nothing_electional and
+has its own rows at the end. The festival_registry.py rows only mutate the sandbox copy; the slice does not
+edit that file (#1764)."""
 
 _T = "src/astro_ai/templates/learn/raksha-bandhan-2027.html"
 _DT = "src/astro_ai/templates/learn/devshayani-ekadashi-2027.html"
@@ -54,6 +57,8 @@ _DEVSHAYANI_OUT = ("For an earlier festival of the same year, read "
                    "<a href=\"/learn/devshayani-ekadashi-2027/\">Devshayani Ekadashi 2027</a>.")
 _RB_IN_SENT = ("For the Purnima of the following month, read "
                "<a href=\"/learn/raksha-bandhan-2027/\">Raksha Bandhan 2027</a>.")
+_GC_LINK = ("For the Chaturthi of the following month, read "
+            "<a href=\"/learn/ganesh-chaturthi-2027/\">Ganesh Chaturthi 2027</a>.")
 
 MUTATIONS = [
     ("#1749 raksha-bandhan: In-short callout moves the date to Wednesday, 18 August 2027",
@@ -334,8 +339,8 @@ MUTATIONS = [
      _FAQ),
     ("#1749 raksha-bandhan: the registry no-window FAQ stops declining",
      _R,
-     "\"a\": \"It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. The date is",
-     "\"a\": \"It gives a clock time and a time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. The date is",
+     "\"a\": \"It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. The date is Drik Panchang's for New Delhi, and the Purnima",
+     "\"a\": \"It gives a clock time and a time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. The date is Drik Panchang's for New Delhi, and the Purnima",
      _FAQ),
     ("#1749 raksha-bandhan: the registry no-window FAQ reuses the earlier entries' answer",
      _R,
@@ -389,7 +394,18 @@ MUTATIONS = [
      _HERO),
     ("#1749 raksha-bandhan: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Raksha Bandhan 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"ganesh-chaturthi-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Raksha Bandhan 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"ganesh-chaturthi-2027\"",
      _LLM),
+    ("#1749 raksha-bandhan: the page loses its link to the Ganesh Chaturthi 2027 page",
+     _T,
+     _GC_LINK,
+     "For the Chaturthi of the following month, read Ganesh Chaturthi 2027.",
+     _LINKS),
+    ("#1749 raksha-bandhan: the Ganesh Chaturthi 2027 sentence gains a digit date",
+     _T,
+     _GC_LINK,
+     "For the Chaturthi of the following month, 4 September, read "
+     "<a href=\"/learn/ganesh-chaturthi-2027/\">Ganesh Chaturthi 2027</a>.",
+     _LINKS),
 ]
