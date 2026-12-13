@@ -99,6 +99,13 @@ rows -- and `coverage_note` says so. Every truncation at LIMIT is reported.
 change deployed: it stays null, and `partial_history` is then null (unknown), never
 false, until someone records the deploy.
 
+`scroll` (#1638) is GA4's enhanced-measurement 90%-depth event, not one analytics.js
+emits, and is dated null for the same reason. It is attributed by the session's LANDING
+page: a row (landing=/learn/A, event=scroll) means "sessions that began on A and reached
+90% depth on any page of that session", not "A was scrolled to 90%"; for single-page
+sessions the two coincide. `eventCount` counts scroll events (one per page at 90%), so it
+can exceed `sessions`.
+
 NOT WIRED INTO CI. Calling this from .github/workflows/agent-measure.yml is a
 workflow edit the App token cannot push (#421); it is a separate owner or session
 act, to bundle with #1205's step.
@@ -187,6 +194,14 @@ CTA_SINCE = "2026-11-03"
 # merged 2026-11-18T12:53:58Z (`git log -1 --format=%cI 0416530`). cta_click: CTA_SINCE.
 # kundli_generated, ask_answered and subscribe_completed predate this work and no date
 # is verified here, so None rather than a guess.
+# scroll (#1638): GA4 enhanced measurement (fires once per page at 90% depth), NOT emitted
+# by analytics.js, and when enhanced measurement was switched on for this property is not
+# verified here, so None -- do not invent a date. It is attributed by the session's
+# LANDING page: a row (landing=/learn/A, event=scroll) means "sessions that began on A and
+# reached 90% depth on ANY page of that session", not "A was scrolled to 90%". For a
+# single-page session the two coincide. event_count counts scroll events (one per page at
+# 90%), so it can exceed sessions. landing_count therefore also includes a landing that
+# has only a scroll row (no clamp).
 JOURNEY_SINCE = {
     "tool_submitted": None,
     "kundli_generated": None,
@@ -197,6 +212,7 @@ JOURNEY_SINCE = {
     "ask_answered": None,
     "subscribe_completed": None,
     "cta_click": CTA_SINCE,
+    "scroll": None,
 }
 JOURNEY_EVENTS = tuple(JOURNEY_SINCE)
 # Each split is its own request (an unregistered custom dimension answers 400), filtered
@@ -721,9 +737,9 @@ def journeys(args, start: str, end: str, bearer: str) -> int:
         parts.append("a zero for an event before its `since` is not a measurement; "
                      "partial_history marks the events whose window starts earlier")
     if any(v["since"] is None for v in since_note.values()):
+        undated = ", ".join(e for e, v in since_note.items() if v["since"] is None)
         parts.append("events with since null have no verified start date here "
-                     "(tool_submitted: from #1226's deploy, not recorded); a zero for "
-                     "them is not yet a measurement")
+                     f"({undated}); a zero for them is not yet a measurement")
 
     print(json.dumps({
         "source": "ga4", "property": args.property, "mode": "journeys",
