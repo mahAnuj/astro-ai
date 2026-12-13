@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-13T11:11:01Z",
+ "generated_at": "2026-12-13T18:33:45Z",
  "target": 0.6,
- "week": "2026-W50",
- "today_date": "2026-12-13",
+ "week": "2026-W51",
+ "today_date": "2026-12-14",
  "today": {
-  "growth": 5,
-  "other": 2,
+  "growth": 0,
+  "other": 0,
   "exempt": 0,
-  "share": 0.714
+  "share": null
  },
  "this_week": {
-  "growth": 25,
-  "other": 33,
-  "exempt": 4,
-  "share": 0.431
+  "growth": 0,
+  "other": 0,
+  "exempt": 0,
+  "share": null
  },
  "this_month": {
-  "growth": 34,
+  "growth": 36,
   "other": 67,
   "exempt": 13,
-  "share": 0.337
+  "share": 0.35
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-11-30",
-   "growth": 0,
-   "other": 2,
-   "exempt": 0,
-   "share": 0.0
-  },
   {
    "date": "2026-12-01",
    "growth": 5,
@@ -116,28 +109,58 @@
   },
   {
    "date": "2026-12-13",
-   "growth": 5,
+   "growth": 7,
    "other": 2,
    "exempt": 0,
-   "share": 0.714
+   "share": 0.778
+  },
+  {
+   "date": "2026-12-14",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
   }
  ],
  "cycles": [
+  {
+   "run": 49138935430,
+   "started": "2026-12-13T17:12:33Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1865,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 49103212052,
+   "started": "2026-12-13T11:20:39Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1863,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 49095304391,
    "started": "2026-12-13T09:55:17Z",
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1863,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 49084094215,
@@ -560,100 +583,14 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 48653749293,
-   "started": "2026-12-10T21:39:11Z",
-   "issue": 1759,
-   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1799,
-   "agents": {}
-  },
-  {
-   "run": 48651681893,
-   "started": "2026-12-10T21:28:14Z",
-   "issue": 1759,
-   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1799,
-   "agents": {}
   }
  ],
  "goals": {
   "issue": 1246,
   "levels": {
    "weekly": {
-    "period": "2026-W50",
-    "current": {
-     "week": "2026-W50",
-     "goals": [
-      {
-       "id": "g1",
-       "goal": "Put more build cycles on growth",
-       "metric": "growth share this week",
-       "metric_key": "growth_share_week",
-       "baseline": 0.2,
-       "target": 0.4,
-       "issues": []
-      },
-      {
-       "id": "g2",
-       "goal": "Grow search clicks",
-       "metric": "GSC clicks, 28 days",
-       "metric_key": "gsc_clicks_28d",
-       "baseline": 512,
-       "target": 550,
-       "issues": [
-        1635,
-        1600
-       ]
-      },
-      {
-       "id": "g3",
-       "goal": "Grow impressions",
-       "metric": "GSC impressions, 28 days",
-       "metric_key": "gsc_impressions_28d",
-       "baseline": 36454,
-       "target": 38500,
-       "issues": [
-        1636,
-        1714,
-        1065
-       ]
-      },
-      {
-       "id": "g4",
-       "goal": "Ship the open growth issues",
-       "metric": "share of #1107, #1635, #1600, #1065 closed",
-       "baseline": 0,
-       "target": 0.75,
-       "issues": [
-        1107,
-        1635,
-        1600,
-        1065
-       ]
-      },
-      {
-       "id": "g5",
-       "goal": "Grow new visitors",
-       "metric": "GA4 new users, 28 days",
-       "metric_key": "ga4_new_users_28d",
-       "baseline": 808,
-       "target": 880,
-       "issues": [
-        1638,
-        1469
-       ]
-      }
-     ],
-     "direction": "W49 missed on pick order, not capacity: 36 of 45 cycles were non-growth while the lane sat idle 71.9%. project-manager runs growth_split.py first and takes #1107, then #1635, #1600, #1065 before any QA follow-up or ops slice; a non-growth pick needs a stated production-breakage exemption. Weekly Claude use is 0.45, ahead of pace, so chaining will stop: spend the cycles you get on these four. Steward closes #1076 on the project-manager proposal open since 11-20 or rules on it. seo-growth keeps supply from running out, 15 open growth issues exist. No goal requires an astrological claim.",
-     "at": "2026-12-06T22:27:36Z",
-     "by": "github-actions[bot]"
-    },
+    "period": "2026-W51",
+    "current": null,
     "previous_score": {
      "week": "2026-W49",
      "results": [
@@ -850,73 +787,7 @@
     ]
    }
   },
-  "current": {
-   "week": "2026-W50",
-   "goals": [
-    {
-     "id": "g1",
-     "goal": "Put more build cycles on growth",
-     "metric": "growth share this week",
-     "metric_key": "growth_share_week",
-     "baseline": 0.2,
-     "target": 0.4,
-     "issues": []
-    },
-    {
-     "id": "g2",
-     "goal": "Grow search clicks",
-     "metric": "GSC clicks, 28 days",
-     "metric_key": "gsc_clicks_28d",
-     "baseline": 512,
-     "target": 550,
-     "issues": [
-      1635,
-      1600
-     ]
-    },
-    {
-     "id": "g3",
-     "goal": "Grow impressions",
-     "metric": "GSC impressions, 28 days",
-     "metric_key": "gsc_impressions_28d",
-     "baseline": 36454,
-     "target": 38500,
-     "issues": [
-      1636,
-      1714,
-      1065
-     ]
-    },
-    {
-     "id": "g4",
-     "goal": "Ship the open growth issues",
-     "metric": "share of #1107, #1635, #1600, #1065 closed",
-     "baseline": 0,
-     "target": 0.75,
-     "issues": [
-      1107,
-      1635,
-      1600,
-      1065
-     ]
-    },
-    {
-     "id": "g5",
-     "goal": "Grow new visitors",
-     "metric": "GA4 new users, 28 days",
-     "metric_key": "ga4_new_users_28d",
-     "baseline": 808,
-     "target": 880,
-     "issues": [
-      1638,
-      1469
-     ]
-    }
-   ],
-   "direction": "W49 missed on pick order, not capacity: 36 of 45 cycles were non-growth while the lane sat idle 71.9%. project-manager runs growth_split.py first and takes #1107, then #1635, #1600, #1065 before any QA follow-up or ops slice; a non-growth pick needs a stated production-breakage exemption. Weekly Claude use is 0.45, ahead of pace, so chaining will stop: spend the cycles you get on these four. Steward closes #1076 on the project-manager proposal open since 11-20 or rules on it. seo-growth keeps supply from running out, 15 open growth issues exist. No goal requires an astrological claim.",
-   "at": "2026-12-06T22:27:36Z",
-   "by": "github-actions[bot]"
-  },
+  "current": null,
   "previous_score": {
    "week": "2026-W49",
    "results": [
@@ -964,100 +835,22 @@
   "ga4_new_users_28d": 905,
   "ga4_sessions_28d": 1090,
   "objective_top5": 1,
-  "growth_share_today": 0.714,
-  "growth_share_week": 0.431,
-  "growth_share_month": 0.337
+  "growth_share_month": 0.35
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-13",
-   "progress": 1.0,
-   "detail": "5 of 7 cycles on growth, target 60%",
+   "period": "2026-12-14",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
-   "period": "2026-W50",
-   "progress": 0.95,
-   "detail": "5 goals, 5 measurable",
-   "goals": [
-    {
-     "id": "g1",
-     "goal": "Put more build cycles on growth",
-     "metric": "growth share this week",
-     "metric_key": "growth_share_week",
-     "baseline": 0.2,
-     "target": 0.4,
-     "issues": [],
-     "current": 0.431,
-     "progress": 1.0,
-     "basis": "growth_share_week"
-    },
-    {
-     "id": "g2",
-     "goal": "Grow search clicks",
-     "metric": "GSC clicks, 28 days",
-     "metric_key": "gsc_clicks_28d",
-     "baseline": 512,
-     "target": 550,
-     "issues": [
-      1635,
-      1600
-     ],
-     "current": 551,
-     "progress": 1.0,
-     "basis": "gsc_clicks_28d"
-    },
-    {
-     "id": "g3",
-     "goal": "Grow impressions",
-     "metric": "GSC impressions, 28 days",
-     "metric_key": "gsc_impressions_28d",
-     "baseline": 36454,
-     "target": 38500,
-     "issues": [
-      1636,
-      1714,
-      1065
-     ],
-     "current": 40988,
-     "progress": 1.0,
-     "basis": "gsc_impressions_28d"
-    },
-    {
-     "id": "g4",
-     "goal": "Ship the open growth issues",
-     "metric": "share of #1107, #1635, #1600, #1065 closed",
-     "metric_key": null,
-     "baseline": 0,
-     "target": 0.75,
-     "issues": [
-      1107,
-      1635,
-      1600,
-      1065
-     ],
-     "current": "3/4 issues closed",
-     "progress": 0.75,
-     "basis": "issues"
-    },
-    {
-     "id": "g5",
-     "goal": "Grow new visitors",
-     "metric": "GA4 new users, 28 days",
-     "metric_key": "ga4_new_users_28d",
-     "baseline": 808,
-     "target": 880,
-     "issues": [
-      1638,
-      1469
-     ],
-     "current": 905,
-     "progress": 1.0,
-     "basis": "ga4_new_users_28d"
-    }
-   ]
+   "period": "2026-W51",
+   "progress": null,
+   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
+   "goals": []
   },
   "monthly": {
    "label": "Monthly goals",
