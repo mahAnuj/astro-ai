@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-13T18:41:15Z)
+# Lessons — last 30 days (generated 2026-12-13T23:47:05Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,7 +10,7 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **copy** — 4 QA FAIL(s): #960, #1000, #1077, #1590
+- **copy** — 3 QA FAIL(s): #1000, #1077, #1590
 - **grounding** — 16 QA FAIL(s): #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 5 QA FAIL(s): #1057, #1150, #1511, #1708
 - **regression** — 16 QA FAIL(s): #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708, #1838
@@ -20,18 +20,17 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-15 stand-down comments; reasons: already delivered 7, other 3, needs a workflow edit 2, fails the evidence check 2, needs the owner 1
+13 stand-down comments; reasons: already delivered 6, other 3, fails the evidence check 2, needs a workflow edit 1, needs the owner 1
 - #1133: 3 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 56
+- QA FAIL verdicts: 55
 - reverted commits on main: 0
 - failed verify-production runs: 11
-- ops findings now: 1
-  - [amber] loop-last-run-failed: pr-gates.yml: last run failed
+- ops findings now: 0
 
 ## Our outcomes (analyst verdicts, latest per issue)
 

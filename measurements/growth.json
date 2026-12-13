@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-13T18:33:45Z",
+ "generated_at": "2026-12-13T23:39:41Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-14",
  "today": {
   "growth": 0,
-  "other": 0,
+  "other": 1,
   "exempt": 0,
-  "share": null
+  "share": 0.0
  },
  "this_week": {
   "growth": 0,
-  "other": 0,
+  "other": 1,
   "exempt": 0,
-  "share": null
+  "share": 0.0
  },
  "this_month": {
   "growth": 36,
-  "other": 67,
+  "other": 68,
   "exempt": 13,
-  "share": 0.35
+  "share": 0.346
  },
  "must_pick_growth": true,
  "days": [
@@ -117,28 +117,35 @@
   {
    "date": "2026-12-14",
    "growth": 0,
-   "other": 0,
+   "other": 1,
    "exempt": 0,
-   "share": null
+   "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 49173228195,
+   "started": "2026-12-13T22:34:10Z",
+   "issue": 1867,
+   "title": "[main-red] pr-gates did not pass on main at 4c236bc",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1868,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 49138935430,
    "started": "2026-12-13T17:12:33Z",
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1865,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49103212052,
@@ -571,18 +578,6 @@
    "outcome": "shipped",
    "pr": 1801,
    "agents": null
-  },
-  {
-   "run": 48656121025,
-   "started": "2026-12-10T21:52:00Z",
-   "issue": 1759,
-   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1799,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -835,14 +830,16 @@
   "ga4_new_users_28d": 905,
   "ga4_sessions_28d": 1090,
   "objective_top5": 1,
-  "growth_share_month": 0.35
+  "growth_share_today": 0.0,
+  "growth_share_week": 0.0,
+  "growth_share_month": 0.346
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-14",
-   "progress": null,
-   "detail": "0 of 0 cycles on growth, target 60%",
+   "progress": 0.0,
+   "detail": "0 of 1 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
