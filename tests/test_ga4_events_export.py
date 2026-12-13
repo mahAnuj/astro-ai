@@ -232,3 +232,12 @@ def test_journey_events_partial_history_false_once_the_window_starts_after_since
     ga.main()
     out = json.loads(capsys.readouterr().out)
     assert out["journey_events"]["muhurat_searched"]["partial_history"] is False
+
+
+def test_journey_events_scroll_returned_row_carries_its_count_with_unknown_since(
+        monkeypatch, capsys):
+    # #1638: scroll is GA4 enhanced measurement; its start date is not verified, so null.
+    rows = A_ROWS + [_row(["scroll"], 41)]
+    rc, out = run(monkeypatch, capsys, Fake(rows, []), "--events")
+    assert out["journey_events"]["scroll"] == {"count": 41, "since": None,
+                                               "partial_history": None}
