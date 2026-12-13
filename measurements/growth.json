@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-13T04:26:34Z",
+ "generated_at": "2026-12-13T07:14:05Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-13",
  "today": {
-  "growth": 1,
+  "growth": 3,
   "other": 1,
   "exempt": 0,
-  "share": 0.5
+  "share": 0.75
  },
  "this_week": {
-  "growth": 21,
+  "growth": 23,
   "other": 32,
   "exempt": 4,
-  "share": 0.396
+  "share": 0.418
  },
  "this_month": {
-  "growth": 30,
+  "growth": 32,
   "other": 66,
   "exempt": 13,
-  "share": 0.312
+  "share": 0.327
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
   {
    "date": "2026-11-30",
@@ -116,28 +116,49 @@
   },
   {
    "date": "2026-12-13",
-   "growth": 1,
+   "growth": 3,
    "other": 1,
    "exempt": 0,
-   "share": 0.5
+   "share": 0.75
   }
  ],
  "cycles": [
+  {
+   "run": 49073217529,
+   "started": "2026-12-13T05:45:36Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1857,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 49066562082,
+   "started": "2026-12-13T04:25:59Z",
+   "issue": 1638,
+   "title": "funnel: top landings gochar-2026, jupiter-in-10th, 7th-lord hold readers 39-49 s \u2014 Direct traffic with 0 engagement inflates it",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1855,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 49057192145,
    "started": "2026-12-13T02:36:07Z",
    "issue": 1638,
    "title": "funnel: top landings gochar-2026, jupiter-in-10th, 7th-lord hold readers 39-49 s \u2014 Direct traffic with 0 engagement inflates it",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1855,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "product-manager": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49037002953,
@@ -562,26 +583,6 @@
    "outcome": "shipped",
    "pr": 1797,
    "agents": null
-  },
-  {
-   "run": 48546216198,
-   "started": "2026-12-10T12:30:07Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1795,
-   "agents": null
-  },
-  {
-   "run": 48532358287,
-   "started": "2026-12-10T11:08:39Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1795,
-   "agents": null
   }
  ],
  "goals": {
@@ -966,22 +967,22 @@
   "ga4_new_users_28d": 900,
   "ga4_sessions_28d": 1081,
   "objective_top5": 1,
-  "growth_share_today": 0.5,
-  "growth_share_week": 0.396,
-  "growth_share_month": 0.312
+  "growth_share_today": 0.75,
+  "growth_share_week": 0.418,
+  "growth_share_month": 0.327
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-13",
-   "progress": 0.833,
-   "detail": "1 of 2 cycles on growth, target 60%",
+   "progress": 1.0,
+   "detail": "3 of 4 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W50",
-   "progress": 0.935,
+   "progress": 0.939,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -992,8 +993,8 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.396,
-     "progress": 0.98,
+     "current": 0.418,
+     "progress": 1.0,
      "basis": "growth_share_week"
     },
     {
@@ -1251,7 +1252,6 @@
   1469,
   1534,
   1636,
-  1638,
   1714,
   1749,
   1791,
