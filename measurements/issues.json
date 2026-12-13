@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-13T04:25:57Z",
+  "generated_at": "2026-12-13T07:13:17Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 150,
+  "open": 149,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 57,
@@ -23,7 +23,6 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "FUNNEL": 1,
     "MEASURE": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -32,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 43,
+    "untyped": 42,
     "bug": 37,
     "enhancement": 29,
     "chore": 27,
@@ -40,7 +39,7 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 88,
+    "unset": 87,
     "high": 22,
     "medium": 22,
     "low": 18
@@ -272,7 +271,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-12T13:48:45Z",
+      "updated": "2026-12-13T05:52:24Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -321,22 +320,6 @@
       ],
       "created": "2026-12-02T13:00:55Z",
       "updated": "2026-12-02T17:41:11Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1638,
-      "title": "funnel: top landings gochar-2026, jupiter-in-10th, 7th-lord hold readers 39-49 s — Direct traffic with 0 engagement inflates it",
-      "ask": "",
-      "area": "FUNNEL",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "provenance:trusted",
-        "growth"
-      ],
-      "created": "2026-12-01T09:15:26Z",
-      "updated": "2026-12-08T06:40:07Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1147,7 +1130,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-13T00:56:39Z",
+      "updated": "2026-12-13T04:25:58Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2491,9 +2474,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-13T04:25:57Z",
+    "generated_at": "2026-12-13T07:13:17Z",
     "window_days": 28,
-    "open_now": 150,
+    "open_now": 149,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2883,11 +2866,13 @@
       {
         "date": "2026-12-13",
         "opened": 0,
-        "closed": 0,
-        "net": 0,
-        "open_end": 150,
+        "closed": 1,
+        "net": -1,
+        "open_end": 149,
         "opened_by": {},
-        "closed_by": {}
+        "closed_by": {
+          "other": 1
+        }
       }
     ],
     "merged_open": [],
@@ -3923,6 +3908,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1638,
+        "closed_at": "2026-12-13T04:48:20Z",
+        "closer": "other"
+      },
+      {
         "number": 1639,
         "closed_at": "2026-12-01T14:14:00Z",
         "closer": "close-on-evidence"
@@ -4113,12 +4103,12 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 36,
+          "merged": 37,
           "median_h": 1.1,
           "p90_h": 8.5,
           "max_h": 160.3,
@@ -4219,7 +4209,7 @@
           ]
         },
         "28d": {
-          "merged": 277,
+          "merged": 275,
           "median_h": 0.6,
           "p90_h": 8.1,
           "max_h": 160.3,
@@ -4498,31 +4488,31 @@
         },
         {
           "date": "2026-12-13",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 1,
+          "median_h": 1.5,
+          "max_h": 1.5
         }
       ],
       "open": [
         {
           "number": 1819,
           "title": "liveness: catch TimeoutExpired in dispatch_merge_sweep; move GATE_WORKFLOWS comment (#1800",
-          "age_h": 33.0,
+          "age_h": 35.8,
           "waiting_on": "merge",
           "why": {
-            "reason": "33.0h waiting for gates to start",
+            "reason": "35.8h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 33.0
+              "no_gates": 35.8
             },
             "qa_fails": 0,
             "pushes": 1
           }
         },
         {
-          "number": 1855,
-          "title": "Declare GA4 scroll as a --journeys event (refs #1638)",
-          "age_h": 1.2,
+          "number": 1857,
+          "title": "Devshayani Ekadashi 2027 /learn page (slice 10 of #1749, refs #1749)",
+          "age_h": 0.0,
           "waiting_on": "gates / QA",
           "why": null
         }
