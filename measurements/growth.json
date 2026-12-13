@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-13T07:14:05Z",
+ "generated_at": "2026-12-13T08:41:30Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-13",
  "today": {
-  "growth": 3,
-  "other": 1,
+  "growth": 4,
+  "other": 2,
   "exempt": 0,
-  "share": 0.75
+  "share": 0.667
  },
  "this_week": {
-  "growth": 23,
-  "other": 32,
+  "growth": 24,
+  "other": 33,
   "exempt": 4,
-  "share": 0.418
+  "share": 0.421
  },
  "this_month": {
-  "growth": 32,
-  "other": 66,
+  "growth": 33,
+  "other": 67,
   "exempt": 13,
-  "share": 0.327
+  "share": 0.33
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
   {
    "date": "2026-11-30",
@@ -116,27 +116,49 @@
   },
   {
    "date": "2026-12-13",
-   "growth": 3,
-   "other": 1,
+   "growth": 4,
+   "other": 2,
    "exempt": 0,
-   "share": 0.75
+   "share": 0.667
   }
  ],
  "cycles": [
+  {
+   "run": 49084094215,
+   "started": "2026-12-13T07:52:54Z",
+   "issue": 1852,
+   "title": "QA follow-up: minor items from PR #1851",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1859,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 49081324421,
+   "started": "2026-12-13T07:21:00Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1857,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 49073217529,
    "started": "2026-12-13T05:45:36Z",
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1857,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 49066562082,
@@ -559,30 +581,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 48634110158,
-   "started": "2026-12-10T19:56:45Z",
-   "issue": 1759,
-   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1799,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 48609373991,
-   "started": "2026-12-10T17:52:15Z",
-   "issue": 1790,
-   "title": "QA follow-up: festivals ram-navami registry copy asserts unsourced scripture timing and a Navratri 'nine days earlier' that is wrong for 2027 (PR #1788)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1797,
-   "agents": null
   }
  ],
  "goals": {
@@ -967,16 +965,16 @@
   "ga4_new_users_28d": 900,
   "ga4_sessions_28d": 1081,
   "objective_top5": 1,
-  "growth_share_today": 0.75,
-  "growth_share_week": 0.418,
-  "growth_share_month": 0.327
+  "growth_share_today": 0.667,
+  "growth_share_week": 0.421,
+  "growth_share_month": 0.33
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-13",
    "progress": 1.0,
-   "detail": "3 of 4 cycles on growth, target 60%",
+   "detail": "4 of 6 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -993,7 +991,7 @@
      "baseline": 0.2,
      "target": 0.4,
      "issues": [],
-     "current": 0.418,
+     "current": 0.421,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
