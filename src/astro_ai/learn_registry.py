@@ -3533,6 +3533,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="raksha-bandhan-2027",
+        title="Raksha Bandhan 2027: Date, How It Is Reckoned, Which Day",
+        summary="Raksha Bandhan 2027 is on Tuesday, 17 August 2027 (Drik Panchang, New Delhi), Shravana Shukla Purnima. This page states the date, how it is reckoned, and which day the Purnima belongs to when it spans two, with no clock time and no window for any rite.",
+        seo_title="Raksha Bandhan 2027: Date, 17 August",
+        seo_description="Raksha Bandhan 2027 is on Tuesday, 17 August (Drik Panchang, New Delhi), Shravana Shukla Purnima. How the date is reckoned, and which day it is.",
+        category="Life Questions",
+        hero_image="/static/learn/raksha-bandhan-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("devshayani-ekadashi-2027", "ganga-dussehra-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Raksha Bandhan in 2027?",
+                "a": "Raksha Bandhan 2027 is on Tuesday, 17 August 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Shravana, Shukla Purnima; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+            },
+            {
+                "q": "Which day is the Purnima day in 2027, Monday or Tuesday?",
+                "a": "Tuesday. By this site's ephemeris the Purnima begins in the late morning on Monday and ends in the early afternoon on Tuesday (computed here, not taken from Drik Panchang). It is running at Tuesday's sunrise, and at neither Monday's nor Wednesday's.",
+            },
+            {
+                "q": "What is the tithi at Wednesday's sunrise?",
+                "a": "The first tithi of the waning fortnight. The Purnima has ended before then, so by the sunrise rule Wednesday does not carry it; this site names no clock time, and a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. The date is Drik Panchang's for New Delhi, and the Purnima start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 

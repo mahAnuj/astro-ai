@@ -12,9 +12,12 @@ opened, an outbound or inbound link removed) and names the test in
 tests/test_devshayani_ekadashi_2027_claims.py that must go red. Written with the page so the gate is proven
 able to fail, not assumed.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that
-anchor (the Ganga Dussehra file's row ends at this slug instead). The festival_registry.py rows only mutate
-the sandbox copy; the slice does not edit that file (#1764)."""
+This entry is no longer the last Article (Raksha Bandhan 2027 follows it, slice 11), so its LLM-path row was
+re-anchored to end at the next Article's slug, as Ganga's was; the new Raksha Bandhan file
+(2026_12_13_1749_raksha_bandhan_2027.py) owns the `def all_articles` anchor. The slice-11 inbound sentence
+on this page is pinned by test_de_page_links_the_hub_the_panchang_and_ganga_and_nothing_electional and has
+its own rows at the end. The festival_registry.py rows only mutate the sandbox copy; the slice does not
+edit that file (#1764)."""
 
 _T = "src/astro_ai/templates/learn/devshayani-ekadashi-2027.html"
 _GT = "src/astro_ai/templates/learn/ganga-dussehra-2027.html"
@@ -51,6 +54,8 @@ _ROUNDING = "another almanac may differ by a few minutes."
 _STORY = "It tells no story of the day."
 _GANGA_OUT = ("For the Dashami of the earlier bright fortnight, read "
               "<a href=\"/learn/ganga-dussehra-2027/\">Ganga Dussehra 2027</a>.")
+_RB_LINK = ("For the Purnima of the following month, read "
+            "<a href=\"/learn/raksha-bandhan-2027/\">Raksha Bandhan 2027</a>.")
 _GANGA_IN_SENT = ("For the Ekadashi of the Ashadha bright fortnight, about a month later, read "
                   "<a href=\"/learn/devshayani-ekadashi-2027/\">Devshayani Ekadashi 2027</a>.")
 
@@ -333,13 +338,13 @@ MUTATIONS = [
      _YEAR),
     ("#1749 devshayani: the registry no-window FAQ stops declining",
      _R,
-     "\"a\": \"It gives no clock time, no time window for any rite,",
-     "\"a\": \"It gives a clock time and a time window for any rite,",
+     "\"a\": \"It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. On Chaturmas",
+     "\"a\": \"It gives a clock time and a time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. On Chaturmas",
      _FAQ),
     ("#1749 devshayani: the registry no-window FAQ reuses the earlier entries' answer",
      _R,
-     "\"a\": \"It gives no clock time, no time window for any rite, no claim about what the day achieves",
-     "\"a\": \"No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time. Also: no claim about what the day achieves",
+     "\"a\": \"It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. On Chaturmas",
+     "\"a\": \"No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time. Also: no claim about what the day achieves and no story of it, because this site has none of these from a source. On Chaturmas",
      _FAQ),
     ("#1749 devshayani: the registry FAQ reuses the unsourced yoganidra copy",
      _R,
@@ -363,7 +368,18 @@ MUTATIONS = [
      _HERO),
     ("#1749 devshayani: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Devshayani Ekadashi 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"raksha-bandhan-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Devshayani Ekadashi 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"raksha-bandhan-2027\"",
      _LLM),
+    ("#1749 devshayani: the page loses its link to the Raksha Bandhan 2027 page",
+     _T,
+     _RB_LINK,
+     "For the Purnima of the following month, read Raksha Bandhan 2027.",
+     _LINKS),
+    ("#1749 devshayani: the Raksha Bandhan 2027 sentence gains a digit date",
+     _T,
+     _RB_LINK,
+     "For the Purnima of the following month, 17 August, read "
+     "<a href=\"/learn/raksha-bandhan-2027/\">Raksha Bandhan 2027</a>.",
+     _LINKS),
 ]
