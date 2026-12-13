@@ -132,6 +132,10 @@ _GANGA_SENTENCE = ('For the Dashami of the earlier bright fortnight, read '
                    '<a href="/learn/ganga-dussehra-2027/">Ganga Dussehra 2027</a>.')
 _GANGA_INBOUND = ('For the Ekadashi of the Ashadha bright fortnight, about a month later, read '
                   '<a href="/learn/devshayani-ekadashi-2027/">Devshayani Ekadashi 2027</a>.')
+# Slice 11's outbound sentence, dateless and digit-free except the page's own year. It is stripped from the
+# ban scans by count, exactly as the Ganga sentence is.
+_RB_SENTENCE = ('For the Purnima of the following month, read '
+                '<a href="/learn/raksha-bandhan-2027/">Raksha Bandhan 2027</a>.')
 _CONVENTION = ("The waxing fortnight carries the same month name under both counts, so Ashadha Shukla "
                "Ekadashi is the same day under either; this page follows the amanta count.")
 # Pinned count of the exact festival name in the body: the callout and the first paragraph under the first
@@ -503,8 +507,8 @@ def test_de_banned_phrases_are_absent_in_the_registry_entry():
 
 def test_de_banned_phrases_are_absent_in_the_rendered_article(client):
     raw = _article_element(_page(client))
-    assert raw.count(_GANGA_SENTENCE) == 1
-    rendered = _html.unescape(_squash(raw.replace(_GANGA_SENTENCE, "")))
+    assert raw.count(_GANGA_SENTENCE) == 1 and raw.count(_RB_SENTENCE) == 1
+    rendered = _html.unescape(_squash(raw.replace(_GANGA_SENTENCE, "").replace(_RB_SENTENCE, "")))
     # The exact name is stripped by count, so a stray extra mention cannot hide behind the strip.
     assert rendered.count(NAME) == _NAME_IN_BODY
     scan = rendered.replace(NAME, "")
@@ -517,12 +521,12 @@ def test_de_banned_phrases_are_absent_in_the_rendered_article(client):
 
 
 def _check_banned(where):
-    # Strip only the one pinned outbound sentence (it carries an anchor tag and the exact name Ganga
-    # Dussehra) and the exact festival name; never loosen the regex, and read the Devuthani and Chaturmas
+    # Strip only the two pinned outbound sentences (each carries an anchor tag and the exact name of the page
+    # it points at) and the exact festival name; never loosen the regex, and read the Devuthani and Chaturmas
     # sentences UNSTRIPPED.
     template = _template_source()
-    assert template.count(_GANGA_SENTENCE) == 1
-    template_text = _html.unescape(_visible_template_text().replace(_GANGA_SENTENCE, ""))
+    assert template.count(_GANGA_SENTENCE) == 1 and template.count(_RB_SENTENCE) == 1
+    template_text = _html.unescape(_visible_template_text().replace(_GANGA_SENTENCE, "").replace(_RB_SENTENCE, ""))
     assert template_text.count(NAME) == _NAME_IN_BODY
     template_scan = template_text.replace(NAME, "")
     registry_scan = _registry_text().replace(NAME, "")
@@ -634,13 +638,16 @@ def test_de_faqs_state_the_registry_date_and_the_no_window_answer():
 
 def test_de_page_links_the_hub_the_panchang_and_ganga_and_nothing_electional(client):
     html = _article_element(_page(client))
-    for href in ("/festivals", "/panchang", "/learn/ganga-dussehra-2027/"):
+    for href in ("/festivals", "/panchang", "/learn/ganga-dussehra-2027/", "/learn/raksha-bandhan-2027/"):
         assert f'href="{href}"' in html
-    # The outbound link is on dateless words, pinned once in the source.
+    # The outbound links are on dateless words, each pinned once in the source.
     assert _template_source().count(_GANGA_SENTENCE) == 1
     assert not re.search(r"\d", _GANGA_SENTENCE.replace("2027", "").replace("-", ""))
+    assert _template_source().count(_RB_SENTENCE) == 1
+    assert not re.search(r"\d", _RB_SENTENCE.replace("2027", "").replace("-", ""))
     # Not an electional or a graha page: no finder, no remedies, no Saturn or Mars page.
-    assert set(re.findall(r'href="(/[^"]*)"', html)) == {"/festivals", "/panchang", "/learn/ganga-dussehra-2027/"}
+    assert set(re.findall(r'href="(/[^"]*)"', html)) == {
+        "/festivals", "/panchang", "/learn/ganga-dussehra-2027/", "/learn/raksha-bandhan-2027/"}
     lowered = html.lower()
     for word in ("vivah", "muhurat", "remed", "saturn", "mars", "manglik", "abujha", "griha"):
         assert word not in lowered, word
