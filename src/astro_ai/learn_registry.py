@@ -3501,6 +3501,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="devshayani-ekadashi-2027",
+        title="Devshayani Ekadashi 2027: Date, How It Is Reckoned, Chaturmas",
+        summary="Devshayani Ekadashi 2027 is on Wednesday, 14 July 2027 (Drik Panchang, New Delhi), Ashadha Shukla Ekadashi. This page states the date, how it is reckoned, which day the Ekadashi belongs to when it spans two, and what this site does and does not say about Chaturmas, with no clock time and no window for any rite.",
+        seo_title="Devshayani Ekadashi 2027: Date, 14 July",
+        seo_description="Devshayani Ekadashi 2027 is on Wednesday, 14 July (Drik Panchang, New Delhi), Ashadha Shukla Ekadashi. How the date is reckoned, and Chaturmas.",
+        category="Life Questions",
+        hero_image="/static/learn/devshayani-ekadashi-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("ganga-dussehra-2027", "vivah-muhurat-2027", "griha-pravesh-muhurat-2026-2027"),
+        faqs=(
+            {
+                "q": "When is Devshayani Ekadashi in 2027?",
+                "a": "Devshayani Ekadashi 2027 is on Wednesday, 14 July 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Ashadha, Shukla Ekadashi; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+            },
+            {
+                "q": "Which day is the Ekadashi day in 2027, Tuesday or Wednesday?",
+                "a": "Wednesday. By this site's ephemeris the Ekadashi begins just after noon on Tuesday and ends in the early afternoon on Wednesday (computed here, not taken from Drik Panchang). It is running at Wednesday's sunrise, and at neither Tuesday's nor Thursday's.",
+            },
+            {
+                "q": "Does the Dwadashi touch Thursday?",
+                "a": "Dwadashi, the twelfth tithi, is the one running at Thursday's sunrise. The Ekadashi has ended before then, so by the sunrise rule Thursday does not carry it; this site names no clock time, and a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. On Chaturmas it says only that this site has not found a rule in the books it holds, and follows the custom that the pause is lifted at Devuthani Ekadashi.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
