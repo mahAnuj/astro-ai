@@ -3,41 +3,41 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-12",
-    "2026-12-09"
+    "2026-11-13",
+    "2026-12-10"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 436,
-  "total_events": 5551,
-  "query_share_pct": 7.9,
-  "rows_events": 436,
+  "events_with_query": 445,
+  "total_events": 5508,
+  "query_share_pct": 8.1,
+  "rows_events": 445,
   "coverage_pct": 100,
-  "row_count": 142,
+  "row_count": 145,
   "truncated": false,
   "other_row_data_loss": false,
   "shape_count": 15,
-  "headline": "436 of 5551 events (7.9%) carry a query string in page_location; watched params city=22, email=0, token=0, q=132",
+  "headline": "445 of 5508 events (8.1%) carry a query string in page_location; watched params city=23, email=0, token=0, q=136",
   "watch": {
     "q": {
-      "events": 132,
+      "events": 136,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 132
+          "events": 136
         }
       ]
     },
     "city": {
-      "events": 22,
+      "events": 23,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/panchang",
-          "events": 21
+          "events": 22
         },
         {
           "path": "/muhurat",
@@ -60,12 +60,12 @@
   "by_param": [
     {
       "param": "c",
-      "events": 328,
+      "events": 336,
       "shapes": 4
     },
     {
       "param": "q",
-      "events": 132,
+      "events": 136,
       "shapes": 2
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "param": "city",
-      "events": 22,
+      "events": 23,
       "shapes": 2
     },
     {
@@ -150,7 +150,7 @@
       "params": [
         "c"
       ],
-      "events": 179,
+      "events": 183,
       "locations": 8
     },
     {
@@ -159,8 +159,8 @@
         "c",
         "q"
       ],
-      "events": 121,
-      "locations": 91
+      "events": 125,
+      "locations": 94
     },
     {
       "path": "/",
@@ -175,7 +175,7 @@
       "params": [
         "city"
       ],
-      "events": 21,
+      "events": 22,
       "locations": 12
     },
     {
