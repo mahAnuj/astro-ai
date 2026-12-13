@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T23:32:17Z",
+ "generated_at": "2026-12-13T01:16:28Z",
  "target": 0.6,
  "week": "2026-W50",
  "today_date": "2026-12-13",
@@ -129,14 +129,9 @@
    "issue": 1850,
    "title": "[main-red] pr-gates did not pass on main at 3cc1f68",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1851,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49006439318,

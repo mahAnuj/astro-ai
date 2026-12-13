@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T23:39:36Z",
+ "generated_at": "2026-12-13T01:24:11Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -563,16 +563,6 @@
     "run": 43522390211,
     "at": "2026-11-13T22:49:29Z",
     "sha": "c7c8587"
-   },
-   {
-    "run": 43273160187,
-    "at": "2026-11-12T17:47:41Z",
-    "sha": "2e4f741"
-   },
-   {
-    "run": 43152675934,
-    "at": "2026-11-12T04:07:14Z",
-    "sha": "3f1b798"
    }
   ],
   "ops_findings": []
@@ -977,8 +967,8 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 27,
   "MISS": 3,
+  "PENDING": 27,
   "OTHER": 14,
   "UNSCOREABLE": 5,
   "INCONCLUSIVE": 2,
@@ -1012,9 +1002,9 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 18,
+  "comments": 17,
   "reasons": {
-   "already delivered": 11,
+   "already delivered": 10,
    "other": 3,
    "needs a workflow edit": 2,
    "fails the evidence check": 2
