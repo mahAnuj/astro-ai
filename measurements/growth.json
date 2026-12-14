@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-13T23:39:41Z",
+ "generated_at": "2026-12-14T01:04:59Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-14",
  "today": {
   "growth": 0,
-  "other": 1,
+  "other": 2,
   "exempt": 0,
   "share": 0.0
  },
  "this_week": {
   "growth": 0,
-  "other": 1,
+  "other": 2,
   "exempt": 0,
   "share": 0.0
  },
  "this_month": {
   "growth": 36,
-  "other": 68,
+  "other": 69,
   "exempt": 13,
-  "share": 0.346
+  "share": 0.343
  },
  "must_pick_growth": true,
  "days": [
@@ -117,25 +117,33 @@
   {
    "date": "2026-12-14",
    "growth": 0,
-   "other": 1,
+   "other": 2,
    "exempt": 0,
    "share": 0.0
   }
  ],
  "cycles": [
   {
+   "run": 49180977443,
+   "started": "2026-12-13T23:48:43Z",
+   "issue": 1867,
+   "title": "[main-red] pr-gates did not pass on main at 4c236bc",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1868,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
    "run": 49173228195,
    "started": "2026-12-13T22:34:10Z",
    "issue": 1867,
    "title": "[main-red] pr-gates did not pass on main at 4c236bc",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1868,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 49138935430,
@@ -568,16 +576,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 48675195572,
-   "started": "2026-12-10T23:44:07Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1801,
-   "agents": null
   }
  ],
  "goals": {
@@ -832,14 +830,14 @@
   "objective_top5": 1,
   "growth_share_today": 0.0,
   "growth_share_week": 0.0,
-  "growth_share_month": 0.346
+  "growth_share_month": 0.343
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-14",
    "progress": 0.0,
-   "detail": "0 of 1 cycles on growth, target 60%",
+   "detail": "0 of 2 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
