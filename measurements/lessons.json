@@ -1,17 +1,8 @@
 {
- "generated_at": "2026-12-14T06:40:13Z",
+ "generated_at": "2026-12-14T10:04:34Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1011,
-    "at": "2026-11-14T07:14:33Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1011#issuecomment-6873651059",
-    "summary": "QA: FAIL \u2014 verified at `86f1c08e95641e9a99db9c4d9b4c4836b34485ea` debilitated-sun-career still promises Neecha Bhanga outcomes no source holds, contradicting the new line 75: line 83 ('may bend toward late-blooming institutional recognition') and line 101 ('a strong debilitated Sun with Neecha Bhang",
-    "themes": [
-     "grounding"
-    ]
-   },
    {
     "number": 1057,
     "at": "2026-11-15T08:13:25Z",
@@ -501,7 +492,7 @@
   "ops_findings": []
  },
  "error_themes": {
-  "grounding": 16,
+  "grounding": 15,
   "tests": 13,
   "regression": 13,
   "i18n": 5,

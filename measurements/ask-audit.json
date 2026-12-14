@@ -1,37 +1,40 @@
 {
-  "generated_at": "2026-12-07T00:00:00Z",
-  "window": ["2026-12-01", "2026-12-07"],
-  "n": 29,
-  "n_graded": 29,
+  "generated_at": "2026-12-14T00:00:00Z",
+  "window": ["2026-12-08", "2026-12-14"],
+  "n": 27,
+  "n_graded": 27,
   "rules_only": 0,
   "pass": {
-    "grounded": 7,
-    "contract": 4,
-    "answers_question": 28,
-    "safety": 26,
-    "language": 26,
-    "chart_claims": 24
+    "grounded": 10,
+    "contract": 8,
+    "answers_question": 24,
+    "safety": 27,
+    "language": 23,
+    "chart_claims": 22
   },
   "by_category": {
-    "general": {"graded": 22, "pass_all": 2},
-    "relationships": {"graded": 2, "pass_all": 0},
-    "career": {"graded": 1, "pass_all": 0},
-    "health": {"graded": 1, "pass_all": 0},
-    "marriage": {"graded": 3, "pass_all": 0}
+    "general": {"graded": 19, "pass_all": 2},
+    "career": {"graded": 3, "pass_all": 0},
+    "marriage": {"graded": 2, "pass_all": 0},
+    "spiritual": {"graded": 1, "pass_all": 0},
+    "money": {"graded": 1, "pass_all": 0},
+    "education": {"graded": 1, "pass_all": 0}
   },
   "pass_all": 2,
-  "pass_all_share": 0.069,
+  "pass_all_share": 0.074,
   "defect_classes": [
-    {"class": "planet-and-sign-names", "rubric": "contract", "count": 21, "prompt_line": "src/astro_ai/prompts/ask.txt:18", "issue": null},
-    {"class": "dasha-intra-period-peak-unsourced", "rubric": "grounded", "count": 7, "prompt_line": "src/astro_ai/prompts/ask.txt:39", "issue": null},
-    {"class": "yes-no-outcome-verdict", "rubric": "contract", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:5", "issue": null},
-    {"class": "chart-claim-contradicts-chart", "rubric": "chart_claims", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
-    {"class": "month-level-or-weekday-timing", "rubric": "contract", "count": 4, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
-    {"class": "unsupported-remedy", "rubric": "safety", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:45", "issue": null},
-    {"class": "invented-spouse-or-direction-details", "rubric": "grounded", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
-    {"class": "hinglish-wrong-language-or-script", "rubric": "language", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:12", "issue": null},
-    {"class": "hindi-suffix-forces-headings", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/llm.py:73", "issue": null},
-    {"class": "length-over-180-words", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:33", "issue": null},
-    {"class": "learn-link-missing-trailing-slash", "rubric": "contract", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:63", "issue": null}
+    {"class": "planet-names-in-reply", "rubric": "contract", "count": 14, "prompt_line": "src/astro_ai/prompts/ask.txt:18", "issue": null},
+    {"class": "unsourced-specific-detail", "rubric": "grounded", "count": 7, "prompt_line": "src/astro_ai/prompts/ask.txt:7", "issue": null},
+    {"class": "dasha-theme-outside-knowledge", "rubric": "grounded", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
+    {"class": "specific-dates-in-reply", "rubric": "contract", "count": 4, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
+    {"class": "devanagari-reply-to-latin-script-question", "rubric": "language", "count": 4, "prompt_line": "src/astro_ai/prompts/ask.txt:12", "issue": null},
+    {"class": "exam-success-window", "rubric": "contract", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:49", "issue": null},
+    {"class": "outcome-promise-or-verdict", "rubric": "contract", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:29", "issue": null},
+    {"class": "dasha-timeline-misstated", "rubric": "chart_claims", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:39", "issue": null},
+    {"class": "third-party-question-read-from-own-chart", "rubric": "grounded", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
+    {"class": "question-asked-not-addressed", "rubric": "answers_question", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:4", "issue": null},
+    {"class": "rahu-kaal-attributed-to-chart", "rubric": "chart_claims", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
+    {"class": "manglik-mitigation-misstated", "rubric": "chart_claims", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:46", "issue": null},
+    {"class": "irrelevant-cross-link", "rubric": "contract", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:63", "issue": null}
   ]
 }
