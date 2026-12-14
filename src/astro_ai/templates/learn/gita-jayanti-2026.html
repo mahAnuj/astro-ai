@@ -1,0 +1,69 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Sunday 20 December 2026 -- Drik Panchang, New Delhi, IST. Drik was NOT re-read on 2026-12-14 (the WebFetch returned 404), so
+   the date rests on: (a) the festival_registry comment of the 2026-11-21 Drik reading (year page and monthly page, "Mokshada Ekadashi" /
+   "Gita Jayanti", Margashirsha Shukla Ekadashi, Drik's primary Ekadashi date, not its Gauna one); (b) this site's own Swiss Ephemeris
+   computation below; (c) lunar_dates.shukla_tithi_date(2026, "Margashirsha", 11) == 2026-12-20; (d) tests/festival_dates_expected.json.
+   festival_registry gita-jayanti dates[2026] = 2026-12-20, rule "Margashirsha Shukla Ekadashi". The registry row's own copy (note_en,
+   significance, observance, note_hi) is NOT reused: it carries the story of the Gita at Kurukshetra, a fast with no grains or beans,
+   parana, a recital and the ISKCON centres, all UNSOURCED (tracked in #1764).
+   Re-run, do not trust this line (chart._tithi_at, 0-based Shukla index: 8 Ashtami, 9 Dashami, 10 Ekadashi, 11 Dwadashi), bisected, New Delhi:
+     index 9 -> 10 on Saturday 2026-12-19 at 22:09:52 IST (start);
+     index 10 -> 11 on Sunday 2026-12-20 at 20:15:05 IST (end);
+     tithi at sunrise Friday / Saturday / Sunday / Monday = 8 / 9 / 10 / 11 (sunrises 07:07:37 / 07:08:10 / 07:08:43 / 07:09:14; Sunday sunset
+     17:28:31, so the end is 2h46m after it); at 12:00 IST Saturday / Sunday / Monday = 9 / 10 / 11;
+     adhik_maas.intercalary_months(2026) == (Jyeshtha adhik only); adhik_maas.lunar_months(2026): Margashirsha nija 2026-12-09..2027-01-07.
+   NO clock time is printed and no quantity ("an hour" is banned). The page says "late in the evening on Saturday" and "in the evening on
+   Sunday, after sunset", pinned by inequalities in the claims test (21:00 < start < 23:00; 19:30 < end < 21:00; end after Sunday's sunset).
+   The Saturday sentence is a DISCLOSURE, not a fork: it is the auditor's verbatim sentence, and the page stays on the sunrise rule. The
+   page names no Saturday date. The only December digit date on the page is 20.
+   Corpus lines in knowledge/vedic_reference.md: the 12 degree definition L2106-2112; paksha L2118-2121; Rao Table 3, Ekadashi the 11th
+   tithi of Shukla, L2139 (Rao's lord of the tithi is NOT printable); the neighbours Dashami and Dwadashi L2138-2140 (named, no judgement);
+   the sunrise rule L2374-2389; amanta against purnimanta L2406-2419. The festival, the names Gita Jayanti and Mokshada Ekadashi, Margashirsha
+   as the festival's month and every vrata rule are ABSENT from knowledge/*.md (data/ was absent on the audit runner and on this one, so the
+   absence is against knowledge/*.md only). The names are printed "as Drik prints them", as names and nothing else.
+   FORBIDDEN here (auditor ruling 2026-12-14): the Gita story, Kurukshetra, Arjuna, Krishna; the meaning of Mokshada; any fast rule (grains,
+   beans, nirjala, parana, viddha, Arunodaya, Smarta, Vaishnava); recital, ISKCON; auspiciousness; "every reckoning agrees"; any clock time;
+   Brahma muhurta; pradosh; the month name Agrahayana; the dates of the neighbouring festivals. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Gita Jayanti 2026 is on <strong>Sunday, 20 December 2026 (Drik Panchang, New Delhi)</strong>, the Ekadashi of Margashirsha&rsquo;s bright fortnight. This page gives the date, how it is reckoned, and which day the Ekadashi belongs to.</p>
+  <p>It gives no clock time and no time window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Gita Jayanti is on <strong>Sunday, 20 December 2026 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang prints the day against Margashirsha, Shukla Ekadashi, under the names Gita Jayanti and Mokshada Ekadashi.</p>
+
+<p>The sunrise rule explained below gives the same Sunday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Ekadashi is the 11th tithi of the waxing, Shukla, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Saturday&rsquo;s sunrise is Dashami, at Sunday&rsquo;s sunrise it is Ekadashi, and at Monday&rsquo;s sunrise it is Dwadashi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Ekadashi as beginning late in the evening on Saturday and ending in the evening on Sunday, after sunset. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>The Ekadashi began after Saturday&rsquo;s sunrise, was running at Sunday&rsquo;s, and had ended before Monday&rsquo;s; Sunday is the only day on which it is running at sunrise.</p>
+
+<p>The Ekadashi also begins on Saturday, late in the evening, after sunset; this page uses the sunrise rule and no other.</p>
+
+<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries the same month name under both counts, so Margashirsha Shukla Ekadashi is the same day under either; this page follows the amanta count.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. It does not say which hours of Saturday or Sunday suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Ekadashi start and end are this site&rsquo;s own computation, given in words, and the page carries 2026 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}

@@ -12,8 +12,8 @@ digit date) and names the test in tests/test_ganesh_chaturthi_2027_claims.py tha
 page so the gate is proven able to fail, not assumed.
 
 This entry is no longer the last Article (Diwali 2027 follows it, slice 13), so its LLM-path row was re-anchored
-to end at the next Article's slug, as the Raksha Bandhan file's was; the Diwali file
-(2026_12_14_1749_diwali_2027.py) owns the `def all_articles` anchor. The slice-13 inbound sentence on this page is
+to end at the next Article's slug, as the Raksha Bandhan file's was; the Gita Jayanti file
+(2026_12_14_1749_gita_jayanti_2026.py) owns the `def all_articles` anchor, after the Diwali file's row was re-anchored too. The slice-13 inbound sentence on this page is
 pinned by test_gc_page_links_the_hub_the_panchang_and_raksha_bandhan_and_nothing_electional and has its own rows in
 that file. The festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file
 (#1764). The `\\bbhadra\\b` word-boundary change itself lives in the test file, which the harness does

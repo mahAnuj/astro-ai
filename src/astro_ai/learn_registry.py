@@ -3629,6 +3629,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="gita-jayanti-2026",
+        title="Gita Jayanti 2026 (Mokshada Ekadashi): Date, How It Is Reckoned, Which Day",
+        summary="Gita Jayanti 2026 is on Sunday, 20 December 2026 (Drik Panchang, New Delhi), the Ekadashi of Margashirsha's bright fortnight. This page states the date, how it is reckoned, and which day the Ekadashi belongs to when it spans two, with no clock time and no window for any rite.",
+        seo_title="Gita Jayanti 2026: Date, 20 December",
+        seo_description="Gita Jayanti 2026 (Mokshada Ekadashi) is on Sunday, 20 December (Drik Panchang, New Delhi), the Ekadashi of Margashirsha. How the date is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/gita-jayanti-2026/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("diwali-muhurat-2026", "devshayani-ekadashi-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Gita Jayanti in 2026?",
+                "a": "Gita Jayanti 2026 is on Sunday, 20 December 2026, as listed by Drik Panchang for New Delhi. Drik Panchang also prints Mokshada Ekadashi against that day, under Margashirsha, Shukla Ekadashi.",
+            },
+            {
+                "q": "Which day is the Ekadashi day in 2026, Saturday or Sunday?",
+                "a": "Sunday. By this site's ephemeris the Ekadashi begins late in the evening on Saturday and ends in the evening on Sunday, after sunset (computed here, not taken from Drik Panchang). It is running at Sunday's sunrise, and at neither Saturday's nor Monday's.",
+            },
+            {
+                "q": "What is the tithi at Monday's sunrise?",
+                "a": "Dwadashi. The Ekadashi has ended before then, so by the sunrise rule Monday does not carry it; this site names no clock time, and a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. The date is Drik Panchang's for New Delhi, and the Ekadashi start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
