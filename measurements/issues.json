@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T04:32:43Z",
+  "generated_at": "2026-12-14T06:31:52Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 148,
@@ -249,7 +249,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-13T19:00:56Z",
+      "updated": "2026-12-14T06:31:17Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -808,7 +808,7 @@
         "weekly-goals"
       ],
       "created": "2026-11-19T07:40:12Z",
-      "updated": "2026-12-06T22:27:37Z",
+      "updated": "2026-12-14T05:48:31Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2452,7 +2452,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-14T04:32:43Z",
+    "generated_at": "2026-12-14T06:31:52Z",
     "window_days": 28,
     "open_now": 148,
     "merged_open_hours": 24,
@@ -4047,7 +4047,7 @@
         "closer": "other"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -4155,9 +4155,9 @@
           ]
         },
         "28d": {
-          "merged": 262,
+          "merged": 258,
           "median_h": 0.7,
-          "p90_h": 7.4,
+          "p90_h": 8.1,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4439,7 +4439,23 @@
           "max_h": 55.3
         }
       ],
-      "open": []
+      "open": [
+        {
+          "number": 1874,
+          "title": "Diwali 2027 /learn page, backend half (slice 13 of #1749)",
+          "age_h": 0.2,
+          "waiting_on": "merge",
+          "why": {
+            "reason": "no single wait stood out",
+            "primary": "other",
+            "hours": {
+              "no_gates": 0.2
+            },
+            "qa_fails": 0,
+            "pushes": 1
+          }
+        }
+      ]
     }
   }
 }
