@@ -1,0 +1,64 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Saturday 4 September 2027 -- Drik Panchang, New Delhi, IST, read by astro-auditor 2026-12-13 as WebFetch summaries, not raw HTML
+   (calendar: Sat 4 Sep "Ganesh Chaturthi, Bhadrapada, Shukla Chaturthi"; day panchang "Chaturthi upto 12:25 PM", sunrise 06:00; 3 Sep
+   "Tritiya upto 02:18 PM"). festival_registry ganesh-chaturthi dates[2027] = 2027-09-04, rule "Bhadrapada Shukla Chaturthi". The registry
+   row's own copy (note_en, significance, observance, observance_window "madhyahna") is NOT reused: it carries the birth of the deity, a
+   ten-day public form, the murti, pranapratishtha, the modak and durva offerings, the Atharvashirsha, visarjan and a moon-sighting avoidance,
+   all UNSOURCED (tracked in #1764), and its "addressed before any work begins" contradicts the site's own panchang note (L2497-2501, #398).
+   Re-run, do not trust this line (chart._tithi_at, 0-based Shukla index: 2 Tritiya, 3 Chaturthi, 4 Panchami), bisected, New Delhi:
+     index 2 -> 3 on Friday 2027-09-03 at 14:19:31 IST (start);
+     index 3 -> 4 on Saturday 2027-09-04 at 12:26:22 IST (end);
+     tithi at sunrise Friday / Saturday / Sunday = 2 / 3 / 4 (sunrises 05:59:48 / 06:00:18 / 06:00:48); at 12:00 IST = 2 / 3 / 5;
+     at 00:00 IST = 2 / 3 / 4;
+     adhik_maas.intercalary_months(2027) == (); lunar_dates.shukla_tithi_date(2027, "Bhadrapada", 4) == 2027-09-04.
+   NO clock time is printed. The page says "the afternoon on Friday" and "a little after noon on Saturday", pinned by inequalities in the
+   claims test (14:00 < start < 15:00; 12:00 < end < 13:00). "noon", never "midday" or "madhyahna".
+   The Friday sentence is a DISCLOSURE, not a fork: the midday reckoning also returns Saturday, pinned as data in the claims test.
+   Corpus lines in knowledge/vedic_reference.md: the 12 degree definition L2106-2112; paksha L2118-2121; Rao Table 3, Chaturthi the
+   fourth tithi of the Shukla fortnight, names Tritiya / Chaturthi / Panchami L2131-2133 (Rao's lord of Chaturthi, L2132, is NOT printable);
+   the sunrise rule L2374-2389; amanta against purnimanta L2406-2419. The festival, the month name Bhadrapada, madhyahna for the festival
+   and every rite are ABSENT from knowledge/*.md (data/ was absent on the audit runner and on this one, so the absence is against
+   knowledge/*.md only). #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Ganesh Chaturthi 2027 is on <strong>Saturday, 4 September 2027 (Drik Panchang, New Delhi)</strong>, the Chaturthi of Bhadrapada&rsquo;s bright fortnight. This page gives the date, how it is reckoned, and which day the Chaturthi belongs to.</p>
+  <p>It gives no clock time and no time window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Ganesh Chaturthi is on <strong>Saturday, 4 September 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang prints the day against Bhadrapada, Shukla Chaturthi.</p>
+
+<p>The sunrise rule explained below gives the same Saturday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Chaturthi is the fourth tithi of the waxing, Shukla, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Friday&rsquo;s sunrise is Tritiya, at Saturday&rsquo;s sunrise it is Chaturthi, and at Sunday&rsquo;s sunrise it is Panchami.</p>
+
+<p>This site&rsquo;s ephemeris reads the Chaturthi as beginning in the afternoon on Friday and ending a little after noon on Saturday. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>So the Chaturthi began after Friday&rsquo;s sunrise, was running at Saturday&rsquo;s, and had ended before Sunday&rsquo;s; Saturday is the only day on which it is running at sunrise.</p>
+
+<p>The Chaturthi also begins on Friday afternoon, after sunrise; this page uses the sunrise rule and no other.</p>
+
+<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla Chaturthi is the same day under either; this page follows the amanta count.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. It does not say which hours of Friday or Saturday suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Chaturthi start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>. For the Purnima of the month before, read <a href="/learn/raksha-bandhan-2027/">Raksha Bandhan 2027</a>.</p>
+</div>
+
+{% endblock %}

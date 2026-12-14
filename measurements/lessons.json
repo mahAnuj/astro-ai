@@ -1,50 +1,8 @@
 {
- "generated_at": "2026-12-11T13:38:13Z",
+ "generated_at": "2026-12-14T01:12:37Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 913,
-    "at": "2026-11-12T00:48:30Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/913#issuecomment-6811015796",
-    "summary": "QA: FAIL \u2014 verified at `66c22228e43998ec6b929ef97ad4e7184870e411` FAIL at 66c2222. (1) BLOCKING: red_gates.py cannot read the real logs it was built for. run_gh() calls `gh api repos/R/actions/jobs/ID/logs`; gh 2.103.3 (the runner image) refuses any log containing ANSI escapes: \"the response contain",
-    "themes": [
-     "tests"
-    ]
-   },
-   {
-    "number": 913,
-    "at": "2026-11-12T17:58:33Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/913#issuecomment-6831651536",
-    "summary": "QA: FAIL \u2014 verified at 5cf43c91dac9f20fcda035bb7b571a4397c57990 (independent round, cold read, by execution)  One defect, documentation-grade but a named FAIL condition in qa.md (\"a comment left asserting something the change disproved\"). Everything behavioural passed.  ## The defect  The change del",
-    "themes": [
-     "tokens",
-     "tests"
-    ]
-   },
-   {
-    "number": 916,
-    "at": "2026-11-12T01:50:58Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/916#issuecomment-6812016924",
-    "summary": "QA: FAIL \u2014 verified at `ca718fa0aa372e0390d7d3f721873eca6738415e` Claim 1 FAIL: data-clarity-mask on <body> is lost on hx-boost navigation (htmx swaps body innerHTML and discards the response <body> attributes; demonstrated in jsdom with htmx 2.0.4: /learn/ -> boosted click -> /kundli leaves body ma",
-    "themes": []
-   },
-   {
-    "number": 951,
-    "at": "2026-11-13T06:46:33Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/951#issuecomment-6846242110",
-    "summary": "QA: FAIL \u2014 verified at `8fc86421b556b67311554a820bd7ae48476c5be8` One defect; everything else passed. Judge-only round (qa:in-cycle), nothing pushed.  DEFECT (measured): the merge card names a PR the merge sweep does not take, and docs/decisions/2026-11-13-agents-exact-targets.md:39 says it does (\"t",
-    "themes": []
-   },
-   {
-    "number": 960,
-    "at": "2026-11-13T19:17:34Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/960#issuecomment-6862577848",
-    "summary": "QA: FAIL \u2014 verified at `42c80375879ae43dfb0184d268a03455d6f97499` Round 1 (qa:in-cycle). Executed: 20 new tests pass (19-20 fail on d97f8ad), scoped mutation 78/78 caught incl. all 14 #959 rows, 37 verify_* gates rc=0 except 2 Playwright-only (env), all banned phrases 0 in rendered EN/HI pages. FAIL",
-    "themes": [
-     "copy"
-    ]
-   },
    {
     "number": 991,
     "at": "2026-11-14T02:47:24Z",
@@ -505,10 +463,41 @@
      "i18n",
      "regression"
     ]
+   },
+   {
+    "number": 1820,
+    "at": "2026-12-11T20:11:14Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1820#issuecomment-7633212554",
+    "summary": "QA: FAIL \u2014 verified at `3a271b1a9d09d61c1d11a0872ace8bb50f3e08cc` qa:in-cycle. Code, CSS, desktop identity (640x800/1280x800 rects identical), inputs >=46px, 9437 tests, css build/contrast/tokens gates all pass; CTA top 798->634 at 375x667 (metric top<=667 met). DEFECT: PR body says closes #1810 but",
+    "themes": []
+   },
+   {
+    "number": 1836,
+    "at": "2026-12-12T04:55:55Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1836#issuecomment-7644849071",
+    "summary": "QA: FAIL \u2014 verified at `0d9807d25df9318a22ea69bc5fdf96fe09a0e0ce` DEFECT 1: an intra-row conflict inside an implicit-concatenated string (or a side with no trailing comma) still yields a well-formed 5-tuple with a garbage anchor; validator checks arity only, hunks are not checked for whole rows. FIX",
+    "themes": [
+     "tests"
+    ]
+   },
+   {
+    "number": 1838,
+    "at": "2026-12-12T09:24:23Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1838#issuecomment-7649098631",
+    "summary": "QA: FAIL \u2014 verified at `e61b85d017218c45d8b147d1d11f6ed1be859ef3` DEFECT: src/astro_ai/templates/admin_ops.html lines 1218 and 1257 emit <table class=\"loops as-t ...\">; the comment at line 1052 and docs/decisions/2026-12-12-ops-agents-scorecard.md line 90 say the scorecard tables are NOT .loops (tha",
+    "themes": [
+     "tests",
+     "regression"
+    ]
    }
   ],
   "reverts": [],
   "verify_production_failed": [
+   {
+    "run": 48868311028,
+    "at": "2026-12-11T20:23:36Z",
+    "sha": "51ec5c4"
+   },
    {
     "run": 48460296281,
     "at": "2026-12-10T02:54:59Z",
@@ -553,41 +542,18 @@
     "run": 43532716485,
     "at": "2026-11-14T00:13:31Z",
     "sha": "6b7a646"
-   },
-   {
-    "run": 43522390211,
-    "at": "2026-11-13T22:49:29Z",
-    "sha": "c7c8587"
-   },
-   {
-    "run": 43273160187,
-    "at": "2026-11-12T17:47:41Z",
-    "sha": "2e4f741"
-   },
-   {
-    "run": 43152675934,
-    "at": "2026-11-12T04:07:14Z",
-    "sha": "3f1b798"
    }
   ],
-  "ops_findings": [
-   {
-    "kind": "cycle-tokens",
-    "level": "amber",
-    "title": "Claude tokens per merged PR rose 53% in 7d",
-    "detail": "14,745,305 tokens per merged PR (31 PRs) against 9,664,562 the window before (52 PRs). Every measured run counts, QA rounds and empty cycles included, so a rise is either costlier cycles or more cycles per fix: compare `median_cycle` and `median_qa_round` in loop.json `tokens`, then the rows' `turns`. The weekly Claude quota is what this spends.",
-    "where": "/admin/ops"
-   }
-  ]
+  "ops_findings": []
  },
  "error_themes": {
+  "regression": 16,
   "grounding": 16,
-  "regression": 15,
   "tests": 14,
   "security": 6,
-  "tokens": 5,
   "i18n": 5,
-  "copy": 4,
+  "tokens": 4,
+  "copy": 3,
   "performance": 1
  },
  "repeated_themes": [
@@ -606,13 +572,6 @@
    "headline": "BAR MET, not attributable to the CTA",
    "at": "2026-11-14T01:16:45Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/276#issuecomment-6869203606"
-  },
-  {
-   "number": 311,
-   "verdict": "MISS",
-   "headline": "MISS",
-   "at": "2026-11-13T01:40:48Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/311#issuecomment-6841267605"
   },
   {
    "number": 329,
@@ -672,10 +631,10 @@
   },
   {
    "number": 735,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-12",
-   "at": "2026-11-12T02:08:37Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/735#issuecomment-6812290654"
+   "verdict": "OTHER",
+   "headline": "MET \u2014 the tag no longer boots on admin pages",
+   "at": "2026-12-12T04:34:02Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/735#issuecomment-7644494517"
   },
   {
    "number": 782,
@@ -683,13 +642,6 @@
    "headline": "MET",
    "at": "2026-12-04T04:56:39Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/782#issuecomment-7401814957"
-  },
-  {
-   "number": 835,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-14",
-   "at": "2026-11-13T01:40:49Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/835#issuecomment-6841267939"
   },
   {
    "number": 843,
@@ -860,6 +812,13 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1400#issuecomment-7182024756"
   },
   {
+   "number": 1408,
+   "verdict": "OTHER",
+   "headline": "MET",
+   "at": "2026-12-12T04:36:16Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1408#issuecomment-7644529723"
+  },
+  {
    "number": 1409,
    "verdict": "OTHER",
    "headline": "MET",
@@ -973,12 +932,12 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 28,
-  "MISS": 3,
-  "OTHER": 12,
+  "OTHER": 14,
   "UNSCOREABLE": 5,
+  "PENDING": 26,
   "INCONCLUSIVE": 2,
-  "HIT": 3
+  "HIT": 3,
+  "MISS": 2
  },
  "competitor_patterns": [
   {
@@ -1008,17 +967,18 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 19,
+  "comments": 12,
   "reasons": {
-   "already delivered": 14,
+   "already delivered": 6,
    "fails the evidence check": 2,
-   "needs a workflow edit": 2,
-   "other": 1
+   "other": 2,
+   "needs a workflow edit": 1,
+   "needs the owner": 1
   },
   "by_issue": [
    {
-    "number": 1107,
-    "count": 9,
+    "number": 1133,
+    "count": 3,
     "reason": "already delivered"
    }
   ]

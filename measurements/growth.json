@@ -1,49 +1,28 @@
 {
- "generated_at": "2026-12-11T13:30:02Z",
+ "generated_at": "2026-12-14T01:04:59Z",
  "target": 0.6,
- "week": "2026-W50",
- "today_date": "2026-12-11",
+ "week": "2026-W51",
+ "today_date": "2026-12-14",
  "today": {
-  "growth": 5,
-  "other": 10,
+  "growth": 0,
+  "other": 2,
   "exempt": 0,
-  "share": 0.333
+  "share": 0.0
  },
  "this_week": {
-  "growth": 16,
-  "other": 19,
+  "growth": 0,
+  "other": 2,
   "exempt": 0,
-  "share": 0.457
+  "share": 0.0
  },
  "this_month": {
-  "growth": 25,
-  "other": 53,
-  "exempt": 9,
-  "share": 0.321
+  "growth": 36,
+  "other": 69,
+  "exempt": 13,
+  "share": 0.343
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-11-28",
-   "growth": 2,
-   "other": 18,
-   "exempt": 5,
-   "share": 0.1
-  },
-  {
-   "date": "2026-11-29",
-   "growth": 5,
-   "other": 14,
-   "exempt": 0,
-   "share": 0.263
-  },
-  {
-   "date": "2026-11-30",
-   "growth": 0,
-   "other": 2,
-   "exempt": 0,
-   "share": 0.0
-  },
   {
    "date": "2026-12-01",
    "growth": 5,
@@ -117,26 +96,392 @@
   {
    "date": "2026-12-11",
    "growth": 5,
-   "other": 10,
+   "other": 13,
    "exempt": 0,
-   "share": 0.333
+   "share": 0.278
+  },
+  {
+   "date": "2026-12-12",
+   "growth": 4,
+   "other": 9,
+   "exempt": 4,
+   "share": 0.308
+  },
+  {
+   "date": "2026-12-13",
+   "growth": 7,
+   "other": 2,
+   "exempt": 0,
+   "share": 0.778
+  },
+  {
+   "date": "2026-12-14",
+   "growth": 0,
+   "other": 2,
+   "exempt": 0,
+   "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 49180977443,
+   "started": "2026-12-13T23:48:43Z",
+   "issue": 1867,
+   "title": "[main-red] pr-gates did not pass on main at 4c236bc",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1868,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 49173228195,
+   "started": "2026-12-13T22:34:10Z",
+   "issue": 1867,
+   "title": "[main-red] pr-gates did not pass on main at 4c236bc",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1868,
+   "agents": null
+  },
+  {
+   "run": 49138935430,
+   "started": "2026-12-13T17:12:33Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1865,
+   "agents": null
+  },
+  {
+   "run": 49103212052,
+   "started": "2026-12-13T11:20:39Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1863,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 49095304391,
+   "started": "2026-12-13T09:55:17Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1863,
+   "agents": null
+  },
+  {
+   "run": 49084094215,
+   "started": "2026-12-13T07:52:54Z",
+   "issue": 1852,
+   "title": "QA follow-up: minor items from PR #1851",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1859,
+   "agents": null
+  },
+  {
+   "run": 49081324421,
+   "started": "2026-12-13T07:21:00Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1857,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 49073217529,
+   "started": "2026-12-13T05:45:36Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1857,
+   "agents": null
+  },
+  {
+   "run": 49066562082,
+   "started": "2026-12-13T04:25:59Z",
+   "issue": 1638,
+   "title": "funnel: top landings gochar-2026, jupiter-in-10th, 7th-lord hold readers 39-49 s \u2014 Direct traffic with 0 engagement inflates it",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1855,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 49057192145,
+   "started": "2026-12-13T02:36:07Z",
+   "issue": 1638,
+   "title": "funnel: top landings gochar-2026, jupiter-in-10th, 7th-lord hold readers 39-49 s \u2014 Direct traffic with 0 engagement inflates it",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1855,
+   "agents": null
+  },
+  {
+   "run": 49037002953,
+   "started": "2026-12-12T22:54:19Z",
+   "issue": 1850,
+   "title": "[main-red] pr-gates did not pass on main at 3cc1f68",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1851,
+   "agents": null
+  },
+  {
+   "run": 49006439318,
+   "started": "2026-12-12T17:52:36Z",
+   "issue": 1847,
+   "title": "QA follow-up: tests/test_ops_failures_route.py pins the live verify-production row count (13), will turn main red",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1848,
+   "agents": null
+  },
+  {
+   "run": 48978976358,
+   "started": "2026-12-12T13:19:07Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1845,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 48972795410,
+   "started": "2026-12-12T12:12:53Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1845,
+   "agents": null
+  },
+  {
+   "run": 48969389011,
+   "started": "2026-12-12T11:35:09Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 1841,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 48960834490,
+   "started": "2026-12-12T10:01:17Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 1841,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 48954573750,
+   "started": "2026-12-12T08:52:14Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 1838,
+   "agents": {
+    "frontend-engineer": 1,
+    "qa": 2
+   }
+  },
+  {
+   "run": 48946222584,
+   "started": "2026-12-12T07:18:27Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 1838,
+   "agents": null
+  },
+  {
+   "run": 48930961098,
+   "started": "2026-12-12T04:29:05Z",
+   "issue": 460,
+   "title": "resolve_union corrupts a mutation row when the conflict is intra-row, and only the anchor pre-flight notices",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1836,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 2,
+    "project-manager": 1,
+    "qa": 2
+   }
+  },
+  {
+   "run": 48928128143,
+   "started": "2026-12-12T03:58:51Z",
+   "issue": 1560,
+   "title": "QA follow-up: minor items from PR #1558",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1832,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 48927121240,
+   "started": "2026-12-12T03:47:52Z",
+   "issue": 1828,
+   "title": "liveness: dispatch the agent-merge sweep soon after QA PASS, not 6h after (dead labeled leg, #1687)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1830,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 48918282612,
+   "started": "2026-12-12T02:17:46Z",
+   "issue": 1828,
+   "title": "liveness: dispatch the agent-merge sweep soon after QA PASS, not 6h after (dead labeled leg, #1687)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1830,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 48913203570,
+   "started": "2026-12-12T01:30:06Z",
+   "issue": 1825,
+   "title": "Gate 7 family C: the Hanuman 'popular/folk' exemption is a keyword check a self-contradicting sentence can satisfy (split from #464)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1826,
+   "agents": null
+  },
+  {
+   "run": 48903588308,
+   "started": "2026-12-12T00:09:20Z",
+   "issue": 1825,
+   "title": "Gate 7 family C: the Hanuman 'popular/folk' exemption is a keyword check a self-contradicting sentence can satisfy (split from #464)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1826,
+   "agents": null
+  },
+  {
+   "run": 48889634550,
+   "started": "2026-12-11T22:30:38Z",
+   "issue": 464,
+   "title": "Gate 7 cannot catch an FAQ naming a practice its page lacks \u2014 QA pasted the fixed defect back and the gate stayed green (#398 F2)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1823,
+   "agents": null
+  },
+  {
+   "run": 48880881540,
+   "started": "2026-12-11T21:36:18Z",
+   "issue": 1810,
+   "title": "[UI] /kundli mobile 375x667: submit CTA sits ~130px below the fold; H1 takes 3 lines and card heading wraps to 2",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1824,
+   "agents": {
+    "architect": 1,
+    "chief": 1,
+    "frontend-engineer": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 48866570396,
+   "started": "2026-12-11T20:13:46Z",
+   "issue": 464,
+   "title": "Gate 7 cannot catch an FAQ naming a practice its page lacks \u2014 QA pasted the fixed defect back and the gate stayed green (#398 F2)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1823,
+   "agents": null
+  },
+  {
+   "run": 48855360465,
+   "started": "2026-12-11T19:10:40Z",
+   "issue": 1810,
+   "title": "[UI] /kundli mobile 375x667: submit CTA sits ~130px below the fold; H1 takes 3 lines and card heading wraps to 2",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1821,
+   "agents": null
+  },
+  {
+   "run": 48844939230,
+   "started": "2026-12-11T18:13:36Z",
+   "issue": 1800,
+   "title": "QA follow-up: minor items from PR #1799",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1819,
+   "agents": null
+  },
+  {
+   "run": 48795530660,
+   "started": "2026-12-11T13:47:26Z",
+   "issue": 1783,
+   "title": "QA follow-up: minor items from PR #1780",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1817,
+   "agents": null
+  },
+  {
+   "run": 48792511131,
+   "started": "2026-12-11T13:29:27Z",
+   "issue": 1807,
+   "title": "QA follow-up: minor items from PR #1806",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1816,
+   "agents": null
+  },
   {
    "run": 48777768837,
    "started": "2026-12-11T11:56:55Z",
    "issue": 1783,
    "title": "QA follow-up: minor items from PR #1780",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1817,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 48766934232,
@@ -144,14 +489,9 @@
    "issue": 1807,
    "title": "QA follow-up: minor items from PR #1806",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1816,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 48760692440,
@@ -236,421 +576,14 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 48675195572,
-   "started": "2026-12-10T23:44:07Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1801,
-   "agents": null
-  },
-  {
-   "run": 48656121025,
-   "started": "2026-12-10T21:52:00Z",
-   "issue": 1759,
-   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1799,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 48653749293,
-   "started": "2026-12-10T21:39:11Z",
-   "issue": 1759,
-   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1799,
-   "agents": {}
-  },
-  {
-   "run": 48651681893,
-   "started": "2026-12-10T21:28:14Z",
-   "issue": 1759,
-   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1799,
-   "agents": {}
-  },
-  {
-   "run": 48649776093,
-   "started": "2026-12-10T21:18:05Z",
-   "issue": 1790,
-   "title": "QA follow-up: festivals ram-navami registry copy asserts unsourced scripture timing and a Navratri 'nine days earlier' that is wrong for 2027 (PR #1788)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1797,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 48634110158,
-   "started": "2026-12-10T19:56:45Z",
-   "issue": 1759,
-   "title": "agent-merge: a qa-pass that lands after the gates waits 6-11h for a throttled sweep; liveness names the lever and nothing pulls it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1799,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 48609373991,
-   "started": "2026-12-10T17:52:15Z",
-   "issue": 1790,
-   "title": "QA follow-up: festivals ram-navami registry copy asserts unsourced scripture timing and a Navratri 'nine days earlier' that is wrong for 2027 (PR #1788)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1797,
-   "agents": null
-  },
-  {
-   "run": 48546216198,
-   "started": "2026-12-10T12:30:07Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1795,
-   "agents": null
-  },
-  {
-   "run": 48532358287,
-   "started": "2026-12-10T11:08:39Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1795,
-   "agents": null
-  },
-  {
-   "run": 48520718383,
-   "started": "2026-12-10T10:01:57Z",
-   "issue": 1777,
-   "title": "festivals slice 2 of #1764: unsourced astrological claims in note_en/note_hi (LLM path)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1792,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 48501229114,
-   "started": "2026-12-10T08:04:40Z",
-   "issue": 1777,
-   "title": "festivals slice 2 of #1764: unsourced astrological claims in note_en/note_hi (LLM path)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1792,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
-  },
-  {
-   "run": 48488282060,
-   "started": "2026-12-10T06:33:12Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1788,
-   "agents": null
-  },
-  {
-   "run": 48478822665,
-   "started": "2026-12-10T05:20:44Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1788,
-   "agents": null
-  },
-  {
-   "run": 48457934994,
-   "started": "2026-12-10T02:37:11Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1785,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 48447553911,
-   "started": "2026-12-10T01:20:30Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1785,
-   "agents": null
-  },
-  {
-   "run": 48436410662,
-   "started": "2026-12-10T00:04:45Z",
-   "issue": 1764,
-   "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1780,
-   "agents": null
-  },
-  {
-   "run": 48431612129,
-   "started": "2026-12-09T23:33:35Z",
-   "issue": 1764,
-   "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1780,
-   "agents": null
-  },
-  {
-   "run": 48415411748,
-   "started": "2026-12-09T22:00:19Z",
-   "issue": 1764,
-   "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1780,
-   "agents": null
-  },
-  {
-   "run": 48363365779,
-   "started": "2026-12-09T17:34:53Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1775,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 48345403218,
-   "started": "2026-12-09T16:09:24Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1775,
-   "agents": null
-  },
-  {
-   "run": 48252741679,
-   "started": "2026-12-09T07:31:36Z",
-   "issue": 1771,
-   "title": "privacy: 129 GA4 events in 2026-11-09..12-06 carry the /ask question (q=) in page_location, 87 distinct URLs, after #801 \u2014 date split unknown",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1773,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 48235169382,
-   "started": "2026-12-09T05:19:46Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1769,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 48225272726,
-   "started": "2026-12-09T04:01:24Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1769,
-   "agents": null
-  },
-  {
-   "run": 48201437249,
-   "started": "2026-12-09T01:03:04Z",
-   "issue": 1764,
-   "title": "festivals: vasant-panchami and sibling rows still carry unsourced copy after #1758 (mustard-fields, offerings, 'classically' x8, madhyahna label)",
-   "class": "other",
-   "outcome": "nothing",
-   "pr": null,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 2,
-    "project-manager": 1
-   }
-  },
-  {
-   "run": 48174223128,
-   "started": "2026-12-08T22:14:38Z",
-   "issue": 1758,
-   "title": "festivals: vasant-panchami registry copy asserts spring-season, abujha-favourable and 'classically' forenoon puja, all unsourced",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1763,
-   "agents": null
-  },
-  {
-   "run": 48140284831,
-   "started": "2026-12-08T19:17:23Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1757,
-   "agents": null
-  },
-  {
-   "run": 47589675088,
-   "started": "2026-12-06T00:47:51Z",
-   "issue": 1723,
-   "title": "[INFRA] /admin/readings: view one stored natal reading and its verdict (#967 item 2)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1730,
-   "agents": null
-  },
-  {
-   "run": 47549505974,
-   "started": "2026-12-05T17:43:37Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1726,
-   "agents": null
-  },
-  {
-   "run": 47548778343,
-   "started": "2026-12-05T17:35:58Z",
-   "issue": 1719,
-   "title": "measurement PRs #1713 and #1715: auto-merge enabled, all gates green, CLEAN, never merged (9-11h); measurements/ on main frozen since 12-04 23:25Z",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1725,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 47539953542,
-   "started": "2026-12-05T16:05:27Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1726,
-   "agents": null
-  },
-  {
-   "run": 47533951157,
-   "started": "2026-12-05T15:03:12Z",
-   "issue": 1719,
-   "title": "measurement PRs #1713 and #1715: auto-merge enabled, all gates green, CLEAN, never merged (9-11h); measurements/ on main frozen since 12-04 23:25Z",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1725,
-   "agents": null
   }
  ],
  "goals": {
   "issue": 1246,
   "levels": {
    "weekly": {
-    "period": "2026-W50",
-    "current": {
-     "week": "2026-W50",
-     "goals": [
-      {
-       "id": "g1",
-       "goal": "Put more build cycles on growth",
-       "metric": "growth share this week",
-       "metric_key": "growth_share_week",
-       "baseline": 0.2,
-       "target": 0.4,
-       "issues": []
-      },
-      {
-       "id": "g2",
-       "goal": "Grow search clicks",
-       "metric": "GSC clicks, 28 days",
-       "metric_key": "gsc_clicks_28d",
-       "baseline": 512,
-       "target": 550,
-       "issues": [
-        1635,
-        1600
-       ]
-      },
-      {
-       "id": "g3",
-       "goal": "Grow impressions",
-       "metric": "GSC impressions, 28 days",
-       "metric_key": "gsc_impressions_28d",
-       "baseline": 36454,
-       "target": 38500,
-       "issues": [
-        1636,
-        1714,
-        1065
-       ]
-      },
-      {
-       "id": "g4",
-       "goal": "Ship the open growth issues",
-       "metric": "share of #1107, #1635, #1600, #1065 closed",
-       "baseline": 0,
-       "target": 0.75,
-       "issues": [
-        1107,
-        1635,
-        1600,
-        1065
-       ]
-      },
-      {
-       "id": "g5",
-       "goal": "Grow new visitors",
-       "metric": "GA4 new users, 28 days",
-       "metric_key": "ga4_new_users_28d",
-       "baseline": 808,
-       "target": 880,
-       "issues": [
-        1638,
-        1469
-       ]
-      }
-     ],
-     "direction": "W49 missed on pick order, not capacity: 36 of 45 cycles were non-growth while the lane sat idle 71.9%. project-manager runs growth_split.py first and takes #1107, then #1635, #1600, #1065 before any QA follow-up or ops slice; a non-growth pick needs a stated production-breakage exemption. Weekly Claude use is 0.45, ahead of pace, so chaining will stop: spend the cycles you get on these four. Steward closes #1076 on the project-manager proposal open since 11-20 or rules on it. seo-growth keeps supply from running out, 15 open growth issues exist. No goal requires an astrological claim.",
-     "at": "2026-12-06T22:27:36Z",
-     "by": "github-actions[bot]"
-    },
+    "period": "2026-W51",
+    "current": null,
     "previous_score": {
      "week": "2026-W49",
      "results": [
@@ -847,73 +780,7 @@
     ]
    }
   },
-  "current": {
-   "week": "2026-W50",
-   "goals": [
-    {
-     "id": "g1",
-     "goal": "Put more build cycles on growth",
-     "metric": "growth share this week",
-     "metric_key": "growth_share_week",
-     "baseline": 0.2,
-     "target": 0.4,
-     "issues": []
-    },
-    {
-     "id": "g2",
-     "goal": "Grow search clicks",
-     "metric": "GSC clicks, 28 days",
-     "metric_key": "gsc_clicks_28d",
-     "baseline": 512,
-     "target": 550,
-     "issues": [
-      1635,
-      1600
-     ]
-    },
-    {
-     "id": "g3",
-     "goal": "Grow impressions",
-     "metric": "GSC impressions, 28 days",
-     "metric_key": "gsc_impressions_28d",
-     "baseline": 36454,
-     "target": 38500,
-     "issues": [
-      1636,
-      1714,
-      1065
-     ]
-    },
-    {
-     "id": "g4",
-     "goal": "Ship the open growth issues",
-     "metric": "share of #1107, #1635, #1600, #1065 closed",
-     "baseline": 0,
-     "target": 0.75,
-     "issues": [
-      1107,
-      1635,
-      1600,
-      1065
-     ]
-    },
-    {
-     "id": "g5",
-     "goal": "Grow new visitors",
-     "metric": "GA4 new users, 28 days",
-     "metric_key": "ga4_new_users_28d",
-     "baseline": 808,
-     "target": 880,
-     "issues": [
-      1638,
-      1469
-     ]
-    }
-   ],
-   "direction": "W49 missed on pick order, not capacity: 36 of 45 cycles were non-growth while the lane sat idle 71.9%. project-manager runs growth_split.py first and takes #1107, then #1635, #1600, #1065 before any QA follow-up or ops slice; a non-growth pick needs a stated production-breakage exemption. Weekly Claude use is 0.45, ahead of pace, so chaining will stop: spend the cycles you get on these four. Steward closes #1076 on the project-manager proposal open since 11-20 or rules on it. seo-growth keeps supply from running out, 15 open growth issues exist. No goal requires an astrological claim.",
-   "at": "2026-12-06T22:27:36Z",
-   "by": "github-actions[bot]"
-  },
+  "current": null,
   "previous_score": {
    "week": "2026-W49",
    "results": [
@@ -955,111 +822,35 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 556,
-  "gsc_impressions_28d": 40174,
-  "ga4_users_28d": 933,
-  "ga4_new_users_28d": 886,
-  "ga4_sessions_28d": 1064,
-  "objective_top5": 2,
-  "growth_share_today": 0.333,
-  "growth_share_week": 0.457,
-  "growth_share_month": 0.321
+  "gsc_clicks_28d": 551,
+  "gsc_impressions_28d": 40988,
+  "ga4_users_28d": 953,
+  "ga4_new_users_28d": 905,
+  "ga4_sessions_28d": 1090,
+  "objective_top5": 1,
+  "growth_share_today": 0.0,
+  "growth_share_week": 0.0,
+  "growth_share_month": 0.343
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-11",
-   "progress": 0.555,
-   "detail": "5 of 15 cycles on growth, target 60%",
+   "period": "2026-12-14",
+   "progress": 0.0,
+   "detail": "0 of 2 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
-   "period": "2026-W50",
-   "progress": 0.95,
-   "detail": "5 goals, 5 measurable",
-   "goals": [
-    {
-     "id": "g1",
-     "goal": "Put more build cycles on growth",
-     "metric": "growth share this week",
-     "metric_key": "growth_share_week",
-     "baseline": 0.2,
-     "target": 0.4,
-     "issues": [],
-     "current": 0.457,
-     "progress": 1.0,
-     "basis": "growth_share_week"
-    },
-    {
-     "id": "g2",
-     "goal": "Grow search clicks",
-     "metric": "GSC clicks, 28 days",
-     "metric_key": "gsc_clicks_28d",
-     "baseline": 512,
-     "target": 550,
-     "issues": [
-      1635,
-      1600
-     ],
-     "current": 556,
-     "progress": 1.0,
-     "basis": "gsc_clicks_28d"
-    },
-    {
-     "id": "g3",
-     "goal": "Grow impressions",
-     "metric": "GSC impressions, 28 days",
-     "metric_key": "gsc_impressions_28d",
-     "baseline": 36454,
-     "target": 38500,
-     "issues": [
-      1636,
-      1714,
-      1065
-     ],
-     "current": 40174,
-     "progress": 1.0,
-     "basis": "gsc_impressions_28d"
-    },
-    {
-     "id": "g4",
-     "goal": "Ship the open growth issues",
-     "metric": "share of #1107, #1635, #1600, #1065 closed",
-     "metric_key": null,
-     "baseline": 0,
-     "target": 0.75,
-     "issues": [
-      1107,
-      1635,
-      1600,
-      1065
-     ],
-     "current": "3/4 issues closed",
-     "progress": 0.75,
-     "basis": "issues"
-    },
-    {
-     "id": "g5",
-     "goal": "Grow new visitors",
-     "metric": "GA4 new users, 28 days",
-     "metric_key": "ga4_new_users_28d",
-     "baseline": 808,
-     "target": 880,
-     "issues": [
-      1638,
-      1469
-     ],
-     "current": 886,
-     "progress": 1.0,
-     "basis": "ga4_new_users_28d"
-    }
-   ]
+   "period": "2026-W51",
+   "progress": null,
+   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
+   "goals": []
   },
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-12",
-   "progress": 0.644,
+   "progress": 0.442,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -1073,8 +864,8 @@
       1635,
       1600
      ],
-     "current": 556,
-     "progress": 0.5,
+     "current": 551,
+     "progress": 0.443,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1089,8 +880,8 @@
       1714,
       1065
      ],
-     "current": 40174,
-     "progress": 0.671,
+     "current": 40988,
+     "progress": 0.818,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1104,8 +895,8 @@
       1638,
       1107
      ],
-     "current": 886,
-     "progress": 0.406,
+     "current": 905,
+     "progress": 0.505,
      "basis": "ga4_new_users_28d"
     },
     {
@@ -1119,8 +910,8 @@
       1076,
       1107
      ],
-     "current": 2,
-     "progress": 1.0,
+     "current": 1,
+     "progress": 0.0,
      "basis": "objective_top5"
     }
    ]
@@ -1128,7 +919,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.604,
+   "progress": 0.503,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1143,8 +934,8 @@
       1107,
       1074
      ],
-     "current": 2,
-     "progress": 0.333,
+     "current": 1,
+     "progress": 0.0,
      "basis": "objective_top5"
     },
     {
@@ -1158,8 +949,8 @@
       1071,
       1072
      ],
-     "current": 556,
-     "progress": 0.797,
+     "current": 551,
+     "progress": 0.774,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1170,8 +961,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 886,
-     "progress": 0.683,
+     "current": 905,
+     "progress": 0.736,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1179,58 +970,58 @@
   "overall": {
    "label": "Objective: top-10 queries ranking top 5",
    "period": "quarter lever (OBJECTIVE.md)",
-   "progress": 0.2,
-   "detail": "2 of 10 highest-impression queries at position \u2264 5",
+   "progress": 0.1,
+   "detail": "1 of 10 highest-impression queries at position \u2264 5",
    "queries": [
     {
      "query": "jupiter in 10th house",
-     "impressions": 285,
-     "position": 8.3
+     "impressions": 303,
+     "position": 8.1
     },
     {
      "query": "sun debilitated in which sign",
-     "impressions": 178,
-     "position": 6.3
-    },
-    {
-     "query": "rahu mahadasha ketu antardasha",
-     "impressions": 149,
-     "position": 6.5
+     "impressions": 162,
+     "position": 6.6
     },
     {
      "query": "yes",
-     "impressions": 140,
-     "position": 3.8
+     "impressions": 129,
+     "position": 3.5
+    },
+    {
+     "query": "rahu mahadasha ketu antardasha",
+     "impressions": 128,
+     "position": 7.0
     },
     {
      "query": "guru in 10th house",
-     "impressions": 111,
-     "position": 8.6
+     "impressions": 115,
+     "position": 8.3
     },
     {
      "query": "sun is debilitated in which sign",
-     "impressions": 77,
-     "position": 4.7
+     "impressions": 73,
+     "position": 5.2
     },
     {
      "query": "which mahadasha is best for career",
-     "impressions": 70,
+     "impressions": 72,
      "position": 8.3
     },
     {
      "query": "jupiter 10th house",
-     "impressions": 66,
+     "impressions": 68,
      "position": 9.5
     },
     {
-     "query": "sun mahadasha",
-     "impressions": 51,
-     "position": 10.8
+     "query": "7th house lord saturn in 12th house spouse",
+     "impressions": 57,
+     "position": 8.4
     },
     {
-     "query": "aries sade sati start and end date",
-     "impressions": 48,
-     "position": 10.2
+     "query": "rashifal",
+     "impressions": 55,
+     "position": 41.0
     }
    ],
    "goals": []
@@ -1246,9 +1037,10 @@
   1469,
   1534,
   1636,
-  1638,
   1714,
   1749,
-  1791
+  1791,
+  1834,
+  1861
  ]
 }

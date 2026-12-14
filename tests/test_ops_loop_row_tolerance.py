@@ -42,22 +42,52 @@ def _row(offset: int, outcome: str = "shipped", *, pr: int | None = None) -> dic
             "tokens_cache_write": 4, "cost_list_usd": 1.0}
 
 
-GOOD = _row(-3, "shipped", pr=301)
-# The view drops each of these, and says so: no outcome (a truncated row), not a dict at all,
-# or an outcome that is not a string (it would be unhashable in the Counter).
-UNREADABLE = [
-    {"date": _row(-5)["date"]},
-    None,
-    "garbage",
-    7,
-    dict(_row(-4), outcome=["shipped"]),
-]
-# Kept by the view: `outcome` is a string and the date still reads. The first has a started that
-# is not a string (TypeError in `_ist`), so its date comes from `date`.
-INT_STARTED = dict(_row(-2, "shipped", pr=302), started=12345)
 # Kept by the view with `date_ist` None; the KPI module cannot place it in a window and skips it.
+# Static on purpose: an int date is what makes it unplaceable, so it never goes stale.
 INT_DATE = {"run": 1, "outcome": "shipped", "kind": "ranked", "date": 20261120}
-MIXED = [GOOD, *UNREADABLE, INT_STARTED, INT_DATE]
+
+
+def _build_fixtures() -> dict:
+    """Rows dated from NOW. The app reads its KPI window at request time, so a fixture frozen
+    at import time goes a day stale if the process crosses IST midnight (18:30Z) before the
+    test runs (#1850); `_fresh_fixtures` rebuilds it per test. Every name is rebound together,
+    because MIXED holds GOOD and INT_STARTED by reference."""
+    good = _row(-3, "shipped", pr=301)
+    # The view drops each of these, and says so: no outcome (a truncated row), not a dict at all,
+    # or an outcome that is not a string (it would be unhashable in the Counter).
+    unreadable = [
+        {"date": _row(-5)["date"]},
+        None,
+        "garbage",
+        7,
+        dict(_row(-4), outcome=["shipped"]),
+    ]
+    # Kept by the view: `outcome` is a string and the date still reads. The first has a started that
+    # is not a string (TypeError in `_ist`), so its date comes from `date`.
+    int_started = dict(_row(-2, "shipped", pr=302), started=12345)
+    return {"GOOD": good, "UNREADABLE": unreadable, "INT_STARTED": int_started,
+            "MIXED": [good, *unreadable, int_started, INT_DATE]}
+
+
+# Rebuilt for every test by `_fresh_fixtures`; these bindings only make the names exist at import.
+_INITIAL = _build_fixtures()
+GOOD = _INITIAL["GOOD"]
+UNREADABLE = _INITIAL["UNREADABLE"]
+INT_STARTED = _INITIAL["INT_STARTED"]
+MIXED = _INITIAL["MIXED"]
+
+
+@pytest.fixture(autouse=True)
+def _fresh_fixtures(monkeypatch):
+    # The tests look these names up in module globals at call time, so no call site changes.
+    for k, v in _build_fixtures().items():
+        monkeypatch.setitem(globals(), k, v)
+
+
+def test_fixtures_are_rebuilt_for_every_test():
+    # Identity, not equality: a rebuilt fixture equals the import-time one, so only `is not` shows
+    # that `_fresh_fixtures` actually rebound the name for this test.
+    assert all(globals()[n] is not _INITIAL[n] for n in _INITIAL)
 
 
 @pytest.fixture(autouse=True)

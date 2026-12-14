@@ -149,7 +149,7 @@ _DECLARED: tuple[Festival, ...] = (
             "in Gujarat, Magh Bihu in Assam."
         ),
         observance=(
-            "Bathe early, at a river if you can reach one, and offer arghya to the Sun at sunrise. "
+            "Traditionally the day begins with an early bath, at a river where one can be reached, and an offering of water to the Sun. "
             "Til (sesame) and gur (jaggery) are the day's foods — eaten, and given away as til-gur "
             "laddoos with the customary line about speaking sweetly. Donating grain, blankets, ghee "
             "or sesame is traditional. Kite-flying is the custom in the north-west of the country."
@@ -175,19 +175,18 @@ _DECLARED: tuple[Festival, ...] = (
             "Thai Pongal opens the Tamil month of Thai on the day the Sun turns into "
             "Capricorn, which is the same solar moment as Makar Sankranti — the two are one "
             "event under two names, and that is why both hold steady in mid-January while "
-            "the lunar festivals drift. The festival is a thanksgiving to Surya, to the rain "
-            "and to the cattle for the harvest just taken in, and it runs four days: Bhogi "
+            "the lunar festivals drift. The festival is a thanksgiving for the harvest just "
+            "taken in, in which Surya and the cattle are honoured, and it runs four days: Bhogi "
             "for discarding what is finished, Thai Pongal for the Sun, Mattu Pongal for the "
-            "cattle, Kaanum Pongal for visiting. Thai pirandhaal vazhi pirakkum — when Thai "
-            "is born, a way opens — is the line the month carries."
+            "cattle, Kaanum Pongal for visiting. 'Thai pirandhaal vazhi pirakkum', a Tamil saying "
+            "meaning 'when Thai is born, a way opens', is the line the month carries."
         ),
         observance=(
-            "New rice is cooked with milk and jaggery in a clay pot set outdoors at sunrise, "
-            "and the moment it boils over the household calls out Pongalo Pongal; the "
-            "boiling over is the point, not an accident. The first serving goes to Surya on "
-            "a banana leaf with sugarcane, a turmeric plant tied to the pot, and the "
-            "season's fruit. A kolam is drawn at the threshold before dawn. Cattle are "
-            "bathed, painted and garlanded on Mattu Pongal."
+            "In many Tamil households new rice is cooked with milk and jaggery in a clay pot "
+            "set outdoors, and the moment it boils over the family calls out Pongalo Pongal. "
+            "By household custom the first serving is offered to Surya, often on a banana leaf "
+            "with sugarcane and a turmeric plant tied to the pot; practice varies. A kolam is "
+            "drawn at the threshold. Cattle are bathed and garlanded on Mattu Pongal."
         ),
         # Behind Makar Sankranti on the date they always share.
         priority=20,
@@ -535,8 +534,8 @@ _DECLARED: tuple[Festival, ...] = (
         slug="nag-panchami",
         name_en="Nag Panchami",
         name_hi="नाग पञ्चमी",
-        note_en="Naga Panchami — the day is kept as serpent worship; milk is offered at the Naga image or anthill.",
-        note_hi="नाग पंचमी — नाग पूजा का दिन; नाग प्रतिमा या बाँबी पर दूध अर्पित किया जाता है।",
+        note_en="Kept as the worship of the Nagas; by custom, milk is offered at a Naga image or an anthill.",
+        note_hi="नागों की पूजा का दिन; प्रथा के अनुसार नाग प्रतिमा या बाँबी पर दूध अर्पित किया जाता है।",
         dates={2026: "2026-08-17", 2027: "2027-08-06", 2028: "2028-07-26"},
         rule="Shravana Shukla Panchami",
         observance_window="sunrise",
@@ -598,6 +597,18 @@ _DECLARED: tuple[Festival, ...] = (
             "Pulikali fill the day."
         ),
     ),
+    # verified 2026-12-11 · Drik Panchang, New Delhi — one page per year,
+    # https://www.drikpanchang.com/festivals/raksha-bandhan/raksha-bandhan-date-time.html?year=2026
+    # (and ?year=2027, ?year=2028). Dates 2026-08-28, 2027-08-17, 2028-08-05 match 3 of 3.
+    # Purnima ends 28 Aug 09:48, 17 Aug 12:58 and 5 Aug 13:39 respectively, and Drik's
+    # rakhi window runs from sunrise to that end. Tithi confirmed independently
+    # (pyswisseph, verify_lunar_observances._tithi_idx_at): Purnima prevails at sunrise
+    # on all three dates, which is why the window is the sunrise rule and not aparahna
+    # (Purnima has ended before aparahna on all three). Drik prints no Bhadra times, so
+    # none is claimed. The Drik fetch was a model-summarised read, not raw HTML: a second
+    # reader should re-check the three pages. 2028 is close (Purnima end 13:39 against a
+    # computed aparahna start 13:47), so "ended before aparahna" is definition-sensitive;
+    # "Purnima at sunrise" is not.
     Festival(
         slug="raksha-bandhan",
         name_en="Raksha Bandhan",
@@ -606,7 +617,7 @@ _DECLARED: tuple[Festival, ...] = (
         note_hi="बहन भाई की कलाई पर राखी बाँधती है, प्रेम और आजीवन रक्षा का वचन।",
         dates={2026: "2026-08-28", 2027: "2027-08-17", 2028: "2028-08-05"},
         rule="Shravana Purnima",
-        observance_window="aparahna",
+        observance_window="sunrise, Purnima prevailing",
         significance=(
             "Raksha Bandhan falls on the Shravana full moon. A sister ties a rakhi on her brother's "
             "wrist and he takes up her protection — though the older sense of the raksha sutra is "
@@ -616,9 +627,9 @@ _DECLARED: tuple[Festival, ...] = (
             "otherwise goes unspoken all year."
         ),
         observance=(
-            "The tying is done in the aparahna hours and, importantly, only after bhadra has ended — "
-            "a bhadra-period tying is traditionally avoided, so the almanac's window matters more "
-            "here than for most festivals. The sister performs aarti, applies tilak, ties the thread "
+            "Almanacs advise against tying the thread during bhadra, so the tying window they "
+            "print starts once it has ended; on these dates it runs from sunrise to the end of "
+            "Purnima. By common practice, the sister performs aarti, applies tilak, ties the thread "
             "on the right wrist and feeds him something sweet; he gives a gift in return. Many "
             "sisters keep a light fast until the rakhi is tied."
         ),
@@ -831,13 +842,13 @@ _DECLARED: tuple[Festival, ...] = (
         observance=(
             "By common practice, tarpan with water, black sesame and kusha grass is "
             "offered facing south in the afternoon (aparahna) hours, on the tithi "
-            "belonging to each ancestor. Pind daan of rice follows where the "
-            "family keeps it. Portions are set aside for the crow, the cow, the dog and the "
-            "fire before the household eats, and a brahmana or a guest is fed and given "
-            "cloth. Many also keep restraints through the fortnight — no marriage, griha "
+            "belonging to each ancestor. By the same practice, families that keep it also "
+            "give pind of rice, set aside portions for the crow, the cow, the dog and the "
+            "fire before eating, and feed a brahmana or a guest. Many also keep "
+            "restraints through the fortnight — no marriage, griha "
             "pravesh, new vehicle or major purchase, no new venture; onion, garlic and "
             "non-vegetarian food are set aside; hair and nails are left uncut. "
-            "None of this is mourning — it is a debt being paid on time."
+            "None of this is mourning."
         ),
         # A period marker, not a day. It must never outrank a named single-day
         # observance it lands beside, and in particular must not displace
@@ -871,9 +882,9 @@ _DECLARED: tuple[Festival, ...] = (
         observance=(
             "By common practice, tarpan is offered with water, black sesame and kusha "
             "grass, facing south, in the afternoon (aparahna) hours. "
-            "Pind daan of rice follows. Portions are set aside for the crow, the cow, the "
-            "dog and the fire before anyone in the house eats, and a brahmana or a guest is "
-            "fed and given cloth. Speak the names aloud if you know them. Many who keep "
+            "By the same practice, pind of rice follows, portions are set aside for the crow, "
+            "the cow, the dog and the fire before anyone in the house eats, and a brahmana "
+            "or a guest is fed. Many speak the names aloud when they know them. Many who keep "
             "the fortnight's restraints (no new purchases, no new beginnings) end them "
             "with this day."
         ),
@@ -938,8 +949,8 @@ _DECLARED: tuple[Festival, ...] = (
         slug="sharad-purnima",
         name_en="Sharad Purnima (Kojagari)",
         name_hi="शरद पूर्णिमा (कोजागरी)",
-        note_en="Ashwina full moon (Kojagari Purnima) — kheer is left in the moonlight, and many stay awake for Lakshmi.",
-        note_hi="आश्विन पूर्णिमा (कोजागरी) — खीर चाँदनी में रखी जाती है और कई लोग लक्ष्मी हेतु जागरण करते हैं।",
+        note_en="The Ashwina full moon night; by custom kheer is left in the moonlight, and many keep the Kojagari night vigil (jagaran) for Lakshmi.",
+        note_hi="आश्विन पूर्णिमा की रात; प्रथा के अनुसार खीर चाँदनी में रखी जाती है और कई लोग लक्ष्मी हेतु कोजागरी जागरण करते हैं।",
         dates={2026: "2026-10-25", 2027: "2027-10-14", 2028: "2028-10-02"},
         rule="Ashwina Purnima",
         observance_window="moonrise to nishita",

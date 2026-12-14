@@ -149,7 +149,7 @@
     "raksha-bandhan": {
       "name_en": "Raksha Bandhan",
       "rule": "Shravana Purnima",
-      "observance_window": "aparahna",
+      "observance_window": "sunrise, Purnima prevailing",
       "tithi_based": true,
       "dates": {"2026": "2026-08-28", "2027": "2027-08-17", "2028": "2028-08-05"}
     },

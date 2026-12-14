@@ -92,7 +92,7 @@ def test_the_requests_ask_for_the_declared_events_and_each_split_on_its_own(
     assert a["limit"] == ga.LIMIT
     declared = ["tool_submitted", "kundli_generated", "matching_completed",
                 "numerology_completed", "muhurat_searched", "dosha_check_completed",
-                "ask_answered", "subscribe_completed", "cta_click"]
+                "ask_answered", "subscribe_completed", "cta_click", "scroll"]
     assert a["dimensionFilter"]["filter"]["fieldName"] == "eventName"
     assert a["dimensionFilter"]["filter"]["inListFilter"]["values"] == declared
     assert [[d["name"] for d in b["dimensions"]] for b in splits] == [
@@ -245,3 +245,40 @@ def test_other_reports_are_not_changed_by_the_flag_existing(monkeypatch, capsys)
     run(monkeypatch, capsys, fake)
     assert [d["name"] for d in calls[0]["dimensions"]] == [
         "landingPagePlusQueryString", "sessionDefaultChannelGroup"]
+
+
+# --- #1638: scroll (GA4 enhanced measurement), attributed by the session's landing page ---
+
+def test_scroll_is_a_declared_journey_event_with_an_unknown_since(monkeypatch, capsys):
+    fake = Fake(A_ROWS, split_rows=SPLITS_OK)
+    rc, out = run(monkeypatch, capsys, fake, "--journeys")
+    assert "scroll" in ga.JOURNEY_EVENTS
+    assert "scroll" in fake.bodies[0]["dimensionFilter"]["filter"]["inListFilter"]["values"]
+    # No invented date: when enhanced measurement began on this property is not verified.
+    assert out["events"]["scroll"] == {"since": None, "partial_history": None}
+
+
+def test_scroll_rows_total_and_split_by_landing(monkeypatch, capsys):
+    rows = A_ROWS + [
+        _row(["/learn/x/", "scroll"], 5, 7),
+        _row(["/learn/x?utm=1", "scroll"], 2, 2),      # same landing once folded
+        _row(["/learn/only-scroll", "scroll"], 1, 1),  # a landing with no other event row
+    ]
+    rc, out = run(monkeypatch, capsys, Fake(rows, split_rows=SPLITS_OK), "--journeys")
+    by = {(r["landing"], r["event"]): r for r in out["rows"]}
+    assert by[("/learn/x", "scroll")] == {
+        "landing": "/learn/x", "event": "scroll", "sessions": 7, "event_count": 9}
+    assert ("/learn/x/", "scroll") not in by
+    assert out["event_totals"]["scroll"] == 10
+    assert out["landing_count"] == 5      # the 3 of A_ROWS plus /learn/x and /learn/only-scroll
+
+
+def test_the_unknown_since_note_names_every_undated_event(monkeypatch, capsys):
+    rc, out = run(monkeypatch, capsys, Fake(A_ROWS, split_rows=SPLITS_OK), "--journeys")
+    note = out["coverage_note"]
+    undated = [e for e, v in out["events"].items() if v["since"] is None]
+    assert "scroll" in undated and "tool_submitted" in undated
+    segment = note.split("events with since null have no verified start date here (", 1)[1]
+    segment = segment.split(")", 1)[0]
+    assert all(e in segment for e in undated)
+    assert "not a measurement" in note

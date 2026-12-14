@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-11T13:38:13Z)
+# Lessons — last 30 days (generated 2026-12-14T01:12:37Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,34 +10,32 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **copy** — 4 QA FAIL(s): #960, #1000, #1077, #1590
+- **copy** — 3 QA FAIL(s): #1000, #1077, #1590
 - **grounding** — 16 QA FAIL(s): #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 5 QA FAIL(s): #1057, #1150, #1511, #1708
-- **regression** — 15 QA FAIL(s): #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708
+- **regression** — 16 QA FAIL(s): #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708, #1838
 - **security** — 6 QA FAIL(s): #1000, #1150, #1162, #1167, #1169
-- **tests** — 14 QA FAIL(s): #913, #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212
-- **tokens** — 5 QA FAIL(s): #913, #1000, #1105, #1173, #1210
+- **tests** — 14 QA FAIL(s): #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212, #1836, #1838
+- **tokens** — 4 QA FAIL(s): #1000, #1105, #1173, #1210
 
 ## Why cycles stood down (last 7 days): act on these
 
-19 stand-down comments; reasons: already delivered 14, fails the evidence check 2, needs a workflow edit 2, other 1
-- #1107: 9 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
+12 stand-down comments; reasons: already delivered 6, fails the evidence check 2, other 2, needs a workflow edit 1, needs the owner 1
+- #1133: 3 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 57
+- QA FAIL verdicts: 55
 - reverted commits on main: 0
-- failed verify-production runs: 12
-- ops findings now: 1
-  - [amber] cycle-tokens: Claude tokens per merged PR rose 53% in 7d
+- failed verify-production runs: 10
+- ops findings now: 0
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 28, UNSCOREABLE 5
+counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 14, PENDING 26, UNSCOREABLE 5
 - #276: OTHER — BAR MET, not attributable to the CTA
-- #311: MISS — MISS
 - #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
@@ -46,9 +44,8 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 28, UNSCOREABLE 5
 - #553: HIT — HIT on the number, weakly attributable
 - #570: HIT — HIT on the presence test; the "received a click" denominator is unmeasured
 - #685: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — and not a pass
-- #735: PENDING — pending — scoreable from 2026-12-12
+- #735: OTHER — MET — the tag no longer boots on admin pages
 - #782: OTHER — MET
-- #835: PENDING — pending — scoreable from 2026-12-14
 - #843: UNSCOREABLE — not scoreable from GA4/GSC
 - #1017: PENDING — pending — scoreable from 2026-12-26
 - #1065: PENDING — pending — scoreable from 2026-12-20
@@ -73,6 +70,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 12, PENDING 28, UNSCOREABLE 5
 - #1325: PENDING — pending — scoreable from 2026-12-22
 - #1336: PENDING — pending — scoreable from 2026-12-22
 - #1400: OTHER — delivered; re-crawl of the ten largest pages is 6 of 10 on the 2026-11-26 capture
+- #1408: OTHER — MET
 - #1409: OTHER — MET
 - #1411: PENDING — pending — scoreable from 2026-12-24
 - #1416: PENDING — pending — scoreable from 2026-12-24

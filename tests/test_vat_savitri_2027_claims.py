@@ -32,6 +32,10 @@ absence is against knowledge/*.md only, not against the seven books. So any stor
 region, benefit and time window is banned from the page and its registry entry; template and registry
 text are scanned separately. `muhurat` appears nowhere on the page, not even in a denial.
 
+Slice 9 (Ganga Dussehra 2027) appended one dateless sentence to this page's closing callout, after the
+Akshaya one (`_GANGA_SENTENCE`); it is pinned once, in position, with no digit date, and its link is added
+to the href set. Nothing in the banned scan was loosened for it: it trips no regex, so it is not stripped.
+
 Date source (Drik Panchang, New Delhi (NCT), IST, geoname-id 1261481): Vat Savitri Vrat, Friday 4 June 2027,
 printed against 'Jyeshtha, Krishna Amavasya'; Shani Jayanti the same day. Read 2026-12-11 (astro-auditor,
 WebFetch summaries, not raw HTML) at
@@ -129,6 +133,8 @@ _REGIONAL = ("If your family or region keeps the day on another date, follow you
              "this page gives the New Delhi date Drik prints.")
 _AKSHAYA_SENTENCE = ('For the third tithi of the previous bright fortnight, read '
                      '<a href="/learn/akshaya-tritiya-2027/">Akshaya Tritiya 2027</a>.')
+_GANGA_SENTENCE = ('For the tenth tithi of the next bright fortnight, read '
+                   '<a href="/learn/ganga-dussehra-2027/">Ganga Dussehra 2027</a>.')
 # Pinned count of the exact festival name in the body: the callout and the first paragraph under the first
 # heading. The rendered <article> carries the same two (the registry title and FAQ render outside it, into
 # the JSON-LD), so a stray third mention in the body turns the test red.
@@ -572,12 +578,13 @@ def test_vs_faqs_state_the_registry_date_and_the_no_window_answer():
 
 def test_vs_page_links_the_hub_the_panchang_and_akshaya_and_nothing_electional(client):
     html = _article_element(_page(client))
-    for href in ("/festivals", "/panchang", "/learn/akshaya-tritiya-2027/"):
+    for href in ("/festivals", "/panchang", "/learn/akshaya-tritiya-2027/", "/learn/ganga-dussehra-2027/"):
         assert f'href="{href}"' in html
     # The closing link is on dateless words, the same shape as Akshaya -> Hanuman.
     assert _AKSHAYA_SENTENCE in _template_source()
     # Not an electional or a graha page: no finder, no remedies, no Saturn or Mars page.
-    assert set(re.findall(r'href="(/[^"]*)"', html)) == {"/festivals", "/panchang", "/learn/akshaya-tritiya-2027/"}
+    assert set(re.findall(r'href="(/[^"]*)"', html)) == {
+        "/festivals", "/panchang", "/learn/akshaya-tritiya-2027/", "/learn/ganga-dussehra-2027/"}
     lowered = html.lower()
     for word in ("vivah", "muhurat", "remed", "saturn", "mars", "manglik", "abujha"):
         assert word not in lowered, word
@@ -590,6 +597,16 @@ def test_vs_akshaya_page_links_to_this_one_on_words():
     assert src.count(sentence) == 1
     # The appended sentence must not disturb what the Akshaya page's own tests pin: no digit date.
     assert not re.search(r"\d{1,2} (May|June)", sentence)
+
+
+def test_vs_page_links_ganga_dussehra_on_words():
+    src = _template_source()
+    assert src.count(_GANGA_SENTENCE) == 1
+    # Same paragraph, directly after the Akshaya sentence, so the closing callout reads in date order.
+    assert f"{_AKSHAYA_SENTENCE} {_GANGA_SENTENCE}</p>" in src
+    # Dateless: no digit but the year in the link text, and no digit date for the next fortnight.
+    assert not re.search(r"\d", _GANGA_SENTENCE.replace("2027", "").replace("-", ""))
+    assert not re.search(r"\d{1,2} June", _GANGA_SENTENCE)
 
 
 def test_vs_the_page_has_its_hero_on_disk_and_references_it(client):

@@ -771,7 +771,7 @@ ARTICLES: tuple[Article, ...] = (
             '• Rao (Lessons, held) teaches Kala Sarpa as a yoga, calls it highly problematic, and says it usually works to about age 40; BPHS, Phaladeepika etc. are not held, so their silence is unverified\n'
             '• Modern astrologers report themes: obstacles despite effort, career struggles, ancestral karmic burden\n'
             '• Healthy scepticism recommended — do not accept an expensive puja on the strength of Kaal Sarp alone\n'
-            '• Safe remedies (if you feel it applies): Kaal Bhairava worship, Nag Panchami observance, ancestral tarpan'
+            '• Customs some people add (we cite no source that they affect it): Kaal Bhairava worship, Nag Panchami observance, ancestral tarpan'
         ),
         qa_status="qa-passed", qa_date="2026-07-30",
     ),
@@ -2999,7 +2999,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {"q": "How much does Trimbakeshwar Kaal Sarp Puja cost?", "a": "We hold no source for what a Trimbakeshwar puja should cost, so we give no figure. In our view an urgent demand for a large sum is a reason for caution. Go through the temple trust, not touts approaching at the town."},
             {"q": "Is Kaal Sarp Dosh really that serious?", "a": "It's real when all 7 planets are truly between Rahu and Ketu on one semicircle. Check your chart with our free /kaal-sarp-check tool first. Rao, whom we hold, calls the pattern highly problematic and says it usually works to about age 40; it is a specific pattern with named 12 types (Anant, Kulik, Padma, etc.) each with distinct life themes."},
-            {"q": "When is Nag Panchami?", "a": "5th day of the bright half of Shravana month (typically August). Traditional annual serpent-worship day, widely kept for KSD. Fast during the day, offer milk to serpent images at temple, perform Nag Devata puja."},
+            {"q": "When is Nag Panchami?", "a": "5th day of the bright half of Shravana month (typically August). Traditional annual serpent-worship day. Some add it to Kaal Sarp remedies as a custom; we cite no source for that tie. Fast during the day, offer milk to serpent images at temple, perform Nag Devata puja."},
             {"q": "Can I do KSD remedy at home instead of Trimbakeshwar?", "a": "Yes. Regular worship of Rahu's and Ketu's deities (Durga or Narasimha, Ganesha), Nag Panchami observance, silver serpent offering, and Rahu+Ketu Beej mantras done consistently at home are the accessible starting point; Monday Shiva visits are a devotional tradition you may add. We cite no source for any rule on when a Trimbakeshwar pilgrimage is needed; if you choose to go, give it the time to do it well."},
         ),
         llm_summary=(
@@ -3464,6 +3464,134 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "Does this page give a time window for any rite?",
                 "a": "No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="ganga-dussehra-2027",
+        title="Ganga Dussehra 2027: Date, How It Is Reckoned, How It Is Kept",
+        summary="Ganga Dussehra 2027 is on Sunday, 13 June 2027 (Drik Panchang, New Delhi), Jyeshtha Shukla Dashami. This page states the date, how it is reckoned, which day the Dashami belongs to, when it runs by this site's ephemeris and how the day is kept, with no time window for any rite.",
+        seo_title="Ganga Dussehra 2027: Date, 13 June",
+        seo_description="Ganga Dussehra 2027 is on Sunday, 13 June (Drik Panchang, New Delhi), Jyeshtha Shukla Dashami. How the date is reckoned and how the day is kept.",
+        category="Life Questions",
+        hero_image="/static/learn/ganga-dussehra-2027/hero.svg",
+        read_time="4 min",
+        last_updated="2026-12",
+        related=("vat-savitri-2027", "akshaya-tritiya-2027", "hanuman-jayanti-2027"),
+        faqs=(
+            {
+                "q": "When is Ganga Dussehra in 2027?",
+                "a": "Ganga Dussehra 2027 is on Sunday, 13 June 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Jyeshtha, Shukla Dashami; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+            },
+            {
+                "q": "Which day is the Dashami day in 2027?",
+                "a": "Sunday. By this site's ephemeris the Dashami begins in the early hours of Sunday and ends just after 2 am on Monday (computed here, not Drik Panchang's). It is running at Sunday's sunrise, and at neither Saturday's nor Monday's.",
+            },
+            {
+                "q": "Can one Dashami touch two days?",
+                "a": "Yes, a tithi can span two civil days. This Dashami begins on Sunday before sunrise and ends on Monday, so it touches both; this site gives the day on which it is running at sunrise, which is Sunday; a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "Does this page give a time window for any rite?",
+                "a": "No. This site has no sourced time window for any rite, so none is given. The only clock times here are computed on this site; a local panchang for your city is the place to read a time.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="devshayani-ekadashi-2027",
+        title="Devshayani Ekadashi 2027: Date, How It Is Reckoned, Chaturmas",
+        summary="Devshayani Ekadashi 2027 is on Wednesday, 14 July 2027 (Drik Panchang, New Delhi), Ashadha Shukla Ekadashi. This page states the date, how it is reckoned, which day the Ekadashi belongs to when it spans two, and what this site does and does not say about Chaturmas, with no clock time and no window for any rite.",
+        seo_title="Devshayani Ekadashi 2027: Date, 14 July",
+        seo_description="Devshayani Ekadashi 2027 is on Wednesday, 14 July (Drik Panchang, New Delhi), Ashadha Shukla Ekadashi. How the date is reckoned, and Chaturmas.",
+        category="Life Questions",
+        hero_image="/static/learn/devshayani-ekadashi-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("ganga-dussehra-2027", "vivah-muhurat-2027", "griha-pravesh-muhurat-2026-2027"),
+        faqs=(
+            {
+                "q": "When is Devshayani Ekadashi in 2027?",
+                "a": "Devshayani Ekadashi 2027 is on Wednesday, 14 July 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Ashadha, Shukla Ekadashi; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+            },
+            {
+                "q": "Which day is the Ekadashi day in 2027, Tuesday or Wednesday?",
+                "a": "Wednesday. By this site's ephemeris the Ekadashi begins just after noon on Tuesday and ends in the early afternoon on Wednesday (computed here, not taken from Drik Panchang). It is running at Wednesday's sunrise, and at neither Tuesday's nor Thursday's.",
+            },
+            {
+                "q": "Does the Dwadashi touch Thursday?",
+                "a": "Dwadashi, the twelfth tithi, is the one running at Thursday's sunrise. The Ekadashi has ended before then, so by the sunrise rule Thursday does not carry it; this site names no clock time, and a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. On Chaturmas it says only that this site has not found a rule in the books it holds, and follows the custom that the pause is lifted at Devuthani Ekadashi.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="raksha-bandhan-2027",
+        title="Raksha Bandhan 2027: Date, How It Is Reckoned, Which Day",
+        summary="Raksha Bandhan 2027 is on Tuesday, 17 August 2027 (Drik Panchang, New Delhi), Shravana Shukla Purnima. This page states the date, how it is reckoned, and which day the Purnima belongs to when it spans two, with no clock time and no window for any rite.",
+        seo_title="Raksha Bandhan 2027: Date, 17 August",
+        seo_description="Raksha Bandhan 2027 is on Tuesday, 17 August (Drik Panchang, New Delhi), Shravana Shukla Purnima. How the date is reckoned, and which day it is.",
+        category="Life Questions",
+        hero_image="/static/learn/raksha-bandhan-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("devshayani-ekadashi-2027", "ganga-dussehra-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Raksha Bandhan in 2027?",
+                "a": "Raksha Bandhan 2027 is on Tuesday, 17 August 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Shravana, Shukla Purnima; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+            },
+            {
+                "q": "Which day is the Purnima day in 2027, Monday or Tuesday?",
+                "a": "Tuesday. By this site's ephemeris the Purnima begins in the late morning on Monday and ends in the early afternoon on Tuesday (computed here, not taken from Drik Panchang). It is running at Tuesday's sunrise, and at neither Monday's nor Wednesday's.",
+            },
+            {
+                "q": "What is the tithi at Wednesday's sunrise?",
+                "a": "The first tithi of the waning fortnight. The Purnima has ended before then, so by the sunrise rule Wednesday does not carry it; this site names no clock time, and a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. The date is Drik Panchang's for New Delhi, and the Purnima start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="ganesh-chaturthi-2027",
+        title="Ganesh Chaturthi 2027: Date, How It Is Reckoned, Which Day",
+        summary="Ganesh Chaturthi 2027 is on Saturday, 4 September 2027 (Drik Panchang, New Delhi), Bhadrapada Shukla Chaturthi. This page states the date, how it is reckoned, and which day the Chaturthi belongs to when it spans two, with no clock time and no window for any rite.",
+        seo_title="Ganesh Chaturthi 2027: Date, 4 September",
+        seo_description="Ganesh Chaturthi 2027 is on Saturday, 4 September (Drik Panchang, New Delhi), Bhadrapada Shukla Chaturthi. How the date is reckoned, and which day it is.",
+        category="Life Questions",
+        hero_image="/static/learn/ganesh-chaturthi-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("raksha-bandhan-2027", "devshayani-ekadashi-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Ganesh Chaturthi in 2027?",
+                "a": "Ganesh Chaturthi 2027 is on Saturday, 4 September 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Bhadrapada, Shukla Chaturthi; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+            },
+            {
+                "q": "Which day is the Chaturthi day in 2027, Friday or Saturday?",
+                "a": "Saturday. By this site's ephemeris the Chaturthi begins in the afternoon on Friday and ends a little after noon on Saturday (computed here, not taken from Drik Panchang). It is running at Saturday's sunrise, and at neither Friday's nor Sunday's.",
+            },
+            {
+                "q": "What is the tithi at Sunday's sunrise?",
+                "a": "Panchami. The Chaturthi has ended before then, so by the sunrise rule Sunday does not carry it; this site names no clock time, and a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. The date is Drik Panchang's for New Delhi, and the Chaturthi start and end are this site's own computation, given in words.",
             },
         ),
         llm_summary="",

@@ -184,6 +184,11 @@ def _organic(ops: dict, links) -> dict:
               "results, summed over 7 days.", href=_link(links, "analytics"),
               link_text="Open Traffic", note="not attributed to any agent")
     counts, skipped = _daily((ops.get("traffic") or {}).get("gsc_rows"), "clicks")
+    # ops_data._traffic_view hands over rows already stripped of non-dicts, so those rows
+    # are counted there and added back here (#1560). Anything but a whole count adds nothing.
+    tr = ops.get("traffic")
+    if isinstance(tr, dict):
+        skipped += _int(tr.get("gsc_dropped")) or 0
     if not counts:
         return _metric("organic", "Organic search clicks", state="unavailable",
                        n_text="unavailable: gsc-daily.json not read or empty", **kw)
