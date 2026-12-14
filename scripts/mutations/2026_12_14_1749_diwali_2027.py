@@ -12,8 +12,9 @@ registry copy reused, the FAQ and SEO copy, the hero, the LLM path opened, an ou
 given a digit date) and names the test in tests/test_diwali_2027_claims.py that must go red. Written with the page
 so the gate is proven able to fail, not assumed.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor
-(the Ganesh Chaturthi file's row ends at this slug instead). The inbound sentence on the Ganesh Chaturthi page is
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Gita Jayanti
+entry now follows it and owns that anchor, so this row ends at that slug instead (the Ganesh Chaturthi file's row ends
+at this slug). The inbound sentence on the Ganesh Chaturthi page is
 pinned by test_dw_ganesh_chaturthi_page_links_to_this_one_on_words and by the widened href pin in
 test_gc_page_links_the_hub_the_panchang_and_raksha_bandhan_and_nothing_electional, and has rows here for both. The
 festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file (#1764)."""
@@ -467,7 +468,7 @@ MUTATIONS = [
      _CARD),
     ("#1749 diwali: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Diwali 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"gita-jayanti-2026\"",
+     "        llm_summary=\"Keypoints:\\n• Diwali 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"gita-jayanti-2026\"",
      _LLM),
 ]

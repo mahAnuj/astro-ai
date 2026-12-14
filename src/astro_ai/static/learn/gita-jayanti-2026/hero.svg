@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gita Jayanti 2026: eleven small dots evenly spaced round a dark disc, the eleventh drawn larger and in gold,
+     the Ekadashi being the eleventh tithi of the waxing fortnight. The disc carries nothing: no figure, no text.
+     Purely illustrative: it states no date, time or verdict. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title-gj26 desc-gj26" aria-label="Gita Jayanti 2026 — eleven dots around a dark disc">
+  <title id="title-gj26">Gita Jayanti 2026</title>
+  <desc id="desc-gj26">Eleven dots spaced evenly round a plain dark disc, the last of them larger and gold.</desc>
+  <defs>
+    <radialGradient id="aura-gj26" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#FAF6EF" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F1E7D8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FAF6EF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="night-gj26" cx="0.5" cy="0.6" r="0.65">
+      <stop offset="0%" stop-color="#2a2038"/>
+      <stop offset="100%" stop-color="#140F1C"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="160" cy="160" r="150" fill="url(#aura-gj26)"/>
+
+  <!-- Dark disc -->
+  <circle cx="160" cy="160" r="94" fill="url(#night-gj26)"/>
+  <circle cx="160" cy="160" r="94" fill="none" stroke="#C8A44D" stroke-width="2" opacity="0.8"/>
+
+  <!-- Ten dots -->
+  <g fill="#9E2B25" opacity="0.55">
+    <circle cx="160.0" cy="48.0" r="2.2"/>
+    <circle cx="220.6" cy="65.8" r="2.2"/>
+    <circle cx="261.9" cy="113.5" r="2.2"/>
+    <circle cx="270.9" cy="175.9" r="2.2"/>
+    <circle cx="244.6" cy="233.3" r="2.2"/>
+    <circle cx="191.6" cy="267.5" r="2.2"/>
+    <circle cx="128.4" cy="267.5" r="2.2"/>
+    <circle cx="75.4" cy="233.3" r="2.2"/>
+    <circle cx="49.1" cy="175.9" r="2.2"/>
+    <circle cx="58.1" cy="113.5" r="2.2"/>
+  </g>
+
+  <!-- The eleventh dot -->
+  <circle cx="99.4" cy="65.8" r="4.5" fill="#C8A44D"/>
+</svg>
