@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-14T01:12:37Z)
+# Lessons — last 30 days (generated 2026-12-14T02:43:29Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -34,9 +34,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 14, PENDING 26, UNSCOREABLE 5
-- #276: OTHER — BAR MET, not attributable to the CTA
-- #329: UNSCOREABLE — UNSCOREABLE at this traffic: 3 vs 10
+counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 13, PENDING 26, UNSCOREABLE 4
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
