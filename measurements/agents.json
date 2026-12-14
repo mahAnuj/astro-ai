@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T23:40:06Z",
+  "generated_at": "2026-12-14T01:05:25Z",
   "repo": "mahAnuj/astro-ai",
   "window_days": 30,
   "loops": [
@@ -10,7 +10,7 @@
         "00 20 * * 4"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
+      "schedule_since": "2026-12-14T00:22:25Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -26,7 +26,7 @@
         "00 20 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
+      "schedule_since": "2026-12-14T00:22:25Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -42,7 +42,7 @@
         "00 19 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
+      "schedule_since": "2026-12-14T00:22:25Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -59,14 +59,14 @@
         "23 09 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
-      "slots_due": 1,
-      "runs_scheduled": 24,
+      "schedule_since": "2026-12-14T00:22:25Z",
+      "slots_due": 0,
+      "runs_scheduled": 25,
       "runs_total": 100,
-      "last_run": "2026-12-13T23:38:51Z",
+      "last_run": "2026-12-14T01:04:06Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
-      "verdict": "ok"
+      "verdict": "not-due-yet"
     },
     {
       "workflow": "agent-merge.yml",
@@ -77,7 +77,7 @@
       "slots_due": null,
       "runs_scheduled": 2,
       "runs_total": 100,
-      "last_run": "2026-12-13T23:39:23Z",
+      "last_run": "2026-12-14T00:59:43Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -89,10 +89,10 @@
         "00 17 * * 0"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
+      "schedule_since": "2026-12-14T00:22:25Z",
       "slots_due": 0,
       "runs_scheduled": 4,
-      "runs_total": 70,
+      "runs_total": 67,
       "last_run": "2026-12-11T18:35:22Z",
       "last_conclusion": "success",
       "last_run_health": "green",
@@ -107,7 +107,7 @@
       "slots_due": null,
       "runs_scheduled": 1,
       "runs_total": 100,
-      "last_run": "2026-12-13T23:39:40Z",
+      "last_run": "2026-12-14T00:59:47Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "on-demand"
@@ -119,7 +119,7 @@
         "00 19 * * 3"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
+      "schedule_since": "2026-12-14T00:22:25Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -135,11 +135,11 @@
       "cadence_error": "only a fixed minute and hour are supported: '0 9,15 * * *'",
       "schedule_since": null,
       "slots_due": null,
-      "runs_scheduled": 14,
+      "runs_scheduled": 15,
       "runs_total": 100,
-      "last_run": "2026-12-13T23:38:51Z",
-      "last_conclusion": "in_progress",
-      "last_run_health": "running",
+      "last_run": "2026-12-14T00:35:30Z",
+      "last_conclusion": "success",
+      "last_run_health": "green",
       "verdict": "on-demand"
     },
     {
@@ -151,7 +151,7 @@
         "23 15 * * 0"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
+      "schedule_since": "2026-12-14T00:22:25Z",
       "slots_due": 0,
       "runs_scheduled": 11,
       "runs_total": 13,
@@ -172,14 +172,14 @@
         "00 19 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
-      "slots_due": 1,
-      "runs_scheduled": 49,
+      "schedule_since": "2026-12-14T00:22:25Z",
+      "slots_due": 0,
+      "runs_scheduled": 48,
       "runs_total": 100,
-      "last_run": "2026-12-13T22:34:10Z",
+      "last_run": "2026-12-13T23:48:43Z",
       "last_conclusion": "success",
       "last_run_health": "green",
-      "verdict": "ok"
+      "verdict": "not-due-yet"
     },
     {
       "workflow": "close-on-evidence.yml",
@@ -190,7 +190,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-13T19:07:05Z",
+      "last_run": "2026-12-14T00:28:38Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -202,7 +202,7 @@
         "30 03 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
+      "schedule_since": "2026-12-14T00:22:25Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -220,7 +220,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-13T19:01:02Z",
+      "last_run": "2026-12-14T00:22:33Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -232,14 +232,14 @@
         "47 20 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
-      "slots_due": 1,
-      "runs_scheduled": 3,
+      "schedule_since": "2026-12-14T00:22:25Z",
+      "slots_due": 0,
+      "runs_scheduled": 2,
       "runs_total": 100,
-      "last_run": "2026-12-13T23:38:30Z",
-      "last_conclusion": "in_progress",
-      "last_run_health": "running",
-      "verdict": "ok"
+      "last_run": "2026-12-14T00:22:31Z",
+      "last_conclusion": "success",
+      "last_run_health": "green",
+      "verdict": "not-due-yet"
     },
     {
       "workflow": "qa-on-green.yml",
@@ -250,7 +250,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-13T19:00:43Z",
+      "last_run": "2026-12-13T23:53:43Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -262,10 +262,10 @@
         "17 06 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
+      "schedule_since": "2026-12-14T00:22:25Z",
       "slots_due": 0,
-      "runs_scheduled": 29,
-      "runs_total": 29,
+      "runs_scheduled": 28,
+      "runs_total": 28,
       "last_run": "2026-12-13T21:41:48Z",
       "last_conclusion": "success",
       "last_run_health": "green",
@@ -280,9 +280,9 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-13T23:38:30Z",
-      "last_conclusion": "in_progress",
-      "last_run_health": "running",
+      "last_run": "2026-12-13T23:48:16Z",
+      "last_conclusion": "success",
+      "last_run_health": "green",
       "verdict": "on-demand"
     },
     {
@@ -292,11 +292,11 @@
         "17 06 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-13T19:00:53Z",
+      "schedule_since": "2026-12-14T00:22:25Z",
       "slots_due": 0,
       "runs_scheduled": 2,
       "runs_total": 100,
-      "last_run": "2026-12-13T19:00:59Z",
+      "last_run": "2026-12-14T00:22:30Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "not-due-yet"
@@ -416,54 +416,38 @@
   ],
   "delivery": {
     "ok": true,
-    "cycles": 970,
+    "cycles": 971,
     "outcomes": {
-      "shipped": 574,
+      "shipped": 576,
       "judged": 196,
       "nothing": 174,
       "failed": 20,
       "unknown": 4,
-      "pr open": 2
+      "pr open": 1
     },
     "yield_pct": 59,
     "median_minutes": 19.6,
-    "minutes_total": 28691.2,
-    "minutes_per_shipped": 50.0
+    "minutes_total": 28702.6,
+    "minutes_per_shipped": 49.8
   },
   "agents": {
     "window_days": 30,
-    "comments_total": 3275,
-    "comments_by_agents": 1523,
-    "comments_by_automation": 1689,
+    "comments_total": 3258,
+    "comments_by_agents": 1516,
+    "comments_by_automation": 1679,
     "by_agent": {
-      "qa": 524,
-      "agent-cycle": 346,
+      "qa": 522,
+      "agent-cycle": 344,
       "architect": 57,
       "analyst": 55,
       "chief": 51,
       "project-manager": 47,
       "steward": 37,
-      "seo-growth": 2,
-      "backend-engineer": 1
+      "seo-growth": 2
     },
-    "unmatched_count": 403,
+    "unmatched_count": 401,
     "unmatched_pct": 26,
     "unmatched_sample": [
-      {
-        "issue": "970",
-        "at": "2026-11-14T00:06:47Z",
-        "head": "Landed locally and pushed as PR #977 (branch issue/970-natal-donot-phrases, commit 54ec1f9"
-      },
-      {
-        "issue": "980",
-        "at": "2026-11-14T00:32:34Z",
-        "head": "Cycle pickup (agent-cycle, 2026-11-14). Provenance: trusted (own delivery App). Premise es"
-      },
-      {
-        "issue": "980",
-        "at": "2026-11-14T00:51:46Z",
-        "head": "Landed locally and pushed as PR #981 (branch issue/980-second-marriage-classical-claim, he"
-      },
       {
         "issue": "998",
         "at": "2026-11-14T04:43:35Z",
@@ -488,11 +472,26 @@
         "issue": "1006",
         "at": "2026-11-14T05:43:22Z",
         "head": "Cycle pickup (agent-cycle, 2026-11-14). Provenance: trusted (own delivery App). Premise es"
+      },
+      {
+        "issue": "1006",
+        "at": "2026-11-14T06:22:55Z",
+        "head": "Landed as PR #1009 (branch issue/1006-kendra-neechabhanga, commit e26c17f), QA PASS at tha"
+      },
+      {
+        "issue": "1010",
+        "at": "2026-11-14T07:43:24Z",
+        "head": "**/agent-cycle QA round on PR #1011 — adopted, not rebuilt.** **Found (Step 2.5):** branc"
+      },
+      {
+        "issue": "1014",
+        "at": "2026-11-14T10:19:57Z",
+        "head": "Landed locally and pushed on `issue/1014-jupiter10th-grounding` (PR #1015, head f758d39)."
       }
     ],
     "qa": {
-      "issues_with_a_verdict": 334,
-      "issues_reaching_pass": 331,
+      "issues_with_a_verdict": 332,
+      "issues_reaching_pass": 329,
       "first_submission_failed": 38,
       "first_submission_fail_pct": 11,
       "rounds_per_issue": {
@@ -932,15 +931,6 @@
         ],
         "1841": [
           "PASS",
-          "PASS"
-        ],
-        "977": [
-          "PASS"
-        ],
-        "979": [
-          "PASS"
-        ],
-        "981": [
           "PASS"
         ],
         "968": [
@@ -1676,6 +1666,9 @@
           "PASS"
         ],
         "1865": [
+          "PASS"
+        ],
+        "1868": [
           "PASS"
         ]
       },
