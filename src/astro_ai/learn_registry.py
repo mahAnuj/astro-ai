@@ -3597,6 +3597,38 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="diwali-2027",
+        title="Diwali 2027: Date, How It Is Reckoned, Which Day",
+        summary="Diwali 2027 is on Friday, 29 October 2027 (Drik Panchang, New Delhi), the Amavasya of Ashwina by this site's amanta count. This page states the date, how it is reckoned, and which day the Amavasya belongs to when it spans two, with no clock time and no window for any rite.",
+        seo_title="Diwali 2027: Date, 29 October",
+        seo_description="Diwali 2027 is on Friday, 29 October (Drik Panchang, New Delhi), the Amavasya of Ashwina. How the date is reckoned, and which day it is.",
+        category="Life Questions",
+        hero_image="/static/learn/diwali-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("ganesh-chaturthi-2027", "raksha-bandhan-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Diwali in 2027?",
+                "a": "Diwali 2027 is on Friday, 29 October 2027, as listed by Drik Panchang for New Delhi. This site's calendar follows the amanta count and names the day Ashwina Amavasya; the purnimanta count calls the same day Kartika Amavasya.",
+            },
+            {
+                "q": "Which day is the Amavasya day in 2027, Thursday or Friday?",
+                "a": "Friday. By this site's ephemeris the Amavasya begins in the late evening on Thursday and ends in the early evening on Friday, after sunset (computed here, not taken from Drik Panchang). It is running at Friday's sunrise, and at neither Thursday's nor Saturday's.",
+            },
+            {
+                "q": "What is the tithi at Saturday's sunrise?",
+                "a": "Pratipada. The Amavasya has ended before then, so by the sunrise rule Saturday does not carry it; this site names no clock time, and a local panchang for your city is the reference for yours.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. The date is Drik Panchang's for New Delhi, and the Amavasya start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 

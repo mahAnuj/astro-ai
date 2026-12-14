@@ -11,11 +11,13 @@ reused, the FAQ and SEO copy, the hero, the LLM path opened, an outbound or inbo
 digit date) and names the test in tests/test_ganesh_chaturthi_2027_claims.py that must go red. Written with the
 page so the gate is proven able to fail, not assumed.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that
-anchor (the Raksha Bandhan file's row ends at this slug instead). The festival_registry.py rows only mutate the
-sandbox copy; the slice does not edit that file (#1764). The `\\bbhadra\\b` word-boundary change itself lives in
-the test file, which the harness does not mutate; it is pinned there by a control assertion
-(test_gc_the_bhadra_ban_matches_the_word_not_the_month) and exercised here by the "Bhadra karana" row."""
+This entry is no longer the last Article (Diwali 2027 follows it, slice 13), so its LLM-path row was re-anchored
+to end at the next Article's slug, as the Raksha Bandhan file's was; the Diwali file
+(2026_12_14_1749_diwali_2027.py) owns the `def all_articles` anchor. The slice-13 inbound sentence on this page is
+pinned by test_gc_page_links_the_hub_the_panchang_and_raksha_bandhan_and_nothing_electional and has its own rows in
+that file. The festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file
+(#1764). The `\\bbhadra\\b` word-boundary change itself lives in the test file, which the harness does
+not mutate; it is pinned there by a control assertion (test_gc_the_bhadra_ban_matches_the_word_not_the_month) and exercised here by the "Bhadra karana" row."""
 
 _T = "src/astro_ai/templates/learn/ganesh-chaturthi-2027.html"
 _RT = "src/astro_ai/templates/learn/raksha-bandhan-2027.html"
@@ -401,7 +403,7 @@ MUTATIONS = [
      _HERO),
     ("#1749 ganesh-chaturthi: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Ganesh Chaturthi 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"diwali-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Ganesh Chaturthi 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"diwali-2027\"",
      _LLM),
 ]
