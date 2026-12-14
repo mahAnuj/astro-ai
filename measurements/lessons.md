@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-14T02:43:29Z)
+# Lessons — last 30 days (generated 2026-12-14T04:40:28Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -13,7 +13,7 @@ deterministic, no LLM.
 - **copy** — 3 QA FAIL(s): #1000, #1077, #1590
 - **grounding** — 16 QA FAIL(s): #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 5 QA FAIL(s): #1057, #1150, #1511, #1708
-- **regression** — 16 QA FAIL(s): #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708, #1838
+- **regression** — 15 QA FAIL(s): #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708, #1838
 - **security** — 6 QA FAIL(s): #1000, #1150, #1162, #1167, #1169
 - **tests** — 14 QA FAIL(s): #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212, #1836, #1838
 - **tokens** — 4 QA FAIL(s): #1000, #1105, #1173, #1210
@@ -27,14 +27,14 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 55
+- QA FAIL verdicts: 53
 - reverted commits on main: 0
 - failed verify-production runs: 10
 - ops findings now: 0
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 13, PENDING 26, UNSCOREABLE 4
+counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 13, PENDING 26, UNSCOREABLE 4
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -44,6 +44,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 2, OTHER 13, PENDING 26, UNSCOREABLE 4
 - #685: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — and not a pass
 - #735: OTHER — MET — the tag no longer boots on admin pages
 - #782: OTHER — MET
+- #835: MISS — MISS on the clicks bar; position held
 - #843: UNSCOREABLE — not scoreable from GA4/GSC
 - #1017: PENDING — pending — scoreable from 2026-12-26
 - #1065: PENDING — pending — scoreable from 2026-12-20

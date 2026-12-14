@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T02:35:38Z",
+ "generated_at": "2026-12-14T04:33:16Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-14",
@@ -129,12 +129,9 @@
    "issue": 1800,
    "title": "QA follow-up: minor items from PR #1799",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1819,
-   "agents": {
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49180977443,
@@ -462,7 +459,7 @@
    "issue": 1800,
    "title": "QA follow-up: minor items from PR #1799",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1819,
    "agents": null
   },
