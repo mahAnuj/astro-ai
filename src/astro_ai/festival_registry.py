@@ -1375,23 +1375,23 @@ _DECLARED: tuple[Festival, ...] = (
         slug="gita-jayanti",
         name_en="Gita Jayanti (Mokshada Ekadashi)",
         name_hi="गीता जयन्ती / मोक्षदा एकादशी",
-        note_en="The day the Bhagavad Gita is held to have been spoken at Kurukshetra — Gita recital, and the Mokshada Ekadashi fast.",
-        note_hi="वह दिन जब कुरुक्षेत्र में भगवद्गीता का उपदेश माना जाता है — गीता पाठ और मोक्षदा एकादशी व्रत।",
+        note_en="Gita Jayanti, listed on Mokshada Ekadashi — the 11th tithi of the waxing fortnight, as Drik Panchang (New Delhi) prints the day.",
+        note_hi="गीता जयन्ती, मोक्षदा एकादशी के दिन — शुक्ल पक्ष की 11वीं तिथि, जैसा दृक पंचांग (नई दिल्ली) छापता है।",
         dates={2026: "2026-12-20", 2027: "2027-12-09", 2028: "2028-11-27"},
         rule="Margashirsha Shukla Ekadashi",
         observance_window="sunrise",
         significance=(
-            "Gita Jayanti is the day the Bhagavad Gita is held to have been spoken by "
-            "Krishna to Arjuna on the field at Kurukshetra, and it falls on the same tithi "
-            "as Mokshada Ekadashi, the eleventh of Margashirsha's bright fortnight. The "
-            "two names belong to one day, so the registry carries it as one row. Kurukshetra "
-            "marks it with a large annual festival."
+            "Gita Jayanti and Mokshada Ekadashi are two names Drik Panchang prints for one "
+            "day, so the registry carries them as one row. Ekadashi is the 11th tithi of the "
+            "Shukla (waxing) fortnight, and Drik Panchang lists this one against "
+            "Margashirsha. A tithi is a stretch in which the Moon-Sun longitude gap changes "
+            "by 12 degrees, so it can span two civil days and the same tithi can land on "
+            "different civil dates in different places; the date given is the one Drik "
+            "Panchang prints for New Delhi."
         ),
         observance=(
-            "The Ekadashi fast is kept as on any Ekadashi, with no grains or beans, and "
-            "parana the next morning. The Gita is read, in whole or in part, in homes and "
-            "temples, and at Kurukshetra and in ISKCON centres the recital and discourses "
-            "run through the day."
+            "This site holds no source for how the day is kept, so it states no rule or "
+            "custom for it; follow your family's tradition or ask your priest."
         ),
     ),
     # verified 2026-11-21 · Drik Panchang, New Delhi — year page and monthly page
@@ -1405,25 +1405,23 @@ _DECLARED: tuple[Festival, ...] = (
         slug="dattatreya-jayanti",
         name_en="Dattatreya Jayanti (Margashirsha Purnima)",
         name_hi="दत्तात्रेय जयन्ती (मार्गशीर्ष पूर्णिमा)",
-        note_en="Birth day of Dattatreya, the three-faced deity — worship and recital of the Avadhuta Gita or Guru Charitra.",
-        note_hi="त्रिमुखी देव दत्तात्रेय का जन्मदिवस — पूजन तथा अवधूत गीता या गुरुचरित्र का पाठ।",
+        note_en="Dattatreya Jayanti, listed on Margashirsha Purnima — the full-moon 15th tithi, as Drik Panchang (New Delhi) prints the day.",
+        note_hi="दत्तात्रेय जयन्ती, मार्गशीर्ष पूर्णिमा पर — पूर्णिमा शुक्ल पक्ष की 15वीं तिथि (पूर्ण चन्द्र) है, जैसा दृक पंचांग (नई दिल्ली) छापता है।",
         dates={2026: "2026-12-23", 2027: "2027-12-13", 2028: "2028-12-01"},
         rule="Margashirsha Purnima",
         observance_window="pradosh, Purnima prevailing",
         significance=(
-            "Dattatreya Jayanti is the birth day of Dattatreya, the deity tradition "
-            "describes with three faces and treats as a teacher of teachers, observed on "
-            "Margashirsha Purnima. It is kept widely in Maharashtra, Karnataka, Gujarat and "
-            "Andhra Pradesh. The day is placed by the Purnima that holds at dusk, so the "
-            "almanac date can fall on a day whose sunrise still belongs to the previous "
-            "tithi; in 2026 the Purnima begins and ends between two sunrises, and the "
-            "evening of 23 December is the one that carries it."
+            "Dattatreya Jayanti is the festival named for Dattatreya, and Drik Panchang "
+            "lists it on Margashirsha Purnima, the 15th tithi, the full moon. The row "
+            "carries one date per year, as Drik Panchang (New Delhi) prints it, and a tithi "
+            "can span two civil days. In 2026 the Purnima begins in the late morning of 23 "
+            "December and ends in the early morning of 24 December, before sunrise, so it "
+            "is running at neither day's sunrise; this site holds no source for the rule "
+            "that then chooses the day, so the 23 December date is Drik Panchang's."
         ),
         observance=(
-            "Dattatreya temples and the shrines at Ganagapur and Narasobawadi hold special "
-            "worship with kirtan at dusk. Devotees keep a fast, read the Guru Charitra or "
-            "the Avadhuta Gita, and offer the deity flowers and a lamp. A bath in a river "
-            "is customary where one is at hand."
+            "This site holds no source for how the day is kept, so it states no rule or "
+            "custom for it; follow your family's tradition or ask your priest."
         ),
     ),
 )

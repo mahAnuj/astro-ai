@@ -1,0 +1,98 @@
+"""#1879 (follow-up to #1764 / #1749 slice 14): the gita-jayanti and dattatreya-jayanti copy stops asserting what
+nothing in the corpus holds.
+
+Each row restores one pre-fix string (or deletes one kept phrase) and names the test in
+tests/test_festival_copy_1879.py that must go red. The note_en / note_hi rows are the ones that reach the rashifal
+prompt and the daily email (llm.py reads only those); the last row breaks the flattening in festivals.py that
+carries them there."""
+
+_REG = "src/astro_ai/festival_registry.py"
+_FEST = "src/astro_ai/festivals.py"
+_BANNED = "test_banned_phrases_are_absent_from_every_text_field"
+_KEPT = "test_what_each_row_still_says_is_kept"
+_SPLICE = "test_the_changed_fields_have_no_splice_and_hindi_is_devanagari"
+_FROZEN = "test_the_unchanged_date_rule_and_window_fields_stay_as_they_were"
+_TABLE = "test_the_prompt_and_email_table_carries_the_new_notes"
+
+MUTATIONS = [
+    ("#1879: gita-jayanti note_en says the Gita was spoken at Kurukshetra, with a recital and a fast, again",
+     _REG,
+     "Gita Jayanti, listed on Mokshada Ekadashi — the 11th tithi of the waxing fortnight, as Drik Panchang (New Delhi) prints the day.",
+     "The day the Bhagavad Gita is held to have been spoken at Kurukshetra — Gita recital, and the Mokshada Ekadashi fast.",
+     _BANNED),
+    ("#1879: gita-jayanti note_hi names Kurukshetra and the Gita path / vrat again",
+     _REG,
+     "गीता जयन्ती, मोक्षदा एकादशी के दिन — शुक्ल पक्ष की 11वीं तिथि, जैसा दृक पंचांग (नई दिल्ली) छापता है।",
+     "वह दिन जब कुरुक्षेत्र में भगवद्गीता का उपदेश माना जाता है — गीता पाठ और मोक्षदा एकादशी व्रत।",
+     _BANNED),
+    ("#1879: gita-jayanti significance has Krishna speaking to Arjuna at Kurukshetra again",
+     _REG,
+     "Gita Jayanti and Mokshada Ekadashi are two names Drik Panchang prints for one ",
+     "Gita Jayanti is the day Krishna spoke to Arjuna at Kurukshetra and Mokshada Ekadashi falls on one ",
+     _BANNED),
+    ("#1879: gita-jayanti observance asserts the grains-and-beans fast and parana again",
+     _REG,
+     "custom for it; follow your family's tradition or ask your priest.\"\n        ),\n    ),\n    # verified 2026-11-21",
+     "custom for it; keep the Ekadashi fast with no grains or beans, and parana next morning.\"\n        ),\n    ),\n    # verified 2026-11-21",
+     _BANNED),
+    ("#1879: gita-jayanti observance loses its 'ask your priest' pointer",
+     _REG,
+     "custom for it; follow your family's tradition or ask your priest.\"\n        ),\n    ),\n    # verified 2026-11-21",
+     "custom for it; follow your family's tradition or ask your pandit.\"\n        ),\n    ),\n    # verified 2026-11-21",
+     _KEPT),
+    ("#1879: gita-jayanti note_en loses the Drik Panchang attribution",
+     _REG,
+     "the 11th tithi of the waxing fortnight, as Drik Panchang (New Delhi) prints the day.",
+     "the 11th tithi of the waxing fortnight.",
+     _KEPT),
+    ("#1879: gita-jayanti note_hi loses its closing danda",
+     _REG,
+     "शुक्ल पक्ष की 11वीं तिथि, जैसा दृक पंचांग (नई दिल्ली) छापता है।\"",
+     "शुक्ल पक्ष की 11वीं तिथि, जैसा दृक पंचांग (नई दिल्ली) छापता है\"",
+     _SPLICE),
+    ("#1879: gita-jayanti 2027 date moves (wording-only edit must not touch the dates)",
+     _REG,
+     "dates={2026: \"2026-12-20\", 2027: \"2027-12-09\", 2028: \"2028-11-27\"}",
+     "dates={2026: \"2026-12-20\", 2027: \"2027-12-10\", 2028: \"2028-11-27\"}",
+     _FROZEN),
+    ("#1879: dattatreya-jayanti note_en says the three-faced deity and the Avadhuta Gita recital again",
+     _REG,
+     "Dattatreya Jayanti, listed on Margashirsha Purnima — the full-moon 15th tithi, as Drik Panchang (New Delhi) prints the day.",
+     "Birth day of Dattatreya, the three-faced deity — worship and recital of the Avadhuta Gita or Guru Charitra.",
+     _BANNED),
+    ("#1879: dattatreya-jayanti note_hi names the Avadhuta Gita and Gurucharitra again",
+     _REG,
+     "दत्तात्रेय जयन्ती, मार्गशीर्ष पूर्णिमा पर — पूर्णिमा शुक्ल पक्ष की 15वीं तिथि (पूर्ण चन्द्र) है, जैसा दृक पंचांग (नई दिल्ली) छापता है।",
+     "त्रिमुखी देव दत्तात्रेय का जन्मदिवस — पूजन तथा अवधूत गीता या गुरुचरित्र का पाठ।",
+     _BANNED),
+    ("#1879: dattatreya-jayanti significance has the three faces and 'teacher of teachers' again",
+     _REG,
+     "Dattatreya Jayanti is the festival named for Dattatreya, and Drik Panchang ",
+     "Dattatreya Jayanti is the birth day of Dattatreya, the three-faced teacher of teachers, and Drik Panchang ",
+     _BANNED),
+    ("#1879: dattatreya-jayanti significance says the Purnima that holds at dusk places the day again",
+     _REG,
+     "that then chooses the day, so the 23 December date is Drik Panchang's.",
+     "that then chooses the day, so the Purnima that holds at dusk places it (pradosh).",
+     _BANNED),
+    ("#1879: dattatreya-jayanti significance no longer says the Purnima misses both sunrises",
+     _REG,
+     "is running at neither day's sunrise;",
+     "is running at the sunrise;",
+     _KEPT),
+    ("#1879: dattatreya-jayanti observance asserts Ganagapur kirtan and a river bath again",
+     _REG,
+     "custom for it; follow your family's tradition or ask your priest.\"\n        ),\n    ),\n)",
+     "custom for it; the shrines at Ganagapur hold kirtan at dusk and a river bath is customary.\"\n        ),\n    ),\n)",
+     _BANNED),
+    ("#1879: dattatreya-jayanti observance loses its 'ask your priest' pointer",
+     _REG,
+     "custom for it; follow your family's tradition or ask your priest.\"\n        ),\n    ),\n)",
+     "custom for it; follow your family's tradition.\"\n        ),\n    ),\n)",
+     _KEPT),
+    ("#1879: the prompt/email table carries the Hindi note of the wrong field",
+     _FEST,
+     "\"note_hi\": _fest.note_hi,",
+     "\"note_hi\": _fest.note_en,",
+     _TABLE),
+]
