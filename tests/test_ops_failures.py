@@ -1,8 +1,8 @@
 """The Monitoring tab's failure intelligence (#1133 slice 6, step 1): `ops_failures.build`.
 
-Pure, so these call it directly. The totals are checked against the REAL committed
-measurements, recomputed here from the raw files and never from `build`'s own output; the
-degraded and hostile cases use small hand-written fixtures.
+Pure, so these call it directly. The qa, regression and workflow totals are checked against
+the REAL committed measurements, recomputed here from the raw files and never from `build`'s
+own output; the gate state and the degraded and hostile cases use small hand-written fixtures.
 """
 from __future__ import annotations
 
@@ -16,7 +16,12 @@ from astro_ai import ops_data, ops_failures as F
 ROOT = Path(__file__).resolve().parent.parent
 M = ROOT / "measurements"
 LESSONS = json.loads((M / "lessons.json").read_text())
-GATE = json.loads((M / "gate_failures.json").read_text())
+# The gate file is a snapshot of whichever PRs were open when a measurement run fired, so
+# its state (fetch_failed, red_prs) changes between runs and turned main red (#1867). Tests
+# that choose a gate state take this fixture, never the live file. fetch_failed is 0
+# deliberately: with it above 0 the gate reports logs_not_fetched, not none_red.
+GATE = {"generated_at": "2026-12-01T00:00:00Z", "open_prs": 2, "red_prs": [],
+        "logs_fetched": 2, "fetch_failed": 0, "by_test": []}
 RUNS = json.loads((M / "workflow-runs.json").read_text())
 APP30 = {"ok": True, "measured": True, "days": 30, "day": "", "errors": 12,
          "sources": [("ask", 7), ("chart:matching", 3), ("numerology:compute", 2)]}
