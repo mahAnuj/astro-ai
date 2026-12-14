@@ -1,0 +1,64 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Friday 29 October 2027 -- Drik Panchang, New Delhi, IST, read by astro-auditor 2026-12-14 as WebFetch summaries, not raw HTML
+   (Diwali on Fri 29 Oct 2027; Amavasya ends 07:05 PM). festival_registry diwali dates[2027] = 2027-10-29, rule "Kartika Amavasya
+   (purnimanta) = Ashwina Amavasya (amanta)". The registry row's own copy (note_en, significance, observance, observance_window "pradosh")
+   is NOT reused: it carries the Lakshmi Puja at pradosh, a sthir lagna, the darkest night, the story of Rama and Ayodhya and of
+   Narakasura, lamps, batasha and kheel and account books, all UNSOURCED (tracked in #1764).
+   Re-run, do not trust this line (chart._tithi_at, 0-based index: 28 Krishna Chaturdashi, 29 Amavasya, 0 Shukla Pratipada), bisected, New Delhi:
+     index 28 -> 29 on Thursday 2027-10-28 at 20:48:36 IST (start);
+     index 29 -> 0 on Friday 2027-10-29 at 19:06:35 IST (end);
+     tithi at sunrise Thursday / Friday / Saturday = 28 / 29 / 0 (sunrises 06:29:45 / 06:30:27 / 06:31:09; Friday sunset 17:39:00);
+     adhik_maas.intercalary_months(2027) == (); adhik_maas.lunar_months(2027): Ashwina 2027-10-01..2027-10-29, Kartika 2027-10-30..2027-11-28.
+   NO clock time is printed. The page says "late in the evening on Thursday" and "early in the evening on Friday, after sunset", pinned by
+   inequalities in the claims test (20:00 < start < 21:00; 18:30 < end < 19:30; end after Friday's sunset). The Thursday sentence is a
+   DISCLOSURE, not a fork: it is the auditor's verbatim sentence, and the page stays on the sunrise rule. The page names no Thursday date.
+   Corpus lines in knowledge/vedic_reference.md: the 12 degree definition L2106-2112; paksha L2118-2121; Rao Table 3, Amavasya the 30th
+   tithi (New Moon), L2144 (Rao's lord of Amavasya is NOT printable); the sunrise rule L2374-2389; amanta against purnimanta L2406-2419.
+   The festival, the month names Ashwina and Kartika as the festival's month, the neighbouring festivals (Dhanteras, Narak Chaturdashi,
+   Govardhan Puja, Bhai Dooj) and every rite are ABSENT from knowledge/*.md (data/ was absent on the audit runner and on this one, so the
+   absence is against knowledge/*.md only). #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Diwali 2027 is on <strong>Friday, 29 October 2027 (Drik Panchang, New Delhi)</strong>, the Amavasya of Ashwina by this site&rsquo;s amanta count. This page gives the date, how it is reckoned, and which day the Amavasya belongs to.</p>
+  <p>It gives no clock time and no time window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Diwali is on <strong>Friday, 29 October 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>The sunrise rule explained below gives the same Friday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Amavasya is the 30th tithi of the lunar month, the new moon, and the last tithi of the waning, Krishna paksha, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Thursday&rsquo;s sunrise is Chaturdashi, at Friday&rsquo;s sunrise it is Amavasya, and at Saturday&rsquo;s sunrise it is Pratipada.</p>
+
+<p>This site&rsquo;s ephemeris reads the Amavasya as beginning in the late evening on Thursday and ending in the early evening on Friday, after sunset. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>So the Amavasya began after Thursday&rsquo;s sunrise, was running at Friday&rsquo;s, and had ended before Saturday&rsquo;s; Friday is the only day on which it is running at sunrise.</p>
+
+<p>The Amavasya also begins on Thursday, late in the evening, after sunset; this page uses the sunrise rule and no other.</p>
+
+<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon, so the day is Ashwina Amavasya. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight; that count calls the same day Kartika Amavasya. This page follows the amanta count.</p>
+
+<h2>The days around it</h2>
+
+<p>Dhanteras and Narak Chaturdashi come before this day, and Govardhan Puja and Bhai Dooj come after it; this page gives no date for any of them.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. It does not say which hours of Thursday or Friday suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Amavasya start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>. For the Chaturthi of the month before, read <a href="/learn/ganesh-chaturthi-2027/">Ganesh Chaturthi 2027</a>.</p>
+</div>
+
+{% endblock %}
