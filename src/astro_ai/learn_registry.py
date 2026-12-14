@@ -3661,6 +3661,34 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="dattatreya-jayanti-2026",
+        title="Dattatreya Jayanti 2026: Date, How It Is Reckoned, Which Day",
+        summary="Dattatreya Jayanti 2026 is on Wednesday, 23 December 2026 (Drik Panchang, New Delhi), against a Purnima. This page states the date, how it is reckoned, and why this site's sunrise rule does not place the day, with no clock time and no time window.",
+        seo_title="Dattatreya Jayanti 2026: Date, 23 December",
+        seo_description="Dattatreya Jayanti 2026 is on Wednesday, 23 December (Drik Panchang, New Delhi), against a Purnima. How the date is reckoned and which day it belongs to.",
+        category="Life Questions",
+        hero_image="/static/learn/dattatreya-jayanti-2026/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("gita-jayanti-2026", "diwali-muhurat-2026", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Dattatreya Jayanti in 2026?",
+                "a": "Drik Panchang (New Delhi) prints Dattatreya Jayanti on Wednesday, 23 December 2026, against a Purnima.",
+            },
+            {
+                "q": "Which day is the Purnima day in 2026, Wednesday or Thursday?",
+                "a": "For New Delhi, this Purnima begins late on Wednesday morning, after sunrise, and ends early on Thursday morning, before sunrise. This window is computed on this site, not taken from Drik Panchang, and another almanac may differ by a few minutes. No sunrise in New Delhi falls inside this Purnima, because it begins after Wednesday's sunrise and ends before Thursday's, so this site's sunrise rule does not place the day, and 23 December is Drik Panchang's date, not one this site derives.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not give a clock time, a time window or a way of keeping the day, and it tells no story of it. This site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Purnima start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 

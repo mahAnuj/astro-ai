@@ -1,0 +1,68 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Wednesday 23 December 2026 -- Drik Panchang, New Delhi, IST. Drik was NOT re-read on 2026-12-14 (the fetch returned 404), so the
+   date rests on: (a) the festival_registry comment of the 2026-11-21 Drik reading (year page and monthly page, "Dattatreya Jayanti",
+   Margashirsha Purnima); (b) this site's own Swiss Ephemeris computation below; (c) tests/festival_dates_expected.json. festival_registry
+   dattatreya-jayanti dates[2026] = 2026-12-23, rule "Margashirsha Purnima". The registry row's own copy (note_en, significance,
+   observance_window "pradosh, Purnima prevailing", note_hi) is NOT reused: it names the deity, a pradosh window and a day-choosing rule.
+   lunar_dates.shukla_tithi_date(2026, "Margashirsha", 15) returns 2026-12-23 through an unsourced gap convention; it is deliberately NOT
+   asserted anywhere on this page or in its test (see docs/decisions/2026-12-14-1749-dattatreya-jayanti-2026.md).
+   Re-run, do not trust this line (chart._tithi_at, 0-based Shukla index: 12 Trayodashi, 13 Chaturdashi, 14 Purnima; index 15 is Krishna
+   Pratipada), bisected, New Delhi, Lahiri:
+     Purnima (index 13 -> 14) begins Wednesday 2026-12-23 at 10:47:38 IST;
+     Purnima (index 14 -> 15) ends Thursday 2026-12-24 at 06:58:17 IST;
+     tithi at sunrise Tuesday / Wednesday / Thursday = 12 / 13 / 15 (sunrises 07:09:44 / 07:10:13 / 07:10:41); NO sunrise falls inside the
+     Purnima, and it ends 12m24s (743.7 s) before Thursday's sunrise;
+     at Dibrugarh (27.4728, 94.9120) Thursday's sunrise is 05:57 and the tithi at it is index 14, Purnima running: the page prints NO city.
+   NO clock time is printed and no quantity. The page says "late on Wednesday morning, after sunrise" and "early on Thursday morning,
+   before sunrise", pinned by inequalities in the claims test. The only December digit date on the page is 23.
+   Corpus lines in knowledge/vedic_reference.md: the 12 degree definition L2106-2112; paksha L2118-2121; Rao Table 3, Purnima the 15th tithi
+   (Full Moon), L2143 (no lord is printable); the sunrise rule and a tithi spanning two civil days L2374-2389; different dates in
+   different places L2395-2396; amanta against purnimanta L2406-2419. Dattatreya Jayanti as a festival, Margashirsha as its month and every
+   rite are ABSENT from knowledge/*.md (data/ was absent on the audit runner and on this one, so the absence is against knowledge/*.md only).
+   FORBIDDEN here (auditor ruling 2026-12-14): the story, the deity's form or lineage, the guru and Jupiter claims, the meaning of Jayanti,
+   any rite, fast, bath, kirtan, vrata, puja time or charity, pradosh, sunset, dusk, evening-as-rule, a begin-day or gap convention, kshaya,
+   vriddhi, madhyahna, "most of Wednesday", "every almanac agrees", clock times and durations, any December date but 23, any year but
+   2026, Gita Jayanti and every neighbouring festival, Agrahayana and Pausha, a city list. Never say the sunrise rule picks Wednesday or
+   Thursday for Delhi, and never say this site computes 23 December. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Drik Panchang (New Delhi) prints Dattatreya Jayanti on Wednesday, 23 December 2026, against Margashirsha Purnima.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise for your city and any date you choose.</p>
+</div>
+
+<h2>What a tithi is</h2>
+
+<p>Purnima is the 15th tithi, the full moon, and the last tithi of the waxing (Shukla) fortnight.</p>
+
+<p>A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days.</p>
+
+<h2>This year&rsquo;s Purnima</h2>
+
+<p>For New Delhi, this Purnima begins late on Wednesday morning, after sunrise, and ends early on Thursday morning, before sunrise. This window is computed on this site, not taken from Drik Panchang, and another almanac may differ by a few minutes.</p>
+
+<p>No sunrise in New Delhi falls inside this Purnima, because it begins after Wednesday&rsquo;s sunrise and ends before Thursday&rsquo;s, so this site&rsquo;s sunrise rule does not place the day, and 23 December is Drik Panchang&rsquo;s date, not one this site derives.</p>
+
+<p>At Wednesday&rsquo;s sunrise the tithi is Chaturdashi; at Thursday&rsquo;s it is Pratipada of the waning fortnight.</p>
+
+<p>A tithi begins and ends at the same instant everywhere, but the sunrise that picks its day is local, so where the sun rises early enough on Thursday to fall inside this Purnima, the sunrise rule itself gives Thursday; this page is for New Delhi.</p>
+
+<h2>Which month</h2>
+
+<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries the same month name under both counts, so Margashirsha Purnima is the same tithi under either; this page follows the amanta count.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a clock time, a time window or a way of keeping the day, and it tells no story of it. This site has no sourced statement of any of these. The date is Drik Panchang&rsquo;s for New Delhi, and the Purnima start and end are this site&rsquo;s own computation, given in words. The page carries 2026 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}
