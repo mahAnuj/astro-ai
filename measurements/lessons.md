@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-14T04:40:28Z)
+# Lessons — last 30 days (generated 2026-12-14T06:40:13Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,13 +10,13 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **copy** — 3 QA FAIL(s): #1000, #1077, #1590
+- **copy** — 2 QA FAIL(s): #1077, #1590
 - **grounding** — 16 QA FAIL(s): #1011, #1027, #1057, #1058, #1063, #1077, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 5 QA FAIL(s): #1057, #1150, #1511, #1708
-- **regression** — 15 QA FAIL(s): #1000, #1002, #1128, #1167, #1169, #1212, #1241, #1262, #1708, #1838
-- **security** — 6 QA FAIL(s): #1000, #1150, #1162, #1167, #1169
-- **tests** — 14 QA FAIL(s): #999, #1027, #1058, #1105, #1167, #1169, #1173, #1212, #1836, #1838
-- **tokens** — 4 QA FAIL(s): #1000, #1105, #1173, #1210
+- **regression** — 13 QA FAIL(s): #1128, #1167, #1169, #1212, #1241, #1262, #1708, #1838
+- **security** — 5 QA FAIL(s): #1150, #1162, #1167, #1169
+- **tests** — 13 QA FAIL(s): #1027, #1058, #1105, #1167, #1169, #1173, #1212, #1836, #1838
+- **tokens** — 3 QA FAIL(s): #1105, #1173, #1210
 
 ## Why cycles stood down (last 7 days): act on these
 
@@ -27,7 +27,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 53
+- QA FAIL verdicts: 50
 - reverted commits on main: 0
 - failed verify-production runs: 10
 - ops findings now: 0
