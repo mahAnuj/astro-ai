@@ -3,28 +3,28 @@
   "property": "543505751",
   "mode": "journeys",
   "window": [
-    "2026-11-13",
-    "2026-12-10"
+    "2026-11-14",
+    "2026-12-11"
   ],
   "dimensions": [
     "landingPage",
     "eventName"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "row_count": 133,
+  "row_count": 131,
   "truncated": false,
-  "landing_count": 52,
+  "landing_count": 51,
   "event_totals": {
-    "tool_submitted": 196,
-    "kundli_generated": 56,
-    "matching_completed": 7,
+    "tool_submitted": 205,
+    "kundli_generated": 55,
+    "matching_completed": 8,
     "numerology_completed": 6,
-    "muhurat_searched": 44,
+    "muhurat_searched": 45,
     "dosha_check_completed": 5,
-    "ask_answered": 111,
+    "ask_answered": 109,
     "subscribe_completed": 0,
-    "cta_click": 31,
-    "scroll": 233
+    "cta_click": 30,
+    "scroll": 232
   },
   "events": {
     "tool_submitted": {
@@ -72,32 +72,32 @@
     {
       "landing": "/",
       "event": "tool_submitted",
-      "sessions": 25,
-      "event_count": 67
+      "sessions": 26,
+      "event_count": 68
     },
     {
       "landing": "/",
       "event": "ask_answered",
-      "sessions": 23,
-      "event_count": 57
+      "sessions": 22,
+      "event_count": 56
     },
     {
       "landing": "/muhurat/griha-pravesh",
       "event": "tool_submitted",
-      "sessions": 21,
-      "event_count": 38
+      "sessions": 22,
+      "event_count": 39
     },
     {
       "landing": "/muhurat/griha-pravesh",
       "event": "muhurat_searched",
-      "sessions": 21,
-      "event_count": 37
+      "sessions": 22,
+      "event_count": 38
     },
     {
       "landing": "/",
       "event": "scroll",
-      "sessions": 26,
-      "event_count": 32
+      "sessions": 27,
+      "event_count": 33
     },
     {
       "landing": "/",
@@ -120,14 +120,20 @@
     {
       "landing": "/learn/rahu-mahadasha-ketu-antardasha",
       "event": "scroll",
-      "sessions": 16,
-      "event_count": 16
+      "sessions": 15,
+      "event_count": 15
     },
     {
       "landing": "/learn/career-during-sade-sati",
       "event": "tool_submitted",
       "sessions": 5,
       "event_count": 13
+    },
+    {
+      "landing": "/learn/7th-lord-placement-marriage-guide",
+      "event": "scroll",
+      "sessions": 12,
+      "event_count": 12
     },
     {
       "landing": "/kundli",
@@ -140,12 +146,6 @@
       "event": "tool_submitted",
       "sessions": 3,
       "event_count": 11
-    },
-    {
-      "landing": "/learn/7th-lord-placement-marriage-guide",
-      "event": "scroll",
-      "sessions": 10,
-      "event_count": 10
     },
     {
       "landing": "/learn/chronic-health-issues-kundli",
@@ -172,6 +172,12 @@
       "event_count": 7
     },
     {
+      "landing": "/rashifal",
+      "event": "scroll",
+      "sessions": 7,
+      "event_count": 7
+    },
+    {
       "landing": "/kundli",
       "event": "ask_answered",
       "sessions": 2,
@@ -181,12 +187,6 @@
       "landing": "/learn/career-during-sade-sati",
       "event": "ask_answered",
       "sessions": 2,
-      "event_count": 6
-    },
-    {
-      "landing": "/learn/debilitated-sun-career",
-      "event": "scroll",
-      "sessions": 6,
       "event_count": 6
     },
     {
@@ -202,21 +202,9 @@
       "event_count": 6
     },
     {
-      "landing": "/learn/saturn-in-10th-house-career",
-      "event": "ask_answered",
-      "sessions": 1,
-      "event_count": 6
-    },
-    {
-      "landing": "/learn/saturn-in-10th-house-career",
-      "event": "scroll",
-      "sessions": 6,
-      "event_count": 6
-    },
-    {
-      "landing": "/rashifal",
-      "event": "scroll",
-      "sessions": 6,
+      "landing": "/learn/sade-sati",
+      "event": "tool_submitted",
+      "sessions": 3,
       "event_count": 6
     },
     {
@@ -250,6 +238,12 @@
       "event_count": 5
     },
     {
+      "landing": "/learn/debilitated-sun-career",
+      "event": "scroll",
+      "sessions": 5,
+      "event_count": 5
+    },
+    {
       "landing": "/learn/jupiter-in-10th-house-career",
       "event": "scroll",
       "sessions": 4,
@@ -280,27 +274,45 @@
       "event_count": 5
     },
     {
-      "landing": "/numerology",
+      "landing": "/learn/sade-sati",
+      "event": "cta_click",
+      "sessions": 5,
+      "event_count": 5
+    },
+    {
+      "landing": "/learn/sade-sati",
+      "event": "kundli_generated",
+      "sessions": 3,
+      "event_count": 5
+    },
+    {
+      "landing": "/learn/saturn-in-10th-house-career",
       "event": "scroll",
       "sessions": 5,
+      "event_count": 5
+    },
+    {
+      "landing": "/panchang",
+      "event": "ask_answered",
+      "sessions": 2,
+      "event_count": 5
+    },
+    {
+      "landing": "/panchang",
+      "event": "scroll",
+      "sessions": 3,
+      "event_count": 5
+    },
+    {
+      "landing": "/panchang",
+      "event": "tool_submitted",
+      "sessions": 2,
       "event_count": 5
     },
     {
       "landing": "/ask",
       "event": "scroll",
       "sessions": 4,
-      "event_count": 4
-    },
-    {
-      "landing": "/learn/career-during-sade-sati",
-      "event": "cta_click",
-      "sessions": 4,
-      "event_count": 4
-    },
-    {
-      "landing": "/learn/career-during-sade-sati",
-      "event": "kundli_generated",
-      "sessions": 3,
       "event_count": 4
     },
     {
@@ -334,18 +346,6 @@
       "event_count": 4
     },
     {
-      "landing": "/learn/sade-sati",
-      "event": "cta_click",
-      "sessions": 4,
-      "event_count": 4
-    },
-    {
-      "landing": "/learn/sade-sati",
-      "event": "kundli_generated",
-      "sessions": 2,
-      "event_count": 4
-    },
-    {
       "landing": "/muhurat",
       "event": "muhurat_searched",
       "sessions": 2,
@@ -365,14 +365,14 @@
     },
     {
       "landing": "/numerology",
-      "event": "tool_submitted",
+      "event": "scroll",
       "sessions": 4,
       "event_count": 4
     },
     {
-      "landing": "/panchang",
-      "event": "scroll",
-      "sessions": 2,
+      "landing": "/numerology",
+      "event": "tool_submitted",
+      "sessions": 4,
       "event_count": 4
     },
     {
@@ -384,6 +384,18 @@
     {
       "landing": "(not set)",
       "event": "scroll",
+      "sessions": 3,
+      "event_count": 3
+    },
+    {
+      "landing": "/",
+      "event": "matching_completed",
+      "sessions": 3,
+      "event_count": 3
+    },
+    {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "cta_click",
       "sessions": 3,
       "event_count": 3
     },
@@ -442,6 +454,12 @@
       "event_count": 3
     },
     {
+      "landing": "/learn/sade-sati",
+      "event": "ask_answered",
+      "sessions": 1,
+      "event_count": 3
+    },
+    {
       "landing": "/learn/sun-in-10th-house-career",
       "event": "scroll",
       "sessions": 3,
@@ -454,22 +472,10 @@
       "event_count": 3
     },
     {
-      "landing": "/panchang",
-      "event": "ask_answered",
-      "sessions": 1,
+      "landing": "/rashifal/aquarius",
+      "event": "scroll",
+      "sessions": 3,
       "event_count": 3
-    },
-    {
-      "landing": "/panchang",
-      "event": "tool_submitted",
-      "sessions": 1,
-      "event_count": 3
-    },
-    {
-      "landing": "/",
-      "event": "matching_completed",
-      "sessions": 2,
-      "event_count": 2
     },
     {
       "landing": "/learn/2nd-lord-placement-wealth-guide",
@@ -480,6 +486,12 @@
     {
       "landing": "/learn/career-during-sade-sati",
       "event": "dosha_check_completed",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "kundli_generated",
       "sessions": 2,
       "event_count": 2
     },
@@ -568,12 +580,6 @@
       "event_count": 2
     },
     {
-      "landing": "/learn/sade-sati",
-      "event": "tool_submitted",
-      "sessions": 2,
-      "event_count": 2
-    },
-    {
       "landing": "/learn/saturn-remedies",
       "event": "scroll",
       "sessions": 2,
@@ -599,12 +605,6 @@
     },
     {
       "landing": "/matching",
-      "event": "scroll",
-      "sessions": 1,
-      "event_count": 2
-    },
-    {
-      "landing": "/matching",
       "event": "tool_submitted",
       "sessions": 2,
       "event_count": 2
@@ -619,12 +619,6 @@
       "landing": "/muhurat/vidyarambh",
       "event": "tool_submitted",
       "sessions": 1,
-      "event_count": 2
-    },
-    {
-      "landing": "/rashifal/aquarius",
-      "event": "scroll",
-      "sessions": 2,
       "event_count": 2
     },
     {
@@ -695,7 +689,19 @@
     },
     {
       "landing": "/learn/kundali-matching-ashtakoot-guna-milan",
+      "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/kundali-matching-ashtakoot-guna-milan",
       "event": "scroll",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/kundali-matching-ashtakoot-guna-milan",
+      "event": "tool_submitted",
       "sessions": 1,
       "event_count": 1
     },
@@ -808,18 +814,6 @@
       "event_count": 1
     },
     {
-      "landing": "/learn/saturn-in-10th-house-career",
-      "event": "cta_click",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
-      "landing": "/learn/saturn-in-10th-house-career",
-      "event": "kundli_generated",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
       "landing": "/matching",
       "event": "kundli_generated",
       "sessions": 1,
@@ -851,12 +845,6 @@
     },
     {
       "landing": "/muhurat/vidyarambh",
-      "event": "scroll",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
-      "landing": "/muhurat/vivah",
       "event": "scroll",
       "sessions": 1,
       "event_count": 1

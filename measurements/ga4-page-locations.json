@@ -3,41 +3,41 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-13",
-    "2026-12-10"
+    "2026-11-14",
+    "2026-12-11"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 445,
-  "total_events": 5508,
-  "query_share_pct": 8.1,
-  "rows_events": 445,
+  "events_with_query": 455,
+  "total_events": 5543,
+  "query_share_pct": 8.2,
+  "rows_events": 455,
   "coverage_pct": 100,
-  "row_count": 145,
+  "row_count": 150,
   "truncated": false,
   "other_row_data_loss": false,
-  "shape_count": 15,
-  "headline": "445 of 5508 events (8.1%) carry a query string in page_location; watched params city=23, email=0, token=0, q=136",
+  "shape_count": 16,
+  "headline": "455 of 5543 events (8.2%) carry a query string in page_location; watched params city=31, email=0, token=0, q=139",
   "watch": {
     "q": {
-      "events": 136,
+      "events": 139,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 136
+          "events": 139
         }
       ]
     },
     "city": {
-      "events": 23,
+      "events": 31,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/panchang",
-          "events": 22
+          "events": 30
         },
         {
           "path": "/muhurat",
@@ -65,7 +65,7 @@
     },
     {
       "param": "q",
-      "events": 136,
+      "events": 139,
       "shapes": 2
     },
     {
@@ -74,9 +74,9 @@
       "shapes": 1
     },
     {
-      "param": "ctx",
-      "events": 36,
-      "shapes": 3
+      "param": "city",
+      "events": 31,
+      "shapes": 2
     },
     {
       "param": "hl",
@@ -84,14 +84,19 @@
       "shapes": 4
     },
     {
-      "param": "city",
-      "events": 23,
-      "shapes": 2
+      "param": "ctx",
+      "events": 24,
+      "shapes": 3
     },
     {
       "param": "utm_source",
       "events": 7,
       "shapes": 1
+    },
+    {
+      "param": "googsrc",
+      "events": 6,
+      "shapes": 2
     },
     {
       "param": "f_link_type",
@@ -100,11 +105,6 @@
     },
     {
       "param": "flow_extra",
-      "events": 3,
-      "shapes": 1
-    },
-    {
-      "param": "googsrc",
       "events": 3,
       "shapes": 1
     },
@@ -150,7 +150,7 @@
       "params": [
         "c"
       ],
-      "events": 183,
+      "events": 187,
       "locations": 8
     },
     {
@@ -159,8 +159,8 @@
         "c",
         "q"
       ],
-      "events": 125,
-      "locations": 94
+      "events": 132,
+      "locations": 98
     },
     {
       "path": "/",
@@ -175,17 +175,8 @@
       "params": [
         "city"
       ],
-      "events": 22,
-      "locations": 12
-    },
-    {
-      "path": "/ask",
-      "params": [
-        "c",
-        "ctx"
-      ],
-      "events": 17,
-      "locations": 4
+      "events": 30,
+      "locations": 18
     },
     {
       "path": "/learn/gochar-2026-planetary-transits",
@@ -199,19 +190,28 @@
       "path": "/ask",
       "params": [
         "c",
+        "ctx"
+      ],
+      "events": 10,
+      "locations": 2
+    },
+    {
+      "path": "/ask",
+      "params": [
+        "c",
         "ctx",
         "q"
       ],
-      "events": 11,
-      "locations": 10
+      "events": 7,
+      "locations": 7
     },
     {
       "path": "/ask",
       "params": [
         "ctx"
       ],
-      "events": 8,
-      "locations": 3
+      "events": 7,
+      "locations": 2
     },
     {
       "path": "/learn/gochar-2027-planetary-transits",
@@ -235,6 +235,14 @@
         "hl"
       ],
       "events": 4,
+      "locations": 1
+    },
+    {
+      "path": "/learn/rahu-in-vedic-astrology",
+      "params": [
+        "googsrc"
+      ],
+      "events": 3,
       "locations": 1
     },
     {
