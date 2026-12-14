@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-14T09:55:55Z",
+ "generated_at": "2026-12-14T11:49:27Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-14",
  "today": {
-  "growth": 1,
-  "other": 3,
+  "growth": 3,
+  "other": 4,
   "exempt": 0,
-  "share": 0.25
+  "share": 0.429
  },
  "this_week": {
-  "growth": 1,
-  "other": 3,
+  "growth": 3,
+  "other": 4,
   "exempt": 0,
-  "share": 0.25
+  "share": 0.429
  },
  "this_month": {
-  "growth": 37,
-  "other": 70,
+  "growth": 39,
+  "other": 71,
   "exempt": 13,
-  "share": 0.346
+  "share": 0.355
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,57 @@
   },
   {
    "date": "2026-12-14",
-   "growth": 1,
-   "other": 3,
+   "growth": 3,
+   "other": 4,
    "exempt": 0,
-   "share": 0.25
+   "share": 0.429
   }
  ],
  "cycles": [
+  {
+   "run": 49265950941,
+   "started": "2026-12-14T10:32:13Z",
+   "issue": 1879,
+   "title": "QA follow-up: gita-jayanti registry copy (Kurukshetra, fast rules, ISKCON) is unsourced, untracked, and live on /festivals six days before the date (PR #1878)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1880,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 49263754565,
+   "started": "2026-12-14T10:19:51Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1878,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 49244705516,
+   "started": "2026-12-14T08:30:05Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1878,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 49218888842,
    "started": "2026-12-14T05:22:19Z",
@@ -537,43 +581,6 @@
    "outcome": "shipped",
    "pr": 1812,
    "agents": null
-  },
-  {
-   "run": 48743847623,
-   "started": "2026-12-11T08:19:51Z",
-   "issue": 1748,
-   "title": "seo: /learn/sade-sati/ fell from position 6.5 to 11.8 (2,058 impr, 19 clicks, 28d to 2026-12-04); the 'Now' title is time-bound and its definitional queries sit at 21-66",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1809,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 48735762484,
-   "started": "2026-12-11T07:22:16Z",
-   "issue": 1779,
-   "title": "festivals slice 4 of #1764: Kaal Sarp, menstruation and pitru claims, and worship-time observance_window values",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1806,
-   "agents": null
-  },
-  {
-   "run": 48723372830,
-   "started": "2026-12-11T05:47:56Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1804,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -960,16 +967,16 @@
   "ga4_new_users_28d": 926,
   "ga4_sessions_28d": 1119,
   "objective_top5": 1,
-  "growth_share_today": 0.25,
-  "growth_share_week": 0.25,
-  "growth_share_month": 0.346
+  "growth_share_today": 0.429,
+  "growth_share_week": 0.429,
+  "growth_share_month": 0.355
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-14",
-   "progress": 0.417,
-   "detail": "1 of 4 cycles on growth, target 60%",
+   "progress": 0.715,
+   "detail": "3 of 7 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -986,7 +993,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.25,
+     "current": 0.429,
      "progress": 0.0,
      "basis": "growth_share_week"
     },
