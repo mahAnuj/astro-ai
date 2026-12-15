@@ -44,13 +44,20 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from astro_ai import learn_registry  # noqa: E402
 
-LEARN_DIR = ROOT / "src" / "astro_ai" / "templates" / "learn"
 LEARN_REL = "src/astro_ai/templates/learn"
+LEARN_DIR = ROOT / LEARN_REL
 SYNC_COMMAND = "uv run python scripts/sync_learn_lastmod.py"
 
 #: Any line-1 header, valid or not. Used to separate "the header" from "the body" so
 #: a header-only difference never counts as an edit.
 _ANY_HEADER = re.compile(r"^\{# lastmod:.*#\}[ \t]*\r?\n?")
+
+
+def use_root(root: Path) -> None:
+    """Point every git and file call at another checkout (the tests' temp repos)."""
+    global ROOT, LEARN_DIR
+    ROOT = Path(root)
+    LEARN_DIR = ROOT / LEARN_REL
 
 
 class CannotAnswer(RuntimeError):
