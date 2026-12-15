@@ -10,8 +10,9 @@ copy and SEO and related slugs, the LLM path, the inbound sentence removed or gi
 date and slug and 2028 date, the hero) and names the test in tests/test_guru_purnima_2027_claims.py that must go red.
 Written with the page so the gate is proven able to fail, not assumed.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the
-Dattatreya Jayanti file's row ends at this slug instead). The inbound sentence on the Devshayani Ekadashi 2027 page is
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Nag Panchami
+2027 entry now follows it and owns that anchor, so this row ends at that slug instead (the Dattatreya Jayanti file's
+row ends at this slug). The inbound sentence on the Devshayani Ekadashi 2027 page is
 pinned by test_gp_devshayani_page_links_to_this_one_and_the_edge_reaches_the_sitemap_and_index, and by the widened
 test_de_* tests, and has rows here. The festival_registry.py rows only mutate the sandbox copy; the slice does not edit
 that file (#1764). The 94-article count in tests/test_learn_inbound_links.py is pinned by a test file the harness does
@@ -163,7 +164,7 @@ MUTATIONS = [
      "<path d=\"M117.7 65.0L106.3 39.4\" fill=\"none\" stroke=\"#9E2B25\"", _HERO),
     ("#1749 guru-purnima: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Guru Purnima 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"nag-panchami-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Guru Purnima 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"nag-panchami-2027\"",
      _HYG),
 ]

@@ -3765,6 +3765,34 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="nag-panchami-2027",
+        title="Nag Panchami 2027: Date, How It Is Reckoned, Which Day",
+        summary="Nag Panchami 2027 is on Friday, 6 August 2027 (Drik Panchang, New Delhi), against a Panchami. This page states the date, how it is reckoned, and which day the Panchami belongs to, with no clock time and no time window.",
+        seo_title="Nag Panchami 2027: Date, 6 August",
+        seo_description="Nag Panchami 2027 is on Friday, 6 August (Drik Panchang, New Delhi), against a Panchami. How the date is reckoned and which day it belongs to.",
+        category="Life Questions",
+        hero_image="/static/learn/nag-panchami-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("raksha-bandhan-2027", "guru-purnima-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Nag Panchami in 2027?",
+                "a": "Nag Panchami 2027 is on Friday, 6 August 2027 (Drik Panchang, New Delhi), the Panchami of Shravana's bright fortnight. Drik Panchang prints the day against Shravana, Shukla Panchami.",
+            },
+            {
+                "q": "Which day is the Panchami day in 2027, Thursday, Friday or Saturday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Thursday's sunrise is Chaturthi, at Friday's sunrise it is Panchami, and at Saturday's sunrise it is Shashti. This site's ephemeris reads the Panchami as beginning in the early hours of Friday, before sunrise, and ending in the early hours of Saturday, before sunrise; it is running through all of Friday's daylight. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes. The Panchami began after Thursday's sunrise, was running at Friday's, and had ended before Saturday's; Friday is the only day on which it is running at sunrise.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang's for New Delhi. The Panchami start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
