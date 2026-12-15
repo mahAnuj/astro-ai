@@ -3,28 +3,28 @@
   "property": "543505751",
   "mode": "journeys",
   "window": [
-    "2026-11-14",
-    "2026-12-11"
+    "2026-11-15",
+    "2026-12-12"
   ],
   "dimensions": [
     "landingPage",
     "eventName"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "row_count": 131,
+  "row_count": 132,
   "truncated": false,
-  "landing_count": 51,
+  "landing_count": 52,
   "event_totals": {
-    "tool_submitted": 205,
-    "kundli_generated": 55,
+    "tool_submitted": 211,
+    "kundli_generated": 56,
     "matching_completed": 8,
     "numerology_completed": 6,
-    "muhurat_searched": 45,
+    "muhurat_searched": 47,
     "dosha_check_completed": 5,
-    "ask_answered": 109,
+    "ask_answered": 107,
     "subscribe_completed": 0,
-    "cta_click": 30,
-    "scroll": 232
+    "cta_click": 31,
+    "scroll": 224
   },
   "events": {
     "tool_submitted": {
@@ -72,44 +72,44 @@
     {
       "landing": "/",
       "event": "tool_submitted",
-      "sessions": 26,
-      "event_count": 68
+      "sessions": 27,
+      "event_count": 72
     },
     {
       "landing": "/",
       "event": "ask_answered",
       "sessions": 22,
-      "event_count": 56
+      "event_count": 54
     },
     {
       "landing": "/muhurat/griha-pravesh",
       "event": "tool_submitted",
-      "sessions": 22,
-      "event_count": 39
+      "sessions": 23,
+      "event_count": 41
     },
     {
       "landing": "/muhurat/griha-pravesh",
       "event": "muhurat_searched",
-      "sessions": 22,
-      "event_count": 38
+      "sessions": 23,
+      "event_count": 40
     },
     {
       "landing": "/",
       "event": "scroll",
-      "sessions": 27,
-      "event_count": 33
+      "sessions": 25,
+      "event_count": 29
     },
     {
       "landing": "/",
       "event": "kundli_generated",
-      "sessions": 16,
-      "event_count": 24
+      "sessions": 17,
+      "event_count": 25
     },
     {
       "landing": "/muhurat/griha-pravesh",
       "event": "scroll",
-      "sessions": 22,
-      "event_count": 22
+      "sessions": 20,
+      "event_count": 20
     },
     {
       "landing": "/learn/career-during-sade-sati",
@@ -118,10 +118,10 @@
       "event_count": 17
     },
     {
-      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
+      "landing": "/learn/7th-lord-placement-marriage-guide",
       "event": "scroll",
-      "sessions": 15,
-      "event_count": 15
+      "sessions": 13,
+      "event_count": 13
     },
     {
       "landing": "/learn/career-during-sade-sati",
@@ -130,7 +130,7 @@
       "event_count": 13
     },
     {
-      "landing": "/learn/7th-lord-placement-marriage-guide",
+      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
       "event": "scroll",
       "sessions": 12,
       "event_count": 12
@@ -151,12 +151,6 @@
       "landing": "/learn/chronic-health-issues-kundli",
       "event": "ask_answered",
       "sessions": 3,
-      "event_count": 8
-    },
-    {
-      "landing": "/learn/chronic-health-issues-kundli",
-      "event": "scroll",
-      "sessions": 6,
       "event_count": 8
     },
     {
@@ -184,9 +178,27 @@
       "event_count": 6
     },
     {
+      "landing": "/learn/10th-lord-in-6th-house-career",
+      "event": "scroll",
+      "sessions": 6,
+      "event_count": 6
+    },
+    {
       "landing": "/learn/career-during-sade-sati",
       "event": "ask_answered",
       "sessions": 2,
+      "event_count": 6
+    },
+    {
+      "landing": "/learn/chronic-health-issues-kundli",
+      "event": "scroll",
+      "sessions": 4,
+      "event_count": 6
+    },
+    {
+      "landing": "/learn/jupiter-in-10th-house-career",
+      "event": "scroll",
+      "sessions": 5,
       "event_count": 6
     },
     {
@@ -208,6 +220,12 @@
       "event_count": 6
     },
     {
+      "landing": "/learn/saturn-in-10th-house-career",
+      "event": "scroll",
+      "sessions": 6,
+      "event_count": 6
+    },
+    {
       "landing": "/ask",
       "event": "ask_answered",
       "sessions": 2,
@@ -226,12 +244,6 @@
       "event_count": 5
     },
     {
-      "landing": "/learn/10th-lord-in-6th-house-career",
-      "event": "scroll",
-      "sessions": 5,
-      "event_count": 5
-    },
-    {
       "landing": "/learn/chronic-health-issues-kundli",
       "event": "cta_click",
       "sessions": 3,
@@ -241,12 +253,6 @@
       "landing": "/learn/debilitated-sun-career",
       "event": "scroll",
       "sessions": 5,
-      "event_count": 5
-    },
-    {
-      "landing": "/learn/jupiter-in-10th-house-career",
-      "event": "scroll",
-      "sessions": 4,
       "event_count": 5
     },
     {
@@ -283,12 +289,6 @@
       "landing": "/learn/sade-sati",
       "event": "kundli_generated",
       "sessions": 3,
-      "event_count": 5
-    },
-    {
-      "landing": "/learn/saturn-in-10th-house-career",
-      "event": "scroll",
-      "sessions": 5,
       "event_count": 5
     },
     {
@@ -460,13 +460,13 @@
       "event_count": 3
     },
     {
-      "landing": "/learn/sun-in-10th-house-career",
+      "landing": "/learn/saturn-remedies",
       "event": "scroll",
       "sessions": 3,
       "event_count": 3
     },
     {
-      "landing": "/muhurat",
+      "landing": "/learn/sun-in-10th-house-career",
       "event": "scroll",
       "sessions": 3,
       "event_count": 3
@@ -492,12 +492,6 @@
     {
       "landing": "/learn/career-during-sade-sati",
       "event": "kundli_generated",
-      "sessions": 2,
-      "event_count": 2
-    },
-    {
-      "landing": "/learn/gochar-2026-planetary-transits",
-      "event": "scroll",
       "sessions": 2,
       "event_count": 2
     },
@@ -580,12 +574,6 @@
       "event_count": 2
     },
     {
-      "landing": "/learn/saturn-remedies",
-      "event": "scroll",
-      "sessions": 2,
-      "event_count": 2
-    },
-    {
       "landing": "/learn/sun-in-10th-house-career",
       "event": "cta_click",
       "sessions": 2,
@@ -606,6 +594,12 @@
     {
       "landing": "/matching",
       "event": "tool_submitted",
+      "sessions": 2,
+      "event_count": 2
+    },
+    {
+      "landing": "/muhurat",
+      "event": "scroll",
       "sessions": 2,
       "event_count": 2
     },
@@ -653,6 +647,18 @@
     },
     {
       "landing": "/learn/chandra-moon-remedies",
+      "event": "scroll",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/gochar-2026-planetary-transits",
+      "event": "scroll",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/guru-jupiter-in-vedic-astrology",
       "event": "scroll",
       "sessions": 1,
       "event_count": 1
@@ -720,6 +726,12 @@
     {
       "landing": "/learn/magha-nakshatra",
       "event": "tool_submitted",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/mangal-mars-in-vedic-astrology",
+      "event": "cta_click",
       "sessions": 1,
       "event_count": 1
     },
@@ -845,12 +857,6 @@
     },
     {
       "landing": "/muhurat/vidyarambh",
-      "event": "scroll",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
-      "landing": "/sade-sati-check",
       "event": "scroll",
       "sessions": 1,
       "event_count": 1
