@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-15T15:49:44Z",
+ "generated_at": "2026-12-15T17:40:28Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-15",
  "today": {
-  "growth": 7,
+  "growth": 9,
   "other": 2,
   "exempt": 0,
-  "share": 0.778
+  "share": 0.818
  },
  "this_week": {
-  "growth": 10,
+  "growth": 12,
   "other": 7,
   "exempt": 0,
-  "share": 0.588
+  "share": 0.632
  },
  "this_month": {
-  "growth": 46,
+  "growth": 48,
   "other": 74,
   "exempt": 13,
-  "share": 0.383
+  "share": 0.393
  },
  "must_pick_growth": false,
  "days": [
@@ -116,13 +116,39 @@
   },
   {
    "date": "2026-12-15",
-   "growth": 7,
+   "growth": 9,
    "other": 2,
    "exempt": 0,
-   "share": 0.778
+   "share": 0.818
   }
  ],
  "cycles": [
+  {
+   "run": 49589657515,
+   "started": "2026-12-15T16:28:29Z",
+   "issue": 1898,
+   "title": "seo: sitemap lastmod says June/July for 74 of 94 learn articles; 111 pages changed after Google's last crawl, incl. 5 band pages (index-status 2026-12-14)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1902,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 49582573676,
+   "started": "2026-12-15T15:56:38Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1900,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 49564455044,
    "started": "2026-12-15T14:34:04Z",
@@ -131,12 +157,7 @@
    "class": "growth",
    "outcome": "pr open",
    "pr": 1900,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 2,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 49545719688,
@@ -558,26 +579,6 @@
    "outcome": "shipped",
    "pr": 1826,
    "agents": null
-  },
-  {
-   "run": 48903588308,
-   "started": "2026-12-12T00:09:20Z",
-   "issue": 1825,
-   "title": "Gate 7 family C: the Hanuman 'popular/folk' exemption is a keyword check a self-contradicting sentence can satisfy (split from #464)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1826,
-   "agents": null
-  },
-  {
-   "run": 48889634550,
-   "started": "2026-12-11T22:30:38Z",
-   "issue": 464,
-   "title": "Gate 7 cannot catch an FAQ naming a practice its page lacks \u2014 QA pasted the fixed defect back and the gate stayed green (#398 F2)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1823,
-   "agents": null
   }
  ],
  "goals": {
@@ -958,28 +959,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 552,
-  "gsc_impressions_28d": 41599,
-  "ga4_users_28d": 975,
-  "ga4_new_users_28d": 926,
-  "ga4_sessions_28d": 1119,
+  "gsc_clicks_28d": 553,
+  "gsc_impressions_28d": 42401,
+  "ga4_users_28d": 983,
+  "ga4_new_users_28d": 931,
+  "ga4_sessions_28d": 1115,
   "objective_top5": 1,
-  "growth_share_today": 0.778,
-  "growth_share_week": 0.588,
-  "growth_share_month": 0.383
+  "growth_share_today": 0.818,
+  "growth_share_week": 0.632,
+  "growth_share_month": 0.393
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-15",
    "progress": 1.0,
-   "detail": "7 of 9 cycles on growth, target 60%",
+   "detail": "9 of 11 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W51",
-   "progress": 0.402,
+   "progress": 0.505,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -990,7 +991,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.588,
+     "current": 0.632,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1005,8 +1006,8 @@
       1749,
       1714
      ],
-     "current": 552,
-     "progress": 0.026,
+     "current": 553,
+     "progress": 0.051,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1021,8 +1022,8 @@
       1714,
       1749
      ],
-     "current": 41599,
-     "progress": 0.604,
+     "current": 42401,
+     "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1036,8 +1037,8 @@
       1749,
       1714
      ],
-     "current": 926,
-     "progress": 0.382,
+     "current": 931,
+     "progress": 0.473,
      "basis": "ga4_new_users_28d"
     },
     {
@@ -1060,7 +1061,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-12",
-   "progress": 0.499,
+   "progress": 0.527,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -1074,8 +1075,8 @@
       1635,
       1600
      ],
-     "current": 552,
-     "progress": 0.455,
+     "current": 553,
+     "progress": 0.466,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1090,8 +1091,8 @@
       1714,
       1065
      ],
-     "current": 41599,
-     "progress": 0.928,
+     "current": 42401,
+     "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1105,8 +1106,8 @@
       1638,
       1107
      ],
-     "current": 926,
-     "progress": 0.615,
+     "current": 931,
+     "progress": 0.641,
      "basis": "ga4_new_users_28d"
     },
     {
@@ -1129,7 +1130,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.524,
+   "progress": 0.53,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1159,8 +1160,8 @@
       1071,
       1072
      ],
-     "current": 552,
-     "progress": 0.779,
+     "current": 553,
+     "progress": 0.783,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1171,8 +1172,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 926,
-     "progress": 0.794,
+     "current": 931,
+     "progress": 0.808,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1184,53 +1185,53 @@
    "detail": "1 of 10 highest-impression queries at position \u2264 5",
    "queries": [
     {
-     "query": "jupiter in 10th house",
-     "impressions": 310,
-     "position": 8.1
-    },
-    {
      "query": "rashifal",
-     "impressions": 180,
-     "position": 31.1
+     "impressions": 328,
+     "position": 27.9
     },
     {
-     "query": "sun debilitated in which sign",
-     "impressions": 157,
-     "position": 6.7
-    },
-    {
-     "query": "yes",
-     "impressions": 130,
-     "position": 3.5
+     "query": "jupiter in 10th house",
+     "impressions": 320,
+     "position": 8.0
     },
     {
      "query": "aaj ka rashifal",
-     "impressions": 124,
-     "position": 37.2
+     "impressions": 222,
+     "position": 34.3
+    },
+    {
+     "query": "sun debilitated in which sign",
+     "impressions": 146,
+     "position": 7.0
     },
     {
      "query": "guru in 10th house",
-     "impressions": 118,
-     "position": 8.2
+     "impressions": 122,
+     "position": 8.1
+    },
+    {
+     "query": "yes",
+     "impressions": 119,
+     "position": 3.4
     },
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 116,
-     "position": 7.7
-    },
-    {
-     "query": "which mahadasha is best for career",
-     "impressions": 74,
+     "impressions": 102,
      "position": 8.4
     },
     {
-     "query": "sun is debilitated in which sign",
-     "impressions": 71,
-     "position": 5.5
+     "query": "which mahadasha is best for career",
+     "impressions": 75,
+     "position": 8.4
+    },
+    {
+     "query": "7th house lord saturn in 12th house spouse",
+     "impressions": 73,
+     "position": 8.3
     },
     {
      "query": "jupiter 10th house",
-     "impressions": 69,
+     "impressions": 71,
      "position": 9.5
     }
    ],
