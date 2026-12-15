@@ -10,8 +10,9 @@ sentence removed or given a date, the festival registry row's date, slug and 202
 in tests/test_dattatreya_jayanti_2026_claims.py that must go red. Written with the page so the gate is proven able to
 fail, not assumed.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the
-Gita Jayanti file's row ends at this slug instead). The inbound sentence on the Diwali Muhurat 2026 page is pinned by
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Guru Purnima
+2027 entry now follows it and owns that anchor, so this row ends at that slug instead (the Gita Jayanti file's row ends
+at this slug). The inbound sentence on the Diwali Muhurat 2026 page is pinned by
 test_dj_diwali_muhurat_page_links_to_this_one_and_the_edge_reaches_the_sitemap_and_index and has rows here. The
 festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file. The 93-article count in
 tests/test_learn_inbound_links.py is pinned by a test file the harness does not mutate."""
@@ -108,7 +109,8 @@ MUTATIONS = [
      _R, "seo_title=\"Dattatreya Jayanti 2026: Date, 23 December\"", "seo_title=\"Dattatreya Jayanti 2026: Date, 22 December\"",
      _HYG),
     ("#1749 dattatreya-jayanti: the registry SEO description names Margashirsha",
-     _R, "against a Purnima. How the date is reckoned", "against Margashirsha Purnima. How the date is reckoned", _HYG),
+     _R, "23 December (Drik Panchang, New Delhi), against a Purnima. How the date is reckoned",
+     "23 December (Drik Panchang, New Delhi), against Margashirsha Purnima. How the date is reckoned", _HYG),
     ("#1749 dattatreya-jayanti: the related slugs drop the Gita Jayanti page",
      _R, "related=(\"gita-jayanti-2026\", \"diwali-muhurat-2026\", \"vivah-muhurat-2027\")",
      "related=(\"diwali-muhurat-2026\", \"vivah-muhurat-2027\")", _HYG),
@@ -132,7 +134,7 @@ MUTATIONS = [
      "<circle cx=\"114.4\" cy=\"57.7\" r=\"2.2\" fill=\"#C8A44D\"/>", _CARD),
     ("#1749 dattatreya-jayanti: the registry entry opens the LLM path with a summary",
      _R,
-     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-     "        llm_summary=\"Keypoints:\\n• Dattatreya Jayanti 2026\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
+     "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"guru-purnima-2027\"",
+     "        llm_summary=\"Keypoints:\\n• Dattatreya Jayanti 2026\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"guru-purnima-2027\"",
      _HYG),
 ]
