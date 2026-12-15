@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-15T06:47:18Z",
+  "generated_at": "2026-12-15T09:27:57Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 149,
+  "open": 150,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 56,
     "INFRA": 14,
-    "OPS": 12,
+    "OPS": 13,
     "REDESIGN": 10,
     "SEO": 7,
     "FEATURE": 7,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 44,
-    "bug": 35,
+    "bug": 36,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
@@ -42,10 +42,26 @@
     "unset": 89,
     "high": 22,
     "medium": 22,
-    "low": 16
+    "low": 17
   },
   "blocked": 11,
   "rows": [
+    {
+      "number": 1889,
+      "title": "ops: failure categories on Monitoring ignore ?window= and ?day= (split from #1843)",
+      "ask": "",
+      "area": "OPS",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low"
+      ],
+      "created": "2026-12-15T08:30:50Z",
+      "updated": "2026-12-15T08:30:50Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1886,
       "title": "Measurement PR #1883 open 8h: clean, gates green, auto-merge enabled, never merged (siblings merge in ~40s)",
@@ -84,10 +100,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-12-12T12:03:05Z",
-      "updated": "2026-12-12T12:03:05Z",
+      "updated": "2026-12-15T08:25:56Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -116,10 +133,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-12-12T04:25:56Z",
-      "updated": "2026-12-12T04:25:56Z",
+      "updated": "2026-12-15T09:09:10Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2465,9 +2483,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-15T06:47:18Z",
+    "generated_at": "2026-12-15T09:27:57Z",
     "window_days": 28,
-    "open_now": 149,
+    "open_now": 150,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2853,12 +2871,12 @@
       },
       {
         "date": "2026-12-15",
-        "opened": 1,
+        "opened": 2,
         "closed": 1,
-        "net": 0,
-        "open_end": 149,
+        "net": 1,
+        "open_end": 150,
         "opened_by": {
-          "loop": 1
+          "loop": 2
         },
         "closed_by": {
           "main-red-report": 1
@@ -3948,7 +3966,7 @@
         "closer": "main-red-report"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -4056,9 +4074,9 @@
           ]
         },
         "28d": {
-          "merged": 255,
+          "merged": 247,
           "median_h": 0.7,
-          "p90_h": 8.1,
+          "p90_h": 8.5,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4340,7 +4358,23 @@
           "max_h": 0.7
         }
       ],
-      "open": []
+      "open": [
+        {
+          "number": 1890,
+          "title": "Ops failure view: bounds, overlap captions, window text, gsc_dropped cap (#1833)",
+          "age_h": 0.3,
+          "waiting_on": "gates / QA",
+          "why": {
+            "reason": "no single wait stood out",
+            "primary": "other",
+            "hours": {
+              "no_gates": 0.3
+            },
+            "qa_fails": 0,
+            "pushes": 1
+          }
+        }
+      ]
     }
   }
 }

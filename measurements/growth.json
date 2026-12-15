@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-15T06:47:53Z",
+ "generated_at": "2026-12-15T09:28:38Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-15",
  "today": {
   "growth": 4,
-  "other": 0,
+  "other": 1,
   "exempt": 0,
-  "share": 1.0
+  "share": 0.8
  },
  "this_week": {
   "growth": 7,
-  "other": 5,
+  "other": 6,
   "exempt": 0,
-  "share": 0.583
+  "share": 0.538
  },
  "this_month": {
   "growth": 43,
-  "other": 72,
+  "other": 73,
   "exempt": 13,
-  "share": 0.374
+  "share": 0.371
  },
  "must_pick_growth": false,
  "days": [
@@ -117,12 +117,27 @@
   {
    "date": "2026-12-15",
    "growth": 4,
-   "other": 0,
+   "other": 1,
    "exempt": 0,
-   "share": 1.0
+   "share": 0.8
   }
  ],
  "cycles": [
+  {
+   "run": 49496477722,
+   "started": "2026-12-15T08:21:05Z",
+   "issue": 1833,
+   "title": "QA follow-up: minor items from PR #1832",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1890,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 49463215152,
    "started": "2026-12-15T04:27:45Z",
@@ -564,16 +579,6 @@
    "outcome": "shipped",
    "pr": 1819,
    "agents": null
-  },
-  {
-   "run": 48795530660,
-   "started": "2026-12-11T13:47:26Z",
-   "issue": 1783,
-   "title": "QA follow-up: minor items from PR #1780",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1817,
-   "agents": null
   }
  ],
  "goals": {
@@ -960,16 +965,16 @@
   "ga4_new_users_28d": 926,
   "ga4_sessions_28d": 1119,
   "objective_top5": 1,
-  "growth_share_today": 1.0,
-  "growth_share_week": 0.583,
-  "growth_share_month": 0.374
+  "growth_share_today": 0.8,
+  "growth_share_week": 0.538,
+  "growth_share_month": 0.371
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-15",
    "progress": 1.0,
-   "detail": "4 of 4 cycles on growth, target 60%",
+   "detail": "4 of 5 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -986,7 +991,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.583,
+     "current": 0.538,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
