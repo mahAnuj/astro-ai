@@ -18,7 +18,46 @@ We intentionally do NOT generate this content at runtime via LLM:
 
 from __future__ import annotations
 
+import functools
+import re
 from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+#: Line 1 of every templates/learn/<slug>.html: `{# lastmod: YYYY-MM-DD #}`.
+#: Anchored, and the whole line: a header buried lower in the file is not one.
+LASTMOD_RE = re.compile(r"^\{# lastmod: (\d{4}-\d{2}-\d{2}) #\}\s*$")
+
+_LEARN_TEMPLATES = Path(__file__).resolve().parent / "templates" / "learn"
+
+
+@functools.cache
+def lastmod(slug: str) -> str | None:
+    """The day an article's template was last edited, from its line-1 header.
+
+    A day-granular date, kept in the template so the edit that changes the page
+    carries the date with it (#1898: the registry's month-granular `last_updated`
+    put 2026-06-01 in the sitemap for pages edited in November, so Google judged
+    a stale copy). Read once per slug per process, never per request: the Docker
+    image has no .git, so the date has to travel inside src/.
+
+    None for a missing file, a missing or malformed header, or an impossible date
+    (2026-02-30). Absent beats false: a page with no valid header gets no
+    <lastmod> at all rather than one that was not checked (#124, routes/seo.py).
+    """
+    try:
+        with open(_LEARN_TEMPLATES / f"{slug}.html", encoding="utf-8") as fh:
+            first = fh.readline()
+    except OSError:
+        return None
+    m = LASTMOD_RE.match(first)
+    if not m:
+        return None
+    try:
+        date.fromisoformat(m.group(1))
+    except ValueError:
+        return None
+    return m.group(1)
 
 
 @dataclass(frozen=True)
@@ -61,6 +100,15 @@ class Article:
     # See Issue #117 for the deferred formal-audit cycle.
     qa_status: str = "unaudited"
     qa_date: str = ""            # YYYY-MM-DD of last audit (empty if unaudited)
+
+    @property
+    def modified(self) -> str | None:
+        """YYYY-MM-DD of the last template edit (see `lastmod`), or None.
+
+        A property, not a field: `last_updated` stays the month-granular figure
+        the page prints and ten tests assert on.
+        """
+        return lastmod(self.slug)
 
 
 ARTICLES: tuple[Article, ...] = (

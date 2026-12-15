@@ -106,9 +106,11 @@ async def sitemap() -> Response:
     # one place. New articles dropped into learn_registry appear here
     # automatically — no sitemap maintenance.
     for a in learn_registry.all_articles():
-        # Article.last_updated is "YYYY-MM"; day-1 is the only defensible
-        # rendering of a month-granular edit date into <lastmod>'s W3C date.
-        pages.append((f"/learn/{a.slug}/", "monthly", "0.7", f"{a.last_updated}-01"))
+        # a.modified is the day-granular date in the template's line-1 header
+        # (#1898). Not `last_updated`: that is month-granular, and rendering it
+        # as day 1 put 2026-06-01 on pages edited in November. None (no valid
+        # header) omits <lastmod> through _url_entry: absent beats false.
+        pages.append((f"/learn/{a.slug}/", "monthly", "0.7", a.modified))
 
     def _url_entry(loc: str, freq: str, prio: str, lastmod: str | None,
                    alternates: list[tuple[str, str]]) -> str:

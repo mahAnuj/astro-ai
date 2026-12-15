@@ -78,6 +78,7 @@ FAST_GATES: tuple[str, ...] = (
     "verify_gochar_table",             # 4.9s
     "verify_issue_evidence",           # 0.1s
     "verify_learn_article_dates",      # 11.5s
+    "verify_learn_lastmod",            # 0.4s
     "verify_lo_shu_attribution",       # 0.1s
     "verify_lunar_observances",        # 0.7s
     "verify_manglik_coherence",        # 22.1s

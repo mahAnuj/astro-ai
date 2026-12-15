@@ -537,9 +537,14 @@ def test_on_the_real_committed_data_every_href_is_this_repos_and_no_row_has_a_ba
 def test_build_over_five_thousand_loop_rows_stays_under_200_ms():
     o = _ops(cycles=[_cycle(n=i, pr=i + 1) for i in range(5000)],
              issues=[_issue(i + 1, i) for i in range(2000)], wfs=[_wf(f"w{i}.yml", i) for i in range(200)])
-    t = time.perf_counter()
-    d = A.build(o, LINKS)
-    took = time.perf_counter() - t
+    # Best of three: one sample on a loaded runner measured 0.278s against this 0.2s
+    # budget (pr-gates run 49605073004, mutants control run, #1898's PR). A real
+    # quadratic regression is slow on every run, so the minimum still catches it.
+    took = float("inf")
+    for _ in range(3):
+        t = time.perf_counter()
+        d = A.build(o, LINKS)
+        took = min(took, time.perf_counter() - t)
     assert len(d["rows"]) == 8 and took < 0.2, took
 
 
