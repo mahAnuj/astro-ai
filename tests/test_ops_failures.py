@@ -27,6 +27,7 @@ APP30 = {"ok": True, "measured": True, "days": 30, "day": "", "errors": 12,
          "sources": [("ask", 7), ("chart:matching", 3), ("numerology:compute", 2)]}
 OPS30 = {"app": APP30}
 PREFIX = f"https://github.com/{ops_data.GH_REPO}/"
+WF_HREF = "?tab=workflows&window=30"      # the 30-day Workflows view the count was read at
 
 
 def _cats(d):
@@ -105,7 +106,16 @@ def test_workflow_total_equals_an_independent_recompute():
     c = _cats(F.build(OPS30, LESSONS, GATE, RUNS))["workflow"]
     assert c["total"] == want and want > 0
     assert sum(m["n"] for m in c["clusters"][0]["members"]) == want
-    assert all(m["url"] == "?tab=workflows" for m in c["clusters"][0]["members"])
+    assert all(m["url"] == WF_HREF for m in c["clusters"][0]["members"])
+
+
+def test_workflow_members_link_to_the_30_day_workflows_view():
+    # `wf=` on that tab is the pause-state filter, not a workflow name, so it is never added.
+    c = _cats(F.build(OPS30, LESSONS, GATE, RUNS))["workflow"]
+    assert c["link"] == WF_HREF
+    assert c["clusters"][0]["members"] and all(
+        m["url"] == WF_HREF for m in c["clusters"][0]["members"])
+    assert "wf=" not in c["link"]
 
 
 def test_a_probe_workflow_is_not_counted():
@@ -232,8 +242,8 @@ def test_every_href_is_on_the_repo_or_a_tab_link():
     d = F.build(OPS30, LESSONS, dict(GATE, red_prs=[3], by_test=[{"test": "t", "prs": [3]}]), RUNS)
     hrefs = list(_all_hrefs(d))
     assert hrefs
-    assert all(h.startswith(PREFIX) or h == "?tab=workflows" for h in hrefs), \
-        [h for h in hrefs if not (h.startswith(PREFIX) or h == "?tab=workflows")]
+    assert all(h.startswith(PREFIX) or h == WF_HREF for h in hrefs), \
+        [h for h in hrefs if not (h.startswith(PREFIX) or h == WF_HREF)]
 
 
 HOSTILE_ROWS = [None, 5, "x", [1],
@@ -260,7 +270,7 @@ def test_hostile_qa_rows_do_not_raise_and_drop_unsafe_urls():
     # a theme that is not a plain word is not a cluster; the row falls to untagged
     assert {cl["key"] for cl in c["clusters"]} == {"ok", "untagged"}
     # the markup is returned as text for the template's autoescape, never as a link target
-    assert all(h.startswith(PREFIX) or h == "?tab=workflows" for h in _all_hrefs(d))
+    assert all(h.startswith(PREFIX) or h == WF_HREF for h in _all_hrefs(d))
 
 
 def test_hostile_run_ids_and_shas_never_reach_an_href():
@@ -299,3 +309,119 @@ def test_the_last_resort_returns_a_blank_dict(monkeypatch):
     d = F.build(OPS30, LESSONS, GATE, RUNS)
     assert d["state"] == "unavailable" and len(d["categories"]) == 4
     assert all(c["state"] == "unavailable" for c in d["categories"])
+
+
+# ------------------------------------------------- follow-ups to #1841 (#1843)
+
+def _wf_runs(n, failures=lambda i: i + 1):
+    return {"ok": True, "workflows": {f"wf{i:03d}.yml": {"counts": {"30": {"failure": failures(i)}}}
+                                      for i in range(n)}}
+
+
+def test_overlapping_categories_say_so_in_their_captions():
+    cats = _cats(F.build(OPS30, LESSONS, GATE, RUNS))
+    for k in ("workflow", "regression"):
+        assert "do not add the two" in cats[k]["caption"], k
+    assert "not distinct PRs" in cats["qa"]["caption"]
+    # QA's caption is about verdicts vs PRs, a different thing: only two name the overlap
+    assert sum("do not add the two" in c["caption"] for c in cats.values()) == 2
+
+
+def test_an_unavailable_app_row_names_the_selected_window():
+    def text(ops):
+        c = _cats(F.build(ops, LESSONS, GATE, RUNS))["app"]
+        assert c["state"] == "unavailable"
+        return c["window_text"]
+    assert text({"app": {"ok": False, "day": "2026-12-10", "days": 1}}) == "the picked day"
+    assert text({"app": {"ok": False, "day": "", "days": 7}}) == "last 7 days"
+    assert text({"app": None, "app_days": 7}) == "last 7 days"
+    assert text({"app": None}) == "the selected window"
+    assert text({"app": {"ok": False, "days": True}, "app_days": 0}) == "the selected window"
+    assert all("30" not in w for w in (text({"app": None}),
+                                       text({"app": {"ok": False, "day": "2026-12-10"}})))
+
+
+def test_the_charted_and_the_not_charted_app_rows_keep_their_window_text():
+    ok = _cats(F.build(OPS30, LESSONS, GATE, RUNS))["app"]
+    assert ok["window_text"] == "last 30 days"
+    short = _cats(F.build({"app": dict(APP30, days=7)}, LESSONS, GATE, RUNS))["app"]
+    assert short["window_text"] == "last 7 days"
+    day = _cats(F.build({"app": dict(APP30, day="2026-12-10", days=1)}, LESSONS, GATE, RUNS))["app"]
+    assert day["window_text"] == "the picked day"
+
+
+def test_workflow_members_are_capped_and_the_total_still_counts_all():
+    runs = _wf_runs(30)
+    c = _cats(F.build(OPS30, LESSONS, GATE, runs))["workflow"]
+    assert c["total"] == sum(range(1, 31))                    # every workflow, not the 25 shown
+    cl = c["clusters"][0]
+    assert len(cl["members"]) == F.MAX_MEMBERS == cl["shown"] and cl["n"] == 30
+    assert cl["note"] == "top 25 of 30 workflows shown, most failed runs first"
+    assert cl["members"][0]["n"] == 30                        # most failed runs first
+    assert sum(m["n"] for m in cl["members"]) < c["total"]
+
+
+def test_a_workflow_list_within_the_cap_has_no_cap_note():
+    cl = _cats(F.build(OPS30, LESSONS, GATE, _wf_runs(F.MAX_MEMBERS)))["workflow"]["clusters"][0]
+    assert cl["note"] == "" and cl["shown"] == cl["n"] == F.MAX_MEMBERS
+
+
+def test_unread_workflows_are_capped_but_the_reason_names_the_full_count():
+    runs = _wf_runs(2)
+    for i in range(40):
+        runs["workflows"][f"bad{i:02d}.yml"] = {"counts": None}
+    c = _cats(F.build(OPS30, LESSONS, GATE, runs))["workflow"]
+    assert len(c["not_read"]) == F.MAX_MEMBERS and "40 workflow(s) not read" in c["reason"]
+    assert c["total"] == 3
+
+
+def test_qa_theme_clusters_are_capped():
+    rows = [{"number": i + 1, "themes": [f"theme{i:02d}"], "at": f"2026-12-{i + 1:02d}"}
+            for i in range(20)] + [{"number": 99, "themes": []}]
+    doc = {"errors": {"qa_fail": rows, "verify_production_failed": [], "reverts": []}}
+    c = _cats(F.build(OPS30, doc, GATE, RUNS))["qa"]
+    keys = [cl["key"] for cl in c["clusters"]]
+    assert len(keys) == F.MAX_CLUSTERS + 1 and keys[-1] == "untagged"   # 12 themes plus untagged
+    assert c["total"] == 21                                   # the row count, never the shown clusters
+    assert f"top {F.MAX_CLUSTERS} of 20 themes shown" in c["caption"]
+
+
+def test_a_qa_list_within_the_cluster_cap_does_not_claim_a_cap():
+    c = _cats(F.build(OPS30, LESSONS, GATE, RUNS))["qa"]
+    assert "themes shown" not in c["caption"]
+
+
+def test_a_revert_member_links_to_its_commit():
+    # The row shape {sha, message, at} is ASSUMED from scripts/collect_lessons.py: the committed
+    # lessons.json holds no revert row, so this pins the assumption, not an observed file.
+    def member(row):
+        doc = {"errors": {"qa_fail": [], "verify_production_failed": [], "reverts": [row]}}
+        cl = _cats(F.build(OPS30, doc, GATE, RUNS))["regression"]["clusters"][1]
+        assert cl["key"] == "reverts"
+        return cl["members"][0]
+    m = member({"sha": "abcdef1", "message": "revert x", "at": "2026-12-01T00:00:00Z"})
+    assert m["url"] == f"{PREFIX}commit/abcdef1" and m["label"] == "abcdef1 revert x"
+    assert member({"sha": "../../x", "message": "revert x"})["url"] is None
+
+
+def test_reverts_are_newest_first_and_capped_before_they_are_built():
+    rv = [{"sha": f"{i:07x}", "message": f"m{i}", "at": f"2026-11-{i % 28 + 1:02d}T00:00:00Z"}
+          for i in range(40)]
+    doc = {"errors": {"qa_fail": [], "verify_production_failed": [], "reverts": rv}}
+    c = _cats(F.build(OPS30, doc, GATE, RUNS))["regression"]
+    cl = c["clusters"][1]
+    assert c["total"] == 40 and cl["n"] == 40 and len(cl["members"]) == F.MAX_MEMBERS
+    ats = [m["at"] for m in cl["members"]]
+    assert ats == sorted(ats, reverse=True)
+    assert cl["note"] == f"newest {F.MAX_MEMBERS} of 40 shown"
+
+
+def test_gate_rows_are_built_only_up_to_the_cap_but_counted_in_full():
+    by_test = [{"test": f"tests/t.py::t{i}", "prs": [i + 1]} for i in range(60)]
+    g = F.build(OPS30, LESSONS, dict(GATE, red_prs=[1], by_test=by_test), RUNS)["gate"]
+    assert len(g["rows"]) == F.MAX_GATE_ROWS == 10
+    assert g["text"] == "60 failing test(s) across 1 red PR(s); 50 more not shown"
+    # a nameless row is not a failing test and is not counted
+    by_test.insert(0, {"test": "", "prs": [1]})
+    g = F.build(OPS30, LESSONS, dict(GATE, red_prs=[1], by_test=by_test), RUNS)["gate"]
+    assert g["text"].startswith("60 failing test(s)") and g["rows"][0]["test"] == "tests/t.py::t0"

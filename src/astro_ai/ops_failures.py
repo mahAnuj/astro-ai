@@ -24,8 +24,11 @@ template styles from. Every href is `?tab=...` or `https://github.com/<GH_REPO>/
 THE FOUR CATEGORIES, and where each number comes from:
   QA rejection           len(lessons.errors.qa_fail). A FAIL can carry several themes, so the
                          clusters OVERLAP and do not sum to the total: the total is the row
-                         count, never the sum of the themes (66 theme tags over 57 rows).
-  Production regression  verify_production_failed + reverts.
+                         count, never the sum of the themes (66 theme tags over 57 rows). It
+                         counts verdicts, not distinct PRs: a PR failed twice counts twice.
+  Production regression  verify_production_failed + reverts. A failed verify-production run
+                         can ALSO be a failed run in Workflow failure: the two captions say so
+                         and the page never adds the two categories (#1843).
   Workflow failure       workflow-runs.json `workflows[*].counts["30"].failure`, through
                          `ops_workflows._visible`. NOT agents.json: `agents.loops` keeps only the
                          last conclusion of each loop, so it cannot yield a count.
@@ -35,6 +38,11 @@ THE FOUR CATEGORIES, and where each number comes from:
                          raised there (a rejected chart input included), not only a provider
                          failure. It follows the page's `?window=` / `?day=`, so it is charted
                          only at the 30-day window, and otherwise says so and draws nothing.
+
+BOUNDS. Every list is capped and says so (a total is still the full count): members at
+MAX_MEMBERS, QA theme clusters at MAX_CLUSTERS (plus `untagged`), gate rows at MAX_GATE_ROWS. A
+cap is applied BEFORE the per-row dicts are built, so a hostile or runaway file costs O(file) to
+read and O(cap) to return (#1843).
 
 NOT CLASSIFIED: tool/API failure, duplicate execution and timeout. No source records them, so
 they are named with no number: a figure there would be invented.
@@ -59,7 +67,7 @@ import re
 from typing import Any
 
 from astro_ai.ops_data import GH_REPO, _dict_rows, _ist
-from astro_ai.ops_workflows import _visible
+from astro_ai.ops_workflows import _href, _visible
 
 log = logging.getLogger(__name__)
 
@@ -73,6 +81,7 @@ _WORKFLOW_FILE = re.compile(r"[A-Za-z0-9._\-]{1,80}")
 
 #: Caps, stated beside every capped list so the page never implies the shown rows are all.
 MAX_MEMBERS = 25
+MAX_CLUSTERS = 12
 MAX_SOURCES = 8
 MAX_GATE_ROWS = 10
 _TEXT_MAX = 160
@@ -85,6 +94,10 @@ SOURCES = ("measurements/lessons.json", "measurements/workflow-runs.json",
            "measurements/gate_failures.json", "App health (the events log)")
 
 _OVERLAP_CAPTION = ("a FAIL can carry several themes; clusters do not sum to the category")
+# One sentence, used by two captions, so the rule changes in one place. Static on purpose: a
+# computed overlap would be a third figure drawn from two files at two windows (#1843).
+_VP_OVERLAP = ("verify-production failed runs are counted in both Workflow failure and "
+               "Production regression: do not add the two categories")
 
 
 def _is_int(v: Any) -> bool:
@@ -123,8 +136,8 @@ def _cat(key: str, label: str, state: str = "unavailable", reason: str = "", **k
     return d
 
 
-def _unavailable(key: str, label: str, reason: str, source: str) -> dict:
-    return _cat(key, label, "unavailable", reason, source=source)
+def _unavailable(key: str, label: str, reason: str, source: str, **kw) -> dict:
+    return _cat(key, label, "unavailable", reason, source=source, **kw)
 
 
 # ------------------------------------------------------------------ QA rejection
@@ -175,8 +188,8 @@ def _qa(lessons) -> dict:
         return {"key": k, "label": lab, "n": len(members), "recurring": rec,
                 "shown": len(shown), "note": note, "members": shown}
 
-    clusters = [cluster(t, t, m, t in recurring)
-                for t, m in sorted(by_theme.items(), key=lambda kv: (-len(kv[1]), kv[0]))]
+    themed = sorted(by_theme.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    clusters = [cluster(t, t, m, t in recurring) for t, m in themed[:MAX_CLUSTERS]]
     if untagged:
         clusters.append(cluster("untagged", "untagged", untagged, False))
     skipped = len(rows_raw) - len(rows)
@@ -184,8 +197,12 @@ def _qa(lessons) -> dict:
     wd = lessons.get("window_days")
     win = WINDOW_LABEL if wd == WINDOW_DAYS else (
         f"last {wd} days (lessons.json's own window)" if _is_int(wd) and wd else WINDOW_LABEL)
+    caption = (f"{_OVERLAP_CAPTION}; counts QA FAIL verdicts, not distinct PRs: a PR failed "
+               "twice counts twice")
+    if len(themed) > MAX_CLUSTERS:
+        caption += f"; top {MAX_CLUSTERS} of {len(themed)} themes shown"
     return _cat(key, label, "ok", reason, total=len(rows), total_text=str(len(rows)),
-                caption=_OVERLAP_CAPTION, window_text=win, source=src, clusters=clusters)
+                caption=caption, window_text=win, source=src, clusters=clusters)
 
 
 # ------------------------------------------------------- Production regression
@@ -219,21 +236,21 @@ def _regression(lessons) -> dict:
                             "zero", src)
     vp_rows, rv_rows = _dict_rows(vp), _dict_rows(rv)
 
-    def cl(k, lab, members):
-        shown = members[:MAX_MEMBERS]
-        note = f"newest {len(shown)} of {len(members)} shown" if len(members) > len(shown) else ""
-        return {"key": k, "label": lab, "n": len(members), "recurring": False,
+    def cl(k, lab, rows, build_member):
+        # Sliced BEFORE the member dicts are built (a runaway file costs O(cap) to return), and
+        # newest first because the note says "newest".
+        newest = sorted(rows, key=lambda r: str(r.get("at") or ""), reverse=True)[:MAX_MEMBERS]
+        shown = [build_member(r) for r in newest]
+        note = f"newest {len(shown)} of {len(rows)} shown" if len(rows) > len(shown) else ""
+        return {"key": k, "label": lab, "n": len(rows), "recurring": False,
                 "shown": len(shown), "note": note, "members": shown}
 
-    vp_m = [_vp_member(r) for r in sorted(vp_rows, key=lambda r: str(r.get("at") or ""),
-                                          reverse=True)]
-    rv_m = [_revert_member(r) for r in rv_rows]
     total = len(vp_rows) + len(rv_rows)
     return _cat(key, label, "ok", "", total=total, total_text=str(total), source=src,
                 caption="a failed verify-production run and a reverted commit are counted "
-                        "separately and added",
-                clusters=[cl("verify-production", "verify-production failed", vp_m),
-                          cl("reverts", "reverted commits", rv_m)])
+                        f"separately and added; {_VP_OVERLAP}",
+                clusters=[cl("verify-production", "verify-production failed", vp_rows, _vp_member),
+                          cl("reverts", "reverted commits", rv_rows, _revert_member)])
 
 
 # ------------------------------------------------------------- Workflow failure
@@ -247,6 +264,7 @@ def _workflow_failures(runs) -> dict:
     members: list[dict] = []
     not_read: list[str] = []
     read = 0
+    href = _href(WINDOW_DAYS)     # once: urlencode per workflow was most of the cost at 100k
     for name in sorted(wfs, key=str):
         if not _visible(name):
             continue
@@ -260,23 +278,40 @@ def _workflow_failures(runs) -> dict:
             continue
         read += 1
         if n:
-            members.append({"label": shown, "url": "?tab=workflows", "at": "", "n": n})
+            # The 30-day Workflows view: the window the count was read at, so the target ring
+            # shows the same number. `wf=` is the pause-state FILTER there, not a name (#1843).
+            members.append({"label": shown, "url": href, "at": "", "n": n})
     if not read:
         return _unavailable(key, label, "no workflow's 30-day count could be read; that is "
                             "not zero", src)
     members.sort(key=lambda m: (-m["n"], m["label"]))
-    total = sum(m["n"] for m in members)
-    cl = [{"key": "workflows", "label": "workflows with a failed run", "n": len(members),
-           "recurring": False, "shown": len(members), "note": "", "members": members}]
+    total = sum(m["n"] for m in members)        # over ALL of them, before the cap
+    n_failed = len(members)
+    members = members[:MAX_MEMBERS]
+    note = (f"top {len(members)} of {n_failed} workflows shown, most failed runs first"
+            if n_failed > len(members) else "")
+    cl = [{"key": "workflows", "label": "workflows with a failed run", "n": n_failed,
+           "recurring": False, "shown": len(members), "note": note, "members": members}]
     reason = (f"{len(not_read)} workflow(s) not read and left out of the total, not counted as 0"
               if not_read else "")
     return _cat(key, label, "ok", reason, total=total, total_text=str(total), source=src,
                 caption="failed runs, not distinct failures: a run that was re-run counts "
-                        "once per attempt that failed",
-                clusters=cl, not_read=not_read, link="?tab=workflows")
+                        f"once per attempt that failed; {_VP_OVERLAP}",
+                clusters=cl, not_read=not_read[:MAX_MEMBERS], link=href)
 
 
 # --------------------------------------------------------------------- App error
+
+def _app_window_text(ops) -> str:
+    """The window App health was counted over, never the 30-day default it was not read at."""
+    app = ops.get("app") if isinstance(ops, dict) else None
+    if isinstance(app, dict) and app.get("day"):
+        return "the picked day"
+    days = app.get("days") if isinstance(app, dict) else None
+    if not _is_int(days) or not days:
+        days = ops.get("app_days") if isinstance(ops, dict) else None
+    return f"last {days} days" if _is_int(days) and days else "the selected window"
+
 
 def _app_error(ops) -> dict:
     key, label, src = "app", "App error (LLM-backed routes)", "App health (the events log)"
@@ -284,7 +319,8 @@ def _app_error(ops) -> dict:
     if not isinstance(app, dict) or app.get("ok") is not True or app.get("measured") is not True \
             or not _is_int(app.get("errors")):
         return _unavailable(key, label, "App health recorded nothing for this window (no store, "
-                            "or no calls): that is not zero errors", src)
+                            "or no calls): that is not zero errors", src,
+                            window_text=_app_window_text(ops))
     days = app.get("days")
     picked = bool(app.get("day"))
     if picked or days != WINDOW_DAYS:
@@ -292,7 +328,7 @@ def _app_error(ops) -> dict:
         return _cat(key, label, "not_charted_at_this_window",
                     f"counted over {what} in App health; open window=30 to chart it",
                     source=src, total_text="not charted", link="?tab=monitoring&window=30",
-                    window_text=("the picked day" if picked else f"last {days} days"))
+                    window_text=_app_window_text(ops))
     total = app["errors"]
     pairs = []
     for p in app.get("sources") if isinstance(app.get("sources"), (list, tuple)) else []:
@@ -324,25 +360,29 @@ def _gate(gate_doc) -> dict:
     fetch_failed = gate_doc.get("fetch_failed")
     if not _is_int(fetch_failed):
         return base
-    rows = []
+    # Count every valid row, build only the shown ones: sorting and linking each row's PR list
+    # was the cost on a runaway by_test, and 10 of them are all the page draws (#1843).
+    valid = []
     for r in _dict_rows(rows_raw):
         test = _text(r.get("test"), 120)
-        prs = r.get("prs")
-        nums = sorted({p for p in prs if _is_int(p) and p > 0}) if isinstance(prs, list) else []
         if test:
-            rows.append({"test": test, "prs": [{"n": p, "url": _pr_url(p)} for p in nums]})
+            valid.append((test, r.get("prs")))
+    rows = []
+    for test, prs in valid[:MAX_GATE_ROWS]:
+        nums = sorted({p for p in prs if _is_int(p) and p > 0}) if isinstance(prs, list) else []
+        rows.append({"test": test, "prs": [{"n": p, "url": _pr_url(p)} for p in nums]})
     stamp = _ist(gate_doc.get("generated_at")) if isinstance(gate_doc.get("generated_at"), str) \
         else None
     n_red = len([p for p in red if _is_int(p)])
-    out = dict(base, rows=rows[:MAX_GATE_ROWS], red_prs=n_red,
+    out = dict(base, rows=rows, red_prs=n_red,
                open_prs=gate_doc.get("open_prs") if _is_int(gate_doc.get("open_prs")) else None,
                as_of=stamp.strftime("%Y-%m-%d %H:%M IST") if stamp else "")
     if fetch_failed:
         out.update(state="logs_not_fetched",
                    text=f"logs not fetched for {fetch_failed} failed job(s): this is not none red")
-    elif rows:
-        more = f"; {len(rows) - MAX_GATE_ROWS} more not shown" if len(rows) > MAX_GATE_ROWS else ""
-        out.update(state="red", text=f"{len(rows)} failing test(s) across {n_red} red PR(s){more}")
+    elif valid:
+        more = f"; {len(valid) - MAX_GATE_ROWS} more not shown" if len(valid) > MAX_GATE_ROWS else ""
+        out.update(state="red", text=f"{len(valid)} failing test(s) across {n_red} red PR(s){more}")
     elif n_red:
         out.update(state="red_unnamed",
                    text=f"{n_red} open PR(s) red; no failing test name was read from the logs")

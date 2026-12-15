@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from astro_ai import ops_data, ops_tabs
+from astro_ai import ops_data, ops_tabs, ops_trends
 
 KEYS = [k for k, _ in ops_tabs.TABS]
 NOW = datetime(2026, 11, 27, 6, 0, tzinfo=timezone.utc)
@@ -335,11 +335,13 @@ def test_ops_trends_footer_counts_the_null_gsc_rows_the_view_stripped(tmp_path):
     assert "3 row(s) skipped" in _organic_text(tmp_path, _traffic())
 
 
-@pytest.mark.parametrize("junk", [None, "3", True, -1, 2.5, [1]])
+@pytest.mark.parametrize("junk", [None, "3", True, -1, 2.5, [1], 3.0, 10**30,
+                                  ops_trends._MAX_DROPPED + 1])
 def test_a_junk_gsc_dropped_leaves_the_footer_count_unchanged(tmp_path, junk):
     _write(tmp_path, "gsc-daily.json", _gsc(_fourteen_gsc() + [{"impressions": 1}]))
     tr = {**_traffic(), "gsc_dropped": junk}
-    assert "1 row(s) skipped" in _organic_text(tmp_path, tr)
+    # "; 1 row(s)" and not "1 row(s)": 10**30 + 1 ends in a 1, so the bare substring matched it.
+    assert "; 1 row(s) skipped" in _organic_text(tmp_path, tr)
 
 
 def _panel(html):

@@ -11,8 +11,8 @@ _LINE = ("    {% if F and F.skipped_days %}<p class=\"lbl\" style=\"color:var(--
 
 MUTATIONS = [
     ("#1560: _organic stops adding the rows _traffic_view stripped, so the footer undercounts again",
-     _T, "        skipped += _int(tr.get(\"gsc_dropped\")) or 0\n",
-     "        skipped += 0\n",
+     _T, "            skipped += d\n",
+     "            skipped += 0\n",
      "test_ops_trends_footer_counts_the_null_gsc_rows_the_view_stripped"),
     ("#1560: _traffic_view reports no dropped gsc rows",
      _D, '        "gsc_dropped": gsc_dropped,\n',
