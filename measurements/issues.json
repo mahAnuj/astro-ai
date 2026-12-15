@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T09:27:57Z",
+  "generated_at": "2026-12-15T12:49:59Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 150,
@@ -47,6 +47,23 @@
   "blocked": 11,
   "rows": [
     {
+      "number": 1892,
+      "title": "QA follow-up: minor items from PR #1890",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-15T10:09:59Z",
+      "updated": "2026-12-15T10:09:59Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
       "number": 1889,
       "title": "ops: failure categories on Monitoring ignore ?window= and ?day= (split from #1843)",
       "ask": "",
@@ -83,10 +100,11 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-12-13T09:26:50Z",
-      "updated": "2026-12-13T09:26:50Z",
+      "updated": "2026-12-15T11:55:17Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -120,24 +138,6 @@
       ],
       "created": "2026-12-12T04:34:42Z",
       "updated": "2026-12-12T04:34:42Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1833,
-      "title": "QA follow-up: minor items from PR #1832",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-12-12T04:25:56Z",
-      "updated": "2026-12-15T09:09:10Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2483,7 +2483,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-15T09:27:57Z",
+    "generated_at": "2026-12-15T12:49:59Z",
     "window_days": 28,
     "open_now": 150,
     "merged_open_hours": 24,
@@ -2871,15 +2871,16 @@
       },
       {
         "date": "2026-12-15",
-        "opened": 2,
-        "closed": 1,
+        "opened": 3,
+        "closed": 2,
         "net": 1,
         "open_end": 150,
         "opened_by": {
-          "loop": 2
+          "loop": 3
         },
         "closed_by": {
-          "main-red-report": 1
+          "main-red-report": 1,
+          "other": 1
         }
       }
     ],
@@ -3926,6 +3927,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1833,
+        "closed_at": "2026-12-15T10:20:28Z",
+        "closer": "other"
+      },
+      {
         "number": 1837,
         "closed_at": "2026-12-12T10:23:29Z",
         "closer": "main-red-report"
@@ -3966,12 +3972,12 @@
         "closer": "main-red-report"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 48,
+          "merged": 49,
           "median_h": 1.1,
           "p90_h": 8.5,
           "max_h": 160.3,
@@ -4074,9 +4080,9 @@
           ]
         },
         "28d": {
-          "merged": 247,
+          "merged": 244,
           "median_h": 0.7,
-          "p90_h": 8.5,
+          "p90_h": 7.4,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4353,22 +4359,22 @@
         },
         {
           "date": "2026-12-15",
-          "merged": 1,
-          "median_h": 0.7,
-          "max_h": 0.7
+          "merged": 2,
+          "median_h": 1.2,
+          "max_h": 1.2
         }
       ],
       "open": [
         {
-          "number": 1890,
-          "title": "Ops failure view: bounds, overlap captions, window text, gsc_dropped cap (#1833)",
-          "age_h": 0.3,
+          "number": 1893,
+          "title": "Server-side sign-in count: identity-free signin event + collect_signins export (closes #18",
+          "age_h": 0.0,
           "waiting_on": "gates / QA",
           "why": {
             "reason": "no single wait stood out",
             "primary": "other",
             "hours": {
-              "no_gates": 0.3
+              "no_gates": 0.0
             },
             "qa_fails": 0,
             "pushes": 1

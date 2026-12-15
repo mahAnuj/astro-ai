@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-15T09:28:38Z",
+ "generated_at": "2026-12-15T12:50:43Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-15",
  "today": {
-  "growth": 4,
-  "other": 1,
+  "growth": 5,
+  "other": 2,
   "exempt": 0,
-  "share": 0.8
+  "share": 0.714
  },
  "this_week": {
-  "growth": 7,
-  "other": 6,
+  "growth": 8,
+  "other": 7,
   "exempt": 0,
-  "share": 0.538
+  "share": 0.533
  },
  "this_month": {
-  "growth": 43,
-  "other": 73,
+  "growth": 44,
+  "other": 74,
   "exempt": 13,
-  "share": 0.371
+  "share": 0.373
  },
  "must_pick_growth": false,
  "days": [
@@ -116,27 +116,48 @@
   },
   {
    "date": "2026-12-15",
-   "growth": 4,
-   "other": 1,
+   "growth": 5,
+   "other": 2,
    "exempt": 0,
-   "share": 0.8
+   "share": 0.714
   }
  ],
  "cycles": [
+  {
+   "run": 49532519768,
+   "started": "2026-12-15T11:45:44Z",
+   "issue": 1861,
+   "title": "analytics: GA4 shows 0 `login` events and no server-side sign-in count exists, so unused and broken cannot be told apart",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1893,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 49507966969,
+   "started": "2026-12-15T09:28:06Z",
+   "issue": 1833,
+   "title": "QA follow-up: minor items from PR #1832",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1890,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 49496477722,
    "started": "2026-12-15T08:21:05Z",
    "issue": 1833,
    "title": "QA follow-up: minor items from PR #1832",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1890,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49463215152,
@@ -559,26 +580,6 @@
    "outcome": "shipped",
    "pr": 1823,
    "agents": null
-  },
-  {
-   "run": 48855360465,
-   "started": "2026-12-11T19:10:40Z",
-   "issue": 1810,
-   "title": "[UI] /kundli mobile 375x667: submit CTA sits ~130px below the fold; H1 takes 3 lines and card heading wraps to 2",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1821,
-   "agents": null
-  },
-  {
-   "run": 48844939230,
-   "started": "2026-12-11T18:13:36Z",
-   "issue": 1800,
-   "title": "QA follow-up: minor items from PR #1799",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1819,
-   "agents": null
   }
  ],
  "goals": {
@@ -965,16 +966,16 @@
   "ga4_new_users_28d": 926,
   "ga4_sessions_28d": 1119,
   "objective_top5": 1,
-  "growth_share_today": 0.8,
-  "growth_share_week": 0.538,
-  "growth_share_month": 0.371
+  "growth_share_today": 0.714,
+  "growth_share_week": 0.533,
+  "growth_share_month": 0.373
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-15",
    "progress": 1.0,
-   "detail": "4 of 5 cycles on growth, target 60%",
+   "detail": "5 of 7 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -991,7 +992,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.538,
+     "current": 0.533,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
