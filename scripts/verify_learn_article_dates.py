@@ -66,7 +66,9 @@ A `Source` answers one question: "what date is <name> in <year>?".
       `muhurat._ABUJHA_RULES` via `muhurat._abujha_days` (Akshaya Tritiya,
       Basant Panchami, Bhadli Navami, Devuthani Ekadashi, and Tulsi Vivah as
       Devuthani + 1, exactly as `_abujha_days` derives it), the registry's
-      Holi row minus one day for Holika Dahan, and
+      Holi row minus one day for Holika Dahan, the first Krishna Panchami at
+      madhyahna in nija amanta Shravana for Nag Pancham in Gujarat (an
+      empirical fit to Drik Panchang, 2026-2028 only), and
       `sankranti.sankranti_date` for the Dhanu / Makar / Meena / Mesha
       sankrantis.
 
@@ -262,7 +264,7 @@ LEARN_DIR = REPO_ROOT / "src" / "astro_ai" / "templates" / "learn"
 
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from astro_ai import festival_registry, muhurat, sankranti  # noqa: E402
+from astro_ai import festival_registry, lunar_dates, muhurat, sankranti  # noqa: E402
 
 
 # --------------------------------------------------------------------------
@@ -366,6 +368,30 @@ def _holika_dahan_resolver(year: int) -> date | None:
     return date.fromisoformat(iso) - timedelta(days=1) if iso else None
 
 
+def _gujarat_nag_pancham_resolver(year: int) -> date | None:
+    """Nag Pancham in Gujarat = the first day of nija amanta Shravana whose New Delhi
+    tithi at the start of madhyahna is Krishna Panchami (0-based index 19).
+
+    AN EMPIRICAL FIT TO DRIK PANCHANG, NOT A SOURCED CLASSICAL RULE. Drik Panchang,
+    New Delhi, prints the Gujarat date as Tue 1 Sep 2026, Sun 22 Aug 2027 and Thu
+    10 Aug 2028 (read by astro-auditor 2026-12-15, WebFetch summaries). The sunrise
+    rule gives 2 Sep 2026 and so does NOT reproduce Drik; madhyahna reproduces all
+    three. It fails outside them (2033 has no hit), so it answers for 2026-2028
+    only and returns None elsewhere or on no hit, never raises (#1749, slice 17).
+    """
+    if year not in festival_registry.DATA_YEARS:
+        return None
+    month = lunar_dates.nija_month(year, "Shravana")
+    if month is None:
+        return None
+    day = month.start
+    while day <= month.end:
+        if lunar_dates._tithi_index_at_madhyahna(day) == 19:
+            return day
+        day += timedelta(days=1)
+    return None
+
+
 def _sankranti_resolver(rashi: str) -> Callable[[int], date | None]:
     def resolve(year: int) -> date | None:
         return sankranti.sankranti_date(year, rashi)
@@ -398,6 +424,12 @@ def computed_sources() -> dict[str, ComputedSource]:
     # The registry has no "Holika Dahan" row (the festival is one row, Holi),
     # so a page naming the Dahan date could not be attributed at all.
     sources["holika dahan"] = ComputedSource("Holika Dahan", _holika_dahan_resolver)
+
+    # The registry's nag-panchami row is the New Delhi (sunrise) date; the page's one
+    # Gujarat sentence prints Drik's other date and needs a source of its own, or the
+    # strict gate cannot attribute it. Keyed on the phrase that sentence carries.
+    sources["for gujarat"] = ComputedSource(
+        "Nag Pancham in Gujarat (the day Drik prints)", _gujarat_nag_pancham_resolver)
 
     for rashi in _SANKRANTI_RASHIS:
         src = ComputedSource(f"{rashi} Sankranti", _sankranti_resolver(rashi))
@@ -1579,7 +1611,7 @@ def main() -> int:
     print("Learn article date verification")
     print(f"  articles : {LEARN_DIR.relative_to(REPO_ROOT)}/*.html")
     print("  registry : src/astro_ai/festival_registry.py")
-    print("  computed : muhurat._ABUJHA_RULES (+ Tulsi Vivah), Holika Dahan = registry Holi - 1 day, sankranti.sankranti_date")
+    print("  computed : muhurat._ABUJHA_RULES (+ Tulsi Vivah), Holika Dahan = registry Holi - 1 day, Nag Pancham in Gujarat = first Krishna Panchami at madhyahna in Shravana (2026-2028), sankranti.sankranti_date")
     print(f"  years    : {', '.join(str(y) for y in festival_registry.DATA_YEARS)}")
     print(f"  sources  : {n_registry} registry + {n_computed} computed, "
           f"reached by {len(SOURCES)} name(s)/alias(es)")
