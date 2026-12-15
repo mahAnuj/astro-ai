@@ -1,27 +1,8 @@
 {
- "generated_at": "2026-12-15T17:47:28Z",
+ "generated_at": "2026-12-15T23:47:57Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1063,
-    "at": "2026-11-15T20:43:22Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1063#issuecomment-6901065725",
-    "summary": "QA: FAIL \u2014 verified at `f14111eec81f02f997f0df903779e193c7d8a8fe` DEFECT: scripts/research_queue.py queues ANY open issue whose body says 'corpus: [UNSOURCED]' (or that carries skill:knowledge-integrator) with no author/provenance check, and agent-research.yml tells the agent 'YOUR WORK LIST IS /tmp",
-    "themes": [
-     "grounding"
-    ]
-   },
-   {
-    "number": 1105,
-    "at": "2026-11-17T13:56:36Z",
-    "url": "https://github.com/mahAnuj/astro-ai/issues/1105#issuecomment-6950113387",
-    "summary": "QA: FAIL \u2014 verified at 17676aa97e176292aaf17f8f8f68b8987eabbfe2  Independent round (qa:independent). Head SHA re-checked equal before and after. `resolve_provenance.py 1105` exit 0 (TRUSTED), so no provenance block. The FAIL is one defect, and it destroys data.  ## The defect: after an account is de",
-    "themes": [
-     "tokens",
-     "tests"
-    ]
-   },
    {
     "number": 1128,
     "at": "2026-11-16T07:21:46Z",
@@ -115,6 +96,16 @@
     "number": 1173,
     "at": "2026-11-17T13:56:35Z",
     "url": "https://github.com/mahAnuj/astro-ai/pull/1173#issuecomment-6950112864",
+    "summary": "QA: FAIL \u2014 verified at 17676aa97e176292aaf17f8f8f68b8987eabbfe2  Independent round (qa:independent). Head SHA re-checked equal before and after. `resolve_provenance.py 1105` exit 0 (TRUSTED), so no provenance block. The FAIL is one defect, and it destroys data.  ## The defect: after an account is de",
+    "themes": [
+     "tokens",
+     "tests"
+    ]
+   },
+   {
+    "number": 1105,
+    "at": "2026-11-17T13:56:36Z",
+    "url": "https://github.com/mahAnuj/astro-ai/issues/1105#issuecomment-6950113387",
     "summary": "QA: FAIL \u2014 verified at 17676aa97e176292aaf17f8f8f68b8987eabbfe2  Independent round (qa:independent). Head SHA re-checked equal before and after. `resolve_provenance.py 1105` exit 0 (TRUSTED), so no provenance block. The FAIL is one defect, and it destroys data.  ## The defect: after an account is de",
     "themes": [
      "tokens",
@@ -418,8 +409,15 @@
    {
     "kind": "claude-quota",
     "level": "amber",
-    "title": "Claude weekly quota 89% used",
+    "title": "Claude weekly quota 92% used",
     "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "where": "/admin/ops"
+   },
+   {
+    "kind": "outbox-noise",
+    "level": "amber",
+    "title": "Loop comment noise rose: duplicate rate 0.7% -> 3.0%",
+    "detail": "500 loop comments in the last 7d against 405 the window before; busiest threads #1749 (63), #1819 (11), #1780 (10). 28 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -427,7 +425,7 @@
  "error_themes": {
   "regression": 13,
   "tests": 11,
-  "grounding": 10,
+  "grounding": 9,
   "security": 5,
   "i18n": 4,
   "tokens": 3,
@@ -844,12 +842,11 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 11,
+  "comments": 9,
   "reasons": {
    "already delivered": 5,
-   "fails the evidence check": 2,
    "other": 2,
-   "needs a workflow edit": 1,
+   "fails the evidence check": 1,
    "needs the owner": 1
   },
   "by_issue": [
