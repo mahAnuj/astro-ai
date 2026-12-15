@@ -15,6 +15,7 @@ Moved verbatim from ``main.py``; only the decorator prefix changed
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 
@@ -22,7 +23,7 @@ from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from starlette.concurrency import run_in_threadpool
 
-from astro_ai import notify, revocation, subscribers, users
+from astro_ai import events, notify, revocation, subscribers, users
 from astro_ai.origin_guard import same_origin_or_403
 from astro_ai.routes.deps import _lang, _safe_redirect_target, templates
 from astro_ai.routes.kundli import erase_natal_blobs
@@ -39,6 +40,9 @@ from astro_ai.session import (
 )
 
 log = logging.getLogger(__name__)
+
+# Upper bound on the sign-in event write (#1861); see the comment in auth_google.
+_SIGNIN_EVENT_TIMEOUT_S = 3.0
 
 router = APIRouter()
 
@@ -170,6 +174,16 @@ async def auth_google(
     # both re-read the request cookie (which hasn't seen the first write).
     # See session.save_session_atomic docstring for the exact failure mode.
     save_session_atomic(response, request, user=user, collection=merged)
+    # Server-side sign-in count (#1861), so GA4 `login` has a control. Only `type` is
+    # passed: the sign-in alert already carries the email, and this log is read by admin
+    # views, so it gets no identity. Awaited, not a BackgroundTask: Cloud Run CPU is
+    # request-based and can be taken away once the response is sent, which would drop
+    # the write and undercount. Bounded so a slow bucket cannot hold a sign-in open.
+    try:
+        await asyncio.wait_for(
+            run_in_threadpool(events.record, type="signin"), _SIGNIN_EVENT_TIMEOUT_S)
+    except Exception:  # noqa: BLE001 - a counter must never fail a sign-in
+        log.warning("signin event not recorded", exc_info=True)
     return response
 
 
