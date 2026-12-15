@@ -38,7 +38,7 @@ import math
 import re
 from datetime import date, timedelta
 
-from astro_ai.ops_data import _nice_top, _series
+from astro_ai.ops_data import _is_int, _nice_top, _series
 from astro_ai.ops_kpis import MIN_N, _delta, _span, windows
 
 log = logging.getLogger(__name__)
@@ -63,6 +63,13 @@ NOT_COLLECTED = {
     },
 }
 _NOT_COLLECTED_REASON = "unavailable: not collected, slice 2e adds it"
+
+#: `ops_data._traffic_view` writes `gsc_dropped` as `len(raw) - len(dict_rows)`, so it is bounded
+#: by the file itself (the committed gsc-daily.json has about 28 rows). A count past this cap, or
+#: a whole-valued float such as 3.0, is not something that function wrote: it adds nothing
+#: (#1833). The shared `_int` is NOT tightened for this: `_daily` and `_bars` rely on its
+#: whole-float tolerance (`ops_data.py`, #1560).
+_MAX_DROPPED = 10_000
 
 # Bar chart geometry (SVG user units; the template scales it).
 _W, _PLOT_H, _LEFT, _RIGHT = 560, 120, 28, 8
@@ -185,10 +192,13 @@ def _organic(ops: dict, links) -> dict:
               link_text="Open Traffic", note="not attributed to any agent")
     counts, skipped = _daily((ops.get("traffic") or {}).get("gsc_rows"), "clicks")
     # ops_data._traffic_view hands over rows already stripped of non-dicts, so those rows
-    # are counted there and added back here (#1560). Anything but a whole count adds nothing.
+    # are counted there and added back here (#1560). Anything but an int within the cap adds
+    # nothing.
     tr = ops.get("traffic")
     if isinstance(tr, dict):
-        skipped += _int(tr.get("gsc_dropped")) or 0
+        d = tr.get("gsc_dropped")
+        if _is_int(d) and 0 <= d <= _MAX_DROPPED:
+            skipped += d
     if not counts:
         return _metric("organic", "Organic search clicks", state="unavailable",
                        n_text="unavailable: gsc-daily.json not read or empty", **kw)
