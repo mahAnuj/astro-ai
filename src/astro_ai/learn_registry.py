@@ -3689,6 +3689,34 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="guru-purnima-2027",
+        title="Guru Purnima 2027: Date, How It Is Reckoned, Which Day",
+        summary="Guru Purnima 2027 is on Sunday, 18 July 2027 (Drik Panchang, New Delhi), against a Purnima. This page states the date, how it is reckoned, and which day the Purnima belongs to, with no clock time and no time window.",
+        seo_title="Guru Purnima 2027: Date, 18 July",
+        seo_description="Guru Purnima 2027 is on Sunday, 18 July (Drik Panchang, New Delhi), against a Purnima. How the date is reckoned and which day it belongs to.",
+        category="Life Questions",
+        hero_image="/static/learn/guru-purnima-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("devshayani-ekadashi-2027", "raksha-bandhan-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Guru Purnima in 2027?",
+                "a": "Guru Purnima 2027 is on Sunday, 18 July 2027 (Drik Panchang, New Delhi), the Purnima of Ashadha's bright fortnight. Drik Panchang prints the day against Ashadha, Shukla Purnima.",
+            },
+            {
+                "q": "Which day is the Purnima day in 2027, Saturday or Sunday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Saturday's sunrise is Chaturdashi, at Sunday's sunrise it is Purnima, and at Monday's sunrise it is the first tithi of the waning fortnight. This site's ephemeris reads the Purnima as beginning in the evening on Saturday and ending in the evening on Sunday, after sunset. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes. So the Purnima began after Saturday's sunrise, was running at Sunday's, and had ended before Monday's; Sunday is the only day on which it is running at sunrise.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang's for New Delhi. The Purnima start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 

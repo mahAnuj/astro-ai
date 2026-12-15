@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Guru Purnima 2027: fifteen short ticks evenly spaced round a dark disc, the fifteenth drawn longer and in gold,
+     Purnima being the fifteenth tithi of the waxing fortnight. The disc carries nothing: no figure, no text.
+     Purely illustrative: it states no date, time or verdict. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title-gp27 desc-gp27" aria-label="Guru Purnima 2027 — fifteen ticks around a dark disc">
+  <title id="title-gp27">Guru Purnima 2027</title>
+  <desc id="desc-gp27">Fifteen short ticks spaced evenly round a plain dark disc, the last of them longer and gold.</desc>
+  <defs>
+    <radialGradient id="aura-gp27" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#FAF6EF" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F1E7D8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FAF6EF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="night-gp27" cx="0.5" cy="0.6" r="0.65">
+      <stop offset="0%" stop-color="#2a2038"/>
+      <stop offset="100%" stop-color="#140F1C"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="160" cy="160" r="150" fill="url(#aura-gp27)"/>
+
+  <!-- Dark disc -->
+  <circle cx="160" cy="160" r="94" fill="url(#night-gp27)"/>
+  <circle cx="160" cy="160" r="94" fill="none" stroke="#C8A44D" stroke-width="2" opacity="0.8"/>
+
+  <!-- Fourteen ticks -->
+  <g fill="none" stroke="#9E2B25" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M160.0 56.0L160.0 44.0"/>
+    <path d="M202.3 65.0L207.2 54.0"/>
+    <path d="M237.3 90.4L246.2 82.4"/>
+    <path d="M258.9 127.9L270.3 124.2"/>
+    <path d="M263.4 170.9L275.4 172.1"/>
+    <path d="M250.1 212.0L260.5 218.0"/>
+    <path d="M221.1 244.1L228.2 253.8"/>
+    <path d="M181.6 261.7L184.1 273.5"/>
+    <path d="M138.4 261.7L135.9 273.5"/>
+    <path d="M98.9 244.1L91.8 253.8"/>
+    <path d="M69.9 212.0L59.5 218.0"/>
+    <path d="M56.6 170.9L44.6 172.1"/>
+    <path d="M61.1 127.9L49.7 124.2"/>
+    <path d="M82.7 90.4L73.8 82.4"/>
+  </g>
+
+  <!-- The fifteenth tick -->
+  <path d="M117.7 65.0L106.3 39.4" fill="none" stroke="#C8A44D" stroke-width="4" stroke-linecap="round"/>
+</svg>

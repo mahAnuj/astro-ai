@@ -1,0 +1,68 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Sunday 18 July 2027 -- Drik Panchang, New Delhi, IST, read by astro-auditor 2026-12-15 as WebFetch summaries, not raw HTML:
+   https://www.drikpanchang.com/festivals/guru-purnima/guru-purnima-date-time.html?year=2027 ("Guru Purnima on Sunday, July 18, 2027";
+   Purnima Tithi begins 06:48 PM on Jul 17, ends 09:14 PM on Jul 18) and the Indian calendar page for 2027 ("Ashadha, Shukla Purnima").
+   festival_registry guru-purnima dates[2027] = 2027-07-18, rule "Ashadha Purnima". The registry row's own copy (note_en, note_hi,
+   significance, observance) is NOT reused: it names the Vyasa story, a Buddhist first sermon, Chaturmas, a bath, a teacher puja, padukas,
+   dakshina, a fast and a review of one's practice, all UNSOURCED against knowledge/*.md (tracked in #1764).
+   Re-run, do not trust this line (chart._tithi_at, 0-based Shukla index: 13 Chaturdashi, 14 Purnima, 15 first tithi of the waning
+   fortnight), bisected, New Delhi 28.6139 77.2090, Lahiri:
+     index 13 -> 14 on Saturday 2027-07-17 at 18:48:40 IST (start; Saturday's sunset is 19:20:30, so the Purnima begins BEFORE sunset);
+     index 14 -> 15 on Sunday 2027-07-18 at 21:14:57 IST (end; Sunday's sunset is 19:20:08);
+     tithi at sunrise Saturday / Sunday / Monday = 13 / 14 / 15 (sunrises 05:33:54 / 05:34:25 / 05:34:57); at 12:00 IST = 13 / 14 / 15;
+     exactly one sunrise (Sunday's) falls inside the Purnima; adhik_maas.intercalary_months(2027) == () (no Adhik month);
+     lunar_dates.shukla_tithi_date(2027, "Ashadha", 15) == 2027-07-18 (data only, deliberately not asserted).
+   NO clock time is printed. The page says "in the evening on Saturday" and "in the evening on Sunday, after sunset", pinned by
+   inequalities in the claims test (18:00 < start < 19:00 and start before Saturday's sunset; 21:00 < end < 21:30). "after sunset"
+   is the auditor's verbatim S5 and qualifies the Sunday end; the Saturday start is 32 minutes BEFORE sunset, so the page never says
+   the Purnima begins after sunset or at night (a known phrasing risk, recorded in docs/decisions/2026-12-15-1749-guru-purnima-2027.md).
+   Sentences S1-S9 are the astro-auditor's ruling of 2026-12-15, verbatim. S7 stands alone, exactly once, with no leading connective
+   and no reason word; S6 begins "So" because the auditor wrote it so (the no-reason-word rule is the auditor's rule for the Saturday
+   disclosure S7, and S4-S6 are carved out in the test).
+   Corpus lines in knowledge/vedic_reference.md: the 12 degree definition L2106-2112; paksha L2118-2121; Rao Table 3, Purnima the
+   fifteenth tithi, L2143 (Rao prints Saturn as its lord: NOT printable); the sunrise rule L2374-2389; amanta against purnimanta
+   L2406-2419. Guru Purnima as a festival, Ashadha as a lunar month name, Vyasa, Chaturmas and every custom are ABSENT from
+   knowledge/*.md (data/ was absent on the audit runner and on this one, so the absence is against knowledge/*.md only).
+   FORBIDDEN here (auditor ruling): the Vyasa and Buddhist stories, every guru-disciple custom, the word "guru" outside the exact name,
+   the meaning of Guru or Purnima, Jupiter and Brihaspati, Thursday, Saturn, Chaturmas, any clock time or duration, midnight, pradosh,
+   gap, kshaya, vriddhi, "most of Saturday", any other festival's date, Adhika Ashadha, any year but 2027. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Guru Purnima 2027 is on <strong>Sunday, 18 July 2027 (Drik Panchang, New Delhi)</strong>, the Purnima of Ashadha&rsquo;s bright fortnight.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Drik Panchang prints the day against Ashadha, Shukla Purnima.</p>
+
+<p>The sunrise rule explained below gives the same Sunday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Purnima is the fifteenth tithi, the last of the waxing, Shukla, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Saturday&rsquo;s sunrise is Chaturdashi, at Sunday&rsquo;s sunrise it is Purnima, and at Monday&rsquo;s sunrise it is the first tithi of the waning fortnight.</p>
+
+<p>This site&rsquo;s ephemeris reads the Purnima as beginning in the evening on Saturday and ending in the evening on Sunday, after sunset. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>So the Purnima began after Saturday&rsquo;s sunrise, was running at Sunday&rsquo;s, and had ended before Monday&rsquo;s; Sunday is the only day on which it is running at sunrise.</p>
+
+<p>The Purnima also begins on Saturday, in the evening; this page uses the sunrise rule and no other.</p>
+
+<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries the same month name under both counts, so Ashadha Purnima is the same day under either; this page follows the amanta count.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Purnima start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>. For an earlier festival of the same bright fortnight, read <a href="/learn/devshayani-ekadashi-2027/">Devshayani Ekadashi 2027</a>.</p>
+</div>
+
+{% endblock %}
