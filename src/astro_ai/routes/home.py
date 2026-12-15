@@ -20,12 +20,18 @@ this module exists to protect:
    as ``panchang_strip_for_city`` when the rashifal pages became a second
    consumer; the invariant is unchanged, only its address. Import it, never
    re-implement it.
-3. ``trust_bar`` is imported at MODULE level, never inside ``index``.
+3. ``trust_bar`` (and ``festival_registry``) are imported at MODULE level,
+   never inside ``index``.
 4. This module must NOT import ``astro_ai.storage``, ``astro_ai.events``,
    ``astro_ai.users`` or ``astro_ai.subscribers``. ``index`` only ever reaches
    them through ``trust_bar``'s memoised, stale-while-revalidate path; a direct
    import here is how a per-request GCS round-trip creeps back onto the
    homepage.
+
+The "Coming up" strip (#1905) is in-memory only: ``festival_registry`` reads
+module constants and ``learn_article_for`` scans the article registry, ~3µs per
+call for three rows. It therefore has no cache and no storage import — adding
+either would be the per-request I/O invariant 4 forbids.
 
 Moved verbatim from ``main.py``; only the decorator prefix changed
 (``@app.`` → ``@router.``). Absolute imports only — nothing here may import
@@ -34,15 +40,24 @@ Moved verbatim from ``main.py``; only the decorator prefix changed
 
 from __future__ import annotations
 
+import logging
 from datetime import date
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
-from astro_ai import trust_bar
-from astro_ai.chart import compute_chart
-from astro_ai.routes.deps import _lang, _no_cdn_cache, panchang_strip_for_city, templates
+from astro_ai import festival_registry, trust_bar
+from astro_ai.chart import compute_chart, reading_today
+from astro_ai.routes.deps import (
+    _lang,
+    _no_cdn_cache,
+    _pretty_date,
+    panchang_strip_for_city,
+    templates,
+)
 from astro_ai.session import load_collection
+
+log = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -98,13 +113,31 @@ def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
                     _user_moon_display = _u_moon.rashi
         except Exception:
             pass
+    lang = _lang(request)
+    # "Coming up" strip (#1905): the next three dated festivals with a /learn
+    # article, so the homepage Google crawls daily links the festival pages it
+    # had not discovered. IST civil day, never date.today() (#798). A registry
+    # failure costs the strip, never the homepage.
+    coming_up: list[dict] = []
+    try:
+        for fest_date, fest, article in festival_registry.next_with_articles(reading_today()):
+            coming_up.append({
+                "href": f"/learn/{article.slug}/",
+                "name": fest.name_hi if lang == "hi" else fest.name_en,
+                "pretty_date": _pretty_date(fest_date.isoformat(), lang),
+                "date_iso": fest_date.isoformat(),
+            })
+    except Exception as err:
+        log.warning("home: coming-up strip skipped: %s", err)
+        coming_up = []
     return _no_cdn_cache(templates.TemplateResponse(
         request,
         "index.html",
         {
             "collection": collection,
             "saved": collection.active,
-            "lang": _lang(request),
+            "lang": lang,
+            "coming_up": coming_up,
             "needs_chart_for": needs_chart,
             # Trust bar counts — templates ALSO check the *_min companions
             # so a pill only renders when count >= min. Simpler than passing
