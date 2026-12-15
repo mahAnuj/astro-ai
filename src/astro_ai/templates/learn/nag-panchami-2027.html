@@ -1,0 +1,66 @@
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Friday 6 August 2027 -- Drik Panchang, New Delhi, IST, read by astro-auditor 2026-12-15 as WebFetch summaries, not raw HTML
+   ("Nag Panchami on Friday, August 6, 2027"; Panchami Tithi begins 02:27 AM on Aug 6, ends 12:22 AM on Aug 7; the Indian calendar
+   page for 2027 prints the day against "Shravana, Shukla Panchami"), and Sunday 22 August 2027 for Gujarat ("Gujarat follows the
+   amanta calendar"). festival_registry nag-panchami dates[2027] = 2027-08-06, rule "Shravana Shukla Panchami". The registry row's own
+   copy (note_en, note_hi, significance, observance) is NOT reused: it is all UNSOURCED against knowledge/*.md (tracked in #1764).
+   Re-run, do not trust this line (chart._tithi_at, 0-based index: 3 Chaturthi, 4 Panchami, 5 Shashti, 19 Krishna Panchami), bisected,
+   New Delhi 28.6139 77.2090, Lahiri:
+     index 3 -> 4 on Friday 2027-08-06 at 02:27:56 IST (start; Friday's sunrise is 05:45:00, so the Panchami begins BEFORE sunrise);
+     index 4 -> 5 on Saturday 2027-08-07 at 00:23:23 IST (end; Friday's sunset is 19:08:53, Saturday's sunrise 05:45:34);
+     tithi at sunrise Thursday / Friday / Saturday = 3 / 4 / 5; at 12:00 IST = 3 / 4 / 5; exactly one sunrise (Friday's) is inside it;
+     adhik_maas.intercalary_months(2027) == () and (2028) == () (no Adhika Shravana);
+     Gujarat: tithi at sunrise Sat / Sun / Mon 2027-08-21/22/23 = 18 / 19 / 20; Sunday 22 August is in amanta Shravana 2027-08-03..08-31.
+   The Gujarat date is Drik's date, reproduced for 2026-2028 by the madhyahna resolver in scripts/verify_learn_article_dates.py
+   (not by the sunrise rule; S7 governs the New Delhi date only).
+   NO clock time is printed. Sentences S1-S9 are the astro-auditor's ruling of 2026-12-15, verbatim, each exactly once; S7 and S8
+   stand alone in their own paragraphs, S7 with no leading connective and no reason word.
+   Corpus lines in knowledge/vedic_reference.md: the 12 degree definition L2106-2112; paksha L2118-2121; Rao Table 3, Panchami the
+   fifth tithi, L2126-2143 (Rao prints Jupiter as its lord: NOT printable); the sunrise rule L2374-2389; amanta against purnimanta
+   L2406-2419. Nag Panchami as a festival, Shravana as a lunar month name, Gujarat or any region, and every custom are ABSENT from
+   knowledge/*.md (data/ was absent on the audit runner and on this one, so the absence is against knowledge/*.md only).
+   FORBIDDEN here (auditor ruling): any snake, serpent or naga name or story, milk, anthill or any rite, any custom, tradition,
+   monsoon or farming rationale, Jupiter and any lord, Krishna, Shiva, Vishnu, Kaal Sarp, any clock time or duration, midnight,
+   sunset, noon, gap, kshaya, vriddhi, any other festival's date, Adhika Shravana, any year but 2027. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Nag Panchami 2027 is on <strong>Friday, 6 August 2027 (Drik Panchang, New Delhi)</strong>, the Panchami of Shravana&rsquo;s bright fortnight.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Drik Panchang prints the day against Shravana, Shukla Panchami.</p>
+
+<p>The sunrise rule explained below gives the same Friday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Panchami is the fifth tithi of the waxing, Shukla, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Thursday&rsquo;s sunrise is Chaturthi, at Friday&rsquo;s sunrise it is Panchami, and at Saturday&rsquo;s sunrise it is Shashti.</p>
+
+<p>This site&rsquo;s ephemeris reads the Panchami as beginning in the early hours of Friday, before sunrise, and ending in the early hours of Saturday, before sunrise; it is running through all of Friday&rsquo;s daylight. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>The Panchami began after Thursday&rsquo;s sunrise, was running at Friday&rsquo;s, and had ended before Saturday&rsquo;s; Friday is the only day on which it is running at sunrise.</p>
+
+<p>The Panchami also runs into the early hours of Saturday, before Saturday&rsquo;s sunrise; this page uses the sunrise rule and no other.</p>
+
+<p>Drik Panchang also prints Sunday, 22 August 2027 as the date for Gujarat, where it counts the month from new moon to new moon and gives the day as the fifth tithi of the waning fortnight of Shravana; this page gives the New Delhi date.</p>
+
+<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries the same month name under both counts, so Shravana Shukla Panchami is the same day under either; this page follows the amanta count.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Panchami start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>. For the Purnima that closes the same bright fortnight, read <a href="/learn/raksha-bandhan-2027/">Raksha Bandhan 2027</a>.</p>
+</div>
+
+{% endblock %}
