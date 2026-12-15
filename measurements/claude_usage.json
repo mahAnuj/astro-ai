@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-14T20:24:58Z",
+ "generated_at": "2026-12-15T06:53:55Z",
  "window_hours": 48,
  "latest": {
   "workflow": "agent-work",
-  "run": 49364555123,
-  "at": "2026-12-14T18:47:45Z",
-  "five_hour": 0.27,
-  "seven_day": 0.81,
+  "run": 49463215152,
+  "at": "2026-12-15T04:27:45Z",
+  "five_hour": 0.25,
+  "seven_day": 0.84,
   "status": "allowed_warning",
   "resets": {
-   "five_hour": 1797280200,
+   "five_hour": 1797317400,
    "seven_day": 1797573600
   }
  },
- "peak_seven_day": 0.81,
+ "peak_seven_day": 0.84,
  "rejected_runs": [],
  "readings": [
   {
@@ -30,42 +30,6 @@
   },
   {
    "workflow": "agent-work",
-   "run": 49263754565,
-   "at": "2026-12-14T10:19:51Z",
-   "five_hour": 0.11,
-   "seven_day": 0.75,
-   "status": "allowed_warning",
-   "resets": {
-    "five_hour": 1797258600,
-    "seven_day": 1797573600
-   }
-  },
-  {
-   "workflow": "agent-work",
-   "run": 49265950941,
-   "at": "2026-12-14T10:32:13Z",
-   "five_hour": 0.23,
-   "seven_day": 0.76,
-   "status": "allowed_warning",
-   "resets": {
-    "five_hour": 1797258600,
-    "seven_day": 1797573600
-   }
-  },
-  {
-   "workflow": "agent-work",
-   "run": 49279375438,
-   "at": "2026-12-14T11:49:15Z",
-   "five_hour": 0.27,
-   "seven_day": 0.77,
-   "status": "allowed_warning",
-   "resets": {
-    "five_hour": 1797258600,
-    "seven_day": 1797573600
-   }
-  },
-  {
-   "workflow": "agent-work",
    "run": 49364555123,
    "at": "2026-12-14T18:47:45Z",
    "five_hour": 0.27,
@@ -73,6 +37,42 @@
    "status": "allowed_warning",
    "resets": {
     "five_hour": 1797280200,
+    "seven_day": 1797573600
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 49382988190,
+   "at": "2026-12-14T20:17:39Z",
+   "five_hour": 0.28,
+   "seven_day": 0.81,
+   "status": "allowed_warning",
+   "resets": {
+    "five_hour": 1797298200,
+    "seven_day": 1797573600
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 49452839736,
+   "at": "2026-12-15T03:10:31Z",
+   "five_hour": 0.22,
+   "seven_day": 0.84,
+   "status": "allowed_warning",
+   "resets": {
+    "five_hour": 1797317400,
+    "seven_day": 1797573600
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 49463215152,
+   "at": "2026-12-15T04:27:45Z",
+   "five_hour": 0.25,
+   "seven_day": 0.84,
+   "status": "allowed_warning",
+   "resets": {
+    "five_hour": 1797317400,
     "seven_day": 1797573600
    }
   }
