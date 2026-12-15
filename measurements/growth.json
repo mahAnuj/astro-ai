@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-14T11:49:27Z",
+ "generated_at": "2026-12-14T20:18:04Z",
  "target": 0.6,
  "week": "2026-W51",
- "today_date": "2026-12-14",
+ "today_date": "2026-12-15",
  "today": {
-  "growth": 3,
-  "other": 4,
+  "growth": 1,
+  "other": 0,
   "exempt": 0,
-  "share": 0.429
+  "share": 1.0
  },
  "this_week": {
-  "growth": 3,
-  "other": 4,
+  "growth": 4,
+  "other": 5,
   "exempt": 0,
-  "share": 0.429
+  "share": 0.444
  },
  "this_month": {
-  "growth": 39,
-  "other": 71,
+  "growth": 40,
+  "other": 72,
   "exempt": 13,
-  "share": 0.355
+  "share": 0.357
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-01",
-   "growth": 5,
-   "other": 4,
-   "exempt": 0,
-   "share": 0.556
-  },
   {
    "date": "2026-12-02",
    "growth": 0,
@@ -117,27 +110,56 @@
   {
    "date": "2026-12-14",
    "growth": 3,
-   "other": 4,
+   "other": 5,
    "exempt": 0,
-   "share": 0.429
+   "share": 0.375
+  },
+  {
+   "date": "2026-12-15",
+   "growth": 1,
+   "other": 0,
+   "exempt": 0,
+   "share": 1.0
   }
  ],
  "cycles": [
+  {
+   "run": 49364555123,
+   "started": "2026-12-14T18:47:45Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1882,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 2,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 49279375438,
+   "started": "2026-12-14T11:49:15Z",
+   "issue": 1879,
+   "title": "QA follow-up: gita-jayanti registry copy (Kurukshetra, fast rules, ISKCON) is unsourced, untracked, and live on /festivals six days before the date (PR #1878)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1880,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 49265950941,
    "started": "2026-12-14T10:32:13Z",
    "issue": 1879,
    "title": "QA follow-up: gita-jayanti registry copy (Kurukshetra, fast rules, ISKCON) is unsourced, untracked, and live on /festivals six days before the date (PR #1878)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1880,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49263754565,
@@ -145,11 +167,9 @@
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1878,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49244705516,
@@ -157,15 +177,9 @@
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1878,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49218888842,
@@ -556,31 +570,6 @@
    "outcome": "shipped",
    "pr": 1816,
    "agents": null
-  },
-  {
-   "run": 48760692440,
-   "started": "2026-12-11T10:07:52Z",
-   "issue": 1774,
-   "title": "QA follow-up: Clarity records /ask?q= and /panchang?city= page URLs; only GA4 page_location is sanitised (PR #1773)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1814,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 48755590124,
-   "started": "2026-12-11T09:35:55Z",
-   "issue": 1778,
-   "title": "festivals slice 3 of #1764: 'classically' / 'No fast' / 'prescribed window' body copy on 10 rows",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1812,
-   "agents": null
   }
  ],
  "goals": {
@@ -967,16 +956,16 @@
   "ga4_new_users_28d": 926,
   "ga4_sessions_28d": 1119,
   "objective_top5": 1,
-  "growth_share_today": 0.429,
-  "growth_share_week": 0.429,
-  "growth_share_month": 0.355
+  "growth_share_today": 1.0,
+  "growth_share_week": 0.444,
+  "growth_share_month": 0.357
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-14",
-   "progress": 0.715,
-   "detail": "3 of 7 cycles on growth, target 60%",
+   "period": "2026-12-15",
+   "progress": 1.0,
+   "detail": "1 of 1 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -993,7 +982,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.429,
+     "current": 0.444,
      "progress": 0.0,
      "basis": "growth_share_week"
     },
