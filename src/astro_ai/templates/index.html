@@ -550,6 +550,28 @@
   </div>
 </section>
 
+{# COMING UP (#1905). The dated festival pages (/learn/gita-jayanti/ and
+   friends) were linked only from /festivals, and Google had not crawled them.
+   The homepage is the page it fetches daily, so it carries plain anchors to
+   the next three festivals that have an article. Deliberately NOT gated on a
+   saved chart (Googlebot has none), no JS, no htmx. href keeps the trailing
+   slash exactly as the helper gives it. bg-bhagya-cream, not cream-2: the
+   trust cells directly below are cream-2. #}
+{% if coming_up %}
+<section class="bg-bhagya-cream border-b border-bhagya-line" aria-labelledby="coming-up-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
+    <h2 id="coming-up-heading" class="text-xs font-bold uppercase tracking-[0.2em] text-bhagya-sindoor shrink-0">Coming up</h2>
+    <ul class="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-2">
+      {% for f in coming_up %}
+      <li class="text-sm">
+        <a href="{{ f.href }}" class="font-semibold text-bhagya-ink underline hover:text-bhagya-sindoor">{{ f.name }}</a>
+        <time datetime="{{ f.date_iso }}" class="text-bhagya-muted ml-1 whitespace-nowrap">{{ f.pretty_date }}</time>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 
 <!-- TRUST STRIP — four facts, hairline-divided, on the alternating band ---- -->
 {# #242, from the handoff. It repeats the explainer count from the hero chips;

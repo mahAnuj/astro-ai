@@ -47,12 +47,15 @@ the rashifal LLM prompt. Do not reword them casually.
 from __future__ import annotations
 
 import calendar
+import logging
 from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     from astro_ai.learn_registry import Article
+
+log = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -1651,3 +1654,36 @@ def learn_article_for(fest: Festival) -> "Article | None":
         if article.slug == fest.slug or article.slug.startswith(prefix):
             return article
     return None
+
+
+def next_with_articles(
+    today: date, n: int = 3
+) -> list[tuple[date, Festival, "Article"]]:
+    """The next `n` upcoming festivals that have a /learn article (#1905).
+
+    The homepage "Coming up" strip exists to link dated festival pages that
+    Google had not discovered, so a festival with no article is skipped rather
+    than shown unlinked — the same rule /festivals applies to its learn link.
+    Walks `upcoming(today)` (its default six-month window, the one /festivals
+    publishes) in date order, so the dates are the registry's, never typed.
+
+    Fewer than `n` rows is a normal answer, and so is none. A row whose article
+    lookup raises costs that row, not the list — logged, never silently
+    dropped. No dedupe: two festivals sharing an article would both be listed,
+    and no such pair exists in the registry today.
+    """
+    out: list[tuple[date, Festival, "Article"]] = []
+    for fest_date, fest in upcoming(today):
+        if len(out) >= n:
+            break
+        try:
+            article = learn_article_for(fest)
+        except Exception as err:
+            log.warning(
+                "festival_registry: skipping %r in next_with_articles: %s",
+                getattr(fest, "slug", "?"), err,
+            )
+            continue
+        if article is not None:
+            out.append((fest_date, fest, article))
+    return out
