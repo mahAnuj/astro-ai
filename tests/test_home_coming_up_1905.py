@@ -1,0 +1,163 @@
+"""The homepage "Coming up" strip links the next dated festival pages (#1905).
+
+Defect this guards: `/learn/makar-sankranti-2027/` was "Discovered - currently not
+indexed" and the 2026 Gita and Dattatreya Jayanti pages were unknown to Google, because
+the only inbound link was `/festivals`. The homepage is the page Google fetches daily, so
+`index` now lists the next three festivals that have an article, read from
+`festival_registry`, never typed.
+
+Every expectation below is computed from `festival_registry.next_with_articles(
+reading_today())`, so a festival passing is not a test edit. The IST-day pin freezes the
+clock between 00:00 and 05:30 IST, when the server's UTC date is still yesterday (#798).
+"""
+from __future__ import annotations
+
+import html
+import re
+from datetime import date, datetime, timedelta, timezone
+
+import pytest
+
+from astro_ai import festival_registry
+from astro_ai.chart import reading_today
+
+
+def _strip(text: str) -> str:
+    """The strip's own markup, so a link elsewhere on the page cannot satisfy a check."""
+    m = re.search(
+        r'<section[^>]*aria-labelledby="coming-up-heading".*?</section>', text, re.S
+    )
+    assert m, "no coming-up strip on the page"
+    return m.group(0)
+
+
+def _has_strip(text: str) -> bool:
+    return 'aria-labelledby="coming-up-heading"' in text
+
+
+def _expected():
+    rows = festival_registry.next_with_articles(reading_today())
+    assert rows, "the registry has no upcoming festival with an article to pin"
+    return rows
+
+
+def test_home_links_the_next_festival_pages_with_registry_dates(client):
+    rows = _expected()
+    resp = client.get("/")
+    assert resp.status_code == 200
+    strip = _strip(resp.text)
+    for fest_date, _fest, article in rows:
+        assert f'href="/learn/{article.slug}/"' in strip
+        assert f'datetime="{fest_date.isoformat()}"' in strip
+    assert len(re.findall(r"<li\b", strip)) == len(rows)
+
+
+def test_home_strip_hrefs_are_also_linked_from_festivals(client):
+    """Anti-disagreement pin: a link on `/` that `/festivals` does not publish would
+    send Google to a page the site itself does not list as upcoming."""
+    rows = _expected()
+    festivals = client.get("/festivals")
+    assert festivals.status_code == 200
+    for _d, _f, article in rows:
+        assert f'href="/learn/{article.slug}/"' in festivals.text
+
+
+def test_home_strip_has_no_duplicate_links(client):
+    strip = _strip(client.get("/").text)
+    hrefs = re.findall(r'<a href="(/learn/[^"]+)"', strip)
+    assert hrefs, "strip has no links"
+    assert len(hrefs) == len(set(hrefs)), hrefs
+
+
+def test_home_strip_is_capped_at_three(client):
+    strip = _strip(client.get("/").text)
+    assert len(re.findall(r'<a href="/learn/', strip)) == 3
+
+
+def test_home_is_200_without_a_strip_when_the_registry_raises(client, monkeypatch):
+    def _boom(*a, **kw):
+        raise RuntimeError("registry broke")
+
+    monkeypatch.setattr(festival_registry, "upcoming", _boom)
+    resp = client.get("/")
+    assert resp.status_code == 200
+    assert not _has_strip(resp.text)
+
+
+def test_home_is_200_without_a_strip_when_nothing_is_upcoming(client, monkeypatch):
+    monkeypatch.setattr(festival_registry, "upcoming", lambda *a, **kw: [])
+    resp = client.get("/")
+    assert resp.status_code == 200
+    assert not _has_strip(resp.text)
+
+
+def test_home_skips_a_festival_with_no_article(client, monkeypatch):
+    """The strip exists to link pages, so an article-less festival is skipped, not shown
+    bare, and the next one fills its place."""
+    rows = _expected()
+    first_slug = rows[0][1].slug
+    real = festival_registry.learn_article_for
+    monkeypatch.setattr(
+        festival_registry, "learn_article_for",
+        lambda fest: None if fest.slug == first_slug else real(fest),
+    )
+    strip = _strip(client.get("/").text)
+    assert f'href="/learn/{rows[0][2].slug}/"' not in strip
+    assert f'href="/learn/{rows[1][2].slug}/"' in strip
+    assert len(re.findall(r'<a href="/learn/', strip)) == 3
+
+
+def test_home_strip_in_hindi_carries_the_registry_hindi_name(client):
+    first = _expected()[0][1]
+    resp = client.get("/?lang=hi")
+    assert resp.status_code == 200
+    assert first.name_hi, "registry row has no Hindi name to pin"
+    assert first.name_hi in html.unescape(_strip(resp.text))
+
+
+# --- the IST day, not the server's UTC date (#798) ----------------------------
+
+
+def _freeze(monkeypatch, instant: datetime) -> None:
+    from astro_ai import chart
+    from astro_ai.routes import home as home_route
+
+    class _Frozen(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return instant.astimezone(tz) if tz else instant.replace(tzinfo=None)
+
+    class _FrozenDate(date):
+        @classmethod
+        def today(cls):
+            # The server's zone is UTC on Cloud Run: the instant's UTC date.
+            return instant.astimezone(timezone.utc).date()
+
+    monkeypatch.setattr(chart, "datetime", _Frozen)
+    # home.py binds `date` at import; a route reading date.today() sees the UTC day.
+    monkeypatch.setattr(home_route, "date", _FrozenDate)
+
+
+def test_home_strip_starts_on_the_ist_day_not_the_utc_date(client, monkeypatch):
+    # Anchor on a registry festival date D, then freeze at D 23:00 UTC, which is
+    # D+1 04:30 IST. The UTC date is still D, so a route reading it would list the
+    # festival on D; the IST day is D+1, so the strip must start after it.
+    anchor = next(
+        d for d, f in festival_registry.upcoming(date(2026, 12, 1))
+        if festival_registry.learn_article_for(f) is not None
+    )
+    _freeze(monkeypatch, datetime(anchor.year, anchor.month, anchor.day, 23, 0, tzinfo=timezone.utc))
+    ist_day = anchor + timedelta(days=1)
+    assert reading_today() == ist_day, "the clock freeze did not reach reading_today"
+
+    expected = festival_registry.next_with_articles(ist_day)
+    stale = festival_registry.next_with_articles(anchor)
+    assert expected[0][0] != stale[0][0], "anchor does not distinguish the two days"
+
+    strip = _strip(client.get("/").text)
+    first_date, _fest, first_article = expected[0]
+    assert f'datetime="{first_date.isoformat()}"' in strip
+    assert f'href="/learn/{first_article.slug}/"' in strip
+    assert f'datetime="{anchor.isoformat()}"' not in strip, "listed a festival already past in IST"
+    # First link in the strip is the IST day's first festival.
+    assert re.findall(r'<a href="(/learn/[^"]+)"', strip)[0] == f"/learn/{first_article.slug}/"
