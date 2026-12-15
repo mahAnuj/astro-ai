@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-14T11:48:53Z",
+  "generated_at": "2026-12-15T04:27:21Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 149,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 56,
+    "UNCLASSIFIED": 55,
     "INFRA": 14,
     "OPS": 12,
     "REDESIGN": 10,
@@ -23,6 +23,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "MEASURE": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -39,28 +40,25 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 88,
-    "high": 23,
+    "unset": 89,
+    "high": 22,
     "medium": 22,
     "low": 16
   },
   "blocked": 11,
   "rows": [
     {
-      "number": 1879,
-      "title": "QA follow-up: gita-jayanti registry copy (Kurukshetra, fast rules, ISKCON) is unsourced, untracked, and live on /festivals six days before the date (PR #1878)",
+      "number": 1884,
+      "title": "[main-red] pr-gates did not pass on main at d6a8120",
       "ask": "",
-      "area": "UNCLASSIFIED",
+      "area": "MAIN-RED",
       "type": "bug",
-      "priority": "high",
+      "priority": "unset",
       "labels": [
-        "bug",
-        "priority:high",
-        "qa",
-        "provenance:trusted"
+        "bug"
       ],
-      "created": "2026-12-14T10:29:52Z",
-      "updated": "2026-12-14T11:31:02Z",
+      "created": "2026-12-14T21:18:12Z",
+      "updated": "2026-12-14T21:18:12Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -267,7 +265,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-14T10:30:48Z",
+      "updated": "2026-12-15T03:25:30Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2470,28 +2468,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-14T11:48:53Z",
+    "generated_at": "2026-12-15T04:27:21Z",
     "window_days": 28,
     "open_now": 149,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-17",
-        "opened": 22,
-        "closed": 24,
-        "net": -2,
-        "open_end": 129,
-        "opened_by": {
-          "audit": 9,
-          "loop": 13
-        },
-        "closed_by": {
-          "close-on-evidence": 13,
-          "prioritise": 2,
-          "main-red-report": 3,
-          "owner": 6
-        }
-      },
       {
         "date": "2026-11-18",
         "opened": 10,
@@ -2861,17 +2842,26 @@
       },
       {
         "date": "2026-12-14",
-        "opened": 1,
-        "closed": 2,
+        "opened": 2,
+        "closed": 3,
         "net": -1,
         "open_end": 149,
         "opened_by": {
-          "loop": 1
+          "loop": 2
         },
         "closed_by": {
           "close-on-evidence": 1,
-          "other": 1
+          "other": 2
         }
+      },
+      {
+        "date": "2026-12-15",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 149,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -2947,19 +2937,9 @@
         "closer": "owner"
       },
       {
-        "number": 1025,
-        "closed_at": "2026-11-17T10:46:19Z",
-        "closer": "owner"
-      },
-      {
         "number": 1026,
         "closed_at": "2026-11-24T22:58:09Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1041,
-        "closed_at": "2026-11-17T13:27:48Z",
-        "closer": "owner"
       },
       {
         "number": 1056,
@@ -2967,29 +2947,9 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1060,
-        "closed_at": "2026-11-17T13:27:43Z",
-        "closer": "owner"
-      },
-      {
-        "number": 1062,
-        "closed_at": "2026-11-17T18:12:22Z",
-        "closer": "owner"
-      },
-      {
         "number": 1065,
         "closed_at": "2026-12-08T15:45:13Z",
         "closer": "owner"
-      },
-      {
-        "number": 1067,
-        "closed_at": "2026-11-17T06:24:56Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1068,
-        "closed_at": "2026-11-17T08:04:08Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 1069,
@@ -2999,16 +2959,6 @@
       {
         "number": 1070,
         "closed_at": "2026-11-24T12:49:12Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1071,
-        "closed_at": "2026-11-17T05:02:40Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1072,
-        "closed_at": "2026-11-17T03:29:38Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3022,16 +2972,6 @@
         "closer": "prioritise"
       },
       {
-        "number": 1086,
-        "closed_at": "2026-11-17T09:41:51Z",
-        "closer": "owner"
-      },
-      {
-        "number": 1104,
-        "closed_at": "2026-11-17T07:19:04Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1106,
         "closed_at": "2026-11-18T16:04:44Z",
         "closer": "close-on-evidence"
@@ -3039,36 +2979,6 @@
       {
         "number": 1115,
         "closed_at": "2026-11-19T03:10:01Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1139,
-        "closed_at": "2026-11-17T03:09:22Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1141,
-        "closed_at": "2026-11-17T05:35:07Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1146,
-        "closed_at": "2026-11-17T06:11:49Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 1152,
-        "closed_at": "2026-11-17T10:32:32Z",
-        "closer": "main-red-report"
-      },
-      {
-        "number": 1159,
-        "closed_at": "2026-11-17T09:22:40Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1160,
-        "closed_at": "2026-11-17T08:49:04Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3082,34 +2992,9 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1172,
-        "closed_at": "2026-11-17T18:12:08Z",
-        "closer": "owner"
-      },
-      {
-        "number": 1175,
-        "closed_at": "2026-11-17T13:08:15Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1176,
-        "closed_at": "2026-11-17T20:34:48Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1177,
-        "closed_at": "2026-11-17T17:38:17Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1178,
         "closed_at": "2026-11-18T03:41:45Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1181,
-        "closed_at": "2026-11-17T14:19:51Z",
-        "closer": "main-red-report"
       },
       {
         "number": 1185,
@@ -3125,21 +3010,6 @@
         "number": 1187,
         "closed_at": "2026-11-18T16:04:50Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1188,
-        "closed_at": "2026-11-17T19:31:30Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1191,
-        "closed_at": "2026-11-17T18:58:52Z",
-        "closer": "main-red-report"
-      },
-      {
-        "number": 1192,
-        "closed_at": "2026-11-17T20:26:52Z",
-        "closer": "prioritise"
       },
       {
         "number": 1205,
@@ -4065,14 +3935,19 @@
         "number": 1867,
         "closed_at": "2026-12-14T00:22:27Z",
         "closer": "other"
+      },
+      {
+        "number": 1879,
+        "closed_at": "2026-12-14T12:29:24Z",
+        "closer": "other"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 44,
+          "merged": 47,
           "median_h": 1.1,
           "p90_h": 8.5,
           "max_h": 160.3,
@@ -4175,7 +4050,7 @@
           ]
         },
         "28d": {
-          "merged": 256,
+          "merged": 257,
           "median_h": 0.7,
           "p90_h": 8.1,
           "max_h": 160.3,
@@ -4290,12 +4165,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-17",
-          "merged": 30,
-          "median_h": 0.6,
-          "max_h": 30.9
-        },
         {
           "date": "2026-11-18",
           "merged": 14,
@@ -4454,33 +4323,32 @@
         },
         {
           "date": "2026-12-14",
-          "merged": 3,
-          "median_h": 1.9,
+          "merged": 6,
+          "median_h": 1.7,
           "max_h": 55.3
+        },
+        {
+          "date": "2026-12-15",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
-          "number": 1878,
-          "title": "Gita Jayanti 2026 /learn page, backend half (slice 14 of #1749, refs #1749)",
-          "age_h": 1.7,
-          "waiting_on": "merge",
-          "why": {
-            "reason": "1.7h waiting for gates to start",
-            "primary": "no_gates",
-            "hours": {
-              "no_gates": 1.7
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
-        },
-        {
-          "number": 1880,
-          "title": "Gita Jayanti and Dattatreya Jayanti registry copy: drop unsourced stories and customs (#18",
+          "number": 1885,
+          "title": "Guru Purnima 2027 /learn page (slice 16 of #1749, refs #1749)",
           "age_h": 0.3,
           "waiting_on": "gates / QA",
-          "why": null
+          "why": {
+            "reason": "no single wait stood out",
+            "primary": "other",
+            "hours": {
+              "no_gates": 0.3
+            },
+            "qa_fails": 0,
+            "pushes": 2
+          }
         }
       ]
     }
