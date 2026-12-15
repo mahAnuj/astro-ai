@@ -1,0 +1,55 @@
+"""#1861: the server-side sign-in count. Exercised by tests/test_signin_event.py (the route) and
+tests/test_collect_signins.py (the collector). One area file, a literal list
+(test_mutation_tables.py requires it)."""
+
+MUTATIONS = [
+    ("#1861 route: the signin event call is removed, so the count is always 0",
+     "src/astro_ai/routes/account.py",
+     '            run_in_threadpool(events.record, type="signin"), _SIGNIN_EVENT_TIMEOUT_S)',
+     '            asyncio.sleep(0), _SIGNIN_EVENT_TIMEOUT_S)',
+     "test_a_successful_sign_in_records_exactly_one_event_with_only_the_type"),
+    ("#1861 route: the event carries the email, so the log holds a sign-in identity",
+     "src/astro_ai/routes/account.py",
+     '            run_in_threadpool(events.record, type="signin"), _SIGNIN_EVENT_TIMEOUT_S)',
+     '            run_in_threadpool(events.record, type="signin", email=user.email), _SIGNIN_EVENT_TIMEOUT_S)',
+     "test_a_successful_sign_in_records_exactly_one_event_with_only_the_type"),
+    ("#1861 route: the event is written before the email_verified check, so a refused sign-in counts",
+     "src/astro_ai/routes/account.py",
+     '    if not info.get("email") or not info.get("email_verified"):\n',
+     '    await run_in_threadpool(events.record, type="signin")\n'
+     '    if not info.get("email") or not info.get("email_verified"):\n',
+     "test_a_refused_sign_in_records_nothing"),
+    ("#1861 route: the try/except is dropped, so a failing event write fails the sign-in",
+     "src/astro_ai/routes/account.py",
+     '    except Exception:  # noqa: BLE001 - a counter must never fail a sign-in\n'
+     '        log.warning("signin event not recorded", exc_info=True)\n',
+     '    except ZeroDivisionError:\n'
+     '        log.warning("signin event not recorded", exc_info=True)\n',
+     "test_a_failing_event_write_does_not_fail_the_sign_in"),
+    ("#1861 route: the wait_for bound is dropped, so a hung bucket holds the sign-in open",
+     "src/astro_ai/routes/account.py",
+     '        await asyncio.wait_for(\n'
+     '            run_in_threadpool(events.record, type="signin"), _SIGNIN_EVENT_TIMEOUT_S)',
+     '        await run_in_threadpool(events.record, type="signin")',
+     "test_a_hanging_event_write_does_not_hold_the_sign_in_open"),
+    ("#1861 collector: the SIGNIN_EVENT_FROM guard is removed, so pre-instrumentation days read 0",
+     "scripts/collect_signins.py",
+     '        if d < SIGNIN_EVENT_FROM or any_events[d] == 0 or any_events[d] >= cap:',
+     '        if any_events[d] == 0 or any_events[d] >= cap:',
+     "test_a_day_before_the_event_existed_is_null_even_with_other_events"),
+    ("#1861 collector: the no-events null rule is dropped, so a read failure reads as zero sign-ins",
+     "scripts/collect_signins.py",
+     '        if d < SIGNIN_EVENT_FROM or any_events[d] == 0 or any_events[d] >= cap:',
+     '        if d < SIGNIN_EVENT_FROM or any_events[d] >= cap:',
+     "test_a_day_with_no_events_at_all_is_null_not_zero"),
+    ("#1861 collector: every event type is counted as a sign-in",
+     "scripts/collect_signins.py",
+     '        if e.get("type") == "signin":\n',
+     '        if e.get("type"):\n',
+     "test_only_signin_events_are_counted_and_they_sum"),
+    ("#1861 collector: MAX_DAYS exceeds the 30-day event retention",
+     "scripts/collect_signins.py",
+     'MAX_DAYS = 30\n',
+     'MAX_DAYS = 31\n',
+     "test_days_outside_the_retention_window_is_a_usage_error"),
+]
