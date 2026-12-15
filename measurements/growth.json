@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-15T17:40:28Z",
+ "generated_at": "2026-12-15T23:40:50Z",
  "target": 0.6,
  "week": "2026-W51",
- "today_date": "2026-12-15",
+ "today_date": "2026-12-16",
  "today": {
-  "growth": 9,
-  "other": 2,
+  "growth": 1,
+  "other": 0,
   "exempt": 0,
-  "share": 0.818
+  "share": 1.0
  },
  "this_week": {
-  "growth": 12,
+  "growth": 14,
   "other": 7,
   "exempt": 0,
-  "share": 0.632
+  "share": 0.667
  },
  "this_month": {
-  "growth": 48,
+  "growth": 50,
   "other": 74,
   "exempt": 13,
-  "share": 0.393
+  "share": 0.403
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-02",
-   "growth": 0,
-   "other": 8,
-   "exempt": 5,
-   "share": 0.0
-  },
   {
    "date": "2026-12-03",
    "growth": 0,
@@ -116,26 +109,57 @@
   },
   {
    "date": "2026-12-15",
-   "growth": 9,
+   "growth": 10,
    "other": 2,
    "exempt": 0,
-   "share": 0.818
+   "share": 0.833
+  },
+  {
+   "date": "2026-12-16",
+   "growth": 1,
+   "other": 0,
+   "exempt": 0,
+   "share": 1.0
   }
  ],
  "cycles": [
+  {
+   "run": 49667113745,
+   "started": "2026-12-15T22:48:33Z",
+   "issue": 1905,
+   "title": "Homepage 'Coming up' strip: link the next three dated festival pages (refs #1636)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1906,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 2,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 49608469204,
+   "started": "2026-12-15T17:55:35Z",
+   "issue": 1898,
+   "title": "seo: sitemap lastmod says June/July for 74 of 94 learn articles; 111 pages changed after Google's last crawl, incl. 5 band pages (index-status 2026-12-14)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1902,
+   "agents": {
+    "qa": 2
+   }
+  },
   {
    "run": 49589657515,
    "started": "2026-12-15T16:28:29Z",
    "issue": 1898,
    "title": "seo: sitemap lastmod says June/July for 74 of 94 learn articles; 111 pages changed after Google's last crawl, incl. 5 band pages (index-status 2026-12-14)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1902,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 49582573676,
@@ -143,11 +167,9 @@
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1900,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49564455044,
@@ -155,7 +177,7 @@
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1900,
    "agents": null
   },
@@ -555,30 +577,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 48918282612,
-   "started": "2026-12-12T02:17:46Z",
-   "issue": 1828,
-   "title": "liveness: dispatch the agent-merge sweep soon after QA PASS, not 6h after (dead labeled leg, #1687)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1830,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 48913203570,
-   "started": "2026-12-12T01:30:06Z",
-   "issue": 1825,
-   "title": "Gate 7 family C: the Hanuman 'popular/folk' exemption is a keyword check a self-contradicting sentence can satisfy (split from #464)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1826,
-   "agents": null
   }
  ],
  "goals": {
@@ -965,16 +963,16 @@
   "ga4_new_users_28d": 931,
   "ga4_sessions_28d": 1115,
   "objective_top5": 1,
-  "growth_share_today": 0.818,
-  "growth_share_week": 0.632,
-  "growth_share_month": 0.393
+  "growth_share_today": 1.0,
+  "growth_share_week": 0.667,
+  "growth_share_month": 0.403
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-15",
+   "period": "2026-12-16",
    "progress": 1.0,
-   "detail": "9 of 11 cycles on growth, target 60%",
+   "detail": "1 of 1 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -991,7 +989,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.632,
+     "current": 0.667,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1252,6 +1250,6 @@
   1749,
   1791,
   1834,
-  1898
+  1905
  ]
 }
