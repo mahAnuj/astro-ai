@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-15T12:50:43Z",
+ "generated_at": "2026-12-15T15:49:44Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-15",
  "today": {
-  "growth": 5,
+  "growth": 7,
   "other": 2,
   "exempt": 0,
-  "share": 0.714
+  "share": 0.778
  },
  "this_week": {
-  "growth": 8,
+  "growth": 10,
   "other": 7,
   "exempt": 0,
-  "share": 0.533
+  "share": 0.588
  },
  "this_month": {
-  "growth": 44,
+  "growth": 46,
   "other": 74,
   "exempt": 13,
-  "share": 0.373
+  "share": 0.383
  },
  "must_pick_growth": false,
  "days": [
@@ -116,26 +116,49 @@
   },
   {
    "date": "2026-12-15",
-   "growth": 5,
+   "growth": 7,
    "other": 2,
    "exempt": 0,
-   "share": 0.714
+   "share": 0.778
   }
  ],
  "cycles": [
+  {
+   "run": 49564455044,
+   "started": "2026-12-15T14:34:04Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1900,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 2,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 49545719688,
+   "started": "2026-12-15T12:59:52Z",
+   "issue": 1861,
+   "title": "analytics: GA4 shows 0 `login` events and no server-side sign-in count exists, so unused and broken cannot be told apart",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1893,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 49532519768,
    "started": "2026-12-15T11:45:44Z",
    "issue": 1861,
    "title": "analytics: GA4 shows 0 `login` events and no server-side sign-in count exists, so unused and broken cannot be told apart",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1893,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 49507966969,
@@ -555,31 +578,6 @@
    "outcome": "shipped",
    "pr": 1823,
    "agents": null
-  },
-  {
-   "run": 48880881540,
-   "started": "2026-12-11T21:36:18Z",
-   "issue": 1810,
-   "title": "[UI] /kundli mobile 375x667: submit CTA sits ~130px below the fold; H1 takes 3 lines and card heading wraps to 2",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1824,
-   "agents": {
-    "architect": 1,
-    "chief": 1,
-    "frontend-engineer": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 48866570396,
-   "started": "2026-12-11T20:13:46Z",
-   "issue": 464,
-   "title": "Gate 7 cannot catch an FAQ naming a practice its page lacks \u2014 QA pasted the fixed defect back and the gate stayed green (#398 F2)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1823,
-   "agents": null
   }
  ],
  "goals": {
@@ -966,16 +964,16 @@
   "ga4_new_users_28d": 926,
   "ga4_sessions_28d": 1119,
   "objective_top5": 1,
-  "growth_share_today": 0.714,
-  "growth_share_week": 0.533,
-  "growth_share_month": 0.373
+  "growth_share_today": 0.778,
+  "growth_share_week": 0.588,
+  "growth_share_month": 0.383
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-15",
    "progress": 1.0,
-   "detail": "5 of 7 cycles on growth, target 60%",
+   "detail": "7 of 9 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -992,7 +990,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.533,
+     "current": 0.588,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1253,6 +1251,6 @@
   1749,
   1791,
   1834,
-  1861
+  1898
  ]
 }

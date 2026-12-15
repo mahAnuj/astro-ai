@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-15T12:57:53Z)
+# Lessons — last 30 days (generated 2026-12-15T15:56:11Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,7 +10,7 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **grounding** — 11 QA FAIL(s): #1058, #1063, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
+- **grounding** — 10 QA FAIL(s): #1063, #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 4 QA FAIL(s): #1150, #1511, #1708
 - **regression** — 13 QA FAIL(s): #1128, #1167, #1169, #1212, #1241, #1262, #1708, #1838
 - **security** — 5 QA FAIL(s): #1150, #1162, #1167, #1169
@@ -26,15 +26,15 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 43
+- QA FAIL verdicts: 41
 - reverted commits on main: 0
 - failed verify-production runs: 9
 - ops findings now: 1
-  - [amber] claude-quota: Claude weekly quota 86% used
+  - [amber] claude-quota: Claude weekly quota 87% used
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 13, PENDING 26, UNSCOREABLE 4
+counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 13, PENDING 27, UNSCOREABLE 4
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -86,6 +86,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 13, PENDING 26, UNSCOREABLE 4
 - #1692: OTHER — MET
 - #1748: PENDING — pending — scoreable from 2027-01-11
 - #1771: PENDING — pending — scoreable from 2027-01-09
+- #1861: PENDING — pending — scoreable from 2027-01-15
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 

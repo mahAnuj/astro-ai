@@ -3,41 +3,41 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-14",
-    "2026-12-11"
+    "2026-11-15",
+    "2026-12-12"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 455,
-  "total_events": 5543,
-  "query_share_pct": 8.2,
-  "rows_events": 455,
+  "events_with_query": 449,
+  "total_events": 5383,
+  "query_share_pct": 8.3,
+  "rows_events": 449,
   "coverage_pct": 100,
-  "row_count": 150,
+  "row_count": 149,
   "truncated": false,
   "other_row_data_loss": false,
   "shape_count": 16,
-  "headline": "455 of 5543 events (8.2%) carry a query string in page_location; watched params city=31, email=0, token=0, q=139",
+  "headline": "449 of 5383 events (8.3%) carry a query string in page_location; watched params city=27, email=0, token=0, q=137",
   "watch": {
     "q": {
-      "events": 139,
+      "events": 137,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 139
+          "events": 137
         }
       ]
     },
     "city": {
-      "events": 31,
+      "events": 27,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/panchang",
-          "events": 30
+          "events": 26
         },
         {
           "path": "/muhurat",
@@ -60,12 +60,12 @@
   "by_param": [
     {
       "param": "c",
-      "events": 336,
+      "events": 334,
       "shapes": 4
     },
     {
       "param": "q",
-      "events": 139,
+      "events": 137,
       "shapes": 2
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "param": "city",
-      "events": 31,
+      "events": 27,
       "shapes": 2
     },
     {
@@ -159,7 +159,7 @@
         "c",
         "q"
       ],
-      "events": 132,
+      "events": 130,
       "locations": 98
     },
     {
@@ -175,8 +175,8 @@
       "params": [
         "city"
       ],
-      "events": 30,
-      "locations": 18
+      "events": 26,
+      "locations": 17
     },
     {
       "path": "/learn/gochar-2026-planetary-transits",

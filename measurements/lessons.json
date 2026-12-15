@@ -1,24 +1,8 @@
 {
- "generated_at": "2026-12-15T12:57:53Z",
+ "generated_at": "2026-12-15T15:56:11Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1058,
-    "at": "2026-11-15T14:51:37Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1058#issuecomment-6896390309",
-    "summary": "QA: FAIL \u2014 verified at `021e6a138203d11b7c54d5bd8d4e26eb9ffad1f7`  Independent round (`qa:independent`), cold read of the head by execution. Both defects from the FAIL at 5b8581d are fixed. The FAIL is a new defect: `main` moved under this PR, and on merge \u00a729.13 makes false statements about the cod",
-    "themes": [
-     "grounding"
-    ]
-   },
-   {
-    "number": 1027,
-    "at": "2026-11-15T14:51:51Z",
-    "url": "https://github.com/mahAnuj/astro-ai/issues/1027#issuecomment-6896393248",
-    "summary": "QA: FAIL on PR #1058 at `021e6a138203d11b7c54d5bd8d4e26eb9ffad1f7` (independent round). The two defects from 5b8581d are fixed, and every Raman and Rao citation checked out. The new defect is that \u00a729.13's Griha Pravesh and Vidyarambh code-vs-book rows are stale against main: #1064 (merged after thi",
-    "themes": []
-   },
    {
     "number": 1063,
     "at": "2026-11-15T20:43:22Z",
@@ -434,7 +418,7 @@
    {
     "kind": "claude-quota",
     "level": "amber",
-    "title": "Claude weekly quota 86% used",
+    "title": "Claude weekly quota 87% used",
     "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    }
@@ -442,8 +426,8 @@
  },
  "error_themes": {
   "regression": 13,
-  "grounding": 11,
   "tests": 11,
+  "grounding": 10,
   "security": 5,
   "i18n": 4,
   "tokens": 3,
@@ -815,11 +799,18 @@
    "headline": "pending \u2014 scoreable from 2027-01-09",
    "at": "2026-12-10T04:39:31Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1771#issuecomment-7575236657"
+  },
+  {
+   "number": 1861,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 scoreable from 2027-01-15",
+   "at": "2026-12-15T15:45:29Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1861#issuecomment-7740671337"
   }
  ],
  "outcome_counts": {
-  "PENDING": 26,
   "UNSCOREABLE": 4,
+  "PENDING": 27,
   "OTHER": 13,
   "INCONCLUSIVE": 2,
   "HIT": 3,
