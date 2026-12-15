@@ -302,22 +302,31 @@ def test_squash_merged_work_is_not_re_demanded_after_the_dates_are_rewritten(rep
     assert _problems() == ([], 1)
 
 
+def _shallow_clone(repo: Path, tmp_path: Path, name: str = "shallow") -> Path:
+    """A depth-1 clone that DOES resolve origin/main, with HEAD at it.
+
+    That is the dangerous shape: merge-base succeeds and equals HEAD, so a gate that did not
+    refuse a shallow clone would answer "0 changed templates" and pass. A clone with no
+    origin/main would fail for the other reason and prove nothing about the shallow check.
+    """
+    dest = tmp_path / name
+    subprocess.run(["git", "clone", "-q", "--depth", "1", "--no-single-branch", f"file://{repo}", str(dest)],
+                   check=True, capture_output=True)
+    _git(dest, "checkout", "-q", "-b", "work")
+    assert _git(dest, "rev-parse", "--is-shallow-repository") == "true"
+    assert _git(dest, "rev-parse", "origin/main") == _git(dest, "rev-parse", "HEAD")
+    return dest
+
+
 def test_a_shallow_clone_is_could_not_run_never_a_pass(repo, tmp_path):
-    _tpl(repo).write_text("{# lastmod: 2026-12-10 #}\nbody two\n")
-    _commit(repo, "edit", "2026-12-10T10:00:00+00:00")
-    shallow = tmp_path / "shallow"
-    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{repo}", str(shallow)], check=True,
-                   capture_output=True)
-    sync.use_root(shallow)
-    with pytest.raises(sync.CannotAnswer):
+    sync.use_root(_shallow_clone(repo, tmp_path))
+    with pytest.raises(sync.CannotAnswer, match="shallow"):
         _problems()
     assert sync.main(["--check"]) == 2
 
 
 def test_the_gate_main_exits_two_on_a_shallow_clone(repo, tmp_path, monkeypatch):
-    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{repo}", str(tmp_path / "s")],
-                   check=True, capture_output=True)
-    sync.use_root(tmp_path / "s")
+    sync.use_root(_shallow_clone(repo, tmp_path))
     monkeypatch.setattr(gate, "static_problems", lambda today: [])
     assert gate.main() == 2
 
@@ -409,8 +418,6 @@ def test_sync_leaves_unchanged_templates_alone(repo):
 
 
 def test_sync_refuses_a_shallow_clone(repo, tmp_path):
-    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{repo}", str(tmp_path / "s")],
-                   check=True, capture_output=True)
-    sync.use_root(tmp_path / "s")
-    with pytest.raises(sync.CannotAnswer):
+    sync.use_root(_shallow_clone(repo, tmp_path))
+    with pytest.raises(sync.CannotAnswer, match="shallow"):
         sync.sync(today=TODAY, write=False)
