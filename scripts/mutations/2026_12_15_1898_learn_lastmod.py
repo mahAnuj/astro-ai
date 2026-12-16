@@ -90,4 +90,9 @@ MUTATIONS = [
      'sync.blob_at(base or "HEAD",',
      "sync.blob_at(base,",
      "test_ceiling_catches_an_uncommitted_header_only_bump_at_the_merge_base"),
+    ("gate: the floor message drops the body-edit exit (#1909: sync-only advice has no passing state)",
+     _GATE,
+     'f"({floor}), which the page itself prints. A header rises only with a body edit: "',
+     'f"({floor}), which the page itself prints. "',
+     "test_the_floor_failure_names_the_body_edit_exit_not_just_the_sync_command"),
 ]

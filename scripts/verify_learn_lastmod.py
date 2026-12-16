@@ -7,7 +7,9 @@ on pages edited in November), so this gate has two halves.
 
 STATIC (no git): every registry slug has a valid header; the date is no later than
 today UTC + 1 day (a lastmod in the future asserts an edit that has not happened); and
-it is not earlier than f"{last_updated}-01", the figure the page itself prints.
+it is not earlier than f"{last_updated}-01", the figure the page itself prints. On an
+unchanged template the way out of that floor is a body edit or a lower last_updated: the
+ceiling below refuses a header raised by hand.
 
 DIFF (the PR's own diff, not history): for every template added or changed against
 `merge-base HEAD origin/main` (committed, staged or working tree; a header-only change
@@ -67,7 +69,9 @@ def static_problems(today: date) -> list[str]:
         floor = f"{art.last_updated}-01"
         if hdr < floor:
             out.append(f"{art.slug}: lastmod {hdr} is earlier than last_updated {art.last_updated!r} "
-                       f"({floor}), which the page itself prints; {FIX}")
+                       f"({floor}), which the page itself prints. A header rises only with a body edit: "
+                       f"edit the template body and run `{sync.SYNC_COMMAND}` (it changes nothing on an "
+                       "unchanged body), or lower last_updated if the page was not edited.")
     return out
 
 
@@ -97,7 +101,9 @@ def diff_problems(today: date) -> tuple[list[str], int | None]:
             if hdr and old_hdr and hdr > old_hdr:
                 out.append(f"{slug}: lastmod moved {old_hdr} -> {hdr} but the body is unchanged; "
                            "a header may only rise with an edit to the page. "
-                           f"Revert the header (git checkout {base or 'HEAD'} -- {sync.LEARN_REL}/{path.name})")
+                           f"Revert the header (git checkout {base or 'HEAD'} -- {sync.LEARN_REL}/{path.name}). "
+                           "If this header was set to satisfy the registry floor, the page needs a real "
+                           "body edit instead (or lower last_updated).")
             continue
         changed += 1
         if hdr is None:
@@ -123,7 +129,7 @@ def main() -> int:
         return 2
     problems += diff_out
     if changed is None:
-        note = "0 changed templates, diff check not applicable (HEAD is the merge base)"
+        note = "no template differs from HEAD (HEAD is the merge base); no per-edit floor applied"
     else:
         note = f"{changed} changed template(s) checked against the merge base"
     for p in problems:

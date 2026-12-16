@@ -273,6 +273,24 @@ def test_ceiling_catches_an_uncommitted_header_only_bump_at_the_merge_base(repo)
     assert changed == 0 or changed is None
 
 
+def test_ceiling_message_names_the_body_edit_exit_for_a_registry_floor_bump(repo):
+    # #1909: a hand-set header with no body change is refused; the message must say what does pass.
+    _tpl(repo).write_text("{# lastmod: 2026-12-15 #}\nbody one\n")
+    _commit(repo, "header only", "2026-12-18T10:00:00+00:00")
+    (msg,) = _problems()[0]
+    assert "Revert the header" in msg and "body edit" in msg
+    assert sync.SYNC_COMMAND not in msg
+
+
+def test_main_at_the_merge_base_does_not_claim_the_diff_check_was_skipped(repo, monkeypatch, capsys):
+    # #1910: "0 changed templates, diff check not applicable; 1 problem(s)" read as contradictory.
+    monkeypatch.setattr(gate, "static_problems", lambda today: [])
+    _tpl(repo).write_text("{# lastmod: 2026-12-15 #}\nbody one\n")
+    assert gate.main() == 1
+    out = capsys.readouterr().out
+    assert "not applicable" not in out and "1 problem(s)" in out
+
+
 def test_ceiling_is_not_too_strict_a_header_may_rise_with_a_body_edit(repo):
     _tpl(repo).write_text("{# lastmod: 2026-12-10 #}\nbody two\n")
     _commit(repo, "edit", "2026-12-10T10:00:00+00:00")
@@ -423,6 +441,19 @@ def test_a_header_below_the_months_floor_fails_statically(tmp_path, monkeypatch)
     monkeypatch.setattr(sync, "LEARN_DIR", d)
     out = gate.static_problems(date(2026, 12, 15))
     assert len(out) == 1 and art.last_updated in out[0] and sync.SYNC_COMMAND in out[0]
+
+
+def test_the_floor_failure_names_the_body_edit_exit_not_just_the_sync_command(tmp_path, monkeypatch):
+    # #1909: the sync tool writes nothing on an unchanged body, so a message that only said "run it"
+    # left a registry-only last_updated bump with no passing state.
+    d = tmp_path / "learn"
+    d.mkdir()
+    for a in learn_registry.all_articles():
+        (d / f"{a.slug}.html").write_text(f"{{# lastmod: {a.last_updated}-01 #}}\n")
+    (d / "sade-sati.html").write_text("{# lastmod: 2020-01-01 #}\n")
+    monkeypatch.setattr(sync, "LEARN_DIR", d)
+    (msg,) = gate.static_problems(date(2026, 12, 15))
+    assert sync.SYNC_COMMAND in msg and "body edit" in msg and "lower last_updated" in msg
 
 
 # --------------------------------------------------------------- the sync tool
