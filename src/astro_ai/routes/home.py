@@ -48,6 +48,7 @@ from fastapi.responses import HTMLResponse
 
 from astro_ai import festival_registry, trust_bar
 from astro_ai.chart import compute_chart, reading_today
+from astro_ai.i18n import translate
 from astro_ai.routes.deps import (
     _lang,
     _no_cdn_cache,
@@ -127,6 +128,20 @@ def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
                 "pretty_date": _pretty_date(fest_date.isoformat(), lang),
                 "date_iso": fest_date.isoformat(),
             })
+        # #1920: the Rashifal 2027 hub rides the strip through 2027 (the year its content is about) so
+        # the page Google fetches daily links it. It is not a festival, so it is added here and not by
+        # the registry. Only when the strip exists: festivals gone means the registry is, and a lone
+        # hub row would hide that. Dated 1 January 2027 and kept in date order until that day; after
+        # it the row is appended, never sorted ahead of an upcoming festival.
+        if coming_up and reading_today().year <= 2027:
+            coming_up.append({
+                "href": "/learn/rashifal-2027/",
+                "name": translate(lang, "home_coming_up_rashifal"),
+                "pretty_date": _pretty_date("2027-01-01", lang),
+                "date_iso": "2027-01-01",
+            })
+            if reading_today() < date(2027, 1, 1):
+                coming_up.sort(key=lambda row: row["date_iso"])
     except Exception as err:
         log.warning("home: coming-up strip skipped: %s", err)
         coming_up = []

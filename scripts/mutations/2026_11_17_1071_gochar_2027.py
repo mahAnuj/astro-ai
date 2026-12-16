@@ -173,8 +173,8 @@ MUTATIONS = [
     # ---- wiring --------------------------------------------------------------------------------
     ("#1071: the new entry gains an llm_summary (opens the natal prompt path)",
      _R,
-     'related=("gochar-2026-planetary-transits", "sade-sati", "guru-jupiter-in-vedic-astrology", "shani-saturn"),',
-     'related=("gochar-2026-planetary-transits", "sade-sati", "guru-jupiter-in-vedic-astrology", "shani-saturn"),\n        llm_summary="Keypoints:\\n- Gochar 2027",',
+     'related=("gochar-2026-planetary-transits", "sade-sati", "guru-jupiter-in-vedic-astrology", "shani-saturn", "rashifal-2027"),',
+     'related=("gochar-2026-planetary-transits", "sade-sati", "guru-jupiter-in-vedic-astrology", "shani-saturn", "rashifal-2027"),\n        llm_summary="Keypoints:\\n- Gochar 2027",',
      "test_the_new_entry_stays_out_of_the_llm_path"),
     ("#1071: the 2026 page loses its link to the 2027 page",
      _G26,
