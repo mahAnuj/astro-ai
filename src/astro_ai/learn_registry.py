@@ -3823,6 +3823,34 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="krishna-janmashtami-2027",
+        title="Krishna Janmashtami 2027: Date, How It Is Reckoned, Which Day",
+        summary="Krishna Janmashtami 2027 is on Wednesday, 25 August 2027 (Drik Panchang, New Delhi), against an Ashtami. This page states the date, how it is reckoned, and which day the Ashtami belongs to, with no clock time and no time window.",
+        seo_title="Krishna Janmashtami 2027: Date, 25 August",
+        seo_description="Krishna Janmashtami 2027 is on Wednesday, 25 August (Drik Panchang, New Delhi), the Ashtami of the waning fortnight. How the date is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/krishna-janmashtami-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("raksha-bandhan-2027", "ganesh-chaturthi-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Krishna Janmashtami in 2027?",
+                "a": "Krishna Janmashtami 2027 is on Wednesday, 25 August 2027 (Drik Panchang, New Delhi), the Ashtami of the waning fortnight. Drik Panchang prints the day against Bhadrapada, the eighth tithi of the waning fortnight.",
+            },
+            {
+                "q": "Which day is the Ashtami day in 2027, Tuesday, Wednesday or Thursday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Tuesday's sunrise is Saptami, at Wednesday's sunrise it is Ashtami, and at Thursday's sunrise it is Navami. This site's ephemeris reads the Ashtami as beginning on Tuesday evening, after Tuesday's sunset, and ending on Wednesday evening, after Wednesday's sunset; it is running through all of Wednesday's daylight. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes. The Ashtami began after Tuesday's sunrise, was running at Wednesday's, and had ended before Thursday's; Wednesday is the only day on which it is running at sunrise. On the night that begins on Tuesday evening the Ashtami is running through midnight; on the night that begins on Wednesday evening it has ended before midnight; this page uses the sunrise rule and no other.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang's for New Delhi. The Ashtami start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
