@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-16T08:52:08Z)
+# Lessons — last 30 days (generated 2026-12-16T10:05:50Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -35,7 +35,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 5, OTHER 13, PENDING 27, UNSCOREABLE 4
+counts: HIT 3, INCONCLUSIVE 2, MISS 5, OTHER 14, PENDING 27, UNSCOREABLE 4
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -75,6 +75,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 5, OTHER 13, PENDING 27, UNSCOREABLE 4
 - #1411: PENDING — pending — scoreable from 2026-12-24
 - #1416: PENDING — pending — scoreable from 2026-12-24
 - #1430: PENDING — pending — scoreable from 2026-12-25
+- #1436: OTHER — MET
 - #1506: OTHER — MET, with a coverage caveat
 - #1571: PENDING — pending — scoreable from 2027-02-28
 - #1600: PENDING — pending — scoreable from 2026-12-30
@@ -95,5 +96,7 @@ A MISS is the most useful line here: before proposing work of the same kind, say
 
 ## Competitor patterns
 
+- #1921 [open] discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 week
+- #1920 [open] seo: no public Rashifal / Horoscope 2027 — AstroSage has 'Horoscope 2027' live; per-Moon-sign yearly
 - #1639 [closed] seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c
 - #835 [closed] SEO debilitated-sun-career: 480 impressions on 'which sign' questions, 0 clicks — answer-first FAQ +

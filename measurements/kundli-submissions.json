@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T04:10:29Z",
+ "generated_at": "2026-12-16T09:25:35Z",
  "window": {
   "from": "2026-11-19",
   "to": "2026-12-16"
@@ -171,15 +171,15 @@
   },
   {
    "date": "2026-12-16",
-   "fresh_generations": null,
-   "probe": null,
-   "non_probe": null
+   "fresh_generations": 1,
+   "probe": 0,
+   "non_probe": 1
   }
  ],
  "totals": {
-  "fresh_generations": 65,
+  "fresh_generations": 66,
   "probe": null,
-  "non_probe": 57,
+  "non_probe": 58,
   "non_probe_dates": [
    "2026-11-24",
    "2026-11-25",
@@ -202,9 +202,10 @@
    "2026-12-12",
    "2026-12-13",
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16"
   ],
-  "days_unknown": 1,
-  "probe_days_unknown": 6
+  "days_unknown": 0,
+  "probe_days_unknown": 5
  }
 }

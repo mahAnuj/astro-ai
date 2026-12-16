@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T08:52:08Z",
+ "generated_at": "2026-12-16T10:05:50Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -706,6 +706,13 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1430#issuecomment-7541854449"
   },
   {
+   "number": 1436,
+   "verdict": "OTHER",
+   "headline": "MET",
+   "at": "2026-12-16T09:55:42Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1436#issuecomment-7766517763"
+  },
+  {
    "number": 1506,
    "verdict": "OTHER",
    "headline": "MET, with a coverage caveat",
@@ -815,11 +822,32 @@
   "PENDING": 27,
   "MISS": 5,
   "UNSCOREABLE": 4,
-  "OTHER": 13,
+  "OTHER": 14,
   "INCONCLUSIVE": 2,
   "HIT": 3
  },
  "competitor_patterns": [
+  {
+   "number": 1921,
+   "title": "discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 week",
+   "state": "open",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1921",
+   "labels": [
+    "priority:high",
+    "growth"
+   ]
+  },
+  {
+   "number": 1920,
+   "title": "seo: no public Rashifal / Horoscope 2027 \u2014 AstroSage has 'Horoscope 2027' live; per-Moon-sign yearly",
+   "state": "open",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1920",
+   "labels": [
+    "seo",
+    "priority:high",
+    "growth"
+   ]
+  },
   {
    "number": 1639,
    "title": "seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c",
