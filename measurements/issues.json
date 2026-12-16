@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-16T04:43:11Z",
+  "generated_at": "2026-12-16T08:45:24Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 154,
+  "open": 153,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 60,
+    "UNCLASSIFIED": 59,
     "INFRA": 14,
     "OPS": 13,
     "REDESIGN": 10,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 44,
-    "bug": 40,
+    "bug": 39,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
@@ -40,11 +40,11 @@
   },
   "by_priority": {
     "unset": 89,
-    "medium": 23,
-    "high": 23,
+    "high": 24,
+    "medium": 21,
     "low": 19
   },
-  "blocked": 12,
+  "blocked": 13,
   "rows": [
     {
       "number": 1912,
@@ -53,11 +53,14 @@
       "area": "PRIVACY",
       "type": "untyped",
       "priority": "unset",
-      "labels": [],
+      "labels": [
+        "provenance:trusted",
+        "needs-evidence"
+      ],
       "created": "2026-12-16T04:39:07Z",
-      "updated": "2026-12-16T04:39:07Z",
+      "updated": "2026-12-16T07:18:44Z",
       "blocked": false,
-      "needs_evidence": false
+      "needs_evidence": true
     },
     {
       "number": 1910,
@@ -73,23 +76,6 @@
       ],
       "created": "2026-12-16T03:46:09Z",
       "updated": "2026-12-16T03:46:17Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1909,
-      "title": "QA follow-up: learn lastmod gate has no passing state for a registry-only last_updated bump (PR #1908)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa"
-      ],
-      "created": "2026-12-16T03:46:03Z",
-      "updated": "2026-12-16T03:46:14Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -156,7 +142,7 @@
         "priority:low"
       ],
       "created": "2026-12-15T08:30:50Z",
-      "updated": "2026-12-15T08:30:50Z",
+      "updated": "2026-12-16T08:12:08Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1228,14 +1214,15 @@
       "ask": "",
       "area": "OPS",
       "type": "chore",
-      "priority": "medium",
+      "priority": "high",
       "labels": [
-        "priority:medium",
+        "priority:high",
+        "needs-human-review",
         "chore"
       ],
       "created": "2026-11-12T03:59:29Z",
-      "updated": "2026-11-16T03:07:44Z",
-      "blocked": false,
+      "updated": "2026-12-16T05:22:12Z",
+      "blocked": true,
       "needs_evidence": false
     },
     {
@@ -2549,9 +2536,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-16T04:43:11Z",
+    "generated_at": "2026-12-16T08:45:24Z",
     "window_days": 28,
-    "open_now": 154,
+    "open_now": 153,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2937,14 +2924,14 @@
       {
         "date": "2026-12-16",
         "opened": 3,
-        "closed": 1,
-        "net": 2,
-        "open_end": 154,
+        "closed": 2,
+        "net": 1,
+        "open_end": 153,
         "opened_by": {
           "loop": 3
         },
         "closed_by": {
-          "close-on-evidence": 1
+          "close-on-evidence": 2
         }
       }
     ],
@@ -3964,6 +3951,11 @@
         "number": 1905,
         "closed_at": "2026-12-15T23:58:04Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1909,
+        "closed_at": "2026-12-16T05:37:01Z",
+        "closer": "close-on-evidence"
       }
     ],
     "timelines_read": 1,
@@ -3971,9 +3963,9 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 50,
-          "median_h": 1.1,
-          "p90_h": 8.5,
+          "merged": 48,
+          "median_h": 1.0,
+          "p90_h": 6.9,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4011,25 +4003,6 @@
               }
             },
             {
-              "number": 1755,
-              "title": "Unstall the loop: rigorous non-growth fallback, chief checks its picks, ops findings escal",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-09T08:39:59Z",
-              "hours": 16.8,
-              "why": {
-                "reason": "15.1h QA passed, waiting for the merge",
-                "primary": "awaiting_merge",
-                "hours": {
-                  "no_gates": 0.6,
-                  "gates_running": 0.2,
-                  "awaiting_qa": 0.8,
-                  "awaiting_merge": 15.1
-                },
-                "qa_fails": 0,
-                "pushes": 3
-              }
-            },
-            {
               "number": 1795,
               "title": "partial/1749 hanuman jayanti 2027",
               "author": "shubhagya-publisher[bot]",
@@ -4060,21 +4033,33 @@
                 "qa_fails": 0,
                 "pushes": 1
               }
+            },
+            {
+              "number": 1817,
+              "title": "Festival copy slice 5: Makar Sankranti and Pongal lose the time and rite, two notes stop r",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-11T20:23:31Z",
+              "hours": 6.9,
+              "why": {
+                "reason": "6.9h waiting for gates to start",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 6.9
+                },
+                "qa_fails": 0,
+                "pushes": 1
+              }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 4
-            },
-            {
-              "reason": "QA passed, waiting for the merge",
-              "prs": 1
+              "prs": 5
             }
           ]
         },
         "28d": {
-          "merged": 231,
+          "merged": 228,
           "median_h": 0.7,
           "p90_h": 5.8,
           "max_h": 160.3,
@@ -4353,12 +4338,28 @@
         },
         {
           "date": "2026-12-16",
-          "merged": 1,
+          "merged": 2,
           "median_h": 0.4,
           "max_h": 0.4
         }
       ],
-      "open": []
+      "open": [
+        {
+          "number": 1917,
+          "title": "Monitoring failure categories follow ?window= (#1889)",
+          "age_h": 0.6,
+          "waiting_on": "gates / QA",
+          "why": {
+            "reason": "0.6h waiting for gates to start",
+            "primary": "no_gates",
+            "hours": {
+              "no_gates": 0.6
+            },
+            "qa_fails": 0,
+            "pushes": 1
+          }
+        }
+      ]
     }
   }
 }

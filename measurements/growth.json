@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-16T04:43:51Z",
+ "generated_at": "2026-12-16T08:45:56Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-16",
  "today": {
   "growth": 2,
-  "other": 0,
+  "other": 2,
   "exempt": 0,
-  "share": 1.0
+  "share": 0.5
  },
  "this_week": {
   "growth": 15,
-  "other": 7,
+  "other": 9,
   "exempt": 0,
-  "share": 0.682
+  "share": 0.625
  },
  "this_month": {
   "growth": 51,
-  "other": 74,
+  "other": 76,
   "exempt": 13,
-  "share": 0.408
+  "share": 0.402
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
   {
    "date": "2026-12-03",
@@ -117,12 +117,42 @@
   {
    "date": "2026-12-16",
    "growth": 2,
-   "other": 0,
+   "other": 2,
    "exempt": 0,
-   "share": 1.0
+   "share": 0.5
   }
  ],
  "cycles": [
+  {
+   "run": 49741788812,
+   "started": "2026-12-16T07:13:41Z",
+   "issue": 1889,
+   "title": "ops: failure categories on Monitoring ignore ?window= and ?day= (split from #1843)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1917,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 49722386676,
+   "started": "2026-12-16T04:57:24Z",
+   "issue": 1909,
+   "title": "QA follow-up: learn lastmod gate has no passing state for a registry-only last_updated bump (PR #1908)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1915,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 49704567684,
    "started": "2026-12-16T02:47:45Z",
@@ -539,36 +569,6 @@
    "outcome": "shipped",
    "pr": 1838,
    "agents": null
-  },
-  {
-   "run": 48930961098,
-   "started": "2026-12-12T04:29:05Z",
-   "issue": 460,
-   "title": "resolve_union corrupts a mutation row when the conflict is intra-row, and only the anchor pre-flight notices",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1836,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 2,
-    "project-manager": 1,
-    "qa": 2
-   }
-  },
-  {
-   "run": 48928128143,
-   "started": "2026-12-12T03:58:51Z",
-   "issue": 1560,
-   "title": "QA follow-up: minor items from PR #1558",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1832,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -949,28 +949,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 553,
-  "gsc_impressions_28d": 42401,
-  "ga4_users_28d": 983,
-  "ga4_new_users_28d": 931,
-  "ga4_sessions_28d": 1115,
+  "gsc_clicks_28d": 566,
+  "gsc_impressions_28d": 43417,
+  "ga4_users_28d": 980,
+  "ga4_new_users_28d": 930,
+  "ga4_sessions_28d": 1114,
   "objective_top5": 1,
-  "growth_share_today": 1.0,
-  "growth_share_week": 0.682,
-  "growth_share_month": 0.408
+  "growth_share_today": 0.5,
+  "growth_share_week": 0.625,
+  "growth_share_month": 0.402
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-16",
-   "progress": 1.0,
-   "detail": "2 of 2 cycles on growth, target 60%",
+   "progress": 0.833,
+   "detail": "2 of 4 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W51",
-   "progress": 0.505,
+   "progress": 0.568,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -981,7 +981,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.682,
+     "current": 0.625,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -996,8 +996,8 @@
       1749,
       1714
      ],
-     "current": 553,
-     "progress": 0.051,
+     "current": 566,
+     "progress": 0.385,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1012,7 +1012,7 @@
       1714,
       1749
      ],
-     "current": 42401,
+     "current": 43417,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -1027,8 +1027,8 @@
       1749,
       1714
      ],
-     "current": 931,
-     "progress": 0.473,
+     "current": 930,
+     "progress": 0.455,
      "basis": "ga4_new_users_28d"
     },
     {
@@ -1051,7 +1051,7 @@
   "monthly": {
    "label": "Monthly goals",
    "period": "2026-12",
-   "progress": 0.527,
+   "progress": 0.562,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -1065,8 +1065,8 @@
       1635,
       1600
      ],
-     "current": 553,
-     "progress": 0.466,
+     "current": 566,
+     "progress": 0.614,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1081,7 +1081,7 @@
       1714,
       1065
      ],
-     "current": 42401,
+     "current": 43417,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -1096,8 +1096,8 @@
       1638,
       1107
      ],
-     "current": 931,
-     "progress": 0.641,
+     "current": 930,
+     "progress": 0.635,
      "basis": "ga4_new_users_28d"
     },
     {
@@ -1120,7 +1120,7 @@
   "quarterly": {
    "label": "Quarterly goals",
    "period": "2026-Q4",
-   "progress": 0.53,
+   "progress": 0.55,
    "detail": "3 goals, 3 measurable",
    "goals": [
     {
@@ -1150,8 +1150,8 @@
       1071,
       1072
      ],
-     "current": 553,
-     "progress": 0.783,
+     "current": 566,
+     "progress": 0.843,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1162,8 +1162,8 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 931,
-     "progress": 0.808,
+     "current": 930,
+     "progress": 0.806,
      "basis": "ga4_new_users_28d"
     }
    ]
@@ -1176,53 +1176,53 @@
    "queries": [
     {
      "query": "rashifal",
-     "impressions": 328,
-     "position": 27.9
-    },
-    {
-     "query": "jupiter in 10th house",
-     "impressions": 320,
-     "position": 8.0
+     "impressions": 379,
+     "position": 28.2
     },
     {
      "query": "aaj ka rashifal",
-     "impressions": 222,
-     "position": 34.3
+     "impressions": 371,
+     "position": 35.4
     },
     {
-     "query": "sun debilitated in which sign",
-     "impressions": 146,
-     "position": 7.0
+     "query": "jupiter in 10th house",
+     "impressions": 326,
+     "position": 7.8
     },
     {
      "query": "guru in 10th house",
-     "impressions": 122,
-     "position": 8.1
+     "impressions": 127,
+     "position": 8.2
+    },
+    {
+     "query": "sun debilitated in which sign",
+     "impressions": 126,
+     "position": 7.0
     },
     {
      "query": "yes",
-     "impressions": 119,
+     "impressions": 110,
      "position": 3.4
     },
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 102,
-     "position": 8.4
-    },
-    {
-     "query": "which mahadasha is best for career",
-     "impressions": 75,
-     "position": 8.4
+     "impressions": 108,
+     "position": 8.6
     },
     {
      "query": "7th house lord saturn in 12th house spouse",
-     "impressions": 73,
-     "position": 8.3
+     "impressions": 79,
+     "position": 8.4
+    },
+    {
+     "query": "today rashifal",
+     "impressions": 75,
+     "position": 32.5
     },
     {
      "query": "jupiter 10th house",
-     "impressions": 71,
-     "position": 9.5
+     "impressions": 74,
+     "position": 8.6
     }
    ],
    "goals": []
