@@ -16,6 +16,12 @@ in base..HEAD that changed the body, at least today UTC when the working tree ho
 uncommitted body change, and must not go backwards against the base. All in UTC: a commit
 at 2026-12-14T23:30-05:00 is 2026-12-15 UTC, so a header of 2026-12-14 fails.
 
+CEILING: a template whose body is unchanged against the merge base must not carry a header
+later than the base's. The floor above stops a header lagging an edit; nothing else stops one
+being pushed forward by hand or by a bulk run with no edit behind it, which inflates lastmod
+the way BULK EDITS below warns of. A header rising together with a body edit is the normal
+case and passes. The gate cannot catch a header that is already too low on main.
+
 It checks the diff because the header cannot be compared with git history on `main`: a
 squash merge rewrites every date to the merge day. Once merged, the PR's edit is the base.
 
@@ -78,13 +84,20 @@ def diff_problems(today: date) -> tuple[list[str], int | None]:
         slug = path.stem
         text = sync.read(path)
         hdr = sync.header_of(text)
-        old = sync.blob_at(base, f"{sync.LEARN_REL}/{path.name}") if base else None
+        # base is None when HEAD is the merge base; HEAD then stands in, so an uncommitted
+        # header-only bump is compared with what is committed instead of slipping past.
+        old = sync.blob_at(base or "HEAD", f"{sync.LEARN_REL}/{path.name}")
         old_hdr = sync.header_of(old) if old is not None else None
         # A header must never move backwards, edit or not.
         if hdr and old_hdr and hdr < old_hdr:
             out.append(f"{slug}: lastmod went backwards, {old_hdr} at the base -> {hdr}")
         need = sync.required_minimum(path, base, today)
         if need is None:
+            # Ceiling: an unchanged body may not carry a later header than the base's.
+            if hdr and old_hdr and hdr > old_hdr:
+                out.append(f"{slug}: lastmod moved {old_hdr} -> {hdr} but the body is unchanged; "
+                           "a header may only rise with an edit to the page. "
+                           f"Revert the header (git checkout {base or 'HEAD'} -- {sync.LEARN_REL}/{path.name})")
             continue
         changed += 1
         if hdr is None:

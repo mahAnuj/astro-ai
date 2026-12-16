@@ -143,6 +143,23 @@ def test_sitemap_pages_agree_with_jsonld_and_time_tag(client):
     assert modified >= published
 
 
+def test_every_learn_page_starts_with_a_single_newline_then_the_doctype(client):
+    # The header comment's `-#}` strips its own newline; one leading newline is the rendered form.
+    bad = [a.slug for a in learn_registry.all_articles()
+           if not client.get(f"/learn/{a.slug}/").text.startswith("\n<!doctype html")]
+    assert bad == []
+
+
+def test_every_learn_page_visible_updated_month_follows_the_time_datetime(client):
+    bad = []
+    for a in learn_registry.all_articles():
+        html = client.get(f"/learn/{a.slug}/").text
+        m = re.search(r'<time datetime="([^"]*)"[^>]*>([^<]*)</time>', html)
+        if not m or m.group(2).strip() != m.group(1)[:7] or m.group(1) != a.modified:
+            bad.append((a.slug, m.groups() if m else None))
+    assert bad == []
+
+
 def test_every_page_modified_is_not_before_published(client):
     # The floor f"{last_updated}-01" is datePublished; dateModified before it is nonsense.
     for a in learn_registry.all_articles():
@@ -228,10 +245,39 @@ def test_edit_with_a_bump_passes(repo):
     assert _problems() == ([], 1)
 
 
-def test_header_only_change_passes_and_is_not_counted_as_an_edit(repo):
+def test_header_only_change_is_not_counted_as_an_edit_and_fails_the_ceiling(repo):
+    # Before the ceiling (#1904) this passed, which let a header be pushed forward with no edit
+    # behind it. It is still not an edit (count 0); it is now a problem of its own.
     _tpl(repo).write_text("{# lastmod: 2026-12-15 #}\nbody one\n")
     _commit(repo, "header only", "2026-12-18T10:00:00+00:00")
-    assert _problems() == ([], 0)
+    out, changed = _problems()
+    assert changed == 0
+    assert len(out) == 1 and "alpha" in out[0] and "unchanged" in out[0]
+    assert "2026-12-01 -> 2026-12-15" in out[0]
+    assert sync.SYNC_COMMAND not in out[0]  # the sync tool would not fix this; reverting does
+
+
+def test_ceiling_catches_an_uncommitted_header_only_bump_at_the_merge_base(repo):
+    # HEAD is the merge base here, so the comparison has to fall back to HEAD's blob.
+    _tpl(repo).write_text("{# lastmod: 2026-12-15 #}\nbody one\n")
+    out, changed = _problems()
+    assert len(out) == 1 and "unchanged" in out[0]
+    assert changed == 0 or changed is None
+
+
+def test_ceiling_is_not_too_strict_a_header_may_rise_with_a_body_edit(repo):
+    _tpl(repo).write_text("{# lastmod: 2026-12-10 #}\nbody two\n")
+    _commit(repo, "edit", "2026-12-10T10:00:00+00:00")
+    assert _problems() == ([], 1)
+
+
+def test_ceiling_an_equal_header_on_an_unchanged_body_passes(repo):
+    # A body-unchanged template whose header equals the base's is the normal untouched file.
+    _tpl(repo, "beta").write_text("{# lastmod: 2026-12-02 #}\nnew\n")
+    _commit(repo, "add other", "2026-12-02T10:00:00+00:00")
+    out, _ = _problems()
+    assert out == []
+    assert sync.header_of(_tpl(repo).read_text()) == "2026-12-01"
 
 
 def test_the_header_equal_to_the_commit_date_passes_but_one_day_short_fails(repo):
