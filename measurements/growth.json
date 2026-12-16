@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-16T11:28:37Z",
+ "generated_at": "2026-12-16T14:41:42Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-16",
  "today": {
-  "growth": 4,
-  "other": 3,
+  "growth": 5,
+  "other": 4,
   "exempt": 0,
-  "share": 0.571
+  "share": 0.556
  },
  "this_week": {
-  "growth": 17,
-  "other": 10,
+  "growth": 18,
+  "other": 11,
   "exempt": 0,
-  "share": 0.63
+  "share": 0.621
  },
  "this_month": {
-  "growth": 53,
-  "other": 77,
+  "growth": 54,
+  "other": 78,
   "exempt": 13,
-  "share": 0.408
+  "share": 0.409
  },
  "must_pick_growth": true,
  "days": [
@@ -116,28 +116,49 @@
   },
   {
    "date": "2026-12-16",
-   "growth": 4,
-   "other": 3,
+   "growth": 5,
+   "other": 4,
    "exempt": 0,
-   "share": 0.571
+   "share": 0.556
   }
  ],
  "cycles": [
+  {
+   "run": 49814748334,
+   "started": "2026-12-16T14:03:36Z",
+   "issue": 1928,
+   "title": "[main-red] pr-gates did not pass on main at 100c5c6",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1929,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "dev-lead": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 49786056475,
+   "started": "2026-12-16T11:28:45Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1924,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 49771163285,
    "started": "2026-12-16T10:06:33Z",
    "issue": 1920,
    "title": "seo: no public Rashifal / Horoscope 2027 \u2014 AstroSage has 'Horoscope 2027' live; per-Moon-sign yearly forecast from \u00a72A Gochara",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1925,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49757844534,
@@ -145,14 +166,9 @@
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1924,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 2,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 49756493656,
@@ -548,28 +564,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 48972795410,
-   "started": "2026-12-12T12:12:53Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1845,
-   "agents": null
-  },
-  {
-   "run": 48969389011,
-   "started": "2026-12-12T11:35:09Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 1841,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -956,16 +950,16 @@
   "ga4_new_users_28d": 930,
   "ga4_sessions_28d": 1114,
   "objective_top5": 1,
-  "growth_share_today": 0.571,
-  "growth_share_week": 0.63,
-  "growth_share_month": 0.408
+  "growth_share_today": 0.556,
+  "growth_share_week": 0.621,
+  "growth_share_month": 0.409
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-16",
-   "progress": 0.952,
-   "detail": "4 of 7 cycles on growth, target 60%",
+   "progress": 0.927,
+   "detail": "5 of 9 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -982,7 +976,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.63,
+     "current": 0.621,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

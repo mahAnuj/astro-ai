@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T11:28:01Z",
+  "generated_at": "2026-12-16T14:41:09Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 156,
+  "open": 157,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 59,
@@ -24,6 +24,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "DISCOVER": 1,
     "MEASURE": 1,
     "UI": 1,
@@ -33,20 +34,38 @@
   },
   "by_type": {
     "untyped": 48,
-    "bug": 38,
+    "bug": 39,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 91,
+    "unset": 92,
     "high": 26,
     "medium": 21,
     "low": 18
   },
   "blocked": 13,
   "rows": [
+    {
+      "number": 1928,
+      "title": "[main-red] pr-gates did not pass on main at 100c5c6",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
+      ],
+      "created": "2026-12-16T14:01:20Z",
+      "updated": "2026-12-16T14:40:33Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1926,
       "title": "seo: Hindi Rashifal 2027 hub under /hi/ (second slice of #1920)",
@@ -110,7 +129,7 @@
         "growth"
       ],
       "created": "2026-12-16T09:43:07Z",
-      "updated": "2026-12-16T11:27:24Z",
+      "updated": "2026-12-16T11:37:21Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -383,7 +402,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-15T17:58:00Z",
+      "updated": "2026-12-16T13:32:50Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2588,9 +2607,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-16T11:28:01Z",
+    "generated_at": "2026-12-16T14:41:09Z",
     "window_days": 28,
-    "open_now": 156,
+    "open_now": 157,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2975,13 +2994,13 @@
       },
       {
         "date": "2026-12-16",
-        "opened": 7,
+        "opened": 8,
         "closed": 3,
-        "net": 4,
-        "open_end": 156,
+        "net": 5,
+        "open_end": 157,
         "opened_by": {
           "audit": 2,
-          "loop": 5
+          "loop": 6
         },
         "closed_by": {
           "close-on-evidence": 3
@@ -4021,7 +4040,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 48,
+          "merged": 50,
           "median_h": 1.0,
           "p90_h": 6.7,
           "max_h": 55.3,
@@ -4117,7 +4136,7 @@
           ]
         },
         "28d": {
-          "merged": 229,
+          "merged": 230,
           "median_h": 0.7,
           "p90_h": 5.8,
           "max_h": 160.3,
@@ -4396,23 +4415,16 @@
         },
         {
           "date": "2026-12-16",
-          "merged": 3,
+          "merged": 5,
           "median_h": 0.4,
-          "max_h": 1.2
+          "max_h": 2.9
         }
       ],
       "open": [
         {
-          "number": 1924,
-          "title": "partial/1749 krishna janmashtami 2027",
-          "age_h": 0.9,
-          "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 1925,
-          "title": "learn: /learn/rashifal-2027/ hub — 12 Moon signs, pinned to the ephemeris (#1920)",
-          "age_h": 0.1,
+          "number": 1929,
+          "title": "Repin /learn article count to 97 and regenerate OG card (#1928)",
+          "age_h": 0.0,
           "waiting_on": "merge",
           "why": null
         }
