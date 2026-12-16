@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-15T23:40:07Z",
+  "generated_at": "2026-12-16T03:47:26Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 153,
+  "open": 154,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 60,
+    "UNCLASSIFIED": 61,
     "INFRA": 14,
     "OPS": 13,
     "REDESIGN": 10,
@@ -31,37 +31,52 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 44,
-    "bug": 39,
+    "untyped": 43,
+    "bug": 41,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 89,
-    "medium": 23,
+    "unset": 88,
+    "medium": 24,
     "high": 22,
-    "low": 19
+    "low": 20
   },
   "blocked": 11,
   "rows": [
     {
-      "number": 1905,
-      "title": "Homepage 'Coming up' strip: link the next three dated festival pages (refs #1636)",
+      "number": 1910,
+      "title": "QA follow-up: minor items from PR #1908",
       "ask": "",
       "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "unset",
+      "type": "bug",
+      "priority": "low",
       "labels": [
-        "seo",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth"
+        "bug",
+        "priority:low",
+        "qa"
       ],
-      "created": "2026-12-15T22:54:06Z",
-      "updated": "2026-12-15T23:39:28Z",
+      "created": "2026-12-16T03:46:09Z",
+      "updated": "2026-12-16T03:46:17Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1909,
+      "title": "QA follow-up: learn lastmod gate has no passing state for a registry-only last_updated bump (PR #1908)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "medium",
+      "labels": [
+        "bug",
+        "priority:medium",
+        "qa"
+      ],
+      "created": "2026-12-16T03:46:03Z",
+      "updated": "2026-12-16T03:46:14Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -75,10 +90,14 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
       ],
       "created": "2026-12-15T18:19:37Z",
-      "updated": "2026-12-15T18:19:58Z",
+      "updated": "2026-12-16T03:46:53Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1747,7 +1766,7 @@
         "needs-evidence"
       ],
       "created": "2026-10-20T08:48:15Z",
-      "updated": "2026-12-08T14:49:25Z",
+      "updated": "2026-12-15T23:40:32Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2537,27 +2556,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-15T23:40:07Z",
+    "generated_at": "2026-12-16T03:47:26Z",
     "window_days": 28,
-    "open_now": 153,
+    "open_now": 154,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-18",
-        "opened": 10,
-        "closed": 19,
-        "net": -9,
-        "open_end": 120,
-        "opened_by": {
-          "loop": 9,
-          "ops": 1
-        },
-        "closed_by": {
-          "close-on-evidence": 17,
-          "prioritise": 1,
-          "main-red-report": 1
-        }
-      },
       {
         "date": "2026-11-19",
         "opened": 11,
@@ -2926,26 +2929,32 @@
       {
         "date": "2026-12-15",
         "opened": 9,
-        "closed": 5,
-        "net": 4,
-        "open_end": 153,
+        "closed": 6,
+        "net": 3,
+        "open_end": 152,
         "opened_by": {
           "loop": 9
         },
         "closed_by": {
-          "close-on-evidence": 1,
+          "close-on-evidence": 2,
           "main-red-report": 2,
           "other": 2
         }
+      },
+      {
+        "date": "2026-12-16",
+        "opened": 2,
+        "closed": 0,
+        "net": 2,
+        "open_end": 154,
+        "opened_by": {
+          "loop": 2
+        },
+        "closed_by": {}
       }
     ],
     "merged_open": [],
     "closed_rows": [
-      {
-        "number": 310,
-        "closed_at": "2026-11-18T16:04:27Z",
-        "closer": "close-on-evidence"
-      },
       {
         "number": 460,
         "closed_at": "2026-12-12T05:22:38Z",
@@ -2967,26 +2976,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 838,
-        "closed_at": "2026-11-18T16:04:29Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 856,
-        "closed_at": "2026-11-18T17:21:54Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 889,
-        "closed_at": "2026-11-18T16:04:32Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 908,
-        "closed_at": "2026-11-18T16:04:35Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 929,
         "closed_at": "2026-11-20T15:28:45Z",
         "closer": "prioritise"
@@ -2994,11 +2983,6 @@
       {
         "number": 967,
         "closed_at": "2026-12-05T16:00:51Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 970,
-        "closed_at": "2026-11-18T16:04:37Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3017,11 +3001,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1056,
-        "closed_at": "2026-11-18T16:04:40Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1065,
         "closed_at": "2026-12-08T15:45:13Z",
         "closer": "owner"
@@ -3037,21 +3016,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1080,
-        "closed_at": "2026-11-18T16:04:42Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1083,
-        "closed_at": "2026-11-18T03:05:16Z",
-        "closer": "prioritise"
-      },
-      {
-        "number": 1106,
-        "closed_at": "2026-11-18T16:04:44Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1115,
         "closed_at": "2026-11-19T03:10:01Z",
         "closer": "close-on-evidence"
@@ -3060,31 +3024,6 @@
         "number": 1163,
         "closed_at": "2026-12-08T15:45:21Z",
         "closer": "owner"
-      },
-      {
-        "number": 1167,
-        "closed_at": "2026-11-18T05:56:44Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1178,
-        "closed_at": "2026-11-18T03:41:45Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1185,
-        "closed_at": "2026-11-18T02:20:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1186,
-        "closed_at": "2026-11-18T16:04:47Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1187,
-        "closed_at": "2026-11-18T16:04:50Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 1205,
@@ -3097,33 +3036,13 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1211,
-        "closed_at": "2026-11-18T03:44:54Z",
-        "closer": "main-red-report"
-      },
-      {
         "number": 1216,
         "closed_at": "2026-11-19T04:13:31Z",
         "closer": "main-red-report"
       },
       {
-        "number": 1217,
-        "closed_at": "2026-11-18T12:59:43Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1221,
         "closed_at": "2026-11-25T17:51:38Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1226,
-        "closed_at": "2026-11-18T21:12:34Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1229,
-        "closed_at": "2026-11-18T23:28:17Z",
         "closer": "close-on-evidence"
       },
       {
@@ -4040,6 +3959,11 @@
         "number": 1898,
         "closed_at": "2026-12-15T18:46:34Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1905,
+        "closed_at": "2026-12-15T23:58:04Z",
+        "closer": "close-on-evidence"
       }
     ],
     "timelines_read": 1,
@@ -4047,8 +3971,8 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 48,
-          "median_h": 1.2,
+          "merged": 49,
+          "median_h": 1.1,
           "p90_h": 8.5,
           "max_h": 160.3,
           "slowest": [
@@ -4150,9 +4074,9 @@
           ]
         },
         "28d": {
-          "merged": 234,
+          "merged": 230,
           "median_h": 0.7,
-          "p90_h": 6.6,
+          "p90_h": 5.9,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4265,12 +4189,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-18",
-          "merged": 14,
-          "median_h": 2.5,
-          "max_h": 46.6
-        },
         {
           "date": "2026-11-19",
           "merged": 12,
@@ -4429,22 +4347,28 @@
         },
         {
           "date": "2026-12-15",
-          "merged": 5,
+          "merged": 6,
           "median_h": 1.2,
           "max_h": 2.2
+        },
+        {
+          "date": "2026-12-16",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
-          "number": 1906,
-          "title": "Homepage 'Coming up' strip: link next dated festival pages (#1905)",
-          "age_h": 0.1,
+          "number": 1908,
+          "title": "Learn lastmod follow-ups: single leading newline, visible month, ceiling rule (#1904)",
+          "age_h": 0.3,
           "waiting_on": "merge",
           "why": {
             "reason": "no single wait stood out",
             "primary": "other",
             "hours": {
-              "no_gates": 0.1
+              "no_gates": 0.3
             },
             "qa_fails": 0,
             "pushes": 3

@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-15T23:40:50Z",
+ "generated_at": "2026-12-16T03:48:06Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-16",
  "today": {
-  "growth": 1,
+  "growth": 2,
   "other": 0,
   "exempt": 0,
   "share": 1.0
  },
  "this_week": {
-  "growth": 14,
+  "growth": 15,
   "other": 7,
   "exempt": 0,
-  "share": 0.667
+  "share": 0.682
  },
  "this_month": {
-  "growth": 50,
+  "growth": 51,
   "other": 74,
   "exempt": 13,
-  "share": 0.403
+  "share": 0.408
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
   {
    "date": "2026-12-03",
@@ -116,7 +116,7 @@
   },
   {
    "date": "2026-12-16",
-   "growth": 1,
+   "growth": 2,
    "other": 0,
    "exempt": 0,
    "share": 1.0
@@ -124,20 +124,30 @@
  ],
  "cycles": [
   {
+   "run": 49704567684,
+   "started": "2026-12-16T02:47:45Z",
+   "issue": 1904,
+   "title": "QA follow-up: minor items from PR #1902",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1908,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
    "run": 49667113745,
    "started": "2026-12-15T22:48:33Z",
    "issue": 1905,
    "title": "Homepage 'Coming up' strip: link the next three dated festival pages (refs #1636)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1906,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 2,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49608469204,
@@ -565,18 +575,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 48927121240,
-   "started": "2026-12-12T03:47:52Z",
-   "issue": 1828,
-   "title": "liveness: dispatch the agent-merge sweep soon after QA PASS, not 6h after (dead labeled leg, #1687)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1830,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -964,15 +962,15 @@
   "ga4_sessions_28d": 1115,
   "objective_top5": 1,
   "growth_share_today": 1.0,
-  "growth_share_week": 0.667,
-  "growth_share_month": 0.403
+  "growth_share_week": 0.682,
+  "growth_share_month": 0.408
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-16",
    "progress": 1.0,
-   "detail": "1 of 1 cycles on growth, target 60%",
+   "detail": "2 of 2 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -989,7 +987,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.667,
+     "current": 0.682,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1250,6 +1248,6 @@
   1749,
   1791,
   1834,
-  1905
+  1904
  ]
 }
