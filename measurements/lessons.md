@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-16T03:55:24Z)
+# Lessons — last 30 days (generated 2026-12-16T04:58:45Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -34,7 +34,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 13, PENDING 27, UNSCOREABLE 4
+counts: HIT 3, INCONCLUSIVE 2, MISS 5, OTHER 13, PENDING 27, UNSCOREABLE 4
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -48,7 +48,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 13, PENDING 27, UNSCOREABLE 4
 - #843: UNSCOREABLE — not scoreable from GA4/GSC
 - #1017: PENDING — pending — scoreable from 2026-12-26
 - #1065: PENDING — pending — scoreable from 2026-12-20
-- #1066: PENDING — pending — scoreable from 2026-12-16; the metric needs an export that does not exist
+- #1066: MISS — MISS on the stated metric; cause not separable
 - #1069: PENDING — pending — scoreable from 2026-12-20
 - #1070: PENDING — pending — scoreable from 2026-12-25; blocked on a file nothing writes
 - #1073: PENDING — pending — scoreable from 2026-12-17
@@ -56,7 +56,7 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 13, PENDING 27, UNSCOREABLE 4
 - #1075: PENDING — pending — scoreable from 2026-12-17
 - #1080: UNSCOREABLE — not scoreable from GA4/GSC
 - #1083: UNSCOREABLE — not scoreable from GA4/GSC
-- #1093: PENDING — pending — scoreable from 2026-12-16; the metric needs an export that does not exist
+- #1093: MISS — MISS by 1 event — and the one event is not the `/unsubscribe` path
 - #1115: OTHER — MET
 - #1178: UNSCOREABLE — not scoreable from GA4/GSC
 - #1208: OTHER — MET
@@ -87,6 +87,8 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 3, OTHER 13, PENDING 27, UNSCOREABLE 4
 - #1748: PENDING — pending — scoreable from 2027-01-11
 - #1771: PENDING — pending — scoreable from 2027-01-09
 - #1861: PENDING — pending — scoreable from 2027-01-15
+- #1898: PENDING — pending — scoreable from 2027-01-15
+- #1905: PENDING — pending — scoreable from 2027-01-11
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 
