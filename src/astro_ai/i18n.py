@@ -621,6 +621,11 @@ _EN: Final[dict[str, str]] = {
     "rashifal_grid_cta_heading": "Want a deeper reading?",
     # #1920: the homepage "Coming up" row for /learn/rashifal-2027/ (routes/home.py).
     "home_coming_up_rashifal": "Rashifal 2027 by Moon sign",
+    # #1926: the grid's pointer to the year hub, one sentence in two halves around the link. The English
+    # is the paragraph that was hardcoded in rashifal_grid.html, byte for byte.
+    "rashifal_grid_year_lead": "Looking for the year rather than today?",
+    "rashifal_grid_year_link": "Rashifal 2027 by Moon sign",
+    "rashifal_grid_year_tail": "sets out where Saturn, Jupiter and Rahu-Ketu fall for each of the 12 rashis through 2027, with the classical Gochara verdict for each house.",
 }
 
 _HI: Final[dict[str, str]] = {
@@ -1137,6 +1142,11 @@ _HI: Final[dict[str, str]] = {
     "rashifal_grid_subtitle": "अपनी राशि चुनें",
     "rashifal_grid_cta_heading": "अधिक विस्तृत पठन चाहते हैं?",
     "home_coming_up_rashifal": "राशिफल 2027",
+    # COMPOSED, not harvested — for the native-reader list (#1926). Repo words only: राशिफल, गोचर, चंद्र राशि,
+    # शास्त्रीय, भाव, शनि, गुरु, राहु, केतु, वर्ष.
+    "rashifal_grid_year_lead": "आज के बजाय पूरे वर्ष का गोचर देखना है?",
+    "rashifal_grid_year_link": "चंद्र राशि के अनुसार राशिफल 2027",
+    "rashifal_grid_year_tail": "में बारह राशियों के लिए 2027 में शनि, गुरु, राहु और केतु के भाव और शास्त्रीय गोचर तालिका का निर्णय दिया गया है।",
 }
 
 _TABLES: Final[dict[str, dict[str, str]]] = {"en": _EN, "hi": _HI}

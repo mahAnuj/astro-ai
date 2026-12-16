@@ -3,14 +3,16 @@
 A /learn/ page is canonical WITH its slash and every other published path WITHOUT it, and `_normalise`
 strips it, so the slash is put back by hand in `hindi_url` and in `hreflang_alternates`. Each row removes
 one of those (or the published entry, or the route) and names a test that does not need the Hindi
-template, so it is red-able before the template exists. Rows that break the Hindi template, the grid link
-or the sitemap line are added with the template."""
+template, so it is red-able before the template exists. The rows from "the Hindi grid" down break the
+Hindi template and the grid link (added with the template, by the frontend step)."""
 
 _P = "src/astro_ai/hindi_pages.py"
 _H = "src/astro_ai/routes/hindi.py"
 
 _PURE = "test_hindi_url_and_hreflang_keep_a_learn_pages_trailing_slash"
 _ROUTE = "test_the_hindi_learn_hub_route_serves_its_own_template_in_hindi"
+_TPL = "src/astro_ai/templates/hi/rashifal-2027.html"
+_GRID = "src/astro_ai/templates/rashifal_grid.html"
 
 MUTATIONS = [
     ("#1926: the Hindi rashifal-2027 hub is dropped from the published set",
@@ -68,4 +70,44 @@ MUTATIONS = [
      'templates.TemplateResponse(request, "hi/rashifal-2027.html", {"lang": _lang(request)})',
      'templates.TemplateResponse(request, "learn/rashifal-2027.html", {"lang": _lang(request)})',
      _ROUTE),
+    ("#1926: the Hindi /hi/rashifal grid links the English hub",
+     _GRID,
+     "hindi_url('/learn/rashifal-2027') if lang == 'hi' else",
+     "'/learn/rashifal-2027/' if lang == 'hi' else",
+     "test_rashifal_grid_links_the_hub_in_english_only"),
+    ("#1926: the Hindi hub's Aries Rahu cell says unfavourable-for-favourable (a pasted cell edited by hand)",
+     _TPL,
+     '<td class="py-2">राहु भाव 10 अनुकूल नहीं<br>केतु भाव 4 अनुकूल नहीं</td>',
+     '<td class="py-2">राहु भाव 10 अनुकूल<br>केतु भाव 4 अनुकूल नहीं</td>',
+     "test_the_hindi_table_says_what_the_english_table_says"),
+    ("#1926: the Hindi hub's Aries Saturn change date drifts by a month",
+     _TPL,
+     "भाव 1 अनुकूल नहीं, 3 जून से, साढ़े साती मध्य चरण",
+     "भाव 1 अनुकूल नहीं, 3 जुलाई से, साढ़े साती मध्य चरण",
+     "test_every_hindi_saturn_and_jupiter_period_matches_the_ephemeris"),
+    ("#1926: the Hindi hub's Sade Sati sentence names Aquarius's window against Taurus's",
+     _TPL,
+     "3 जून से 20 अक्टूबर तक कुम्भ राशि साढ़े साती से बाहर है।",
+     "3 जून से 20 अक्टूबर तक वृषभ राशि साढ़े साती से बाहर है।",
+     "test_the_hindi_page_pins_who_is_in_sade_sati_in_one_sentence"),
+    ("#1926: the Hindi hub's Article JSON-LD claims the English URL",
+     _TPL,
+     '    "url": "{{ site_url }}/hi/learn/rashifal-2027/",',
+     '    "url": "{{ site_url }}/learn/rashifal-2027/",',
+     "test_hindi_structured_data_claims_the_hindi_url_and_never_the_english_one"),
+    ("#1926: the Hindi hub's Article JSON-LD says English",
+     _TPL,
+     '"inLanguage": "hi",',
+     '"inLanguage": "en",',
+     "test_hindi_structured_data_claims_the_hindi_url_and_never_the_english_one"),
+    ("#1926: a sentence of English prose lands in the Hindi hub's <main>",
+     _TPL,
+     "<p>चंद्र राशि का पृष्ठ एक ही राशि में जन्मे",
+     "<p>This paragraph is plain English prose on an indexed Hindi page. चंद्र राशि का पृष्ठ एक ही राशि में जन्मे",
+     "test_hindi_main_has_no_english_prose_and_is_mostly_devanagari"),
+    ("#1926: the Hindi hub's modern-usage sentence loses its label",
+     _TPL,
+     "आधुनिक प्रचलन में चंद्र राशि से शनि के आठवें भाव को अष्टम शनि",
+     "चंद्र राशि से शनि के आठवें भाव को अष्टम शनि",
+     "test_hindi_sade_sati_and_modern_flags_follow_saturns_house"),
 ]

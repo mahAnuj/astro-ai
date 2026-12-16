@@ -177,10 +177,11 @@
       <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
         Sidereal Lahiri ayanamsa (the classical Vedic reference), Swiss Ephemeris under the hood, honest tone &mdash; no fear-based upsell, no "urgent puja needed" nudges, no astrologer-chat funnel. Read your reading, take what serves you, close the tab.
       </p>
-      <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
-        Looking for the year rather than today? <a href="/learn/rashifal-2027/" class="text-bhagya-sindoor hover:underline">Rashifal 2027 by Moon sign</a> sets out where Saturn, Jupiter and Rahu-Ketu fall for each of the 12 rashis through 2027, with the classical Gochara verdict for each house.
-      </p>
     {% endif %}
+      {# #1926: each language links its OWN hub; the English page is not a Hindi reader's destination. #}
+      <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+        {{ t(lang, 'rashifal_grid_year_lead') }} <a href="{{ hindi_url('/learn/rashifal-2027') if lang == 'hi' else '/learn/rashifal-2027/' }}" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_year_link') }}</a> {{ t(lang, 'rashifal_grid_year_tail') }}
+      </p>
       <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
         {{ t(lang, 'rashifal_grid_cta') }} <a href="/kundli" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_cta_link') }}</a> {{ t(lang, 'rashifal_grid_cta_tail') }}
       </p>
