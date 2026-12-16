@@ -619,6 +619,8 @@ _EN: Final[dict[str, str]] = {
     "rashifal_grid_reveal":   "Reveal today's reading for {rashi}",
     "rashifal_grid_subtitle": "Pick your rashi",
     "rashifal_grid_cta_heading": "Want a deeper reading?",
+    # #1920: the homepage "Coming up" row for /learn/rashifal-2027/ (routes/home.py).
+    "home_coming_up_rashifal": "Rashifal 2027 by Moon sign",
 }
 
 _HI: Final[dict[str, str]] = {
@@ -1134,6 +1136,7 @@ _HI: Final[dict[str, str]] = {
     "rashifal_grid_reveal":   "{rashi} का आज का राशिफल देखें",
     "rashifal_grid_subtitle": "अपनी राशि चुनें",
     "rashifal_grid_cta_heading": "अधिक विस्तृत पठन चाहते हैं?",
+    "home_coming_up_rashifal": "राशिफल 2027",
 }
 
 _TABLES: Final[dict[str, dict[str, str]]] = {"en": _EN, "hi": _HI}

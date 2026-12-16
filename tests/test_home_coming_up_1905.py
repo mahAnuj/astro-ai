@@ -35,6 +35,14 @@ def _has_strip(text: str) -> bool:
     return 'aria-labelledby="coming-up-heading"' in text
 
 
+HUB = "/learn/rashifal-2027/"
+
+
+def _festival_links(strip: str) -> list[str]:
+    """The strip's /learn links less the #1920 Rashifal 2027 row, which is not a festival."""
+    return [h for h in re.findall(r'<a href="(/learn/[^"]+)"', strip) if h != HUB]
+
+
 def _expected():
     rows = festival_registry.next_with_articles(reading_today())
     assert rows, "the registry has no upcoming festival with an article to pin"
@@ -49,7 +57,8 @@ def test_home_links_the_next_festival_pages_with_registry_dates(client):
     for fest_date, _fest, article in rows:
         assert f'href="/learn/{article.slug}/"' in strip
         assert f'datetime="{fest_date.isoformat()}"' in strip
-    assert len(re.findall(r"<li\b", strip)) == len(rows)
+    # #1920: one non-festival row, the Rashifal 2027 hub, rides the strip through 2027.
+    assert len(re.findall(r"<li\b", strip)) == len(rows) + (1 if reading_today().year <= 2027 else 0)
 
 
 def test_home_strip_hrefs_are_also_linked_from_festivals(client):
@@ -71,7 +80,7 @@ def test_home_strip_has_no_duplicate_links(client):
 
 def test_home_strip_is_capped_at_three(client):
     strip = _strip(client.get("/").text)
-    assert len(re.findall(r'<a href="/learn/', strip)) == 3
+    assert len(_festival_links(strip)) == 3
 
 
 def test_home_is_200_without_a_strip_when_the_registry_raises(client, monkeypatch):
@@ -104,7 +113,7 @@ def test_home_skips_a_festival_with_no_article(client, monkeypatch):
     strip = _strip(client.get("/").text)
     assert f'href="/learn/{rows[0][2].slug}/"' not in strip
     assert f'href="/learn/{rows[1][2].slug}/"' in strip
-    assert len(re.findall(r'<a href="/learn/', strip)) == 3
+    assert len(_festival_links(strip)) == 3
 
 
 def test_home_strip_in_hindi_carries_the_registry_hindi_name(client):
@@ -113,6 +122,48 @@ def test_home_strip_in_hindi_carries_the_registry_hindi_name(client):
     assert resp.status_code == 200
     assert first.name_hi, "registry row has no Hindi name to pin"
     assert first.name_hi in html.unescape(_strip(resp.text))
+
+
+# --- the Rashifal 2027 hub row (#1920) ---------------------------------------
+
+
+def test_home_strip_carries_the_rashifal_2027_hub_row_with_its_date_and_name(client):
+    strip = _strip(client.get("/").text)
+    assert f'<a href="{HUB}"' in strip
+    assert 'datetime="2027-01-01"' in strip
+    assert "Rashifal 2027" in strip
+    hi = _strip(client.get("/?lang=hi").text)
+    assert f'<a href="{HUB}"' in hi and "राशिफल 2027" in html.unescape(hi)
+
+
+def test_home_strip_dates_stay_in_order_until_the_hub_day(client):
+    strip = _strip(client.get("/").text)
+    days = re.findall(r'datetime="(\d{4}-\d{2}-\d{2})"', strip)
+    assert days == sorted(days), days
+
+
+@pytest.mark.parametrize("today,present", [(date(2026, 12, 16), True), (date(2027, 6, 1), True),
+                                           (date(2028, 1, 1), False)])
+def test_home_strip_hub_row_is_there_through_2027_and_gone_in_2028(client, monkeypatch, today, present):
+    from astro_ai.routes import home as home_route
+
+    rows = _expected()
+    monkeypatch.setattr(home_route, "reading_today", lambda: today)
+    # keep festival rows regardless of the frozen year so the strip itself exists on every parameter
+    monkeypatch.setattr(festival_registry, "next_with_articles", lambda _d: rows)
+    resp = client.get("/")
+    assert resp.status_code == 200
+    strip = _strip(resp.text)
+    assert (f'href="{HUB}"' in strip) is present
+    assert len(_festival_links(strip)) == 3
+
+
+def test_home_has_no_hub_row_when_there_is_no_strip_and_is_200(client, monkeypatch):
+    """Festivals gone means no strip at all; a lone hub row would hide that."""
+    monkeypatch.setattr(festival_registry, "next_with_articles", lambda _d: [])
+    resp = client.get("/")
+    assert resp.status_code == 200
+    assert not _has_strip(resp.text) and HUB not in resp.text
 
 
 # --- the IST day, not the server's UTC date (#798) ----------------------------
