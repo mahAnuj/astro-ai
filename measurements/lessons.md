@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-16T14:48:13Z)
+# Lessons — last 30 days (generated 2026-12-16T19:36:53Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,7 +10,7 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **grounding** — 9 QA FAIL(s): #1086, #1132, #1150, #1167, #1169, #1345, #1375, #1590
+- **grounding** — 7 QA FAIL(s): #1150, #1167, #1169, #1345, #1375, #1590
 - **i18n** — 4 QA FAIL(s): #1150, #1511, #1708
 - **regression** — 12 QA FAIL(s): #1167, #1169, #1212, #1241, #1262, #1708, #1838
 - **security** — 5 QA FAIL(s): #1150, #1162, #1167, #1169
@@ -26,7 +26,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 39
+- QA FAIL verdicts: 37
 - reverted commits on main: 0
 - failed verify-production runs: 9
 - ops findings now: 2
