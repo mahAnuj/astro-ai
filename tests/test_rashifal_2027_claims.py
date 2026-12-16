@@ -535,8 +535,11 @@ def test_convention_and_links_and_registry_wiring(client):
     for needle in ("Lahiri (sidereal)", "Indian Standard Time", "Swiss Ephemeris", "true node", "Janma Rashi",
                    "first approximation", "Ashtakavarga", "In short"):
         assert needle in text, f"missing: {needle!r}"
-    for href in (f"/learn/{GOCHAR}/", "/kundli", "/yearly", "/learn/sade-sati/", "/sade-sati-check"):
+    # /yearly 303s for a visitor with no saved chart, so the template goes through `chart_href` (#1546):
+    # this client has no chart, so the link the page carries is the destination `/` with the chart prompt.
+    for href in (f"/learn/{GOCHAR}/", "/kundli", "/?needs_chart=yearly", "/learn/sade-sati/", "/sade-sati-check"):
         assert f'href="{href}"' in page, f"missing link {href}"
+    assert 'href="/yearly"' not in page, "a bare /yearly link redirects for a visitor with no chart (#1546)"
     # one contextual link to the gochar guide in the intro and one in "Where to go next", not twelve
     assert page.count(f'href="/learn/{GOCHAR}/"') == 2, page.count(f'href="/learn/{GOCHAR}/"')
     assert len(re.findall(r"<h3>", page)) == 12 and "<h2>The 12 Moon signs at a glance</h2>" in page

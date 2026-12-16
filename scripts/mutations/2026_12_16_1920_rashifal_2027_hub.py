@@ -75,7 +75,7 @@ MUTATIONS = [
      _WORDING),
     ("#1920: the hub drops its link to the personal 12-month outlook (the conversion path)",
      _T,
-     'see your <a href="/yearly">12-month outlook</a>',
+     '''see your <a href="{{ chart_href(request, '/yearly') }}">12-month outlook</a>''',
      "see your 12-month outlook",
      _WIRING),
     ("#1920: the intro drops its link to the Gochar 2027 guide",
