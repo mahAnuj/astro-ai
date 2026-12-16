@@ -2,8 +2,8 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-15",
-    "2026-12-12"
+    "2026-11-16",
+    "2026-12-13"
   ],
   "dimensions": [
     "eventName"
@@ -14,15 +14,15 @@
   "rows": [
     {
       "event": "page_view",
-      "count": 1952
+      "count": 1969
     },
     {
       "event": "session_start",
-      "count": 1118
+      "count": 1117
     },
     {
       "event": "first_visit",
-      "count": 931
+      "count": 930
     },
     {
       "event": "user_engagement",
@@ -30,31 +30,31 @@
     },
     {
       "event": "scroll",
-      "count": 224
+      "count": 234
     },
     {
       "event": "tool_submitted",
-      "count": 211
-    },
-    {
-      "event": "feature_view",
-      "count": 111
-    },
-    {
-      "event": "user_identified",
-      "count": 111
+      "count": 232
     },
     {
       "event": "ask_answered",
-      "count": 107
+      "count": 116
     },
     {
       "event": "kundli_generated",
-      "count": 56
+      "count": 59
+    },
+    {
+      "event": "feature_view",
+      "count": 53
+    },
+    {
+      "event": "user_identified",
+      "count": 53
     },
     {
       "event": "muhurat_searched",
-      "count": 47
+      "count": 52
     },
     {
       "event": "cta_click",
@@ -62,7 +62,7 @@
     },
     {
       "event": "share",
-      "count": 17
+      "count": 18
     },
     {
       "event": "view_search_results",
@@ -82,14 +82,10 @@
     },
     {
       "event": "language_switched",
-      "count": 3
+      "count": 4
     },
     {
       "event": "dasha_deep_dive_viewed",
-      "count": 2
-    },
-    {
-      "event": "form_start",
       "count": 2
     },
     {
@@ -97,11 +93,15 @@
       "count": 1
     },
     {
+      "event": "subscribe_completed",
+      "count": 1
+    },
+    {
       "event": "tool_error",
       "count": 1
     }
   ],
-  "events_total": 5383,
+  "events_total": 5331,
   "coverage_note": "cta_click: 31 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
   "cta_click": {
     "count": 31,
@@ -211,12 +211,12 @@
   },
   "journey_events": {
     "tool_submitted": {
-      "count": 211,
+      "count": 232,
       "since": null,
       "partial_history": null
     },
     "kundli_generated": {
-      "count": 56,
+      "count": 59,
       "since": null,
       "partial_history": null
     },
@@ -231,7 +231,7 @@
       "partial_history": true
     },
     "muhurat_searched": {
-      "count": 47,
+      "count": 52,
       "since": "2026-11-18",
       "partial_history": true
     },
@@ -241,12 +241,12 @@
       "partial_history": true
     },
     "ask_answered": {
-      "count": 107,
+      "count": 116,
       "since": null,
       "partial_history": null
     },
     "subscribe_completed": {
-      "count": 0,
+      "count": 1,
       "since": null,
       "partial_history": null
     },
@@ -256,7 +256,7 @@
       "partial_history": false
     },
     "scroll": {
-      "count": 224,
+      "count": 234,
       "since": null,
       "partial_history": null
     }
