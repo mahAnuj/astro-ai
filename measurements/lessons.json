@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T10:05:50Z",
+ "generated_at": "2026-12-16T11:35:38Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -400,7 +400,7 @@
    {
     "kind": "claude-quota",
     "level": "amber",
-    "title": "Claude weekly quota 96% used",
+    "title": "Claude weekly quota 98% used",
     "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
@@ -845,6 +845,9 @@
    "labels": [
     "seo",
     "priority:high",
+    "qa-pass",
+    "provenance:trusted",
+    "qa:in-cycle",
     "growth"
    ]
   },

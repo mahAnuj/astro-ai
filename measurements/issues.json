@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-16T09:58:17Z",
+  "generated_at": "2026-12-16T11:28:01Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 155,
+  "open": 156,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 59,
     "INFRA": 14,
     "OPS": 12,
+    "SEO": 10,
     "REDESIGN": 10,
-    "SEO": 9,
     "FEATURE": 7,
     "ANALYTICS": 5,
     "TOKENS": 5,
@@ -32,7 +32,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 47,
+    "untyped": 48,
     "bug": 38,
     "enhancement": 29,
     "chore": 27,
@@ -40,13 +40,29 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 90,
+    "unset": 91,
     "high": 26,
     "medium": 21,
     "low": 18
   },
   "blocked": 13,
   "rows": [
+    {
+      "number": 1926,
+      "title": "seo: Hindi Rashifal 2027 hub under /hi/ (second slice of #1920)",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "seo",
+        "growth"
+      ],
+      "created": "2026-12-16T11:23:14Z",
+      "updated": "2026-12-16T11:23:14Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1922,
       "title": "seo: gochar-2026 CTR 0.61% -> 0.26% at unchanged position since the #1602 title change (early read, not the #1600 score)",
@@ -88,10 +104,13 @@
       "labels": [
         "seo",
         "priority:high",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
         "growth"
       ],
       "created": "2026-12-16T09:43:07Z",
-      "updated": "2026-12-16T09:43:07Z",
+      "updated": "2026-12-16T11:27:24Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2569,9 +2588,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-16T09:58:17Z",
+    "generated_at": "2026-12-16T11:28:01Z",
     "window_days": 28,
-    "open_now": 155,
+    "open_now": 156,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2956,13 +2975,13 @@
       },
       {
         "date": "2026-12-16",
-        "opened": 6,
+        "opened": 7,
         "closed": 3,
-        "net": 3,
-        "open_end": 155,
+        "net": 4,
+        "open_end": 156,
         "opened_by": {
           "audit": 2,
-          "loop": 4
+          "loop": 5
         },
         "closed_by": {
           "close-on-evidence": 3
@@ -3997,7 +4016,7 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -4382,7 +4401,22 @@
           "max_h": 1.2
         }
       ],
-      "open": []
+      "open": [
+        {
+          "number": 1924,
+          "title": "partial/1749 krishna janmashtami 2027",
+          "age_h": 0.9,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 1925,
+          "title": "learn: /learn/rashifal-2027/ hub — 12 Moon signs, pinned to the ephemeris (#1920)",
+          "age_h": 0.1,
+          "waiting_on": "merge",
+          "why": null
+        }
+      ]
     }
   }
 }
