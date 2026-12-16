@@ -1,0 +1,570 @@
+"""#1926: /hi/learn/rashifal-2027/ says in Hindi exactly what /learn/rashifal-2027/ says, and nothing else.
+
+The Hindi hub is a translation of the English one, not a second analysis: the same 12 x (3 Saturn +
+4 Jupiter + 2 node) stretches, the same houses, verdicts and dates, the same Sade Sati sentence. It is
+therefore held to the same ephemeris through the same helpers (`_oracle`, `_windows`, `_verdict`,
+imported from tests/test_rashifal_2027_claims.py, which re-exports the gochar helpers; helpers only,
+never its tests), and to the English PAGE: a cell edited on one page and not the other turns
+`test_the_hindi_table_says_what_the_english_table_says` red.
+
+PROVENANCE. The table rows and the Sade Sati sentence on the Hindi page are the output of
+
+    uv run python tests/test_rashifal_2027_hi_claims.py
+
+run on 2026-12-16 (same ephemeris as the English emitter: swisseph 2.10.03, `chart._sid_calc_ut`, Lahiri
+sidereal, IST), then pasted into `templates/hi/rashifal-2027.html`. Nothing was typed per cell. As in the
+English file, no test below calls the emitter: each parses the PAGE and compares it with the sky.
+
+VOCABULARY. Every Hindi word the table and the Sade Sati sentence use comes from the repo's own strings
+(`HI` below; `test_every_hindi_term_is_the_repos_own` checks each against `i18n` or
+`routes/deps._HINDI_MONTHS`). Two phrases have NO precedent in the repo and are listed in
+`UNREVIEWED`: "अनुकूल नहीं" (the repo's अनुकूल plus a negation; "अशुभ" is not used, because the page
+claims nothing about auspiciousness) and "आधुनिक प्रचलन" (modern usage). A Hindi reader should
+confirm both before this ships; a native-speaker review is not something a test can give. The two
+sentence frames the emitter composes ("2027 में N चंद्र राशियाँ किसी न किसी समय साढ़े साती में हैं: ..." and
+"D से D तक X राशि साढ़े साती से बाहर है।") are built from repo words but are new sentences: same review.
+
+The Hindi numerals are the Latin digits the repo's own Hindi uses ("7.5 वर्ष", "भाव 12"). Lahiri, IST and
+Swiss Ephemeris stay Latin, as `scripts/verify_hindi_surface.py` allows.
+
+TEMPLATE CONTRACT these tests parse (the frontend-engineer writes templates/hi/rashifal-2027.html):
+  * extends base.html; blocks `title`, `meta_description`, `content`; ONE `<main id="main-content">`
+    and ONE `<h1>`; `<html lang="hi">` comes from the forced language.
+  * the table: the first `<tbody>` inside <main>; 12 `<tr>` in zodiac order, each
+    `<th scope="row" ...>{हिंदी नाम}<br><span ...>{English} · {Sanskrit-Latin}</span></th>`
+    then exactly three `<td>` (Saturn, Jupiter, Rahu and Ketu), one line per stretch joined by `<br>`.
+  * line grammar, Saturn and Jupiter:  `भाव {n} {अनुकूल|अनुकूल नहीं}[, {d} {Hindi month} से][, {flag}]`
+    flag = `साढ़े साती {आरोही|मध्य|अवरोही} चरण`  or  `आधुनिक प्रचलन: {अष्टम|कण्टक} शनि`
+    nodes:  `राहु भाव {n} {verdict}`  and  `केतु भाव {n} {verdict}`.
+  * the Sade Sati sentence, verbatim from the emitter, as plain text in <main>.
+  * JSON-LD: an `Article` whose `url` and `mainEntityOfPage.@id` are `{site}/hi/learn/rashifal-2027/`
+    and whose `inLanguage` is `hi`; no JSON-LD string anywhere is the English article URL.
+"""
+from __future__ import annotations
+
+import html as _htmllib
+import importlib.util
+import json
+import re
+import sys
+from datetime import datetime
+from pathlib import Path
+
+import swisseph as swe
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_rashifal_2027_claims import (  # noqa: E402  helpers only, never test functions
+    IST, SANSKRIT, ZODIAC, _BANNED, _PHASE_BY_HOUSE, _MODERN, _dt, _ingresses, _oracle, _page,
+    _parse_line, _plain, _sade_sati_signs, _table, _verdict, _windows, _within_a_day,
+    JUPITER_FAVOURABLE, RAHU_FAVOURABLE, SATURN_FAVOURABLE, SLUG,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+HI_PATH = f"/hi/learn/{SLUG}/"
+EN_PATH = f"/learn/{SLUG}/"
+
+# One place for every Hindi word the table and the Sade Sati sentence use. The right-hand sides are typed
+# here, and `test_every_hindi_term_is_the_repos_own` pins each to the i18n key or table it was taken from.
+HI = {
+    "favourable": "अनुकूल",            # i18n favorability_favorable
+    "unfavourable": "अनुकूल नहीं",      # NO precedent: favorability_favorable + a negation (UNREVIEWED)
+    "house": "भाव",                    # i18n computed_for ("भाव {lagna}")
+    "sade_sati": "साढ़े साती",           # i18n sade_sati_title
+    "rising": "आरोही चरण",              # i18n sade_sati_rising_title
+    "peak": "मध्य चरण",                # i18n sade_sati_peak_title (the repo's Hindi for the peak phase)
+    "setting": "अवरोही चरण",            # i18n sade_sati_setting_title
+    "Saturn": "शनि",                   # i18n _PLANET_NAMES_HI
+    "Jupiter": "गुरु",                  # i18n _PLANET_NAMES_HI
+    "Rahu": "राहु",                    # i18n _PLANET_NAMES_HI
+    "Ketu": "केतु",                    # i18n _PLANET_NAMES_HI
+    "Ashtama Shani": "अष्टम शनि",       # leading words of i18n bs_ashtama_shani
+    "Kantaka Shani": "कण्टक शनि",       # leading words of i18n bs_kantaka_shani
+    "modern usage": "आधुनिक प्रचलन",     # NO precedent as a phrase: आधुनिक (num_caveat_body_1) + प्रचलन (num_caveat_body_2)
+    "moon_signs": "चंद्र राशियाँ",       # चंद्र राशि: rashifal_unknown_msg; राशियाँ: rashifal_all_12
+    "rashi": "राशि",                   # rashifal_unknown_msg
+    "from": "से",
+    "to": "तक",
+    "and": "और",
+    "in": "में",
+    "also": "तथा",
+    "outside": "बाहर",                 # i18n has बाहर; the sentence is "साढ़े साती से बाहर है"
+}
+UNREVIEWED = ("अनुकूल नहीं", "आधुनिक प्रचलन")
+_MODERN_HI = {8: HI["Ashtama Shani"], 4: HI["Kantaka Shani"]}
+
+
+def _hindi_months() -> tuple[str, ...]:
+    from astro_ai.routes.deps import _HINDI_MONTHS
+
+    return _HINDI_MONTHS
+
+
+def _month_rx() -> str:
+    return "|".join(_hindi_months()[1:])
+
+
+def _hindi_name(sign: str) -> str:
+    from astro_ai.i18n import translate
+
+    return translate("hi", f"rashi_name_{sign.lower()}")
+
+
+# --------------------------------------------------------------------------- the emitter
+
+def _hi_date(d) -> str:
+    return f"{d.day} {_hindi_months()[d.month]}"
+
+
+def _hi_flag(house: int) -> str:
+    if house in _PHASE_BY_HOUSE:
+        return f"{HI['sade_sati']} {HI[_PHASE_BY_HOUSE[house]]}"
+    if house in _MODERN_HI:
+        return f"{HI['modern usage']}: {_MODERN_HI[house]}"
+    return ""
+
+
+def _hi_line(house: int, favourable: set[int], start, flag: str = "") -> str:
+    return (f"{HI['house']} {house} {HI[_verdict(house, favourable)]}"
+            + (f", {_hi_date(start)} {HI['from']}" if start else "") + (f", {flag}" if flag else ""))
+
+
+def _hi_row_html(i: int) -> str:
+    moon = ZODIAC[i]
+    o = _oracle(moon)
+    sat = "<br>".join(_hi_line(h, SATURN_FAVOURABLE, s, _hi_flag(h)) for s, h in o["Saturn"])
+    jup = "<br>".join(_hi_line(h, JUPITER_FAVOURABLE, s) for s, h in o["Jupiter"])
+    rahu, ketu = o["nodes"]
+    nodes = "<br>".join(f"{HI[n]} {HI['house']} {h} {HI[_verdict(h, RAHU_FAVOURABLE)]}"
+                        for n, h in (("Rahu", rahu), ("Ketu", ketu)))
+    return (f'      <tr class="border-t border-bhagya-line align-top">\n'
+            f'        <th scope="row" class="py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">'
+            f'{_hindi_name(moon)}<br><span class="text-xs font-normal text-bhagya-muted">{moon} · {SANSKRIT[i]}'
+            f'</span></th>\n'
+            f'        <td class="py-2 pr-3">{sat}</td>\n'
+            f'        <td class="py-2 pr-3">{jup}</td>\n'
+            f'        <td class="py-2">{nodes}</td>\n'
+            f'      </tr>')
+
+
+def _sade_runs(moon: str) -> list[tuple]:
+    """[(in Sade Sati?, start, end)] for Saturn through 2027, adjacent stretches of one kind merged."""
+    stretches = _oracle(moon)["Saturn"]
+    runs: list[tuple] = []
+    for (start, end), (_, house) in zip(_windows(stretches), stretches):
+        inside = house in _PHASE_BY_HOUSE
+        if runs and runs[-1][0] == inside:
+            runs[-1] = (inside, runs[-1][1], end)
+        else:
+            runs.append((inside, start, end))
+    return runs
+
+
+def _hi_join(parts: list[str]) -> str:
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + f" {HI['and']} " + parts[-1]
+
+
+def _hi_glance() -> str:
+    """The Sade Sati sentences, from the ephemeris. Only the three shapes that occur in 2027 are written:
+    in it all year, in it except for one window, or in it for one window. A fourth shape raises here
+    rather than being worded by guesswork."""
+    whole, windowed, outside = [], [], []
+    for moon in _sade_sati_signs():
+        runs = _sade_runs(moon)
+        name = _hindi_name(moon)
+        ins = [r for r in runs if r[0]]
+        if len(runs) == 1:
+            whole.append(name)
+        elif runs[0][0] and len(runs) == 3 and runs[1][1] and runs[1][2]:
+            whole.append(name)
+            outside.append(f"{_hi_date(runs[1][1])} {HI['from']} {_hi_date(runs[1][2])} {HI['to']} "
+                           f"{name} {HI['rashi']} {HI['sade_sati']} {HI['from']} {HI['outside']} है।")
+        elif len(ins) == 1 and not runs[0][0] and ins[0][1] and ins[0][2]:
+            windowed.append(f"{name} {HI['rashi']} {_hi_date(ins[0][1])} {HI['from']} {_hi_date(ins[0][2])} "
+                            f"{HI['to']}")
+        else:
+            raise AssertionError(f"{moon}: a Sade Sati shape the sentence has no wording for: {runs}")
+    n = len(whole) + len(windowed)
+    first = (f"2027 {HI['in']} {n} {HI['moon_signs']} किसी न किसी समय {HI['sade_sati']} {HI['in']} हैं: "
+             f"{_hi_join(whole)}")
+    if windowed:
+        first += f", {HI['also']} {_hi_join(windowed)}"
+    return " ".join([first + "।"] + outside)
+
+
+def _main() -> None:
+    print("<!-- TABLE ROWS -->")
+    print("\n".join(_hi_row_html(i) for i in range(12)))
+    print("<!-- SADE SATI GLANCE -->")
+    print(_hi_glance())
+
+
+# --------------------------------------------------------------------------- page parsing
+
+def _gate():
+    spec = importlib.util.spec_from_file_location("verify_hindi_surface", ROOT / "scripts" / "verify_hindi_surface.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _hi_html(client) -> str:
+    r = client.get(HI_PATH, follow_redirects=False)
+    assert r.status_code == 200, (r.status_code, r.headers.get("location"))
+    return r.text
+
+
+def _main_region(html: str) -> str:
+    assert len(re.findall(r'<main\b[^>]*\bid="main-content"', html)) == 1, "one <main id=main-content>"
+    return re.search(r"<main\b[^>]*>(.*?)</main>", html, re.S).group(1)
+
+
+def _hi_table(html: str) -> dict[str, dict]:
+    """English sign -> {'names': (hindi, english, sanskrit), 'Saturn': [line, ...], 'Jupiter': [...], 'nodes': [...]}."""
+    body = re.search(r"<tbody>(.*?)</tbody>", _main_region(html), re.S)
+    assert body, "no <tbody> in the Hindi hub table"
+    out = {}
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", body.group(1), re.S):
+        th = re.search(r'<th scope="row"[^>]*>\s*([^<]+?)\s*<br>\s*<span[^>]*>([A-Za-z]+) · ([A-Za-z]+)</span>\s*</th>', tr)
+        assert th, tr[:160]
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+        assert len(cells) == 3, (th.group(1), len(cells))
+        split = lambda c: [_plain(x) for x in re.split(r"<br\s*/?>", c)]  # noqa: E731
+        out[th.group(2)] = {"names": (th.group(1), th.group(2), th.group(3)), "Saturn": split(cells[0]),
+                            "Jupiter": split(cells[1]), "nodes": split(cells[2])}
+    return out
+
+
+def _hi_line_rx() -> re.Pattern:
+    return re.compile(rf"^{HI['house']} (\d+) ({HI['unfavourable']}|{HI['favourable']})"
+                      rf"(?:, (\d{{1,2}}) ({_month_rx()}) {HI['from']})?(?:, (.*))?$")
+
+
+def _flag_to_english(flag: str | None) -> str | None:
+    """Hindi flag -> the English page's flag, so the two parsed tables can be compared for equality."""
+    if flag is None:
+        return None
+    for phase in ("rising", "peak", "setting"):
+        if flag == f"{HI['sade_sati']} {HI[phase]}":
+            return f"Sade Sati {phase} phase"
+    for name, hi in (("Ashtama Shani", HI["Ashtama Shani"]), ("Kantaka Shani", HI["Kantaka Shani"])):
+        if flag == f"{HI['modern usage']}: {hi}":
+            return f"modern usage: {name}"
+    raise AssertionError(f"Hindi flag not in the pinned vocabulary: {flag!r}")
+
+
+def _hi_parse_line(line: str) -> dict:
+    """Same dict shape as `_parse_line` (house, verdict, start, flag), verdict and flag in English words."""
+    m = _hi_line_rx().match(line)
+    assert m, f"Hindi table line not in the pinned grammar: {line!r}"
+    start = None
+    if m.group(3):
+        start = datetime(2027, list(_hindi_months()).index(m.group(4)), int(m.group(3)), tzinfo=IST)
+    verdict = "favourable" if m.group(2) == HI["favourable"] else "unfavourable"
+    return {"house": int(m.group(1)), "verdict": verdict, "start": start, "flag": _flag_to_english(m.group(5))}
+
+
+_EN_NODE = re.compile(r"^(Rahu|Ketu) (\d+)(?:st|nd|rd|th) (favourable|unfavourable)$")
+
+
+def _en_nodes(lines: list[str]) -> list[tuple]:
+    return [(m.group(1), int(m.group(2)), m.group(3)) for m in (_EN_NODE.match(x) for x in lines)]
+
+
+def _hi_nodes(lines: list[str]) -> list[tuple]:
+    out = []
+    for line in lines:
+        m = re.match(rf"^({HI['Rahu']}|{HI['Ketu']}) {HI['house']} (\d+) ({HI['unfavourable']}|{HI['favourable']})$", line)
+        assert m, f"Hindi node line not in the pinned grammar: {line!r}"
+        out.append(("Rahu" if m.group(1) == HI["Rahu"] else "Ketu", int(m.group(2)),
+                    "favourable" if m.group(3) == HI["favourable"] else "unfavourable"))
+    return out
+
+
+def _hindi_text(html: str) -> str:
+    return _plain(_main_region(html))
+
+
+# --------------------------------------------------------------------------- vocabulary
+
+def test_every_hindi_term_is_the_repos_own():
+    """Each word in `HI` is the string the repo already ships, or is named in UNREVIEWED."""
+    from astro_ai.i18n import _PLANET_NAMES_HI, translate
+
+    t = lambda k: translate("hi", k)  # noqa: E731
+    assert HI["favourable"] == t("favorability_favorable")
+    assert HI["sade_sati"] == t("sade_sati_title")
+    assert HI["rising"] == t("sade_sati_rising_title")
+    assert HI["peak"] == t("sade_sati_peak_title")
+    assert HI["setting"] == t("sade_sati_setting_title")
+    for en in ("Saturn", "Jupiter", "Rahu", "Ketu"):
+        assert HI[en] == _PLANET_NAMES_HI[en], en
+    assert t("bs_ashtama_shani").startswith(HI["Ashtama Shani"] + " ")
+    assert t("bs_kantaka_shani").startswith(HI["Kantaka Shani"] + " ")
+    assert HI["house"] in t("computed_for")
+    assert "चंद्र राशि" in t("rashifal_unknown_msg") and HI["rashi"] in t("rashifal_unknown_msg")
+    assert "राशियाँ" in t("rashifal_all_12")
+    for word in (HI["outside"], HI["also"], HI["and"], HI["in"], HI["from"], HI["to"]):
+        assert any(re.search(rf"(?<![ऀ-ॿ]){word}(?![ऀ-ॿ])", v) for v in _all_hindi_strings()), word
+    # the two English words the English table pins, and the i18n keys behind the 12 sign names
+    assert [translate("en", f"rashi_name_{z.lower()}") for z in ZODIAC] == ZODIAC
+    # a phrase is either the repo's or declared unreviewed: nothing else may be new
+    assert set(UNREVIEWED) == {HI["unfavourable"], HI["modern usage"]}
+    for phrase in UNREVIEWED:
+        assert not any(phrase in v for v in _all_hindi_strings()), f"{phrase!r} now has a precedent: drop it from UNREVIEWED"
+
+
+def _all_hindi_strings() -> list[str]:
+    from astro_ai import i18n
+
+    return list(i18n._HI.values())
+
+
+def test_months_are_the_repos_hindi_months():
+    months = _hindi_months()
+    assert len(months) == 13 and months[0] == ""
+    assert months[1] == "जनवरी" and months[6] == "जून" and months[10] == "अक्टूबर" and months[11] == "नवंबर"
+
+
+# --------------------------------------------------------------------------- the table
+
+def test_hindi_table_has_twelve_rows_in_zodiac_order_with_the_i18n_names(client):
+    table = _hi_table(_hi_html(client))
+    assert list(table) == ZODIAC
+    for i, sign in enumerate(ZODIAC):
+        assert table[sign]["names"] == (_hindi_name(sign), sign, SANSKRIT[i]), (sign, table[sign]["names"])
+
+
+def test_every_hindi_saturn_and_jupiter_period_matches_the_ephemeris(client):
+    """12 signs x (3 Saturn + 4 Jupiter) stretches: house, verdict and each change date (+-1 day), straight from the sky."""
+    table = _hi_table(_hi_html(client))
+    for moon in ZODIAC:
+        for planet, fav in (("Saturn", SATURN_FAVOURABLE), ("Jupiter", JUPITER_FAVOURABLE)):
+            want = _oracle(moon)[planet]
+            got = [_hi_parse_line(x) for x in table[moon][planet]]
+            assert len(got) == len(want), f"{moon} {planet}: {len(got)} stretches on the page, {len(want)} in the sky"
+            for g, (start, house) in zip(got, want):
+                assert g["house"] == house, f"{moon} {planet}: page house {g['house']}, ephemeris {house}"
+                assert g["verdict"] == _verdict(house, fav), f"{moon} {planet} house {house}: {g['verdict']}"
+                if start is None:
+                    assert g["start"] is None, f"{moon} {planet}: first stretch carries a date"
+                else:
+                    assert g["start"] is not None and _within_a_day(g["start"], _dt(start)), (
+                        f"{moon} {planet}: page {g['start']}, ephemeris {start}")
+
+
+def test_hindi_rahu_ketu_cells_are_the_ephemeris_houses_with_table_verdicts(client):
+    table = _hi_table(_hi_html(client))
+    for moon in ZODIAC:
+        rahu, ketu = _oracle(moon)["nodes"]
+        assert _hi_nodes(table[moon]["nodes"]) == [("Rahu", rahu, _verdict(rahu, RAHU_FAVOURABLE)),
+                                                    ("Ketu", ketu, _verdict(ketu, RAHU_FAVOURABLE))], moon
+
+
+def test_hindi_sade_sati_and_modern_flags_follow_saturns_house(client):
+    table = _hi_table(_hi_html(client))
+    for moon in ZODIAC:
+        for line in table[moon]["Saturn"]:
+            g = _hi_parse_line(line)
+            h = g["house"]
+            if h in _PHASE_BY_HOUSE:
+                assert g["flag"] == f"Sade Sati {_PHASE_BY_HOUSE[h]} phase", (moon, line)
+            elif h in _MODERN:
+                assert g["flag"] == f"modern usage: {_MODERN[h]}", (moon, line)
+            else:
+                assert g["flag"] is None, f"{moon}: flag on a house-{h} stretch: {line!r}"
+        for line in table[moon]["Jupiter"]:
+            assert _hi_parse_line(line)["flag"] is None, (moon, line)
+    # the modern names never stand without the label that says they are not classical
+    text = _hindi_text(_hi_html(client))
+    for sentence in re.split(r"[।.]", text):
+        if re.search(f"{HI['Ashtama Shani']}|{HI['Kantaka Shani']}", sentence):
+            assert HI["modern usage"] in sentence, f"modern name presented as classical: {sentence!r}"
+    for line in (x for rows in table.values() for x in rows["Saturn"]):
+        if re.search(f"{HI['Ashtama Shani']}|{HI['Kantaka Shani']}", line):
+            assert HI["modern usage"] in line, line
+
+
+def test_the_hindi_table_says_what_the_english_table_says(client):
+    """The same 12 x 9 cells on both pages: a house, verdict, date or flag edited on one page only goes red."""
+    hi = _hi_table(_hi_html(client))
+    en = _table(_page(client, SLUG))
+    assert list(hi) == list(en) == ZODIAC
+    for moon in ZODIAC:
+        for planet in ("Saturn", "Jupiter"):
+            assert [_hi_parse_line(x) for x in hi[moon][planet]] == [_parse_line(x) for x in en[moon][planet]], (moon, planet)
+        assert _hi_nodes(hi[moon]["nodes"]) == _en_nodes(en[moon]["nodes"]), moon
+
+
+def test_three_typed_hindi_rows_equal_the_auditor_table(client):
+    """Aries, Leo, Pisces typed from the astro-auditor ruling on #1920, in Hindi, independent of every helper."""
+    table = _hi_table(_hi_html(client))
+    typed = {
+        "Aries": {
+            "Saturn": ["भाव 12 अनुकूल नहीं, साढ़े साती आरोही चरण",
+                       "भाव 1 अनुकूल नहीं, 3 जून से, साढ़े साती मध्य चरण",
+                       "भाव 12 अनुकूल नहीं, 20 अक्टूबर से, साढ़े साती आरोही चरण"],
+            "Jupiter": ["भाव 5 अनुकूल", "भाव 4 अनुकूल नहीं, 25 जनवरी से", "भाव 5 अनुकूल, 26 जून से",
+                        "भाव 6 अनुकूल नहीं, 26 नवंबर से"],
+            "nodes": ["राहु भाव 10 अनुकूल नहीं", "केतु भाव 4 अनुकूल नहीं"]},
+        "Leo": {
+            "Saturn": ["भाव 8 अनुकूल नहीं, आधुनिक प्रचलन: अष्टम शनि", "भाव 9 अनुकूल नहीं, 3 जून से",
+                       "भाव 8 अनुकूल नहीं, 20 अक्टूबर से, आधुनिक प्रचलन: अष्टम शनि"],
+            "Jupiter": ["भाव 1 अनुकूल नहीं", "भाव 12 अनुकूल नहीं, 25 जनवरी से", "भाव 1 अनुकूल नहीं, 26 जून से",
+                        "भाव 2 अनुकूल, 26 नवंबर से"],
+            "nodes": ["राहु भाव 6 अनुकूल", "केतु भाव 12 अनुकूल नहीं"]},
+        "Pisces": {
+            "Saturn": ["भाव 1 अनुकूल नहीं, साढ़े साती मध्य चरण",
+                       "भाव 2 अनुकूल नहीं, 3 जून से, साढ़े साती अवरोही चरण",
+                       "भाव 1 अनुकूल नहीं, 20 अक्टूबर से, साढ़े साती मध्य चरण"],
+            "Jupiter": ["भाव 6 अनुकूल नहीं", "भाव 5 अनुकूल, 25 जनवरी से", "भाव 6 अनुकूल नहीं, 26 जून से",
+                        "भाव 7 अनुकूल, 26 नवंबर से"],
+            "nodes": ["राहु भाव 11 अनुकूल", "केतु भाव 5 अनुकूल नहीं"]},
+    }
+    for moon, rows in typed.items():
+        for key, lines in rows.items():
+            assert table[moon][key] == lines, f"{moon} {key}: {table[moon][key]} != {lines}"
+
+
+# --------------------------------------------------------------------------- the Sade Sati sentence
+
+_GLANCE = re.compile(rf"2027 {HI['in']} (\d+) {HI['moon_signs']} किसी न किसी समय {HI['sade_sati']} {HI['in']} हैं: "
+                     rf"([^।]*)।")
+
+
+def test_the_hindi_page_pins_who_is_in_sade_sati_in_one_sentence(client):
+    text = _hindi_text(_hi_html(client))
+    m = _GLANCE.search(text)
+    assert m, "the Sade Sati glance sentence is missing or reworded"
+    names = {n: z for z in ZODIAC for n in [_hindi_name(z)]}
+    said = {names[tok] for tok in re.split(r"[\s,]+", m.group(2)) if tok in names}
+    assert said == set(_sade_sati_signs()), (said, set(_sade_sati_signs()))
+    assert int(m.group(1)) == len(said) == 4
+    # Taurus is the one in it for only part of the year, and Aquarius the one out of it for part: the
+    # windows are Saturn's two 2027 ingresses, read from the ephemeris and not from the emitter.
+    days = [w for w, _ in _ingresses(swe.SATURN, 2027, 2028)]
+    assert len(days) == 2
+    d1, d2 = (f"{d.day} {_hindi_months()[d.month]}" for d in (days[0].date(), days[1].date()))
+    assert (d1, d2) == ("3 जून", "20 अक्टूबर"), (d1, d2)
+    assert f"{_hindi_name('Taurus')} {HI['rashi']} {d1} {HI['from']} {d2} {HI['to']}" in m.group(2), m.group(2)
+    assert f"{d1} {HI['from']} {d2} {HI['to']} {_hindi_name('Aquarius')} {HI['rashi']} {HI['sade_sati']} {HI['from']} " \
+           f"{HI['outside']} है।" in text
+    # a sign named in the sentence as in it all year really is, and the two named by window really are not
+    for z in said:
+        runs = [h in _PHASE_BY_HOUSE for _, h in _oracle(z)["Saturn"]]
+        assert any(runs), z
+    assert [h for _, h in _oracle("Taurus")["Saturn"]] == [11, 12, 11]
+    assert [h for _, h in _oracle("Aquarius")["Saturn"]] == [2, 3, 2]
+
+
+# --------------------------------------------------------------------------- wording
+
+# The Hindi list is written once, here. It is the English _BANNED set's counterpart (luck, remedy, career,
+# gem, mantra, puja, prediction, guarantee, superlative) plus the auspicious/inauspicious words the page
+# never uses because it claims nothing about auspiciousness. Word-start only, so साढ़े is not a hit for
+# anything and धनु (Sagittarius) is not a hit for "धन".
+_HI_BANNED = (r"शुभ", r"अशुभ", r"भाग्यशाली", r"दुर्भाग्य", r"उपाय", r"रत्न", r"करियर", r"कैरियर", r"मंत्र", r"पूजा",
+              r"मुहूर्त", r"भविष्यवाणी", r"गारंटी", r"सर्वश्रेष्ठ", r"सर्वोत्तम", r"सबसे अच्छ")
+_BRAND = "शुभ भाग्य"  # the site's own name (Shubh Bhagya) contains शुभ: not a claim
+
+
+def test_hindi_wording_no_luck_remedy_career_or_auspiciousness_stem(client):
+    text = _hindi_text(_hi_html(client)).replace(_BRAND, " ")
+    for stem in _HI_BANNED:
+        hit = re.search(rf"(?<![ऀ-ॿ]){stem}", text)
+        assert not hit, f"banned Hindi wording {hit.group(0)!r} near {text[max(0, hit.start() - 30):hit.end() + 30]!r}"
+    for rx in _BANNED:
+        hit = re.search(rx, text, re.I)
+        assert not hit, f"banned English wording {hit.group(0)!r} on the Hindi page"
+    for old in ("Arambha", "Madhya", "Uttara", "Madhyam", "आरंभ चरण", "उत्तर चरण"):
+        assert old not in text, f"unsourced Sade Sati phase name {old!r} on the page"
+
+
+# --------------------------------------------------------------------------- the page
+
+def _canonical(html: str) -> str:
+    return re.search(r'<link rel="canonical" href="([^"]*)', html).group(1)
+
+
+def _alternates(html: str) -> list[tuple[str, str]]:
+    return re.findall(r'<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"', html)
+
+
+def test_hindi_page_head_is_hindi_and_self_canonical(client):
+    html = _hi_html(client)
+    gate = _gate()
+    title = re.search(r"<title>([^<]*)", html).group(1)
+    assert sum(1 for c in title if "ऀ" <= c <= "ॿ") >= 10, title
+    meta = _htmllib.unescape(re.search(r'<meta name="description" content="([^"]*)"', html).group(1))
+    assert 50 <= len(meta) <= 160, (len(meta), meta)
+    assert gate._devanagari_share(meta) >= 0.5, meta
+    h1s = re.findall(r"<h1\b[^>]*>(.*?)</h1>", html, re.S)
+    assert len(h1s) == 1, len(h1s)
+    assert any("ऀ" <= c <= "ॿ" for c in _plain(h1s[0])), h1s[0]
+    assert re.search(r'<html[^>]*lang="hi"', html)
+    assert _canonical(html).endswith(HI_PATH), _canonical(html)
+    assert _canonical(html)[: -len(HI_PATH)].startswith("http")
+
+
+def test_hindi_and_english_hub_carry_identical_hreflang_with_slash_hrefs(client):
+    en = _alternates(client.get(EN_PATH).text)
+    hi = _alternates(_hi_html(client))
+    assert en == hi, f"annotation sets differ:\n  en={en}\n  hi={hi}"
+    got = dict(en)
+    assert got.keys() == {"en-IN", "hi-IN", "x-default"}
+    base = got["en-IN"][: -len(EN_PATH)]
+    assert got["en-IN"] == base + EN_PATH and got["x-default"] == base + EN_PATH
+    assert got["hi-IN"] == base + HI_PATH
+
+
+def test_hindi_structured_data_claims_the_hindi_url_and_never_the_english_one(client):
+    html = _hi_html(client)
+    site = _canonical(html)[: -len(HI_PATH)]
+    blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+    article = next((d for d in blocks if d.get("@type") == "Article"), None)
+    assert article, [d.get("@type") for d in blocks]
+    assert article["url"] == site + HI_PATH and article["mainEntityOfPage"]["@id"] == site + HI_PATH
+    assert article["inLanguage"] == "hi"
+    assert any("ऀ" <= c <= "ॿ" for c in article["headline"]), article["headline"]
+
+    def strings(node):
+        if isinstance(node, str):
+            yield node
+        elif isinstance(node, dict):
+            for v in node.values():
+                yield from strings(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from strings(v)
+
+    for d in blocks:
+        assert site + EN_PATH not in set(strings(d)), f"{d.get('@type')} JSON-LD claims the English URL"
+
+
+def test_hindi_main_has_no_english_prose_and_is_mostly_devanagari(client):
+    gate = _gate()
+    html = _hi_html(client)
+    main = _main_region(html)
+    visible = gate._visible(main)
+    assert gate._english_prose(visible) == [], gate._english_prose(visible)[:2]
+    assert not [s for s in gate.SENTINELS if s in visible]
+    assert gate._devanagari_share(visible) >= 0.60, gate._devanagari_share(visible)
+    assert len(re.findall(r"<h1\b", main)) == 1
+
+
+def test_sitemap_lists_both_hub_urls_with_identical_hreflang_and_lastmod(client):
+    xml = client.get("/sitemap.xml").text
+    entries = {}
+    for block in re.findall(r"<url>(.*?)</url>", xml, re.S):
+        loc = re.search(r"<loc>([^<]*)</loc>", block).group(1)
+        if loc.endswith(EN_PATH):
+            entries["en" if not loc.endswith("/hi" + EN_PATH) else "hi"] = block
+    assert set(entries) == {"en", "hi"}, f"sitemap entries for the hub: {sorted(entries)}"
+    link = lambda b: re.findall(r'<xhtml:link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/>', b)  # noqa: E731
+    mod = lambda b: re.findall(r"<lastmod>([^<]*)</lastmod>", b)  # noqa: E731
+    assert link(entries["en"]) == link(entries["hi"]) and len(link(entries["en"])) == 3
+    assert mod(entries["en"]) == mod(entries["hi"]) and len(mod(entries["en"])) == 1, (mod(entries["en"]), mod(entries["hi"]))
+    assert _alternates(client.get(EN_PATH).text) == link(entries["en"])
+
+
+if __name__ == "__main__":
+    _main()

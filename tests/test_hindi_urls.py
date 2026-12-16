@@ -15,7 +15,7 @@ Two things here are easy to break and invisible when broken:
   * hreflang reciprocity. Google validates annotations by comparing the two
     pages' sets, and discards hreflang SITE-WIDE when they disagree — so a
     one-sided annotation does not degrade one page, it silently disables the
-    feature for all 13.
+    feature for all 14.
 
 Neither is visible to a status-code check, which is why they are asserted
 here rather than left to the gate.
@@ -84,12 +84,56 @@ def test_hreflang_is_reciprocal_and_identical(hindi_client):
 
 def test_unpublished_pages_emit_no_hreflang(hindi_client):
     """A hi-IN pointing at a page with no Hindi content poisons the feature
-    for the 13 URLs that do have it. Emitting nothing is the correct answer,
+    for the 14 URLs that do have it. Emitting nothing is the correct answer,
     not a degradation."""
     for path in ("/matching", "/panchang", "/learn/"):
         assert _alternates(hindi_client.get(path).text) == [], (
             f"{path} has no Hindi twin but claims an alternate"
         )
+    # an ordinary /learn/ article is not the published hub: it has the slash and still gets nothing
+    assert _alternates(hindi_client.get("/learn/sade-sati/").text) == []
+
+
+def test_hindi_url_and_hreflang_keep_a_learn_pages_trailing_slash():
+    """#1926. /learn/ pages are canonical WITH the slash and every other published path WITHOUT it, and
+    `_normalise` strips it, so the slash has to be put back by hand in two places.
+
+    Pure functions, no template: hindi_url() gives the one-hop target, and hreflang_alternates() gives the
+    same three slashed hrefs from both URLs, nothing from the slash-less redirect URL, and the old shape
+    for every non-/learn/ path.
+    """
+    from astro_ai import hindi_pages as hp
+
+    base = "https://x.test"
+    triple = [("en-IN", f"{base}/learn/rashifal-2027/"), ("hi-IN", f"{base}/hi/learn/rashifal-2027/"),
+              ("x-default", f"{base}/learn/rashifal-2027/")]
+    for path in ("/learn/rashifal-2027/", "/hi/learn/rashifal-2027/"):
+        assert hp.hindi_url(path) == "/hi/learn/rashifal-2027/", path
+        assert hp.hreflang_alternates(path, base) == triple, path
+    for path in ("/learn/rashifal-2027", "/hi/learn/rashifal-2027", "/learn/Rashifal-2027/",
+                 "/learn/rashifal-2027//", "/learn/", "/learn/sade-sati/", "/hi/learn/sade-sati/"):
+        assert hp.hreflang_alternates(path, base) == [], path
+    assert hp.hindi_url("/hi/learn/rashifal-2027") == "/hi/learn/rashifal-2027/"
+    assert hp.hindi_url("/learn/sade-sati/") is None and hp.hindi_url("/learn/") is None
+    assert hp.hindi_url("/rashifal/aries") == "/hi/rashifal/aries"
+    assert hp.hreflang_alternates("/rashifal", base) == [("en-IN", f"{base}/rashifal"),
+                                                         ("hi-IN", f"{base}/hi/rashifal"),
+                                                         ("x-default", f"{base}/rashifal")]
+
+
+def test_hindi_learn_hub_hreflang_is_reciprocal_and_the_hrefs_carry_the_slash(hindi_client):
+    """#1926, the page half of the test above: the rendered tags, EXACT hrefs (see
+    test_hreflang_hrefs_point_at_the_right_urls on why not endswith), identical on both twins."""
+    en = _alternates(hindi_client.get("/learn/rashifal-2027/").text)
+    hi = _alternates(hindi_client.get("/hi/learn/rashifal-2027/").text)
+    assert en == hi and len(en) == 3, f"annotation sets differ:\n  en={en}\n  hi={hi}"
+    got = dict(en)
+    base = got["en-IN"].rsplit("/learn/rashifal-2027/", 1)[0]
+    assert got["en-IN"] == base + "/learn/rashifal-2027/"
+    assert got["hi-IN"] == base + "/hi/learn/rashifal-2027/"
+    assert got["x-default"] == base + "/learn/rashifal-2027/"
+    assert _canonical(hindi_client.get("/hi/learn/rashifal-2027/").text) == got["hi-IN"]
+    assert _canonical(hindi_client.get("/learn/rashifal-2027/").text) == got["en-IN"]
 
 
 # --- the catch-all ---------------------------------------------------------
@@ -137,6 +181,9 @@ def test_unknown_rashi_fails_the_same_in_both_languages(hindi_client):
     # strips the trailing slash, so /hi/learn/<slug>/ went to the unslashed
     # form and Starlette 307'd it back. All 77 /learn/ URLs.
     ("/hi/learn/karva-chauth-2026/", 1, "/learn/karva-chauth-2026/"),
+    # a published /learn/ page is canonical WITH its slash (#1926), unlike /hi/rashifal: one hop to it
+    ("/hi/learn/rashifal-2027", 1, "/hi/learn/rashifal-2027/"),
+    ("/learn/rashifal-2027/?lang=hi", 1, "/hi/learn/rashifal-2027/"),
     ("/hi/learn/", 1, "/learn/"),
     ("/hi/matching", 1, "/matching"),
 ])
@@ -159,6 +206,28 @@ def test_hi_redirects_take_exactly_one_hop(hindi_client, start, hops, final):
     assert r.status_code == 200, f"{start} settled on {r.status_code} at {path}"
     assert len(seen) == hops, f"{start} took {len(seen)} hops ({seen}), expected {hops}"
     assert path == final, f"{start} landed on {path!r}, expected {final!r}"
+
+
+def test_the_hindi_learn_hub_route_serves_its_own_template_in_hindi(hindi_client, monkeypatch):
+    """#1926. Template-free on purpose: the route must answer 200 (not fall to the catch-all, which would
+    301 a published path to itself), must render the Hindi template and not the English article's, and
+    must force Hindi even for a reader whose saved language is English. The template is stubbed out so
+    this holds whatever the template says; what the template says is tests/test_rashifal_2027_hi_claims.py."""
+    from fastapi.responses import HTMLResponse
+
+    from astro_ai.routes import hindi as hindi_routes
+
+    seen = {}
+
+    def fake(request, name, context=None, *args, **kwargs):
+        seen["name"], seen["lang"] = name, (context or {}).get("lang")
+        return HTMLResponse("stub")
+
+    monkeypatch.setattr(hindi_routes.templates, "TemplateResponse", fake)
+    hindi_client.post("/lang", data={"lang": "en", "next": "/panchang"})
+    r = hindi_client.get("/hi/learn/rashifal-2027/")
+    assert r.status_code == 200, (r.status_code, r.headers.get("location"))
+    assert seen == {"name": "hi/rashifal-2027.html", "lang": "hi"}, seen
 
 
 def test_hi_redirect_chains_terminate(hindi_client):
@@ -268,7 +337,8 @@ def _switch(client, page, to):
 
 
 @pytest.mark.parametrize("start_lang", [None, "en", "hi"])
-@pytest.mark.parametrize("page", ["/rashifal", "/hi/rashifal", "/rashifal/aries"])
+@pytest.mark.parametrize("page", ["/rashifal", "/hi/rashifal", "/rashifal/aries",
+                                  "/learn/rashifal-2027/", "/hi/learn/rashifal-2027/"])
 def test_language_switch_works_from_every_starting_state(hindi_client, start_lang, page):
     """FAIL 3, and the regression that replaced it.
 
@@ -279,7 +349,7 @@ def test_language_switch_works_from_every_starting_state(hindi_client, start_lan
     v2 (plain anchors, mine) fixed the silent write and broke it differently —
     with a saved `hi` preference the ENGLISH url renders Hindi too, so the
     "English" anchor pointed at a page that served Hindi. Dead again, on
-    exactly the 13 pages where the anchors appeared, and a functional
+    exactly the 13 pages where the anchors appeared (14 since #1926), and a functional
     regression against both main and v1.
 
     So the only assertion worth making is the end-to-end one: from any
@@ -665,6 +735,8 @@ def test_hreflang_hrefs_point_at_the_right_urls(hindi_client):
 @pytest.mark.parametrize("path,target", [
     ("/rashifal?lang=hi", "/hi/rashifal"),
     ("/rashifal/aries?lang=hi", "/hi/rashifal/aries"),
+    ("/learn/rashifal-2027/?lang=hi", "/hi/learn/rashifal-2027/"),
+    ("/learn/rashifal-2027?lang=hi", "/hi/learn/rashifal-2027/"),
 ])
 def test_lang_param_redirects_to_the_hindi_url(hindi_client, path, target):
     """The other half of the original defect, live until S8.
@@ -706,6 +778,15 @@ def test_post_lang_is_not_redirected(hindi_client):
 
 
 # --- QA round 2: the four defects found in the round-1 fixes ---------------
+
+
+def test_post_lang_hi_from_the_learn_hub_lands_on_the_slashed_twin(hindi_client):
+    """#1926: `POST /lang` goes through hindi_url(), which must put the /learn/ slash back, or the reader
+    is sent to a URL that costs one more redirect than the route that serves the page."""
+    r = hindi_client.post("/lang", data={"lang": "hi", "next": "/learn/rashifal-2027/"})
+    assert r.status_code == 303 and r.headers["location"] == "/hi/learn/rashifal-2027/", r.headers["location"]
+    r = hindi_client.post("/lang", data={"lang": "en", "next": "/learn/rashifal-2027/"})
+    assert r.status_code == 303 and r.headers["location"] == "/learn/rashifal-2027/", r.headers["location"]
 
 
 def test_language_switch_falls_back_to_a_preference_without_a_twin(hindi_client):

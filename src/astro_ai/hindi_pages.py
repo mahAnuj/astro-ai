@@ -32,8 +32,9 @@ the ``<main>`` block, and text similarity to the same page in English):
 
 Publishing ``/hi/`` for all of them ships ~198 near-duplicate, mostly-English
 pages under a Hindi locale — a plausible way to *harm* rankings rather than
-help them. So the published set is 13 URLs, and this module is the single
-switch that decides that.
+help them. So the published set was 13 URLs (14 since #1926 added
+``/learn/rashifal-2027``, a page written in Hindi on purpose), and this module
+is the single switch that decides that.
 
 ─── The rule for adding a page ───────────────────────────────────────────
 
@@ -94,7 +95,8 @@ HINDI_PUBLISHED: frozenset[str]
 
 @lru_cache(maxsize=1)
 def _published() -> frozenset[str]:
-    """The 13 English paths that are genuinely Hindi (checked 2026-09-20).
+    """The 14 English paths that are genuinely Hindi (13 checked 2026-09-20, the
+    hub added 2026-12-16).
 
     Built from ``llm.RASHI_CANONICAL_SLUGS`` rather than retyped, so the set
     cannot drift from the routes when a slug changes. The import is local and
@@ -119,6 +121,15 @@ def _published() -> frozenset[str]:
         # Per-rashi readings: the LLM writes these in Hindi (74.3% Devanagari
         # in <main>; the remainder is the shared chrome and sign names).
         + [f"/rashifal/{slug}" for slug in RASHI_CANONICAL_SLUGS]
+        # A static Hindi twin of the English Rashifal 2027 hub, written for the
+        # page and pinned to the same ephemeris table by
+        # tests/test_rashifal_2027_hi_claims.py (#1926). Rules 1-4 checked
+        # 2026-12-16: Devanagari <title>, meta description and <h1>; every
+        # heading, table label and sentence in <main> is Hindi apart from the
+        # sign names' Latin gloss, Lahiri, IST and Swiss Ephemeris, which the
+        # gate in scripts/verify_hindi_surface.py allows. NOTE the slash: a
+        # /learn/ page is canonical WITH it (see hindi_url).
+        + ["/learn/rashifal-2027"]
     )
 
 
@@ -193,10 +204,18 @@ def hindi_url(path: str) -> str | None:
     ``None`` is the signal the nav toggle uses to hide the language switch:
     offering Hindi on a page that has no Hindi version just bounces the
     reader back to English prose under a Hindi URL.
+
+    A /learn/ page is canonical WITH its trailing slash (``/learn`` 308s to
+    ``/learn/``), unlike every other published path. ``english_url`` has
+    already stripped it, so it is put back here: without it the toggle, the
+    ``?lang=hi`` redirect and ``POST /lang`` would each send the reader to
+    ``/hi/learn/<slug>``, one extra hop from the route that serves the page.
     """
     english = english_url(path)
     if english not in _published():
         return None
+    if english.startswith("/learn/"):
+        return _HI_PREFIX + english + "/"
     return _HI_PREFIX if english == "/" else _HI_PREFIX + english
 
 
@@ -207,11 +226,13 @@ def hreflang_alternates(path: str, base_url: str | None = None) -> list[tuple[st
     BYTE-IDENTICAL for the English URL and its ``/hi/`` twin: reciprocity is
     the whole point of hreflang, and Google validates it by comparing the two
     pages' annotation sets. Both sides therefore render the same three tags.
+    For a /learn/ page the hrefs carry the trailing slash that is its
+    canonical form, and the slash-less URL gets nothing (it is a redirect).
 
     An unpublished path returns ``[]`` — deliberately NOT a lone en-IN +
     x-default pair. An ``hi-IN`` annotation pointing at a page that does not
     exist (or that does not point back) makes Google discard hreflang
-    annotations SITE-WIDE, which would poison the 13 URLs we actually care
+    annotations SITE-WIDE, which would poison the 14 URLs we actually care
     about in order to decorate ~198 we do not. Emitting nothing on those
     pages is not a degradation; it is the correct answer.
 
@@ -229,18 +250,27 @@ def hreflang_alternates(path: str, base_url: str | None = None) -> list[tuple[st
     # SITE-WIDE. Emitting nothing is right: the page still carries its own
     # canonical, and the lowercase pair keeps its honest annotations.
     # Found by QA 2026-10-04; `main` emits nothing there, so #124 introduced it.
+    #
+    # A /learn/ path is canonical WITH its slash, which `_normalise` strips, so
+    # one slash is taken off here before the check and put back on the hrefs.
+    # A /learn/ path WITHOUT it (a redirect, not a page) falls through to [].
+    slash = ""
+    if path.endswith("/") and english_url(path).startswith("/learn/"):
+        path, slash = path[:-1], "/"
     if path != _normalise(path):
         return []
     english = english_url(path)
     if english not in _published():
+        return []
+    if english.startswith("/learn/") and not slash:
         return []
     if base_url is None:
         from astro_ai.routes.deps import _site_url
 
         base_url = _site_url()
     base = base_url.rstrip("/")
-    en = f"{base}{english}"
-    hi = f"{base}{_HI_PREFIX}{english}"
+    en = f"{base}{english}{slash}"
+    hi = f"{base}{_HI_PREFIX}{english}{slash}"
     return [
         (_EN_TAG, en),
         (_HI_TAG, hi),

@@ -15,11 +15,12 @@ across 19 modules need no edit: the handler resolves Hindi through the same
 function it already called, and `request.url.path` stays `/hi/...` so the
 canonical is self-referential.
 
-WHY ONLY THIRTEEN PATHS.
+WHY ONLY FOURTEEN PATHS.
 
 `hindi_pages.HINDI_PUBLISHED` holds the pages whose PRIMARY CONTENT is really
 Hindi — `/rashifal` and the 12 rashi pages, whose readings are generated in
-Hindi. Measured on production, `/rashifal/aries?lang=hi` is 74.3% Devanagari
+Hindi, and (#1926) the static `/learn/rashifal-2027/` hub, which has its own
+Hindi template rather than a translated chrome around English prose. Measured on production, `/rashifal/aries?lang=hi` is 74.3% Devanagari
 at 0.240 text similarity to its English twin.
 
 Every other page is NOT in the set, and the measurement is why: with
@@ -43,6 +44,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 from .. import hindi_pages
 from . import rashifal as _rashifal
+from .deps import _lang, templates
 
 router = APIRouter()
 
@@ -61,7 +63,8 @@ def _force_hindi(request: Request) -> None:
 # module only: FastAPI matches in registration order, but that order is
 # per-router, so where main.py includes this router relative to the others
 # does not matter (verified — no /hi path collides with an English route).
-# What matters is that these two come before /hi/{path:path} below.
+# What matters is that these (and the learn route further down) come before
+# /hi/{path:path}.
 #
 # Measured consequence of getting it wrong: the catch-all matches
 # /hi/rashifal, hindi_url() returns /hi/rashifal because it IS published, and
@@ -83,6 +86,18 @@ async def hindi_rashifal_single(request: Request, rashi: str) -> HTMLResponse:
     return await _rashifal.rashifal_single(request, rashi)
 
 
+# The one static Hindi page (#1926). A /learn/ page is canonical WITH its slash,
+# so this is registered with it; /hi/learn/rashifal-2027 without the slash falls
+# to the catch-all below, whose hindi_url() sends it here in one hop. It renders
+# its own template, not the English article's: the Hindi table and prose are
+# pinned to the same ephemeris by tests/test_rashifal_2027_hi_claims.py.
+# Declared before the catch-all for the same reason as the two routes above.
+@router.get("/hi/learn/rashifal-2027/", response_class=HTMLResponse)
+async def hindi_learn_rashifal_2027(request: Request) -> HTMLResponse:
+    _force_hindi(request)
+    return templates.TemplateResponse(request, "hi/rashifal-2027.html", {"lang": _lang(request)})
+
+
 @router.get("/hi/{path:path}")
 async def hindi_unpublished(request: Request, path: str) -> RedirectResponse:
     """301 anything else to its English URL — see the module docstring.
@@ -94,7 +109,7 @@ async def hindi_unpublished(request: Request, path: str) -> RedirectResponse:
     """
     requested = "/hi/" + path
     # A PUBLISHED path only reaches here in a non-canonical form — most often a
-    # trailing slash, since the two routes above match exactly. Sending those
+    # trailing slash, since the routes above match exactly. Sending those
     # to English would silently drop the language: /hi/rashifal/ would serve
     # the English page, which is the defect this module exists to fix, just
     # reached via a slash. Redirect to the canonical /hi form instead.
