@@ -151,6 +151,11 @@ _GC_INBOUND = ('For the Chaturthi of the following month, read '
 # elsewhere on this page).
 _DW_INBOUND = ('For the new moon of the following month, read '
                '<a href="/learn/diwali-2027/">Diwali 2027</a>.')
+# Slice 18's outbound sentence on this page (#1749), dateless and digit-free except that page's own year. It is
+# stripped from the ban scans by count, exactly as the other two are (it names Krishna, a banned word elsewhere on
+# this page).
+_JM_SENTENCE = ('For an earlier festival of the same year, read '
+                '<a href="/learn/krishna-janmashtami-2027/">Krishna Janmashtami 2027</a>.')
 _FRIDAY = "The Chaturthi also begins on Friday afternoon, after sunrise; this page uses the sunrise rule and no other."
 _CONVENTION = ("The waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla "
                "Chaturthi is the same day under either; this page follows the amanta count.")
@@ -492,8 +497,14 @@ def test_gc_the_exact_name_is_used_and_no_other_form_is(client):
 
 
 def test_gc_no_school_region_story_or_benefit_is_on_the_page_or_in_the_registry_entry(client):
+    # Slice 18's link names Krishna (the festival it points at); strip that one sentence by count, once on the page
+    # (as visible text) and once in the template (as source), never loosen the word list.
+    jm_name = "Krishna Janmashtami 2027"
     text = _text(client)
-    template = _html.unescape(_visible_template_text())
+    raw_template = _visible_template_text()
+    assert text.count(jm_name) == 1 and raw_template.count(_JM_SENTENCE) == 1
+    text = text.replace(jm_name, "")
+    template = _html.unescape(raw_template.replace(_JM_SENTENCE, ""))
     for body in (text, template, _registry_text()):
         low = body.lower()
         for word in ("ganapati", "vinayak", "vighna", "siddhivinayak", "murti", "pranapratishtha", "shodashopachar",
@@ -549,8 +560,9 @@ def test_gc_banned_phrases_are_absent_in_the_registry_entry():
 
 def test_gc_banned_phrases_are_absent_in_the_rendered_article(client):
     raw = _article_element(_page(client))
-    assert raw.count(_RB_SENTENCE) == 1 and raw.count(_DW_INBOUND) == 1
-    rendered = _html.unescape(_squash(raw.replace(_RB_SENTENCE, "").replace(_DW_INBOUND, "")))
+    assert raw.count(_RB_SENTENCE) == 1 and raw.count(_DW_INBOUND) == 1 and raw.count(_JM_SENTENCE) == 1
+    rendered = _html.unescape(_squash(
+        raw.replace(_RB_SENTENCE, "").replace(_DW_INBOUND, "").replace(_JM_SENTENCE, "")))
     # The exact name is stripped by count, so a stray extra mention cannot hide behind the strip.
     assert rendered.count(NAME) == _NAME_IN_BODY
     scan = rendered.replace(NAME, "")
@@ -563,11 +575,12 @@ def test_gc_banned_phrases_are_absent_in_the_rendered_article(client):
 
 
 def _check_banned(where):
-    # Strip only the two pinned sentences (each carries an anchor tag and the name of the page it points at)
+    # Strip only the three pinned sentences (each carries an anchor tag and the name of the page it points at)
     # and the exact festival name; never loosen the regex.
     template = _template_source()
-    assert template.count(_RB_SENTENCE) == 1 and template.count(_DW_INBOUND) == 1
-    template_text = _html.unescape(_visible_template_text().replace(_RB_SENTENCE, "").replace(_DW_INBOUND, ""))
+    assert template.count(_RB_SENTENCE) == 1 and template.count(_DW_INBOUND) == 1 and template.count(_JM_SENTENCE) == 1
+    template_text = _html.unescape(_visible_template_text().replace(_RB_SENTENCE, "").replace(_DW_INBOUND, "")
+                                   .replace(_JM_SENTENCE, ""))
     assert template_text.count(NAME) == _NAME_IN_BODY
     template_scan = template_text.replace(NAME, "")
     registry_scan = _registry_text().replace(NAME, "")
@@ -690,7 +703,8 @@ def test_gc_faqs_state_the_registry_date_and_the_no_window_answer():
 
 def test_gc_page_links_the_hub_the_panchang_and_raksha_bandhan_and_nothing_electional(client):
     html = _article_element(_page(client))
-    for href in ("/festivals", "/panchang", "/learn/raksha-bandhan-2027/", "/learn/diwali-2027/"):
+    for href in ("/festivals", "/panchang", "/learn/raksha-bandhan-2027/", "/learn/diwali-2027/",
+                 "/learn/krishna-janmashtami-2027/"):
         assert f'href="{href}"' in html
     # The outbound links are on dateless words, each pinned once in the source.
     assert _template_source().count(_RB_SENTENCE) == 1
@@ -698,9 +712,13 @@ def test_gc_page_links_the_hub_the_panchang_and_raksha_bandhan_and_nothing_elect
     assert _template_source().count(_DW_INBOUND) == 1
     assert not re.search(r"\d", _DW_INBOUND.replace("2027", "").replace("-", ""))
     assert "because" not in _DW_INBOUND.lower()
+    assert _template_source().count(_JM_SENTENCE) == 1
+    assert not re.search(r"\d", _JM_SENTENCE.replace("2027", "").replace("-", ""))
+    assert "because" not in _JM_SENTENCE.lower()
     # Not an electional or a graha page: no finder, no remedies, no Saturn or Mars page.
     assert set(re.findall(r'href="(/[^"]*)"', html)) == {
-        "/festivals", "/panchang", "/learn/raksha-bandhan-2027/", "/learn/diwali-2027/"}
+        "/festivals", "/panchang", "/learn/raksha-bandhan-2027/", "/learn/diwali-2027/",
+        "/learn/krishna-janmashtami-2027/"}
     lowered = html.lower()
     for word in ("vivah", "muhurat", "remed", "saturn", "mars", "manglik", "abujha", "griha"):
         assert word not in lowered, word
