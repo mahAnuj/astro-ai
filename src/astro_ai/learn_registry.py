@@ -616,7 +616,7 @@ ARTICLES: tuple[Article, ...] = (
         category="Concepts",
         hero_image="/static/learn/gochar-2027-planetary-transits/hero.svg",
         read_time="11 min",
-        related=("gochar-2026-planetary-transits", "sade-sati", "guru-jupiter-in-vedic-astrology", "shani-saturn"),
+        related=("gochar-2026-planetary-transits", "sade-sati", "guru-jupiter-in-vedic-astrology", "shani-saturn", "rashifal-2027"),
         last_updated="2026-11",
         faqs=(
             {
@@ -638,6 +638,36 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "How do I know which transits affect my Moon sign?",
                 "a": "Gochar is counted as a house from your Janma Rashi (Moon sign), not from your Lagna or Sun sign. Generate your free Kundli on Shubh Bhagya to find your Moon sign, then read that section for the house in which Saturn, Jupiter, Rahu and Ketu fall and the verdict the classical Gochara table gives for it. It is a first approximation, so weigh it with your dasha and natal chart.",
+            },
+        ),
+    ),
+    Article(
+        # #1920: the sign-first, glanceable sibling of gochar-2027 for the "rashifal 2027" query. Static
+        # HTML like its sibling; every cell is pinned to the ephemeris by tests/test_rashifal_2027_claims.py,
+        # because no article-dates gate reads this file. llm_summary stays empty: 0 tokens, out of the
+        # natal prompt. Do not add this slug to sade-sati's `related` while that page's analyst window is open.
+        slug="rashifal-2027",
+        title="Rashifal 2027: Your Moon Sign Year at a Glance, Jupiter, Saturn and Rahu-Ketu",
+        summary="The 2027 sky read for each of the twelve Moon signs: where Saturn, Jupiter, Rahu and Ketu fall counted from your Moon, what the classical Gochara table counts those houses as, and who is in Sade Sati. Lahiri sidereal reckoning, one table.",
+        seo_title="Rashifal 2027 by Moon Sign: Sade Sati, Jupiter, Saturn",
+        seo_description="Rashifal 2027 by Moon sign on the Lahiri reckoning: where Saturn, Jupiter and Rahu-Ketu fall from each sign, who is in Sade Sati, and the Gochara verdict.",
+        category="Concepts",
+        hero_image="/static/learn/rashifal-2027/hero.svg",
+        read_time="6 min",
+        related=("gochar-2027-planetary-transits", "sade-sati", "guru-jupiter-in-vedic-astrology", "shani-saturn"),
+        last_updated="2026-12",
+        faqs=(
+            {
+                "q": "Which Moon signs are in Sade Sati in 2027?",
+                "a": "Four Moon signs are in Sade Sati at some point in 2027: Aries, Pisces and Aquarius, and Taurus Moons from 3 June to 20 October. Aquarius Moons are outside it from 3 June to 20 October. It is counted from the Moon sign, not the Sun sign, and Saturn's moves on 3 June and 20 October are what change each sign's phase.",
+            },
+            {
+                "q": "Which Moon sign am I?",
+                "a": "Your Moon sign (Janma Rashi) is the sign the Moon occupied at your birth on the Lahiri sidereal reckoning. It is not your Sun sign: the Moon changes sign about every two and a quarter days, so it needs your birth date, time and place. Generate your free Kundli on Shubh Bhagya to see it, then read that row of the table.",
+            },
+            {
+                "q": "Where are Rahu and Ketu in 2027?",
+                "a": "Rahu is in Capricorn and Ketu in Cancer for all of 2027 (true node, the convention this site's charts use). Rahu entered Capricorn on 25 November 2026 and the next change is on 24 May 2028. Almanacs that use the mean node give 5 December 2026 for the entry.",
             },
         ),
     ),
