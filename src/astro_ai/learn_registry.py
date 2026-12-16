@@ -3851,6 +3851,34 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="pongal-2027",
+        title="Pongal 2027: Date, the Four Tamil Days and the Tamil Sunset Reckoning",
+        summary="Thai Pongal 2027 is on Friday, 15 January 2027 (Drik Panchang, New Delhi). This page states the date, the Sun's entry into Makara against Chennai's sunset and sunrise, and the four days by name, with no clock time for any rite.",
+        seo_title="Pongal 2027: Thai Pongal Date, 15 January",
+        seo_description="Thai Pongal 2027 is on Friday, 15 January (Drik Panchang, New Delhi). The Sun's entry, the Tamil sunset reckoning and the four days.",
+        category="Life Questions",
+        hero_image="/static/learn/pongal-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("makar-sankranti-2027", "vivah-muhurat-2027", "gochar-2027-planetary-transits"),
+        faqs=(
+            {
+                "q": "When is Thai Pongal in 2027?",
+                "a": "Thai Pongal 2027 is on Friday, 15 January 2027 (Drik Panchang, New Delhi).",
+            },
+            {
+                "q": "When does the Sun enter Makara in 2027, and is that before or after sunset?",
+                "a": "This site's ephemeris puts the Sun's entry into Makara at about 21:10 IST on Thursday evening. Thursday's sunset in Chennai is about 18:01 IST, so the entry is about three hours after it; Friday's sunrise in Chennai is about 06:35 IST. This site's reference defines a day as running from sunrise to sunset and a night as running from sunset to the next sunrise; the entry is therefore in the night that ends at Friday's sunrise. Tamil almanacs are reported to count a Sun entry into Makara after sunset as starting the new month the next day; this site's corpus has no statement of that rule, so it is given here as an almanac convention and not as a sourced rule, and it is applied to 2027 only.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not give a clock time for any rite, and it does not say what any day of the festival means, what is done on it or what the day is good for. It tells no story of the day. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang's for New Delhi. The Sun's entry, the sunset and the sunrise are this site's own computation, and the page carries 2027 only.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 
