@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-16T14:41:42Z",
+ "generated_at": "2026-12-16T19:13:06Z",
  "target": 0.6,
  "week": "2026-W51",
- "today_date": "2026-12-16",
+ "today_date": "2026-12-17",
  "today": {
-  "growth": 5,
-  "other": 4,
+  "growth": 0,
+  "other": 0,
   "exempt": 0,
-  "share": 0.556
+  "share": null
  },
  "this_week": {
-  "growth": 18,
+  "growth": 19,
   "other": 11,
   "exempt": 0,
-  "share": 0.621
+  "share": 0.633
  },
  "this_month": {
-  "growth": 54,
+  "growth": 55,
   "other": 78,
   "exempt": 13,
-  "share": 0.409
+  "share": 0.414
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-03",
-   "growth": 0,
-   "other": 3,
-   "exempt": 0,
-   "share": 0.0
-  },
   {
    "date": "2026-12-04",
    "growth": 2,
@@ -116,27 +109,47 @@
   },
   {
    "date": "2026-12-16",
-   "growth": 5,
+   "growth": 6,
    "other": 4,
    "exempt": 0,
-   "share": 0.556
+   "share": 0.6
+  },
+  {
+   "date": "2026-12-17",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
   }
  ],
  "cycles": [
+  {
+   "run": 49863206498,
+   "started": "2026-12-16T17:45:47Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1931,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 2,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 49814748334,
    "started": "2026-12-16T14:03:36Z",
    "issue": 1928,
    "title": "[main-red] pr-gates did not pass on main at 100c5c6",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1929,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "dev-lead": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49786056475,
@@ -552,18 +565,6 @@
    "outcome": "shipped",
    "pr": 1848,
    "agents": null
-  },
-  {
-   "run": 48978976358,
-   "started": "2026-12-12T13:19:07Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1845,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -950,16 +951,15 @@
   "ga4_new_users_28d": 930,
   "ga4_sessions_28d": 1114,
   "objective_top5": 1,
-  "growth_share_today": 0.556,
-  "growth_share_week": 0.621,
-  "growth_share_month": 0.409
+  "growth_share_week": 0.633,
+  "growth_share_month": 0.414
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-16",
-   "progress": 0.927,
-   "detail": "5 of 9 cycles on growth, target 60%",
+   "period": "2026-12-17",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -976,7 +976,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.621,
+     "current": 0.633,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
