@@ -3,41 +3,45 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-15",
-    "2026-12-12"
+    "2026-11-16",
+    "2026-12-13"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 449,
-  "total_events": 5383,
-  "query_share_pct": 8.3,
-  "rows_events": 449,
+  "events_with_query": 483,
+  "total_events": 5331,
+  "query_share_pct": 9.1,
+  "rows_events": 483,
   "coverage_pct": 100,
-  "row_count": 149,
+  "row_count": 162,
   "truncated": false,
   "other_row_data_loss": false,
-  "shape_count": 16,
-  "headline": "449 of 5383 events (8.3%) carry a query string in page_location; watched params city=27, email=0, token=0, q=137",
+  "shape_count": 21,
+  "headline": "483 of 5331 events (9.1%) carry a query string in page_location; watched params city=28, email=1, token=0, q=151",
   "watch": {
     "q": {
-      "events": 137,
+      "events": 151,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 137
+          "events": 151
         }
       ]
     },
     "city": {
-      "events": 27,
-      "shapes": 2,
+      "events": 28,
+      "shapes": 3,
       "top_paths": [
         {
           "path": "/panchang",
           "events": 26
+        },
+        {
+          "path": "/",
+          "events": 1
         },
         {
           "path": "/muhurat",
@@ -46,9 +50,14 @@
       ]
     },
     "email": {
-      "events": 0,
-      "shapes": 0,
-      "top_paths": []
+      "events": 1,
+      "shapes": 1,
+      "top_paths": [
+        {
+          "path": "/",
+          "events": 1
+        }
+      ]
     },
     "token": {
       "events": 0,
@@ -60,28 +69,28 @@
   "by_param": [
     {
       "param": "c",
-      "events": 334,
+      "events": 364,
       "shapes": 4
     },
     {
       "param": "q",
-      "events": 137,
+      "events": 151,
       "shapes": 2
     },
     {
       "param": "needs_chart",
-      "events": 40,
+      "events": 37,
       "shapes": 1
     },
     {
       "param": "city",
-      "events": 27,
-      "shapes": 2
+      "events": 28,
+      "shapes": 3
     },
     {
       "param": "hl",
-      "events": 25,
-      "shapes": 4
+      "events": 27,
+      "shapes": 6
     },
     {
       "param": "ctx",
@@ -99,6 +108,26 @@
       "shapes": 2
     },
     {
+      "param": "push_animated",
+      "events": 6,
+      "shapes": 2
+    },
+    {
+      "param": "show_loading",
+      "events": 6,
+      "shapes": 2
+    },
+    {
+      "param": "theme",
+      "events": 6,
+      "shapes": 2
+    },
+    {
+      "param": "webview_progress_bar",
+      "events": 6,
+      "shapes": 2
+    },
+    {
       "param": "f_link_type",
       "events": 3,
       "shapes": 1
@@ -109,27 +138,22 @@
       "shapes": 1
     },
     {
-      "param": "push_animated",
-      "events": 3,
-      "shapes": 1
+      "param": "lang",
+      "events": 2,
+      "shapes": 2
     },
     {
-      "param": "show_loading",
-      "events": 3,
-      "shapes": 1
-    },
-    {
-      "param": "theme",
-      "events": 3,
-      "shapes": 1
-    },
-    {
-      "param": "webview_progress_bar",
-      "events": 3,
-      "shapes": 1
+      "param": "rashi",
+      "events": 2,
+      "shapes": 2
     },
     {
       "param": "days",
+      "events": 1,
+      "shapes": 1
+    },
+    {
+      "param": "email",
       "events": 1,
       "shapes": 1
     },
@@ -150,7 +174,7 @@
       "params": [
         "c"
       ],
-      "events": 187,
+      "events": 203,
       "locations": 8
     },
     {
@@ -159,15 +183,15 @@
         "c",
         "q"
       ],
-      "events": 130,
-      "locations": 98
+      "events": 144,
+      "locations": 107
     },
     {
       "path": "/",
       "params": [
         "needs_chart"
       ],
-      "events": 40,
+      "events": 37,
       "locations": 4
     },
     {
@@ -179,20 +203,20 @@
       "locations": 17
     },
     {
-      "path": "/learn/gochar-2026-planetary-transits",
-      "params": [
-        "hl"
-      ],
-      "events": 14,
-      "locations": 3
-    },
-    {
       "path": "/ask",
       "params": [
         "c",
         "ctx"
       ],
       "events": 10,
+      "locations": 2
+    },
+    {
+      "path": "/learn/gochar-2026-planetary-transits",
+      "params": [
+        "hl"
+      ],
+      "events": 8,
       "locations": 2
     },
     {
@@ -222,6 +246,14 @@
       "locations": 1
     },
     {
+      "path": "/learn",
+      "params": [
+        "hl"
+      ],
+      "events": 4,
+      "locations": 1
+    },
+    {
       "path": "/learn/jupiter-in-10th-house-career",
       "params": [
         "hl"
@@ -235,6 +267,25 @@
         "hl"
       ],
       "events": 4,
+      "locations": 1
+    },
+    {
+      "path": "/learn/sun-in-10th-house-career",
+      "params": [
+        "hl"
+      ],
+      "events": 4,
+      "locations": 1
+    },
+    {
+      "path": "/learn/7th-lord-placement-marriage-guide",
+      "params": [
+        "push_animated",
+        "show_loading",
+        "theme",
+        "webview_progress_bar"
+      ],
+      "events": 3,
       "locations": 1
     },
     {
@@ -272,6 +323,26 @@
         "hl"
       ],
       "events": 3,
+      "locations": 1
+    },
+    {
+      "path": "/",
+      "params": [
+        "city",
+        "email",
+        "lang",
+        "rashi"
+      ],
+      "events": 1,
+      "locations": 1
+    },
+    {
+      "path": "/",
+      "params": [
+        "lang",
+        "rashi"
+      ],
+      "events": 1,
       "locations": 1
     },
     {
