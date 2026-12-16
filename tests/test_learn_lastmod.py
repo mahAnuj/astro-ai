@@ -245,6 +245,14 @@ def test_edit_with_a_bump_passes(repo):
     assert _problems() == ([], 1)
 
 
+def test_header_only_change_passes_and_is_not_counted_as_an_edit(repo):
+    # A header-only change that does not RISE (here: same date, trailing space) is still not an edit
+    # and raises no ceiling problem. The rising case is the next test (#1904).
+    _tpl(repo).write_text("{# lastmod: 2026-12-01 #}  \nbody one\n")
+    _commit(repo, "header only", "2026-12-18T10:00:00+00:00")
+    assert _problems() == ([], 0)
+
+
 def test_header_only_change_is_not_counted_as_an_edit_and_fails_the_ceiling(repo):
     # Before the ceiling (#1904) this passed, which let a header be pushed forward with no edit
     # behind it. It is still not an edit (count 0); it is now a problem of its own.
