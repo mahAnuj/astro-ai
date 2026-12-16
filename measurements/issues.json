@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-16T19:29:59Z",
+  "generated_at": "2026-12-16T23:08:31Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 156,
+  "open": 157,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 59,
+    "UNCLASSIFIED": 60,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 10,
@@ -33,7 +33,7 @@
   },
   "by_type": {
     "untyped": 48,
-    "bug": 38,
+    "bug": 39,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
@@ -43,10 +43,27 @@
     "unset": 91,
     "high": 26,
     "medium": 21,
-    "low": 18
+    "low": 19
   },
   "blocked": 13,
   "rows": [
+    {
+      "number": 1934,
+      "title": "QA follow-up: minor items from PR #1931",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-16T19:51:54Z",
+      "updated": "2026-12-16T19:51:54Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1926,
       "title": "seo: Hindi Rashifal 2027 hub under /hi/ (second slice of #1920)",
@@ -56,10 +73,13 @@
       "priority": "unset",
       "labels": [
         "seo",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
         "growth"
       ],
       "created": "2026-12-16T11:23:14Z",
-      "updated": "2026-12-16T11:23:14Z",
+      "updated": "2026-12-16T23:00:54Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -71,10 +91,11 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-12-16T09:55:43Z",
-      "updated": "2026-12-16T09:55:43Z",
+      "updated": "2026-12-16T23:07:59Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -87,10 +108,11 @@
       "priority": "high",
       "labels": [
         "priority:high",
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-12-16T09:43:08Z",
-      "updated": "2026-12-16T09:43:08Z",
+      "updated": "2026-12-16T23:08:07Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -122,13 +144,12 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
-        "provenance:trusted",
-        "needs-evidence"
+        "provenance:trusted"
       ],
       "created": "2026-12-16T04:39:07Z",
-      "updated": "2026-12-16T07:18:44Z",
+      "updated": "2026-12-16T23:06:25Z",
       "blocked": false,
-      "needs_evidence": true
+      "needs_evidence": false
     },
     {
       "number": 1910,
@@ -383,7 +404,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-16T13:32:50Z",
+      "updated": "2026-12-16T20:56:45Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2588,9 +2609,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-16T19:29:59Z",
+    "generated_at": "2026-12-16T23:08:31Z",
     "window_days": 28,
-    "open_now": 156,
+    "open_now": 157,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2975,13 +2996,13 @@
       },
       {
         "date": "2026-12-16",
-        "opened": 8,
+        "opened": 9,
         "closed": 4,
-        "net": 4,
-        "open_end": 156,
+        "net": 5,
+        "open_end": 157,
         "opened_by": {
           "audit": 2,
-          "loop": 6
+          "loop": 7
         },
         "closed_by": {
           "close-on-evidence": 3,
@@ -4022,12 +4043,12 @@
         "closer": "other"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 51,
+          "merged": 52,
           "median_h": 1.0,
           "p90_h": 5.8,
           "max_h": 55.3,
@@ -4123,7 +4144,7 @@
           ]
         },
         "28d": {
-          "merged": 230,
+          "merged": 229,
           "median_h": 0.7,
           "p90_h": 5.8,
           "max_h": 160.3,
@@ -4402,17 +4423,17 @@
         },
         {
           "date": "2026-12-16",
-          "merged": 6,
+          "merged": 7,
           "median_h": 0.4,
           "max_h": 2.9
         }
       ],
       "open": [
         {
-          "number": 1931,
-          "title": "partial/1749 pongal 2027",
-          "age_h": 0.3,
-          "waiting_on": "gates / QA",
+          "number": 1935,
+          "title": "Hindi Rashifal 2027 hub at /hi/learn/rashifal-2027/ (#1926)",
+          "age_h": 1.0,
+          "waiting_on": "merge",
           "why": null
         }
       ]
