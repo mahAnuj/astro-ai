@@ -154,7 +154,7 @@ MUTATIONS = [
      _T, "date for New Delhi.</p>\n\n<p>This site&rsquo;s calendar follows", "date for New Delhi. This site&rsquo;s "
                                                                              "calendar follows", _SENT),
     ("#1749 krishna-janmashtami: S8 says other almanacs have been read too",
-     _T, "has read Drik Panchang only,", "has read Drik Panchang and others,", _PINS),
+     _T, "has read Drik Panchang only,", "has read Drik Panchang and others,", _SENT),
     ("#1749 krishna-janmashtami: S9a, the amanta sentences, are removed",
      _T, "<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the "
          "month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waning",
@@ -201,7 +201,7 @@ MUTATIONS = [
      _T, _STORY, "It tells no story of the day. Ganesh Chaturthi follows on 4 September.", _BAN),
     ("#1749 krishna-janmashtami: the registry copy sentence 'The tone of the day is affectionate rather than solemn' is "
      "pasted onto the page",
-     _T, _STORY, "It tells no story of the day. The tone of the day is affectionate rather than solemn.", _HYG),
+     _T, _STORY, "It tells no story of the day. The tone of the day is affectionate rather than solemn \u2014 and so on.", _HYG),
     ("#1749 krishna-janmashtami: the registry copy sentence 'The fast runs from sunrise to midnight' is pasted onto "
      "the page",
      _T, _STORY, "It tells no story of the day. The fast runs from sunrise to midnight, kept nirjala or on fruit and "
