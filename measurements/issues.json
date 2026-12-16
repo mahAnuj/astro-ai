@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-16T08:45:24Z",
+  "generated_at": "2026-12-16T09:58:17Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 153,
+  "open": 155,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 59,
     "INFRA": 14,
-    "OPS": 13,
+    "OPS": 12,
     "REDESIGN": 10,
-    "SEO": 7,
+    "SEO": 9,
     "FEATURE": 7,
     "ANALYTICS": 5,
     "TOKENS": 5,
@@ -24,6 +24,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "DISCOVER": 1,
     "MEASURE": 1,
     "UI": 1,
     "ASK": 1,
@@ -31,21 +32,69 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 44,
-    "bug": 39,
+    "untyped": 47,
+    "bug": 38,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 89,
-    "high": 24,
+    "unset": 90,
+    "high": 26,
     "medium": 21,
-    "low": 19
+    "low": 18
   },
   "blocked": 13,
   "rows": [
+    {
+      "number": 1922,
+      "title": "seo: gochar-2026 CTR 0.61% -> 0.26% at unchanged position since the #1602 title change (early read, not the #1600 score)",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-16T09:55:43Z",
+      "updated": "2026-12-16T09:55:43Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1921,
+      "title": "discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 weeks; missed AstroSage's Horoscope 2027)",
+      "ask": "",
+      "area": "DISCOVER",
+      "type": "untyped",
+      "priority": "high",
+      "labels": [
+        "priority:high",
+        "growth"
+      ],
+      "created": "2026-12-16T09:43:08Z",
+      "updated": "2026-12-16T09:43:08Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1920,
+      "title": "seo: no public Rashifal / Horoscope 2027 — AstroSage has 'Horoscope 2027' live; per-Moon-sign yearly forecast from §2A Gochara",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "high",
+      "labels": [
+        "seo",
+        "priority:high",
+        "growth"
+      ],
+      "created": "2026-12-16T09:43:07Z",
+      "updated": "2026-12-16T09:43:07Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 1912,
       "title": "privacy: newsletter form has no method, so a failed script submits the subscriber's email as a GET query string (1 GA4 event, 2026-11-16..12-13)",
@@ -127,22 +176,6 @@
       ],
       "created": "2026-12-15T10:09:59Z",
       "updated": "2026-12-15T10:09:59Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1889,
-      "title": "ops: failure categories on Monitoring ignore ?window= and ?day= (split from #1843)",
-      "ask": "",
-      "area": "OPS",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low"
-      ],
-      "created": "2026-12-15T08:30:50Z",
-      "updated": "2026-12-16T08:12:08Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2536,9 +2569,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-16T08:45:24Z",
+    "generated_at": "2026-12-16T09:58:17Z",
     "window_days": 28,
-    "open_now": 153,
+    "open_now": 155,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2923,15 +2956,16 @@
       },
       {
         "date": "2026-12-16",
-        "opened": 3,
-        "closed": 2,
-        "net": 1,
-        "open_end": 153,
+        "opened": 6,
+        "closed": 3,
+        "net": 3,
+        "open_end": 155,
         "opened_by": {
-          "loop": 3
+          "audit": 2,
+          "loop": 4
         },
         "closed_by": {
-          "close-on-evidence": 2
+          "close-on-evidence": 3
         }
       }
     ],
@@ -3933,6 +3967,11 @@
         "closer": "main-red-report"
       },
       {
+        "number": 1889,
+        "closed_at": "2026-12-16T09:32:10Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1897,
         "closed_at": "2026-12-15T15:36:43Z",
         "closer": "main-red-report"
@@ -3965,25 +4004,9 @@
         "7d": {
           "merged": 48,
           "median_h": 1.0,
-          "p90_h": 6.9,
-          "max_h": 160.3,
+          "p90_h": 6.7,
+          "max_h": 55.3,
           "slowest": [
-            {
-              "number": 1670,
-              "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
-              "author": "claude[bot]",
-              "merged_at": "2026-12-09T09:22:10Z",
-              "hours": 160.3,
-              "why": {
-                "reason": "160.3h waiting for gates to start",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 160.3
-                },
-                "qa_fails": 0,
-                "pushes": 1
-              }
-            },
             {
               "number": 1819,
               "title": "liveness: catch TimeoutExpired in dispatch_merge_sweep; move GATE_WORKFLOWS comment (#1800",
@@ -4049,6 +4072,22 @@
                 "qa_fails": 0,
                 "pushes": 1
               }
+            },
+            {
+              "number": 1823,
+              "title": "Gate 9: a /learn page may not point at a practice it has no heading for (#464)",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-12T04:15:54Z",
+              "hours": 6.7,
+              "why": {
+                "reason": "6.7h waiting for gates to start",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 6.7
+                },
+                "qa_fails": 0,
+                "pushes": 1
+              }
             }
           ],
           "top_reasons": [
@@ -4059,7 +4098,7 @@
           ]
         },
         "28d": {
-          "merged": 228,
+          "merged": 229,
           "median_h": 0.7,
           "p90_h": 5.8,
           "max_h": 160.3,
@@ -4338,28 +4377,12 @@
         },
         {
           "date": "2026-12-16",
-          "merged": 2,
+          "merged": 3,
           "median_h": 0.4,
-          "max_h": 0.4
+          "max_h": 1.2
         }
       ],
-      "open": [
-        {
-          "number": 1917,
-          "title": "Monitoring failure categories follow ?window= (#1889)",
-          "age_h": 0.6,
-          "waiting_on": "gates / QA",
-          "why": {
-            "reason": "0.6h waiting for gates to start",
-            "primary": "no_gates",
-            "hours": {
-              "no_gates": 0.6
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
-        }
-      ]
+      "open": []
     }
   }
 }
