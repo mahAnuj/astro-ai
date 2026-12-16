@@ -12,7 +12,7 @@ MUTATIONS = [
      "    url = None\n",
      "test_a_revert_member_links_to_its_commit"),
     ("#1843 failures: workflow members go back to the bare Workflows tab, not the 30-day view",
-     _F, "    href = _href(WINDOW_DAYS)",
+     _F, "    href = _href(days)",
      '    href = "?tab=workflows"',
      "test_workflow_members_link_to_the_30_day_workflows_view"),
     ("#1843 failures: the regression caption stops saying verify-production is also a workflow failure",

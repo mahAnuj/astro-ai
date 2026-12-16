@@ -25,7 +25,8 @@ GATE = {"generated_at": "2026-12-01T00:00:00Z", "open_prs": 2, "red_prs": [],
 RUNS = json.loads((M / "workflow-runs.json").read_text())
 APP30 = {"ok": True, "measured": True, "days": 30, "day": "", "errors": 12,
          "sources": [("ask", 7), ("chart:matching", 3), ("numerology:compute", 2)]}
-OPS30 = {"app": APP30}
+# `app_days` is what the route passes: the failure categories read their window from it.
+OPS30 = {"app": APP30, "app_days": 30}
 PREFIX = f"https://github.com/{ops_data.GH_REPO}/"
 WF_HREF = "?tab=workflows&window=30"      # the 30-day Workflows view the count was read at
 
@@ -49,6 +50,7 @@ def _all_hrefs(d):
 def test_top_level_keys_and_the_four_categories_in_order():
     d = F.build(OPS30, LESSONS, GATE, RUNS)
     assert set(d) == {"state", "reason", "window", "categories", "unclassified", "gate", "sources"}
+    assert set(d["window"]) == {"days", "label", "as_of", "note"}
     assert [c["key"] for c in d["categories"]] == ["qa", "regression", "workflow", "app"]
     assert d["window"]["days"] == 30 and d["state"] == "ok"
 
@@ -116,6 +118,16 @@ def test_workflow_members_link_to_the_30_day_workflows_view():
     assert c["clusters"][0]["members"] and all(
         m["url"] == WF_HREF for m in c["clusters"][0]["members"])
     assert "wf=" not in c["link"]
+
+
+def test_workflow_members_link_to_the_selected_window_workflows_view():
+    for days in (1, 7, 30):
+        href = f"?tab=workflows&window={days}"
+        c = _cats(F.build(dict(OPS30, app_days=days), LESSONS, GATE, RUNS))["workflow"]
+        assert c["link"] == href
+        assert c["clusters"][0]["members"] and all(
+            m["url"] == href for m in c["clusters"][0]["members"])
+        assert "wf=" not in c["link"]
 
 
 def test_a_probe_workflow_is_not_counted():
@@ -291,6 +303,7 @@ def test_hostile_run_ids_and_shas_never_reach_an_href():
 def test_build_never_raises_and_is_always_fully_keyed(args):
     d = F.build(*args)
     assert set(d) == {"state", "reason", "window", "categories", "unclassified", "gate", "sources"}
+    assert set(d["window"]) == {"days", "label", "as_of", "note"}
     assert len(d["categories"]) == 4
     assert set(d["gate"]) == {"state", "text", "open_prs", "red_prs", "rows", "as_of", "caption"}
     assert all(c["state"] in ("ok", "unavailable", "not_charted_at_this_window")
@@ -298,7 +311,7 @@ def test_build_never_raises_and_is_always_fully_keyed(args):
 
 
 def test_a_category_that_raises_is_unavailable_and_the_others_survive(monkeypatch):
-    monkeypatch.setattr(F, "_qa", lambda doc: 1 / 0)
+    monkeypatch.setattr(F, "_qa", lambda *a, **k: 1 / 0)
     d = F.build(OPS30, LESSONS, GATE, RUNS)
     assert _cats(d)["qa"]["state"] == "unavailable"
     assert _cats(d)["regression"]["state"] == "ok"
@@ -425,3 +438,185 @@ def test_gate_rows_are_built_only_up_to_the_cap_but_counted_in_full():
     by_test.insert(0, {"test": "", "prs": [1]})
     g = F.build(OPS30, LESSONS, dict(GATE, red_prs=[1], by_test=by_test), RUNS)["gate"]
     assert g["text"].startswith("60 failing test(s)") and g["rows"][0]["test"] == "tests/t.py::t0"
+
+
+# ------------------------------------------- the window follows ?window= (#1889)
+
+from datetime import datetime, timedelta, timezone  # noqa: E402
+
+END = datetime(2026, 12, 16, 0, 0, tzinfo=timezone.utc)
+STAMP = "2026-12-16T00:00:00Z"
+
+
+def _at(hours_before):
+    return (END - timedelta(hours=hours_before)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _doc(qa=(), vp=(), rv=(), stamp=STAMP, **extra):
+    d = {"window_days": 30, "errors": {"qa_fail": list(qa), "verify_production_failed": list(vp),
+                                       "reverts": list(rv)}}
+    if stamp is not None:
+        d["generated_at"] = stamp
+    d.update(extra)
+    return d
+
+
+def _qa_row(n, hours, themes=("regression",)):
+    return {"number": n, "at": _at(hours), "themes": list(themes), "summary": f"s{n}"}
+
+
+def _ops(days):
+    return {"app": dict(APP30, days=days), "app_days": days}
+
+
+def _at_window(days, doc=None, runs=RUNS):
+    return _cats(F.build(_ops(days), doc if doc is not None else _doc(), GATE, runs))
+
+
+# One pinned fixture, rows at known offsets from generated_at: 6 h and 168 h (exactly 7 days)
+# and 200 h are inside the 30 days; 24 h is exactly the 1-day cutoff.
+PINNED_QA = [_qa_row(1, 6), _qa_row(2, 24), _qa_row(3, 168), _qa_row(4, 168.01 * 1),
+             _qa_row(5, 200), _qa_row(6, 700)]
+
+
+def test_qa_follows_the_window_and_a_row_exactly_at_the_cutoff_counts():
+    doc = _doc(qa=PINNED_QA)
+    assert _at_window(1, doc)["qa"]["total"] == 2           # 6 h and exactly 24 h
+    assert _at_window(7, doc)["qa"]["total"] == 3           # + exactly 168 h; 168.01 h is out
+    assert _at_window(30, doc)["qa"]["total"] == 6          # every row, even 700 h (> 28 days)
+    assert [_at_window(d, doc)["qa"]["window_text"] for d in (1, 7, 30)] == [
+        "last 1 day", "last 7 days", "last 30 days"]
+
+
+def test_a_row_newer_than_the_stamp_is_kept():
+    doc = _doc(qa=[_qa_row(1, -5)])                          # 5 h AFTER generated_at: no upper bound
+    assert _at_window(1, doc)["qa"]["total"] == 1
+
+
+def test_regression_filters_each_list_and_totals_their_sum():
+    vp = [{"run": 1, "at": _at(5), "sha": "abcdef1"}, {"run": 2, "at": _at(168), "sha": "abcdef2"},
+          {"run": 3, "at": _at(400), "sha": "abcdef3"}]
+    rv = [{"sha": "abcdef4", "message": "r", "at": _at(30)}, {"sha": "abcdef5", "message": "r",
+                                                                "at": _at(900)}]
+    doc = _doc(vp=vp, rv=rv)
+    for days, want_vp, want_rv in ((1, 1, 0), (7, 2, 1), (30, 3, 2)):
+        c = _at_window(days, doc)["regression"]
+        assert {cl["key"]: cl["n"] for cl in c["clusters"]} == {"verify-production": want_vp,
+                                                                "reverts": want_rv}, days
+        assert c["total"] == want_vp + want_rv and c["window_text"] == F._window_label(days)
+
+
+def test_workflow_total_follows_the_window_against_an_independent_recompute():
+    for days in (1, 7):
+        want = sum(w["counts"][str(days)]["failure"] for n, w in RUNS["workflows"].items()
+                   if not n.startswith("zz-probe-"))
+        c = _at_window(days)["workflow"]
+        assert c["total"] == want and c["window_text"] == F._window_label(days)
+        assert sum(m["n"] for m in c["clusters"][0]["members"]) == want
+        assert c["link"] == f"?tab=workflows&window={days}"
+    assert _at_window(1)["workflow"]["total"] != _at_window(7)["workflow"]["total"]
+
+
+def test_a_workflow_without_the_selected_window_is_not_read_never_zero():
+    runs = {"ok": True, "workflows": {"a.yml": {"counts": {"7": {"failure": 4}, "30": {"failure": 9}}},
+                                      "b.yml": {"counts": {"30": {"failure": 9}}}}}
+    c = _at_window(7, runs=runs)["workflow"]
+    assert c["total"] == 4 and c["not_read"] == ["b.yml"] and "not counted as 0" in c["reason"]
+    only30 = {"ok": True, "workflows": {"b.yml": {"counts": {"30": {"failure": 9}}}}}
+    c = _at_window(7, runs=only30)["workflow"]
+    assert c["state"] == "unavailable" and c["total"] is None
+    assert "7-day count" in c["reason"] and c["window_text"] == "last 7 days"
+
+
+def test_recurring_is_two_rows_inside_the_selected_window():
+    rows = [_qa_row(1, 10, ["tests"]), _qa_row(2, 20, ["tests"]),       # twice inside 7 days
+            _qa_row(3, 10, ["security"]), _qa_row(4, 400, ["security"])]  # twice over 30, once in 7
+    doc = _doc(qa=rows)
+    rec7 = {cl["key"] for cl in _at_window(7, doc)["qa"]["clusters"] if cl["recurring"]}
+    rec30 = {cl["key"] for cl in _at_window(30, doc)["qa"]["clusters"] if cl["recurring"]}
+    assert rec7 == {"tests"} and rec30 == {"tests", "security"}
+    assert F.REPEAT_AT == 2
+
+
+def test_at_30_days_recurring_equals_the_collectors_repeated_themes():
+    # Drift guard on the LIVE file: REPEAT_AT here mirrors scripts/collect_lessons.py.
+    c = _cats(F.build(OPS30, LESSONS, GATE, RUNS))["qa"]
+    assert {cl["key"] for cl in c["clusters"] if cl["recurring"]} == set(LESSONS["repeated_themes"])
+
+
+def test_the_repeat_threshold_matches_the_collector():
+    import re
+    src = (ROOT / "scripts" / "collect_lessons.py").read_text()
+    assert int(re.search(r"^REPEAT_AT = (\d+)", src, re.M).group(1)) == F.REPEAT_AT
+
+
+@pytest.mark.parametrize("ops", [
+    {"app": dict(APP30, day="2026-12-10", days=1), "app_days": 1},
+    {"app": dict(APP30, day="2026-12-10", days=30), "app_days": 30}])
+def test_a_picked_day_falls_back_to_seven_days_with_a_note(ops):
+    d = F.build(ops, _doc(qa=PINNED_QA), GATE, RUNS)
+    cats = _cats(d)
+    assert d["window"]["days"] == 7 and d["window"]["label"] == "last 7 days"
+    assert "picked day does not apply" in d["window"]["note"]
+    assert [cats[k]["window_text"] for k in ("qa", "regression", "workflow")] == ["last 7 days"] * 3
+    assert cats["qa"]["total"] == 3 and cats["workflow"]["link"] == "?tab=workflows&window=7"
+
+
+def test_no_note_without_a_picked_day():
+    assert F.build(_ops(7), _doc(), GATE, RUNS)["window"]["note"] == ""
+
+
+@pytest.mark.parametrize("stamp", [None, "", "x", "2026-12-16", 12345, "9" * 5000])
+def test_an_unreadable_stamp_at_a_short_window_is_unavailable_never_zero(stamp):
+    doc = _doc(qa=PINNED_QA, vp=[{"run": 1, "at": _at(1), "sha": "abcdef1"}], stamp=stamp)
+    for days in (1, 7):
+        cats = _at_window(days, doc)
+        for k in ("qa", "regression"):
+            assert cats[k]["state"] == "unavailable" and cats[k]["total"] is None, (k, days)
+            assert "generated_at" in cats[k]["reason"] and cats[k]["window_text"].startswith("last")
+        assert cats["workflow"]["state"] == "ok"           # the workflow file carries its own counts
+    # at 30 days no stamp is needed: every row counts
+    cats = _at_window(30, doc)
+    assert cats["qa"]["total"] == 6 and cats["regression"]["total"] == 1
+
+
+def test_a_row_with_no_readable_time_is_left_out_and_counted_at_a_short_window():
+    rows = PINNED_QA[:1] + [{"number": 90, "themes": []}, {"number": 91, "at": 5, "themes": []},
+                            {"number": 92, "at": "yesterday"}, {"number": 93, "at": None}]
+    doc = _doc(qa=rows, rv=[{"sha": "abcdef4", "message": "r"}])
+    c = _at_window(7, doc)["qa"]
+    assert c["total"] == 1 and "4 row(s) with no readable time left out" in c["reason"]
+    r = _at_window(7, doc)["regression"]
+    assert r["total"] == 0 and "1 row(s) with no readable time left out" in r["reason"]
+    c30 = _at_window(30, doc)["qa"]
+    assert c30["total"] == 5 and "no readable time" not in c30["reason"]
+
+
+def test_window_text_reads_one_day_seven_days_thirty_days():
+    for days, text in ((1, "last 1 day"), (7, "last 7 days"), (30, "last 30 days")):
+        d = F.build(_ops(days), LESSONS, GATE, RUNS)
+        cats = _cats(d)
+        assert [cats[k]["window_text"] for k in ("qa", "regression", "workflow")] == [text] * 3
+        assert d["window"]["days"] == days and d["window"]["label"] == text
+
+
+def test_the_lessons_own_window_days_no_longer_changes_the_label():
+    assert _at_window(30, _doc(window_days=14))["qa"]["window_text"] == "last 30 days"
+
+
+def test_the_window_dict_is_keyed_in_the_normal_and_the_blank_path(monkeypatch):
+    assert set(F.build(OPS30, LESSONS, GATE, RUNS)["window"]) == {"days", "label", "as_of", "note"}
+    monkeypatch.setattr(F, "_ist", lambda v: 1 / 0)
+    d = F.build(OPS30, LESSONS, GATE, RUNS)
+    assert set(d["window"]) == {"days", "label", "as_of", "note"}
+    assert d["window"]["days"] == 7 and d["window"]["label"] == "last 7 days"
+
+
+@pytest.mark.parametrize("at", [5, None, "x", "9" * 100000, [1], {"a": 1}, True, 1.5, "",
+                                "2026-13-45T99:99:99Z"])
+def test_a_hostile_at_never_raises_at_any_window(at):
+    row = {"number": 1, "at": at, "themes": ["ok"], "sha": "abcdef1", "run": 3, "message": "m"}
+    doc = _doc(qa=[row], vp=[row], rv=[row])
+    for days in (1, 7, 30):
+        cats = _at_window(days, doc)
+        assert cats["qa"]["state"] == "ok" and cats["regression"]["state"] == "ok"

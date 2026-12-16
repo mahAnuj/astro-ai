@@ -11,7 +11,9 @@ THE CONTEXT KEY. `routes/admin.py` passes this dict to `admin_ops.html` as `fail
 on `?tab=monitoring` (None on the other six tabs). Shape, top level:
   state       "ok" | "unavailable"   ("ok" when at least one category could be read)
   reason      "" or one sentence saying why not ok
-  window      {days, label, as_of}   the chart is 30 days; `as_of` is lessons.json's collection time
+  window      {days, label, as_of, note}   the window the three file-read categories were counted
+              over (1, 7 or 30); `as_of` is lessons.json's collection time; `note` is "" or the
+              sentence saying a picked day does not apply (see THE WINDOW)
   categories  [{key, label, state, total, total_text, reason, caption, window_text, source,
                 clusters:[{key, label, n, recurring, shown, note, members:[{label, url, at, n}]}],
                 not_read:[str], link}]    four, always, in this order
@@ -22,14 +24,14 @@ A category `state` is one of ok | unavailable | not_charted_at_this_window, a cl
 template styles from. Every href is `?tab=...` or `https://github.com/<GH_REPO>/...`.
 
 THE FOUR CATEGORIES, and where each number comes from:
-  QA rejection           len(lessons.errors.qa_fail). A FAIL can carry several themes, so the
+  QA rejection           len(lessons.errors.qa_fail) inside the window. A FAIL can carry several themes, so the
                          clusters OVERLAP and do not sum to the total: the total is the row
                          count, never the sum of the themes (66 theme tags over 57 rows). It
                          counts verdicts, not distinct PRs: a PR failed twice counts twice.
-  Production regression  verify_production_failed + reverts. A failed verify-production run
+  Production regression  verify_production_failed + reverts, each inside the window. A failed verify-production run
                          can ALSO be a failed run in Workflow failure: the two captions say so
                          and the page never adds the two categories (#1843).
-  Workflow failure       workflow-runs.json `workflows[*].counts["30"].failure`, through
+  Workflow failure       workflow-runs.json `workflows[*].counts[str(days)].failure`, through
                          `ops_workflows._visible`. NOT agents.json: `agents.loops` keeps only the
                          last conclusion of each loop, so it cannot yield a count.
   App error              `ops["app"]["errors"]`. NOT "LLM provider error": every `error` event is
@@ -38,6 +40,24 @@ THE FOUR CATEGORIES, and where each number comes from:
                          raised there (a rejected chart input included), not only a provider
                          failure. It follows the page's `?window=` / `?day=`, so it is charted
                          only at the 30-day window, and otherwise says so and draws nothing.
+
+THE WINDOW (#1889). QA rejection, Production regression and Workflow failure follow the page's
+`?window=` (1, 7 or 30 days), where they used to be fixed at 30. The window is ROLLING: its end is
+the generating file's own `generated_at` (lessons.json for the first two, workflow-runs.json for
+the third), never the wall clock, so a page read an hour after a collection counts what the file
+holds and the figure does not drift while the file is cached. The cutoff is that end minus N x 24 h
+with no calendar-day rule (so no UTC-versus-IST edge), and a row counts when its `at` is on or after
+the cutoff; there is no upper bound, because the file's rows end where it was collected. At 30 days
+nothing is filtered (the collector's own window, and today's behaviour, with no stamp needed). Below
+30 an unreadable `generated_at` makes the category `unavailable` with a reason, never 0, and a row
+whose `at` cannot be read is left out and counted in `reason`. Workflow counts are read from the
+file's own `counts[str(days)]`, so a workflow that lacks that key is "not read", never 0. `?day=` is
+NOT honoured here: these files hold rolling windows, so a picked day falls back to DEFAULT_APP_DAYS
+and `window["note"]` says so (the `ops_workflows._window` rule, called once and shared). "Recurring"
+is a theme with REPEAT_AT or more rows INSIDE the selected window, so at 30 days it equals the
+collector's `repeated_themes` (a test pins that) and at 7 it is narrower; `repeated_themes` itself is
+a 30-day aggregate and is no longer read. The markup (slice 6b) must show `window["note"]` and each
+category's `window_text`, and must not hardcode "30 days".
 
 BOUNDS. Every list is capped and says so (a total is still the full count): members at
 MAX_MEMBERS, QA theme clusters at MAX_CLUSTERS (plus `untagged`), gate rows at MAX_GATE_ROWS. A
@@ -64,15 +84,20 @@ from __future__ import annotations
 
 import logging
 import re
+from datetime import timedelta
 from typing import Any
 
-from astro_ai.ops_data import GH_REPO, _dict_rows, _ist
-from astro_ai.ops_workflows import _href, _visible
+from astro_ai.ops_data import DEFAULT_APP_DAYS, GH_REPO, _dict_rows, _ist
+from astro_ai.ops_workflows import _href, _visible, _window
 
 log = logging.getLogger(__name__)
 
-WINDOW_DAYS = 30
+WINDOW_DAYS = 30          # the widest window, and the collectors' own
 WINDOW_LABEL = "last 30 days"
+#: A theme is recurring at this many rows in the window. Mirrors REPEAT_AT in
+#: scripts/collect_lessons.py (line 73); a module under src/ cannot import scripts/, so
+#: tests/test_ops_failures.py pins that the two agree at 30 days.
+REPEAT_AT = 2
 _REPO_URL = f"https://github.com/{GH_REPO}/"
 _URL_OK = re.compile(re.escape(_REPO_URL) + r"[A-Za-z0-9._~/#?=&%:@+\-]{0,300}")
 _THEME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 _\-]{0,31}")
@@ -98,6 +123,10 @@ _OVERLAP_CAPTION = ("a FAIL can carry several themes; clusters do not sum to the
 # computed overlap would be a third figure drawn from two files at two windows (#1843).
 _VP_OVERLAP = ("verify-production failed runs are counted in both Workflow failure and "
                "Production regression: do not add the two categories")
+
+
+def _window_label(days: int) -> str:
+    return f"last {days} day" + ("" if days == 1 else "s")
 
 
 def _is_int(v: Any) -> bool:
@@ -162,16 +191,47 @@ def _qa_member(row: dict) -> dict:
             "url": _safe_url(row.get("url"), _pr_url(n)), "at": _text(at, 32), "n": None}
 
 
-def _qa(lessons) -> dict:
+def _window_rows(rows: list[dict], doc: dict, days: int) -> tuple[list[dict], int, str]:
+    """(rows inside the window, rows left out for no readable `at`, why-unavailable or "").
+
+    Rolling, ended at `doc`'s own `generated_at` (see THE WINDOW). At WINDOW_DAYS nothing is
+    filtered. `at` is compared as an instant, never as a string, and a bad value never raises."""
+    if days >= WINDOW_DAYS:
+        return rows, 0, ""
+    gen = doc.get("generated_at") if isinstance(doc, dict) else None
+    end = _ist(gen) if isinstance(gen, str) else None
+    if end is None:
+        return [], 0, (f"lessons.json has no readable generated_at, so the {_window_label(days)} "
+                       "window cannot be placed; that is not zero")
+    cutoff = end - timedelta(days=days)
+    kept: list[dict] = []
+    unread = 0
+    for r in rows:
+        at = r.get("at")
+        t = _ist(at) if isinstance(at, str) else None
+        if t is None:
+            unread += 1
+        elif t >= cutoff:
+            kept.append(r)
+    return kept, unread, ""
+
+
+def _unread_reason(n: int) -> str:
+    return f"{n} row(s) with no readable time left out" if n else ""
+
+
+def _qa(lessons, days: int = WINDOW_DAYS) -> dict:
     key, label, src = "qa", "QA rejection", "measurements/lessons.json (errors.qa_fail)"
+    win = _window_label(days)
     errors = lessons.get("errors") if isinstance(lessons, dict) else None
     rows_raw = errors.get("qa_fail") if isinstance(errors, dict) else None
     if not isinstance(rows_raw, list):
         return _unavailable(key, label, "lessons.json is absent or its QA-FAIL list is "
-                            "unreadable; that is not zero", src)
-    rows = _dict_rows(rows_raw)
-    repeated = lessons.get("repeated_themes")
-    recurring = {t for t in repeated if isinstance(t, str)} if isinstance(repeated, list) else set()
+                            "unreadable; that is not zero", src, window_text=win)
+    dict_rows = _dict_rows(rows_raw)
+    rows, unread, why = _window_rows(dict_rows, lessons, days)
+    if why:
+        return _unavailable(key, label, why, src, window_text=win)
     by_theme: dict[str, list[dict]] = {}
     untagged: list[dict] = []
     for r in rows:
@@ -189,14 +249,13 @@ def _qa(lessons) -> dict:
                 "shown": len(shown), "note": note, "members": shown}
 
     themed = sorted(by_theme.items(), key=lambda kv: (-len(kv[1]), kv[0]))
-    clusters = [cluster(t, t, m, t in recurring) for t, m in themed[:MAX_CLUSTERS]]
+    clusters = [cluster(t, t, m, len(m) >= REPEAT_AT) for t, m in themed[:MAX_CLUSTERS]]
     if untagged:
         clusters.append(cluster("untagged", "untagged", untagged, False))
-    skipped = len(rows_raw) - len(rows)
-    reason = f"{skipped} row(s) that were not objects were left out" if skipped else ""
-    wd = lessons.get("window_days")
-    win = WINDOW_LABEL if wd == WINDOW_DAYS else (
-        f"last {wd} days (lessons.json's own window)" if _is_int(wd) and wd else WINDOW_LABEL)
+    skipped = len(rows_raw) - len(dict_rows)
+    reason = "; ".join(x for x in (
+        f"{skipped} row(s) that were not objects were left out" if skipped else "",
+        _unread_reason(unread)) if x)
     caption = (f"{_OVERLAP_CAPTION}; counts QA FAIL verdicts, not distinct PRs: a PR failed "
                "twice counts twice")
     if len(themed) > MAX_CLUSTERS:
@@ -224,8 +283,9 @@ def _revert_member(row: dict) -> dict:
             "at": _text(row.get("at"), 32), "n": None}
 
 
-def _regression(lessons) -> dict:
+def _regression(lessons, days: int = WINDOW_DAYS) -> dict:
     key, label, src = "regression", "Production regression", "measurements/lessons.json"
+    win = _window_label(days)
     errors = lessons.get("errors") if isinstance(lessons, dict) else None
     vp = errors.get("verify_production_failed") if isinstance(errors, dict) else None
     rv = errors.get("reverts") if isinstance(errors, dict) else None
@@ -233,8 +293,11 @@ def _regression(lessons) -> dict:
         # one list unread would understate the total, so neither is totalled
         return _unavailable(key, label, "lessons.json is absent or one of its two lists "
                             "(verify_production_failed, reverts) is unreadable; that is not "
-                            "zero", src)
-    vp_rows, rv_rows = _dict_rows(vp), _dict_rows(rv)
+                            "zero", src, window_text=win)
+    vp_rows, vp_unread, why = _window_rows(_dict_rows(vp), lessons, days)
+    rv_rows, rv_unread, why2 = _window_rows(_dict_rows(rv), lessons, days)
+    if why or why2:
+        return _unavailable(key, label, why or why2, src, window_text=win)
 
     def cl(k, lab, rows, build_member):
         # Sliced BEFORE the member dicts are built (a runaway file costs O(cap) to return), and
@@ -246,7 +309,8 @@ def _regression(lessons) -> dict:
                 "shown": len(shown), "note": note, "members": shown}
 
     total = len(vp_rows) + len(rv_rows)
-    return _cat(key, label, "ok", "", total=total, total_text=str(total), source=src,
+    return _cat(key, label, "ok", _unread_reason(vp_unread + rv_unread), total=total,
+                total_text=str(total), source=src, window_text=win,
                 caption="a failed verify-production run and a reverted commit are counted "
                         f"separately and added; {_VP_OVERLAP}",
                 clusters=[cl("verify-production", "verify-production failed", vp_rows, _vp_member),
@@ -255,35 +319,37 @@ def _regression(lessons) -> dict:
 
 # ------------------------------------------------------------- Workflow failure
 
-def _workflow_failures(runs) -> dict:
+def _workflow_failures(runs, days: int = WINDOW_DAYS) -> dict:
     key, label, src = "workflow", "Workflow failure", "measurements/workflow-runs.json"
+    win = _window_label(days)
     wfs = runs.get("workflows") if isinstance(runs, dict) else None
     if not isinstance(wfs, dict) or runs.get("ok") is False:
         return _unavailable(key, label, "workflow-runs.json is absent, unreadable or reports "
-                            "that it could not read; that is not zero", src)
+                            "that it could not read; that is not zero", src,
+                            window_text=win)
     members: list[dict] = []
     not_read: list[str] = []
     read = 0
-    href = _href(WINDOW_DAYS)     # once: urlencode per workflow was most of the cost at 100k
+    href = _href(days)        # once: urlencode per workflow was most of the cost at 100k
     for name in sorted(wfs, key=str):
         if not _visible(name):
             continue
         w = wfs[name]
         counts = w.get("counts") if isinstance(w, dict) else None
-        c30 = counts.get(str(WINDOW_DAYS)) if isinstance(counts, dict) else None
-        n = c30.get("failure") if isinstance(c30, dict) else None
+        cw = counts.get(str(days)) if isinstance(counts, dict) else None
+        n = cw.get("failure") if isinstance(cw, dict) else None
         shown = name if _WORKFLOW_FILE.fullmatch(name) else _text(name, 40)
         if not _is_int(n):
             not_read.append(shown)
             continue
         read += 1
         if n:
-            # The 30-day Workflows view: the window the count was read at, so the target ring
+            # The Workflows view at the window the count was read at, so the target ring
             # shows the same number. `wf=` is the pause-state FILTER there, not a name (#1843).
             members.append({"label": shown, "url": href, "at": "", "n": n})
     if not read:
-        return _unavailable(key, label, "no workflow's 30-day count could be read; that is "
-                            "not zero", src)
+        return _unavailable(key, label, f"no workflow's {days}-day count could be read; that is "
+                            "not zero", src, window_text=win)
     members.sort(key=lambda m: (-m["n"], m["label"]))
     total = sum(m["n"] for m in members)        # over ALL of them, before the cap
     n_failed = len(members)
@@ -295,6 +361,7 @@ def _workflow_failures(runs) -> dict:
     reason = (f"{len(not_read)} workflow(s) not read and left out of the total, not counted as 0"
               if not_read else "")
     return _cat(key, label, "ok", reason, total=total, total_text=str(total), source=src,
+                window_text=win,
                 caption="failed runs, not distinct failures: a run that was re-run counts "
                         f"once per attempt that failed; {_VP_OVERLAP}",
                 clusters=cl, not_read=not_read[:MAX_MEMBERS], link=href)
@@ -394,12 +461,13 @@ def _gate(gate_doc) -> dict:
 # --------------------------------------------------------------------- build
 
 def _blank(reason: str, as_of: str = "") -> dict:
-    cats = [_unavailable("qa", "QA rejection", reason, ""),
-            _unavailable("regression", "Production regression", reason, ""),
-            _unavailable("workflow", "Workflow failure", reason, ""),
+    win = _window_label(DEFAULT_APP_DAYS)
+    cats = [_unavailable("qa", "QA rejection", reason, "", window_text=win),
+            _unavailable("regression", "Production regression", reason, "", window_text=win),
+            _unavailable("workflow", "Workflow failure", reason, "", window_text=win),
             _unavailable("app", "App error (LLM-backed routes)", reason, "")]
     return {"state": "unavailable", "reason": reason,
-            "window": {"days": WINDOW_DAYS, "label": WINDOW_LABEL, "as_of": as_of},
+            "window": {"days": DEFAULT_APP_DAYS, "label": win, "as_of": as_of, "note": ""},
             "categories": cats,
             "unclassified": {"label": "Not classified yet", "text": UNCLASSIFIED_TEXT,
                              "items": list(UNCLASSIFIED)},
@@ -410,20 +478,26 @@ def build(ops, lessons_doc, gate_doc, runs_doc, now=None) -> dict:
     """The Monitoring tab's failure-intelligence dict; never raises (see the module docstring).
     `now` is accepted for the pattern's sake and unused: every figure is as of its own file."""
     try:
+        # One window for the three file-read categories: `ops_workflows._window` with no file
+        # (None) keeps the available windows at APP_WINDOWS and applies the picked-day fallback.
+        win = _window(ops, None, "unavailable")
+        days, note = win["days"], win["note"]
+
         stamp = _ist(lessons_doc.get("generated_at")) if isinstance(lessons_doc, dict) \
             and isinstance(lessons_doc.get("generated_at"), str) else None
         as_of = stamp.strftime("%Y-%m-%d %H:%M IST") if stamp else ""
         cats = []
-        for key, label, fn, arg in (
-                ("qa", "QA rejection", _qa, lessons_doc),
-                ("regression", "Production regression", _regression, lessons_doc),
-                ("workflow", "Workflow failure", _workflow_failures, runs_doc),
-                ("app", "App error (LLM-backed routes)", _app_error, ops)):
+        for key, label, fn, arg, kw in (
+                ("qa", "QA rejection", _qa, lessons_doc, {"days": days}),
+                ("regression", "Production regression", _regression, lessons_doc, {"days": days}),
+                ("workflow", "Workflow failure", _workflow_failures, runs_doc, {"days": days}),
+                ("app", "App error (LLM-backed routes)", _app_error, ops, {})):
             try:
-                cats.append(fn(arg))
+                cats.append(fn(arg, **kw))
             except Exception:  # noqa: BLE001 - one category failing must not take the rest down
                 log.debug("ops_failures: %s failed", key, exc_info=True)
-                cats.append(_unavailable(key, label, "this category could not be computed", ""))
+                cats.append(_unavailable(key, label, "this category could not be computed", "",
+                                         **({"window_text": _window_label(days)} if kw else {})))
         try:
             gate = _gate(gate_doc)
         except Exception:  # noqa: BLE001
@@ -432,7 +506,8 @@ def build(ops, lessons_doc, gate_doc, runs_doc, now=None) -> dict:
         ok = [c for c in cats if c["state"] == "ok"]
         return {"state": "ok" if ok else "unavailable",
                 "reason": "" if ok else "none of the four failure categories could be read",
-                "window": {"days": WINDOW_DAYS, "label": WINDOW_LABEL, "as_of": as_of},
+                "window": {"days": days, "label": _window_label(days), "as_of": as_of,
+                           "note": note},
                 "categories": cats,
                 "unclassified": {"label": "Not classified yet", "text": UNCLASSIFIED_TEXT,
                                  "items": list(UNCLASSIFIED)},

@@ -1,0 +1,47 @@
+"""#1889: the QA rejection, Production regression and Workflow failure categories follow the
+selected window. Each row re-breaks one rule and names the test that must go red
+(tests/test_ops_failures.py). One area file, a literal list (test_mutation_tables.py requires it)."""
+
+_F = "src/astro_ai/ops_failures.py"
+
+MUTATIONS = [
+    ("#1889 failures: the cutoff excludes a row exactly at it (>= becomes >)",
+     _F, "        elif t >= cutoff:\n", "        elif t > cutoff:\n",
+     "test_qa_follows_the_window_and_a_row_exactly_at_the_cutoff_counts"),
+    ("#1889 failures: the 30-day window is filtered too, so a stamp is needed there",
+     _F, "    if days >= WINDOW_DAYS:\n        return rows, 0, \"\"\n",
+     "    if False:\n        return rows, 0, \"\"\n",
+     "test_an_unreadable_stamp_at_a_short_window_is_unavailable_never_zero"),
+    ("#1889 failures: an unreadable stamp reads as an empty window, not unavailable",
+     _F, "        return [], 0, (f\"lessons.json has no readable generated_at",
+     "        return [], 0, (\"\" and f\"lessons.json has no readable generated_at",
+     "test_an_unreadable_stamp_at_a_short_window_is_unavailable_never_zero"),
+    ("#1889 failures: a row with no readable time is kept at a short window",
+     _F, "        if t is None:\n            unread += 1\n", "        if t is None:\n            kept.append(r)\n",
+     "test_a_row_with_no_readable_time_is_left_out_and_counted_at_a_short_window"),
+    ("#1889 failures: a picked day is honoured instead of falling back to seven days",
+     _F, '        days, note = win["days"], win["note"]\n',
+     '        days, note = ops["app_days"], ""\n',
+     "test_a_picked_day_falls_back_to_seven_days_with_a_note"),
+    ("#1889 failures: a theme is recurring at one row in the window",
+     _F, "REPEAT_AT = 2\n", "REPEAT_AT = 1\n",
+     "test_recurring_is_two_rows_inside_the_selected_window"),
+    ("#1889 failures: recurring reads the collector's 30-day repeated_themes again",
+     _F, "cluster(t, t, m, len(m) >= REPEAT_AT)",
+     "cluster(t, t, m, t in (lessons.get('repeated_themes') or []))",
+     "test_recurring_is_two_rows_inside_the_selected_window"),
+    ("#1889 failures: workflow members link to the 30-day view whatever the window",
+     _F, "    href = _href(days)", "    href = _href(WINDOW_DAYS)",
+     "test_workflow_members_link_to_the_selected_window_workflows_view"),
+    ("#1889 failures: the workflow count is read from the 30-day bucket whatever the window",
+     _F, "        cw = counts.get(str(days)) if isinstance(counts, dict) else None",
+     "        cw = counts.get(str(WINDOW_DAYS)) if isinstance(counts, dict) else None",
+     "test_workflow_total_follows_the_window_against_an_independent_recompute"),
+    ("#1889 failures: the window text says days for a single day",
+     _F, '    return f"last {days} day" + ("" if days == 1 else "s")',
+     '    return f"last {days} days"',
+     "test_window_text_reads_one_day_seven_days_thirty_days"),
+    ("#1889 failures: the top-level window drops the picked-day note",
+     _F, '                           "note": note},', '                           "note": ""},',
+     "test_a_picked_day_falls_back_to_seven_days_with_a_note"),
+]

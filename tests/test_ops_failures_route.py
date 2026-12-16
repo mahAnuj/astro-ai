@@ -110,6 +110,24 @@ def test_real_files_reach_the_build_and_equal_the_files(seen):
     assert d["gate"]["state"] in ("none_red", "red", "red_unnamed", "logs_not_fetched")
 
 
+def test_the_failure_categories_follow_the_window_on_the_route(seen):
+    for days in (1, 7, 30):
+        assert _get(f"/admin/ops?tab=monitoring&window={days}").status_code == 200
+        d = seen[-1]
+        cats = {c["key"]: c for c in d["categories"]}
+        want = "last 1 day" if days == 1 else f"last {days} days"
+        assert [cats[k]["window_text"] for k in ("qa", "regression", "workflow")] == [want] * 3
+        assert d["window"]["days"] == days and d["window"]["label"] == want
+        assert cats["workflow"]["link"] == f"?tab=workflows&window={days}"
+    assert len(seen) == 3
+
+
+def test_a_picked_day_on_the_route_uses_seven_days_and_says_so(seen):
+    assert _get(f"/admin/ops?tab=monitoring&window=30&day={date.today().isoformat()}").status_code == 200
+    d = seen[0]
+    assert d["window"]["days"] == 7 and "picked day does not apply" in d["window"]["note"]
+
+
 def test_zero_network_calls_with_the_files_on_disk(seen, monkeypatch):
     calls: list = []
     _offline(monkeypatch, calls)

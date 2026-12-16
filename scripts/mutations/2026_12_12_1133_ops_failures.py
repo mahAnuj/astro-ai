@@ -6,8 +6,8 @@ _F = "src/astro_ai/ops_failures.py"
 _A = "src/astro_ai/routes/admin.py"
 
 MUTATIONS = [
-    ("#1133 failures: every QA theme cluster reads as recurring, not only repeated_themes",
-     _F, "    clusters = [cluster(t, t, m, t in recurring)",
+    ("#1133 failures: every QA theme cluster reads as recurring, not only themes repeated in the window",
+     _F, "    clusters = [cluster(t, t, m, len(m) >= REPEAT_AT)",
      "    clusters = [cluster(t, t, m, bool(m))",
      "test_recurring_is_exactly_repeated_themes"),
     ("#1133 failures: the QA total is the sum of the theme clusters, not the row count",
