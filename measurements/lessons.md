@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-16T23:15:22Z)
+# Lessons — last 30 days (generated 2026-12-17T00:53:14Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -28,9 +28,9 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 - QA FAIL verdicts: 37
 - reverted commits on main: 0
-- failed verify-production runs: 9
+- failed verify-production runs: 8
 - ops findings now: 3
-  - [red] loop-broken: agent-work.yml is broken
+  - [amber] loop-last-run-failed: agent-work.yml: last run failed
   - [red] claude-quota: Claude weekly quota 100% used
   - [amber] token-ceiling: Peak day used 86% of the Groq daily budget
 

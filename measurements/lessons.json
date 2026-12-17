@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T23:15:22Z",
+ "generated_at": "2026-12-17T00:53:14Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -371,26 +371,21 @@
     "run": 44044451462,
     "at": "2026-11-17T08:10:17Z",
     "sha": "db87a25"
-   },
-   {
-    "run": 43797263108,
-    "at": "2026-11-16T03:17:12Z",
-    "sha": "b8ac181"
    }
   ],
   "ops_findings": [
    {
-    "kind": "loop-broken",
-    "level": "red",
-    "title": "agent-work.yml is broken",
-    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
+    "kind": "loop-last-run-failed",
+    "level": "amber",
+    "title": "agent-work.yml: last run failed",
+    "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    },
    {
     "kind": "claude-quota",
     "level": "red",
     "title": "Claude weekly quota 100% used",
-    "detail": "Every agent shares one Claude Max subscription. 3 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "detail": "Every agent shares one Claude Max subscription. 4 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {

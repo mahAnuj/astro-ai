@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-16T23:08:31Z",
+  "generated_at": "2026-12-17T00:46:05Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 157,
+  "open": 156,
   "with_ask": 41,
   "by_area": {
     "UNCLASSIFIED": 60,
     "INFRA": 14,
     "OPS": 12,
-    "SEO": 10,
     "REDESIGN": 10,
+    "SEO": 9,
     "FEATURE": 7,
     "ANALYTICS": 5,
     "TOKENS": 5,
@@ -32,7 +32,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 48,
+    "untyped": 47,
     "bug": 39,
     "enhancement": 29,
     "chore": 27,
@@ -40,7 +40,7 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 91,
+    "unset": 90,
     "high": 26,
     "medium": 21,
     "low": 19
@@ -61,25 +61,6 @@
       ],
       "created": "2026-12-16T19:51:54Z",
       "updated": "2026-12-16T19:51:54Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1926,
-      "title": "seo: Hindi Rashifal 2027 hub under /hi/ (second slice of #1920)",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "seo",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth"
-      ],
-      "created": "2026-12-16T11:23:14Z",
-      "updated": "2026-12-16T23:00:54Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2609,27 +2590,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-16T23:08:31Z",
+    "generated_at": "2026-12-17T00:46:05Z",
     "window_days": 28,
-    "open_now": 157,
+    "open_now": 156,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-19",
-        "opened": 11,
-        "closed": 7,
-        "net": 4,
-        "open_end": 124,
-        "opened_by": {
-          "audit": 4,
-          "loop": 7
-        },
-        "closed_by": {
-          "close-on-evidence": 4,
-          "main-red-report": 2,
-          "owner": 1
-        }
-      },
       {
         "date": "2026-11-20",
         "opened": 31,
@@ -3008,6 +2973,17 @@
           "close-on-evidence": 3,
           "other": 1
         }
+      },
+      {
+        "date": "2026-12-17",
+        "opened": 0,
+        "closed": 1,
+        "net": -1,
+        "open_end": 156,
+        "opened_by": {},
+        "closed_by": {
+          "close-on-evidence": 1
+        }
       }
     ],
     "merged_open": [],
@@ -3063,18 +3039,8 @@
         "closer": "owner"
       },
       {
-        "number": 1069,
-        "closed_at": "2026-11-19T02:37:23Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1070,
         "closed_at": "2026-11-24T12:49:12Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1115,
-        "closed_at": "2026-11-19T03:10:01Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3093,39 +3059,14 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1216,
-        "closed_at": "2026-11-19T04:13:31Z",
-        "closer": "main-red-report"
-      },
-      {
         "number": 1221,
         "closed_at": "2026-11-25T17:51:38Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1232,
-        "closed_at": "2026-11-19T05:05:26Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1236,
-        "closed_at": "2026-11-19T23:41:48Z",
         "closer": "close-on-evidence"
       },
       {
         "number": 1243,
         "closed_at": "2026-11-25T14:33:46Z",
         "closer": "owner"
-      },
-      {
-        "number": 1247,
-        "closed_at": "2026-11-19T07:45:58Z",
-        "closer": "owner"
-      },
-      {
-        "number": 1249,
-        "closed_at": "2026-11-19T07:48:33Z",
-        "closer": "main-red-report"
       },
       {
         "number": 1261,
@@ -4038,19 +3979,24 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1926,
+        "closed_at": "2026-12-17T00:19:01Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1928,
         "closed_at": "2026-12-16T14:51:01Z",
         "closer": "other"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
           "merged": 52,
           "median_h": 1.0,
-          "p90_h": 5.8,
+          "p90_h": 4.0,
           "max_h": 55.3,
           "slowest": [
             {
@@ -4260,12 +4206,6 @@
       },
       "days": [
         {
-          "date": "2026-11-19",
-          "merged": 12,
-          "median_h": 0.9,
-          "max_h": 23.3
-        },
-        {
           "date": "2026-11-20",
           "merged": 12,
           "median_h": 0.6,
@@ -4426,17 +4366,15 @@
           "merged": 7,
           "median_h": 0.4,
           "max_h": 2.9
+        },
+        {
+          "date": "2026-12-17",
+          "merged": 1,
+          "median_h": 2.0,
+          "max_h": 2.0
         }
       ],
-      "open": [
-        {
-          "number": 1935,
-          "title": "Hindi Rashifal 2027 hub at /hi/learn/rashifal-2027/ (#1926)",
-          "age_h": 1.0,
-          "waiting_on": "merge",
-          "why": null
-        }
-      ]
+      "open": []
     }
   }
 }
