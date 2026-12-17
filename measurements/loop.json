@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T13:58:29Z",
+  "generated_at": "2026-12-17T15:51:51Z",
   "rows": [
     {
       "owner_helped": null,
@@ -32778,16 +32778,16 @@
     "per_merged_pr": 11796932,
     "cost_list_usd_per_merged_pr": 4.82,
     "previous": {
-      "runs": 92,
-      "measured": 92,
-      "merged_prs": 27,
-      "per_merged_pr": 14646632
+      "runs": 90,
+      "measured": 90,
+      "merged_prs": 26,
+      "per_merged_pr": 14904196
     }
   },
   "agents": {
     "runs_read": {
       "7d": 42,
-      "30d": 373
+      "30d": 372
     },
     "by_agent": {
       "architect": {
