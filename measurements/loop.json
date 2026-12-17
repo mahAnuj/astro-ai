@@ -1,6 +1,23 @@
 {
-  "generated_at": "2026-12-17T17:08:08Z",
+  "generated_at": "2026-12-17T19:28:30Z",
   "rows": [
+    {
+      "owner_helped": null,
+      "run": 50138217399,
+      "workflow": "agent-work",
+      "date": "2026-12-17",
+      "started": "2026-12-17T19:27:09Z",
+      "trigger": "schedule",
+      "conclusion": "failure",
+      "minutes": 1.1,
+      "issue": null,
+      "pr": null,
+      "pr_merged": null,
+      "outcome": "failed",
+      "attribution": "receipt",
+      "kind": "ranked",
+      "agents_called": {}
+    },
     {
       "owner_helped": null,
       "run": 50109569470,
@@ -32741,19 +32758,19 @@
     "days": 7,
     "cycles": 88,
     "minutes_by_outcome": {
-      "shipped": 3954.8,
+      "shipped": 3834.1,
       "pr open": 0.0,
       "judged": 24.2,
       "nothing": 23.0,
-      "failed": 46.7,
+      "failed": 47.8,
       "unknown": 0.0
     },
-    "minutes_total": 4048.7,
-    "minutes_without_result": 69.7,
-    "share_without_result": 0.017,
+    "minutes_total": 3929.1,
+    "minutes_without_result": 70.8,
+    "share_without_result": 0.018,
     "shipped_prs": 47,
-    "build_idle_hours": 102.8,
-    "build_idle_share": 0.612
+    "build_idle_hours": 104.8,
+    "build_idle_share": 0.624
   },
   "tokens": {
     "days": 7,
@@ -32795,16 +32812,16 @@
     "per_merged_pr": 11796932,
     "cost_list_usd_per_merged_pr": 4.82,
     "previous": {
-      "runs": 89,
+      "runs": 90,
       "measured": 89,
-      "merged_prs": 26,
-      "per_merged_pr": 14871067
+      "merged_prs": 27,
+      "per_merged_pr": 14320286
     }
   },
   "agents": {
     "runs_read": {
-      "7d": 43,
-      "30d": 372
+      "7d": 44,
+      "30d": 365
     },
     "by_agent": {
       "architect": {
