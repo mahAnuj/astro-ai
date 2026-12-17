@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-17T09:33:34Z)
+# Lessons — last 30 days (generated 2026-12-17T14:05:23Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,12 +10,10 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **grounding** — 6 QA FAIL(s): #1167, #1169, #1345, #1375, #1590
+- **grounding** — 3 QA FAIL(s): #1345, #1375, #1590
 - **i18n** — 3 QA FAIL(s): #1511, #1708
-- **regression** — 12 QA FAIL(s): #1167, #1169, #1212, #1241, #1262, #1708, #1838
-- **security** — 3 QA FAIL(s): #1167, #1169
-- **tests** — 11 QA FAIL(s): #1105, #1167, #1169, #1173, #1212, #1836, #1838
-- **tokens** — 3 QA FAIL(s): #1105, #1173, #1210
+- **regression** — 10 QA FAIL(s): #1212, #1241, #1262, #1708, #1838
+- **tests** — 6 QA FAIL(s): #1212, #1836, #1838
 
 ## Why cycles stood down (last 7 days): act on these
 
@@ -26,12 +24,12 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 35
+- QA FAIL verdicts: 29
 - reverted commits on main: 0
 - failed verify-production runs: 8
 - ops findings now: 4
   - [red] loop-broken: agent-work.yml is broken
-  - [amber] loop-last-run-failed: agent-research.yml: last run failed
+  - [amber] loop-last-run-failed: agent-research.yml, rashifal-generate.yml: last run failed
   - [red] claude-quota: Claude weekly quota 100% used
   - [amber] token-ceiling: Peak day used 86% of the Groq daily budget
 
