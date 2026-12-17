@@ -580,10 +580,15 @@ def test_gochar_2027_page_and_registry_link_the_hub(client):
 
 
 def test_rashifal_grid_links_the_hub_in_english_only(client):
+    """Each grid links its OWN language's hub (#1926): the Hindi hub exists now, so the Hindi grid links it,
+    and never the English one. The name is kept: a mutation row names it. `/learn/rashifal-2027/` is a
+    substring of `/hi/learn/rashifal-2027/`, so every count here is on the whole quoted href."""
     en = client.get("/rashifal")
     assert en.status_code == 200 and en.text.count(f'href="/learn/{SLUG}/"') == 1
+    assert f'href="/hi/learn/{SLUG}/"' not in en.text
     hi = client.get("/hi/rashifal")
-    assert hi.status_code == 200 and f"/learn/{SLUG}/" not in hi.text
+    assert hi.status_code == 200 and hi.text.count(f'href="/hi/learn/{SLUG}/"') == 1
+    assert f'href="/learn/{SLUG}/"' not in hi.text
 
 
 if __name__ == "__main__":
