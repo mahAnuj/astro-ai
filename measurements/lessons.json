@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T02:16:01Z",
+ "generated_at": "2026-12-17T04:45:14Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -375,9 +375,16 @@
   ],
   "ops_findings": [
    {
+    "kind": "loop-broken",
+    "level": "red",
+    "title": "agent-work.yml is broken",
+    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
+    "where": "/admin/ops"
+   },
+   {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-research.yml, agent-work.yml: last run failed",
+    "title": "agent-research.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    },
@@ -487,13 +494,6 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/835#issuecomment-7687614986"
   },
   {
-   "number": 843,
-   "verdict": "UNSCOREABLE",
-   "headline": "not scoreable from GA4/GSC",
-   "at": "2026-11-17T03:27:10Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/843#issuecomment-6937202562"
-  },
-  {
    "number": 1017,
    "verdict": "PENDING",
    "headline": "pending \u2014 scoreable from 2026-12-26",
@@ -527,27 +527,6 @@
    "headline": "pending \u2014 scoreable from 2026-12-25; blocked on a file nothing writes",
    "at": "2026-11-27T03:54:26Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1070#issuecomment-7209365056"
-  },
-  {
-   "number": 1073,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-17",
-   "at": "2026-11-17T03:27:00Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1073#issuecomment-6937199116"
-  },
-  {
-   "number": 1074,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-17; floor at risk",
-   "at": "2026-11-17T03:27:06Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1074#issuecomment-6937201154"
-  },
-  {
-   "number": 1075,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-17",
-   "at": "2026-11-17T03:27:07Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1075#issuecomment-6937201420"
   },
   {
    "number": 1080,
@@ -803,12 +782,12 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 27,
-  "MISS": 5,
-  "UNSCOREABLE": 4,
+  "UNSCOREABLE": 3,
   "OTHER": 14,
+  "PENDING": 24,
   "INCONCLUSIVE": 2,
-  "HIT": 3
+  "HIT": 3,
+  "MISS": 5
  },
  "competitor_patterns": [
   {
