@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T23:09:02Z",
+ "generated_at": "2026-12-17T00:46:38Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-17",
@@ -129,11 +129,9 @@
    "issue": 1926,
    "title": "seo: Hindi Rashifal 2027 hub under /hi/ (second slice of #1920)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1935,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 49893669363,
@@ -141,15 +139,9 @@
    "issue": 1926,
    "title": "seo: Hindi Rashifal 2027 hub under /hi/ (second slice of #1920)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1935,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 49883824548,
@@ -1242,7 +1234,6 @@
   1834,
   1920,
   1921,
-  1922,
-  1926
+  1922
  ]
 }
