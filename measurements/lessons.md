@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-17T02:16:01Z)
+# Lessons — last 30 days (generated 2026-12-17T09:33:34Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,10 +10,10 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **grounding** — 7 QA FAIL(s): #1150, #1167, #1169, #1345, #1375, #1590
-- **i18n** — 4 QA FAIL(s): #1150, #1511, #1708
+- **grounding** — 6 QA FAIL(s): #1167, #1169, #1345, #1375, #1590
+- **i18n** — 3 QA FAIL(s): #1511, #1708
 - **regression** — 12 QA FAIL(s): #1167, #1169, #1212, #1241, #1262, #1708, #1838
-- **security** — 5 QA FAIL(s): #1150, #1162, #1167, #1169
+- **security** — 3 QA FAIL(s): #1167, #1169
 - **tests** — 11 QA FAIL(s): #1105, #1167, #1169, #1173, #1212, #1836, #1838
 - **tokens** — 3 QA FAIL(s): #1105, #1173, #1210
 
@@ -26,17 +26,18 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 37
+- QA FAIL verdicts: 35
 - reverted commits on main: 0
 - failed verify-production runs: 8
-- ops findings now: 3
-  - [amber] loop-last-run-failed: agent-research.yml, agent-work.yml: last run failed
+- ops findings now: 4
+  - [red] loop-broken: agent-work.yml is broken
+  - [amber] loop-last-run-failed: agent-research.yml: last run failed
   - [red] claude-quota: Claude weekly quota 100% used
   - [amber] token-ceiling: Peak day used 86% of the Groq daily budget
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 5, OTHER 14, PENDING 27, UNSCOREABLE 4
+counts: HIT 3, INCONCLUSIVE 2, MISS 5, OTHER 14, PENDING 24, UNSCOREABLE 3
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -47,15 +48,11 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 5, OTHER 14, PENDING 27, UNSCOREABLE 4
 - #735: OTHER — MET — the tag no longer boots on admin pages
 - #782: OTHER — MET
 - #835: MISS — MISS on the clicks bar; position held
-- #843: UNSCOREABLE — not scoreable from GA4/GSC
 - #1017: PENDING — pending — scoreable from 2026-12-26
 - #1065: PENDING — pending — scoreable from 2026-12-20
 - #1066: MISS — MISS on the stated metric; cause not separable
 - #1069: PENDING — pending — scoreable from 2026-12-20
 - #1070: PENDING — pending — scoreable from 2026-12-25; blocked on a file nothing writes
-- #1073: PENDING — pending — scoreable from 2026-12-17
-- #1074: PENDING — pending — scoreable from 2026-12-17; floor at risk
-- #1075: PENDING — pending — scoreable from 2026-12-17
 - #1080: UNSCOREABLE — not scoreable from GA4/GSC
 - #1083: UNSCOREABLE — not scoreable from GA4/GSC
 - #1093: MISS — MISS by 1 event — and the one event is not the `/unsubscribe` path
