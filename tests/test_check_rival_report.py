@@ -20,10 +20,21 @@ def _report(tmp_path, body):
     return str(p)
 
 
-def _table(hosts, pages_per_host):
+HEADER = ("| Rival | Page (URL) | Feature | Do we have it? | Buildable? | Demand | Disposition |\n"
+          "|---|---|---|---|---|---|---|\n")
+
+
+def _table(hosts, pages_per_host, tail=""):
     rows = [f"| R{h} | https://www.rival{h}.com/page{n} | f | no | x | y | z |"
             for h in range(hosts) for n in range(pages_per_host)]
-    return "## Rival gaps\n\n" + "\n".join(rows) + "\n\n## Next\n"
+    return "## Rival gaps\n\n" + HEADER + "\n".join(rows) + "\n" + tail + "\n## Next\n"
+
+
+def _rivals_file(tmp_path, n=4):
+    p = tmp_path / "rivals.json"
+    p.write_text(json.dumps({"rivals": [
+        {"name": f"R{i}", "pages": [{"url": f"https://www.rival{i}.com/page0"}]} for i in range(n)]}))
+    return str(p)
 
 
 def test_a_report_without_the_section_fails(tmp_path):
@@ -40,20 +51,51 @@ def test_a_declared_not_run_fails_and_prints_the_reason(tmp_path, capsys):
 
 def test_below_the_bar_fails(tmp_path):
     assert crr.main([_report(tmp_path, _table(3, 4))]) == 1   # 3 hosts, 12 urls
-    assert crr.main([_report(tmp_path, "## Rival gaps\n\n" + "\n".join(
-        f"https://www.rival{h}.com/p{n}" for h in range(4) for n in range(2)) + "\nhttps://www.rival0.com/p0\n"
-        )]) == 1   # 4 hosts, 8 distinct urls
-    nine = "## Rival gaps\n\n" + "\n".join(
-        f"https://www.rival{n % 4}.com/p{n}" for n in range(9)) + "\n"
-    assert crr.main([_report(tmp_path, nine)]) == 1   # 4 hosts, 9 urls
+    assert crr.main([_report(tmp_path, _table(4, 2))]) == 1   # 4 hosts, 8 urls
+    assert crr.main([_report(tmp_path, _table(4, 2, "| R0 | https://www.rival0.com/page0 | f | no | x | y | z |"))]) == 1
 
 
 def test_the_bar_passes(tmp_path, capsys):
-    ten = "## Rival gaps\n\n" + "\n".join(f"| https://www.rival{n % 4}.com/p{n}) |" for n in range(10)) + "\n"
-    assert crr.main([_report(tmp_path, ten)]) == 0
-    assert "10 rival pages across 4 rivals" in capsys.readouterr().out
-    same = "## Rival gaps\n\n" + "\n".join(f"https://www.rival{n % 4}.com/same" for n in range(12)) + "\n"
-    assert crr.main([_report(tmp_path, same)]) == 1   # distinct count, not rows
+    assert crr.main([_report(tmp_path, _table(4, 3))]) == 0   # 12 pages
+    assert "12 rival pages across 4 rivals" in capsys.readouterr().out
+    same = HEADER + "\n".join(f"| R{n % 4} | https://www.rival{n % 4}.com/same | f | no | x | y | z |"
+                              for n in range(12))
+    assert crr.main([_report(tmp_path, "## Rival gaps\n\n" + same + "\n")]) == 1   # distinct, not rows
+
+
+def test_blocked_pages_do_not_count(tmp_path, capsys):
+    """QA 2026-12-18: a run where every fetch failed passed with 12 `Blocked:` lines."""
+    blocked = "\n".join(f"Blocked: https://www.rival{h}.com/p{n} HTTP 404" for h in range(4) for n in range(3))
+    body = "## Rival gaps\n\n" + HEADER + "\n" + blocked + "\n"
+    assert crr.main([_report(tmp_path, body), "--rivals", _rivals_file(tmp_path)]) == 1
+    assert crr.main([_report(tmp_path, body)]) == 1
+    assert "0 rivals" in capsys.readouterr().out
+    assert crr.main([_report(tmp_path, _table(4, 3, blocked)), "--rivals", _rivals_file(tmp_path)]) == 0  # 12 table rows pass; the Blocked lines add nothing
+
+
+def test_our_own_urls_in_the_have_it_column_do_not_count(tmp_path):
+    rows = "\n".join(f"| R{n % 3} | https://www.rival{n % 3}.com/p{n} | f | https://shubhagya.com/learn/a{n} | x | y | z |"
+                     for n in range(12))
+    assert crr.main([_report(tmp_path, "## Rival gaps\n\n" + HEADER + rows + "\n")]) == 1   # 3 rivals
+    ours = "\n".join(f"| Us | https://shubhagya.com/learn/a{n} | f | no | x | y | z |" for n in range(12))
+    assert crr.main([_report(tmp_path, _table(3, 4, ours))]) == 1   # our host is not a 4th rival
+
+
+def test_hosts_outside_rivals_json_do_not_count(tmp_path):
+    """The prompt says never guess a rival URL; with --rivals the check enforces it."""
+    report = _report(tmp_path, _table(4, 3))                         # rival0..3.com, 12 pages
+    assert crr.main([report, "--rivals", _rivals_file(tmp_path)]) == 0
+    assert crr.main([report, "--rivals", _rivals_file(tmp_path, 4)]) == 0
+    p = tmp_path / "other.json"
+    p.write_text(json.dumps({"rivals": [
+        {"name": f"X{i}", "pages": [{"url": f"https://www.other{i}.com/"}]} for i in range(4)]}))
+    assert crr.main([report, "--rivals", str(p)]) == 1               # none of the 12 are on listed hosts
+    p.write_text(json.dumps({"rivals": [
+        {"name": "A", "pages": [{"url": "https://www.rival0.com/"}, {"url": "https://www.rival1.com/"}]},
+        {"name": "B", "pages": [{"url": "https://www.rival2.com/"}]},
+        {"name": "C", "pages": [{"url": "https://www.rival3.com/"}]},
+        {"name": "D", "pages": [{"url": "https://www.rival4.com/"}]}]}))
+    assert crr.main([report, "--rivals", str(p)]) == 1               # rival0 and rival1 are one rival
 
 
 def test_a_missing_or_empty_report_is_exit_2_not_a_pass(tmp_path):
@@ -63,7 +105,7 @@ def test_a_missing_or_empty_report_is_exit_2_not_a_pass(tmp_path):
 
 def test_the_rivals_file_is_validated(tmp_path):
     report = _report(tmp_path, _table(4, 3))
-    good = {"rivals": [{"name": f"R{i}", "pages": [{"url": f"https://r{i}.com/"}]} for i in range(4)]}
+    good = {"rivals": [{"name": f"R{i}", "pages": [{"url": f"https://www.rival{i}.com/"}]} for i in range(4)]}
     p = tmp_path / "rivals.json"
     p.write_text(json.dumps(good))
     assert crr.main([report, "--rivals", str(p)]) == 0
@@ -74,3 +116,11 @@ def test_the_rivals_file_is_validated(tmp_path):
     bad = {"rivals": [{"name": f"R{i}", "pages": [{"url": f"http://r{i}.com/"}]} for i in range(4)]}
     p.write_text(json.dumps(bad))
     assert crr.main([report, "--rivals", str(p)]) == 1
+
+
+def test_only_the_page_column_is_read(tmp_path):
+    """A rival URL quoted in another column (a row whose page was never fetched) is not a page covered."""
+    ok = [f"| R{n % 3} | https://www.rival{n % 3}.com/p{n} | f | no | x | y | z |" for n in range(12)]
+    quoted = [f"| R3 | not fetched | f | see https://www.rival3.com/q{n} | x | y | z |" for n in range(3)]
+    body = "## Rival gaps\n\n" + HEADER + "\n".join(ok + quoted) + "\n"
+    assert crr.main([_report(tmp_path, body), "--rivals", _rivals_file(tmp_path)]) == 1   # R3 never fetched

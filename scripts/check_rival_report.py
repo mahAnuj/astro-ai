@@ -5,8 +5,9 @@ WHY THIS EXISTS: the 2026-12-15 run reported its rival step as "blocked, not don
 rival URLs all returned 404) and the run still ended green, so the gap was visible only to
 someone who read the report. This reads the report's `## Rival gaps` section and exits
 non-zero when it is missing, declares `Rival step: NOT RUN`, or covers fewer than MIN_RIVALS
-rivals or MIN_PAGES distinct rival URLs. Counts come from URLs in the table, never from a
-number the run declares about itself.
+rivals or MIN_PAGES distinct rival URLs. Counts come from the `Page (URL)` cell of the table
+rows (never from `Blocked:` lines, prose or our own URLs, and with --rivals only from hosts
+listed in rivals.json), never from a number the run declares about itself.
 
 Not named verify_*: that prefix is the gate count in ARCHITECTURE section 1.
 
@@ -39,7 +40,33 @@ def _section(text: str) -> str | None:
     return None
 
 
-def check_report(text: str) -> tuple[int, str]:
+def _host(url: str) -> str:
+    return re.sub(r"^www\.", "", url.split("/")[2].lower()) if url.count("/") >= 2 else ""
+
+
+def _page_cells(sec: str) -> list[str]:
+    """The `Page (URL)` cell of every data row of the table. `Blocked:` lines, prose and the
+    `Do we have it?` column (which holds OUR urls) are never read: a page that was not fetched
+    is not a page covered (QA 2026-12-18, 12 blocked URLs passed as `12 pages across 4 rivals`)."""
+    col, cells = 1, []
+    for line in sec.splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        row = [c.strip() for c in line.strip().strip("|").split("|")]
+        if all(re.fullmatch(r":?-{2,}:?", c) for c in row if c) or not any(row):
+            continue   # the |---|---| separator
+        if any(c.lower().startswith("page") for c in row):
+            col = next(i for i, c in enumerate(row) if c.lower().startswith("page"))
+            continue   # the header row
+        if col < len(row):
+            cells.append(row[col])
+    return cells
+
+
+def check_report(text: str, rivals: dict[str, str] | None = None) -> tuple[int, str]:
+    """`rivals` maps a host (no www.) to its rival's name, from measurements/rivals.json. With it,
+    only URLs on those hosts count and rivals are distinct names; without it every host counts
+    except our own (shubhagya.com), which is the weaker check."""
     sec = _section(text)
     if sec is None:
         return 1, "no `## Rival gaps` section: silence is not success"
@@ -49,12 +76,31 @@ def check_report(text: str) -> tuple[int, str]:
             if not reason:
                 return 1, "Rival step: NOT RUN with no reason"
             return 1, line.strip()
-    urls = {u.rstrip(")|,.") for u in _URL.findall(sec)}
-    hosts = {re.sub(r"^www\.", "", u.split("/")[2].lower()) for u in urls}
-    if len(hosts) < MIN_RIVALS or len(urls) < MIN_PAGES:
-        return 1, (f"rival gaps too thin: {len(hosts)} rivals (need {MIN_RIVALS}), "
-                   f"{len(urls)} distinct pages (need {MIN_PAGES})")
-    return 0, f"ok: {len(urls)} rival pages across {len(hosts)} rivals"
+    urls: set[str] = set()
+    for cell in _page_cells(sec):
+        m = _URL.search(cell)
+        if m:
+            urls.add(m.group(0).rstrip(")|,."))
+    if rivals is not None:
+        urls = {u for u in urls if _host(u) in rivals}
+        names = {rivals[_host(u)] for u in urls}
+    else:
+        urls = {u for u in urls if _host(u) and not _host(u).endswith("shubhagya.com")}
+        names = {_host(u) for u in urls}
+    if len(names) < MIN_RIVALS or len(urls) < MIN_PAGES:
+        return 1, (f"rival gaps too thin: {len(names)} rivals (need {MIN_RIVALS}), "
+                   f"{len(urls)} distinct fetched rival pages in the table (need {MIN_PAGES})")
+    return 0, f"ok: {len(urls)} rival pages across {len(names)} rivals"
+
+
+def rival_hosts(path: Path) -> dict[str, str]:
+    """host -> rival name, from a rivals.json already accepted by check_rivals()."""
+    out: dict[str, str] = {}
+    for r in json.loads(path.read_text(encoding="utf-8"))["rivals"]:
+        for p in r["pages"]:
+            if isinstance(p, dict) and str(p.get("url") or "").startswith("https://"):
+                out[_host(p["url"])] = str(r["name"])
+    return out
 
 
 def check_rivals(path: Path) -> tuple[int, str]:
@@ -88,13 +134,15 @@ def main(argv: list[str] | None = None) -> int:
     if not text.strip():
         print(f"{args.report} is empty")
         return 2
-    code, msg = check_report(text)
-    print(msg)
+    rcode, hosts = 0, None
     if args.rivals:
         rcode, rmsg = check_rivals(Path(args.rivals))
         print(rmsg)
-        code = code or rcode
-    return code
+        if rcode == 0:
+            hosts = rival_hosts(Path(args.rivals))
+    code, msg = check_report(text, hosts)
+    print(msg)
+    return code or rcode
 
 
 if __name__ == "__main__":
