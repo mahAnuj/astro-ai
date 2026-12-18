@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-18",
+  "verified": "GET with redirects, HTTP 200 and a <title> read, 2026-12-18, from a developer sandbox. Not yet verified from the Actions runner.",
+  "rule": "URLs only. A rival shows what to BUILD, never what is TRUE: never copy rival text or an astrological claim.",
+  "rivals": [
+    {"name": "AstroSage", "pages": [
+      {"kind": "yearly-horoscope", "url": "https://www.astrosage.com/2027/horoscope-2027.asp"},
+      {"kind": "daily-horoscope",  "url": "https://www.astrosage.com/horoscope/daily-horoscope.asp"},
+      {"kind": "festivals",        "url": "https://www.astrosage.com/festival/"},
+      {"kind": "panchang",         "url": "https://www.astrosage.com/panchang/"},
+      {"kind": "kundli-tool",      "url": "https://www.astrosage.com/kundli/"}]},
+    {"name": "Astrotalk", "pages": [
+      {"kind": "yearly-horoscope", "url": "https://astrotalk.com/horoscope/yearly-horoscope"},
+      {"kind": "daily-horoscope",  "url": "https://astrotalk.com/horoscope/daily-horoscope"},
+      {"kind": "panchang",         "url": "https://astrotalk.com/panchang"},
+      {"kind": "kundli-tool",      "url": "https://astrotalk.com/freekundli"}]},
+    {"name": "Drik Panchang", "pages": [
+      {"kind": "festivals",        "url": "https://www.drikpanchang.com/festivals/hindu-festivals.html"},
+      {"kind": "calendar",         "url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html"},
+      {"kind": "panchang",         "url": "https://www.drikpanchang.com/panchang/day-panchang.html"},
+      {"kind": "panchang-month",   "url": "https://www.drikpanchang.com/panchang/month-panchang.html"},
+      {"kind": "muhurat",          "url": "https://www.drikpanchang.com/muhurat/muhurat.html"}]},
+    {"name": "GaneshaSpeaks", "pages": [
+      {"kind": "yearly-horoscope", "url": "https://www.ganeshaspeaks.com/horoscopes/yearly-horoscope/"},
+      {"kind": "daily-horoscope",  "url": "https://www.ganeshaspeaks.com/horoscopes/daily-horoscope/"},
+      {"kind": "festivals",        "url": "https://www.ganeshaspeaks.com/festival-calendars/"},
+      {"kind": "kundli-tool",      "url": "https://www.ganeshaspeaks.com/kundli/"}]}
+  ]
+}

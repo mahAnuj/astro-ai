@@ -1,0 +1,42 @@
+"""#1921: the weekly rival-gap step in /discover. Exercised by tests/test_discover_rival_step.py
+(the agent-definition text pins) and tests/test_check_rival_report.py (the check script). One
+area file, a literal list (test_mutation_tables.py requires it). Markdown anchors are prose
+lines: the preflight rejects an anchor starting on a heading or comment."""
+
+MUTATIONS = [
+    ("#1921: the nothing-found rule loses its 'silence is not success' line",
+     ".claude/commands/discover.md",
+     "Silence is not success.",
+     "Silence is fine.",
+     "test_discover_keeps_the_nothing_found_rule"),
+    ("#1921: the grounding line lets a rival decide what is true",
+     ".claude/commands/discover.md",
+     "A rival shows what to BUILD, never what is TRUE.",
+     "A rival shows what to BUILD, and what is TRUE.",
+     "test_discover_keeps_the_grounding_line"),
+    ("#1921: the dispatched seo-growth prompt no longer names the rival list (the subagent never reads it)",
+     ".claude/commands/discover.md",
+     "The rival gap scan is REQUIRED this run (#1921). Read `measurements/rivals.json` (the fixed, verified",
+     "The rival gap scan is REQUIRED this run (#1921). Read the rivals file (the fixed, verified",
+     "test_the_rival_step_is_in_the_dispatched_seo_growth_prompt"),
+    ("#1921: the seasonal check drops its 45 to 60 day lead",
+     ".claude/commands/discover.md",
+     "45 to 60 days",
+     "7 days",
+     "test_discover_keeps_the_seasonal_calendar"),
+    ("#1921: the rival check passes a report of one page",
+     "scripts/check_rival_report.py",
+     "MIN_PAGES = 10",
+     "MIN_PAGES = 1",
+     "test_below_the_bar_fails"),
+    ("#1921: the rival check passes a report with no Rival gaps section",
+     "scripts/check_rival_report.py",
+     'return 1, "no `## Rival gaps` section: silence is not success"',
+     'return 0, "no `## Rival gaps` section: silence is not success"',
+     "test_a_report_without_the_section_fails"),
+    ("#1921: the rival check passes a declared NOT RUN",
+     "scripts/check_rival_report.py",
+     "            return 1, line.strip()",
+     "            return 0, line.strip()",
+     "test_a_declared_not_run_fails_and_prints_the_reason"),
+]
