@@ -45,7 +45,8 @@ def stored(monkeypatch):
 
 def _submit():
     class _Req:
-        headers: dict = {}
+        # The in-page fetch asks for JSON (#1951); a bare dict has no `.state` for the HTML path.
+        headers: dict = {"accept": "application/json"}
 
     return asyncio.new_event_loop().run_until_complete(
         feedback_route.submit_feedback(_Req(), feedback_type="problem", message="hello",
