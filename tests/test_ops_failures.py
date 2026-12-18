@@ -185,7 +185,8 @@ def test_app_errors_are_not_charted_at_a_short_window(days):
     c = _cats(F.build(ops, LESSONS, GATE, RUNS))["app"]
     assert c["state"] == "not_charted_at_this_window"
     assert c["total"] is None and c["clusters"] == []          # not drawn, and not drawn as 0
-    assert f"counted over {days} days in App health; open window=30 to chart it" in c["reason"]
+    window = "the last 1 day" if days == 1 else f"the last {days} days"
+    assert f"counted over {window} in App health; open window=30 to chart it" in c["reason"]
 
 
 def test_app_errors_are_not_charted_when_a_day_is_picked():
@@ -348,6 +349,8 @@ def test_an_unavailable_app_row_names_the_selected_window():
     assert text({"app": {"ok": False, "day": "2026-12-10", "days": 1}}) == "the picked day"
     assert text({"app": {"ok": False, "day": "", "days": 7}}) == "last 7 days"
     assert text({"app": None, "app_days": 7}) == "last 7 days"
+    assert text({"app": {"ok": False, "day": "", "days": 1}}) == "last 1 day"
+    assert text({"app": None, "app_days": 1}) == "last 1 day"
     assert text({"app": None}) == "the selected window"
     assert text({"app": {"ok": False, "days": True}, "app_days": 0}) == "the selected window"
     assert all("30" not in w for w in (text({"app": None}),
@@ -359,6 +362,8 @@ def test_the_charted_and_the_not_charted_app_rows_keep_their_window_text():
     assert ok["window_text"] == "last 30 days"
     short = _cats(F.build({"app": dict(APP30, days=7)}, LESSONS, GATE, RUNS))["app"]
     assert short["window_text"] == "last 7 days"
+    one = _cats(F.build({"app": dict(APP30, days=1)}, LESSONS, GATE, RUNS))["app"]
+    assert one["window_text"] == "last 1 day"
     day = _cats(F.build({"app": dict(APP30, day="2026-12-10", days=1)}, LESSONS, GATE, RUNS))["app"]
     assert day["window_text"] == "the picked day"
 
