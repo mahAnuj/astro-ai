@@ -19,9 +19,9 @@ MUTATIONS = [
     ("#868: the ceiling detector reads the output-only peak first again",
      "scripts/detect_ops_regressions.py",
      'peak, peak_day = llm.get("peak_day_measured_tokens"), llm.get("peak_day_measured")\n'
-     '        if not isinstance(peak, (int, float)):',
+     '            scope = "all models combined (no per-model figure recorded)"',
      'peak, peak_day = llm.get("peak_day_tokens"), llm.get("peak_day")\n'
-     '        if not isinstance(peak, (int, float)):',
+     '            scope = "all models combined (no per-model figure recorded)"',
      "test_token_ceiling_reads_the_measured_peak_not_the_output_only_one"),
     ("#868: the measured peak day drops the output side",
      "src/astro_ai/llm_stats.py",

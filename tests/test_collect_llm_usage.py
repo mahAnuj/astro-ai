@@ -66,6 +66,35 @@ def test_the_measured_peak_day_is_carried_and_absent_is_none():
     assert doc["peak_day_measured_tokens"] is None and doc["peak_day_measured"] is None
 
 
+def test_the_per_model_peak_is_carried_and_absent_is_none():
+    """#925: Groq's daily limit is per model, so the worst single model is its own figure."""
+    usage = {**USAGE, "peak_day_model_tokens": 90_000, "peak_day_model": "openai/gpt-oss-120b",
+             "peak_day_model_date": "2026-11-03"}
+    doc = cu.slim(usage, NOW)
+    assert (doc["peak_day_model_tokens"], doc["peak_day_model"], doc["peak_day_model_date"]) == (
+        90_000, "openai/gpt-oss-120b", "2026-11-03")
+    bare = cu.slim(USAGE, NOW)
+    assert bare["peak_day_model_tokens"] is None and bare["peak_day_model"] is None
+    assert bare["peak_day_model_date"] is None
+
+
+def test_model_and_date_are_none_when_the_per_model_tokens_are_none():
+    stale = {**USAGE, "peak_day_model_tokens": None, "peak_day_model": "openai/gpt-oss-120b",
+             "peak_day_model_date": "2026-11-03"}
+    doc = cu.slim(stale, NOW)
+    assert doc["peak_day_model"] is None and doc["peak_day_model_date"] is None
+
+
+def test_the_run_summary_names_the_worst_model(tmp_path, capsys):
+    out = tmp_path / "llm-usage.json"
+    usage = {**USAGE, "peak_day_model_tokens": 90_000, "peak_day_model": "openai/gpt-oss-120b",
+             "peak_day_model_date": "2026-11-03"}
+    assert cu.main(["x", "--out", str(out)], summary=lambda d: usage, now=NOW) == 0
+    assert "worst single model 90000 tokens (openai/gpt-oss-120b on 2026-11-03)" in capsys.readouterr().out
+    assert cu.main(["x", "--out", str(out)], summary=lambda d: USAGE, now=NOW) == 0
+    assert "worst single model unknown" in capsys.readouterr().out
+
+
 def test_it_writes_the_slice_the_detector_reads(tmp_path):
     out = tmp_path / "llm-usage.json"
     assert cu.main(["x", "--out", str(out)], summary=lambda d: USAGE, now=NOW) == 0

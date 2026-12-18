@@ -533,6 +533,48 @@ def test_token_ceiling_reads_the_measured_peak_not_the_output_only_one(tmp_path,
     assert "170000 tokens on 2026-11-07" in f["detail"]
 
 
+def _llm_models(all_models, per_model, model="openai/gpt-oss-120b"):
+    doc = _llm(peak=14_050)
+    doc.update(peak_day_measured_tokens=all_models, peak_day_measured="2026-11-07",
+               peak_day_model_tokens=per_model, peak_day_model=model, peak_day_model_date="2026-11-07")
+    return doc
+
+
+def test_token_ceiling_stays_quiet_when_the_total_is_split_across_models(tmp_path, monkeypatch):
+    """#925: 172k over two models (the larger at 90k) is 45% of one model's 200k, not 86%."""
+    findings, _ = _with_llm(tmp_path, monkeypatch, _llm_models(172_000, 90_000))
+    assert "token-ceiling" not in _kinds(findings)
+
+
+def test_token_ceiling_names_the_model_when_one_model_carries_the_day(tmp_path, monkeypatch):
+    findings, _ = _with_llm(tmp_path, monkeypatch, _llm_models(172_000, 172_000))
+    f = next(f for f in findings if f["kind"] == "token-ceiling")
+    assert f["level"] == "amber"
+    assert f["title"] == "Peak day used 86% of one Groq model's daily budget"
+    assert "worst model openai/gpt-oss-120b" in f["detail"] and "172000 tokens on 2026-11-07" in f["detail"]
+
+
+def test_token_ceiling_gives_the_all_models_figure_as_context(tmp_path, monkeypatch):
+    findings, _ = _with_llm(tmp_path, monkeypatch, _llm_models(250_000, 190_000))
+    f = next(f for f in findings if f["kind"] == "token-ceiling")
+    assert "all models combined peaked at 250000 tokens" in f["detail"]
+
+
+def test_token_ceiling_says_so_when_the_peak_day_has_no_per_model_split(tmp_path, monkeypatch):
+    findings, _ = _with_llm(tmp_path, monkeypatch, _llm_models(172_000, 172_000, model=None))
+    f = next(f for f in findings if f["kind"] == "token-ceiling")
+    assert "all models combined, per-model split not recorded" in f["detail"]
+
+
+def test_token_ceiling_labels_the_fallback_as_all_models_combined(tmp_path, monkeypatch):
+    """A file written before the per-model keys: the figure is still judged, and labelled."""
+    doc = _llm(peak=14_050)
+    doc.update(peak_day_measured_tokens=170_000, peak_day_measured="2026-11-07")
+    findings, _ = _with_llm(tmp_path, monkeypatch, doc)
+    f = next(f for f in findings if f["kind"] == "token-ceiling")
+    assert "all models combined (no per-model figure recorded)" in f["detail"]
+
+
 def test_token_ceiling_falls_back_to_the_old_peak_for_a_file_without_the_measured_one(tmp_path, monkeypatch):
     findings, _ = _with_llm(tmp_path, monkeypatch, _llm(peak=190_000))
     assert "token-ceiling" in _kinds(findings)

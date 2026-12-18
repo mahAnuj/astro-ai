@@ -351,14 +351,30 @@ def find(now: datetime | None = None) -> tuple[list[dict], list[str]]:
         # #868: the measured peak (input + output as the provider reported them)
         # first. `peak_day_tokens` is the cache layer's, whose input side is 0 on
         # every day since #473 -- an output-only figure that cannot reach the ceiling.
-        peak, peak_day = llm.get("peak_day_measured_tokens"), llm.get("peak_day_measured")
-        if not isinstance(peak, (int, float)):
-            peak, peak_day = llm.get("peak_day_tokens"), llm.get("peak_day")
+        # #925: the limit is 200k PER MODEL, but the two figures above sum every
+        # model and the paid openai route, so two models at 90k each read as 90%
+        # of a budget neither is near. The per-model peak comes first; a file
+        # written before it existed falls back, and SAYS the figure is combined.
+        peak, peak_day = llm.get("peak_day_model_tokens"), llm.get("peak_day_model_date")
+        if isinstance(peak, (int, float)):
+            model = llm.get("peak_day_model")
+            scope = (f"worst model {model}" if model else
+                     "all models combined, per-model split not recorded")
+        else:
+            peak, peak_day = llm.get("peak_day_measured_tokens"), llm.get("peak_day_measured")
+            scope = "all models combined (no per-model figure recorded)"
+            if not isinstance(peak, (int, float)):
+                peak, peak_day = llm.get("peak_day_tokens"), llm.get("peak_day")
+                scope = "output tokens only, all models combined (legacy figure)"
         if isinstance(peak, (int, float)) and peak >= GROQ_TPD * TOKEN_DAY_ALERT:
+            combined = llm.get("peak_day_measured_tokens")
+            context = (f" For context, all models combined peaked at {int(combined)} tokens "
+                       f"on {llm.get('peak_day_measured')}." if isinstance(combined, (int, float))
+                       and not scope.startswith("all models combined") else "")
             add("token-ceiling", "red" if peak >= GROQ_TPD else "amber",
-                f"Peak day used {round(peak / GROQ_TPD * 100)}% of the Groq daily budget",
-                f"{int(peak)} tokens on {peak_day} against ~{GROQ_TPD} TPD per "
-                f"model (CLAUDE.md, \"Token budget\"). Overshooting it is an outage, not "
+                f"Peak day used {round(peak / GROQ_TPD * 100)}% of one Groq model's daily budget",
+                f"{int(peak)} tokens on {peak_day}, {scope}, against ~{GROQ_TPD} TPD per "
+                f"model (CLAUDE.md, \"Token budget\").{context} Overshooting it is an outage, not "
                 f"slowness. Raise the cache hit rate first (see cache-low); move bulk generation "
                 f"to a scheduled Claude Code job; never widen a prompt to fill the gap. Adding "
                 f"a model is the owner's decision.", "/admin/ops")
