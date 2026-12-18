@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-18T11:47:01Z",
+ "generated_at": "2026-12-18T15:46:37Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-18",
  "today": {
-  "growth": 2,
-  "other": 1,
+  "growth": 4,
+  "other": 4,
   "exempt": 0,
-  "share": 0.667
+  "share": 0.5
  },
  "this_week": {
-  "growth": 24,
-  "other": 12,
+  "growth": 26,
+  "other": 15,
   "exempt": 0,
-  "share": 0.667
+  "share": 0.634
  },
  "this_month": {
-  "growth": 59,
-  "other": 80,
+  "growth": 61,
+  "other": 83,
   "exempt": 13,
   "share": 0.424
  },
@@ -116,23 +116,39 @@
   },
   {
    "date": "2026-12-18",
-   "growth": 2,
-   "other": 1,
+   "growth": 4,
+   "other": 4,
    "exempt": 0,
-   "share": 0.667
+   "share": 0.5
   }
  ],
  "cycles": [
   {
-   "run": 50264701706,
-   "started": "2026-12-18T09:17:19Z",
-   "issue": 1912,
-   "title": "privacy: newsletter form has no method, so a failed script submits the subscriber's email as a GET query string (1 GA4 event, 2026-11-16..12-13)",
+   "run": 50306642651,
+   "started": "2026-12-18T13:37:31Z",
+   "issue": 1951,
+   "title": "QA follow-up: minor items from PR #1949",
    "class": "other",
    "outcome": "pr open",
-   "pr": 1949,
+   "pr": 1954,
    "agents": {
     "architect": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 50305512911,
+   "started": "2026-12-18T13:30:52Z",
+   "issue": 1934,
+   "title": "QA follow-up: minor items from PR #1931",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1952,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
     "backend-engineer": 1,
     "frontend-engineer": 1,
     "project-manager": 1,
@@ -140,22 +156,60 @@
    }
   },
   {
+   "run": 50299547184,
+   "started": "2026-12-18T12:54:50Z",
+   "issue": 1912,
+   "title": "privacy: newsletter form has no method, so a failed script submits the subscriber's email as a GET query string (1 GA4 event, 2026-11-16..12-13)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1949,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 50295490303,
+   "started": "2026-12-18T12:29:38Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1948,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 50288762585,
+   "started": "2026-12-18T11:46:55Z",
+   "issue": 1921,
+   "title": "discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 weeks; missed AstroSage's Horoscope 2027)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 1947,
+   "agents": {
+    "qa": 4
+   }
+  },
+  {
+   "run": 50264701706,
+   "started": "2026-12-18T09:17:19Z",
+   "issue": 1912,
+   "title": "privacy: newsletter form has no method, so a failed script submits the subscriber's email as a GET query string (1 GA4 event, 2026-11-16..12-13)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1949,
+   "agents": null
+  },
+  {
    "run": 50256537796,
    "started": "2026-12-18T08:24:46Z",
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1948,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 3,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 2
-   }
+   "agents": null
   },
   {
    "run": 50245424489,
@@ -163,13 +217,9 @@
    "issue": 1921,
    "title": "discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 weeks; missed AstroSage's Horoscope 2027)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1947,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 49920121349,
@@ -521,58 +571,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 49173228195,
-   "started": "2026-12-13T22:34:10Z",
-   "issue": 1867,
-   "title": "[main-red] pr-gates did not pass on main at 4c236bc",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1868,
-   "agents": null
-  },
-  {
-   "run": 49138935430,
-   "started": "2026-12-13T17:12:33Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1865,
-   "agents": null
-  },
-  {
-   "run": 49103212052,
-   "started": "2026-12-13T11:20:39Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1863,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 49095304391,
-   "started": "2026-12-13T09:55:17Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1863,
-   "agents": null
-  },
-  {
-   "run": 49084094215,
-   "started": "2026-12-13T07:52:54Z",
-   "issue": 1852,
-   "title": "QA follow-up: minor items from PR #1851",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1859,
-   "agents": null
   }
  ],
  "goals": {
@@ -959,16 +957,16 @@
   "ga4_new_users_28d": 930,
   "ga4_sessions_28d": 1114,
   "objective_top5": 1,
-  "growth_share_today": 0.667,
-  "growth_share_week": 0.667,
+  "growth_share_today": 0.5,
+  "growth_share_week": 0.634,
   "growth_share_month": 0.424
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-18",
-   "progress": 1.0,
-   "detail": "2 of 3 cycles on growth, target 60%",
+   "progress": 0.833,
+   "detail": "4 of 8 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -985,7 +983,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.667,
+     "current": 0.634,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1245,7 +1243,6 @@
   1791,
   1834,
   1920,
-  1921,
   1922
  ]
 }
