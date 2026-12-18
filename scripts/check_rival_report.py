@@ -47,17 +47,21 @@ def _host(url: str) -> str:
 def _page_cells(sec: str) -> list[str]:
     """The `Page (URL)` cell of every data row of the table. `Blocked:` lines, prose and the
     `Do we have it?` column (which holds OUR urls) are never read: a page that was not fetched
-    is not a page covered (QA 2026-12-18, 12 blocked URLs passed as `12 pages across 4 rivals`)."""
-    col, cells = 1, []
+    is not a page covered (QA 2026-12-18, 12 blocked URLs passed as `12 pages across 4 rivals`).
+    The header is only the row directly above a `|---|` separator, so a data row whose Feature
+    cell starts with "Page per city" cannot move the column."""
+    rows = []
     for line in sec.splitlines():
-        if not line.lstrip().startswith("|"):
+        if line.lstrip().startswith("|"):
+            rows.append([c.strip() for c in line.strip().strip("|").split("|")])
+    is_sep = [bool(r) and all(re.fullmatch(r":?-{2,}:?", c) for c in r if c) and any(r) for r in rows]
+    col, cells = 1, []
+    for i, row in enumerate(rows):
+        if is_sep[i] or not any(row):
             continue
-        row = [c.strip() for c in line.strip().strip("|").split("|")]
-        if all(re.fullmatch(r":?-{2,}:?", c) for c in row if c) or not any(row):
-            continue   # the |---|---| separator
-        if any(c.lower().startswith("page") for c in row):
-            col = next(i for i, c in enumerate(row) if c.lower().startswith("page"))
-            continue   # the header row
+        if i + 1 < len(rows) and is_sep[i + 1]:   # the header row of a table
+            col = next((j for j, c in enumerate(row) if re.match(r"(page|url)", c.lower())), 1)
+            continue
         if col < len(row):
             cells.append(row[col])
     return cells

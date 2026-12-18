@@ -52,6 +52,11 @@ MUTATIONS = [
     ("#1921: the rival check reads every column of a row, not just Page (URL)",
      "scripts/check_rival_report.py",
      "        if col < len(row):\n            cells.append(row[col])",
-     "        if col < len(row):\n            cells.append(line)",
+     "        if col < len(row):\n            cells.append(" ".join(row))",
      "test_only_the_page_column_is_read"),
+    ("#1921: any row with a cell starting 'page' is taken as the header (moves the column)",
+     "scripts/check_rival_report.py",
+     "        if i + 1 < len(rows) and is_sep[i + 1]:   # the header row of a table",
+     "        if any(c.lower().startswith('page') for c in row):",
+     "test_a_data_row_starting_with_page_is_not_a_header"),
 ]

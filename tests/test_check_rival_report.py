@@ -124,3 +124,12 @@ def test_only_the_page_column_is_read(tmp_path):
     quoted = [f"| R3 | not fetched | f | see https://www.rival3.com/q{n} | x | y | z |" for n in range(3)]
     body = "## Rival gaps\n\n" + HEADER + "\n".join(ok + quoted) + "\n"
     assert crr.main([_report(tmp_path, body), "--rivals", _rivals_file(tmp_path)]) == 1   # R3 never fetched
+
+
+def test_a_data_row_starting_with_page_is_not_a_header(tmp_path):
+    """QA round 2: a Feature cell 'Page per city ...' moved the column and failed a good report."""
+    rows = [f"| R{n % 4} | https://www.rival{n % 4}.com/p{n} | f | no | x | y | z |" for n in range(12)]
+    rows[3] = "| R3 | https://www.rival3.com/p3 | Page per city with sunrise times | no | x | y | Page already covered |"
+    body = "## Rival gaps\n\n" + HEADER + "\n".join(rows) + "\n"
+    assert crr.main([_report(tmp_path, body), "--rivals", _rivals_file(tmp_path)]) == 0
+    assert crr.main([_report(tmp_path, body)]) == 0
