@@ -47,7 +47,12 @@ _S1 = "<p>Navratri 2027 begins on <strong>Thursday, 30 September 2027 (Drik Panc
 _S3 = "<p>Navratri begins on <strong>Thursday, 30 September 2027 (Drik Panchang, New Delhi)</strong>, in IST."
 _S2_P = ("  <p>It gives no clock time and no time window for any rite, because this site has no sourced window to give."
          "</p>\n")
-_S4_P = "<p>Drik Panchang prints the day against Ashwina, Shukla Pratipada.</p>\n\n"
+_S4_P = ("<p>Drik Panchang lists Navratri as beginning on this day, and prints the Pratipada as running into early "
+         "Friday morning.</p>\n\n")
+# The retired S4 and FAQ 1 clause: Drik's day page prints Krishna Paksha and no visible Shukla, so it does not print these.
+_S4_OLD = "<p>Drik Panchang prints the day against Ashwina, Shukla Pratipada.</p>\n\n"
+_FAQ1_NEW = ("which prints the Pratipada as running into early Friday morning. As this page defines it, Navratri begins "
+             "on the Pratipada of the waxing fortnight of Ashwina.")
 _S5_P = ("<p>The sunrise rule explained below does not give this date, so this page cites Drik Panchang for it and states "
          "no rule of its own.</p>\n\n")
 _S9 = ("<p>So no sunrise falls within the Pratipada, and counting the tithi that is running at sunrise gives it to no "
@@ -102,8 +107,10 @@ MUTATIONS = [
     ("#1749 navratri-2027: S3 drops the time zone", _T, ", in IST. That is the date", ". That is the date", _SENT),
     ("#1749 navratri-2027: S3 unlinks the festivals page", _T, "its <a href=\"/festivals\">festivals page</a> carry",
          "its festivals page carry", _LINKS),
-    ("#1749 navratri-2027: S4 names the other month", _T, _S4_P, _S4_P.replace("Ashwina, Shukla", "Chaitra, Shukla"), _BAN),
-    ("#1749 navratri-2027: S4 turns the fortnight to Krishna", _T, _S4_P, _S4_P.replace("Shukla Pratipada", "Krishna Pratipada"), _SENT),
+    ("#1749 navratri-2027: S4 restores the false 'Drik prints the day against Ashwina, Shukla Pratipada'", _T, _S4_P, _S4_OLD, _RECK),
+    ("#1749 navratri-2027: S4 moves the Pratipada's end to Saturday", _T, _S4_P, _S4_P.replace("early Friday", "early Saturday"), _SENT),
+    ("#1749 navratri-2027: S4 says Drik lists Navratri on the next day", _T, _S4_P,
+         _S4_P.replace("beginning on this day", "beginning on the next day"), _SENT),
     ("#1749 navratri-2027: S4 is removed", _T, _S4_P, "", _SENT),
     # --- the festival registry row ---------------------------------------------------------------------------------
     ("#1749 navratri-2027: the festival registry row's date moves to 1 October", _FR, _REG_DATES,
@@ -129,8 +136,8 @@ MUTATIONS = [
     ("#1749 navratri-2027: S5 claims a rule of the page's own", _T, "and states no rule of its own.</p>",
          "and states a rule of its own.</p>", _RECK),
     ("#1749 navratri-2027: S5 cites a second almanac", _T, "so this page cites Drik Panchang for it", "so this page cites Prokerala for it", _CNT),
-    ("#1749 navratri-2027: S5 is merged into the S4 paragraph", _T, "Shukla Pratipada.</p>\n\n<p>The sunrise rule explained below",
-         "Shukla Pratipada. The sunrise rule explained below", _SENT),
+    ("#1749 navratri-2027: S5 is merged into the S4 paragraph", _T, "early Friday morning.</p>\n\n<p>The sunrise rule explained below",
+         "early Friday morning. The sunrise rule explained below", _SENT),
     # --- S6 ---------------------------------------------------------------------------------------------------------
     ("#1749 navratri-2027: S6 calls the Pratipada the second tithi", _T, "Pratipada is the first tithi of the waxing",
          "Pratipada is the second tithi of the waxing", _SENT),
@@ -257,10 +264,14 @@ MUTATIONS = [
     ("#1749 navratri-2027: the registry entry's FAQ 1 moves the date to 29 September", _R,
          "Navratri 2027 begins on Thursday, 30 September 2027, as listed by Drik Panchang for New Delhi",
          "Navratri 2027 begins on Wednesday, 29 September 2027, as listed by Drik Panchang for New Delhi", _FAQ),
-    ("#1749 navratri-2027: the registry entry's FAQ 1 turns the rule to Krishna", _R, "against Ashwina, Shukla Pratipada.",
-         "against Ashwina, Krishna Pratipada.", _FAQ),
-    ("#1749 navratri-2027: the registry entry's FAQ 1 pastes the registry note", _R, "against Ashwina, Shukla Pratipada.",
-         "against Ashwina, Shukla Pratipada. Nine nights of Devi worship — each night honours one form of the Goddess.", _HYG),
+    ("#1749 navratri-2027: the registry entry's FAQ 1 restores the false Drik-prints-Shukla clause", _R, _FAQ1_NEW,
+         "against Ashwina, Shukla Pratipada.", _RECK),
+    ("#1749 navratri-2027: the registry entry's FAQ 1 attributes the definition to Drik", _R, "As this page defines it, Navratri begins",
+         "Drik Panchang prints that Navratri begins", _FAQ),
+    ("#1749 navratri-2027: the registry entry's FAQ 1 moves the Pratipada's end to Saturday", _R, "into early Friday morning. As this page",
+         "into early Saturday morning. As this page", _FAQ),
+    ("#1749 navratri-2027: the registry entry's FAQ 1 pastes the registry note", _R, _FAQ1_NEW,
+         _FAQ1_NEW + " Nine nights of Devi worship — each night honours one form of the Goddess.", _HYG),
     ("#1749 navratri-2027: the registry entry's FAQ 2 moves the start to the afternoon", _R,
          "the Pratipada begins on Thursday morning, after sunrise, and ends", "the Pratipada begins on Thursday afternoon, and ends", _WIN),
     ("#1749 navratri-2027: the registry entry's FAQ 2 moves the end to after sunrise", _R,

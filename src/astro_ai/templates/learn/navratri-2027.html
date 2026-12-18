@@ -3,13 +3,18 @@
 
 {% block article_body %}
 
-{# dates: Thursday 30 September 2027 -- Drik Panchang, New Delhi, IST, read by astro-auditor 2026-12-18 as WebFetch summaries, not raw HTML
-   (day page 30/09/2027: sunrise 06:13, "Amavasya upto 08:05 AM" then "Pratipada upto 05:34 AM, Oct 01", month "Ashwina - Purnimanta",
-   festivals "Navratri Begins" and "Ghatasthapana" on Thursday 30 September 2027; 29/09/2027: Chaturdashi upto 10:54 AM, Sarva Pitru
+{# dates: Thursday 30 September 2027 -- Drik Panchang, New Delhi, IST, read by astro-auditor 2026-12-18 as WebFetch summaries and by qa 2026-12-18
+   in raw HTML, re-fetched and confirmed by backend-engineer the same day
+   (day page 30/09/2027: sunrise 06:13, "Amavasya upto 08:05 AM" then "Pratipada upto 05:34 AM, Oct 01", Paksha "Krishna Paksha",
+   Chandramasa "Ashwina - Purnimanta" and "Bhadrapada - Amanta", festivals "Navratri Begins" and "Ghatasthapana" on Thursday 30 September 2027;
+   no visible text prints "Shukla" against the day (the word occurs only in image alt text and a script variable), so the page does NOT
+   attribute "Ashwina, Shukla Pratipada" to Drik; 29/09/2027: Chaturdashi upto 10:54 AM, Sarva Pitru
    Amavasya, no "Mahalaya" label). festival_registry navratri dates[2027] = 2027-09-30, rule "Ashwina Shukla Pratipada". The registry
    row's own copy (note_en, significance, observance) is NOT reused, and its observance_window "sunrise" is wrong for 2027 (no sunrise falls
    in the Pratipada); its mahalaya-amavasya neighbour's "the same dawn is Mahalaya" is unsourced and contradicted by the 2027 computation.
-   All tracked in #1764. Drik Panchang records no Ghatasthapana muhurat for 2027: NO muhurat time is printed.
+   All tracked in #1764. NO muhurat time is printed: this slice's page gives no time window for any rite. (Drik's own Ghatasthapana page for
+   2027 does print a muhurat, 08:05 AM to 10:12 AM, and says it "falls on Amavasya Tithi due to skipped Pratipada", the Pratipada running
+   08:05 AM Sep 30 to 05:34 AM Oct 01; that agrees with "no sunrise falls within the Pratipada" and supplies no rule the page asserts.)
    Re-run, do not trust this line (chart._tithi_at, 0-based index: 28 Krishna Chaturdashi, 29 Amavasya, 0 Shukla Pratipada, 1 Dwitiya),
    bisected to 1 s, New Delhi:
      Amavasya Wed 2027-09-29 10:55:41 IST -> Thu 2027-09-30 08:06:06 IST;
@@ -50,7 +55,7 @@
 
 <p>Navratri begins on <strong>Thursday, 30 September 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
 
-<p>Drik Panchang prints the day against Ashwina, Shukla Pratipada.</p>
+<p>Drik Panchang lists Navratri as beginning on this day, and prints the Pratipada as running into early Friday morning.</p>
 
 <p>The sunrise rule explained below does not give this date, so this page cites Drik Panchang for it and states no rule of its own.</p>
 

@@ -3893,7 +3893,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "When is Navratri in 2027?",
-                "a": "Navratri 2027 begins on Thursday, 30 September 2027, as listed by Drik Panchang for New Delhi, against Ashwina, Shukla Pratipada. This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
+                "a": "Navratri 2027 begins on Thursday, 30 September 2027, as listed by Drik Panchang for New Delhi, which prints the Pratipada as running into early Friday morning. As this page defines it, Navratri begins on the Pratipada of the waxing fortnight of Ashwina. This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
             },
             {
                 "q": "Which day is the Pratipada day in 2027, given that no sunrise falls in it?",

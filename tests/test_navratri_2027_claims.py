@@ -3,10 +3,14 @@ rule does not give the date (no sunrise falls within the Pratipada), the amanta/
 neighbour names, and nothing else.
 
 The date is NOT retyped here: Navratri is read from `festival_registry` (Drik Panchang, New Delhi, read 2026-12-18 by the
-astro-auditor from WebFetch summaries, not raw HTML) and cross-checked against `tests/festival_dates_expected.json`,
+astro-auditor from WebFetch summaries; the day page was also read in raw HTML by qa and re-fetched by the
+backend-engineer on 2026-12-18) and cross-checked against `tests/festival_dates_expected.json`,
 `adhik_maas` and `lunar_dates`. The weekdays are computed. Drik's day page for 30/09/2027 reads "Amavasya upto 08:05 AM"
-then "Pratipada upto 05:34 AM, Oct 01", month "Ashwina - Purnimanta", sunrise 06:13, festivals "Navratri Begins" and
-"Ghatasthapana"; it records no Ghatasthapana muhurat for 2027, so the page prints NO clock time.
+then "Pratipada upto 05:34 AM, Oct 01", Paksha "Krishna Paksha", Chandramasa "Ashwina - Purnimanta" and "Bhadrapada -
+Amanta", sunrise 06:13, festivals "Navratri Begins" and "Ghatasthapana". It does NOT print "Shukla" against the day (the word
+is only image alt text and a script variable), so the page never says Drik prints Ashwina or Shukla. Drik's own
+Ghatasthapana page for 2027 does print a muhurat (08:05 AM to 10:12 AM) and says it "falls on Amavasya Tithi due to
+skipped Pratipada"; this slice's page gives no time window for any rite, so it prints NO clock time.
 
 The Pratipada instants are this site's own function, bisected from `chart._tithi_at` (0-based index: 28 Krishna
 Chaturdashi, 29 Amavasya, 0 Shukla Pratipada, 1 Dwitiya), New Delhi, 1 s: Amavasya Wed 2027-09-29 10:55:41 IST -> Thu
@@ -58,7 +62,11 @@ TIP = ("A tithi starts and ends at a clock time, and sunrise moves a little from
        "its Change city box to see sunrise and sunset for your city and any date you choose.")
 S3 = "Navratri begins on Thursday, 30 September 2027 (Drik Panchang, New Delhi), in IST."
 S3B = "That is the date this site’s festival calendar and its festivals page carry."
-S4 = "Drik Panchang prints the day against Ashwina, Shukla Pratipada."
+S4 = "Drik Panchang lists Navratri as beginning on this day, and prints the Pratipada as running into early Friday morning."
+# The retired S4 (and the registry FAQ 1 clause), false: Drik's day page prints "Krishna Paksha" and "Ashwina - Purnimanta" / "Bhadrapada -
+# Amanta", and no visible "Shukla" against the day, so Drik does not print "Ashwina, Shukla Pratipada" for 30 September 2027.
+_OLD_S4 = "Drik Panchang prints the day against Ashwina, Shukla Pratipada."
+_OLD_FAQ1 = "against Ashwina, Shukla Pratipada"
 S5 = "The sunrise rule explained below does not give this date, so this page cites Drik Panchang for it and states no rule of its own."
 S6 = "Pratipada is the first tithi of the waxing, Shukla, fortnight."
 S6B = ("A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly "
@@ -540,6 +548,14 @@ def test_nv_s5_says_the_sunrise_rule_does_not_give_the_date_and_s9_gives_the_pag
         for where, body in (("text", text), ("template", visible), ("registry", registry)):
             assert retired not in body.replace("’", "'"), (where, retired)
     assert "has no rule for a tithi that no sunrise reaches" not in text
+    # The retired S4 / FAQ 1 attribution (Drik does not print Ashwina or Shukla against the day) is on no surface.
+    for where, body in (("text", text), ("template", visible), ("registry", registry)):
+        assert _OLD_S4 not in body and _OLD_FAQ1 not in body and "prints the day against" not in body, where
+        assert not re.search(r"drik panchang[^.]{0,40}(?:prints|lists|records)[^.]{0,40}(?:ashwina|shukla)", body, re.IGNORECASE), where
+    assert "prints the day against" in _OLD_S4 and _OLD_FAQ1 in "against Ashwina, Shukla Pratipada."
+    assert re.search(r"drik panchang[^.]{0,40}prints[^.]{0,40}ashwina", _OLD_S4, re.IGNORECASE)
+    # Survivor controls: the replacement S4 is printed once, and neither it nor the entry's FAQ 1 prints a month or paksha for Drik.
+    assert text.count(S4) == 1 and _OLD_S4 not in S4 and "Shukla" not in S4 and "Ashwina" not in S4
     old_s9b = "This site’s reference has no rule for a tithi that no sunrise reaches, so this page claims none."
     old_s10 = "The Pratipada is running through Thursday’s daytime and has ended before Friday’s sunrise"
     assert _OLD_S9B in old_s9b and _OLD_S10B in old_s10
@@ -580,7 +596,7 @@ def test_nv_only_30_september_and_2027_and_12_degrees_are_printed(client):
     assert text.count("Wednesday") == 1 == S7B.count("Wednesday")
     for body in (text, template):
         assert body.count("Thursday") == sum(s.count("Thursday") for s in SENTENCES) == 7
-        assert body.count("Friday") == sum(s.count("Friday") for s in SENTENCES) == 3
+        assert body.count("Friday") == sum(s.count("Friday") for s in SENTENCES) == 4
     assert not re.search(r"(Wednesday|Friday)[^.;]{0,25}\d", text.replace("Friday’s", "Friday"))
     # Controls: the patterns catch what they forbid.
     assert set(re.findall(r"\d+", "30 September 2027 and 1 October")) == {"30", "2027", "1"}
@@ -594,9 +610,9 @@ def test_nv_counted_words_are_printed_exactly_as_often_as_the_sentences_print_th
     template = _visible_template_text()
     registry = _registry_text()
     # Computed from the pinned sentences, then pinned as literals so a miscount of either shows.
-    expected = {"Dussehra": 1, "Mahalaya": 1, "Drik Panchang": 7, "amanta": 2, "purnimanta": 1, "Ashwina": 3,
-                "Pratipada": 8, "Amavasya": 2, "Chaturdashi": 1, "Dwitiya": 1, "Shukla": 3, "rite": 3, "story": 1,
-                "good for": 1, "clock time": 3, "New Delhi": 3, "IST": 1, "Navratri": 2}
+    expected = {"Dussehra": 1, "Mahalaya": 1, "Drik Panchang": 7, "amanta": 2, "purnimanta": 1, "Ashwina": 2,
+                "Pratipada": 8, "Amavasya": 2, "Chaturdashi": 1, "Dwitiya": 1, "Shukla": 2, "rite": 3, "story": 1,
+                "good for": 1, "clock time": 3, "New Delhi": 3, "IST": 1, "Navratri": 3}
     for word, n in expected.items():
         assert sum(s.count(word) for s in SENTENCES) + TIP.count(word) == n, word
         assert text.count(word) == n, word
@@ -718,7 +734,9 @@ def test_nv_faqs_state_the_date_the_no_sunrise_answer_and_what_the_page_does_not
     row = next(f for f in FESTIVALS if f.slug == "navratri")
     # 1: the date, the Drik source, the rule as the registry carries it, and the same-day-under-both-counts sentence.
     assert f"{_day(_nv())}, as listed by Drik Panchang for New Delhi" in q1["a"]
-    assert row.rule.replace("Ashwina ", "Ashwina, ") in q1["a"] and "Ashwina, Shukla Pratipada" in q1["a"]
+    assert ("as listed by Drik Panchang for New Delhi, which prints the Pratipada as running into early Friday morning. "
+            "As this page defines it, Navratri begins on the Pratipada of the waxing fortnight of Ashwina.") in q1["a"]
+    assert row.rule == "Ashwina Shukla Pratipada" and _OLD_FAQ1 not in q1["a"] and "Shukla" not in q1["a"]
     assert ("This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the "
             "purnimanta count, so the day is the same under both.") in q1["a"]
     # 2: no sunrise falls in it; the window words; the sunrise tithis; no rule claimed; Drik's rule not asserted.
