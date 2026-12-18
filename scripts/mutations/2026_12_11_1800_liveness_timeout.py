@@ -11,7 +11,7 @@ MUTATIONS = [
      "test_a_timed_out_runs_read_still_dispatches"),
     ("liveness: a timed-out dispatch escapes, losing the finding it was dispatched for",
      "scripts/liveness.py",
-     '    except _GH_ERRORS as exc:\n        print(f"::warning::ready PR(s) found',
-     '    except (RuntimeError, ValueError) as exc:\n        print(f"::warning::ready PR(s) found',
+     '    except _GH_ERRORS as exc:\n        print(f"::warning::could not dispatch',
+     '    except (RuntimeError, ValueError) as exc:\n        print(f"::warning::could not dispatch',
      "test_a_timed_out_dispatch_warns_and_still_reports_the_finding"),
 ]
