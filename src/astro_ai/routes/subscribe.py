@@ -303,7 +303,8 @@ async def subscribe(request: Request,
         # unmodelled broke and we want to hear about it rather than 500 silently.
         _fire_error_alert(request, err, "subscribe")
         return form_reply(request, False, title_key="form_error_title",
-                          body=subscribers.STORAGE_FAILURE_MSG, status=400)
+                          body=subscribers.STORAGE_FAILURE_MSG, status=400,
+                          submitted_lang=lang)
     if not ok:
         # A bad email is the user's to fix and must not page anyone; a storage
         # failure is ours and must. Compared against the named constant rather
@@ -316,7 +317,7 @@ async def subscribe(request: Request,
                 "subscribe",
             )
         return form_reply(request, False, title_key="form_error_title",
-                          body=msg, status=400)
+                          body=msg, status=400, submitted_lang=lang)
     if is_new:
         # AFTER the response, so a new address does not take longer than an
         # existing one (#1163). The sync wrapper runs in the threadpool.
@@ -329,7 +330,7 @@ async def subscribe(request: Request,
         notify.subscribed(email=email, source=(city or "unknown"), lang=lang)
     # Static copy, the same for a new and an existing address (#1159/#1163).
     return form_reply(request, True, title_key="form_subscribed_title",
-                      body_key="form_subscribed_body")
+                      body_key="form_subscribed_body", submitted_lang=lang)
 
 
 def _send_welcome_after_response(email: str, lang: str, city: str, rashi: str) -> None:

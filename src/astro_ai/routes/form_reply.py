@@ -33,19 +33,26 @@ def wants_json(request: Request) -> bool:
 
 
 def form_reply(request: Request, ok: bool, *, title_key: str, body: str = "",
-               body_key: str = "", status: int = 200) -> Response:
+               body_key: str = "", status: int = 200,
+               submitted_lang: str = "") -> Response:
     """JSON for the in-page fetches, a rendered error.html page for a native submit.
 
     `body` is the failure message the JSON path has always returned; `body_key` is
     the i18n key of the static success copy, resolved only on the HTML path so the
     JSON path does no language work. Autoescaped by Jinja; never the visitor's
-    own input.
+    own input. `submitted_lang` is the form's own `lang` field: a native POST goes to
+    /subscribe, not /hi/subscribe, so `_lang(request)` cannot see the page the visitor
+    was on (#1959).
     """
     if wants_json(request):
         if ok:
             return JSONResponse({"ok": True})
         return JSONResponse({"ok": False, "error": body}, status_code=status)
-    lang = _lang(request)
+    # Only "hi" overrides. /subscribe declares `lang: Form("en")`, so an absent field
+    # and an explicit "en" look the same here; if "en" counted, every caller that omits
+    # the field (curl, ?lang=hi, a hi-cookie visitor) would be forced to English.
+    # "hi" is the one value that tells us something _lang cannot already see.
+    lang = "hi" if submitted_lang == "hi" else _lang(request)
     return templates.TemplateResponse(
         request, "error.html",
         {"title": t(lang, title_key), "message": body or t(lang, body_key),

@@ -32,6 +32,9 @@ async def submit_feedback(
     message: str = Form(""),
     email: str = Form(""),
     page: str = Form(""),
+    # The widget's hidden input; only picks the language of a native-POST reply page
+    # (#1959). Not stored.
+    lang: str = Form(""),
 ) -> Response:
     """Persist a feedback entry to GCS + notify admin via email.
 
@@ -48,7 +51,7 @@ async def submit_feedback(
     )
     if not ok:
         return form_reply(request, False, title_key="form_error_title",
-                          body=msg, status=400)
+                          body=msg, status=400, submitted_lang=lang)
 
     # Telegram alert for the owner — feedback should never sit unread.
     try:
@@ -134,4 +137,4 @@ async def submit_feedback(
         logging.getLogger(__name__).warning("admin feedback notification failed: %s", err)
 
     return form_reply(request, True, title_key="form_feedback_thanks_title",
-                      body_key="form_feedback_thanks_body")
+                      body_key="form_feedback_thanks_body", submitted_lang=lang)

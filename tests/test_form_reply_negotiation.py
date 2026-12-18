@@ -10,7 +10,8 @@ What this cannot see: a real browser rendering the page, or a stale tab still ru
 pre-deploy JS (it sends `*/*` and gets a page its r.json() cannot parse -- accepted in
 docs/decisions/2026-12-18-form-posts-negotiate-on-accept.md).
 
-Mutation rows: scripts/mutations/2026_12_18_1951_form_reply.py.
+Mutation rows: scripts/mutations/2026_12_18_1951_form_reply.py; the form's own `lang`
+field (#1959): scripts/mutations/2026_12_18_1959_form_reply_lang.py.
 """
 from __future__ import annotations
 
@@ -20,8 +21,10 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from markupsafe import escape
 
 from astro_ai import email_sender, feedback, notify, storage, subscribers
+from astro_ai.i18n import translate as t
 from astro_ai.main import app
 from astro_ai.routes import subscribe as subscribe_routes
 
@@ -180,3 +183,61 @@ def test_the_fetch_callers_send_accept_json(name, url):
     assert "'Accept': 'application/json'" in calls[0], (
         f"{name} must send Accept: application/json or the route answers it with a "
         f"page its r.json() cannot parse (#1951): {calls[0]}")
+
+
+# --- the page follows the form's own `lang` field (#1959) ----------------------------
+# A native POST goes to /subscribe, never /hi/subscribe, so _lang(request) sees no
+# forced_lang, no ?lang= and no cookie. The form's own field is the only signal.
+
+def test_subscribe_native_post_with_lang_hi_field_renders_hindi(client):
+    r = client.post("/subscribe", data={"email": NEW, "lang": "hi"})
+    assert r.status_code == 200 and "आप सदस्य बन गए हैं" in r.text
+    assert escape(t("en", "form_subscribed_title")) not in r.text
+
+
+def test_subscribe_error_page_follows_the_submitted_lang(client):
+    r = client.post("/subscribe", data={"email": "bad", "lang": "hi"})
+    assert r.status_code == 400 and t("hi", "form_error_title") in r.text
+    assert escape(t("en", "form_error_title")) not in r.text
+
+
+def test_subscribe_lang_en_or_junk_or_absent_does_not_override_the_url_language(client):
+    hindi = t("hi", "form_subscribed_title")
+    english = escape(t("en", "form_subscribed_title"))  # Jinja autoescapes the apostrophe
+    # ?lang=hi with `en` or junk in the field stays Hindi: only "hi" overrides.
+    for field in ({"lang": "en"}, {"lang": "<x>"}, {}):
+        r = client.post("/subscribe?lang=hi", data={"email": NEW, **field})
+        assert hindi in r.text, field
+    # Nothing says hi anywhere: English, junk included.
+    for field in ({"lang": "en"}, {"lang": "<x>"}, {}):
+        r = client.post("/subscribe", data={"email": NEW, **field})
+        assert english in r.text and hindi not in r.text, field
+
+
+def test_feedback_native_post_with_lang_hi_renders_hindi(client):
+    ok = client.post("/feedback", data={"type": "other", "message": "hello", "lang": "hi"})
+    bad = client.post("/feedback", data={"type": "other", "message": "", "lang": "hi"})
+    assert ok.status_code == 200 and t("hi", "form_feedback_thanks_title") in ok.text
+    assert bad.status_code == 400 and t("hi", "form_error_title") in bad.text
+    plain = client.post("/feedback", data={"type": "other", "message": "hello"})
+    assert escape(t("en", "form_feedback_thanks_title")) in plain.text
+
+
+def test_json_reply_ignores_lang(client):
+    sub_ok = client.post("/subscribe", data={"email": NEW, "lang": "hi"}, headers=JSON)
+    sub_bad = client.post("/subscribe", data={"email": "bad", "lang": "hi"}, headers=JSON)
+    fb_ok = client.post("/feedback", data={"type": "other", "message": "x", "lang": "hi"},
+                        headers=JSON)
+    fb_bad = client.post("/feedback", data={"type": "other", "message": "", "lang": "hi"},
+                         headers=JSON)
+    assert sub_ok.json() == fb_ok.json() == {"ok": True}
+    assert sub_bad.json() == {"ok": False, "error": subscribers.INVALID_EMAIL_MSG}
+    assert fb_bad.json() == {"ok": False, "error": "Please write something in the message."}
+
+
+def test_feedback_widget_posts_a_lang_field():
+    text = (TEMPLATES / "_feedback_widget.html").read_text(encoding="utf-8")
+    form = text.split('<form id="feedback-form"', 1)[1].split("</form>", 1)[0]
+    assert re.search(r'<input type="hidden" name="lang" value="\{\{ lang \}\}">', form), (
+        "the widget form must post its page language, or a no-script /hi/ visitor gets an "
+        "English confirmation page (#1959)")
