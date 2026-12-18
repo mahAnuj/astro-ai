@@ -14,10 +14,11 @@ the Makar Sankranti 2027 page removed or given a date or pointed elsewhere, the 
 other years, the hero) and names the test in tests/test_pongal_2027_claims.py that must go red. Written with the page so the
 gate is proven able to fail, not assumed.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the
-Krishna Janmashtami 2027 file's row now ends at this slug instead, the same hand-over slice 18 made from the Nag Panchami
-2027 file). The festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file (#1764). The
-98-article count in tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate.
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Navratri 2027
+entry now follows it and owns that anchor, so this row ends at that slug instead (the Krishna Janmashtami 2027 file's row
+ends at this slug, the same hand-over slice 18 made from the Nag Panchami 2027 file). The festival_registry.py rows
+only mutate the sandbox copy; the slice does not edit that file (#1764). The article count (98 when this slice landed) in
+tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate.
 No date-gate source was added for this page (one date, the registry's), so there is no date-gate row here. The Chennai
 times the rows move are the SITE'S function (18:01 / 06:35), not the plan's disc-centre 18:00 / 06:36, which is itself a row."""
 
@@ -244,7 +245,7 @@ MUTATIONS = [
     ("#1749 pongal-2027: the hero's gold tick moves to the third position", _H, "M264 160L292 160", "M160 264L160 292", _HERO),
     ("#1749 pongal-2027: the hero's gold tick is no longer longer than the others", _H, "M264 160L292 160", "M264 160L276 160", _HERO),
     ("#1749 pongal-2027: the registry entry opens the LLM path with a summary", _R,
-         "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-         "        llm_summary=\"Keypoints:\\n• Pongal 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\n"
-         "def all_articles", _HYG),
+         "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"navratri-2027\"",
+         "        llm_summary=\"Keypoints:\\n• Pongal 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n"
+         "        slug=\"navratri-2027\"", _HYG),
 ]
