@@ -211,12 +211,10 @@ def _pr_edits(calls):
     return [calls[i] for i in _idx(calls, "pr edit")]
 
 
-def test_a_rerun_with_labels_already_present_still_exits_0_and_writes_no_label(tmp_path):
-    """NAME KEPT, CLAIM NARROWED (#1575). A re-run with the labels already present
-    still exits 0 and records, and the ISSUE is still untouched; but the PR is no
-    longer written to zero times -- `qa-pass` is bounced (see the test below). The
-    old name stays because `verify_test_floor.py` reads a rename as a deleted test,
-    which needs a `Test-Count-Drop` ruling on the PR; renaming is a follow-up."""
+def test_a_rerun_with_labels_already_present_still_exits_0_and_records_one_comment(tmp_path):
+    """The PR is bounced (two `pr edit` writes, asserted by
+    test_a_pass_with_qa_pass_already_present_removes_and_re_adds_it); this test pins
+    only exit 0, "recorded", one comment and no issue edit."""
     r, calls, _ = _run(tmp_path, "--sha", HEAD, env_extra={
         "PR_LABELS": "qa-pass,qa:in-cycle", "ISSUE_LABELS": "qa-pass,qa:in-cycle"})
     assert r.returncode == 0, r.stdout + r.stderr
