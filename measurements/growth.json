@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-18T20:53:47Z",
+ "generated_at": "2026-12-18T23:04:10Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-19",
  "today": {
   "growth": 0,
-  "other": 2,
-  "exempt": 0,
+  "other": 5,
+  "exempt": 2,
   "share": 0.0
  },
  "this_week": {
   "growth": 26,
-  "other": 22,
-  "exempt": 0,
-  "share": 0.542
+  "other": 25,
+  "exempt": 2,
+  "share": 0.51
  },
  "this_month": {
   "growth": 61,
-  "other": 90,
-  "exempt": 13,
-  "share": 0.404
+  "other": 93,
+  "exempt": 15,
+  "share": 0.396
  },
  "must_pick_growth": true,
  "days": [
@@ -117,12 +117,77 @@
   {
    "date": "2026-12-19",
    "growth": 0,
-   "other": 2,
-   "exempt": 0,
+   "other": 5,
+   "exempt": 2,
    "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 50403332595,
+   "started": "2026-12-18T22:38:44Z",
+   "issue": 1555,
+   "title": "QA follow-up: minor items from PR #1552",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1966,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 50401915258,
+   "started": "2026-12-18T22:29:29Z",
+   "issue": 925,
+   "title": "[OPS] Peak day used 83% of the Groq daily budget",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 1965,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 50398032956,
+   "started": "2026-12-18T22:04:57Z",
+   "issue": 1959,
+   "title": "QA follow-up: minor items from PR #1954",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 1962,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 50396920825,
+   "started": "2026-12-18T21:58:14Z",
+   "issue": 1934,
+   "title": "QA follow-up: minor items from PR #1931",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1952,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 50386279566,
+   "started": "2026-12-18T20:53:55Z",
+   "issue": 925,
+   "title": "[OPS] Peak day used 83% of the Groq daily budget",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 1965,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 50370394017,
    "started": "2026-12-18T19:21:13Z",
@@ -131,11 +196,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 1962,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 50362327942,
@@ -237,7 +298,7 @@
    "issue": 1934,
    "title": "QA follow-up: minor items from PR #1931",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1952,
    "agents": null
   },
@@ -523,66 +584,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 49496477722,
-   "started": "2026-12-15T08:21:05Z",
-   "issue": 1833,
-   "title": "QA follow-up: minor items from PR #1832",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1890,
-   "agents": null
-  },
-  {
-   "run": 49463215152,
-   "started": "2026-12-15T04:27:45Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1885,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 49452839736,
-   "started": "2026-12-15T03:10:31Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1885,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 49382988190,
-   "started": "2026-12-14T20:17:39Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1882,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 49364555123,
-   "started": "2026-12-14T18:47:45Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1882,
-   "agents": null
   }
  ],
  "goals": {
@@ -970,15 +971,15 @@
   "ga4_sessions_28d": 1114,
   "objective_top5": 1,
   "growth_share_today": 0.0,
-  "growth_share_week": 0.542,
-  "growth_share_month": 0.404
+  "growth_share_week": 0.51,
+  "growth_share_month": 0.396
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-19",
    "progress": 0.0,
-   "detail": "0 of 2 cycles on growth, target 60%",
+   "detail": "0 of 5 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {
@@ -995,7 +996,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.542,
+     "current": 0.51,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

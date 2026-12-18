@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T20:53:14Z",
+  "generated_at": "2026-12-18T23:03:17Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 151,
+  "open": 150,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 57,
+    "UNCLASSIFIED": 56,
     "INFRA": 14,
     "OPS": 12,
     "REDESIGN": 10,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 44,
-    "bug": 37,
+    "bug": 36,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
@@ -42,7 +42,7 @@
     "unset": 88,
     "high": 25,
     "medium": 21,
-    "low": 17
+    "low": 16
   },
   "blocked": 13,
   "rows": [
@@ -56,33 +56,15 @@
       "labels": [
         "bug",
         "priority:low",
-        "provenance:trusted",
-        "needs-evidence"
-      ],
-      "created": "2026-12-18T17:59:28Z",
-      "updated": "2026-12-18T19:36:34Z",
-      "blocked": false,
-      "needs_evidence": true
-    },
-    {
-      "number": 1934,
-      "title": "QA follow-up: minor items from PR #1931",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
         "qa-pass",
         "provenance:trusted",
+        "needs-evidence",
         "qa:in-cycle"
       ],
-      "created": "2026-12-16T19:51:54Z",
-      "updated": "2026-12-18T14:15:26Z",
+      "created": "2026-12-18T17:59:28Z",
+      "updated": "2026-12-18T22:29:02Z",
       "blocked": false,
-      "needs_evidence": false
+      "needs_evidence": true
     },
     {
       "number": 1922,
@@ -387,10 +369,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-11-30T04:53:22Z",
-      "updated": "2026-12-03T14:57:57Z",
+      "updated": "2026-12-18T22:52:55Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -408,7 +391,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-28T18:15:22Z",
-      "updated": "2026-12-10T12:20:25Z",
+      "updated": "2026-12-18T22:52:18Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -422,10 +405,13 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:independent"
       ],
       "created": "2026-11-27T20:01:01Z",
-      "updated": "2026-11-27T20:01:01Z",
+      "updated": "2026-12-18T23:02:32Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1197,10 +1183,13 @@
       "labels": [
         "priority:high",
         "needs-human-review",
-        "chore"
+        "chore",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-11-12T03:59:29Z",
-      "updated": "2026-12-16T05:22:12Z",
+      "updated": "2026-12-18T22:46:59Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1291,7 +1280,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-12-18T17:38:55Z",
+      "updated": "2026-12-18T20:53:21Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2515,9 +2504,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-18T20:53:14Z",
+    "generated_at": "2026-12-18T23:03:17Z",
     "window_days": 28,
-    "open_now": 151,
+    "open_now": 150,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2896,14 +2885,14 @@
       {
         "date": "2026-12-18",
         "opened": 3,
-        "closed": 8,
-        "net": -5,
-        "open_end": 151,
+        "closed": 9,
+        "net": -6,
+        "open_end": 150,
         "opened_by": {
           "loop": 3
         },
         "closed_by": {
-          "close-on-evidence": 7,
+          "close-on-evidence": 8,
           "prioritise": 1
         }
       }
@@ -3891,6 +3880,11 @@
         "closer": "other"
       },
       {
+        "number": 1934,
+        "closed_at": "2026-12-18T22:20:13Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1951,
         "closed_at": "2026-12-18T18:15:26Z",
         "closer": "close-on-evidence"
@@ -3901,14 +3895,14 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 5,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
           "merged": 44,
-          "median_h": 1.0,
-          "p90_h": 2.9,
+          "median_h": 1.1,
+          "p90_h": 3.3,
           "max_h": 55.3,
           "slowest": [
             {
@@ -3927,6 +3921,24 @@
                 },
                 "qa_fails": 0,
                 "pushes": 2
+              }
+            },
+            {
+              "number": 1952,
+              "title": "Pongal/Makar Sankranti 2027: drop unsourced identity claim, reconcile decision record (#19",
+              "author": "claude[bot]",
+              "merged_at": "2026-12-18T22:14:14Z",
+              "hours": 8.1,
+              "why": {
+                "reason": "7.9h waiting for gates to start; 5 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 7.9,
+                  "gates_running": 0.1,
+                  "awaiting_merge": 0.1
+                },
+                "qa_fails": 0,
+                "pushes": 5
               }
             },
             {
@@ -3979,22 +3991,6 @@
                 "qa_fails": 0,
                 "pushes": 4
               }
-            },
-            {
-              "number": 1826,
-              "title": "Gate 7 family C: the Hanuman exemption is a two-sentence shape, not two keywords (closes #",
-              "author": "shubhagya-publisher[bot]",
-              "merged_at": "2026-12-12T04:16:31Z",
-              "hours": 2.9,
-              "why": {
-                "reason": "2.9h waiting for gates to start",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 2.9
-                },
-                "qa_fails": 0,
-                "pushes": 1
-              }
             }
           ],
           "top_reasons": [
@@ -4005,9 +4001,9 @@
           ]
         },
         "28d": {
-          "merged": 215,
+          "merged": 214,
           "median_h": 0.7,
-          "p90_h": 4.7,
+          "p90_h": 4.8,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4284,24 +4280,31 @@
         },
         {
           "date": "2026-12-18",
-          "merged": 8,
+          "merged": 9,
           "median_h": 2.4,
-          "max_h": 4.3
+          "max_h": 8.1
         }
       ],
       "open": [
         {
-          "number": 1952,
-          "title": "Pongal/Makar Sankranti 2027: drop unsourced identity claim, reconcile decision record (#19",
-          "age_h": 6.7,
+          "number": 1962,
+          "title": "#1959: a native form POST's reply page follows the form's own lang field",
+          "age_h": 2.2,
           "waiting_on": "merge",
           "why": null
         },
         {
-          "number": 1962,
-          "title": "#1959: a native form POST's reply page follows the form's own lang field",
-          "age_h": 0.0,
-          "waiting_on": "gates / QA",
+          "number": 1965,
+          "title": "#925: token-ceiling judges one Groq model's day against the per-model TPD",
+          "age_h": 1.1,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 1966,
+          "title": "mutate_behaviour_suite: -h/--help prints usage; unknown flags exit 2 (#1555)",
+          "age_h": 0.1,
+          "waiting_on": "merge",
           "why": null
         }
       ]
