@@ -76,7 +76,9 @@
         {% if lang == 'hi' %}समस्या, सुझाव, या जो भी आपके मन में हो — हम पढ़ते हैं।{% else %}A bug, a feature wish, or any thought — we read every one.{% endif %}
       </p>
 
-      <form id="feedback-form" class="flex flex-col gap-3">
+      {#- #1912: same as the subscribe modal. A native submit must POST to the endpoint the script
+          uses, so feedback text and email never land in a URL. hx-boost off: the script owns submit. -#}
+      <form id="feedback-form" method="post" action="/feedback" hx-boost="false" class="flex flex-col gap-3">
         {#- Type chips — same chip pattern as subscribe modal -#}
         <div>
           <div class="text-xs text-bhagya-muted mb-1.5">
