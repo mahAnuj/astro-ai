@@ -59,7 +59,7 @@ _NEXT_H2 = "<h2>The four days</h2>"
 _MS_IN = ("<p>For the four Tamil days and the Tamil sunset reckoning, read <a href=\"/learn/pongal-2027/\">Pongal "
           "2027</a>.</p>\n\n")
 _REG_DATES = ("dates={2026: \"2026-01-14\", 2027: \"2027-01-15\", 2028: \"2028-01-15\"},\n"
-              "        rule=\"solar — first day of Thai,")
+              "        rule=\"solar — listed by")
 _REG_FAQ1 = "\"a\": \"Thai Pongal 2027 is on Friday, 15 January 2027 (Drik Panchang, New Delhi).\","
 _REG_SEO = ("seo_description=\"Thai Pongal 2027 is on Friday, 15 January (Drik Panchang, New Delhi). The Sun's entry, the "
             "Tamil sunset reckoning and the four days.\",")
@@ -93,7 +93,7 @@ MUTATIONS = [
     ("#1749 pongal-2027: the festival registry row's date moves to 16 January", _FR, _REG_DATES,
          _REG_DATES.replace("2027-01-15", "2027-01-16"), _ROW),
     ("#1749 pongal-2027: the festival registry row's rule is no longer solar", _FR, _REG_DATES,
-         _REG_DATES.replace("solar — first day", "lunar — first day"), _ROW),
+         _REG_DATES.replace("solar — listed", "lunar — listed"), _ROW),
     ("#1749 pongal-2027: the festival registry row's 2026 date moves (the year-blind shadow is pinned)", _FR, _REG_DATES,
          _REG_DATES.replace("2026-01-14", "2026-01-15"), _CARD),
     ("#1749 pongal-2027: the festival registry row's 2028 date moves", _FR, _REG_DATES,
@@ -201,10 +201,10 @@ MUTATIONS = [
          "The Sun&rsquo;s entry, the sunset and the sunrise are this site&rsquo;s own computation, and ", "", _SENT),
     ("#1749 pongal-2027: the closing callout drops the no-meaning disclosure", _T, "It tells no story of the day. ", "", _SENT),
     ("#1749 pongal-2027: the registry's own note is pasted onto the page", _T, "<h2>Makar Sankranti on the same Friday</h2>",
-         "<p>Tamil harvest thanksgiving — new rice is boiled over in the open and offered to the Sun as Uttarayana begins."
+         "<p>Listed by Drik Panchang on Makara Sankranti day."
          "</p>\n\n<h2>Makar Sankranti on the same Friday</h2>", _HYG),
     ("#1749 pongal-2027: the registry's observance copy is pasted onto the page", _T, "<h2>Makar Sankranti on the same Friday</h2>",
-         "<p>Cattle are bathed and garlanded on Mattu Pongal.</p>\n\n<h2>Makar Sankranti on the same Friday</h2>", _HYG),
+         "<p>A Tamil almanac or temple is the place to read one.</p>\n\n<h2>Makar Sankranti on the same Friday</h2>", _HYG),
     ("#1749 pongal-2027: the registry entry's FAQ date moves to 16 January", _R, _REG_FAQ1,
          _REG_FAQ1.replace("15 January", "16 January"), _HYG),
     ("#1749 pongal-2027: the registry entry's SEO description moves the date", _R, _REG_SEO, _REG_SEO.replace("15 January", "16 January"), _HYG),

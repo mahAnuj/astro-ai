@@ -440,7 +440,10 @@ def test_pg_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
             s = " ".join(sentence.lower().split()).strip()
             n_sentences += 1
             assert not s or s not in page, sentence
-    assert n_sentences >= 8
+    # The row was 13 sentences before #1953 removed its unsourced custom lines; it is 5 now (the split also cuts at
+    # ";"). The count only guards a vacuous loop, so it is pinned exactly rather than lowered to a floor: the
+    # per-sentence absence check above is the protection, and a row that grows must be re-read against the page.
+    assert n_sentences == 5, n_sentences
     for word in ("pongalo", "kolam", "jaggery", "surya", "thanksgiving", "sugarcane", "garlanded", "uttarayana"):
         assert word not in page, word
     # The entry stays out of the LLM path: an empty `llm_summary` is what `topic_summaries_for_chart` skips.
@@ -474,7 +477,9 @@ def test_pg_makar_sankranti_page_links_to_this_one_and_the_edge_reaches_the_site
     # The inbound sentence is dateless (only the target's own year), carries no reason, and sits in its own paragraph.
     assert not re.search(r"\d", _MS_INBOUND.replace("2027", "").replace("-", ""))
     assert "because" not in _MS_INBOUND.lower() and "same" not in _MS_INBOUND.lower()
-    assert src.startswith("{# lastmod: 2026-12-16 #}")
+    # The header is sync_learn_lastmod.py's to write and every edit to the host page moves it (#1953 did), so
+    # only its presence on the first line is pinned here, not a date that the next copy fix would break.
+    assert re.match(r"\{# lastmod: \d{4}-\d{2}-\d{2} #\}", src)
     host = client.get("/learn/makar-sankranti-2027/")
     assert host.status_code == 200 and f'href="/learn/{SLUG}/"' in host.text
     r = client.get("/sitemap.xml")
