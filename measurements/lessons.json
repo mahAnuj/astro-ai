@@ -1,25 +1,8 @@
 {
- "generated_at": "2026-12-18T11:53:39Z",
+ "generated_at": "2026-12-18T20:59:35Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1212,
-    "at": "2026-11-18T16:26:41Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1212#issuecomment-6984641750",
-    "summary": "QA: FAIL \u2014 verified at `f71d4db0764933c9168596f783c499664014b470` Earlier FAIL fixed (8/8 tests, pre_qa_check PASS, 7/7 mutation rows RED by hand). New defect: an issue a human reopens is re-closed by the next green run for 14 days, because the only guard is state=OPEN (executed: two runs of the rea",
-    "themes": [
-     "tests",
-     "regression"
-    ]
-   },
-   {
-    "number": 1212,
-    "at": "2026-11-18T18:53:31Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1212#issuecomment-6988357887",
-    "summary": "QA: FAIL \u2014 verified at `e101051062e523fec486d7cc59a5285127ba354a` Earlier FAILs fixed (10/10 tests, pre_qa_check PASS), but f71d4db's 'set -o pipefail' now kills the step silently on any PR with no closing keyword: executed rc=1, no message, nothing closed when the keyword-less own PR is listed firs",
-    "themes": []
-   },
    {
     "number": 1241,
     "at": "2026-11-19T03:56:07Z",
@@ -193,6 +176,13 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/1947#issuecomment-7839538186",
     "summary": "QA: FAIL \u2014 verified at `e82dd8e7d2505e221abe9faa9bfde7ab4b824566` check_rival_report.py exits 0 on a report where every rival page was blocked (12 'Blocked: ... HTTP 404' lines across 4 hosts -> 'ok: 12 rival pages across 4 rivals'). It counts URLs from Blocked: lines and from the 'Do we have it?' c",
     "themes": []
+   },
+   {
+    "number": 1947,
+    "at": "2026-12-18T12:12:53Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1947#issuecomment-7840007324",
+    "summary": "QA: FAIL \u2014 verified at `1a943ba08b899ecc5b31ad691014c7880727da20` Round 1 defect fixed (blocked/foreign/own-URL pages no longer count; all adversarial reports behave, 18 tests pass, 10/10 mutation rows killed). NEW DEFECT: _page_cells treats any row with a cell starting with 'page' as the header, so",
+    "themes": []
    }
   ],
   "reverts": [],
@@ -225,24 +215,10 @@
   ],
   "ops_findings": [
    {
-    "kind": "loop-broken",
-    "level": "red",
-    "title": "rashifal-generate.yml is broken",
-    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
-    "where": "/admin/ops"
-   },
-   {
     "kind": "loop-last-run-failed",
     "level": "amber",
     "title": "agent-design.yml, agent-research.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
-    "where": "/admin/ops"
-   },
-   {
-    "kind": "claude-quota",
-    "level": "red",
-    "title": "Claude weekly quota 2% used",
-    "detail": "Every agent shares one Claude Max subscription. 1 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {
@@ -255,10 +231,10 @@
   ]
  },
  "error_themes": {
-  "regression": 7,
-  "tests": 3,
+  "regression": 6,
   "grounding": 3,
   "i18n": 3,
+  "tests": 2,
   "copy": 1,
   "performance": 1
  },
@@ -628,8 +604,8 @@
   }
  ],
  "outcome_counts": {
-  "OTHER": 14,
   "PENDING": 24,
+  "OTHER": 14,
   "UNSCOREABLE": 3,
   "INCONCLUSIVE": 2,
   "HIT": 3,
@@ -639,11 +615,11 @@
   {
    "number": 1921,
    "title": "discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 week",
-   "state": "open",
+   "state": "closed",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1921",
    "labels": [
     "priority:high",
-    "qa-fail",
+    "qa-pass",
     "provenance:trusted",
     "qa:in-cycle",
     "growth"
@@ -690,11 +666,10 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 7,
+  "comments": 6,
   "reasons": {
-   "already delivered": 3,
-   "other": 2,
-   "fails the evidence check": 1,
+   "already delivered": 4,
+   "other": 1,
    "needs the owner": 1
   },
   "by_issue": [

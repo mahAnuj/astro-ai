@@ -158,6 +158,11 @@ _DELHI = (28.6139, 77.2090)
 # GC_EXTRA bans).
 _GC_SENTENCE = ('For the Chaturthi of the month before, read '
                 '<a href="/learn/ganesh-chaturthi-2027/">Ganesh Chaturthi 2027</a>.')
+# The one outbound sentence to the Navratri 2027 page (#1749 slice 20), dateless and digit-free except that page's own
+# year, with no reason given ("because"). It is stripped from the ban scans by count, as the Ganesh sentence is: it
+# carries an anchor tag and the name of the later page, and one `Ashwina`.
+_NV_SENTENCE = ('For the first tithi of Ashwina&rsquo;s bright fortnight, read '
+                '<a href="/learn/navratri-2027/">Navratri 2027</a>.')
 # The inbound sentence on the Ganesh Chaturthi page.
 _DW_INBOUND = ('For the new moon of the following month, read '
                '<a href="/learn/diwali-2027/">Diwali 2027</a>.')
@@ -500,7 +505,8 @@ def test_dw_the_convention_sentence_is_the_amanta_one_and_gives_no_why(client):
                         "is the same day"):
         assert shukla_form not in text, shukla_form
         assert shukla_form not in _registry_text(), shukla_form
-    assert text.count("Ashwina") == 2 and text.count("Kartika") == 1
+    # The two `Ashwina` of the convention paragraph and the "In short" callout, plus the one in the Navratri sentence.
+    assert text.count("Ashwina") == 2 + 1 and text.count("Kartika") == 1
     assert _registry_text().count("Kartika") == 1
     # The registry entry carries the same two names and no other month.
     for other in ("Bhadrapada", "Margashirsha", "Shravana", "Ashadha", "Vaishakha", "Chaitra", "Phalguna"):
@@ -604,8 +610,8 @@ def test_dw_banned_phrases_are_absent_in_the_registry_entry():
 
 def test_dw_banned_phrases_are_absent_in_the_rendered_article(client):
     raw = _article_element(_page(client))
-    assert raw.count(_GC_SENTENCE) == 1
-    rendered = _scan_text(_html.unescape(_squash(raw.replace(_GC_SENTENCE, ""))))
+    assert raw.count(_GC_SENTENCE) == 1 and raw.count(_NV_SENTENCE) == 1
+    rendered = _scan_text(_html.unescape(_squash(raw.replace(_GC_SENTENCE, "").replace(_NV_SENTENCE, ""))))
     # The exact name is stripped by count, so a stray extra mention cannot hide behind the strip.
     assert rendered.count(NAME) == _NAME_IN_BODY
     scan = rendered.replace(NAME, "")
@@ -622,8 +628,9 @@ def _check_banned(where):
     # Chaturdashi clause and the neighbours sentence carry banned festival and tithi names; "Krishna paksha" carries
     # the banned `krishna`) and the exact festival name; never loosen the regex.
     template = _template_source()
-    assert template.count(_GC_SENTENCE) == 1
-    template_text = _scan_text(_html.unescape(_visible_template_text().replace(_GC_SENTENCE, "")))
+    assert template.count(_GC_SENTENCE) == 1 and template.count(_NV_SENTENCE) == 1
+    template_text = _scan_text(_html.unescape(
+        _visible_template_text().replace(_GC_SENTENCE, "").replace(_NV_SENTENCE, "")))
     assert template_text.count(NAME) == _NAME_IN_BODY
     template_scan = template_text.replace(NAME, "")
     registry_scan = _registry_text().replace(NAME, "")
@@ -750,15 +757,21 @@ def test_dw_faqs_state_the_registry_date_and_the_no_window_answer():
 
 def test_dw_page_links_the_hub_the_panchang_and_ganesh_chaturthi_and_nothing_electional(client):
     html = _article_element(_page(client))
-    for href in ("/festivals", "/panchang", "/learn/ganesh-chaturthi-2027/"):
+    for href in ("/festivals", "/panchang", "/learn/ganesh-chaturthi-2027/", "/learn/navratri-2027/"):
         assert f'href="{href}"' in html
-    # The outbound link is on dateless words, pinned once in the source.
+    # The outbound links are on dateless words, each pinned once in the source.
     assert _template_source().count(_GC_SENTENCE) == 1
     assert not re.search(r"\d", _GC_SENTENCE.replace("2027", "").replace("-", ""))
     assert "because" not in _GC_SENTENCE.lower()
+    assert _template_source().count(_NV_SENTENCE) == 1
+    assert not re.search(r"\d", _NV_SENTENCE.replace("2027", "").replace("-", ""))
+    assert "because" not in _NV_SENTENCE.lower()
+    # It is the last sentence of the closing callout paragraph, after the Ganesh one, and says nothing of a date.
+    assert _template_source().count(_GC_SENTENCE + " " + _NV_SENTENCE + "</p>") == 1
     # Not an electional or a graha page: no finder, no remedies, no Saturn or Mars page, and no link to a
     # neighbouring festival or to the older Diwali muhurat page.
-    assert set(re.findall(r'href="(/[^"]*)"', html)) == {"/festivals", "/panchang", "/learn/ganesh-chaturthi-2027/"}
+    assert set(re.findall(r'href="(/[^"]*)"', html)) == {
+        "/festivals", "/panchang", "/learn/ganesh-chaturthi-2027/", "/learn/navratri-2027/"}
     lowered = html.lower()
     for word in ("vivah", "muhurat", "remed", "saturn", "mars", "manglik", "abujha", "griha", "diwali-muhurat"):
         assert word not in lowered, word

@@ -25,7 +25,7 @@ import time as _time
 from datetime import date
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Form, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from astro_ai import (
     cache,
@@ -61,6 +61,7 @@ from astro_ai.routes.deps import (
     require_admin,
     templates,
 )
+from astro_ai.routes.form_reply import form_reply
 from astro_ai.routes.llm_support import _fire_error_alert, _llm_error_friendly
 from astro_ai.session import load_user
 
@@ -260,12 +261,15 @@ async def subscribe(request: Request,
                     email: str = Form(...),
                     lang: str = Form("en"),
                     city: str = Form(""),
-                    rashi: str = Form("all")) -> JSONResponse:
+                    rashi: str = Form("all")) -> Response:
     """Add an email to the daily-Rashifal subscriber list.
 
-    Called from the modal in _subscribe_modal.html via fetch(). Returns JSON
-    `{ok: true}` on success or `{ok: false, error: "..."}` so the frontend
-    can show inline feedback without a full page reload. The BODY, status and
+    Called from the modal in _subscribe_modal.html via fetch(), which sends
+    `Accept: application/json` and gets JSON `{ok: true}` on success or
+    `{ok: false, error: "..."}` so the frontend can show inline feedback
+    without a full page reload. Any other caller (a native form POST, `*/*`,
+    no Accept) gets an error.html page with the same status (#1951; see
+    routes/form_reply.py). The BODY, status and
     headers are the same for a new and an existing address, and so is the
     TIMING: the welcome email is sent AFTER the response, as a background task
     (#1163). Sending it inline made a new address take ~300-2300 ms against
@@ -298,9 +302,8 @@ async def subscribe(request: Request,
         # subscribe() is not documented to raise, so if it does, something
         # unmodelled broke and we want to hear about it rather than 500 silently.
         _fire_error_alert(request, err, "subscribe")
-        return JSONResponse(
-            {"ok": False, "error": subscribers.STORAGE_FAILURE_MSG}, status_code=400
-        )
+        return form_reply(request, False, title_key="form_error_title",
+                          body=subscribers.STORAGE_FAILURE_MSG, status=400)
     if not ok:
         # A bad email is the user's to fix and must not page anyone; a storage
         # failure is ours and must. Compared against the named constant rather
@@ -312,7 +315,8 @@ async def subscribe(request: Request,
                 RuntimeError(f"subscribers.subscribe could not persist: {msg}"),
                 "subscribe",
             )
-        return JSONResponse({"ok": False, "error": msg}, status_code=400)
+        return form_reply(request, False, title_key="form_error_title",
+                          body=msg, status=400)
     if is_new:
         # AFTER the response, so a new address does not take longer than an
         # existing one (#1163). The sync wrapper runs in the threadpool.
@@ -323,7 +327,9 @@ async def subscribe(request: Request,
         # RuntimeError, so from a threadpool thread the alert would be dropped
         # with nothing logged. It only schedules a task, so it costs ~nothing.
         notify.subscribed(email=email, source=(city or "unknown"), lang=lang)
-    return JSONResponse({"ok": True})
+    # Static copy, the same for a new and an existing address (#1159/#1163).
+    return form_reply(request, True, title_key="form_subscribed_title",
+                      body_key="form_subscribed_body")
 
 
 def _send_welcome_after_response(email: str, lang: str, city: str, rashi: str) -> None:

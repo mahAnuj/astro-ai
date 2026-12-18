@@ -68,7 +68,8 @@ _KEPT = {
         ("capricorn", "uttarayan", "kite", "til"),
         ("capricorn", "uttarayan", "kite", "til"),
     ),
-    "pongal": (None, ("pongalo pongal", "surya"), ()),
+    # No "pongal" entry since #1953: its custom lines (Pongalo, Surya) were unsourced and are gone, so there is
+    # no kept custom to require. tests/test_festival_copy_1953.py asserts the disclosure sentence instead.
 }
 
 

@@ -8,7 +8,12 @@
   <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-2">{{ title }}</h1>
 </header>
 
+{# #1951: opt-in `tone` == 'ok' renders a success box (form replies to a no-JS submit). Whole class strings, never assembled. #}
+{% if tone == 'ok' %}
+<div class="bg-emerald-50 border border-emerald-200 p-6 text-emerald-800 text-sm leading-relaxed" role="status">
+{% else %}
 <div class="bg-rose-50 border border-rose-200 p-6 text-rose-900 text-sm leading-relaxed">
+{% endif %}
   {{ message }}
 </div>
 {# #1416: the failure half of matching_completed. error.html is shared by outlook, panchang,

@@ -9,6 +9,10 @@ harvest, "in which Surya and the cattle are honoured", not "the rain"; the Tamil
 and glossed. nag-panchami and sharad-purnima notes lead with the festival's own name, and llm.py
 builds "Today is {name} -- {note}", so the line said it twice (#1794 item 1).
 
+#1953 later removed the Pongal household-custom lines this docstring describes (no source in knowledge/*.md);
+test_pongal_first_serving_is_labelled_a_household_custom now guards the label and the disclosure
+sentence that replaced them.
+
 A phrase test: it catches only the wordings it names. The Hindi is a plain-language draft that wants
 a Hindi reader; no gate checks Hindi grammar, so only its script and the labels are asserted.
 """
@@ -54,14 +58,16 @@ def test_makar_sankranti_bath_is_labelled_a_tradition():
 
 
 def test_pongal_first_serving_is_labelled_a_household_custom():
+    """#1953: the household-custom lines (first serving to Surya, Pongalo, the Tamil saying) had no source in
+    knowledge/*.md and were removed, so this now guards the label rather than the custom: if the row ever
+    mentions the first serving again it must carry the #1783 label, and the disclosure sentence stays."""
     f = _row("pongal")
-    assert "By household custom the first serving is offered to Surya" in f.observance
-    assert "practice varies" in f.observance
-    assert f.observance.startswith("In many Tamil households new rice")
-    assert ("a thanksgiving for the harvest just taken in, in which Surya and the cattle are honoured"
-            in f.significance)
-    assert ("'Thai pirandhaal vazhi pirakkum', a Tamil saying meaning 'when Thai is born, a way opens', "
-            "is the line the month carries.") in f.significance
+    if "first serving" in f.observance:
+        assert "By household custom" in f.observance and "practice varies" in f.observance
+    assert f.observance == ("This site's corpus has no statement of how Pongal is kept, so no custom is given "
+                            "here; a Tamil almanac or temple is the place to read one.")
+    for gone in ("Surya", "thanksgiving", "Thai pirandhaal"):
+        assert gone not in f.observance + " " + f.significance, gone
 
 
 # The auditor's four note strings, exact: a reword needs a new ruling, not a quiet edit.
@@ -128,9 +134,9 @@ def test_the_makar_sankranti_page_matches_the_registry(client):
     page = html.unescape(r.text)
     assert "an early bath, at a river where one can be reached, and an offering of water to the Sun." in page
     assert "offering of water to the Sun at sunrise" not in page
-    m = re.search(r"By household custom the first serving is offered to Surya[^<]*\.", page)
-    assert m and "banana leaf" in m.group(0)
-    assert "practice varies" not in page.split("By household custom")[0]
+    # #1953: the Pongal household-custom bullet and the Magh Bihu paragraph left the page with the registry lines.
+    for gone in ("By household custom", "Pongalo", "Magh Bihu"):
+        assert gone not in page, gone
 
 
 def test_the_makar_sankranti_template_has_no_sunrise_bath():

@@ -46,6 +46,12 @@ async def admin_feedback(request: Request) -> HTMLResponse:
     )
 
 
+# Exactly the types admin_dashboard.html's `_type_map` renders. `signin` and
+# `natal_snapshot_verdict` are counters with no feed row: unfiltered, they fell through to the
+# template's `•` branch as a raw `{}` bullet and pushed real submissions out of the 10 (#1896).
+_FEED_TYPES = ("form_kundli", "form_ask", "form_matching", "error")
+
+
 @router.get("/admin", response_class=HTMLResponse, dependencies=[Depends(require_admin)])
 async def admin_dashboard(request: Request, days: int = 1) -> HTMLResponse:
     """Admin landing dashboard — cross-cutting metrics from every subsystem.
@@ -82,8 +88,8 @@ async def admin_dashboard(request: Request, days: int = 1) -> HTMLResponse:
     # Event counts per type (form_kundli / form_ask / form_matching / error) —
     # backs the four headline KPI cards.
     event_totals = events.counts_by_type(days=days)
-    # Recent-activity mini-feed: last N events across all types, newest first.
-    recent_events = events.recent(days=days, limit=10)
+    # Recent-activity mini-feed: last N events of the types the template can render, newest first.
+    recent_events = events.recent(types=_FEED_TYPES, days=days, limit=10)
     recent_errors = events.recent(types=["error"], days=days, limit=3)
     return templates.TemplateResponse(
         request, "admin_dashboard.html",

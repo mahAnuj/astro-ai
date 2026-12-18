@@ -578,7 +578,8 @@ def _ask(c, e):
 def _subscribe(c, e):
     # The subscriber's city is a different data class from the birth city (it is
     # sent to Telegram as `source=` by design), so it carries no sentinel here.
-    r = c.post("/subscribe", data={"email": EMAIL, "lang": "en", "city": "Mumbai"})
+    r = c.post("/subscribe", data={"email": EMAIL, "lang": "en", "city": "Mumbai"},
+               headers={"Accept": "application/json"})
     assert r.status_code == 200 and r.json()["ok"] is True
 
 
@@ -589,7 +590,8 @@ def _feedback(c, e):
     # to the forward would otherwise put it in the mail unseen.
     r = c.post("/feedback",
                data={"type": "other", "message": MESSAGE, "email": EMAIL, "page": "/ask"},
-               headers={"Referer": "https://shubhagya.com/ask?q=" + QUESTION.replace(" ", "+")})
+               headers={"Accept": "application/json",
+                        "Referer": "https://shubhagya.com/ask?q=" + QUESTION.replace(" ", "+")})
     assert r.status_code == 200 and r.json()["ok"] is True
 
 
@@ -656,7 +658,8 @@ def _exhausted(c, e):
 @scenario("brevo-fails", expects={"mail": ONE, "blob:subscribers.json": ONE})
 def _brevo_down(c, e):
     e.brevo_status = 500
-    r = c.post("/subscribe", data={"email": EMAIL, "lang": "en", "city": "Mumbai"})
+    r = c.post("/subscribe", data={"email": EMAIL, "lang": "en", "city": "Mumbai"},
+               headers={"Accept": "application/json"})
     assert r.status_code == 200
 
 

@@ -41,7 +41,7 @@
     },
     "pongal": {
       "name_en": "Pongal (Thai Pongal)",
-      "rule": "solar - first day of Thai, the month opening at Makar Sankranti",
+      "rule": "solar - listed by Drik Panchang on Makara Sankranti day",
       "observance_window": "sunrise",
       "tithi_based": false,
       "note": "Drik prints Pongal as 'on Makara Sankranti day' for all three years, so it shares Makar Sankranti's date exactly. This is the shared-date pair Gate 4 exists to prove.",
@@ -340,7 +340,7 @@
     {
       "a": "makar-sankranti", "b": "pongal", "tithis": 0, "min_days": 0, "max_days": 1,
       "same_lunar_month": true,
-      "why": "Thai Pongal is the first day of Thai, the solar month that opens at Makar Sankranti — the same day, or the next when the sankranti moment falls after sunset. Both are solar, so this pair cannot drift apart at all."
+      "why": "Drik Panchang prints Pongal 'on Makara Sankranti day' for 2026, 2027 and 2028. Both are solar, so this pair cannot drift apart."
     },
     {
       "a": "ugadi-gudi-padwa", "b": "ram-navami", "tithis": 8, "min_days": 6, "max_days": 9,

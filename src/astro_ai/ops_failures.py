@@ -377,7 +377,7 @@ def _app_window_text(ops) -> str:
     days = app.get("days") if isinstance(app, dict) else None
     if not _is_int(days) or not days:
         days = ops.get("app_days") if isinstance(ops, dict) else None
-    return f"last {days} days" if _is_int(days) and days else "the selected window"
+    return _window_label(days) if _is_int(days) and days else "the selected window"
 
 
 def _app_error(ops) -> dict:
@@ -391,7 +391,7 @@ def _app_error(ops) -> dict:
     days = app.get("days")
     picked = bool(app.get("day"))
     if picked or days != WINDOW_DAYS:
-        what = "the picked day" if picked else f"{days} days"
+        what = "the picked day" if picked else f"the {_window_label(days)}"
         return _cat(key, label, "not_charted_at_this_window",
                     f"counted over {what} in App health; open window=30 to chart it",
                     source=src, total_text="not charted", link="?tab=monitoring&window=30",

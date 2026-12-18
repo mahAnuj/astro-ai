@@ -3879,6 +3879,34 @@ ARTICLES: tuple[Article, ...] = (
         llm_summary="",
         qa_status="unaudited",
     ),
+    Article(
+        slug="navratri-2027",
+        title="Navratri 2027: Date, and Why the Sunrise Rule Cannot Give It",
+        summary="Navratri 2027 begins on Thursday, 30 September 2027 (Drik Panchang, New Delhi), the Pratipada of Ashwina's bright fortnight. This page states the date, how it is reckoned, and why the sunrise rule does not give it, with no clock time and no window for any rite.",
+        seo_title="Navratri 2027: Date, 30 September",
+        seo_description="Navratri 2027 begins on Thursday, 30 September (Drik Panchang, New Delhi), the Pratipada of Ashwina. How the date is reckoned, and why sunrise cannot give it.",
+        category="Life Questions",
+        hero_image="/static/learn/navratri-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("diwali-2027", "ganesh-chaturthi-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Navratri in 2027?",
+                "a": "Navratri 2027 begins on Thursday, 30 September 2027, as listed by Drik Panchang for New Delhi, which prints the Pratipada as running into early Friday morning. As this page defines it, Navratri begins on the Pratipada of the waxing fortnight of Ashwina. This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
+            },
+            {
+                "q": "Which day is the Pratipada day in 2027, given that no sunrise falls in it?",
+                "a": "Thursday is the date Drik Panchang gives. By this site's ephemeris the Pratipada begins on Thursday morning, after sunrise, and ends early on Friday morning, before sunrise (computed here, not taken from Drik Panchang), so no sunrise falls within it: the tithi at Thursday's sunrise is Amavasya and at Friday's it is Dwitiya. Counting the tithi that is running at sunrise gives the Pratipada to no day, and this page does not choose a day by a rule of its own. This site's reference defines a day as running from sunrise to sunset, and Thursday is the only day whose daytime the Pratipada touches. It does not say what rule Drik Panchang applies.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time and no time window for any rite, says nothing of what the day is good for or what keeping it achieves, and tells no story of it, because this site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Pratipada start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
 )
 
 

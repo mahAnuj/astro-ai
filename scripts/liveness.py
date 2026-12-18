@@ -286,14 +286,16 @@ def find(gh: Runner, repo: str, now: datetime, authors: set[str],
 
 
 def dispatch_merge_sweep(gh: Runner, repo: str) -> None:
-    """Start one `agent-merge` sweep for the PRs `ready-unmerged` named (#1759).
+    """Start one `agent-merge` sweep for the PRs `find()` put in `due` (#1759, #1828).
 
     The sweep re-reads every merge condition from the API, so this cannot merge
     anything the cron would have refused; it only removes the wait. Same command
     as chief_clear.dispatch_sweep (#759), plus a guard that one does not need:
     this runs every hour while a PR stays stuck, so it must not cancel a sweep
-    that is already waiting (see PENDING). Warning-only throughout: the findings
-    are already written and still fail the run, which is what files the issue.
+    that is already waiting (see PENDING). Warning-only throughout, because a
+    failed dispatch must never turn a clean run red or lose a finding: a sweep
+    may go out with no finding behind it (exit 0), and the next scheduled sweep
+    covers a failed dispatch.
     """
     try:
         runs = _json(gh, f"repos/{repo}/actions/workflows/{AGENT_MERGE}/runs?per_page=20")
@@ -308,8 +310,8 @@ def dispatch_merge_sweep(gh: Runner, repo: str) -> None:
     try:
         gh(["workflow", "run", AGENT_MERGE, "--repo", repo, "--ref", "main"])
     except _GH_ERRORS as exc:
-        print(f"::warning::ready PR(s) found, but could not dispatch agent-merge ({exc}); "
-              f"the next scheduled sweep will reach them")
+        print(f"::warning::could not dispatch agent-merge ({exc}); "
+              f"the next scheduled sweep will reach the ready PR(s)")
     else:
         print("dispatched one agent-merge sweep for the ready PR(s)")
 

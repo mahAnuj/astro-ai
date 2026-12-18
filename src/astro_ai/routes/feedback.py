@@ -16,9 +16,10 @@ import logging
 import os
 
 from fastapi import APIRouter, Form, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import Response
 
 from astro_ai import email_sender, feedback, notify
+from astro_ai.routes.form_reply import form_reply
 
 router = APIRouter()
 
@@ -31,12 +32,14 @@ async def submit_feedback(
     message: str = Form(""),
     email: str = Form(""),
     page: str = Form(""),
-) -> JSONResponse:
+) -> Response:
     """Persist a feedback entry to GCS + notify admin via email.
 
-    Called from the floating feedback widget via fetch(). Returns JSON
-    `{ok: true}` on success or `{ok: false, error: ...}` for inline
-    error display in the modal.
+    Called from the floating feedback widget via fetch(), which sends
+    `Accept: application/json` and gets JSON `{ok: true}` on success or
+    `{ok: false, error: ...}` for inline error display in the modal. Any other
+    caller (a native form POST, `*/*`, no Accept) gets an error.html page with
+    the same status (#1951; see routes/form_reply.py).
     """
     user_agent = request.headers.get("user-agent", "")
     ok, msg, entry = feedback.add(
@@ -44,7 +47,8 @@ async def submit_feedback(
         page=page, user_agent=user_agent,
     )
     if not ok:
-        return JSONResponse({"ok": False, "error": msg}, status_code=400)
+        return form_reply(request, False, title_key="form_error_title",
+                          body=msg, status=400)
 
     # Telegram alert for the owner — feedback should never sit unread.
     try:
@@ -129,4 +133,5 @@ async def submit_feedback(
     except Exception as err:
         logging.getLogger(__name__).warning("admin feedback notification failed: %s", err)
 
-    return JSONResponse({"ok": True})
+    return form_reply(request, True, title_key="form_feedback_thanks_title",
+                      body_key="form_feedback_thanks_body")
