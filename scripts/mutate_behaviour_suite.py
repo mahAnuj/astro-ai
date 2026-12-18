@@ -18,6 +18,8 @@ those differ: the `del` race is caught by a static guard in a different test
 from the concurrency one.
 
     uv run python scripts/mutate_behaviour_suite.py     # exit 1 if any escapes
+    uv run python scripts/mutate_behaviour_suite.py -h  # usage, exit 0 (the flags below)
+    ... [--preflight-only] [--changed-since BASE] [--shard I/N]
 """
 import concurrent.futures
 import threading
@@ -30,6 +32,42 @@ import signal
 import subprocess
 import sys
 import tempfile
+
+# #1555: -h/--help used to be ignored, so asking for usage started the ~55-minute sweep. This
+# module has no __main__ guard (importing it runs the sweep), so argv is the only way in and the
+# check has to sit here, before the table and the sandbox. Hand-written like the `--shard` check
+# below, not argparse: an unknown flag must exit 2 and the sweep's own output stays untouched.
+_FLAGS = {
+    "--preflight-only": (False, "check every anchor resolves, then exit without running the sweep"),
+    "--changed-since": (True, "BASE: run only rows whose mutated file or named test's file changed "
+                              "since BASE (PR-only narrowing)"),
+    "--shard": (True, "I/N: run every N-th row, 0 <= I < N"),
+    "-h": (False, "print this usage and exit 0"),
+    "--help": (False, "print this usage and exit 0"),
+}
+
+
+def _usage() -> str:
+    _lines = ["usage: mutate_behaviour_suite.py [--preflight-only] [--changed-since BASE] "
+              "[--shard I/N]", ""]
+    _lines += [f"  {_f:<18} {_h}" for _f, (_v, _h) in _FLAGS.items()]
+    return "\n".join(_lines)
+
+
+_tokens = sys.argv[1:]
+if "-h" in _tokens or "--help" in _tokens:
+    print(_usage())
+    raise SystemExit(0)
+_k = 0
+while _k < len(_tokens):
+    # A value flag consumes the next token whatever it is; `--shard=0/4`, a stray positional and
+    # a value flag with no value are all errors rather than a silently full sweep.
+    if _tokens[_k] not in _FLAGS or (_FLAGS[_tokens[_k]][0] and _k + 1 >= len(_tokens)):
+        print(f"mutate_behaviour_suite.py: unrecognised or incomplete argument {_tokens[_k]!r}",
+              file=sys.stderr)
+        print(_usage(), file=sys.stderr)
+        raise SystemExit(2)
+    _k += 2 if _FLAGS[_tokens[_k]][0] else 1
 
 # Run as `python scripts/mutate_behaviour_suite.py`, so scripts/ is sys.path[0] (#1668).
 from mutation_control_report import control_failure_report
