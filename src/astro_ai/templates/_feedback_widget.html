@@ -209,7 +209,7 @@
       // Page URL helps us route bug reports (which page was the user on?).
       data.append('page', location.pathname);
 
-      fetch('/feedback', { method: 'POST', body: data })
+      fetch('/feedback', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (j.ok) {
