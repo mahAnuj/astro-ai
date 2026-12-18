@@ -1,25 +1,8 @@
 {
- "generated_at": "2026-12-18T15:53:38Z",
+ "generated_at": "2026-12-18T20:59:35Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1212,
-    "at": "2026-11-18T16:26:41Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1212#issuecomment-6984641750",
-    "summary": "QA: FAIL \u2014 verified at `f71d4db0764933c9168596f783c499664014b470` Earlier FAIL fixed (8/8 tests, pre_qa_check PASS, 7/7 mutation rows RED by hand). New defect: an issue a human reopens is re-closed by the next green run for 14 days, because the only guard is state=OPEN (executed: two runs of the rea",
-    "themes": [
-     "tests",
-     "regression"
-    ]
-   },
-   {
-    "number": 1212,
-    "at": "2026-11-18T18:53:31Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1212#issuecomment-6988357887",
-    "summary": "QA: FAIL \u2014 verified at `e101051062e523fec486d7cc59a5285127ba354a` Earlier FAILs fixed (10/10 tests, pre_qa_check PASS), but f71d4db's 'set -o pipefail' now kills the step silently on any PR with no closing keyword: executed rc=1, no message, nothing closed when the keyword-less own PR is listed firs",
-    "themes": []
-   },
    {
     "number": 1241,
     "at": "2026-11-19T03:56:07Z",
@@ -248,10 +231,10 @@
   ]
  },
  "error_themes": {
-  "regression": 7,
-  "tests": 3,
+  "regression": 6,
   "grounding": 3,
   "i18n": 3,
+  "tests": 2,
   "copy": 1,
   "performance": 1
  },
@@ -685,8 +668,7 @@
   "window_days": 7,
   "comments": 6,
   "reasons": {
-   "already delivered": 3,
-   "fails the evidence check": 1,
+   "already delivered": 4,
    "other": 1,
    "needs the owner": 1
   },

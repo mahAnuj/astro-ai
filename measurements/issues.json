@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T15:45:55Z",
+  "generated_at": "2026-12-18T20:53:14Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 155,
+  "open": 151,
   "with_ask": 41,
   "by_area": {
-    "UNCLASSIFIED": 61,
+    "UNCLASSIFIED": 57,
     "INFRA": 14,
     "OPS": 12,
     "REDESIGN": 10,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 44,
-    "bug": 41,
+    "bug": 37,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
@@ -41,30 +41,14 @@
   "by_priority": {
     "unset": 88,
     "high": 25,
-    "low": 21,
-    "medium": 21
+    "medium": 21,
+    "low": 17
   },
   "blocked": 13,
   "rows": [
     {
-      "number": 1953,
-      "title": "Makar Sankranti / Pongal: unsourced Thai-month, identity and custom wording remains in the registry, its expected-dates file and the host page",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low"
-      ],
-      "created": "2026-12-18T14:15:25Z",
-      "updated": "2026-12-18T14:15:25Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1951,
-      "title": "QA follow-up: minor items from PR #1949",
+      "number": 1959,
+      "title": "QA follow-up: minor items from PR #1954",
       "ask": "",
       "area": "UNCLASSIFIED",
       "type": "bug",
@@ -72,13 +56,13 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa",
-        "provenance:trusted"
+        "provenance:trusted",
+        "needs-evidence"
       ],
-      "created": "2026-12-18T13:28:46Z",
-      "updated": "2026-12-18T14:24:15Z",
+      "created": "2026-12-18T17:59:28Z",
+      "updated": "2026-12-18T19:36:34Z",
       "blocked": false,
-      "needs_evidence": false
+      "needs_evidence": true
     },
     {
       "number": 1934,
@@ -154,23 +138,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1896,
-      "title": "QA follow-up: minor items from PR #1893",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-12-15T13:05:01Z",
-      "updated": "2026-12-15T13:05:06Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1895,
       "title": "QA follow-up: wire scripts/collect_signins.py into agent-measure (owner act: workflow edit), PR #1893 / #1861",
       "ask": "",
@@ -184,23 +151,6 @@
       ],
       "created": "2026-12-15T13:04:53Z",
       "updated": "2026-12-15T13:04:53Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1892,
-      "title": "QA follow-up: minor items from PR #1890",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-12-15T10:09:59Z",
-      "updated": "2026-12-15T10:09:59Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -238,23 +188,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1831,
-      "title": "QA follow-up: minor items from PR #1830",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-12-12T04:06:13Z",
-      "updated": "2026-12-12T04:06:19Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1807,
       "title": "QA follow-up: minor items from PR #1806",
       "ask": "",
@@ -284,10 +217,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-12-10T10:10:34Z",
-      "updated": "2026-12-10T10:11:11Z",
+      "updated": "2026-12-18T18:14:02Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -811,7 +745,7 @@
         "chore"
       ],
       "created": "2026-11-21T11:29:41Z",
-      "updated": "2026-12-14T02:58:29Z",
+      "updated": "2026-12-18T20:38:05Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1219,7 +1153,7 @@
         "chore"
       ],
       "created": "2026-11-13T03:30:48Z",
-      "updated": "2026-12-15T12:50:13Z",
+      "updated": "2026-12-18T17:38:53Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1357,7 +1291,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-12-18T15:37:58Z",
+      "updated": "2026-12-18T17:38:55Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2581,9 +2515,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-18T15:45:55Z",
+    "generated_at": "2026-12-18T20:53:14Z",
     "window_days": 28,
-    "open_now": 155,
+    "open_now": 151,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2961,15 +2895,15 @@
       },
       {
         "date": "2026-12-18",
-        "opened": 2,
-        "closed": 3,
-        "net": -1,
-        "open_end": 155,
+        "opened": 3,
+        "closed": 8,
+        "net": -5,
+        "open_end": 151,
         "opened_by": {
-          "loop": 2
+          "loop": 3
         },
         "closed_by": {
-          "close-on-evidence": 2,
+          "close-on-evidence": 7,
           "prioritise": 1
         }
       }
@@ -3837,6 +3771,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1831,
+        "closed_at": "2026-12-18T19:50:20Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1833,
         "closed_at": "2026-12-15T10:20:28Z",
         "closer": "other"
@@ -3897,6 +3836,16 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1892,
+        "closed_at": "2026-12-18T18:52:23Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1896,
+        "closed_at": "2026-12-18T17:55:28Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1897,
         "closed_at": "2026-12-15T15:36:43Z",
         "closer": "main-red-report"
@@ -3940,16 +3889,26 @@
         "number": 1928,
         "closed_at": "2026-12-16T14:51:01Z",
         "closer": "other"
+      },
+      {
+        "number": 1951,
+        "closed_at": "2026-12-18T18:15:26Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1953,
+        "closed_at": "2026-12-18T18:16:16Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 2,
+    "timelines_read": 5,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 42,
-          "median_h": 1.2,
-          "p90_h": 4.3,
+          "merged": 44,
+          "median_h": 1.0,
+          "p90_h": 2.9,
           "max_h": 55.3,
           "slowest": [
             {
@@ -3968,38 +3927,6 @@
                 },
                 "qa_fails": 0,
                 "pushes": 2
-              }
-            },
-            {
-              "number": 1816,
-              "title": "Festival copy follow-up: raksha window follows the sunrise rule, pind daan and Nag Pancham",
-              "author": "shubhagya-publisher[bot]",
-              "merged_at": "2026-12-11T20:23:03Z",
-              "hours": 8.5,
-              "why": {
-                "reason": "8.5h waiting for gates to start",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 8.5
-                },
-                "qa_fails": 0,
-                "pushes": 1
-              }
-            },
-            {
-              "number": 1817,
-              "title": "Festival copy slice 5: Makar Sankranti and Pongal lose the time and rite, two notes stop r",
-              "author": "shubhagya-publisher[bot]",
-              "merged_at": "2026-12-11T20:23:31Z",
-              "hours": 6.9,
-              "why": {
-                "reason": "6.9h waiting for gates to start",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 6.9
-                },
-                "qa_fails": 0,
-                "pushes": 1
               }
             },
             {
@@ -4035,6 +3962,38 @@
                 },
                 "qa_fails": 2,
                 "pushes": 4
+              }
+            },
+            {
+              "number": 1948,
+              "title": "partial/1749 navratri 2027",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-18T13:40:56Z",
+              "hours": 3.3,
+              "why": {
+                "reason": "3.3h waiting for gates to start; 4 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 3.3
+                },
+                "qa_fails": 0,
+                "pushes": 4
+              }
+            },
+            {
+              "number": 1826,
+              "title": "Gate 7 family C: the Hanuman exemption is a two-sentence shape, not two keywords (closes #",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-12T04:16:31Z",
+              "hours": 2.9,
+              "why": {
+                "reason": "2.9h waiting for gates to start",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 2.9
+                },
+                "qa_fails": 0,
+                "pushes": 1
               }
             }
           ],
@@ -4325,8 +4284,8 @@
         },
         {
           "date": "2026-12-18",
-          "merged": 3,
-          "median_h": 3.3,
+          "merged": 8,
+          "median_h": 2.4,
           "max_h": 4.3
         }
       ],
@@ -4334,13 +4293,13 @@
         {
           "number": 1952,
           "title": "Pongal/Makar Sankranti 2027: drop unsourced identity claim, reconcile decision record (#19",
-          "age_h": 1.6,
+          "age_h": 6.7,
           "waiting_on": "merge",
           "why": null
         },
         {
-          "number": 1954,
-          "title": "issue/1951 form reply html",
+          "number": 1962,
+          "title": "#1959: a native form POST's reply page follows the form's own lang field",
           "age_h": 0.0,
           "waiting_on": "gates / QA",
           "why": null
