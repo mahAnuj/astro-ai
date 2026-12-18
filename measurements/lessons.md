@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-18T11:53:39Z)
+# Lessons — last 30 days (generated 2026-12-18T16:01:53Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -17,20 +17,18 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-7 stand-down comments; reasons: already delivered 3, other 2, fails the evidence check 1, needs the owner 1
+6 stand-down comments; reasons: already delivered 3, fails the evidence check 1, other 1, needs the owner 1
 - #1133: 3 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 23
+- QA FAIL verdicts: 24
 - reverted commits on main: 0
 - failed verify-production runs: 5
-- ops findings now: 4
-  - [red] loop-broken: rashifal-generate.yml is broken
+- ops findings now: 2
   - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
-  - [red] claude-quota: Claude weekly quota 2% used
   - [amber] token-ceiling: Peak day used 86% of the Groq daily budget
 
 ## Our outcomes (analyst verdicts, latest per issue)
@@ -92,7 +90,7 @@ A MISS is the most useful line here: before proposing work of the same kind, say
 
 ## Competitor patterns
 
-- #1921 [open] discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 week
 - #1920 [open] seo: no public Rashifal / Horoscope 2027 — AstroSage has 'Horoscope 2027' live; per-Moon-sign yearly
+- #1921 [closed] discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 week
 - #1639 [closed] seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c
 - #835 [closed] SEO debilitated-sun-career: 480 impressions on 'which sign' questions, 0 clicks — answer-first FAQ +

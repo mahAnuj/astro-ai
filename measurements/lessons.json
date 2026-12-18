@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T11:53:39Z",
+ "generated_at": "2026-12-18T16:01:53Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -193,6 +193,13 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/1947#issuecomment-7839538186",
     "summary": "QA: FAIL \u2014 verified at `e82dd8e7d2505e221abe9faa9bfde7ab4b824566` check_rival_report.py exits 0 on a report where every rival page was blocked (12 'Blocked: ... HTTP 404' lines across 4 hosts -> 'ok: 12 rival pages across 4 rivals'). It counts URLs from Blocked: lines and from the 'Do we have it?' c",
     "themes": []
+   },
+   {
+    "number": 1947,
+    "at": "2026-12-18T12:12:53Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1947#issuecomment-7840007324",
+    "summary": "QA: FAIL \u2014 verified at `1a943ba08b899ecc5b31ad691014c7880727da20` Round 1 defect fixed (blocked/foreign/own-URL pages no longer count; all adversarial reports behave, 18 tests pass, 10/10 mutation rows killed). NEW DEFECT: _page_cells treats any row with a cell starting with 'page' as the header, so",
+    "themes": []
    }
   ],
   "reverts": [],
@@ -225,24 +232,10 @@
   ],
   "ops_findings": [
    {
-    "kind": "loop-broken",
-    "level": "red",
-    "title": "rashifal-generate.yml is broken",
-    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
-    "where": "/admin/ops"
-   },
-   {
     "kind": "loop-last-run-failed",
     "level": "amber",
     "title": "agent-design.yml, agent-research.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
-    "where": "/admin/ops"
-   },
-   {
-    "kind": "claude-quota",
-    "level": "red",
-    "title": "Claude weekly quota 2% used",
-    "detail": "Every agent shares one Claude Max subscription. 1 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {
@@ -628,8 +621,8 @@
   }
  ],
  "outcome_counts": {
-  "OTHER": 14,
   "PENDING": 24,
+  "OTHER": 14,
   "UNSCOREABLE": 3,
   "INCONCLUSIVE": 2,
   "HIT": 3,
@@ -639,11 +632,11 @@
   {
    "number": 1921,
    "title": "discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 week",
-   "state": "open",
+   "state": "closed",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1921",
    "labels": [
     "priority:high",
-    "qa-fail",
+    "qa-pass",
     "provenance:trusted",
     "qa:in-cycle",
     "growth"
@@ -690,11 +683,11 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 7,
+  "comments": 6,
   "reasons": {
    "already delivered": 3,
-   "other": 2,
    "fails the evidence check": 1,
+   "other": 1,
    "needs the owner": 1
   },
   "by_issue": [
