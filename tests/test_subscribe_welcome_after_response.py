@@ -36,6 +36,7 @@ from astro_ai.routes import subscribe as subscribe_routes
 
 EXISTING = "present@example.com"
 NEW = "arrival@example.com"
+JSON = {"Accept": "application/json"}  # #1951: only a caller asking for JSON gets JSON
 
 # Generous: only the inline (broken) variant ever waits for it.
 _STUB_TIMEOUT_S = 3.0
@@ -99,7 +100,7 @@ def test_the_welcome_email_is_sent_after_the_response_not_inside_it(blob, monkey
     monkeypatch.setattr(notify, "subscribed", lambda **k: None)
     spy = _Spy(app, release, finished)
 
-    r = TestClient(spy).post("/subscribe", data={"email": NEW})
+    r = TestClient(spy).post("/subscribe", data={"email": NEW}, headers=JSON)
 
     assert r.status_code == 200 and r.json() == {"ok": True}
     assert spy.finished_when_body_sent is False, (
@@ -117,8 +118,8 @@ def test_an_existing_address_sends_no_welcome_and_returns_the_same_body(blob, mo
     monkeypatch.setattr(notify, "subscribed", lambda **k: None)
     client = TestClient(app)
 
-    existing = client.post("/subscribe", data={"email": EXISTING})
-    fresh = client.post("/subscribe", data={"email": NEW})
+    existing = client.post("/subscribe", data={"email": EXISTING}, headers=JSON)
+    fresh = client.post("/subscribe", data={"email": NEW}, headers=JSON)
 
     assert calls == [NEW], "welcome must go to the new address exactly once, never the existing one"
     assert (existing.status_code, existing.text) == (fresh.status_code, fresh.text)
@@ -131,7 +132,7 @@ def test_an_invalid_email_sends_no_welcome(blob, monkeypatch):
                         lambda *a, **k: calls.append(a[0]) or True)
     monkeypatch.setattr(notify, "subscribed", lambda **k: None)
 
-    r = TestClient(app).post("/subscribe", data={"email": "not-an-email"})
+    r = TestClient(app).post("/subscribe", data={"email": "not-an-email"}, headers=JSON)
 
     assert r.status_code == 400 and r.json()["ok"] is False
     assert calls == []
@@ -154,8 +155,8 @@ def test_the_telegram_alert_is_raised_on_the_event_loop_not_a_worker_thread(blob
     monkeypatch.setattr(subscribe_routes, "_send_welcome_email", lambda *a, **k: True)
     monkeypatch.setattr(notify, "subscribed", spy_subscribed)
 
-    TestClient(app).post("/subscribe", data={"email": NEW})
-    TestClient(app).post("/subscribe", data={"email": EXISTING})
+    TestClient(app).post("/subscribe", data={"email": NEW}, headers=JSON)
+    TestClient(app).post("/subscribe", data={"email": EXISTING}, headers=JSON)
 
     assert seen == [(True, NEW)], (
         "notify.subscribed must be called once, for the new address only, with a "
@@ -170,7 +171,7 @@ def test_a_failed_welcome_is_logged_and_does_not_break_the_response(blob, monkey
     monkeypatch.setattr(notify, "subscribed", lambda **k: None)
 
     with caplog.at_level(logging.WARNING, logger=subscribe_routes.__name__):
-        r = TestClient(app).post("/subscribe", data={"email": NEW})
+        r = TestClient(app).post("/subscribe", data={"email": NEW}, headers=JSON)
 
     assert r.status_code == 200 and r.json() == {"ok": True}
     msgs = [rec.getMessage() for rec in caplog.records]

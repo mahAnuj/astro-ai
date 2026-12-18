@@ -603,6 +603,13 @@ _EN: Final[dict[str, str]] = {
     "rashifal_unknown_title": "Unknown rashi",
     "rashifal_unknown_msg":   "That is not one of the 12 rashis. Try /rashifal to pick your Moon sign.",
     "error_back_to_form": "Back to the form",
+    # #1951: the page a native (no-script) form POST lands on, instead of bare JSON.
+    # Static on purpose -- identical for a new and an existing address (#1159/#1163).
+    "form_subscribed_title": "You're subscribed",
+    "form_subscribed_body":  "Thank you. Your email is on the daily Rashifal list. You can leave it any time from the link in each email.",
+    "form_feedback_thanks_title": "Thank you for your feedback",
+    "form_feedback_thanks_body":  "We have received your message.",
+    "form_error_title": "That did not go through",
     # The 413 path, added on main while #124 was in flight. Localised here
     # rather than left English, for the same reason as llm_busy_*: a /hi/ URL
     # serving this page is a Hindi URL serving English.
@@ -1130,6 +1137,12 @@ _HI: Final[dict[str, str]] = {
     "rashifal_unknown_title": "अज्ञात राशि",
     "rashifal_unknown_msg":   "यह 12 राशियों में से नहीं है। अपनी चंद्र राशि चुनने के लिए /hi/rashifal देखें।",
     "error_back_to_form": "फ़ॉर्म पर वापस जाएँ",
+    # COMPOSED, not harvested — for the native-reader list (#1951). Repo words: राशिफल, सदस्य, संदेश.
+    "form_subscribed_title": "आप सदस्य बन गए हैं",
+    "form_subscribed_body":  "धन्यवाद। आपका ईमेल दैनिक राशिफल की सूची में है। हर ईमेल में दिए गए लिंक से आप कभी भी सदस्यता छोड़ सकते हैं।",
+    "form_feedback_thanks_title": "आपके सुझाव के लिए धन्यवाद",
+    "form_feedback_thanks_body":  "हमें आपका संदेश मिल गया है।",
+    "form_error_title": "यह नहीं हो सका",
     # COMPOSED, not harvested — add to the list a native reader should check.
     "llm_too_large_title": "हम यह कुंडली तैयार नहीं कर सके",
     "llm_too_large_msg":   "\U0001F64F इस कुंडली में कुछ ऐसा है जिससे पठन इस समय हमारे लिए बहुत बड़ा हो गया। यह हमारी ओर की समस्या है, आपकी नहीं, और दोबारा भेजने से यह नहीं बदलेगी — हमें सूचना मिल चुकी है और हम इसे देख रहे हैं। कृपया आज कुछ समय बाद फिर प्रयास करें।",

@@ -44,7 +44,8 @@ def _submit(monkeypatch, sent, **fields):
     import asyncio
 
     class _Req:
-        headers: dict = {}
+        # The in-page fetch asks for JSON (#1951); a bare dict has no `.state` for the HTML path.
+        headers: dict = {"accept": "application/json"}
 
     asyncio.get_event_loop_policy().new_event_loop().run_until_complete(
         feedback_route.submit_feedback(_Req(), **{
@@ -91,7 +92,8 @@ def test_storage_keeps_the_raw_text(monkeypatch, sent):
     import asyncio
 
     class _Req:
-        headers: dict = {}
+        # The in-page fetch asks for JSON (#1951); a bare dict has no `.state` for the HTML path.
+        headers: dict = {"accept": "application/json"}
 
     asyncio.get_event_loop_policy().new_event_loop().run_until_complete(
         feedback_route.submit_feedback(_Req(), feedback_type="problem", message=PAYLOAD,

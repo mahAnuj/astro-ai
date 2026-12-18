@@ -79,7 +79,8 @@ def _lookup(client, email):
 
 
 def _sub(client, email, **form):
-    return client.post("/subscribe", data={"email": email, **form})
+    return client.post("/subscribe", data={"email": email, **form},
+                       headers={"Accept": "application/json"})
 
 
 # --- a, d: the oracle ----------------------------------------------------------
