@@ -1,28 +1,8 @@
 {
- "generated_at": "2026-12-18T04:42:17Z",
+ "generated_at": "2026-12-18T11:53:39Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1212,
-    "at": "2026-11-18T04:50:27Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1212#issuecomment-6969400116",
-    "summary": "QA: FAIL \u2014 verified at `e7f5b8db6aa66ceaf09de370906855dd08b2b258` Gates, tests and the new list-of-issues case pass, but e7f5b8d fixes none of the earlier FAIL: a failed PR listing still exits 0 (executed, rc=0), and per_page=100 with no pagination still examines 100 of 190 merged PRs in 7 days; pat",
-    "themes": [
-     "tests",
-     "regression"
-    ]
-   },
-   {
-    "number": 1212,
-    "at": "2026-11-18T05:13:56Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1212#issuecomment-6969768796",
-    "summary": "QA: FAIL \u2014 verified at `349a6e81605a9bacaa8f266ee325a2d6b3d2e531` Pagination and call volume fixed, tests pass, but a failed PR listing still exits 0 (executed: 403 on pulls?state=closed gives rc=0 and 'no PR in the last 14 days'; old code exited 1); a failed open-issues listing also degrades silent",
-    "themes": [
-     "tests",
-     "regression"
-    ]
-   },
    {
     "number": 1212,
     "at": "2026-11-18T16:26:41Z",
@@ -39,22 +19,6 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/1212#issuecomment-6988357887",
     "summary": "QA: FAIL \u2014 verified at `e101051062e523fec486d7cc59a5285127ba354a` Earlier FAILs fixed (10/10 tests, pre_qa_check PASS), but f71d4db's 'set -o pipefail' now kills the step silently on any PR with no closing keyword: executed rc=1, no message, nothing closed when the keyword-less own PR is listed firs",
     "themes": []
-   },
-   {
-    "number": 1210,
-    "at": "2026-11-18T05:58:14Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1210#issuecomment-6970481405",
-    "summary": "QA: FAIL \u2014 verified at `459c0b3789442d5feddd9ff0235f72e0982f6e20` qa:in-cycle. Tests 54 new pass, full suite 5346 pass, 27/27 new mutation rows red in scoped run, shallow-clone and 429/quota behaviour verified by execution. DEFECT 1: docs/decisions/2026-11-18-index-status-collector.md says the /admi",
-    "themes": []
-   },
-   {
-    "number": 1210,
-    "at": "2026-11-18T06:14:29Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1210#issuecomment-6970755601",
-    "summary": "QA: FAIL \u2014 verified at `feba54dce661ddb20cb6701be7da2456808e0b31` qa:in-cycle. Round-1 findings all fixed and verified by execution (same_site filter incl. all-off-site exit 1, limit-urls after filter; panel wording for partial/complete/non-empty; 58 new tests, full suite 5350 green, floor 3498>=345",
-    "themes": [
-     "tokens"
-    ]
    },
    {
     "number": 1241,
@@ -222,6 +186,13 @@
      "tests",
      "regression"
     ]
+   },
+   {
+    "number": 1947,
+    "at": "2026-12-18T11:51:33Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1947#issuecomment-7839538186",
+    "summary": "QA: FAIL \u2014 verified at `e82dd8e7d2505e221abe9faa9bfde7ab4b824566` check_rival_report.py exits 0 on a report where every rival page was blocked (12 'Blocked: ... HTTP 404' lines across 4 hosts -> 'ok: 12 rival pages across 4 rivals'). It counts URLs from Blocked: lines and from the 'Do we have it?' c",
+    "themes": []
    }
   ],
   "reverts": [],
@@ -256,22 +227,22 @@
    {
     "kind": "loop-broken",
     "level": "red",
-    "title": "agent-work.yml is broken",
+    "title": "rashifal-generate.yml is broken",
     "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
     "where": "/admin/ops"
    },
    {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-design.yml, agent-research.yml, rashifal-generate.yml: last run failed",
+    "title": "agent-design.yml, agent-research.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    },
    {
     "kind": "claude-quota",
     "level": "red",
-    "title": "Claude weekly quota 100% used",
-    "detail": "Every agent shares one Claude Max subscription. 4 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "title": "Claude weekly quota 2% used",
+    "detail": "Every agent shares one Claude Max subscription. 1 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {
@@ -284,11 +255,10 @@
   ]
  },
  "error_themes": {
-  "regression": 9,
-  "tests": 5,
+  "regression": 7,
+  "tests": 3,
   "grounding": 3,
   "i18n": 3,
-  "tokens": 1,
   "copy": 1,
   "performance": 1
  },
@@ -658,8 +628,8 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 24,
   "OTHER": 14,
+  "PENDING": 24,
   "UNSCOREABLE": 3,
   "INCONCLUSIVE": 2,
   "HIT": 3,
@@ -673,7 +643,9 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1921",
    "labels": [
     "priority:high",
+    "qa-fail",
     "provenance:trusted",
+    "qa:in-cycle",
     "growth"
    ]
   },
@@ -718,9 +690,9 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 9,
+  "comments": 7,
   "reasons": {
-   "already delivered": 5,
+   "already delivered": 3,
    "other": 2,
    "fails the evidence check": 1,
    "needs the owner": 1

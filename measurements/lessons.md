@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-18T04:42:17Z)
+# Lessons — last 30 days (generated 2026-12-18T11:53:39Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -12,25 +12,25 @@ deterministic, no LLM.
 
 - **grounding** — 3 QA FAIL(s): #1345, #1375, #1590
 - **i18n** — 3 QA FAIL(s): #1511, #1708
-- **regression** — 9 QA FAIL(s): #1212, #1241, #1262, #1708, #1838
-- **tests** — 5 QA FAIL(s): #1212, #1836, #1838
+- **regression** — 7 QA FAIL(s): #1212, #1241, #1262, #1708, #1838
+- **tests** — 3 QA FAIL(s): #1212, #1836, #1838
 
 ## Why cycles stood down (last 7 days): act on these
 
-9 stand-down comments; reasons: already delivered 5, other 2, fails the evidence check 1, needs the owner 1
+7 stand-down comments; reasons: already delivered 3, other 2, fails the evidence check 1, needs the owner 1
 - #1133: 3 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 26
+- QA FAIL verdicts: 23
 - reverted commits on main: 0
 - failed verify-production runs: 5
 - ops findings now: 4
-  - [red] loop-broken: agent-work.yml is broken
-  - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml, rashifal-generate.yml: last run failed
-  - [red] claude-quota: Claude weekly quota 100% used
+  - [red] loop-broken: rashifal-generate.yml is broken
+  - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
+  - [red] claude-quota: Claude weekly quota 2% used
   - [amber] token-ceiling: Peak day used 86% of the Groq daily budget
 
 ## Our outcomes (analyst verdicts, latest per issue)
