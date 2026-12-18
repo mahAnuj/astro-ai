@@ -51,9 +51,10 @@ DAYS = 30
 MAX_DAYS = 30
 _FALLBACK_CAP = 5000  # events._MAX_EVENTS_PER_DAY, if the private name ever moves
 
-# First FULL UTC day after the route change deployed (merged 2026-12-15 or later; the
-# deploy lands part-way through a day, so the day itself under-counts). Days before this
-# are null, never 0. QA: check this against the actual merge date of #1861's PR.
+# First FULL UTC day after the route change deployed. PR #1893 merged 2026-12-15T14:10Z, so
+# the first full UTC day is 2026-12-16; 2026-12-17 is deliberately one day conservative (the
+# deploy lands part-way through a day, so the merge day under-counts). Days before this are
+# null, never 0.
 SIGNIN_EVENT_FROM = "2026-12-17"
 
 SEMANTICS = (
