@@ -155,6 +155,7 @@ def slim(usage: dict, now: datetime) -> dict:
         routes.append(row)
     any_measured = any(r["measured_calls"] for r in routes)
     peak_meas = usage.get("peak_day_measured_tokens")
+    peak_model = usage.get("peak_day_model_tokens")
     fallbacks, fallback_reasons = _fallbacks(usage)
     return {
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -171,6 +172,11 @@ def slim(usage: dict, now: datetime) -> dict:
         "peak_day": usage.get("peak_day"),
         "peak_day_measured_tokens": peak_meas,
         "peak_day_measured": usage.get("peak_day_measured") if peak_meas else None,
+        # #925. Groq's daily limit is per model; the two above sum every model and
+        # openai. Model is None for a peak day recorded before #475 (no split).
+        "peak_day_model_tokens": peak_model,
+        "peak_day_model": usage.get("peak_day_model") if peak_model else None,
+        "peak_day_model_date": usage.get("peak_day_model_date") if peak_model else None,
         "fallbacks": fallbacks,
         "fallback_reasons": fallback_reasons,
         **_http_5xx(usage),
@@ -226,6 +232,9 @@ def main(argv: list[str], summary: Callable[[int], dict] = _summary,
     print(f"llm usage: {doc['total_calls']} calls, hit rate {doc['hit_rate_pct']}%, "
           f"input tokens {doc['total_input_tokens'] if doc['total_input_tokens'] is not None else 'unknown'}, "
           f"peak day {peak} tokens ({doc['peak_day_measured'] or doc['peak_day']}), "
+          + (f"worst single model {doc['peak_day_model_tokens']} tokens "
+             f"({doc['peak_day_model'] or 'all models combined'} on {doc['peak_day_model_date']}), "
+             if doc["peak_day_model_tokens"] else "worst single model unknown, ") +
           f"fallbacks {doc['fallbacks'] if doc['fallbacks'] is not None else 'unknown'}, "
           f"5xx {doc['http_5xx_total'] if doc['http_5xx_total'] is not None else 'unknown'} "
           f"({doc['http_5xx_days_recorded'] if doc['http_5xx_days_recorded'] is not None else '?'}"

@@ -735,6 +735,9 @@ def usage_summary(days: int = 1, *, end: date | None = None) -> dict[str, Any]:
     peak_date: str | None = None
     peak_meas = 0                  # #868: the worst day by PROVIDER-reported tokens
     peak_meas_date: str | None = None
+    peak_model = 0                 # #925: the worst day's heaviest SINGLE Groq model
+    peak_model_name: str | None = None
+    peak_model_date: str | None = None
     by_route_acc: dict[str, dict[str, int]] = {}
     measured_acc: dict[str, dict[str, int]] = {}
     model_acc: dict[str, dict[str, int]] = {}
@@ -791,6 +794,29 @@ def usage_summary(days: int = 1, *, end: date | None = None) -> dict[str, Any]:
         # counts only days that carried the key, which is what lets the panel
         # say "recorded for N of M days" instead of averaging in silence.
         mbm = blob.get("measured_by_model")
+        # #925. Groq's 200k TPD is enforced PER MODEL, so `peak_meas` (summed over
+        # every route, openai included) over-reads it the moment two models share
+        # a day. Group by the model AFTER the `|`, not the full key: `groq` and
+        # `groq120` are the same model and so the same bucket. openai is paid with
+        # its own limits and is left out. A day recorded before #475 has no
+        # per-model split; its whole `day_meas` stands as an UNSPLIT candidate
+        # (model None) so a spike on an old day is never silenced.
+        day_models: dict[str, int] = {}
+        if isinstance(mbm, dict) and mbm:
+            for mkey, r in mbm.items():
+                provider_name, _, model_name = str(mkey).partition("|")
+                if not isinstance(r, dict) or not provider_name.startswith("groq"):
+                    continue
+                day_models[model_name] = (day_models.get(model_name, 0)
+                                          + _as_int(r.get("input_tokens"))
+                                          + _as_int(r.get("output_tokens")))
+            cand_name, cand = max(day_models.items(), key=lambda kv: kv[1], default=(None, 0))
+        elif day_meas > 0:
+            cand_name, cand = None, day_meas
+        else:
+            cand_name, cand = None, 0
+        if cand > peak_model:
+            peak_model, peak_model_name, peak_model_date = cand, cand_name, d.isoformat()
         if isinstance(mbm, dict) and mbm:
             model_days += 1
             for mkey, r in mbm.items():
@@ -878,6 +904,12 @@ def usage_summary(days: int = 1, *, end: date | None = None) -> dict[str, Any]:
         # #868. None, not 0, when no day carried a measured figure: unknown.
         "peak_day_measured_tokens": peak_meas or None,
         "peak_day_measured": peak_meas_date,
+        # #925. The worst day for ONE Groq model (the grain the daily limit is
+        # enforced at). None, not 0, when nothing was measured; the model is None
+        # when the peak day predates #475 and so carries no per-model split.
+        "peak_day_model_tokens": peak_model or None,
+        "peak_day_model": peak_model_name if peak_model else None,
+        "peak_day_model_date": peak_model_date if peak_model else None,
         "avg_miss_latency_ms": int(miss_latency_sum / misses) if misses else 0,
         "by_route": by_route,
         # #473. PROVIDER-route keyed and deliberately NOT folded into by_route:

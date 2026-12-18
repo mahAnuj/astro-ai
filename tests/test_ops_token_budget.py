@@ -265,3 +265,80 @@ def test_measured_peak_day_counts_provider_reported_input_and_is_none_when_absen
         assert out["peak_day_measured_tokens"] is None and out["peak_day_measured"] is None
     finally:
         llm_stats._read_day = orig
+
+
+# --- #925: the daily limit is per MODEL ---------------------------------------
+
+def _model_row(i, o):
+    return {"calls": 1, "measured": 1, "input_tokens": i, "output_tokens": o}
+
+
+def _peak_model(days_by_offset, default, window=5):
+    """usage_summary over a stubbed day store: `days_by_offset` maps days-ago -> blob."""
+    from datetime import date, timedelta
+    today = date.today()
+    by_date = {(today - timedelta(days=n)).isoformat(): b for n, b in days_by_offset.items()}
+    orig = llm_stats._read_day
+    try:
+        llm_stats._read_day = lambda d: by_date.get(d.isoformat(), default)
+        return llm_stats.usage_summary(window)
+    finally:
+        llm_stats._read_day = orig
+
+
+def _day(by_model=None, by_route=None):
+    blob = {"calls": {"total": 1, "hits": 0, "misses": 1, "input_tokens": 0, "output_tokens": 10}}
+    if by_route is not None:
+        blob["measured_by_route"] = by_route
+    if by_model is not None:
+        blob["measured_by_model"] = by_model
+    return blob
+
+
+def test_the_peak_is_the_largest_single_groq_model_and_leaves_openai_out():
+    two = {"groq120|openai/gpt-oss-120b": _model_row(80_000, 10_000),
+           "groq20|openai/gpt-oss-20b": _model_row(60_000, 5_000),
+           "openai|gpt-4o-mini": _model_row(300_000, 9_000)}
+    route = {"ask": _model_row(440_000, 24_000)}
+    out = _peak_model({1: _day(two, route)}, default=None)
+    assert out["peak_day_model_tokens"] == 90_000
+    assert out["peak_day_model"] == "openai/gpt-oss-120b"
+    assert out["peak_day_model_date"] == out["peak_day_measured"]
+    # the all-models figure is untouched and still sums everything, openai included
+    assert out["peak_day_measured_tokens"] == 464_000
+
+
+def test_groq_and_groq120_on_the_same_model_share_one_bucket():
+    same = {"groq|openai/gpt-oss-120b": _model_row(50_000, 5_000),
+            "groq120|openai/gpt-oss-120b": _model_row(40_000, 4_000)}
+    out = _peak_model({2: _day(same, {"ask": _model_row(90_000, 9_000)})}, default=None)
+    assert out["peak_day_model_tokens"] == 99_000
+    assert out["peak_day_model"] == "openai/gpt-oss-120b"
+
+
+def test_a_day_without_a_per_model_split_is_an_unsplit_candidate_not_silence():
+    old = _day(by_route={"rashifal_single": _model_row(170_000, 10_000)})
+    quiet = _day({"groq120|m": _model_row(1_000, 100)}, {"ask": _model_row(1_000, 100)})
+    out = _peak_model({3: old}, default=quiet)
+    assert out["peak_day_model_tokens"] == 180_000 and out["peak_day_model"] is None
+    assert out["peak_day_model_date"] == out["peak_day_measured"]
+
+
+def test_nothing_measured_or_malformed_rows_is_none_not_zero():
+    legacy = _day()
+    out = _peak_model({}, default=legacy)
+    assert out["peak_day_model_tokens"] is None
+    assert out["peak_day_model"] is None and out["peak_day_model_date"] is None
+    junk = _day({"groq120|m": "n/a", "bad": None, "groq20|m": {"input_tokens": "x"}})
+    out = _peak_model({}, default=junk, window=3)
+    assert out["peak_day_model_tokens"] is None
+    assert _peak_model({}, default=None)["peak_day_model_tokens"] is None
+    # only openai measured: nothing the Groq limit applies to
+    only_paid = _day({"openai|gpt-4o-mini": _model_row(5_000, 500)}, {"ask": _model_row(5_000, 500)})
+    assert _peak_model({}, default=only_paid)["peak_day_model_tokens"] is None
+
+
+def test_all_tokens_on_one_model_makes_the_per_model_peak_equal_the_all_models_one():
+    one = {"groq120|openai/gpt-oss-120b": _model_row(150_000, 20_000)}
+    out = _peak_model({1: _day(one, {"ask": _model_row(150_000, 20_000)})}, default=None)
+    assert out["peak_day_model_tokens"] == out["peak_day_measured_tokens"] == 170_000

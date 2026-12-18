@@ -180,6 +180,10 @@ src/astro_ai/
                         must stay the INNERMOST user middleware in main.py (the host rewrite copies the
                         scope, after which `scope["route"]` is gone). See §4 "5xx recorder"
                         (docs/decisions/2026-11-27-http-5xx-per-route.md)
+                        The same collector carries `peak_day_model_tokens` (#925): the worst day's heaviest
+                        SINGLE Groq model, because the 200k TPD is per model and `peak_day_measured_tokens`
+                        sums every model and openai; the `token-ceiling` finding reads it first
+                        (docs/decisions/2026-12-18-token-ceiling-per-model.md)
   identity.py         65  keyed HMAC identity hash for events and alerts, from a subkey of
                         ASTRO_AI_COOKIE_SECRET (#255); unlike chart.fingerprint_chart it is a secret
   notify.py          418  Telegram alerts — diagnostics only for kundli/matching/dosha/numerology (#255);
