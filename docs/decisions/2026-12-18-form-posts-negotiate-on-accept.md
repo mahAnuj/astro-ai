@@ -43,3 +43,28 @@ work was added. Token cost: 0, no LLM call.
 - **Refresh duplicates feedback.** The confirmation is the response to a POST, so reloading
   it re-POSTs and appends a second feedback entry. `/subscribe` is idempotent and does not
   have this. PRG would remove it; see above for why it is not built.
+
+## Language of the page (#1959)
+
+A native POST goes to `/subscribe` or `/feedback`, never `/hi/...`, so `_lang(request)` sees
+no forced language, no `?lang=` and no cookie, and a no-script visitor on a `/hi/` page got
+the English reply. `form_reply(..., submitted_lang=)` takes the form's own `lang` field
+(`/subscribe` already had it; `_feedback_widget.html` now posts a hidden one). The rule:
+`"hi" if submitted_lang == "hi" else _lang(request)`. HTML branch only; the JSON reply is
+unchanged and does no language work. The field is not stored.
+
+**Why only `hi` wins.** `/subscribe` declares `lang: Form("en")`, so an absent field and an
+explicit `en` are the same value in the handler. If `en` counted, every caller omitting the
+field (curl, a `?lang=hi` post, a cookie-`hi` visitor) would be forced to English. `hi` is
+the only value carrying information `_lang` cannot already see. The value is compared to a
+literal and never rendered.
+
+**Accepted cost.** A cookie-`hi` visitor with JS off who picks English as the email language
+on the form still gets a Hindi page: the page follows the UI language, the email language
+is a separate choice.
+
+**Rejected.** Both `en` and `hi` winning (breaks the absent-field callers above, and `Form("")`
+to detect presence changes `/subscribe`'s signature for a value `_lang` already yields);
+reading `Referer` (stripped or spoofed, and a second resolver beside `_lang`); the `page`
+field on `/feedback` (only the script appends it, so it is absent on exactly this path).
+Token cost: 0, no LLM call.

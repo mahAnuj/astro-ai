@@ -79,6 +79,8 @@
       {#- #1912: same as the subscribe modal. A native submit must POST to the endpoint the script
           uses, so feedback text and email never land in a URL. hx-boost off: the script owns submit. -#}
       <form id="feedback-form" method="post" action="/feedback" hx-boost="false" class="flex flex-col gap-3">
+        {#- #1959: a native POST lands on /feedback, not /hi/..., so this is the only signal of the page language. -#}
+        <input type="hidden" name="lang" value="{{ lang }}">
         {#- Type chips — same chip pattern as subscribe modal -#}
         <div>
           <div class="text-xs text-bhagya-muted mb-1.5">
