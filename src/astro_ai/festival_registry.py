@@ -148,8 +148,7 @@ _DECLARED: tuple[Festival, ...] = (
             "Makar Sankranti marks the Sun's entry into Capricorn and the start of Uttarayana, "
             "the northward half of the solar year. Unlike most Hindu festivals it follows the solar "
             "calendar, which is why it holds steady around mid-January while the lunar festivals "
-            "drift. It is kept under many names across the country: Pongal in the south, Uttarayan "
-            "in Gujarat, Magh Bihu in Assam."
+            "drift."
         ),
         observance=(
             "Traditionally the day begins with an early bath, at a river where one can be reached, and an offering of water to the Sun. "
@@ -157,8 +156,8 @@ _DECLARED: tuple[Festival, ...] = (
             "laddoos with the customary line about speaking sweetly. Donating grain, blankets, ghee "
             "or sesame is traditional. Kite-flying is the custom in the north-west of the country."
         ),
-        # Shares its date with Pongal in all three years — the same solar
-        # moment under two names. Leads, as the pan-Indian name.
+        # Shares its date with Pongal in all three years (both solar; Drik Panchang
+        # lists Pongal "on Makara Sankranti day"). Leads, as the pan-Indian name.
         priority=10,
     ),
     # verified 2026-08-07 · Drik Panchang, New Delhi — year calendar page and the
@@ -169,27 +168,22 @@ _DECLARED: tuple[Festival, ...] = (
         slug="pongal",
         name_en="Pongal (Thai Pongal)",
         name_hi="पोंगल",
-        note_en="Tamil harvest thanksgiving — new rice is boiled over in the open and offered to the Sun as Uttarayana begins.",
-        note_hi="तमिल फसल उत्सव — उत्तरायण के आरम्भ पर खुले में नया चावल उबालकर सूर्य को अर्पित किया जाता है।",
+        note_en="Listed by Drik Panchang on Makara Sankranti day.",
+        note_hi="द्रिक पंचांग में मकर संक्रान्ति के दिन सूचीबद्ध।",
         dates={2026: "2026-01-14", 2027: "2027-01-15", 2028: "2028-01-15"},
-        rule="solar — first day of Thai, the month that opens at Makar Sankranti",
+        rule="solar — listed by Drik Panchang on Makara Sankranti day",
         observance_window="sunrise",
+        # #1953: the Tamil-month rule, the identity-with-Makar-Sankranti claim and the cry, pot,
+        # kolam and proverb custom lines are gone. knowledge/*.md holds none of them and Drik Panchang's
+        # calendar pages, which this row's dates rest on, print only "on Makara Sankranti day".
         significance=(
-            "Thai Pongal opens the Tamil month of Thai on the day the Sun turns into "
-            "Capricorn, which is the same solar moment as Makar Sankranti — the two are one "
-            "event under two names, and that is why both hold steady in mid-January while "
-            "the lunar festivals drift. The festival is a thanksgiving for the harvest just "
-            "taken in, in which Surya and the cattle are honoured, and it runs four days: Bhogi "
-            "for discarding what is finished, Thai Pongal for the Sun, Mattu Pongal for the "
-            "cattle, Kaanum Pongal for visiting. 'Thai pirandhaal vazhi pirakkum', a Tamil saying "
-            "meaning 'when Thai is born, a way opens', is the line the month carries."
+            "Drik Panchang lists Pongal on Makara Sankranti day in 2026, 2027 and 2028, so the "
+            "two share a date and, being solar, hold steady in mid-January while the lunar "
+            "festivals drift."
         ),
         observance=(
-            "In many Tamil households new rice is cooked with milk and jaggery in a clay pot "
-            "set outdoors, and the moment it boils over the family calls out Pongalo Pongal. "
-            "By household custom the first serving is offered to Surya, often on a banana leaf "
-            "with sugarcane and a turmeric plant tied to the pot; practice varies. A kolam is "
-            "drawn at the threshold. Cattle are bathed and garlanded on Mattu Pongal."
+            "This site's corpus has no statement of how Pongal is kept, so no custom is given "
+            "here; a Tamil almanac or temple is the place to read one."
         ),
         # Behind Makar Sankranti on the date they always share.
         priority=20,
