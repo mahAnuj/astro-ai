@@ -3277,7 +3277,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Is Makar Sankranti the same day as Pongal?",
-                "a": "Yes. Thai Pongal is the first day of the Tamil month Thai, which opens at the same solar ingress, so in 2027 it is also Friday, 15 January 2027. Pongal runs four days (Bhogi, Thai Pongal, Mattu Pongal and Kaanum Pongal), so Bhogi falls the day before.",
+                "a": "This site lists Pongal on the same day as Makar Sankranti, Friday, 15 January 2027 (Drik Panchang, New Delhi).",
             },
             {
                 "q": "Why is the date 15 January in 2027 and not 14 January?",

@@ -12,7 +12,7 @@ The ingress is `sankranti.sankranti_instant(2027, "Makara")`, re-derived here IN
 THE CHENNAI TIMES ARE THE SITE'S OWN FUNCTION, NOT THE PLAN'S. The architect's plan gave 17:59:34 / 06:36:17 / 18:00:07, which
 are disc-centre figures. `chart._sunrise_sunset` (the convention /panchang uses: upper limb) gives, for Chennai (13.0827 N
 80.2707 E, Asia/Kolkata): Thursday 14 Jan 2027 sunset 18:01:00, Friday 15 Jan sunrise 06:34:52, Friday sunset 18:01:33. The
-page prints "about 18:01 IST" and "about 06:35 IST", and these tests pin the function, so a page that agrees with /panchang
+page prints "about 18:01 IST" and "about 06:35 IST", and these tests pin the function, so a page that uses the same function as /panchang
 cannot be flagged and a page that disagrees with it can. The ingress is 3 h 09 min 25 s after Thursday's sunset.
 
 THE SUNSET SENTENCES ARE ABOUT 2027 ONLY. The 2028 ingress is 03:24 IST on 15 January, BEFORE sunrise, and the 2026 ingress is

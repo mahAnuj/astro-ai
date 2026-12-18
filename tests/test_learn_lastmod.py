@@ -415,9 +415,9 @@ def test_an_unresolvable_origin_main_on_a_full_clone_is_could_not_run(tmp_path):
 
 
 def test_the_real_tree_passes_the_gate_statically():
-    # `today` is pinned, so it must be advanced whenever a template is dated later than today + 1 day of it
-    # (2026-12-18 for the navratri-2027 page and its Diwali host, #1749).
-    assert gate.static_problems(date(2026, 12, 17)) == []
+    # The gate's own clock, not a pinned date: a pinned "today" fails the real tree on the first
+    # honest lastmod bump after it (#1934 bumped makar-sankranti-2027 to 2026-12-18).
+    assert gate.static_problems(sync.today_utc()) == []
 
 
 def test_a_future_dated_header_fails_statically(tmp_path, monkeypatch):
