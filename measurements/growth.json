@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T02:00:20Z",
+ "generated_at": "2026-12-18T04:35:20Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-18",
@@ -16,10 +16,10 @@
   "share": 0.667
  },
  "this_month": {
-  "growth": 58,
-  "other": 78,
+  "growth": 57,
+  "other": 79,
   "exempt": 13,
-  "share": 0.426
+  "share": 0.419
  },
  "must_pick_growth": true,
  "days": [
@@ -946,7 +946,7 @@
   "ga4_sessions_28d": 1114,
   "objective_top5": 1,
   "growth_share_week": 0.667,
-  "growth_share_month": 0.426
+  "growth_share_month": 0.419
  },
  "meters": {
   "daily": {
