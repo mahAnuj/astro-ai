@@ -43,8 +43,7 @@ one-write-only rule and `dispatch_merge=False` by default are unchanged.
 A PR that agent-merge refuses for a reason liveness cannot see (size, say) draws a no-op sweep
 every hour from hour 1, instead of from hour 6. That is cheap and visible in
 `gh run list --workflow agent-merge.yml`. The `dispatch_merge_sweep` docstring and its warning
-text still say `ready-unmerged` and are slightly stale; a follow-up after #1819, which edits the
-same function, merges.
+text said `ready-unmerged` and were slightly stale; both were corrected in #1831.
 
 ## What would overturn it
 
