@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-18T20:59:05Z",
+ "generated_at": "2026-12-18T23:11:00Z",
  "window_hours": 48,
  "latest": {
-  "workflow": "agent-prioritise",
-  "run": 50372724498,
-  "at": "2026-12-18T19:34:15Z",
-  "five_hour": 0.09,
-  "seven_day": 0.05,
+  "workflow": "agent-work",
+  "run": 50403332595,
+  "at": "2026-12-18T22:38:44Z",
+  "five_hour": 0.04,
+  "seven_day": 0.06,
   "status": "allowed",
   "resets": {
-   "five_hour": 1797631200,
+   "five_hour": 1797649200,
    "seven_day": 1798178400
   }
  },
- "peak_seven_day": 0.05,
+ "peak_seven_day": 0.06,
  "rejected_runs": [],
  "readings": [
   {
@@ -41,54 +41,6 @@
    }
   },
   {
-   "workflow": "agent-work",
-   "run": 50355578032,
-   "at": "2026-12-18T18:00:19Z",
-   "five_hour": 0.04,
-   "seven_day": 0.04,
-   "status": "allowed",
-   "resets": {
-    "five_hour": 1797631200,
-    "seven_day": 1798178400
-   }
-  },
-  {
-   "workflow": "agent-work",
-   "run": 50356816998,
-   "at": "2026-12-18T18:06:58Z",
-   "five_hour": 0.06,
-   "seven_day": 0.05,
-   "status": "allowed",
-   "resets": {
-    "five_hour": 1797631200,
-    "seven_day": 1798178400
-   }
-  },
-  {
-   "workflow": "agent-work",
-   "run": 50362327942,
-   "at": "2026-12-18T18:36:43Z",
-   "five_hour": 0.08,
-   "seven_day": 0.05,
-   "status": "allowed",
-   "resets": {
-    "five_hour": 1797631200,
-    "seven_day": 1798178400
-   }
-  },
-  {
-   "workflow": "agent-work",
-   "run": 50370394017,
-   "at": "2026-12-18T19:21:13Z",
-   "five_hour": 0.11,
-   "seven_day": 0.05,
-   "status": "allowed",
-   "resets": {
-    "five_hour": 1797631200,
-    "seven_day": 1798178400
-   }
-  },
-  {
    "workflow": "agent-prioritise",
    "run": 50372724498,
    "at": "2026-12-18T19:34:15Z",
@@ -97,6 +49,54 @@
    "status": "allowed",
    "resets": {
     "five_hour": 1797631200,
+    "seven_day": 1798178400
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 50396920825,
+   "at": "2026-12-18T21:58:14Z",
+   "five_hour": 0.15,
+   "seven_day": 0.06,
+   "status": "allowed",
+   "resets": {
+    "five_hour": 1797649200,
+    "seven_day": 1798178400
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 50398032956,
+   "at": "2026-12-18T22:04:57Z",
+   "five_hour": 0.01,
+   "seven_day": 0.06,
+   "status": "allowed",
+   "resets": {
+    "five_hour": 1797649200,
+    "seven_day": 1798178400
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 50401915258,
+   "at": "2026-12-18T22:29:29Z",
+   "five_hour": 0.02,
+   "seven_day": 0.06,
+   "status": "allowed",
+   "resets": {
+    "five_hour": 1797649200,
+    "seven_day": 1798178400
+   }
+  },
+  {
+   "workflow": "agent-work",
+   "run": 50403332595,
+   "at": "2026-12-18T22:38:44Z",
+   "five_hour": 0.04,
+   "seven_day": 0.06,
+   "status": "allowed",
+   "resets": {
+    "five_hour": 1797649200,
     "seven_day": 1798178400
    }
   }
