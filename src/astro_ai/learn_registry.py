@@ -3897,7 +3897,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Which day is the Pratipada day in 2027, given that no sunrise falls in it?",
-                "a": "Thursday is the date Drik Panchang gives. By this site's ephemeris the Pratipada begins on Thursday morning, after sunrise, and ends early on Friday morning, before sunrise (computed here, not taken from Drik Panchang), so no sunrise falls within it: the tithi at Thursday's sunrise is Amavasya and at Friday's it is Dwitiya. This site's reference has no rule for a tithi that no sunrise reaches, so this page claims none. It defines a day as running from sunrise to sunset, and Thursday is the only day whose daytime the Pratipada touches. It does not say what rule Drik Panchang applies.",
+                "a": "Thursday is the date Drik Panchang gives. By this site's ephemeris the Pratipada begins on Thursday morning, after sunrise, and ends early on Friday morning, before sunrise (computed here, not taken from Drik Panchang), so no sunrise falls within it: the tithi at Thursday's sunrise is Amavasya and at Friday's it is Dwitiya. Counting the tithi that is running at sunrise gives the Pratipada to no day, and this page does not choose a day by a rule of its own. This site's reference defines a day as running from sunrise to sunset, and Thursday is the only day whose daytime the Pratipada touches. It does not say what rule Drik Panchang applies.",
             },
             {
                 "q": "What does this page not give?",

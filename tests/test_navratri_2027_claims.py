@@ -20,14 +20,17 @@ the words as inequalities against the ephemeris (exact instants only once, at +/
 THE SUNRISE-RULE SENTENCES ARE ABOUT 2027 ONLY. In 2026 the Pratipada runs Sat 10 Oct 21:20:07 -> Sun 11 Oct 21:31:35 and
 is the sunrise tithi on Sun 11 Oct (registry 2026-10-11); in 2028 it runs Mon 18 Sep 23:53:48 -> Tue 19 Sep 20:00:34 and is
 the sunrise tithi on Tue 19 Sep (registry 2028-09-19). Both are pinned below as controls so the rule is never generalised;
-the page prints neither year. (The architect's plan and the template's source comment say the 2026 start is "Fri 9 Oct";
-the function gives Saturday 10 October, as a 21:20 start to a 21:31 end could not span 48 hours. The page is unaffected.)
+the page prints neither year. (The architect's plan says the 2026 start is "Fri 9 Oct"; the function gives Saturday 10
+October, as a 21:20 start to a 21:31 end could not span 48 hours. The template's source comment now agrees. The page is
+unaffected.)
 
 Corpus (src/astro_ai/knowledge/vedic_reference.md): the 12 degree definition L2108-2112; paksha L2118-2121; Rao Table 3,
 Pratipada the first Shukla tithi, L2127-2144; the sunrise rule L2379-2384 ("a Tithi may span 2 civil days"); amanta
 against purnimanta L2406-2419; a day runs from sunrise to sunset L1786-1787 (Rao s4.3). Navratri, Ghatasthapana, Ashwina,
 Sharad, Dussehra and Mahalaya have 0 hits in knowledge/*.md (data/ was absent: against knowledge/*.md only), so the page
-gives the festival's date as Drik Panchang's and claims no rule of its own for it. The ban list below is the architect's
+gives the festival's date as Drik Panchang's and claims no rule of its own for it. (Rao's "pick the civil day where, at the
+time of sunrise, the Tithi has already occurred", L2383-2384, is ambiguous for 2027, so S9 says only that counting the
+tithi running at sunrise gives the Pratipada to no day, and says nothing about what the reference lacks.) The ban list below is the architect's
 OMIT list, class by class, each class with a positive control and each word the page DOES print with a survivor control.
 """
 from __future__ import annotations
@@ -66,10 +69,16 @@ S7B = ("By that rule the tithi at Wednesday’s sunrise is Chaturdashi, at Thurs
 S8 = ("This site’s ephemeris reads the Pratipada as beginning on Thursday morning, after sunrise, and ending early on "
       "Friday morning, before sunrise.")
 S8B = "These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes."
-S9 = "So no sunrise falls within the Pratipada."
-S9B = "This site’s reference has no rule for a tithi that no sunrise reaches, so this page claims none."
+S9 = "So no sunrise falls within the Pratipada, and counting the tithi that is running at sunrise gives it to no day."
+S9B = "This page does not choose a day by a rule of its own."
+# The first drafts of S9B and S10B, retired because they overstated: knowledge/vedic_reference.md L2383-2384 quotes Rao,
+# "pick the civil day where, at the time of sunrise, the Tithi has already occurred", which read literally for 2027 points
+# to Friday, so "this site's reference has no rule" was false; and the Pratipada begins at 08:06, after the 06:13 sunrise,
+# so it is not "running through" Thursday's daytime.
+_OLD_S9B = "has no rule for a tithi"
+_OLD_S10B = "running through Thursday"
 S10 = "This site’s reference defines a day as running from sunrise to sunset."
-S10B = ("The Pratipada is running through Thursday’s daytime and has ended before Friday’s sunrise, so Thursday is the "
+S10B = ("The Pratipada begins within Thursday’s daytime and has ended before Friday’s sunrise, so Thursday is the "
         "only day whose daytime it touches.")
 S10C = "This page does not say what rule Drik Panchang applies."
 S11A = "This site’s calendar follows the amanta month, which opens at the new moon."
@@ -407,7 +416,7 @@ def test_nv_the_window_words_are_the_ephemeris():
     assert f"as beginning on {sw}, and ending {ew}." in S8
     q2 = _article().faqs[1]["a"].replace("'", "’")
     assert f"begins on {sw}, and ends {ew} (computed here, not taken from Drik Panchang)" in q2
-    # S10B: the Pratipada is running at Thursday's sunset and has ended before Friday's sunrise; Thursday is the only day
+    # S10B: the Pratipada BEGINS within Thursday's daytime (after sunrise, before sunset) and is running at Thursday's sunset and has ended before Friday's sunrise; Thursday is the only day
     # in 28 Sep..2 Oct whose daytime (sunrise to sunset) it touches. The Wednesday and Friday daytimes it does not.
     assert _idx(ss_thu) == 0 and end < sr_fri
     touching = []
@@ -499,16 +508,20 @@ def test_nv_the_page_states_each_sentence_once_and_the_paragraphs_are_exactly_th
 
 def test_nv_s5_says_the_sunrise_rule_does_not_give_the_date_and_s9_gives_the_page_no_rule(client):
     text = _text(client)
-    # S5, S1B and S9B are the whole of the page's reckoning claim: the sunrise rule does NOT give this date, and the
-    # reference has no rule for a Pratipada that no sunrise reaches.
-    assert S5 in text and S1B in text and S9B in text and S10C in text
+    # S5, S1B, S9 and S9B are the whole of the page's reckoning claim: the sunrise rule does NOT give this date, counting
+    # the tithi running at sunrise gives the Pratipada to no day, and the page chooses no day by a rule of its own. It
+    # says nothing about what the reference lacks (Rao's "already occurred" is ambiguous for 2027).
+    assert S5 in text and S1B in text and S9 in text and S9B in text and S10C in text
     # S1B, S5 and the closing callout's first sentence, plus the callout's own label "What this page does not give".
     assert text.count("does not give") == 4 and "no rule" in text
-    assert text.count("no rule") == 2 == S9B.count("no rule") + S5.count("no rule")
-    assert text.count("claims none") == 1 and text.count("states no rule of its own") == 1
+    assert text.count("no rule") == 1 == S5.count("no rule")
+    assert text.count("rule of its own") == 2 == S5.count("rule of its own") + S9B.count("rule of its own")
+    assert text.count("states no rule of its own") == 1 and text.count("by a rule of its own") == 1
+    assert "claims none" not in text and "the reference" not in text and "reference has" not in text
     # The sunrise rule is stated once as a general rule (S7), as the sunrise-to-sunset day once (S10), and never applied
     # to the Pratipada.
-    assert text.count("running at sunrise") == 1 == S7.count("running at sunrise")
+    # S9 names the same words once more, to say that counting them gives the Pratipada to no day.
+    assert text.count("running at sunrise") == 2 == S7.count("running at sunrise") + S9.count("running at sunrise")
     for body in (text, _visible_template_text(), _registry_text()):
         assert not re.search(NV_CLASSES["reckoning"][0], body, re.IGNORECASE), body
     # `because` is on the page once, in the shared "no sourced window" clause.
@@ -521,6 +534,19 @@ def test_nv_s5_says_the_sunrise_rule_does_not_give_the_date_and_s9_gives_the_pag
     assert "Look at the sunrise to determine a Tithi." in ref[2378] and "span 2 civil days" in ref[2379]
     assert "A day starts at the time of sunrise and ends at the time of sunset." in ref[1785]
     assert "changes by exactly 12°" in ref[2111] and "tithis 1–15 are Shukla" in ref[2119]
+    # The retired overstatements are gone from every surface (positive control: they are what the old sentences said).
+    visible, registry = _visible_template_text(), _registry_text()
+    for retired in (_OLD_S9B, _OLD_S10B):
+        for where, body in (("text", text), ("template", visible), ("registry", registry)):
+            assert retired not in body.replace("’", "'"), (where, retired)
+    assert "has no rule for a tithi that no sunrise reaches" not in text
+    old_s9b = "This site’s reference has no rule for a tithi that no sunrise reaches, so this page claims none."
+    old_s10 = "The Pratipada is running through Thursday’s daytime and has ended before Friday’s sunrise"
+    assert _OLD_S9B in old_s9b and _OLD_S10B in old_s10
+    # Survivor controls: the replacements ARE printed, once, and contain neither retired phrase.
+    assert S10B in text and "begins within Thursday’s daytime" in text and text.count("begins within") == 1
+    assert "does not choose a day by a rule of its own" in text and "gives it to no day" in text
+    assert _OLD_S9B not in S9 + S9B and _OLD_S10B not in S10B
     # Controls: the check does catch a rule given.
     assert re.search(NV_CLASSES["reckoning"][0], "so the sunrise rule gives Thursday", re.IGNORECASE)
     assert not re.search(NV_CLASSES["reckoning"][0], S5 + " " + S10C, re.IGNORECASE)
@@ -701,7 +727,9 @@ def test_nv_faqs_state_the_date_the_no_sunrise_answer_and_what_the_page_does_not
     assert q2["a"].startswith("Thursday is the date Drik Panchang gives.")
     assert f"begins on {sw}, and ends {ew} (computed here, not taken from Drik Panchang)" in q2["a"]
     assert "so no sunrise falls within it: the tithi at Thursday's sunrise is Amavasya and at Friday's it is Dwitiya." in q2["a"]
-    assert "This site's reference has no rule for a tithi that no sunrise reaches, so this page claims none." in q2["a"]
+    assert ("Counting the tithi that is running at sunrise gives the Pratipada to no day, and this page does not choose a "
+            "day by a rule of its own.") in q2["a"]
+    assert "has no rule for a tithi" not in q2["a"] and "claims none" not in q2["a"]
     assert "Thursday is the only day whose daytime the Pratipada touches" in q2["a"]
     assert q2["a"].endswith("It does not say what rule Drik Panchang applies.")
     # 3: what the page does not give, in its own words (the page's closing callout, condensed).
