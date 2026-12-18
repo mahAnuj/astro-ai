@@ -1,15 +1,8 @@
 {
- "generated_at": "2026-12-17T22:49:03Z",
+ "generated_at": "2026-12-18T00:42:35Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1199,
-    "at": "2026-11-17T23:11:55Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1199#issuecomment-6963740043",
-    "summary": "QA: FAIL \u2014 verified at `9fa6a80f0dc6019abbebe96b189ca6794e0240a2` Fix works in every executed check (ordering test red on main/green on branch; 3 mutation rows each killed by the new test only; real-server new-address 1555 ms on main vs 55 ms on branch, equal to existing; body identical; 6 concurren",
-    "themes": []
-   },
    {
     "number": 1202,
     "at": "2026-11-18T02:46:05Z",
@@ -274,28 +267,20 @@
     "run": 45635418554,
     "at": "2026-11-25T14:33:49Z",
     "sha": "dc393ae"
-   },
-   {
-    "run": 44145312520,
-    "at": "2026-11-17T18:12:27Z",
-    "sha": "ae4de62"
-   },
-   {
-    "run": 44092951700,
-    "at": "2026-11-17T13:27:45Z",
-    "sha": "6403af1"
-   },
-   {
-    "run": 44044451462,
-    "at": "2026-11-17T08:10:17Z",
-    "sha": "db87a25"
    }
   ],
   "ops_findings": [
    {
+    "kind": "loop-broken",
+    "level": "red",
+    "title": "agent-work.yml is broken",
+    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
+    "where": "/admin/ops"
+   },
+   {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-research.yml, agent-work.yml, rashifal-generate.yml: last run failed",
+    "title": "agent-design.yml, agent-research.yml, rashifal-generate.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    },

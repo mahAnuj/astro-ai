@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T22:41:52Z",
+  "generated_at": "2026-12-18T00:35:23Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 156,
@@ -1245,7 +1245,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-17T19:28:40Z",
+      "updated": "2026-12-17T22:42:11Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1366,7 +1366,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-12-17T19:28:38Z",
+      "updated": "2026-12-17T22:42:09Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2590,28 +2590,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-17T22:41:52Z",
+    "generated_at": "2026-12-18T00:35:23Z",
     "window_days": 28,
     "open_now": 156,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-20",
-        "opened": 31,
-        "closed": 10,
-        "net": 21,
-        "open_end": 145,
-        "opened_by": {
-          "audit": 22,
-          "loop": 9
-        },
-        "closed_by": {
-          "close-on-evidence": 6,
-          "prioritise": 2,
-          "main-red-report": 1,
-          "other": 1
-        }
-      },
       {
         "date": "2026-11-21",
         "opened": 24,
@@ -2984,6 +2967,15 @@
         "closed_by": {
           "close-on-evidence": 1
         }
+      },
+      {
+        "date": "2026-12-18",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 156,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -3007,11 +2999,6 @@
         "number": 666,
         "closed_at": "2026-11-25T17:51:43Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 929,
-        "closed_at": "2026-11-20T15:28:45Z",
-        "closer": "prioritise"
       },
       {
         "number": 967,
@@ -3069,11 +3056,6 @@
         "closer": "owner"
       },
       {
-        "number": 1261,
-        "closed_at": "2026-11-20T16:53:02Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1268,
         "closed_at": "2026-11-22T09:18:55Z",
         "closer": "close-on-evidence"
@@ -3082,16 +3064,6 @@
         "number": 1272,
         "closed_at": "2026-12-08T15:45:16Z",
         "closer": "owner"
-      },
-      {
-        "number": 1274,
-        "closed_at": "2026-11-20T02:34:43Z",
-        "closer": "main-red-report"
-      },
-      {
-        "number": 1277,
-        "closed_at": "2026-11-20T11:56:05Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 1282,
@@ -3139,18 +3111,8 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1292,
-        "closed_at": "2026-11-20T21:31:41Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1293,
         "closed_at": "2026-11-21T22:13:32Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1294,
-        "closed_at": "2026-11-20T22:55:20Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3179,29 +3141,9 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1300,
-        "closed_at": "2026-11-20T20:07:26Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1301,
-        "closed_at": "2026-11-20T18:27:56Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1302,
-        "closed_at": "2026-11-20T19:12:06Z",
-        "closer": "other"
-      },
-      {
         "number": 1303,
         "closed_at": "2026-12-02T04:58:46Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1307,
-        "closed_at": "2026-11-20T21:43:14Z",
-        "closer": "prioritise"
       },
       {
         "number": 1313,
@@ -4090,7 +4032,7 @@
           ]
         },
         "28d": {
-          "merged": 218,
+          "merged": 217,
           "median_h": 0.7,
           "p90_h": 4.8,
           "max_h": 160.3,
@@ -4205,12 +4147,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-20",
-          "merged": 12,
-          "median_h": 0.6,
-          "max_h": 13.6
-        },
         {
           "date": "2026-11-21",
           "merged": 11,
@@ -4372,6 +4308,12 @@
           "merged": 1,
           "median_h": 2.0,
           "max_h": 2.0
+        },
+        {
+          "date": "2026-12-18",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": []
