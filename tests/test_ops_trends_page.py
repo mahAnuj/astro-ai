@@ -368,6 +368,33 @@ def test_the_y_axis_is_named_in_a_caption_above_the_chart(monkeypatch):
                      r'<div class="dchart-wrap', sec), sec[:900]
 
 
+def test_an_all_no_runs_window_draws_no_y_axis_scale(monkeypatch):
+    # #1974: with no loop run in the window the PR count is unknown (#1133), so the "0 to N"
+    # caption, the soft gridline and both tick labels are a scale for data that is not there.
+    _serve(monkeypatch, rows=[])
+    h = _page().text
+    sec = _section(h, "prs-shipped")
+    assert 'id="prs-axis"' not in sec and "Y axis:" not in sec
+    assert 'class="grid soft"' not in sec
+    assert not re.search(r'<text class="ax" [^>]*text-anchor="end"', sec)
+    # ...and the chart that says "no runs" survives: a fix that deletes the whole chart is not one.
+    bars = _bars(h)
+    assert len(bars) == 7 and all(b["label"] is None for b in bars)
+    assert sec.count('class="ax nr"') == 14
+    body = sec.split("<tbody>")[1].split("</tbody>")[0]
+    assert len(re.findall(r"<td>no runs</td>", body)) == 7
+    assert "no runs in these 7 days, so the PR count is unknown, not 0" in _text(sec)
+
+
+def test_a_window_with_runs_keeps_its_y_axis_scale(monkeypatch):
+    # The pairing for the test above: the guard must not be always-false.
+    _serve(monkeypatch)
+    sec = _section(_page().text, "prs-shipped")
+    assert 'id="prs-axis"' in sec and 'class="grid soft"' in sec
+    ticks = re.findall(r'<text class="ax" [^>]*text-anchor="end"[^>]*>([^<]*)</text>', sec)
+    assert ticks == ["0", "2"], ticks
+
+
 # --- accessible names and the tables beneath the charts --------------------------------
 
 def test_every_svg_has_role_img_and_an_aria_label_and_the_labels_list_the_values(monkeypatch):

@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-19T02:18:39Z",
+  "generated_at": "2026-12-19T10:02:12Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 148,
   "with_ask": 40,
   "by_area": {
-    "UNCLASSIFIED": 54,
+    "UNCLASSIFIED": 53,
     "INFRA": 14,
     "OPS": 12,
+    "SEO": 10,
     "REDESIGN": 10,
-    "SEO": 9,
     "FEATURE": 7,
     "ANALYTICS": 5,
     "TOKENS": 5,
@@ -31,8 +31,8 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 44,
-    "bug": 34,
+    "untyped": 46,
+    "bug": 32,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
@@ -40,28 +40,66 @@
   },
   "by_priority": {
     "unset": 87,
-    "high": 25,
+    "high": 27,
     "medium": 21,
-    "low": 15
+    "low": 13
   },
-  "blocked": 13,
+  "blocked": 14,
   "rows": [
     {
-      "number": 1974,
-      "title": "QA follow-up: minor items from PR #1973",
+      "number": 1987,
+      "title": "verify_panchang_angas and verify_token_budget call live Nominatim: unrelated PRs go red on geocoder errors",
       "ask": "",
       "area": "UNCLASSIFIED",
       "type": "bug",
-      "priority": "low",
+      "priority": "medium",
       "labels": [
         "bug",
-        "priority:low",
-        "qa"
+        "priority:medium",
+        "provenance:trusted"
       ],
-      "created": "2026-12-19T01:55:16Z",
-      "updated": "2026-12-19T01:55:16Z",
+      "created": "2026-12-19T09:05:48Z",
+      "updated": "2026-12-19T09:57:15Z",
       "blocked": false,
       "needs_evidence": false
+    },
+    {
+      "number": 1979,
+      "title": "seo: rank audit follow-ups: Rashifal 2027 deep links, links from gochar-2026/sade-sati, Hindi FAQ, long titles, og:image, image sizes",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "high",
+      "labels": [
+        "seo",
+        "priority:high",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
+      ],
+      "created": "2026-12-19T03:47:30Z",
+      "updated": "2026-12-19T07:10:19Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 1978,
+      "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "skill:knowledge-integrator",
+        "provenance:trusted",
+        "needs-evidence",
+        "growth"
+      ],
+      "created": "2026-12-19T03:46:20Z",
+      "updated": "2026-12-19T08:11:02Z",
+      "blocked": false,
+      "needs_evidence": true
     },
     {
       "number": 1922,
@@ -147,7 +185,7 @@
         "provenance:trusted"
       ],
       "created": "2026-12-12T12:03:05Z",
-      "updated": "2026-12-15T08:25:56Z",
+      "updated": "2026-12-19T07:24:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -259,26 +297,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1761,
-      "title": "QA follow-up: minor items from PR #1753",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-08T20:45:24Z",
-      "updated": "2026-12-19T02:17:52Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1749,
       "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
       "ask": "",
@@ -292,7 +310,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-18T13:40:59Z",
+      "updated": "2026-12-19T07:24:31Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -373,7 +391,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-28T18:15:22Z",
-      "updated": "2026-12-18T22:52:18Z",
+      "updated": "2026-12-19T07:24:30Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -659,14 +677,15 @@
       "ask": "",
       "area": "OPS",
       "type": "chore",
-      "priority": "medium",
+      "priority": "high",
       "labels": [
-        "priority:medium",
+        "priority:high",
+        "needs-human-review",
         "chore"
       ],
       "created": "2026-11-21T22:43:25Z",
-      "updated": "2026-12-02T06:28:57Z",
-      "blocked": false,
+      "updated": "2026-12-19T06:25:15Z",
+      "blocked": true,
       "needs_evidence": false
     },
     {
@@ -838,7 +857,7 @@
         "weekly-goals"
       ],
       "created": "2026-11-19T07:40:12Z",
-      "updated": "2026-12-14T05:48:31Z",
+      "updated": "2026-12-19T08:11:00Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -1171,7 +1190,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-12T03:59:29Z",
-      "updated": "2026-12-18T23:28:49Z",
+      "updated": "2026-12-19T02:18:38Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1262,7 +1281,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-12-18T23:03:22Z",
+      "updated": "2026-12-19T02:18:40Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1553,21 +1572,6 @@
       "needs_evidence": false
     },
     {
-      "number": 577,
-      "title": "verify_conflict_markers: the 8 MiB truncation and the 7-wide blockquote are absent from the gate's own 'what this lets through' lists",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2026-10-28T11:11:25Z",
-      "updated": "2026-11-10T08:54:01Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 568,
       "title": "[INFRA] agent-infra authenticates as agent-analytics, which holds no Cloud Build / Cloud Run / Scheduler roles — export-before-edit is impossible",
       "ask": "Editing the trigger needs a Cloud Build editor role.",
@@ -1681,7 +1685,7 @@
         "needs-evidence"
       ],
       "created": "2026-10-20T08:48:15Z",
-      "updated": "2026-12-15T23:40:32Z",
+      "updated": "2026-12-19T08:11:00Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2471,7 +2475,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-19T02:18:39Z",
+    "generated_at": "2026-12-19T10:02:12Z",
     "window_days": 28,
     "open_now": 148,
     "merged_open_hours": 24,
@@ -2851,15 +2855,18 @@
       },
       {
         "date": "2026-12-19",
-        "opened": 1,
-        "closed": 2,
+        "opened": 5,
+        "closed": 6,
         "net": -1,
         "open_end": 148,
         "opened_by": {
-          "loop": 1
+          "audit": 2,
+          "loop": 3
         },
         "closed_by": {
-          "close-on-evidence": 2
+          "close-on-evidence": 4,
+          "prioritise": 1,
+          "other": 1
         }
       }
     ],
@@ -2883,6 +2890,11 @@
       {
         "number": 467,
         "closed_at": "2026-12-04T19:43:18Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 577,
+        "closed_at": "2026-12-19T07:30:42Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3636,6 +3648,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1761,
+        "closed_at": "2026-12-19T02:33:58Z",
+        "closer": "other"
+      },
+      {
         "number": 1764,
         "closed_at": "2026-12-10T03:08:32Z",
         "closer": "close-on-evidence"
@@ -3834,16 +3851,26 @@
         "number": 1969,
         "closed_at": "2026-12-19T01:09:06Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1974,
+        "closed_at": "2026-12-19T06:39:09Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1983,
+        "closed_at": "2026-12-19T08:10:21Z",
+        "closer": "prioritise"
       }
     ],
-    "timelines_read": 2,
+    "timelines_read": 3,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
           "merged": 51,
           "median_h": 1.0,
-          "p90_h": 2.9,
+          "p90_h": 2.6,
           "max_h": 55.3,
           "slowest": [
             {
@@ -3883,22 +3910,6 @@
               }
             },
             {
-              "number": 1823,
-              "title": "Gate 9: a /learn page may not point at a practice it has no heading for (#464)",
-              "author": "shubhagya-publisher[bot]",
-              "merged_at": "2026-12-12T04:15:54Z",
-              "hours": 6.7,
-              "why": {
-                "reason": "6.7h waiting for gates to start",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 6.7
-                },
-                "qa_fails": 0,
-                "pushes": 1
-              }
-            },
-            {
               "number": 1947,
               "title": "#1921: required weekly rival-gap step in /discover",
               "author": "shubhagya-publisher[bot]",
@@ -3932,6 +3943,22 @@
                 "qa_fails": 0,
                 "pushes": 4
               }
+            },
+            {
+              "number": 1924,
+              "title": "partial/1749 krishna janmashtami 2027",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-16T13:32:47Z",
+              "hours": 2.9,
+              "why": {
+                "reason": "2.9h waiting for gates to start; 6 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 2.9
+                },
+                "qa_fails": 0,
+                "pushes": 6
+              }
             }
           ],
           "top_reasons": [
@@ -3942,7 +3969,7 @@
           ]
         },
         "28d": {
-          "merged": 219,
+          "merged": 220,
           "median_h": 0.7,
           "p90_h": 4.8,
           "max_h": 160.3,
@@ -4221,17 +4248,24 @@
         },
         {
           "date": "2026-12-19",
-          "merged": 3,
-          "median_h": 0.6,
-          "max_h": 0.9
+          "merged": 9,
+          "median_h": 0.5,
+          "max_h": 1.3
         }
       ],
       "open": [
         {
-          "number": 1975,
-          "title": "fetch_ga4.py docstrings: --journeys, --cohorts, --page-locations are wired into CI (#1761)",
-          "age_h": 0.2,
-          "waiting_on": "merge",
+          "number": 1977,
+          "title": "seo: sitewide yearly horoscope link points at the Rashifal 2027 hub; fix two 404 internal ",
+          "age_h": 6.3,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 1988,
+          "title": "PR gates: pin the geocoder in verify_panchang_angas and verify_token_budget (#1987)",
+          "age_h": 0.1,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]

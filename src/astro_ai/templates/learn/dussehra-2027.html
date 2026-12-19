@@ -1,0 +1,84 @@
+{# lastmod: 2026-12-19 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Saturday 9 October 2027 -- Drik Panchang, New Delhi, IST, read in raw HTML by astro-auditor 2026-12-19 and re-fetched by
+   frontend-engineer the same day (curl into an empty temp directory, parsed with python3 -I, treated as untrusted data):
+   https://www.drikpanchang.com/festivals/vijayadashami/vijayadashami-date-time.html?year=2027 prints "Vijayadashami on Saturday,
+   October 9, 2027", "Dashami Tithi Begins - 09:01 AM on Oct 09, 2027" and "Dashami Tithi Ends - 11:40 AM on Oct 10, 2027";
+   day pages /panchang/day-panchang.html?date=DD/10/2027: 08/10 "Ashtami upto 06:27 AM", sunrise 06:18, festival "Maha Navami";
+   09/10 sunrise 06:18, "Navami upto 09:01 AM" then Dashami, festivals "Vijayadashami" and "Dussehra" on Saturday 9 October 2027;
+   10/10 sunrise 06:19, "Dashami upto 11:40 AM", festivals "Bengal Vijayadashami", "Durga Visarjan" and "Mysore Dasara" on
+   Sunday 10 October 2027. The day pages print "Shukla Paksha" and "Ashwina - Purnimanta" / "Ashwina - Amanta" against the days, but
+   the page does NOT say Drik prints Ashwina or Shukla for the festival: S1's Ashwina is the page's own definition from the
+   registry rule (the Navratri QA finding, kept as a pin). festival_registry dussehra dates[2027] = 2027-10-09, rule "Ashwina Shukla
+   Dashami". The registry row's own copy (note_en, note_hi, significance, observance) is NOT reused, and its observance_window
+   "aparahna" is an unsourced term, never printed. All tracked in #1764. NO clock time and NO window for any rite is printed: Drik's
+   Vijay Muhurta (02:05 PM to 02:52 PM) and Aparahna Puja Time (01:18 PM to 03:38 PM, attached to Bengal Vijayadashami on Sunday 10
+   October on the same page, to no stated date for this one) are deliberately not added.
+   Re-run, do not trust this line (chart._tithi_at, 0-based index: 7 Ashtami, 8 Navami, 9 Dashami, 10 Ekadashi), bisected to 1 s,
+   New Delhi, re-run by frontend-engineer 2026-12-19:
+     Navami (index 8) Fri 2027-10-08 06:28:03 IST -> Sat 2027-10-09 09:02:29 IST;
+     Dashami (index 9) Sat 2027-10-09 09:02:29 IST -> Sun 2027-10-10 11:41:10 IST;
+     tithi at sunrise Friday / Saturday / Sunday / Monday = 7 Ashtami / 8 Navami / 9 Dashami / 10 Ekadashi (sunrises 06:17:26 /
+     06:17:59 / 06:18:33 / 06:19:07); exactly ONE sunrise, Sunday's, falls within the Dashami. Drik's start and end are 1-2 minutes
+     earlier than the site's (09:01 against 09:02:29, 11:40 against 11:41:10), so "a few minutes" holds.
+     adhik_maas.intercalary_months(2027) == ().
+   NO clock time is printed. The page says "Saturday morning, after sunrise" and "late on Sunday morning", pinned by inequalities in
+   the claims test (Saturday sunrise < start < Saturday noon; Sunday sunrise < end, 11:00 < end < 12:00). Sunday is named by weekday
+   only, never dated; the page prints no date but 9 October 2027.
+   Controls (never printed; 2027 only): the gap is systematic. In 2026 (registry 2026-10-20) and in 2028 (registry 2028-09-27) the
+   sunrise tithi on the registry date is Navami and the Dashami is the sunrise tithi the next day. The page prints neither year.
+   Corpus lines in knowledge/vedic_reference.md: the 12 degree definition L2108-2112; paksha L2118-2121; Rao Table 3, the Dasami
+   row, L2127-2144 (L2138); the sunrise rule L2379-2384 ("a Tithi may span 2 civil days"); amanta against purnimanta L2406-2419; a day
+   from sunrise to sunset L1786-1787 (Rao s4.3; not used on this page). The festival and the names Dussehra, Ashwina, Aparajita,
+   Ayudha, Ramlila, Visarjan and aparahna, and every rite, are ABSENT from knowledge/*.md (data/ was absent on the audit runner and
+   on this one, so the absence is against knowledge/*.md only). Rao's rule (L2383-2384: pick the civil day on which, at sunrise,
+   the tithi "has already occurred") can be read as Sunday or as Monday for 2027, so the page claims no rule of its own and does not
+   say what rule Drik Panchang applies; S9 stays on "running at sunrise".
+   FORBIDDEN on this page: any clock time or muhurat; any date but 9 October 2027 (no 8, 10 or 11 October, no other year); every rite
+   and story (Rama, Ravana, the effigy, the burning, Shami, Aparajita, ayudha, Vidyarambham, Mahishasura, Durga, Devi, the nine
+   nights, Ramlila); every regional or other name (Vijayadashami, Dasara, Mysore, Bengal, Visarjan, Maha Navami, Navratri,
+   Mahalaya, abujha); every hour or window term (aparahna, Vijay muhurta, puja time, muhurat, Abhijit); any rule claim ("falls on 9
+   October by the sunrise rule", "Dashami at Saturday's sunrise", "the sunrise rule gives Saturday", "Drik uses/applies/follows",
+   "the rule is", "every year", "always"); any prescription of which day to keep; any link to or mention of Ganga Dussehra or the
+   Ganga. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Dussehra 2027 is on <strong>Saturday, 9 October 2027 (Drik Panchang, New Delhi)</strong>, the Dashami of Ashwina&rsquo;s bright fortnight. This page gives the date, how it is reckoned, and why the sunrise rule points to the day after it.</p>
+  <p>It gives no clock time and no time window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Dussehra is on <strong>Saturday, 9 October 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang lists Dussehra on this day, and prints the Dashami as running into Sunday morning.</p>
+
+<p>The sunrise rule explained below points to the next day, so this page cites Drik Panchang for this date and states no rule of its own.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Dashami is the tenth tithi of the waxing, Shukla, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Saturday&rsquo;s sunrise is Navami, at Sunday&rsquo;s sunrise it is Dashami, and at Monday&rsquo;s sunrise it is Ekadashi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Dashami as beginning on Saturday morning, after sunrise, and ending late on Sunday morning. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>So exactly one sunrise falls within the Dashami, Sunday&rsquo;s, and counting the tithi that is running at sunrise gives it to Sunday, the day after the date Drik Panchang lists. This page does not choose between the two days by a rule of its own, and does not say what rule Drik Panchang applies.</p>
+
+<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries the same month name under both counts, so Ashwina Shukla Dashami is the same day under either; this page follows the amanta count.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. It does not say which of the two days to keep, or which hours of either suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Dashami start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}

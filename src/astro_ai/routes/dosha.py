@@ -131,7 +131,7 @@ async def manglik_check_form(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(
         request, "dosha_check_form.html",
         _dosha_form_ctx(
-            page_title="Free Manglik Dosh Check — With Classical Cancellation Rules",
+            page_title="Free Manglik Dosh Check — Cancellation Rules",
             page_lead=_MANGLIK_CHECK_LEAD,
             form_action="/manglik-check",
             submit_label="Check Manglik Dosh →",
@@ -157,7 +157,7 @@ async def manglik_check_result(
         return templates.TemplateResponse(
             request, "dosha_check_form.html",
             _dosha_form_ctx(
-                page_title="Free Manglik Dosh Check — With Classical Cancellation Rules",
+                page_title="Free Manglik Dosh Check — Cancellation Rules",
                 page_lead=_MANGLIK_CHECK_LEAD,
                 form_action="/manglik-check",
                 submit_label="Check Manglik Dosh →",

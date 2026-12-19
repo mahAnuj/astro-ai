@@ -1485,14 +1485,19 @@ body{font-variant-numeric:tabular-nums}
     {% if B.state == 'unavailable' %}
       <p class="sub" role="status"><b>{{ B.reason }}.</b> The bars are unavailable, not zero.</p>
     {% else %}
+      {#- #1974: a scale is drawn only over a window that has a count; "empty" is unknown, not 0 -#}
+      {% if B.state == 'ok' %}
       <p class="sub" id="prs-axis">Y axis: PRs shipped per IST day, 0 to {{ B.top }}</p>
+      {% endif %}
       <div class="dchart-wrap prs-w">
       <svg class="dchart prs" viewBox="0 0 {{ B.w }} {{ B.h }}" role="img"
            aria-label="PRs shipped per IST day, {{ B.window_text }}, in PRs: {% for c in B.cols %}{{ c.weekday }} {{ c.date }} {{ c.value_text }}{{ '; ' if not loop.last }}{% endfor %}. The same numbers are in the table below.">
         <line class="grid" x1="{{ B.left }}" x2="{{ B.right_x }}" y1="{{ B.plot_h }}" y2="{{ B.plot_h }}"/>
+        {% if B.state == 'ok' %}
         <line class="grid soft" x1="{{ B.left }}" x2="{{ B.right_x }}" y1="0.5" y2="0.5"/>
         <text class="ax" x="{{ B.left }}" y="{{ B.plot_h }}" text-anchor="end" dx="-6" dy="0.32em">0</text>
         <text class="ax" x="{{ B.left }}" y="1" text-anchor="end" dx="-6" dy="0.7em">{{ B.top }}</text>
+        {% endif %}
         {%- for c in B.cols %}
         <g class="dcol" data-drill="kpi-prs-day" data-day="{{ c.date }}" data-prs="{{ c.prs }}"
            data-tip="{{ c.tip }}" tabindex="0" role="button">

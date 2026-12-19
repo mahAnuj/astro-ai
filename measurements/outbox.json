@@ -1,29 +1,29 @@
 {
- "generated_at": "2026-12-19T02:26:51Z",
+ "generated_at": "2026-12-19T10:08:42Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-12T02:26:51Z",
-  "end": "2026-12-19T02:26:51Z",
-  "loop_comments": 479,
-  "on_prs": 207,
-  "prs": 56,
-  "on_issues": 272,
+  "start": "2026-12-12T10:08:42Z",
+  "end": "2026-12-19T10:08:42Z",
+  "loop_comments": 482,
+  "on_prs": 208,
+  "prs": 57,
+  "on_issues": 274,
   "issues": 80,
-  "comments_per_pr": 3.7,
-  "comments_per_issue": 3.4,
-  "duplicates": 9,
-  "duplicate_rate_pct": 1.9,
+  "comments_per_pr": 3.65,
+  "comments_per_issue": 3.42,
+  "duplicates": 8,
+  "duplicate_rate_pct": 1.7,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 25
+   "ops-finding": 24
   },
-  "via_outbox": 27,
+  "via_outbox": 26,
   "top_threads": [
    {
     "on": "issue",
     "number": 1749,
-    "comments": 38
+    "comments": 41
    },
    {
     "on": "issue",
@@ -33,23 +33,23 @@
    {
     "on": "issue",
     "number": 936,
-    "comments": 9
-   },
-   {
-    "on": "issue",
-    "number": 1133,
-    "comments": 7
+    "comments": 8
    },
    {
     "on": "issue",
     "number": 1861,
     "comments": 7
+   },
+   {
+    "on": "pr",
+    "number": 1902,
+    "comments": 7
    }
   ],
   "owner_touched": {
-   "prs": 56,
-   "owner_commented": 0,
-   "pct": 0
+   "prs": 57,
+   "owner_commented": 1,
+   "pct": 2
   },
   "suppressed": {
    "deduped": 0,
@@ -58,23 +58,23 @@
   }
  },
  "previous": {
-  "start": "2026-12-05T02:26:51Z",
-  "end": "2026-12-12T02:26:51Z",
-  "loop_comments": 425,
-  "on_prs": 188,
-  "prs": 42,
-  "on_issues": 237,
-  "issues": 72,
-  "comments_per_pr": 4.48,
-  "comments_per_issue": 3.29,
+  "start": "2026-12-05T10:08:42Z",
+  "end": "2026-12-12T10:08:42Z",
+  "loop_comments": 460,
+  "on_prs": 205,
+  "prs": 45,
+  "on_issues": 255,
+  "issues": 74,
+  "comments_per_pr": 4.56,
+  "comments_per_issue": 3.45,
   "duplicates": 9,
-  "duplicate_rate_pct": 2.1,
+  "duplicate_rate_pct": 2.0,
   "sent_by_kind": {
    "growth-goals": 3,
-   "ops-finding": 20,
+   "ops-finding": 22,
    "ops-finding-issue": 1
   },
-  "via_outbox": 24,
+  "via_outbox": 26,
   "top_threads": [
    {
     "on": "issue",
@@ -103,7 +103,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 42,
+   "prs": 45,
    "owner_commented": 1,
    "pct": 2
   }
