@@ -7,120 +7,168 @@
     "page"
   ],
   "window": [
-    "2026-11-16",
-    "2026-12-13"
+    "2026-11-19",
+    "2026-12-16"
   ],
   "note": "window excludes the last 3 days \u2014 GSC data is not final before that",
-  "total_impressions": 43417,
-  "rows_impressions": 7191,
-  "coverage_pct": 17,
-  "coverage_note": "rows account for 17% of the property's 43417 impressions \u2014 PARTIAL VIEW: Google withholds anonymised (low-volume) queries, so these rows describe only the visible share; a page's impressions here are NOT its page total \u2014 use --by page for that",
+  "total_impressions": 45844,
+  "rows_impressions": 8370,
+  "coverage_pct": 18,
+  "coverage_note": "rows account for 18% of the property's 45844 impressions \u2014 PARTIAL VIEW: Google withholds anonymised (low-volume) queries, so these rows describe only the visible share; a page's impressions here are NOT its page total \u2014 use --by page for that",
   "truncated": false,
-  "emitted_rows": 1719,
+  "emitted_rows": 1794,
   "rows": [
-    {
-      "query": "aaj ka rashifal",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 371,
-      "clicks": 1,
-      "ctr": 0.0027,
-      "position": 35.4
-    },
     {
       "query": "rashifal",
       "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 367,
-      "clicks": 6,
-      "ctr": 0.0163,
-      "position": 28.8
+      "impressions": 771,
+      "clicks": 11,
+      "ctr": 0.0143,
+      "position": 26.9
+    },
+    {
+      "query": "aaj ka rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 545,
+      "clicks": 3,
+      "ctr": 0.0055,
+      "position": 35.5
     },
     {
       "query": "jupiter in 10th house",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 326,
+      "impressions": 321,
       "clicks": 1,
       "ctr": 0.0031,
       "position": 7.8
     },
     {
-      "query": "guru in 10th house",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 127,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.2
+      "query": "today rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 143,
+      "clicks": 1,
+      "ctr": 0.007,
+      "position": 32.6
     },
     {
-      "query": "sun debilitated in which sign",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 126,
-      "clicks": 1,
-      "ctr": 0.0079,
-      "position": 7.0
+      "query": "guru in 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 128,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.9
     },
     {
       "query": "rahu mahadasha ketu antardasha",
       "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
-      "impressions": 108,
-      "clicks": 2,
-      "ctr": 0.0185,
+      "impressions": 118,
+      "clicks": 5,
+      "ctr": 0.0424,
       "position": 8.6
     },
     {
       "query": "7th house lord saturn in 12th house spouse",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 79,
+      "impressions": 94,
       "clicks": 0,
       "ctr": 0,
       "position": 8.4
     },
     {
-      "query": "today rashifal",
+      "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
       "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 75,
+      "impressions": 94,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 39.4
+    },
+    {
+      "query": "sun debilitated in which sign",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 90,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.7
+    },
+    {
+      "query": "rashifal today",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 83,
       "clicks": 1,
-      "ctr": 0.0133,
-      "position": 32.5
+      "ctr": 0.012,
+      "position": 25.3
+    },
+    {
+      "query": "7th lord",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 75,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.4
     },
     {
       "query": "jupiter 10th house",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 74,
+      "impressions": 75,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "query": "\u0930\u093e\u0936\u093f\u092b\u0932",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 63,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 38.7
+    },
+    {
+      "query": "yes",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 62,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "query": "which mahadasha is best for career",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
+      "impressions": 58,
       "clicks": 0,
       "ctr": 0,
       "position": 8.6
     },
     {
-      "query": "which mahadasha is best for career",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
-      "impressions": 73,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.5
+      "query": "rashi bhavishya",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 56,
+      "clicks": 1,
+      "ctr": 0.0179,
+      "position": 47.0
     },
     {
-      "query": "yes",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 67,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3.4
-    },
-    {
-      "query": "sun is debilitated in which sign",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 60,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 5.8
-    },
-    {
-      "query": "7th lord",
+      "query": "7th lord in 7th house spouse meeting",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 58,
+      "impressions": 55,
       "clicks": 0,
       "ctr": 0,
-      "position": 7.1
+      "position": 9.1
+    },
+    {
+      "query": "bhagya chart",
+      "page": "https://shubhagya.com/",
+      "impressions": 54,
+      "clicks": 3,
+      "ctr": 0.0556,
+      "position": 4.9
+    },
+    {
+      "query": "rahu mahadasha and ketu antardasha effects",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "impressions": 53,
+      "clicks": 2,
+      "ctr": 0.0377,
+      "position": 8.0
     },
     {
       "query": "aries sade sati start and end date",
@@ -131,76 +179,52 @@
       "position": 10.2
     },
     {
-      "query": "bhagya chart",
-      "page": "https://shubhagya.com/",
-      "impressions": 52,
-      "clicks": 4,
-      "ctr": 0.0769,
-      "position": 5.3
-    },
-    {
-      "query": "rahu mahadasha and ketu antardasha effects",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
-      "impressions": 50,
-      "clicks": 2,
-      "ctr": 0.04,
-      "position": 8.1
-    },
-    {
-      "query": "7th lord in 7th house spouse meeting",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 49,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.1
-    },
-    {
       "query": "moon gochar 2026",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 48,
+      "impressions": 52,
       "clicks": 0,
       "ctr": 0,
-      "position": 10
+      "position": 9.5
+    },
+    {
+      "query": "sun is debilitated in which sign",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 51,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.0
     },
     {
       "query": "10th lord in 6th house",
       "page": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
-      "impressions": 44,
+      "impressions": 47,
       "clicks": 1,
-      "ctr": 0.0227,
-      "position": 9.5
-    },
-    {
-      "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 42,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 45.1
-    },
-    {
-      "query": "\u0930\u093e\u0936\u093f\u092b\u0932",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 42,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 45.5
+      "ctr": 0.0213,
+      "position": 9.3
     },
     {
       "query": "sun mahadasha",
       "page": "https://shubhagya.com/learn/sun-mahadasha/",
-      "impressions": 41,
+      "impressions": 44,
       "clicks": 0,
       "ctr": 0,
-      "position": 10.8
+      "position": 11.3
     },
     {
-      "query": "rashi bhavishya",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 39,
+      "query": "7th lord in 12th house love or arranged marriage",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 40,
       "clicks": 1,
-      "ctr": 0.0256,
-      "position": 47.6
+      "ctr": 0.025,
+      "position": 5.1
+    },
+    {
+      "query": "7th lord in 12th house spouse meeting",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 39,
+      "clicks": 2,
+      "ctr": 0.0513,
+      "position": 8.2
     },
     {
       "query": "10th house jupiter",
@@ -211,33 +235,25 @@
       "position": 8.0
     },
     {
-      "query": "7th lord in 12th house spouse meeting",
+      "query": "7th lord in 12th house spouse profession",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 37,
-      "clicks": 2,
-      "ctr": 0.0541,
-      "position": 8.2
+      "impressions": 38,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.5
     },
     {
       "query": "jupiter in 10th house in lagna chart",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 37,
+      "impressions": 38,
       "clicks": 0,
       "ctr": 0,
-      "position": 7.9
-    },
-    {
-      "query": "7th lord in 12th house love or arranged marriage",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 36,
-      "clicks": 1,
-      "ctr": 0.0278,
-      "position": 5.0
+      "position": 8
     },
     {
       "query": "jupiter in 10 th house",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 36,
+      "impressions": 37,
       "clicks": 0,
       "ctr": 0,
       "position": 8.4
@@ -245,42 +261,42 @@
     {
       "query": "jupiter in 10th house aspects which houses",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 35,
+      "impressions": 36,
       "clicks": 0,
       "ctr": 0,
-      "position": 8.3
+      "position": 8.2
     },
     {
       "query": "what happens in rahu mahadasha and ketu antardasha",
       "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
-      "impressions": 35,
+      "impressions": 36,
       "clicks": 0,
       "ctr": 0,
-      "position": 10.8
+      "position": 9.8
     },
     {
-      "query": "7th lord in 12th house spouse profession",
+      "query": "7th lord in 2nd house spouse meeting",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 33,
+      "impressions": 31,
       "clicks": 0,
       "ctr": 0,
-      "position": 9.4
-    },
-    {
-      "query": "jupiter in pisces 10th house",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 33,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.9
+      "position": 9.1
     },
     {
       "query": "sun debilitated sign",
       "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 31,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.6
+    },
+    {
+      "query": "rahu mahadasha ketu antardasha effects",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "impressions": 30,
       "clicks": 1,
-      "ctr": 0.0323,
-      "position": 6.6
+      "ctr": 0.0333,
+      "position": 8.0
     },
     {
       "query": "rahu",
@@ -289,14 +305,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 7.6
-    },
-    {
-      "query": "7th lord in 2nd house spouse meeting",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 29,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.1
     },
     {
       "query": "jupiter in the 10th house",
@@ -315,24 +323,8 @@
       "position": 21.0
     },
     {
-      "query": "sun debilitation degree",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 29,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.9
-    },
-    {
       "query": "does manglik dosha gets cancelled after 30 years",
       "page": "https://shubhagya.com/learn/manglik-dosh/",
-      "impressions": 28,
-      "clicks": 1,
-      "ctr": 0.0357,
-      "position": 7.6
-    },
-    {
-      "query": "rahu mahadasha ketu antardasha effects",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
       "impressions": 28,
       "clicks": 1,
       "ctr": 0.0357,
@@ -355,12 +347,36 @@
       "position": 66.0
     },
     {
-      "query": "sun debilitated",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "query": "gajakesari yoga",
+      "page": "https://shubhagya.com/learn/gajakesari-yoga/",
       "impressions": 28,
       "clicks": 0,
       "ctr": 0,
-      "position": 9.4
+      "position": 8.8
+    },
+    {
+      "query": "horoscope in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 27,
+      "clicks": 1,
+      "ctr": 0.037,
+      "position": 38.7
+    },
+    {
+      "query": "jupiter in pisces 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 27,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.1
+    },
+    {
+      "query": "sun debilitation degree",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 27,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.4
     },
     {
       "query": "next sade sati",
@@ -371,6 +387,30 @@
       "position": 59.4
     },
     {
+      "query": "sun debilitated",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 26,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.3
+    },
+    {
+      "query": "where is sun debilitated",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 26,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.4
+    },
+    {
+      "query": "7th lord in 3rd house love marriage or arrange marriage",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 25,
+      "clicks": 1,
+      "ctr": 0.04,
+      "position": 8.0
+    },
+    {
       "query": "sade sati periods",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 25,
@@ -379,28 +419,12 @@
       "position": 47.3
     },
     {
-      "query": "sun debilitated meaning",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 25,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7.9
-    },
-    {
-      "query": "gajakesari yoga",
-      "page": "https://shubhagya.com/learn/gajakesari-yoga/",
-      "impressions": 24,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.0
-    },
-    {
-      "query": "where is sun debilitated",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 24,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7.8
+      "query": "today rashifal in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 23,
+      "clicks": 1,
+      "ctr": 0.0435,
+      "position": 26
     },
     {
       "query": "2nd sade sati in life",
@@ -411,28 +435,52 @@
       "position": 32.3
     },
     {
-      "query": "10th house lord in 6th house",
-      "page": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
+      "query": "7th lord meaning",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 23,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.0
+    },
+    {
+      "query": "jupiter in 10th house woman marriage",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 23,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "query": "sun debilitated meaning",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 23,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.6
+    },
+    {
+      "query": "shubh bhagya",
+      "page": "https://shubhagya.com/",
       "impressions": 22,
       "clicks": 1,
       "ctr": 0.0455,
+      "position": 1.5
+    },
+    {
+      "query": "guru in 10th house good or bad",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 22,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.1
+    },
+    {
+      "query": "10th house lord in 6th house",
+      "page": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
+      "impressions": 21,
+      "clicks": 1,
+      "ctr": 0.0476,
       "position": 9.1
-    },
-    {
-      "query": "7th lord meaning",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 22,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "query": "debilitated sun",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 22,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.6
     },
     {
       "query": "7th house lord in 7th house spouse meeting",
@@ -451,28 +499,20 @@
       "position": 7.4
     },
     {
-      "query": "guru in 10th house good or bad",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 21,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7.0
-    },
-    {
       "query": "shubh bhagya",
-      "page": "https://shubhagya.com/",
+      "page": "https://shubhagya.com/rashifal",
       "impressions": 20,
       "clicks": 1,
       "ctr": 0.05,
-      "position": 1.5
+      "position": 4.8
     },
     {
-      "query": "debilitated sun meaning",
+      "query": "debilitated sun",
       "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 20,
       "clicks": 0,
       "ctr": 0,
-      "position": 8.8
+      "position": 8.2
     },
     {
       "query": "rahu mahadasha and ketu antardasha",
@@ -480,39 +520,71 @@
       "impressions": 20,
       "clicks": 0,
       "ctr": 0,
-      "position": 6.7
+      "position": 7
     },
     {
-      "query": "rashifal today",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 19,
-      "clicks": 1,
-      "ctr": 0.0526,
-      "position": 28.7
-    },
-    {
-      "query": "jupiter in 10th house woman marriage",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "query": "debilitated sun meaning",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 19,
       "clicks": 0,
       "ctr": 0,
-      "position": 5.3
-    },
-    {
-      "query": "shubh bhagya",
-      "page": "https://shubhagya.com/rashifal",
-      "impressions": 18,
-      "clicks": 1,
-      "ctr": 0.0556,
-      "position": 4.7
+      "position": 9.1
     },
     {
       "query": "sun mahadasha and marriage",
       "page": "https://shubhagya.com/learn/sun-mahadasha/",
+      "impressions": 19,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "query": "7th sign lord",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 18,
       "clicks": 0,
       "ctr": 0,
-      "position": 6.8
+      "position": 6.9
+    },
+    {
+      "query": "what is 7th lord in astrology",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 17,
+      "clicks": 1,
+      "ctr": 0.0588,
+      "position": 9.3
+    },
+    {
+      "query": "10th house guru in astrology",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 17,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4.8
+    },
+    {
+      "query": "7th rashi lord",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 17,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10.1
+    },
+    {
+      "query": "gochar 2026",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 17,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6.7
+    },
+    {
+      "query": "horoscope today in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 17,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 35.3
     },
     {
       "query": "in which mahadasha marriage happens",
@@ -531,28 +603,20 @@
       "position": 10.2
     },
     {
-      "query": "sun in libra debilitated",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 17,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.2
-    },
-    {
-      "query": "7th lord in 3rd house love marriage or arrange marriage",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 16,
-      "clicks": 1,
-      "ctr": 0.0625,
-      "position": 7.9
-    },
-    {
       "query": "jupiter in 10th house meaning",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 16,
       "clicks": 1,
       "ctr": 0.0625,
       "position": 8.6
+    },
+    {
+      "query": "rahu ketu antardasha",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "impressions": 16,
+      "clicks": 1,
+      "ctr": 0.0625,
+      "position": 6.8
     },
     {
       "query": "7th house lord in 12th house spouse meeting",
@@ -571,28 +635,20 @@
       "position": 5.4
     },
     {
-      "query": "7th rashi lord",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "query": "is jupiter in 10th house good",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 16,
       "clicks": 0,
       "ctr": 0,
-      "position": 10.1
+      "position": 8.5
     },
     {
-      "query": "does yelinati sani effect my career",
-      "page": "https://shubhagya.com/learn/career-during-sade-sati/",
+      "query": "sun in libra debilitated",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 16,
       "clicks": 0,
       "ctr": 0,
-      "position": 7.2
-    },
-    {
-      "query": "gochar 2026",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 16,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.8
+      "position": 8
     },
     {
       "query": "vimshottari dasha",
@@ -603,12 +659,20 @@
       "position": 52.2
     },
     {
-      "query": "rahu ketu antardasha",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "query": "which mahadasha is best for marriage",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "impressions": 16,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.1
+    },
+    {
+      "query": "chinese numerology calculator",
+      "page": "https://shubhagya.com/numerology",
       "impressions": 15,
       "clicks": 1,
       "ctr": 0.0667,
-      "position": 6.6
+      "position": 11.7
     },
     {
       "query": "sade sati",
@@ -619,36 +683,20 @@
       "position": 26.5
     },
     {
-      "query": "what is 7th lord in astrology",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 15,
-      "clicks": 1,
-      "ctr": 0.0667,
-      "position": 8.2
-    },
-    {
-      "query": "10th house guru in astrology",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "query": "aaj ka rashifal hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 15,
       "clicks": 0,
       "ctr": 0,
-      "position": 4.7
+      "position": 29.3
     },
     {
-      "query": "is jupiter in 10th house good",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "query": "ketu antardasha in rahu mahadasha",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
       "impressions": 15,
       "clicks": 0,
       "ctr": 0,
       "position": 8.7
-    },
-    {
-      "query": "jupiter in pisces in 10th house",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 15,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.3
     },
     {
       "query": "mercury mahadasha remedies",
@@ -667,6 +715,14 @@
       "position": 10.1
     },
     {
+      "query": "today rashi bhavishya",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 15,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 28.9
+    },
+    {
       "query": "10th house ruler in 6th house",
       "page": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
       "impressions": 14,
@@ -675,12 +731,12 @@
       "position": 8.4
     },
     {
-      "query": "is sun debilitated in libra",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "query": "aaj ka rashifal in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 14,
       "clicks": 0,
       "ctr": 0,
-      "position": 7.2
+      "position": 24.2
     },
     {
       "query": "sade sati horoscope",
@@ -691,22 +747,6 @@
       "position": 67.4
     },
     {
-      "query": "sun gets debilitated in which sign",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 14,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.1
-    },
-    {
-      "query": "chinese numerology calculator",
-      "page": "https://shubhagya.com/numerology",
-      "impressions": 13,
-      "clicks": 1,
-      "ctr": 0.0769,
-      "position": 11.7
-    },
-    {
       "query": "rahu dasha ketu antardasha",
       "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
       "impressions": 13,
@@ -715,20 +755,44 @@
       "position": 7.8
     },
     {
-      "query": "10th lord in 6th house profession",
-      "page": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
+      "query": "rashifal in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 13,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.8
+      "clicks": 1,
+      "ctr": 0.0769,
+      "position": 32.7
     },
     {
-      "query": "ketu antardasha in rahu mahadasha",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "query": "does yelinati sani effect my career",
+      "page": "https://shubhagya.com/learn/career-during-sade-sati/",
       "impressions": 13,
       "clicks": 0,
       "ctr": 0,
-      "position": 8.5
+      "position": 7.2
+    },
+    {
+      "query": "is today good for house warming",
+      "page": "https://shubhagya.com/muhurat/griha-pravesh",
+      "impressions": 13,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6.8
+    },
+    {
+      "query": "jupiter in 10th house marriage age",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 13,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4.2
+    },
+    {
+      "query": "jupiter in pisces in 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 13,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5.9
     },
     {
       "query": "rahu ketu dasha",
@@ -744,7 +808,23 @@
       "impressions": 13,
       "clicks": 0,
       "ctr": 0,
-      "position": 7.4
+      "position": 8.1
+    },
+    {
+      "query": "rashfal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 13,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 34.1
+    },
+    {
+      "query": "saturn remedies",
+      "page": "https://shubhagya.com/learn/saturn-remedies/",
+      "impressions": 13,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 12.5
     },
     {
       "query": "shani in 10th house good or bad",
@@ -755,12 +835,12 @@
       "position": 6.2
     },
     {
-      "query": "5 planets in 7th house",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "query": "shubh bhagya",
+      "page": "https://shubhagya.com/kundli",
       "impressions": 12,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 5.9
+      "clicks": 1,
+      "ctr": 0.0833,
+      "position": 4.8
     },
     {
       "query": "7th house lord in astrology",
@@ -769,6 +849,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 8.4
+    },
+    {
+      "query": "7th lord in 7th house love or arranged marriage",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 12,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
     },
     {
       "query": "jupiter 10th house meaning",
@@ -803,12 +891,12 @@
       "position": 5.8
     },
     {
-      "query": "jupiter in sagittarius in 10th house",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "query": "pancha mahapurusha yoga",
+      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
       "impressions": 12,
       "clicks": 0,
       "ctr": 0,
-      "position": 7
+      "position": 15
     },
     {
       "query": "rashifal",
@@ -827,52 +915,36 @@
       "position": 26.2
     },
     {
-      "query": "what happens when sun is debilitated",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 12,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.1
-    },
-    {
-      "query": "which mahadasha is best for marriage",
-      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
-      "impressions": 12,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7.5
-    },
-    {
-      "query": "shubh bhagya",
-      "page": "https://shubhagya.com/kundli",
+      "query": "7th lord in 12th house spouse",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 11,
       "clicks": 1,
       "ctr": 0.0909,
-      "position": 4.5
+      "position": 8.7
     },
     {
-      "query": "7th lord in 7th house love or arranged marriage",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "query": "5 planets in 7th house",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 11,
       "clicks": 0,
       "ctr": 0,
-      "position": 8.9
+      "position": 5.9
     },
     {
-      "query": "7th sign lord",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "query": "dainik rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 11,
       "clicks": 0,
       "ctr": 0,
-      "position": 6.7
+      "position": 43.2
     },
     {
-      "query": "is today good for house warming",
-      "page": "https://shubhagya.com/muhurat/griha-pravesh",
+      "query": "is sun debilitated in libra",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 11,
       "clicks": 0,
       "ctr": 0,
-      "position": 6.9
+      "position": 7.1
     },
     {
       "query": "jupiter in 10th house good or bad",
@@ -883,12 +955,12 @@
       "position": 8.5
     },
     {
-      "query": "jupiter in 10th house marriage age",
+      "query": "jupiter in 10th house in birth chart",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 11,
       "clicks": 0,
       "ctr": 0,
-      "position": 4.5
+      "position": 9.3
     },
     {
       "query": "jupiter in 10th house woman",
@@ -899,28 +971,20 @@
       "position": 5.4
     },
     {
+      "query": "jupiter in sagittarius in 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 11,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6.9
+    },
+    {
       "query": "jupiter in tenth house",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 11,
       "clicks": 0,
       "ctr": 0,
       "position": 7.5
-    },
-    {
-      "query": "pancha mahapurusha yoga",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
-      "impressions": 11,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 18.9
-    },
-    {
-      "query": "which mahadasha is good for career",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
-      "impressions": 11,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10
     },
     {
       "query": "7th house ruler in 12th house spouse meeting",
@@ -931,12 +995,28 @@
       "position": 6.8
     },
     {
-      "query": "7th lord in 12th house spouse",
+      "query": "7th lord in 12th house divorce",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 10,
       "clicks": 1,
       "ctr": 0.1,
-      "position": 7.8
+      "position": 9.8
+    },
+    {
+      "query": "7th lord in 1st house spouse profession",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 10,
+      "clicks": 1,
+      "ctr": 0.1,
+      "position": 8.8
+    },
+    {
+      "query": "10th lord in 6th house profession",
+      "page": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
+      "impressions": 10,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.6
     },
     {
       "query": "2 dec 2026 panchang",
@@ -955,6 +1035,22 @@
       "position": 11.8
     },
     {
+      "query": "7th lord in 10th house love marriage or arrange marriage",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 10,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.8
+    },
+    {
+      "query": "7th lord in 2nd house love marriage or arrange marriage",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 10,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
       "query": "brihaspati in 10th house",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 10,
@@ -963,12 +1059,12 @@
       "position": 7.1
     },
     {
-      "query": "jupiter in 10th house in birth chart",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "query": "debilitated sun in 10th house",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 10,
       "clicks": 0,
       "ctr": 0,
-      "position": 9.1
+      "position": 7.1
     },
     {
       "query": "manglik (2026)",
@@ -979,12 +1075,20 @@
       "position": 9.6
     },
     {
-      "query": "saturn remedies",
-      "page": "https://shubhagya.com/learn/saturn-remedies/",
+      "query": "panch mahapurush yoga",
+      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
       "impressions": 10,
       "clicks": 0,
       "ctr": 0,
-      "position": 12.5
+      "position": 22.6
+    },
+    {
+      "query": "rahu is head or body",
+      "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
+      "impressions": 10,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 17.5
     },
     {
       "query": "shani sade sati",
@@ -995,6 +1099,14 @@
       "position": 7.8
     },
     {
+      "query": "what happens when sun is debilitated",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 10,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.6
+    },
+    {
       "query": "which god to worship for mercury planet",
       "page": "https://shubhagya.com/learn/mercury-remedies/",
       "impressions": 10,
@@ -1003,12 +1115,36 @@
       "position": 9.6
     },
     {
-      "query": "why is sun debilitated in libra",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "query": "which mahadasha is good for career",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
       "impressions": 10,
       "clicks": 0,
       "ctr": 0,
-      "position": 8.2
+      "position": 10.1
+    },
+    {
+      "query": "which planet is best in 7th house",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "impressions": 10,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "years of work, zero progress \u2014 which kundali report covers job timing?",
+      "page": "https://shubhagya.com/learn/career-not-progressing/",
+      "impressions": 10,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6.6
+    },
+    {
+      "query": "yes",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "impressions": 10,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3.3
     },
     {
       "query": "7th lord in 12th house",
@@ -1017,14 +1153,6 @@
       "clicks": 2,
       "ctr": 0.2222,
       "position": 14.7
-    },
-    {
-      "query": "7th lord in 12th house divorce",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 9,
-      "clicks": 1,
-      "ctr": 0.1111,
-      "position": 9.7
     },
     {
       "query": "rahu mahadasha with ketu antardasha",
@@ -1051,14 +1179,6 @@
       "position": 7.7
     },
     {
-      "query": "7th lord in 10th house love marriage or arrange marriage",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.7
-    },
-    {
       "query": "7th lord in 3rd house",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 9,
@@ -1067,36 +1187,12 @@
       "position": 9.3
     },
     {
-      "query": "debilitated sun in 10th house",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.9
-    },
-    {
       "query": "does manglik dosha gets cancelled after 28 years",
       "page": "https://shubhagya.com/learn/manglik-dosh/",
       "impressions": 9,
       "clicks": 0,
       "ctr": 0,
       "position": 3.9
-    },
-    {
-      "query": "ha",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3.3
-    },
-    {
-      "query": "horoscope in hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 38.8
     },
     {
       "query": "jupiter in cancer in 10th house",
@@ -1115,52 +1211,20 @@
       "position": 9.4
     },
     {
-      "query": "no planet in 7th house marriage",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "query": "rashiphal",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 9,
       "clicks": 0,
       "ctr": 0,
-      "position": 9.3
+      "position": 39.9
     },
     {
-      "query": "panch mahapurush yoga",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 23.9
-    },
-    {
-      "query": "planets in 7th house",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10.3
-    },
-    {
-      "query": "rahu is head or body",
-      "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 16.1
-    },
-    {
-      "query": "rahu mahadasha ketu antardasha period",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.7
-    },
-    {
-      "query": "sun debilitation sign",
+      "query": "sun gets debilitated in which sign",
       "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 9,
       "clicks": 0,
       "ctr": 0,
-      "position": 4.6
+      "position": 6.1
     },
     {
       "query": "today best time for house warming",
@@ -1171,28 +1235,12 @@
       "position": 5.8
     },
     {
-      "query": "today rashi bhavishya",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 33.8
-    },
-    {
       "query": "tomorrow good time for house warming",
       "page": "https://shubhagya.com/muhurat/griha-pravesh",
       "impressions": 9,
       "clicks": 0,
       "ctr": 0,
       "position": 5.6
-    },
-    {
-      "query": "upcoming hindu festivals",
-      "page": "https://shubhagya.com/festivals",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 74.7
     },
     {
       "query": "what does jupiter in 10th house mean",
@@ -1203,12 +1251,12 @@
       "position": 7
     },
     {
-      "query": "which planet is best in 7th house",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "query": "which rashi has sade sati now",
+      "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 9,
       "clicks": 0,
       "ctr": 0,
-      "position": 8.8
+      "position": 9.1
     },
     {
       "query": "yes",
@@ -1219,20 +1267,28 @@
       "position": 2.6
     },
     {
-      "query": "yes",
-      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
-      "impressions": 9,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
-    },
-    {
       "query": "bhagya kundali astrology",
       "page": "https://shubhagya.com/",
       "impressions": 8,
       "clicks": 1,
       "ctr": 0.125,
-      "position": 5.6
+      "position": 5.4
+    },
+    {
+      "query": "jupiter in pisces in the 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 8,
+      "clicks": 1,
+      "ctr": 0.125,
+      "position": 9.5
+    },
+    {
+      "query": "4 planets in 7th house",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.9
     },
     {
       "query": "7th lord in 12th house foreign spouse",
@@ -1251,12 +1307,52 @@
       "position": 6.8
     },
     {
+      "query": "7th lord in 2nd house spouse profession",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.1
+    },
+    {
+      "query": "7th lord in 3rd house spouse meeting",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.4
+    },
+    {
       "query": "7th lord in 3rd house spouse profession",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 8,
       "clicks": 0,
       "ctr": 0,
       "position": 9.6
+    },
+    {
+      "query": "7th lord means",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.1
+    },
+    {
+      "query": "7th lord placement",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "career",
+      "page": "https://shubhagya.com/learn/career-during-sade-sati/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4.8
     },
     {
       "query": "gochar in english",
@@ -1275,6 +1371,30 @@
       "position": 16.5
     },
     {
+      "query": "ha",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "hindi rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 30.6
+    },
+    {
+      "query": "ketu mahadasha rahu antardasha",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 22.8
+    },
+    {
       "query": "kundali 7th house lord",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 8,
@@ -1291,6 +1411,30 @@
       "position": 15
     },
     {
+      "query": "manglik dosha cancellation rules",
+      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 19.5
+    },
+    {
+      "query": "no planet in 7th house marriage",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.2
+    },
+    {
+      "query": "rahu mahadasha ketu antardasha period",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "impressions": 8,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.1
+    },
+    {
       "query": "today good time for house warming",
       "page": "https://shubhagya.com/muhurat/griha-pravesh",
       "impressions": 8,
@@ -1299,20 +1443,12 @@
       "position": 9.5
     },
     {
-      "query": "what happens if guru is in 10th house",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "query": "upcoming hindu festivals",
+      "page": "https://shubhagya.com/festivals",
       "impressions": 8,
       "clicks": 0,
       "ctr": 0,
-      "position": 6.8
-    },
-    {
-      "query": "what happens in sun mahadasha",
-      "page": "https://shubhagya.com/learn/sun-mahadasha/",
-      "impressions": 8,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 2.9
+      "position": 73.9
     },
     {
       "query": "what is ashtakoot match",
@@ -1323,20 +1459,20 @@
       "position": 10.1
     },
     {
-      "query": "which mahadasha and antardasha is good for marriage",
-      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "query": "\u0906\u091c \u0915\u0940 \u0930\u093e\u0936\u093f\u092b\u0932",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 8,
       "clicks": 0,
       "ctr": 0,
-      "position": 5.1
+      "position": 34.6
     },
     {
-      "query": "10th house guru",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "query": "7th lord means which planet",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 7,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.3
+      "clicks": 1,
+      "ctr": 0.1429,
+      "position": 8.1
     },
     {
       "query": "10th house jupiter in astrology",
@@ -1347,12 +1483,20 @@
       "position": 6.3
     },
     {
-      "query": "4 planets in 7th house",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "query": "7 th lord",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 7,
       "clicks": 0,
       "ctr": 0,
-      "position": 8
+      "position": 10.9
+    },
+    {
+      "query": "7th house ruler in 2nd house spouse meeting",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6.4
     },
     {
       "query": "7th lord astrology",
@@ -1363,38 +1507,6 @@
       "position": 6.4
     },
     {
-      "query": "7th lord in 2nd house love marriage or arrange marriage",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 7,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.1
-    },
-    {
-      "query": "7th lord in 2nd house spouse profession",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 7,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.1
-    },
-    {
-      "query": "aaj ka rashifal hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 7,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 35.9
-    },
-    {
-      "query": "aaj ka rashifal in hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 7,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 29.3
-    },
-    {
       "query": "ashtakoot matching means",
       "page": "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/",
       "impressions": 7,
@@ -1403,12 +1515,12 @@
       "position": 8.7
     },
     {
-      "query": "best planet in 7th house",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "query": "bhagya.com",
+      "page": "https://shubhagya.com/",
       "impressions": 7,
       "clicks": 0,
       "ctr": 0,
-      "position": 6.3
+      "position": 4.6
     },
     {
       "query": "gochar",
@@ -1416,7 +1528,7 @@
       "impressions": 7,
       "clicks": 0,
       "ctr": 0,
-      "position": 4.4
+      "position": 4.1
     },
     {
       "query": "guru in 10 th house",
@@ -1425,6 +1537,30 @@
       "clicks": 0,
       "ctr": 0,
       "position": 7.1
+    },
+    {
+      "query": "holi 2027",
+      "page": "https://shubhagya.com/learn/holi-2027/",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "in kundli 7th house lord",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.4
+    },
+    {
+      "query": "in which dasha marriage happens",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.3
     },
     {
       "query": "jupiter 5th aspect on 10th house",
@@ -1451,28 +1587,44 @@
       "position": 8.4
     },
     {
-      "query": "ketu mahadasha rahu antardasha",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "query": "manglik cancellation rules",
+      "page": "https://shubhagya.com/learn/manglik-dosh/",
       "impressions": 7,
       "clicks": 0,
       "ctr": 0,
-      "position": 22.9
+      "position": 15
     },
     {
-      "query": "malavya panch mahapurush yoga",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
+      "query": "pooram nakshatra god",
+      "page": "https://shubhagya.com/learn/purva-phalguni-nakshatra/",
       "impressions": 7,
       "clicks": 0,
       "ctr": 0,
-      "position": 15.7
+      "position": 1
     },
     {
-      "query": "rashfal",
+      "query": "rahu head or tail",
+      "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.9
+    },
+    {
+      "query": "rashi bhavishya hindi",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 7,
       "clicks": 0,
       "ctr": 0,
-      "position": 38.7
+      "position": 59.3
+    },
+    {
+      "query": "rasifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 24.7
     },
     {
       "query": "sade sati for aries moon sign",
@@ -1491,12 +1643,52 @@
       "position": 25.3
     },
     {
+      "query": "sun debilitation sign",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4.4
+    },
+    {
       "query": "this week good day for house warming",
       "page": "https://shubhagya.com/muhurat/griha-pravesh",
       "impressions": 7,
       "clicks": 0,
       "ctr": 0,
       "position": 11
+    },
+    {
+      "query": "today horoscope in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 34
+    },
+    {
+      "query": "what happens if guru is in 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
+      "query": "what happens in sun mahadasha",
+      "page": "https://shubhagya.com/learn/sun-mahadasha/",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3.1
+    },
+    {
+      "query": "which mahadasha and antardasha is good for marriage",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5.4
     },
     {
       "query": "which zodiac sign has sade sati now",
@@ -1507,20 +1699,12 @@
       "position": 5.3
     },
     {
-      "query": "\u0906\u091c \u0915\u0940 \u0930\u093e\u0936\u093f\u092b\u0932",
-      "page": "https://shubhagya.com/hi/rashifal",
+      "query": "why is sun debilitated in libra",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 7,
       "clicks": 0,
       "ctr": 0,
-      "position": 36.6
-    },
-    {
-      "query": "7th lord in 1st house spouse profession",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 6,
-      "clicks": 1,
-      "ctr": 0.1667,
-      "position": 8.2
+      "position": 9
     },
     {
       "query": "jupiter cancer 10th house",
@@ -1531,6 +1715,14 @@
       "position": 10
     },
     {
+      "query": "rahu ketu mahadasha",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "impressions": 6,
+      "clicks": 1,
+      "ctr": 0.1667,
+      "position": 8.2
+    },
+    {
       "query": "saturn in 10th house past life",
       "page": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
       "impressions": 6,
@@ -1539,20 +1731,28 @@
       "position": 9.2
     },
     {
-      "query": "7 th lord",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "query": "10th house guru",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 6,
       "clicks": 0,
       "ctr": 0,
-      "position": 10.3
+      "position": 9
     },
     {
-      "query": "7th house ruler in 2nd house spouse meeting",
+      "query": "7 number lord in astrology",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 6,
       "clicks": 0,
       "ctr": 0,
-      "position": 6.2
+      "position": 5.5
+    },
+    {
+      "query": "7th lord in 10th house spouse meeting",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 6,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.7
     },
     {
       "query": "7th lord in 2nd house",
@@ -1563,36 +1763,12 @@
       "position": 9.3
     },
     {
-      "query": "7th lord means",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "query": "best planet in 7th house",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 6,
       "clicks": 0,
       "ctr": 0,
-      "position": 8.8
-    },
-    {
-      "query": "7th lord placement",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.7
-    },
-    {
-      "query": "bhagya.com",
-      "page": "https://shubhagya.com/",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4.7
-    },
-    {
-      "query": "career",
-      "page": "https://shubhagya.com/learn/career-during-sade-sati/",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 5.3
+      "position": 5.7
     },
     {
       "query": "career",
@@ -1635,28 +1811,12 @@
       "position": 8.7
     },
     {
-      "query": "in kundli 7th house lord",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7.2
-    },
-    {
       "query": "is vimshottari dasha and mahadasha same",
       "page": "https://shubhagya.com/learn/vimshottari-dasha-explained/",
       "impressions": 6,
       "clicks": 0,
       "ctr": 0,
       "position": 6.3
-    },
-    {
-      "query": "ju in 10th house",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.7
     },
     {
       "query": "jupiter in 10",
@@ -1667,12 +1827,12 @@
       "position": 6
     },
     {
-      "query": "jupiter in pisces in the 10th house",
+      "query": "jupiter in 10th house vedic astrology",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 6,
       "clicks": 0,
       "ctr": 0,
-      "position": 9.8
+      "position": 8.7
     },
     {
       "query": "jupiter in virgo 10th house",
@@ -1683,12 +1843,12 @@
       "position": 8.2
     },
     {
-      "query": "mahapurush yoga",
+      "query": "malavya panch mahapurush yoga",
       "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
       "impressions": 6,
       "clicks": 0,
       "ctr": 0,
-      "position": 11.7
+      "position": 17.3
     },
     {
       "query": "manglik ending",
@@ -1699,28 +1859,28 @@
       "position": 5.8
     },
     {
-      "query": "pooram nakshatra god",
-      "page": "https://shubhagya.com/learn/purva-phalguni-nakshatra/",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "rahu head or tail",
-      "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.8
-    },
-    {
       "query": "rahu ketu dasha period",
       "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
       "impressions": 6,
       "clicks": 0,
       "ctr": 0,
       "position": 8.5
+    },
+    {
+      "query": "rashi fal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 6,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 33.2
+    },
+    {
+      "query": "rashifal today in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 6,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 31.3
     },
     {
       "query": "sade sati which rashi",
@@ -1731,14 +1891,6 @@
       "position": 8.2
     },
     {
-      "query": "sun debilitated in libra",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.7
-    },
-    {
       "query": "sun debilitation",
       "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 6,
@@ -1747,20 +1899,28 @@
       "position": 10.2
     },
     {
-      "query": "sun in 10th house in lagna chart",
-      "page": "https://shubhagya.com/learn/sun-in-10th-house-career/",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.3
-    },
-    {
       "query": "sun mahadasha venus antardasha",
       "page": "https://shubhagya.com/learn/sun-mahadasha/",
       "impressions": 6,
       "clicks": 0,
       "ctr": 0,
       "position": 9
+    },
+    {
+      "query": "today muhurat for house shifting",
+      "page": "https://shubhagya.com/muhurat/griha-pravesh",
+      "impressions": 6,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "today's rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 6,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 23
     },
     {
       "query": "vedic",
@@ -1795,14 +1955,6 @@
       "position": 12
     },
     {
-      "query": "which rashi has sade sati now",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.8
-    },
-    {
       "query": "which rasi has 7.5 sani now",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 6,
@@ -1811,12 +1963,12 @@
       "position": 8
     },
     {
-      "query": "ruchaka panch mahapurush yoga",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
-      "impressions": 5,
-      "clicks": 1,
-      "ctr": 0.2,
-      "position": 8
+      "query": "\u0930\u093e\u0936\u093f\u092b\u0932 \u091f\u0941\u0921\u0947 \u0907\u0928 \u0939\u093f\u0902\u0926\u0940",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 6,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 46.5
     },
     {
       "query": "1",
@@ -1825,22 +1977,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 1.6
-    },
-    {
-      "query": "7 number lord in astrology",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 5,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4.8
-    },
-    {
-      "query": "7.5 sani",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 5,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9
     },
     {
       "query": "7th house astrology",
@@ -1875,6 +2011,22 @@
       "position": 7.6
     },
     {
+      "query": "7th lord in aries",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.6
+    },
+    {
+      "query": "aaj ka \u0930\u093e\u0936\u093f\u092b\u0932",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 25.4
+    },
+    {
       "query": "aries sade sati",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 5,
@@ -1891,20 +2043,36 @@
       "position": 6.2
     },
     {
-      "query": "career",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 5,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3.6
-    },
-    {
       "query": "current planetary transits",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 5,
       "clicks": 0,
       "ctr": 0,
       "position": 2.2
+    },
+    {
+      "query": "daily rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 34
+    },
+    {
+      "query": "dainik rashifal in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 48.8
+    },
+    {
+      "query": "free manglik check online",
+      "page": "https://shubhagya.com/manglik-check",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 63
     },
     {
       "query": "good time for house warming today",
@@ -1915,12 +2083,12 @@
       "position": 5
     },
     {
-      "query": "horoscope today in hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
+      "query": "how long is sun mahadasha",
+      "page": "https://shubhagya.com/learn/sun-mahadasha/",
       "impressions": 5,
       "clicks": 0,
       "ctr": 0,
-      "position": 36.4
+      "position": 3.2
     },
     {
       "query": "is today a good day for house warming",
@@ -1929,6 +2097,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 7.4
+    },
+    {
+      "query": "jupiter 7th aspect on 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.6
     },
     {
       "query": "jupiter in 10th house for gemini ascendant",
@@ -1955,44 +2131,36 @@
       "position": 39.2
     },
     {
-      "query": "mahapurusha yoga",
+      "query": "mahapurush yoga",
       "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
       "impressions": 5,
       "clicks": 0,
       "ctr": 0,
-      "position": 21.8
+      "position": 6.4
     },
     {
-      "query": "mangal dosha cancellation rules",
+      "query": "mangal dosha cancellation",
       "page": "https://shubhagya.com/learn/manglik-dosh/",
       "impressions": 5,
       "clicks": 0,
       "ctr": 0,
-      "position": 10.2
+      "position": 26
     },
     {
-      "query": "manglik cancellation rules",
-      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "query": "mars in 7th house in lagna chart",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 5,
       "clicks": 0,
       "ctr": 0,
-      "position": 12.2
+      "position": 11.8
     },
     {
-      "query": "manglik dosha cancellation rules",
-      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "query": "planets in 7th house",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 5,
       "clicks": 0,
       "ctr": 0,
-      "position": 13.2
-    },
-    {
-      "query": "mercury mahadasha",
-      "page": "https://shubhagya.com/learn/mercury-remedies/",
-      "impressions": 5,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
+      "position": 15.6
     },
     {
       "query": "rahu face",
@@ -2017,22 +2185,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 6.4
-    },
-    {
-      "query": "rashi bhavishya hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 5,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 65.4
-    },
-    {
-      "query": "rasifal",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 5,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 25.2
     },
     {
       "query": "sade sati 2nd time in life",
@@ -2091,6 +2243,14 @@
       "position": 69
     },
     {
+      "query": "shash panch mahapurush yoga",
+      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 27.8
+    },
+    {
       "query": "shubh bhagya",
       "page": "https://shubhagya.com/about",
       "impressions": 5,
@@ -2099,12 +2259,36 @@
       "position": 8.8
     },
     {
-      "query": "sun in 10th house",
+      "query": "shukra in 7th house for male",
+      "page": "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.4
+    },
+    {
+      "query": "some have 7th lord in 12th and rahu in 7th but still married their own people examples aa rated chart",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.4
+    },
+    {
+      "query": "sun debilitated in libra",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6.8
+    },
+    {
+      "query": "sun in 10th house in lagna chart",
       "page": "https://shubhagya.com/learn/sun-in-10th-house-career/",
       "impressions": 5,
       "clicks": 0,
       "ctr": 0,
-      "position": 15.4
+      "position": 6.6
     },
     {
       "query": "sun in libra is debilitated",
@@ -2123,20 +2307,12 @@
       "position": 19.2
     },
     {
-      "query": "today muhurat for house shifting",
-      "page": "https://shubhagya.com/muhurat/griha-pravesh",
+      "query": "vivah nakshatra",
+      "page": "https://shubhagya.com/muhurat/vivah",
       "impressions": 5,
       "clicks": 0,
       "ctr": 0,
-      "position": 9.8
-    },
-    {
-      "query": "when does manglik dosha gets cancelled",
-      "page": "https://shubhagya.com/learn/manglik-dosh/",
-      "impressions": 5,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 5.2
+      "position": 26.6
     },
     {
       "query": "which is 7th lord",
@@ -2155,6 +2331,14 @@
       "position": 6.4
     },
     {
+      "query": "yes please",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6.8
+    },
+    {
       "query": "7th lord exalted",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 4,
@@ -2163,12 +2347,36 @@
       "position": 4.8
     },
     {
+      "query": "ruchaka panch mahapurush yoga",
+      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
+      "impressions": 4,
+      "clicks": 1,
+      "ctr": 0.25,
+      "position": 7.5
+    },
+    {
       "query": "2 december 2026 rahu kaal",
       "page": "https://shubhagya.com/panchang/2026-12-02",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
       "position": 6.8
+    },
+    {
+      "query": "7th house lord in 3rd house spouse meeting",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.2
+    },
+    {
+      "query": "7th house ruler in 12th house",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 13.2
     },
     {
       "query": "7th house ruler in 1st house spouse meeting",
@@ -2187,30 +2395,6 @@
       "position": 10
     },
     {
-      "query": "7th lord in 10th house spouse meeting",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7.8
-    },
-    {
-      "query": "7th lord in 3rd house spouse meeting",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.5
-    },
-    {
-      "query": "7th lord in aries",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.5
-    },
-    {
       "query": "7th lord in kundali",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 4,
@@ -2227,12 +2411,44 @@
       "position": 7.5
     },
     {
+      "query": "7th lord is who",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
+    },
+    {
       "query": "7th lord mercury in 12th house",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
       "position": 8.2
+    },
+    {
+      "query": "aaj ka dainik rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 44.2
+    },
+    {
+      "query": "aaj.ka.rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 39.2
+    },
+    {
+      "query": "aries 7th house lord",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7
     },
     {
       "query": "aries moon sade sati",
@@ -2251,12 +2467,12 @@
       "position": 18.2
     },
     {
-      "query": "current planetary transits (gochar)",
+      "query": "career",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
-      "position": 6
+      "position": 4
     },
     {
       "query": "debilitated sun remedies",
@@ -2264,7 +2480,7 @@
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
-      "position": 2
+      "position": 1.5
     },
     {
       "query": "does rahu have head",
@@ -2275,14 +2491,6 @@
       "position": 8.5
     },
     {
-      "query": "everything",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "exalted jupiter in 10th house for libra ascendant",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 4,
@@ -2291,20 +2499,12 @@
       "position": 8
     },
     {
-      "query": "festival calendar 2026",
-      "page": "https://shubhagya.com/festivals",
+      "query": "gaja kesari yoga",
+      "page": "https://shubhagya.com/learn/gajakesari-yoga/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
-      "position": 76.5
-    },
-    {
-      "query": "free manglik check online",
-      "page": "https://shubhagya.com/manglik-check",
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 64.2
+      "position": 10.8
     },
     {
       "query": "good time today for house warming",
@@ -2315,6 +2515,22 @@
       "position": 6.5
     },
     {
+      "query": "griha pravesh muhurat",
+      "page": "https://shubhagya.com/muhurat/griha-pravesh",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 26.5
+    },
+    {
+      "query": "guru 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
       "query": "guru in 10 house",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 4,
@@ -2323,12 +2539,12 @@
       "position": 9.2
     },
     {
-      "query": "how long is sun mahadasha",
-      "page": "https://shubhagya.com/learn/sun-mahadasha/",
+      "query": "holi 2027 drik panchang",
+      "page": "https://shubhagya.com/learn/holi-2027/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
-      "position": 1.2
+      "position": 7.5
     },
     {
       "query": "how many times does sade sati comes in life",
@@ -2347,20 +2563,20 @@
       "position": 9
     },
     {
-      "query": "in which dasha marriage happens",
-      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.5
-    },
-    {
       "query": "is saturn in 10th house good",
       "page": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
       "position": 2.5
+    },
+    {
+      "query": "ju in 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.5
     },
     {
       "query": "jupiter 10 th house",
@@ -2371,20 +2587,20 @@
       "position": 9.2
     },
     {
-      "query": "jupiter 7th aspect on 10th house",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7.2
-    },
-    {
       "query": "jupiter aspecting 10th house",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
       "position": 11
+    },
+    {
+      "query": "jupiter in 10th house in navamsa chart",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10.8
     },
     {
       "query": "jupiter mahadasha marriage",
@@ -2411,12 +2627,12 @@
       "position": 7.5
     },
     {
-      "query": "magha rising",
-      "page": "https://shubhagya.com/learn/magha-nakshatra/",
+      "query": "mahapurusha yoga",
+      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
-      "position": 31.8
+      "position": 9
     },
     {
       "query": "malavya mahapurusha yoga",
@@ -2427,12 +2643,36 @@
       "position": 11.2
     },
     {
-      "query": "mangal dosha cancellation",
+      "query": "mangal dosh cancellation",
       "page": "https://shubhagya.com/learn/manglik-dosh/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
-      "position": 21.2
+      "position": 22.5
+    },
+    {
+      "query": "mangal dosha cancellation rules",
+      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10.8
+    },
+    {
+      "query": "manglik dosh house",
+      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 34.2
+    },
+    {
+      "query": "mercury mahadasha",
+      "page": "https://shubhagya.com/learn/mercury-remedies/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3.2
     },
     {
       "query": "pancha mahapurusha yogas",
@@ -2472,7 +2712,7 @@
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
-      "position": 5.2
+      "position": 7.2
     },
     {
       "query": "rahu dasha ketu antardasha effects",
@@ -2491,12 +2731,12 @@
       "position": 10.2
     },
     {
-      "query": "rashifal in hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
+      "query": "sade sati aries",
+      "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
-      "position": 33.2
+      "position": 10.8
     },
     {
       "query": "sade sati in which rashi",
@@ -2531,20 +2771,20 @@
       "position": 18
     },
     {
-      "query": "shukra in 7th house for male",
-      "page": "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/",
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.5
-    },
-    {
-      "query": "sun in 10th house profession",
+      "query": "sun in 10th house",
       "page": "https://shubhagya.com/learn/sun-in-10th-house-career/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
       "position": 7.8
+    },
+    {
+      "query": "today horoscope hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 29.8
     },
     {
       "query": "what happens in surya mahadasha",
@@ -2571,12 +2811,12 @@
       "position": 8.5
     },
     {
-      "query": "what to do during sade sati",
-      "page": "https://shubhagya.com/learn/sade-sati/",
+      "query": "which is the most auspicious nakshatra",
+      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
-      "position": 9.2
+      "position": 8
     },
     {
       "query": "which mahadasha is good for marriage",
@@ -2603,20 +2843,28 @@
       "position": 7.8
     },
     {
-      "query": "yes please",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8
-    },
-    {
       "query": "\u0930\u093e\u0936\u093f \u092b\u0932",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 4,
       "clicks": 0,
       "ctr": 0,
       "position": 26.5
+    },
+    {
+      "query": "\u0930\u093e\u0936\u093f\u092b\u0932 \u091f\u0941\u0921\u0947",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 30.2
+    },
+    {
+      "query": "aaj ka rashi bhavishya",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 3,
+      "clicks": 1,
+      "ctr": 0.3333,
+      "position": 52.7
     },
     {
       "query": "cheiro numerology calculator",
@@ -2659,6 +2907,14 @@
       "position": 6.7
     },
     {
+      "query": "today's horoscope in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 3,
+      "clicks": 1,
+      "ctr": 0.3333,
+      "position": 29
+    },
+    {
       "query": "10 th house jupiter",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 3,
@@ -2691,14 +2947,6 @@
       "position": 8.7
     },
     {
-      "query": "7th house lord in 3rd house spouse meeting",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "7th house lord planet",
       "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 3,
@@ -2715,12 +2963,12 @@
       "position": 6.7
     },
     {
-      "query": "7th house ruler in 12th house",
+      "query": "7th house ruler in 7th house spouse meeting",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 10.7
+      "position": 12.3
     },
     {
       "query": "7th lord in 11th house spouse meeting",
@@ -2729,6 +2977,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 8.7
+    },
+    {
+      "query": "7th lord in 12th house spouse physical appearance",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.7
     },
     {
       "query": "7th lord in 8th house love or arranged marriage",
@@ -2771,6 +3027,22 @@
       "position": 6
     },
     {
+      "query": "9 grahas",
+      "page": "https://shubhagya.com/learn/the-9-grahas-overview/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10.3
+    },
+    {
+      "query": "aaj ka.rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 29.3
+    },
+    {
       "query": "aaj ki kundali",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 3,
@@ -2779,20 +3051,20 @@
       "position": 26.7
     },
     {
-      "query": "aries 7th house lord",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "query": "aaj ki rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 7.3
+      "position": 35
     },
     {
-      "query": "bhagya bhavishya today",
-      "page": "https://shubhagya.com/rashifal",
+      "query": "auspicious time for house warming today",
+      "page": "https://shubhagya.com/muhurat/griha-pravesh",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 2.3
+      "position": 10.3
     },
     {
       "query": "bhagya chart",
@@ -2801,6 +3073,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 6.3
+    },
+    {
+      "query": "bhagya kundali astrology",
+      "page": "https://shubhagya.com/kundli",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
     },
     {
       "query": "bhagya rashi",
@@ -2819,12 +3099,28 @@
       "position": 9.7
     },
     {
+      "query": "career now",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.3
+    },
+    {
       "query": "career progression",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
       "position": 2
+    },
+    {
+      "query": "current planetary transits (gochar)",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6
     },
     {
       "query": "current sade sati rashi",
@@ -2835,22 +3131,6 @@
       "position": 10.7
     },
     {
-      "query": "daily rashifal",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 35.3
-    },
-    {
-      "query": "dainik rashifal",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 69.7
-    },
-    {
       "query": "direction of rahu in astrology",
       "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
       "impressions": 3,
@@ -2859,12 +3139,12 @@
       "position": 9
     },
     {
-      "query": "gaja kesari yoga",
-      "page": "https://shubhagya.com/learn/gajakesari-yoga/",
+      "query": "everything",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 10.7
+      "position": 1
     },
     {
       "query": "griha pravesh date",
@@ -2889,22 +3169,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 3
-    },
-    {
-      "query": "griha pravesh muhurat",
-      "page": "https://shubhagya.com/muhurat/griha-pravesh",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 28
-    },
-    {
-      "query": "guru 10th house",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1.3
     },
     {
       "query": "ha",
@@ -2947,12 +3211,20 @@
       "position": 9.7
     },
     {
-      "query": "is jupiter debilitated in 10th house",
+      "query": "if jupiter is in 10th house which house it aspects",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 5
+      "position": 1
+    },
+    {
+      "query": "in which sign sun is debilitated",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
     },
     {
       "query": "is kaal sarp dosh real",
@@ -2963,20 +3235,12 @@
       "position": 6
     },
     {
-      "query": "jupiter in 10th house in navamsa chart",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "query": "is pushya nakshatra auspicious",
+      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 9.3
-    },
-    {
-      "query": "jupiter in 10th house vedic astrology",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 5.7
+      "position": 8
     },
     {
       "query": "jupiter in cancer 10th house",
@@ -3011,6 +3275,22 @@
       "position": 9.7
     },
     {
+      "query": "ketu rahu dasha",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 12.7
+    },
+    {
+      "query": "magh sri panchami 2027",
+      "page": "https://shubhagya.com/learn/vasant-panchami-2027/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
       "query": "mahadasha of sun",
       "page": "https://shubhagya.com/learn/sun-mahadasha/",
       "impressions": 3,
@@ -3019,20 +3299,20 @@
       "position": 29.3
     },
     {
-      "query": "manglik dosha cancellation",
-      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "query": "mangal dasha remedies",
+      "page": "https://shubhagya.com/learn/mars-remedies/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 11
+      "position": 13.3
     },
     {
-      "query": "manglik houses",
-      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "query": "mangal rashi in english",
+      "page": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 17.7
+      "position": 18.7
     },
     {
       "query": "marriage happens in which dasha",
@@ -3051,20 +3331,36 @@
       "position": 6.7
     },
     {
-      "query": "mars in 7th house in lagna chart",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "query": "panch mahapurush yog",
       "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
       "position": 12
+    },
+    {
+      "query": "pl in 7th house in lagna chart",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.3
+    },
+    {
+      "query": "pushya",
+      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "pushya ruler",
+      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
     },
     {
       "query": "rahu dasa ketu bhukti",
@@ -3083,12 +3379,12 @@
       "position": 9.7
     },
     {
-      "query": "rahu ketu mahadasha",
+      "query": "rahu md ketu ad",
       "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 9.7
+      "position": 8.7
     },
     {
       "query": "rahu obsession",
@@ -3099,36 +3395,20 @@
       "position": 9.3
     },
     {
-      "query": "rashi fal",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 44.7
-    },
-    {
-      "query": "rashiphal",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 65.7
-    },
-    {
-      "query": "sade sati aries",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "query": "sade sati for kumbha rashi",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
       "position": 10.7
+    },
+    {
+      "query": "sade sati on which rashi",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 15
     },
     {
       "query": "sade sati third phase",
@@ -3139,28 +3419,12 @@
       "position": 10.3
     },
     {
-      "query": "sadesati rashi",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8
-    },
-    {
       "query": "sun dasha",
       "page": "https://shubhagya.com/learn/sun-mahadasha/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 29.7
-    },
-    {
-      "query": "sun dasha period",
-      "page": "https://shubhagya.com/learn/sun-mahadasha/",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6
+      "position": 30.7
     },
     {
       "query": "sun in 10th house father",
@@ -3169,6 +3433,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 9
+    },
+    {
+      "query": "sun in 10th house profession",
+      "page": "https://shubhagya.com/learn/sun-in-10th-house-career/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.7
     },
     {
       "query": "sun in libra in 10th house",
@@ -3200,7 +3472,7 @@
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 10
+      "position": 9
     },
     {
       "query": "this",
@@ -3209,14 +3481,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 3.3
-    },
-    {
-      "query": "today horoscope in hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 49
     },
     {
       "query": "vedic",
@@ -3243,12 +3507,12 @@
       "position": 10.3
     },
     {
-      "query": "what hindu festival is today",
-      "page": "https://shubhagya.com/festivals",
+      "query": "what does sun mahadasha mean",
+      "page": "https://shubhagya.com/learn/sun-mahadasha/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 87.7
+      "position": 6.7
     },
     {
       "query": "what is 7th house lord",
@@ -3259,12 +3523,44 @@
       "position": 10
     },
     {
+      "query": "what is sun mahadasha",
+      "page": "https://shubhagya.com/learn/sun-mahadasha/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "what to do during sade sati",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "when does manglik dosha gets cancelled",
+      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6.7
+    },
+    {
       "query": "which is 7th house lord in astrology",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
       "position": 7.7
+    },
+    {
+      "query": "which planet is 7th house lord",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4.7
     },
     {
       "query": "who is 7th house lord in astrology",
@@ -3289,6 +3585,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 7
+    },
+    {
+      "query": "why pushya nakshatra is auspicious",
+      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.7
     },
     {
       "query": "yes",
@@ -3316,11 +3620,11 @@
     },
     {
       "query": "yes",
-      "page": "https://shubhagya.com/learn/sade-sati/",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 3.7
+      "position": 3
     },
     {
       "query": "yes please",
@@ -3331,20 +3635,20 @@
       "position": 1.7
     },
     {
-      "query": "\u0930\u093e\u0936\u093f\u092b\u0932 \u091f\u0941\u0921\u0947 \u0907\u0928 \u0939\u093f\u0902\u0926\u0940",
+      "query": "yes to 1 and 3",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1.3
+    },
+    {
+      "query": "\u0926\u0948\u0928\u093f\u0915 \u0930\u093e\u0936\u093f\u092b\u0932",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 3,
       "clicks": 0,
       "ctr": 0,
-      "position": 38.7
-    },
-    {
-      "query": "7th lord means which planet",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 2,
-      "clicks": 1,
-      "ctr": 0.5,
-      "position": 7.5
+      "position": 59
     },
     {
       "query": "\"vimshottari dasha\" marriage timing",
@@ -3361,6 +3665,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 9
+    },
+    {
+      "query": "15 out of 36 guna match",
+      "page": "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9.5
     },
     {
       "query": "2026 gochar chart",
@@ -3427,6 +3739,14 @@
       "position": 9
     },
     {
+      "query": "7 lord in 7th house",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 17.5
+    },
+    {
       "query": "7 th house lord",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 2,
@@ -3483,20 +3803,12 @@
       "position": 3
     },
     {
-      "query": "7th house planets and spouse characteristics",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 26
-    },
-    {
-      "query": "7th house ruler in 7th house spouse meeting",
+      "query": "7th lord ?",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
-      "position": 10
+      "position": 11
     },
     {
       "query": "7th lord in 12 house",
@@ -3507,12 +3819,12 @@
       "position": 11
     },
     {
-      "query": "7th lord in 12th house spouse physical appearance",
+      "query": "7th lord in 1st house",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
-      "position": 9
+      "position": 8
     },
     {
       "query": "7th lord in 5th house spouse meeting",
@@ -3563,20 +3875,20 @@
       "position": 1
     },
     {
-      "query": "7th lord is who",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "7th lord meaning in astrology",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
       "position": 6
+    },
+    {
+      "query": "7th lord?",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4
     },
     {
       "query": "7th no rashi lord",
@@ -3595,52 +3907,12 @@
       "position": 9.5
     },
     {
-      "query": "9 grahas",
-      "page": "https://shubhagya.com/learn/the-9-grahas-overview/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "aaj ka dainik rashifal",
+      "query": "aaj ka bhavishya",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
-      "position": 39.5
-    },
-    {
-      "query": "aaj ka rashi bhavishya",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 51
-    },
-    {
-      "query": "aaj ka \u0930\u093e\u0936\u093f\u092b\u0932",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 27
-    },
-    {
-      "query": "aaj ka.rashifal",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 27.5
-    },
-    {
-      "query": "aaj.ka.rashifal",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 42
+      "position": 62
     },
     {
       "query": "after sade sati what happens",
@@ -3657,6 +3929,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 7.5
+    },
+    {
+      "query": "aj ka rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 57.5
     },
     {
       "query": "aj kar rashifal",
@@ -3739,20 +4019,12 @@
       "position": 1
     },
     {
-      "query": "bhadra panch mahapurush yoga",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
+      "query": "bhagya rashi",
+      "page": "https://shubhagya.com/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
-      "position": 28.5
-    },
-    {
-      "query": "bhagya kundali astrology",
-      "page": "https://shubhagya.com/kundli",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9
+      "position": 3
     },
     {
       "query": "both",
@@ -3763,20 +4035,28 @@
       "position": 3
     },
     {
+      "query": "brihaspati nakshatra",
+      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "can manglik dosha be removed",
+      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 14.5
+    },
+    {
       "query": "cancer rising",
       "page": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
       "position": 1
-    },
-    {
-      "query": "career now",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.5
     },
     {
       "query": "chaldean calendar numerology",
@@ -3795,12 +4075,28 @@
       "position": 2.5
     },
     {
+      "query": "cheppandi bro",
+      "page": "https://shubhagya.com/learn/gochar-2027-planetary-transits/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4
+    },
+    {
       "query": "current planetary transits (gochara)",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
       "position": 5
+    },
+    {
+      "query": "current situation",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4
     },
     {
       "query": "current transits",
@@ -3817,14 +4113,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 26
-    },
-    {
-      "query": "debilitated jupiter in 10th house",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 11
     },
     {
       "query": "debilitated saturn in 10th house",
@@ -3891,6 +4179,14 @@
       "position": 2.5
     },
     {
+      "query": "holi in 2027",
+      "page": "https://shubhagya.com/learn/holi-2027/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 14
+    },
+    {
       "query": "house warming",
       "page": "https://shubhagya.com/muhurat/griha-pravesh",
       "impressions": 2,
@@ -3931,6 +4227,14 @@
       "position": 11
     },
     {
+      "query": "how to praised mercury",
+      "page": "https://shubhagya.com/learn/mercury-remedies/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
       "query": "how will the future be",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 2,
@@ -3945,14 +4249,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 4
-    },
-    {
-      "query": "in which sign sun is debilitated",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.5
     },
     {
       "query": "is mangal dosha cancelled after 28 years",
@@ -4035,6 +4331,14 @@
       "position": 10
     },
     {
+      "query": "jupiter in 10th house for sagittarius ascendant",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
       "query": "jupiter in aries 10th house",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 2,
@@ -4057,6 +4361,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 11
+    },
+    {
+      "query": "jupiter in libra 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5.5
     },
     {
       "query": "jupiter in libra in 10th house",
@@ -4107,14 +4419,6 @@
       "position": 2.5
     },
     {
-      "query": "ketu rahu dasha",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10.5
-    },
-    {
       "query": "lord of seventh house",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 2,
@@ -4131,14 +4435,6 @@
       "position": 18
     },
     {
-      "query": "mahapurusha yogas",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 23
-    },
-    {
       "query": "malavya mahapurusha",
       "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
       "impressions": 2,
@@ -4147,20 +4443,28 @@
       "position": 70.5
     },
     {
-      "query": "mangal dosh cancellation",
-      "page": "https://shubhagya.com/learn/manglik-dosh/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 20
-    },
-    {
       "query": "mangal is",
       "page": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
       "position": 9.5
+    },
+    {
+      "query": "manglik dosha cancellation",
+      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "manglik houses",
+      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 15
     },
     {
       "query": "manglik rashi",
@@ -4227,16 +4531,16 @@
       "position": 14.5
     },
     {
-      "query": "partial kaal sarp dosh",
-      "page": "https://shubhagya.com/learn/kaal-sarp-dosh/",
+      "query": "panchami 2027",
+      "page": "https://shubhagya.com/learn/vasant-panchami-2027/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
-      "position": 8.5
+      "position": 15.5
     },
     {
-      "query": "pl in 7th house in lagna chart",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "query": "partial kaal sarp dosh",
+      "page": "https://shubhagya.com/learn/kaal-sarp-dosh/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
@@ -4267,20 +4571,20 @@
       "position": 1
     },
     {
+      "query": "pushya nakshatra nadi",
+      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
       "query": "rahu dev",
       "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
       "position": 7
-    },
-    {
-      "query": "rahu direction in astrology",
-      "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9.5
     },
     {
       "query": "rahu kaal on 11 december 2026",
@@ -4297,14 +4601,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 2
-    },
-    {
-      "query": "rahu md ketu ad",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9
     },
     {
       "query": "rahu means head or body",
@@ -4339,20 +4635,44 @@
       "position": 36.5
     },
     {
+      "query": "rashifal aaj ka",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 24
+    },
+    {
+      "query": "rashifal check",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 18.5
+    },
+    {
+      "query": "rashifal daily",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 25.5
+    },
+    {
+      "query": "rashifal hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 38.5
+    },
+    {
       "query": "rashifal today",
       "page": "https://shubhagya.com/rashifal",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
       "position": 5
-    },
-    {
-      "query": "rashifal today in hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 35
     },
     {
       "query": "retrograde jupiter in 10th house",
@@ -4427,14 +4747,6 @@
       "position": 11
     },
     {
-      "query": "sade sati on which rashi",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10
-    },
-    {
       "query": "sade sati peak phase",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 2,
@@ -4507,6 +4819,14 @@
       "position": 3
     },
     {
+      "query": "saturn remediation",
+      "page": "https://shubhagya.com/learn/saturn-remedies/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11.5
+    },
+    {
       "query": "saturn return 10th house",
       "page": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
       "impressions": 2,
@@ -4521,14 +4841,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 17.5
-    },
-    {
-      "query": "saturn's sade sati",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10.5
     },
     {
       "query": "shani in 10th house",
@@ -4555,12 +4867,12 @@
       "position": 8
     },
     {
-      "query": "shash panch mahapurush yoga",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
+      "query": "shubha rashi",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
-      "position": 29
+      "position": 8
     },
     {
       "query": "shubha rashi",
@@ -4595,6 +4907,14 @@
       "position": 26.5
     },
     {
+      "query": "sun dasha period",
+      "page": "https://shubhagya.com/learn/sun-mahadasha/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
       "query": "sun in libra",
       "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 2,
@@ -4625,14 +4945,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "query": "the 4 married planets",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7.5
     },
     {
       "query": "third sade sati in life",
@@ -4667,14 +4979,6 @@
       "position": 9
     },
     {
-      "query": "today rashifal in hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 35
-    },
-    {
       "query": "today rashifal today",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 2,
@@ -4707,12 +5011,12 @@
       "position": 13.5
     },
     {
-      "query": "today's rashifal",
+      "query": "today's astrology in hindi",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
-      "position": 26.5
+      "position": 39
     },
     {
       "query": "tomorrow griha pravesh time",
@@ -4729,6 +5033,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 32
+    },
+    {
+      "query": "tomorrow is good for house warming",
+      "page": "https://shubhagya.com/muhurat/griha-pravesh",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
     },
     {
       "query": "tomorrow morning good time for house warming",
@@ -4771,6 +5083,14 @@
       "position": 5.5
     },
     {
+      "query": "vivah",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3
+    },
+    {
       "query": "vrishabha rashi dates",
       "page": "https://shubhagya.com/rashifal/taurus",
       "impressions": 2,
@@ -4803,14 +5123,6 @@
       "position": 7.5
     },
     {
-      "query": "what does sun mahadasha mean",
-      "page": "https://shubhagya.com/learn/sun-mahadasha/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 5
-    },
-    {
       "query": "what does the moon in the 7th house mean",
       "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 2,
@@ -4833,14 +5145,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 9.5
-    },
-    {
-      "query": "what happens if sun is debilitated",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.5
     },
     {
       "query": "what happens in mercury mahadasha",
@@ -4883,22 +5187,6 @@
       "position": 2
     },
     {
-      "query": "what is malavya panch mahapurush yoga",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "what is mangal",
-      "page": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 15
-    },
-    {
       "query": "what is sade sati",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 2,
@@ -4913,14 +5201,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 10.5
-    },
-    {
-      "query": "what is sun mahadasha",
-      "page": "https://shubhagya.com/learn/sun-mahadasha/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7.5
     },
     {
       "query": "what is the 7th house lord",
@@ -4947,14 +5227,6 @@
       "position": 5.5
     },
     {
-      "query": "when is sun debilitated",
-      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "when sade sati ends for leo",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 2,
@@ -4971,24 +5243,8 @@
       "position": 2.5
     },
     {
-      "query": "which is the most auspicious nakshatra",
-      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "which panch mahapurush yoga is best",
       "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "which planet is 7th house lord",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
@@ -5052,19 +5308,11 @@
     },
     {
       "query": "yes",
-      "page": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
+      "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
       "position": 3.5
-    },
-    {
-      "query": "yes",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4
     },
     {
       "query": "yes",
@@ -5083,12 +5331,20 @@
       "position": 4.5
     },
     {
-      "query": "yes to 1 and 3",
+      "query": "yes pls",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
-      "position": 1.5
+      "position": 4.5
+    },
+    {
+      "query": "\u0906\u091c \u0915\u093e rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 31
     },
     {
       "query": "\u0906\u091c \u0915\u093e \u092d\u0935\u093f\u0937\u094d\u092f\u092b\u0932",
@@ -5115,12 +5371,20 @@
       "position": 1
     },
     {
-      "query": "\u0926\u0948\u0928\u093f\u0915 \u0930\u093e\u0936\u093f\u092b\u0932",
-      "page": "https://shubhagya.com/hi/rashifal",
+      "query": "\u09ac\u09b0\u09cd\u09a4\u09ae\u09be\u09a8 \u09ae\u09b9\u09be\u09a6\u09b6\u09be \u0993 \u0997\u09cb\u099a\u09b0 \u09ab\u09b2",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 2,
       "clicks": 0,
       "ctr": 0,
-      "position": 65.5
+      "position": 2
+    },
+    {
+      "query": "\u0b86\u0bae\u0bcd",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4
     },
     {
       "query": "is sun mahadasha good or bad",
@@ -5283,20 +5547,20 @@
       "position": 7
     },
     {
-      "query": "12 \u0930\u093e\u0936\u093f\u092f\u094b\u0902 \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932 \u0906\u091c \u0915\u093e",
-      "page": "https://shubhagya.com/hi/rashifal",
+      "query": "11 feb 2027 vasant panchami",
+      "page": "https://shubhagya.com/learn/vasant-panchami-2027/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 20
     },
     {
-      "query": "12-19 dec",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "query": "12 \u0930\u093e\u0936\u093f\u092f\u094b\u0902 \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932 \u0906\u091c \u0915\u093e",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 11
+      "position": 20
     },
     {
       "query": "12.20 am",
@@ -5307,16 +5571,16 @@
       "position": 4
     },
     {
-      "query": "15 out of 36 guna match",
-      "page": "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/",
+      "query": "16:20",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 8
+      "position": 2
     },
     {
-      "query": "16:20",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "query": "19 years of shani mahadasha",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
@@ -5427,6 +5691,14 @@
       "position": 4
     },
     {
+      "query": "2026 i mean",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
+    },
+    {
       "query": "2026 planets",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -5443,6 +5715,14 @@
       "position": 1
     },
     {
+      "query": "2026 rashi calendar",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1
+    },
+    {
       "query": "2026 transit",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -5451,20 +5731,20 @@
       "position": 11
     },
     {
+      "query": "2027 holi date india",
+      "page": "https://shubhagya.com/learn/holi-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 12
+    },
+    {
       "query": "21 ko",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 2
-    },
-    {
-      "query": "21 night",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8
     },
     {
       "query": "2nd",
@@ -5531,14 +5811,6 @@
       "position": 6
     },
     {
-      "query": "6 dec 2021",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
-    },
-    {
       "query": "6 december 2026 choghadiya",
       "page": "https://shubhagya.com/panchang/2026-12-06",
       "impressions": 1,
@@ -5561,14 +5833,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 10
-    },
-    {
-      "query": "7 1/2 sani for meena rasi ending date",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 2
     },
     {
       "query": "7 and half sani for which rashi",
@@ -5603,12 +5867,20 @@
       "position": 11
     },
     {
-      "query": "7.5 years of shani",
+      "query": "7.5 sani",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 7
+      "position": 10
+    },
+    {
+      "query": "7.5 years",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "7.5 years shani",
@@ -5667,6 +5939,14 @@
       "position": 9
     },
     {
+      "query": "7th house lord in 7th house",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 33
+    },
+    {
       "query": "7th house lord means",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
@@ -5699,6 +5979,22 @@
       "position": 7
     },
     {
+      "query": "7th house placements",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "7th house planets and spouse characteristics",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
+    },
+    {
       "query": "7th house ruler in 11th house spouse meeting",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
@@ -5713,14 +6009,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 3
-    },
-    {
-      "query": "7th lord ?",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 11
     },
     {
       "query": "7th lord for sagittarius ascendant",
@@ -5740,14 +6028,6 @@
     },
     {
       "query": "7th lord in 12 th house",
-      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "7th lord in 1st house",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
       "clicks": 0,
@@ -5851,6 +6131,14 @@
       "position": 11
     },
     {
+      "query": "7th lord in taurus",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1
+    },
+    {
       "query": "7th lord is which planet",
       "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 1,
@@ -5883,12 +6171,12 @@
       "position": 11
     },
     {
-      "query": "7th lord?",
+      "query": "7th place",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 7
+      "position": 11
     },
     {
       "query": "7yh house lord",
@@ -5915,6 +6203,22 @@
       "position": 11
     },
     {
+      "query": "aaj ka bhavishya rashi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 53
+    },
+    {
+      "query": "aaj ka radifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 28
+    },
+    {
       "query": "aaj ka ras",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
@@ -5931,6 +6235,22 @@
       "position": 27
     },
     {
+      "query": "aaj ka rashifal astrology",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 39
+    },
+    {
+      "query": "aaj ka rashifal dikhayen",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 42
+    },
+    {
       "query": "aaj ka rasifal",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
@@ -5939,12 +6259,12 @@
       "position": 27
     },
     {
-      "query": "aaj ki rashifal",
+      "query": "aaj rashifal",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 30
+      "position": 16
     },
     {
       "query": "ab btao",
@@ -5985,6 +6305,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 27
+    },
+    {
+      "query": "about job",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3
     },
     {
       "query": "about job",
@@ -6043,14 +6371,6 @@
       "position": 2
     },
     {
-      "query": "aj ka rashifal",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 92
-    },
-    {
       "query": "ajay bhambi today rashifal",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
@@ -6099,6 +6419,14 @@
       "position": 2
     },
     {
+      "query": "all of the above please",
+      "page": "https://shubhagya.com/learn/sun-mahadasha/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
+    },
+    {
       "query": "all rashi today",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
@@ -6137,14 +6465,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 7
-    },
-    {
-      "query": "anuman",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 2
     },
     {
       "query": "any prediction",
@@ -6251,14 +6571,6 @@
       "position": 1
     },
     {
-      "query": "ashtakoot guna milan",
-      "page": "https://shubhagya.com/matching",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 47
-    },
-    {
       "query": "ashtakoot match percentage",
       "page": "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/",
       "impressions": 1,
@@ -6331,6 +6643,38 @@
       "position": 1
     },
     {
+      "query": "astrological remedies",
+      "page": "https://shubhagya.com/learn/jupiter-remedies/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "astrology hindi today",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 39
+    },
+    {
+      "query": "astrology rashi bhavishya",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 38
+    },
+    {
+      "query": "astrology rashifal today in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 31
+    },
+    {
       "query": "astrology remedies",
       "page": "https://shubhagya.com/learn/chronic-health-issues-kundli/",
       "impressions": 1,
@@ -6379,6 +6723,22 @@
       "position": 2
     },
     {
+      "query": "basant panchami 2027",
+      "page": "https://shubhagya.com/learn/vasant-panchami-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "basant panchami2027",
+      "page": "https://shubhagya.com/learn/vasant-panchami-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
+    },
+    {
       "query": "batao",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -6389,6 +6749,14 @@
     {
       "query": "bataye",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "bengaluru",
+      "page": "https://shubhagya.com/muhurat/vidyarambh",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
@@ -6409,6 +6777,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 4
+    },
+    {
+      "query": "bhadra panch mahapurush yoga",
+      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 46
     },
     {
       "query": "bhadra panch mahapurush yoga in hindi",
@@ -6449,14 +6825,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "query": "bhagya rashi",
-      "page": "https://shubhagya.com/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 5
     },
     {
       "query": "bhagya rashifal",
@@ -6513,6 +6881,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 3
+    },
+    {
+      "query": "both",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "both",
@@ -6601,14 +6977,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "query": "can manglik dosha be removed",
-      "page": "https://shubhagya.com/learn/manglik-dosh/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
     },
     {
       "query": "capricorn 7th house",
@@ -6763,12 +7131,12 @@
       "position": 1
     },
     {
-      "query": "check mine",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "query": "check again",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 3
+      "position": 1
     },
     {
       "query": "check nov 2026",
@@ -6835,14 +7203,6 @@
       "position": 3
     },
     {
-      "query": "combust mercury",
-      "page": "https://shubhagya.com/learn/mercury-remedies/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4
-    },
-    {
       "query": "current astrology",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -6851,20 +7211,20 @@
       "position": 2
     },
     {
-      "query": "current forecast",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 5
-    },
-    {
       "query": "current gochara",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 6
+    },
+    {
+      "query": "current gochara",
+      "page": "https://shubhagya.com/learn/gochar-2027-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "current mahadasha",
@@ -6931,12 +7291,12 @@
       "position": 46
     },
     {
-      "query": "dainik rashifal in hindi",
+      "query": "dainik rashi bhavishya",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 76
+      "position": 52
     },
     {
       "query": "dasa period for each planet",
@@ -6961,6 +7321,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 22
+    },
+    {
+      "query": "debilitated jupiter in 10th house",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
     },
     {
       "query": "debilitated mercury remedies",
@@ -7059,6 +7427,22 @@
       "position": 11
     },
     {
+      "query": "dhuleti 2027 date",
+      "page": "https://shubhagya.com/learn/holi-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "do both",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
+    },
+    {
       "query": "do check",
       "page": "https://shubhagya.com/learn/manglik-dosh/",
       "impressions": 1,
@@ -7075,20 +7459,20 @@
       "position": 8
     },
     {
+      "query": "does manglik dosha gets cancelled",
+      "page": "https://shubhagya.com/learn/manglik-dosh/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 29
+    },
+    {
       "query": "double check",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 2
-    },
-    {
-      "query": "dragon head",
-      "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4
     },
     {
       "query": "dwirdwadasha",
@@ -7131,14 +7515,6 @@
       "position": 2
     },
     {
-      "query": "elaborate",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "elinati shani for vrushabha rasi start and end date",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 1,
@@ -7153,6 +7529,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 2
+    },
+    {
+      "query": "exact timing",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1
     },
     {
       "query": "exalted jupiter in 10th house",
@@ -7203,6 +7587,14 @@
       "position": 62
     },
     {
+      "query": "festival calendar 2026",
+      "page": "https://shubhagya.com/festivals",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 58
+    },
+    {
       "query": "festival month",
       "page": "https://shubhagya.com/festivals",
       "impressions": 1,
@@ -7249,6 +7641,22 @@
       "clicks": 0,
       "ctr": 0,
       "position": 4
+    },
+    {
+      "query": "for exams",
+      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "for fame",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "for free without sign in",
@@ -7331,6 +7739,14 @@
       "position": 9
     },
     {
+      "query": "gajakesariyogam",
+      "page": "https://shubhagya.com/learn/gajakesari-yoga/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4
+    },
+    {
       "query": "gajakeshari yog",
       "page": "https://shubhagya.com/learn/gajakesari-yoga/",
       "impressions": 1,
@@ -7357,6 +7773,14 @@
     {
       "query": "gaya",
       "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "gemini ascendent",
+      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
@@ -7427,12 +7851,28 @@
       "position": 1
     },
     {
+      "query": "gonda",
+      "page": "https://shubhagya.com/muhurat/griha-pravesh",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3
+    },
+    {
       "query": "good day for house warming",
       "page": "https://shubhagya.com/muhurat/griha-pravesh",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 50
+    },
+    {
+      "query": "good time to enter new home today",
+      "page": "https://shubhagya.com/muhurat/griha-pravesh",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1
     },
     {
       "query": "good time tomorrow for house warming",
@@ -7539,6 +7979,38 @@
       "position": 10
     },
     {
+      "query": "griha pravesh muhurat tomorrow",
+      "page": "https://shubhagya.com/muhurat/griha-pravesh",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "gudi padwa 2027",
+      "page": "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "gudi padwa 2027 date",
+      "page": "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "gudi padwa in 2027 date",
+      "page": "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7
+    },
+    {
       "query": "guna score",
       "page": "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/",
       "impressions": 1,
@@ -7571,12 +8043,12 @@
       "position": 3
     },
     {
-      "query": "haa",
-      "page": "https://shubhagya.com/kundli",
+      "query": "ha.",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 2
+      "position": 10
     },
     {
       "query": "haan batao",
@@ -7611,6 +8083,14 @@
       "position": 1
     },
     {
+      "query": "health",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1
+    },
+    {
       "query": "health issues astrology",
       "page": "https://shubhagya.com/learn/chronic-health-issues-kundli/",
       "impressions": 1,
@@ -7635,28 +8115,12 @@
       "position": 3
     },
     {
-      "query": "hindi",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
-    },
-    {
       "query": "hindi festivals",
       "page": "https://shubhagya.com/festivals",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 84
-    },
-    {
-      "query": "hindi rashifal",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 52
     },
     {
       "query": "hindi rashifal today",
@@ -7681,14 +8145,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 65
-    },
-    {
-      "query": "hindu festival calendar",
-      "page": "https://shubhagya.com/festivals",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 83
     },
     {
       "query": "hindu festival today",
@@ -7731,6 +8187,14 @@
       "position": 10
     },
     {
+      "query": "hindu tyohar",
+      "page": "https://shubhagya.com/festivals",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 80
+    },
+    {
       "query": "hm",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -7763,6 +8227,30 @@
       "position": 3
     },
     {
+      "query": "holi 2027 date",
+      "page": "https://shubhagya.com/learn/holi-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "holi 2027 date march",
+      "page": "https://shubhagya.com/learn/holi-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "holi in 2027 date and day",
+      "page": "https://shubhagya.com/learn/holi-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 12
+    },
+    {
       "query": "horoscope",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -7771,20 +8259,12 @@
       "position": 4
     },
     {
-      "query": "horoscope indian",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "query": "horoscope hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 8
-    },
-    {
-      "query": "horoscope rashi",
-      "page": "https://shubhagya.com/rashifal",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
+      "position": 29
     },
     {
       "query": "horoscope today midday",
@@ -7987,6 +8467,22 @@
       "position": 11
     },
     {
+      "query": "how to marry placement",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "how to pacify mars",
+      "page": "https://shubhagya.com/learn/mars-remedies/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
       "query": "how to please saturn",
       "page": "https://shubhagya.com/learn/saturn-remedies/",
       "impressions": 1,
@@ -8011,20 +8507,20 @@
       "position": 4
     },
     {
-      "query": "how to worship lord vishnu",
-      "page": "https://shubhagya.com/learn/mercury-remedies/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7
-    },
-    {
       "query": "how to worship saturn",
       "page": "https://shubhagya.com/learn/saturn-remedies/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 7
+    },
+    {
+      "query": "how was 2026",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1
     },
     {
       "query": "how was my 2026",
@@ -8049,14 +8545,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 7
-    },
-    {
-      "query": "i am currently looking for a job",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6
     },
     {
       "query": "i have rahu mahadasha",
@@ -8089,22 +8577,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 6
-    },
-    {
-      "query": "if jupiter is in 10th house which house it aspects",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "im married",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 2
     },
     {
       "query": "in 10th house",
@@ -8145,14 +8617,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 1
-    },
-    {
-      "query": "in kannadaa",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6
     },
     {
       "query": "in moon",
@@ -8259,14 +8723,6 @@
       "position": 9
     },
     {
-      "query": "is pushya nakshatra auspicious",
-      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6
-    },
-    {
       "query": "is sade sati bad",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 1,
@@ -8315,14 +8771,6 @@
       "position": 10
     },
     {
-      "query": "iske according batao",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "ja bitte",
       "page": "https://shubhagya.com/learn/magha-nakshatra/",
       "impressions": 1,
@@ -8345,6 +8793,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 21
+    },
+    {
+      "query": "janma sani",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
     },
     {
       "query": "janmakundli",
@@ -8419,14 +8875,6 @@
       "position": 10
     },
     {
-      "query": "june 9 1991",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4
-    },
-    {
       "query": "juno in 7th house",
       "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 1,
@@ -8491,12 +8939,12 @@
       "position": 34
     },
     {
-      "query": "jupiter in 10th house for sagittarius ascendant",
+      "query": "jupiter in 10th house for leo ascendant",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 1
+      "position": 17
     },
     {
       "query": "jupiter in 10th house for scorpio ascendant",
@@ -8571,12 +9019,12 @@
       "position": 5
     },
     {
-      "query": "jupiter in libra 10th house",
+      "query": "jupiter in scorpio 10th house",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 3
+      "position": 11
     },
     {
       "query": "jupiter in scorpio in 10th house",
@@ -8627,6 +9075,14 @@
       "position": 4
     },
     {
+      "query": "jupiter remedies",
+      "page": "https://shubhagya.com/learn/jupiter-remedies/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5
+    },
+    {
       "query": "jupiter saturn transit 2026",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -8635,12 +9091,12 @@
       "position": 9
     },
     {
-      "query": "jupiter vimshottari dasha",
-      "page": "https://shubhagya.com/learn/vimshottari-dasha-explained/",
+      "query": "jyotish rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 10
+      "position": 33
     },
     {
       "query": "kaal sarp dosh meaning",
@@ -8691,6 +9147,14 @@
       "position": 33
     },
     {
+      "query": "karkataka rashi",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4
+    },
+    {
       "query": "ketu dasha rahu antardasha",
       "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
       "impressions": 1,
@@ -8701,6 +9165,14 @@
     {
       "query": "ketu in 7th house spouse appearance",
       "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "kolkata",
+      "page": "https://shubhagya.com/learn/career-during-sade-sati/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
@@ -8811,6 +9283,14 @@
       "position": 2
     },
     {
+      "query": "leo 7th house lord",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
       "query": "leo ascendant",
       "page": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
       "impressions": 1,
@@ -8891,12 +9371,28 @@
       "position": 3
     },
     {
+      "query": "lord of 7th house in astrology",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 81
+    },
+    {
       "query": "lord of seventh house in astrology",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 9
+    },
+    {
+      "query": "lot of fortune in 7th house",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3
     },
     {
       "query": "love life",
@@ -8971,12 +9467,12 @@
       "position": 9
     },
     {
-      "query": "mahapurusha",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
+      "query": "mahashivratri",
+      "page": "https://shubhagya.com/learn/maha-shivratri-2027/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 2
+      "position": 6
     },
     {
       "query": "makar",
@@ -8993,6 +9489,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 1
+    },
+    {
+      "query": "mangal astrology",
+      "page": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 51
     },
     {
       "query": "mangal direction in astrology",
@@ -9033,14 +9537,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 3
-    },
-    {
-      "query": "mangal in fifth house",
-      "page": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8
     },
     {
       "query": "mangal is which planet",
@@ -9123,14 +9619,6 @@
       "position": 18
     },
     {
-      "query": "manglik dosh house",
-      "page": "https://shubhagya.com/learn/manglik-dosh/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 63
-    },
-    {
       "query": "manglik dosha cancellation check",
       "page": "https://shubhagya.com/learn/manglik-dosh/",
       "impressions": 1,
@@ -9157,6 +9645,14 @@
     {
       "query": "mantra",
       "page": "https://shubhagya.com/learn/mercury-remedies/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "march 2027",
+      "page": "https://shubhagya.com/learn/gochar-2027-planetary-transits/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
@@ -9227,20 +9723,20 @@
       "position": 1
     },
     {
-      "query": "mars and jupiter in 7th house spouse appearance",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "query": "marrige time",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 8
     },
     {
-      "query": "mars digbala",
-      "page": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
+      "query": "mars and jupiter in 7th house spouse appearance",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 9
+      "position": 8
     },
     {
       "query": "mars in 10th house is manglik",
@@ -9291,6 +9787,14 @@
       "position": 73
     },
     {
+      "query": "mars remedies for marriage",
+      "page": "https://shubhagya.com/learn/mars-remedies/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 28
+    },
+    {
       "query": "mars?",
       "page": "https://shubhagya.com/learn/mars-remedies/",
       "impressions": 1,
@@ -9315,6 +9819,14 @@
       "position": 2
     },
     {
+      "query": "matrimony matching online",
+      "page": "https://shubhagya.com/matching",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 16
+    },
+    {
       "query": "may 24, 1984, 11:40 am, secunderabad, andhra pradesh, kumbha rasi, purvabhadrapada pada 2, leo ascendant, buddha mahadasa started in dec 2011, shani anthardasha started on 5th apr 2026, female. husband- mar 20, 1982, 16:04 pm, chennai, tamil nadu, makara rasi, uttharashada nakshatra, leo ascendant, guru mahadasa starred in 2019; ketu anthardasha started on 28 jan 2026, both us citizens and residents",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -9329,6 +9841,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 10
+    },
+    {
+      "query": "medical",
+      "page": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5
     },
     {
       "query": "meen lagna",
@@ -9361,6 +9881,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 3
+    },
+    {
+      "query": "mercury",
+      "page": "https://shubhagya.com/learn/mercury-remedies/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "mercury dasha",
@@ -9475,6 +10003,14 @@
       "position": 8
     },
     {
+      "query": "mithunam punarpusam",
+      "page": "https://shubhagya.com/muhurat/griha-pravesh",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1
+    },
+    {
       "query": "mma",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
@@ -9529,14 +10065,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 2
-    },
-    {
-      "query": "moon sign is capricorn",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
     },
     {
       "query": "moon sign is gemini",
@@ -9601,14 +10129,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 7
-    },
-    {
-      "query": "more issues",
-      "page": "https://shubhagya.com/learn/chronic-health-issues-kundli/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 2
     },
     {
       "query": "morning 5 am",
@@ -9683,6 +10203,14 @@
       "position": 10
     },
     {
+      "query": "need job",
+      "page": "https://shubhagya.com/learn/career-during-sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
+    },
+    {
       "query": "neptune and uranus in 7th house",
       "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 1,
@@ -9693,14 +10221,6 @@
     {
       "query": "neptune in 7th house",
       "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "query": "new business?",
-      "page": "https://shubhagya.com/learn/career-during-sade-sati/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
@@ -9739,6 +10259,14 @@
       "position": 2
     },
     {
+      "query": "next sani peyarchi date 2027",
+      "page": "https://shubhagya.com/learn/gochar-2027-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 72
+    },
+    {
       "query": "nh\u00e0 8",
       "page": "https://shubhagya.com/learn/manglik-dosh/",
       "impressions": 1,
@@ -9763,14 +10291,6 @@
       "position": 3
     },
     {
-      "query": "no job",
-      "page": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4
-    },
-    {
       "query": "no you are wrong",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -9779,28 +10299,12 @@
       "position": 2
     },
     {
-      "query": "nope that's wrong",
-      "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "nothing before",
       "page": "https://shubhagya.com/learn/sun-mahadasha/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 1
-    },
-    {
-      "query": "nothing in 7th house",
-      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
     },
     {
       "query": "november",
@@ -9867,6 +10371,14 @@
       "position": 9
     },
     {
+      "query": "padwa 2027 date",
+      "page": "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 34
+    },
+    {
       "query": "paisa kab tak ayega",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -9913,14 +10425,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 3
-    },
-    {
-      "query": "panchami 2027",
-      "page": "https://shubhagya.com/learn/vasant-panchami-2027/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 26
     },
     {
       "query": "panchang 2 december 2026",
@@ -10043,6 +10547,14 @@
       "position": 6
     },
     {
+      "query": "prayagraj",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4
+    },
+    {
       "query": "present now",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -10091,7 +10603,7 @@
       "position": 2
     },
     {
-      "query": "pushya",
+      "query": "pushya nakshatra adhipati",
       "page": "https://shubhagya.com/learn/pushya-nakshatra/",
       "impressions": 1,
       "clicks": 0,
@@ -10099,12 +10611,12 @@
       "position": 8
     },
     {
-      "query": "pushya nakshatra nadi",
+      "query": "pushya nakshatra devata",
       "page": "https://shubhagya.com/learn/pushya-nakshatra/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 11
+      "position": 7
     },
     {
       "query": "pushya nakshatra rashi",
@@ -10115,12 +10627,20 @@
       "position": 11
     },
     {
-      "query": "pushya ruler",
+      "query": "pushya nakshtra",
       "page": "https://shubhagya.com/learn/pushya-nakshatra/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 6
+      "position": 3
+    },
+    {
+      "query": "raashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 25
     },
     {
       "query": "raashiphal",
@@ -10195,6 +10715,14 @@
       "position": 10
     },
     {
+      "query": "rahu direction in astrology",
+      "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
       "query": "rahu dragon",
       "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
       "impressions": 1,
@@ -10243,6 +10771,14 @@
       "position": 10
     },
     {
+      "query": "rahu ketu dasha effects",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 15
+    },
+    {
       "query": "rahu ki mahadasha ketu ki antardasha",
       "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
       "impressions": 1,
@@ -10275,20 +10811,12 @@
       "position": 2
     },
     {
-      "query": "rahu mahadasha mercury antardasha effects",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "query": "rahu mahadasha marriage",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 3
-    },
-    {
-      "query": "rahu mahadasha moon antardasha",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
+      "position": 17
     },
     {
       "query": "rahu mahadasha rahu antardasha",
@@ -10305,6 +10833,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 3
+    },
+    {
+      "query": "rahu rahu ketu dasha",
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8
     },
     {
       "query": "rahu represents which day",
@@ -10339,6 +10875,14 @@
       "position": 10
     },
     {
+      "query": "rasfal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 20
+    },
+    {
       "query": "rashi bhavishya in hindi",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
@@ -10355,12 +10899,20 @@
       "position": 67
     },
     {
-      "query": "rashi rashifal",
-      "page": "https://shubhagya.com/rashifal",
+      "query": "rashi fall",
+      "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 6
+      "position": 24
+    },
+    {
+      "query": "rashi today",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
     },
     {
       "query": "rashi today",
@@ -10411,12 +10963,28 @@
       "position": 31
     },
     {
+      "query": "rashifal today.",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 28
+    },
+    {
       "query": "rashiphal",
       "page": "https://shubhagya.com/rashifal",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 30
+    },
+    {
+      "query": "rasi fal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 22
     },
     {
       "query": "rasi palan 2026",
@@ -10555,14 +11123,6 @@
       "position": 3
     },
     {
-      "query": "retry",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 5
-    },
-    {
       "query": "rjy",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -10619,6 +11179,14 @@
       "position": 3
     },
     {
+      "query": "sabhi rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 48
+    },
+    {
       "query": "sadayam",
       "page": "https://shubhagya.com/muhurat/vidyarambh",
       "impressions": 1,
@@ -10641,6 +11209,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 6
+    },
+    {
+      "query": "sade sati currently on which rashi",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
     },
     {
       "query": "sade sati dasha for meen rashi",
@@ -10747,14 +11323,6 @@
       "position": 11
     },
     {
-      "query": "sade sati in number",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "query": "sade sati in saturn mahadasha",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 1,
@@ -10827,6 +11395,14 @@
       "position": 11
     },
     {
+      "query": "sade sati running on which rashi",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
+    },
+    {
       "query": "sade sati setting phase",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 1,
@@ -10891,6 +11467,14 @@
       "position": 3
     },
     {
+      "query": "sadesati rashi",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7
+    },
+    {
       "query": "sagittarius",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
@@ -10905,6 +11489,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 29
+    },
+    {
+      "query": "sagittarius 7th house lord",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
     },
     {
       "query": "sang",
@@ -10939,14 +11531,6 @@
       "position": 35
     },
     {
-      "query": "saturn 7.5 years",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8
-    },
-    {
       "query": "saturn dosha",
       "page": "https://shubhagya.com/learn/saturn-remedies/",
       "impressions": 1,
@@ -10969,14 +11553,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 2
-    },
-    {
-      "query": "saturn in 10th house career",
-      "page": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8
     },
     {
       "query": "saturn in 10th house in d10 chart",
@@ -11115,28 +11691,12 @@
       "position": 2
     },
     {
-      "query": "saturn remediation",
-      "page": "https://shubhagya.com/learn/saturn-remedies/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "saturn remedies for job",
       "page": "https://shubhagya.com/learn/saturn-remedies/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 43
-    },
-    {
-      "query": "saturn sade sati",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
     },
     {
       "query": "saturn transit 2026",
@@ -11153,6 +11713,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 43
+    },
+    {
+      "query": "saturn's sade sati",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
     },
     {
       "query": "sb",
@@ -11275,22 +11843,6 @@
       "position": 4
     },
     {
-      "query": "shadi muhurat calculator",
-      "page": "https://shubhagya.com/muhurat/vivah",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 25
-    },
-    {
-      "query": "shani 7 years",
-      "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6
-    },
-    {
       "query": "shani 7.5 in which rashi",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 1,
@@ -11395,14 +11947,6 @@
       "position": 3
     },
     {
-      "query": "shoulder",
-      "page": "https://shubhagya.com/learn/chronic-health-issues-kundli/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
-    },
-    {
       "query": "shu jupiter",
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "impressions": 1,
@@ -11425,14 +11969,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 10
-    },
-    {
-      "query": "shubh muhurat for griha pravesh in 2027",
-      "page": "https://shubhagya.com/muhurat/griha-pravesh",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
     },
     {
       "query": "shubh muhurat for griha pravesh in january 2027",
@@ -11459,12 +11995,12 @@
       "position": 5
     },
     {
-      "query": "shubha rashi",
-      "page": "https://shubhagya.com/hi/rashifal",
+      "query": "shubh rashi",
+      "page": "https://shubhagya.com/rashifal",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 5
+      "position": 3
     },
     {
       "query": "shubhagya",
@@ -11475,7 +12011,31 @@
       "position": 8
     },
     {
+      "query": "shukra",
+      "page": "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "shukra gochar 2026",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 22
+    },
+    {
       "query": "shukra in english",
+      "page": "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "shukra in english astrology",
       "page": "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/",
       "impressions": 1,
       "clicks": 0,
@@ -11619,6 +12179,14 @@
       "position": 6
     },
     {
+      "query": "sun digbala in which house",
+      "page": "https://shubhagya.com/learn/sun-in-10th-house-career/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
       "query": "sun in 10 th house",
       "page": "https://shubhagya.com/learn/sun-in-10th-house-career/",
       "impressions": 1,
@@ -11651,22 +12219,6 @@
       "position": 10
     },
     {
-      "query": "sun in tenth house",
-      "page": "https://shubhagya.com/learn/sun-in-10th-house-career/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 54
-    },
-    {
-      "query": "sun in the tenth house",
-      "page": "https://shubhagya.com/learn/sun-in-10th-house-career/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 20
-    },
-    {
       "query": "sun is debilitated",
       "page": "https://shubhagya.com/learn/debilitated-sun-career/",
       "impressions": 1,
@@ -11691,14 +12243,6 @@
       "position": 8
     },
     {
-      "query": "sun mahadasha reddit",
-      "page": "https://shubhagya.com/learn/sun-mahadasha/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "sun mahadasha sun antardasha",
       "page": "https://shubhagya.com/learn/sun-mahadasha/",
       "impressions": 1,
@@ -11715,12 +12259,12 @@
       "position": 6
     },
     {
-      "query": "sun pratyantar dasha",
+      "query": "sun period in astrology",
       "page": "https://shubhagya.com/learn/sun-mahadasha/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 58
+      "position": 4
     },
     {
       "query": "sun sookshma dasha effects",
@@ -11803,12 +12347,36 @@
       "position": 34
     },
     {
+      "query": "swati nakshatra in english zodiac sign",
+      "page": "https://shubhagya.com/learn/swati-nakshatra/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "swati nakshatra rashi",
+      "page": "https://shubhagya.com/learn/swati-nakshatra/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 32
+    },
+    {
       "query": "tale suttu",
       "page": "https://shubhagya.com/learn/chronic-health-issues-kundli/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 3
+    },
+    {
+      "query": "tamil nadu",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4
     },
     {
       "query": "taurus sade sati start and end date",
@@ -11867,12 +12435,12 @@
       "position": 7
     },
     {
-      "query": "tentative date",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "query": "the 4 married planets",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 4
+      "position": 10
     },
     {
       "query": "the 7th house",
@@ -11923,14 +12491,6 @@
       "position": 25
     },
     {
-      "query": "today festival hindu",
-      "page": "https://shubhagya.com/festivals",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 88
-    },
-    {
       "query": "today festival name",
       "page": "https://shubhagya.com/festivals",
       "impressions": 1,
@@ -11945,22 +12505,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "query": "today hindu festivals",
-      "page": "https://shubhagya.com/festivals",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 84
-    },
-    {
-      "query": "today horoscope hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 32
     },
     {
       "query": "today janma rashi",
@@ -12019,14 +12563,6 @@
       "position": 20
     },
     {
-      "query": "today's horoscope in hindi",
-      "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 32
-    },
-    {
       "query": "today's muhrat",
       "page": "https://shubhagya.com/muhurat/griha-pravesh",
       "impressions": 1,
@@ -12043,12 +12579,36 @@
       "position": 57
     },
     {
+      "query": "today's rashifal in hindi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 39
+    },
+    {
       "query": "today's transit",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 2
+    },
+    {
+      "query": "today.rashifal",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 23
+    },
+    {
+      "query": "todays rashi",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 27
     },
     {
       "query": "todays rashi bhavishya",
@@ -12059,12 +12619,28 @@
       "position": 61
     },
     {
+      "query": "todays rashibhavishya",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 20
+    },
+    {
       "query": "tommorow",
       "page": "https://shubhagya.com/muhurat/griha-pravesh",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 10
+    },
+    {
+      "query": "tomorrow festival in india hindu",
+      "page": "https://shubhagya.com/festivals",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8
     },
     {
       "query": "tomorrow good time for vidyarambham",
@@ -12108,14 +12684,6 @@
     },
     {
       "query": "tomorrow is good day for house warming",
-      "page": "https://shubhagya.com/muhurat/griha-pravesh",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "tomorrow is good for house warming",
       "page": "https://shubhagya.com/muhurat/griha-pravesh",
       "impressions": 1,
       "clicks": 0,
@@ -12244,11 +12812,11 @@
     },
     {
       "query": "vedic",
-      "page": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 9
+      "position": 1
     },
     {
       "query": "vedic astrology",
@@ -12419,28 +12987,12 @@
       "position": 3
     },
     {
-      "query": "vivah",
-      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4
-    },
-    {
       "query": "vivah date",
       "page": "https://shubhagya.com/muhurat/vivah",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "query": "vivah nakshatra",
-      "page": "https://shubhagya.com/muhurat/vivah",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 25
     },
     {
       "query": "vivah time",
@@ -12465,6 +13017,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 37
+    },
+    {
+      "query": "vrishabha rashi ganeshaspeaks",
+      "page": "https://shubhagya.com/rashifal/taurus",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 40
     },
     {
       "query": "vrishabha rasi",
@@ -12515,14 +13075,6 @@
       "position": 3
     },
     {
-      "query": "what about 2026",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "what about for men",
       "page": "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/",
       "impressions": 1,
@@ -12539,20 +13091,12 @@
       "position": 2
     },
     {
-      "query": "what about now",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "query": "what are its impacts",
+      "page": "https://shubhagya.com/learn/career-during-sade-sati/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 2
-    },
-    {
-      "query": "what about weapons?",
-      "page": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8
+      "position": 3
     },
     {
       "query": "what are the 36 gunas",
@@ -12635,12 +13179,28 @@
       "position": 10
     },
     {
+      "query": "what happens if sun is debilitated",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5
+    },
+    {
       "query": "what happens in ketu antardasha",
       "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 8
+    },
+    {
+      "query": "what happens in ketu mahadasha",
+      "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "what happens in sade sati",
@@ -12675,12 +13235,12 @@
       "position": 11
     },
     {
-      "query": "what hindu festival today",
+      "query": "what hindu festival is today",
       "page": "https://shubhagya.com/festivals",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 93
+      "position": 94
     },
     {
       "query": "what hindu festival tomorrow",
@@ -12689,6 +13249,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 10
+    },
+    {
+      "query": "what is 7th house in astrology",
+      "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "what is 7th lord in kundali",
@@ -12705,6 +13273,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 7
+    },
+    {
+      "query": "what is auspicious rank",
+      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5
     },
     {
       "query": "what is janma shani",
@@ -12739,20 +13315,20 @@
       "position": 2
     },
     {
+      "query": "what is mangal",
+      "page": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
+    },
+    {
       "query": "what is mangal in english",
       "page": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "query": "what is panch mahapurush yoga",
-      "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10
     },
     {
       "query": "what is present situation",
@@ -12787,12 +13363,36 @@
       "position": 3
     },
     {
+      "query": "what is sade sati?",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
+    },
+    {
       "query": "what is seventh lord in astrology",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 6
+    },
+    {
+      "query": "what is shukra in english",
+      "page": "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "what is swati nakshatra",
+      "page": "https://shubhagya.com/learn/swati-nakshatra/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 56
     },
     {
       "query": "what is swati nakshatra in english",
@@ -12803,36 +13403,12 @@
       "position": 9
     },
     {
-      "query": "what is the future",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "query": "what is today hindu festival",
+      "query": "what is today special festival",
       "page": "https://shubhagya.com/festivals",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 95
-    },
-    {
-      "query": "what is today's festival for hindu",
-      "page": "https://shubhagya.com/festivals",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 94
-    },
-    {
-      "query": "what is today's hindu festival",
-      "page": "https://shubhagya.com/festivals",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 96
+      "position": 4
     },
     {
       "query": "what is vimshottari dasha",
@@ -12889,6 +13465,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 10
+    },
+    {
+      "query": "what will happen in 2050",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "what will my husband be like if my 7th house ruler is mars which is in cancer 9th house which is ruled by gemini and conjunct my sun in cancer 9th house",
@@ -12971,6 +13555,14 @@
       "position": 3
     },
     {
+      "query": "when is ugadi in 2027",
+      "page": "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 10
+    },
+    {
       "query": "when marriage",
       "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
       "impressions": 1,
@@ -12993,22 +13585,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 6
-    },
-    {
-      "query": "when will good time start",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "query": "when will i get job",
-      "page": "https://shubhagya.com/learn/career-during-sade-sati/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4
     },
     {
       "query": "when will i get marry?",
@@ -13155,12 +13731,28 @@
       "position": 11
     },
     {
+      "query": "which rashi has sade sati",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
       "query": "which rashi have sade sati now",
       "page": "https://shubhagya.com/learn/sade-sati/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 10
+    },
+    {
+      "query": "which rashi is under sade sati now",
+      "page": "https://shubhagya.com/learn/sade-sati/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 6
     },
     {
       "query": "which rashi sade sati is going on",
@@ -13243,6 +13835,14 @@
       "position": 11
     },
     {
+      "query": "who is seventh lord in astrology",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11
+    },
+    {
       "query": "who is the 7th lord in astrology",
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "impressions": 1,
@@ -13291,12 +13891,12 @@
       "position": 6
     },
     {
-      "query": "why pushya nakshatra is auspicious",
+      "query": "why is pushya nakshatra auspicious",
       "page": "https://shubhagya.com/learn/pushya-nakshatra/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
-      "position": 11
+      "position": 1
     },
     {
       "query": "will i get govt job",
@@ -13313,22 +13913,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 1
-    },
-    {
-      "query": "yea sure",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "yeah, sure.",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
     },
     {
       "query": "yed",
@@ -13353,6 +13937,30 @@
       "clicks": 0,
       "ctr": 0,
       "position": 4
+    },
+    {
+      "query": "yes",
+      "page": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "yes",
+      "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "yes",
+      "page": "https://shubhagya.com/learn/debilitated-sun-career/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "yes",
@@ -13403,28 +14011,12 @@
       "position": 9
     },
     {
-      "query": "yes current time",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "yes for all",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 2
-    },
-    {
-      "query": "yes for both",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
     },
     {
       "query": "yes for both",
@@ -13467,22 +14059,6 @@
       "position": 2
     },
     {
-      "query": "yes please",
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "query": "yes pls",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 7
-    },
-    {
       "query": "yes plz",
       "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
       "impressions": 1,
@@ -13513,6 +14089,14 @@
       "clicks": 0,
       "ctr": 0,
       "position": 4
+    },
+    {
+      "query": "yes tell both",
+      "page": "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 2
     },
     {
       "query": "yes to all",
@@ -13595,20 +14179,20 @@
       "position": 4
     },
     {
-      "query": "\u062c\u06cc \u0628\u062a\u0627\u0626\u06cc\u06ba",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8
-    },
-    {
       "query": "\u0905\u091a\u094d\u091b\u093e \u0938\u092e\u092f \u0915\u092c \u0906\u090f\u0917\u093e",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 2
+    },
+    {
+      "query": "\u0906\u091c \u0915\u093e \u092a\u0902\u091a\u093e\u0902\u0917 \u0930\u093e\u0936\u093f\u092b\u0932",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 23
     },
     {
       "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f \u092d\u0935\u093f\u0937\u094d\u092f",
@@ -13635,6 +14219,14 @@
       "position": 12
     },
     {
+      "query": "\u0915\u0932 \u0930\u093e\u0936\u093f\u092b\u0932",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 36
+    },
+    {
       "query": "\u091c\u0940, \u092c\u0924\u093e\u0907\u090f\u0964",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -13651,20 +14243,20 @@
       "position": 2
     },
     {
+      "query": "\u0930\u093e\u0936\u093f \u0906\u091c \u0915\u0940",
+      "page": "https://shubhagya.com/hi/rashifal",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 36
+    },
+    {
       "query": "\u0930\u093e\u0936\u093f \u092b\u0932 \u0939\u093f\u0902\u0926\u0940",
       "page": "https://shubhagya.com/hi/rashifal",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 73
-    },
-    {
-      "query": "\u0935\u0930\u094d\u0924\u092e\u093e\u0928 \u0917\u094d\u0930\u0939 \u0926\u0936\u093e",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 3
     },
     {
       "query": "\u0935\u0930\u094d\u0924\u092e\u093e\u0928 \u092e\u0939\u093e\u0926\u0936\u093e \u0914\u0930 \u0917\u094b\u091a\u0930 \u092b\u0932",
@@ -13683,6 +14275,14 @@
       "position": 2
     },
     {
+      "query": "\u0938\u0927\u094d\u092f\u093e \u0938\u0941\u0930\u0942 \u0905\u0938\u0932\u0947\u0932\u0940 \u092e\u0939\u093e\u0926\u0936\u093e \u0906\u0923\u093f \u0917\u094b\u091a\u0930 \u092b\u0932",
+      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 5
+    },
+    {
       "query": "\u0938\u0927\u094d\u092f\u093e\u091a\u0947 \u0917\u094d\u0930\u0939\u092e\u093e\u0928",
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "impressions": 1,
@@ -13699,20 +14299,20 @@
       "position": 92
     },
     {
+      "query": "\u0938\u094d\u0935\u093e\u0938\u094d\u0925\u094d\u092f \u0914\u0930 \u092e\u093e\u0928\u0938\u093f\u0915 \u0936\u093e\u0902\u0924\u093f",
+      "page": "https://shubhagya.com/learn/gochar-2027-planetary-transits/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9
+    },
+    {
       "query": "\u0ab9\u0abe",
       "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,
       "position": 2
-    },
-    {
-      "query": "\u0b86\u0bae\u0bcd",
-      "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4
     },
     {
       "query": "\u0ba4\u0bb1\u0bcd\u0baa\u0bcb\u0ba4\u0bc8\u0baf \u0b95\u0bcb\u0b9a\u0bcd\u0b9a\u0bbe\u0bb0 \u0baa\u0bb2\u0ba9\u0bcd\u0b95\u0bb3\u0bcd",

@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-18T23:04:10Z",
+ "generated_at": "2026-12-19T00:36:27Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-19",
  "today": {
   "growth": 0,
-  "other": 5,
+  "other": 6,
   "exempt": 2,
   "share": 0.0
  },
  "this_week": {
   "growth": 26,
-  "other": 25,
+  "other": 26,
   "exempt": 2,
-  "share": 0.51
+  "share": 0.5
  },
  "this_month": {
   "growth": 61,
-  "other": 93,
+  "other": 94,
   "exempt": 15,
-  "share": 0.396
+  "share": 0.394
  },
  "must_pick_growth": true,
  "days": [
@@ -117,20 +117,20 @@
   {
    "date": "2026-12-19",
    "growth": 0,
-   "other": 5,
+   "other": 6,
    "exempt": 2,
    "share": 0.0
   }
  ],
  "cycles": [
   {
-   "run": 50403332595,
-   "started": "2026-12-18T22:38:44Z",
-   "issue": 1555,
-   "title": "QA follow-up: minor items from PR #1552",
+   "run": 50407082111,
+   "started": "2026-12-18T23:04:14Z",
+   "issue": 1622,
+   "title": "QA follow-up: minor items from PR #1621",
    "class": "other",
-   "outcome": "pr open",
-   "pr": 1966,
+   "outcome": "shipped",
+   "pr": 1968,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
@@ -139,16 +139,24 @@
    }
   },
   {
+   "run": 50403332595,
+   "started": "2026-12-18T22:38:44Z",
+   "issue": 1555,
+   "title": "QA follow-up: minor items from PR #1552",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1966,
+   "agents": null
+  },
+  {
    "run": 50401915258,
    "started": "2026-12-18T22:29:29Z",
    "issue": 925,
    "title": "[OPS] Peak day used 83% of the Groq daily budget",
    "class": "exempt",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1965,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50398032956,
@@ -156,11 +164,9 @@
    "issue": 1959,
    "title": "QA follow-up: minor items from PR #1954",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1962,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50396920825,
@@ -180,13 +186,9 @@
    "issue": 925,
    "title": "[OPS] Peak day used 83% of the Groq daily budget",
    "class": "exempt",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1965,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 50370394017,
@@ -194,7 +196,7 @@
    "issue": 1959,
    "title": "QA follow-up: minor items from PR #1954",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1962,
    "agents": null
   },
@@ -572,18 +574,6 @@
    "outcome": "shipped",
    "pr": 1893,
    "agents": null
-  },
-  {
-   "run": 49507966969,
-   "started": "2026-12-15T09:28:06Z",
-   "issue": 1833,
-   "title": "QA follow-up: minor items from PR #1832",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1890,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -971,15 +961,15 @@
   "ga4_sessions_28d": 1114,
   "objective_top5": 1,
   "growth_share_today": 0.0,
-  "growth_share_week": 0.51,
-  "growth_share_month": 0.396
+  "growth_share_week": 0.5,
+  "growth_share_month": 0.394
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-19",
    "progress": 0.0,
-   "detail": "0 of 5 cycles on growth, target 60%, 2 exempt",
+   "detail": "0 of 6 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {
@@ -996,7 +986,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.51,
+     "current": 0.5,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1255,6 +1245,7 @@
   1791,
   1834,
   1920,
-  1922
+  1922,
+  1969
  ]
 }

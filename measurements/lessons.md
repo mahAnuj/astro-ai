@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-18T23:11:55Z)
+# Lessons — last 30 days (generated 2026-12-19T00:42:30Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -29,11 +29,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - failed verify-production runs: 5
 - ops findings now: 2
   - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
-  - [amber] token-ceiling: Peak day used 86% of the Groq daily budget
+  - [amber] token-ceiling: Peak day used 86% of one Groq model's daily budget
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 5, OTHER 14, PENDING 24, UNSCOREABLE 3
+counts: HIT 3, INCONCLUSIVE 2, MISS 9, OTHER 17, PARTIAL 1, PENDING 22, UNSCOREABLE 3
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -47,8 +47,14 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 5, OTHER 14, PENDING 24, UNSCOREABLE 3
 - #1017: PENDING — pending — scoreable from 2026-12-26
 - #1065: PENDING — pending — scoreable from 2026-12-20
 - #1066: MISS — MISS on the stated metric; cause not separable
+- #1068: OTHER — ratio not computable this run
 - #1069: PENDING — pending — scoreable from 2026-12-20
 - #1070: PENDING — pending — scoreable from 2026-12-25; blocked on a file nothing writes
+- #1071: OTHER — MET
+- #1072: MISS — MISS
+- #1073: MISS — MISS on the stated metric
+- #1074: MISS — MISS
+- #1075: MISS — MISS
 - #1080: UNSCOREABLE — not scoreable from GA4/GSC
 - #1083: UNSCOREABLE — not scoreable from GA4/GSC
 - #1093: MISS — MISS by 1 event — and the one event is not the `/unsubscribe` path
@@ -56,8 +62,8 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 5, OTHER 14, PENDING 24, UNSCOREABLE 3
 - #1178: UNSCOREABLE — not scoreable from GA4/GSC
 - #1208: OTHER — MET
 - #1217: OTHER — MET
-- #1226: PENDING — pending — scoreable from 2026-12-19
-- #1229: PENDING — pending — scoreable from 2026-12-19
+- #1226: OTHER — cannot be scored as written
+- #1229: PARTIAL — PARTIAL
 - #1236: HIT — HIT, 7 of 7
 - #1277: OTHER — MET
 - #1322: PENDING — pending — scoreable from 2026-12-22

@@ -3,23 +3,23 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-16",
-    "2026-12-13"
+    "2026-11-19",
+    "2026-12-16"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 483,
-  "total_events": 5331,
-  "query_share_pct": 9.1,
-  "rows_events": 483,
+  "events_with_query": 507,
+  "total_events": 5715,
+  "query_share_pct": 8.9,
+  "rows_events": 507,
   "coverage_pct": 100,
-  "row_count": 162,
+  "row_count": 168,
   "truncated": false,
   "other_row_data_loss": false,
-  "shape_count": 21,
-  "headline": "483 of 5331 events (9.1%) carry a query string in page_location; watched params city=28, email=1, token=0, q=151",
+  "shape_count": 24,
+  "headline": "507 of 5715 events (8.9%) carry a query string in page_location; watched params city=30, email=1, token=0, q=151",
   "watch": {
     "q": {
       "events": 151,
@@ -32,12 +32,12 @@
       ]
     },
     "city": {
-      "events": 28,
+      "events": 30,
       "shapes": 3,
       "top_paths": [
         {
           "path": "/panchang",
-          "events": 26
+          "events": 28
         },
         {
           "path": "/",
@@ -69,7 +69,7 @@
   "by_param": [
     {
       "param": "c",
-      "events": 364,
+      "events": 373,
       "shapes": 4
     },
     {
@@ -79,12 +79,12 @@
     },
     {
       "param": "needs_chart",
-      "events": 37,
+      "events": 36,
       "shapes": 1
     },
     {
       "param": "city",
-      "events": 28,
+      "events": 30,
       "shapes": 3
     },
     {
@@ -98,13 +98,13 @@
       "shapes": 3
     },
     {
-      "param": "utm_source",
-      "events": 7,
-      "shapes": 1
+      "param": "googsrc",
+      "events": 16,
+      "shapes": 4
     },
     {
-      "param": "googsrc",
-      "events": 6,
+      "param": "utm_source",
+      "events": 11,
       "shapes": 2
     },
     {
@@ -174,7 +174,7 @@
       "params": [
         "c"
       ],
-      "events": 203,
+      "events": 212,
       "locations": 8
     },
     {
@@ -184,14 +184,14 @@
         "q"
       ],
       "events": 144,
-      "locations": 107
+      "locations": 110
     },
     {
       "path": "/",
       "params": [
         "needs_chart"
       ],
-      "events": 37,
+      "events": 36,
       "locations": 4
     },
     {
@@ -199,7 +199,7 @@
       "params": [
         "city"
       ],
-      "events": 26,
+      "events": 28,
       "locations": 17
     },
     {
@@ -246,6 +246,14 @@
       "locations": 1
     },
     {
+      "path": "/learn/pushya-nakshatra",
+      "params": [
+        "googsrc"
+      ],
+      "events": 7,
+      "locations": 1
+    },
+    {
       "path": "/learn",
       "params": [
         "hl"
@@ -270,6 +278,14 @@
       "locations": 1
     },
     {
+      "path": "/learn/manglik-dosh",
+      "params": [
+        "utm_source"
+      ],
+      "events": 4,
+      "locations": 1
+    },
+    {
       "path": "/learn/sun-in-10th-house-career",
       "params": [
         "hl"
@@ -284,6 +300,14 @@
         "show_loading",
         "theme",
         "webview_progress_bar"
+      ],
+      "events": 3,
+      "locations": 1
+    },
+    {
+      "path": "/learn/jupiter-in-10th-house-career",
+      "params": [
+        "googsrc"
       ],
       "events": 3,
       "locations": 1
