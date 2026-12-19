@@ -106,9 +106,9 @@ page: a row (landing=/learn/A, event=scroll) means "sessions that began on A and
 sessions the two coincide. `eventCount` counts scroll events (one per page at 90%), so it
 can exceed `sessions`.
 
-NOT WIRED INTO CI. Calling this from .github/workflows/agent-measure.yml is a
-workflow edit the App token cannot push (#421); it is a separate owner or session
-act, to bundle with #1205's step.
+WIRED INTO CI: `agent-measure.yml` runs `--days 28 --journeys > /tmp/ga4-journeys.json`
+(#1534), non-fatally. A failure leaves no file, and the analyst reads an absent file as
+"not measured", never zero (`.claude/agents/analyst.md` row 6b).
 
 --cohorts SIZES THE AUTOMATED SHARE OF EACH CHANNEL (#1364)
 ----------------------------------------------------------
@@ -131,10 +131,9 @@ rounded to 2 places), where this is a window-wide count meant to be quoted. Coho
 (`small_cohort_sessions` says how many sessions that leaves unjudged). `engaged_rate` is
 recomputed from sums, never averaged over cohorts.
 
-NOT WIRED INTO CI, like --journeys: `agent-measure.yml` does not call it, and that is a
-workflow edit the App token cannot push (#421). Nor is it yet mentioned in
-`.claude/agents/analyst.md` (that edit was denied by the harness); both are follow-ups on #1364,
-so until then the analyst only has this export when someone runs it by hand.
+WIRED INTO CI: `agent-measure.yml` runs `--days 28 --cohorts > /tmp/ga4-cohorts.json`
+(#1364), non-fatally. An absent file is "not measured", never zero. The analyst's row 6b
+names it.
 
 --page-locations SIZES WHAT STILL REACHES GA4 WITH A QUERY STRING (#1237)
 -------------------------------------------------------------------------
@@ -160,8 +159,10 @@ read ~1% and look like a failed fetch.
 A zero proves the fix only when the window starts after the fix's deploy date (this file
 does not know those dates), and GA4 can threshold low-volume rows, so a zero can understate.
 
-NOT WIRED INTO CI, like --journeys and --cohorts: calling this from agent-measure.yml is a
-workflow edit the App token cannot push (#421). Wiring it is a separate sub-issue of #1237.
+WIRED INTO CI: `agent-measure.yml` runs
+`--days 28 --page-locations > /tmp/ga4-page-locations.json` (wired in #1448; the export
+itself is #1237), non-fatally. An absent file is "not measured". Because a failed fetch
+writes no partial file, an absent file is never read as "no leak".
 """
 
 from __future__ import annotations

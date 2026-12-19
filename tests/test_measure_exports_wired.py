@@ -42,6 +42,16 @@ def test_every_wired_flag_exists_in_its_script():
         assert flag.split()[-1] in (ROOT / "scripts" / script).read_text(), cmd
 
 
+def test_fetch_ga4_docstring_does_not_claim_a_wired_export_is_unwired():
+    """#1761: three docstrings said --journeys, --cohorts and --page-locations were not in CI
+    after agent-measure.yml ran all three, sending the next reader to redo the wiring."""
+    text = (ROOT / "scripts" / "fetch_ga4.py").read_text()
+    for cmd in EXPORTS:
+        script, flag = cmd.split(" --days 28 ")
+        if script == "fetch_ga4.py":
+            assert "NOT WIRED INTO CI" not in text, f"the docstring says {flag} is not wired but agent-measure.yml calls it"
+
+
 def test_prioritise_does_its_own_work_and_cannot_background_a_sub_agent():
     """15, 22, 29 Nov and 6 Dec: 'the project-manager agent is running in the background ...
     no results yet', 2 turns, no report, and delivered issues stayed open for a week."""
