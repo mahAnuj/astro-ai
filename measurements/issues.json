@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T23:03:17Z",
+  "generated_at": "2026-12-19T00:35:51Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 150,
-  "with_ask": 41,
+  "open": 149,
+  "with_ask": 42,
   "by_area": {
-    "UNCLASSIFIED": 56,
+    "UNCLASSIFIED": 55,
     "INFRA": 14,
     "OPS": 12,
     "REDESIGN": 10,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 44,
-    "bug": 36,
+    "bug": 35,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
@@ -40,31 +40,30 @@
   },
   "by_priority": {
     "unset": 88,
-    "high": 25,
+    "high": 26,
     "medium": 21,
-    "low": 16
+    "low": 14
   },
   "blocked": 13,
   "rows": [
     {
-      "number": 1959,
-      "title": "QA follow-up: minor items from PR #1954",
-      "ask": "",
+      "number": 1969,
+      "title": "Rashifal 2027 hub: the 12-sign table clips Jupiter and Rahu/Ketu at 375px with no scroll cue",
+      "ask": "Make the table readable at 375px without hiding or reordering any cell: a visible scroll cue and a sticky Moon-sign column, or an equivalent.",
       "area": "UNCLASSIFIED",
       "type": "bug",
-      "priority": "low",
+      "priority": "high",
       "labels": [
         "bug",
-        "priority:low",
-        "qa-pass",
+        "seo",
+        "priority:high",
         "provenance:trusted",
-        "needs-evidence",
-        "qa:in-cycle"
+        "growth"
       ],
-      "created": "2026-12-18T17:59:28Z",
-      "updated": "2026-12-18T22:29:02Z",
+      "created": "2026-12-18T23:38:47Z",
+      "updated": "2026-12-19T00:08:17Z",
       "blocked": false,
-      "needs_evidence": true
+      "needs_evidence": false
     },
     {
       "number": 1922,
@@ -360,24 +359,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1622,
-      "title": "QA follow-up: minor items from PR #1621",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-30T04:53:22Z",
-      "updated": "2026-12-18T22:52:55Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1587,
       "title": "QA follow-up: minor items from PR #1584",
       "ask": "",
@@ -411,7 +392,7 @@
         "qa:independent"
       ],
       "created": "2026-11-27T20:01:01Z",
-      "updated": "2026-12-18T23:02:32Z",
+      "updated": "2026-12-18T23:34:12Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -731,7 +712,7 @@
         "chore"
       ],
       "created": "2026-11-21T11:29:41Z",
-      "updated": "2026-12-18T20:38:05Z",
+      "updated": "2026-12-18T23:03:50Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1189,7 +1170,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-12T03:59:29Z",
-      "updated": "2026-12-18T22:46:59Z",
+      "updated": "2026-12-18T23:28:49Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1280,7 +1261,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-12-18T20:53:21Z",
+      "updated": "2026-12-18T23:03:22Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2504,25 +2485,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-18T23:03:17Z",
+    "generated_at": "2026-12-19T00:35:51Z",
     "window_days": 28,
-    "open_now": 150,
+    "open_now": 149,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-21",
-        "opened": 24,
-        "closed": 9,
-        "net": 15,
-        "open_end": 160,
-        "opened_by": {
-          "loop": 21,
-          "ops": 3
-        },
-        "closed_by": {
-          "close-on-evidence": 9
-        }
-      },
       {
         "date": "2026-11-22",
         "opened": 13,
@@ -2884,17 +2851,26 @@
       },
       {
         "date": "2026-12-18",
-        "opened": 3,
-        "closed": 9,
-        "net": -6,
-        "open_end": 150,
+        "opened": 4,
+        "closed": 11,
+        "net": -7,
+        "open_end": 149,
         "opened_by": {
-          "loop": 3
+          "loop": 4
         },
         "closed_by": {
-          "close-on-evidence": 8,
+          "close-on-evidence": 10,
           "prioritise": 1
         }
+      },
+      {
+        "date": "2026-12-19",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 149,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -3030,11 +3006,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1293,
-        "closed_at": "2026-11-21T22:13:32Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1295,
         "closed_at": "2026-11-24T13:07:10Z",
         "closer": "other"
@@ -3065,11 +3036,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1313,
-        "closed_at": "2026-11-21T00:39:33Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1315,
         "closed_at": "2026-11-24T02:39:43Z",
         "closer": "other"
@@ -3085,48 +3051,13 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1322,
-        "closed_at": "2026-11-21T01:30:28Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1324,
         "closed_at": "2026-11-28T11:20:38Z",
         "closer": "other"
       },
       {
-        "number": 1325,
-        "closed_at": "2026-11-21T05:02:17Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1326,
-        "closed_at": "2026-11-21T03:34:11Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1330,
         "closed_at": "2026-11-23T10:30:06Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1331,
-        "closed_at": "2026-11-21T04:50:51Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1332,
-        "closed_at": "2026-11-21T13:03:10Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1336,
-        "closed_at": "2026-11-21T06:12:27Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1338,
-        "closed_at": "2026-11-21T07:31:18Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3560,6 +3491,11 @@
         "closer": "main-red-report"
       },
       {
+        "number": 1622,
+        "closed_at": "2026-12-18T23:34:02Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1630,
         "closed_at": "2026-12-01T06:11:26Z",
         "closer": "close-on-evidence"
@@ -3893,14 +3829,19 @@
         "number": 1953,
         "closed_at": "2026-12-18T18:16:16Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1959,
+        "closed_at": "2026-12-18T23:35:17Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 44,
+          "merged": 48,
           "median_h": 1.1,
           "p90_h": 3.3,
           "max_h": 55.3,
@@ -4001,7 +3942,7 @@
           ]
         },
         "28d": {
-          "merged": 214,
+          "merged": 217,
           "median_h": 0.7,
           "p90_h": 4.8,
           "max_h": 160.3,
@@ -4116,12 +4057,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-21",
-          "merged": 11,
-          "median_h": 0.4,
-          "max_h": 2.5
-        },
         {
           "date": "2026-11-22",
           "merged": 10,
@@ -4280,31 +4215,23 @@
         },
         {
           "date": "2026-12-18",
-          "merged": 9,
-          "median_h": 2.4,
+          "merged": 13,
+          "median_h": 1.5,
           "max_h": 8.1
+        },
+        {
+          "date": "2026-12-19",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
-          "number": 1962,
-          "title": "#1959: a native form POST's reply page follows the form's own lang field",
-          "age_h": 2.2,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 1965,
-          "title": "#925: token-ceiling judges one Groq model's day against the per-model TPD",
-          "age_h": 1.1,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 1966,
-          "title": "mutate_behaviour_suite: -h/--help prints usage; unknown flags exit 2 (#1555)",
-          "age_h": 0.1,
-          "waiting_on": "merge",
+          "number": 1970,
+          "title": "Rashifal 2027 table fits the phone: swipe cue, sticky Moon sign (#1969)",
+          "age_h": 0.5,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]

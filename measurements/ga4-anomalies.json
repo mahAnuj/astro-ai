@@ -2,8 +2,8 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-16",
-    "2026-12-13"
+    "2026-11-19",
+    "2026-12-16"
   ],
   "rule": "active users >= max(2 x median, median + 10, 15)",
   "watch_rule": "active users >= median + 10, not a spike",
@@ -11,10 +11,232 @@
   "spikes": [],
   "watch": [
     {
+      "date": "2026-12-15",
+      "active_users": 67,
+      "median": 40,
+      "threshold": 50,
+      "tier": "watch",
+      "explanation": "top source (direct) / (none) (11 sessions) landing on /learn/7th-lord-placement-marriage-guide/; MIXED: 18 of 56 sessions had zero engagement (Chrome/desktop/Singapore 14, Chrome/desktop/India 2, Safari/mobile/Germany 2) and look automated; the rest look like real readers; mostly Chrome on desktop in Singapore",
+      "by_source": [
+        {
+          "sessionSourceMedium": "(direct) / (none)",
+          "landingPagePlusQueryString": "/learn/7th-lord-placement-marriage-guide/",
+          "sessions": 11,
+          "new_users": 11,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.1
+        },
+        {
+          "sessionSourceMedium": "(direct) / (none)",
+          "landingPagePlusQueryString": "/learn/planets-in-7th-house-marriage/",
+          "sessions": 10,
+          "new_users": 10,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
+        },
+        {
+          "sessionSourceMedium": "google / organic",
+          "landingPagePlusQueryString": "/learn/7th-lord-placement-marriage-guide/",
+          "sessions": 5,
+          "new_users": 5,
+          "engaged_rate": 0.4,
+          "avg_engagement_seconds": 19.0
+        },
+        {
+          "sessionSourceMedium": "google / organic",
+          "landingPagePlusQueryString": "/learn/rahu-mahadasha-ketu-antardasha/",
+          "sessions": 4,
+          "new_users": 4,
+          "engaged_rate": 0.5,
+          "avg_engagement_seconds": 41.0
+        },
+        {
+          "sessionSourceMedium": "(direct) / (none)",
+          "landingPagePlusQueryString": "/",
+          "sessions": 3,
+          "new_users": 2,
+          "engaged_rate": 1.0,
+          "avg_engagement_seconds": 264.3
+        },
+        {
+          "sessionSourceMedium": "google / organic",
+          "landingPagePlusQueryString": "/learn/rahu-in-vedic-astrology/",
+          "sessions": 3,
+          "new_users": 3,
+          "engaged_rate": 1.0,
+          "avg_engagement_seconds": 422.7
+        },
+        {
+          "sessionSourceMedium": "google / organic",
+          "landingPagePlusQueryString": "/panchang",
+          "sessions": 3,
+          "new_users": 0,
+          "engaged_rate": 0.33,
+          "avg_engagement_seconds": 3.7
+        },
+        {
+          "sessionSourceMedium": "(direct) / (none)",
+          "landingPagePlusQueryString": "/learn/career-during-sade-sati/",
+          "sessions": 2,
+          "new_users": 2,
+          "engaged_rate": 0.5,
+          "avg_engagement_seconds": 12.0
+        },
+        {
+          "sessionSourceMedium": "(direct) / (none)",
+          "landingPagePlusQueryString": "/learn/financial-struggles/",
+          "sessions": 2,
+          "new_users": 2,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
+        },
+        {
+          "sessionSourceMedium": "google / organic",
+          "landingPagePlusQueryString": "/",
+          "sessions": 2,
+          "new_users": 0,
+          "engaged_rate": 0.5,
+          "avg_engagement_seconds": 136.5
+        },
+        {
+          "sessionSourceMedium": "google / organic",
+          "landingPagePlusQueryString": "/hi/rashifal",
+          "sessions": 2,
+          "new_users": 2,
+          "engaged_rate": 0.5,
+          "avg_engagement_seconds": 239.5
+        },
+        {
+          "sessionSourceMedium": "google / organic",
+          "landingPagePlusQueryString": "/muhurat/griha-pravesh",
+          "sessions": 2,
+          "new_users": 2,
+          "engaged_rate": 0.5,
+          "avg_engagement_seconds": 0.5
+        },
+        {
+          "sessionSourceMedium": "(direct) / (none)",
+          "landingPagePlusQueryString": "/learn/hasta-nakshatra/",
+          "sessions": 1,
+          "new_users": 1,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
+        },
+        {
+          "sessionSourceMedium": "(direct) / (none)",
+          "landingPagePlusQueryString": "/learn/job-or-business-kundli-guide/",
+          "sessions": 1,
+          "new_users": 1,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
+        },
+        {
+          "sessionSourceMedium": "(direct) / (none)",
+          "landingPagePlusQueryString": "/learn/mangal-mars-in-vedic-astrology/",
+          "sessions": 1,
+          "new_users": 1,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
+        }
+      ],
+      "by_tech": [
+        {
+          "browser": "Chrome",
+          "deviceCategory": "desktop",
+          "country": "Singapore",
+          "sessions": 14,
+          "new_users": 14,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
+        },
+        {
+          "browser": "Chrome",
+          "deviceCategory": "mobile",
+          "country": "India",
+          "sessions": 11,
+          "new_users": 11,
+          "engaged_rate": 0.73,
+          "avg_engagement_seconds": 89.5
+        },
+        {
+          "browser": "Safari",
+          "deviceCategory": "mobile",
+          "country": "United States",
+          "sessions": 10,
+          "new_users": 10,
+          "engaged_rate": 0.1,
+          "avg_engagement_seconds": 22.2
+        },
+        {
+          "browser": "Chrome",
+          "deviceCategory": "desktop",
+          "country": "United States",
+          "sessions": 6,
+          "new_users": 5,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 2.2
+        },
+        {
+          "browser": "Safari",
+          "deviceCategory": "mobile",
+          "country": "India",
+          "sessions": 5,
+          "new_users": 4,
+          "engaged_rate": 0.8,
+          "avg_engagement_seconds": 307.6
+        },
+        {
+          "browser": "Chrome",
+          "deviceCategory": "mobile",
+          "country": "United States",
+          "sessions": 3,
+          "new_users": 0,
+          "engaged_rate": 0.33,
+          "avg_engagement_seconds": 3.7
+        },
+        {
+          "browser": "Android Webview",
+          "deviceCategory": "mobile",
+          "country": "India",
+          "sessions": 2,
+          "new_users": 2,
+          "engaged_rate": 0.5,
+          "avg_engagement_seconds": 419.5
+        },
+        {
+          "browser": "Chrome",
+          "deviceCategory": "desktop",
+          "country": "India",
+          "sessions": 2,
+          "new_users": 1,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
+        },
+        {
+          "browser": "Safari",
+          "deviceCategory": "mobile",
+          "country": "Germany",
+          "sessions": 2,
+          "new_users": 2,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
+        },
+        {
+          "browser": "Chrome",
+          "deviceCategory": "desktop",
+          "country": "Bangladesh",
+          "sessions": 1,
+          "new_users": 1,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 1.0
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "active_users": 62,
-      "median": 38,
-      "threshold": 48,
+      "median": 40,
+      "threshold": 50,
       "tier": "watch",
       "explanation": "top source google / organic (5 sessions) landing on /learn/jupiter-in-10th-house-career/; MIXED: 15 of 45 sessions had zero engagement (Chrome/desktop/Singapore 8, Chrome/desktop/Indonesia 3, Chrome/desktop/Vietnam 2) and look automated; the rest look like real readers; google/organic with flat Search Console clicks usually means Google Discover; compare gsc-discover.json for that date; mostly Chrome on mobile in India",
       "by_source": [
@@ -235,8 +457,8 @@
     {
       "date": "2026-12-08",
       "active_users": 60,
-      "median": 38,
-      "threshold": 48,
+      "median": 40,
+      "threshold": 50,
       "tier": "watch",
       "explanation": "top source (direct) / (none) (5 sessions) landing on /learn/planets-in-7th-house-marriage/; MIXED: 20 of 55 sessions had zero engagement (Chrome/desktop/Singapore 8, Chrome/desktop/United States 7, Chrome/desktop/China 3) and look automated; the rest look like real readers; mostly Chrome on mobile in India",
       "by_source": [
@@ -457,8 +679,8 @@
     {
       "date": "2026-12-06",
       "active_users": 52,
-      "median": 38,
-      "threshold": 48,
+      "median": 40,
+      "threshold": 50,
       "tier": "watch",
       "explanation": "top source google / organic (5 sessions) landing on /learn/saturn-in-10th-house-career/; engaged rate 37%, 93.6s average: looks like real readers; google/organic with flat Search Console clicks usually means Google Discover; compare gsc-discover.json for that date; mostly Chrome on mobile in India",
       "by_source": [
@@ -679,8 +901,8 @@
     {
       "date": "2026-12-11",
       "active_users": 52,
-      "median": 38,
-      "threshold": 48,
+      "median": 40,
+      "threshold": 50,
       "tier": "watch",
       "explanation": "top source google / organic (7 sessions) landing on /learn/7th-lord-placement-marriage-guide/; MIXED: 30 of 48 sessions had zero engagement (Chrome/desktop/Singapore 16, Chrome/mobile/Cyprus 4, Chrome/desktop/United States 3) and look automated; the rest look like real readers; google/organic with flat Search Console clicks usually means Google Discover; compare gsc-discover.json for that date; mostly Chrome on desktop in Singapore",
       "by_source": [
@@ -899,56 +1121,64 @@
       ]
     },
     {
-      "date": "2026-11-28",
-      "active_users": 48,
-      "median": 38,
-      "threshold": 48,
+      "date": "2026-12-16",
+      "active_users": 51,
+      "median": 40,
+      "threshold": 50,
       "tier": "watch",
-      "explanation": "top source (direct) / (none) (2 sessions) landing on /matching; MIXED: 20 of 41 sessions had zero engagement (Chrome/desktop/Singapore 17, Android Webview/mobile/China 2, Chrome/desktop/China 1) and look automated; the rest look like real readers; mostly Chrome on desktop in Singapore",
+      "explanation": "top source google / organic (8 sessions) landing on /learn/7th-lord-placement-marriage-guide/; MIXED: 26 of 39 sessions had zero engagement (Chrome/desktop/Singapore 12, Chrome/desktop/United States 4, (not set)/desktop/United States 3) and look automated; the rest look like real readers; google/organic with flat Search Console clicks usually means Google Discover; compare gsc-discover.json for that date; mostly Chrome on desktop in Singapore",
       "by_source": [
         {
-          "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/matching",
-          "sessions": 2,
-          "new_users": 2,
+          "sessionSourceMedium": "google / organic",
+          "landingPagePlusQueryString": "/learn/7th-lord-placement-marriage-guide/",
+          "sessions": 8,
+          "new_users": 7,
+          "engaged_rate": 0.38,
+          "avg_engagement_seconds": 99.6
+        },
+        {
+          "sessionSourceMedium": "bing / organic",
+          "landingPagePlusQueryString": "/learn/rashifal-2027/",
+          "sessions": 5,
+          "new_users": 5,
           "engaged_rate": 0.0,
           "avg_engagement_seconds": 0.0
         },
         {
-          "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/learn/jupiter-in-10th-house-career/",
-          "sessions": 2,
-          "new_users": 2,
-          "engaged_rate": 1.0,
-          "avg_engagement_seconds": 35.5
+          "sessionSourceMedium": "(direct) / (none)",
+          "landingPagePlusQueryString": "/learn/rashifal-2027/",
+          "sessions": 3,
+          "new_users": 3,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 1.3
         },
         {
           "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/learn/planets-in-7th-house-marriage/",
+          "landingPagePlusQueryString": "/hi/rashifal",
+          "sessions": 3,
+          "new_users": 3,
+          "engaged_rate": 0.33,
+          "avg_engagement_seconds": 0.0
+        },
+        {
+          "sessionSourceMedium": "(direct) / (none)",
+          "landingPagePlusQueryString": "/",
           "sessions": 2,
-          "new_users": 2,
+          "new_users": 1,
           "engaged_rate": 0.5,
-          "avg_engagement_seconds": 26.0
+          "avg_engagement_seconds": 384.5
         },
         {
           "sessionSourceMedium": "google / organic",
           "landingPagePlusQueryString": "/learn/rahu-mahadasha-ketu-antardasha/",
           "sessions": 2,
-          "new_users": 1,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/muhurat/griha-pravesh",
-          "sessions": 2,
           "new_users": 2,
           "engaged_rate": 1.0,
-          "avg_engagement_seconds": 100.5
+          "avg_engagement_seconds": 279.0
         },
         {
           "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/",
+          "landingPagePlusQueryString": "/learn/2nd-lord-placement-wealth-guide/",
           "sessions": 1,
           "new_users": 1,
           "engaged_rate": 0.0,
@@ -956,7 +1186,7 @@
         },
         {
           "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/dasha",
+          "landingPagePlusQueryString": "/learn/akshaya-tritiya-2027/",
           "sessions": 1,
           "new_users": 1,
           "engaged_rate": 0.0,
@@ -964,7 +1194,7 @@
         },
         {
           "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/7th-lord-placement-marriage-guide/",
+          "landingPagePlusQueryString": "/learn/ashlesha-nakshatra/",
           "sessions": 1,
           "new_users": 1,
           "engaged_rate": 0.0,
@@ -972,7 +1202,7 @@
         },
         {
           "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/ardra-nakshatra/",
+          "landingPagePlusQueryString": "/learn/debilitated-sun-career/",
           "sessions": 1,
           "new_users": 1,
           "engaged_rate": 0.0,
@@ -980,7 +1210,7 @@
         },
         {
           "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/chronic-health-issues-kundli/",
+          "landingPagePlusQueryString": "/learn/gochar-2026-planetary-transits/",
           "sessions": 1,
           "new_users": 1,
           "engaged_rate": 0.0,
@@ -988,7 +1218,7 @@
         },
         {
           "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/diwali-muhurat-2026/",
+          "landingPagePlusQueryString": "/learn/gochar-2027-planetary-transits/",
           "sessions": 1,
           "new_users": 1,
           "engaged_rate": 0.0,
@@ -996,7 +1226,7 @@
         },
         {
           "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/guru-jupiter-in-vedic-astrology/",
+          "landingPagePlusQueryString": "/learn/guru-purnima-2027/",
           "sessions": 1,
           "new_users": 1,
           "engaged_rate": 0.0,
@@ -1004,7 +1234,7 @@
         },
         {
           "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/kaal-sarp-dosh-remedies/",
+          "landingPagePlusQueryString": "/learn/ketu-remedies/",
           "sessions": 1,
           "new_users": 1,
           "engaged_rate": 0.0,
@@ -1012,15 +1242,7 @@
         },
         {
           "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/kaal-sarp-dosh/",
-          "sessions": 1,
-          "new_users": 1,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/ketu-in-vedic-astrology/",
+          "landingPagePlusQueryString": "/learn/kundali-matching-ashtakoot-guna-milan/",
           "sessions": 1,
           "new_users": 1,
           "engaged_rate": 0.0,
@@ -1032,8 +1254,8 @@
           "browser": "Chrome",
           "deviceCategory": "desktop",
           "country": "Singapore",
-          "sessions": 17,
-          "new_users": 17,
+          "sessions": 12,
+          "new_users": 12,
           "engaged_rate": 0.0,
           "avg_engagement_seconds": 0.0
         },
@@ -1042,9 +1264,9 @@
           "deviceCategory": "mobile",
           "country": "India",
           "sessions": 9,
-          "new_users": 8,
+          "new_users": 7,
           "engaged_rate": 0.67,
-          "avg_engagement_seconds": 92.6
+          "avg_engagement_seconds": 225.2
         },
         {
           "browser": "Chrome",
@@ -1052,12 +1274,30 @@
           "country": "United States",
           "sessions": 4,
           "new_users": 4,
-          "engaged_rate": 0.25,
-          "avg_engagement_seconds": 8.5
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
         },
         {
-          "browser": "Android Webview",
-          "deviceCategory": "mobile",
+          "browser": "(not set)",
+          "deviceCategory": "desktop",
+          "country": "United States",
+          "sessions": 3,
+          "new_users": 3,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
+        },
+        {
+          "browser": "Chrome",
+          "deviceCategory": "desktop",
+          "country": "India",
+          "sessions": 3,
+          "new_users": 2,
+          "engaged_rate": 0.0,
+          "avg_engagement_seconds": 0.0
+        },
+        {
+          "browser": "Chrome",
+          "deviceCategory": "desktop",
           "country": "China",
           "sessions": 2,
           "new_users": 2,
@@ -1066,252 +1306,21 @@
         },
         {
           "browser": "Chrome",
-          "deviceCategory": "desktop",
-          "country": "Russia",
+          "deviceCategory": "mobile",
+          "country": "Brazil",
           "sessions": 2,
-          "new_users": 2,
-          "engaged_rate": 0.0,
+          "new_users": 1,
+          "engaged_rate": 0.5,
           "avg_engagement_seconds": 5.0
         },
         {
-          "browser": "Safari",
-          "deviceCategory": "mobile",
-          "country": "India",
-          "sessions": 2,
-          "new_users": 2,
-          "engaged_rate": 1.0,
-          "avg_engagement_seconds": 127.0
-        },
-        {
-          "browser": "Safari",
-          "deviceCategory": "mobile",
-          "country": "United Kingdom",
-          "sessions": 2,
-          "new_users": 2,
-          "engaged_rate": 0.5,
-          "avg_engagement_seconds": 0.5
-        },
-        {
-          "browser": "Chrome",
-          "deviceCategory": "desktop",
-          "country": "China",
-          "sessions": 1,
-          "new_users": 1,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "browser": "Chrome",
-          "deviceCategory": "desktop",
-          "country": "India",
-          "sessions": 1,
-          "new_users": 1,
-          "engaged_rate": 1.0,
-          "avg_engagement_seconds": 494.0
-        },
-        {
-          "browser": "Chrome",
-          "deviceCategory": "mobile",
-          "country": "Australia",
-          "sessions": 1,
-          "new_users": 1,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 1.0
-        }
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "active_users": 48,
-      "median": 38,
-      "threshold": 48,
-      "tier": "watch",
-      "explanation": "top source (direct) / (none) (8 sessions) landing on /; MIXED: 14 of 46 sessions had zero engagement (Chrome/desktop/Singapore 9, Android Webview/mobile/China 2, (not set)/desktop/(not set) 1) and look automated; the rest look like real readers; mostly Chrome on mobile in India",
-      "by_source": [
-        {
-          "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/",
-          "sessions": 8,
-          "new_users": 7,
-          "engaged_rate": 0.62,
-          "avg_engagement_seconds": 342.5
-        },
-        {
-          "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/hi/rashifal",
-          "sessions": 4,
-          "new_users": 4,
-          "engaged_rate": 0.25,
-          "avg_engagement_seconds": 5.5
-        },
-        {
-          "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/learn/7th-lord-placement-marriage-guide/",
-          "sessions": 4,
-          "new_users": 3,
-          "engaged_rate": 0.25,
-          "avg_engagement_seconds": 28.8
-        },
-        {
-          "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/muhurat/griha-pravesh",
-          "sessions": 3,
-          "new_users": 2,
-          "engaged_rate": 0.67,
-          "avg_engagement_seconds": 71.3
-        },
-        {
-          "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/muhurat/vidyarambh",
-          "sessions": 3,
-          "new_users": 3,
-          "engaged_rate": 0.67,
-          "avg_engagement_seconds": 62.0
-        },
-        {
-          "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/love-vs-arranged-marriage-kundli/",
-          "sessions": 2,
-          "new_users": 2,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/planets-in-7th-house-marriage/",
-          "sessions": 2,
-          "new_users": 2,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/learn/career-during-sade-sati/",
-          "sessions": 2,
-          "new_users": 1,
-          "engaged_rate": 0.5,
-          "avg_engagement_seconds": 414.0
-        },
-        {
-          "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/learn/jupiter-in-10th-house-career/",
-          "sessions": 2,
-          "new_users": 2,
-          "engaged_rate": 1.0,
-          "avg_engagement_seconds": 875.0
-        },
-        {
-          "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/learn/rahu-mahadasha-career-problems/",
-          "sessions": 2,
-          "new_users": 2,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "sessionSourceMedium": "google / organic",
-          "landingPagePlusQueryString": "/panchang",
-          "sessions": 2,
-          "new_users": 0,
-          "engaged_rate": 0.5,
-          "avg_engagement_seconds": 2.5
-        },
-        {
-          "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/?needs_chart=ask",
-          "sessions": 1,
-          "new_users": 1,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/kundli",
-          "sessions": 1,
-          "new_users": 0,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/11th-lord-placement-gains-guide/",
-          "sessions": 1,
-          "new_users": 1,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "sessionSourceMedium": "(direct) / (none)",
-          "landingPagePlusQueryString": "/learn/7th-lord-placement-marriage-guide/?push_animated=1&webview_progress_bar=1&show_loading=0&theme=light",
-          "sessions": 1,
-          "new_users": 1,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        }
-      ],
-      "by_tech": [
-        {
-          "browser": "Chrome",
-          "deviceCategory": "mobile",
-          "country": "India",
-          "sessions": 16,
-          "new_users": 14,
-          "engaged_rate": 0.62,
-          "avg_engagement_seconds": 283.0
-        },
-        {
-          "browser": "Chrome",
-          "deviceCategory": "desktop",
-          "country": "Singapore",
-          "sessions": 9,
-          "new_users": 9,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "browser": "Safari",
-          "deviceCategory": "mobile",
-          "country": "India",
-          "sessions": 6,
-          "new_users": 6,
-          "engaged_rate": 0.33,
-          "avg_engagement_seconds": 47.2
-        },
-        {
-          "browser": "Chrome",
-          "deviceCategory": "desktop",
-          "country": "India",
-          "sessions": 4,
-          "new_users": 3,
-          "engaged_rate": 0.5,
-          "avg_engagement_seconds": 36.2
-        },
-        {
           "browser": "Chrome",
           "deviceCategory": "mobile",
           "country": "United States",
-          "sessions": 4,
-          "new_users": 1,
-          "engaged_rate": 0.5,
-          "avg_engagement_seconds": 29.8
-        },
-        {
-          "browser": "Android Webview",
-          "deviceCategory": "mobile",
-          "country": "China",
-          "sessions": 2,
-          "new_users": 2,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "browser": "Chrome",
-          "deviceCategory": "mobile",
-          "country": "Netherlands",
           "sessions": 2,
           "new_users": 1,
           "engaged_rate": 0.5,
-          "avg_engagement_seconds": 414.0
+          "avg_engagement_seconds": 9.5
         },
         {
           "browser": "(not set)",
@@ -1323,18 +1332,9 @@
           "avg_engagement_seconds": 0.0
         },
         {
-          "browser": "Chrome",
-          "deviceCategory": "desktop",
+          "browser": "Android Webview",
+          "deviceCategory": "mobile",
           "country": "China",
-          "sessions": 1,
-          "new_users": 1,
-          "engaged_rate": 0.0,
-          "avg_engagement_seconds": 0.0
-        },
-        {
-          "browser": "Chrome",
-          "deviceCategory": "desktop",
-          "country": "United States",
           "sessions": 1,
           "new_users": 1,
           "engaged_rate": 0.0,

@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-18T23:11:44Z",
+ "generated_at": "2026-12-19T00:42:22Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-11T23:11:44Z",
-  "end": "2026-12-18T23:11:44Z",
-  "loop_comments": 439,
-  "on_prs": 194,
-  "prs": 51,
-  "on_issues": 245,
-  "issues": 72,
-  "comments_per_pr": 3.8,
-  "comments_per_issue": 3.4,
+  "start": "2026-12-12T00:42:22Z",
+  "end": "2026-12-19T00:42:22Z",
+  "loop_comments": 466,
+  "on_prs": 203,
+  "prs": 53,
+  "on_issues": 263,
+  "issues": 78,
+  "comments_per_pr": 3.83,
+  "comments_per_issue": 3.37,
   "duplicates": 8,
-  "duplicate_rate_pct": 1.8,
+  "duplicate_rate_pct": 1.7,
   "sent_by_kind": {
    "growth-goals": 2,
    "ops-finding": 23
@@ -47,7 +47,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 51,
+   "prs": 53,
    "owner_commented": 0,
    "pct": 0
   },
@@ -58,23 +58,23 @@
   }
  },
  "previous": {
-  "start": "2026-12-04T23:11:44Z",
-  "end": "2026-12-11T23:11:44Z",
-  "loop_comments": 431,
-  "on_prs": 192,
-  "prs": 43,
-  "on_issues": 239,
-  "issues": 69,
-  "comments_per_pr": 4.47,
-  "comments_per_issue": 3.46,
-  "duplicates": 10,
-  "duplicate_rate_pct": 2.3,
+  "start": "2026-12-05T00:42:22Z",
+  "end": "2026-12-12T00:42:22Z",
+  "loop_comments": 421,
+  "on_prs": 186,
+  "prs": 42,
+  "on_issues": 235,
+  "issues": 70,
+  "comments_per_pr": 4.43,
+  "comments_per_issue": 3.36,
+  "duplicates": 9,
+  "duplicate_rate_pct": 2.1,
   "sent_by_kind": {
    "growth-goals": 3,
-   "ops-finding": 21,
+   "ops-finding": 20,
    "ops-finding-issue": 1
   },
-  "via_outbox": 25,
+  "via_outbox": 24,
   "top_threads": [
    {
     "on": "issue",
@@ -103,7 +103,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 43,
+   "prs": 42,
    "owner_commented": 1,
    "pct": 2
   }

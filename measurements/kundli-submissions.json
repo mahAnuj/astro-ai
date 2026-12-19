@@ -1,30 +1,12 @@
 {
- "generated_at": "2026-12-16T09:25:35Z",
+ "generated_at": "2026-12-19T00:04:02Z",
  "window": {
-  "from": "2026-11-19",
-  "to": "2026-12-16"
+  "from": "2026-11-22",
+  "to": "2026-12-19"
  },
  "today_partial": true,
  "semantics": "Counts `form_kundli` events, written by GET /kundli (the render that follows the POST /reading 303) only on a FRESH, successful generation. It is NOT 1:1 with POST /reading 303 responses: it excludes cache hits (SQLite and durable GCS), re-views, failed generations and the snapshot route (#967). It includes verify-production probes (X-Bhagya-Probe) unless `probe` is non-null. `totals.probe` and `totals.non_probe` cover ONLY the days listed in `totals.non_probe_dates` (days whose events all carry the probe marker); `totals.fresh_generations` covers every known day, so never put one beside the other. Compare to GA4 `kundli_generated` only over days inside `non_probe_dates`; those two totals are null (not 0) when the listed days sum to 0 and some other day is unknown, so use the sum of `days[].non_probe` over `non_probe_dates`. Days are UTC. null = unknown, never 0 (no events of any type that day, or the day hit the per-day event cap, or the events predate the probe marker).",
  "days": [
-  {
-   "date": "2026-11-19",
-   "fresh_generations": 1,
-   "probe": null,
-   "non_probe": null
-  },
-  {
-   "date": "2026-11-20",
-   "fresh_generations": 2,
-   "probe": null,
-   "non_probe": null
-  },
-  {
-   "date": "2026-11-21",
-   "fresh_generations": 1,
-   "probe": null,
-   "non_probe": null
-  },
   {
    "date": "2026-11-22",
    "fresh_generations": 3,
@@ -171,15 +153,33 @@
   },
   {
    "date": "2026-12-16",
-   "fresh_generations": 1,
+   "fresh_generations": 2,
    "probe": 0,
-   "non_probe": 1
+   "non_probe": 2
+  },
+  {
+   "date": "2026-12-17",
+   "fresh_generations": 2,
+   "probe": 0,
+   "non_probe": 2
+  },
+  {
+   "date": "2026-12-18",
+   "fresh_generations": 2,
+   "probe": 0,
+   "non_probe": 2
+  },
+  {
+   "date": "2026-12-19",
+   "fresh_generations": null,
+   "probe": null,
+   "non_probe": null
   }
  ],
  "totals": {
-  "fresh_generations": 66,
+  "fresh_generations": 67,
   "probe": null,
-  "non_probe": 58,
+  "non_probe": 63,
   "non_probe_dates": [
    "2026-11-24",
    "2026-11-25",
@@ -203,9 +203,11 @@
    "2026-12-13",
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18"
   ],
-  "days_unknown": 0,
-  "probe_days_unknown": 5
+  "days_unknown": 1,
+  "probe_days_unknown": 3
  }
 }
