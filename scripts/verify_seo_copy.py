@@ -64,7 +64,7 @@ RULES
 
 INFORMATIONAL, NOT A GATE: `seo_title` over 60 characters
 ---------------------------------------------------------
-Four titles are 61-64 characters. They are printed and never fail the run.
+Two titles are 63-64 characters. They are printed and never fail the run.
 Titles on ranking pages are being CTR-tested under #311 / #685, and changing
 one would confound the analyst's scores for that page. When that experiment
 ends, promote the title count to a ceiling here.
