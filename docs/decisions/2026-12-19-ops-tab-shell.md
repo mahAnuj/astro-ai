@@ -16,11 +16,11 @@ Its data does not exist: the collector is slice 8 of #1133, and the container ca
 
 ## Each tab ships only the blob keys its drill-downs read
 
-The page's `ops-data` JSON blob was 438,553 B on every tab, of which `cycles` was 364,803 B and `issues` 65,675 B, while only the drill-downs on one or two tabs read them. `BLOB_KEYS` lists, per tab, the keys a drill-down on that tab reads (`repo` is on all of them) and `blob_for` cuts the blob to it. An unknown tab gets Overview's keys. The script guards every omittable key (`D.cycles || []`), so a missing key is an empty drill-down, never a throw. The table is not restated here; read it in `ops_tabs.py`.
+The page's `ops-data` JSON blob was 438,553 B on every tab, of which `cycles` was 364,803 B and `issues` 65,675 B, while only the drill-downs on Runs read `cycles` and those on Overview and Backlog read `issues`. `BLOB_KEYS` lists, per tab, the keys a drill-down on that tab reads (`repo` is on all of them) and `blob_for` cuts the blob to it. An unknown tab gets Overview's keys. The script guards every omittable key (`D.cycles || []`), so a missing key is an empty drill-down, never a throw. The table is not restated here; read it in `ops_tabs.py`.
 
-Measured by QA on PR #1474 at head 29f398f (the figures reported in #1485, not re-measured for this file): Overview 180,831 B, Runs 476,724 B, Agents 88,102 B. Overview has grown since, through slices 2a to 2d.
+Whole-page response bytes (not the blob), as reported by QA in #1485 on PR #1474 at head 29f398f (TestClient, live switches off, committed data): Overview 170,346 B, Runs 476,692 B, Agents 87,547 B. These depend on the committed data and move with it, and Overview has grown since, through slices 2a to 2d. PR #1474's own QA comment reports only the blob (73,177 B) and a page range of "88-477 KB".
 
-The size ceiling is `OVERVIEW_MAX_BYTES = 418_318` (#1562), the issue's slice 2 criterion that Overview is no larger than the old whole page. Trigger to slim the `issues` rows `blob_for` ships: a real Overview past 380,000 B. Why one constant for every page-size test: `docs/decisions/2026-11-28-ops-recent-activity.md`.
+The size ceiling is `OVERVIEW_MAX_BYTES = 418_318` (#1562), the cap the issue states for slice 2 (Overview no larger than that). It is the issue's number, not the size of the old page: a later measure on main 084a5ce, in a #1133 comment, found the old page was 664,114 B, so 418,318 B was a mis-measure that was kept as the hard cap. Trigger to slim the `issues` rows `blob_for` ships: a real Overview past 380,000 B. Why one constant for every page-size test: `docs/decisions/2026-11-28-ops-recent-activity.md`.
 
 ## Enforcement
 
@@ -31,7 +31,7 @@ The size ceiling is `OVERVIEW_MAX_BYTES = 418_318` (#1562), the issue's slice 2 
 
 - A rail item for Governance (or Deployments) before its data exists: the issue forbids it. Settings, which the owner's mock-up shows, is not a tab either: the PDF says nothing about its contents.
 - Client-side tab switching on the one existing payload, the other option in the issue's open question 8: server-rendered links were assumed there because they work with no JS and are shareable by URL.
-- Shipping the whole blob on every tab, as before: 438,553 B per tab for data two tabs read.
+- Shipping the whole blob on every tab, as before: 438,553 B per tab, of which `cycles` (364,803 B) is read only on Runs and `issues` (65,675 B) on Overview and Backlog.
 
 ## Cost
 
