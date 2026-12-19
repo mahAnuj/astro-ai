@@ -49,20 +49,26 @@ _FIELDS = ("note_en", "note_hi", "significance", "observance")
 # What each row must still say, so emptying it cannot pass the banned list.
 _KEPT = {
     "gita-jayanti": {
-        "note_en": ("mokshada ekadashi", "11th tithi", "drik panchang"),
+        "note_en": ("11th tithi", "drik panchang"),
         "significance": ("mokshada ekadashi", "drik panchang", "margashirsha", "11th tithi", "12 degrees"),
     },
     "dattatreya-jayanti": {
-        "note_en": ("margashirsha purnima", "15th tithi", "drik panchang"),
+        "note_en": ("15th tithi", "drik panchang"),
         "significance": (
             "drik panchang", "margashirsha purnima", "15th tithi", "23 december", "24 december",
             "before sunrise", "neither day's sunrise", "no source for the rule",
         ),
     },
 }
+# #1794: the notes no longer open with the festival's name, so the Ekadashi / Purnima qualifier lives in the NAME
+# (llm.py prints "Today is {name} — {note}"). Checked there so the words cannot silently vanish from the row.
+_NAME_QUALIFIER = {
+    "gita-jayanti": ("mokshada ekadashi", "मोक्षदा एकादशी"),
+    "dattatreya-jayanti": ("margashirsha purnima", "मार्गशीर्ष पूर्णिमा"),
+}
 _KEPT_HI = {
-    "gita-jayanti": ("मोक्षदा एकादशी", "11वीं तिथि", "दृक पंचांग"),
-    "dattatreya-jayanti": ("मार्गशीर्ष पूर्णिमा", "15वीं तिथि", "दृक पंचांग"),
+    "gita-jayanti": ("11वीं तिथि", "दृक पंचांग"),
+    "dattatreya-jayanti": ("15वीं तिथि", "दृक पंचांग"),
 }
 
 
@@ -90,6 +96,9 @@ def test_what_each_row_still_says_is_kept(slug):
             assert word in getattr(f, field).lower(), (slug, field, word)
     for word in _KEPT_HI[slug]:
         assert word in f.note_hi, (slug, word)
+    en_q, hi_q = _NAME_QUALIFIER[slug]
+    assert en_q in f.name_en.lower(), (slug, en_q)
+    assert hi_q in f.name_hi, (slug, hi_q)
     obs = f.observance.lower()
     assert "holds no source" in obs and "ask your priest" in obs, slug
 
