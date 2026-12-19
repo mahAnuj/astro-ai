@@ -248,6 +248,9 @@ def test_edit_with_a_bump_passes(repo):
 def test_header_only_change_passes_and_is_not_counted_as_an_edit(repo):
     # A header-only change that does not RISE (here: same date, trailing space) is still not an edit
     # and raises no ceiling problem. The rising case is the next test (#1904).
+    # What this exercises: the header line changes only by trailing whitespace, same date, so the
+    # header does not rise and the body is unchanged -> no edit counted, no ceiling problem. The name
+    # is kept because verify_test_floor reads a rename as a removed test.
     _tpl(repo).write_text("{# lastmod: 2026-12-01 #}  \nbody one\n")
     _commit(repo, "header only", "2026-12-18T10:00:00+00:00")
     assert _problems() == ([], 0)
