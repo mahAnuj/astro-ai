@@ -3889,7 +3889,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/navratri-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("diwali-2027", "ganesh-chaturthi-2027", "vivah-muhurat-2027"),
+        related=("diwali-2027", "ganesh-chaturthi-2027", "vivah-muhurat-2027", "dussehra-2027"),
         faqs=(
             {
                 "q": "When is Navratri in 2027?",
@@ -3902,6 +3902,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It gives no clock time and no time window for any rite, says nothing of what the day is good for or what keeping it achieves, and tells no story of it, because this site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Pratipada start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="dussehra-2027",
+        title="Dussehra 2027: Date, and Why the Sunrise Rule Points to the Next Day",
+        summary="Dussehra 2027 is on Saturday, 9 October 2027 (Drik Panchang, New Delhi), the Dashami of Ashwina's bright fortnight. This page states the date, how it is reckoned, and why the sunrise rule points to the day after it, with no clock time and no window for any rite.",
+        seo_title="Dussehra 2027: Date, 9 October",
+        seo_description="Dussehra 2027 is on Saturday, 9 October (Drik Panchang, New Delhi), the Dashami of Ashwina. How the date is reckoned, and why sunrise points to Sunday.",
+        category="Life Questions",
+        hero_image="/static/learn/dussehra-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("navratri-2027", "diwali-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Dussehra in 2027?",
+                "a": "Dussehra 2027 is on Saturday, 9 October 2027, as listed by Drik Panchang for New Delhi, which prints the Dashami as running into Sunday morning. As this page defines it, Dussehra is on the Dashami of the waxing fortnight of Ashwina. This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
+            },
+            {
+                "q": "Which day is Dussehra in 2027, Saturday or Sunday?",
+                "a": "Saturday is the date Drik Panchang gives. By this site's ephemeris the Dashami begins on Saturday morning, after sunrise, and ends late on Sunday morning (computed here, not taken from Drik Panchang), so exactly one sunrise falls within it, Sunday's: the tithi at Saturday's sunrise is Navami, at Sunday's it is Dashami, and at Monday's it is Ekadashi. Counting the tithi that is running at sunrise gives the Dashami to Sunday, and this page does not choose between the two days by a rule of its own. It does not say what rule Drik Panchang applies.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time and no time window for any rite, says nothing of what the day is good for or what keeping it achieves, tells no story of it, and does not say which of the two days to keep, because this site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Dashami start and end are this site's own computation, given in words.",
             },
         ),
         llm_summary="",
