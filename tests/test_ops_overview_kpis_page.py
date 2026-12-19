@@ -412,7 +412,7 @@ def test_each_kpi_card_has_a_drill_entry_that_reads_the_kpi_rows(key):
 
 def test_the_pr_drill_has_one_row_per_pr_and_the_cost_drill_has_every_row():
     block = _tiles_block()
-    fn = block[block.index("function kpiPrs()"):]
+    fn = block[block.index("function kpiPrs("):]
     assert "|| seen[r.pr]) return false;" in fn and 'r.outcome !== "shipped"' in fn
     cost = re.search(r'"kpi-cost":(.*?)\n  \};', block, re.S).group(1)
     assert "return KPI_ROWS;" in cost and "filter" not in cost
