@@ -15,11 +15,12 @@ the LLM path opened, the Diwali host sentence removed or dated or reasoned or po
 source for the festival, the hero) and names the test in tests/test_navratri_2027_claims.py that must go red. Written with
 the page so the gate is proven able to fail, not assumed.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the
-Pongal 2027 file's row now ends at this slug instead, the same hand-over slice 19 made from the Krishna Janmashtami 2027
-file). The festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file (#1764). The
-99-article count in tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not
-mutate. No date-gate source was added for this page (one date, the registry's), so there is no date-gate row here."""
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Dussehra 2027
+entry (slice 21) now follows it and owns that anchor, so this row ends at that slug instead (the same hand-over this slice
+made from the Pongal 2027 file, whose row now ends at this slug). The festival_registry.py rows only mutate the sandbox
+copy; the slice does not edit that file (#1764). The article count (99 when this slice landed) in
+tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. No date-gate
+source was added for this page (one date, the registry's), so there is no date-gate row here."""
 
 _T = "src/astro_ai/templates/learn/navratri-2027.html"
 _DT = "src/astro_ai/templates/learn/diwali-2027.html"
@@ -280,11 +281,11 @@ MUTATIONS = [
          "the tithi at Thursday's sunrise is Amavasya and at Friday's it is Dwitiya", "the tithi at Thursday's sunrise is Pratipada and at Friday's it is Dwitiya", _FAQ),
     ("#1749 navratri-2027: the registry entry's FAQ 2 brings back the retired overstatement", _R, _R_FAQ2,
          "This site's reference has no rule for a tithi that no sunrise reaches, so this page claims none.", _FAQ),
-    ("#1749 navratri-2027: the registry entry's FAQ 2 asserts the rule Drik Panchang applies", _R, "It does not say what rule Drik Panchang applies.",
-         "Drik Panchang applies the sunrise rule.", _FAQ),
+    ("#1749 navratri-2027: the registry entry's FAQ 2 asserts the rule Drik Panchang applies", _R, "Pratipada touches. It does not say what rule Drik Panchang applies.",
+         "Pratipada touches. Drik Panchang applies the sunrise rule.", _FAQ),
     ("#1749 navratri-2027: the registry entry's FAQ 3 tells the story", _R, "and tells no story of it, because", "and tells the story of it, because", _FAQ),
-    ("#1749 navratri-2027: the registry entry's FAQ 3 question changes", _R, "\"q\": \"What does this page not give?\",\n                \"a\": \"It gives no clock time and no time window for any rite, says nothing",
-         "\"q\": \"What does this page leave out?\",\n                \"a\": \"It gives no clock time and no time window for any rite, says nothing", _FAQ),
+    ("#1749 navratri-2027: the registry entry's FAQ 3 question changes", _R, "\"q\": \"What does this page not give?\",\n                \"a\": \"It gives no clock time and no time window for any rite, says nothing of what the day is good for or what keeping it achieves, and tells no story",
+         "\"q\": \"What does this page leave out?\",\n                \"a\": \"It gives no clock time and no time window for any rite, says nothing of what the day is good for or what keeping it achieves, and tells no story", _FAQ),
     ("#1749 navratri-2027: the registry entry's SEO description moves the date", _R,
          "seo_description=\"Navratri 2027 begins on Thursday, 30 September (Drik", "seo_description=\"Navratri 2027 begins on Thursday, 29 September (Drik", _HYG),
     ("#1749 navratri-2027: the registry entry's SEO title moves the date", _R, "seo_title=\"Navratri 2027: Date, 30 September\",",
@@ -294,16 +295,17 @@ MUTATIONS = [
     ("#1749 navratri-2027: the registry entry's summary gains a rite time", _R, "the sunrise rule does not give it, with no clock time and no window for any rite.",
          "the sunrise rule does not give it, with the rite at 06:30 IST.", _HYG),
     ("#1749 navratri-2027: the registry entry's related slugs lose Diwali", _R,
-         "hero_image=\"/static/learn/navratri-2027/hero.svg\",\n        read_time=\"3 min\",\n        last_updated=\"2026-12\",\n        related=(\"diwali-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\"),",
-         "hero_image=\"/static/learn/navratri-2027/hero.svg\",\n        read_time=\"3 min\",\n        last_updated=\"2026-12\",\n        related=(\"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\"),", _HYG),
+         "hero_image=\"/static/learn/navratri-2027/hero.svg\",\n        read_time=\"3 min\",\n        last_updated=\"2026-12\",\n        related=(\"diwali-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"dussehra-2027\"),",
+         "hero_image=\"/static/learn/navratri-2027/hero.svg\",\n        read_time=\"3 min\",\n        last_updated=\"2026-12\",\n        related=(\"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"dussehra-2027\"),", _HYG),
     ("#1749 navratri-2027: the registry entry's related slugs gain its own slug", _R,
-         "hero_image=\"/static/learn/navratri-2027/hero.svg\",\n        read_time=\"3 min\",\n        last_updated=\"2026-12\",\n        related=(\"diwali-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\"),",
-         "hero_image=\"/static/learn/navratri-2027/hero.svg\",\n        read_time=\"3 min\",\n        last_updated=\"2026-12\",\n        related=(\"diwali-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"navratri-2027\"),", _HYG),
+         "hero_image=\"/static/learn/navratri-2027/hero.svg\",\n        read_time=\"3 min\",\n        last_updated=\"2026-12\",\n        related=(\"diwali-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"dussehra-2027\"),",
+         "hero_image=\"/static/learn/navratri-2027/hero.svg\",\n        read_time=\"3 min\",\n        last_updated=\"2026-12\",\n        related=(\"diwali-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"dussehra-2027\", \"navratri-2027\"),", _HYG),
     ("#1749 navratri-2027: the registry entry's hero path changes", _R, "hero_image=\"/static/learn/navratri-2027/hero.svg\",",
          "hero_image=\"/static/learn/navratri-2026/hero.svg\",", _HYG),
     ("#1749 navratri-2027: the registry entry opens the LLM path with a summary", _R,
-         "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-         "        llm_summary=\"Keypoints:\\n• Navratri 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles", _HYG),
+         "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"dussehra-2027\"",
+         "        llm_summary=\"Keypoints:\\n• Navratri 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n"
+         "        slug=\"dussehra-2027\"", _HYG),
     # --- the Diwali 2027 host ---------------------------------------------------------------------------------------
     ("#1749 navratri-2027: the inbound sentence on the Diwali 2027 page is removed", _DT, " " + _HOST_SENT, "", _HOST),
     ("#1749 navratri-2027: the inbound sentence is given a date", _DT, "Navratri 2027</a>.</p>", "Navratri 2027</a> for 30 September.</p>", _HOST),

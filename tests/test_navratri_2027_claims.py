@@ -689,12 +689,13 @@ def test_nv_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
                          "Ashwina's bright fortnight. This page states the date, how it is reckoned, and why the sunrise "
                          "rule does not give it, with no clock time and no window for any rite.")
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
-    assert a.related == ("diwali-2027", "ganesh-chaturthi-2027", "vivah-muhurat-2027")
+    assert a.related == ("diwali-2027", "ganesh-chaturthi-2027", "vivah-muhurat-2027", "dussehra-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended as the last article, after Pongal (the registry order the festivals card depends on).
+    # Appended after Pongal (the registry order the festivals card depends on); Dussehra 2027 is now the last article.
     assert [x.slug for x in ARTICLES if x.slug.startswith("navratri")] == [SLUG]
-    assert ARTICLES.index(a) == len(ARTICLES) - 1 and ARTICLES[-2].slug == "pongal-2027"
+    assert ARTICLES[-1].slug == "dussehra-2027" and ARTICLES[-2].slug == SLUG
+    assert ARTICLES[-3].slug == "pongal-2027"
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "navratri")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
