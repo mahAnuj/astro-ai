@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T00:35:51Z",
+  "generated_at": "2026-12-19T02:18:39Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 149,
-  "with_ask": 42,
+  "open": 148,
+  "with_ask": 40,
   "by_area": {
-    "UNCLASSIFIED": 55,
+    "UNCLASSIFIED": 54,
     "INFRA": 14,
     "OPS": 12,
     "REDESIGN": 10,
@@ -32,36 +32,34 @@
   },
   "by_type": {
     "untyped": 44,
-    "bug": 35,
+    "bug": 34,
     "enhancement": 29,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 88,
-    "high": 26,
+    "unset": 87,
+    "high": 25,
     "medium": 21,
-    "low": 14
+    "low": 15
   },
   "blocked": 13,
   "rows": [
     {
-      "number": 1969,
-      "title": "Rashifal 2027 hub: the 12-sign table clips Jupiter and Rahu/Ketu at 375px with no scroll cue",
-      "ask": "Make the table readable at 375px without hiding or reordering any cell: a visible scroll cue and a sticky Moon-sign column, or an equivalent.",
+      "number": 1974,
+      "title": "QA follow-up: minor items from PR #1973",
+      "ask": "",
       "area": "UNCLASSIFIED",
       "type": "bug",
-      "priority": "high",
+      "priority": "low",
       "labels": [
         "bug",
-        "seo",
-        "priority:high",
-        "provenance:trusted",
-        "growth"
+        "priority:low",
+        "qa"
       ],
-      "created": "2026-12-18T23:38:47Z",
-      "updated": "2026-12-19T00:08:17Z",
+      "created": "2026-12-19T01:55:16Z",
+      "updated": "2026-12-19T01:55:16Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -270,10 +268,13 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-08T20:45:24Z",
-      "updated": "2026-12-11T08:21:32Z",
+      "updated": "2026-12-19T02:17:52Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -389,10 +390,10 @@
         "qa",
         "qa-pass",
         "provenance:trusted",
-        "qa:independent"
+        "qa:in-cycle"
       ],
       "created": "2026-11-27T20:01:01Z",
-      "updated": "2026-12-18T23:34:12Z",
+      "updated": "2026-12-19T02:07:35Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1610,21 +1611,6 @@
       "needs_evidence": false
     },
     {
-      "number": 462,
-      "title": "Three MIS-POINTED mutation rows, and the 0.2s static check that would have caught the GUARD GONE row before a 40-minute sweep",
-      "ask": "The sweep deliberately does not fail on these — \"a speed change may not manufacture red builds\" — and that judgement is right.",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2026-10-21T04:45:01Z",
-      "updated": "2026-11-10T08:53:52Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 459,
       "title": "Squash merge leaves a branch looking unmerged: phantom PRs for shipped work, and stacked PRs conflicting with their own parent",
       "ask": "",
@@ -2485,9 +2471,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-19T00:35:51Z",
+    "generated_at": "2026-12-19T02:18:39Z",
     "window_days": 28,
-    "open_now": 149,
+    "open_now": 148,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2865,12 +2851,16 @@
       },
       {
         "date": "2026-12-19",
-        "opened": 0,
-        "closed": 0,
-        "net": 0,
-        "open_end": 149,
-        "opened_by": {},
-        "closed_by": {}
+        "opened": 1,
+        "closed": 2,
+        "net": -1,
+        "open_end": 148,
+        "opened_by": {
+          "loop": 1
+        },
+        "closed_by": {
+          "close-on-evidence": 2
+        }
       }
     ],
     "merged_open": [],
@@ -2878,6 +2868,11 @@
       {
         "number": 460,
         "closed_at": "2026-12-12T05:22:38Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 462,
+        "closed_at": "2026-12-19T02:04:44Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3834,6 +3829,11 @@
         "number": 1959,
         "closed_at": "2026-12-18T23:35:17Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1969,
+        "closed_at": "2026-12-19T01:09:06Z",
+        "closer": "close-on-evidence"
       }
     ],
     "timelines_read": 2,
@@ -3841,9 +3841,9 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 48,
-          "median_h": 1.1,
-          "p90_h": 3.3,
+          "merged": 51,
+          "median_h": 1.0,
+          "p90_h": 2.9,
           "max_h": 55.3,
           "slowest": [
             {
@@ -3942,7 +3942,7 @@
           ]
         },
         "28d": {
-          "merged": 217,
+          "merged": 219,
           "median_h": 0.7,
           "p90_h": 4.8,
           "max_h": 160.3,
@@ -4221,17 +4221,17 @@
         },
         {
           "date": "2026-12-19",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 3,
+          "median_h": 0.6,
+          "max_h": 0.9
         }
       ],
       "open": [
         {
-          "number": 1970,
-          "title": "Rashifal 2027 table fits the phone: swipe cue, sticky Moon sign (#1969)",
-          "age_h": 0.5,
-          "waiting_on": "gates / QA",
+          "number": 1975,
+          "title": "fetch_ga4.py docstrings: --journeys, --cohorts, --page-locations are wired into CI (#1761)",
+          "age_h": 0.2,
+          "waiting_on": "merge",
           "why": null
         }
       ]

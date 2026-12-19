@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-19T00:42:30Z)
+# Lessons — last 30 days (generated 2026-12-19T02:27:03Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -17,7 +17,7 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-6 stand-down comments; reasons: already delivered 4, other 1, needs the owner 1
+5 stand-down comments; reasons: already delivered 4, needs the owner 1
 - #1133: 3 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
@@ -27,13 +27,12 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 22
 - reverted commits on main: 0
 - failed verify-production runs: 5
-- ops findings now: 2
+- ops findings now: 1
   - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
-  - [amber] token-ceiling: Peak day used 86% of one Groq model's daily budget
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 9, OTHER 17, PARTIAL 1, PENDING 22, UNSCOREABLE 3
+counts: HIT 3, INCONCLUSIVE 2, MISS 9, OTHER 17, PARTIAL 1, PENDING 22
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -55,11 +54,8 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 9, OTHER 17, PARTIAL 1, PENDING 22, UNSCOREA
 - #1073: MISS — MISS on the stated metric
 - #1074: MISS — MISS
 - #1075: MISS — MISS
-- #1080: UNSCOREABLE — not scoreable from GA4/GSC
-- #1083: UNSCOREABLE — not scoreable from GA4/GSC
 - #1093: MISS — MISS by 1 event — and the one event is not the `/unsubscribe` path
 - #1115: OTHER — MET
-- #1178: UNSCOREABLE — not scoreable from GA4/GSC
 - #1208: OTHER — MET
 - #1217: OTHER — MET
 - #1226: OTHER — cannot be scored as written
