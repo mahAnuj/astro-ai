@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T15:01:46Z",
+  "generated_at": "2026-12-19T20:38:39Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 147,
-  "with_ask": 40,
+  "open": 143,
+  "with_ask": 38,
   "by_area": {
-    "UNCLASSIFIED": 52,
+    "UNCLASSIFIED": 48,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 10,
@@ -31,35 +31,33 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 46,
-    "bug": 31,
+    "untyped": 47,
     "enhancement": 29,
     "chore": 27,
+    "bug": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 87,
+    "unset": 86,
     "high": 27,
     "medium": 20,
-    "low": 13
+    "low": 10
   },
   "blocked": 14,
   "rows": [
     {
-      "number": 1993,
-      "title": "QA follow-up: minor items from PR #1977",
+      "number": 2007,
+      "title": "festival copy: Hindi reader review of the note_hi drafts (split from #1794 item 3, #1807 item 5)",
       "ask": "",
       "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
+      "type": "untyped",
+      "priority": "unset",
       "labels": [
-        "bug",
-        "priority:low",
-        "qa"
+        "provenance:trusted"
       ],
-      "created": "2026-12-19T11:36:54Z",
-      "updated": "2026-12-19T11:36:54Z",
+      "created": "2026-12-19T20:27:00Z",
+      "updated": "2026-12-19T20:27:00Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -79,7 +77,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:47:30Z",
-      "updated": "2026-12-19T13:11:27Z",
+      "updated": "2026-12-19T16:17:48Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -218,10 +216,12 @@
         "bug",
         "priority:low",
         "qa",
-        "provenance:trusted"
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-10T10:10:34Z",
-      "updated": "2026-12-18T18:14:02Z",
+      "updated": "2026-12-19T20:37:41Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -502,40 +502,6 @@
       ],
       "created": "2026-11-25T17:37:04Z",
       "updated": "2026-11-30T20:06:16Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1485,
-      "title": "QA follow-up: tab shell and Gate 6 have no decision record, docstring omits Gate 6, PR body stale (PR #1474)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-11-25T14:59:03Z",
-      "updated": "2026-11-26T17:08:27Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1484,
-      "title": "QA follow-up: /admin/ops 375px drawer with menu button and sticky header are owned by no slice (PR #1474)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-11-25T14:59:02Z",
-      "updated": "2026-11-26T17:08:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1768,37 +1734,6 @@
       "needs_evidence": false
     },
     {
-      "number": 386,
-      "title": "verify_no_relaxation's phrase check reads HEAD, so a local run reports a floor it did not check",
-      "ask": "The second is one string and cannot change the gate's verdict; the first is more useful locally but changes what the gate measures, so it needs a mutation row.",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "provenance:trusted"
-      ],
-      "created": "2026-10-16T05:59:26Z",
-      "updated": "2026-11-10T08:53:35Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 385,
-      "title": "verify_no_relaxation floors catch DELETION of a policy phrase, not SOFTENING BY QUALIFICATION",
-      "ask": "Floor the complete line verbatim, including its terminal .",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2026-10-16T05:59:24Z",
-      "updated": "2026-11-10T08:53:34Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 365,
       "title": "A third-party PR gets CI and nothing else — no agent reviews it, and there is no security reviewer at all",
       "ask": "PR #363 measured that agent-merge's QA verdict step honours only qa-fail/qa-pass, so needs-human-review stops only the #357 sweep and not the labeled/workflow_run legs.",
@@ -2458,9 +2393,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-19T15:01:46Z",
+    "generated_at": "2026-12-19T20:38:39Z",
     "window_days": 28,
-    "open_now": 147,
+    "open_now": 143,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2838,23 +2773,33 @@
       },
       {
         "date": "2026-12-19",
-        "opened": 8,
-        "closed": 10,
-        "net": -2,
-        "open_end": 147,
+        "opened": 11,
+        "closed": 17,
+        "net": -6,
+        "open_end": 143,
         "opened_by": {
           "audit": 2,
-          "loop": 6
+          "loop": 9
         },
         "closed_by": {
-          "close-on-evidence": 8,
+          "close-on-evidence": 14,
           "prioritise": 1,
-          "other": 1
+          "other": 2
         }
       }
     ],
     "merged_open": [],
     "closed_rows": [
+      {
+        "number": 385,
+        "closed_at": "2026-12-19T20:13:06Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 386,
+        "closed_at": "2026-12-19T20:13:08Z",
+        "closer": "close-on-evidence"
+      },
       {
         "number": 460,
         "closed_at": "2026-12-12T05:22:38Z",
@@ -3288,6 +3233,16 @@
       {
         "number": 1483,
         "closed_at": "2026-11-25T19:34:04Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1484,
+        "closed_at": "2026-12-19T19:11:08Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1485,
+        "closed_at": "2026-12-19T17:15:25Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3861,18 +3816,33 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1993,
+        "closed_at": "2026-12-19T17:01:00Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1994,
         "closed_at": "2026-12-19T13:12:36Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2000,
+        "closed_at": "2026-12-19T17:40:44Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2002,
+        "closed_at": "2026-12-19T17:41:17Z",
+        "closer": "other"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 7,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 54,
-          "median_h": 0.9,
+          "merged": 60,
+          "median_h": 0.7,
           "p90_h": 2.9,
           "max_h": 55.3,
           "slowest": [
@@ -3981,7 +3951,7 @@
           ]
         },
         "28d": {
-          "merged": 223,
+          "merged": 229,
           "median_h": 0.7,
           "p90_h": 4.8,
           "max_h": 160.3,
@@ -4260,12 +4230,20 @@
         },
         {
           "date": "2026-12-19",
-          "merged": 14,
-          "median_h": 0.5,
+          "merged": 21,
+          "median_h": 0.4,
           "max_h": 8.4
         }
       ],
-      "open": []
+      "open": [
+        {
+          "number": 2008,
+          "title": "Festival notes no longer open with the festival's own name (#1794)",
+          "age_h": 0.2,
+          "waiting_on": "merge",
+          "why": null
+        }
+      ]
     }
   }
 }

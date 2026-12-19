@@ -1,17 +1,8 @@
 {
- "generated_at": "2026-12-19T15:10:21Z",
+ "generated_at": "2026-12-19T20:46:06Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1262,
-    "at": "2026-11-19T18:31:33Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1262#issuecomment-7018279071",
-    "summary": "QA: FAIL \u2014 verified at `6bfc1386b40fe3288a0dcc2c0f0b6e23474d18d4` JUDGE-ONLY (diff touches .github/workflows/, so no fix pushed; patch below, applied by nobody).  WHAT PASSED, by execution: all nine checks green on 6bfc138 (scope, suite, 4 x mutants, verify, gates, build-gates). The \"Verification ga",
-    "themes": [
-     "regression"
-    ]
-   },
    {
     "number": 1271,
     "at": "2026-11-20T01:51:56Z",
@@ -219,7 +210,7 @@
   ]
  },
  "error_themes": {
-  "regression": 6,
+  "regression": 5,
   "tests": 4,
   "grounding": 3,
   "i18n": 3,
