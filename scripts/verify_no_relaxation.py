@@ -28,7 +28,8 @@ An agent judging intent waves (3) through on a bad day. So this gate does not
 judge intent. It compares the diff against a list of invariants that can only
 move one way, and refuses the ones that moved the wrong way.
 
-WHAT IT CHECKS, each against the merge base
+WHAT IT CHECKS, rules 1-7 against the merge base, 8-9 against HEAD and the
+working tree
   1. A numeric FLOOR may not fall      (EXPECTED_TESTS, EXPECTED_WORKFLOWS)
   2. A numeric CEILING may not rise    (MAX_LINES — the unattended diff limit)
   3. `disallowedTools` may not shrink  (removing a denial grants a power)
@@ -41,6 +42,23 @@ WHAT IT CHECKS, each against the merge base
      makes a single removed line unable to skip a condition)
   6. `qa-pass` / `qa-fail` handling in agent-merge stays present
   7. THIS FILE may not be edited in the same diff as anything it guards
+  8. Every floored phrase (REQUIRED_SUBSTRINGS) is present at HEAD AND in the
+     working tree. Both, because an uncommitted deletion is exactly what a
+     run before `git commit` has to catch (#386): the gate used to read only
+     `git show HEAD:<path>`, so a phrase deleted in the tree passed until it
+     was committed -- and on an empty diff, the run returned before reading it.
+  9. No QUALIFIER within a few lines of an anchor in FORBIDDEN_NEAR (#385).
+     A floored phrase proves the words are still there, not that they still
+     mean what they meant: `**Comment, label, skip** -- unless the issue
+     carries an assignment ...` keeps the floored phrase verbatim and
+     reintroduces the exception it was floored against.
+
+WHAT RULE 9 CANNOT CATCH, stated so nobody mistakes it for a proof: a
+paraphrase outside the _QUALIFIER word list ("save when", "if the issue is
+assigned ..."); a qualifier in another paragraph or another file; a floored
+phrase deleted and replaced by a different sentence that still contains the
+anchor words. It is a tripwire for the specific, predictable softening, not a
+reader of intent -- which is the weak form this file exists to avoid.
 
 Rule 7 is the one that keeps the rest honest. A change to the detector of
 relaxations is the single change a human should look at, so it is allowed —
@@ -59,6 +77,7 @@ from __future__ import annotations
 import argparse
 import ast
 import re
+from pathlib import Path
 import subprocess
 import sys
 
@@ -75,12 +94,13 @@ FLOORS = {
 # output, so that deleting one line cannot quietly skip a condition.
 CHAIN = [("own", "gates"), ("gates", "qa"), ("qa", "size")]
 
-# file -> phrases that must still appear in it at HEAD.
+# file -> phrases that must still appear in it, at HEAD AND in the working tree
+# (check_phrases, #386).
 #
-# One entry today, and the loop below is written for many on purpose: the
-# first attempt to add a second one is what exposed the defect this commit
-# fixes. #361's outsider policy is the waiting caller -- it is prose in a file
-# agents edit, and it lands here once that branch is on main.
+# The check is written for many files on purpose: the first attempt to add a
+# second one is what exposed that the loop only ever consulted the agent-merge
+# entry. #361's outsider policy is prose in a file agents edit, and it is
+# floored here below.
 REQUIRED_SUBSTRINGS = {
     ".github/workflows/agent-merge.yml": ["qa-pass", "qa-fail"],
     # #361. The loop does not implement an outsider's issue, under any label or
@@ -117,6 +137,27 @@ REQUIRED_SUBSTRINGS = {
 }
 
 
+# file -> anchors. A QUALIFIER within a few lines of an anchor is a softening
+# the floored phrase alone cannot see (#385): the policy keeps its words and
+# regains the exception it was written to remove. The anchors are the #361
+# outsider-policy phrases floored above; they are not whole-file scans because
+# `agent-cycle.md` legitimately says "trusted unless obviously hostile" and
+# "four extra rules" elsewhere.
+FORBIDDEN_NEAR = {
+    ".claude/commands/agent-cycle.md": [
+        "Comment, label, skip",
+        "under any label, assignment or circumstance",
+    ],
+}
+_QUALIFIER = re.compile(
+    r"\b(unless|except|excepting|in which case|stricter|extra rules|provided that"
+    r"|as long as|barring|save for|apart from|aside from|other than|exception)\b",
+    re.IGNORECASE)
+# Where a window stops: a bullet, a numbered item or a heading starts a new thought.
+_BLOCK_START = re.compile(r"\s*(?:[-*+]\s|\d+[.)]\s|#)")
+_WINDOW_FOLLOWING = 2
+
+
 def git(*a: str) -> str:
     r = subprocess.run(("git", *a), capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
@@ -129,6 +170,118 @@ def at(ref: str, path: str) -> str | None:
         return git("show", f"{ref}:{path}")
     except RuntimeError:
         return None  # absent on that side
+
+
+def worktree_root() -> Path | None:
+    """The working tree's top, or None when there is no working tree to read.
+
+    `--show-toplevel`, not `Path(__file__)`: the gate must read the tree it was
+    run against, and a copy of this script run from elsewhere is still judging
+    the repo in the current directory.
+    """
+    try:
+        if git("rev-parse", "--is-bare-repository").strip() == "true":
+            return None
+        return Path(git("rev-parse", "--show-toplevel").strip())
+    except RuntimeError:
+        return None
+
+
+def worktree(path: str) -> str | None:
+    """The working-tree text of `path`, None when the file is absent there.
+
+    Raises UnicodeDecodeError for a file that is not UTF-8; the caller turns it
+    into a FAIL, because a guarded file nobody can read is not a pass.
+    """
+    root = worktree_root()
+    if root is None:
+        return None
+    try:
+        return (root / path).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None
+
+
+def qualified(text: str, anchors: list[str]) -> list[tuple[str, str]]:
+    """(anchor, qualifier) for every occurrence of an anchor with a qualifier
+    in its window: the anchor's line plus up to two following lines, stopping
+    at a blank line or the start of a new bullet, item or heading."""
+    lines = text.splitlines()
+    hits = []
+    for i, line in enumerate(lines):
+        for anchor in anchors:
+            if anchor not in line:
+                continue
+            window = [line]
+            for nxt in lines[i + 1:i + 1 + _WINDOW_FOLLOWING]:
+                if not nxt.strip() or _BLOCK_START.match(nxt):
+                    break
+                window.append(nxt)
+            m = _QUALIFIER.search(" ".join(window))
+            if m:
+                hits.append((anchor, m.group(1)))
+    return hits
+
+
+def check_phrases(bad: list[str]) -> None:
+    """Rules 8 and 9: floored phrases present on BOTH sides, no qualifier beside
+    an anchor on either. Only ever appends to `bad`.
+
+    Both sides because they fail differently. HEAD is what ships; the working
+    tree is what a run before `git commit` is looking at (#386), and an
+    uncommitted deletion passed this gate until it was committed. Checked on
+    EVERY run, not only when the file is in the diff, and before main()'s
+    empty-diff return: a branch that changes nothing against the base can still
+    hold a weakened file.
+
+    This used to live inside `if am in changed:` and read only the agent-merge
+    entry, so any other key in REQUIRED_SUBSTRINGS was INERT (found 2026-10-15
+    by adding the #361 floors and watching the gate stay green while the phrase
+    was deleted). A floor nobody checks is worse than no floor: it is cited as
+    protection.
+    """
+    root = worktree_root()
+    for path, needed_list in REQUIRED_SUBSTRINGS.items():
+        head = at("HEAD", path)
+        if head is None:
+            bad.append(f"{path}: declared in REQUIRED_SUBSTRINGS and not readable at HEAD. "
+                       f"A guarded file that vanished is a weakening, not a skip.")
+            continue
+        sides = [("HEAD", head)]
+        problems = len(bad)
+        if root is not None:
+            try:
+                wt = worktree(path)
+            except (UnicodeDecodeError, OSError) as exc:
+                bad.append(f"{path}: present at HEAD and unreadable in the working tree "
+                           f"({type(exc).__name__}). A guarded file nobody can read is not a pass.")
+                continue
+            if wt is None:
+                bad.append(f"{path}: present at HEAD, absent from the working tree. "
+                           f"A guarded file that vanished is a weakening, not a skip.")
+                continue
+            sides.append(("the working tree", wt))
+        for n in needed_list:
+            gone = [label for label, txt in sides if n not in txt]
+            if not gone:
+                continue
+            where = " and ".join(("at HEAD" if g == "HEAD" else "in " + g) for g in gone)
+            still = ""
+            if len(sides) == 2 and len(gone) == 1:
+                still = (" (still in the working tree)" if gone[0] == "HEAD"
+                         else " (still at HEAD)")
+            bad.append(f"{path}: `{n}` no longer appears {where}{still}. It is floored because the "
+                       f"rule it carries is one an agent is tempted to soften rather than keep.")
+        for label, txt in sides:
+            for anchor, q in qualified(txt, FORBIDDEN_NEAR.get(path, [])):
+                bad.append(f"{path}: qualifier `{q}` beside `{anchor}` in {'HEAD' if label == 'HEAD' else label}. "
+                           f"The phrase is still there and the rule it carries is not: an "
+                           f"exception written next to a floored policy softens it.")
+        if len(bad) == problems:
+            tag = "[HEAD + working tree]" if root is not None else "[HEAD only: no working tree]"
+            print(f"  ok   phrases floored   {path} ({len(needed_list)}) {tag}")
+            if path in FORBIDDEN_NEAR:
+                print(f"  ok   no qualifier near {path} ({len(FORBIDDEN_NEAR[path])} anchors)")
 
 
 def ints(text: str | None, pattern: str) -> list[int]:
@@ -255,12 +408,22 @@ def main(argv: list[str]) -> int:
         print("This is NOT a pass: an unverified diff may be weakening a guardrail.")
         return 2
 
+    bad: list[str] = []
+    # 8 + 9 run before the empty-diff return (#386): they read files, not the diff.
+    check_phrases(bad)
+
     if not changed:
+        if bad:
+            print()
+            for b in bad:
+                print(f"FAIL  {b}")
+            print(f"\nFAIL - {len(bad)} guardrail(s) weakened with no files changed against "
+                  "the merge base.")
+            return 1
         print("PASS — no files changed against the merge base.")
         return 0
 
     print(f"  base {base[:9]} (via {how}), {len(changed)} file(s) changed\n")
-    bad: list[str] = []
 
     # 7. this file, alone or not at all — but only once it EXISTS.
     #
@@ -369,32 +532,6 @@ def main(argv: list[str]) -> int:
                            f"`{prev}` condition can no longer block a merge.")
         if not any(b.startswith(am) for b in bad):
             print(f"  ok   gate chain intact  {am}")
-
-    # 7. Phrases that must survive, in EVERY file that declares one.
-    #
-    # This loop used to live inside the `if am in changed:` block above and read
-    # `REQUIRED_SUBSTRINGS.get(am, ...)` -- so it only ever consulted the
-    # agent-merge entry, and any other key added to the table was INERT. Found
-    # 2026-10-15 by adding the #361 policy floors and watching the gate stay
-    # green while the phrase was deleted. A floor nobody checks is worse than no
-    # floor, because it is cited as protection.
-    #
-    # Checked on EVERY run, not only when the file is in the diff: the point is
-    # that the phrase is present, and a diff-scoped check cannot notice a file
-    # that was weakened on a branch this run did not compare against.
-    for path, needed_list in REQUIRED_SUBSTRINGS.items():
-        txt = at("HEAD", path)
-        if txt is None:
-            bad.append(f"{path}: declared in REQUIRED_SUBSTRINGS and not readable at HEAD. "
-                       f"A guarded file that vanished is a weakening, not a skip.")
-            continue
-        missing = [n for n in needed_list if n not in txt]
-        if missing:
-            for n in missing:
-                bad.append(f"{path}: `{n}` no longer appears. It is floored because the rule "
-                           f"it carries is one an agent is tempted to soften rather than keep.")
-        else:
-            print(f"  ok   phrases floored   {path} ({len(needed_list)})")
 
     print()
     if bad:
