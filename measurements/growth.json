@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-19T20:39:24Z",
+ "generated_at": "2026-12-19T23:26:39Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-20",
  "today": {
   "growth": 0,
   "other": 3,
-  "exempt": 0,
+  "exempt": 1,
   "share": 0.0
  },
  "this_week": {
   "growth": 38,
   "other": 41,
-  "exempt": 2,
+  "exempt": 3,
   "share": 0.481
  },
  "this_month": {
   "growth": 73,
   "other": 109,
-  "exempt": 15,
+  "exempt": 16,
   "share": 0.401
  },
  "must_pick_growth": true,
@@ -118,26 +118,35 @@
    "date": "2026-12-20",
    "growth": 0,
    "other": 3,
-   "exempt": 0,
+   "exempt": 1,
    "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 50544522688,
+   "started": "2026-12-19T21:54:26Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 2010,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 50526626025,
    "started": "2026-12-19T18:56:50Z",
    "issue": 1794,
    "title": "QA follow-up: minor items from PR #1792",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2008,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50526419082,
@@ -640,21 +649,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 50330225524,
-   "started": "2026-12-18T15:46:08Z",
-   "issue": 1953,
-   "title": "Makar Sankranti / Pongal: unsourced Thai-month, identity and custom wording remains in the registry, its expected-dates file and the host page",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1957,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
   }
  ],
  "goals": {
@@ -1050,7 +1044,7 @@
    "label": "Today: growth share of build cycles",
    "period": "2026-12-20",
    "progress": 0.0,
-   "detail": "0 of 3 cycles on growth, target 60%",
+   "detail": "0 of 3 cycles on growth, target 60%, 1 exempt",
    "goals": []
   },
   "weekly": {

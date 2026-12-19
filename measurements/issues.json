@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T20:38:39Z",
+  "generated_at": "2026-12-19T23:26:05Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 143,
+  "open": 142,
   "with_ask": 38,
   "by_area": {
-    "UNCLASSIFIED": 48,
+    "UNCLASSIFIED": 47,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 10,
@@ -34,7 +34,7 @@
     "untyped": 47,
     "enhancement": 29,
     "chore": 27,
-    "bug": 26,
+    "bug": 25,
     "correctness": 9,
     "design": 5
   },
@@ -42,7 +42,7 @@
     "unset": 86,
     "high": 27,
     "medium": 20,
-    "low": 10
+    "low": 9
   },
   "blocked": 14,
   "rows": [
@@ -57,7 +57,7 @@
         "provenance:trusted"
       ],
       "created": "2026-12-19T20:27:00Z",
-      "updated": "2026-12-19T20:27:00Z",
+      "updated": "2026-12-19T20:41:32Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -202,26 +202,6 @@
       ],
       "created": "2026-12-11T08:17:25Z",
       "updated": "2026-12-11T20:23:05Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1794,
-      "title": "QA follow-up: minor items from PR #1792",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-10T10:10:34Z",
-      "updated": "2026-12-19T20:37:41Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -930,7 +910,7 @@
         "qa:independent"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-12T12:26:33Z",
+      "updated": "2026-12-19T22:04:55Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2393,9 +2373,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-19T20:38:39Z",
+    "generated_at": "2026-12-19T23:26:05Z",
     "window_days": 28,
-    "open_now": 143,
+    "open_now": 142,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2774,15 +2754,15 @@
       {
         "date": "2026-12-19",
         "opened": 11,
-        "closed": 17,
-        "net": -6,
-        "open_end": 143,
+        "closed": 18,
+        "net": -7,
+        "open_end": 142,
         "opened_by": {
           "audit": 2,
           "loop": 9
         },
         "closed_by": {
-          "close-on-evidence": 14,
+          "close-on-evidence": 15,
           "prioritise": 1,
           "other": 2
         }
@@ -3626,6 +3606,11 @@
         "closer": "other"
       },
       {
+        "number": 1794,
+        "closed_at": "2026-12-19T20:54:46Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 1800,
         "closed_at": "2026-12-14T02:48:09Z",
         "closer": "close-on-evidence"
@@ -3836,14 +3821,14 @@
         "closer": "other"
       }
     ],
-    "timelines_read": 7,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 60,
-          "median_h": 0.7,
-          "p90_h": 2.9,
+          "merged": 61,
+          "median_h": 0.6,
+          "p90_h": 2.6,
           "max_h": 55.3,
           "slowest": [
             {
@@ -4230,17 +4215,17 @@
         },
         {
           "date": "2026-12-19",
-          "merged": 21,
+          "merged": 22,
           "median_h": 0.4,
           "max_h": 8.4
         }
       ],
       "open": [
         {
-          "number": 2008,
-          "title": "Festival notes no longer open with the festival's own name (#1794)",
-          "age_h": 0.2,
-          "waiting_on": "merge",
+          "number": 2010,
+          "title": "partial/1133 ops failure markup",
+          "age_h": 0.0,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]
