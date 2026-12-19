@@ -80,9 +80,10 @@ qualifications to "no network":
     pays that download. If it cannot be fetched this gate exits 2 — not 0.
     Pre-seed `TIKTOKEN_CACHE_DIR` to run offline.
   * `compute_chart` geocodes through Nominatim. This gate does NOT: it
-    replaces `chart.geocode_place` with a pinned Chennai coordinate, because a
-    network call to a rate-limited third party has no business deciding whether
-    a PR merges.
+    replaces `chart.geocode_place` with a pinned coordinate (Chennai for the
+    natal and ask charts, Mumbai for the rashifal chart), because a network
+    call to a rate-limited third party has no business deciding whether a PR
+    merges. The rashifal row was the one live call here until #1987.
 
 `o200k_base` is a proxy for the o200k_harmony encoding gpt-oss-120b uses —
 within a percent or two, not exact (see `measure_natal_request.py`). It is
@@ -299,6 +300,13 @@ FIXTURES = REPO_ROOT / "tests" / "kundali-qa-fixtures.json"
 # tests/conftest.py::_offline_geocode: only the one outbound call is replaced,
 # the ephemeris arithmetic is real.
 _PINNED_PLACE = (13.0827, 80.2707, "Asia/Kolkata")
+# Mumbai, pinned, for `rashifal_payload` (#1987): `chart.RASHIFAL_REFERENCE_PLACE`,
+# same coordinates as tests/conftest.py::_stub_geocode_place. That row used to
+# geocode "Mumbai, India" live, so a Nominatim block (status 629 on a shared
+# runner IP) failed the PR gate. Mumbai and not Chennai so the row still measures
+# the shipped request if a place-dependent line is ever added to that payload;
+# the text is byte-identical to the live-geocoded one today.
+_RASHIFAL_PINNED_PLACE = (19.0760, 72.8777, "Asia/Kolkata")
 # Pinned so the payload is the same text on any date. life_chapters has no
 # `when` parameter and still reads the clock; its drift is a few tokens and
 # lives inside the ceiling's headroom.
@@ -361,7 +369,12 @@ def rashifal_payload(llm, chart_mod, lang: str = "en") -> str:
     therefore a parameter and the caller builds BOTH.
     """
     from astro_ai import festivals
-    natal = chart_mod.compute_chart("2000-01-01", "12:00", "Mumbai, India")
+    real_geocode = chart_mod.geocode_place
+    chart_mod.geocode_place = lambda place: _RASHIFAL_PINNED_PLACE
+    try:
+        natal = chart_mod.compute_chart("2000-01-01", "12:00", "Mumbai, India")
+    finally:
+        chart_mod.geocode_place = real_geocode
     # PINNED, not today(): see note 2 above.
     transit = chart_mod.compute_transit_snapshot(natal, _PINNED_WHEN)
     panchang = chart_mod.compute_panchang(natal, when=_PINNED_WHEN)
