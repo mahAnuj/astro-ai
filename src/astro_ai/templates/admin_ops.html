@@ -1485,6 +1485,7 @@ body{font-variant-numeric:tabular-nums}
     {% if B.state == 'unavailable' %}
       <p class="sub" role="status"><b>{{ B.reason }}.</b> The bars are unavailable, not zero.</p>
     {% else %}
+      <p class="sub" id="prs-axis">Y axis: PRs shipped per IST day, 0 to {{ B.top }}</p>
       <div class="dchart-wrap prs-w">
       <svg class="dchart prs" viewBox="0 0 {{ B.w }} {{ B.h }}" role="img"
            aria-label="PRs shipped per IST day, {{ B.window_text }}, in PRs: {% for c in B.cols %}{{ c.weekday }} {{ c.date }} {{ c.value_text }}{{ '; ' if not loop.last }}{% endfor %}. The same numbers are in the table below.">
@@ -1516,7 +1517,8 @@ body{font-variant-numeric:tabular-nums}
       <p class="sub"><b>{{ B.n_text }}.</b> The seven bars add up to <b>PRs merged</b> in Results above:
         each PR is counted once, on the first IST day it shipped. A day with no loop runs
         says "no runs", not 0. Click a bar to open that day's PRs.</p>
-      <p class="sub">Source: <code>measurements/loop.json</code>, the same rows as Results.</p>
+      <p class="sub">Source: <code>measurements/loop.json</code>, the same rows as Results.
+        {%- if kpis %} <span class="age {{ 'stale' if kpis.as_of.stale }}">cycle data {{ kpis.as_of.text }}</span>{% endif %}</p>
     {% endif %}
     </div>
   </section>
@@ -3385,20 +3387,22 @@ body{font-variant-numeric:tabular-nums}
     "kpi-prs-day":   ["PRs shipped", "PRs the loop shipped, each on the first IST day it shipped",
                       function (el) {
                         var want = (el.getAttribute("data-prs") || "").split(",");
-                        return kpiPrs().filter(function (r) { return want.indexOf(String(r.pr)) >= 0; });
+                        return kpiPrs(el.getAttribute("data-day")).filter(function (r) { return want.indexOf(String(r.pr)) >= 0; });
                       }, "cycle"],
     /* The four Results cards. Rows are the current KPI window's (the blob's
        kpi_rows, Overview only). One row per PR for the PR and QA cards, because that is
        the unit their numbers count. */
     "kpi-cycles":    ["cycles shipped", "Build cycles that shipped, last complete IST days",
                       function () { return KPI_ROWS.filter(function (r) { return r.outcome === "shipped" && r.kind !== "qa-round"; }); }, "cycle"],
-    "kpi-prs":       ["PRs merged", "Distinct PRs the loop shipped, last complete IST days", kpiPrs, "cycle"],
-    "kpi-qa":        ["first-pass QA", "PRs the loop shipped, with the first QA verdict where one is recorded", kpiPrs, "cycle"],
+    "kpi-prs":       ["PRs merged", "Distinct PRs the loop shipped, last complete IST days", function () { return kpiPrs(); }, "cycle"],
+    "kpi-qa":        ["first-pass QA", "PRs the loop shipped, with the first QA verdict where one is recorded", function () { return kpiPrs(); }, "cycle"],
     "kpi-cost":      ["cost, list price", "Every run in the window, with its list-price cost", function () { return KPI_ROWS; }, "cycle"]
   };
-  function kpiPrs() {
+  /* `day`: a bar's drill stamps each PR with the row that first shipped it (#1555). */
+  function kpiPrs(day) {
     var seen = {};
     return KPI_ROWS.filter(function (r) {
+      if (day && r.date_ist !== day) return false;
       if (r.outcome !== "shipped" || !r.pr || seen[r.pr]) return false;
       return (seen[r.pr] = true);
     });

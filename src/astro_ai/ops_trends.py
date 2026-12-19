@@ -9,7 +9,9 @@ PRs SHIPPED (bars). The same 7 complete IST days as the Results cards. Each PR i
 counted ONCE, on the first IST day it shipped in the window (`ops_kpis._stats`
 `pr_day`), so the 7 bars add up to the PRs-merged card; a PR worked on two days
 is not two PRs. A day with no loop rows reads "no runs", never 0: the loop did
-not run, which is not the same as running and shipping nothing.
+not run, which is not the same as running and shipping nothing. A window where NO day has runs
+says "no runs in these 7 days, so the PR count is unknown, not 0" (`total` None, never
+"too few to read"), because a sum over no runs is unknown, not zero.
 
 KEY METRICS (rows), the owner's four:
   * Organic search clicks: `gsc-daily.json`. Its window ends at ITS OWN last row,
@@ -310,14 +312,22 @@ def _bars(kpis: dict) -> dict:
     total = sum(values)
     n_runs = sum(1 for c in cols if c["state"] == "ok")
     wtext = _span([c["date"] for c in cols])
-    low = total < MIN_N
+    if n_runs:
+        low = total < MIN_N
+        n_text = (f"{total} PRs in {len(cols)} days, each on the day it first shipped; "
+                  f"{len(cols) - n_runs} day(s) with no runs"
+                  + (" — too few to read" if low else ""))
+    else:
+        # No day has a loop row, so there is no count to be small. "0 PRs ... too few to read"
+        # printed an unknown as a measured zero (#1555 item 2); the total is None, not 0,
+        # and low_n cannot fire on it.
+        total, low = None, False
+        n_text = f"no runs in these {len(cols)} days, so the PR count is unknown, not 0"
     return {
         "state": "ok" if n_runs else "empty",
         "reason": "" if n_runs else "no runs in this window",
         "window_text": wtext,
-        "n_text": (f"{total} PRs in {len(cols)} days, each on the day it first shipped; "
-                   f"{len(cols) - n_runs} day(s) with no runs"
-                   + (" — too few to read" if low else "")),
+        "n_text": n_text,
         "low_n": low, "total": total, "peak": peak,
         "w": _W, "h": _LABEL_Y + 6, "plot_h": _PLOT_H, "left": _LEFT, "right_x": _W - _RIGHT,
         "label_y": _LABEL_Y, "top": top,

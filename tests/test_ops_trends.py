@@ -132,6 +132,20 @@ def test_the_bars_name_weekday_and_date_oldest_first_and_stay_inside_the_plot():
 def test_the_bars_are_empty_not_zero_when_no_day_has_runs():
     t, _ = run(rows=[row("2026-11-01", pr=1)])
     assert t["bars"]["state"] == "empty" and all(c["value"] is None for c in t["bars"]["cols"])
+    # #1555 item 2: an unknown is not a measured 0, so no count and no "too few to read".
+    b = t["bars"]
+    assert b["total"] is None and b["low_n"] is False
+    assert b["n_text"] == "no runs in these 7 days, so the PR count is unknown, not 0"
+    assert "0 PRs" not in b["n_text"] and "too few" not in b["n_text"]
+
+
+def test_a_window_with_some_runs_keeps_the_count_sentence():
+    # One run day of seven: the count is a real (small) number, so the old sentence stands.
+    t, _ = run(rows=[row("2026-11-18", pr=1)])
+    b = t["bars"]
+    assert b["state"] == "ok" and b["total"] == 1 and b["low_n"] is True
+    assert b["n_text"] == ("1 PRs in 7 days, each on the day it first shipped; "
+                           "6 day(s) with no runs — too few to read")
 
 
 def test_a_small_total_says_too_few_to_read():

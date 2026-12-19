@@ -257,6 +257,14 @@ def test_a_day_with_no_loop_rows_says_no_runs_not_zero_and_has_no_bar(monkeypatc
     assert "no runs" in _text(_section(h, "prs-shipped").split("<tbody>")[1].split("</tbody>")[0])
 
 
+def test_an_empty_loop_file_says_the_pr_count_is_unknown_not_zero(monkeypatch):
+    # #1555 item 2: no loop rows in the window must not render "0 PRs ... too few to read".
+    _serve(monkeypatch, rows=[])
+    sec = _text(_section(_page().text, "prs-shipped"))
+    assert "no runs in these 7 days, so the PR count is unknown, not 0" in sec
+    assert "0 PRs in" not in sec and "too few to read" not in sec
+
+
 def test_each_bar_is_a_keyboard_button_with_a_hit_rect_and_a_title(monkeypatch):
     _serve(monkeypatch)
     for b in _bars(_page().text):
@@ -274,20 +282,90 @@ def test_the_tooltip_lives_in_the_same_wrap_so_the_existing_hover_handler_works(
 
 
 def test_the_bar_drill_rows_agree_with_the_bar(monkeypatch):
-    """The script filters kpiPrs() by data-prs; apply the same predicate to the blob."""
+    """The script filters kpiPrs(day) by data-prs; apply the same predicates to the blob."""
     _serve(monkeypatch)
     h = _page().text
     rows = _blob(h)["kpi_rows"]
-    seen, uniq = set(), []
-    for r in rows:                                    # kpiPrs()
-        if r["outcome"] == "shipped" and r["pr"] and r["pr"] not in seen:
-            seen.add(r["pr"])
-            uniq.append(r)
+
+    def kpi_prs(day=None):                            # kpiPrs(day), line for line
+        seen, uniq = set(), []
+        for r in rows:
+            if day and r["date_ist"] != day:
+                continue
+            if r["outcome"] == "shipped" and r["pr"] and r["pr"] not in seen:
+                seen.add(r["pr"])
+                uniq.append(r)
+        return uniq
+
     for b in _bars(h):
         want = [p for p in b["prs"].split(",") if p]
-        got = [r for r in uniq if str(r["pr"]) in want]
+        got = [r for r in kpi_prs(b["day"]) if str(r["pr"]) in want]
         assert len(got) == len(want) == (int(b["label"]) if b["label"] else 0), b["day"]
-    assert {str(r["pr"]) for r in uniq} == {p for b in _bars(h) for p in b["prs"].split(",") if p}
+        assert all(r["date_ist"] == b["day"] for r in got), b["day"]      # stamped with the bar's day
+    assert {str(r["pr"]) for r in kpi_prs()} == {p for b in _bars(h) for p in b["prs"].split(",") if p}
+
+
+def test_a_pr_shipped_on_two_days_is_stamped_with_the_day_it_first_shipped(monkeypatch):
+    """#1391: first shipped 2026-11-22 IST, newest row 2026-11-23 01:38. loop.json is newest-first,
+    so an unfiltered kpiPrs() stamps the PR with the LATER day; the bar's drill must not."""
+    first, later = _row(-6, "shipped", pr=301), _row(-5, "shipped", pr=301)
+    first["time_ist"], later["time_ist"] = "22:10", "01:38"
+    _serve(monkeypatch, rows=[later, first])          # newest first, as the file is
+    h = _page().text
+    rows = _blob(h)["kpi_rows"]
+    assert [r["date_ist"] for r in rows] == [_iso(-5), _iso(-6)]
+    bars = {b["day"]: b for b in _bars(h)}
+    assert bars[_iso(-6)]["prs"] == "301" and bars[_iso(-5)]["prs"] == ""
+    day = _iso(-6)
+    stamped = [r for r in rows if r["date_ist"] == day and r["outcome"] == "shipped" and r["pr"] == 301]
+    assert len(stamped) == 1 and stamped[0]["date_ist"] == bars[_iso(-6)]["day"]
+    assert next(r for r in rows if r["outcome"] == "shipped" and r["pr"] == 301)["date_ist"] == _iso(-5)  # the unfiltered pick
+    assert 'kpiPrs(el.getAttribute("data-day"))' in TPL
+    assert "if (day && r.date_ist !== day) return false;" in TPL
+
+
+def test_the_real_kpiprs_function_stamps_the_first_day_when_node_runs_it(monkeypatch):
+    """The Python mirror above can drift from the template; run the template's own function."""
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed; the mirror test above still pins the lines")
+    first, later = _row(-6, "shipped", pr=301), _row(-5, "shipped", pr=301)
+    _serve(monkeypatch, rows=[later, first])
+    rows = _blob(_page().text)["kpi_rows"]
+    fn = TPL[TPL.index("function kpiPrs(day)"): TPL.index("Array.prototype.forEach.call(document.querySelectorAll(\"[data-drill]\")")]
+    prog = ("var KPI_ROWS = " + json.dumps(rows) + ";\n" + fn +
+            "\nconsole.log(JSON.stringify([kpiPrs().map(r => r.date_ist), kpiPrs(" + json.dumps(_iso(-6)) + ").map(r => r.date_ist)]));")
+    out = subprocess.run([node, "-e", prog], capture_output=True, text=True, timeout=30, check=True).stdout
+    assert json.loads(out) == [[_iso(-5)], [_iso(-6)]]
+
+
+def test_the_prs_panel_says_how_old_the_cycle_data_is(monkeypatch):
+    _serve(monkeypatch)
+    h = _page().text
+    sec = _section(h, "prs-shipped")
+    m = re.search(r'<span class="age ?(stale)?">cycle data ([^<]+)</span>', sec)
+    assert m and m.group(2) == "3h ago", sec[-400:]
+    kp = re.search(r'<span class="age ?(?:stale)?">cycle data ([^<]+)</span>', _section(h, "kpi-h"))
+    assert kp and kp.group(1) == m.group(2)           # the same words Results prints
+
+
+def test_a_stale_loop_file_marks_the_panels_age_stale(monkeypatch):
+    _serve(monkeypatch)
+    old = (datetime.now(timezone.utc) - timedelta(days=9)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    real = ops_data._fetch
+    monkeypatch.setattr(ops_data, "_fetch", lambda name: (
+        {**real(name), "generated_at": old} if name == "loop.json" else real(name)))
+    sec = _section(_page().text, "prs-shipped")
+    assert re.search(r'<span class="age stale">cycle data [^<]*</span>', sec), sec[-400:]
+
+
+def test_the_y_axis_is_named_in_a_caption_above_the_chart(monkeypatch):
+    _serve(monkeypatch)
+    sec = _section(_page().text, "prs-shipped")
+    assert re.search(r'<p class="sub" id="prs-axis">Y axis: PRs shipped per IST day, 0 to 2</p>\s*'
+                     r'<div class="dchart-wrap', sec), sec[:900]
 
 
 # --- accessible names and the tables beneath the charts --------------------------------
@@ -543,7 +621,7 @@ def test_the_added_script_is_at_most_1_kb_and_sits_before_kpi_cycles():
     assert len(_js_added().encode()) <= 1024, len(_js_added().encode())
     assert TPL.index('"kpi-prs-day":') < TPL.index('"kpi-cycles":')
     entry = re.search(r'"kpi-prs-day":(.*?)\n    /\*', TPL, re.S).group(1)
-    assert "kpiPrs()" in entry and "data-prs" in entry and "function (el)" in entry and '"cycle"' in entry
+    assert "kpiPrs(" in entry and "data-prs" in entry and "function (el)" in entry and '"cycle"' in entry
     assert "want.indexOf(String(r.pr)) >= 0" in entry     # keeps the PRs listed on the bar, not the others
     assert "t[2](el)" in TPL and "t[2]()" not in TPL
 
