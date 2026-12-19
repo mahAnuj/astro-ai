@@ -81,15 +81,25 @@ def test_no_chart_page_links_no_redirecting_url(page):
     assert not DIRECT & set(hrefs), sorted(DIRECT & set(hrefs))
 
 
-def test_no_chart_footer_carries_the_destination_for_the_readings_links():
+def test_no_chart_footer_carries_the_destination_for_the_readings_links(monkeypatch):
     # base.html's footer is on every page, so it is where the three readings links live.
-    hrefs = set(_hrefs(_client(False).get("/panchang").text))
-    assert {f"/?needs_chart={k}" for k in ("today", "monthly")} <= hrefs
     # The yearly link goes to the public hub for the forecast year when one exists
     # (deps._PUBLIC_YEARLY_HUBS, rank audit 2026-12), and to the gated link otherwise.
+    # Date pinned to December 2026 and the expectation a literal, never read back from
+    # deps._public_yearly: a feature switched off would then expect its own absence.
     from astro_ai.routes import deps
-    hub = deps._public_yearly(_request(False))
-    assert (hub["href"] if hub else "/?needs_chart=yearly") in hrefs
+    import datetime
+
+    class _Dec2026(datetime.date):
+        @classmethod
+        def today(cls):
+            return cls(2026, 12, 19)
+
+    monkeypatch.setattr(deps, "date", _Dec2026)
+    hrefs = set(_hrefs(_client(False).get("/panchang").text))
+    assert {f"/?needs_chart={k}" for k in ("today", "monthly")} <= hrefs
+    assert "/learn/rashifal-2027/" in hrefs
+    assert "/?needs_chart=yearly" not in hrefs
 
 
 def test_no_chart_homepage_cards_and_learn_cta_carry_the_destination():

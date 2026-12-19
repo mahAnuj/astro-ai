@@ -579,17 +579,24 @@ def test_gochar_2027_page_and_registry_link_the_hub(client):
     assert body.count(f'href="/learn/{SLUG}/"') == 1, "one contextual link from the gochar guide"
 
 
-def test_rashifal_grid_links_the_hub_in_english_only(client):
+def test_rashifal_grid_links_the_hub_in_english_only(client, monkeypatch):
     """Each grid links its OWN language's hub (#1926): the Hindi hub exists now, so the Hindi grid links it,
     and never the English one. The name is kept: a mutation row names it. `/learn/rashifal-2027/` is a
     substring of `/hi/learn/rashifal-2027/`, so every count here is on the whole quoted href."""
     # The nav and footer also link the forecast year's hub for a no-chart visitor (rank audit
-    # 2026-12, deps._public_yearly): two more hrefs while that year is 2027, none otherwise.
-    from starlette.requests import Request
+    # 2026-12, deps._public_yearly): two more hrefs while that year is 2027. Date pinned to
+    # December 2026 and the count a literal (1 grid + nav + footer), never read back from
+    # deps._public_yearly: a feature switched off would then expect its own absence.
     from astro_ai.routes import deps
-    hub = deps._public_yearly(Request({"type": "http", "method": "GET", "path": "/",
-                                       "query_string": b"", "headers": []}))
-    n = 1 + (2 if hub else 0)
+    import datetime
+
+    class _Dec2026(datetime.date):
+        @classmethod
+        def today(cls):
+            return cls(2026, 12, 19)
+
+    monkeypatch.setattr(deps, "date", _Dec2026)
+    n = 3
     en = client.get("/rashifal")
     assert en.status_code == 200 and en.text.count(f'href="/learn/{SLUG}/"') == n
     assert f'href="/hi/learn/{SLUG}/"' not in en.text
