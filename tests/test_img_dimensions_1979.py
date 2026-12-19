@@ -22,10 +22,14 @@ SLUGS = [
 ARTICLE = "/learn/rahu-mahadasha-ketu-antardasha/"
 
 
-def _png_size(slug: str) -> tuple[int, int]:
-    head = (STATIC / "rashi" / f"{slug}.png").read_bytes()[:24]
-    assert head[:8] == b"\x89PNG\r\n\x1a\n", slug
+def _png_size_at(path: Path) -> tuple[int, int]:
+    head = path.read_bytes()[:24]
+    assert head[:8] == b"\x89PNG\r\n\x1a\n", path
     return struct.unpack(">II", head[16:24])
+
+
+def _png_size(slug: str) -> tuple[int, int]:
+    return _png_size_at(STATIC / "rashi" / f"{slug}.png")
 
 
 def _img_tag(html: str, src: str) -> str:
@@ -68,3 +72,33 @@ def test_every_learn_hero_svg_is_320_square():
         if 'viewBox="0 0 320 320"' not in p.read_text(encoding="utf-8")
     ]
     assert not bad, f"hero.svg without viewBox 0 0 320 320: {bad}"
+
+
+def _svg_viewbox_size(path: Path) -> tuple[int, int]:
+    root = re.search(r"<svg\b[^>]*>", path.read_text(encoding="utf-8"), re.S)
+    assert root, f"no <svg> root in {path}"
+    vb = re.search(r'viewBox="\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)\s*"', root.group(0))
+    assert vb, f"no viewBox on {path}"
+    return int(float(vb.group(1))), int(float(vb.group(2)))
+
+
+def test_learn_index_hero_thumbnails_carry_the_svg_viewbox_size(client):
+    # Expectation comes from each SVG on disk, not from the template or registry.
+    r = client.get("/learn/")
+    assert r.status_code == 200
+    tags = re.findall(r'<img\s[^>]*src="/static/learn/[^"]*/hero\.svg"[^>]*>', r.text, re.S)
+    linked = set(re.findall(r'/static/learn/[^"\s]*/hero\.svg', r.text))
+    assert len(tags) >= 50, f"only {len(tags)} hero <img> on /learn/ - test would be vacuous"
+    assert len(tags) == len(linked), (len(tags), len(linked))
+    for tag in tags:
+        src = re.search(r'src="([^"]+)"', tag).group(1)
+        w, h = _svg_viewbox_size(STATIC / src.removeprefix("/static/"))
+        assert f'width="{w}"' in tag and f'height="{h}"' in tag, (src, (w, h), tag)
+
+
+def test_install_banner_icon_carries_the_png_size(client):
+    r = client.get("/")
+    assert r.status_code == 200
+    tag = _img_tag(r.text, "/static/icons/icon-192.png")
+    w, h = _png_size_at(STATIC / "icons" / "icon-192.png")
+    assert f'width="{w}"' in tag and f'height="{h}"' in tag, (w, h, tag)
