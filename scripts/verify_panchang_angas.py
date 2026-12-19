@@ -88,6 +88,10 @@ values came from the implementation it is testing proves only that the code
 is self-consistent, which is exactly the blindness issue #142 was filed
 about. If you cannot reach an almanac, leave the table alone.
 
+No network: every chart is built at pinned coordinates (`_delhi_chart`,
+`_stubbed_chart`), because a PR gate must not depend on a rate-limited
+geocoder (#1987).
+
 Usage:  uv run python scripts/verify_panchang_angas.py
 """
 
@@ -112,6 +116,11 @@ from astro_ai.chart import (  # noqa: E402
 # ALMANAC below was read off a New Delhi page, so the census uses the same city
 # — a Mumbai sunrise is ~10 minutes later and would change boundary days.
 CITY = "New Delhi, India"
+# The almanac coordinates, pinned (#1987): a PR gate must not depend on a rate-
+# limited third party (Nominatim answered a shared runner IP with status 629).
+# Real Nominatim returns (28.6138954, 77.2090057), 5e-6 degree (~0.5 m) away,
+# and the whole gate's output is line-for-line identical either way.
+DELHI_LAT, DELHI_LON, DELHI_TZ = 28.6139, 77.2090, "Asia/Kolkata"
 
 # drikpanchang.com prints day pages at this URL with a DD/MM/YYYY date. Recorded
 # as a template so each row below can carry its own exact source link without 9
@@ -621,7 +630,7 @@ def gate_5_single_pada_impl() -> list[str]:
     import textwrap
     from datetime import date, timedelta
     from astro_ai import matching as _m, muhurat as _mu
-    from astro_ai.chart import compute_chart, _pada_of
+    from astro_ai.chart import _pada_of
 
     failures: list[str] = []
 
@@ -672,7 +681,7 @@ def gate_5_single_pada_impl() -> list[str]:
     checked = 0
     while d < date(2005, 1, 1):
         try:
-            c = compute_chart(d.isoformat(), "10:30", CITY)
+            c = _delhi_chart(d.isoformat(), "10:30")
             moon = next(p for p in c.planets if p.name == "Moon")
             a = _m._moon_pada(moon)
             _nak, b = _mu._child_moon_pada(c)
@@ -711,7 +720,8 @@ POLAR_YEAR = 2026
 _SLACK = timedelta(seconds=1)
 
 
-def _stubbed_chart(place: str, lat: float, lon: float, tz: str):
+def _stubbed_chart(place: str, lat: float, lon: float, tz: str,
+                   birth_date: str = "2000-01-01", birth_time: str = "12:00"):
     """A chart at pinned coordinates with `geocode_place` stubbed.
 
     No network, by design: outbound geocoding is blocked in most sandboxes, and
@@ -721,9 +731,14 @@ def _stubbed_chart(place: str, lat: float, lon: float, tz: str):
     real = _chart_module.geocode_place
     _chart_module.geocode_place = lambda _place: (lat, lon, tz)
     try:
-        return compute_chart("2000-01-01", "12:00", place)
+        return compute_chart(birth_date, birth_time, place)
     finally:
         _chart_module.geocode_place = real
+
+
+def _delhi_chart(birth_date: str = "2000-01-01", birth_time: str = "12:00"):
+    """A New Delhi chart at the pinned almanac coordinates — no network (#1987)."""
+    return _stubbed_chart(CITY, DELHI_LAT, DELHI_LON, DELHI_TZ, birth_date, birth_time)
 
 
 def _polar_chart():
@@ -956,7 +971,7 @@ def gate_7_moon_rise_set() -> list[str]:
     """
     failures: list[str] = []
     try:
-        delhi = _stubbed_chart(CITY, 28.6139, 77.2090, "Asia/Kolkata")
+        delhi = _delhi_chart()
         tromso = _polar_chart()
         reykjavik = _stubbed_chart(
             SUBPOLAR_CITY, SUBPOLAR_LAT, SUBPOLAR_LON, SUBPOLAR_TZ)
@@ -1145,7 +1160,7 @@ def gate_8_gulika() -> list[str]:
     if set(_GULIKA_SEGMENT) != set(range(7)):
         failures.append(f"_GULIKA_SEGMENT keys are {sorted(_GULIKA_SEGMENT)}, not 0..6")
 
-    chart = compute_chart("2000-01-01", "12:00", CITY)
+    chart = _delhi_chart()
     for iso, abbr, sr, ss, gs, ge in GULIKAI_ALMANAC:
         day = date.fromisoformat(iso)
         if _WEEKDAY_ABBR[day.weekday()] != abbr:
@@ -1221,7 +1236,7 @@ def main() -> int:
     print()
 
     try:
-        chart = compute_chart("2000-01-01", "12:00", CITY)
+        chart = _delhi_chart()
     except Exception as exc:
         print(f"FAIL — could not build a chart for {CITY}: "
               f"{type(exc).__name__}: {exc}")

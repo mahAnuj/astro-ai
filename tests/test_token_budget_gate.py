@@ -243,3 +243,28 @@ def test_the_ask_payload_rows_leave_no_slack_over_the_pre_change_request():
         assert ceiling - baseline <= 132, row
     assert [gate.BUDGET[r][0] for r in
             ("ask+payload", "ask+numerology+payload", "ask+matching+payload")] == [1951, 2645, 3637]
+
+
+def test_no_measurement_reaches_the_geocoder(fake_tokenizer, monkeypatch):
+    """#1987: `rashifal_payload` geocoded "Mumbai, India" live, so a Nominatim
+    block (status 629 on a shared runner IP) failed the PR gate. The autouse
+    `_offline_geocode` fixture replaces the geocoder for EVERY test, which is
+    why this was invisible under pytest and fired only in the scripts/verify_*
+    sweep. This installs a recording raiser in its place: a call that escapes
+    the gate's own pins lands here, and the recorder is asserted because
+    `natal_payload` and `ask_payloads` wrap exceptions into exit 2."""
+    from astro_ai import chart
+
+    seen: list = []
+
+    def raiser(place):
+        seen.append(place)
+        raise AssertionError(f"the token gate geocoded {place!r} over the network")
+
+    monkeypatch.setattr(chart, "geocode_place", raiser)
+    monkeypatch.setattr(gate, "evaluate", lambda *a, **k: [])
+    assert gate.main([]) == 0
+    assert seen == []
+    # geocode_place is lru_cached in production: a leaked pin would poison
+    # every later caller, so the gate must hand back what it replaced.
+    assert chart.geocode_place is raiser

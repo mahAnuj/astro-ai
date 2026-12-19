@@ -1065,6 +1065,16 @@ Dated, with the evidence. **Check here before proposing a change.**
   vocabulary. `tests/test_suite_is_hermetic.py` drives the real fixture to show it bites, and
   six rows in `mutate_behaviour_suite.py` break it each way. Not covered: import/collection-time
   I/O and `gethostbyname`.
+- **The suite is hermetic by `_offline_geocode`; the `scripts/verify_*.py` gates are hermetic
+  by their own pins (#1987).** The autouse stub replaces the geocoder for every test, which is
+  exactly why pytest could not see that `verify_panchang_angas.py` (census chart, Gates 5 and 8)
+  and `verify_token_budget.py` (`rashifal_payload`, "Mumbai, India") still geocoded over live
+  Nominatim; a shared runner IP was answered with status 629 and the PR gate went red on a
+  request no PR made. Both now build every chart at pinned coordinates, replacing only
+  `chart.geocode_place` and restoring it in `finally`; output is identical to the live run.
+  Rule: a `scripts/verify_*.py` gate never calls Nominatim.
+  `tests/test_panchang_angas_gate_offline.py` and `test_no_measurement_reaches_the_geocoder`
+  install a recording raiser to prove it. `docs/decisions/2026-12-19-1987-pr-gates-pin-the-geocoder.md`.
 - **`verify_devanagari_serif` cannot complete in an agent container, but not for the
   reason recorded here until 2026-09-03.** Playwright IS installed and the gate runs;
   what fails is the network. Headless Chromium cannot reach `fonts.googleapis.com`
