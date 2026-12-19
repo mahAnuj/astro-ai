@@ -583,11 +583,18 @@ def test_rashifal_grid_links_the_hub_in_english_only(client):
     """Each grid links its OWN language's hub (#1926): the Hindi hub exists now, so the Hindi grid links it,
     and never the English one. The name is kept: a mutation row names it. `/learn/rashifal-2027/` is a
     substring of `/hi/learn/rashifal-2027/`, so every count here is on the whole quoted href."""
+    # The nav and footer also link the forecast year's hub for a no-chart visitor (rank audit
+    # 2026-12, deps._public_yearly): two more hrefs while that year is 2027, none otherwise.
+    from starlette.requests import Request
+    from astro_ai.routes import deps
+    hub = deps._public_yearly(Request({"type": "http", "method": "GET", "path": "/",
+                                       "query_string": b"", "headers": []}))
+    n = 1 + (2 if hub else 0)
     en = client.get("/rashifal")
-    assert en.status_code == 200 and en.text.count(f'href="/learn/{SLUG}/"') == 1
+    assert en.status_code == 200 and en.text.count(f'href="/learn/{SLUG}/"') == n
     assert f'href="/hi/learn/{SLUG}/"' not in en.text
     hi = client.get("/hi/rashifal")
-    assert hi.status_code == 200 and hi.text.count(f'href="/hi/learn/{SLUG}/"') == 1
+    assert hi.status_code == 200 and hi.text.count(f'href="/hi/learn/{SLUG}/"') == n
     assert f'href="/learn/{SLUG}/"' not in hi.text
 
 

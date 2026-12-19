@@ -84,7 +84,12 @@ def test_no_chart_page_links_no_redirecting_url(page):
 def test_no_chart_footer_carries_the_destination_for_the_readings_links():
     # base.html's footer is on every page, so it is where the three readings links live.
     hrefs = set(_hrefs(_client(False).get("/panchang").text))
-    assert {f"/?needs_chart={k}" for k in ("today", "monthly", "yearly")} <= hrefs
+    assert {f"/?needs_chart={k}" for k in ("today", "monthly")} <= hrefs
+    # The yearly link goes to the public hub for the forecast year when one exists
+    # (deps._PUBLIC_YEARLY_HUBS, rank audit 2026-12), and to the gated link otherwise.
+    from astro_ai.routes import deps
+    hub = deps._public_yearly(_request(False))
+    assert (hub["href"] if hub else "/?needs_chart=yearly") in hrefs
 
 
 def test_no_chart_homepage_cards_and_learn_cta_carry_the_destination():

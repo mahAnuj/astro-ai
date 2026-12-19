@@ -82,7 +82,15 @@ def test_no_chart_nav_has_no_gated_redirect_links(page):
     assert {lbl for lbl, _ in hrefs} == NAV_LABELS
     for _, h in hrefs:
         assert h not in {"/today", "/monthly", "/yearly", "/ask"}, h
-    wanted = {f"/?needs_chart={k}" for k in GATED}
+    # The yearly link goes to the public hub for the forecast year when one exists
+    # (deps._PUBLIC_YEARLY_HUBS, rank audit 2026-12), and to the gated link otherwise.
+    from starlette.requests import Request
+    from astro_ai.routes import deps
+    hub = deps._public_yearly(Request({"type": "http", "method": "GET", "path": "/",
+                                       "query_string": b"", "headers": []}))
+    wanted = {f"/?needs_chart={k}" for k in GATED - ({"yearly"} if hub else set())}
+    if hub:
+        wanted.add(hub["href"])
     assert wanted <= {h for lbl, h in hrefs if lbl == "Main"}
     assert "/?needs_chart=ask" in {h for lbl, h in hrefs if lbl == "Quick navigation"}
 

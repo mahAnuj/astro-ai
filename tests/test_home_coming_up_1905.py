@@ -163,7 +163,9 @@ def test_home_has_no_hub_row_when_there_is_no_strip_and_is_200(client, monkeypat
     monkeypatch.setattr(festival_registry, "next_with_articles", lambda _d: [])
     resp = client.get("/")
     assert resp.status_code == 200
-    assert not _has_strip(resp.text) and HUB not in resp.text
+    # The nav and footer link the hub sitewide (rank audit 2026-12), so look for the
+    # strip's own hub row, its datetime, not for the bare href.
+    assert not _has_strip(resp.text) and 'datetime="2027-01-01"' not in resp.text
 
 
 # --- the IST day, not the server's UTC date (#798) ----------------------------
