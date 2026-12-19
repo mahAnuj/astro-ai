@@ -437,6 +437,11 @@ templates.env.globals["chart_href"] = _chart_href
 # no hub here falls back to the chart-gated link, unchanged.
 _PUBLIC_YEARLY_HUBS = {2027: "/learn/rashifal-2027/"}
 
+# Year semantics (#1993): `_public_yearly` reads the server's UTC `date.today()` and rolls to
+# next year in December. `current_year()` is the plain calendar year, used for the labels a
+# chart holder sees. So in December a no-chart visitor reads "Horoscope 2027" (the hub) while
+# a chart holder reads "Horoscope 2026" (their own current-year reading). That is intended.
+
 
 def _public_yearly(request: Request, lang: str = "en") -> dict | None:
     """The public yearly hub to link for a no-chart visitor, or None."""

@@ -1,4 +1,4 @@
-"""PR #1977 -- the sitewide yearly link reaches the public Rashifal hub, pinned to a date.
+"""PR #1977 (and #1993, the homepage Yearly card) -- the sitewide yearly link reaches the public Rashifal hub, pinned to a date.
 
 For a visitor with no saved chart, and for every crawler, the nav and footer "Horoscope
 <year>" link used to be `/?needs_chart=yearly`, the homepage. `deps._public_yearly` now
@@ -104,3 +104,43 @@ def test_a_visitor_with_a_chart_keeps_the_personal_yearly_link(monkeypatch):
     hrefs = _hrefs(_client(True).get("/panchang").text)
     assert hrefs["/yearly"] == 2
     assert hrefs[HUB_EN] == 0 and hrefs[GATED] == 0
+
+
+def test_no_chart_homepage_yearly_card_links_the_english_hub_in_december_2026(monkeypatch):
+    """#1993: the homepage Yearly card, like the nav and footer, links the public hub.
+
+    The hub's own body link (`learn/rashifal-2027.html`, the "get your own reading" CTA) is
+    deliberately left on the chart-gated URL: it is a chart CTA on the hub itself, and
+    routing it through `public_yearly` would make the hub link to itself.
+    `tests/test_rashifal_2027_claims.py` pins it.
+    """
+    _on(monkeypatch, 2026, 12, 19)
+    r = _client(False).get("/")
+    assert r.status_code == 200
+    hrefs = _hrefs(r.text)
+    # the card + nav + footer, plus the "upcoming" list entry (home.py) that always links the hub
+    assert hrefs[HUB_EN] == 4, hrefs[HUB_EN]
+    assert hrefs[GATED] == 0, hrefs[GATED]
+    assert "Horoscope 2027 &rarr;" in r.text  # the card's own title (the nav/footer text has no arrow)
+    assert "through 2027 for each of the 12 Moon signs" in r.text
+
+
+@pytest.mark.parametrize("today", [(2027, 12, 1), (2030, 3, 1)])
+def test_homepage_yearly_card_falls_back_to_the_gated_link_when_no_hub_exists(monkeypatch, today):
+    _on(monkeypatch, *today)
+    r = _client(False).get("/")
+    hrefs = _hrefs(r.text)
+    assert hrefs[HUB_EN] == 1, hrefs[HUB_EN]  # only the unconditional "upcoming" list entry
+    assert hrefs[GATED] == 3, hrefs[GATED]  # the card + nav + footer
+    assert "Varshaphala" in r.text  # the original card copy
+
+
+def test_chart_holder_homepage_keeps_the_personal_yearly_card(monkeypatch):
+    _on(monkeypatch, 2026, 12, 19)
+    r = _client(True).get("/")
+    hrefs = _hrefs(r.text)
+    assert hrefs["/yearly"] == 3, hrefs["/yearly"]  # the card + nav + footer
+    assert hrefs[HUB_EN] == 1  # only the unconditional "upcoming" list entry
+    assert hrefs[GATED] == 0
+    assert "Horoscope 2026 &rarr;" in r.text  # the card's own title
+    assert "Horoscope 2027" not in r.text

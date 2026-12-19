@@ -779,11 +779,19 @@
         "Monthly",
         "Fortnight-by-fortnight outlook with five life-area cards — career, money, love, health, emotional wellbeing.") }}
 
-      {{ feature_card("/yearly",
+      {# #1993: for a visitor with no saved chart (and every crawler) this card
+         links the public Rashifal hub for the forecast year, the same target
+         the nav and footer use, instead of the gated `/?needs_chart=yearly`
+         (the homepage itself). `public_yearly` is None for a chart holder and
+         for a year with no hub, so those keep `/yearly` and the original copy.
+         One feature_card call, so the SVG is not duplicated. The hub body must
+         not promise Varshaphala or quarters: the hub is a Moon-sign table. #}
+      {%- set _py = public_yearly(request) %}
+      {{ feature_card(_py.href if _py else "/yearly",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg>',
-        "Horoscope " ~ current_year(),
+        "Horoscope " ~ (_py.year if _py else current_year()),
         "Yearly",
-        "Quarter-by-quarter narrative plus Varshaphala (your annual chart cast at solar return). Same five life areas, year-long horizon.") }}
+        ("Saturn, Jupiter, Rahu and Ketu through " ~ _py.year ~ " for each of the 12 Moon signs, with the dates they change house. Add your birth details for your own reading.") if _py else "Quarter-by-quarter narrative plus Varshaphala (your annual chart cast at solar return). Same five life areas, year-long horizon.") }}
 
       {{ feature_card("/matching",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 016.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/></svg>',
