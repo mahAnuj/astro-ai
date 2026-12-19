@@ -17,6 +17,10 @@ Gate 3 is the one that matters most. It re-derives, from the chart engine
 itself, that the favourability attached to a transit is the one for its house
 FROM THE MOON and not from the Lagna. A table can be perfectly correct and
 still be looked up with the wrong key; that was the actual bug.
+
+No network: charts are built at pinned coordinates (#1991, same as #1987). Gate 3
+used to geocode four cities over Nominatim inside `except Exception: continue`,
+so a blocked network meant 0 lines checked and a PASS that proved nothing.
 """
 from __future__ import annotations
 
@@ -35,6 +39,31 @@ from astro_ai.chart import (  # noqa: E402
 
 DOC = Path(__file__).resolve().parent.parent / "src/astro_ai/knowledge/vedic_reference.md"
 PLANETS_IN_CODE = ("Jupiter", "Saturn", "Rahu", "Ketu")
+
+# (lat, lon, tz) for the cities Gate 3 samples. The gate needs a real Indian
+# chart, not the geocoder, so these are fixed rather than looked up (#1991).
+PINNED_CITIES = {
+    "Mumbai, India": (19.0760, 72.8777, "Asia/Kolkata"),
+    "Delhi, India": (28.6139, 77.2090, "Asia/Kolkata"),
+    "Chennai, India": (13.0827, 80.2707, "Asia/Kolkata"),
+    "Kolkata, India": (22.5726, 88.3639, "Asia/Kolkata"),
+}
+
+
+def _pinned_chart(date: str, time: str, city: str):
+    """A chart for a PINNED_CITIES city with `geocode_place` stubbed — no network.
+
+    The real function is restored afterwards: it is lru_cached in production and
+    a leaked pin would answer every later caller.
+    """
+    from astro_ai import chart as chart_mod
+    lat, lon, tz = PINNED_CITIES[city]
+    real = chart_mod.geocode_place
+    chart_mod.geocode_place = lambda _place: (lat, lon, tz)
+    try:
+        return compute_chart(date, time, city)
+    finally:
+        chart_mod.geocode_place = real
 
 
 def parse_doc_table() -> dict[str, tuple[set[int], set[int]]]:
@@ -90,16 +119,17 @@ def gate_3_lookup_is_keyed_from_the_moon(doc) -> list[str]:
     """The bug was the KEY, not the table. Prove the verdict follows the Moon."""
     fails = []
     random.seed(11)
-    cities = ["Mumbai, India", "Delhi, India", "Chennai, India", "Kolkata, India"]
+    cities = list(PINNED_CITIES)
     checked = differs = 0
     for _ in range(40):
         y, m, d = random.randint(1960, 2005), random.randint(1, 12), random.randint(1, 28)
+        date = f"{y:04d}-{m:02d}-{d:02d}"
+        time = f"{random.randint(0,23):02d}:{random.randint(0,59):02d}"
+        city = random.choice(cities)
         try:
-            chart = compute_chart(f"{y:04d}-{m:02d}-{d:02d}",
-                                  f"{random.randint(0,23):02d}:{random.randint(0,59):02d}",
-                                  random.choice(cities))
-            impacts = compute_gochar_impacts(chart)
-        except Exception:
+            impacts = compute_gochar_impacts(_pinned_chart(date, time, city))
+        except Exception as exc:  # noqa: BLE001 — swallowing here is how the gate once passed on 0 lines
+            fails.append(f"{city} {date}: {type(exc).__name__}: {exc}")
             continue
         for g in impacts:
             ben, _ = doc[g.planet]
@@ -113,9 +143,11 @@ def gate_3_lookup_is_keyed_from_the_moon(doc) -> list[str]:
                     f"{g.planet} in {g.sign}: house {g.house_from_moon} from Moon "
                     f"(={from_moon}) but favourability is {g.favorability!r}"
                 )
-    print(f"  {checked} live gochar lines checked; {differs} would differ if keyed from the Lagna "
+    print(f"  {checked} gochar lines checked at pinned coordinates; {differs} would differ if keyed from the Lagna "
           f"({100 * differs / max(checked, 1):.1f}%)")
-    if checked and differs == 0:
+    if checked == 0:
+        fails.append("0 gochar lines checked, the gate proved nothing")
+    elif differs == 0:
         fails.append("no sampled line distinguishes Moon from Lagna — this gate proves nothing; widen the sample")
     return fails
 
