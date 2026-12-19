@@ -92,8 +92,9 @@ WHAT THIS WEAKENS, plainly:
     seven-wide block is still caught by its directional line alone. The
     truncation is SILENT -- the file counts as scanned, not skipped -- and the
     NUL check for binary files also looks only inside the limit. Unreachable
-    today: 618 distinct blobs, the largest 0.36 MB, against 8 MiB. Named so
-    that nobody reads an unlisted limit as absent (#577).
+    today: at 2026-12-19 (main f921a042) the tracked tree is 1848 distinct
+    blobs, about 25 MB in total, the largest about 1 MB, against 8 MiB. Named
+    so that nobody reads an unlisted limit as absent (#577).
 
 EXIT CODES
   0  no tracked file carries a marker
@@ -173,12 +174,13 @@ SKIP_PREFIXES = (
 # Bounds how much of each blob is SCANNED, not how much is read: nothing here is
 # chunked. `blob_bytes()` takes the whole `git cat-file --batch` output into
 # memory (`capture_output=True`) before the slice in `scan()` ever runs, so peak
-# memory scales with the sum of the distinct blob sizes -- measured about 3.35x
-# one blob, 5.39 GB for a single 1.5 GB blob against 67.6 MB for this
-# repository. That is cheap enough to run unconditionally at this repository's
-# sizes (largest blob 0.36 MB); a repository with a multi-gigabyte tracked blob
-# would want a streamed read or `--batch-check` to drop oversized blobs first
-# (#577 lists both). The slice also silently truncates -- see "WHAT THIS WEAKENS".
+# memory scales with the sum of the distinct blob sizes -- #577 measured 5.39 GB
+# for a single 1.5 GB blob (about 3.35x), and a re-measure at 300 MB gave about
+# 2.0x, so the ratio is not a constant. At 2026-12-19 this repository peaked at
+# about 82 MB (largest blob about 1 MB). That is cheap enough to run
+# unconditionally at this repository's sizes; a repository with a
+# multi-gigabyte tracked blob would want a streamed read or `--batch-check` to
+# drop oversized blobs first (#577 lists both). The slice also silently truncates -- see "WHAT THIS WEAKENS".
 _READ_LIMIT = 8 * 1024 * 1024
 
 
