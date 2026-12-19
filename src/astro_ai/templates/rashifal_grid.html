@@ -101,14 +101,23 @@
            against the pastel element-gradient. #}
         <div class="rashi-card-face rashi-card-back bg-bhagya-cream p-4 sm:p-5 flex flex-col items-center justify-center text-center">
           <div class="flex-1 flex items-center justify-center w-full min-h-0 mb-2">
-            {# No explicit width/height: the 12 silhouette PNGs have
-               different intrinsic aspects (Virgo is 673x751 tall;
-               Sagittarius is 817x751 wide) and a hardcoded 1:1 hint
-               forces a matching aspect box that clips the taller
-               figures at the top (Virgo's face). The parent flex
-               container reserves consistent layout space so removing
-               width/height won't regress CLS. #}
+            {# #1979: width/height are each PNG's REAL intrinsic size (read
+               from the IHDR; tests/test_img_dimensions_1979.py re-reads
+               them). The 12 silhouettes have different aspects (Virgo is
+               673x901 tall; Gemini is 899x587 wide), so a single square
+               hint would force a 1:1 box and clip the taller figures
+               (Virgo's face). Per-slug values give the browser the true
+               ratio to reserve before the image loads. Classes are
+               unchanged, so w-auto still governs the rendered width. #}
+            {% set rashi_px = {
+              'aries': (775, 694), 'taurus': (719, 700), 'gemini': (899, 587),
+              'cancer': (571, 698), 'leo': (785, 725), 'virgo': (673, 901),
+              'libra': (687, 729), 'scorpio': (702, 723), 'sagittarius': (817, 751),
+              'capricorn': (697, 653), 'aquarius': (687, 681), 'pisces': (831, 671)
+            } %}
+            {% set px = rashi_px.get(slug) %}
             <img src="/static/rashi/{{ slug }}.png"
+                 {% if px %}width="{{ px[0] }}" height="{{ px[1] }}"{% endif %}
                  alt="{{ t(lang, 'rashifal_grid_alt', rashi_en=en, rashi_sa=sa, rashi_hi=t(lang, 'rashi_name_' ~ slug)) }}"
                  loading="lazy" decoding="async"
                  class="max-h-32 sm:max-h-40 w-auto object-contain">

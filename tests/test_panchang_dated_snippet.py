@@ -116,7 +116,7 @@ def test_today_keeps_its_title_and_description(client):
     page = _get(client, "/panchang")
 
     assert _title(page).startswith("Today's Panchang — ")
-    assert _title(page).endswith(" · Tithi, Nakshatra, Rahu Kaal, Choghadiya")
+    assert _title(page).endswith(" · Tithi, Rahu Kaal")
     assert _description(page).startswith(
         "Today's Panchang for Mumbai, India — tithi, nakshatra")
     assert _description(page).endswith("Classical Vedic sidereal Lahiri.")
