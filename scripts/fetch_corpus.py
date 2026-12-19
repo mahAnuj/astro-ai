@@ -51,6 +51,14 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 # sample copy or a wrong edition misses by far more than this.
 TOLERANCE = 0.02
 
+# storage.Client() with no project raises OSError "Project was not passed" under the
+# keyless Workload Identity credential agent-research.yml uses (#1994): there is no
+# service-account file to read a project from and no GOOGLE_CLOUD_PROJECT in the
+# runner. This is the project of the agent-analytics service account that workflow
+# authenticates as (same constant as the SA in scripts/_gapi.py). The env var wins,
+# so a local run against another project still works.
+_GCP_PROJECT = "bhagya-500701"
+
 
 @dataclass(frozen=True)
 class Book:
@@ -222,7 +230,8 @@ def supply_from_bucket(bucket: str, book: Book, dest: Path) -> tuple[bool, str]:
     except ImportError:
         return False, "google-cloud-storage is not installed"
     try:
-        blob = storage.Client().bucket(bucket).blob(f"corpus/{book.filename}")
+        client = storage.Client(project=os.environ.get("GOOGLE_CLOUD_PROJECT") or _GCP_PROJECT)
+        blob = client.bucket(bucket).blob(f"corpus/{book.filename}")
         if not blob.exists():
             return False, f"gs://{bucket}/corpus/{book.filename} not found"
         blob.download_to_filename(str(dest))
@@ -262,7 +271,7 @@ def main() -> int:
         print("WARNING: pdftotext not found — files cannot be verified, only placed.\n",
               file=sys.stderr)
 
-    present = bad = 0
+    present = bad = tried = pulled = 0
     print(f"corpus target: {DATA_DIR}\n")
     for b in BOOKS:
         dest = DATA_DIR / b.filename
@@ -271,6 +280,8 @@ def main() -> int:
         if not dest.exists() or args.force:
             if bucket:
                 ok, why = supply_from_bucket(bucket, b, dest)
+                tried += 1
+                pulled += ok
                 acted = f"    bucket: {why}"
             if not dest.exists() and args.from_dir:
                 ok, why = supply_from(Path(args.from_dir).expanduser(), b, dest)
@@ -302,6 +313,8 @@ def main() -> int:
         print()
 
     total = len(BOOKS)
+    if bucket:
+        print(f"bucket: pulled {pulled} of {tried}")
     print(f"corpus completeness: {present}/{total} usable"
           + (f", {bad} present but WRONG" if bad else ""))
     if present < total:
