@@ -27,6 +27,9 @@ change is exactly the kind of edit where nobody re-runs the arithmetic. So:
   Gate 5  the focused form-field border (#732) is >= 3:1 (WCAG 1.4.11) on every
           surface a field sits on, and no saffron-focus-border utility sits on
           an element the override rule does not repaint
+  Gate 6  the /admin/ops page and the Cycle Detail page (#1133) style themselves
+          with CSS custom properties that Gates 1-5 never read: text tokens
+          >= 4.5:1, fills >= 3:1, no undefined var(), no literal colour in a rule
 
 COLOURS COME FROM THE BUILT CSS, NOT FROM A TABLE HERE. `app.css` carries the
 rgb() each utility actually emits, which covers config colours and Tailwind's
