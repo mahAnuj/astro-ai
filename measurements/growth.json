@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-19T02:19:30Z",
+ "generated_at": "2026-12-19T04:22:46Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-19",
  "today": {
-  "growth": 2,
+  "growth": 3,
   "other": 9,
   "exempt": 2,
-  "share": 0.182
+  "share": 0.25
  },
  "this_week": {
-  "growth": 28,
+  "growth": 29,
   "other": 29,
   "exempt": 2,
-  "share": 0.491
+  "share": 0.5
  },
  "this_month": {
-  "growth": 63,
+  "growth": 64,
   "other": 97,
   "exempt": 15,
-  "share": 0.394
+  "share": 0.398
  },
  "must_pick_growth": true,
  "days": [
@@ -116,27 +116,40 @@
   },
   {
    "date": "2026-12-19",
-   "growth": 2,
+   "growth": 3,
    "other": 9,
    "exempt": 2,
-   "share": 0.182
+   "share": 0.25
   }
  ],
  "cycles": [
+  {
+   "run": 50430786843,
+   "started": "2026-12-19T02:18:37Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1980,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 50428375608,
    "started": "2026-12-19T01:55:58Z",
    "issue": 1761,
    "title": "QA follow-up: minor items from PR #1753",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1975,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50425349074,
@@ -584,18 +597,6 @@
    "outcome": "shipped",
    "pr": 1906,
    "agents": null
-  },
-  {
-   "run": 49608469204,
-   "started": "2026-12-15T17:55:35Z",
-   "issue": 1898,
-   "title": "seo: sitemap lastmod says June/July for 74 of 94 learn articles; 111 pages changed after Google's last crawl, incl. 5 band pages (index-status 2026-12-14)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1902,
-   "agents": {
-    "qa": 2
-   }
   }
  ],
  "goals": {
@@ -982,22 +983,22 @@
   "ga4_new_users_28d": 1028,
   "ga4_sessions_28d": 1233,
   "objective_top5": 1,
-  "growth_share_today": 0.182,
-  "growth_share_week": 0.491,
-  "growth_share_month": 0.394
+  "growth_share_today": 0.25,
+  "growth_share_week": 0.5,
+  "growth_share_month": 0.398
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-19",
-   "progress": 0.303,
-   "detail": "2 of 11 cycles on growth, target 60%, 2 exempt",
+   "progress": 0.417,
+   "detail": "3 of 12 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W51",
-   "progress": 0.764,
+   "progress": 0.8,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1008,8 +1009,8 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.491,
-     "progress": 0.82,
+     "current": 0.5,
+     "progress": 1.0,
      "basis": "growth_share_week"
     },
     {
@@ -1267,6 +1268,7 @@
   1791,
   1834,
   1920,
-  1922
+  1922,
+  1979
  ]
 }
