@@ -257,6 +257,14 @@ def test_a_day_with_no_loop_rows_says_no_runs_not_zero_and_has_no_bar(monkeypatc
     assert "no runs" in _text(_section(h, "prs-shipped").split("<tbody>")[1].split("</tbody>")[0])
 
 
+def test_an_empty_loop_file_says_the_pr_count_is_unknown_not_zero(monkeypatch):
+    # #1555 item 2: no loop rows in the window must not render "0 PRs ... too few to read".
+    _serve(monkeypatch, rows=[])
+    sec = _text(_section(_page().text, "prs-shipped"))
+    assert "no runs in these 7 days, so the PR count is unknown, not 0" in sec
+    assert "0 PRs in" not in sec and "too few to read" not in sec
+
+
 def test_each_bar_is_a_keyboard_button_with_a_hit_rect_and_a_title(monkeypatch):
     _serve(monkeypatch)
     for b in _bars(_page().text):
