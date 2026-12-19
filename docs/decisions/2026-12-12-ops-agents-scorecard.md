@@ -92,6 +92,7 @@ data side.
 - **#1484 (drawer with a menu button, sticky header): deferred.** It is new markup in the shell of all
   seven tabs, "sticky header" is ambiguous, and the only check is a browser screenshot. It needs its
   own PR.
+  Superseded for the 375px drawer by `2026-12-19-ops-rail-menu.md`.
 
 ## What no gate sees
 
