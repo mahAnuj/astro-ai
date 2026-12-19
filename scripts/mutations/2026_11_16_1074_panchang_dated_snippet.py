@@ -3,8 +3,8 @@
 MUTATIONS = [
     ("#1074: a dated Panchang title says \"Today's\" again (false on every archive URL)",
      "src/astro_ai/templates/panchang.html",
-     "{% block title %}{% if is_today %}Today's Panchang — {{ today_pretty }} · Tithi, Nakshatra, Rahu Kaal, Choghadiya{% else %}Panchang {{ today_pretty }}",
-     "{% block title %}{% if True %}Today's Panchang — {{ today_pretty }} · Tithi, Nakshatra, Rahu Kaal, Choghadiya{% else %}Panchang {{ today_pretty }}",
+     "{% block title %}{% if is_today %}Today's Panchang — {{ today_pretty }} · Tithi, Rahu Kaal{% else %}Panchang {{ today_pretty }}",
+     "{% block title %}{% if True %}Today's Panchang — {{ today_pretty }} · Tithi, Rahu Kaal{% else %}Panchang {{ today_pretty }}",
      "test_a_dated_title_does_not_say_today_and_names_the_date"),
 
     ("#1074: a dated description is the generic values-free copy again",

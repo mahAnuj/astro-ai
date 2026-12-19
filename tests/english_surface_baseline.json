@@ -9,7 +9,7 @@
       "html_lang": "en",
       "meta_description": "Free Vedic astrology — Janma Kundli, daily Rashifal for all 12 rashis, today's Panchang, Numerology, Muhurat, Kundli Matching and 3 free questions a day.",
       "status": 200,
-      "title": "Shubh Bhagya — Free Kundli, Rashifal, Panchang, Numerology, Muhurat, Ask 3 Free Questions"
+      "title": "Shubh Bhagya — Free Kundli, Rashifal, Panchang, Numerology"
     },
     "/about": {
       "canonical": "https://shubhagya.com/about",
@@ -27,7 +27,7 @@
       "html_lang": "en",
       "meta_description": "Free Vimshottari Dasha timeline from your birth chart — current Mahadasha + Antardasha, all 9 planetary periods, with each graha's classical significations.",
       "status": 200,
-      "title": "Free Vimshottari Dasha Calculator — Current Mahadasha, Antardasha, Full 120-Year Timeline"
+      "title": "Free Vimshottari Dasha Calculator — Mahadasha Timeline"
     },
     "/festivals": {
       "canonical": "https://shubhagya.com/festivals",
@@ -99,7 +99,7 @@
       "html_lang": "en",
       "meta_description": "Free Manglik Dosh Check — instant diagnosis that shows which commonly listed cancellations applied to your chart. No sign-up. Honest, no upsell.",
       "status": 200,
-      "title": "Free Manglik Dosh Check — With Classical Cancellation Rules — Shubh Bhagya"
+      "title": "Free Manglik Dosh Check — Cancellation Rules — Shubh Bhagya"
     },
     "/matching": {
       "canonical": "https://shubhagya.com/matching",
@@ -144,7 +144,7 @@
       "html_lang": "en",
       "meta_description": "Today's Panchang for Mumbai, India — tithi, nakshatra, sunrise/sunset, Rahu Kaal, Abhijit Muhurta, Choghadiya. Classical Vedic sidereal Lahiri.",
       "status": 200,
-      "title": "Today's Panchang — {DATE} · Tithi, Nakshatra, Rahu Kaal, Choghadiya"
+      "title": "Today's Panchang — {DATE} · Tithi, Rahu Kaal"
     },
     "/privacy": {
       "canonical": "https://shubhagya.com/privacy",
