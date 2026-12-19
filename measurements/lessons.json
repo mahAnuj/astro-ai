@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T10:08:50Z",
+ "generated_at": "2026-12-19T13:10:06Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -158,6 +158,26 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/1947#issuecomment-7840007324",
     "summary": "QA: FAIL \u2014 verified at `1a943ba08b899ecc5b31ad691014c7880727da20` Round 1 defect fixed (blocked/foreign/own-URL pages no longer count; all adversarial reports behave, 18 tests pass, 10/10 mutation rows killed). NEW DEFECT: _page_cells treats any row with a cell starting with 'page' as the header, so",
     "themes": []
+   },
+   {
+    "number": 1977,
+    "at": "2026-12-19T11:37:06Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/1977#issuecomment-7866271169",
+    "summary": "QA: FAIL  SHA examined: fb3c2ac93091de483b32e94f87cba049e34bae1c (qa:in-cycle, judge-only). Provenance of #1979: TRUSTED (resolve_provenance exit 0).  **What passes (executed with TestClient against the real app):** - No chart, `/panchang`, `/learn/`, `/rashifal`: nav and footer yearly href is `/lea",
+    "themes": [
+     "tests",
+     "regression"
+    ]
+   },
+   {
+    "number": 1979,
+    "at": "2026-12-19T11:37:07Z",
+    "url": "https://github.com/mahAnuj/astro-ai/issues/1979#issuecomment-7866271388",
+    "summary": "QA: FAIL  SHA examined: fb3c2ac93091de483b32e94f87cba049e34bae1c (qa:in-cycle, judge-only). Provenance of #1979: TRUSTED (resolve_provenance exit 0).  **What passes (executed with TestClient against the real app):** - No chart, `/panchang`, `/learn/`, `/rashifal`: nav and footer yearly href is `/lea",
+    "themes": [
+     "tests",
+     "regression"
+    ]
    }
   ],
   "reverts": [],
@@ -199,10 +219,10 @@
   ]
  },
  "error_themes": {
-  "regression": 4,
+  "regression": 6,
+  "tests": 4,
   "grounding": 3,
   "i18n": 3,
-  "tests": 2,
   "copy": 1,
   "performance": 1
  },
@@ -593,10 +613,10 @@
   }
  ],
  "outcome_counts": {
-  "INCONCLUSIVE": 2,
   "PENDING": 22,
   "HIT": 3,
   "OTHER": 17,
+  "INCONCLUSIVE": 2,
   "MISS": 9,
   "PARTIAL": 1
  },
@@ -655,11 +675,11 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 5,
+  "comments": 9,
   "reasons": {
-   "already delivered": 3,
-   "needs the owner": 1,
-   "other": 1
+   "already delivered": 6,
+   "other": 2,
+   "needs the owner": 1
   },
   "by_issue": []
  }

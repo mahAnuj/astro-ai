@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-19T10:02:47Z",
+ "generated_at": "2026-12-19T13:04:08Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-19",
  "today": {
-  "growth": 6,
-  "other": 12,
+  "growth": 8,
+  "other": 15,
   "exempt": 2,
-  "share": 0.333
+  "share": 0.348
  },
  "this_week": {
-  "growth": 32,
-  "other": 32,
+  "growth": 34,
+  "other": 35,
   "exempt": 2,
-  "share": 0.5
+  "share": 0.493
  },
  "this_month": {
-  "growth": 67,
-  "other": 100,
+  "growth": 69,
+  "other": 103,
   "exempt": 15,
   "share": 0.401
  },
@@ -116,27 +116,92 @@
   },
   {
    "date": "2026-12-19",
-   "growth": 6,
-   "other": 12,
+   "growth": 8,
+   "other": 15,
    "exempt": 2,
-   "share": 0.333
+   "share": 0.348
   }
  ],
  "cycles": [
   {
-   "run": 50468001892,
-   "started": "2026-12-19T08:58:00Z",
-   "issue": 1987,
-   "title": "verify_panchang_angas and verify_token_budget call live Nominatim: unrelated PRs go red on geocoder errors",
-   "class": "other",
+   "run": 50489977202,
+   "started": "2026-12-19T12:55:45Z",
+   "issue": 1994,
+   "title": "fetch_corpus --from-bucket fails silently: storage.Client() has no project (every research run since 11-19)",
+   "class": "growth",
    "outcome": "pr open",
-   "pr": 1988,
+   "pr": 1995,
+   "agents": {
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 50484019232,
+   "started": "2026-12-19T11:52:49Z",
+   "issue": 1994,
+   "title": "fetch_corpus --from-bucket fails silently: storage.Client() has no project (every research run since 11-19)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 1995,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 50475821990,
+   "started": "2026-12-19T10:22:45Z",
+   "issue": 1991,
+   "title": "verify_gochar_table Gate 3 geocodes live inside except/continue: passes having checked nothing when Nominatim is down",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1992,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 50475345495,
+   "started": "2026-12-19T10:17:44Z",
+   "issue": 1987,
+   "title": "verify_panchang_angas and verify_token_budget call live Nominatim: unrelated PRs go red on geocoder errors",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1988,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 50473945112,
+   "started": "2026-12-19T10:02:48Z",
+   "issue": 1910,
+   "title": "QA follow-up: minor items from PR #1908",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1990,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "dev-lead": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 50468001892,
+   "started": "2026-12-19T08:58:00Z",
+   "issue": 1987,
+   "title": "verify_panchang_angas and verify_token_budget call live Nominatim: unrelated PRs go red on geocoder errors",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 1988,
+   "agents": null
   },
   {
    "run": 50457297433,
@@ -556,60 +621,6 @@
    "outcome": "shipped",
    "pr": 1935,
    "agents": null
-  },
-  {
-   "run": 49883824548,
-   "started": "2026-12-16T19:23:50Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1931,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 49863206498,
-   "started": "2026-12-16T17:45:47Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1931,
-   "agents": null
-  },
-  {
-   "run": 49814748334,
-   "started": "2026-12-16T14:03:36Z",
-   "issue": 1928,
-   "title": "[main-red] pr-gates did not pass on main at 100c5c6",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1929,
-   "agents": null
-  },
-  {
-   "run": 49786056475,
-   "started": "2026-12-16T11:28:45Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1924,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 49771163285,
-   "started": "2026-12-16T10:06:33Z",
-   "issue": 1920,
-   "title": "seo: no public Rashifal / Horoscope 2027 \u2014 AstroSage has 'Horoscope 2027' live; per-Moon-sign yearly forecast from \u00a72A Gochara",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1925,
-   "agents": null
   }
  ],
  "goals": {
@@ -996,22 +1007,22 @@
   "ga4_new_users_28d": 1028,
   "ga4_sessions_28d": 1233,
   "objective_top5": 1,
-  "growth_share_today": 0.333,
-  "growth_share_week": 0.5,
+  "growth_share_today": 0.348,
+  "growth_share_week": 0.493,
   "growth_share_month": 0.401
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-19",
-   "progress": 0.555,
-   "detail": "6 of 18 cycles on growth, target 60%, 2 exempt",
+   "progress": 0.58,
+   "detail": "8 of 23 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W51",
-   "progress": 0.8,
+   "progress": 0.772,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1022,8 +1033,8 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.5,
-     "progress": 1.0,
+     "current": 0.493,
+     "progress": 0.86,
      "basis": "growth_share_week"
     },
     {
@@ -1283,6 +1294,7 @@
   1920,
   1922,
   1978,
-  1979
+  1979,
+  1994
  ]
 }
