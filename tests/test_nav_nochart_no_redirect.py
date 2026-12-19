@@ -69,12 +69,33 @@ def _client(with_chart: bool) -> TestClient:
     return c
 
 
+def _pin_today(monkeypatch, deps, y, m, d):
+    """Pin the date `deps._public_yearly` reads (`from datetime import date`)."""
+    import datetime
+
+    class _Pinned(datetime.date):
+        @classmethod
+        def today(cls):
+            return cls(y, m, d)
+
+    monkeypatch.setattr(deps, "date", _Pinned)
+
+
+def _footer(html: str) -> str:
+    return html.split("<footer", 1)[1].split("</footer>", 1)[0]
+
+
 def _internal(hrefs):
     return sorted({h for _, h in hrefs if h.startswith("/") and not h.startswith("//")})
 
 
 @pytest.mark.parametrize("page", ["/", "/learn/"])
-def test_no_chart_nav_has_no_gated_redirect_links(page):
+def test_no_chart_nav_has_no_gated_redirect_links(page, monkeypatch):
+    # Pinned to a December so the forecast year is 2027, whose hub exists. The date is
+    # pinned and the expectation below is a literal, never read back from
+    # deps._public_yearly: a feature switched off would then expect its own absence.
+    from astro_ai.routes import deps
+    _pin_today(monkeypatch, deps, 2026, 12, 19)
     r = _client(False).get(page)
     assert r.status_code == 200
     hrefs = _nav_hrefs(r.text)
@@ -82,9 +103,45 @@ def test_no_chart_nav_has_no_gated_redirect_links(page):
     assert {lbl for lbl, _ in hrefs} == NAV_LABELS
     for _, h in hrefs:
         assert h not in {"/today", "/monthly", "/yearly", "/ask"}, h
-    wanted = {f"/?needs_chart={k}" for k in GATED}
+    # The yearly link goes to the public hub for the forecast year when one exists
+    # (deps._PUBLIC_YEARLY_HUBS, rank audit 2026-12), and to the gated link otherwise.
+    wanted = {f"/?needs_chart={k}" for k in GATED - {"yearly"}} | {"/learn/rashifal-2027/"}
     assert wanted <= {h for lbl, h in hrefs if lbl == "Main"}
     assert "/?needs_chart=ask" in {h for lbl, h in hrefs if lbl == "Quick navigation"}
+
+
+@pytest.mark.parametrize("page,hub", [
+    ("/panchang", "/learn/rashifal-2027/"),
+    ("/hi/rashifal", "/hi/learn/rashifal-2027/"),
+])
+def test_no_chart_nav_and_footer_reach_the_2027_hub_in_december_2026(page, hub, monkeypatch):
+    """Rank audit 2026-12: the sitewide "Horoscope <year>" anchor pointed at
+    `/?needs_chart=yearly`, canonical to `/`. From December 2026 a no-chart visitor's
+    nav AND footer reach the public 2027 hub, in the page's own language. Literal
+    hrefs, pinned date: nothing here is computed from `_public_yearly`."""
+    from astro_ai.routes import deps
+    _pin_today(monkeypatch, deps, 2026, 12, 19)
+    html = _client(False).get(page).text
+    nav = " ".join(html.split('aria-label="Main"', 1)[1].split("</nav>", 1)[0].split())
+    foot = _footer(html)
+    for where, part in (("nav", nav), ("footer", foot)):
+        assert f'href="{hub}"' in part, where
+        assert "/?needs_chart=yearly" not in part, where
+    # the English hub is not offered on the Hindi page, nor the reverse
+    other = "/learn/rashifal-2027/" if page.startswith("/hi/") else "/hi/learn/rashifal-2027/"
+    assert f'href="{other}"' not in nav and f'href="{other}"' not in foot
+
+
+def test_no_chart_nav_and_footer_fall_back_to_the_gated_link_when_no_hub_exists(monkeypatch):
+    """A forecast year with no hub (2030: nothing in `_PUBLIC_YEARLY_HUBS`) keeps the
+    chart-gated destination, and links no rashifal-2027 hub."""
+    from astro_ai.routes import deps
+    _pin_today(monkeypatch, deps, 2030, 6, 15)
+    html = _client(False).get("/panchang").text
+    nav = html.split('aria-label="Main"', 1)[1].split("</nav>", 1)[0]
+    for where, part in (("nav", nav), ("footer", _footer(html))):
+        assert 'href="/?needs_chart=yearly"' in part, where
+        assert "rashifal-2027" not in part, where
 
 
 def test_no_chart_every_internal_nav_href_answers_without_a_redirect():

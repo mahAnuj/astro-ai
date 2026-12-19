@@ -158,7 +158,12 @@
                     pl-4 md:pl-0">
           {{ dlink("/today",    t(lang, 'nav_today_link'),    'today') }}
           {{ dlink("/monthly",  t(lang, 'nav_monthly_link'),  'monthly') }}
+          {%- set _py = public_yearly(request, lang) %}
+          {% if _py -%}
+          {{ dlink(_py.href, t(lang, 'nav_yearly_link', year=_py.year), 'yearly') }}
+          {%- else -%}
           {{ dlink("/yearly",   t(lang, 'nav_yearly_link', year=current_year()), 'yearly') }}
+          {%- endif %}
           {{ dlink("/dasha",    t(lang, 'nav_dasha_link'),    'dasha') }}
         </div>
       </div>

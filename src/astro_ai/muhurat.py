@@ -705,7 +705,7 @@ EVENT_LANDING: dict[str, dict[str, Any]] = {
             "Basant Panchami (Vasant Panchami / Saraswati Puja) — Abujha Muhurat, lifts a date that has cleared the checks — widely followed convention this finder applies",
         ],
         "related_articles": [
-            ("/learn/guru-jupiter-brihaspati-in-vedic-astrology/", "Guru (Jupiter) — the karaka of learning"),
+            ("/learn/guru-jupiter-in-vedic-astrology/", "Guru (Jupiter) — the karaka of learning"),
             ("/learn/budha-mercury-in-vedic-astrology/", "Budha (Mercury) — intellect and communication"),
         ],
         "related_tools": [

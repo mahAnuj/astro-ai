@@ -429,6 +429,29 @@ def _chart_href(request: Request, path: str) -> str:
 
 templates.env.globals["chart_href"] = _chart_href
 
+# Public, no-chart yearly forecast hubs (#1920). The nav's "Horoscope <year>" link sent
+# every no-chart visitor, and every crawler, to `/?needs_chart=yearly`, the homepage, so
+# the site's one sitewide "yearly horoscope" anchor pointed at a page canonical to `/`.
+# For a visitor without a saved chart it now points at the public hub for the forecast
+# year. From December on that is next year, the season people search for it. A year with
+# no hub here falls back to the chart-gated link, unchanged.
+_PUBLIC_YEARLY_HUBS = {2027: "/learn/rashifal-2027/"}
+
+
+def _public_yearly(request: Request, lang: str = "en") -> dict | None:
+    """The public yearly hub to link for a no-chart visitor, or None."""
+    if _has_chart(request):
+        return None
+    today = date.today()
+    year = today.year + 1 if today.month == 12 else today.year
+    href = _PUBLIC_YEARLY_HUBS.get(year)
+    if href is None:
+        return None
+    return {"year": year, "href": ("/hi" + href) if lang == "hi" else href}
+
+
+templates.env.globals["public_yearly"] = _public_yearly
+
 
 def _is_subscribed(email: str | None) -> bool:
     """Template helper — does this email have an active Rashifal subscription?
