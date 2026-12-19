@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-19T15:10:21Z)
+# Lessons — last 30 days (generated 2026-12-19T20:46:06Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -12,7 +12,7 @@ deterministic, no LLM.
 
 - **grounding** — 3 QA FAIL(s): #1345, #1375, #1590
 - **i18n** — 3 QA FAIL(s): #1511, #1708
-- **regression** — 6 QA FAIL(s): #1262, #1708, #1838, #1977, #1979
+- **regression** — 5 QA FAIL(s): #1708, #1838, #1977, #1979
 - **tests** — 4 QA FAIL(s): #1836, #1838, #1977, #1979
 
 ## Why cycles stood down (last 7 days): act on these
@@ -21,7 +21,7 @@ deterministic, no LLM.
 
 ## Our errors
 
-- QA FAIL verdicts: 21
+- QA FAIL verdicts: 20
 - reverted commits on main: 0
 - failed verify-production runs: 5
 - ops findings now: 1
