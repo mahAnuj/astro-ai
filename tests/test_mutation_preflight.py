@@ -79,7 +79,7 @@ def test_an_anchor_that_begins_on_a_comment_line_is_still_refused(tmp_path):
         f'    "scripts/{probe.name}",\n'
         '    "# zzz-probe" + "-marker-line",\n'
         '    "# mutated-marker",\n'
-        '    "test_nothing")]\n'
+        '    "test_the_preflight_passes_on_the_real_table")]\n'
     )
     probe.write_text(src.replace(needle, injected + needle, 1)
                      + "\n# zzz-probe" "-marker-line\n")
@@ -121,7 +121,7 @@ def test_a_comment_quoting_an_anchors_first_line_does_not_condemn_the_row():
         f'    "scripts/{probe.name}",\n'
         '    "zzz_probe_first = 1\\nzzz_probe_second = 2",\n'
         '    "zzz_probe_first = 9\\nzzz_probe_second = 2",\n'
-        '    "test_nothing")]\n'
+        '    "test_the_preflight_passes_on_the_real_table")]\n'
     )
     probe.write_text(
         src.replace(needle, injected + needle, 1)
@@ -145,3 +145,52 @@ def test_a_comment_quoting_an_anchors_first_line_does_not_condemn_the_row():
         assert "COMMENT line" not in r.stdout, r.stdout[-2000:]
     finally:
         probe.unlink(missing_ok=True)
+
+
+def _probe_with_row(name: str, row_src: str) -> subprocess.CompletedProcess:
+    """Run a probe copy of the script with one extra row injected (see the
+    comment-line test above for why the copy lives inside scripts/)."""
+    probe = SCRIPT.parent / name
+    src = SCRIPT.read_text()
+    needle = "_anchor_problems = _preflight_anchors()"
+    assert needle in src
+    probe.write_text(src.replace(
+        needle, f"MUTATIONS = list(MUTATIONS) + [{row_src}]\n" + needle, 1))
+    try:
+        return _run(probe)
+    finally:
+        probe.unlink(missing_ok=True)
+
+
+def test_a_row_naming_a_test_that_does_not_exist_is_refused():
+    """#462: a stale `test` field used to cost a ~40-minute sweep to find.
+
+    The row is a copy of a REAL row's first four fields, so its anchor is valid
+    and the ONLY defect is the name. The name is assembled at runtime from two
+    fragments: this file sits inside tests/, which the pre-flight scans, so the
+    literal would make the name resolve and the test pass while proving nothing.
+    """
+    name = "test_zzz_no_such_" "guard_462"
+    r = _probe_with_row(
+        "_preflight_name_probe_tmp.py",
+        '("PROBE: a stale test name",) + MUTATIONS[0][1:4] + '
+        f'("{name}",)')
+    assert r.returncode == 1, (
+        f"a row naming a test that does not exist was accepted:\n{r.stdout[-2000:]}")
+    assert f"no test named {name}" in r.stdout, r.stdout[-2000:]
+    assert "PROBE: a stale test name" in r.stdout, r.stdout[-2000:]
+    assert "anchor matches" not in r.stdout, (
+        "the anchor was meant to be valid; the name must be the only defect:\n"
+        + r.stdout[-2000:])
+
+
+def test_a_row_with_the_wrong_number_of_elements_is_refused():
+    """#462: a 4-tuple used to die in the 5-way unpack as a bare ValueError."""
+    r = _probe_with_row(
+        "_preflight_arity_probe_tmp.py",
+        '("PROBE: arity", "scripts/x", "a", "b")')
+    assert r.returncode == 1, (
+        f"a 4-element row was accepted:\n{r.stdout[-2000:]}\n{r.stderr[-1000:]}")
+    assert "needs 5 string elements" in r.stdout, r.stdout[-2000:]
+    assert "PROBE: arity" in r.stdout, r.stdout[-2000:]
+    assert "Traceback" not in r.stderr and "ValueError" not in r.stderr, r.stderr[-1000:]

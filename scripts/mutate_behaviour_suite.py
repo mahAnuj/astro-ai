@@ -5468,9 +5468,41 @@ _WORKERS = min(int(os.environ.get("MUTATE_WORKERS", "4")), (os.cpu_count() or 1)
 # subject.
 #
 # Cheap: pure text, no subprocess, no suite. It runs before anything is spent.
+#
+# It also checks each row's SHAPE and that its named test exists (#462). A stale
+# `test` field used to be found only mid-sweep, as GUARD GONE or MIS-POINTED,
+# ~40 minutes in; a name that resolves nowhere is knowable from text alone. The
+# area loader (scripts/mutations/) already enforces 5-string tuples at import, so
+# the shape check mostly covers the central table -- though a missing comma
+# between two central rows is a TypeError at import, which this cannot catch.
+# A name that resolves can still be the WRONG test: only the sweep's MIS-POINTED
+# report catches that.
 def _preflight_anchors() -> list[str]:
     problems: list[str] = []
-    for label, rel, old, new, test in MUTATIONS:
+    # The same files the in-sweep GUARD GONE check reads, from the real tests/.
+    # A set, not `f"def {base}(" in suite_src` per row: 5,480 substring scans of
+    # the whole suite took the pre-flight from 0.7s to 5.3s (measured).
+    suite_src = "\n".join(
+        f.read_text(encoding="utf-8") for f in (ROOT / "tests").rglob("test_*.py")
+    )
+    test_names = set(re.findall(r"def (\w+)\(", suite_src))
+    for i, row in enumerate(MUTATIONS):
+        if not (isinstance(row, tuple) and len(row) == 5
+                and all(isinstance(x, str) for x in row)):
+            # Stops the unpack below raising a bare ValueError traceback.
+            problems.append(
+                f"row {i} ({str(row[0])[:70] if row else '?'}): needs 5 string "
+                f"elements (label, file, old, new, test), has "
+                f"{len(row) if hasattr(row, '__len__') else '?'}")
+            continue
+        label, rel, old, new, test = row
+        # Strip a parametrize id, as the in-sweep check does.
+        base = test.split("[", 1)[0]
+        if base != "_control" and base not in test_names:
+            # No `continue`: a row with a bad name AND a bad anchor reports both.
+            problems.append(
+                f"{label}: no test named {base} in tests/ (GUARD GONE, found "
+                f"before the sweep)")
         path = ROOT / rel
         if not path.exists():
             problems.append(f"{label}: {rel} does not exist")
@@ -5531,9 +5563,12 @@ if _anchor_problems:
     print("\nA row whose anchor is wrong is not a weak gate, it is no gate. Fix")
     print("the anchor or remove the row deliberately; do not let the sweep")
     print("spend a sandboxed suite run per row to tell you the same thing.")
+    print("(A test name that resolves can still be the wrong test; only the")
+    print("sweep's MIS-POINTED report catches that.)")
     raise SystemExit(1)
 print(f"anchor pre-flight: {len(MUTATIONS)} rows -- every anchor resolves exactly "
-      f"once, differs from its mutant, and does not begin on a comment line")
+      f"once, differs from its mutant, does not begin on a comment line, and "
+      f"names a test that exists")
 
 if "--preflight-only" in sys.argv:
     # The pre-flight is a gate in its own right, it runs BEFORE the sweep, and it
