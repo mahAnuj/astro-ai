@@ -51,6 +51,19 @@ def _on(monkeypatch, y: int, m: int, d: int) -> None:
     monkeypatch.setattr(deps, "date", _Fixed)
 
 
+def _home_clock(monkeypatch) -> None:
+    """Pin the homepage's own IST clock (#2000).
+
+    `_on` patches only `deps.date`. The "upcoming" Rashifal-hub row in `routes/home.py`
+    (`reading_today().year <= 2027`) reads the real clock through a name imported into
+    `home`, so from 1 Jan 2028 it vanishes and the literal hub counts below drop by one.
+    Pinning it keeps those counts about the card, not about the calendar.
+    """
+    from astro_ai.routes import home
+
+    monkeypatch.setattr(home, "reading_today", lambda: _real_date(2026, 12, 19))
+
+
 def _client(with_chart: bool) -> TestClient:
     from astro_ai.main import app
 
@@ -115,10 +128,12 @@ def test_no_chart_homepage_yearly_card_links_the_english_hub_in_december_2026(mo
     `tests/test_rashifal_2027_claims.py` pins it.
     """
     _on(monkeypatch, 2026, 12, 19)
+    _home_clock(monkeypatch)
     r = _client(False).get("/")
     assert r.status_code == 200
     hrefs = _hrefs(r.text)
-    # the card + nav + footer, plus the "upcoming" list entry (home.py) that always links the hub
+    # the card + nav + footer, plus the "upcoming" list entry (home.py), present because the
+    # homepage clock is pinned to 2026-12-19 by `_home_clock`
     assert hrefs[HUB_EN] == 4, hrefs[HUB_EN]
     assert hrefs[GATED] == 0, hrefs[GATED]
     assert "Horoscope 2027 &rarr;" in r.text  # the card's own title (the nav/footer text has no arrow)
@@ -128,19 +143,21 @@ def test_no_chart_homepage_yearly_card_links_the_english_hub_in_december_2026(mo
 @pytest.mark.parametrize("today", [(2027, 12, 1), (2030, 3, 1)])
 def test_homepage_yearly_card_falls_back_to_the_gated_link_when_no_hub_exists(monkeypatch, today):
     _on(monkeypatch, *today)
+    _home_clock(monkeypatch)  # the homepage clock stays at 2026-12-19; only `deps` follows `today`
     r = _client(False).get("/")
     hrefs = _hrefs(r.text)
-    assert hrefs[HUB_EN] == 1, hrefs[HUB_EN]  # only the unconditional "upcoming" list entry
+    assert hrefs[HUB_EN] == 1, hrefs[HUB_EN]  # only the "upcoming" list entry, pinned present
     assert hrefs[GATED] == 3, hrefs[GATED]  # the card + nav + footer
     assert "Varshaphala" in r.text  # the original card copy
 
 
 def test_chart_holder_homepage_keeps_the_personal_yearly_card(monkeypatch):
     _on(monkeypatch, 2026, 12, 19)
+    _home_clock(monkeypatch)
     r = _client(True).get("/")
     hrefs = _hrefs(r.text)
     assert hrefs["/yearly"] == 3, hrefs["/yearly"]  # the card + nav + footer
-    assert hrefs[HUB_EN] == 1  # only the unconditional "upcoming" list entry
+    assert hrefs[HUB_EN] == 1  # only the "upcoming" list entry, pinned present
     assert hrefs[GATED] == 0
     assert "Horoscope 2026 &rarr;" in r.text  # the card's own title
     assert "Horoscope 2027" not in r.text
