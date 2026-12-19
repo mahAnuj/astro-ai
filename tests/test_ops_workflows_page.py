@@ -441,4 +441,9 @@ def test_the_tab_costs_at_most_30kb_and_no_other_tab_changes(tmp_path, monkeypat
     assert with_file["workflows"] <= ops_tabs.OVERVIEW_MAX_BYTES
     assert with_file["overview"] <= ops_tabs.OVERVIEW_MAX_BYTES
     for k in OTHER:
+        if k == "monitoring":
+            # Monitoring draws "Failures by kind" (#1133 slice 6b), whose Workflow failure row reads
+            # workflow-runs.json too, so it legitimately moves with the file (about +2 kB: the row,
+            # its 15 members and a caption). It is held by test_ops_failures_page.py instead.
+            continue
         assert abs(with_file[k] - without[k]) <= 64, (k, with_file[k], without[k])

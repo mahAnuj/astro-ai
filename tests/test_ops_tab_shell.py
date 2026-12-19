@@ -32,7 +32,7 @@ PANELS = {
     "runs": ["The loop, day by day", "PR merge time"],
     "backlog": ["Issue flow", "Backlog"],
     "analytics": ["Claude tokens per shipped fix", "Google index status", "Traffic", "Cost"],
-    "monitoring": ["Loop comment noise", "Token budget", "Rashifal generation", "App health"],
+    "monitoring": ["Loop comment noise", "Token budget", "Failures by kind", "Failing tests on open PRs", "Rashifal generation", "App health"],
 }
 
 

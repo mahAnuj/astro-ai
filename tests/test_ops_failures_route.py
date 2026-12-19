@@ -6,8 +6,8 @@ computed is captured, not re-derived): a dict on the Monitoring tab and nothing 
 zero network calls with the files on disk, a 200 whatever the three files hold, and the window
 rule following `?window=` / `?day=`.
 
-The template half is the next step's; until it lands the template ignores the `failures` key, so
-these assert on the context and on status, not on markup.
+The template half is `tests/test_ops_failures_page.py` (#1133 slice 6b): `admin_ops.html` draws
+the dict as two panels on this tab. These assert on the context and on status, not on markup.
 """
 from __future__ import annotations
 
