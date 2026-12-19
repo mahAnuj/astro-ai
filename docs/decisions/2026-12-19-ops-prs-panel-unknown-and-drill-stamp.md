@@ -24,3 +24,4 @@
 - Rejected: changing the SVG geometry for the unit; a second age source for the panel.
 - Cost: the Overview page grows by 344 bytes (189,830 to 190,174; ceiling 418,318). No Tailwind
   class, no CSS, so no `npm run build:css`.
+- 2026-12-19 follow-up (#1974): in state `empty` the `0..top` caption, the soft gridline and both tick labels are not drawn; the scale was a scale for an unknown count (rule #1133). The baseline, the seven "no runs" columns, the table and the age span are kept. The guard is `B.state == 'ok'`, so any future state also draws no scale. The Overview page shrinks in this state; no Tailwind class, no CSS.
