@@ -132,6 +132,79 @@ def test_the_window_and_day_controls_stay_on_their_tab():
     assert re.findall(r'href="\?window=\d+&amp;tab=monitoring"', h)
 
 
+# --- the 768px menu (#1484) ---------------------------------------------------------
+# At 768px and below the rail is one sticky bar with a <details> menu button. The
+# desktop <nav> is untouched (the tests above), the menu is a second <nav>.
+
+def _menu(h: str) -> str:
+    i = h.index('<details class="rail-menu">')
+    return h[i: h.index("</details>", i) + len("</details>")]
+
+
+def _mobile_css() -> str:
+    css = re.sub(r"/\*.*?\*/", "", _css(), flags=re.S)
+    i = css.index("@media (max-width:768px){")
+    depth, j = 0, css.index("{", i)
+    for k in range(j, len(css)):
+        depth += {"{": 1, "}": -1}.get(css[k], 0)
+        if depth == 0:
+            return css[i: k + 1]
+    raise AssertionError("unbalanced @media block")
+
+
+@pytest.mark.parametrize("key", KEYS)
+def test_the_menu_is_one_closed_details_with_the_same_seven_links(key):
+    h = _page(f"?tab={key}").text
+    assert h.count('<details class="rail-menu"') == 1
+    menu = _menu(h)
+    assert "<summary>" in menu and not re.search(r"<details[^>]*\sopen", menu)
+    links = re.findall(r'<a [^>]*href="([^"]+)"', menu)
+    assert links == re.findall(r'<a [^>]*href="([^"]+)"', _rail(h)) and len(links) == 7
+    assert len(re.findall(r'aria-current="page"', menu)) == 1
+    assert f"tab={key}" in re.search(r'<a [^>]*aria-current="page"[^>]*>', menu).group(0)
+    labels = re.findall(r'<span class="rl">(.*?)</span>', menu)
+    assert labels == [html.escape(lbl) for _, lbl in ops_tabs.TABS]
+    aside = h[h.index('<aside class="rail">'): h.index("</aside>")]
+    assert "<script" not in aside and "onclick" not in aside
+
+
+def test_the_menu_summary_names_the_current_tab_escaped():
+    menu = _menu(_page("?tab=runs").text)
+    cur = re.search(r'<summary>.*?<span class="rm-cur">(.*?)</span>', menu, re.S).group(1)
+    assert cur == html.escape(dict(ops_tabs.TABS)["runs"]) and "&amp;" in cur
+    assert '<span class="rm-cur">Overview</span>' in _menu(_page("?tab=zzz").text)
+
+
+def test_the_menu_is_a_second_nav_and_the_desktop_nav_is_still_first():
+    h = _page("?tab=agents").text
+    navs = re.findall(r'<nav aria-label="([^"]+)"', h[h.index('<aside class="rail">'): h.index("</aside>")])
+    assert navs == ["Ops sections", "Ops sections menu"]
+
+
+def test_below_768px_the_rail_is_one_sticky_bar_under_the_sheet():
+    m = _mobile_css()
+    assert re.search(r"\.rail\{position:sticky;top:0;z-index:(\d+);", m)
+    z = int(re.search(r"\.rail\{position:sticky;top:0;z-index:(\d+);", m).group(1))
+    assert z < int(re.search(r"\.sheet\{[^}]*z-index:(\d+)", _css()).group(1))
+    assert re.search(r"\.rail-in>nav\{display:none\}", m)
+    assert re.search(r"\.rail-menu\{display:block", m)
+    assert re.search(r"\.rail-menu>nav\{position:absolute;[^}]*top:calc\(100% \+ 1px\)", m)
+
+
+def test_the_icon_strip_is_gone_and_the_drawer_labels_are_not_visually_hidden():
+    m = _mobile_css()
+    assert "overflow-x:auto" not in m and "width:44px" not in m
+    assert not re.search(r"\.rl\{[^}]*(clip|width:1px)", m)
+
+
+def test_the_menu_is_hidden_outside_the_media_block():
+    outside = _css().replace(_mobile_css(), "")
+    css = re.sub(r"/\*.*?\*/", "", outside, flags=re.S)
+    assert ".rail-menu{display:none}" in css
+    assert "list-style:none" in css and "::-webkit-details-marker{display:none}" in css
+    assert ".rail-menu>summary:focus-visible{outline:2px solid var(--accent)" in css
+
+
 # --- health ------------------------------------------------------------------------
 
 @pytest.mark.parametrize("key", KEYS)
