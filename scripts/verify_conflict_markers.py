@@ -84,6 +84,16 @@ WHAT THIS WEAKENS, plainly:
     inside one of them is a local mess, not a shipped artefact.
   - binary files are skipped. A marker in a PNG is not a merge someone forgot
     to finish.
+  - a file is scanned only up to its first `_READ_LIMIT` bytes (8 MiB). A
+    marker block that begins beyond that is not seen. A block whose
+    directional line sits inside the limit but whose same-width companion sits
+    beyond it fails the corroboration rule in `markers()` when the width is
+    above seven (measured: nine wide, companions past 8 MiB, scored a PASS); a
+    seven-wide block is still caught by its directional line alone. The
+    truncation is SILENT -- the file counts as scanned, not skipped -- and the
+    NUL check for binary files also looks only inside the limit. Unreachable
+    today: 618 distinct blobs, the largest 0.36 MB, against 8 MiB. Named so
+    that nobody reads an unlisted limit as absent (#577).
 
 EXIT CODES
   0  no tracked file carries a marker
@@ -160,8 +170,15 @@ SKIP_PREFIXES = (
     "data/",
 )
 
-# Read in chunks: a marker is a short line, and the whole point is to be cheap
-# enough to run unconditionally on every pull request.
+# Bounds how much of each blob is SCANNED, not how much is read: nothing here is
+# chunked. `blob_bytes()` takes the whole `git cat-file --batch` output into
+# memory (`capture_output=True`) before the slice in `scan()` ever runs, so peak
+# memory scales with the sum of the distinct blob sizes -- measured about 3.35x
+# one blob, 5.39 GB for a single 1.5 GB blob against 67.6 MB for this
+# repository. That is cheap enough to run unconditionally at this repository's
+# sizes (largest blob 0.36 MB); a repository with a multi-gigabyte tracked blob
+# would want a streamed read or `--batch-check` to drop oversized blobs first
+# (#577 lists both). The slice also silently truncates -- see "WHAT THIS WEAKENS".
 _READ_LIMIT = 8 * 1024 * 1024
 
 
@@ -270,9 +287,9 @@ def markers(text: str) -> list[tuple[int, str]]:
 
     At exactly `MARKER_MIN` — git's default, and the only width this repository
     has produced — a single directional line is damning on its own. Seven `<`
-    or `>` followed by a space is not a shape that occurs in prose, and a
-    half-resolved file where someone deleted the separator by hand still gets
-    caught.
+    or `>` followed by a space does not occur in prose, with the one exception
+    named under the false positives below, and a half-resolved file where
+    someone deleted the separator by hand still gets caught.
 
     Above it, a same-width companion with a DIFFERENT marker character is
     required, because git writes a BLOCK and prose does not. Nine `>` followed
@@ -292,13 +309,26 @@ def markers(text: str) -> list[tuple[int, str]]:
         alternative is flagging every blockquote and table row in `/learn`.
       - a lone wide marker with no companion — a hand-edited leftover at a
         non-default width.
+      - anything beyond the first `_READ_LIMIT` bytes (8 MiB) of a file: the
+        read is truncated silently, so a block there, or one whose companion
+        line is there, is missed. See "WHAT THIS WEAKENS" in the module
+        docstring for the measured case.
 
-    AND THE ONE FALSE POSITIVE IT ACCEPTS: a file carrying both a decorative
-    rule and a blockquote at the SAME width above 7 — say twelve `<` on one
-    line and twelve `>` on another — reads as a block and is flagged. It is
-    stated rather than hidden; the output names the file and the line, and one
-    space fixes it. That is the right way round for a gate whose miss shipped a
-    corrupt `ARCHITECTURE.md` to `main`.
+    AND THE FALSE POSITIVES IT ACCEPTS, two of them:
+
+    (1) A file carrying both a decorative rule and a blockquote at the SAME
+    width above 7 — say twelve `<` on one line and twelve `>` on another —
+    reads as a block and is flagged. The companion may equally be a run of
+    `=` at that width (measured: nine and twelve wide, a blockquote plus a
+    same-width `=` rule is flagged; the nine-wide blockquote alone is not).
+
+    (2) A Markdown blockquote nested exactly seven deep, followed by a space.
+    Seven is `MARKER_MIN`, so a single directional line is enough and no
+    companion is needed. Nothing in this repository has one today.
+
+    Both are stated rather than hidden; the output names the file and the
+    line, and a change to the line fixes it. That is the right way round for a
+    gate whose miss shipped a corrupt `ARCHITECTURE.md` to `main`.
     """
     candidates: list[tuple[int, str, str, int]] = []
     for n, line in enumerate(text.splitlines(), start=1):
