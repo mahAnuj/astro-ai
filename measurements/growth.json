@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-19T13:04:08Z",
+ "generated_at": "2026-12-19T15:02:40Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-19",
  "today": {
-  "growth": 8,
+  "growth": 9,
   "other": 15,
   "exempt": 2,
-  "share": 0.348
+  "share": 0.375
  },
  "this_week": {
-  "growth": 34,
+  "growth": 35,
   "other": 35,
   "exempt": 2,
-  "share": 0.493
+  "share": 0.5
  },
  "this_month": {
-  "growth": 69,
+  "growth": 70,
   "other": 103,
   "exempt": 15,
-  "share": 0.401
+  "share": 0.405
  },
  "must_pick_growth": true,
  "days": [
@@ -116,25 +116,36 @@
   },
   {
    "date": "2026-12-19",
-   "growth": 8,
+   "growth": 9,
    "other": 15,
    "exempt": 2,
-   "share": 0.348
+   "share": 0.375
   }
  ],
  "cycles": [
+  {
+   "run": 50490780136,
+   "started": "2026-12-19T13:04:10Z",
+   "issue": 1979,
+   "title": "seo: rank audit follow-ups: Rashifal 2027 deep links, links from gochar-2026/sade-sati, Hindi FAQ, long titles, og:image, image sizes",
+   "class": "growth",
+   "outcome": "nothing",
+   "pr": null,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 2,
+    "project-manager": 1
+   }
+  },
   {
    "run": 50489977202,
    "started": "2026-12-19T12:55:45Z",
    "issue": 1994,
    "title": "fetch_corpus --from-bucket fails silently: storage.Client() has no project (every research run since 11-19)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1995,
-   "agents": {
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50484019232,
@@ -142,13 +153,9 @@
    "issue": 1994,
    "title": "fetch_corpus --from-bucket fails silently: storage.Client() has no project (every research run since 11-19)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 1995,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 50475821990,
@@ -611,16 +618,6 @@
    "outcome": "shipped",
    "pr": 1935,
    "agents": null
-  },
-  {
-   "run": 49893669363,
-   "started": "2026-12-16T20:11:08Z",
-   "issue": 1926,
-   "title": "seo: Hindi Rashifal 2027 hub under /hi/ (second slice of #1920)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1935,
-   "agents": null
   }
  ],
  "goals": {
@@ -1007,22 +1004,22 @@
   "ga4_new_users_28d": 1028,
   "ga4_sessions_28d": 1233,
   "objective_top5": 1,
-  "growth_share_today": 0.348,
-  "growth_share_week": 0.493,
-  "growth_share_month": 0.401
+  "growth_share_today": 0.375,
+  "growth_share_week": 0.5,
+  "growth_share_month": 0.405
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-19",
-   "progress": 0.58,
-   "detail": "8 of 23 cycles on growth, target 60%, 2 exempt",
+   "progress": 0.625,
+   "detail": "9 of 24 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W51",
-   "progress": 0.772,
+   "progress": 0.8,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1033,8 +1030,8 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.493,
-     "progress": 0.86,
+     "current": 0.5,
+     "progress": 1.0,
      "basis": "growth_share_week"
     },
     {
@@ -1294,7 +1291,6 @@
   1920,
   1922,
   1978,
-  1979,
-  1994
+  1979
  ]
 }
