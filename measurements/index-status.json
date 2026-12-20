@@ -1,13 +1,13 @@
 {
   "source": "gsc-url-inspection",
   "site": "sc-domain:shubhagya.com",
-  "generated_at": "2026-12-19T00:29:21Z",
+  "generated_at": "2026-12-20T00:07:58Z",
   "sitemap_url": "https://shubhagya.com/sitemap.xml",
   "git_shallow": false,
   "partial": false,
   "partial_reason": null,
   "quota": {
-    "calls": 237,
+    "calls": 238,
     "limit_per_day": 2000
   },
   "impressions_source": "/tmp/gsc-all.json",
@@ -18,13 +18,13 @@
   "impressions_prev_source": "/tmp/gsc-trend-page.json",
   "note": "base.html, i18n.py and learn_registry.py are excluded from every page's file list on purpose: one edit to any of them would flag all pages. /rashifal* and /panchang* change by data, not by commit, so commit staleness understates them. stale_in_index is null (never false) when it cannot be computed; a not_inspected row has no verdict at all.",
   "counts": {
-    "total": 237,
-    "inspected": 237,
+    "total": 238,
+    "inspected": 238,
     "not_inspected": 0,
     "errors": 0,
-    "indexed": 197,
+    "indexed": 198,
     "not_indexed": 40,
-    "stale": 121,
+    "stale": 173,
     "canonical_mismatch": 0,
     "blocked": 0,
     "unknown": 0
@@ -38,13 +38,24 @@
       ],
       "impressions": 0,
       "impressions_prev": 0,
-      "changed_at": "2026-12-17T00:12:37Z",
+      "changed_at": "2026-12-19T01:02:03Z",
+      "lastCrawlTime": null
+    },
+    {
+      "url": "https://shubhagya.com/learn/dussehra-2027/",
+      "reasons": [
+        "not indexed: URL is unknown to Google",
+        "names 2027: ask before it has impressions"
+      ],
+      "impressions": 0,
+      "impressions_prev": 0,
+      "changed_at": "2026-12-19T05:38:10Z",
       "lastCrawlTime": null
     },
     {
       "url": "https://shubhagya.com/learn/ganesh-chaturthi-2027/",
       "reasons": [
-        "not indexed: Discovered - currently not indexed",
+        "not indexed: URL is unknown to Google",
         "names 2027: ask before it has impressions"
       ],
       "impressions": 0,
@@ -73,17 +84,6 @@
       "impressions": 0,
       "impressions_prev": 0,
       "changed_at": "2026-12-15T18:38:56Z",
-      "lastCrawlTime": null
-    },
-    {
-      "url": "https://shubhagya.com/learn/krishna-janmashtami-2027/",
-      "reasons": [
-        "not indexed: Discovered - currently not indexed",
-        "names 2027: ask before it has impressions"
-      ],
-      "impressions": 0,
-      "impressions_prev": 0,
-      "changed_at": "2026-12-16T13:32:46Z",
       "lastCrawlTime": null
     },
     {
@@ -165,9 +165,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-15T23:51:10Z",
-      "changed_sha": "fc04a8b441225f7cf8595a11f92b659be70eaffa",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T17:33:56Z",
+      "changed_sha": "f7abfd7694480b22db78d0e6e79d616cf8eccb33",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -191,9 +191,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-17T00:12:37Z",
-      "changed_sha": "ea09b497cd642f387ecb16a6805c2f60ca66d5a5",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -217,8 +217,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-17T00:12:37Z",
-      "changed_sha": "ea09b497cd642f387ecb16a6805c2f60ca66d5a5",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -269,9 +269,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-13T15:56:20Z",
-      "changed_sha": "a43abe5b56d02a0ce79b746b4c71292dcc7c430a",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T16:17:45Z",
+      "changed_sha": "a8d15a64763cdfbd563b69b644431e0bf80f5588",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -467,7 +467,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -477,8 +477,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-11-18T21:07:06Z",
-      "changed_sha": "1eb7b4fb2b2296fe1bf89d27e13ddf58ceb89d20",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -503,8 +503,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -634,9 +634,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-05T09:44:10Z",
-      "changed_sha": "285ee9b729559d343598b2f6e20b93176952855e",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T12:06:31Z",
+      "changed_sha": "b482bb1c82f5687e7ea06a3bca122633ee68ef6b",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -661,9 +661,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-05T09:44:10Z",
-      "changed_sha": "285ee9b729559d343598b2f6e20b93176952855e",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T12:06:31Z",
+      "changed_sha": "b482bb1c82f5687e7ea06a3bca122633ee68ef6b",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -688,8 +688,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-05T09:44:10Z",
-      "changed_sha": "285ee9b729559d343598b2f6e20b93176952855e",
+      "changed_at": "2026-12-19T12:06:31Z",
+      "changed_sha": "b482bb1c82f5687e7ea06a3bca122633ee68ef6b",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -715,9 +715,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-05T09:44:10Z",
-      "changed_sha": "285ee9b729559d343598b2f6e20b93176952855e",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T12:06:31Z",
+      "changed_sha": "b482bb1c82f5687e7ea06a3bca122633ee68ef6b",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -742,9 +742,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-05T09:44:10Z",
-      "changed_sha": "285ee9b729559d343598b2f6e20b93176952855e",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T12:06:31Z",
+      "changed_sha": "b482bb1c82f5687e7ea06a3bca122633ee68ef6b",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1227,7 +1227,7 @@
       "status": "inspected",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-10-23T12:30:20Z",
+      "lastCrawlTime": "2026-12-19T12:39:10Z",
       "googleCanonical": "https://shubhagya.com/rashifal/capricorn",
       "userCanonical": "https://shubhagya.com/rashifal/capricorn",
       "robotsTxtState": "ALLOWED",
@@ -1238,7 +1238,7 @@
       "blocked": false,
       "changed_at": "2026-11-18T23:22:43Z",
       "changed_sha": "8c3f4eb27f193b379fe57367c98917e417fec42d",
-      "stale_in_index": true,
+      "stale_in_index": false,
       "stale_reason": null
     },
     {
@@ -1392,9 +1392,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1418,8 +1418,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -1444,9 +1444,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1470,9 +1470,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1496,8 +1496,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1522,9 +1522,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1548,9 +1548,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1574,9 +1574,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1600,9 +1600,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1626,9 +1626,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1652,8 +1652,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1678,9 +1678,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1704,8 +1704,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1730,9 +1730,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1756,8 +1756,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1782,8 +1782,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1797,20 +1797,20 @@
         "src/astro_ai/templates/panchang.html"
       ],
       "status": "inspected",
-      "verdict": "NEUTRAL",
-      "coverageState": "Crawled - currently not indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
       "lastCrawlTime": "2026-12-10T14:50:03Z",
       "googleCanonical": "https://shubhagya.com/panchang/2026-12-05",
       "userCanonical": "https://shubhagya.com/panchang/2026-12-05",
       "robotsTxtState": "ALLOWED",
       "indexingState": "INDEXING_ALLOWED",
       "pageFetchState": "SUCCESSFUL",
-      "not_indexed": true,
+      "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1834,9 +1834,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1860,8 +1860,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1877,7 +1877,7 @@
       "status": "inspected",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-10-20T07:32:06Z",
+      "lastCrawlTime": "2026-12-19T12:11:42Z",
       "googleCanonical": "https://shubhagya.com/panchang/2026-12-08",
       "userCanonical": "https://shubhagya.com/panchang/2026-12-08",
       "robotsTxtState": "ALLOWED",
@@ -1886,9 +1886,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": true,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": false,
       "stale_reason": null
     },
     {
@@ -1912,8 +1912,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1938,8 +1938,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1964,9 +1964,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -1990,8 +1990,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2016,8 +2016,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2042,8 +2042,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2068,8 +2068,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2094,9 +2094,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -2120,9 +2120,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -2137,7 +2137,7 @@
       "status": "inspected",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-11-22T19:10:32Z",
+      "lastCrawlTime": "2026-12-19T04:55:09Z",
       "googleCanonical": "https://shubhagya.com/panchang/2026-12-18",
       "userCanonical": "https://shubhagya.com/panchang/2026-12-18",
       "robotsTxtState": "ALLOWED",
@@ -2146,8 +2146,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2172,9 +2172,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -2198,8 +2198,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2224,9 +2224,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -2250,8 +2250,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2276,8 +2276,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2302,8 +2302,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2328,8 +2328,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2354,9 +2354,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -2380,8 +2380,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2406,8 +2406,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2432,8 +2432,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2458,8 +2458,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2484,9 +2484,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -2510,8 +2510,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2536,8 +2536,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2562,8 +2562,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2588,8 +2588,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -2614,8 +2614,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2640,8 +2640,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2666,9 +2666,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -2692,8 +2692,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2718,8 +2718,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2744,8 +2744,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2770,8 +2770,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2796,8 +2796,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2812,7 +2812,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -2822,8 +2822,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -2848,8 +2848,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2874,9 +2874,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -2900,9 +2900,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -2926,8 +2926,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2952,9 +2952,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -2978,9 +2978,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3004,9 +3004,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3030,9 +3030,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3056,9 +3056,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3082,9 +3082,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3108,9 +3108,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3134,9 +3134,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3160,9 +3160,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3186,9 +3186,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3212,9 +3212,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3238,9 +3238,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3264,9 +3264,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3290,9 +3290,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3316,9 +3316,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3342,9 +3342,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3368,9 +3368,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3394,9 +3394,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3420,9 +3420,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3446,9 +3446,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3472,9 +3472,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3498,9 +3498,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3524,9 +3524,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3550,9 +3550,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3576,9 +3576,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3602,9 +3602,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
-      "stale_in_index": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -3618,7 +3618,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -3628,8 +3628,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -3654,8 +3654,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -3680,8 +3680,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -3706,8 +3706,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-11-23T04:36:21Z",
-      "changed_sha": "d36d8fc304c73961a517917e249c76a5deac19d1",
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -4044,8 +4044,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-17T00:12:37Z",
-      "changed_sha": "ea09b497cd642f387ecb16a6805c2f60ca66d5a5",
+      "changed_at": "2026-12-19T01:02:03Z",
+      "changed_sha": "917e0fa380b42bd3acd319eb23fbcdb8a9e5a380",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -4070,8 +4070,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-12-17T00:12:37Z",
-      "changed_sha": "ea09b497cd642f387ecb16a6805c2f60ca66d5a5",
+      "changed_at": "2026-12-19T01:02:03Z",
+      "changed_sha": "917e0fa380b42bd3acd319eb23fbcdb8a9e5a380",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -4581,7 +4581,7 @@
       "status": "inspected",
       "verdict": "PASS",
       "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-07T20:34:49Z",
+      "lastCrawlTime": "2026-12-19T11:11:45Z",
       "googleCanonical": "https://shubhagya.com/learn/debilitated-sun-career/",
       "userCanonical": "https://shubhagya.com/learn/debilitated-sun-career/",
       "robotsTxtState": "ALLOWED",
@@ -4592,7 +4592,7 @@
       "blocked": false,
       "changed_at": "2026-12-15T18:38:56Z",
       "changed_sha": "dbba79b790d8aa40f6c521e9f5201700f2655250",
-      "stale_in_index": true,
+      "stale_in_index": false,
       "stale_reason": null
     },
     {
@@ -4772,8 +4772,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-15T18:38:56Z",
-      "changed_sha": "dbba79b790d8aa40f6c521e9f5201700f2655250",
+      "changed_at": "2026-12-19T12:06:31Z",
+      "changed_sha": "b482bb1c82f5687e7ea06a3bca122633ee68ef6b",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -6088,7 +6088,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -6244,7 +6244,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -6308,6 +6308,32 @@
       "blocked": false,
       "changed_at": "2026-12-18T13:40:55Z",
       "changed_sha": "9d18448384173e240e88e3b825d3dd743b412a82",
+      "stale_in_index": null,
+      "stale_reason": "never-crawled"
+    },
+    {
+      "url": "https://shubhagya.com/learn/dussehra-2027/",
+      "path": "/learn/dussehra-2027/",
+      "sitemap_priority": 0.7,
+      "impressions": 0,
+      "impressions_prev": 0,
+      "source_files": [
+        "src/astro_ai/templates/learn/dussehra-2027.html"
+      ],
+      "status": "inspected",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null,
+      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "not_indexed": true,
+      "canonical_mismatch": null,
+      "blocked": false,
+      "changed_at": "2026-12-19T05:38:10Z",
+      "changed_sha": "eb60682b33cbb0dee8fc32fc3afba0adb8ea4567",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     }
