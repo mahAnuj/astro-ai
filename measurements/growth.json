@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-20T00:12:42Z",
+ "generated_at": "2026-12-20T02:33:01Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-20",
  "today": {
   "growth": 0,
   "other": 3,
-  "exempt": 2,
+  "exempt": 3,
   "share": 0.0
  },
  "this_week": {
   "growth": 38,
   "other": 41,
-  "exempt": 4,
+  "exempt": 5,
   "share": 0.481
  },
  "this_month": {
   "growth": 73,
   "other": 109,
-  "exempt": 17,
+  "exempt": 18,
   "share": 0.401
  },
  "must_pick_growth": true,
@@ -118,22 +118,35 @@
    "date": "2026-12-20",
    "growth": 0,
    "other": 3,
-   "exempt": 2,
+   "exempt": 3,
    "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 50562283894,
+   "started": "2026-12-20T00:58:47Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 2014,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 50554786628,
    "started": "2026-12-19T23:38:30Z",
    "issue": 1133,
    "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
    "class": "exempt",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2010,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50544522688,
@@ -141,7 +154,7 @@
    "issue": 1133,
    "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
    "class": "exempt",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2010,
    "agents": null
   },
@@ -629,18 +642,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 50351695099,
-   "started": "2026-12-18T17:39:04Z",
-   "issue": 1951,
-   "title": "QA follow-up: minor items from PR #1949",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1954,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -1036,7 +1037,7 @@
    "label": "Today: growth share of build cycles",
    "period": "2026-12-20",
    "progress": 0.0,
-   "detail": "0 of 3 cycles on growth, target 60%, 2 exempt",
+   "detail": "0 of 3 cycles on growth, target 60%, 3 exempt",
    "goals": []
   },
   "weekly": {
@@ -1282,14 +1283,14 @@
      "position": 3.5
     },
     {
-     "query": "7th house lord saturn in 12th house spouse",
-     "impressions": 94,
-     "position": 8.4
-    },
-    {
      "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
      "impressions": 94,
      "position": 39.4
+    },
+    {
+     "query": "7th house lord saturn in 12th house spouse",
+     "impressions": 94,
+     "position": 8.4
     },
     {
      "query": "sun debilitated in which sign",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T00:11:44Z",
+  "generated_at": "2026-12-20T02:32:29Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 143,
@@ -112,7 +112,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-19T08:11:02Z",
+      "updated": "2026-12-20T02:31:57Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -927,7 +927,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-19T23:48:37Z",
+      "updated": "2026-12-20T00:59:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2390,7 +2390,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-20T00:11:44Z",
+    "generated_at": "2026-12-20T02:32:29Z",
     "window_days": 28,
     "open_now": 143,
     "merged_open_hours": 24,
@@ -3787,9 +3787,9 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 60,
+          "merged": 61,
           "median_h": 0.7,
-          "p90_h": 2.9,
+          "p90_h": 2.6,
           "max_h": 55.3,
           "slowest": [
             {
@@ -3897,7 +3897,7 @@
           ]
         },
         "28d": {
-          "merged": 229,
+          "merged": 230,
           "median_h": 0.7,
           "p90_h": 4.8,
           "max_h": 160.3,
@@ -4176,17 +4176,17 @@
         },
         {
           "date": "2026-12-20",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 1,
+          "median_h": 1.6,
+          "max_h": 1.6
         }
       ],
       "open": [
         {
-          "number": 2010,
-          "title": "partial/1133 ops failure markup",
-          "age_h": 0.8,
-          "waiting_on": "merge",
+          "number": 2014,
+          "title": "partial/1133 7a analytics subtabs",
+          "age_h": 0.1,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]
