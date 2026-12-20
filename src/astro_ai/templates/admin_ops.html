@@ -1147,6 +1147,18 @@ body{font-variant-numeric:tabular-nums}
 .fi-m a{color:var(--link)}
 .fi-m a:hover{color:var(--link-hover)}
 .fi-at,.fi-mn{margin-left:8px;font:400 12px/1.4 var(--mono);color:var(--ink-mute)}
+/* issue 2012: at phone width the Note column is the point of the row, so it must not sit past a
+   horizontal scroll. The Bar column is redundant (every figure is also a cell) and is taken out
+   of layout with the .vh technique, never display:none, so its header and cell stay in the
+   accessibility tree; the table loses its desktop minimum width and the Note wraps. */
+@media (max-width:640px){
+  .fi-t:not(.fi-g){min-width:0}
+  .fi-t:not(.fi-g) th:nth-child(4),.fi-t:not(.fi-g) td:nth-child(4){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fi-t:not(.fi-g) td:nth-child(3),.fi-t:not(.fi-g) td.fi-n{white-space:normal}
+  .fi-t:not(.fi-g) th,.fi-t:not(.fi-g) td{padding-right:6px}
+  .fi-t td.fi-note{min-width:0;overflow-wrap:break-word}
+  .fi-t:not(.fi-g) thead th{letter-spacing:0}
+}
 </style>{% endif %}
 {#- Analytics tab: the sub-tab chips, Organic traffic and Analyst verdicts (#1133 slice 7a). Tokens only:
     no literal colour, no new token, no Tailwind class. Its own tab-gated <style>, own prefix `ax-`
@@ -2555,15 +2567,13 @@ body{font-variant-numeric:tabular-nums}
       <p class="sub" role="status"><b>The gate view was not computed.</b> That is not none red.</p>
     {% else %}
       <p class="sub" role="status"><b>{{ G.text }}</b></p>
-      {% if G.open_prs is not none and G.red_prs is not none %}
-      <p class="sub">{{ G.red_prs }} red of {{ G.open_prs }} open PRs.</p>
-      {% endif %}
+      {% if G.summary %}<p class="sub">{{ G.summary }}.</p>{% endif %}
       {% if G.rows %}
       <div class="tscroll" role="region" aria-label="Failing tests on open PRs" tabindex="0"><table class="fi-t fi-g">
         <thead><tr><th scope="col">Test</th><th scope="col">PRs</th></tr></thead>
         <tbody>
         {%- for r in G.rows %}
-          <tr><td>{{ r.test }}</td><td>{% for p in r.prs %}{% if p.url %}<a href="{{ p.url }}">#{{ p.n }}</a>{% else %}#{{ p.n }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}</td></tr>
+          <tr><td>{{ r.test }}</td><td>{% for p in r.prs %}{% if p.url %}<a href="{{ p.url }}">#{{ p.n }}</a>{% else %}#{{ p.n }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}{% if r.more %} <span class="fi-mn">+{{ r.more }} more</span>{% endif %}</td></tr>
         {%- endfor %}
         </tbody>
       </table></div>

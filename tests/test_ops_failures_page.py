@@ -341,7 +341,8 @@ def test_app_errors_at_a_short_window_read_not_charted_with_the_reason_and_the_l
     app = _rows(t)["App error (LLM-backed routes)"]
     assert app["cls"] == "fi-not_charted_at_this_window"
     assert app["cells"][1] == "not charted" and "<svg" not in app["raw"]
-    assert "open window=30 to chart it" in app["cells"][4]
+    assert "counted over the last 7 days in App health; not charted at this window." in app["cells"][4]
+    assert "open window=30" not in app["cells"][4]                       # the reason carries no instruction (#2012)
     assert 'href="?tab=monitoring&amp;window=30"' in app["raw"] and "open the longest window" in app["cells"][4]
     assert "fi-app" not in t                                             # no cluster, no number
 
@@ -592,3 +593,35 @@ def test_every_list_at_its_cap_still_fits_under_the_overview_ceiling(tmp_path, m
     assert len(re.findall(r"<tr><td>", _section(t.decode(), "failures-gate"))) == ops_failures.MAX_GATE_ROWS
     assert len(t) <= ops_tabs.OVERVIEW_MAX_BYTES, len(t)
     assert len(sec.encode()) < 200_000
+
+
+def test_the_gate_prints_the_summary_and_caps_a_row_with_a_plus_n_more_count(tmp_path, monkeypatch, seen):
+    """#2012: the red/open sentence comes whole from the module (singular and plural), and a test
+    that fails on 59 PRs lists 25 of them and says how many it left out, never silently."""
+    gate = dict(GATE, open_prs=1, red_prs=[7], by_test=[{"test": "tests/test_a.py::t1", "prs": [7]}])
+    _serve(tmp_path, monkeypatch, gate=gate)
+    sec = _section(_get("?tab=monitoring").text, "failures-gate")
+    assert "1 red of 1 open PR." in _flat(sec) and "open PRs." not in _flat(sec).replace("on open PRs", "")
+    assert "more</span>" not in sec
+    gate = dict(GATE, open_prs=59, red_prs=list(range(1, 60)),
+                by_test=[{"test": "tests/test_a.py::t1", "prs": list(range(1, 60))}])
+    _serve(tmp_path, monkeypatch, gate=gate)
+    sec = _section(_get("?tab=monitoring").text, "failures-gate")
+    assert "59 red of 59 open PRs." in _flat(sec)
+    assert sec.count("<a href=") == ops_failures.MAX_GATE_PRS
+    assert f"+{59 - ops_failures.MAX_GATE_PRS} more" in sec
+    assert "30-day" not in _flat(sec) and "30 days" not in _flat(sec)
+
+
+def test_the_phone_rule_takes_the_bar_column_out_of_layout_without_display_none(tmp_path, monkeypatch, seen):
+    """#2012: the Note column must be readable at 375px. The Bar column leaves layout by the .vh
+    technique (header and cell stay in the accessibility tree), never display:none. The rendered
+    fit is measured in a browser, not here: no test of this file can see a layout."""
+    _serve(tmp_path, monkeypatch)
+    css = next(s for s in re.findall(r"<style>(.*?)</style>", _get("?tab=monitoring").text, re.S) if ".fi-t{" in s)
+    m = re.search(r"@media \(max-width:\d+px\)\{(.*?)\n\}", css, re.S)
+    assert m, "no phone rule in the fi- block"
+    rule = m.group(1)
+    assert "nth-child(4)" in rule and "clip:rect(0 0 0 0)" in rule and "min-width:0" in rule
+    assert "display:none" not in rule and "visibility:hidden" not in rule
+    assert "<th scope=\"col\">Bar</th>" in _get("?tab=monitoring").text     # the header is still in the DOM
