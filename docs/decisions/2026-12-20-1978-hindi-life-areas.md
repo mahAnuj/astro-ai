@@ -24,9 +24,10 @@ frame the Hindi does carry is a sentence a test can parse strictly. The empty bl
 
 **What changed on the page.** One new h2, three intro paragraphs, a six-line key with the Marriage count as digits ("12 में से 6"),
 and twelve `<h3>` (no id) each followed by a closed `<details class="mb-2">` fold with one fixed caveat and six `<h4>` + `<p>` blocks.
-The twelve `<tr id>` rows stay the only anchors (`test_hindi_row_ids_are_the_twelve_slugs_each_on_its_own_row`). The caveat names
-Saturn, Rahu **and Ketu** in the 6th as table-favourable because `RAHU_FAVOURABLE` is the nodes' list and covers Ketu as well, and
-because the 6th is an upachaya (`knowledge/houses.md`).
+The twelve `<tr id>` rows stay the only anchors (`test_hindi_row_ids_are_the_twelve_slugs_each_on_its_own_row`). The caveat is the
+English one and nothing more. QA (2026-12-20) failed an earlier draft that added "Saturn, Rahu and Ketu are table-favourable in the 6th
+because the 6th is an upachaya": no ruling, no English counterpart, no source for the reason, and `houses.md` lists the 10th as an
+upachaya too while the table counts those planets unfavourable there. It was removed, and a test pins its absence.
 
 **The empty-block total is 19, not 20.** The #2019 item 2 note and the plan both said 20. `_AUDITOR_EMPTY`'s own per-area sets
 are 3 (Career) + 2 (Money) + 6 (Marriage) + 3 (Health) + 2 (Family) + 3 (Luck) = 19, and the Hindi page agrees with both the sky
@@ -55,11 +56,10 @@ and key lines (exact strings stripped with asserted counts, no ban loosened); an
 **Tokens and cost.** 0 per request, 0 per day: static HTML, no Groq call, no GCS read, no ephemeris call at runtime.
 
 corpus: n/a for new rules; the translation adds no astrological claim beyond `2026-12-20-1978-rashifal-life-areas.md` (houses.md, the 1st to 11th House sections and Rao 7.2; vedic_reference.md section 2A, Raman Ch. XII)
-corpus: src/astro_ai/knowledge/houses.md, "upachaya" for the 6th (why Saturn, Rahu and Ketu are table-favourable there)
 
 The `data/` books were ABSENT on the runner, so nothing here was checked against Raman or Rao directly, and no absence claim is made about any book.
 
 **Risks, stated.** The Hindi grammar has not been read by a native speaker: UNREVIEWED in the test file now lists अनुकूल नहीं, आधुनिक प्रचलन,
-the FAQ phrases, शरीर, माता, पूर्वपुण्य, व्यवसाय and उपचय, and the new sentence frames are built from repo words but are new
+the FAQ phrases, शरीर, माता, पूर्वपुण्य and व्यवसाय, and the new sentence frames are built from repo words but are new
 sentences; a review issue (the #2007 precedent) is owed. Nineteen of the 72 blocks are the repeated "nothing to report" sentence
 (#2019 item 2). Whether Google weights closed `<details>` text is undetermined.

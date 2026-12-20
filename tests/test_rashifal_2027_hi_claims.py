@@ -33,7 +33,7 @@ entry dates and the mean-node sentence are English-only, because this file has n
 and `_hi_areas_html`). Each Hindi block is a strict SUBSET of the English block it translates: the same houses,
 verdicts and date windows, in fixed sentence frames; the English "X are in neither the 10th nor the 6th" sentence is
 not carried. The gloss words come from the astro-auditor's ruling (`_HI_GLOSS`); `career` has no Hindi gloss because
-करियर is on `_HI_BANNED`. Five terms have no precedent in i18n (UNREVIEWED): शरीर, माता, पूर्वपुण्य, व्यवसाय, उपचय.
+करियर is on `_HI_BANNED`. Four terms have no precedent in i18n (UNREVIEWED): शरीर, माता, पूर्वपुण्य, व्यवसाय.
 The sentence frames are new sentences built from repo words: same native review.
 
 The Hindi numerals are the Latin digits the repo's own Hindi uses ("7.5 वर्ष", "भाव 12"). Lahiri, IST and
@@ -113,17 +113,16 @@ HI = {
     "moon sign defined": "वह राशि है जिसमें जन्म के समय चंद्रमा था",
     "true node clause": "जो इस साइट की कुंडलियों में लिया जाता है",
     # #1978, the life-area blocks. The words below WITH a precedent are pinned in the vocabulary test; the five
-    # without one (astro-auditor ruling on the Hindi gloss, plus उपचय in the caveat) are UNREVIEWED.
+    # without one (astro-auditor ruling on the Hindi gloss) are UNREVIEWED.
     "or": "या",                        # i18n has it as a whole word
     "profession": "व्यवसाय",            # NO precedent as a whole word (UNREVIEWED); the label and the 10th-house gloss
     "body": "शरीर",                    # NO precedent (UNREVIEWED)
     "mother": "माता",                  # NO precedent (UNREVIEWED)
     "purva punya": "पूर्वपुण्य",         # NO precedent (UNREVIEWED)
-    "upachaya": "उपचय",                # NO precedent (UNREVIEWED); the caveat's reason the 6th is table-favourable
 }
 UNREVIEWED = ("अनुकूल नहीं", "आधुनिक प्रचलन", HI["faq heading"], HI["faq q1"], HI["faq q2"], HI["faq q3"],
               HI["counted from moon"], HI["moon sign defined"], HI["true node clause"],
-              HI["profession"], HI["body"], HI["mother"], HI["purva punya"], HI["upachaya"])
+              HI["profession"], HI["body"], HI["mother"], HI["purva punya"])
 _MODERN_HI = {8: HI["Ashtama Shani"], 4: HI["Kantaka Shani"]}
 
 
@@ -235,10 +234,9 @@ _HI_GLOSS = {"profession": HI["profession"], "karma": "कर्म", "service":
              "gains": "लाभ", "marriage": "विवाह", "body": HI["body"], "health": "स्वास्थ्य", "family": "परिवार",
              "speech": "वाणी", "mother": HI["mother"], "fortune": "भाग्य", "purva punya": HI["purva punya"]}
 _HI_GLOSS_DROPPED = ("career",)
-# Typed once. The 6th is "an upachaya" in knowledge/houses.md (3, 6, 10, 11); the table (and this page's own text)
-# counts Saturn, Rahu and Ketu favourable in the 3rd, 6th and 11th.
-_HI_UPACHAYA = (f"शनि, राहु और केतु भाव 6 में तालिका के अनुसार अनुकूल हैं, क्योंकि भाव 6 {HI['upachaya']} भाव है।")
-_HI_CAVEAT = f"नीचे का हर आकलन शास्त्रीय तालिका द्वारा ग्रह के भाव का आकलन है, उस क्षेत्र के बारे में कथन नहीं। {_HI_UPACHAYA}"
+# Typed once. It is the English caveat and nothing more: QA 2026-12-20 failed a clause giving a REASON the table
+# rates the 6th favourable (an upachaya), which the ruling, the English page and the table itself do not carry.
+_HI_CAVEAT = "नीचे का हर आकलन शास्त्रीय तालिका द्वारा ग्रह के भाव का आकलन है, उस क्षेत्र के बारे में कथन नहीं।"
 _HI_SUMMARY = "छह जीवन क्षेत्र"
 _HI_H2 = "जीवन के छह क्षेत्र, चंद्र राशि से पढ़े गए"
 _HI_INTRO = (
@@ -246,7 +244,7 @@ _HI_INTRO = (
     "गिने जाते हैं, कुंडली के लग्न से नहीं।",
     "हर खंड में बताया गया है कि 2027 में शनि, गुरु, राहु और केतु में से कौन उस भाव में है, किस तारीख़ को "
     "बदलता है, और शास्त्रीय गोचर तालिका उस स्थिति को क्या गिनती है।",
-    f"तालिका ग्रह के भाव का आकलन करती है, क्षेत्र का नहीं, और किसी घटना का वर्णन नहीं करती। {_HI_UPACHAYA}",
+    "तालिका ग्रह के भाव का आकलन करती है, क्षेत्र का नहीं, और किसी घटना का वर्णन नहीं करती।",
 )
 _HI_H3_CLASS = "font-marcellus text-xl text-bhagya-ink mt-4 mb-1"
 _HI_H4_CLASS = "font-semibold text-bhagya-ink mt-4 mb-1"
@@ -453,7 +451,7 @@ def test_every_hindi_term_is_the_repos_own():
     # a phrase is either the repo's or declared unreviewed: nothing else may be new
     assert set(UNREVIEWED) == {HI["unfavourable"], HI["modern usage"], HI["faq heading"], HI["faq q1"], HI["faq q2"],
                                HI["faq q3"], HI["counted from moon"], HI["moon sign defined"], HI["true node clause"],
-                               HI["profession"], HI["body"], HI["mother"], HI["purva punya"], HI["upachaya"]}
+                               HI["profession"], HI["body"], HI["mother"], HI["purva punya"]}
     # #1978: the other life-area words are the repo's own, as whole words (धन is not a hit inside धनु)
     for word in (HI["or"], "धन", "कर्म", "सेवा", "आय", "लाभ", "विवाह", "साझेदारी", "परिवार", "वाणी", "भाग्य", "स्वास्थ्य"):
         assert any(re.search(rf"(?<![ऀ-ॿ]){word}(?![ऀ-ॿ])", v) for v in _all_hindi_strings()), word
@@ -1094,10 +1092,8 @@ def test_hindi_area_fixed_strings_appear_exactly_as_often_as_they_should(client)
     assert text.count(_T_EMPTY_TRACKS) == 19, "the 'only these four planets' sentence is the nineteen empty blocks, no more"
     marriage = "विवाह और साझेदारी के लिए केवल भाव 7 गिना गया है"
     assert text.count(marriage) == 1 and text.count("उन्हें किसी दूसरे भाव से नहीं भरा गया है") == 1
-    # the upachaya reason is the caveat's: once per fold plus once in the third intro paragraph
-    assert text.count(_HI_UPACHAYA) == 13
-    # Ketu is named beside Saturn and Rahu because the table's list for the nodes covers both (RAHU_FAVOURABLE)
-    assert RAHU_FAVOURABLE == SATURN_FAVOURABLE and "केतु" in _HI_UPACHAYA
+    # no reason is given for any verdict: the table's house list is the whole claim (QA 2026-12-20)
+    assert "उपचय" not in text
 
 
 _HI_AREA_STRINGS = {s: 12 for s in _T_HEADINGS}

@@ -24,8 +24,7 @@ _WORDS = "test_no_area_or_gloss_word_in_any_hindi_per_sign_paragraph_or_elsewher
 _BARRED = "test_no_barred_hindi_wording_in_the_life_area_section"
 _WORDING = "test_hindi_wording_no_luck_remedy_career_or_auspiciousness_stem"
 
-_CAVEAT = ("नीचे का हर आकलन शास्त्रीय तालिका द्वारा ग्रह के भाव का आकलन है, उस क्षेत्र के बारे में कथन नहीं। "
-           "शनि, राहु और केतु भाव 6 में तालिका के अनुसार अनुकूल हैं, क्योंकि भाव 6 उपचय भाव है।")
+_CAVEAT = ("नीचे का हर आकलन शास्त्रीय तालिका द्वारा ग्रह के भाव का आकलन है, उस क्षेत्र के बारे में कथन नहीं।")
 _SUMMARY = '<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">छह जीवन क्षेत्र</summary>\n'
 _H3_ARIES = '<h3 class="font-marcellus text-xl text-bhagya-ink mt-4 mb-1">मेष राशि</h3>'
 _H4 = '<h4 class="font-semibold text-bhagya-ink mt-4 mb-1">'
