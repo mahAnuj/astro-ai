@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T15:24:16Z",
+ "generated_at": "2026-12-20T17:44:19Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -206,7 +206,7 @@
    {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-design.yml, agent-research.yml, pr-gates.yml, verify-production.yml: last run failed",
+    "title": "agent-design.yml, agent-research.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    }
@@ -679,11 +679,10 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 13,
+  "comments": 12,
   "reasons": {
    "already delivered": 9,
    "other": 2,
-   "needs the owner": 1,
    "fails the evidence check": 1
   },
   "by_issue": []
