@@ -237,6 +237,16 @@ MUTATIONS = [
     ("GNU-only `\\?` in a sed basic regex (probe)", PROBE,
      lambda t: probe("sed 's/a\\?b/X/' f"),
      [PROBE, "[gnu-regex]", "sed"]),
+    # ---- #2038: quote-aware last-command, here-string and sed -i clusters ----
+    ("a quoted `||` is not an OR list: `[ x ] && echo \"a || b\"` (probe)", PROBE,
+     lambda t: probe('[ x ] && echo "a || b"'),
+     [PROBE, "[last-command]", "LAST command"]),
+    ("a leading `!` does not hide the test: `! [ x ] && y` (probe)", PROBE,
+     lambda t: probe("! [ x ] && y"),
+     [PROBE, "[last-command]", "LAST command"]),
+    ("`sed -iE` is in-place with suffix E, still a BRE (probe)", PROBE,
+     lambda t: probe("sed -iE 's/a\\+/b/' f"),
+     [PROBE, "[gnu-regex]", "sed"]),
     # Skipping heredoc bodies must not blind check 1: GitHub interpolates there.
     ("a self-reference INSIDE a heredoc body still fails (probe)", PROBE,
      lambda t: probe(f"cat <<EOF\nvalue {SELF}\nEOF"),
@@ -262,6 +272,9 @@ PROBE_CONTROLS = [
     ("the same with a quoted delimiter",
      f"cat <<'EOF'\ndon't do it\nEOF\n# {SELF} is empty here"),
     ("a <<< here-string is not a heredoc", f'cat <<<"x"\n# don\'t spell {SELF}'),
+    ("`[ x ] && y; echo done` ends on echo", "[ x ] && y; echo done"),
+    ("a backgrounded `[ x ] && y &` exits 0", "[ x ] && y &"),
+    ("a here-string is data, not the grep pattern", 'grep -q a <<<"x\\+"'),
     ("`<<` in arithmetic is not a heredoc", f"x=$((1 << 2))\n# don't spell {SELF}"),
 ]
 

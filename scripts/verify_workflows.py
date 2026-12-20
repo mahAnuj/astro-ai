@@ -82,11 +82,22 @@ WHAT IT DOES NOT CATCH, stated plainly
    multi-line quoted string whose line happens not to start at a command
    position.
  * A `${{ }}` expression read through `steps['x']` index syntax.
- * Check 6: a `[ ] && x` that is the last line of a final `if`/`for`/`{ }` /
-   function body, or the last line inside a multi-line `[ ] && {` group.
+ * Check 6: only the LAST logical line is read, then only its last `;`/`&`
+   list (#2038). So a `[ ] && x` that is the last line of a final
+   `if`/`for`/`{ }` / function body, or inside a multi-line `[ ] && {` group, or
+   inside a multi-line quoted string, is invisible; so is a hazard behind
+   `if`/`case`, or after an `&&` from a non-test first word (`a && [ x ] && y`).
+   `[ x ] && cat <<EOF` is invisible too: the last line is the delimiter. Since
+   #2038 a leading `!` is skipped, `[ x ] && y; echo done` and a backgrounded
+   `[ x ] && y &` are NOT flagged, and `a; [ x ] && y` IS (it is a real hazard).
  * Check 7: `\+` inside a multi-line quoted script or shell held in an env
    value; `\+` inside a `[\+]` bracket expression or a sed REPLACEMENT (a false
    positive -- reword with `[+]`); `\|` alternation; a pattern in a variable.
+   A here-string is dropped before the flags are read (#2038), as one word or
+   one quoted span: `<<<$(a b)` splits on the space and is not covered. For sed,
+   a cluster is cut at its first `i` (GNU: `-iE` is in-place with suffix `E`),
+   so a `-e`-clustered script (`-ne 's/a\+/b/p'`) is not parsed, and a `sed`
+   inside `$(...)` is only as good as command-position detection.
  * Heredocs: a delimiter built from a variable (`<<$X`), mid-word quoting
    (`<<E'O'F`), and a body line that ends in a backslash. An unterminated
    heredoc is read to the end of the block, as bash reads it.
@@ -353,6 +364,23 @@ ERE_SHORT = {"sed": set("Er"), "grep": set("EPF")}
 ERE_LONG = {"--regexp-extended", "--extended-regexp", "--perl-regexp", "--fixed-strings"}
 
 
+# A here-string is DATA fed to stdin, never the pattern (#2038). The whole span
+# goes, because `<<<"x y\+"` would otherwise split into two tokens. An
+# unterminated quote falls through to `\S+`. Alternatives are disjoint: linear.
+HERE_STRING = re.compile(r"""<<<\s*(?:"(?:[^"\\]|\\.)*"|'[^']*'|\S+)""")
+
+
+def _flag_letters(cmd: str, tok: str) -> str:
+    """Flag letters of a `-xyz` cluster that are flags in their own right.
+
+    GNU sed reads the rest of a cluster after `-i` as the in-place SUFFIX, so
+    `sed -iE` is `-i` with suffix `E` (BRE) while `sed -Ei` is ERE (#2038).
+    grep has no such option: its `-i` is ignore-case and the cluster goes on.
+    """
+    letters = tok[1:]
+    return letters.split("i", 1)[0] if cmd == "sed" else letters
+
+
 def gnu_regex_calls(run_clean: str) -> list[tuple[int, str, str]]:
     """(0-based line, command, token) for each sed/grep BRE pattern using `\\+` / `\\?`.
 
@@ -364,9 +392,9 @@ def gnu_regex_calls(run_clean: str) -> list[tuple[int, str, str]]:
             if not at_command_position(line[: m.start()]):
                 continue
             cmd = m.group(1)
-            toks = command_args(line[m.end():])
+            toks = command_args(HERE_STRING.sub(" ", line[m.end():]))
             if any(t in ERE_LONG or (re.fullmatch(r"-[A-Za-z0-9]+", t)
-                                     and ERE_SHORT[cmd] & set(t[1:])) for t in toks):
+                                     and ERE_SHORT[cmd] & set(_flag_letters(cmd, t))) for t in toks):
                 continue
             bad = next((t for t in toks if not t.startswith("-") and GNU_ESCAPE.search(t)), None)
             if bad is not None:
@@ -871,6 +899,48 @@ def check_interpolation(name: str, text: str, doc: dict, rep: Report) -> None:
 TEST_WORDS = ("[", "[[", "test")
 
 
+def _top_level_lists(line: str) -> list[tuple[int, int, str]]:
+    """(start, end, op) for each UNQUOTED operator at nesting depth 0 in one logical line.
+
+    ops are `;`, a lone `&`, `&&` and `||`. Quotes, backslashes and (/{ nesting
+    are tracked, so `"a || b"`, `{ a; b; }` and `$(a; b)` hide theirs; depth is
+    floored at 0 so a stray `)` or `}` cannot turn the scan off. A `&` that is
+    part of a redirect (`2>&1`, `>&2`, `<&3`, `&>f`, `|&`) is not an operator.
+    Backticks are read as a quote: a `;` inside one is not at the top level.
+    """
+    ops: list[tuple[int, int, str]] = []
+    quote: str | None = None
+    depth, i, n = 0, 0, len(line)
+    while i < n:
+        c = line[i]
+        if quote == "'":
+            if c == "'":
+                quote = None
+        elif quote in ('"', "`"):
+            if c == "\\" and i + 1 < n:
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c == "\\" and i + 1 < n:
+            i += 1
+        elif c in "'\"`":
+            quote = c
+        elif c in "({":
+            depth += 1
+        elif c in ")}":
+            depth = max(0, depth - 1)
+        elif depth == 0:
+            if c == ";":
+                ops.append((i, i + 1, ";"))
+            elif line.startswith("&&", i) or line.startswith("||", i):
+                ops.append((i, i + 2, line[i:i + 2]))
+                i += 1
+            elif c == "&" and not (line[i + 1:i + 2] == ">" or line[i - 1:i] in ("<", ">", "|") and i > 0):
+                ops.append((i, i + 1, "&"))
+        i += 1
+    return ops
+
+
 def last_command_hazard(run_clean: str) -> int | None:
     """0-based line of a final `[ test ] && action` with nothing after it, else None.
 
@@ -880,6 +950,12 @@ def last_command_hazard(run_clean: str) -> int | None:
     a failure inside an `&&` list is exempt from errexit and is then the
     script's own status). #317. Comments are already stripped, so a trailing
     comment line does not hide it. Not caught: see the docstring.
+
+    "Last command" is the last `;`/`&`-separated list on the last line, read at
+    nesting depth 0 and outside quotes (#2038): `[ x ] && y; echo done` ends on
+    `echo`, and `[ x ] && y &` is backgrounded (status 0), so neither is flagged;
+    `[ x ] && echo "a || b"` has no real `||`, and `! [ x ] && y` still fails.
+    A trailing `;` is dropped, as the shell does, so `[ x ] && y;` is flagged.
     """
     last = None
     for start, line in logical_lines(run_clean):
@@ -888,10 +964,23 @@ def last_command_hazard(run_clean: str) -> int | None:
     if last is None:
         return None
     start, line = last
-    words = line.split()
-    if words[0] not in TEST_WORDS or "&&" not in line:
+    ops = _top_level_lists(line)
+    seps = [o for o in ops if o[2] in (";", "&")]
+    end = len(line)
+    while seps and not line[seps[-1][1]:end].strip():
+        if seps[-1][2] == "&":
+            return None   # backgrounded: the step's status is not this list's
+        end = seps.pop()[0]
+    begin = seps[-1][1] if seps else 0
+    words = line[begin:end].split()
+    while words and words[0] == "!":
+        words.pop(0)
+    if not words or words[0] not in TEST_WORDS:
         return None
-    if "||" in line[line.rindex("&&"):]:
+    ands = [o for o in ops if o[2] == "&&" and begin <= o[0] < end]
+    if not ands:
+        return None
+    if any(o[2] == "||" and ands[-1][0] < o[0] < end for o in ops):
         return None
     return start
 

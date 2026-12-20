@@ -72,3 +72,65 @@ def test_gnu_regex_flags_bre_escapes_and_spares_the_near_misses():
     assert not _gnu("# GNU sed needs \\+\necho hi\n")
     assert not _gnu("echo hi # not \\+ here\n")
     assert not _gnu('echo "GNU sed needs \\+"\n')
+
+
+# ---- #2038: edge cases in the last-command and gnu-regex checks ------------
+
+
+def _hazard(text: str):
+    return vw.last_command_hazard(vw.strip_shell_comments(text + "\n"))
+
+
+def test_last_command_ignores_a_list_that_does_not_end_the_step():
+    # The last command is `echo`, or the list is backgrounded (status 0).
+    assert _hazard("[ x ] && y; echo done") is None
+    assert _hazard("[ x ] && y &") is None
+    assert _hazard("[ x ] && y & z") is None
+    assert _hazard("[ x ] && y || true") is None
+
+
+def test_last_command_reads_quotes_not_text_for_the_or():
+    # `||` inside a quoted string is not an OR list.
+    assert _hazard('[ x ] && echo "a || b"') == 0
+    assert _hazard("[ x ] && echo 'a || b'") == 0
+    assert _hazard('[ x ] && echo "a; b"') == 0
+    assert _hazard("! [ x ] && y") == 0
+    assert _hazard("! ! [ x ] && y") == 0
+
+
+def test_last_command_still_flags_every_shape_it_flagged_before():
+    for text in ("[ x ] && y;", "[ x ] && { a; b; }", "[ x ] && (a; b)",
+                 "[ x ] && y 2>&1", "[ x ] && y | tee f", "[ x ] && echo y >&2",
+                 "[ x ] && y &>/dev/null", "[ x ] && echo $(a; b)", "[ x ] && y )",
+                 "[[ -n \"$x\" ]] && echo y", 'test -n "$x" && echo y', "[ x ] && y; # c"):
+        assert _hazard(text) == 0, text
+    # Deliberately stricter than before: the last list is the test list.
+    assert _hazard("a; [ x ] && y") == 0
+    assert _hazard("[ x ] && { a || b; }") == 0
+    assert _hazard("echo w\n[ x ] && y") == 1
+
+
+def test_last_command_heredoc_body_is_not_a_last_command():
+    # The last line is the delimiter, so a `[ x ] && y` body line stays invisible
+    # (a stated limit, not a claim): pin that it does not become a false hit.
+    assert _hazard("cat <<EOF\n[ x ] && y\nEOF") is None
+    # A `<<<` here-string in a stripped block: the last command is still read.
+    assert _hazard('read v <<<"a # b"\n[ x ] && y') == 1
+    assert _hazard('[ x ] && y <<<"a; b"') == 0
+
+
+def test_gnu_regex_here_string_is_data_not_the_pattern():
+    assert not _gnu('grep -q a <<<"x\\+"\n')
+    assert not _gnu("grep -q a <<< 'x y\\+'\n")
+    assert not _gnu('grep -q a <<<"x y\\+"\n')
+    assert _gnu("grep 'a\\+' <<<\"x\"\n")
+    assert _gnu("grep <<<\"x\" 'a\\+'\n")
+
+
+def test_gnu_regex_sed_cluster_stops_at_in_place_flag():
+    assert _gnu("sed -iE 's/a\\+/b/' f\n")          # in-place, suffix `E`: still BRE
+    assert _gnu("sed -i.bak 's/a\\+/b/' f\n")
+    assert not _gnu("sed -Ei 's/a\\+/b/' f\n")      # E comes before i: ERE
+    assert not _gnu("sed -i -E 's/a\\+/b/' f\n")
+    assert not _gnu("sed -nE 's/a\\+/b/p' f\n")
+    assert not _gnu("grep -iE 'a\\+' f\n")          # grep -i is ignore-case, not in-place
