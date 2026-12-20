@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-20T17:36:19Z",
+ "generated_at": "2026-12-20T19:54:10Z",
  "target": 0.6,
- "week": "2026-W51",
- "today_date": "2026-12-20",
+ "week": "2026-W52",
+ "today_date": "2026-12-21",
  "today": {
-  "growth": 8,
-  "other": 9,
-  "exempt": 4,
-  "share": 0.471
+  "growth": 0,
+  "other": 1,
+  "exempt": 0,
+  "share": 0.0
  },
  "this_week": {
-  "growth": 46,
-  "other": 47,
-  "exempt": 6,
-  "share": 0.495
+  "growth": 0,
+  "other": 1,
+  "exempt": 0,
+  "share": 0.0
  },
  "this_month": {
-  "growth": 78,
-  "other": 118,
+  "growth": 79,
+  "other": 120,
   "exempt": 19,
-  "share": 0.398
+  "share": 0.397
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-07",
-   "growth": 0,
-   "other": 0,
-   "exempt": 0,
-   "share": null
-  },
   {
    "date": "2026-12-08",
    "growth": 0,
@@ -116,27 +109,68 @@
   },
   {
    "date": "2026-12-20",
-   "growth": 8,
-   "other": 9,
+   "growth": 9,
+   "other": 10,
    "exempt": 4,
-   "share": 0.471
+   "share": 0.474
+  },
+  {
+   "date": "2026-12-21",
+   "growth": 0,
+   "other": 1,
+   "exempt": 0,
+   "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 50666330983,
+   "started": "2026-12-20T18:57:20Z",
+   "issue": 317,
+   "title": "[INFRA] Harden verify_workflows.py: two missing checks and a heredoc false positive",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2036,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 50660029534,
+   "started": "2026-12-20T17:58:54Z",
+   "issue": 1636,
+   "title": "seo: indexing \u2014 vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2034,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 50657802016,
+   "started": "2026-12-20T17:37:38Z",
+   "issue": 390,
+   "title": "_walk's non-greedy extraction can lift an unterminated fragment, and two negative tests then pass against code that never ran",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2029,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 50647093124,
    "started": "2026-12-20T15:58:03Z",
    "issue": 1636,
    "title": "seo: indexing \u2014 vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2034,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 50645043683,
@@ -160,11 +194,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 2032,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 50629626118,
@@ -172,7 +202,7 @@
    "issue": 390,
    "title": "_walk's non-greedy extraction can lift an unterminated fragment, and two negative tests then pass against code that never ran",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2029,
    "agents": null
   },
@@ -591,153 +621,115 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 50444496555,
-   "started": "2026-12-19T04:39:52Z",
-   "issue": 1979,
-   "title": "seo: rank audit follow-ups: Rashifal 2027 deep links, links from gochar-2026/sade-sati, Hindi FAQ, long titles, og:image, image sizes",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1982,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50443765908,
-   "started": "2026-12-19T04:31:51Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1980,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 50430786843,
-   "started": "2026-12-19T02:18:37Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1980,
-   "agents": null
   }
  ],
  "goals": {
   "issue": 1246,
   "levels": {
    "weekly": {
-    "period": "2026-W51",
+    "period": "2026-W52",
     "current": {
-     "week": "2026-W51",
+     "week": "2026-W52",
      "goals": [
       {
        "id": "g1",
-       "goal": "Hold build cycles on growth",
+       "goal": "Reach the growth floor",
        "metric": "growth share this week",
        "metric_key": "growth_share_week",
-       "baseline": 0.45,
-       "target": 0.5,
+       "baseline": 0.495,
+       "target": 0.6,
        "issues": []
       },
       {
        "id": "g2",
-       "goal": "Grow search clicks toward the month's 600",
+       "goal": "Grow search clicks",
        "metric": "GSC clicks, 28 days",
        "metric_key": "gsc_clicks_28d",
-       "baseline": 551,
-       "target": 590,
+       "baseline": 609,
+       "target": 640,
        "issues": [
-        1749,
-        1714
+        1636,
+        1978
        ]
       },
       {
        "id": "g3",
-       "goal": "Reach the month's impressions goal",
+       "goal": "Grow impressions",
        "metric": "GSC impressions, 28 days",
        "metric_key": "gsc_impressions_28d",
-       "baseline": 40988,
-       "target": 42000,
+       "baseline": 46626,
+       "target": 49000,
        "issues": [
         1636,
-        1714,
-        1749
+        1978,
+        1979
        ]
       },
       {
        "id": "g4",
-       "goal": "Grow new visitors toward the month's 1,000",
+       "goal": "Grow new visitors",
        "metric": "GA4 new users, 28 days",
        "metric_key": "ga4_new_users_28d",
-       "baseline": 905,
-       "target": 960,
+       "baseline": 1041,
+       "target": 1100,
        "issues": [
-        1749,
-        1714
+        1978,
+        1979
        ]
       },
       {
        "id": "g5",
-       "goal": "Date the next festival pages before the festival",
-       "metric": "share of #1749, #1714 closed",
+       "goal": "Finish the Rashifal 2027 follow-ups",
+       "metric": "share of #1978, #1979 closed",
        "baseline": 0,
        "target": 0.5,
        "issues": [
-        1749,
-        1714
+        1978,
+        1979
        ]
       }
      ],
-     "direction": "W50 met all five goals but the supply of growth issues is thin: #1749 is the only one passing every gate, #1107 is delivered-but-open (do not pick it; /prioritise closes it), #1791 was diagnosed with nothing to restore, and #1636 needs a Search Console request the loop cannot make. project-manager takes the next #1749 slice (Gita Jayanti falls on 20 Dec, so its page must be live before then) and every page cites knowledge/*.md or states the almanac reckoning. seo-growth files new band-page issues from gsc-band.json (88 pages at 6-20, 28,489 impressions), starting with /learn/sade-sati/ (position 11.9) and the CTR gap on /learn/gochar-2026-planetary-transits/ (0.44% at position 4.0). When no growth issue is eligible the best other issue is built, never nothing. No goal requires an astrological claim.",
-     "at": "2026-12-14T05:48:31Z",
+     "direction": "W51 reached 0.495 against 0.50 and the outcome metrics all beat their targets; the miss is pick order on 12-18 and 12-19. Growth first: #1978 and #1979 slices, #1636 indexing links to the 15 Jan pages, and on 12-21 the #1749 Onam 2027 slice if the analyst's index read allows. If no eligible growth issue exists, the best other item is built, never a stand-down. seo-growth files 6-20 band page issues from gsc-band.json and a CTR title test for gochar-2026 so supply is not one issue. No goal requires an astrological claim.",
+     "at": "2026-12-20T19:27:36Z",
      "by": "github-actions[bot]"
     },
     "previous_score": {
-     "week": "2026-W50",
+     "week": "2026-W51",
      "results": [
       {
        "id": "g1",
-       "status": "met",
-       "actual": 0.45,
-       "why": "27 growth vs 33 other cycles Mon 7 - Sun 13 Dec (growth.json days; 4 more exempt), target 0.40; best day 12-13 at 0.778; still under the 0.60 floor"
+       "status": "partial",
+       "actual": 0.495,
+       "why": "growth.json days Mon 14 - Sun 20 Dec: 46 growth vs 47 other cycles (6 exempt), target 0.50; best days 12-17 (1.0) and 12-15 (0.833), worst 12-18 (0.308) and 12-19 (0.40, 12 growth vs 18 other); under the 0.60 floor"
       },
       {
        "id": "g2",
        "status": "met",
-       "actual": 551,
-       "why": "GSC clicks 28d 551 vs 550 target (baseline 512), growth.json metrics; a margin of one click"
+       "actual": 609,
+       "why": "GSC clicks 28d 609 vs 590 target (baseline 551); also past December's 600"
       },
       {
        "id": "g3",
        "status": "met",
-       "actual": 40988,
-       "why": "impressions 28d 40,988 vs 38,500 target (baseline 36,454)"
+       "actual": 46626,
+       "why": "impressions 28d 46,626 vs 42,000 target (baseline 40,988); December's 42,000 already passed"
       },
       {
        "id": "g4",
        "status": "met",
-       "actual": "4 of 4 delivered, 3 of 4 closed",
-       "why": "#1635, #1600 and #1065 closed; #1107 shipped (sub-issues #1175-#1178 merged, build cycles 12-07 and 12-08 report nothing left) but is still open, which is for /prioritise to close, not a missed delivery"
+       "actual": 1041,
+       "why": "GA4 new users 28d 1,041 vs 960 target (baseline 905); past December's 1,000"
       },
       {
        "id": "g5",
-       "status": "met",
-       "actual": 905,
-       "why": "GA4 new users 28d 905 vs 880 target (baseline 808)"
+       "status": "partial",
+       "actual": "0 of 2 closed, slices merged",
+       "why": "#1749 and #1714 are open by design (partial slices: Navratri, Pongal, Dussehra, Hindi rashifal-2027 hub, in-body links); #1749's next dated row is 8+ months out and revisits 2026-12-21; closure is not the right measure of delivery here"
       }
      ],
-     "lacking": "supply of open growth work: #1749 (festival 2027 slices) was the only growth issue passing every gate on 12-14, and four main-red issues (#1837, #1844, #1850, #1867) took cycles; the 0.60 floor was not reached (0.45)",
-     "direction": "Keep the festival 2027 pages dated ahead of their festival; seo-growth files new band-page issues so project-manager is not left with one growth issue; the one top-10 page that moved in (gochar-2026, position 4.0) still earns 0.44% CTR.",
-     "at": "2026-12-14T05:48:30Z",
+     "lacking": "pick order on 12-18 and 12-19 (22 non-growth cycles on two days: ops slices, gate fixes) while growth supply is thin (#1749 paused, #1922 and #1791 diagnosed with nothing to build); build lane idle 54.2% at weekly Claude use 0.30, so capacity was not the limit",
+     "direction": "W52 shifts from new festival pages to getting the January 2027 pages indexed and to the Rashifal 2027 sequence (#1978, #1979, #1636). seo-growth files band-page issues from gsc-band.json so project-manager has more than one eligible growth issue. The first non-exempt cycle of each day takes a growth issue.",
+     "at": "2026-12-20T19:27:35Z",
      "by": "github-actions[bot]"
     },
     "history": [
@@ -767,6 +759,12 @@
      },
      {
       "period": "2026-W51",
+      "goals": 5,
+      "met": 3,
+      "scored": true
+     },
+     {
+      "period": "2026-W52",
       "goals": 5,
       "met": 0,
       "scored": false
@@ -904,107 +902,107 @@
    }
   },
   "current": {
-   "week": "2026-W51",
+   "week": "2026-W52",
    "goals": [
     {
      "id": "g1",
-     "goal": "Hold build cycles on growth",
+     "goal": "Reach the growth floor",
      "metric": "growth share this week",
      "metric_key": "growth_share_week",
-     "baseline": 0.45,
-     "target": 0.5,
+     "baseline": 0.495,
+     "target": 0.6,
      "issues": []
     },
     {
      "id": "g2",
-     "goal": "Grow search clicks toward the month's 600",
+     "goal": "Grow search clicks",
      "metric": "GSC clicks, 28 days",
      "metric_key": "gsc_clicks_28d",
-     "baseline": 551,
-     "target": 590,
+     "baseline": 609,
+     "target": 640,
      "issues": [
-      1749,
-      1714
+      1636,
+      1978
      ]
     },
     {
      "id": "g3",
-     "goal": "Reach the month's impressions goal",
+     "goal": "Grow impressions",
      "metric": "GSC impressions, 28 days",
      "metric_key": "gsc_impressions_28d",
-     "baseline": 40988,
-     "target": 42000,
+     "baseline": 46626,
+     "target": 49000,
      "issues": [
       1636,
-      1714,
-      1749
+      1978,
+      1979
      ]
     },
     {
      "id": "g4",
-     "goal": "Grow new visitors toward the month's 1,000",
+     "goal": "Grow new visitors",
      "metric": "GA4 new users, 28 days",
      "metric_key": "ga4_new_users_28d",
-     "baseline": 905,
-     "target": 960,
+     "baseline": 1041,
+     "target": 1100,
      "issues": [
-      1749,
-      1714
+      1978,
+      1979
      ]
     },
     {
      "id": "g5",
-     "goal": "Date the next festival pages before the festival",
-     "metric": "share of #1749, #1714 closed",
+     "goal": "Finish the Rashifal 2027 follow-ups",
+     "metric": "share of #1978, #1979 closed",
      "baseline": 0,
      "target": 0.5,
      "issues": [
-      1749,
-      1714
+      1978,
+      1979
      ]
     }
    ],
-   "direction": "W50 met all five goals but the supply of growth issues is thin: #1749 is the only one passing every gate, #1107 is delivered-but-open (do not pick it; /prioritise closes it), #1791 was diagnosed with nothing to restore, and #1636 needs a Search Console request the loop cannot make. project-manager takes the next #1749 slice (Gita Jayanti falls on 20 Dec, so its page must be live before then) and every page cites knowledge/*.md or states the almanac reckoning. seo-growth files new band-page issues from gsc-band.json (88 pages at 6-20, 28,489 impressions), starting with /learn/sade-sati/ (position 11.9) and the CTR gap on /learn/gochar-2026-planetary-transits/ (0.44% at position 4.0). When no growth issue is eligible the best other issue is built, never nothing. No goal requires an astrological claim.",
-   "at": "2026-12-14T05:48:31Z",
+   "direction": "W51 reached 0.495 against 0.50 and the outcome metrics all beat their targets; the miss is pick order on 12-18 and 12-19. Growth first: #1978 and #1979 slices, #1636 indexing links to the 15 Jan pages, and on 12-21 the #1749 Onam 2027 slice if the analyst's index read allows. If no eligible growth issue exists, the best other item is built, never a stand-down. seo-growth files 6-20 band page issues from gsc-band.json and a CTR title test for gochar-2026 so supply is not one issue. No goal requires an astrological claim.",
+   "at": "2026-12-20T19:27:36Z",
    "by": "github-actions[bot]"
   },
   "previous_score": {
-   "week": "2026-W50",
+   "week": "2026-W51",
    "results": [
     {
      "id": "g1",
-     "status": "met",
-     "actual": 0.45,
-     "why": "27 growth vs 33 other cycles Mon 7 - Sun 13 Dec (growth.json days; 4 more exempt), target 0.40; best day 12-13 at 0.778; still under the 0.60 floor"
+     "status": "partial",
+     "actual": 0.495,
+     "why": "growth.json days Mon 14 - Sun 20 Dec: 46 growth vs 47 other cycles (6 exempt), target 0.50; best days 12-17 (1.0) and 12-15 (0.833), worst 12-18 (0.308) and 12-19 (0.40, 12 growth vs 18 other); under the 0.60 floor"
     },
     {
      "id": "g2",
      "status": "met",
-     "actual": 551,
-     "why": "GSC clicks 28d 551 vs 550 target (baseline 512), growth.json metrics; a margin of one click"
+     "actual": 609,
+     "why": "GSC clicks 28d 609 vs 590 target (baseline 551); also past December's 600"
     },
     {
      "id": "g3",
      "status": "met",
-     "actual": 40988,
-     "why": "impressions 28d 40,988 vs 38,500 target (baseline 36,454)"
+     "actual": 46626,
+     "why": "impressions 28d 46,626 vs 42,000 target (baseline 40,988); December's 42,000 already passed"
     },
     {
      "id": "g4",
      "status": "met",
-     "actual": "4 of 4 delivered, 3 of 4 closed",
-     "why": "#1635, #1600 and #1065 closed; #1107 shipped (sub-issues #1175-#1178 merged, build cycles 12-07 and 12-08 report nothing left) but is still open, which is for /prioritise to close, not a missed delivery"
+     "actual": 1041,
+     "why": "GA4 new users 28d 1,041 vs 960 target (baseline 905); past December's 1,000"
     },
     {
      "id": "g5",
-     "status": "met",
-     "actual": 905,
-     "why": "GA4 new users 28d 905 vs 880 target (baseline 808)"
+     "status": "partial",
+     "actual": "0 of 2 closed, slices merged",
+     "why": "#1749 and #1714 are open by design (partial slices: Navratri, Pongal, Dussehra, Hindi rashifal-2027 hub, in-body links); #1749's next dated row is 8+ months out and revisits 2026-12-21; closure is not the right measure of delivery here"
     }
    ],
-   "lacking": "supply of open growth work: #1749 (festival 2027 slices) was the only growth issue passing every gate on 12-14, and four main-red issues (#1837, #1844, #1850, #1867) took cycles; the 0.60 floor was not reached (0.45)",
-   "direction": "Keep the festival 2027 pages dated ahead of their festival; seo-growth files new band-page issues so project-manager is not left with one growth issue; the one top-10 page that moved in (gochar-2026, position 4.0) still earns 0.44% CTR.",
-   "at": "2026-12-14T05:48:30Z",
+   "lacking": "pick order on 12-18 and 12-19 (22 non-growth cycles on two days: ops slices, gate fixes) while growth supply is thin (#1749 paused, #1922 and #1791 diagnosed with nothing to build); build lane idle 54.2% at weekly Claude use 0.30, so capacity was not the limit",
+   "direction": "W52 shifts from new festival pages to getting the January 2027 pages indexed and to the Rashifal 2027 sequence (#1978, #1979, #1636). seo-growth files band-page issues from gsc-band.json so project-manager has more than one eligible growth issue. The first non-exempt cycle of each day takes a growth issue.",
+   "at": "2026-12-20T19:27:35Z",
    "by": "github-actions[bot]"
   }
  },
@@ -1015,94 +1013,94 @@
   "ga4_new_users_28d": 1041,
   "ga4_sessions_28d": 1249,
   "objective_top5": 1,
-  "growth_share_today": 0.471,
-  "growth_share_week": 0.495,
-  "growth_share_month": 0.398
+  "growth_share_today": 0.0,
+  "growth_share_week": 0.0,
+  "growth_share_month": 0.397
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-20",
-   "progress": 0.785,
-   "detail": "8 of 17 cycles on growth, target 60%, 4 exempt",
+   "period": "2026-12-21",
+   "progress": 0.0,
+   "detail": "0 of 1 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
-   "period": "2026-W51",
-   "progress": 0.78,
+   "period": "2026-W52",
+   "progress": 0.0,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
      "id": "g1",
-     "goal": "Hold build cycles on growth",
+     "goal": "Reach the growth floor",
      "metric": "growth share this week",
      "metric_key": "growth_share_week",
-     "baseline": 0.45,
-     "target": 0.5,
+     "baseline": 0.495,
+     "target": 0.6,
      "issues": [],
-     "current": 0.495,
-     "progress": 0.9,
+     "current": 0.0,
+     "progress": 0.0,
      "basis": "growth_share_week"
     },
     {
      "id": "g2",
-     "goal": "Grow search clicks toward the month's 600",
+     "goal": "Grow search clicks",
      "metric": "GSC clicks, 28 days",
      "metric_key": "gsc_clicks_28d",
-     "baseline": 551,
-     "target": 590,
+     "baseline": 609,
+     "target": 640,
      "issues": [
-      1749,
-      1714
+      1636,
+      1978
      ],
      "current": 609,
-     "progress": 1.0,
+     "progress": 0.0,
      "basis": "gsc_clicks_28d"
     },
     {
      "id": "g3",
-     "goal": "Reach the month's impressions goal",
+     "goal": "Grow impressions",
      "metric": "GSC impressions, 28 days",
      "metric_key": "gsc_impressions_28d",
-     "baseline": 40988,
-     "target": 42000,
+     "baseline": 46626,
+     "target": 49000,
      "issues": [
       1636,
-      1714,
-      1749
+      1978,
+      1979
      ],
      "current": 46626,
-     "progress": 1.0,
+     "progress": 0.0,
      "basis": "gsc_impressions_28d"
     },
     {
      "id": "g4",
-     "goal": "Grow new visitors toward the month's 1,000",
+     "goal": "Grow new visitors",
      "metric": "GA4 new users, 28 days",
      "metric_key": "ga4_new_users_28d",
-     "baseline": 905,
-     "target": 960,
+     "baseline": 1041,
+     "target": 1100,
      "issues": [
-      1749,
-      1714
+      1978,
+      1979
      ],
      "current": 1041,
-     "progress": 1.0,
+     "progress": 0.0,
      "basis": "ga4_new_users_28d"
     },
     {
      "id": "g5",
-     "goal": "Date the next festival pages before the festival",
-     "metric": "share of #1749, #1714 closed",
+     "goal": "Finish the Rashifal 2027 follow-ups",
+     "metric": "share of #1978, #1979 closed",
      "metric_key": null,
      "baseline": 0,
      "target": 0.5,
      "issues": [
-      1749,
-      1714
+      1978,
+      1979
      ],
-     "current": "0/1 issues closed",
+     "current": "0/2 issues closed",
      "progress": 0.0,
      "basis": "issues"
     }
