@@ -71,9 +71,17 @@ def test_the_qa_total_is_the_row_count_and_each_theme_equals_error_themes():
 def test_recurring_is_exactly_repeated_themes():
     c = _cats(F.build(OPS30, LESSONS, GATE, RUNS))["qa"]
     got = {cl["key"] for cl in c["clusters"] if cl["recurring"]}
+    # live file: its theme counts move daily, so no theme is named here (#2030 -- "performance"
+    # was pinned at 1 row and went red when it reached 2)
     assert got == set(LESSONS["repeated_themes"])
-    assert "performance" not in got                       # a count of 1 is not recurring
-    assert not {cl["key"]: cl for cl in c["clusters"]}["untagged"]["recurring"]
+    # the count-of-1 and untagged rules are pinned on a constructed doc, not the live one
+    rows = [_qa_row(1, 10, ["tests"]), _qa_row(2, 20, ["tests"]), _qa_row(3, 30, ["solo"]),
+            _qa_row(4, 40, [])]
+    c = _cats(F.build(OPS30, _doc(qa=rows), GATE, RUNS))["qa"]
+    by = {cl["key"]: cl for cl in c["clusters"]}
+    assert {k for k, cl in by.items() if cl["recurring"]} == {"tests"}
+    assert by["solo"]["n"] == 1 and not by["solo"]["recurring"]   # a count of 1 is not recurring
+    assert by["untagged"]["n"] == 1 and not by["untagged"]["recurring"]
 
 
 def test_members_equal_the_count_unless_capped_and_the_cap_says_so():
