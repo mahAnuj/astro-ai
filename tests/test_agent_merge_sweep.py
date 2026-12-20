@@ -29,6 +29,7 @@ import json
 import pathlib
 import re
 import subprocess
+import sys
 import tempfile
 import textwrap
 from pathlib import Path
@@ -231,8 +232,16 @@ def _walk(shortlist: str, mergeable: dict[int, str], red: tuple[int, ...] = (),
     """
     job = yaml.safe_load(WORKFLOW.read_text())["jobs"]["merge"]
     run = next(s for s in job["steps"] if s.get("id") == "pr")["run"]
+    # A non-greedy match over a nestable structure (for/while ... done) stops at the
+    # FIRST inner `done` that ends a line. Today only the trailing `# asks` on the
+    # inner loop's `done` keeps it from doing that (#390). A truncated fragment is a
+    # bash syntax error, so `PICKED=` never prints and every `picked == ""` test would
+    # pass for the wrong reason (#722); the asserts below refuse that instead.
     m = re.search(r'(\n\s*n=""\n\s*for cand in \$candidates; do.*?\n\s*done\n)', run, re.S)
     assert m, "the sweep's candidate loop is no longer recognisable in the `pr` step"
+    assert "mergeable=${m:-unreadable}" in m.group(1), (
+        "the lifted sweep fragment stops before the loop's last statement (truncated at "
+        "an inner `done`); the walk tests would be reading a different loop (#390)")
     loop = textwrap.dedent(m.group(1))
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -272,7 +281,21 @@ def _walk(shortlist: str, mergeable: dict[int, str], red: tuple[int, ...] = (),
                                 "GH_COUNT": str(pathlib.Path(tmp) / "count")})
     out = r.stdout + r.stderr
     picked = re.search(r"PICKED=(\d*)", out)
-    return (picked.group(1) if picked else ""), out
+    assert picked is not None, ("lifted sweep fragment never reached its tail "
+                                "(truncated or unparseable):\n" + out)
+    return picked.group(1), out
+
+
+def test_a_truncated_fragment_is_refused_not_read_as_no_pick(tmp_path, monkeypatch):
+    """#390: without the `# asks` the lifted loop ends at the inner `done`, bash fails to
+    parse it, `PICKED=` never prints, and the old `picked == ""` tests stayed green."""
+    text = WORKFLOW.read_text()
+    assert "              done  # asks\n" in text
+    tmp = tmp_path / "agent-merge.yml"
+    tmp.write_text(text.replace("              done  # asks\n", "              done\n"))
+    monkeypatch.setattr(sys.modules[__name__], "WORKFLOW", tmp)
+    with pytest.raises(AssertionError, match="stops before the loop's last statement"):
+        _walk("352", {352: "UNKNOWN"})
 
 
 def test_a_conflicting_candidate_is_skipped_for_the_next_one():
