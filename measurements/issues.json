@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-20T15:17:28Z",
+  "generated_at": "2026-12-20T17:35:19Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 145,
+  "open": 144,
   "with_ask": 38,
   "by_area": {
     "UNCLASSIFIED": 49,
@@ -23,7 +23,6 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "MAIN-RED": 1,
     "MEASURE": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -34,35 +33,19 @@
   "by_type": {
     "untyped": 47,
     "enhancement": 29,
-    "bug": 28,
+    "bug": 27,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 87,
+    "unset": 86,
     "high": 27,
     "medium": 20,
     "low": 11
   },
   "blocked": 14,
   "rows": [
-    {
-      "number": 2030,
-      "title": "[main-red] pr-gates did not pass on main at 6705ae3",
-      "ask": "",
-      "area": "MAIN-RED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "provenance:trusted"
-      ],
-      "created": "2026-12-20T13:56:00Z",
-      "updated": "2026-12-20T14:12:11Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
     {
       "number": 2019,
       "title": "QA follow-up: minor items from PR #2016",
@@ -386,10 +369,11 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-12-01T09:15:22Z",
-      "updated": "2026-12-20T04:39:07Z",
+      "updated": "2026-12-20T16:35:18Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -666,7 +650,7 @@
         "chore"
       ],
       "created": "2026-11-21T22:43:25Z",
-      "updated": "2026-12-19T12:14:24Z",
+      "updated": "2026-12-20T17:28:18Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2429,9 +2413,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-20T15:17:28Z",
+    "generated_at": "2026-12-20T17:35:19Z",
     "window_days": 28,
-    "open_now": 145,
+    "open_now": 144,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2811,14 +2795,15 @@
       {
         "date": "2026-12-20",
         "opened": 5,
-        "closed": 3,
-        "net": 2,
-        "open_end": 145,
+        "closed": 4,
+        "net": 1,
+        "open_end": 144,
         "opened_by": {
           "loop": 5
         },
         "closed_by": {
-          "close-on-evidence": 3
+          "close-on-evidence": 3,
+          "other": 1
         }
       }
     ],
@@ -3838,14 +3823,19 @@
         "number": 2026,
         "closed_at": "2026-12-20T12:42:57Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2030,
+        "closed_at": "2026-12-20T16:40:31Z",
+        "closer": "other"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 64,
+          "merged": 65,
           "median_h": 0.7,
           "p90_h": 2.9,
           "max_h": 55.3,
@@ -3959,9 +3949,9 @@
           ]
         },
         "28d": {
-          "merged": 231,
+          "merged": 230,
           "median_h": 0.7,
-          "p90_h": 4.7,
+          "p90_h": 4.8,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4238,8 +4228,8 @@
         },
         {
           "date": "2026-12-20",
-          "merged": 8,
-          "median_h": 1.6,
+          "merged": 9,
+          "median_h": 1.1,
           "max_h": 3.6
         }
       ],
@@ -4247,8 +4237,22 @@
         {
           "number": 2029,
           "title": "tests: sweep walk refuses a truncated lifted fragment (#390)",
-          "age_h": 1.4,
+          "age_h": 3.7,
           "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2032,
+          "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
+          "age_h": 2.1,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2034,
+          "title": "partial/1636 pongal vivah link",
+          "age_h": 0.0,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]

@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-20T15:18:02Z",
+ "generated_at": "2026-12-20T17:36:19Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-20",
  "today": {
-  "growth": 7,
-  "other": 7,
+  "growth": 8,
+  "other": 9,
   "exempt": 4,
-  "share": 0.5
+  "share": 0.471
  },
  "this_week": {
-  "growth": 45,
-  "other": 45,
+  "growth": 46,
+  "other": 47,
   "exempt": 6,
-  "share": 0.5
+  "share": 0.495
  },
  "this_month": {
-  "growth": 77,
-  "other": 116,
+  "growth": 78,
+  "other": 118,
   "exempt": 19,
-  "share": 0.399
+  "share": 0.398
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,56 @@
   },
   {
    "date": "2026-12-20",
-   "growth": 7,
-   "other": 7,
+   "growth": 8,
+   "other": 9,
    "exempt": 4,
-   "share": 0.5
+   "share": 0.471
   }
  ],
  "cycles": [
+  {
+   "run": 50647093124,
+   "started": "2026-12-20T15:58:03Z",
+   "issue": 1636,
+   "title": "seo: indexing \u2014 vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2034,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 50645043683,
+   "started": "2026-12-20T15:38:39Z",
+   "issue": 2030,
+   "title": "[main-red] pr-gates did not pass on main at 6705ae3",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2033,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 50635069114,
+   "started": "2026-12-20T14:05:22Z",
+   "issue": 2030,
+   "title": "[main-red] pr-gates did not pass on main at 6705ae3",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2032,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 50629626118,
    "started": "2026-12-20T13:12:15Z",
@@ -131,12 +174,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 2029,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50628453710,
@@ -591,47 +629,6 @@
    "outcome": "shipped",
    "pr": 1980,
    "agents": null
-  },
-  {
-   "run": 50428375608,
-   "started": "2026-12-19T01:55:58Z",
-   "issue": 1761,
-   "title": "QA follow-up: minor items from PR #1753",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1975,
-   "agents": null
-  },
-  {
-   "run": 50425349074,
-   "started": "2026-12-19T01:27:41Z",
-   "issue": 1555,
-   "title": "QA follow-up: minor items from PR #1552",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1973,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50421256365,
-   "started": "2026-12-19T00:52:30Z",
-   "issue": 462,
-   "title": "Three MIS-POINTED mutation rows, and the 0.2s static check that would have caught the GUARD GONE row before a 40-minute sweep",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1972,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -1018,22 +1015,22 @@
   "ga4_new_users_28d": 1041,
   "ga4_sessions_28d": 1249,
   "objective_top5": 1,
-  "growth_share_today": 0.5,
-  "growth_share_week": 0.5,
-  "growth_share_month": 0.399
+  "growth_share_today": 0.471,
+  "growth_share_week": 0.495,
+  "growth_share_month": 0.398
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-20",
-   "progress": 0.833,
-   "detail": "7 of 14 cycles on growth, target 60%, 4 exempt",
+   "progress": 0.785,
+   "detail": "8 of 17 cycles on growth, target 60%, 4 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W51",
-   "progress": 0.8,
+   "progress": 0.78,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1044,8 +1041,8 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.5,
-     "progress": 1.0,
+     "current": 0.495,
+     "progress": 0.9,
      "basis": "growth_share_week"
     },
     {
