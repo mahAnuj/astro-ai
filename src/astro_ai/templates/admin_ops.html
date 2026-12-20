@@ -2989,7 +2989,7 @@ body{font-variant-numeric:tabular-nums}
       <p class="ax-meta">Source: {{ H.source or 'measurements/gsc-daily.json' }} · {{ H.as_of }}; {{ H.note }}.</p>
     {% if O.series.ok %}
       <div class="ax-fig">
-      {{ chart(O.series, 'Search clicks · daily · whole span of the file', O.series.total,
+      {{ chart(O.series, 'Search clicks · daily · ' ~ O.series.n ~ '-day total', O.series.total,
                'peak ' ~ O.series.peak ~ '<br>last ' ~ O.series.last,
                'var(--brand)', 'var(--wash-1)', 'clicks') }}
       </div>

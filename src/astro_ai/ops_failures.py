@@ -461,10 +461,13 @@ def _gate(gate_doc) -> dict:
                    text=f"logs not fetched for {fetch_failed} failed job(s): this is not none red")
     elif valid:
         more = f"; {len(valid) - MAX_GATE_ROWS} more not shown" if len(valid) > MAX_GATE_ROWS else ""
-        out.update(state="red", text=f"{len(valid)} failing test(s) across {n_red} red PR(s){more}")
+        n_tests = len(valid)
+        out.update(state="red", text=f"{n_tests} failing test{'' if n_tests == 1 else 's'} across "
+                                     f"{n_red} red PR{'' if n_red == 1 else 's'}{more}")
     elif n_red:
         out.update(state="red_unnamed",
-                   text=f"{n_red} open PR(s) red; no failing test name was read from the logs")
+                   text=f"{n_red} open PR{'' if n_red == 1 else 's'} red; "
+                        "no failing test name was read from the logs")
     else:
         out.update(state="none_red", text="none red")
     return out

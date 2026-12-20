@@ -382,7 +382,7 @@ GATES = {
     "red": (dict(GATE, open_prs=3, red_prs=[11, 12],
                  by_test=[{"test": "tests/test_a.py::t1", "prs": [11, 12]},
                           {"test": "<script>alert(1)</script>", "prs": [12]}]),
-            ["2 failing test(s) across 2 red PR(s)", "2 red of 3 open PRs"], 2),
+            ["2 failing tests across 2 red PRs", "2 red of 3 open PRs"], 2),
     "red_unnamed": (dict(GATE, red_prs=[11]), ["no failing test name was read from the logs"], 0),
     "logs_not_fetched": (dict(GATE, fetch_failed=2), ["logs not fetched for 2 failed job(s)", "this is not none red"], 0),
     "unavailable": ("[1]", ["unavailable", "that is not none red"], 0),

@@ -134,6 +134,16 @@ def test_the_organic_number_is_the_sum_of_the_last_seven_rows_and_the_table_is_t
     assert "measurements/gsc-daily.json" in sec
 
 
+@pytest.mark.parametrize("rows", [28, 30])
+def test_the_chart_label_names_the_days_the_total_covers(render, rows):
+    # The label is derived from the series, so a 30-row file must not still say 28 (#2018).
+    t = render("?tab=analytics", {"gsc-daily.json": _gsc([10 + i % 5 for i in range(rows)])})
+    sec = _section(t, "organic")
+    assert f"Search clicks · daily · {rows}-day total" in sec
+    assert "whole span of the file" not in sec
+    assert ("30-day total" in sec) == (rows == 30) and ("28-day total" in sec) == (rows == 28)
+
+
 def test_the_overview_key_metric_and_this_panel_print_the_same_number(render):
     t = render("?tab=overview", {"gsc-daily.json": _gsc(CLICKS)})
     km = _section(t, "key-metrics")
