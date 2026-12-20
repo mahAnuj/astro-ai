@@ -25,6 +25,24 @@ CONTROLS run first and matter as much as the mutations:
   * the same text INTERPOLATED (`${{ ... }}`) inside a quoted string must exit 1
     -- substitution happens before the shell runs, so quoting is irrelevant.
 
+PROBE CONTROLS (#317) need a workflow of their own. The controls above use a
+BARE `steps.pr.outputs.sha`, which check 1 never matched, so they cannot tell a
+comment stripper that survives a heredoc from one that does not. `probe()`
+writes a minimal non-privileged workflow into the copy (check 5 would flag any
+`${{` in a privileged one) whose single step has `id: own`; EXPECTED_WORKFLOWS is
+a floor, so the extra file is fine. Rules for the rows:
+
+  * a `\+` in a comment must exit 0 and a `\+` in a real command must exit 1 --
+    but NOT the reverse, and nothing here calls a heredoc that holds
+    `sed ... \+` clean: it may be a script that runs later (ambiguous, so
+    unasserted either way);
+  * the heredoc rows spell `${{ steps.own.outputs.x }}` in a COMMENT after a
+    heredoc whose body has a bare apostrophe. The OLD stripper read that
+    apostrophe as an open quote, left the comment in, and failed; they were
+    run against it and fail there. One mutation puts the same expression INSIDE
+    a heredoc body, which must still fail: skipping bodies must not blind
+    check 1.
+
 Every mutation asserts that it actually changed the file. A mutation that
 silently matched nothing would "pass" a gate that was never tested.
 
@@ -67,6 +85,18 @@ def fresh_copy(base: Path, label: str) -> Path:
 
 
 NUM_LINE = 'echo "number=$n" >> "$GITHUB_OUTPUT"'
+
+PROBE = "zz-probe.yml"
+SELF = "${{ steps.own.outputs.x }}"
+
+
+def probe(body: str) -> str:
+    """A minimal non-privileged workflow whose one step `own` runs `body`."""
+    ind = " " * 10
+    return ("name: Probe\non: workflow_dispatch\njobs:\n  probe:\n    runs-on: ubuntu-latest\n"
+            "    steps:\n      - id: own\n        run: |\n"
+            + "".join(f"{ind}{l}\n" for l in body.splitlines()))
+
 
 # (name, file, transform, substrings that ONE FAIL line must all contain)
 MUTATIONS = [
@@ -192,6 +222,47 @@ MUTATIONS = [
     ("a duplicated top-level key", "agent-sync.yml",
      swap("name: Agent sync\n", "name: Agent sync\nname: Agent sync\n"),
      ["agent-sync.yml", "[duplicate-key]"]),
+    # ---- #317: last-command and gnu-regex, heredoc-aware stripping ----------
+    # The real line: its final `|| true` is what keeps a missing summary file
+    # from failing the step. Without it `[ -s f ] && tee ...` exits 1.
+    ("a step ends on `[ -s f ] && tee ...` with no `|| true`", "agent-sync.yml",
+     swap("chief-guidance.md || true", "chief-guidance.md"),
+     ["agent-sync.yml", "[last-command]", "LAST command"]),
+    ("the same, with a trailing comment line after it", "agent-sync.yml",
+     swap("chief-guidance.md || true", "chief-guidance.md\n          # a note after it"),
+     ["agent-sync.yml", "[last-command]", "LAST command"]),
+    ("GNU-only `\\+` planted in a grep -o basic regex", "close-on-evidence.yml",
+     swap("grep -oE '^issue/[0-9]+'", "grep -o '^issue/[0-9]\\+'"),
+     ["close-on-evidence.yml", "[gnu-regex]", "grep"]),
+    ("GNU-only `\\?` in a sed basic regex (probe)", PROBE,
+     lambda t: probe("sed 's/a\\?b/X/' f"),
+     [PROBE, "[gnu-regex]", "sed"]),
+    # Skipping heredoc bodies must not blind check 1: GitHub interpolates there.
+    ("a self-reference INSIDE a heredoc body still fails (probe)", PROBE,
+     lambda t: probe(f"cat <<EOF\nvalue {SELF}\nEOF"),
+     [PROBE, "[self-reference]", "step id `own`"]),
+]
+
+# (label, probe body): every one must exit 0. Written to pin a boundary, never
+# to enshrine a false answer -- see the docstring for what is deliberately absent.
+PROBE_CONTROLS = [
+    ("the probe itself is clean", "echo hi"),
+    ("`\\+` in a whole-line comment", "# GNU sed needs a \\+ here\necho hi"),
+    ("`\\+` in a trailing comment", "echo hi  # grep 'a\\+'"),
+    ("sed -E with an ERE literal plus", "sed -E 's/a\\+b/X/' f"),
+    ("grep -P with a literal plus", "grep -P '\\+' f"),
+    ("an escaped backslash then +", "sed 's/\\\\+/X/' f"),
+    ("`\\+` in prose that is not a sed/grep command", 'echo "GNU sed needs \\+"'),
+    ("`[ x ] && y` followed by another command", '[ -n "$A" ] && echo y\necho done'),
+    ("`[ x ] && y || true` as the last command", '[ -n "$A" ] && echo y || true'),
+    ("heredoc with a bare apostrophe, then a comment spelling the self-reference",
+     f"cat <<EOF\ndon't do it\nEOF\n# {SELF} is empty here"),
+    ("the same with <<- and a tab-indented body",
+     f"cat <<-EOF\n\tdon't do it\n\tEOF\n# {SELF} is empty here"),
+    ("the same with a quoted delimiter",
+     f"cat <<'EOF'\ndon't do it\nEOF\n# {SELF} is empty here"),
+    ("a <<< here-string is not a heredoc", f'cat <<<"x"\n# don\'t spell {SELF}'),
+    ("`<<` in arithmetic is not a heredoc", f"x=$((1 << 2))\n# don't spell {SELF}"),
 ]
 
 
@@ -259,6 +330,18 @@ def main() -> int:
         # false positive. Three mutation rows below pin the boundary where the
         # measurement actually puts it.
 
+        for j, (label, body) in enumerate(PROBE_CONTROLS):
+            d = fresh_copy(base, f"probe{j}")
+            (d / PROBE).write_text(probe(body))
+            code, out = run_gate(d)
+            n_controls += 1
+            if code == 0:
+                print(f"  OK   {label} passes (exit 0)")
+            else:
+                bad.append(f"probe control '{label}' exited {code}")
+                print(f"  BAD  {label} exited {code}")
+                print("\n".join("      " + l for l in out.splitlines() if l.startswith("FAIL")))
+
         d = fresh_copy(base, "empty")
         for p in d.glob("*.yml"):
             p.unlink()
@@ -287,7 +370,7 @@ def main() -> int:
         for i, (name, fname, transform, needles) in enumerate(MUTATIONS):
             d = fresh_copy(base, f"m{i}")
             f = d / fname
-            before = f.read_text()
+            before = f.read_text() if f.exists() else ""   # a probe is created, not edited
             after = transform(before)
             if after == before:
                 bad.append(f"{name}: mutation changed nothing")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate: static checks over every `.github/workflows/*.yml`.
+r"""Gate: static checks over every `.github/workflows/*.yml`.
 
 WHY THIS EXISTS
 
@@ -48,6 +48,16 @@ WHAT IT CHECKS
                      explicit `types:` list including `ready_for_review`. The
                      default set is [opened, synchronize, reopened]. PyYAML
                      parses the `on:` key as boolean True; handled.
+ 6. last-command     (#317) A bash/sh step whose LAST command is
+                     `[ test ] && action` with no `|| ...` after it: a false
+                     test makes the step exit 1 with no message, and `set -e`
+                     does not save it. Comments are stripped first, so a
+                     trailing comment does not hide it.
+ 7. gnu-regex        (#317) `\+` or `\?` (an odd number of backslashes) in
+                     the pattern of a `sed` / `grep` at command position that
+                     carries no -E/-r(sed)/-P/-F flag. GNU-only, literal on
+                     BSD/macOS, and a trap for anyone who thinks it is ERE.
+                     Heredoc bodies are scanned; comments are not.
 
 Exit codes: 0 pass, 1 fail, 2 COULD NOT VERIFY (PyYAML missing, or no workflow
 files at all). 2 is not a pass.
@@ -70,9 +80,16 @@ WHAT IT DOES NOT CATCH, stated plainly
    settings (e.g. "allow Actions to create PRs") are invisible from the tree.
  * `gh` calls it cannot see: inside a script file, behind an alias, or in a
    multi-line quoted string whose line happens not to start at a command
-   position. Heredocs containing apostrophes can desynchronise the quote
-   tracker in the comment stripper.
+   position.
  * A `${{ }}` expression read through `steps['x']` index syntax.
+ * Check 6: a `[ ] && x` that is the last line of a final `if`/`for`/`{ }` /
+   function body, or the last line inside a multi-line `[ ] && {` group.
+ * Check 7: `\+` inside a multi-line quoted script or shell held in an env
+   value; `\+` inside a `[\+]` bracket expression or a sed REPLACEMENT (a false
+   positive -- reword with `[+]`); `\|` alternation; a pattern in a variable.
+ * Heredocs: a delimiter built from a variable (`<<$X`), mid-word quoting
+   (`<<E'O'F`), and a body line that ends in a backslash. An unterminated
+   heredoc is read to the end of the block, as bash reads it.
 
 stdlib + PyYAML only (PyYAML is present transitively via uvicorn[standard]; it
 is not declared in pyproject.toml). No network.
@@ -168,15 +185,46 @@ class Report:
 # Shell text handling
 # --------------------------------------------------------------------------
 
+# `<<` / `<<-` then a delimiter: bare, 'quoted', "quoted" or \escaped. A
+# `$` is left out of a bare delimiter on purpose: that is a delimiter built
+# from a variable, which this scanner does not follow (stated in the docstring).
+HEREDOC_OP = re.compile(r"""<<(-?)[ \t]*(?:'([^'\n]+)'|"([^"\n]+)"|\\?([^\s;&|<>()'"\\$]+))""")
+
+
+def _heredoc_at(text: str, i: int):
+    """(strip_tabs, delimiter, end offset) when `text[i:]` opens a heredoc, else None.
+
+    `<<<` is a here-string and `((1 << 2))` is arithmetic; neither has a body.
+    """
+    if text[i + 1:i + 2] != "<" or text[i + 2:i + 3] == "<" or text[i - 1:i] == "<":
+        return None
+    seg = text[text.rfind("\n", 0, i) + 1:i]
+    if seg.rfind("((") > seg.rfind("))"):
+        return None
+    m = HEREDOC_OP.match(text, i)
+    if not m:
+        return None
+    return m.group(1) == "-", m.group(2) or m.group(3) or m.group(4), m.end()
+
+
 def strip_shell_comments(text: str) -> str:
     """Blank out `# ...` comments, preserving newlines (so line numbers hold).
 
     A `#` starts a comment only when it is unquoted AND at the start of a word
     (line start or after whitespace) -- so `$#`, `${#x}` and `"a # b"` survive.
     Quote state carries across lines, as the shell's does.
+
+    HEREDOC BODIES ARE SKIPPED (#317): inside one, `'` and `#` are plain text,
+    so a bare apostrophe in the body ("don't") used to flip the quote tracker
+    and leave every later comment unstripped -- the gate then reported a
+    self-reference in prose it had been told to ignore. The body is kept
+    VERBATIM, not blanked: GitHub interpolates `${{ }}` inside it exactly as
+    anywhere else (check 1 must still see it), and a heredoc can be a script
+    that runs later. Only comment stripping and quote tracking are suspended.
     """
     out: list[str] = []
     quote: str | None = None
+    pending: list[tuple[bool, str]] = []   # heredocs opened on the current line
     i, n = 0, len(text)
     while i < n:
         c = text[i]
@@ -205,6 +253,26 @@ def strip_shell_comments(text: str) -> str:
                 while i < n and text[i] != "\n":
                     i += 1
                 continue  # the newline itself is appended by the next pass
+            elif c == "<" and (hd := _heredoc_at(text, i)):
+                strip_tabs, delim, end = hd
+                pending.append((strip_tabs, delim))
+                out.append(text[i:end])
+                i = end
+                continue
+            elif c == "\n" and pending:
+                out.append(c)
+                i += 1
+                for strip_tabs, delim in pending:
+                    while i < n:   # an unterminated body runs to the end, as in bash
+                        k = text.find("\n", i)
+                        k = n if k < 0 else k
+                        line = text[i:k]
+                        out.append(text[i:k + 1])
+                        i = k + 1
+                        if (line.lstrip("\t") if strip_tabs else line) == delim:
+                            break
+                pending = []
+                continue
             else:
                 out.append(c)
         i += 1
@@ -241,6 +309,23 @@ ENV_ASSIGNMENTS = re.compile(
     r"(?:(?<=\s)|^)(?:[A-Za-z_][A-Za-z0-9_]*=(?:\"[^\"]*\"|'[^']*'|[^\s\"']*)\s+)+$")
 
 
+def at_command_position(prefix: str) -> bool:
+    """True when a word that follows `prefix` on its line starts a command."""
+    prefix = ENV_ASSIGNMENTS.sub("", prefix).rstrip()
+    return (prefix == "" or prefix.endswith(CONTROL_PREFIX)
+            or bool(CONTROL_WORD.search(prefix)))
+
+
+def command_args(rest: str) -> list[str]:
+    """Argument tokens of one command: up to the first control operator."""
+    toks: list[str] = []
+    for t in re.findall(r"\"[^\"]*\"|'[^']*'|\S+", rest):
+        if t.startswith(("&&", "||", ";", "|", ")")) or t in ("&", "2>&1"):
+            break
+        toks.append(t)
+    return toks
+
+
 def gh_calls(run_text: str) -> list[tuple[int, list[str]]]:
     """Every `gh` invoked at COMMAND position: (0-based line, argument tokens).
 
@@ -251,19 +336,42 @@ def gh_calls(run_text: str) -> list[tuple[int, list[str]]]:
     calls: list[tuple[int, list[str]]] = []
     for lineno, line in logical_lines(strip_shell_comments(run_text)):
         for m in GH_WORD.finditer(line):
-            prefix = line[: m.start()]
-            prefix = ENV_ASSIGNMENTS.sub("", prefix).rstrip()
-            if not (prefix == "" or prefix.endswith(CONTROL_PREFIX)
-                    or CONTROL_WORD.search(prefix)):
-                continue
-            rest = line[m.end():]
-            toks: list[str] = []
-            for t in re.findall(r"\"[^\"]*\"|'[^']*'|\S+", rest):
-                if t.startswith(("&&", "||", ";", "|", ")")) or t in ("&", "2>&1"):
-                    break
-                toks.append(t)
-            calls.append((lineno, toks))
+            if at_command_position(line[: m.start()]):
+                calls.append((lineno, command_args(line[m.end():])))
     return calls
+
+
+# GNU-only regex escapes. In a POSIX basic regex `\+` and `\?` mean "one or more"
+# and "optional" on GNU userland (the runner) and are literal characters on
+# BSD/macOS, and `+` / `?` alone are literal everywhere. #317. The pattern wants
+# an ODD number of backslashes: `\\+` is an escaped backslash then a literal plus.
+SED_GREP_WORD = re.compile(r"(?<![\w./$-])(sed|grep)\s+(?=\S)")
+GNU_ESCAPE = re.compile(r"(?<!\\)(?:\\\\)*\\[+?]")
+# Flags that switch the pattern to ERE/PCRE/fixed text, where `\+` is a literal
+# plus (or, for -F, nothing special). `grep -r` is recursive, NOT a regex flag.
+ERE_SHORT = {"sed": set("Er"), "grep": set("EPF")}
+ERE_LONG = {"--regexp-extended", "--extended-regexp", "--perl-regexp", "--fixed-strings"}
+
+
+def gnu_regex_calls(run_clean: str) -> list[tuple[int, str, str]]:
+    """(0-based line, command, token) for each sed/grep BRE pattern using `\\+` / `\\?`.
+
+    `egrep` is not matched (the word boundary excludes it) and is ERE anyway.
+    """
+    hits: list[tuple[int, str, str]] = []
+    for lineno, line in logical_lines(run_clean):
+        for m in SED_GREP_WORD.finditer(line):
+            if not at_command_position(line[: m.start()]):
+                continue
+            cmd = m.group(1)
+            toks = command_args(line[m.end():])
+            if any(t in ERE_LONG or (re.fullmatch(r"-[A-Za-z0-9]+", t)
+                                     and ERE_SHORT[cmd] & set(t[1:])) for t in toks):
+                continue
+            bad = next((t for t in toks if not t.startswith("-") and GNU_ESCAPE.search(t)), None)
+            if bad is not None:
+                hits.append((lineno, cmd, bad))
+    return hits
 
 
 def unquote(tok: str) -> str:
@@ -760,6 +868,34 @@ def check_interpolation(name: str, text: str, doc: dict, rep: Report) -> None:
                  f"({'/'.join(privileged)}); no `${{{{ }}}}` in any run: block")
 
 
+TEST_WORDS = ("[", "[[", "test")
+
+
+def last_command_hazard(run_clean: str) -> int | None:
+    """0-based line of a final `[ test ] && action` with nothing after it, else None.
+
+    A step's exit status is its LAST command's. When the test is false,
+    `[ x ] && y` exits 1 and the step fails with no error message, and `set -e`
+    does not save it (`bash -c 'set -e; [ 1 = 2 ] && echo y'` exits 1, because
+    a failure inside an `&&` list is exempt from errexit and is then the
+    script's own status). #317. Comments are already stripped, so a trailing
+    comment line does not hide it. Not caught: see the docstring.
+    """
+    last = None
+    for start, line in logical_lines(run_clean):
+        if line.strip():
+            last = (start, line.strip())
+    if last is None:
+        return None
+    start, line = last
+    words = line.split()
+    if words[0] not in TEST_WORDS or "&&" not in line:
+        return None
+    if "||" in line[line.rindex("&&"):]:
+        return None
+    return start
+
+
 def check_job(name: str, text_lines: dict, jid: str, job: dict, doc: dict, rep: Report) -> None:
     steps = job.get("steps")
     if not isinstance(steps, list):
@@ -830,6 +966,25 @@ def check_job(name: str, text_lines: dict, jid: str, job: dict, doc: dict, rep: 
                              f"step id `{sid}` reads its own `steps.{sid}.outputs.*` in `{field}`"
                              " -- empty at that point (defect 1 in #313: HTTP 422). Use the event "
                              "payload, or read it in a LATER step.")
+
+        # 6. a step that ends on `[ test ] && action` ----------------------
+        shell = step.get("shell") or ((job.get("defaults") or {}).get("run") or {}).get("shell") \
+            or ((doc.get("defaults") or {}).get("run") or {}).get("shell")
+        if run_clean and (shell is None or (str(shell).split() or ["bash"])[0] in ("bash", "sh")):
+            bad = last_command_hazard(run_clean)
+            if bad is not None:
+                rep.fail(name, (rline + bad) if rline else sline, where, "last-command",
+                         "the step's LAST command is `[ test ] && action`: when the test is "
+                         "false it exits 1 and the step fails with no message, and `set -e` "
+                         "does not help (#317). End it with `|| true`, or write "
+                         "`if ...; then ...; fi`.")
+
+        # 7. GNU-only `\+` / `\?` in a sed/grep basic regex ---------------
+        for gl, gcmd, gtok in gnu_regex_calls(run_clean):
+            rep.fail(name, (rline + gl) if rline else sline, where, "gnu-regex",
+                     f"`{gcmd} ... {gtok[:40]}` uses `\\+` or `\\?` in a basic regex: GNU-only "
+                     "(literal on BSD/macOS) and easy to mistake for ERE (#317). Use "
+                     "`grep -oE '...[0-9]+'` / `sed -E`, or `[+]` for a literal plus.")
 
         # 2. gh calls vs permissions --------------------------------------
         if not run_clean:
@@ -1079,7 +1234,7 @@ def main() -> int:
     print(f"PASS - {len(files)} workflow files; duplicate keys, empty expressions, "
           f"workflow_run targets, self-reference, subagent tools, "
           f"gh-vs-permissions, "
-          "pull_request types and run:-interpolation checks clean")
+          "pull_request types, run:-interpolation, last-command and gnu-regex checks clean")
     return 0
 
 
