@@ -552,3 +552,26 @@ def test_pg_body_links_exactly_the_hub_the_panchang_and_makar_sankranti_and_noth
     for word in ("vivah", "muhurat", "remed", "saturn", "jupiter", "manglik", "abujha", "griha", "wedding", "ganesh",
                  "uttarayan", "gochar"):
         assert word not in low, word
+
+
+def test_pg_vivah_page_links_here_once_on_words(client):
+    # The inbound edge from the 2027 vivah page (#1636): one link, in the Makar Sankranti entry, on words. The sentence text
+    # is NOT pinned, so a later wording fix does not break this; only what must stay true of any wording is.
+    # Jinja comments out first: the host keeps a note beside the sentence, and it is not a rendered word.
+    src = re.sub(r"\{#.*?#\}", "", (_TEMPLATES / "vivah-muhurat-2027.html").read_text(encoding="utf-8"), flags=re.S)
+    href = f'href="/learn/{SLUG}/"'
+    assert src.count(href) == 1
+    m = re.search(r'([^.]*<a ' + re.escape(href) + r'>[^<]+</a>[^.<]*\.)', src)
+    assert m, "the Pongal link is not inside a sentence"
+    sentence = _html.unescape(_squash(m.group(1)))
+    # Dateless (only the target's own year), no reason given and no identity claimed.
+    assert not re.search(r"\d", sentence.replace("2027", ""))
+    assert "because" not in sentence.lower() and "same" not in sentence.lower()
+    # Control: the sentence pattern would catch a digit, a "because" or a "same".
+    assert re.search(r"\d", "read on 15 January".replace("2027", ""))
+    # Rendered: the link reaches the page inside the article body, once, on words.
+    r = client.get("/learn/vivah-muhurat-2027/")
+    assert r.status_code == 200
+    body = _article_element(r.text)
+    assert body.count(href) == 1
+    assert re.search(r'<a ' + re.escape(href) + r'>[^<]+</a>', body)
