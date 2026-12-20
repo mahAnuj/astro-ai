@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-20T04:41:20Z",
+  "generated_at": "2026-12-20T11:00:36Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 146,
+  "open": 145,
   "with_ask": 38,
   "by_area": {
     "UNCLASSIFIED": 50,
@@ -23,7 +23,6 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "COLLECT_LESSONS": 1,
     "MEASURE": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -32,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 49,
+    "untyped": 48,
     "enhancement": 29,
     "bug": 27,
     "chore": 27,
@@ -42,7 +41,7 @@
   "by_priority": {
     "unset": 86,
     "high": 27,
-    "medium": 21,
+    "medium": 20,
     "low": 12
   },
   "blocked": 14,
@@ -72,26 +71,13 @@
       "type": "untyped",
       "priority": "low",
       "labels": [
-        "priority:low"
+        "priority:low",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-20T04:08:37Z",
-      "updated": "2026-12-20T04:08:37Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2017,
-      "title": "collect_lessons: analyst verdicts starting \"MET\" are classed OTHER (17 of 54 rows), hiding real results on /admin/ops",
-      "ask": "",
-      "area": "COLLECT_LESSONS",
-      "type": "untyped",
-      "priority": "medium",
-      "labels": [
-        "priority:medium",
-        "provenance:trusted"
-      ],
-      "created": "2026-12-20T04:08:36Z",
-      "updated": "2026-12-20T04:35:32Z",
+      "updated": "2026-12-20T10:59:50Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -143,7 +129,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:47:30Z",
-      "updated": "2026-12-20T04:34:40Z",
+      "updated": "2026-12-20T07:56:21Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -163,7 +149,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-20T04:27:31Z",
+      "updated": "2026-12-20T09:03:12Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -374,7 +360,7 @@
         "needs-evidence"
       ],
       "created": "2026-12-03T22:43:41Z",
-      "updated": "2026-12-18T13:32:59Z",
+      "updated": "2026-12-20T09:14:25Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -838,7 +824,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-19T09:53:08Z",
-      "updated": "2026-12-18T07:30:19Z",
+      "updated": "2026-12-20T09:14:26Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -978,7 +964,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-20T04:08:46Z",
+      "updated": "2026-12-20T05:14:43Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2441,9 +2427,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-20T04:41:20Z",
+    "generated_at": "2026-12-20T11:00:36Z",
     "window_days": 28,
-    "open_now": 146,
+    "open_now": 145,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2823,13 +2809,15 @@
       {
         "date": "2026-12-20",
         "opened": 3,
-        "closed": 0,
-        "net": 3,
-        "open_end": 146,
+        "closed": 1,
+        "net": 2,
+        "open_end": 145,
         "opened_by": {
           "loop": 3
         },
-        "closed_by": {}
+        "closed_by": {
+          "close-on-evidence": 1
+        }
       }
     ],
     "merged_open": [],
@@ -3833,16 +3821,21 @@
         "number": 2002,
         "closed_at": "2026-12-19T17:41:17Z",
         "closer": "other"
+      },
+      {
+        "number": 2017,
+        "closed_at": "2026-12-20T05:20:14Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 61,
+          "merged": 62,
           "median_h": 0.7,
-          "p90_h": 2.6,
+          "p90_h": 2.8,
           "max_h": 55.3,
           "slowest": [
             {
@@ -3950,7 +3943,7 @@
           ]
         },
         "28d": {
-          "merged": 227,
+          "merged": 230,
           "median_h": 0.7,
           "p90_h": 4.8,
           "max_h": 160.3,
@@ -4229,23 +4222,23 @@
         },
         {
           "date": "2026-12-20",
-          "merged": 1,
+          "merged": 5,
           "median_h": 1.6,
-          "max_h": 1.6
+          "max_h": 2.8
         }
       ],
       "open": [
         {
-          "number": 2014,
-          "title": "partial/1133 7a analytics subtabs",
-          "age_h": 2.3,
-          "waiting_on": "merge",
+          "number": 2023,
+          "title": "Hindi life-area blocks on the rashifal-2027 hub (partial, #1978)",
+          "age_h": 1.3,
+          "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2016,
-          "title": "partial/1978 rashifal 2027 life areas",
-          "age_h": 1.1,
+          "number": 2024,
+          "title": "ops: label the N-day total; singular/plural in the failing-test line (#2018)",
+          "age_h": 0.4,
           "waiting_on": "merge",
           "why": null
         }
