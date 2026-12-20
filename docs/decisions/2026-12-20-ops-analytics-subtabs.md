@@ -23,10 +23,10 @@ adds two panels built only from data the repo already collects.
   is a second copy, pinned equal by a test), in a fixed order, each as a word and a number. 25 rows
   are listed, newest first, with "N more not shown". Each links its issue and its comment; a comment
   URL is used only if it is for that issue.
-- **Bytes** (offline TestClient, committed data): Overview sub 147,888 B (was 134,812, plan ceiling
-  +14,000: +13,076); Impact 104,658 B at 25 rows (the chrome alone is 92,493 B, so the plan's
-  100,000 ceiling for this sub was not reachable by the panel, which adds 12,165 B; a 100,000-row
-  hostile file stays under `OVERVIEW_MAX_BYTES` 418,318); Cost & Usage 97,052 B. Overview,
+- **Bytes** (offline TestClient, committed data): Overview sub 147,887 B (was 134,812, plan ceiling
+  +14,000: +13,075); Impact 104,657 B at 25 rows (the chrome alone is 92,493 B, so the plan's
+  100,000 ceiling for this sub was not reachable by the panel, which adds 12,164 B; a 100,000-row
+  hostile file stays under `OVERVIEW_MAX_BYTES` 418,318); Cost & Usage 97,051 B. Overview,
   Agents, Workflows, Runs and Backlog are byte-identical to the merge base once the live clock is
   fixed; Monitoring changes only by the #2012 edits.
 - **#2012.** The gate sentence ("1 red of 1 open PR") comes whole from `ops_failures._gate`; a gate
