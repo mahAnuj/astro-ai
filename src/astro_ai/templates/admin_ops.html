@@ -1147,8 +1147,55 @@ body{font-variant-numeric:tabular-nums}
 .fi-m a{color:var(--link)}
 .fi-m a:hover{color:var(--link-hover)}
 .fi-at,.fi-mn{margin-left:8px;font:400 12px/1.4 var(--mono);color:var(--ink-mute)}
+/* issue 2012: at phone width the Note column is the point of the row, so it must not sit past a
+   horizontal scroll. The Bar column is redundant (every figure is also a cell) and is taken out
+   of layout with the .vh technique, never display:none, so its header and cell stay in the
+   accessibility tree; the table loses its desktop minimum width and the Note wraps. */
+@media (max-width:640px){
+  .fi-t:not(.fi-g){min-width:0}
+  .fi-t:not(.fi-g) th:nth-child(4),.fi-t:not(.fi-g) td:nth-child(4){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fi-t:not(.fi-g) td:nth-child(3),.fi-t:not(.fi-g) td.fi-n{white-space:normal}
+  .fi-t:not(.fi-g) th,.fi-t:not(.fi-g) td{padding-right:6px}
+  .fi-t td.fi-note{min-width:0;overflow-wrap:break-word}
+  .fi-t:not(.fi-g) thead th{letter-spacing:0}
+}
 </style>{% endif %}
-</head>
+{# Analytics tab: the sub-tab chips, Organic traffic and Analyst verdicts (#1133 slice 7a). Tokens only:
+    no literal colour, no new token, no Tailwind class. Its own tab-gated <style>, own prefix `ax-`
+    (`an-` is the Agents tab). verify_contrast gate 6 reads only the FIRST <style>, so
+    tests/test_ops_analytics_page.py checks this one. Nothing here is colour-only: every verdict and
+    figure is a word or a number in a cell. Tables scroll inside .tscroll, the chip row wraps
+    (.wf-bar .winsel), long headlines wrap anywhere: 375px widens nothing. No transition. -#}
+{% if tab == 'analytics' %}<style>
+.ax-subs{margin:0 0 16px}
+.ax-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 4px}
+.ax-big{font:700 34px/1.1 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}
+.ax-big.ax-na{font-size:20px;font-weight:600;color:var(--ink-dim)}
+.ax-delta{font:600 13px/1.4 var(--ui);color:var(--ink);overflow-wrap:anywhere}
+.ax-meta{margin:6px 0 0;max-width:78ch;font-size:13px;line-height:1.5;color:var(--ink-dim);overflow-wrap:anywhere}
+.ax-meta b{color:var(--ink)}
+.ax-fig{margin:18px 0 0}
+.ax-fig .chart{max-width:720px}
+.ax-cap{margin:8px 0 0;max-width:78ch;font-size:12px;line-height:1.5;color:var(--ink-dim);overflow-wrap:anywhere}
+.ax-counts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0}
+.ax-counts li{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-inner);font-size:13px;color:var(--ink)}
+.ax-counts b{font:700 15px/1.2 var(--mono);color:var(--ink)}
+.ax-t{width:100%;min-width:560px;border-collapse:collapse;font-size:13px}
+.ax-t th,.ax-t td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ax-t thead th{vertical-align:bottom;font:600 11px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+.ax-t tbody tr:last-child>*{border-bottom:0}
+.ax-t td{color:var(--ink-dim)}
+.ax-t td.ax-v{font:600 12px/1.4 var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.ax-t td.ax-h{overflow-wrap:anywhere;color:var(--ink)}
+.ax-t td.ax-d{white-space:nowrap;font:400 12px/1.4 var(--mono)}
+.ax-t a{color:var(--link)}
+.ax-t a:hover{color:var(--link-hover)}
+.ax-more{margin:10px 0 0;font-size:13px;color:var(--ink-dim)}
+@media (max-width:480px){
+  .ax-big{font-size:28px}
+  .ax-subs .winsel{width:100%}
+}
+</style>{% endif %}</head>
 <body>
 
 {% set L = ops.loop %}{% set I = ops.issues %}{% set C = ops.cost %}
@@ -1222,6 +1269,15 @@ body{font-variant-numeric:tabular-nums}
 
 <div class="wrap" id="main">
   <h1 class="tab-h">{{ tab_label }}</h1>
+{%- if tab == 'analytics' and analytics %}
+  {# Sub-tab chips (#1133 slice 7a): plain server links built by ops_analytics.sub_links, like the
+     workflow window chips (.winsel/.win, aria-current); no script. Rendered in every state. #}
+  <div class="wf-bar ax-subs"><span class="winsel" role="group" aria-label="Analytics views">
+    {%- for l in analytics.sub_links %}
+    <a class="win{{ ' on' if l.current }}" href="{{ l.href }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a>
+    {%- endfor %}
+  </span></div>
+{% endif %}
 
 {% if tab == 'agents' %}
   {# ── Agents right now: what each agent is doing this minute (agent_status.py).
@@ -1920,7 +1976,56 @@ body{font-variant-numeric:tabular-nums}
   </section>
 {% endif %}
 
-{% if tab == 'analytics' %}
+{% if tab == 'analytics' and a_sub == 'impact' and analytics.impact %}
+  {# ── Analyst verdicts (#1133 slice 7a). measurements/lessons.json `outcomes`: the analyst's
+     latest verdict per issue. Counts come from the ROWS in a fixed order, every word printed
+     with its number (a colour carries nothing); an unreadable file prints "unavailable", never
+     0. There is NO percentage and NO hit rate: PENDING and other wording are neither a hit nor
+     a miss, so no honest denominator exists. A verdict is a judgement, not a measured effect,
+     and nothing here says an agent changed traffic. Every string from the file is autoescaped,
+     none is `|safe`, and a comment link exists only when ops_analytics validated it. #}
+  {% set V = analytics.impact %}
+  <section class="panel pk ax" id="analyst-verdicts" aria-labelledby="im-h">
+    <h2 id="im-h">Analyst verdicts <span class="lbl">{{ V.window.label }}</span>
+      <span class="age" title="from {{ V.source }}">as of {{ V.window.as_of }}</span></h2>
+    <div class="body">
+    {% if V.state == 'ok' %}
+      <p class="ax-meta" style="margin:0 0 12px"><b>{{ V.n_text }}.</b> Source: {{ V.source }}.</p>
+      <ul class="ax-counts" aria-label="Verdicts by word">
+        {% for c in V.counts %}<li><b>{{ c.n }}</b> {{ c.label }}</li>{% endfor %}
+      </ul>
+      <p class="ax-meta">{{ V.caption }}</p>
+      <p class="ax-meta">{{ V.other_note }}</p>
+      <p class="ax-meta" role="status">{{ V.confidence.text }}.</p>
+      {% if V.rows %}
+      <div class="tscroll" role="region" aria-label="Analyst verdicts, newest first" style="margin-top:14px"><table class="ax-t">
+        <thead><tr><th scope="col">Issue</th><th scope="col">Verdict</th><th scope="col">Headline</th><th scope="col">When</th><th scope="col">Comment</th></tr></thead>
+        <tbody>
+        {% for r in V.rows %}
+          <tr>
+            <td>{% if r.issue_url %}<a href="{{ r.issue_url }}">#{{ r.number }}</a>{% else %}#{{ r.number }}{% endif %}</td>
+            <td class="ax-v">{{ r.verdict_label }}</td>
+            <td class="ax-h">{{ r.headline }}</td>
+            <td class="ax-d">{{ r.at_ist }}</td>
+            <td>{% if r.href %}<a href="{{ r.href }}">verdict comment</a>{% else %}no link{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      {% if V.more %}<p class="ax-more">{{ V.more }} more not shown, newest {{ V.shown }} listed.</p>{% endif %}
+      {% else %}
+      <p class="ax-meta" role="status">No analyst verdicts in {{ V.window.label }}.</p>
+      {% endif %}
+    {% else %}
+      <p class="ax-meta" role="status"><b>Analyst verdicts unavailable.</b> {{ V.reason }}. This is
+        not a count of zero, the file could not be read.</p>
+      <p class="ax-meta">{{ V.confidence.text }}.</p>
+    {% endif %}
+    </div>
+  </section>
+{% endif -%}
+
+{% if tab == 'analytics' and a_sub == 'cost' %}
   {# ── What the loop's Claude tokens bought. loop.json `tokens`
      (collect_loop_measurements.py `token_summary`, 2026-11-17). Per merged PR is
      EVERY measured run's tokens in the window -- QA rounds and empty cycles
@@ -2461,15 +2566,13 @@ body{font-variant-numeric:tabular-nums}
       <p class="sub" role="status"><b>The gate view was not computed.</b> That is not none red.</p>
     {% else %}
       <p class="sub" role="status"><b>{{ G.text }}</b></p>
-      {% if G.open_prs is not none and G.red_prs is not none %}
-      <p class="sub">{{ G.red_prs }} red of {{ G.open_prs }} open PRs.</p>
-      {% endif %}
+      {% if G.summary %}<p class="sub">{{ G.summary }}.</p>{% endif %}
       {% if G.rows %}
       <div class="tscroll" role="region" aria-label="Failing tests on open PRs" tabindex="0"><table class="fi-t fi-g">
         <thead><tr><th scope="col">Test</th><th scope="col">PRs</th></tr></thead>
         <tbody>
         {%- for r in G.rows %}
-          <tr><td>{{ r.test }}</td><td>{% for p in r.prs %}{% if p.url %}<a href="{{ p.url }}">#{{ p.n }}</a>{% else %}#{{ p.n }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}</td></tr>
+          <tr><td>{{ r.test }}</td><td>{% for p in r.prs %}{% if p.url %}<a href="{{ p.url }}">#{{ p.n }}</a>{% else %}#{{ p.n }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}{% if r.more %} <span class="fi-mn">+{{ r.more }} more</span>{% endif %}</td></tr>
         {%- endfor %}
         </tbody>
       </table></div>
@@ -2810,7 +2913,100 @@ body{font-variant-numeric:tabular-nums}
   {% endif %}
 {% endif %}
 
-{% if tab == 'analytics' %}
+{% if tab == 'analytics' and a_sub == 'overview' %}
+  {# The chart and nodata macros live here, above every panel that draws a series
+     (Organic traffic comes before Traffic and shares them; #1133 slice 7a). #}
+      {% macro chart(sr, label, big, side, stroke, fill, unit) %}
+      <div class="chart">
+        <div class="hd">
+          <div><span class="lbl">{{ label }}</span>
+            <div class="big">{{ big }}</div></div>
+          <div class="lbl" style="text-align:right">{{ side|safe }}</div>
+        </div>
+        <div class="plot">
+          <div class="yax">
+            {% for t in sr.yticks %}<span>{{ '{:,}'.format(t) }}</span>{% endfor %}
+          </div>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img"
+               aria-label="{{ sr.n }} days, peak {{ sr.peak }} {{ unit }}, axis to {{ sr.top }}">
+            {% for y in sr.ygrid %}
+            <line class="gl" x1="0" y1="{{ y }}" x2="100" y2="{{ y }}"/>
+            {% endfor %}
+            <polygon points="{{ sr.area }}" fill="{{ fill }}"/>
+            <polyline points="{{ sr.line }}" fill="none" stroke="{{ stroke }}"
+                      stroke-width="1.6" vector-effect="non-scaling-stroke"
+                      stroke-linejoin="round" stroke-linecap="round"/>
+            {% for b in sr.bands %}
+            <rect class="band" x="{{ b.x }}" y="0" width="{{ b.w }}" height="100">
+              <title>{{ b.date }} — {{ b.value }} {{ unit }}{% if b.no_data %} (no data returned){% endif %}</title>
+            </rect>
+            <circle class="dot" cx="{{ b.px }}" cy="{{ b.py }}" r="2.4"
+                    fill="{{ stroke }}" vector-effect="non-scaling-stroke"
+                    transform="translate({{ b.px }} {{ b.py }}) scale(0.28 1) translate(-{{ b.px }} -{{ b.py }})"/>
+            {% endfor %}
+          </svg>
+          <div class="xax">
+            {% for t in sr.xticks %}
+            <span style="left:{{ t.pos }}%;transform:translateX({{ '0' if loop.first else ('-100%' if loop.last else '-50%') }})">{{ t.date[5:] }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endmacro %}
+
+      {# One series can be missing while the other renders (#1553): _series returns
+         {"ok": False} for an absent file or `rows: []`, and Jinja evaluates a macro's
+         ARGUMENTS before its body, so `T.impressions.total` (and the format() on it)
+         would raise. The guard therefore wraps the whole call, never the macro body. #}
+      {% macro nodata(label, fname) %}
+      <div class="chart">
+        <div class="hd"><span class="lbl">{{ label }}</span></div>
+        <p class="none">No data: <code>measurements/{{ fname }}</code> is missing or has no rows.</p>
+      </div>
+      {% endmacro %}
+
+  {# ── Organic traffic (#1133 slice 7a). The number is ops_trends._organic, the same
+     one the Overview Key metrics row prints, so the two cannot disagree: GSC clicks over
+     7 complete days against the 7 before. GA4 carries no channel, so it is not organic and
+     is not offered. The chart is the FILE's own span, stated apart from the 7-day window,
+     and no sentence compares the two. A day with no row is a gap in the line, counted in
+     the caption, never a 0. The headline and the chart degrade on their own. Every string
+     is autoescaped; the macro's `side` is built from numbers only. #}
+  {% set O = analytics.organic %}{% set H = O.headline %}
+  <section class="panel pk ax" id="organic" aria-labelledby="ox-h">
+    <h2 id="ox-h">Organic traffic <span class="lbl">{{ H.window_text or 'no window' }}</span></h2>
+    <div class="body">
+    {% if H.state == 'ok' %}
+      <div class="ax-head">
+        <span class="ax-big">{{ H.display }}</span>
+        <span class="ax-delta">{{ H.delta.text }}</span>
+      </div>
+      <p class="ax-meta"><b>{{ H.n_text }}.</b> {{ H.definition }}</p>
+    {% else %}
+      <div class="ax-head"><span class="ax-big ax-na">{{ H.display }}</span></div>
+      <p class="ax-meta" role="status"><b>No organic figure.</b> {{ H.n_text }}</p>
+    {% endif %}
+      <p class="ax-meta">Source: {{ H.source or 'measurements/gsc-daily.json' }} · {{ H.as_of }}; {{ H.note }}.</p>
+    {% if O.series.ok %}
+      <div class="ax-fig">
+      {{ chart(O.series, 'Search clicks · daily · whole span of the file', O.series.total,
+               'peak ' ~ O.series.peak ~ '<br>last ' ~ O.series.last,
+               'var(--brand)', 'var(--wash-1)', 'clicks') }}
+      </div>
+      <p class="ax-cap">{{ O.series_text }}. Units: clicks per day, summed in the large figure
+        above the line. Source: measurements/gsc-daily.json.</p>
+      <div class="vh"><table>
+        <caption>Search clicks per day, the same rows as the chart</caption>
+        <thead><tr><th>Date</th><th>Clicks</th></tr></thead>
+        <tbody>{% for r in O.table %}<tr><td>{{ r.date }}</td><td>{{ r.clicks }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    {% else %}
+      <p class="none ax-meta" role="status"><b>No chart.</b> <code>measurements/gsc-daily.json</code> is missing
+        or has no usable daily rows, so nothing is drawn, not a flat line at zero.</p>
+    {% endif %}
+    </div>
+  </section>
+
   {# ── Google index status. measurements/index-status.json
      (scripts/fetch_index_status.py, #1065). The ranking is the FILE's: this panel
      lists `request_indexing` as written and never re-sorts it. Every string here
@@ -2883,55 +3079,6 @@ body{font-variant-numeric:tabular-nums}
   <section class="panel">
     <h2>Traffic <span class="lbl">{{ T.window[0] }} → {{ T.window[1] }}</span></h2>
     <div class="body">
-      {% macro chart(sr, label, big, side, stroke, fill, unit) %}
-      <div class="chart">
-        <div class="hd">
-          <div><span class="lbl">{{ label }}</span>
-            <div class="big">{{ big }}</div></div>
-          <div class="lbl" style="text-align:right">{{ side|safe }}</div>
-        </div>
-        <div class="plot">
-          <div class="yax">
-            {% for t in sr.yticks %}<span>{{ '{:,}'.format(t) }}</span>{% endfor %}
-          </div>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img"
-               aria-label="{{ sr.n }} days, peak {{ sr.peak }} {{ unit }}, axis to {{ sr.top }}">
-            {% for y in sr.ygrid %}
-            <line class="gl" x1="0" y1="{{ y }}" x2="100" y2="{{ y }}"/>
-            {% endfor %}
-            <polygon points="{{ sr.area }}" fill="{{ fill }}"/>
-            <polyline points="{{ sr.line }}" fill="none" stroke="{{ stroke }}"
-                      stroke-width="1.6" vector-effect="non-scaling-stroke"
-                      stroke-linejoin="round" stroke-linecap="round"/>
-            {% for b in sr.bands %}
-            <rect class="band" x="{{ b.x }}" y="0" width="{{ b.w }}" height="100">
-              <title>{{ b.date }} — {{ b.value }} {{ unit }}{% if b.no_data %} (no data returned){% endif %}</title>
-            </rect>
-            <circle class="dot" cx="{{ b.px }}" cy="{{ b.py }}" r="2.4"
-                    fill="{{ stroke }}" vector-effect="non-scaling-stroke"
-                    transform="translate({{ b.px }} {{ b.py }}) scale(0.28 1) translate(-{{ b.px }} -{{ b.py }})"/>
-            {% endfor %}
-          </svg>
-          <div class="xax">
-            {% for t in sr.xticks %}
-            <span style="left:{{ t.pos }}%;transform:translateX({{ '0' if loop.first else ('-100%' if loop.last else '-50%') }})">{{ t.date[5:] }}</span>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-      {% endmacro %}
-
-      {# One series can be missing while the other renders (#1553): _series returns
-         {"ok": False} for an absent file or `rows: []`, and Jinja evaluates a macro's
-         ARGUMENTS before its body, so `T.impressions.total` (and the format() on it)
-         would raise. The guard therefore wraps the whole call, never the macro body. #}
-      {% macro nodata(label, fname) %}
-      <div class="chart">
-        <div class="hd"><span class="lbl">{{ label }}</span></div>
-        <p class="none">No data: <code>measurements/{{ fname }}</code> is missing or has no rows.</p>
-      </div>
-      {% endmacro %}
-
       <div class="charts">
         {% if T.users.ok %}
         {{ chart(T.users, 'People · daily active users', T.users.total,
@@ -3319,7 +3466,7 @@ body{font-variant-numeric:tabular-nums}
     </section>
 {% endif %}
 
-{% if tab == 'analytics' %}
+{% if tab == 'analytics' and a_sub == 'cost' %}
     {# ── Cost. Nulls stay null. ─────────────────────────────────────── #}
     <section class="panel">
       <h2>Cost <span class="lbl">per month</span></h2>

@@ -21,6 +21,11 @@ from astro_ai import ops_data, ops_tabs, storage
 
 TPL = (Path(__file__).resolve().parents[1] / "src/astro_ai/templates/admin_ops.html").read_text()
 KEYS = [k for k, _ in ops_tabs.TABS]
+ANALYTICS_SUBS = {
+    "overview": ["Organic traffic", "Google index status", "Traffic"],
+    "impact": ["Analyst verdicts"],
+    "cost": ["Claude tokens per shipped fix", "Cost"],
+}
 
 # Every panel heading the page had before the tab shell, grouped by where each
 # now lives. The union is the set that must never lose a member.
@@ -31,7 +36,9 @@ PANELS = {
     "workflows": ["Workflow runs", "Workflows", "Deployments", "Team"],
     "runs": ["The loop, day by day", "PR merge time"],
     "backlog": ["Issue flow", "Backlog"],
-    "analytics": ["Claude tokens per shipped fix", "Google index status", "Traffic", "Cost"],
+    # The union over the three sub-tabs, in the order the sub-tabs are visited below
+    # (overview, impact, cost). ANALYTICS_SUBS says which sub each panel is on.
+    "analytics": ["Organic traffic", "Google index status", "Traffic", "Analyst verdicts", "Claude tokens per shipped fix", "Cost"],
     "monitoring": ["Loop comment noise", "Token budget", "Failures by kind", "Failing tests on open PRs", "Rashifal generation", "App health"],
 }
 
@@ -91,14 +98,29 @@ def test_an_unknown_tab_renders_overview(q):
 def test_each_panel_is_on_exactly_one_tab_and_none_is_lost():
     seen: dict[str, list[str]] = {}
     for key in KEYS:
-        for h in _h2s(_page(f"?tab={key}").text):
-            seen.setdefault(h, []).append(key)
+        # The Analytics tab is three sub-tabs; each panel is on exactly one of them,
+        # and the tab key it is recorded under is still "analytics".
+        urls = [f"?tab={key}"] if key != "analytics" else [f"?tab=analytics&sub={s}" for s in ANALYTICS_SUBS]
+        for u in urls:
+            for h in _h2s(_page(u).text):
+                seen.setdefault(h, []).append(key if key != "analytics" else f"analytics:{u}")
+    seen = {h: (["analytics"] if t[0].startswith("analytics:") and len(t) == 1 else t) for h, t in seen.items()}
     twice = {h: t for h, t in seen.items() if len(t) != 1}
     assert not twice, f"a panel on more than one tab: {twice}"
     want = {h for hs in PANELS.values() for h in hs}
     assert set(seen) == want, f"lost {sorted(want - set(seen))}, new {sorted(set(seen) - want)}"
     for key, hs in PANELS.items():
         assert [h for h, t in seen.items() if t == [key]] == hs, key
+
+
+@pytest.mark.parametrize("sub", list(ANALYTICS_SUBS))
+def test_each_analytics_sub_tab_shows_exactly_its_panels(sub):
+    assert _h2s(_page(f"?tab=analytics&sub={sub}").text) == ANALYTICS_SUBS[sub]
+
+
+@pytest.mark.parametrize("q", ["?tab=analytics", "?tab=analytics&sub=", "?tab=analytics&sub=zzz", "?tab=analytics&sub=IMPACT"])
+def test_an_unknown_or_missing_sub_reads_as_the_overview_sub(q):
+    assert _h2s(_page(q).text) == ANALYTICS_SUBS["overview"]
 
 
 def test_the_drill_down_sheet_is_on_every_tab():

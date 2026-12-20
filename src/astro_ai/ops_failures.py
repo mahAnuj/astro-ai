@@ -18,7 +18,8 @@ on `?tab=monitoring` (None on the other six tabs). Shape, top level:
                 clusters:[{key, label, n, recurring, shown, note, members:[{label, url, at, n}]}],
                 not_read:[str], link, bar_w}]    four, always, in this order
   unclassified {label, text, items:[str]}   categories no source records, named and never counted
-  gate        {state, text, open_prs, red_prs, rows:[{test, prs:[{n, url}]}], as_of, caption}
+  gate        {state, text, summary, open_prs, red_prs, rows:[{test, prs:[{n, url}], more}], as_of,
+              caption}   `summary` is "1 red of 1 open PR" ("" when either count is unreadable)
   sources     [str]
 A category `state` is one of ok | unavailable | not_charted_at_this_window, a closed set the
 template styles from. `bar_w` is the category's bar width as an int 0..100 on ONE linear scale
@@ -64,7 +65,8 @@ a 30-day aggregate and is no longer read. The markup (slice 6b) must show `windo
 category's `window_text`, and must not hardcode "30 days". admin_ops.html shows them.
 
 BOUNDS. Every list is capped and says so (a total is still the full count): members at
-MAX_MEMBERS, QA theme clusters at MAX_CLUSTERS (plus `untagged`), gate rows at MAX_GATE_ROWS. A
+MAX_MEMBERS, QA theme clusters at MAX_CLUSTERS (plus `untagged`), gate rows at MAX_GATE_ROWS and
+each gate row's PR links at MAX_GATE_PRS (its `more` counts the rest). A
 cap is applied BEFORE the per-row dicts are built, so a hostile or runaway file costs O(file) to
 read and O(cap) to return (#1843).
 
@@ -113,6 +115,7 @@ MAX_MEMBERS = 25
 MAX_CLUSTERS = 12
 MAX_SOURCES = 8
 MAX_GATE_ROWS = 10
+MAX_GATE_PRS = 25
 _TEXT_MAX = 160
 
 #: Named, never counted: no source records them (the architect's plan, #1133 slice 6).
@@ -397,7 +400,7 @@ def _app_error(ops) -> dict:
     if picked or days != WINDOW_DAYS:
         what = "the picked day" if picked else f"the {_window_label(days)}"
         return _cat(key, label, "not_charted_at_this_window",
-                    f"counted over {what} in App health; open window=30 to chart it",
+                    f"counted over {what} in App health; not charted at this window.",
                     source=src, total_text="not charted", link="?tab=monitoring&window=30",
                     window_text=_app_window_text(ops))
     total = app["errors"]
@@ -421,7 +424,7 @@ def _app_error(ops) -> dict:
 def _gate(gate_doc) -> dict:
     base = {"state": "unavailable", "text": "unavailable: gate_failures.json is absent or "
             "unreadable; that is not none red", "open_prs": None, "red_prs": None, "rows": [],
-            "as_of": "", "caption": "open PRs now, a snapshot and not a 30-day window"}
+            "as_of": "", "caption": "open PRs now, a snapshot and not a window", "summary": ""}
     if not isinstance(gate_doc, dict):
         return base
     red = gate_doc.get("red_prs")
@@ -441,12 +444,17 @@ def _gate(gate_doc) -> dict:
     rows = []
     for test, prs in valid[:MAX_GATE_ROWS]:
         nums = sorted({p for p in prs if _is_int(p) and p > 0}) if isinstance(prs, list) else []
-        rows.append({"test": test, "prs": [{"n": p, "url": _pr_url(p)} for p in nums]})
+        # Capped like the rows: 59 open PRs red on one test was 59 links in a table cell (#2012).
+        rows.append({"test": test, "more": max(0, len(nums) - MAX_GATE_PRS),
+                     "prs": [{"n": p, "url": _pr_url(p)} for p in nums[:MAX_GATE_PRS]]})
     stamp = _ist(gate_doc.get("generated_at")) if isinstance(gate_doc.get("generated_at"), str) \
         else None
     n_red = len([p for p in red if _is_int(p)])
-    out = dict(base, rows=rows, red_prs=n_red,
-               open_prs=gate_doc.get("open_prs") if _is_int(gate_doc.get("open_prs")) else None,
+    n_open = gate_doc.get("open_prs") if _is_int(gate_doc.get("open_prs")) else None
+    # One sentence for the template to print, so it types neither number nor a plural.
+    summary = (f"{n_red} red of {n_open} open PR" + ("" if n_open == 1 else "s")
+               if n_open is not None else "")
+    out = dict(base, rows=rows, red_prs=n_red, summary=summary, open_prs=n_open,
                as_of=stamp.strftime("%Y-%m-%d %H:%M IST") if stamp else "")
     if fetch_failed:
         out.update(state="logs_not_fetched",
