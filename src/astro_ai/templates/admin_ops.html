@@ -1965,6 +1965,55 @@ body{font-variant-numeric:tabular-nums}
   </section>
 {% endif %}
 
+{% if tab == 'analytics' and a_sub == 'impact' and analytics.impact %}
+  {# ── Analyst verdicts (#1133 slice 7a). measurements/lessons.json `outcomes`: the analyst's
+     latest verdict per issue. Counts come from the ROWS in a fixed order, every word printed
+     with its number (a colour carries nothing); an unreadable file prints "unavailable", never
+     0. There is NO percentage and NO hit rate: PENDING and other wording are neither a hit nor
+     a miss, so no honest denominator exists. A verdict is a judgement, not a measured effect,
+     and nothing here says an agent changed traffic. Every string from the file is autoescaped,
+     none is `|safe`, and a comment link exists only when ops_analytics validated it. #}
+  {% set V = analytics.impact %}
+  <section class="panel pk ax" id="analyst-verdicts" aria-labelledby="im-h">
+    <h2 id="im-h">Analyst verdicts <span class="lbl">{{ V.window.label }}</span>
+      <span class="age" title="from {{ V.source }}">as of {{ V.window.as_of }}</span></h2>
+    <div class="body">
+    {% if V.state == 'ok' %}
+      <p class="ax-meta" style="margin:0 0 12px"><b>{{ V.n_text }}.</b> Source: {{ V.source }}.</p>
+      <ul class="ax-counts" aria-label="Verdicts by word">
+        {% for c in V.counts %}<li><b>{{ c.n }}</b> {{ c.label }}</li>{% endfor %}
+      </ul>
+      <p class="ax-meta">{{ V.caption }}</p>
+      <p class="ax-meta">{{ V.other_note }}</p>
+      <p class="ax-meta" role="status">{{ V.confidence.text }}.</p>
+      {% if V.rows %}
+      <div class="tscroll" role="region" aria-label="Analyst verdicts, newest first" style="margin-top:14px"><table class="ax-t">
+        <thead><tr><th scope="col">Issue</th><th scope="col">Verdict</th><th scope="col">Headline</th><th scope="col">When</th><th scope="col">Comment</th></tr></thead>
+        <tbody>
+        {% for r in V.rows %}
+          <tr>
+            <td>{% if r.issue_url %}<a href="{{ r.issue_url }}">#{{ r.number }}</a>{% else %}#{{ r.number }}{% endif %}</td>
+            <td class="ax-v">{{ r.verdict_label }}</td>
+            <td class="ax-h">{{ r.headline }}</td>
+            <td class="ax-d">{{ r.at_ist }}</td>
+            <td>{% if r.href %}<a href="{{ r.href }}">verdict comment</a>{% else %}no link{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      {% if V.more %}<p class="ax-more">{{ V.more }} more not shown, newest {{ V.shown }} listed.</p>{% endif %}
+      {% else %}
+      <p class="ax-meta" role="status">No analyst verdicts in {{ V.window.label }}.</p>
+      {% endif %}
+    {% else %}
+      <p class="ax-meta" role="status"><b>Analyst verdicts unavailable.</b> {{ V.reason }}. This is
+        not a count of zero, the file could not be read.</p>
+      <p class="ax-meta">{{ V.confidence.text }}.</p>
+    {% endif %}
+    </div>
+  </section>
+{% endif %}
+
 {% if tab == 'analytics' and a_sub == 'cost' %}
   {# ── What the loop's Claude tokens bought. loop.json `tokens`
      (collect_loop_measurements.py `token_summary`, 2026-11-17). Per merged PR is

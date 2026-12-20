@@ -23,7 +23,7 @@ TPL = (Path(__file__).resolve().parents[1] / "src/astro_ai/templates/admin_ops.h
 KEYS = [k for k, _ in ops_tabs.TABS]
 ANALYTICS_SUBS = {
     "overview": ["Organic traffic", "Google index status", "Traffic"],
-    "impact": [],
+    "impact": ["Analyst verdicts"],
     "cost": ["Claude tokens per shipped fix", "Cost"],
 }
 
@@ -38,7 +38,7 @@ PANELS = {
     "backlog": ["Issue flow", "Backlog"],
     # The union over the three sub-tabs, in the order the sub-tabs are visited below
     # (overview, impact, cost). ANALYTICS_SUBS says which sub each panel is on.
-    "analytics": ["Organic traffic", "Google index status", "Traffic", "Claude tokens per shipped fix", "Cost"],
+    "analytics": ["Organic traffic", "Google index status", "Traffic", "Analyst verdicts", "Claude tokens per shipped fix", "Cost"],
     "monitoring": ["Loop comment noise", "Token budget", "Failures by kind", "Failing tests on open PRs", "Rashifal generation", "App health"],
 }
 
