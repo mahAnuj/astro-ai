@@ -1160,7 +1160,7 @@ body{font-variant-numeric:tabular-nums}
   .fi-t:not(.fi-g) thead th{letter-spacing:0}
 }
 </style>{% endif %}
-{#- Analytics tab: the sub-tab chips, Organic traffic and Analyst verdicts (#1133 slice 7a). Tokens only:
+{# Analytics tab: the sub-tab chips, Organic traffic and Analyst verdicts (#1133 slice 7a). Tokens only:
     no literal colour, no new token, no Tailwind class. Its own tab-gated <style>, own prefix `ax-`
     (`an-` is the Agents tab). verify_contrast gate 6 reads only the FIRST <style>, so
     tests/test_ops_analytics_page.py checks this one. Nothing here is colour-only: every verdict and
@@ -1195,8 +1195,7 @@ body{font-variant-numeric:tabular-nums}
   .ax-big{font-size:28px}
   .ax-subs .winsel{width:100%}
 }
-</style>{% endif %}
-</head>
+</style>{% endif %}</head>
 <body>
 
 {% set L = ops.loop %}{% set I = ops.issues %}{% set C = ops.cost %}
@@ -1270,7 +1269,7 @@ body{font-variant-numeric:tabular-nums}
 
 <div class="wrap" id="main">
   <h1 class="tab-h">{{ tab_label }}</h1>
-{% if tab == 'analytics' and analytics %}
+{%- if tab == 'analytics' and analytics %}
   {# Sub-tab chips (#1133 slice 7a): plain server links built by ops_analytics.sub_links, like the
      workflow window chips (.winsel/.win, aria-current); no script. Rendered in every state. #}
   <div class="wf-bar ax-subs"><span class="winsel" role="group" aria-label="Analytics views">
@@ -2024,7 +2023,7 @@ body{font-variant-numeric:tabular-nums}
     {% endif %}
     </div>
   </section>
-{% endif %}
+{% endif -%}
 
 {% if tab == 'analytics' and a_sub == 'cost' %}
   {# ── What the loop's Claude tokens bought. loop.json `tokens`
@@ -2987,8 +2986,7 @@ body{font-variant-numeric:tabular-nums}
       <div class="ax-head"><span class="ax-big ax-na">{{ H.display }}</span></div>
       <p class="ax-meta" role="status"><b>No organic figure.</b> {{ H.n_text }}</p>
     {% endif %}
-      <p class="ax-meta">Source: {{ H.source or 'measurements/gsc-daily.json' }} · {{ H.as_of }}.
-        {{ H.note }}.</p>
+      <p class="ax-meta">Source: {{ H.source or 'measurements/gsc-daily.json' }} · {{ H.as_of }}; {{ H.note }}.</p>
     {% if O.series.ok %}
       <div class="ax-fig">
       {{ chart(O.series, 'Search clicks · daily · whole span of the file', O.series.total,
