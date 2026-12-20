@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-20T13:20:45Z)
+# Lessons — last 30 days (generated 2026-12-20T15:24:16Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -22,11 +22,11 @@ deterministic, no LLM.
 
 ## Our errors
 
-- QA FAIL verdicts: 20
+- QA FAIL verdicts: 19
 - reverted commits on main: 0
-- failed verify-production runs: 5
+- failed verify-production runs: 6
 - ops findings now: 1
-  - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
+  - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml, pr-gates.yml, verify-production.yml: last run failed
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
