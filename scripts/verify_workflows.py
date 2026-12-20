@@ -70,8 +70,7 @@ WHAT IT DOES NOT CATCH, stated plainly
    settings (e.g. "allow Actions to create PRs") are invisible from the tree.
  * `gh` calls it cannot see: inside a script file, behind an alias, or in a
    multi-line quoted string whose line happens not to start at a command
-   position. Heredocs containing apostrophes can desynchronise the quote
-   tracker in the comment stripper.
+   position.
  * A `${{ }}` expression read through `steps['x']` index syntax.
 
 stdlib + PyYAML only (PyYAML is present transitively via uvicorn[standard]; it
@@ -168,15 +167,46 @@ class Report:
 # Shell text handling
 # --------------------------------------------------------------------------
 
+# `<<` / `<<-` then a delimiter: bare, 'quoted', "quoted" or \escaped. A
+# `$` is left out of a bare delimiter on purpose: that is a delimiter built
+# from a variable, which this scanner does not follow (stated in the docstring).
+HEREDOC_OP = re.compile(r"""<<(-?)[ \t]*(?:'([^'\n]+)'|"([^"\n]+)"|\\?([^\s;&|<>()'"\\$]+))""")
+
+
+def _heredoc_at(text: str, i: int):
+    """(strip_tabs, delimiter, end offset) when `text[i:]` opens a heredoc, else None.
+
+    `<<<` is a here-string and `((1 << 2))` is arithmetic; neither has a body.
+    """
+    if text[i + 1:i + 2] != "<" or text[i + 2:i + 3] == "<" or text[i - 1:i] == "<":
+        return None
+    seg = text[text.rfind("\n", 0, i) + 1:i]
+    if seg.rfind("((") > seg.rfind("))"):
+        return None
+    m = HEREDOC_OP.match(text, i)
+    if not m:
+        return None
+    return m.group(1) == "-", m.group(2) or m.group(3) or m.group(4), m.end()
+
+
 def strip_shell_comments(text: str) -> str:
     """Blank out `# ...` comments, preserving newlines (so line numbers hold).
 
     A `#` starts a comment only when it is unquoted AND at the start of a word
     (line start or after whitespace) -- so `$#`, `${#x}` and `"a # b"` survive.
     Quote state carries across lines, as the shell's does.
+
+    HEREDOC BODIES ARE SKIPPED (#317): inside one, `'` and `#` are plain text,
+    so a bare apostrophe in the body ("don't") used to flip the quote tracker
+    and leave every later comment unstripped -- the gate then reported a
+    self-reference in prose it had been told to ignore. The body is kept
+    VERBATIM, not blanked: GitHub interpolates `${{ }}` inside it exactly as
+    anywhere else (check 1 must still see it), and a heredoc can be a script
+    that runs later. Only comment stripping and quote tracking are suspended.
     """
     out: list[str] = []
     quote: str | None = None
+    pending: list[tuple[bool, str]] = []   # heredocs opened on the current line
     i, n = 0, len(text)
     while i < n:
         c = text[i]
@@ -205,6 +235,26 @@ def strip_shell_comments(text: str) -> str:
                 while i < n and text[i] != "\n":
                     i += 1
                 continue  # the newline itself is appended by the next pass
+            elif c == "<" and (hd := _heredoc_at(text, i)):
+                strip_tabs, delim, end = hd
+                pending.append((strip_tabs, delim))
+                out.append(text[i:end])
+                i = end
+                continue
+            elif c == "\n" and pending:
+                out.append(c)
+                i += 1
+                for strip_tabs, delim in pending:
+                    while i < n:   # an unterminated body runs to the end, as in bash
+                        k = text.find("\n", i)
+                        k = n if k < 0 else k
+                        line = text[i:k]
+                        out.append(text[i:k + 1])
+                        i = k + 1
+                        if (line.lstrip("\t") if strip_tabs else line) == delim:
+                            break
+                pending = []
+                continue
             else:
                 out.append(c)
         i += 1
