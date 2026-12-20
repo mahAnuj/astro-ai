@@ -3928,7 +3928,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/dussehra-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("navratri-2027", "diwali-2027", "vivah-muhurat-2027"),
+        related=("navratri-2027", "diwali-2027", "vivah-muhurat-2027", "onam-2027"),
         faqs=(
             {
                 "q": "When is Dussehra in 2027?",
@@ -3941,6 +3941,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It gives no clock time and no time window for any rite, says nothing of what the day is good for or what keeping it achieves, tells no story of it, and does not say which of the two days to keep, because this site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Dashami start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="onam-2027",
+        title="Onam 2027: Date, and the Nakshatra That Fixes It",
+        summary="Onam 2027 is on Sunday, 12 September 2027 (Drik Panchang, New Delhi), the day of Shravana nakshatra with the Sun in Simha. This page states the date and how it is reckoned, with no clock time and no window for any rite.",
+        seo_title="Onam 2027: Date, 12 September",
+        seo_description="Onam 2027 is on Sunday, 12 September (Drik Panchang, New Delhi), the day of Shravana nakshatra with the Sun in Simha. How the date is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/onam-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("dussehra-2027", "ganesh-chaturthi-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Onam in 2027?",
+                "a": "Onam 2027 is on Sunday, 12 September 2027, as listed by Drik Panchang for New Delhi, which prints the rule as \u201cSun in Simha & Shravana Nakshatra\u201d. This page follows that rule: Onam is the day the Moon is in the nakshatra Shravana while the Sun is in the sign Simha.",
+            },
+            {
+                "q": "How is the date of Onam reckoned?",
+                "a": "Onam is not kept by a tithi. It falls on the day the Moon is in the nakshatra Shravana, the 22nd of the 27 nakshatras, while the Sun is in the sign Simha, in the sidereal (Lahiri) zodiac. This site's ephemeris reads Shravana as beginning in the small hours of Sunday morning and ending early on Monday morning (computed here, not taken from Drik Panchang; another almanac may differ by a few minutes). This page names no hour of the day at which the nakshatra must be running, and chooses the day by no rule of its own.",
+            },
+            {
+                "q": "What is left off this page?",
+                "a": "No clock time, no window for any rite, and no word on what the day is good for; no story and no custom of the day either, because this site holds no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Shravana times are this site's own computation, given in words.",
             },
         ),
         llm_summary="",
