@@ -29,6 +29,13 @@ question 2 and the true-node clause of question 3 have no precedent in i18n and 
 same native reader. The FAQ is a strict subset of the English FAQ (registry `faqs`): the three Rahu and Ketu
 entry dates and the mean-node sentence are English-only, because this file has no oracle for them in Hindi.
 
+#1978 adds six life-area blocks per sign, behind one <details> fold per sign, under a new h2 (see `_HI_INTRO`
+and `_hi_areas_html`). Each Hindi block is a strict SUBSET of the English block it translates: the same houses,
+verdicts and date windows, in fixed sentence frames; the English "X are in neither the 10th nor the 6th" sentence is
+not carried. The gloss words come from the astro-auditor's ruling (`_HI_GLOSS`); `career` has no Hindi gloss because
+करियर is on `_HI_BANNED`. Five terms have no precedent in i18n (UNREVIEWED): शरीर, माता, पूर्वपुण्य, व्यवसाय, उपचय.
+The sentence frames are new sentences built from repo words: same native review.
+
 The Hindi numerals are the Latin digits the repo's own Hindi uses ("7.5 वर्ष", "भाव 12"). Lahiri, IST and
 Swiss Ephemeris stay Latin, as `scripts/verify_hindi_surface.py` allows.
 
@@ -62,6 +69,9 @@ from test_rashifal_2027_claims import (  # noqa: E402  helpers only, never test 
     IST, SANSKRIT, ZODIAC, _BANNED, _PHASE_BY_HOUSE, _MODERN, _article, _dt, _ingresses, _oracle, _page,
     _parse_line, _plain, _sade_sati_signs, _table, _verdict, _windows, _within_a_day,
     JUPITER_FAVOURABLE, RAHU_FAVOURABLE, SATURN_FAVOURABLE, SLUG,
+)
+from test_rashifal_2027_claims import (  # noqa: E402,F401  #1978: the life-area helpers and the auditor's typed tables
+    _AUDITOR_AREAS, _AUDITOR_EMPTY, _AUDITOR_GLOSS, _expected_area, _groups, _house_sources, _planets, _same_window,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -101,9 +111,18 @@ HI = {
     "counted from moon": "यह चंद्र राशि से गिनी जाती है, सूर्य राशि से नहीं",
     "moon sign defined": "वह राशि है जिसमें जन्म के समय चंद्रमा था",
     "true node clause": "जो इस साइट की कुंडलियों में लिया जाता है",
+    # #1978, the life-area blocks. The words below WITH a precedent are pinned in the vocabulary test; the five
+    # without one (astro-auditor ruling on the Hindi gloss, plus उपचय in the caveat) are UNREVIEWED.
+    "or": "या",                        # i18n has it as a whole word
+    "profession": "व्यवसाय",            # NO precedent as a whole word (UNREVIEWED); the label and the 10th-house gloss
+    "body": "शरीर",                    # NO precedent (UNREVIEWED)
+    "mother": "माता",                  # NO precedent (UNREVIEWED)
+    "purva punya": "पूर्वपुण्य",         # NO precedent (UNREVIEWED)
+    "upachaya": "उपचय",                # NO precedent (UNREVIEWED); the caveat's reason the 6th is table-favourable
 }
 UNREVIEWED = ("अनुकूल नहीं", "आधुनिक प्रचलन", HI["faq heading"], HI["faq q1"], HI["faq q2"], HI["faq q3"],
-              HI["counted from moon"], HI["moon sign defined"], HI["true node clause"])
+              HI["counted from moon"], HI["moon sign defined"], HI["true node clause"],
+              HI["profession"], HI["body"], HI["mother"], HI["purva punya"], HI["upachaya"])
 _MODERN_HI = {8: HI["Ashtama Shani"], 4: HI["Kantaka Shani"]}
 
 
@@ -205,11 +224,120 @@ def _hi_glance() -> str:
     return " ".join([first + "।"] + outside)
 
 
+# --------------------------------------------------------------------------- #1978: the six life areas (emitter)
+
+_HI_LABELS = {"Career": HI["profession"], "Money": "धन", "Marriage and partnerships": "विवाह और साझेदारी",
+              "Health": "स्वास्थ्य", "Family": "परिवार", "Luck": "भाग्य"}
+# English gloss word -> Hindi, from the astro-auditor ruling. `career` is dropped (करियर is barred), never replaced:
+# dropping a word keeps the Hindi a subset of the English, adding one with no English counterpart would not.
+_HI_GLOSS = {"profession": HI["profession"], "karma": "कर्म", "service": "सेवा", "wealth": "धन", "income": "आय",
+             "gains": "लाभ", "marriage": "विवाह", "body": HI["body"], "health": "स्वास्थ्य", "family": "परिवार",
+             "speech": "वाणी", "mother": HI["mother"], "fortune": "भाग्य", "purva punya": HI["purva punya"]}
+_HI_GLOSS_DROPPED = ("career",)
+# Typed once. The 6th is "an upachaya" in knowledge/houses.md (3, 6, 10, 11); the table (and this page's own text)
+# counts Saturn, Rahu and Ketu favourable in the 3rd, 6th and 11th.
+_HI_UPACHAYA = (f"शनि, राहु और केतु भाव 6 में तालिका के अनुसार अनुकूल हैं, क्योंकि भाव 6 {HI['upachaya']} भाव है।")
+_HI_CAVEAT = f"नीचे का हर आकलन शास्त्रीय तालिका द्वारा ग्रह के भाव का आकलन है, उस क्षेत्र के बारे में कथन नहीं। {_HI_UPACHAYA}"
+_HI_SUMMARY = "छह जीवन क्षेत्र"
+_HI_H2 = "जीवन के छह क्षेत्र, चंद्र राशि से पढ़े गए"
+_HI_INTRO = (
+    "हर क्षेत्र उस भाव या उन भावों से पढ़ा जाता है जो शास्त्रीय ग्रंथ उसे देते हैं, और भाव आपकी चंद्र राशि से "
+    "गिने जाते हैं, कुंडली के लग्न से नहीं।",
+    "हर खंड में बताया गया है कि 2027 में शनि, गुरु, राहु और केतु में से कौन उस भाव में है, किस तारीख़ को "
+    "बदलता है, और शास्त्रीय गोचर तालिका उस स्थिति को क्या गिनती है।",
+    f"तालिका ग्रह के भाव का आकलन करती है, क्षेत्र का नहीं, और किसी घटना का वर्णन नहीं करती। {_HI_UPACHAYA}",
+)
+_HI_H3_CLASS = "font-marcellus text-xl text-bhagya-ink mt-4 mb-1"
+_HI_H4_CLASS = "font-semibold text-bhagya-ink mt-4 mb-1"
+
+
+def _hi_when(wins: list[tuple]) -> str:
+    out = []
+    for start, end in wins:
+        if start is None and end is None:
+            out.append("पूरे वर्ष")
+        elif start is None:
+            out.append(f"{_hi_date(end)} {HI['to']}")
+        elif end is None:
+            out.append(f"{_hi_date(start)} {HI['from']}")
+        else:
+            out.append(f"{_hi_date(start)} {HI['from']} {_hi_date(end)} {HI['to']}")
+    return f" {HI['and']} ".join(out)
+
+
+def _hi_area_heading(label: str, houses: tuple) -> str:
+    return f"{_HI_LABELS[label]} (चंद्र राशि से {HI['house']} {f' {HI['and']} '.join(str(h) for h in houses)})"
+
+
+def _hi_area_paragraph(moon: str, o: dict, houses: tuple) -> str:
+    only = set(houses)
+    name = f"{_hindi_name(moon)} {HI['rashi']} के लिए"
+    present = [(n, st, fav, _groups(st, only)) for n, st, fav in _planets(o) if _groups(st, only)]
+    if not present:
+        four = _hi_join([HI[n] for n, _, _ in _planets(o)])
+        where = f" {HI['or']} ".join(str(h) for h in houses)
+        return (f"{name}, {four} {HI['in']} {HI['from']} कोई भी 2027 {HI['in']} {HI['house']} {where} {HI['in']} नहीं है, इसलिए "
+                f"इसके लिए बताने को कुछ नहीं है। यह पृष्ठ केवल इन्हीं चार ग्रहों को गिनता है।")
+    placed, rated = [], []
+    for k, (n, st, fav, groups) in enumerate(present):
+        clauses = _hi_join([f"{_hi_when(w)} {HI['house']} {h} {HI['in']}" for h, w in groups.items()])
+        placed.append((f"{name}, " if not placed else "") + f"{HI[n]} {clauses} है।")
+        verdicts = _hi_join([f"{HI['house']} {h} {HI['in']} {HI[_verdict(h, fav)]} ({_hi_when(w)})"
+                             for h, w in groups.items()])
+        rated.append(f"{'शास्त्रीय गोचर तालिका' if k == 0 else 'वही तालिका'} {HI[n]} को {verdicts} गिनती है।")
+    return " ".join(placed + rated)
+
+
+def _hi_fold(i: int) -> str:
+    moon = ZODIAC[i]
+    o = _oracle(moon)
+    out = [f'    <h3 class="{_HI_H3_CLASS}">{_hindi_name(moon)} {HI["rashi"]}</h3>',
+           '    <details class="mb-2">',
+           f'      <summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">{_HI_SUMMARY}</summary>',
+           f'      <p class="text-sm text-bhagya-muted">{_HI_CAVEAT}</p>']
+    for label, houses in _AUDITOR_AREAS:
+        out.append(f'      <h4 class="{_HI_H4_CLASS}">{_hi_area_heading(label, houses)}</h4>')
+        out.append(f"      <p>{_hi_area_paragraph(moon, o, houses)}</p>")
+    out.append("    </details>")
+    return "\n".join(out)
+
+
+def _hi_key_line(label: str, houses: tuple) -> str:
+    parts = [f"{HI['house']} {h} (" + ", ".join(_HI_GLOSS[w] for w in _AUDITOR_GLOSS[label][h]
+                                              if w not in _HI_GLOSS_DROPPED) + ")" for h in houses]
+    return f"{_HI_LABELS[label]}: चंद्र राशि से {f' {HI['and']} '.join(parts)}।"
+
+
+def _hi_marriage_empty() -> int:
+    """How many of the 12 Moon signs have none of the four planets in the 7th, counted from the sky."""
+    return sum(1 for m in ZODIAC if not any(_groups(st, {7}) for _, st, _ in _planets(_oracle(m))))
+
+
+def _hi_areas_html() -> str:
+    """Everything after the typed h2 and intro: the key, the Marriage-count paragraph, then 12 x (h3 + fold)."""
+    items = "\n".join(f"      <li>{_hi_key_line(label, houses)}</li>" for label, houses in _AUDITOR_AREAS)
+    count = (f"    <p>{_HI_LABELS['Marriage and partnerships']} के लिए केवल {HI['house']} 7 गिना गया है, और 2027 "
+             f"{HI['in']} शनि, गुरु, राहु और केतु {HI['in']} से कोई भी 12 {HI['in']} से {_hi_marriage_empty()} "
+             f"चंद्र राशियों के लिए {HI['house']} 7 {HI['in']} नहीं है। उन खंडों में बताने को कुछ नहीं है, "
+             f"और उन्हें किसी दूसरे भाव से नहीं भरा गया है।</p>")
+    key = f'    <ul class="list-disc pl-6 space-y-2">\n{items}\n    </ul>\n\n{count}'
+    return key + "\n\n" + "\n\n".join(_hi_fold(i) for i in range(12))
+
+
+def _hi_intro_html() -> str:
+    return (f'    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">{_HI_H2}</h2>\n\n'
+            + "\n\n".join(f"    <p>{p}</p>" for p in _HI_INTRO))
+
+
 def _main() -> None:
     print("<!-- TABLE ROWS -->")
     print("\n".join(_hi_row_html(i) for i in range(12)))
     print("<!-- SADE SATI GLANCE -->")
     print(_hi_glance())
+    print("<!-- INTRO -->")
+    print(_hi_intro_html())
+    print("<!-- LIFE AREAS -->")
+    print(_hi_areas_html())
 
 
 # --------------------------------------------------------------------------- page parsing
@@ -323,7 +451,11 @@ def test_every_hindi_term_is_the_repos_own():
     assert [translate("en", f"rashi_name_{z.lower()}") for z in ZODIAC] == ZODIAC
     # a phrase is either the repo's or declared unreviewed: nothing else may be new
     assert set(UNREVIEWED) == {HI["unfavourable"], HI["modern usage"], HI["faq heading"], HI["faq q1"], HI["faq q2"],
-                               HI["faq q3"], HI["counted from moon"], HI["moon sign defined"], HI["true node clause"]}
+                               HI["faq q3"], HI["counted from moon"], HI["moon sign defined"], HI["true node clause"],
+                               HI["profession"], HI["body"], HI["mother"], HI["purva punya"], HI["upachaya"]}
+    # #1978: the other life-area words are the repo's own, as whole words (धन is not a hit inside धनु)
+    for word in (HI["or"], "धन", "कर्म", "सेवा", "आय", "लाभ", "विवाह", "साझेदारी", "परिवार", "वाणी", "भाग्य", "स्वास्थ्य"):
+        assert any(re.search(rf"(?<![ऀ-ॿ]){word}(?![ऀ-ॿ])", v) for v in _all_hindi_strings()), word
     for phrase in UNREVIEWED:
         assert not any(phrase in v for v in _all_hindi_strings()), f"{phrase!r} now has a precedent: drop it from UNREVIEWED"
 
@@ -574,7 +706,9 @@ def _hi_faq(html: str) -> tuple[list[tuple[str, str]], str]:
     region = _main_region(html).split("</article>", 1)
     assert len(region) == 2, "the FAQ must sit after the article, inside <main>"
     after = region[1]
-    assert "<details" not in region[0], "no accordion inside the article"
+    # #1978: the twelve life-area folds are the only <details> allowed inside the article; any other one is still an accordion
+    assert "<details" not in re.sub(r'<details class="mb-2">.*?</details>', "", region[0], flags=re.S), \
+        "no accordion inside the article other than the life-area folds"
     found = re.findall(r"<details\b[^>]*>\s*<summary\b[^>]*>\s*<span>(.*?)</span>.*?</summary>\s*<div\b[^>]*>(.*?)</div>\s*</details>",
                        after, re.S)
     return [(_plain(q), _plain(a)) for q, a in found], after
