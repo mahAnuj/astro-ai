@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-20T00:19:33Z)
+# Lessons — last 30 days (generated 2026-12-20T02:38:56Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -21,7 +21,7 @@ deterministic, no LLM.
 
 ## Our errors
 
-- QA FAIL verdicts: 20
+- QA FAIL verdicts: 19
 - reverted commits on main: 0
 - failed verify-production runs: 5
 - ops findings now: 1
@@ -29,7 +29,7 @@ deterministic, no LLM.
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 3, INCONCLUSIVE 2, MISS 10, OTHER 17, PARTIAL 1, PENDING 21
+counts: HIT 2, INCONCLUSIVE 2, MISS 10, OTHER 17, PARTIAL 1, PENDING 20
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -44,7 +44,6 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 10, OTHER 17, PARTIAL 1, PENDING 21
 - #1065: MISS — MISS on the primary metric
 - #1066: MISS — MISS on the stated metric; cause not separable
 - #1068: OTHER — ratio not computable this run
-- #1069: PENDING — pending — scoreable from 2026-12-20
 - #1070: PENDING — pending — scoreable from 2026-12-25; blocked on a file nothing writes
 - #1071: OTHER — MET
 - #1072: MISS — MISS
@@ -57,7 +56,6 @@ counts: HIT 3, INCONCLUSIVE 2, MISS 10, OTHER 17, PARTIAL 1, PENDING 21
 - #1217: OTHER — MET
 - #1226: OTHER — cannot be scored as written
 - #1229: PARTIAL — PARTIAL
-- #1236: HIT — HIT, 7 of 7
 - #1277: OTHER — MET
 - #1322: PENDING — pending — scoreable from 2026-12-22
 - #1325: PENDING — pending — scoreable from 2026-12-22

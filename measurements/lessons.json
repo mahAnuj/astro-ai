@@ -1,15 +1,8 @@
 {
- "generated_at": "2026-12-20T00:19:33Z",
+ "generated_at": "2026-12-20T02:38:56Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1271,
-    "at": "2026-11-20T01:51:56Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1271#issuecomment-7027875566",
-    "summary": "QA: FAIL \u2014 verified at `a5f74408d569c37fd22a7b7012f779f8cec59133` DEFECT 1: _gates_red reads only 'PR gates'; a red 'verify-build' (build-gates, also required, scripts/collect_gate_failures.py GATE_WORKFLOWS) with PR gates green/running is dropped as 'waiting to merge' -> #1165 shape reintroduced; r",
-    "themes": []
-   },
    {
     "number": 1280,
     "at": "2026-11-20T15:22:07Z",
@@ -323,13 +316,6 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1068#issuecomment-7857452443"
   },
   {
-   "number": 1069,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-20",
-   "at": "2026-11-20T02:04:20Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1069#issuecomment-7028068840"
-  },
-  {
    "number": 1070,
    "verdict": "PENDING",
    "headline": "pending \u2014 scoreable from 2026-12-25; blocked on a file nothing writes",
@@ -412,13 +398,6 @@
    "headline": "PARTIAL",
    "at": "2026-12-19T00:32:53Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1229#issuecomment-7857453066"
-  },
-  {
-   "number": 1236,
-   "verdict": "HIT",
-   "headline": "HIT, 7 of 7",
-   "at": "2026-11-20T02:04:17Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1236#issuecomment-7028068342"
   },
   {
    "number": 1277,
@@ -604,11 +583,11 @@
   }
  ],
  "outcome_counts": {
-  "HIT": 3,
+  "PENDING": 20,
   "OTHER": 17,
-  "INCONCLUSIVE": 2,
-  "PENDING": 21,
   "MISS": 10,
+  "INCONCLUSIVE": 2,
+  "HIT": 2,
   "PARTIAL": 1
  },
  "competitor_patterns": [
