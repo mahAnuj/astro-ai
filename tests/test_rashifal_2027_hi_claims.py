@@ -23,6 +23,11 @@ claims nothing about auspiciousness) and "आधुनिक प्रचलन"
 confirm both before this ships; a native-speaker review is not something a test can give. The two
 sentence frames the emitter composes ("2027 में N चंद्र राशियाँ किसी न किसी समय साढ़े साती में हैं: ..." and
 "D से D तक X राशि साढ़े साती से बाहर है।") are built from repo words but are new sentences: same review.
+#1979 adds a three-question FAQ under the article. Its heading, its three question phrases, the Sade Sati
+"counted from the Moon sign" sentence, the "your Moon sign is the sign the Moon was in at birth" frame of
+question 2 and the true-node clause of question 3 have no precedent in i18n and are in UNREVIEWED as well:
+same native reader. The FAQ is a strict subset of the English FAQ (registry `faqs`): the three Rahu and Ketu
+entry dates and the mean-node sentence are English-only, because this file has no oracle for them in Hindi.
 
 The Hindi numerals are the Latin digits the repo's own Hindi uses ("7.5 वर्ष", "भाव 12"). Lahiri, IST and
 Swiss Ephemeris stay Latin, as `scripts/verify_hindi_surface.py` allows.
@@ -54,7 +59,7 @@ import swisseph as swe
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_rashifal_2027_claims import (  # noqa: E402  helpers only, never test functions
-    IST, SANSKRIT, ZODIAC, _BANNED, _PHASE_BY_HOUSE, _MODERN, _dt, _ingresses, _oracle, _page,
+    IST, SANSKRIT, ZODIAC, _BANNED, _PHASE_BY_HOUSE, _MODERN, _article, _dt, _ingresses, _oracle, _page,
     _parse_line, _plain, _sade_sati_signs, _table, _verdict, _windows, _within_a_day,
     JUPITER_FAVOURABLE, RAHU_FAVOURABLE, SATURN_FAVOURABLE, SLUG,
 )
@@ -88,8 +93,17 @@ HI = {
     "in": "में",
     "also": "तथा",
     "outside": "बाहर",                 # i18n has बाहर; the sentence is "साढ़े साती से बाहर है"
+    # #1979, the FAQ under the article: none of these has an i18n precedent (UNREVIEWED)
+    "faq heading": "अक्सर पूछे जाने वाले प्रश्न",
+    "faq q1": "कौन सी चंद्र राशियाँ साढ़े साती में हैं",
+    "faq q2": "मेरी चंद्र राशि कौन सी है",
+    "faq q3": "राहु और केतु कहाँ हैं",
+    "counted from moon": "यह चंद्र राशि से गिनी जाती है, सूर्य राशि से नहीं",
+    "moon sign defined": "वह राशि है जिसमें जन्म के समय चंद्रमा था",
+    "true node clause": "जो इस साइट की कुंडलियों में लिया जाता है",
 }
-UNREVIEWED = ("अनुकूल नहीं", "आधुनिक प्रचलन")
+UNREVIEWED = ("अनुकूल नहीं", "आधुनिक प्रचलन", HI["faq heading"], HI["faq q1"], HI["faq q2"], HI["faq q3"],
+              HI["counted from moon"], HI["moon sign defined"], HI["true node clause"])
 _MODERN_HI = {8: HI["Ashtama Shani"], 4: HI["Kantaka Shani"]}
 
 
@@ -136,7 +150,7 @@ def _hi_row_html(i: int) -> str:
     rahu, ketu = o["nodes"]
     nodes = "<br>".join(f"{HI[n]} {HI['house']} {h} {HI[_verdict(h, RAHU_FAVOURABLE)]}"
                         for n, h in (("Rahu", rahu), ("Ketu", ketu)))
-    return (f'      <tr class="border-t border-bhagya-line align-top">\n'
+    return (f'      <tr id="{moon.lower()}" class="border-t border-bhagya-line align-top scroll-mt-20">\n'
             f'        <th scope="row" class="py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">'
             f'{_hindi_name(moon)}<br><span class="text-xs font-normal text-bhagya-muted">{moon} · {SANSKRIT[i]}'
             f'</span></th>\n'
@@ -308,7 +322,8 @@ def test_every_hindi_term_is_the_repos_own():
     # the two English words the English table pins, and the i18n keys behind the 12 sign names
     assert [translate("en", f"rashi_name_{z.lower()}") for z in ZODIAC] == ZODIAC
     # a phrase is either the repo's or declared unreviewed: nothing else may be new
-    assert set(UNREVIEWED) == {HI["unfavourable"], HI["modern usage"]}
+    assert set(UNREVIEWED) == {HI["unfavourable"], HI["modern usage"], HI["faq heading"], HI["faq q1"], HI["faq q2"],
+                               HI["faq q3"], HI["counted from moon"], HI["moon sign defined"], HI["true node clause"]}
     for phrase in UNREVIEWED:
         assert not any(phrase in v for v in _all_hindi_strings()), f"{phrase!r} now has a precedent: drop it from UNREVIEWED"
 
@@ -432,7 +447,8 @@ _GLANCE = re.compile(rf"2027 {HI['in']} (\d+) {HI['moon_signs']} किसी �
 
 
 def test_the_hindi_page_pins_who_is_in_sade_sati_in_one_sentence(client):
-    text = _hindi_text(_hi_html(client))
+    # the article only: the FAQ under it (#1979) repeats this sentence, and a copy there must not vouch for the body
+    text = _plain(_main_region(_hi_html(client)).split("</article>")[0])
     m = _GLANCE.search(text)
     assert m, "the Sade Sati glance sentence is missing or reworded"
     names = {n: z for z in ZODIAC for n in [_hindi_name(z)]}
@@ -549,6 +565,108 @@ def test_hindi_main_has_no_english_prose_and_is_mostly_devanagari(client):
     assert not [s for s in gate.SENTINELS if s in visible]
     assert gate._devanagari_share(visible) >= 0.60, gate._devanagari_share(visible)
     assert len(re.findall(r"<h1\b", main)) == 1
+
+
+# --------------------------------------------------------------------------- the FAQ (#1979)
+
+def _hi_faq(html: str) -> tuple[list[tuple[str, str]], str]:
+    """[(question, answer)] of the <details> after </article> inside <main>, and that region's HTML."""
+    region = _main_region(html).split("</article>", 1)
+    assert len(region) == 2, "the FAQ must sit after the article, inside <main>"
+    after = region[1]
+    assert "<details" not in region[0], "no accordion inside the article"
+    found = re.findall(r"<details\b[^>]*>\s*<summary\b[^>]*>\s*<span>(.*?)</span>.*?</summary>\s*<div\b[^>]*>(.*?)</div>\s*</details>",
+                       after, re.S)
+    return [(_plain(q), _plain(a)) for q, a in found], after
+
+
+def _hi_ld(html: str, kind: str) -> list[dict]:
+    blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+    return [d for d in blocks if d.get("@type") == kind]
+
+
+def _sign_names_in(text: str) -> list[str]:
+    """English signs whose Hindi name occurs as a whole word in `text`, in zodiac order."""
+    return [z for z in ZODIAC if re.search(rf"(?<![ऀ-ॿ]){_hindi_name(z)}(?![ऀ-ॿ])", text)]
+
+
+def test_hindi_faq_is_three_entries_and_the_json_ld_says_exactly_the_visible_text(client):
+    html = _hi_html(client)
+    visible, after = _hi_faq(html)
+    assert len(visible) == 3, visible
+    assert f">{HI['faq heading']}</h2>" in after
+    ld = _hi_ld(html, "FAQPage")
+    assert len(ld) == 1, [d.get("@type") for d in ld]
+    entities = ld[0]["mainEntity"]
+    assert len(entities) == 3
+    for (q, a), e in zip(visible, entities):
+        assert e["@type"] == "Question" and e["acceptedAnswer"]["@type"] == "Answer"
+        assert re.sub(r"\s+", " ", e["name"]).strip() == q
+        assert re.sub(r"\s+", " ", e["acceptedAnswer"]["text"]).strip() == a
+        assert "<" not in e["acceptedAnswer"]["text"], "the visible answer is plain text, so the JSON-LD one is too"
+    assert [d["inLanguage"] for d in _hi_ld(html, "Article")] == ["hi"]
+    assert HI["faq q1"] in visible[0][0] and HI["faq q2"] in visible[1][0] and HI["faq q3"] in visible[2][0]
+
+
+def test_hindi_faq_q1_says_the_computed_sade_sati_signs(client):
+    visible, _ = _hi_faq(_hi_html(client))
+    answer = visible[0][1]
+    assert _hi_glance() in answer, "the answer carries the ephemeris-computed glance sentence verbatim"
+    assert _sign_names_in(answer) == [z for z in ZODIAC if z in _sade_sati_signs()]
+    assert set(_sign_names_in(answer)) == {"Aries", "Taurus", "Aquarius", "Pisces"}
+    assert HI["counted from moon"] in answer and "सूर्य राशि से नहीं" in answer
+
+
+def test_hindi_faq_q3_signs_are_the_ephemeris_signs_and_it_carries_no_date(client):
+    visible, _ = _hi_faq(_hi_html(client))
+    answer = visible[2][1]
+    rahu_signs, ketu_signs = set(), set()
+    for i, moon in enumerate(ZODIAC):
+        rahu_house, ketu_house = _oracle(moon)["nodes"]
+        rahu_signs.add(ZODIAC[(i + rahu_house - 1) % 12])
+        ketu_signs.add(ZODIAC[(i + ketu_house - 1) % 12])
+    assert rahu_signs == {"Capricorn"} and ketu_signs == {"Cancer"}, (rahu_signs, ketu_signs)
+    assert set(_sign_names_in(answer)) == {"Capricorn", "Cancer"}
+    cap, can = _hindi_name("Capricorn"), _hindi_name("Cancer")
+    assert re.search(rf"{HI['Rahu']} {cap} {HI['rashi']} {HI['in']} {HI['and']} {HI['Ketu']} {can} {HI['rashi']} {HI['in']}", answer), answer
+    assert re.sub(r"2027", "", answer).strip() and not re.search(r"\d", answer.replace("2027", "")), "no date in the node answer"
+    assert HI["true node clause"] in answer
+
+
+def test_hindi_faq_dates_are_the_two_saturn_ingresses(client):
+    _, after = _hi_faq(_hi_html(client))
+    days = [w for w, _ in _ingresses(swe.SATURN, 2027, 2028)]
+    allowed = {f"{d.day} {_hindi_months()[d.month]}" for d in (days[0].date(), days[1].date())}
+    assert allowed == {"3 जून", "20 अक्टूबर"}
+    said = set(re.findall(rf"\b(\d{{1,2}} (?:{_month_rx()}))", _plain(after)))
+    assert said == allowed, said
+
+
+def test_hindi_faq_is_a_subset_of_the_english_faq(client):
+    visible, _ = _hi_faq(_hi_html(client))
+    en = [(f["q"], f["a"]) for f in _article(SLUG).faqs]
+    assert len(en) == len(visible) == 3
+    # question for question, in order: the same sign sets, never a sign the English answer does not name
+    en_signs = [{z for z in ZODIAC if re.search(rf"\b{z}\b", a)} for _, a in en]
+    hi_signs = [set(_sign_names_in(a)) for _, a in visible]
+    assert hi_signs[0] == en_signs[0] == {"Aries", "Taurus", "Aquarius", "Pisces"}
+    assert hi_signs[2] == en_signs[2] == {"Capricorn", "Cancer"}
+    assert hi_signs[1] == set() == en_signs[1]
+    # nothing ahead of English: the English-only dates and the mean-node sentence stay English-only
+    text = " ".join(a for _, a in visible)
+    for banned in ("25 नवंबर", "24 मई", "5 दिसंबर", "2026", "2028", "mean node"):
+        assert banned not in text, banned
+    for needle in ("25 November 2026", "24 May 2028", "5 December 2026"):
+        assert needle in en[2][1], "the English FAQ still carries the dates this Hindi FAQ omits"
+
+
+def test_hindi_faq_q2_mirrors_the_english_needles(client):
+    visible, _ = _hi_faq(_hi_html(client))
+    answer = visible[1][1]
+    en = {f["q"]: f["a"] for f in _article(SLUG).faqs}["Which Moon sign am I?"]
+    assert "Janma Rashi" in en and "Sun sign" in en and "about every two and a quarter days" in en
+    for needle in ("जन्म राशि", "सूर्य राशि", "सवा दो दिन", "जन्म तारीख़, समय और स्थान", "कुंडली", HI["moon sign defined"]):
+        assert needle in answer, needle
 
 
 def test_sitemap_lists_both_hub_urls_with_identical_hreflang_and_lastmod(client):

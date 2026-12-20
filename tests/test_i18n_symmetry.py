@@ -97,6 +97,8 @@ def test_hindi_strings_invent_no_placeholder_the_callers_do_not_pass():
         "rashifal_single_ld_headline": {"rashi_hi"},
         "rashifal_single_ld_desc": {"rashi_hi"},
         "rashifal_single_headline": {"rashi_hi"},
+        # #1979: rashifal_single.html passes rashi_en and rashi_hi together to the 2027 link.
+        "rashifal_single_year_link": {"rashi_hi"},
         # rashifal_grid.html:112 passes rashi_en, rashi_sa and rashi_hi (the
         # last via t(lang, 'rashi_name_' ~ slug)). Added for #124's hub alt,
         # and this test caught it before the commit.
