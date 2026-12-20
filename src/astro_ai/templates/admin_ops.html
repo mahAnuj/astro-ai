@@ -2856,12 +2856,6 @@ body{font-variant-numeric:tabular-nums}
 {% endif %}
 
 {% if tab == 'analytics' and a_sub == 'overview' %}
-  {# ── Google index status. measurements/index-status.json
-     (scripts/fetch_index_status.py, #1065). The ranking is the FILE's: this panel
-     lists `request_indexing` as written and never re-sorts it. Every string here
-     came out of a file fetched over the network, so it is autoescaped and none
-     of it is `|safe`; the URLs go in a textarea and are not turned into links,
-     so a `javascript:` value in the file has nowhere to run. #}
   {# The chart and nodata macros live here, above every panel that draws a series
      (Organic traffic comes before Traffic and shares them; #1133 slice 7a). #}
       {% macro chart(sr, label, big, side, stroke, fill, unit) %}
@@ -2913,6 +2907,55 @@ body{font-variant-numeric:tabular-nums}
       </div>
       {% endmacro %}
 
+  {# ── Organic traffic (#1133 slice 7a). The number is ops_trends._organic, the same
+     one the Overview Key metrics row prints, so the two cannot disagree: GSC clicks over
+     7 complete days against the 7 before. GA4 carries no channel, so it is not organic and
+     is not offered. The chart is the FILE's own span, stated apart from the 7-day window,
+     and no sentence compares the two. A day with no row is a gap in the line, counted in
+     the caption, never a 0. The headline and the chart degrade on their own. Every string
+     is autoescaped; the macro's `side` is built from numbers only. #}
+  {% set O = analytics.organic %}{% set H = O.headline %}
+  <section class="panel pk ax" id="organic" aria-labelledby="ox-h">
+    <h2 id="ox-h">Organic traffic <span class="lbl">{{ H.window_text or 'no window' }}</span></h2>
+    <div class="body">
+    {% if H.state == 'ok' %}
+      <div class="ax-head">
+        <span class="ax-big">{{ H.display }}</span>
+        <span class="ax-delta">{{ H.delta.text }}</span>
+      </div>
+      <p class="ax-meta"><b>{{ H.n_text }}.</b> {{ H.definition }}</p>
+    {% else %}
+      <div class="ax-head"><span class="ax-big ax-na">{{ H.display }}</span></div>
+      <p class="ax-meta" role="status"><b>No organic figure.</b> {{ H.n_text }}</p>
+    {% endif %}
+      <p class="ax-meta">Source: {{ H.source or 'measurements/gsc-daily.json' }} · {{ H.as_of }}.
+        {{ H.note }}.</p>
+    {% if O.series.ok %}
+      <div class="ax-fig">
+      {{ chart(O.series, 'Search clicks · daily · whole span of the file', O.series.total,
+               'peak ' ~ O.series.peak ~ '<br>last ' ~ O.series.last,
+               'var(--brand)', 'var(--wash-1)', 'clicks') }}
+      </div>
+      <p class="ax-cap">{{ O.series_text }}. Units: clicks per day, summed in the large figure
+        above the line. Source: measurements/gsc-daily.json.</p>
+      <div class="vh"><table>
+        <caption>Search clicks per day, the same rows as the chart</caption>
+        <thead><tr><th>Date</th><th>Clicks</th></tr></thead>
+        <tbody>{% for r in O.table %}<tr><td>{{ r.date }}</td><td>{{ r.clicks }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    {% else %}
+      <p class="none ax-meta" role="status"><b>No chart.</b> <code>measurements/gsc-daily.json</code> is missing
+        or has no usable daily rows, so nothing is drawn, not a flat line at zero.</p>
+    {% endif %}
+    </div>
+  </section>
+
+  {# ── Google index status. measurements/index-status.json
+     (scripts/fetch_index_status.py, #1065). The ranking is the FILE's: this panel
+     lists `request_indexing` as written and never re-sorts it. Every string here
+     came out of a file fetched over the network, so it is autoescaped and none
+     of it is `|safe`; the URLs go in a textarea and are not turned into links,
+     so a `javascript:` value in the file has nowhere to run. #}
   {% set X = ops.index %}
   <section class="panel" id="index-status">
     <h2>Google index status
