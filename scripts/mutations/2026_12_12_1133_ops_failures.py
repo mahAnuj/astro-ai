@@ -9,7 +9,7 @@ MUTATIONS = [
     ("#1133 failures: every QA theme cluster reads as recurring, not only themes repeated in the window",
      _F, "    clusters = [cluster(t, t, m, len(m) >= REPEAT_AT)",
      "    clusters = [cluster(t, t, m, bool(m))",
-     "test_recurring_is_exactly_repeated_themes"),
+     "test_a_count_of_one_is_not_recurring_and_untagged_never_is"),
     ("#1133 failures: the QA total is the sum of the theme clusters, not the row count",
      _F, '    return _cat(key, label, "ok", reason, total=len(rows), total_text=str(len(rows)),',
      '    return _cat(key, label, "ok", reason, total=sum(len(m) for m in by_theme.values()),\n'
