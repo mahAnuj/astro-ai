@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-20T11:08:12Z)
+# Lessons — last 30 days (generated 2026-12-20T15:24:16Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,9 +10,10 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **grounding** — 3 QA FAIL(s): #1345, #1375, #1590
-- **i18n** — 3 QA FAIL(s): #1511, #1708
-- **regression** — 5 QA FAIL(s): #1708, #1838, #1977, #1979
+- **grounding** — 4 QA FAIL(s): #1345, #1375, #1590, #2023
+- **i18n** — 4 QA FAIL(s): #1511, #1708, #2023
+- **performance** — 2 QA FAIL(s): #1590, #2023
+- **regression** — 6 QA FAIL(s): #1708, #1838, #1977, #1979, #2023
 - **tests** — 4 QA FAIL(s): #1836, #1838, #1977, #1979
 
 ## Why cycles stood down (last 7 days): act on these
@@ -23,9 +24,9 @@ deterministic, no LLM.
 
 - QA FAIL verdicts: 19
 - reverted commits on main: 0
-- failed verify-production runs: 5
+- failed verify-production runs: 6
 - ops findings now: 1
-  - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
+  - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml, pr-gates.yml, verify-production.yml: last run failed
 
 ## Our outcomes (analyst verdicts, latest per issue)
 

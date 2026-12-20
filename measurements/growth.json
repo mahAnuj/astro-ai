@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-20T11:01:21Z",
+ "generated_at": "2026-12-20T15:18:02Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-20",
  "today": {
-  "growth": 5,
-  "other": 5,
+  "growth": 7,
+  "other": 7,
   "exempt": 4,
   "share": 0.5
  },
  "this_week": {
-  "growth": 43,
-  "other": 43,
+  "growth": 45,
+  "other": 45,
   "exempt": 6,
   "share": 0.5
  },
  "this_month": {
-  "growth": 75,
-  "other": 114,
+  "growth": 77,
+  "other": 116,
   "exempt": 19,
-  "share": 0.397
+  "share": 0.399
  },
  "must_pick_growth": true,
  "days": [
@@ -116,21 +116,21 @@
   },
   {
    "date": "2026-12-20",
-   "growth": 5,
-   "other": 5,
+   "growth": 7,
+   "other": 7,
    "exempt": 4,
    "share": 0.5
   }
  ],
  "cycles": [
   {
-   "run": 50605623336,
-   "started": "2026-12-20T09:07:39Z",
-   "issue": 2018,
-   "title": "ops Analytics: label the 28-day total beside the 7-day headline; unify the failing-test plural style",
+   "run": 50629626118,
+   "started": "2026-12-20T13:12:15Z",
+   "issue": 390,
+   "title": "_walk's non-greedy extraction can lift an unterminated fragment, and two negative tests then pass against code that never ran",
    "class": "other",
    "outcome": "pr open",
-   "pr": 2024,
+   "pr": 2029,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
@@ -139,22 +139,59 @@
    }
   },
   {
+   "run": 50628453710,
+   "started": "2026-12-20T13:00:58Z",
+   "issue": 1978,
+   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2023,
+   "agents": null
+  },
+  {
+   "run": 50622372016,
+   "started": "2026-12-20T12:01:15Z",
+   "issue": 2026,
+   "title": "[main-red] pr-gates did not pass on main at 787dcbf",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2027,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 50616469413,
+   "started": "2026-12-20T11:00:20Z",
+   "issue": 1978,
+   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2023,
+   "agents": null
+  },
+  {
+   "run": 50605623336,
+   "started": "2026-12-20T09:07:39Z",
+   "issue": 2018,
+   "title": "ops Analytics: label the 28-day total beside the 7-day headline; unify the failing-test plural style",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2024,
+   "agents": null
+  },
+  {
    "run": 50603935519,
    "started": "2026-12-20T08:49:41Z",
    "issue": 1978,
    "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2023,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 2,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50597093738,
@@ -595,59 +632,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 50420318239,
-   "started": "2026-12-19T00:44:49Z",
-   "issue": 1969,
-   "title": "Rashifal 2027 hub: the 12-sign table clips Jupiter and Rahu/Ketu at 375px with no scroll cue",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1970,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 50410521525,
-   "started": "2026-12-18T23:28:35Z",
-   "issue": 1969,
-   "title": "Rashifal 2027 hub: the 12-sign table clips Jupiter and Rahu/Ketu at 375px with no scroll cue",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1970,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50407082111,
-   "started": "2026-12-18T23:04:14Z",
-   "issue": 1622,
-   "title": "QA follow-up: minor items from PR #1621",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1968,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50403332595,
-   "started": "2026-12-18T22:38:44Z",
-   "issue": 1555,
-   "title": "QA follow-up: minor items from PR #1552",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1966,
-   "agents": null
   }
  ],
  "goals": {
@@ -1036,14 +1020,14 @@
   "objective_top5": 1,
   "growth_share_today": 0.5,
   "growth_share_week": 0.5,
-  "growth_share_month": 0.397
+  "growth_share_month": 0.399
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-20",
    "progress": 0.833,
-   "detail": "5 of 10 cycles on growth, target 60%, 4 exempt",
+   "detail": "7 of 14 cycles on growth, target 60%, 4 exempt",
    "goals": []
   },
   "weekly": {

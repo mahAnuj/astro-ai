@@ -1,15 +1,8 @@
 {
- "generated_at": "2026-12-20T11:08:12Z",
+ "generated_at": "2026-12-20T15:24:16Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1280,
-    "at": "2026-11-20T15:22:07Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1280#issuecomment-7043275471",
-    "summary": "QA: FAIL \u2014 verified at `efc75aa00c251dfaa7ab095d6f18748336bb0ae8` DEFECT: freshest() overwrites generated_at with now, so a stale log reading bypasses the 36h QUOTA_MAX_AGE guard. The PR body says \"every existing guard is unchanged: ... file age\"; that is false. REPRODUCED (python, scripts/chain_cyc",
-    "themes": []
-   },
    {
     "number": 1340,
     "at": "2026-11-21T07:14:35Z",
@@ -162,10 +155,27 @@
      "tests",
      "regression"
     ]
+   },
+   {
+    "number": 2023,
+    "at": "2026-12-20T11:40:20Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2023#issuecomment-7886025887",
+    "summary": "QA: FAIL \u2014 verified at `6d74b846899f7bcd31f5f4d396a64cf6c71ac1f6` DEFECT: the Hindi caveat (each of 12 folds + third intro paragraph) adds a clause 'because house 6 is an upachaya house' (table-favourable reason). It is not in the astro-auditor ruling, not in the English caveat (breaks strict-subset",
+    "themes": [
+     "grounding",
+     "i18n",
+     "performance",
+     "regression"
+    ]
    }
   ],
   "reverts": [],
   "verify_production_failed": [
+   {
+    "run": 50630673762,
+    "at": "2026-12-20T13:22:22Z",
+    "sha": "6705ae3"
+   },
    {
     "run": 48868311028,
     "at": "2026-12-11T20:23:36Z",
@@ -196,23 +206,24 @@
    {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-design.yml, agent-research.yml: last run failed",
+    "title": "agent-design.yml, agent-research.yml, pr-gates.yml, verify-production.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "regression": 5,
+  "regression": 6,
+  "grounding": 4,
+  "i18n": 4,
   "tests": 4,
-  "grounding": 3,
-  "i18n": 3,
-  "copy": 1,
-  "performance": 1
+  "performance": 2,
+  "copy": 1
  },
  "repeated_themes": [
   "grounding",
   "i18n",
+  "performance",
   "regression",
   "tests"
  ],
@@ -668,11 +679,12 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 9,
+  "comments": 13,
   "reasons": {
-   "already delivered": 6,
+   "already delivered": 9,
    "other": 2,
-   "needs the owner": 1
+   "needs the owner": 1,
+   "fails the evidence check": 1
   },
   "by_issue": []
  }
