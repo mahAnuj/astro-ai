@@ -186,7 +186,8 @@ def test_app_errors_are_not_charted_at_a_short_window(days):
     assert c["state"] == "not_charted_at_this_window"
     assert c["total"] is None and c["clusters"] == []          # not drawn, and not drawn as 0
     window = "the last 1 day" if days == 1 else f"the last {days} days"
-    assert f"counted over {window} in App health; open window=30 to chart it" in c["reason"]
+    # a reason, with no instruction tail: the page prints its link beside it (#2012)
+    assert c["reason"] == f"counted over {window} in App health; not charted at this window."
 
 
 def test_app_errors_are_not_charted_when_a_day_is_picked():
@@ -306,7 +307,8 @@ def test_build_never_raises_and_is_always_fully_keyed(args):
     assert set(d) == {"state", "reason", "window", "categories", "unclassified", "gate", "sources"}
     assert set(d["window"]) == {"days", "label", "as_of", "note"}
     assert len(d["categories"]) == 4
-    assert set(d["gate"]) == {"state", "text", "open_prs", "red_prs", "rows", "as_of", "caption"}
+    assert set(d["gate"]) == {"state", "text", "summary", "open_prs", "red_prs", "rows", "as_of",
+                              "caption"}
     assert all(c["state"] in ("ok", "unavailable", "not_charted_at_this_window")
                for c in d["categories"])
 
@@ -443,6 +445,51 @@ def test_gate_rows_are_built_only_up_to_the_cap_but_counted_in_full():
     by_test.insert(0, {"test": "", "prs": [1]})
     g = F.build(OPS30, LESSONS, dict(GATE, red_prs=[1], by_test=by_test), RUNS)["gate"]
     assert g["text"].startswith("60 failing test(s)") and g["rows"][0]["test"] == "tests/t.py::t0"
+
+
+# ------------------------------------------------ the gate's summary and caps (#2012)
+
+@pytest.mark.parametrize("red,opened,want", [
+    ([1], 1, "1 red of 1 open PR"), ([], 1, "0 red of 1 open PR"),
+    ([1, 2, 3], 59, "3 red of 59 open PRs"), ([], 0, "0 red of 0 open PRs"),
+    ([], 2, "0 red of 2 open PRs"), ([1], None, ""), ([1], True, ""), ([1], -1, ""),
+    ([1], "5", "")])
+def test_the_gate_summary_is_one_sentence_with_the_right_plural_or_empty(red, opened, want):
+    doc = dict(GATE, red_prs=red, open_prs=opened)
+    assert F.build(OPS30, LESSONS, doc, RUNS)["gate"]["summary"] == want
+
+
+@pytest.mark.parametrize("doc", [None, "x", [], {}, {"red_prs": 1}, dict(GATE, fetch_failed=None)])
+def test_an_unreadable_gate_has_an_empty_summary_never_a_zero(doc):
+    g = F.build(OPS30, LESSONS, doc, RUNS)["gate"]
+    assert g["state"] == "unavailable" and g["summary"] == ""
+
+
+def test_the_gate_caption_says_a_snapshot_and_names_no_window_length():
+    for doc in (GATE, None, dict(GATE, fetch_failed=3)):
+        cap = F.build(OPS30, LESSONS, doc, RUNS)["gate"]["caption"]
+        assert cap == "open PRs now, a snapshot and not a window" and "30" not in cap
+
+
+def test_a_gate_rows_pr_links_are_capped_and_the_rest_counted():
+    prs = list(range(1, 60))          # 59 open PRs red on one test
+    doc = dict(GATE, open_prs=59, red_prs=prs, by_test=[
+        {"test": "tests/t.py::big", "prs": prs[::-1] + prs},
+        {"test": "tests/t.py::few", "prs": [3, 4]},
+        {"test": "tests/t.py::exact", "prs": prs[:F.MAX_GATE_PRS]}])
+    rows = F.build(OPS30, LESSONS, doc, RUNS)["gate"]["rows"]
+    assert F.MAX_GATE_PRS == 25
+    big, few, exact = rows
+    assert [p["n"] for p in big["prs"]] == list(range(1, 26)) and big["more"] == 59 - 25
+    assert few["more"] == 0 and len(few["prs"]) == 2
+    assert exact["more"] == 0 and len(exact["prs"]) == 25
+    assert all(p["url"] == f"{PREFIX}pull/{p['n']}" for r in rows for p in r["prs"])
+
+
+def test_a_runaway_pr_list_returns_a_bounded_row():
+    doc = dict(GATE, red_prs=[1], by_test=[{"test": "t", "prs": list(range(1, 200_001))}])
+    g = F.build(OPS30, LESSONS, doc, RUNS)["gate"]
+    assert len(g["rows"][0]["prs"]) == F.MAX_GATE_PRS and g["rows"][0]["more"] == 200_000 - 25
 
 
 # ------------------------------------------- the window follows ?window= (#1889)
