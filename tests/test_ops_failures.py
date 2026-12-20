@@ -440,11 +440,26 @@ def test_gate_rows_are_built_only_up_to_the_cap_but_counted_in_full():
     by_test = [{"test": f"tests/t.py::t{i}", "prs": [i + 1]} for i in range(60)]
     g = F.build(OPS30, LESSONS, dict(GATE, red_prs=[1], by_test=by_test), RUNS)["gate"]
     assert len(g["rows"]) == F.MAX_GATE_ROWS == 10
-    assert g["text"] == "60 failing test(s) across 1 red PR(s); 50 more not shown"
+    assert g["text"] == "60 failing tests across 1 red PR; 50 more not shown"
     # a nameless row is not a failing test and is not counted
     by_test.insert(0, {"test": "", "prs": [1]})
     g = F.build(OPS30, LESSONS, dict(GATE, red_prs=[1], by_test=by_test), RUNS)["gate"]
-    assert g["text"].startswith("60 failing test(s)") and g["rows"][0]["test"] == "tests/t.py::t0"
+    assert g["text"].startswith("60 failing tests") and g["rows"][0]["test"] == "tests/t.py::t0"
+
+
+def test_the_failing_test_line_is_singular_for_one_and_plural_otherwise():
+    one = dict(GATE, red_prs=[1], by_test=[{"test": "tests/t.py::t0", "prs": [1]}])
+    assert F.build(OPS30, LESSONS, one, RUNS)["gate"]["text"] == "1 failing test across 1 red PR"
+    two = dict(GATE, red_prs=[1, 2], by_test=[{"test": "tests/t.py::t0", "prs": [1, 2]},
+                                              {"test": "tests/t.py::t1", "prs": [2]}])
+    assert F.build(OPS30, LESSONS, two, RUNS)["gate"]["text"] == "2 failing tests across 2 red PRs"
+
+
+def test_the_red_unnamed_line_is_singular_for_one_open_pr():
+    tail = "red; no failing test name was read from the logs"
+    for red, want in (([7], f"1 open PR {tail}"), ([7, 9], f"2 open PRs {tail}")):
+        g = F.build(OPS30, LESSONS, dict(GATE, red_prs=red), RUNS)["gate"]
+        assert g["state"] == "red_unnamed" and g["text"] == want
 
 
 # ------------------------------------------------ the gate's summary and caps (#2012)

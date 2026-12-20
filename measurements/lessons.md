@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-20T04:48:44Z)
+# Lessons — last 30 days (generated 2026-12-20T11:08:12Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -29,54 +29,54 @@ deterministic, no LLM.
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 2, MISS 10, OTHER 17, PARTIAL 1, PENDING 23
+counts: HIT 2, INCONCLUSIVE 2, MET 13, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIAL 1, PENDING 23
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
-- #528: OTHER — MET on the stated metric; the thesis is NOT met — 130 events still carried the question in `page_location`
+- #528: MET_QUALIFIED — MET on the stated metric; the thesis is NOT met — 130 events still carried the question in `page_location`
 - #553: HIT — HIT on the number, weakly attributable
 - #570: HIT — HIT on the presence test; the "received a click" denominator is unmeasured
 - #685: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — and not a pass
-- #735: OTHER — MET — the tag no longer boots on admin pages
-- #782: OTHER — MET
+- #735: MET — MET — the tag no longer boots on admin pages
+- #782: MET — MET
 - #835: MISS — MISS on the clicks bar; position held
 - #1017: PENDING — pending — scoreable from 2026-12-26
 - #1065: MISS — MISS on the primary metric
 - #1066: MISS — MISS on the stated metric; cause not separable
 - #1068: OTHER — ratio not computable this run
 - #1070: PENDING — pending — scoreable from 2026-12-25; blocked on a file nothing writes
-- #1071: OTHER — MET
+- #1071: MET — MET
 - #1072: MISS — MISS
 - #1073: MISS — MISS on the stated metric
 - #1074: MISS — MISS
 - #1075: MISS — MISS
 - #1093: MISS — MISS by 1 event — and the one event is not the `/unsubscribe` path
-- #1115: OTHER — MET
-- #1208: OTHER — MET
-- #1217: OTHER — MET
+- #1115: MET — MET
+- #1208: MET — MET
+- #1217: MET — MET
 - #1226: OTHER — cannot be scored as written
 - #1229: PARTIAL — PARTIAL
-- #1277: OTHER — MET
+- #1277: MET — MET
 - #1322: PENDING — pending — scoreable from 2026-12-22
 - #1325: PENDING — pending — scoreable from 2026-12-22
 - #1336: PENDING — pending — scoreable from 2026-12-22
 - #1400: OTHER — delivered; re-crawl of the ten largest pages is 6 of 10 on the 2026-11-26 capture
-- #1408: OTHER — MET
-- #1409: OTHER — MET
+- #1408: MET — MET
+- #1409: MET — MET
 - #1411: PENDING — pending — scoreable from 2026-12-24
 - #1416: PENDING — pending — scoreable from 2026-12-24
 - #1430: PENDING — pending — scoreable from 2026-12-25
-- #1436: OTHER — MET
-- #1506: OTHER — MET, with a coverage caveat
+- #1436: MET — MET
+- #1506: MET — MET, with a coverage caveat
 - #1571: PENDING — pending — scoreable from 2027-02-28
 - #1600: PENDING — pending — scoreable from 2026-12-30
 - #1606: PENDING — pending — scoreable from 2026-12-30
 - #1634: PENDING — pending — scoreable from 2027-01-01
 - #1637: PENDING — pending — scoreable from 2027-01-01
 - #1639: PENDING — pending — scoreable from 2027-01-31
-- #1641: OTHER — MET
+- #1641: MET — MET
 - #1690: PENDING — pending — scoreable from 2027-01-31
-- #1692: OTHER — MET
+- #1692: MET — MET
 - #1748: PENDING — pending — scoreable from 2027-01-11
 - #1771: PENDING — pending — scoreable from 2027-01-09
 - #1861: PENDING — pending — scoreable from 2027-01-15

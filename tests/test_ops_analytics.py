@@ -208,9 +208,13 @@ def test_the_counts_equal_an_independent_recount_of_the_committed_rows():
     assert d["state"] == "ok" and d["n"] == len(LESSONS["outcomes"]) > 0
     assert {c["key"]: c["n"] for c in d["counts"]} == {k: want.get(k, 0) for k, _ in A.VERDICTS}
     assert sum(c["n"] for c in d["counts"]) == d["n"]
-    # the file's own second copy of the same figures agrees with the rows
-    assert {k: v for k, v in LESSONS["outcome_counts"].items()} == {
-        k: v for k, v in want.items()}
+    # the file's own second copy of the same figures agrees with the rows. The file keeps the
+    # collector's raw words (MET, MET_QUALIFIED ...), so fold them by the page's vocabulary rule
+    # before comparing; the fold SUMS into OTHER (a dict comprehension would overwrite).
+    folded = Counter()
+    for k, v in LESSONS["outcome_counts"].items():
+        folded[k if k in dict(A.VERDICTS) else "OTHER"] += v
+    assert dict(folded) == dict(want)
 
 
 def test_the_counts_come_from_the_rows_not_the_files_second_copy():
