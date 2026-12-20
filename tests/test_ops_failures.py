@@ -62,7 +62,7 @@ def test_the_qa_total_is_the_row_count_and_each_theme_equals_error_themes():
     by = {cl["key"]: cl["n"] for cl in c["clusters"]}
     for theme, n in LESSONS["error_themes"].items():
         assert by[theme] == n, theme
-    assert by["untagged"] == sum(1 for r in rows if not r["themes"])
+    assert by.get("untagged", 0) == sum(1 for r in rows if not r["themes"])
     # the clusters overlap, so they do NOT sum to the category: the total is never the theme sum
     assert sum(cl["n"] for cl in c["clusters"]) > c["total"]
     assert "do not sum" in c["caption"]
@@ -71,9 +71,20 @@ def test_the_qa_total_is_the_row_count_and_each_theme_equals_error_themes():
 def test_recurring_is_exactly_repeated_themes():
     c = _cats(F.build(OPS30, LESSONS, GATE, RUNS))["qa"]
     got = {cl["key"] for cl in c["clusters"] if cl["recurring"]}
-    assert got == set(LESSONS["repeated_themes"])
-    assert "performance" not in got                       # a count of 1 is not recurring
-    assert not {cl["key"]: cl for cl in c["clusters"]}["untagged"]["recurring"]
+    assert got == set(LESSONS["repeated_themes"])         # the live file's own list, never a pinned theme
+
+
+def test_a_count_of_one_is_not_recurring_and_untagged_never_is():
+    # constructed rows, not the live lessons.json: which themes repeat there moves with every
+    # regeneration (#2030: "performance" went 1 -> 2 and a pinned `not in` turned main red)
+    rows = [{"number": 1, "themes": ["twice"]}, {"number": 2, "themes": ["twice", "once"]},
+            {"number": 3, "themes": []}, {"number": 4}]
+    doc = {"errors": {"qa_fail": rows, "verify_production_failed": [], "reverts": []}}
+    c = _cats(F.build(OPS30, doc, GATE, RUNS))["qa"]
+    by = {cl["key"]: cl for cl in c["clusters"]}
+    assert {k for k, cl in by.items() if cl["recurring"]} == {"twice"}
+    assert by["once"]["n"] == 1 and not by["once"]["recurring"]       # a count of 1 is not recurring
+    assert by["untagged"]["n"] == 2 and not by["untagged"]["recurring"]   # untagged never is
 
 
 def test_members_equal_the_count_unless_capped_and_the_cap_says_so():
