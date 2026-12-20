@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T23:32:42Z",
+ "generated_at": "2026-12-20T00:19:33Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -303,10 +303,10 @@
   },
   {
    "number": 1065,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-20",
-   "at": "2026-12-10T09:39:32Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1065#issuecomment-7581708917"
+   "verdict": "MISS",
+   "headline": "MISS on the primary metric",
+   "at": "2026-12-20T00:09:48Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1065#issuecomment-7877227554"
   },
   {
    "number": 1066,
@@ -607,8 +607,8 @@
   "HIT": 3,
   "OTHER": 17,
   "INCONCLUSIVE": 2,
-  "PENDING": 22,
-  "MISS": 9,
+  "PENDING": 21,
+  "MISS": 10,
   "PARTIAL": 1
  },
  "competitor_patterns": [
