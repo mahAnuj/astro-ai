@@ -589,7 +589,7 @@ def test_a_workflow_name_that_is_not_a_file_name_is_never_requested(gh):
 # --- page-neutral: nothing reads the file yet ---------------------------------------
 
 def test_every_ops_tab_renders_the_same_with_and_without_the_file(tmp_path, monkeypatch):
-    """Only the Workflows tab (slice 4b) reads workflow-runs.json; the other six must not change a byte."""
+    """Only the Workflows tab (slice 4b) and the Monitoring tab's failure row (slice 6b) read workflow-runs.json; the other five must not change a byte."""
     import os
     import shutil
     from fastapi.testclient import TestClient
@@ -621,6 +621,10 @@ def test_every_ops_tab_renders_the_same_with_and_without_the_file(tmp_path, monk
         if key == "workflows":
             # Slice 4b: the Workflows tab is the one reader of the file, so the file MUST
             # change it (and only upward: the file-absent render is the smaller one).
+            assert sizes[0] > sizes[1] + 64, (key, sizes)
+        elif key == "monitoring":
+            # #1133 slice 6b: "Failures by kind" has a Workflow failure row that reads the file
+            # too (its members and caption), so the file-present render is the larger one.
             assert sizes[0] > sizes[1] + 64, (key, sizes)
         else:
             assert abs(sizes[0] - sizes[1]) <= 64, (key, sizes)

@@ -625,3 +625,98 @@ def test_a_hostile_at_never_raises_at_any_window(at):
     for days in (1, 7, 30):
         cats = _at_window(days, doc)
         assert cats["qa"]["state"] == "ok" and cats["regression"]["state"] == "ok"
+
+
+# ------------------------------------------------- bar widths (#1133 slice 6b, step 1)
+
+def _runs_with(*totals):
+    return {"ok": True, "workflows": {f"w{i}.yml": {"counts": {"30": {"failure": n}}}
+                                      for i, n in enumerate(totals)}}
+
+
+def _bars(d):
+    return {c["key"]: c["bar_w"] for c in d["categories"]}
+
+
+def test_bar_widths_share_one_scale_and_the_largest_is_100():
+    # qa 0 rows -> 0; regression 5 (5 verify-production, no reverts); workflow 395 -> 100
+    doc = {"errors": {"qa_fail": [], "reverts": [],
+                      "verify_production_failed": [{"run": i + 1, "at": "2026-12-01T00:00:00Z"}
+                                                   for i in range(5)]}}
+    d = F.build(OPS30, doc, GATE, _runs_with(395))
+    b = _bars(d)
+    assert b["workflow"] == 100 and b["regression"] == 1 and b["qa"] == 0
+    assert b["app"] == round(100 * 12 / 395)
+    assert b["regression"] == max(1, round(100 * 5 / 395))
+    assert 0 <= min(b.values()) and max(b.values()) <= 100
+    assert all(type(v) is int for v in b.values())
+
+
+def test_the_largest_ok_category_is_always_100_whichever_it_is():
+    d = F.build(OPS30, LESSONS, GATE, _runs_with(1))
+    tops = [c for c in d["categories"] if c["state"] == "ok"
+            and c["total"] == max(x["total"] for x in d["categories"] if x["state"] == "ok")]
+    assert tops and all(c["bar_w"] == 100 for c in tops)
+
+
+def test_a_nonzero_total_is_never_a_zero_width_bar():
+    # 1 failed run against 5000: 100 * 1 / 5000 rounds to 0, and must still be seen
+    d = F.build(OPS30, {"errors": {"qa_fail": [], "reverts": [{"sha": "abcdef1", "message": "r"}],
+                                   "verify_production_failed": []}}, GATE, _runs_with(5000))
+    assert _cats(d)["regression"]["total"] == 1
+    assert _bars(d)["regression"] == 1
+
+
+def test_395_20_5_scale_to_100_5_1():
+    d = F.build({"app": dict(APP30, errors=20), "app_days": 30},
+                {"errors": {"qa_fail": [], "reverts": [],
+                            "verify_production_failed": [{"run": i + 1} for i in range(5)]}},
+                GATE, _runs_with(395))
+    b = _bars(d)
+    assert (b["workflow"], b["app"], b["regression"]) == (100, 5, 1)
+
+
+def test_a_zero_total_is_an_empty_bar_not_a_missing_one():
+    d = F.build(OPS30, {"errors": {"qa_fail": [], "reverts": [], "verify_production_failed": []}},
+                GATE, {"ok": True, "workflows": {"a.yml": {"counts": {"30": {"failure": 0}}}}})
+    assert _cats(d)["qa"]["total"] == 0 and _cats(d)["workflow"]["total"] == 0
+    assert _bars(d)["qa"] == 0 and _bars(d)["workflow"] == 0
+    # every ok total 0 (top is 0): no division by zero, still a 0 and never None
+    d = F.build({"app": dict(APP30, errors=0, sources=[]), "app_days": 30},
+                {"errors": {"qa_fail": [], "reverts": [], "verify_production_failed": []}},
+                GATE, {"ok": True, "workflows": {"a.yml": {"counts": {"30": {"failure": 0}}}}})
+    assert set(_bars(d).values()) == {0}
+
+
+def test_only_ok_categories_carry_a_bar():
+    # default 7-day window: the app row is not charted, and an unreadable file is unavailable
+    d = F.build({"app": dict(APP30, days=7), "app_days": 7}, None, GATE, RUNS)
+    cats = _cats(d)
+    assert cats["app"]["state"] == "not_charted_at_this_window" and cats["app"]["bar_w"] is None
+    assert cats["qa"]["state"] == "unavailable" and cats["qa"]["bar_w"] is None
+    assert cats["regression"]["bar_w"] is None
+    assert cats["workflow"]["state"] == "ok" and cats["workflow"]["bar_w"] == 100
+
+
+@pytest.mark.parametrize("args", [(None, None, None, None), ([1], [1], [1], [1]),
+                                  ({}, {}, {}, {}), ("x", 5, True, 1.5)])
+def test_bar_w_is_present_in_every_state_and_none_when_nothing_is_read(args):
+    d = F.build(*args)
+    assert all("bar_w" in c and c["bar_w"] is None for c in d["categories"])
+
+
+def test_bar_w_is_keyed_in_the_raised_category_and_last_resort_paths(monkeypatch):
+    monkeypatch.setattr(F, "_qa", lambda *a, **k: 1 / 0)
+    d = F.build(OPS30, LESSONS, GATE, RUNS)
+    assert _cats(d)["qa"]["bar_w"] is None and _cats(d)["workflow"]["bar_w"] == 100
+    monkeypatch.setattr(F, "_ist", lambda v: 1 / 0)
+    d = F.build(OPS30, LESSONS, GATE, RUNS)
+    assert all("bar_w" in c and c["bar_w"] is None for c in d["categories"])
+
+
+def test_a_bool_or_non_int_total_never_sets_the_scale_or_gets_a_bar():
+    cats = [F._cat("a", "A", "ok", total=True), F._cat("b", "B", "ok", total=4),
+            F._cat("c", "C", "ok", total="9"), F._cat("d", "D", "ok", total=None),
+            F._cat("e", "E", "unavailable", total=7)]
+    F._set_bar_widths(cats)
+    assert [c["bar_w"] for c in cats] == [None, 100, None, None, None]

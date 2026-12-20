@@ -1102,6 +1102,52 @@ body{font-variant-numeric:tabular-nums}
 .sc-t td:nth-child(6){white-space:normal;min-width:84px;font-size:12px;color:var(--ink-mute)}
 @media (max-width:640px){.rs-t td:nth-child(4){white-space:nowrap}}
 </style>{% endif %}
+{#- Monitoring tab: Failures by kind and Failing tests on open PRs (#1133 slice 6b). Tokens only:
+    no literal colour, no new token, no Tailwind class. Its own tab-gated <style>, own prefix `fi-`
+    (`flow-*` exists). verify_contrast gate 6 reads only the FIRST <style>, so
+    tests/test_ops_failures_page.py checks this one. The bar is --brand on a --line-2 track, a fill
+    and never text; every figure is also a cell, so colour carries nothing. Both tables scroll
+    inside their .tscroll, member labels wrap anywhere (a label is up to 160 characters), 375px:
+    nothing widens the page. No transition, so no reduced-motion rule is needed. -#}
+{% if tab == 'monitoring' %}<style>
+.fi-t{width:100%;min-width:720px;border-collapse:collapse;font-size:13px}
+.fi-t th,.fi-t td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.fi-t thead th{vertical-align:bottom;font:600 11px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+.fi-t tbody tr:last-child>*{border-bottom:0}
+.fi-t tbody th{font:600 13px/1.4 var(--ui);color:var(--ink)}
+.fi-t td{color:var(--ink-dim)}
+.fi-t td.fi-n{white-space:nowrap;font:600 13px/1.4 var(--mono);color:var(--ink)}
+.fi-unavailable td.fi-n,.fi-not_charted_at_this_window td.fi-n{font-weight:400;color:var(--ink-dim)}
+.fi-t td.fi-note{min-width:260px;font-size:12px;line-height:1.5}
+.fi-t td:nth-child(3){white-space:nowrap}
+.fi-t a{color:var(--link)}
+.fi-t td.fi-note a{display:block;margin-top:4px}
+.fi-t a:hover{color:var(--link-hover)}
+.fi-fig{margin:0}
+.pk .sub.fi-lead{margin:12px 0}
+.fi-bar{display:block;width:140px;height:8px;margin-top:5px}
+.fi-bk{fill:var(--line-2)}
+.fi-bv{fill:var(--brand)}
+.fi-nr{display:block;margin-top:4px}
+.fi-g{min-width:0}
+.fi-g td{overflow-wrap:anywhere}
+.fi-notes{list-style:none;margin:12px 0 0;padding:0;max-width:78ch;font-size:13px;line-height:1.5;color:var(--ink-dim)}
+.fi-notes li{padding:3px 0}
+.fi-notes b{color:var(--ink)}
+.fi-cat{margin-top:24px}
+.fi-cat h3{margin:0;font:650 15px/1.3 var(--ui);color:var(--ink)}
+.fi-cat h3 .lbl{margin-left:8px}
+.fi-c{margin:6px 0 0;border-top:1px solid var(--line)}
+.fi-c>summary{flex-wrap:wrap;color:var(--ink);font-size:13px}
+.fi-cn{font:400 12px/1.4 var(--mono);color:var(--ink-dim)}
+.fi-rec{font:600 11px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:2px;border:1px solid var(--amber-bd);color:var(--open)}
+.fi-m{list-style:none;margin:0 0 8px;padding:0 0 0 18px}
+.fi-m li{padding:5px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.fi-m li:first-child{border-top:0}
+.fi-m a{color:var(--link)}
+.fi-m a:hover{color:var(--link-hover)}
+.fi-at,.fi-mn{margin-left:8px;font:400 12px/1.4 var(--mono);color:var(--ink-mute)}
+</style>{% endif %}
 </head>
 <body>
 
@@ -2334,6 +2380,102 @@ body{font-variant-numeric:tabular-nums}
         </p>
       </details>
       {% endif %}
+    </div>
+  </section>
+
+  {# ── Failures by kind and Failing tests on open PRs (#1133 slice 6b). `failures` is
+     ops_failures.build(), computed by the route for this tab only and FULLY pre-computed:
+     no arithmetic and no literal number inside an expression here, every figure is printed
+     as the dict gives it (the bar width included). Both h2s render in EVERY state (ok,
+     unavailable, a blank dict, no dict at all) and the body degrades inside them, so a bad
+     file never takes a panel off the page. The window is the Token budget picker above; this
+     block adds none. The four categories count different things and are never added. A
+     category that could not be read says "unavailable" and a category not counted at this
+     window says "not charted": neither is ever printed as 0. Every string here came out of a
+     file: autoescaped, none of it marked safe, and none reaches an id, a class or an href
+     (an href is only ever the dict's own allow-listed link). #}
+  {% set F = failures %}
+  {% set FI_UNIT = {'workflow': 'failed runs', 'app': 'error events'} %}
+  {% set FI_LINK = {'app': 'open the longest window', 'workflow': 'open in Workflows'} %}
+  <section class="panel pk fi" id="failures" aria-labelledby="fi-h">
+    <h2 id="fi-h">Failures by kind{% if F %} <span class="lbl">{{ F.window.label }}</span>{% if F.window.as_of %}
+      <span class="age" title="from measurements/lessons.json">collected {{ F.window.as_of }}</span>{% endif %}{% endif %}</h2>
+    <div class="body">
+    {% if not F %}
+      <p class="sub" role="status"><b>The failure view was not computed.</b> Every category is unavailable, not zero.</p>
+    {% else %}
+      {% if F.state != 'ok' %}
+      <p class="sub" role="status"><b>{{ F.reason }}.</b> The categories are unavailable, not zero.</p>
+      {% endif %}
+      {% if F.window.note %}<p class="sub" role="status">{{ F.window.note }}</p>{% endif %}
+      <p class="sub fi-lead">The window follows the picker in Token budget above. QA rejection, Production
+        regression and Workflow failure are rolling windows ending when their file was collected; App error counts calendar days.</p>
+      <figure class="fi-fig">
+      <div class="tscroll" role="region" aria-label="Failures by kind" tabindex="0"><table class="fi-t">
+        <thead><tr><th scope="col">Category</th><th scope="col">Failures</th><th scope="col">Window</th><th scope="col">Bar</th><th scope="col">Note</th></tr></thead>
+        <tbody>
+        {%- for c in F.categories %}
+          {#- one line per row: whitespace ships once per category -#}
+          <tr class="fi-{{ c.state }}"><th scope="row">{{ c.label }}</th><td class="fi-n">{{ c.total_text }}</td><td>{{ c.window_text }}</td><td>{% if c.bar_w is not none %}<svg class="fi-bar" viewBox="0 0 100 6" preserveAspectRatio="none" role="img" aria-label="{{ c.label }}: {{ c.total_text }}, {{ c.window_text }}"><rect class="fi-bk" width="100" height="6"/><rect class="fi-bv" width="{{ c.bar_w }}" height="6"/></svg>{% endif %}</td><td class="fi-note">{{ c.reason }}{% if c.link %}<a href="{{ c.link }}">{{ FI_LINK.get(c.key, 'open') }}</a>{% endif %}{% if c.not_read %}<span class="fi-nr">Not read, left out of the total (not counted as 0): {{ c.not_read|join(', ') }}</span>{% endif %}</td></tr>
+        {%- endfor %}
+        </tbody>
+      </table></div>
+      <figcaption class="sub">Period: {{ F.window.label }}{% if F.window.as_of %}, collected {{ F.window.as_of }}{% endif %}. Bars share one scale so they can be seen
+        side by side. The four count different things (FAIL verdicts, failed runs, error events) and are never added.</figcaption>
+      </figure>
+      <ul class="fi-notes">
+        {%- for c in F.categories %}{% if c.caption %}
+        <li><b>{{ c.label }}:</b> {{ c.caption }}. Source: <code>{{ c.source }}</code></li>
+        {%- endif %}{% endfor %}
+      </ul>
+      {%- for c in F.categories %}{% if c.clusters %}
+      <section class="fi-cat" id="fi-{{ c.key }}">
+        <h3>{{ c.label }} <span class="lbl">{{ c.total_text }} · {{ c.window_text }}</span></h3>
+        {%- for k in c.clusters %}
+        <details class="q-fold fi-c"><summary>{{ k.label }} <span class="fi-cn">{{ k.n }}</span>{% if k.recurring %} <span class="fi-rec">recurring</span>{% endif %}</summary>
+          {% if k.note %}<p class="sub">{{ k.note }}</p>{% endif %}
+          <ul class="fi-m">
+          {%- for m in k.members %}
+            {#- one line per member: this block ships once per record, so its whitespace is bytes -#}
+            <li>{% if m.url %}<a href="{{ m.url }}">{{ m.label }}</a>{% else %}{{ m.label }}{% endif %}{% if m.at %}<span class="fi-at">{{ m.at }}</span>{% endif %}{% if m.n is not none %}<span class="fi-mn">{{ m.n }} {{ FI_UNIT.get(c.key, '') }}</span>{% endif %}</li>
+          {%- endfor %}
+          </ul>
+        </details>
+        {%- endfor %}
+      </section>
+      {%- endif %}{% endfor %}
+      {% if F.unclassified %}
+      <p class="sub"><b>{{ F.unclassified.label }}:</b> {{ F.unclassified['items']|join(', ') }}. Named, never counted: no source records them, so no number or bar is shown.</p>
+      {% endif %}
+      <p class="sub">Read from: {% for s in F.sources %}<code>{{ s }}</code>{{ ', ' if not loop.last }}{% endfor %}.</p>
+    {% endif %}
+    </div>
+  </section>
+
+  {% set G = F.gate if F else none %}
+  <section class="panel pk fi" id="failures-gate" aria-labelledby="fig-h">
+    <h2 id="fig-h">Failing tests on open PRs <span class="lbl">now, not a window</span>{% if G and G.as_of %}
+      <span class="age" title="from measurements/gate_failures.json">{{ G.as_of }}</span>{% endif %}</h2>
+    <div class="body">
+    {% if not G %}
+      <p class="sub" role="status"><b>The gate view was not computed.</b> That is not none red.</p>
+    {% else %}
+      <p class="sub" role="status"><b>{{ G.text }}</b></p>
+      {% if G.open_prs is not none and G.red_prs is not none %}
+      <p class="sub">{{ G.red_prs }} red of {{ G.open_prs }} open PRs.</p>
+      {% endif %}
+      {% if G.rows %}
+      <div class="tscroll" role="region" aria-label="Failing tests on open PRs" tabindex="0"><table class="fi-t fi-g">
+        <thead><tr><th scope="col">Test</th><th scope="col">PRs</th></tr></thead>
+        <tbody>
+        {%- for r in G.rows %}
+          <tr><td>{{ r.test }}</td><td>{% for p in r.prs %}{% if p.url %}<a href="{{ p.url }}">#{{ p.n }}</a>{% else %}#{{ p.n }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}</td></tr>
+        {%- endfor %}
+        </tbody>
+      </table></div>
+      {% endif %}
+      <p class="sub">{{ G.caption }}. Source: <code>measurements/gate_failures.json</code>.</p>
+    {% endif %}
     </div>
   </section>
 {% endif %}

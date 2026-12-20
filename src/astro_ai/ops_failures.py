@@ -16,12 +16,16 @@ on `?tab=monitoring` (None on the other six tabs). Shape, top level:
               sentence saying a picked day does not apply (see THE WINDOW)
   categories  [{key, label, state, total, total_text, reason, caption, window_text, source,
                 clusters:[{key, label, n, recurring, shown, note, members:[{label, url, at, n}]}],
-                not_read:[str], link}]    four, always, in this order
+                not_read:[str], link, bar_w}]    four, always, in this order
   unclassified {label, text, items:[str]}   categories no source records, named and never counted
   gate        {state, text, open_prs, red_prs, rows:[{test, prs:[{n, url}]}], as_of, caption}
   sources     [str]
 A category `state` is one of ok | unavailable | not_charted_at_this_window, a closed set the
-template styles from. Every href is `?tab=...` or `https://github.com/<GH_REPO>/...`.
+template styles from. `bar_w` is the category's bar width as an int 0..100 on ONE linear scale
+shared by the `ok` categories (the largest total is 100, a nonzero total is never under 1 so it
+stays visible, a total of 0 is 0: an empty bar, not a missing one), and None for every other
+state, which draws no bar: the template does no arithmetic. The four count different things and
+are never added; the shared scale only lets the bars be compared by eye. Every href is `?tab=...` or `https://github.com/<GH_REPO>/...`.
 
 THE FOUR CATEGORIES, and where each number comes from:
   QA rejection           len(lessons.errors.qa_fail) inside the window. A FAIL can carry several themes, so the
@@ -57,7 +61,7 @@ and `window["note"]` says so (the `ops_workflows._window` rule, called once and 
 is a theme with REPEAT_AT or more rows INSIDE the selected window, so at 30 days it equals the
 collector's `repeated_themes` (a test pins that) and at 7 it is narrower; `repeated_themes` itself is
 a 30-day aggregate and is no longer read. The markup (slice 6b) must show `window["note"]` and each
-category's `window_text`, and must not hardcode "30 days".
+category's `window_text`, and must not hardcode "30 days". admin_ops.html shows them.
 
 BOUNDS. Every list is capped and says so (a total is still the full count): members at
 MAX_MEMBERS, QA theme clusters at MAX_CLUSTERS (plus `untagged`), gate rows at MAX_GATE_ROWS. A
@@ -160,7 +164,7 @@ def _run_url(n: Any) -> str | None:
 def _cat(key: str, label: str, state: str = "unavailable", reason: str = "", **kw) -> dict:
     d = {"key": key, "label": label, "state": state, "total": None, "total_text": "unavailable",
          "reason": reason, "caption": "", "window_text": WINDOW_LABEL, "source": "",
-         "clusters": [], "not_read": [], "link": ""}
+         "clusters": [], "not_read": [], "link": "", "bar_w": None}
     d.update(kw)
     return d
 
@@ -460,6 +464,17 @@ def _gate(gate_doc) -> dict:
 
 # --------------------------------------------------------------------- build
 
+def _set_bar_widths(cats: list[dict]) -> None:
+    """Give each `ok` category its `bar_w` on one shared scale; every other state keeps None.
+
+    Pre-computed here because the template may not do arithmetic. A bool or non-int total never
+    enters the maximum (`_is_int`), and a category that fails the test keeps no bar."""
+    ok = [c for c in cats if c["state"] == "ok" and _is_int(c["total"])]
+    top = max((c["total"] for c in ok), default=0)
+    for c in ok:
+        c["bar_w"] = 0 if c["total"] == 0 else max(1, round(100 * c["total"] / top))
+
+
 def _blank(reason: str, as_of: str = "") -> dict:
     win = _window_label(DEFAULT_APP_DAYS)
     cats = [_unavailable("qa", "QA rejection", reason, "", window_text=win),
@@ -503,6 +518,7 @@ def build(ops, lessons_doc, gate_doc, runs_doc, now=None) -> dict:
         except Exception:  # noqa: BLE001
             log.debug("ops_failures: gate failed", exc_info=True)
             gate = _gate(None)
+        _set_bar_widths(cats)
         ok = [c for c in cats if c["state"] == "ok"]
         return {"state": "ok" if ok else "unavailable",
                 "reason": "" if ok else "none of the four failure categories could be read",
