@@ -126,9 +126,17 @@ _HEADLINE = re.compile(r"\*\*(.+?)\*\*")
 #: longest phrase first so "NOT A PASS" is not read as PASS. Matched at the START
 #: of the headline only, so "INCONCLUSIVE, leaning MISS" reads INCONCLUSIVE and
 #: "MISS so far (INCONCLUSIVE on the full window ...)" reads MISS.
-_LEAD = re.compile(r"\s*(NOT A PASS|NOT SCOREABLE|UNSCOREABLE|UNSCORED|PROVISIONAL|"
-                   r"INCONCLUSIVE|PARTIAL|PENDING|MISS|HIT|PASS)\b", re.I)
-_CANON = {"NOT A PASS": "MISS", "NOT SCOREABLE": "UNSCOREABLE", "UNSCORED": "UNSCOREABLE"}
+#: MET is a lead of its own (#735, #1506: 14 of the 17 OTHER headlines among 52 in
+#: lessons.json began MET before it was added). .claude/agents/analyst.md never defines
+#: MET (its only "MET" text is line 103's unrelated 28-day cut-off), so it is kept distinct
+#: from HIT and PASS rather than guessed equal to either. #528 (2026-12-20) wrote "MET on the stated metric; the
+#: thesis is NOT met": a MET whose headline also says NOT MET is MET_QUALIFIED, so the
+#: counts line does not report it as a plain MET. "NOT MET" leading a headline is a MISS.
+_LEAD = re.compile(r"\s*(NOT A PASS|NOT SCOREABLE|NOT MET|UNSCOREABLE|UNSCORED|PROVISIONAL|"
+                   r"INCONCLUSIVE|PARTIAL|PENDING|MISS|HIT|PASS|MET)\b", re.I)
+_NOT_MET = re.compile(r"\bNOT\s+MET\b", re.I)
+_CANON = {"NOT A PASS": "MISS", "NOT MET": "MISS", "NOT SCOREABLE": "UNSCOREABLE",
+          "UNSCORED": "UNSCOREABLE"}
 
 
 def analyst_verdict(body: str) -> tuple[str, str] | None:
@@ -144,6 +152,8 @@ def analyst_verdict(body: str) -> tuple[str, str] | None:
                                              flags=re.I)).strip()
     m = _LEAD.match(headline)
     word = m.group(1).upper() if m else "OTHER"
+    if word == "MET" and _NOT_MET.search(headline):
+        word = "MET_QUALIFIED"
     return _CANON.get(word, word), headline[:120]
 #: Both shapes QA writes: the marker line qa_verdict.sh posts, and the full verdict.
 _FAIL = re.compile(r"^(?:#+\s*)?QA(?: verdict)?:\s*FAIL", re.I)
