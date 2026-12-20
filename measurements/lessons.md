@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-20T02:38:56Z)
+# Lessons — last 30 days (generated 2026-12-20T04:48:44Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -29,7 +29,7 @@ deterministic, no LLM.
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 2, MISS 10, OTHER 17, PARTIAL 1, PENDING 20
+counts: HIT 2, INCONCLUSIVE 2, MISS 10, OTHER 17, PARTIAL 1, PENDING 23
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -82,6 +82,9 @@ counts: HIT 2, INCONCLUSIVE 2, MISS 10, OTHER 17, PARTIAL 1, PENDING 20
 - #1861: PENDING — pending — scoreable from 2027-01-15
 - #1898: PENDING — pending — scoreable from 2027-01-15
 - #1905: PENDING — pending — scoreable from 2027-01-11
+- #1912: PENDING — pending — scoreable from 2027-01-18
+- #1926: PENDING — pending — scoreable from 2027-01-31
+- #1969: PENDING — pending — scoreable from 2027-01-19; likely unscoreable at this traffic
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 

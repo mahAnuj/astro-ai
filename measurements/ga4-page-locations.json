@@ -3,31 +3,31 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-19",
-    "2026-12-16"
+    "2026-11-20",
+    "2026-12-17"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 507,
-  "total_events": 5715,
-  "query_share_pct": 8.9,
-  "rows_events": 507,
+  "events_with_query": 485,
+  "total_events": 5728,
+  "query_share_pct": 8.5,
+  "rows_events": 485,
   "coverage_pct": 100,
-  "row_count": 168,
+  "row_count": 162,
   "truncated": false,
   "other_row_data_loss": false,
   "shape_count": 24,
-  "headline": "507 of 5715 events (8.9%) carry a query string in page_location; watched params city=30, email=1, token=0, q=151",
+  "headline": "485 of 5728 events (8.5%) carry a query string in page_location; watched params city=30, email=1, token=0, q=143",
   "watch": {
     "q": {
-      "events": 151,
+      "events": 143,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 151
+          "events": 143
         }
       ]
     },
@@ -69,17 +69,17 @@
   "by_param": [
     {
       "param": "c",
-      "events": 373,
+      "events": 352,
       "shapes": 4
     },
     {
       "param": "q",
-      "events": 151,
+      "events": 143,
       "shapes": 2
     },
     {
       "param": "needs_chart",
-      "events": 36,
+      "events": 35,
       "shapes": 1
     },
     {
@@ -174,7 +174,7 @@
       "params": [
         "c"
       ],
-      "events": 212,
+      "events": 199,
       "locations": 8
     },
     {
@@ -183,15 +183,15 @@
         "c",
         "q"
       ],
-      "events": 144,
-      "locations": 110
+      "events": 136,
+      "locations": 104
     },
     {
       "path": "/",
       "params": [
         "needs_chart"
       ],
-      "events": 36,
+      "events": 35,
       "locations": 4
     },
     {
