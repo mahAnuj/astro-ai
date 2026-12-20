@@ -1920,7 +1920,7 @@ body{font-variant-numeric:tabular-nums}
   </section>
 {% endif %}
 
-{% if tab == 'analytics' %}
+{% if tab == 'analytics' and a_sub == 'cost' %}
   {# ── What the loop's Claude tokens bought. loop.json `tokens`
      (collect_loop_measurements.py `token_summary`, 2026-11-17). Per merged PR is
      EVERY measured run's tokens in the window -- QA rounds and empty cycles
@@ -2810,13 +2810,64 @@ body{font-variant-numeric:tabular-nums}
   {% endif %}
 {% endif %}
 
-{% if tab == 'analytics' %}
+{% if tab == 'analytics' and a_sub == 'overview' %}
   {# ── Google index status. measurements/index-status.json
      (scripts/fetch_index_status.py, #1065). The ranking is the FILE's: this panel
      lists `request_indexing` as written and never re-sorts it. Every string here
      came out of a file fetched over the network, so it is autoescaped and none
      of it is `|safe`; the URLs go in a textarea and are not turned into links,
      so a `javascript:` value in the file has nowhere to run. #}
+  {# The chart and nodata macros live here, above every panel that draws a series
+     (Organic traffic comes before Traffic and shares them; #1133 slice 7a). #}
+      {% macro chart(sr, label, big, side, stroke, fill, unit) %}
+      <div class="chart">
+        <div class="hd">
+          <div><span class="lbl">{{ label }}</span>
+            <div class="big">{{ big }}</div></div>
+          <div class="lbl" style="text-align:right">{{ side|safe }}</div>
+        </div>
+        <div class="plot">
+          <div class="yax">
+            {% for t in sr.yticks %}<span>{{ '{:,}'.format(t) }}</span>{% endfor %}
+          </div>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img"
+               aria-label="{{ sr.n }} days, peak {{ sr.peak }} {{ unit }}, axis to {{ sr.top }}">
+            {% for y in sr.ygrid %}
+            <line class="gl" x1="0" y1="{{ y }}" x2="100" y2="{{ y }}"/>
+            {% endfor %}
+            <polygon points="{{ sr.area }}" fill="{{ fill }}"/>
+            <polyline points="{{ sr.line }}" fill="none" stroke="{{ stroke }}"
+                      stroke-width="1.6" vector-effect="non-scaling-stroke"
+                      stroke-linejoin="round" stroke-linecap="round"/>
+            {% for b in sr.bands %}
+            <rect class="band" x="{{ b.x }}" y="0" width="{{ b.w }}" height="100">
+              <title>{{ b.date }} — {{ b.value }} {{ unit }}{% if b.no_data %} (no data returned){% endif %}</title>
+            </rect>
+            <circle class="dot" cx="{{ b.px }}" cy="{{ b.py }}" r="2.4"
+                    fill="{{ stroke }}" vector-effect="non-scaling-stroke"
+                    transform="translate({{ b.px }} {{ b.py }}) scale(0.28 1) translate(-{{ b.px }} -{{ b.py }})"/>
+            {% endfor %}
+          </svg>
+          <div class="xax">
+            {% for t in sr.xticks %}
+            <span style="left:{{ t.pos }}%;transform:translateX({{ '0' if loop.first else ('-100%' if loop.last else '-50%') }})">{{ t.date[5:] }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endmacro %}
+
+      {# One series can be missing while the other renders (#1553): _series returns
+         {"ok": False} for an absent file or `rows: []`, and Jinja evaluates a macro's
+         ARGUMENTS before its body, so `T.impressions.total` (and the format() on it)
+         would raise. The guard therefore wraps the whole call, never the macro body. #}
+      {% macro nodata(label, fname) %}
+      <div class="chart">
+        <div class="hd"><span class="lbl">{{ label }}</span></div>
+        <p class="none">No data: <code>measurements/{{ fname }}</code> is missing or has no rows.</p>
+      </div>
+      {% endmacro %}
+
   {% set X = ops.index %}
   <section class="panel" id="index-status">
     <h2>Google index status
@@ -2883,55 +2934,6 @@ body{font-variant-numeric:tabular-nums}
   <section class="panel">
     <h2>Traffic <span class="lbl">{{ T.window[0] }} → {{ T.window[1] }}</span></h2>
     <div class="body">
-      {% macro chart(sr, label, big, side, stroke, fill, unit) %}
-      <div class="chart">
-        <div class="hd">
-          <div><span class="lbl">{{ label }}</span>
-            <div class="big">{{ big }}</div></div>
-          <div class="lbl" style="text-align:right">{{ side|safe }}</div>
-        </div>
-        <div class="plot">
-          <div class="yax">
-            {% for t in sr.yticks %}<span>{{ '{:,}'.format(t) }}</span>{% endfor %}
-          </div>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img"
-               aria-label="{{ sr.n }} days, peak {{ sr.peak }} {{ unit }}, axis to {{ sr.top }}">
-            {% for y in sr.ygrid %}
-            <line class="gl" x1="0" y1="{{ y }}" x2="100" y2="{{ y }}"/>
-            {% endfor %}
-            <polygon points="{{ sr.area }}" fill="{{ fill }}"/>
-            <polyline points="{{ sr.line }}" fill="none" stroke="{{ stroke }}"
-                      stroke-width="1.6" vector-effect="non-scaling-stroke"
-                      stroke-linejoin="round" stroke-linecap="round"/>
-            {% for b in sr.bands %}
-            <rect class="band" x="{{ b.x }}" y="0" width="{{ b.w }}" height="100">
-              <title>{{ b.date }} — {{ b.value }} {{ unit }}{% if b.no_data %} (no data returned){% endif %}</title>
-            </rect>
-            <circle class="dot" cx="{{ b.px }}" cy="{{ b.py }}" r="2.4"
-                    fill="{{ stroke }}" vector-effect="non-scaling-stroke"
-                    transform="translate({{ b.px }} {{ b.py }}) scale(0.28 1) translate(-{{ b.px }} -{{ b.py }})"/>
-            {% endfor %}
-          </svg>
-          <div class="xax">
-            {% for t in sr.xticks %}
-            <span style="left:{{ t.pos }}%;transform:translateX({{ '0' if loop.first else ('-100%' if loop.last else '-50%') }})">{{ t.date[5:] }}</span>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-      {% endmacro %}
-
-      {# One series can be missing while the other renders (#1553): _series returns
-         {"ok": False} for an absent file or `rows: []`, and Jinja evaluates a macro's
-         ARGUMENTS before its body, so `T.impressions.total` (and the format() on it)
-         would raise. The guard therefore wraps the whole call, never the macro body. #}
-      {% macro nodata(label, fname) %}
-      <div class="chart">
-        <div class="hd"><span class="lbl">{{ label }}</span></div>
-        <p class="none">No data: <code>measurements/{{ fname }}</code> is missing or has no rows.</p>
-      </div>
-      {% endmacro %}
-
       <div class="charts">
         {% if T.users.ok %}
         {{ chart(T.users, 'People · daily active users', T.users.total,
@@ -3319,7 +3321,7 @@ body{font-variant-numeric:tabular-nums}
     </section>
 {% endif %}
 
-{% if tab == 'analytics' %}
+{% if tab == 'analytics' and a_sub == 'cost' %}
     {# ── Cost. Nulls stay null. ─────────────────────────────────────── #}
     <section class="panel">
       <h2>Cost <span class="lbl">per month</span></h2>
