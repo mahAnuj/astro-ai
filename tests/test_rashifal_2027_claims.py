@@ -296,7 +296,7 @@ def _section_html(i: int, hi_name: str) -> str:
           + f"Rahu sits in Capricorn, the {_ord(rahu)} house from the Moon sign, and Ketu in Cancer, the "
             f"{_ord(ketu)}, all year (true node); the same table counts Rahu as "
             f"{_verdict(rahu, RAHU_FAVOURABLE)} and Ketu as {_verdict(ketu, RAHU_FAVOURABLE)}.")
-    return f"<h3>{moon} / {SANSKRIT[i]} / {hi_name}</h3>\n<p>{p1}</p>\n<p>{p2}</p>\n{_area_fold(i)}"
+    return f"<h3 id=\"{moon.lower()}\" class=\"scroll-mt-20\">{moon} / {SANSKRIT[i]} / {hi_name}</h3>\n<p>{p1}</p>\n<p>{p2}</p>\n{_area_fold(i)}"
 
 
 def _hindi(i: int) -> str:
@@ -356,7 +356,7 @@ def _parse_line(line: str) -> dict:
 
 def _sections(page: str) -> dict[str, tuple[str, str]]:
     """English sign -> (first <p> text, second <p> text) for the 12 `<h3>X / Y / Z</h3>` blocks."""
-    found = re.findall(r"<h3>(\w+) / (\w+) / ([^<]+)</h3>\s*<p>(.*?)</p>\s*<p>(.*?)</p>", page, re.S)
+    found = re.findall(r"<h3 id=\"[a-z]+\" class=\"scroll-mt-20\">(\w+) / (\w+) / ([^<]+)</h3>\s*<p>(.*?)</p>\s*<p>(.*?)</p>", page, re.S)
     assert [f[0] for f in found] == ZODIAC, [f[0] for f in found]
     return {f[0]: (_plain(f[3]), _plain(f[4])) for f in found}
 
@@ -683,9 +683,9 @@ def _parse_area(moon: str, text: str) -> dict:
 def test_area_blocks_are_six_per_sign_in_order_after_the_two_paragraphs(client):
     page = _page(client, SLUG)
     folds = _folds(page)
-    assert page.count('<details class="mb-2">') == 12 and page.count("<h4") == 72 and len(re.findall(r"<h3>", page)) == 12
+    assert page.count('<details class="mb-2">') == 12 and page.count("<h4") == 72 and len(re.findall(r'<h3 id="[a-z]+" class="scroll-mt-20">', page)) == 12
     # each fold sits straight after its own sign's two paragraphs, so no area heading precedes them
-    after = re.findall(r"<h3>(\w+) / \w+ / [^<]+</h3>\s*<p>.*?</p>\s*<p>.*?</p>\s*<details class=\"mb-2\">", page, re.S)
+    after = re.findall(r"<h3 id=\"[a-z]+\" class=\"scroll-mt-20\">(\w+) / \w+ / [^<]+</h3>\s*<p>.*?</p>\s*<p>.*?</p>\s*<details class=\"mb-2\">", page, re.S)
     assert after == ZODIAC, after
     for moon, fold in folds.items():
         assert [h for h, _ in fold["blocks"]] == [_heading(label, houses) for label, houses in _AUDITOR_AREAS], moon
@@ -920,7 +920,7 @@ def test_convention_and_links_and_registry_wiring(client):
     assert 'href="/yearly"' not in page, "a bare /yearly link redirects for a visitor with no chart (#1546)"
     # one contextual link to the gochar guide in the intro and one in "Where to go next", not twelve
     assert page.count(f'href="/learn/{GOCHAR}/"') == 2, page.count(f'href="/learn/{GOCHAR}/"')
-    assert len(re.findall(r"<h3>", page)) == 12 and "<h2>The 12 Moon signs at a glance</h2>" in page
+    assert len(re.findall(r'<h3 id="[a-z]+" class="scroll-mt-20">', page)) == 12 and "<h2>The 12 Moon signs at a glance</h2>" in page
     a = _article(SLUG)
     assert a.title.startswith("Rashifal 2027") and a.category == "Concepts"
     assert len(a.seo_title) <= 60, len(a.seo_title)

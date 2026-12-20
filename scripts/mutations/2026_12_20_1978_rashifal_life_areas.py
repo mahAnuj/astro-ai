@@ -62,9 +62,9 @@ MUTATIONS = [
      _EMPTY),
     ("#1978: an area heading is placed before the first sign's two paragraphs",
      _T,
-     "<h3>Aries / Mesha / मेष</h3>",
+     '<h3 id="aries" class="scroll-mt-20">Aries / Mesha / मेष</h3>',
      '<h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Career (10th and 6th from the Moon sign)</h4>\n'
-     "<h3>Aries / Mesha / मेष</h3>",
+     '<h3 id="aries" class="scroll-mt-20">Aries / Mesha / मेष</h3>',
      _STRUCTURE),
     ("#1978: Aries's fold drops the 'rates the house, not the area' caveat",
      _T,

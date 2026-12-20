@@ -156,6 +156,10 @@
       {# lang_prefix: this carries a Hindi LABEL and pointed at the English hub,
          so "सभी 12 राशियाँ" landed a Hindi reader in English (#124). #}
       <a href="{{ lang_prefix }}/rashifal" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_all_12') }}</a>
+      {# #1979: this sign's own row or section on the yearly hub, in the reader's language. `hx-boost="false"` so the
+         browser does the navigation and scrolls to the fragment itself. #}
+      <a href="{{ hindi_url('/learn/rashifal-2027') if lang == 'hi' else '/learn/rashifal-2027/' }}#{{ rashi_slug }}"
+         hx-boost="false" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_single_year_link', rashi_en=rashi_en, rashi_hi=rashi_hi) }}</a>
       <a href="https://wa.me/?text={{ t(lang, 'rashifal_single_share', rashi_en=rashi_en, rashi_hi=rashi_hi, url=site_url ~ self_path) | urlencode }}"
          target="_blank" rel="noopener"
          data-share-method="whatsapp" data-share-content="rashifal"
