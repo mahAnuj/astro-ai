@@ -29,7 +29,7 @@ import json
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from astro_ai import agent_status, cache, events, feedback, ops_activity, ops_agents, ops_cycle, ops_data, ops_failures, ops_kpis, ops_loop_health, ops_tabs, ops_trends, ops_workflows, subscribers, users
+from astro_ai import agent_status, cache, events, feedback, ops_activity, ops_agents, ops_analytics, ops_cycle, ops_data, ops_failures, ops_kpis, ops_loop_health, ops_tabs, ops_trends, ops_workflows, subscribers, users
 from astro_ai.routes.deps import _lang, _no_cdn_cache, require_admin, templates
 from astro_ai.session import SUPPORTED_LANGS
 
@@ -250,7 +250,7 @@ async def admin_insights(request: Request, days: int = 30,
 
 @router.get("/admin/ops", response_class=HTMLResponse,
             dependencies=[Depends(require_admin)])
-async def admin_ops(request: Request, window: str = "", day: str = "", tab: str = "", activity: str = "", wf: str = "", grp: str = "") -> HTMLResponse:
+async def admin_ops(request: Request, window: str = "", day: str = "", tab: str = "", activity: str = "", wf: str = "", grp: str = "", sub: str = "") -> HTMLResponse:
     """The agent team's control room — what the loop did, costs, and the backlog.
 
     Mostly the committed `measurements/*.json` files via `ops_data`, which
@@ -274,7 +274,8 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
 
     `?activity=` picks the Recent activity chip on Overview (All, Agents, Workflows,
     Issues); an unknown value shows All. `?wf=` does the same for the Workflows tab's
-    All / Active / Paused chips, and `?grp=` for the Agents tab's group chips.
+    All / Active / Paused chips, and `?grp=` for the Agents tab's group chips. `?sub=` picks the
+    Analytics tab's sub-tab (Overview, Impact, Cost & Usage); an unknown value shows Overview.
     """
     # `window` is the Token budget / App health span in days. Validated inside
     # `snapshot`, against an explicit set: an unknown value falls back to the
@@ -376,6 +377,17 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
         gate_doc = await asyncio.to_thread(ops_data._fetch, "gate_failures.json")
         runs_doc = await asyncio.to_thread(ops_data._fetch, "workflow-runs.json")
         failures = ops_failures.build(ops, lessons_doc, gate_doc, runs_doc)
+    # The Analytics tab's sub-tabs (#1133 slice 7a). `sub` is a string for the `tab` reason and is
+    # membership-tested, never echoed. `lessons.json` is read ONLY on the Impact sub-tab, through
+    # `_fetch` (300 s cache) and off the event loop, never in `snapshot()`, which runs for all seven
+    # tabs; the Overview and Cost sub-tabs are built from `ops` alone. 0 GitHub API calls, 0 LLM tokens.
+    a_sub = ops_analytics.pick_sub(sub)
+    analytics = None
+    if tab == "analytics":
+        impact_doc = None
+        if a_sub == "impact":
+            impact_doc = await asyncio.to_thread(ops_data._fetch, "lessons.json")
+        analytics = ops_analytics.build(ops, tab_links, a_sub, impact_doc)
     # Each tab ships only what its own drill-downs read (#1133): the whole blob
     # was 438,553 B on every tab. ops_tabs.BLOB_KEYS is the table.
     client = ops_tabs.blob_for(tab, full)
@@ -394,6 +406,8 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
             "workflows": workflows,
             "agents_tab": agents_tab,
             "failures": failures,
+            "analytics": analytics,
+            "a_sub": a_sub,
             "tab_links": tab_links,
             "tabs_health": tabs_health,
             # </script> inside a JSON string would end the block early.
