@@ -586,6 +586,20 @@ def test_a_known_verdict_shows_its_headline_time_and_comment_link():
     assert o["scope"] == "an analyst verdict is per issue, not per cycle"
 
 
+def test_met_reads_ok_and_a_qualified_met_reads_watch_not_ok():
+    """#2017: the collector now emits MET and MET_QUALIFIED; an unlisted key reads
+    "not recognised". A qualified MET (#528: thesis NOT met) is never green."""
+    lessons = {"outcomes": [
+        {"number": 600, "verdict": "MET", "headline": "MET", "at": "2026-11-20T01:00:00Z",
+         "url": f"{REPO}/issues/600#issuecomment-1"},
+        {"number": 601, "verdict": "MET_QUALIFIED", "headline": "MET ... NOT met",
+         "at": "2026-11-20T01:00:00Z", "url": f"{REPO}/issues/601#issuecomment-2"}]}
+    met = _build(_row(issue=600), lessons=lessons)["outcome"]
+    qualified = _build(_row(issue=601), lessons=lessons)["outcome"]
+    assert (met["state"], met["word"]) == ("ok", "met")
+    assert (qualified["state"], qualified["word"]) == ("watch", "met_qualified")
+
+
 def test_an_unknown_verdict_is_text_only_and_not_green():
     o = _build(_row(issue=501), lessons=LESSONS)["outcome"]
     assert (o["state"], o["word"]) == ("unavailable", "not recognised")

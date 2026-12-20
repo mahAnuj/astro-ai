@@ -107,8 +107,9 @@ _HUMAN = {
 
 #: lessons.json verdict -> state. The word is the verdict itself, lower-cased: this page
 #: does not interpret the analyst's vocabulary.
-_VERDICTS = {"HIT": "ok", "PASS": "ok", "MISS": "bad", "PENDING": "watch",
-             "UNSCOREABLE": "info", "OTHER": "info"}
+#: MET_QUALIFIED is "MET ... NOT met" (#528): not a plain pass, so it is watch, never ok.
+_VERDICTS = {"HIT": "ok", "PASS": "ok", "MET": "ok", "MET_QUALIFIED": "watch",
+             "MISS": "bad", "PENDING": "watch", "UNSCOREABLE": "info", "OTHER": "info"}
 
 #: Tie-break for two events at the same second: the order things happen in.
 _STAGE_ORDER = {"started": 0, "ended": 1, "qa-round": 2, "qa-verdict": 3, "merged": 4, "verified": 5}

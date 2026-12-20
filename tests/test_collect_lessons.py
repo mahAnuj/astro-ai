@@ -127,6 +127,49 @@ def test_the_real_headline_vocabulary_is_mapped():
         assert cl.analyst_verdict(f"## Analyst score — #{i}: **{headline}**\nbody")[0] == want, headline
 
 
+def _word(headline):
+    return cl.analyst_verdict(f"## Analyst score — #1: **{headline}**\nbody")[0]
+
+
+def test_plain_met_headlines_are_their_own_class_not_hit():
+    """#2017: 17 of 52 real headlines read OTHER because MET was not a lead word. Real
+    ones from #735 and #1506. MET is not defined by the analyst's agent file, so it is
+    neither HIT nor PASS."""
+    for headline in ("MET", "MET — the tag no longer boots on admin pages",
+                     "MET, with a coverage caveat"):
+        assert _word(headline) == "MET", headline
+    assert cl.analyst_verdict("## Analyst score — #1: **MET**\nx")[0] == "MET"
+
+
+def test_met_with_a_not_met_clause_is_qualified_not_plain():
+    """#528 (2026-12-20): met on one metric, the thesis not met."""
+    qualified = "MET on the stated metric; the thesis is NOT met — the bar was the wrong one"
+    assert _word(qualified) == "MET_QUALIFIED"
+    # A NOT MET after char 120 is still seen: the search runs before the truncation.
+    late = "MET on the stated metric, " + "with a long caveat " * 8 + "and the thesis is NOT MET"
+    assert late.index("NOT MET") > 120
+    assert _word(late) == "MET_QUALIFIED"
+    assert cl.analyst_verdict(f"## Analyst score — #1: **{late}**\nx")[1] == late[:120]
+    assert _word("PASS on shape; the query-level half is NOT MET") == "PASS"
+
+
+def test_not_met_lead_reads_miss_and_metric_is_not_met():
+    assert _word("NOT MET on the primary metric") == "MISS"
+    assert _word("METRIC unchanged") == "OTHER"
+
+
+def test_counts_line_and_miss_lines_with_met():
+    gh = FakeGh(comments=[
+        A(1, "MET — the tag boots", "2026-11-05T01:00:00Z"),
+        A(2, "MET on the stated metric; the thesis is NOT met", "2026-11-05T02:00:00Z"),
+        A(3, "MISS — no movement", "2026-11-05T03:00:00Z"),
+    ])
+    text = cl.render(collect(gh))
+    assert "counts: MET 1, MET_QUALIFIED 1, MISS 1" in text
+    assert "- #3: MISS — MISS — no movement" in text
+    assert "A MISS is the most useful line here: before proposing work of the same kind" in text
+
+
 def test_a_newer_unmapped_score_still_replaces_an_older_one():
     """#276: three PROVISIONAL scores matched no token, so a stale INCONCLUSIVE survived."""
     gh = FakeGh(comments=[A(276, "something new", "2026-11-06T01:00:00Z"),
