@@ -1,7 +1,7 @@
 {
   "source": "gsc-url-inspection",
   "site": "sc-domain:shubhagya.com",
-  "generated_at": "2026-12-20T00:07:58Z",
+  "generated_at": "2026-12-20T04:35:43Z",
   "sitemap_url": "https://shubhagya.com/sitemap.xml",
   "git_shallow": false,
   "partial": false,
@@ -12,8 +12,8 @@
   },
   "impressions_source": "/tmp/gsc-all.json",
   "impressions_matched": {
-    "matched": 137,
-    "with_impressions": 140
+    "matched": 145,
+    "with_impressions": 148
   },
   "impressions_prev_source": "/tmp/gsc-trend-page.json",
   "note": "base.html, i18n.py and learn_registry.py are excluded from every page's file list on purpose: one edit to any of them would flag all pages. /rashifal* and /panchang* change by data, not by commit, so commit staleness understates them. stale_in_index is null (never false) when it cannot be computed; a not_inspected row has no verdict at all.",
@@ -22,9 +22,9 @@
     "inspected": 238,
     "not_inspected": 0,
     "errors": 0,
-    "indexed": 198,
-    "not_indexed": 40,
-    "stale": 173,
+    "indexed": 197,
+    "not_indexed": 41,
+    "stale": 172,
     "canonical_mismatch": 0,
     "blocked": 0,
     "unknown": 0
@@ -55,7 +55,7 @@
     {
       "url": "https://shubhagya.com/learn/ganesh-chaturthi-2027/",
       "reasons": [
-        "not indexed: URL is unknown to Google",
+        "not indexed: Discovered - currently not indexed",
         "names 2027: ask before it has impressions"
       ],
       "impressions": 0,
@@ -91,10 +91,10 @@
       "reasons": [
         "changed after Google's last crawl",
         "not indexed: Crawled - currently not indexed",
-        "lost its impressions: 88 in the previous window, 0 now"
+        "lost its impressions: 85 in the previous window, 0 now"
       ],
       "impressions": 0,
-      "impressions_prev": 88,
+      "impressions_prev": 85,
       "changed_at": "2026-12-15T18:38:56Z",
       "lastCrawlTime": "2026-09-18T23:56:19Z"
     },
@@ -123,24 +123,24 @@
       "lastCrawlTime": "2026-11-13T15:14:58Z"
     },
     {
-      "url": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "reasons": [
-        "changed after Google's last crawl"
-      ],
-      "impressions": 5454,
-      "impressions_prev": 2873,
-      "changed_at": "2026-12-15T18:38:56Z",
-      "lastCrawlTime": "2026-12-10T19:22:26Z"
-    },
-    {
       "url": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "reasons": [
         "changed after Google's last crawl"
       ],
-      "impressions": 5089,
-      "impressions_prev": 1478,
+      "impressions": 5363,
+      "impressions_prev": 1461,
       "changed_at": "2026-12-15T18:38:56Z",
       "lastCrawlTime": "2026-12-10T21:13:23Z"
+    },
+    {
+      "url": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
+      "reasons": [
+        "changed after Google's last crawl"
+      ],
+      "impressions": 5324,
+      "impressions_prev": 3066,
+      "changed_at": "2026-12-15T18:38:56Z",
+      "lastCrawlTime": "2026-12-10T19:22:26Z"
     }
   ],
   "rows": [
@@ -148,7 +148,7 @@
       "url": "https://shubhagya.com/",
       "path": "/",
       "sitemap_priority": 1.0,
-      "impressions": 298,
+      "impressions": 301,
       "impressions_prev": 213,
       "source_files": [
         "src/astro_ai/templates/index.html"
@@ -174,8 +174,8 @@
       "url": "https://shubhagya.com/rashifal",
       "path": "/rashifal",
       "sitemap_priority": 0.9,
-      "impressions": 147,
-      "impressions_prev": 153,
+      "impressions": 156,
+      "impressions_prev": 145,
       "source_files": [
         "src/astro_ai/templates/rashifal_grid.html"
       ],
@@ -200,8 +200,8 @@
       "url": "https://shubhagya.com/hi/rashifal",
       "path": "/hi/rashifal",
       "sitemap_priority": 0.9,
-      "impressions": 2228,
-      "impressions_prev": 14,
+      "impressions": 2556,
+      "impressions_prev": 13,
       "source_files": [
         "src/astro_ai/templates/rashifal_grid.html"
       ],
@@ -226,8 +226,8 @@
       "url": "https://shubhagya.com/matching",
       "path": "/matching",
       "sitemap_priority": 0.7,
-      "impressions": 95,
-      "impressions_prev": 121,
+      "impressions": 94,
+      "impressions_prev": 119,
       "source_files": [
         "src/astro_ai/templates/matching.html"
       ],
@@ -252,8 +252,8 @@
       "url": "https://shubhagya.com/learn/",
       "path": "/learn/",
       "sitemap_priority": 0.8,
-      "impressions": 165,
-      "impressions_prev": 119,
+      "impressions": 168,
+      "impressions_prev": 116,
       "source_files": [
         "src/astro_ai/templates/learn_index.html"
       ],
@@ -330,7 +330,7 @@
       "url": "https://shubhagya.com/sade-sati-check",
       "path": "/sade-sati-check",
       "sitemap_priority": 0.7,
-      "impressions": 9,
+      "impressions": 10,
       "impressions_prev": 4,
       "source_files": [
         "src/astro_ai/templates/dosha_check_form.html"
@@ -382,8 +382,8 @@
       "url": "https://shubhagya.com/numerology",
       "path": "/numerology",
       "sitemap_priority": 0.7,
-      "impressions": 377,
-      "impressions_prev": 173,
+      "impressions": 392,
+      "impressions_prev": 174,
       "source_files": [
         "src/astro_ai/templates/numerology.html"
       ],
@@ -434,7 +434,7 @@
       "url": "https://shubhagya.com/kundli",
       "path": "/kundli",
       "sitemap_priority": 0.8,
-      "impressions": 99,
+      "impressions": 102,
       "impressions_prev": 95,
       "source_files": [
         "src/astro_ai/templates/kundli_landing.html"
@@ -467,7 +467,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -493,7 +493,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -512,8 +512,8 @@
       "url": "https://shubhagya.com/festivals",
       "path": "/festivals",
       "sitemap_priority": 0.7,
-      "impressions": 222,
-      "impressions_prev": 281,
+      "impressions": 217,
+      "impressions_prev": 275,
       "source_files": [
         "src/astro_ai/templates/festivals_index.html"
       ],
@@ -538,8 +538,8 @@
       "url": "https://shubhagya.com/about",
       "path": "/about",
       "sitemap_priority": 0.5,
-      "impressions": 39,
-      "impressions_prev": 38,
+      "impressions": 37,
+      "impressions_prev": 40,
       "source_files": [
         "src/astro_ai/templates/about.html"
       ],
@@ -616,8 +616,8 @@
       "url": "https://shubhagya.com/muhurat/vivah",
       "path": "/muhurat/vivah",
       "sitemap_priority": 0.7,
-      "impressions": 42,
-      "impressions_prev": 25,
+      "impressions": 44,
+      "impressions_prev": 28,
       "source_files": [
         "src/astro_ai/templates/muhurat_landing.html",
         "src/astro_ai/muhurat.py"
@@ -643,8 +643,8 @@
       "url": "https://shubhagya.com/muhurat/griha-pravesh",
       "path": "/muhurat/griha-pravesh",
       "sitemap_priority": 0.7,
-      "impressions": 1446,
-      "impressions_prev": 381,
+      "impressions": 1470,
+      "impressions_prev": 379,
       "source_files": [
         "src/astro_ai/templates/muhurat_landing.html",
         "src/astro_ai/muhurat.py"
@@ -670,7 +670,7 @@
       "url": "https://shubhagya.com/muhurat/namkaran",
       "path": "/muhurat/namkaran",
       "sitemap_priority": 0.7,
-      "impressions": 20,
+      "impressions": 21,
       "impressions_prev": 4,
       "source_files": [
         "src/astro_ai/templates/muhurat_landing.html",
@@ -697,8 +697,8 @@
       "url": "https://shubhagya.com/muhurat/vidyarambh",
       "path": "/muhurat/vidyarambh",
       "sitemap_priority": 0.7,
-      "impressions": 310,
-      "impressions_prev": 45,
+      "impressions": 313,
+      "impressions_prev": 44,
       "source_files": [
         "src/astro_ai/templates/muhurat_landing.html",
         "src/astro_ai/muhurat.py"
@@ -725,7 +725,7 @@
       "path": "/muhurat/business",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 15,
+      "impressions_prev": 12,
       "source_files": [
         "src/astro_ai/templates/muhurat_landing.html",
         "src/astro_ai/muhurat.py"
@@ -803,7 +803,7 @@
       "url": "https://shubhagya.com/rashifal/taurus",
       "path": "/rashifal/taurus",
       "sitemap_priority": 0.7,
-      "impressions": 25,
+      "impressions": 27,
       "impressions_prev": 12,
       "source_files": [
         "src/astro_ai/templates/rashifal_single.html"
@@ -830,7 +830,7 @@
       "path": "/hi/rashifal/taurus",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 6,
+      "impressions_prev": 5,
       "source_files": [
         "src/astro_ai/templates/rashifal_single.html"
       ],
@@ -986,7 +986,7 @@
       "path": "/hi/rashifal/leo",
       "sitemap_priority": 0.7,
       "impressions": 9,
-      "impressions_prev": 29,
+      "impressions_prev": 28,
       "source_files": [
         "src/astro_ai/templates/rashifal_single.html"
       ],
@@ -1142,7 +1142,7 @@
       "path": "/hi/rashifal/scorpio",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 4,
+      "impressions_prev": 1,
       "source_files": [
         "src/astro_ai/templates/rashifal_single.html"
       ],
@@ -1324,7 +1324,7 @@
       "path": "/rashifal/pisces",
       "sitemap_priority": 0.7,
       "impressions": 11,
-      "impressions_prev": 33,
+      "impressions_prev": 27,
       "source_files": [
         "src/astro_ai/templates/rashifal_single.html"
       ],
@@ -1368,32 +1368,6 @@
       "blocked": false,
       "changed_at": "2026-11-18T23:22:43Z",
       "changed_sha": "8c3f4eb27f193b379fe57367c98917e417fec42d",
-      "stale_in_index": true,
-      "stale_reason": null
-    },
-    {
-      "url": "https://shubhagya.com/panchang/2026-11-19",
-      "path": "/panchang/2026-11-19",
-      "sitemap_priority": 0.5,
-      "impressions": 0,
-      "impressions_prev": 0,
-      "source_files": [
-        "src/astro_ai/templates/panchang.html"
-      ],
-      "status": "inspected",
-      "verdict": "PASS",
-      "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-12-18T13:41:55Z",
-      "googleCanonical": "https://shubhagya.com/panchang/2026-11-19",
-      "userCanonical": "https://shubhagya.com/panchang/2026-11-19",
-      "robotsTxtState": "ALLOWED",
-      "indexingState": "INDEXING_ALLOWED",
-      "pageFetchState": "SUCCESSFUL",
-      "not_indexed": false,
-      "canonical_mismatch": false,
-      "blocked": false,
-      "changed_at": "2026-12-19T05:42:22Z",
-      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1609,7 +1583,7 @@
       "url": "https://shubhagya.com/panchang/2026-11-28",
       "path": "/panchang/2026-11-28",
       "sitemap_priority": 0.5,
-      "impressions": 0,
+      "impressions": 1,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -1765,7 +1739,7 @@
       "url": "https://shubhagya.com/panchang/2026-12-04",
       "path": "/panchang/2026-12-04",
       "sitemap_priority": 0.5,
-      "impressions": 31,
+      "impressions": 32,
       "impressions_prev": 1,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -1947,7 +1921,7 @@
       "url": "https://shubhagya.com/panchang/2026-12-11",
       "path": "/panchang/2026-12-11",
       "sitemap_priority": 0.5,
-      "impressions": 92,
+      "impressions": 93,
       "impressions_prev": 12,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -2129,7 +2103,7 @@
       "url": "https://shubhagya.com/panchang/2026-12-18",
       "path": "/panchang/2026-12-18",
       "sitemap_priority": 0.5,
-      "impressions": 45,
+      "impressions": 47,
       "impressions_prev": 4,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -2155,7 +2129,7 @@
       "url": "https://shubhagya.com/panchang/2026-12-19",
       "path": "/panchang/2026-12-19",
       "sitemap_priority": 0.5,
-      "impressions": 4,
+      "impressions": 6,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -2337,7 +2311,7 @@
       "url": "https://shubhagya.com/panchang/2026-12-26",
       "path": "/panchang/2026-12-26",
       "sitemap_priority": 0.5,
-      "impressions": 10,
+      "impressions": 12,
       "impressions_prev": 1,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -2467,7 +2441,7 @@
       "url": "https://shubhagya.com/panchang/2026-12-31",
       "path": "/panchang/2026-12-31",
       "sitemap_priority": 0.5,
-      "impressions": 7,
+      "impressions": 8,
       "impressions_prev": 2,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -2753,7 +2727,7 @@
       "url": "https://shubhagya.com/panchang/2027-01-11",
       "path": "/panchang/2027-01-11",
       "sitemap_priority": 0.5,
-      "impressions": 12,
+      "impressions": 13,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -2909,7 +2883,7 @@
       "url": "https://shubhagya.com/panchang/2027-01-17",
       "path": "/panchang/2027-01-17",
       "sitemap_priority": 0.5,
-      "impressions": 3,
+      "impressions": 5,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -3013,7 +2987,7 @@
       "url": "https://shubhagya.com/panchang/2027-01-21",
       "path": "/panchang/2027-01-21",
       "sitemap_priority": 0.5,
-      "impressions": 1,
+      "impressions": 2,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -3091,7 +3065,7 @@
       "url": "https://shubhagya.com/panchang/2027-01-24",
       "path": "/panchang/2027-01-24",
       "sitemap_priority": 0.5,
-      "impressions": 0,
+      "impressions": 1,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -3221,7 +3195,7 @@
       "url": "https://shubhagya.com/panchang/2027-01-29",
       "path": "/panchang/2027-01-29",
       "sitemap_priority": 0.5,
-      "impressions": 3,
+      "impressions": 4,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -3403,7 +3377,7 @@
       "url": "https://shubhagya.com/panchang/2027-02-05",
       "path": "/panchang/2027-02-05",
       "sitemap_priority": 0.5,
-      "impressions": 1,
+      "impressions": 2,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -3429,7 +3403,7 @@
       "url": "https://shubhagya.com/panchang/2027-02-06",
       "path": "/panchang/2027-02-06",
       "sitemap_priority": 0.5,
-      "impressions": 1,
+      "impressions": 2,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -3455,7 +3429,7 @@
       "url": "https://shubhagya.com/panchang/2027-02-07",
       "path": "/panchang/2027-02-07",
       "sitemap_priority": 0.5,
-      "impressions": 0,
+      "impressions": 1,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -3481,7 +3455,7 @@
       "url": "https://shubhagya.com/panchang/2027-02-08",
       "path": "/panchang/2027-02-08",
       "sitemap_priority": 0.5,
-      "impressions": 0,
+      "impressions": 1,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -3712,11 +3686,37 @@
       "stale_reason": "never-crawled"
     },
     {
+      "url": "https://shubhagya.com/panchang/2027-02-17",
+      "path": "/panchang/2027-02-17",
+      "sitemap_priority": 0.5,
+      "impressions": 0,
+      "impressions_prev": 0,
+      "source_files": [
+        "src/astro_ai/templates/panchang.html"
+      ],
+      "status": "inspected",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null,
+      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "not_indexed": true,
+      "canonical_mismatch": null,
+      "blocked": false,
+      "changed_at": "2026-12-19T05:42:22Z",
+      "changed_sha": "8f105d85b81dea7a46688f49807227f7a8812919",
+      "stale_in_index": null,
+      "stale_reason": "never-crawled"
+    },
+    {
       "url": "https://shubhagya.com/learn/the-9-grahas-overview/",
       "path": "/learn/the-9-grahas-overview/",
       "sitemap_priority": 0.7,
-      "impressions": 421,
-      "impressions_prev": 20,
+      "impressions": 443,
+      "impressions_prev": 19,
       "source_files": [
         "src/astro_ai/templates/learn/the-9-grahas-overview.html"
       ],
@@ -3741,8 +3741,8 @@
       "url": "https://shubhagya.com/learn/vimshottari-dasha-explained/",
       "path": "/learn/vimshottari-dasha-explained/",
       "sitemap_priority": 0.7,
-      "impressions": 437,
-      "impressions_prev": 375,
+      "impressions": 441,
+      "impressions_prev": 377,
       "source_files": [
         "src/astro_ai/templates/learn/vimshottari-dasha-explained.html"
       ],
@@ -3768,7 +3768,7 @@
       "path": "/learn/surya-sun-in-vedic-astrology/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 11,
+      "impressions_prev": 9,
       "source_files": [
         "src/astro_ai/templates/learn/surya-sun-in-vedic-astrology.html"
       ],
@@ -3794,7 +3794,7 @@
       "path": "/learn/chandra-moon-in-vedic-astrology/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 13,
+      "impressions_prev": 12,
       "source_files": [
         "src/astro_ai/templates/learn/chandra-moon-in-vedic-astrology.html"
       ],
@@ -3819,8 +3819,8 @@
       "url": "https://shubhagya.com/learn/guru-jupiter-in-vedic-astrology/",
       "path": "/learn/guru-jupiter-in-vedic-astrology/",
       "sitemap_priority": 0.7,
-      "impressions": 306,
-      "impressions_prev": 185,
+      "impressions": 303,
+      "impressions_prev": 191,
       "source_files": [
         "src/astro_ai/templates/learn/guru-jupiter-in-vedic-astrology.html"
       ],
@@ -3845,8 +3845,8 @@
       "url": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
       "path": "/learn/mangal-mars-in-vedic-astrology/",
       "sitemap_priority": 0.7,
-      "impressions": 663,
-      "impressions_prev": 592,
+      "impressions": 660,
+      "impressions_prev": 601,
       "source_files": [
         "src/astro_ai/templates/learn/mangal-mars-in-vedic-astrology.html"
       ],
@@ -3871,7 +3871,7 @@
       "url": "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/",
       "path": "/learn/shukra-venus-in-vedic-astrology/",
       "sitemap_priority": 0.7,
-      "impressions": 530,
+      "impressions": 543,
       "impressions_prev": 394,
       "source_files": [
         "src/astro_ai/templates/learn/shukra-venus-in-vedic-astrology.html"
@@ -3897,7 +3897,7 @@
       "url": "https://shubhagya.com/learn/budha-mercury-in-vedic-astrology/",
       "path": "/learn/budha-mercury-in-vedic-astrology/",
       "sitemap_priority": 0.7,
-      "impressions": 40,
+      "impressions": 41,
       "impressions_prev": 23,
       "source_files": [
         "src/astro_ai/templates/learn/budha-mercury-in-vedic-astrology.html"
@@ -3923,8 +3923,8 @@
       "url": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
       "path": "/learn/rahu-in-vedic-astrology/",
       "sitemap_priority": 0.7,
-      "impressions": 800,
-      "impressions_prev": 155,
+      "impressions": 794,
+      "impressions_prev": 167,
       "source_files": [
         "src/astro_ai/templates/learn/rahu-in-vedic-astrology.html"
       ],
@@ -3975,8 +3975,8 @@
       "url": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "path": "/learn/gochar-2026-planetary-transits/",
       "sitemap_priority": 0.7,
-      "impressions": 5454,
-      "impressions_prev": 2873,
+      "impressions": 5324,
+      "impressions_prev": 3066,
       "source_files": [
         "src/astro_ai/templates/learn/gochar-2026-planetary-transits.html"
       ],
@@ -4001,7 +4001,7 @@
       "url": "https://shubhagya.com/learn/gochar-2027-planetary-transits/",
       "path": "/learn/gochar-2027-planetary-transits/",
       "sitemap_priority": 0.7,
-      "impressions": 67,
+      "impressions": 79,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/gochar-2027-planetary-transits.html"
@@ -4027,7 +4027,7 @@
       "url": "https://shubhagya.com/learn/rashifal-2027/",
       "path": "/learn/rashifal-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 0,
+      "impressions": 2,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/rashifal-2027.html"
@@ -4079,8 +4079,8 @@
       "url": "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/",
       "path": "/learn/kundali-matching-ashtakoot-guna-milan/",
       "sitemap_priority": 0.7,
-      "impressions": 705,
-      "impressions_prev": 122,
+      "impressions": 700,
+      "impressions_prev": 124,
       "source_files": [
         "src/astro_ai/templates/learn/kundali-matching-ashtakoot-guna-milan.html"
       ],
@@ -4105,8 +4105,8 @@
       "url": "https://shubhagya.com/learn/sun-mahadasha/",
       "path": "/learn/sun-mahadasha/",
       "sitemap_priority": 0.7,
-      "impressions": 803,
-      "impressions_prev": 402,
+      "impressions": 810,
+      "impressions_prev": 421,
       "source_files": [
         "src/astro_ai/templates/learn/sun-mahadasha.html"
       ],
@@ -4131,8 +4131,8 @@
       "url": "https://shubhagya.com/learn/sade-sati/",
       "path": "/learn/sade-sati/",
       "sitemap_priority": 0.7,
-      "impressions": 2185,
-      "impressions_prev": 2135,
+      "impressions": 2146,
+      "impressions_prev": 2133,
       "source_files": [
         "src/astro_ai/templates/learn/sade-sati.html"
       ],
@@ -4157,8 +4157,8 @@
       "url": "https://shubhagya.com/learn/kaal-sarp-dosh/",
       "path": "/learn/kaal-sarp-dosh/",
       "sitemap_priority": 0.7,
-      "impressions": 197,
-      "impressions_prev": 136,
+      "impressions": 200,
+      "impressions_prev": 132,
       "source_files": [
         "src/astro_ai/templates/learn/kaal-sarp-dosh.html"
       ],
@@ -4183,7 +4183,7 @@
       "url": "https://shubhagya.com/learn/shani-saturn/",
       "path": "/learn/shani-saturn/",
       "sitemap_priority": 0.7,
-      "impressions": 67,
+      "impressions": 71,
       "impressions_prev": 99,
       "source_files": [
         "src/astro_ai/templates/learn/shani-saturn.html"
@@ -4209,8 +4209,8 @@
       "url": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
       "path": "/learn/rahu-mahadasha-ketu-antardasha/",
       "sitemap_priority": 0.7,
-      "impressions": 1623,
-      "impressions_prev": 3751,
+      "impressions": 1656,
+      "impressions_prev": 3642,
       "source_files": [
         "src/astro_ai/templates/learn/rahu-mahadasha-ketu-antardasha.html"
       ],
@@ -4235,7 +4235,7 @@
       "url": "https://shubhagya.com/learn/manglik-dosh/",
       "path": "/learn/manglik-dosh/",
       "sitemap_priority": 0.7,
-      "impressions": 594,
+      "impressions": 576,
       "impressions_prev": 485,
       "source_files": [
         "src/astro_ai/templates/learn/manglik-dosh.html"
@@ -4261,8 +4261,8 @@
       "url": "https://shubhagya.com/learn/bharani-nakshatra/",
       "path": "/learn/bharani-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 24,
-      "impressions_prev": 22,
+      "impressions": 23,
+      "impressions_prev": 23,
       "source_files": [
         "src/astro_ai/templates/learn/bharani-nakshatra.html"
       ],
@@ -4287,8 +4287,8 @@
       "url": "https://shubhagya.com/learn/krittika-nakshatra/",
       "path": "/learn/krittika-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 118,
-      "impressions_prev": 103,
+      "impressions": 115,
+      "impressions_prev": 110,
       "source_files": [
         "src/astro_ai/templates/learn/krittika-nakshatra.html"
       ],
@@ -4313,8 +4313,8 @@
       "url": "https://shubhagya.com/learn/jupiter-remedies/",
       "path": "/learn/jupiter-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 68,
-      "impressions_prev": 30,
+      "impressions": 85,
+      "impressions_prev": 25,
       "source_files": [
         "src/astro_ai/templates/learn/jupiter-remedies.html"
       ],
@@ -4339,8 +4339,8 @@
       "url": "https://shubhagya.com/learn/mercury-remedies/",
       "path": "/learn/mercury-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 715,
-      "impressions_prev": 316,
+      "impressions": 704,
+      "impressions_prev": 340,
       "source_files": [
         "src/astro_ai/templates/learn/mercury-remedies.html"
       ],
@@ -4391,8 +4391,8 @@
       "url": "https://shubhagya.com/learn/mars-remedies/",
       "path": "/learn/mars-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 280,
-      "impressions_prev": 63,
+      "impressions": 284,
+      "impressions_prev": 52,
       "source_files": [
         "src/astro_ai/templates/learn/mars-remedies.html"
       ],
@@ -4417,8 +4417,8 @@
       "url": "https://shubhagya.com/learn/saturn-remedies/",
       "path": "/learn/saturn-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 395,
-      "impressions_prev": 182,
+      "impressions": 411,
+      "impressions_prev": 174,
       "source_files": [
         "src/astro_ai/templates/learn/saturn-remedies.html"
       ],
@@ -4495,7 +4495,7 @@
       "url": "https://shubhagya.com/learn/career-not-progressing/",
       "path": "/learn/career-not-progressing/",
       "sitemap_priority": 0.7,
-      "impressions": 66,
+      "impressions": 80,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/career-not-progressing.html"
@@ -4521,8 +4521,8 @@
       "url": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
       "path": "/learn/saturn-in-10th-house-career/",
       "sitemap_priority": 0.7,
-      "impressions": 1167,
-      "impressions_prev": 437,
+      "impressions": 1190,
+      "impressions_prev": 454,
       "source_files": [
         "src/astro_ai/templates/learn/saturn-in-10th-house-career.html"
       ],
@@ -4547,8 +4547,8 @@
       "url": "https://shubhagya.com/learn/career-during-sade-sati/",
       "path": "/learn/career-during-sade-sati/",
       "sitemap_priority": 0.7,
-      "impressions": 1650,
-      "impressions_prev": 1308,
+      "impressions": 1667,
+      "impressions_prev": 1335,
       "source_files": [
         "src/astro_ai/templates/learn/career-during-sade-sati.html"
       ],
@@ -4573,8 +4573,8 @@
       "url": "https://shubhagya.com/learn/debilitated-sun-career/",
       "path": "/learn/debilitated-sun-career/",
       "sitemap_priority": 0.7,
-      "impressions": 1748,
-      "impressions_prev": 2979,
+      "impressions": 1727,
+      "impressions_prev": 3006,
       "source_files": [
         "src/astro_ai/templates/learn/debilitated-sun-career.html"
       ],
@@ -4599,8 +4599,8 @@
       "url": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "path": "/learn/jupiter-in-10th-house-career/",
       "sitemap_priority": 0.7,
-      "impressions": 3925,
-      "impressions_prev": 2005,
+      "impressions": 3939,
+      "impressions_prev": 2047,
       "source_files": [
         "src/astro_ai/templates/learn/jupiter-in-10th-house-career.html"
       ],
@@ -4625,8 +4625,8 @@
       "url": "https://shubhagya.com/learn/sun-in-10th-house-career/",
       "path": "/learn/sun-in-10th-house-career/",
       "sitemap_priority": 0.7,
-      "impressions": 718,
-      "impressions_prev": 415,
+      "impressions": 724,
+      "impressions_prev": 422,
       "source_files": [
         "src/astro_ai/templates/learn/sun-in-10th-house-career.html"
       ],
@@ -4677,8 +4677,8 @@
       "url": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
       "path": "/learn/marriage-mahadasha-timing/",
       "sitemap_priority": 0.7,
-      "impressions": 1138,
-      "impressions_prev": 638,
+      "impressions": 1182,
+      "impressions_prev": 624,
       "source_files": [
         "src/astro_ai/templates/learn/marriage-mahadasha-timing.html"
       ],
@@ -4755,8 +4755,8 @@
       "url": "https://shubhagya.com/learn/job-or-business-kundli-guide/",
       "path": "/learn/job-or-business-kundli-guide/",
       "sitemap_priority": 0.7,
-      "impressions": 30,
-      "impressions_prev": 9,
+      "impressions": 35,
+      "impressions_prev": 8,
       "source_files": [
         "src/astro_ai/templates/learn/job-or-business-kundli-guide.html"
       ],
@@ -4781,8 +4781,8 @@
       "url": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
       "path": "/learn/10th-lord-in-6th-house-career/",
       "sitemap_priority": 0.7,
-      "impressions": 864,
-      "impressions_prev": 809,
+      "impressions": 874,
+      "impressions_prev": 833,
       "source_files": [
         "src/astro_ai/templates/learn/10th-lord-in-6th-house-career.html"
       ],
@@ -4807,8 +4807,8 @@
       "url": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
       "path": "/learn/rahu-mahadasha-career-problems/",
       "sitemap_priority": 0.7,
-      "impressions": 1220,
-      "impressions_prev": 1113,
+      "impressions": 1206,
+      "impressions_prev": 1134,
       "source_files": [
         "src/astro_ai/templates/learn/rahu-mahadasha-career-problems.html"
       ],
@@ -4834,7 +4834,7 @@
       "path": "/learn/santan-prapti-children-in-kundli/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 14,
+      "impressions_prev": 11,
       "source_files": [
         "src/astro_ai/templates/learn/santan-prapti-children-in-kundli.html"
       ],
@@ -4859,8 +4859,8 @@
       "url": "https://shubhagya.com/learn/chronic-health-issues-kundli/",
       "path": "/learn/chronic-health-issues-kundli/",
       "sitemap_priority": 0.7,
-      "impressions": 737,
-      "impressions_prev": 474,
+      "impressions": 730,
+      "impressions_prev": 497,
       "source_files": [
         "src/astro_ai/templates/learn/chronic-health-issues-kundli.html"
       ],
@@ -4885,8 +4885,8 @@
       "url": "https://shubhagya.com/learn/gajakesari-yoga/",
       "path": "/learn/gajakesari-yoga/",
       "sitemap_priority": 0.7,
-      "impressions": 122,
-      "impressions_prev": 5,
+      "impressions": 131,
+      "impressions_prev": 3,
       "source_files": [
         "src/astro_ai/templates/learn/gajakesari-yoga.html"
       ],
@@ -4911,7 +4911,7 @@
       "url": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
       "path": "/learn/panch-mahapurush-yoga/",
       "sitemap_priority": 0.7,
-      "impressions": 1180,
+      "impressions": 1190,
       "impressions_prev": 1051,
       "source_files": [
         "src/astro_ai/templates/learn/panch-mahapurush-yoga.html"
@@ -5015,8 +5015,8 @@
       "url": "https://shubhagya.com/learn/swati-nakshatra/",
       "path": "/learn/swati-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 74,
-      "impressions_prev": 32,
+      "impressions": 83,
+      "impressions_prev": 27,
       "source_files": [
         "src/astro_ai/templates/learn/swati-nakshatra.html"
       ],
@@ -5041,8 +5041,8 @@
       "url": "https://shubhagya.com/learn/magha-nakshatra/",
       "path": "/learn/magha-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 254,
-      "impressions_prev": 136,
+      "impressions": 245,
+      "impressions_prev": 148,
       "source_files": [
         "src/astro_ai/templates/learn/magha-nakshatra.html"
       ],
@@ -5067,8 +5067,8 @@
       "url": "https://shubhagya.com/learn/purva-phalguni-nakshatra/",
       "path": "/learn/purva-phalguni-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 117,
-      "impressions_prev": 76,
+      "impressions": 115,
+      "impressions_prev": 77,
       "source_files": [
         "src/astro_ai/templates/learn/purva-phalguni-nakshatra.html"
       ],
@@ -5120,7 +5120,7 @@
       "path": "/learn/punarvasu-nakshatra/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 12,
+      "impressions_prev": 11,
       "source_files": [
         "src/astro_ai/templates/learn/punarvasu-nakshatra.html"
       ],
@@ -5145,8 +5145,8 @@
       "url": "https://shubhagya.com/learn/pushya-nakshatra/",
       "path": "/learn/pushya-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 176,
-      "impressions_prev": 101,
+      "impressions": 208,
+      "impressions_prev": 92,
       "source_files": [
         "src/astro_ai/templates/learn/pushya-nakshatra.html"
       ],
@@ -5197,8 +5197,8 @@
       "url": "https://shubhagya.com/learn/rohini-nakshatra/",
       "path": "/learn/rohini-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 1,
-      "impressions_prev": 38,
+      "impressions": 26,
+      "impressions_prev": 36,
       "source_files": [
         "src/astro_ai/templates/learn/rohini-nakshatra.html"
       ],
@@ -5249,8 +5249,8 @@
       "url": "https://shubhagya.com/learn/ardra-nakshatra/",
       "path": "/learn/ardra-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 40,
-      "impressions_prev": 39,
+      "impressions": 39,
+      "impressions_prev": 36,
       "source_files": [
         "src/astro_ai/templates/learn/ardra-nakshatra.html"
       ],
@@ -5276,7 +5276,7 @@
       "path": "/learn/ashwini-nakshatra/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 88,
+      "impressions_prev": 85,
       "source_files": [
         "src/astro_ai/templates/learn/ashwini-nakshatra.html"
       ],
@@ -5301,8 +5301,8 @@
       "url": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "path": "/learn/planets-in-7th-house-marriage/",
       "sitemap_priority": 0.7,
-      "impressions": 2477,
-      "impressions_prev": 1305,
+      "impressions": 2482,
+      "impressions_prev": 1345,
       "source_files": [
         "src/astro_ai/templates/learn/planets-in-7th-house-marriage.html"
       ],
@@ -5327,8 +5327,8 @@
       "url": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "path": "/learn/7th-lord-placement-marriage-guide/",
       "sitemap_priority": 0.7,
-      "impressions": 5089,
-      "impressions_prev": 1478,
+      "impressions": 5363,
+      "impressions_prev": 1461,
       "source_files": [
         "src/astro_ai/templates/learn/7th-lord-placement-marriage-guide.html"
       ],
@@ -5353,7 +5353,7 @@
       "url": "https://shubhagya.com/learn/second-marriage-yoga-kundli/",
       "path": "/learn/second-marriage-yoga-kundli/",
       "sitemap_priority": 0.7,
-      "impressions": 12,
+      "impressions": 19,
       "impressions_prev": 18,
       "source_files": [
         "src/astro_ai/templates/learn/second-marriage-yoga-kundli.html"
@@ -5431,8 +5431,8 @@
       "url": "https://shubhagya.com/learn/surya-sun-remedies/",
       "path": "/learn/surya-sun-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 12,
-      "impressions_prev": 16,
+      "impressions": 10,
+      "impressions_prev": 18,
       "source_files": [
         "src/astro_ai/templates/learn/surya-sun-remedies.html"
       ],
@@ -5457,8 +5457,8 @@
       "url": "https://shubhagya.com/learn/chandra-moon-remedies/",
       "path": "/learn/chandra-moon-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 18,
-      "impressions_prev": 12,
+      "impressions": 17,
+      "impressions_prev": 13,
       "source_files": [
         "src/astro_ai/templates/learn/chandra-moon-remedies.html"
       ],
@@ -5483,8 +5483,8 @@
       "url": "https://shubhagya.com/learn/pitru-dosh-remedies/",
       "path": "/learn/pitru-dosh-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 5,
-      "impressions_prev": 4,
+      "impressions": 6,
+      "impressions_prev": 5,
       "source_files": [
         "src/astro_ai/templates/learn/pitru-dosh-remedies.html"
       ],
@@ -5587,8 +5587,8 @@
       "url": "https://shubhagya.com/learn/2nd-lord-placement-wealth-guide/",
       "path": "/learn/2nd-lord-placement-wealth-guide/",
       "sitemap_priority": 0.7,
-      "impressions": 51,
-      "impressions_prev": 83,
+      "impressions": 53,
+      "impressions_prev": 84,
       "source_files": [
         "src/astro_ai/templates/learn/2nd-lord-placement-wealth-guide.html"
       ],
@@ -5613,8 +5613,8 @@
       "url": "https://shubhagya.com/learn/vivah-muhurat-2027/",
       "path": "/learn/vivah-muhurat-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 0,
-      "impressions_prev": 39,
+      "impressions": 2,
+      "impressions_prev": 33,
       "source_files": [
         "src/astro_ai/templates/learn/vivah-muhurat-2027.html"
       ],
@@ -5717,8 +5717,8 @@
       "url": "https://shubhagya.com/learn/11th-lord-placement-gains-guide/",
       "path": "/learn/11th-lord-placement-gains-guide/",
       "sitemap_priority": 0.7,
-      "impressions": 15,
-      "impressions_prev": 19,
+      "impressions": 17,
+      "impressions_prev": 17,
       "source_files": [
         "src/astro_ai/templates/learn/11th-lord-placement-gains-guide.html"
       ],
@@ -5743,8 +5743,8 @@
       "url": "https://shubhagya.com/learn/name-numerology-explained/",
       "path": "/learn/name-numerology-explained/",
       "sitemap_priority": 0.7,
-      "impressions": 316,
-      "impressions_prev": 292,
+      "impressions": 306,
+      "impressions_prev": 313,
       "source_files": [
         "src/astro_ai/templates/learn/name-numerology-explained.html"
       ],
@@ -5795,7 +5795,7 @@
       "url": "https://shubhagya.com/learn/vasant-panchami-2027/",
       "path": "/learn/vasant-panchami-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 17,
+      "impressions": 20,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/vasant-panchami-2027.html"
@@ -5821,7 +5821,7 @@
       "url": "https://shubhagya.com/learn/maha-shivratri-2027/",
       "path": "/learn/maha-shivratri-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 2,
+      "impressions": 3,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/maha-shivratri-2027.html"
@@ -5847,7 +5847,7 @@
       "url": "https://shubhagya.com/learn/holi-2027/",
       "path": "/learn/holi-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 21,
+      "impressions": 33,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/holi-2027.html"
@@ -5873,7 +5873,7 @@
       "url": "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/",
       "path": "/learn/ugadi-gudi-padwa-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 10,
+      "impressions": 11,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/ugadi-gudi-padwa-2027.html"
@@ -5951,7 +5951,7 @@
       "url": "https://shubhagya.com/learn/akshaya-tritiya-2027/",
       "path": "/learn/akshaya-tritiya-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 0,
+      "impressions": 1,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/akshaya-tritiya-2027.html"
@@ -6088,7 +6088,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -6107,7 +6107,7 @@
       "url": "https://shubhagya.com/learn/diwali-2027/",
       "path": "/learn/diwali-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 0,
+      "impressions": 1,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/diwali-2027.html"
@@ -6140,7 +6140,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -6166,7 +6166,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -6244,7 +6244,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,

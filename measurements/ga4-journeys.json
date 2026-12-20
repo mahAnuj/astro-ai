@@ -3,8 +3,8 @@
   "property": "543505751",
   "mode": "journeys",
   "window": [
-    "2026-11-19",
-    "2026-12-16"
+    "2026-11-20",
+    "2026-12-17"
   ],
   "dimensions": [
     "landingPage",
@@ -15,16 +15,16 @@
   "truncated": false,
   "landing_count": 54,
   "event_totals": {
-    "tool_submitted": 260,
-    "kundli_generated": 62,
+    "tool_submitted": 256,
+    "kundli_generated": 64,
     "matching_completed": 9,
     "numerology_completed": 6,
     "muhurat_searched": 52,
     "dosha_check_completed": 7,
-    "ask_answered": 117,
+    "ask_answered": 111,
     "subscribe_completed": 1,
-    "cta_click": 35,
-    "scroll": 254
+    "cta_click": 36,
+    "scroll": 253
   },
   "events": {
     "tool_submitted": {
@@ -73,13 +73,13 @@
       "landing": "/",
       "event": "tool_submitted",
       "sessions": 37,
-      "event_count": 107
+      "event_count": 105
     },
     {
       "landing": "/",
       "event": "ask_answered",
-      "sessions": 26,
-      "event_count": 67
+      "sessions": 25,
+      "event_count": 64
     },
     {
       "landing": "/muhurat/griha-pravesh",
@@ -96,14 +96,14 @@
     {
       "landing": "/",
       "event": "scroll",
-      "sessions": 35,
-      "event_count": 42
+      "sessions": 34,
+      "event_count": 41
     },
     {
       "landing": "/",
       "event": "kundli_generated",
-      "sessions": 25,
-      "event_count": 33
+      "sessions": 26,
+      "event_count": 34
     },
     {
       "landing": "/muhurat/griha-pravesh",
@@ -114,20 +114,20 @@
     {
       "landing": "/learn/7th-lord-placement-marriage-guide",
       "event": "scroll",
-      "sessions": 18,
-      "event_count": 19
+      "sessions": 19,
+      "event_count": 20
     },
     {
       "landing": "/learn/career-during-sade-sati",
       "event": "scroll",
-      "sessions": 17,
-      "event_count": 18
+      "sessions": 16,
+      "event_count": 17
     },
     {
-      "landing": "/learn/career-during-sade-sati",
-      "event": "tool_submitted",
-      "sessions": 5,
-      "event_count": 13
+      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
+      "event": "scroll",
+      "sessions": 14,
+      "event_count": 14
     },
     {
       "landing": "/learn/chronic-health-issues-kundli",
@@ -136,16 +136,16 @@
       "event_count": 13
     },
     {
-      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
-      "event": "scroll",
-      "sessions": 12,
-      "event_count": 12
-    },
-    {
       "landing": "/kundli",
       "event": "tool_submitted",
       "sessions": 3,
       "event_count": 11
+    },
+    {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "tool_submitted",
+      "sessions": 4,
+      "event_count": 9
     },
     {
       "landing": "/learn/chronic-health-issues-kundli",
@@ -179,18 +179,6 @@
     },
     {
       "landing": "/kundli",
-      "event": "ask_answered",
-      "sessions": 2,
-      "event_count": 6
-    },
-    {
-      "landing": "/learn/10th-lord-in-6th-house-career",
-      "event": "scroll",
-      "sessions": 6,
-      "event_count": 6
-    },
-    {
-      "landing": "/learn/career-during-sade-sati",
       "event": "ask_answered",
       "sessions": 2,
       "event_count": 6
@@ -250,6 +238,12 @@
       "event_count": 5
     },
     {
+      "landing": "/learn/10th-lord-in-6th-house-career",
+      "event": "scroll",
+      "sessions": 5,
+      "event_count": 5
+    },
+    {
       "landing": "/learn/chronic-health-issues-kundli",
       "event": "kundli_generated",
       "sessions": 4,
@@ -280,6 +274,18 @@
       "event_count": 5
     },
     {
+      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
+      "event": "kundli_generated",
+      "sessions": 5,
+      "event_count": 5
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
+      "event": "tool_submitted",
+      "sessions": 5,
+      "event_count": 5
+    },
+    {
       "landing": "/learn/saturn-in-10th-house-career",
       "event": "scroll",
       "sessions": 5,
@@ -306,12 +312,6 @@
     {
       "landing": "/",
       "event": "matching_completed",
-      "sessions": 4,
-      "event_count": 4
-    },
-    {
-      "landing": "/ask",
-      "event": "scroll",
       "sessions": 4,
       "event_count": 4
     },
@@ -348,6 +348,12 @@
     {
       "landing": "/learn/rahu-in-vedic-astrology",
       "event": "scroll",
+      "sessions": 4,
+      "event_count": 4
+    },
+    {
+      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
+      "event": "cta_click",
       "sessions": 4,
       "event_count": 4
     },
@@ -400,6 +406,12 @@
       "event_count": 4
     },
     {
+      "landing": "/ask",
+      "event": "scroll",
+      "sessions": 3,
+      "event_count": 3
+    },
+    {
       "landing": "/learn/7th-lord-placement-marriage-guide",
       "event": "tool_submitted",
       "sessions": 1,
@@ -407,8 +419,8 @@
     },
     {
       "landing": "/learn/career-during-sade-sati",
-      "event": "cta_click",
-      "sessions": 3,
+      "event": "ask_answered",
+      "sessions": 1,
       "event_count": 3
     },
     {
@@ -462,18 +474,6 @@
     {
       "landing": "/learn/rahu-mahadasha-career-problems",
       "event": "scroll",
-      "sessions": 3,
-      "event_count": 3
-    },
-    {
-      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
-      "event": "kundli_generated",
-      "sessions": 3,
-      "event_count": 3
-    },
-    {
-      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
-      "event": "tool_submitted",
       "sessions": 3,
       "event_count": 3
     },
@@ -539,13 +539,13 @@
     },
     {
       "landing": "/learn/career-during-sade-sati",
-      "event": "dosha_check_completed",
+      "event": "cta_click",
       "sessions": 2,
       "event_count": 2
     },
     {
       "landing": "/learn/career-during-sade-sati",
-      "event": "kundli_generated",
+      "event": "dosha_check_completed",
       "sessions": 2,
       "event_count": 2
     },
@@ -613,12 +613,6 @@
       "landing": "/learn/pushya-nakshatra",
       "event": "scroll",
       "sessions": 1,
-      "event_count": 2
-    },
-    {
-      "landing": "/learn/rahu-mahadasha-ketu-antardasha",
-      "event": "cta_click",
-      "sessions": 2,
       "event_count": 2
     },
     {
@@ -690,6 +684,12 @@
     {
       "landing": "/learn/budha-mercury-in-vedic-astrology",
       "event": "scroll",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/career-during-sade-sati",
+      "event": "kundli_generated",
       "sessions": 1,
       "event_count": 1
     },

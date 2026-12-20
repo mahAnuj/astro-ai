@@ -2,14 +2,14 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-19",
-    "2026-12-16"
+    "2026-11-20",
+    "2026-12-17"
   ],
   "dimensions": [
     "eventName"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "row_count": 22,
+  "row_count": 20,
   "truncated": false,
   "rows": [
     {
@@ -18,31 +18,31 @@
     },
     {
       "event": "session_start",
-      "count": 1235
+      "count": 1251
     },
     {
       "event": "first_visit",
-      "count": 1028
+      "count": 1041
     },
     {
       "event": "user_engagement",
-      "count": 457
+      "count": 460
     },
     {
       "event": "tool_submitted",
-      "count": 260
+      "count": 256
     },
     {
       "event": "scroll",
-      "count": 254
+      "count": 253
     },
     {
       "event": "ask_answered",
-      "count": 117
+      "count": 111
     },
     {
       "event": "kundli_generated",
-      "count": 62
+      "count": 64
     },
     {
       "event": "muhurat_searched",
@@ -50,15 +50,15 @@
     },
     {
       "event": "cta_click",
-      "count": 35
+      "count": 36
     },
     {
       "event": "share",
-      "count": 23
+      "count": 24
     },
     {
       "event": "view_search_results",
-      "count": 12
+      "count": 11
     },
     {
       "event": "matching_completed",
@@ -73,15 +73,7 @@
       "count": 6
     },
     {
-      "event": "feature_view",
-      "count": 6
-    },
-    {
       "event": "numerology_completed",
-      "count": 6
-    },
-    {
-      "event": "user_identified",
       "count": 6
     },
     {
@@ -90,7 +82,7 @@
     },
     {
       "event": "click",
-      "count": 1
+      "count": 2
     },
     {
       "event": "subscribe_completed",
@@ -101,10 +93,10 @@
       "count": 1
     }
   ],
-  "events_total": 5715,
-  "coverage_note": "cta_click: 35 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
+  "events_total": 5728,
+  "coverage_note": "cta_click: 36 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
   "cta_click": {
-    "count": 35,
+    "count": 36,
     "split_available": true,
     "rows": [
       {
@@ -118,9 +110,9 @@
         "count": 4
       },
       {
-        "from_path": "/learn/career-during-sade-sati/",
-        "to_path": "/",
-        "count": 2
+        "from_path": "/learn/rahu-mahadasha-ketu-antardasha/",
+        "to_path": "/dasha",
+        "count": 3
       },
       {
         "from_path": "/learn/manglik-dosh/",
@@ -141,6 +133,11 @@
         "from_path": "/learn/sade-sati/",
         "to_path": "/sade-sati-check",
         "count": 2
+      },
+      {
+        "from_path": "/learn/career-during-sade-sati/",
+        "to_path": "/",
+        "count": 1
       },
       {
         "from_path": "/learn/career-during-sade-sati/",
@@ -208,11 +205,6 @@
         "count": 1
       },
       {
-        "from_path": "/learn/rahu-mahadasha-ketu-antardasha/",
-        "to_path": "/dasha",
-        "count": 1
-      },
-      {
         "from_path": "/learn/sade-sati/",
         "to_path": "/kundli",
         "count": 1
@@ -226,12 +218,12 @@
   },
   "journey_events": {
     "tool_submitted": {
-      "count": 260,
+      "count": 256,
       "since": null,
       "partial_history": null
     },
     "kundli_generated": {
-      "count": 62,
+      "count": 64,
       "since": null,
       "partial_history": null
     },
@@ -256,7 +248,7 @@
       "partial_history": false
     },
     "ask_answered": {
-      "count": 117,
+      "count": 111,
       "since": null,
       "partial_history": null
     },
@@ -266,12 +258,12 @@
       "partial_history": null
     },
     "cta_click": {
-      "count": 35,
+      "count": 36,
       "since": "2026-11-03",
       "partial_history": false
     },
     "scroll": {
-      "count": 254,
+      "count": 253,
       "since": null,
       "partial_history": null
     }

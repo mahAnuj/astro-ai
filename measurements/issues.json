@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-20T02:32:29Z",
+  "generated_at": "2026-12-20T04:41:20Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 143,
+  "open": 146,
   "with_ask": 38,
   "by_area": {
-    "UNCLASSIFIED": 48,
+    "UNCLASSIFIED": 50,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 10,
@@ -23,6 +23,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "COLLECT_LESSONS": 1,
     "MEASURE": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -31,21 +32,69 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 47,
+    "untyped": 49,
     "enhancement": 29,
+    "bug": 27,
     "chore": 27,
-    "bug": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
     "unset": 86,
     "high": 27,
-    "medium": 20,
-    "low": 10
+    "medium": 21,
+    "low": 12
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2019,
+      "title": "QA follow-up: minor items from PR #2016",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-20T04:26:47Z",
+      "updated": "2026-12-20T04:26:54Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2018,
+      "title": "ops Analytics: label the 28-day total beside the 7-day headline; unify the failing-test plural style",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "low",
+      "labels": [
+        "priority:low"
+      ],
+      "created": "2026-12-20T04:08:37Z",
+      "updated": "2026-12-20T04:08:37Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2017,
+      "title": "collect_lessons: analyst verdicts starting \"MET\" are classed OTHER (17 of 54 rows), hiding real results on /admin/ops",
+      "ask": "",
+      "area": "COLLECT_LESSONS",
+      "type": "untyped",
+      "priority": "medium",
+      "labels": [
+        "priority:medium",
+        "provenance:trusted"
+      ],
+      "created": "2026-12-20T04:08:36Z",
+      "updated": "2026-12-20T04:35:32Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2012,
       "title": "QA follow-up: minor items from PR #2010",
@@ -94,7 +143,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:47:30Z",
-      "updated": "2026-12-19T16:17:48Z",
+      "updated": "2026-12-20T04:34:40Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -107,12 +156,14 @@
       "priority": "unset",
       "labels": [
         "skill:knowledge-integrator",
+        "qa-pass",
         "provenance:trusted",
         "needs-evidence",
+        "qa:in-cycle",
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-20T02:31:57Z",
+      "updated": "2026-12-20T04:27:31Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -353,7 +404,7 @@
         "growth"
       ],
       "created": "2026-12-01T09:15:22Z",
-      "updated": "2026-12-15T14:56:47Z",
+      "updated": "2026-12-20T04:39:07Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -927,7 +978,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-20T00:59:29Z",
+      "updated": "2026-12-20T04:08:46Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2390,9 +2441,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-20T02:32:29Z",
+    "generated_at": "2026-12-20T04:41:20Z",
     "window_days": 28,
-    "open_now": 143,
+    "open_now": 146,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2771,11 +2822,13 @@
       },
       {
         "date": "2026-12-20",
-        "opened": 0,
+        "opened": 3,
         "closed": 0,
-        "net": 0,
-        "open_end": 143,
-        "opened_by": {},
+        "net": 3,
+        "open_end": 146,
+        "opened_by": {
+          "loop": 3
+        },
         "closed_by": {}
       }
     ],
@@ -3897,7 +3950,7 @@
           ]
         },
         "28d": {
-          "merged": 230,
+          "merged": 227,
           "median_h": 0.7,
           "p90_h": 4.8,
           "max_h": 160.3,
@@ -4185,8 +4238,15 @@
         {
           "number": 2014,
           "title": "partial/1133 7a analytics subtabs",
-          "age_h": 0.1,
-          "waiting_on": "gates / QA",
+          "age_h": 2.3,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2016,
+          "title": "partial/1978 rashifal 2027 life areas",
+          "age_h": 1.1,
+          "waiting_on": "merge",
           "why": null
         }
       ]
