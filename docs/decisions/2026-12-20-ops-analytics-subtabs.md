@@ -20,7 +20,7 @@ adds two panels built only from data the repo already collects.
   them. A day with no row is a gap in the line and a count in the caption, never a 0. The number
   and the chart degrade independently.
 - **Analyst verdicts** counts the rows of `lessons.json` `outcomes` (the file's `outcome_counts`
-  is a second copy, pinned equal by a test), in a fixed order, each as a word and a number. 25 rows
+  is a second copy, pinned equal by a test, after folding unknown words into OTHER), in a fixed order, each as a word and a number. 25 rows
   are listed, newest first, with "N more not shown". Each links its issue and its comment; a comment
   URL is used only if it is for that issue.
 - **Bytes** (offline TestClient, committed data): Overview sub 147,887 B (was 134,812, plan ceiling
