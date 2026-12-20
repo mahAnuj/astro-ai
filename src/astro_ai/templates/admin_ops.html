@@ -1148,6 +1148,42 @@ body{font-variant-numeric:tabular-nums}
 .fi-m a:hover{color:var(--link-hover)}
 .fi-at,.fi-mn{margin-left:8px;font:400 12px/1.4 var(--mono);color:var(--ink-mute)}
 </style>{% endif %}
+{#- Analytics tab: the sub-tab chips, Organic traffic and Analyst verdicts (#1133 slice 7a). Tokens only:
+    no literal colour, no new token, no Tailwind class. Its own tab-gated <style>, own prefix `ax-`
+    (`an-` is the Agents tab). verify_contrast gate 6 reads only the FIRST <style>, so
+    tests/test_ops_analytics_page.py checks this one. Nothing here is colour-only: every verdict and
+    figure is a word or a number in a cell. Tables scroll inside .tscroll, the chip row wraps
+    (.wf-bar .winsel), long headlines wrap anywhere: 375px widens nothing. No transition. -#}
+{% if tab == 'analytics' %}<style>
+.ax-subs{margin:0 0 16px}
+.ax-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 4px}
+.ax-big{font:700 34px/1.1 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}
+.ax-big.ax-na{font-size:20px;font-weight:600;color:var(--ink-dim)}
+.ax-delta{font:600 13px/1.4 var(--ui);color:var(--ink);overflow-wrap:anywhere}
+.ax-meta{margin:6px 0 0;max-width:78ch;font-size:13px;line-height:1.5;color:var(--ink-dim);overflow-wrap:anywhere}
+.ax-meta b{color:var(--ink)}
+.ax-fig{margin:18px 0 0}
+.ax-fig .chart{max-width:720px}
+.ax-cap{margin:8px 0 0;max-width:78ch;font-size:12px;line-height:1.5;color:var(--ink-dim);overflow-wrap:anywhere}
+.ax-counts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0}
+.ax-counts li{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-inner);font-size:13px;color:var(--ink)}
+.ax-counts b{font:700 15px/1.2 var(--mono);color:var(--ink)}
+.ax-t{width:100%;min-width:560px;border-collapse:collapse;font-size:13px}
+.ax-t th,.ax-t td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ax-t thead th{vertical-align:bottom;font:600 11px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+.ax-t tbody tr:last-child>*{border-bottom:0}
+.ax-t td{color:var(--ink-dim)}
+.ax-t td.ax-v{font:600 12px/1.4 var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.ax-t td.ax-h{overflow-wrap:anywhere;color:var(--ink)}
+.ax-t td.ax-d{white-space:nowrap;font:400 12px/1.4 var(--mono)}
+.ax-t a{color:var(--link)}
+.ax-t a:hover{color:var(--link-hover)}
+.ax-more{margin:10px 0 0;font-size:13px;color:var(--ink-dim)}
+@media (max-width:480px){
+  .ax-big{font-size:28px}
+  .ax-subs .winsel{width:100%}
+}
+</style>{% endif %}
 </head>
 <body>
 
@@ -1222,6 +1258,15 @@ body{font-variant-numeric:tabular-nums}
 
 <div class="wrap" id="main">
   <h1 class="tab-h">{{ tab_label }}</h1>
+{% if tab == 'analytics' and analytics %}
+  {# Sub-tab chips (#1133 slice 7a): plain server links built by ops_analytics.sub_links, like the
+     workflow window chips (.winsel/.win, aria-current); no script. Rendered in every state. #}
+  <div class="wf-bar ax-subs"><span class="winsel" role="group" aria-label="Analytics views">
+    {%- for l in analytics.sub_links %}
+    <a class="win{{ ' on' if l.current }}" href="{{ l.href }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a>
+    {%- endfor %}
+  </span></div>
+{% endif %}
 
 {% if tab == 'agents' %}
   {# ── Agents right now: what each agent is doing this minute (agent_status.py).
