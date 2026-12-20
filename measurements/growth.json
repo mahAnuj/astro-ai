@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-20T13:13:00Z",
+ "generated_at": "2026-12-20T15:18:02Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-20",
  "today": {
   "growth": 7,
-  "other": 6,
+  "other": 7,
   "exempt": 4,
-  "share": 0.538
+  "share": 0.5
  },
  "this_week": {
   "growth": 45,
-  "other": 44,
+  "other": 45,
   "exempt": 6,
-  "share": 0.506
+  "share": 0.5
  },
  "this_month": {
   "growth": 77,
-  "other": 115,
+  "other": 116,
   "exempt": 19,
-  "share": 0.401
+  "share": 0.399
  },
  "must_pick_growth": true,
  "days": [
@@ -117,24 +117,36 @@
   {
    "date": "2026-12-20",
    "growth": 7,
-   "other": 6,
+   "other": 7,
    "exempt": 4,
-   "share": 0.538
+   "share": 0.5
   }
  ],
  "cycles": [
+  {
+   "run": 50629626118,
+   "started": "2026-12-20T13:12:15Z",
+   "issue": 390,
+   "title": "_walk's non-greedy extraction can lift an unterminated fragment, and two negative tests then pass against code that never ran",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2029,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 50628453710,
    "started": "2026-12-20T13:00:58Z",
    "issue": 1978,
    "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2023,
-   "agents": {
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50622372016,
@@ -157,11 +169,9 @@
    "issue": 1978,
    "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2023,
-   "agents": {
-    "qa": 2
-   }
+   "agents": null
   },
   {
    "run": 50605623336,
@@ -179,7 +189,7 @@
    "issue": 1978,
    "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2023,
    "agents": null
   },
@@ -622,18 +632,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 50420318239,
-   "started": "2026-12-19T00:44:49Z",
-   "issue": 1969,
-   "title": "Rashifal 2027 hub: the 12-sign table clips Jupiter and Rahu/Ketu at 375px with no scroll cue",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1970,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -1020,16 +1018,16 @@
   "ga4_new_users_28d": 1041,
   "ga4_sessions_28d": 1249,
   "objective_top5": 1,
-  "growth_share_today": 0.538,
-  "growth_share_week": 0.506,
-  "growth_share_month": 0.401
+  "growth_share_today": 0.5,
+  "growth_share_week": 0.5,
+  "growth_share_month": 0.399
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-20",
-   "progress": 0.897,
-   "detail": "7 of 13 cycles on growth, target 60%, 4 exempt",
+   "progress": 0.833,
+   "detail": "7 of 14 cycles on growth, target 60%, 4 exempt",
    "goals": []
   },
   "weekly": {
@@ -1046,7 +1044,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.506,
+     "current": 0.5,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

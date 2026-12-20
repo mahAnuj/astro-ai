@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-20T13:12:05Z",
+  "generated_at": "2026-12-20T15:17:28Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 144,
+  "open": 145,
   "with_ask": 38,
   "by_area": {
     "UNCLASSIFIED": 49,
@@ -23,6 +23,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "MEASURE": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -33,19 +34,35 @@
   "by_type": {
     "untyped": 47,
     "enhancement": 29,
-    "bug": 27,
+    "bug": 28,
     "chore": 27,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 86,
+    "unset": 87,
     "high": 27,
     "medium": 20,
     "low": 11
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2030,
+      "title": "[main-red] pr-gates did not pass on main at 6705ae3",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug",
+        "provenance:trusted"
+      ],
+      "created": "2026-12-20T13:56:00Z",
+      "updated": "2026-12-20T14:12:11Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2019,
       "title": "QA follow-up: minor items from PR #2016",
@@ -131,7 +148,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-20T13:11:17Z",
+      "updated": "2026-12-20T13:22:20Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -1742,10 +1759,13 @@
       "type": "bug",
       "priority": "unset",
       "labels": [
-        "bug"
+        "bug",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-10-16T08:46:46Z",
-      "updated": "2026-11-10T08:53:36Z",
+      "updated": "2026-12-20T14:15:49Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2409,9 +2429,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-20T13:12:05Z",
+    "generated_at": "2026-12-20T15:17:28Z",
     "window_days": 28,
-    "open_now": 144,
+    "open_now": 145,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2790,12 +2810,12 @@
       },
       {
         "date": "2026-12-20",
-        "opened": 4,
+        "opened": 5,
         "closed": 3,
-        "net": 1,
-        "open_end": 144,
+        "net": 2,
+        "open_end": 145,
         "opened_by": {
-          "loop": 4
+          "loop": 5
         },
         "closed_by": {
           "close-on-evidence": 3
@@ -3820,14 +3840,14 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 2,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 63,
+          "merged": 64,
           "median_h": 0.7,
-          "p90_h": 2.8,
+          "p90_h": 2.9,
           "max_h": 55.3,
           "slowest": [
             {
@@ -3907,19 +3927,23 @@
               }
             },
             {
-              "number": 1948,
-              "title": "partial/1749 navratri 2027",
-              "author": "shubhagya-publisher[bot]",
-              "merged_at": "2026-12-18T13:40:56Z",
-              "hours": 3.3,
+              "number": 2023,
+              "title": "Hindi life-area blocks on the rashifal-2027 hub (partial, #1978)",
+              "author": "claude[bot]",
+              "merged_at": "2026-12-20T13:22:18Z",
+              "hours": 3.6,
               "why": {
-                "reason": "3.3h waiting for gates to start; 4 pushes",
+                "reason": "2.0h waiting for gates to start; 1.3h gates red; 5 pushes",
                 "primary": "no_gates",
                 "hours": {
-                  "no_gates": 3.3
+                  "no_gates": 2.0,
+                  "qa_fail": 0.0,
+                  "gates_running": 0.2,
+                  "gates_red": 1.3,
+                  "awaiting_merge": 0.1
                 },
-                "qa_fails": 0,
-                "pushes": 4
+                "qa_fails": 1,
+                "pushes": 5
               }
             }
           ],
@@ -4214,16 +4238,16 @@
         },
         {
           "date": "2026-12-20",
-          "merged": 7,
-          "median_h": 1.1,
-          "max_h": 2.8
+          "merged": 8,
+          "median_h": 1.6,
+          "max_h": 3.6
         }
       ],
       "open": [
         {
-          "number": 2023,
-          "title": "Hindi life-area blocks on the rashifal-2027 hub (partial, #1978)",
-          "age_h": 3.5,
+          "number": 2029,
+          "title": "tests: sweep walk refuses a truncated lifted fragment (#390)",
+          "age_h": 1.4,
           "waiting_on": "merge",
           "why": null
         }
