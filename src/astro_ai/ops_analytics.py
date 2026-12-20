@@ -35,13 +35,14 @@ number and leaves the line drawn from the rows that exist.
 
 IMPACT. The rows of `lessons.json` `outcomes` are the analyst's latest verdict per issue inside
 the file's own `window_days`. Counts are taken from the ROWS (the file's `outcome_counts` is a
-second copy; a test pins that they agree). The vocabulary is closed and its order fixed (VERDICTS);
+second copy in the collector's raw words; a test pins it equal to the rows after the same fold
+into OTHER). The vocabulary is closed and its order fixed (VERDICTS);
 a word outside it counts as OTHER and is never shown as typed. **No percentage and no hit rate**:
 PENDING and OTHER are neither a hit nor a miss, so no honest denominator exists. A verdict is a
 judgement, not a measured effect: no string here asserts that an agent changed traffic (a test
 bans the causal words). `lessons.json` carries no confidence field, so the panel says it is not
-collected. 17 of 54 rows read OTHER today because `scripts/collect_lessons._LEAD` has no "MET";
-that is the collector's gap, and this page says "other wording", never a hit or a miss.
+collected. MET and MET_QUALIFIED are collected as their own words but are not chips here, so they
+read OTHER ("other wording", never a hit or a miss). A new chip is a product decision.
 
 BOUNDS. Rows are sorted newest first and capped at MAX_ROWS BEFORE the per-row dicts are built,
 so a 100,000-row file costs O(file) to read and O(cap) to return. The total stays the full count
