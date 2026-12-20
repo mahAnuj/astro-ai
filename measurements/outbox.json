@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-20T11:08:02Z",
+ "generated_at": "2026-12-20T13:20:33Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-13T11:08:02Z",
-  "end": "2026-12-20T11:08:02Z",
-  "loop_comments": 562,
-  "on_prs": 235,
+  "start": "2026-12-13T13:20:33Z",
+  "end": "2026-12-20T13:20:33Z",
+  "loop_comments": 583,
+  "on_prs": 241,
   "prs": 68,
-  "on_issues": 327,
-  "issues": 87,
-  "comments_per_pr": 3.46,
-  "comments_per_issue": 3.76,
-  "duplicates": 6,
-  "duplicate_rate_pct": 1.1,
+  "on_issues": 342,
+  "issues": 92,
+  "comments_per_pr": 3.54,
+  "comments_per_issue": 3.72,
+  "duplicates": 9,
+  "duplicate_rate_pct": 1.5,
   "sent_by_kind": {
    "growth-goals": 2,
    "ops-finding": 22
@@ -23,12 +23,17 @@
    {
     "on": "issue",
     "number": 1749,
-    "comments": 31
+    "comments": 29
    },
    {
     "on": "issue",
     "number": 1979,
-    "comments": 16
+    "comments": 17
+   },
+   {
+    "on": "issue",
+    "number": 1978,
+    "comments": 14
    },
    {
     "on": "issue",
@@ -38,11 +43,6 @@
    {
     "on": "issue",
     "number": 1912,
-    "comments": 8
-   },
-   {
-    "on": "issue",
-    "number": 1978,
     "comments": 8
    }
   ],
@@ -58,15 +58,15 @@
   }
  },
  "previous": {
-  "start": "2026-12-06T11:08:02Z",
-  "end": "2026-12-13T11:08:02Z",
-  "loop_comments": 444,
-  "on_prs": 198,
-  "prs": 43,
-  "on_issues": 246,
+  "start": "2026-12-06T13:20:33Z",
+  "end": "2026-12-13T13:20:33Z",
+  "loop_comments": 449,
+  "on_prs": 202,
+  "prs": 44,
+  "on_issues": 247,
   "issues": 71,
-  "comments_per_pr": 4.6,
-  "comments_per_issue": 3.46,
+  "comments_per_pr": 4.59,
+  "comments_per_issue": 3.48,
   "duplicates": 12,
   "duplicate_rate_pct": 2.7,
   "sent_by_kind": {
@@ -79,7 +79,7 @@
    {
     "on": "issue",
     "number": 1749,
-    "comments": 47
+    "comments": 49
    },
    {
     "on": "pr",
@@ -103,7 +103,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 43,
+   "prs": 44,
    "owner_commented": 1,
    "pct": 2
   }

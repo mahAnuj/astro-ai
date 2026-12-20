@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-20T11:01:21Z",
+ "generated_at": "2026-12-20T13:13:00Z",
  "target": 0.6,
  "week": "2026-W51",
  "today_date": "2026-12-20",
  "today": {
-  "growth": 5,
-  "other": 5,
+  "growth": 7,
+  "other": 6,
   "exempt": 4,
-  "share": 0.5
+  "share": 0.538
  },
  "this_week": {
-  "growth": 43,
-  "other": 43,
+  "growth": 45,
+  "other": 44,
   "exempt": 6,
-  "share": 0.5
+  "share": 0.506
  },
  "this_month": {
-  "growth": 75,
-  "other": 114,
+  "growth": 77,
+  "other": 115,
   "exempt": 19,
-  "share": 0.397
+  "share": 0.401
  },
  "must_pick_growth": true,
  "days": [
@@ -116,27 +116,62 @@
   },
   {
    "date": "2026-12-20",
-   "growth": 5,
-   "other": 5,
+   "growth": 7,
+   "other": 6,
    "exempt": 4,
-   "share": 0.5
+   "share": 0.538
   }
  ],
  "cycles": [
   {
-   "run": 50605623336,
-   "started": "2026-12-20T09:07:39Z",
-   "issue": 2018,
-   "title": "ops Analytics: label the 28-day total beside the 7-day headline; unify the failing-test plural style",
-   "class": "other",
+   "run": 50628453710,
+   "started": "2026-12-20T13:00:58Z",
+   "issue": 1978,
+   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
+   "class": "growth",
    "outcome": "pr open",
-   "pr": 2024,
+   "pr": 2023,
+   "agents": {
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 50622372016,
+   "started": "2026-12-20T12:01:15Z",
+   "issue": 2026,
+   "title": "[main-red] pr-gates did not pass on main at 787dcbf",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2027,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 50616469413,
+   "started": "2026-12-20T11:00:20Z",
+   "issue": 1978,
+   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2023,
+   "agents": {
+    "qa": 2
+   }
+  },
+  {
+   "run": 50605623336,
+   "started": "2026-12-20T09:07:39Z",
+   "issue": 2018,
+   "title": "ops Analytics: label the 28-day total beside the 7-day headline; unify the failing-test plural style",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2024,
+   "agents": null
   },
   {
    "run": 50603935519,
@@ -146,15 +181,7 @@
    "class": "growth",
    "outcome": "pr open",
    "pr": 2023,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 2,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50597093738,
@@ -607,47 +634,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 50410521525,
-   "started": "2026-12-18T23:28:35Z",
-   "issue": 1969,
-   "title": "Rashifal 2027 hub: the 12-sign table clips Jupiter and Rahu/Ketu at 375px with no scroll cue",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1970,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50407082111,
-   "started": "2026-12-18T23:04:14Z",
-   "issue": 1622,
-   "title": "QA follow-up: minor items from PR #1621",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1968,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50403332595,
-   "started": "2026-12-18T22:38:44Z",
-   "issue": 1555,
-   "title": "QA follow-up: minor items from PR #1552",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1966,
-   "agents": null
   }
  ],
  "goals": {
@@ -1034,16 +1020,16 @@
   "ga4_new_users_28d": 1041,
   "ga4_sessions_28d": 1249,
   "objective_top5": 1,
-  "growth_share_today": 0.5,
-  "growth_share_week": 0.5,
-  "growth_share_month": 0.397
+  "growth_share_today": 0.538,
+  "growth_share_week": 0.506,
+  "growth_share_month": 0.401
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-20",
-   "progress": 0.833,
-   "detail": "5 of 10 cycles on growth, target 60%, 4 exempt",
+   "progress": 0.897,
+   "detail": "7 of 13 cycles on growth, target 60%, 4 exempt",
    "goals": []
   },
   "weekly": {
@@ -1060,7 +1046,7 @@
      "baseline": 0.45,
      "target": 0.5,
      "issues": [],
-     "current": 0.5,
+     "current": 0.506,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-20T11:00:36Z",
+  "generated_at": "2026-12-20T13:12:05Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 145,
+  "open": 144,
   "with_ask": 38,
   "by_area": {
-    "UNCLASSIFIED": 50,
+    "UNCLASSIFIED": 49,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 10,
@@ -31,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 48,
+    "untyped": 47,
     "enhancement": 29,
     "bug": 27,
     "chore": 27,
@@ -42,7 +42,7 @@
     "unset": 86,
     "high": 27,
     "medium": 20,
-    "low": 12
+    "low": 11
   },
   "blocked": 14,
   "rows": [
@@ -64,24 +64,6 @@
       "needs_evidence": false
     },
     {
-      "number": 2018,
-      "title": "ops Analytics: label the 28-day total beside the 7-day headline; unify the failing-test plural style",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "low",
-      "labels": [
-        "priority:low",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-20T04:08:37Z",
-      "updated": "2026-12-20T10:59:50Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 2012,
       "title": "QA follow-up: minor items from PR #2010",
       "ask": "",
@@ -94,7 +76,7 @@
         "qa"
       ],
       "created": "2026-12-19T23:47:44Z",
-      "updated": "2026-12-19T23:47:52Z",
+      "updated": "2026-12-20T12:38:53Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -129,7 +111,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:47:30Z",
-      "updated": "2026-12-20T07:56:21Z",
+      "updated": "2026-12-20T12:38:51Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -149,7 +131,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-20T09:03:12Z",
+      "updated": "2026-12-20T13:11:17Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -220,7 +202,7 @@
         "provenance:trusted"
       ],
       "created": "2026-12-12T12:03:05Z",
-      "updated": "2026-12-19T07:24:29Z",
+      "updated": "2026-12-20T12:40:12Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -500,7 +482,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-26T03:37:26Z",
-      "updated": "2026-12-01T23:35:23Z",
+      "updated": "2026-12-20T12:40:13Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -535,7 +517,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-25T17:37:04Z",
-      "updated": "2026-11-30T20:06:16Z",
+      "updated": "2026-12-20T12:38:52Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2427,9 +2409,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-20T11:00:36Z",
+    "generated_at": "2026-12-20T13:12:05Z",
     "window_days": 28,
-    "open_now": 145,
+    "open_now": 144,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2808,15 +2790,15 @@
       },
       {
         "date": "2026-12-20",
-        "opened": 3,
-        "closed": 1,
-        "net": 2,
-        "open_end": 145,
+        "opened": 4,
+        "closed": 3,
+        "net": 1,
+        "open_end": 144,
         "opened_by": {
-          "loop": 3
+          "loop": 4
         },
         "closed_by": {
-          "close-on-evidence": 1
+          "close-on-evidence": 3
         }
       }
     ],
@@ -3826,14 +3808,24 @@
         "number": 2017,
         "closed_at": "2026-12-20T05:20:14Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2018,
+        "closed_at": "2026-12-20T11:17:54Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2026,
+        "closed_at": "2026-12-20T12:42:57Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 62,
+          "merged": 63,
           "median_h": 0.7,
           "p90_h": 2.8,
           "max_h": 55.3,
@@ -3943,9 +3935,9 @@
           ]
         },
         "28d": {
-          "merged": 230,
+          "merged": 231,
           "median_h": 0.7,
-          "p90_h": 4.8,
+          "p90_h": 4.7,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4222,8 +4214,8 @@
         },
         {
           "date": "2026-12-20",
-          "merged": 5,
-          "median_h": 1.6,
+          "merged": 7,
+          "median_h": 1.1,
           "max_h": 2.8
         }
       ],
@@ -4231,14 +4223,7 @@
         {
           "number": 2023,
           "title": "Hindi life-area blocks on the rashifal-2027 hub (partial, #1978)",
-          "age_h": 1.3,
-          "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2024,
-          "title": "ops: label the N-day total; singular/plural in the failing-test line (#2018)",
-          "age_h": 0.4,
+          "age_h": 3.5,
           "waiting_on": "merge",
           "why": null
         }
