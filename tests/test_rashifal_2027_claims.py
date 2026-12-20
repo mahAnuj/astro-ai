@@ -19,6 +19,13 @@ in the emitter's wording or in a hand edit made later turns a test red. Three ro
 Pisces) are typed here independently, from the astro-auditor table in the #1920 ruling, so a bug
 in the shared helpers cannot satisfy both the page and the oracle.
 
+#1978 adds six life-area blocks per sign (a closed fold after each sign's two paragraphs) and a key above them. They quote
+house significations and the slow planets' positions and verdicts, and write no per-area forecast. The emitter prints the
+folds and the key (`<!-- SECTIONS -->` and `<!-- AREA KEY -->`, run 2026-12-20); the template's h2 and its three intro
+paragraphs are typed by hand and pinned word for word below. The tests recompute every block from `_oracle`, hold the
+houses, gloss words, key lines and the sign sets with nothing to report as typed copies of the astro-auditor ruling, and
+re-read knowledge/houses.md to prove each gloss word is in both houses.md and Rao 7.2.
+
 What this does NOT catch: the wording tests catch the phrases they name, not every rewording; the
 verdict tests read the word next to the named house, so they cannot judge whether a sentence is
 wise; the source books in `data/` were not available when this was written, so the favourable
@@ -144,7 +151,9 @@ def _join(parts: list[str]) -> str:
 def _when(wins: list[tuple]) -> str:
     out = []
     for start, end in wins:
-        if start is None:
+        if start is None and end is None:
+            out.append("all year")
+        elif start is None:
             out.append(f"until {_full(end)}")
         elif end is None:
             out.append(f"from {_full(start)}")
@@ -153,11 +162,19 @@ def _when(wins: list[tuple]) -> str:
     return " and ".join(out)
 
 
-def _verdict_sentence(planet: str, stretches: list[tuple], favourable: set[int], lead: str) -> str:
+def _groups(stretches: list[tuple], only: set[int] | None = None) -> dict[int, list[tuple]]:
+    """house -> its windows, in order of first appearance; `only` keeps just those houses (the life-area blocks)."""
     groups: dict[int, list[tuple]] = {}
     for win, (_, house) in zip(_windows(stretches), stretches):
-        groups.setdefault(house, []).append(win)
-    clauses = [f"{_verdict(h, favourable)} in the {_ord(h)} house ({_when(w)})" for h, w in groups.items()]
+        if only is None or house in only:
+            groups.setdefault(house, []).append(win)
+    return groups
+
+
+def _verdict_sentence(planet: str, stretches: list[tuple], favourable: set[int], lead: str,
+                      only: set[int] | None = None) -> str:
+    clauses = [f"{_verdict(h, favourable)} in the {_ord(h)} house ({_when(w)})"
+               for h, w in _groups(stretches, only).items()]
     return f"{lead} counts {planet} as {_join(clauses)}."
 
 
@@ -182,6 +199,93 @@ def _modern_sentence(stretches: list[tuple]) -> str:
     return ""
 
 
+# #1978: six life areas per sign. Houses are the astro-auditor's ruling (counted from the Moon sign; the 8th and 12th
+# are left out of Money on purpose, the 5th and 11th out of Marriage). Gloss words are only those that are in BOTH
+# knowledge/houses.md's section for the house and Rao 7.2's row for it; a test re-reads both files to prove it.
+_AREAS = (("Career", (10, 6)), ("Money", (2, 11)), ("Marriage and partnerships", (7,)), ("Health", (1, 6)),
+          ("Family", (2, 4)), ("Luck", (9, 5)))
+_AREA_GLOSS = {
+    "Career": {10: ("profession", "career", "karma"), 6: ("service",)},
+    "Money": {2: ("wealth",), 11: ("income", "gains")},
+    "Marriage and partnerships": {7: ("marriage",)},
+    "Health": {1: ("body",), 6: ("health",)},
+    "Family": {2: ("family", "speech"), 4: ("mother",)},
+    "Luck": {9: ("fortune",), 5: ("purva punya",)},
+}
+_FOLD_CAVEAT = ("Each verdict below is the classical table's rating of a planet's house, not a statement about "
+                "the area.")
+_NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+
+
+def _planets(o: dict) -> list[tuple]:
+    """(name, stretches, favourable set) in the order the page always uses; the nodes are one stretch all year."""
+    rahu, ketu = o["nodes"]
+    return [("Saturn", o["Saturn"], SATURN_FAVOURABLE), ("Jupiter", o["Jupiter"], JUPITER_FAVOURABLE),
+            ("Rahu", [(None, rahu)], RAHU_FAVOURABLE), ("Ketu", [(None, ketu)], RAHU_FAVOURABLE)]
+
+
+def _names(names: list[str]) -> str:
+    return " and ".join([", ".join(names[:-1]), names[-1]]) if len(names) > 1 else names[0]
+
+
+def _area_heading(label: str, houses: tuple) -> str:
+    return f"{label} ({' and '.join(_ord(h) for h in houses)} from the Moon sign)"
+
+
+def _area_paragraph(moon: str, o: dict, houses: tuple) -> str:
+    only = set(houses)
+    present = [(n, st, fav, _groups(st, only)) for n, st, fav in _planets(o) if _groups(st, only)]
+    absent = [n for n, st, _ in _planets(o) if not _groups(st, only)]
+    where = " or ".join(_ord(h) for h in houses)
+    if not present:
+        return (f"For {moon} Moons, none of Saturn, Jupiter, Rahu or Ketu is in the {where} house"
+                f"{' from the Moon sign' if len(houses) > 1 else ''} in 2027, so there is nothing to report "
+                f"for it. This page tracks only these four planets.")
+    placed = []
+    for n, _, _, groups in present:
+        clauses = _join([f"the {_ord(h)} house {_when(w)}" for h, w in groups.items()])
+        placed.append((f"For {moon} Moons, " if not placed else "") + f"{n} is in {clauses}.")
+    if absent:
+        verb = "is" if len(absent) == 1 else "are"
+        where_not = (f"in neither the {_ord(houses[0])} nor the {_ord(houses[1])}" if len(houses) > 1
+                     else f"not in the {_ord(houses[0])} house")
+        placed.append(f"{_names(absent)} {verb} {where_not} in 2027.")
+    rated = [_verdict_sentence(n, st, fav, "The classical Gochara table" if k == 0 else "The same table", only)
+             for k, (n, st, fav, _) in enumerate(present)]
+    return " ".join(placed + rated)
+
+
+def _area_fold(i: int) -> str:
+    moon = ZODIAC[i]
+    o = _oracle(moon)
+    out = [f'<details class="mb-2">',
+           f'<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">The six life areas for {moon} Moons</summary>',
+           f'<p class="text-sm text-bhagya-muted">{_FOLD_CAVEAT}</p>']
+    for label, houses in _AREAS:
+        out.append(f'<h4 class="font-semibold text-bhagya-ink mt-4 mb-1">{_area_heading(label, houses)}</h4>')
+        out.append(f"<p>{_area_paragraph(moon, o, houses)}</p>")
+    out.append("</details>")
+    return "\n".join(out)
+
+
+def _key_line(label: str, houses: tuple) -> str:
+    gloss = _AREA_GLOSS[label]
+    first, *rest = houses
+    line = (f"{label} {'are' if label.endswith('partnerships') else 'is'} read from the {_ord(first)} house counted "
+            f"from the Moon sign ({', '.join(gloss[first])})")
+    for h in rest:
+        line += f" and the {_ord(h)} ({', '.join(gloss[h])})"
+    return line + "."
+
+
+def _area_key_html() -> str:
+    empty = sum(1 for m in ZODIAC if not any(_groups(st, {7}) for _, st, _ in _planets(_oracle(m))))
+    items = "\n".join(f"  <li>{_key_line(label, houses)}</li>" for label, houses in _AREAS)
+    return (f"<ul>\n{items}\n</ul>\n\n<p>Marriage and partnerships are read from the 7th house alone, and in 2027 none "
+            f"of the four planets is in it for {_NUMBER_WORDS[empty]} of the twelve Moon signs. Those blocks say "
+            f"there is nothing to report and are not filled from another house.</p>")
+
+
 def _section_html(i: int, hi_name: str) -> str:
     moon = ZODIAC[i]
     o = _oracle(moon)
@@ -192,7 +296,7 @@ def _section_html(i: int, hi_name: str) -> str:
           + f"Rahu sits in Capricorn, the {_ord(rahu)} house from the Moon sign, and Ketu in Cancer, the "
             f"{_ord(ketu)}, all year (true node); the same table counts Rahu as "
             f"{_verdict(rahu, RAHU_FAVOURABLE)} and Ketu as {_verdict(ketu, RAHU_FAVOURABLE)}.")
-    return f"<h3>{moon} / {SANSKRIT[i]} / {hi_name}</h3>\n<p>{p1}</p>\n<p>{p2}</p>"
+    return f"<h3>{moon} / {SANSKRIT[i]} / {hi_name}</h3>\n<p>{p1}</p>\n<p>{p2}</p>\n{_area_fold(i)}"
 
 
 def _hindi(i: int) -> str:
@@ -206,6 +310,8 @@ def _main() -> None:
     print("\n".join(_row_html(i, _hindi(i)) for i in range(12)))
     print("<!-- SECTIONS -->")
     print("\n\n".join(_section_html(i, _hindi(i)) for i in range(12)))
+    print("<!-- AREA KEY -->")
+    print(_area_key_html())
 
 
 # --------------------------------------------------------------------------- page parsing
@@ -453,6 +559,266 @@ def test_sections_without_sade_sati_or_modern_names_say_so_plainly(client):
             assert "modern usage" not in p1, (moon, p1)
 
 
+# --------------------------------------------------------------------------- #1978: six life areas per sign
+
+# Typed here a second time, from the astro-auditor ruling on #1978 (not from the emitter's `_AREAS`), so a wrong
+# house in the emitter cannot satisfy both the page and this module.
+_AUDITOR_AREAS = (("Career", (10, 6)), ("Money", (2, 11)), ("Marriage and partnerships", (7,)),
+                  ("Health", (1, 6)), ("Family", (2, 4)), ("Luck", (9, 5)))
+# The gloss each house may carry: only words in BOTH knowledge/houses.md's section for the house and Rao 7.2's row.
+_AUDITOR_GLOSS = {"Career": {10: ("profession", "career", "karma"), 6: ("service",)},
+                  "Money": {2: ("wealth",), 11: ("income", "gains")},
+                  "Marriage and partnerships": {7: ("marriage",)},
+                  "Health": {1: ("body",), 6: ("health",)},
+                  "Family": {2: ("family", "speech"), 4: ("mother",)},
+                  "Luck": {9: ("fortune",), 5: ("purva punya",)}}
+# One spelling, two books: houses.md writes purva-punya, Rao 7.2 writes poorvapunya. The only alias allowed.
+_GLOSS_ALIAS = {"purva punya": "poorvapunya"}
+# Signs with no slow planet in the area's houses, from the ruling's measured table (Sec 4).
+_AUDITOR_EMPTY = {"Career": {"Taurus", "Virgo", "Capricorn"}, "Money": {"Aries", "Capricorn"},
+                  "Marriage and partnerships": {"Aries", "Taurus", "Gemini", "Leo", "Scorpio", "Sagittarius"},
+                  "Health": {"Taurus", "Gemini", "Sagittarius"}, "Family": {"Virgo", "Scorpio"},
+                  "Luck": {"Gemini", "Libra", "Aquarius"}}
+_KEY_LINES = (
+    "Career is read from the 10th house counted from the Moon sign (profession, career, karma) and the 6th (service).",
+    "Money is read from the 2nd house counted from the Moon sign (wealth) and the 11th (income, gains).",
+    "Marriage and partnerships are read from the 7th house counted from the Moon sign (marriage).",
+    "Health is read from the 1st house counted from the Moon sign (body) and the 6th (health).",
+    "Family is read from the 2nd house counted from the Moon sign (family, speech) and the 4th (mother).",
+    "Luck is read from the 9th house counted from the Moon sign (fortune) and the 5th (purva punya).",
+)
+_INTRO = (
+    "Each area is read from the house or houses the classical texts assign to it, counted from your Moon sign, "
+    "not from the Lagna in a kundli.",
+    "Under each we say which of Saturn, Jupiter, Rahu and Ketu is in that house in 2027, the date it changes, "
+    "and how the classical Gochara table rates that position.",
+    "The table rates the position of the planet, not the area, and does not describe events.",
+    "The natal chart and the dasha come first, and this page uses only the Moon sign.",
+    "Only Saturn, Jupiter, Rahu and Ketu are tracked: the classical table also rates the other five planets, "
+    "which are not used here.",
+)
+_CAVEAT = "Each verdict below is the classical table's rating of a planet's house, not a statement about the area."
+_NUMS = {"no": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
+_PLANETS_FAV = {"Saturn": SATURN_FAVOURABLE, "Jupiter": JUPITER_FAVOURABLE, "Rahu": RAHU_FAVOURABLE,
+                "Ketu": RAHU_FAVOURABLE}
+_FOLD = re.compile(r'<details class="mb-2">\s*<summary class="[^"]*">The six life areas for (\w+) Moons</summary>'
+                   r'(.*?)</details>', re.S)
+_AREA_WORDS = re.compile(r"\b(?:career|money|marriage|partnerships?|health|family|luck|profession|karma|service|"
+                         r"wealth|income|gains|body|speech|mother|fortune|purva punya)\b", re.I)
+
+
+def _heading(label: str, houses: tuple) -> str:
+    return f"{label} ({' and '.join(_ord(h) for h in houses)} from the Moon sign)"
+
+
+def _folds(page: str) -> dict[str, dict]:
+    """Moon sign -> {'caveat': text, 'blocks': [(h4 text, paragraph text), ...]} for the 12 life-area folds."""
+    out = {}
+    for moon, body in _FOLD.findall(page):
+        caveat = re.match(r'\s*<p class="[^"]*">(.*?)</p>', body, re.S)
+        assert caveat, moon
+        blocks = [(_plain(h), _plain(p)) for h, p in re.findall(
+            r'<h4 class="[^"]*">(.*?)</h4>\s*<p>(.*?)</p>', body, re.S)]
+        out[moon] = {"caveat": _plain(caveat.group(1)), "blocks": blocks}
+    assert list(out) == ZODIAC, list(out)
+    return out
+
+
+def _area_segment(page: str) -> str:
+    """The hand-typed intro plus emitted key: from the life-area h2 to the per-sign h2."""
+    a = page.index("<h2>Six life areas, read from the Moon sign</h2>")
+    return page[a: page.index("<h2>Rashifal 2027 for each Moon sign</h2>")]
+
+
+def _windows_of(when: str) -> list[tuple]:
+    return [(None, None)] if when == "all year" else _page_windows(when)
+
+
+def _expected_area(moon: str, houses: tuple) -> dict[str, list[tuple]]:
+    """planet -> [(house, [(start, end), ...])] restricted to `houses`, straight from the ephemeris oracle."""
+    o = _oracle(moon)
+    rahu, ketu = o["nodes"]
+    out = {}
+    for planet, stretches in (("Saturn", o["Saturn"]), ("Jupiter", o["Jupiter"]), ("Rahu", [(None, rahu)]),
+                              ("Ketu", [(None, ketu)])):
+        grouped: dict[int, list] = {}
+        for win, (_, house) in zip(_windows(stretches), stretches):
+            if house in houses:
+                grouped.setdefault(house, []).append((_dt(win[0]) if win[0] else None, _dt(win[1]) if win[1] else None))
+        if grouped:
+            out[planet] = list(grouped.items())
+    return out
+
+
+def _parse_area(moon: str, text: str) -> dict:
+    """The page's own sentences for one block -> placements, verdicts, the absent planets and any nothing-sentence."""
+    got = {"placed": {}, "verdicts": {}, "absent": None, "nothing": False, "leads": []}
+    for sentence in re.split(r"(?<=\.) (?=[A-Z])", text):
+        if re.match(rf"For {moon} Moons, none of Saturn, Jupiter, Rahu or Ketu is in the ", sentence):
+            assert re.search(r" in 2027, so there is nothing to report for it\.$", sentence), sentence
+            got["nothing"] = sentence
+        elif sentence == "This page tracks only these four planets.":
+            got["tracks"] = True
+        elif m := re.match(rf"(?:For {moon} Moons, )?(Saturn|Jupiter|Rahu|Ketu) is in (?!neither)(.*)\.$", sentence):
+            clauses = re.split(r" and (?=the \d+\w\w house)", m.group(2))
+            parsed = []
+            for c in clauses:
+                cm = re.match(r"the (\d+)\w\w house (.*)$", c)
+                assert cm, (moon, sentence)
+                parsed.append((int(cm.group(1)), _windows_of(cm.group(2))))
+            got["placed"][m.group(1)] = parsed
+        elif m := re.match(r"(.+?) (?:is|are) (?:in neither the (\d+)\w\w nor the (\d+)\w\w|not in the (\d+)\w\w "
+                           r"house) in 2027\.$", sentence):
+            got["absent"] = (set(re.split(r", | and ", m.group(1))), [int(x) for x in m.groups()[1:] if x])
+        elif m := re.match(r"The (classical Gochara|same) table counts (Saturn|Jupiter|Rahu|Ketu) as (.*)\.$", sentence):
+            got["leads"].append(m.group(1))
+            got["verdicts"][m.group(2)] = [
+                (v, int(h), _windows_of(w)) for v, h, w in re.findall(
+                    r"(favourable|unfavourable) in the (\d+)\w\w house \(([^)]*)\)", m.group(3))]
+        else:
+            raise AssertionError(f"{moon}: sentence not in the pinned grammar: {sentence!r}")
+    return got
+
+
+def test_area_blocks_are_six_per_sign_in_order_after_the_two_paragraphs(client):
+    page = _page(client, SLUG)
+    folds = _folds(page)
+    assert page.count('<details class="mb-2">') == 12 and page.count("<h4") == 72 and len(re.findall(r"<h3>", page)) == 12
+    # each fold sits straight after its own sign's two paragraphs, so no area heading precedes them
+    after = re.findall(r"<h3>(\w+) / \w+ / [^<]+</h3>\s*<p>.*?</p>\s*<p>.*?</p>\s*<details class=\"mb-2\">", page, re.S)
+    assert after == ZODIAC, after
+    for moon, fold in folds.items():
+        assert [h for h, _ in fold["blocks"]] == [_heading(label, houses) for label, houses in _AUDITOR_AREAS], moon
+        assert fold["caveat"] == _CAVEAT, moon
+    # no second table or scroller was added for the areas (the mobile-table test pins the first one)
+    assert page.count("<table") == 1 and page.count("md:hidden") == 1 and page.count('<div class="overflow-x-auto"') == 1
+    assert _AUDITOR_AREAS == _AREAS, "the emitter's houses differ from the auditor's"
+
+
+def test_every_area_placement_and_verdict_is_recomputed_from_the_ephemeris(client):
+    folds = _folds(_page(client, SLUG))
+    for moon in ZODIAC:
+        for (label, houses), (_, text) in zip(_AUDITOR_AREAS, folds[moon]["blocks"]):
+            want = _expected_area(moon, houses)
+            got = _parse_area(moon, text)
+            ctx = (moon, label)
+            assert list(got["placed"]) == list(want), (ctx, list(got["placed"]), list(want))
+            assert list(got["verdicts"]) == list(want), ctx
+            for planet, groups in want.items():
+                assert [h for h, _ in got["placed"][planet]] == [h for h, _ in groups], (ctx, planet)
+                assert [h for _, h, _ in got["verdicts"][planet]] == [h for h, _ in groups], (ctx, planet)
+                for (h, wins), (ph, pwins), (verdict, vh, vwins) in zip(groups, got["placed"][planet],
+                                                                         got["verdicts"][planet]):
+                    assert verdict == _verdict(h, _PLANETS_FAV[planet]), (ctx, planet, h, verdict)
+                    for page_wins in (pwins, vwins):
+                        assert len(page_wins) == len(wins) and all(_same_window(a, b) for a, b in zip(page_wins, wins)), (
+                            ctx, planet, h, page_wins, wins)
+            assert got["leads"] == ["classical Gochara"] + ["same"] * (len(want) - 1) if want else got["leads"] == [], ctx
+            if want:
+                assert not got["nothing"] and text.startswith(f"For {moon} Moons, "), ctx
+                missing = set(_PLANETS_FAV) - set(want)
+                if missing:
+                    assert got["absent"] == (missing, list(houses)), (ctx, got["absent"])
+                else:
+                    assert got["absent"] is None, ctx
+            else:
+                assert got["nothing"] and got.get("tracks") and not got["placed"] and not got["verdicts"], ctx
+                assert text.startswith(f"For {moon} Moons, none of Saturn, Jupiter, Rahu or Ketu is in the "), ctx
+
+
+def test_typed_area_blocks_equal_the_auditor_table(client):
+    """Gemini Career (one planet, two stretches), Gemini Family (Jupiter in BOTH houses, Ketu all year) and Aries
+    Marriage (nothing to report), typed from the ruling's ephemeris table and independent of every helper."""
+    folds = _folds(_page(client, SLUG))
+    gemini = dict(folds["Gemini"]["blocks"])
+    assert gemini[_heading("Career", (10, 6))] == (
+        "For Gemini Moons, Saturn is in the 10th house until 3 June and from 20 October. Jupiter, Rahu and Ketu are in "
+        "neither the 10th nor the 6th in 2027. The classical Gochara table counts Saturn as unfavourable in the 10th "
+        "house (until 3 June and from 20 October).")
+    assert gemini[_heading("Family", (2, 4))] == (
+        "For Gemini Moons, Jupiter is in the 2nd house from 25 January to 26 June and the 4th house from 26 November. "
+        "Ketu is in the 2nd house all year. Saturn and Rahu are in neither the 2nd nor the 4th in 2027. The classical "
+        "Gochara table counts Jupiter as favourable in the 2nd house (from 25 January to 26 June) and unfavourable in "
+        "the 4th house (from 26 November). The same table counts Ketu as unfavourable in the 2nd house (all year).")
+    aries = dict(folds["Aries"]["blocks"])
+    assert aries[_heading("Marriage and partnerships", (7,))] == (
+        "For Aries Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 7th house in 2027, so there is nothing to "
+        "report for it. This page tracks only these four planets.")
+
+
+def test_nothing_to_report_for_exactly_the_signs_with_no_slow_planet_in_the_areas_houses(client):
+    page = _page(client, SLUG)
+    folds = _folds(page)
+    for k, (label, houses) in enumerate(_AUDITOR_AREAS):
+        on_page = {m for m in ZODIAC if folds[m]["blocks"][k][1].startswith(f"For {m} Moons, none of ")}
+        from_sky = {m for m in ZODIAC if not _expected_area(m, houses)}
+        assert on_page == from_sky == _AUDITOR_EMPTY[label], (label, on_page, from_sky)
+    n = re.search(r"in it for (\w+) of the twelve Moon signs", _text(page))
+    assert n and _NUMS[n.group(1)] == len(_AUDITOR_EMPTY["Marriage and partnerships"]) == 6
+
+
+def _house_sources() -> tuple[dict[int, str], dict[int, str]]:
+    text = (SRC / "knowledge" / "houses.md").read_text(encoding="utf-8")
+    lines = text.split("\n")
+    sections = {}
+    for idx, line in enumerate(lines):
+        m = re.match(r"## (\d+)(?:st|nd|rd|th) House", line)
+        if m:
+            end = next(j for j in range(idx + 1, len(lines)) if lines[j].startswith("## "))
+            sections[int(m.group(1))] = "\n".join(lines[idx:end]).lower().replace("-", " ")
+    rao_text = text[text.index("### Rao's twelve houses, verbatim"):text.index("**Rao's \"houses from houses\" rule**")]
+    rao = {int(m.group(1)): m.group(2).lower().replace("*", "")
+           for m in re.finditer(r"^\| (\d+)(?:st|nd|rd|th) \| (.*) \|$", rao_text, re.M)}
+    assert sorted(sections) == list(range(1, 13)) and sorted(rao) == list(range(1, 13)), (sorted(sections), sorted(rao))
+    return sections, rao
+
+
+def test_area_glosses_are_in_both_houses_md_and_rao_7_2(client):
+    page = _page(client, SLUG)
+    sections, rao = _house_sources()
+    for house, words in ((h, ws) for area in _AUDITOR_GLOSS.values() for h, ws in area.items()):
+        for w in words:
+            assert re.search(rf"\b{w}\b", sections[house]), f"{w!r} is not in houses.md's {house}th section"
+            assert re.search(rf"\b{_GLOSS_ALIAS.get(w, w)}\b", rao[house]), f"{w!r} is not in Rao 7.2's {house}th row"
+    # the page's key says exactly those words and no others
+    segment = _area_segment(page)
+    items = [_plain(x) for x in re.findall(r"<li>(.*?)</li>", segment, re.S)]
+    assert items == list(_KEY_LINES), items
+    for (label, houses), line in zip(_AUDITOR_AREAS, items):
+        assert [int(x) for x in re.findall(r"(\d+)(?:st|nd|rd|th)", line)] == list(houses), line
+        said = [w for group in re.findall(r"\(([^)]*)\)", line) for w in group.split(", ")]
+        assert said == [w for h in houses for w in _AUDITOR_GLOSS[label][h]], (label, said)
+    # every fixed string appears once on the page (caveat: once per fold), and none of the barred wordings
+    text = _text(page)
+    for fixed in (*_KEY_LINES, *_INTRO):
+        assert text.count(fixed) == 1, (text.count(fixed), fixed)
+    assert text.count(_CAVEAT) == 12
+    new = segment + "".join(m.group(0) for m in _FOLD.finditer(page))
+    for rx in (r"\bdebts?\b", r"\billness\b", r"\bwindfall\b", r"\brelationships?\b", r"\blove\b", r"\bdiseases?\b",
+               r"\bassets\b", r"\blife partner\b", r"\bstatus\b"):
+        assert not re.search(rx, new, re.I), rx
+
+
+def test_no_area_or_gloss_word_in_any_per_sign_paragraph(client):
+    for moon, fold in _folds(_page(client, SLUG)).items():
+        for heading, text in fold["blocks"]:
+            hit = _AREA_WORDS.search(text)
+            assert not hit, f"{moon} / {heading}: {hit.group(0)!r} in the placement or verdict paragraph"
+
+
+_AREA_STRINGS = {s: 12 for s in (_heading(label, houses) for label, houses in _AUDITOR_AREAS)}
+_AREA_STRINGS.update({line: 1 for line in _KEY_LINES})
+
+
+def _strip_area_strings(text: str) -> str:
+    """Remove the exact strings that must name an area or a gloss word (headings, key lines), each asserted to occur
+    exactly as often as it should first. The banned-word regexes are NOT loosened: any other 'Career' still trips them."""
+    for string, times in _AREA_STRINGS.items():
+        assert text.count(string) == times, (text.count(string), times, string)
+        text = text.replace(string, " ")
+    return text
+
+
 # --------------------------------------------------------------------------- dates, FAQ, wording
 
 def _sade_sati_signs() -> dict[str, list[int]]:
@@ -506,24 +872,36 @@ def test_wording_no_unsourced_phrase_superlative_or_harm_promise_stem(client):
     page = _page(client, SLUG)
     text = _text(page)
     reg = _registry_text(SLUG)
-    for label, body in (("page", text), ("registry", reg)):
+    for label, body in (("page", _strip_area_strings(text)), ("registry", reg)):
         for phrase in _UNSOURCED_PHRASES:
             assert phrase not in body, f"{label}: unsourced wording {phrase!r}"
         for rx in _BANNED:
             hit = re.search(rx, body, re.I)
             assert not hit, f"{label}: banned wording {hit.group(0)!r}"
     # The verdict is always the classical table's, never the page's: any sentence with the word names it.
+    folds = _folds(page)
     for moon, (p1, p2) in _sections(page).items():
-        for sentence in re.split(r"(?<=[.!?]) ", f"{p1} {p2}"):
+        paragraphs = [p1, p2] + [t for _, t in folds[moon]["blocks"]]
+        for sentence in re.split(r"(?<=[.!?]) ", " ".join(paragraphs)):
             if re.search(r"favourable", sentence):
                 assert re.search(r"(?:classical Gochara|same) table counts", sentence), f"{moon}: {sentence!r}"
     # Same rule as the gochar page: a clause the table calls favourable carries no harm word, and an
-    # unfavourable one no promise word. On the hub the clauses are the section sentences.
+    # unfavourable one no promise word. On the hub the clauses are the section sentences and the area verdicts.
     for moon, (_, p2) in _sections(page).items():
-        for m in re.finditer(r"\b(favourable|unfavourable) in the \d+\w\w house \([^)]*\)", p2):
-            stems = _HARM_STEMS if m.group(1) == "favourable" else _PROMISE_STEMS
-            for stem in stems:
-                assert not re.search(rf"\b{stem}", m.group(0).lower()), (moon, m.group(0))
+        for source in [p2] + [t for _, t in folds[moon]["blocks"]]:
+            for m in re.finditer(r"\b(favourable|unfavourable) in the \d+\w\w house \([^)]*\)", source):
+                stems = _HARM_STEMS if m.group(1) == "favourable" else _PROMISE_STEMS
+                for stem in stems:
+                    assert not re.search(rf"\b{stem}", m.group(0).lower()), (moon, m.group(0))
+    # The new life-area text (#1978) makes no event or area claim: the table rates a house, never an area, and the
+    # ruling bars these in the new blocks only. "your 10th" would count from the Lagna, so it is barred everywhere.
+    new = _area_segment(page) + "".join(m.group(0) for m in _FOLD.finditer(page))
+    for rx in (r"\bwill\b", r"\blikely\b", r"\bexpect\w*", r"\bbrings?\b", r"\bhelps?\b", r"\bboosts?\b",
+               r"\bgood for\b", r"\bbad for\b", r"\btwo of\b", r"\bmixed\b", r"\bbalanced\b",
+               r"(?:un)?favourable (?:for|to|on)\b", r"\bprotect\w*", r"\bimprov\w*"):
+        hit = re.search(rx, _plain(new), re.I)
+        assert not hit, f"life-area text: barred wording {hit.group(0)!r}"
+    assert not re.search(r"\byour \d+\w\w\b", text, re.I), "a house counted from 'your' Lagna, not the Moon sign"
 
 
 # --------------------------------------------------------------------------- registry, links, JSON-LD

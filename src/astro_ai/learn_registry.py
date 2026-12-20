@@ -645,13 +645,16 @@ ARTICLES: tuple[Article, ...] = (
     Article(
         # #1920: the sign-first, glanceable sibling of gochar-2027 for the "rashifal 2027" query. Static
         # HTML like its sibling; every cell is pinned to the ephemeris by tests/test_rashifal_2027_claims.py,
-        # because no article-dates gate reads this file. llm_summary stays empty: 0 tokens, out of the
+        # because no article-dates gate reads this file. #1978: each sign also carries six life-area blocks
+        # (houses and slow-planet positions only, no per-area forecast). The six area names stay out of this
+        # entry on purpose: the test scans the registry text with the banned-word list and strips the exact
+        # area strings from the page only. llm_summary stays empty: 0 tokens, out of the
         # natal prompt. Do not add this slug to sade-sati's `related` while that page's analyst window is open.
         slug="rashifal-2027",
-        title="Rashifal 2027: Your Moon Sign Year at a Glance, Jupiter, Saturn and Rahu-Ketu",
-        summary="The 2027 sky read for each of the twelve Moon signs: where Saturn, Jupiter, Rahu and Ketu fall counted from your Moon, what the classical Gochara table counts those houses as, and who is in Sade Sati. Lahiri sidereal reckoning, one table.",
-        seo_title="Rashifal 2027 by Moon Sign: Sade Sati, Jupiter, Saturn",
-        seo_description="Rashifal 2027 by Moon sign on the Lahiri reckoning: where Saturn, Jupiter and Rahu-Ketu fall from each sign, who is in Sade Sati, and the Gochara verdict.",
+        title="Rashifal 2027 by life area: which house rules it, and where the slow planets are",
+        summary="The 2027 sky read for each of the twelve Moon signs: where Saturn, Jupiter, Rahu and Ketu fall counted from your Moon, what the classical Gochara table counts those houses as, who is in Sade Sati, and six life areas each read from the house the classical texts assign to it. Lahiri sidereal reckoning.",
+        seo_title="Rashifal 2027 by Moon Sign and Life Area: Sade Sati",
+        seo_description="Rashifal 2027 by Moon sign on the Lahiri reckoning: the house each slow planet is in, six life areas read from the Moon, Sade Sati and the Gochara verdict.",
         category="Concepts",
         hero_image="/static/learn/rashifal-2027/hero.svg",
         read_time="6 min",
