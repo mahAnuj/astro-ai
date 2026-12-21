@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-21T17:38:58Z",
+ "generated_at": "2026-12-21T19:16:57Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-14T17:38:58Z",
-  "end": "2026-12-21T17:38:58Z",
-  "loop_comments": 647,
-  "on_prs": 286,
+  "start": "2026-12-14T19:16:57Z",
+  "end": "2026-12-21T19:16:57Z",
+  "loop_comments": 651,
+  "on_prs": 289,
   "prs": 77,
-  "on_issues": 361,
+  "on_issues": 362,
   "issues": 93,
-  "comments_per_pr": 3.71,
-  "comments_per_issue": 3.88,
+  "comments_per_pr": 3.75,
+  "comments_per_issue": 3.89,
   "duplicates": 15,
   "duplicate_rate_pct": 2.3,
   "sent_by_kind": {
@@ -28,7 +28,7 @@
    {
     "on": "issue",
     "number": 1978,
-    "comments": 21
+    "comments": 22
    },
    {
     "on": "issue",
@@ -58,8 +58,8 @@
   }
  },
  "previous": {
-  "start": "2026-12-07T17:38:58Z",
-  "end": "2026-12-14T17:38:58Z",
+  "start": "2026-12-07T19:16:57Z",
+  "end": "2026-12-14T19:16:57Z",
   "loop_comments": 487,
   "on_prs": 226,
   "prs": 49,

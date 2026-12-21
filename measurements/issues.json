@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-21T17:30:02Z",
+  "generated_at": "2026-12-21T19:09:22Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 138,
+  "open": 139,
   "with_ask": 36,
   "by_area": {
     "UNCLASSIFIED": 47,
-    "INFRA": 13,
+    "INFRA": 14,
     "OPS": 12,
     "REDESIGN": 10,
     "SEO": 9,
@@ -30,7 +30,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 43,
+    "untyped": 44,
     "bug": 28,
     "chore": 27,
     "enhancement": 26,
@@ -38,13 +38,26 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 77,
+    "unset": 78,
     "high": 31,
     "medium": 19,
     "low": 11
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2062,
+      "title": "[INFRA] QA round launches the qa subagent async and ends its turn: PR #2056 got no verdict, queue entry dropped as 'green run left no trace'",
+      "ask": "",
+      "area": "INFRA",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-21T17:31:27Z",
+      "updated": "2026-12-21T17:31:27Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2059,
       "title": "Boundary PRs from the loop can never meet chief precondition 1: every loop-run QA round is qa:in-cycle by design (seen on #2054)",
@@ -240,7 +253,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-21T17:29:09Z",
+      "updated": "2026-12-21T17:40:19Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2306,9 +2319,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-21T17:30:02Z",
+    "generated_at": "2026-12-21T19:09:22Z",
     "window_days": 28,
-    "open_now": 138,
+    "open_now": 139,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2687,13 +2700,13 @@
       },
       {
         "date": "2026-12-21",
-        "opened": 8,
+        "opened": 9,
         "closed": 13,
-        "net": -5,
-        "open_end": 138,
+        "net": -4,
+        "open_end": 139,
         "opened_by": {
           "audit": 7,
-          "loop": 1
+          "loop": 2
         },
         "closed_by": {
           "close-on-evidence": 1,
@@ -3760,12 +3773,12 @@
         "closer": "other"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 69,
+          "merged": 70,
           "median_h": 0.7,
           "p90_h": 3.3,
           "max_h": 8.4,
@@ -3884,7 +3897,7 @@
           ]
         },
         "28d": {
-          "merged": 229,
+          "merged": 230,
           "median_h": 0.7,
           "p90_h": 4.8,
           "max_h": 160.3,
@@ -4163,7 +4176,7 @@
         },
         {
           "date": "2026-12-21",
-          "merged": 7,
+          "merged": 8,
           "median_h": 1.2,
           "max_h": 5.1
         }
@@ -4172,29 +4185,22 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 26.1,
+          "age_h": 27.7,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2056,
           "title": "security: docs off in production, security headers, self-hosted htmx, name/place caps (#20",
-          "age_h": 7.8,
-          "waiting_on": "gates / QA",
+          "age_h": 9.4,
+          "waiting_on": "merge",
           "why": null
         },
         {
           "number": 2060,
           "title": "learn: link Rashifal 2027 from gochar-2026 and sade-sati now (owner ruling, refs #1979)",
-          "age_h": 1.5,
+          "age_h": 3.2,
           "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2061,
-          "title": "/learn/rashifal-2027/: quote the classical per-house result in each life-area block, Engli",
-          "age_h": 0.1,
-          "waiting_on": "merge",
           "why": null
         }
       ]
