@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Anant Chaturdashi 2027: one thin gold vertical tick, one sunrise, and one dark rounded bar that begins before it and ends
+     after it, a span that holds a single sunrise. The bar carries nothing: no figure, no text. Purely illustrative: it states no
+     date, time or verdict. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title-ac27 desc-ac27" aria-label="Anant Chaturdashi 2027 — a dark bar lying wholly across one gold tick">
+  <title id="title-ac27">Anant Chaturdashi 2027</title>
+  <desc id="desc-ac27">One thin gold vertical tick, and one short dark rounded bar that begins before it and ends after it.</desc>
+
+  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#FAF6EF"/>
+
+  <!-- The tick -->
+  <g fill="none" stroke="#C8A44D" stroke-width="4" stroke-linecap="round">
+    <path d="M160 70L160 250"/>
+  </g>
+
+  <!-- The bar: begins left of the tick and ends right of it -->
+  <rect x="70" y="150" width="180" height="20" rx="10" ry="10" fill="#140F1C"/>
+</svg>

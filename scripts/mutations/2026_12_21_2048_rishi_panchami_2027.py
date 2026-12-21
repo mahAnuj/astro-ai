@@ -12,8 +12,9 @@ losing this slug, the corpus given a source for the festival, the hero) and name
 tests/test_rishi_panchami_2027_claims.py that must go red. Written with the page so the gate is proven able to fail, not
 assumed. The rows are the key rows per group; every test in the claims file is named by at least one.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the
-Hartalika Teej 2027 file's row now ends at this slug instead, the same hand-over slices 17 to 23 made). The
+This entry is no longer the last Article (Anant Chaturdashi 2027 is), so the LLM-path row now ends at that slug and the
+`def all_articles` anchor passed to scripts/mutations/2026_12_21_2048_anant_chaturdashi_2027.py (the same hand-over slices 17
+to 24 made). The
 festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file (#1764). The 103-article count in
 tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. No date-gate
 source was added for this page (the dates are the registry's), so there is no date-gate row here."""
@@ -80,14 +81,15 @@ _GREG = ("dates={2026: \"2026-09-14\", 2027: \"2027-09-04\", 2028: \"2028-08-23\
          "        rule=\"Bhadrapada Shukla Chaturthi\",")
 _HT_REL = ("related=(\"ganesh-chaturthi-2027\", \"onam-2027\", \"krishna-janmashtami-2027\", "
            "\"rishi-panchami-2027\"),")
-_RP_REL = "related=(\"ganesh-chaturthi-2027\", \"hartalika-teej-2027\", \"krishna-janmashtami-2027\"),"
+_RP_REL = ("related=(\"ganesh-chaturthi-2027\", \"hartalika-teej-2027\", \"krishna-janmashtami-2027\", "
+          "\"anant-chaturdashi-2027\"),")
 _FAQ1 = "against Bhadrapada Shukla Panchami. Drik Panchang lists it on this day and does not list it on the Sunday. This site's"
 _FAQ2_WIN = ("the Panchami begins a little after noon on Saturday and ends late on Sunday morning, after nearly 23 hours "
              "(computed here, not taken from Drik Panchang; another almanac may differ by a few minutes)")
 _FAQ2_TITH = ("the tithi at Saturday's sunrise is Chaturthi, at Sunday's it is Panchami, and at Monday's it is Shashti.")
 _FAQ3_A = ("tells no story of it, and does not say which of the two days to keep, because this site has no sourced statement "
            "of any of these. The date is Drik Panchang's for New Delhi, and the Panchami")
-_RP_TAIL = "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles"
+_RP_TAIL = ("        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"anant-chaturdashi-2027\"")
 
 
 def _add(tail: str, test: str) -> tuple[str, str, str]:
@@ -267,13 +269,20 @@ MUTATIONS = [
          "with no clock time and no window for any rite.\",\n        seo_title=\"Rishi",
          "with the rite at 12:30 IST.\",\n        seo_title=\"Rishi", _HYG),
     ("#2048 rishi-panchami-2027: the registry entry's related slugs gain the vivah page", _R, _RP_REL,
-         "related=(\"ganesh-chaturthi-2027\", \"hartalika-teej-2027\", \"krishna-janmashtami-2027\", \"vivah-muhurat-2027\"),", _HYG),
+         "related=(\"ganesh-chaturthi-2027\", \"hartalika-teej-2027\", \"krishna-janmashtami-2027\", "
+         "\"anant-chaturdashi-2027\", \"vivah-muhurat-2027\"),", _HYG),
     ("#2048 rishi-panchami-2027: the registry entry's related slugs lose Hartalika Teej", _R, _RP_REL,
-         "related=(\"ganesh-chaturthi-2027\", \"krishna-janmashtami-2027\"),", _HYG),
+         "related=(\"ganesh-chaturthi-2027\", \"krishna-janmashtami-2027\", \"anant-chaturdashi-2027\"),", _HYG),
     ("#2048 rishi-panchami-2027: the registry entry's hero path changes", _R, "hero_image=\"/static/learn/rishi-panchami-2027/hero.svg\",",
          "hero_image=\"/static/learn/dussehra-2027/hero.svg\",", _HYG),
     ("#2048 rishi-panchami-2027: the registry entry opens the LLM path with a summary", _R, _RP_TAIL,
-         "        llm_summary=\"Keypoints:\\n• Rishi Panchami 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles", _HYG),
+         "        llm_summary=\"Keypoints:\\n• Rishi Panchami 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n"
+         "        slug=\"anant-chaturdashi-2027\"", _HYG),
+    ("#2048 rishi-panchami-2027: the registry entry's related slugs lose anant-chaturdashi-2027", _R, _RP_REL,
+         "related=(\"ganesh-chaturthi-2027\", \"hartalika-teej-2027\", \"krishna-janmashtami-2027\"),", _HYG),
+    ("#2048 rishi-panchami-2027: the registry entry's related slugs gain anant-chaturdashi-2027 twice", _R, _RP_REL,
+         "related=(\"ganesh-chaturthi-2027\", \"hartalika-teej-2027\", \"krishna-janmashtami-2027\", "
+         "\"anant-chaturdashi-2027\", \"anant-chaturdashi-2027\"),", _HYG),
     ("#2048 rishi-panchami-2027: rendering the article calls storage", _RT,
          "    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",",
          "    from astro_ai import storage\n    storage.get(\"x\")\n    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",", _LLM),

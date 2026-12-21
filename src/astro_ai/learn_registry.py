@@ -4012,7 +4012,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/rishi-panchami-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("ganesh-chaturthi-2027", "hartalika-teej-2027", "krishna-janmashtami-2027"),
+        related=("ganesh-chaturthi-2027", "hartalika-teej-2027", "krishna-janmashtami-2027", "anant-chaturdashi-2027"),
         faqs=(
             {
                 "q": "When is Rishi Panchami in 2027?",
@@ -4025,6 +4025,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It gives no clock time and no time window for any rite, says nothing of what the day is good for or what keeping it achieves, tells no story of it, and does not say which of the two days to keep, because this site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Panchami start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="anant-chaturdashi-2027",
+        title="Anant Chaturdashi 2027: Date and How It Is Reckoned",
+        summary="Anant Chaturdashi 2027 is on Tuesday, 14 September 2027 (Drik Panchang, New Delhi), against Bhadrapada Shukla Chaturdashi. This page states the date, how it is reckoned, and which day the Chaturdashi belongs to, with no clock time and no window for any rite.",
+        seo_title="Anant Chaturdashi 2027: Date, 14 September",
+        seo_description="Anant Chaturdashi 2027 is on Tuesday, 14 September (Drik Panchang, New Delhi), against Bhadrapada Shukla Chaturdashi. Why sunrise points to the same day.",
+        category="Life Questions",
+        hero_image="/static/learn/anant-chaturdashi-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("ganesh-chaturthi-2027", "onam-2027", "rishi-panchami-2027"),
+        faqs=(
+            {
+                "q": "When is Anant Chaturdashi in 2027?",
+                "a": "Anant Chaturdashi 2027 is on Tuesday, 14 September 2027, as listed by Drik Panchang for New Delhi, against Bhadrapada Shukla Chaturdashi. Drik Panchang also lists Ganesh Visarjan on this day. This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
+            },
+            {
+                "q": "Why does the sunrise rule give the same day for Anant Chaturdashi 2027?",
+                "a": "A tithi belongs to the day on which it is running at sunrise. By this site's ephemeris the Chaturdashi begins a little after midnight at the start of Tuesday and ends in the small hours of Wednesday, after more than 26 hours (computed here, not taken from Drik Panchang; another almanac may differ by a few minutes), so exactly one sunrise falls within it, Tuesday's: the tithi at Monday's sunrise is Trayodashi, at Tuesday's it is Chaturdashi, and at Wednesday's it is Purnima. That gives the same Tuesday that Drik Panchang lists.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time and no time window for any rite, says nothing of what the day is good for or what keeping it achieves, tells no story of it, and does not describe Ganesh Visarjan beyond the date Drik Panchang lists for it, because this site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Chaturdashi start and end are this site's own computation, given in words.",
             },
         ),
         llm_summary="",
