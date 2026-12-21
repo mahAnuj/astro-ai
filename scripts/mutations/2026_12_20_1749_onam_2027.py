@@ -15,10 +15,11 @@ the hero) and names the test in tests/test_onam_2027_claims.py that must go red.
 proven able to fail, not assumed. The rows are the key rows per group; every test in the claims file is named by at
 least one.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the
-Dussehra 2027 file's row now ends at this slug instead, the same hand-over slices 17 to 21 made). The
-festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file (#1764). The 101-article count
-in tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. No date-gate
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Hartalika Teej
+2027 entry (slice 23) now follows it and owns that anchor, so this row ends at that slug instead (the same hand-over
+slices 17 to 22 made; the Dussehra 2027 file's row ends at this slug). The
+festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file (#1764). The article count
+(101 when this slice landed) in tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. No date-gate
 source was added for this page (one date, the registry's), so there is no date-gate row here."""
 
 _T = "src/astro_ai/templates/learn/onam-2027.html"
@@ -72,12 +73,13 @@ _HERO_BAR = "  <rect x=\"100\" y=\"150\" width=\"120\" height=\"20\" rx=\"10\" r
 _REG_DATES = ("dates={2026: \"2026-08-26\", 2027: \"2027-09-12\", 2028: \"2028-09-01\"},\n"
               "        rule=\"Thiruvonam nakshatra with the Sun in Simha (Chingam, Malayalam solar month)\",")
 _DS_REL = "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\"),"
-_ON_REL = "related=(\"dussehra-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\"),"
+_ON_REL = ("related=(\"dussehra-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", "
+           "\"hartalika-teej-2027\"),")
 _FAQ1_RULE = "which prints the rule as \\u201cSun in Simha & Shravana Nakshatra\\u201d. This page follows that rule"
 _FAQ2_WIN = ("This site's ephemeris reads Shravana as beginning in the small hours of Sunday morning and ending early on "
              "Monday morning (computed here")
 _FAQ3_A = "No clock time, no window for any rite, and no word on what the day is good for; no story and no custom of the day"
-_ON_TAIL = "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles"
+_ON_TAIL = "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"hartalika-teej-2027\""
 
 
 def _add(tail: str, test: str) -> tuple[str, str, str]:
@@ -274,8 +276,8 @@ MUTATIONS = [
          "ending early on Monday morning (computed here", "ending early on Tuesday morning (computed here", _FAQ),
     ("#1749 onam-2027: the registry entry's FAQ 2 prints Monday's sunrise", _R, _FAQ2_WIN,
          _FAQ2_WIN.replace("Monday morning (computed", "Monday morning, before sunrise (computed"), _RECK),
-    ("#1749 onam-2027: the registry entry's FAQ 2 drops the disclosure", _R, "(computed here, not taken from Drik Panchang; another almanac may differ by a few minutes)",
-         "", _FAQ),
+    ("#1749 onam-2027: the registry entry's FAQ 2 drops the disclosure", _R, "Monday morning (computed here, not taken from Drik Panchang; another almanac may differ by a few minutes)",
+         "Monday morning", _FAQ),
     ("#1749 onam-2027: the registry entry's FAQ 2 claims a rule of its own", _R, "chooses the day by no rule of its own.", "chooses the day by a rule of its own.", _FAQ),
     ("#1749 onam-2027: the registry entry's FAQ 2 names Kerala", _R, "in the sidereal (Lahiri) zodiac.", "in the sidereal (Lahiri) zodiac, as Kerala does.", _FAQ),
     ("#1749 onam-2027: the registry entry's FAQ 3 tells the story", _R, _FAQ3_A, _FAQ3_A.replace("no story and no custom", "the story and the custom"), _FAQ),
@@ -289,13 +291,14 @@ MUTATIONS = [
     ("#1749 onam-2027: the registry entry's summary gains a rite time", _R, "with no clock time and no window for any rite.\",\n        seo_title=\"Onam 2027",
          "with the rite at 06:04 IST.\",\n        seo_title=\"Onam 2027", _HYG),
     ("#1749 onam-2027: the registry entry's related slugs lose Dussehra", _R, _ON_REL,
-         "related=(\"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\"),", _HYG),
+         "related=(\"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"hartalika-teej-2027\"),", _HYG),
     ("#1749 onam-2027: the registry entry's related slugs gain Ganga Dussehra", _R, _ON_REL,
-         "related=(\"dussehra-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"ganga-dussehra-2027\"),", _HYG),
+         "related=(\"dussehra-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"hartalika-teej-2027\", "
+         "\"ganga-dussehra-2027\"),", _HYG),
     ("#1749 onam-2027: the registry entry's hero path changes", _R, "hero_image=\"/static/learn/onam-2027/hero.svg\",",
          "hero_image=\"/static/learn/dussehra-2027/hero.svg\",", _HYG),
     ("#1749 onam-2027: the registry entry opens the LLM path with a summary", _R, _ON_TAIL,
-         "        llm_summary=\"Keypoints:\\n• Onam 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles", _HYG),
+         "        llm_summary=\"Keypoints:\\n• Onam 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"hartalika-teej-2027\"", _HYG),
     ("#1749 onam-2027: rendering the article calls storage", _RT,
          "    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",",
          "    from astro_ai import storage\n    storage.get(\"x\")\n    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",", _LLM),
