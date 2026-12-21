@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-21T19:17:09Z)
+# Lessons — last 30 days (generated 2026-12-21T20:57:38Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -18,7 +18,7 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-16 stand-down comments; reasons: already delivered 11, other 2, needs the owner 2, fails the evidence check 1
+17 stand-down comments; reasons: already delivered 11, other 3, needs the owner 2, fails the evidence check 1
 - #1979: 4 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.

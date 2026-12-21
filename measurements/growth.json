@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-21T19:10:07Z",
+ "generated_at": "2026-12-21T20:50:49Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-22",
  "today": {
-  "growth": 0,
+  "growth": 1,
   "other": 0,
   "exempt": 0,
-  "share": null
+  "share": 1.0
  },
  "this_week": {
-  "growth": 9,
+  "growth": 10,
   "other": 3,
   "exempt": 0,
-  "share": 0.75
+  "share": 0.769
  },
  "this_month": {
-  "growth": 88,
+  "growth": 89,
   "other": 122,
   "exempt": 19,
-  "share": 0.419
+  "share": 0.422
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,28 @@
   },
   {
    "date": "2026-12-22",
-   "growth": 0,
+   "growth": 1,
    "other": 0,
    "exempt": 0,
-   "share": null
+   "share": 1.0
   }
  ],
  "cycles": [
+  {
+   "run": 50887616267,
+   "started": "2026-12-21T20:05:38Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2065,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 50847900180,
    "started": "2026-12-21T16:36:26Z",
@@ -577,21 +592,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 50508984996,
-   "started": "2026-12-19T16:07:30Z",
-   "issue": 1993,
-   "title": "QA follow-up: minor items from PR #1977",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1999,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -984,15 +984,16 @@
   "ga4_new_users_28d": 1073,
   "ga4_sessions_28d": 1275,
   "objective_top5": 1,
-  "growth_share_week": 0.75,
-  "growth_share_month": 0.419
+  "growth_share_today": 1.0,
+  "growth_share_week": 0.769,
+  "growth_share_month": 0.422
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-22",
-   "progress": null,
-   "detail": "0 of 0 cycles on growth, target 60%",
+   "progress": 1.0,
+   "detail": "1 of 1 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1009,7 +1010,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.75,
+     "current": 0.769,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

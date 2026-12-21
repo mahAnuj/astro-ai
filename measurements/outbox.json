@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-21T19:16:57Z",
+ "generated_at": "2026-12-21T20:57:29Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-14T19:16:57Z",
-  "end": "2026-12-21T19:16:57Z",
-  "loop_comments": 651,
-  "on_prs": 289,
-  "prs": 77,
-  "on_issues": 362,
+  "start": "2026-12-14T20:57:29Z",
+  "end": "2026-12-21T20:57:29Z",
+  "loop_comments": 646,
+  "on_prs": 286,
+  "prs": 76,
+  "on_issues": 360,
   "issues": 93,
-  "comments_per_pr": 3.75,
-  "comments_per_issue": 3.89,
-  "duplicates": 15,
-  "duplicate_rate_pct": 2.3,
+  "comments_per_pr": 3.76,
+  "comments_per_issue": 3.87,
+  "duplicates": 14,
+  "duplicate_rate_pct": 2.2,
   "sent_by_kind": {
    "growth-goals": 2,
    "ops-finding": 23
@@ -22,13 +22,13 @@
   "top_threads": [
    {
     "on": "issue",
-    "number": 1749,
+    "number": 1978,
     "comments": 22
    },
    {
     "on": "issue",
-    "number": 1978,
-    "comments": 22
+    "number": 1749,
+    "comments": 20
    },
    {
     "on": "issue",
@@ -47,7 +47,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 77,
+   "prs": 76,
    "owner_commented": 1,
    "pct": 1
   },
@@ -58,17 +58,17 @@
   }
  },
  "previous": {
-  "start": "2026-12-07T19:16:57Z",
-  "end": "2026-12-14T19:16:57Z",
-  "loop_comments": 487,
-  "on_prs": 226,
-  "prs": 49,
-  "on_issues": 261,
+  "start": "2026-12-07T20:57:29Z",
+  "end": "2026-12-14T20:57:29Z",
+  "loop_comments": 494,
+  "on_prs": 232,
+  "prs": 50,
+  "on_issues": 262,
   "issues": 71,
-  "comments_per_pr": 4.61,
-  "comments_per_issue": 3.68,
-  "duplicates": 14,
-  "duplicate_rate_pct": 2.9,
+  "comments_per_pr": 4.64,
+  "comments_per_issue": 3.69,
+  "duplicates": 15,
+  "duplicate_rate_pct": 3.0,
   "sent_by_kind": {
    "growth-goals": 2,
    "ops-finding": 26,
@@ -79,7 +79,7 @@
    {
     "on": "issue",
     "number": 1749,
-    "comments": 61
+    "comments": 63
    },
    {
     "on": "pr",
@@ -103,7 +103,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 49,
+   "prs": 50,
    "owner_commented": 1,
    "pct": 2
   }
