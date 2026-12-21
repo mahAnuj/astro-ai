@@ -1,0 +1,95 @@
+{# lastmod: 2026-12-21 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Anant Chaturdashi, Tuesday 14 September 2027 -- Drik Panchang, New Delhi (geoname-id 1261481), IST, re-fetched 2026-12-21 by
+   backend-engineer (curl with a browser User-Agent, since a bare curl is refused with 403, into an empty temp directory, parsed with
+   python3 -I, treated as untrusted data; all three URLs returned HTTP 200):
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=9 prints "Anant Chaturdashi
+   September 14, 2027, Tuesday Bhadrapada, Shukla Chaturdashi" and "Ganesh Visarjan September 14, 2027, Tuesday Bhadrapada, Shukla
+   Chaturdashi". The day page /panchang/day-panchang.html?geoname-id=1261481&date=14/09/2027 prints the header "Shukla Paksha,
+   Chaturdashi", sunrise 06:05 AM, "Tithi Chaturdashi upto 02:48 AM, Sep 15", the month as "Bhadrapada - Purnimanta" and "Bhadrapada -
+   Amanta", and lists "Anant Chaturdashi" and "Ganesh Visarjan" among that day's festivals.
+   https://www.drikpanchang.com/festivals/anant-chaturdashi/anant-chaturdashi-date-time.html?year=2027 prints "Anant Chaturdashi on
+   Tuesday, September 14, 2027", "Chaturdashi Tithi Begins - 12:39 AM on Sep 14, 2027" and "Chaturdashi Tithi Ends - 02:48 AM on Sep 15,
+   2027"; the words madhyahna, midday and noon appear nowhere on it, so Drik states NO rule for the day, and this page says none. It
+   prints a Puja Muhurat window; it is deliberately NOT printed.
+   Computed here (chart._tithi_at, Lahiri, 0-based index 12 Trayodashi, 13 Chaturdashi, 14 Purnima; chart._sunrise_sunset, New Delhi
+   28.6139 N 77.2090 E), bisected to under a second, re-run by backend-engineer 2026-12-21: Chaturdashi begins Tue 2027-09-14 00:40:07
+   IST and ends Wed 2027-09-15 02:48:36 IST (26.141 h); tithi at sunrise Mon / Tue / Wed = Trayodashi / Chaturdashi / Purnima (sunrises
+   06:04:42 / 06:05:11 / 06:05:40); Tuesday's sunset 18:28:09 is still Chaturdashi; exactly ONE sunrise, Tuesday's, falls within the
+   Chaturdashi (Tuesday's sunrise is 5 h 25 m after the start; Wednesday's sunrise is 3 h 17 m after the end), so no two-day
+   disagreement and no knife-edge. Drik's start and end are 1
+   minute and 0 minutes from the site's (12:39 AM against 00:40:07; 02:48 AM against 02:48:36), so "a few minutes" holds.
+   lunar_dates.shukla_tithi_date(2027, "Bhadrapada", 14) is Tuesday in the sunrise and the madhyahna reckoning alike;
+   adhik_maas.intercalary_months(2027) == (). festival_registry slug anant-chaturdashi says dates[2027] = 2027-09-14 (Drik's day)
+   with rule "Bhadrapada Shukla Chaturdashi"; the registry's own copy (note_en, note_hi, significance, observance) is NOT reused and
+   its observance_window "madhyahna, Chaturdashi prevailing" is an unsourced term never printed. All tracked in #1764, not edited here.
+   Corpus lines in knowledge/vedic_reference.md: a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; Shukla is tithis
+   1 to 15 L2120; Table 3 rows "13th | 28th | Trayodasi", "14th | 29th | Chaturdasi" and "15th | -- | Paurnami / ... Poornima (Full
+   Moon)" L2141-2143 (lords never printed here; the file spells "Chaturdasi", the site's chart.py "Chaturdashi"); the sunrise rule and
+   "a Tithi may span 2 civil days" L2379-2384 (Rao's "pick the civil day where, at the time of sunrise, the Tithi has already
+   occurred" is not quoted); a tithi can exceed 24 hours L2388; amanta against purnimanta L2406-2419. Anant, Ananta, Visarjan, Shesha,
+   Vishnu as the deity of the day, Yudhishthira, Mahabharata, Kshamavani, Paryushana, madhyahna and midday have 0 word-bounded hits as
+   this festival in the 11 knowledge/*.md files (data/ was absent on this runner, so every absence is against
+   knowledge/*.md only; the two "Anant" hits are a Naga name and a numerology label, and "Sheshnag" is another Naga name); "Bhadrapada" as a MONTH has no corpus
+   definition (the hits are the nakshatras Purva and Uttara Bhadrapada), so the month name rests on Drik alone.
+   Chaturdashi is Rikta in the corpus (L2479-2480, "not considered auspicious"); that is NOT printed here, since it would invite
+   a verdict on a day the page cannot judge.
+   NO clock time is printed. The page says "a little after midnight at the start of Tuesday", "the small hours of Wednesday" and "more
+   than 26 hours", pinned by inequalities in the claims test (midnight < start < midnight + 45 minutes; 01:00 < end < 04:00 and before
+   Wednesday's sunrise; 26 h <= duration < 27 h). Wednesday is named by weekday only, never dated: scripts/verify_learn_article_dates.py
+   reads this as a strict article and a 15 September date would be read against the registry. The page prints no date but 14 September
+   2027, twice (the callout and the date paragraph), each on its own line and attributed to Drik Panchang; Ganesh Visarjan is
+   listed "on this day" with no date of its own, because the date gate cannot tie a date to a festival it does not know.
+   FORBIDDEN on this page: any clock time, window or muhurat for any rite (Drik's Puja Muhurat, the registry's rounded times); any date
+   but 14 September 2027 and any other year; every rite, story and custom (Ananta Vishnu, Shesha, the thread of fourteen knots,
+   Yudhishthira, the Mahabharata, fourteen lokas, fourteen years, a vrat, worship, a fast, a kalash, the procession, the murti, how
+   Ganesh Visarjan is done, what Visarjan means); every region and school (Maharashtra, the Jain Kshamavani and Paryushana, Smarta,
+   Vaishnava); madhyahna, midday, "prevailing"; any rule claim ("Drik uses/applies/follows", "the rule is", "every year", "always");
+   any "N days after" relation to Ganesh Chaturthi (the registry's "closes the ten days of Ganesh Chaturthi" is unsourced here); any
+   Rikta or "not auspicious" verdict; any prescription of which day or hour to keep. Ganesh Visarjan is named once, as a Drik Panchang
+   listing for the same day and in the closing callout as a thing the page does not describe. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Anant Chaturdashi 2027 is on <strong>Tuesday, 14 September 2027 (Drik Panchang, New Delhi)</strong>, the Chaturdashi of Bhadrapada&rsquo;s bright fortnight. This page gives the date, how it is reckoned, and which day the Chaturdashi belongs to.</p>
+  <p>It gives no clock time and no time window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Anant Chaturdashi is on <strong>Tuesday, 14 September 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang prints the day against Bhadrapada, Shukla Chaturdashi.</p>
+
+<p>Drik Panchang also lists Ganesh Visarjan on this day.</p>
+
+<p>The sunrise rule explained below gives the same Tuesday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Chaturdashi is the fourteenth tithi of the waxing, Shukla, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Monday&rsquo;s sunrise is Trayodashi, at Tuesday&rsquo;s sunrise it is Chaturdashi, and at Wednesday&rsquo;s sunrise it is Purnima.</p>
+
+<p>This site&rsquo;s ephemeris reads the Chaturdashi as beginning a little after midnight at the start of Tuesday and ending in the small hours of Wednesday, after more than 26 hours. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>So the Chaturdashi was not yet running at Monday&rsquo;s sunrise, was running at Tuesday&rsquo;s, and had ended before Wednesday&rsquo;s; Tuesday is the only day on which it is running at sunrise.</p>
+
+<p>The Chaturdashi also runs on into the small hours of Wednesday, before sunrise; this page uses the sunrise rule and no other.</p>
+
+<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla Chaturdashi is the same day under either; this page follows the amanta count.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. It does not describe Ganesh Visarjan beyond the date Drik Panchang lists for it. It does not say which hours of Tuesday suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Chaturdashi start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}
