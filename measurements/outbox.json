@@ -1,29 +1,29 @@
 {
- "generated_at": "2026-12-21T00:53:34Z",
+ "generated_at": "2026-12-21T03:44:54Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-14T00:53:34Z",
-  "end": "2026-12-21T00:53:34Z",
+  "start": "2026-12-14T03:44:54Z",
+  "end": "2026-12-21T03:44:54Z",
   "loop_comments": 627,
-  "on_prs": 262,
-  "prs": 73,
-  "on_issues": 365,
-  "issues": 95,
-  "comments_per_pr": 3.59,
-  "comments_per_issue": 3.84,
-  "duplicates": 13,
-  "duplicate_rate_pct": 2.1,
+  "on_prs": 263,
+  "prs": 72,
+  "on_issues": 364,
+  "issues": 94,
+  "comments_per_pr": 3.65,
+  "comments_per_issue": 3.87,
+  "duplicates": 12,
+  "duplicate_rate_pct": 1.9,
   "sent_by_kind": {
    "growth-goals": 4,
-   "ops-finding": 25
+   "ops-finding": 24
   },
-  "via_outbox": 29,
+  "via_outbox": 28,
   "top_threads": [
    {
     "on": "issue",
     "number": 1749,
-    "comments": 26
+    "comments": 28
    },
    {
     "on": "issue",
@@ -47,7 +47,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 73,
+   "prs": 72,
    "owner_commented": 1,
    "pct": 1
   },
@@ -58,22 +58,22 @@
   }
  },
  "previous": {
-  "start": "2026-12-07T00:53:34Z",
-  "end": "2026-12-14T00:53:34Z",
-  "loop_comments": 457,
-  "on_prs": 210,
+  "start": "2026-12-07T03:44:54Z",
+  "end": "2026-12-14T03:44:54Z",
+  "loop_comments": 462,
+  "on_prs": 212,
   "prs": 46,
-  "on_issues": 247,
-  "issues": 72,
-  "comments_per_pr": 4.57,
-  "comments_per_issue": 3.43,
-  "duplicates": 12,
-  "duplicate_rate_pct": 2.6,
+  "on_issues": 250,
+  "issues": 70,
+  "comments_per_pr": 4.61,
+  "comments_per_issue": 3.57,
+  "duplicates": 13,
+  "duplicate_rate_pct": 2.8,
   "sent_by_kind": {
-   "ops-finding": 25,
+   "ops-finding": 26,
    "ops-finding-issue": 1
   },
-  "via_outbox": 26,
+  "via_outbox": 27,
   "top_threads": [
    {
     "on": "issue",
@@ -92,12 +92,12 @@
    },
    {
     "on": "pr",
-    "number": 1780,
-    "comments": 10
+    "number": 1819,
+    "comments": 11
    },
    {
     "on": "pr",
-    "number": 1799,
+    "number": 1780,
     "comments": 10
    }
   ],
