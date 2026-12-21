@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-21T00:53:43Z)
+# Lessons — last 30 days (generated 2026-12-21T03:45:03Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -18,7 +18,7 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-14 stand-down comments; reasons: already delivered 10, other 2, fails the evidence check 1, needs the owner 1
+15 stand-down comments; reasons: already delivered 10, other 2, needs the owner 2, fails the evidence check 1
 - #1979: 3 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
@@ -33,7 +33,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 2, MET 14, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIAL 1, PENDING 23
+counts: HIT 2, INCONCLUSIVE 2, MET 13, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIAL 1, PENDING 22
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -61,8 +61,6 @@ counts: HIT 2, INCONCLUSIVE 2, MET 14, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIA
 - #1217: MET — MET
 - #1226: OTHER — cannot be scored as written
 - #1229: PARTIAL — PARTIAL
-- #1277: MET — MET
-- #1322: PENDING — pending — scoreable from 2026-12-22
 - #1325: PENDING — pending — scoreable from 2026-12-22
 - #1336: PENDING — pending — scoreable from 2026-12-22
 - #1400: OTHER — delivered; re-crawl of the ten largest pages is 6 of 10 on the 2026-11-26 capture

@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-21T00:47:40Z",
+ "generated_at": "2026-12-21T03:38:56Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-21",
  "today": {
-  "growth": 2,
-  "other": 2,
+  "growth": 3,
+  "other": 3,
   "exempt": 0,
   "share": 0.5
  },
  "this_week": {
-  "growth": 2,
-  "other": 2,
+  "growth": 3,
+  "other": 3,
   "exempt": 0,
   "share": 0.5
  },
  "this_month": {
-  "growth": 81,
-  "other": 121,
+  "growth": 82,
+  "other": 122,
   "exempt": 19,
-  "share": 0.401
+  "share": 0.402
  },
  "must_pick_growth": true,
  "days": [
@@ -116,24 +116,49 @@
   },
   {
    "date": "2026-12-21",
-   "growth": 2,
-   "other": 2,
+   "growth": 3,
+   "other": 3,
    "exempt": 0,
    "share": 0.5
   }
  ],
  "cycles": [
   {
+   "run": 50710445483,
+   "started": "2026-12-21T01:53:27Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2046,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 50701758220,
+   "started": "2026-12-21T00:34:50Z",
+   "issue": 2038,
+   "title": "QA follow-up: minor items from PR #2036",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2042,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
    "run": 50700982784,
    "started": "2026-12-21T00:27:50Z",
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2041,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50686524908,
@@ -141,14 +166,9 @@
    "issue": 2038,
    "title": "QA follow-up: minor items from PR #2036",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2042,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50679774360,
@@ -156,14 +176,9 @@
    "issue": 1749,
    "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2041,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 50666330983,
@@ -587,32 +602,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 50473945112,
-   "started": "2026-12-19T10:02:48Z",
-   "issue": 1910,
-   "title": "QA follow-up: minor items from PR #1908",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1990,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "dev-lead": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50468001892,
-   "started": "2026-12-19T08:58:00Z",
-   "issue": 1987,
-   "title": "verify_panchang_angas and verify_token_budget call live Nominatim: unrelated PRs go red on geocoder errors",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1988,
-   "agents": null
   }
  ],
  "goals": {
@@ -999,28 +988,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 609,
-  "gsc_impressions_28d": 46626,
-  "ga4_users_28d": 1097,
-  "ga4_new_users_28d": 1041,
-  "ga4_sessions_28d": 1249,
+  "gsc_clicks_28d": 610,
+  "gsc_impressions_28d": 47152,
+  "ga4_users_28d": 1128,
+  "ga4_new_users_28d": 1073,
+  "ga4_sessions_28d": 1275,
   "objective_top5": 1,
   "growth_share_today": 0.5,
   "growth_share_week": 0.5,
-  "growth_share_month": 0.401
+  "growth_share_month": 0.402
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-21",
    "progress": 0.833,
-   "detail": "2 of 4 cycles on growth, target 60%",
+   "detail": "3 of 6 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W52",
-   "progress": 0.01,
+   "progress": 0.169,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1046,8 +1035,8 @@
       1636,
       1978
      ],
-     "current": 609,
-     "progress": 0.0,
+     "current": 610,
+     "progress": 0.032,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1062,8 +1051,8 @@
       1978,
       1979
      ],
-     "current": 46626,
-     "progress": 0.0,
+     "current": 47152,
+     "progress": 0.222,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1077,8 +1066,8 @@
       1978,
       1979
      ],
-     "current": 1041,
-     "progress": 0.0,
+     "current": 1073,
+     "progress": 0.542,
      "basis": "ga4_new_users_28d"
     },
     {
@@ -1115,7 +1104,7 @@
       1635,
       1600
      ],
-     "current": 609,
+     "current": 610,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -1131,7 +1120,7 @@
       1714,
       1065
      ],
-     "current": 46626,
+     "current": 47152,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -1146,7 +1135,7 @@
       1638,
       1107
      ],
-     "current": 1041,
+     "current": 1073,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     },
@@ -1200,7 +1189,7 @@
       1071,
       1072
      ],
-     "current": 609,
+     "current": 610,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -1212,7 +1201,7 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 1041,
+     "current": 1073,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     }
@@ -1226,8 +1215,8 @@
    "queries": [
     {
      "query": "rashifal",
-     "impressions": 928,
-     "position": 26.0
+     "impressions": 1042,
+     "position": 25.9
     },
     {
      "query": "aaj ka rashifal",
@@ -1237,42 +1226,42 @@
     {
      "query": "jupiter in 10th house",
      "impressions": 322,
-     "position": 7.8
-    },
-    {
-     "query": "today rashifal",
-     "impressions": 167,
-     "position": 32.1
-    },
-    {
-     "query": "guru in 10th house",
-     "impressions": 125,
      "position": 8.0
     },
     {
-     "query": "rahu mahadasha ketu antardasha",
-     "impressions": 124,
-     "position": 8.5
+     "query": "today rashifal",
+     "impressions": 190,
+     "position": 32.1
     },
     {
      "query": "rashifal today",
-     "impressions": 112,
-     "position": 26.0
+     "impressions": 139,
+     "position": 26.7
+    },
+    {
+     "query": "rahu mahadasha ketu antardasha",
+     "impressions": 131,
+     "position": 8.4
     },
     {
      "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 107,
-     "position": 37.9
+     "impressions": 125,
+     "position": 37.4
     },
     {
-     "query": "yes",
-     "impressions": 104,
-     "position": 3.5
+     "query": "guru in 10th house",
+     "impressions": 123,
+     "position": 7.9
     },
     {
      "query": "7th house lord saturn in 12th house spouse",
-     "impressions": 100,
+     "impressions": 108,
      "position": 8.4
+    },
+    {
+     "query": "yes",
+     "impressions": 102,
+     "position": 3.5
     }
    ],
    "goals": []
