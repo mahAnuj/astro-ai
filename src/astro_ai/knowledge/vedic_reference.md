@@ -3145,7 +3145,7 @@ contributes nothing to §29 and should not be re-searched for it.*
 
 ## Appendix — §2A-quater, appended here so no existing line number moves
 
-*Placed at the end of the file deliberately. Measured on this tree: 185 test files read this file, **22 of them pin bare numeric line indices** into it (61 occurrences, highest `ref[2405]`), via `grep -rl vedic_reference tests/ | xargs grep -ohE '\[[0-9]{3,4}\]'`. Templates, tests and comments also cite this
+*Placed at the end of the file deliberately. Measured on this tree: **93 files under `tests/` name this file (92 of them `.py`), and 22 pin bare numeric line indices** into it (61 occurrences, highest `ref[2405]`), via `grep -rl vedic_reference tests/ --exclude-dir=__pycache__`. `--exclude-dir=__pycache__` is not optional: without it the same grep answers 185, because every `.py` is counted twice over its compiled `.pyc`. An earlier draft of this line published 185 and the command that produced it, which is how the error was caught. Templates, tests and comments also cite this
 file by line number (`L2123-2147` and the like), so a block inserted beside §2A shifts every one of them
 (measured on PR #2054: 4 tests red). It belongs to §2A; the pointer under the §2A table says so.*
 
