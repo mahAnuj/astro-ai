@@ -1,13 +1,16 @@
-{# lastmod: 2026-12-20 #}
+{# lastmod: 2026-12-21 #}
 {% extends "learn_article_base.html" %}
 
 {% block article_body %}
 
 {# #1920, #1978. The table rows, the twelve sections (each with its closed fold of six life areas) and the life-area key below
-   are the output of `uv run python tests/test_rashifal_2027_claims.py` (rows and sections run 2026-12-16, the fold and key
-   2026-12-20; swisseph 2.10.03, Lahiri sidereal, IST). Do not edit a cell or a date by hand: re-run the emitter and paste,
-   then run that test file, which recomputes every house, verdict and date from the ephemeris. The h2 and its three
-   paragraphs above the key are typed by hand and pinned word for word by the same test file.
+   are the output of `uv run python tests/test_rashifal_2027_claims.py` (rows run 2026-12-16, the fold and key 2026-12-20,
+   the sections again 2026-12-21 for the Raman frames; swisseph 2.10.03, Lahiri sidereal, IST). Do not edit a cell, a date
+   or a frame by hand: re-run the emitter and paste, then run that test file, which recomputes every house, verdict and
+   date from the ephemeris and every frame's quote from knowledge/vedic_reference.md section 2A-quater. Each frame is one
+   bare <p> AFTER a block's first <p>, never inside it (the Hindi subset test parses only that first paragraph). The h2,
+   its intro paragraph, the Rahu/Ketu declaration and the other paragraphs above the key are typed by hand (wording
+   approved by astro-auditor, 2026-12-21) and pinned word for word by the same test file.
    The Moon-sign column header and the twelve row `th` also carry `sticky left-0 bg-bhagya-cream` (#1969), which the emitter does not
    print, so a re-paste of TABLE ROWS must re-apply them (and the mobile swipe cue above the table). Re-pasting SECTIONS and
    AREA KEY needs no hand edit. The twelve `<h3 id="aries" ...>` ids (#1979) are emitter output; the jump-list <nav> above the
@@ -132,7 +135,9 @@
 
 <h2>Six life areas, read from the Moon sign</h2>
 
-<p>Each area is read from the house or houses the classical texts assign to it, counted from your Moon sign, not from the Lagna in a kundli. Under each we say which of Saturn, Jupiter, Rahu and Ketu is in that house in 2027, the date it changes, and how the classical Gochara table rates that position. The table rates the position of the planet, not the area, and does not describe events.</p>
+<p>Each area is read from the house or houses the classical texts assign to it, counted from your Moon sign, not from the Lagna in a kundli. Under each we say which of Saturn, Jupiter, Rahu and Ketu is in that house in 2027, the date it changes, and how the classical Gochara table rates that position. The table rates the position of the planet, not the area, and the rating itself describes no event. Where one of the four planets is in that house, we also quote the classical text's own words for that planet in that house, with no reading of ours added. Those quoted results are the text's general statements about a planet in a house, not a forecast of what happens to you or to the area.</p>
+
+<p>This page uses the classical text's single list for Rahu and Ketu together. Another text reads Ketu like Mars; the Ketu wording here follows the first text only.</p>
 
 <p>The natal chart and the dasha come first, and this page uses only the Moon sign. Only Saturn, Jupiter, Rahu and Ketu are tracked: the classical table also rates the other five planets, which are not used here.</p>
 
@@ -161,16 +166,23 @@
 <p class="text-sm text-bhagya-muted">Each verdict below is the classical table's rating of a planet's house, not a statement about the area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Career (10th and 6th from the Moon sign)</h4>
 <p>For Aries Moons, Jupiter is in the 6th house from 26 November. Rahu is in the 10th house all year. Saturn and Ketu are in neither the 10th nor the 6th in 2027. The classical Gochara table counts Jupiter as unfavourable in the 6th house (from 26 November). The same table counts Rahu as unfavourable in the 10th house (all year).</p>
+<p>The classical text's result for Jupiter in the 6th house (service, health) is "grief and misery". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 10th house (profession, career, karma), "enmity". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Aries Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 2nd or 11th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Aries Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 7th house in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Aries Moons, Saturn is in the 1st house from 3 June to 20 October. Jupiter is in the 6th house from 26 November. Rahu and Ketu are in neither the 1st nor the 6th in 2027. The classical Gochara table counts Saturn as unfavourable in the 1st house (from 3 June to 20 October). The same table counts Jupiter as unfavourable in the 6th house (from 26 November).</p>
+<p>The classical text's result for Saturn in the 1st house (body) is "Danger and loss of money". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's result for Jupiter in the 6th house (service, health) is "grief and misery". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Aries Moons, Jupiter is in the 4th house from 25 January to 26 June. Ketu is in the 4th house all year. Saturn and Rahu are in neither the 2nd nor the 4th in 2027. The classical Gochara table counts Jupiter as unfavourable in the 4th house (from 25 January to 26 June). The same table counts Ketu as unfavourable in the 4th house (all year).</p>
+<p>The classical text's result for Jupiter in the 4th house (mother) is "loss of money and expenses". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 4th house (mother), "sickness, danger and sorrow". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Aries Moons, Jupiter is in the 5th house until 25 January and from 26 June to 26 November. Saturn, Rahu and Ketu are in neither the 9th nor the 5th in 2027. The classical Gochara table counts Jupiter as favourable in the 5th house (until 25 January and from 26 June to 26 November).</p>
+<p>The classical text's result for Jupiter in the 5th house (purva punya) is "happiness, birth of children and pleasure". It gives one result for the whole house, not one per area.</p>
 </details>
 
 <h3 id="taurus" class="scroll-mt-20">Taurus / Vrishabha / वृषभ</h3>
@@ -183,14 +195,18 @@
 <p>For Taurus Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 10th or 6th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Taurus Moons, Saturn is in the 11th house until 3 June and from 20 October. Jupiter, Rahu and Ketu are in neither the 2nd nor the 11th in 2027. The classical Gochara table counts Saturn as favourable in the 11th house (until 3 June and from 20 October).</p>
+<p>The classical text's result for Saturn in the 11th house (income, gains) is "cruelty and access to money". It gives one result for the whole house, not one per area. The classical Gochara table counts this position as favourable, but the result the same text prints for it points both ways; this page does not reconcile the two.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Taurus Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 7th house in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Taurus Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 1st or 6th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Taurus Moons, Jupiter is in the 4th house until 25 January and from 26 June to 26 November. Saturn, Rahu and Ketu are in neither the 2nd nor the 4th in 2027. The classical Gochara table counts Jupiter as unfavourable in the 4th house (until 25 January and from 26 June to 26 November).</p>
+<p>The classical text's result for Jupiter in the 4th house (mother) is "loss of money and expenses". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Taurus Moons, Jupiter is in the 5th house from 26 November. Rahu is in the 9th house all year. Saturn and Ketu are in neither the 9th nor the 5th in 2027. The classical Gochara table counts Jupiter as favourable in the 5th house (from 26 November). The same table counts Rahu as unfavourable in the 9th house (all year).</p>
+<p>The classical text's result for Jupiter in the 5th house (purva punya) is "happiness, birth of children and pleasure". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 9th house (fortune), "quarrelling, mental worry and loss". It gives one result for the whole house, not one per area.</p>
 </details>
 
 <h3 id="gemini" class="scroll-mt-20">Gemini / Mithuna / मिथुन</h3>
@@ -201,14 +217,21 @@
 <p class="text-sm text-bhagya-muted">Each verdict below is the classical table's rating of a planet's house, not a statement about the area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Career (10th and 6th from the Moon sign)</h4>
 <p>For Gemini Moons, Saturn is in the 10th house until 3 June and from 20 October. Jupiter, Rahu and Ketu are in neither the 10th nor the 6th in 2027. The classical Gochara table counts Saturn as unfavourable in the 10th house (until 3 June and from 20 October).</p>
+<p>The classical text's result for Saturn in the 10th house (profession, career, karma) is "loss of wealth". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Gemini Moons, Saturn is in the 11th house from 3 June to 20 October. Jupiter is in the 2nd house from 25 January to 26 June. Ketu is in the 2nd house all year. Rahu is in neither the 2nd nor the 11th in 2027. The classical Gochara table counts Saturn as favourable in the 11th house (from 3 June to 20 October). The same table counts Jupiter as favourable in the 2nd house (from 25 January to 26 June). The same table counts Ketu as unfavourable in the 2nd house (all year).</p>
+<p>The classical text's result for Saturn in the 11th house (income, gains) is "cruelty and access to money". It gives one result for the whole house, not one per area. The classical Gochara table counts this position as favourable, but the result the same text prints for it points both ways; this page does not reconcile the two.</p>
+<p>The classical text's result for Jupiter in the 2nd house (wealth, family, speech) is "profits and gain of money". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 2nd house (wealth, family, speech), "loss of wealth, quarrelling and misunderstandings". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Gemini Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 7th house in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Gemini Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 1st or 6th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Gemini Moons, Jupiter is in the 2nd house from 25 January to 26 June and the 4th house from 26 November. Ketu is in the 2nd house all year. Saturn and Rahu are in neither the 2nd nor the 4th in 2027. The classical Gochara table counts Jupiter as favourable in the 2nd house (from 25 January to 26 June) and unfavourable in the 4th house (from 26 November). The same table counts Ketu as unfavourable in the 2nd house (all year).</p>
+<p>The classical text's result for Jupiter in the 2nd house (wealth, family, speech) is "profits and gain of money". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's result for Jupiter in the 4th house (mother) is "loss of money and expenses". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 2nd house (wealth, family, speech), "loss of wealth, quarrelling and misunderstandings". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Gemini Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 9th or 5th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 </details>
@@ -221,16 +244,23 @@
 <p class="text-sm text-bhagya-muted">Each verdict below is the classical table's rating of a planet's house, not a statement about the area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Career (10th and 6th from the Moon sign)</h4>
 <p>For Cancer Moons, Saturn is in the 10th house from 3 June to 20 October. Jupiter, Rahu and Ketu are in neither the 10th nor the 6th in 2027. The classical Gochara table counts Saturn as unfavourable in the 10th house (from 3 June to 20 October).</p>
+<p>The classical text's result for Saturn in the 10th house (profession, career, karma) is "loss of wealth". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Cancer Moons, Jupiter is in the 2nd house until 25 January and from 26 June to 26 November. Saturn, Rahu and Ketu are in neither the 2nd nor the 11th in 2027. The classical Gochara table counts Jupiter as favourable in the 2nd house (until 25 January and from 26 June to 26 November).</p>
+<p>The classical text's result for Jupiter in the 2nd house (wealth, family, speech) is "profits and gain of money". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Cancer Moons, Rahu is in the 7th house all year. Saturn, Jupiter and Ketu are not in the 7th house in 2027. The classical Gochara table counts Rahu as unfavourable in the 7th house (all year).</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 7th house (marriage), "loss and fear". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Cancer Moons, Jupiter is in the 1st house from 25 January to 26 June. Ketu is in the 1st house all year. Saturn and Rahu are in neither the 1st nor the 6th in 2027. The classical Gochara table counts Jupiter as unfavourable in the 1st house (from 25 January to 26 June). The same table counts Ketu as unfavourable in the 1st house (all year).</p>
+<p>The classical text's result for Jupiter in the 1st house (body) is "Travelling and fear, rewards". It gives one result for the whole house, not one per area. The classical Gochara table counts this position as unfavourable, but the result the same text prints for it points both ways; this page does not reconcile the two.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 1st house (body), "Sickness and fear". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Cancer Moons, Jupiter is in the 2nd house until 25 January and from 26 June to 26 November. Saturn, Rahu and Ketu are in neither the 2nd nor the 4th in 2027. The classical Gochara table counts Jupiter as favourable in the 2nd house (until 25 January and from 26 June to 26 November).</p>
+<p>The classical text's result for Jupiter in the 2nd house (wealth, family, speech) is "profits and gain of money". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Cancer Moons, Saturn is in the 9th house until 3 June and from 20 October. Jupiter, Rahu and Ketu are in neither the 9th nor the 5th in 2027. The classical Gochara table counts Saturn as unfavourable in the 9th house (until 3 June and from 20 October).</p>
+<p>The classical text's result for Saturn in the 9th house (fortune) is "loss of money, ill-health and misfortune". It gives one result for the whole house, not one per area.</p>
 </details>
 
 <h3 id="leo" class="scroll-mt-20">Leo / Simha / सिंह</h3>
@@ -241,16 +271,22 @@
 <p class="text-sm text-bhagya-muted">Each verdict below is the classical table's rating of a planet's house, not a statement about the area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Career (10th and 6th from the Moon sign)</h4>
 <p>For Leo Moons, Rahu is in the 6th house all year. Saturn, Jupiter and Ketu are in neither the 10th nor the 6th in 2027. The classical Gochara table counts Rahu as favourable in the 6th house (all year).</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 6th house (service, health), "pleasure and happiness". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Leo Moons, Jupiter is in the 2nd house from 26 November. Saturn, Rahu and Ketu are in neither the 2nd nor the 11th in 2027. The classical Gochara table counts Jupiter as favourable in the 2nd house (from 26 November).</p>
+<p>The classical text's result for Jupiter in the 2nd house (wealth, family, speech) is "profits and gain of money". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Leo Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 7th house in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Leo Moons, Jupiter is in the 1st house until 25 January and from 26 June to 26 November. Rahu is in the 6th house all year. Saturn and Ketu are in neither the 1st nor the 6th in 2027. The classical Gochara table counts Jupiter as unfavourable in the 1st house (until 25 January and from 26 June to 26 November). The same table counts Rahu as favourable in the 6th house (all year).</p>
+<p>The classical text's result for Jupiter in the 1st house (body) is "Travelling and fear, rewards". It gives one result for the whole house, not one per area. The classical Gochara table counts this position as unfavourable, but the result the same text prints for it points both ways; this page does not reconcile the two.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 6th house (service, health), "pleasure and happiness". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Leo Moons, Jupiter is in the 2nd house from 26 November. Saturn, Rahu and Ketu are in neither the 2nd nor the 4th in 2027. The classical Gochara table counts Jupiter as favourable in the 2nd house (from 26 November).</p>
+<p>The classical text's result for Jupiter in the 2nd house (wealth, family, speech) is "profits and gain of money". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Leo Moons, Saturn is in the 9th house from 3 June to 20 October. Jupiter, Rahu and Ketu are in neither the 9th nor the 5th in 2027. The classical Gochara table counts Saturn as unfavourable in the 9th house (from 3 June to 20 October).</p>
+<p>The classical text's result for Saturn in the 9th house (fortune) is "loss of money, ill-health and misfortune". It gives one result for the whole house, not one per area.</p>
 </details>
 
 <h3 id="virgo" class="scroll-mt-20">Virgo / Kanya / कन्या</h3>
@@ -263,14 +299,19 @@
 <p>For Virgo Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 10th or 6th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Virgo Moons, Jupiter is in the 11th house from 25 January to 26 June. Ketu is in the 11th house all year. Saturn and Rahu are in neither the 2nd nor the 11th in 2027. The classical Gochara table counts Jupiter as favourable in the 11th house (from 25 January to 26 June). The same table counts Ketu as favourable in the 11th house (all year).</p>
+<p>The classical text's result for Jupiter in the 11th house (income, gains) is "profit and success in undertakings". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 11th house (income, gains), "happiness and acquisition of money". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Virgo Moons, Saturn is in the 7th house until 3 June and from 20 October. Jupiter, Rahu and Ketu are not in the 7th house in 2027. The classical Gochara table counts Saturn as unfavourable in the 7th house (until 3 June and from 20 October).</p>
+<p>The classical text's result for Saturn in the 7th house (marriage) is "mental and physical affliction and great suffering". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Virgo Moons, Jupiter is in the 1st house from 26 November. Saturn, Rahu and Ketu are in neither the 1st nor the 6th in 2027. The classical Gochara table counts Jupiter as unfavourable in the 1st house (from 26 November).</p>
+<p>The classical text's result for Jupiter in the 1st house (body) is "Travelling and fear, rewards". It gives one result for the whole house, not one per area. The classical Gochara table counts this position as unfavourable, but the result the same text prints for it points both ways; this page does not reconcile the two.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Virgo Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 2nd or 4th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Virgo Moons, Rahu is in the 5th house all year. Saturn, Jupiter and Ketu are in neither the 9th nor the 5th in 2027. The classical Gochara table counts Rahu as unfavourable in the 5th house (all year).</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 5th house (purva punya), "financial loss and worry". It gives one result for the whole house, not one per area.</p>
 </details>
 
 <h3 id="libra" class="scroll-mt-20">Libra / Tula / तुला</h3>
@@ -281,14 +322,21 @@
 <p class="text-sm text-bhagya-muted">Each verdict below is the classical table's rating of a planet's house, not a statement about the area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Career (10th and 6th from the Moon sign)</h4>
 <p>For Libra Moons, Saturn is in the 6th house until 3 June and from 20 October. Jupiter is in the 10th house from 25 January to 26 June. Ketu is in the 10th house all year. Rahu is in neither the 10th nor the 6th in 2027. The classical Gochara table counts Saturn as favourable in the 6th house (until 3 June and from 20 October). The same table counts Jupiter as unfavourable in the 10th house (from 25 January to 26 June). The same table counts Ketu as unfavourable in the 10th house (all year).</p>
+<p>The classical text's result for Saturn in the 6th house (service, health) is "happiness and access to property". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's result for Jupiter in the 10th house (profession, career, karma) is "separation, loss of health and wealth". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 10th house (profession, career, karma), "enmity". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Libra Moons, Jupiter is in the 11th house until 25 January and from 26 June to 26 November. Saturn, Rahu and Ketu are in neither the 2nd nor the 11th in 2027. The classical Gochara table counts Jupiter as favourable in the 11th house (until 25 January and from 26 June to 26 November).</p>
+<p>The classical text's result for Jupiter in the 11th house (income, gains) is "profit and success in undertakings". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Libra Moons, Saturn is in the 7th house from 3 June to 20 October. Jupiter, Rahu and Ketu are not in the 7th house in 2027. The classical Gochara table counts Saturn as unfavourable in the 7th house (from 3 June to 20 October).</p>
+<p>The classical text's result for Saturn in the 7th house (marriage) is "mental and physical affliction and great suffering". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Libra Moons, Saturn is in the 6th house until 3 June and from 20 October. Jupiter, Rahu and Ketu are in neither the 1st nor the 6th in 2027. The classical Gochara table counts Saturn as favourable in the 6th house (until 3 June and from 20 October).</p>
+<p>The classical text's result for Saturn in the 6th house (service, health) is "happiness and access to property". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Libra Moons, Rahu is in the 4th house all year. Saturn, Jupiter and Ketu are in neither the 2nd nor the 4th in 2027. The classical Gochara table counts Rahu as unfavourable in the 4th house (all year).</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 4th house (mother), "sickness, danger and sorrow". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Libra Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 9th or 5th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 </details>
@@ -301,16 +349,23 @@
 <p class="text-sm text-bhagya-muted">Each verdict below is the classical table's rating of a planet's house, not a statement about the area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Career (10th and 6th from the Moon sign)</h4>
 <p>For Scorpio Moons, Saturn is in the 6th house from 3 June to 20 October. Jupiter is in the 10th house until 25 January and from 26 June to 26 November. Rahu and Ketu are in neither the 10th nor the 6th in 2027. The classical Gochara table counts Saturn as favourable in the 6th house (from 3 June to 20 October). The same table counts Jupiter as unfavourable in the 10th house (until 25 January and from 26 June to 26 November).</p>
+<p>The classical text's result for Saturn in the 6th house (service, health) is "happiness and access to property". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's result for Jupiter in the 10th house (profession, career, karma) is "separation, loss of health and wealth". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Scorpio Moons, Jupiter is in the 11th house from 26 November. Saturn, Rahu and Ketu are in neither the 2nd nor the 11th in 2027. The classical Gochara table counts Jupiter as favourable in the 11th house (from 26 November).</p>
+<p>The classical text's result for Jupiter in the 11th house (income, gains) is "profit and success in undertakings". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Scorpio Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 7th house in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Scorpio Moons, Saturn is in the 6th house from 3 June to 20 October. Jupiter, Rahu and Ketu are in neither the 1st nor the 6th in 2027. The classical Gochara table counts Saturn as favourable in the 6th house (from 3 June to 20 October).</p>
+<p>The classical text's result for Saturn in the 6th house (service, health) is "happiness and access to property". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Scorpio Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 2nd or 4th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Scorpio Moons, Saturn is in the 5th house until 3 June and from 20 October. Jupiter is in the 9th house from 25 January to 26 June. Ketu is in the 9th house all year. Rahu is in neither the 9th nor the 5th in 2027. The classical Gochara table counts Saturn as unfavourable in the 5th house (until 3 June and from 20 October). The same table counts Jupiter as favourable in the 9th house (from 25 January to 26 June). The same table counts Ketu as unfavourable in the 9th house (all year).</p>
+<p>The classical text's result for Saturn in the 5th house (purva punya) is "grief and trouble". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's result for Jupiter in the 9th house (fortune) is "access to wealth and risk of losing position and reputation". It gives one result for the whole house, not one per area. The classical Gochara table counts this position as favourable, but the result the same text prints for it points both ways; this page does not reconcile the two.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 9th house (fortune), "quarrelling, mental worry and loss". It gives one result for the whole house, not one per area.</p>
 </details>
 
 <h3 id="sagittarius" class="scroll-mt-20">Sagittarius / Dhanu / धनु</h3>
@@ -321,16 +376,22 @@
 <p class="text-sm text-bhagya-muted">Each verdict below is the classical table's rating of a planet's house, not a statement about the area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Career (10th and 6th from the Moon sign)</h4>
 <p>For Sagittarius Moons, Jupiter is in the 10th house from 26 November. Saturn, Rahu and Ketu are in neither the 10th nor the 6th in 2027. The classical Gochara table counts Jupiter as unfavourable in the 10th house (from 26 November).</p>
+<p>The classical text's result for Jupiter in the 10th house (profession, career, karma) is "separation, loss of health and wealth". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Sagittarius Moons, Rahu is in the 2nd house all year. Saturn, Jupiter and Ketu are in neither the 2nd nor the 11th in 2027. The classical Gochara table counts Rahu as unfavourable in the 2nd house (all year).</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 2nd house (wealth, family, speech), "loss of wealth, quarrelling and misunderstandings". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Sagittarius Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 7th house in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Sagittarius Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 1st or 6th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Sagittarius Moons, Saturn is in the 4th house until 3 June and from 20 October. Rahu is in the 2nd house all year. Jupiter and Ketu are in neither the 2nd nor the 4th in 2027. The classical Gochara table counts Saturn as unfavourable in the 4th house (until 3 June and from 20 October). The same table counts Rahu as unfavourable in the 2nd house (all year).</p>
+<p>The classical text's result for Saturn in the 4th house (mother) is "expenses, sickness and worry". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 2nd house (wealth, family, speech), "loss of wealth, quarrelling and misunderstandings". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Sagittarius Moons, Saturn is in the 5th house from 3 June to 20 October. Jupiter is in the 9th house until 25 January and from 26 June to 26 November. Rahu and Ketu are in neither the 9th nor the 5th in 2027. The classical Gochara table counts Saturn as unfavourable in the 5th house (from 3 June to 20 October). The same table counts Jupiter as favourable in the 9th house (until 25 January and from 26 June to 26 November).</p>
+<p>The classical text's result for Saturn in the 5th house (purva punya) is "grief and trouble". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's result for Jupiter in the 9th house (fortune) is "access to wealth and risk of losing position and reputation". It gives one result for the whole house, not one per area. The classical Gochara table counts this position as favourable, but the result the same text prints for it points both ways; this page does not reconcile the two.</p>
 </details>
 
 <h3 id="capricorn" class="scroll-mt-20">Capricorn / Makara / मकर</h3>
@@ -345,12 +406,17 @@
 <p>For Capricorn Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 2nd or 11th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Capricorn Moons, Jupiter is in the 7th house from 25 January to 26 June. Ketu is in the 7th house all year. Saturn and Rahu are not in the 7th house in 2027. The classical Gochara table counts Jupiter as favourable in the 7th house (from 25 January to 26 June). The same table counts Ketu as unfavourable in the 7th house (all year).</p>
+<p>The classical text's result for Jupiter in the 7th house (marriage) is "good health and fortune". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 7th house (marriage), "loss and fear". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Capricorn Moons, Rahu is in the 1st house all year. Saturn, Jupiter and Ketu are in neither the 1st nor the 6th in 2027. The classical Gochara table counts Rahu as unfavourable in the 1st house (all year).</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 1st house (body), "Sickness and fear". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Capricorn Moons, Saturn is in the 4th house from 3 June to 20 October. Jupiter, Rahu and Ketu are in neither the 2nd nor the 4th in 2027. The classical Gochara table counts Saturn as unfavourable in the 4th house (from 3 June to 20 October).</p>
+<p>The classical text's result for Saturn in the 4th house (mother) is "expenses, sickness and worry". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Capricorn Moons, Jupiter is in the 9th house from 26 November. Saturn, Rahu and Ketu are in neither the 9th nor the 5th in 2027. The classical Gochara table counts Jupiter as favourable in the 9th house (from 26 November).</p>
+<p>The classical text's result for Jupiter in the 9th house (fortune) is "access to wealth and risk of losing position and reputation". It gives one result for the whole house, not one per area. The classical Gochara table counts this position as favourable, but the result the same text prints for it points both ways; this page does not reconcile the two.</p>
 </details>
 
 <h3 id="aquarius" class="scroll-mt-20">Aquarius / Kumbha / कुम्भ</h3>
@@ -361,14 +427,21 @@
 <p class="text-sm text-bhagya-muted">Each verdict below is the classical table's rating of a planet's house, not a statement about the area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Career (10th and 6th from the Moon sign)</h4>
 <p>For Aquarius Moons, Jupiter is in the 6th house from 25 January to 26 June. Ketu is in the 6th house all year. Saturn and Rahu are in neither the 10th nor the 6th in 2027. The classical Gochara table counts Jupiter as unfavourable in the 6th house (from 25 January to 26 June). The same table counts Ketu as favourable in the 6th house (all year).</p>
+<p>The classical text's result for Jupiter in the 6th house (service, health) is "grief and misery". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 6th house (service, health), "pleasure and happiness". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Aquarius Moons, Saturn is in the 2nd house until 3 June and from 20 October. Jupiter, Rahu and Ketu are in neither the 2nd nor the 11th in 2027. The classical Gochara table counts Saturn as unfavourable in the 2nd house (until 3 June and from 20 October).</p>
+<p>The classical text's result for Saturn in the 2nd house (wealth, family, speech) is "sorrow and accidents". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Aquarius Moons, Jupiter is in the 7th house until 25 January and from 26 June to 26 November. Saturn, Rahu and Ketu are not in the 7th house in 2027. The classical Gochara table counts Jupiter as favourable in the 7th house (until 25 January and from 26 June to 26 November).</p>
+<p>The classical text's result for Jupiter in the 7th house (marriage) is "good health and fortune". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Aquarius Moons, Jupiter is in the 6th house from 25 January to 26 June. Ketu is in the 6th house all year. Saturn and Rahu are in neither the 1st nor the 6th in 2027. The classical Gochara table counts Jupiter as unfavourable in the 6th house (from 25 January to 26 June). The same table counts Ketu as favourable in the 6th house (all year).</p>
+<p>The classical text's result for Jupiter in the 6th house (service, health) is "grief and misery". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 6th house (service, health), "pleasure and happiness". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Aquarius Moons, Saturn is in the 2nd house until 3 June and from 20 October. Jupiter, Rahu and Ketu are in neither the 2nd nor the 4th in 2027. The classical Gochara table counts Saturn as unfavourable in the 2nd house (until 3 June and from 20 October).</p>
+<p>The classical text's result for Saturn in the 2nd house (wealth, family, speech) is "sorrow and accidents". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Aquarius Moons, none of Saturn, Jupiter, Rahu or Ketu is in the 9th or 5th house from the Moon sign in 2027, so there is nothing to report for it. This page tracks only these four planets.</p>
 </details>
@@ -381,16 +454,25 @@
 <p class="text-sm text-bhagya-muted">Each verdict below is the classical table's rating of a planet's house, not a statement about the area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Career (10th and 6th from the Moon sign)</h4>
 <p>For Pisces Moons, Jupiter is in the 6th house until 25 January and from 26 June to 26 November. Saturn, Rahu and Ketu are in neither the 10th nor the 6th in 2027. The classical Gochara table counts Jupiter as unfavourable in the 6th house (until 25 January and from 26 June to 26 November).</p>
+<p>The classical text's result for Jupiter in the 6th house (service, health) is "grief and misery". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Money (2nd and 11th from the Moon sign)</h4>
 <p>For Pisces Moons, Saturn is in the 2nd house from 3 June to 20 October. Rahu is in the 11th house all year. Jupiter and Ketu are in neither the 2nd nor the 11th in 2027. The classical Gochara table counts Saturn as unfavourable in the 2nd house (from 3 June to 20 October). The same table counts Rahu as favourable in the 11th house (all year).</p>
+<p>The classical text's result for Saturn in the 2nd house (wealth, family, speech) is "sorrow and accidents". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 11th house (income, gains), "happiness and acquisition of money". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Marriage and partnerships (7th from the Moon sign)</h4>
 <p>For Pisces Moons, Jupiter is in the 7th house from 26 November. Saturn, Rahu and Ketu are not in the 7th house in 2027. The classical Gochara table counts Jupiter as favourable in the 7th house (from 26 November).</p>
+<p>The classical text's result for Jupiter in the 7th house (marriage) is "good health and fortune". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Health (1st and 6th from the Moon sign)</h4>
 <p>For Pisces Moons, Saturn is in the 1st house until 3 June and from 20 October. Jupiter is in the 6th house until 25 January and from 26 June to 26 November. Rahu and Ketu are in neither the 1st nor the 6th in 2027. The classical Gochara table counts Saturn as unfavourable in the 1st house (until 3 June and from 20 October). The same table counts Jupiter as unfavourable in the 6th house (until 25 January and from 26 June to 26 November).</p>
+<p>The classical text's result for Saturn in the 1st house (body) is "Danger and loss of money". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's result for Jupiter in the 6th house (service, health) is "grief and misery". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Family (2nd and 4th from the Moon sign)</h4>
 <p>For Pisces Moons, Saturn is in the 2nd house from 3 June to 20 October. Jupiter, Rahu and Ketu are in neither the 2nd nor the 4th in 2027. The classical Gochara table counts Saturn as unfavourable in the 2nd house (from 3 June to 20 October).</p>
+<p>The classical text's result for Saturn in the 2nd house (wealth, family, speech) is "sorrow and accidents". It gives one result for the whole house, not one per area.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Luck (9th and 5th from the Moon sign)</h4>
 <p>For Pisces Moons, Jupiter is in the 5th house from 25 January to 26 June. Ketu is in the 5th house all year. Saturn and Rahu are in neither the 9th nor the 5th in 2027. The classical Gochara table counts Jupiter as favourable in the 5th house (from 25 January to 26 June). The same table counts Ketu as unfavourable in the 5th house (all year).</p>
+<p>The classical text's result for Jupiter in the 5th house (purva punya) is "happiness, birth of children and pleasure". It gives one result for the whole house, not one per area.</p>
+<p>The classical text's single list for Rahu and Ketu gives, for the 5th house (purva punya), "financial loss and worry". It gives one result for the whole house, not one per area.</p>
 </details>
 
 <h2>A personal reading needs your full chart</h2>
