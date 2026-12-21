@@ -26,6 +26,11 @@ paragraphs are typed by hand and pinned word for word below. The tests recompute
 houses, gloss words, key lines and the sign sets with nothing to report as typed copies of the astro-auditor ruling, and
 re-read knowledge/houses.md to prove each gloss word is in both houses.md and Rao 7.2.
 
+#1978 (2026-12-21) adds Raman's own per-house result under each block, one frame per (planet, house) placed there, after
+the block's first paragraph. The 36 results are typed in `_RAMAN` from knowledge/vedic_reference.md section 2A-quater
+(the source of record). `data/` was ABSENT, so nothing was checked against the book: a test re-reads section 2A-quater
+by heading and compares it with what the PAGE prints.
+
 What this does NOT catch: the wording tests catch the phrases they name, not every rewording; the
 verdict tests read the word next to the named house, so they cannot judge whether a sentence is
 wise; the source books in `data/` were not available when this was written, so the favourable
@@ -255,6 +260,68 @@ def _area_paragraph(moon: str, o: dict, houses: tuple) -> str:
     return " ".join(placed + rated)
 
 
+# #1978 (2026-12-21): Raman's own per-house result for each planet, copied from knowledge/vedic_reference.md section
+# 2A-quater (the source of record; pp. 98-100 of the book, `-raw` extraction). Typed here, punctuation as printed, with
+# J-12 read as "affliction" per that section's OCR repairs. `data/` is ABSENT on the loop's runners, so nothing here was
+# checked against the book itself: a test re-reads section 2A-quater by heading and compares. The three lists are
+# Jupiter, Saturn and ONE list for Rahu and Ketu together (Raman prints no separate Ketu results).
+_RAMAN = {
+    "Jupiter": {1: "Travelling and fear, rewards", 2: "profits and gain of money", 3: "obstacles, ill-health",
+                4: "loss of money and expenses", 5: "happiness, birth of children and pleasure",
+                6: "grief and misery", 7: "good health and fortune", 8: "danger and dissatisfaction",
+                9: "access to wealth and risk of losing position and reputation",
+                10: "separation, loss of health and wealth", 11: "profit and success in undertakings",
+                12: "affliction and unexpected troubles and mental worry"},
+    "Saturn": {1: "Danger and loss of money", 2: "sorrow and accidents", 3: "gain and prosperity",
+               4: "expenses, sickness and worry", 5: "grief and trouble", 6: "happiness and access to property",
+               7: "mental and physical affliction and great suffering", 8: "fear, bad reputation and worry",
+               9: "loss of money, ill-health and misfortune", 10: "loss of wealth", 11: "cruelty and access to money",
+               12: "danger, worry and financial strain"},
+    "nodes": {1: "Sickness and fear", 2: "loss of wealth, quarrelling and misunderstandings", 3: "happiness and good finances",
+              4: "sickness, danger and sorrow", 5: "financial loss and worry", 6: "pleasure and happiness",
+              7: "loss and fear", 8: "danger to life", 9: "quarrelling, mental worry and loss", 10: "enmity",
+              11: "happiness and acquisition of money", 12: "expenses and danger"},
+}
+# The three rows where section 2A-quater says the printed result and the table's verdict disagree (notes J-1, J-9, S-11).
+_RAMAN_MIXED = {("Jupiter", 1), ("Jupiter", 9), ("Saturn", 11)}
+_RAMAN_TAIL = "It gives one result for the whole house, not one per area."
+
+
+def _house_gloss(house: int) -> str:
+    """One frame serves every area that reads this house, so its gloss is the ordered union of those areas' words
+    (house 2: wealth under Money, then family and speech under Family). No second gloss table."""
+    words: list[str] = []
+    for label, _ in _AREAS:
+        words += [w for w in _AREA_GLOSS[label].get(house, ()) if w not in words]
+    return ", ".join(words)
+
+
+def _raman_frame(planet: str, house: int) -> str:
+    """`planet` is Saturn, Jupiter or "nodes". Never names which node, and never adds a reading: the quote is Raman's."""
+    quote, gloss = _RAMAN[planet][house], _house_gloss(house)
+    if planet == "nodes":
+        frame = f'The classical text\'s single list for Rahu and Ketu gives, for the {_ord(house)} house ({gloss}), "{quote}". {_RAMAN_TAIL}'
+    else:
+        frame = f'The classical text\'s result for {planet} in the {_ord(house)} house ({gloss}) is "{quote}". {_RAMAN_TAIL}'
+    if (planet, house) in _RAMAN_MIXED:
+        fav = {"Saturn": SATURN_FAVOURABLE, "Jupiter": JUPITER_FAVOURABLE}[planet]
+        frame += (f" The classical Gochara table counts this position as {_verdict(house, fav)}, but the result the "
+                  f"same text prints for it points both ways; this page does not reconcile the two.")
+    return f"<p>{frame}</p>"
+
+
+def _raman_frames(o: dict, houses: tuple) -> list[str]:
+    """One frame per (planet, house) placed in the area's houses, in the page's planet order. Saturn in the 10th for
+    two windows is ONE frame. Under every area that reads the house: nothing is filtered to a 'relevant' area."""
+    only, out, nodes = set(houses), [], 0
+    for name, stretches, _ in _planets(o):
+        for house in _groups(stretches, only):
+            nodes += name in ("Rahu", "Ketu")
+            out.append(_raman_frame("nodes" if name in ("Rahu", "Ketu") else name, house))
+    assert nodes <= 1, "both nodes in one block: the frame would have to say which is which"
+    return out
+
+
 def _area_fold(i: int) -> str:
     moon = ZODIAC[i]
     o = _oracle(moon)
@@ -264,6 +331,8 @@ def _area_fold(i: int) -> str:
     for label, houses in _AREAS:
         out.append(f'<h4 class="font-semibold text-bhagya-ink mt-4 mb-1">{_area_heading(label, houses)}</h4>')
         out.append(f"<p>{_area_paragraph(moon, o, houses)}</p>")
+        # AFTER the first <p>, never inside it: the Hindi subset test parses only that first paragraph.
+        out.extend(_raman_frames(o, houses))
     out.append("</details>")
     return "\n".join(out)
 
@@ -592,7 +661,11 @@ _INTRO = (
     "not from the Lagna in a kundli.",
     "Under each we say which of Saturn, Jupiter, Rahu and Ketu is in that house in 2027, the date it changes, "
     "and how the classical Gochara table rates that position.",
-    "The table rates the position of the planet, not the area, and does not describe events.",
+    "The table rates the position of the planet, not the area, and the rating itself describes no event.",
+    "Where one of the four planets is in that house, we also quote the classical text's own words for that planet "
+    "in that house, with no reading of ours added.",
+    "Those quoted results are the text's general statements about a planet in a house, not a forecast of what "
+    "happens to you or to the area.",
     "The natal chart and the dasha come first, and this page uses only the Moon sign.",
     "Only Saturn, Jupiter, Rahu and Ketu are tracked: the classical table also rates the other five planets, "
     "which are not used here.",
@@ -811,12 +884,225 @@ _AREA_STRINGS.update({line: 1 for line in _KEY_LINES})
 
 
 def _strip_area_strings(text: str) -> str:
-    """Remove the exact strings that must name an area or a gloss word (headings, key lines), each asserted to occur
-    exactly as often as it should first. The banned-word regexes are NOT loosened: any other 'Career' still trips them."""
-    for string, times in _AREA_STRINGS.items():
+    """Remove the exact strings that must name an area or a gloss word (headings, key lines) and the exact Raman frames
+    (they quote his words and the house gloss), each asserted to occur exactly as often as it should first. The
+    banned-word regexes are NOT loosened: any other 'Career', or a frame that differs from the table by one letter,
+    still trips them."""
+    for string, times in [*_AREA_STRINGS.items(), *_frame_strings().items()]:
         assert text.count(string) == times, (text.count(string), times, string)
         text = text.replace(string, " ")
     return text
+
+
+# --------------------------------------------------------------------------- #1978: Raman's per-house results
+
+# Typed here a second time, from the astro-auditor ruling (2026-12-21), not from the emitter's `_RAMAN_MIXED`.
+_AUDITOR_MIXED = {("Jupiter", 1): "unfavourable", ("Jupiter", 9): "favourable", ("Saturn", 11): "favourable"}
+# One frame serves every area that reads its house, so its gloss is the ordered union of the auditor's gloss words.
+_FRAME_GLOSS = {1: ("body",), 2: ("wealth", "family", "speech"), 4: ("mother",), 5: ("purva punya",),
+                6: ("service", "health"), 7: ("marriage",), 9: ("fortune",), 10: ("profession", "career", "karma"),
+                11: ("income", "gains")}
+_FRAME_FAV = {"Saturn": SATURN_FAVOURABLE, "Jupiter": JUPITER_FAVOURABLE, "nodes": RAHU_FAVOURABLE}
+_RK_DECL = ("This page uses the classical text's single list for Rahu and Ketu together. Another text reads Ketu like "
+            "Mars; the Ketu wording here follows the first text only.")
+_FRAME_TAIL = "It gives one result for the whole house, not one per area."
+_FRAME_RX = re.compile(
+    r"^The classical text's (?:result for (Saturn|Jupiter) in the|single list for Rahu and Ketu gives, for the) "
+    r"(\d+)\w\w house \(([^)]*)\)(?: is |, )\"([^\"]*)\"\. " + re.escape(_FRAME_TAIL)
+    + r"(?: The classical Gochara table counts this position as (favourable|unfavourable), but the result the same "
+      r"text prints for it points both ways; this page does not reconcile the two\.)?$")
+_BLOCKS_RX = re.compile(r'<h4 class="[^"]*">(.*?)</h4>\s*<p>(.*?)</p>((?:\s*<p>.*?</p>)*)\s*(?=<h4|\Z)', re.S)
+
+
+def _raman_md() -> tuple[dict[str, dict[int, str]], dict[str, dict[int, str]], dict[str, set[int]]]:
+    """(quotes, table verdicts, mixed houses) re-read from knowledge/vedic_reference.md section 2A-quater by HEADING,
+    never by line number: that file is appended to and its line numbers are cited elsewhere."""
+    text = (SRC / "knowledge" / "vedic_reference.md").read_text(encoding="utf-8")
+    start = re.search(r"^#### 2A-quater\b", text, re.M).start()
+    body = text[start: start + re.search(r"^##### OCR repairs", text[start:], re.M).start()]
+    quotes, verdicts, mixed = {}, {}, {}
+    for title, key in (("Jupiter", "Jupiter"), ("Saturn", "Saturn"), ("Rahu and Ketu", "nodes")):
+        sec = re.search(rf"^##### {title}\b[^\n]*\n(.*?)(?=^##### |\Z)", body, re.M | re.S).group(1)
+        rows = re.findall(r'^\| (\d+) \| "([^"]*)" \| (benefic|malefic) \| ([^|]*) \|$', sec, re.M)
+        assert [int(r[0]) for r in rows] == list(range(1, 13)), (key, [r[0] for r in rows])
+        quotes[key] = {int(h): q for h, q, _, _ in rows}
+        verdicts[key] = {int(h): v for h, _, v, _ in rows}
+        mixed[key] = {int(h) for h, _, _, a in rows if "mixed" in a}
+    return quotes, verdicts, mixed
+
+
+def _frame_kind(planet: str) -> str:
+    return "nodes" if planet in ("Rahu", "Ketu") else planet
+
+
+def _expected_frames(moon: str, houses: tuple) -> list[tuple[str, int]]:
+    return [(_frame_kind(p), h) for p, groups in _expected_area(moon, houses).items() for h, _ in groups]
+
+
+def _frame_text(kind: str, house: int, quote: str) -> str:
+    """The frame sentence without its mixed sentence, built here from the typed gloss and the md quote."""
+    gloss = ", ".join(_FRAME_GLOSS[house])
+    if kind == "nodes":
+        return f"The classical text's single list for Rahu and Ketu gives, for the {_ord(house)} house ({gloss}), \"{quote}\". {_FRAME_TAIL}"
+    return f"The classical text's result for {kind} in the {_ord(house)} house ({gloss}) is \"{quote}\". {_FRAME_TAIL}"
+
+
+def _frame_strings() -> dict[str, int]:
+    """Every exact frame sentence (mixed sentence excluded) with the number of blocks that must carry it, from the
+    oracle and the md table: what the wording test may strip, and nothing looser."""
+    quotes = _raman_md()[0]
+    counts: dict[tuple, int] = {}
+    for moon in ZODIAC:
+        for _, houses in _AUDITOR_AREAS:
+            for key in _expected_frames(moon, houses):
+                counts[key] = counts.get(key, 0) + 1
+    return {_frame_text(k, h, quotes[k][h]): n for (k, h), n in counts.items()}
+
+
+def _page_frames(page: str) -> dict[str, list[list[tuple]]]:
+    """Moon sign -> six blocks, each the list of its tail frames as (kind, house, gloss, quote, mixed verdict or None).
+    The tail is every <p> after the block's FIRST <p>; each must match the exact frame grammar."""
+    out = {}
+    for moon, body in _FOLD.findall(page):
+        blocks = []
+        for _, _, tail in _BLOCKS_RX.findall(body):
+            frames = []
+            for p in re.findall(r"<p>(.*?)</p>", tail, re.S):
+                text = _plain(p)
+                m = _FRAME_RX.match(text)
+                assert m, f"{moon}: tail paragraph is not an exact Raman frame: {text!r}"
+                kind = m.group(1) or "nodes"
+                frames.append((kind, int(m.group(2)), m.group(3), m.group(4), m.group(5)))
+            blocks.append(frames)
+        out[moon] = blocks
+    assert list(out) == ZODIAC and all(len(b) == 6 for b in out.values())
+    return out
+
+
+def test_raman_table_equals_vedic_reference_2a_quater(client):
+    """Source of record: knowledge/vedic_reference.md section 2A-quater. `data/` was absent when this was written, so
+    this proves the page equals that section, NOT the book."""
+    quotes, verdicts, mixed = _raman_md()
+    assert sum(len(v) for v in quotes.values()) == 36
+    for key, fav in _FRAME_FAV.items():
+        for house, v in verdicts[key].items():
+            assert (v == "benefic") == (house in fav), (key, house, v)
+    # The three rows where the book's result and the table's verdict disagree, typed from the ruling a second time.
+    assert {(k, h) for k, hs in mixed.items() for h in hs} == set(_AUDITOR_MIXED) == _RAMAN_MIXED
+    assert _RAMAN == quotes, "the emitter's typed table (`_RAMAN`, `_RAMAN_MIXED`) differs from section 2A-quater"
+    seen: set[tuple] = set()
+    for blocks in _page_frames(_page(client, SLUG)).values():
+        for frames in blocks:
+            for kind, house, _, quote, _ in frames:
+                assert quote == quotes[kind][house], (kind, house, quote)
+                seen.add((kind, house))
+    # houses 3, 8 and 12 are in no area, so exactly nine houses x three lists are ever printed
+    assert seen == {(k, h) for k in quotes for h in _FRAME_GLOSS}, sorted(seen)
+
+
+def test_every_block_prints_ramans_result_for_each_placed_planet_house_under_every_area_with_that_house(client):
+    quotes, _, mixed = _raman_md()
+    got = _page_frames(_page(client, SLUG))
+    total = nonempty = 0
+    where: dict[tuple, set[str]] = {}
+    for moon in ZODIAC:
+        for k, (label, houses) in enumerate(_AUDITOR_AREAS):
+            want = [(kind, h, quotes[kind][h], _verdict(h, _FRAME_FAV[kind]) if h in mixed[kind] else None)
+                    for kind, h in _expected_frames(moon, houses)]
+            have = [(kind, h, quote, mv) for kind, h, _, quote, mv in got[moon][k]]
+            assert have == want, (moon, label, have, want)
+            total += len(have)
+            nonempty += bool(have)
+            for kind, h, *_ in have:
+                where.setdefault((kind, h), set()).add(label)
+    assert (total, nonempty) == (77, 53), (total, nonempty)
+    # Not filtered to a "relevant" area: the 2nd-house frame is under BOTH Money and Family, the 6th under BOTH Career
+    # and Health, for at least one sign each (so this cannot pass vacuously).
+    assert any({"Money", "Family"} <= where.get((k, 2), set()) for k in quotes)
+    assert any({"Career", "Health"} <= where.get((k, 6), set()) for k in quotes)
+    for moon, blocks in got.items():
+        for k, (label, _) in enumerate(_AUDITOR_AREAS):
+            if label in _AUDITOR_EMPTY and moon in _AUDITOR_EMPTY[label]:
+                assert blocks[k] == [], (moon, label)
+
+
+def test_mixed_sentence_is_on_exactly_jupiter_1_jupiter_9_saturn_11(client):
+    got = _page_frames(_page(client, SLUG))
+    n = 0
+    for moon, blocks in got.items():
+        for frames in blocks:
+            for kind, house, _, _, mv in frames:
+                assert mv == _AUDITOR_MIXED.get((kind, house)), (moon, kind, house, mv)
+                n += mv is not None
+    assert n == 8, n
+    text = _text(_page(client, SLUG))
+    assert text.count("points both ways") == 8
+    assert not re.search(r"\b(?:net|average|overall)\b", " ".join(re.findall(r"The classical Gochara table counts this position[^.]*\.[^.]*\.", text)), re.I)
+
+
+def test_frame_gloss_is_the_ordered_union_of_the_auditor_gloss(client):
+    for kind_house in {(k, h) for blocks in _page_frames(_page(client, SLUG)).values() for fr in blocks for k, h, *_ in fr}:
+        assert kind_house[1] in _FRAME_GLOSS
+    # the typed union is itself derived from the auditor's per-area gloss, in area order, so the two cannot drift
+    for house, words in _FRAME_GLOSS.items():
+        union: list[str] = []
+        for label, _ in _AUDITOR_AREAS:
+            union += [w for w in _AUDITOR_GLOSS[label].get(house, ()) if w not in union]
+        assert tuple(union) == words, (house, union, words)
+    for moon, blocks in _page_frames(_page(client, SLUG)).items():
+        for frames in blocks:
+            for kind, house, gloss, *_ in frames:
+                assert gloss == ", ".join(_FRAME_GLOSS[house]), (moon, kind, house, gloss)
+
+
+_RAMAN_BAN = (r"\byou will\b", r"\bwill\b", r"\bexpect\w*", r"\bis sure\b", r"\bcertainly\b", r"\bdefinitely\b",
+              r"\bguarantee\w*", r"\bthis means\b", r"\bthis year you\b",
+              r"\byour (?:career|money|marriage|partnerships?|health|family|luck)\b", r"\b(?:good|bad) for\b",
+              r"\boverall\b", r"\bmixed year\b", r"\bbest\b", r"\bworst\b", r"\binvest\w*", r"\bavoid\w*",
+              r"\bgood time to\b", r"\bshould\b", r"\bbecause\b", r"\btherefore\b", r"\bso\b")
+
+
+def test_raman_paragraphs_have_no_banned_or_area_wording_outside_the_exact_frames(client):
+    page = _page(client, SLUG)
+    quotes = _raman_md()[0]
+    # the new intro paragraph and the declaration are pinned by exact string (once) and checked against the same list
+    segment = _area_segment(page)
+    paras = [_plain(x) for x in re.findall(r"<p>(.*?)</p>", segment, re.S)]
+    assert paras[0] == " ".join(_INTRO[:5]) and paras[1] == _RK_DECL, paras[:2]
+    assert _text(page).count(_RK_DECL) == 1
+    checked = list(paras[:2])
+    for moon, body in _FOLD.findall(page):
+        for _, _, tail in _BLOCKS_RX.findall(body):
+            for p in re.findall(r"<p>(.*?)</p>", tail, re.S):
+                text = _plain(p)
+                m = _FRAME_RX.match(text)
+                frame = _frame_text(m.group(1) or "nodes", int(m.group(2)), quotes[m.group(1) or "nodes"][int(m.group(2))])
+                assert text.startswith(frame), (moon, text)   # the exact frame, stripped; only a mixed sentence can remain
+                checked.append(text[len(frame):])
+    assert sum(1 for t in checked if t.strip()) == 2 + 8
+    for text in checked:
+        for rx in _RAMAN_BAN:
+            assert not re.search(rx, text, re.I), (rx, text)
+        assert not _AREA_WORDS.search(text), text
+
+
+def test_rahu_ketu_declaration_once_and_ketu_is_never_a_subject(client):
+    page = _page(client, SLUG)
+    text = _text(page)
+    assert text.count(_RK_DECL) == 1
+    # "single list for Rahu and Ketu gives" has the LIST as its subject; the lookbehind exempts exactly that, so a
+    # bare "Ketu gives ..." (Ketu as the doer, which the classical text never says) still trips.
+    assert not re.search(r"(?<!Rahu and )\bKetu (?:brings|gives|causes|results)\b|\bRahu gives\b|gives results", text)
+    frames = [(k, h) for blocks in _page_frames(page).values() for fr in blocks for k, h, *_ in fr]
+    assert any(k == "nodes" for k, _ in frames)
+    for p in re.findall(r"<p>(The classical text's single list for Rahu and Ketu.*?)</p>", page, re.S):
+        assert p.count("Rahu") == 1 and p.count("Ketu") == 1 and "Rahu and Ketu" in p, p
+
+
+def test_page_names_no_author_book_chapter_or_page_for_the_quotes(client):
+    text = _text(_page(client, SLUG))
+    for rx in (r"\bRaman\b", r"\bRao\b", r"\bBV\b", r"\bChapter\b", r"\bCh\. ?XII\b", r"\bpp?\. ?\d", r"Astrology for Beginners"):
+        assert not re.search(rx, text), rx
 
 
 # --------------------------------------------------------------------------- dates, FAQ, wording

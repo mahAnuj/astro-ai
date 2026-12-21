@@ -19,9 +19,9 @@ MUTATIONS = [
     ("#1978: Aries's Health block counts Saturn favourable in the 1st house, which the table counts unfavourable",
      _T,
      "counts Saturn as unfavourable in the 1st house (from 3 June to 20 October). The same table counts Jupiter as "
-     "unfavourable in the 6th house (from 26 November).</p>\n<h4",
+     "unfavourable in the 6th house (from 26 November).</p>",
      "counts Saturn as favourable in the 1st house (from 3 June to 20 October). The same table counts Jupiter as "
-     "unfavourable in the 6th house (from 26 November).</p>\n<h4",
+     "unfavourable in the 6th house (from 26 November).</p>",
      _RECOMPUTE),
     ("#1978: Leo's Health block counts Rahu unfavourable in the 6th house, which the table counts favourable",
      _T,
@@ -79,8 +79,8 @@ MUTATIONS = [
      _GLOSS),
     ("#1978: the intro says what will happen, which the table does not",
      _T,
-     "and does not describe events.",
-     "and does not say what will happen.",
+     "and the rating itself describes no event.",
+     "and the rating itself says what will happen.",
      _WORDING),
     ("#1978: the intro counts the house from 'your 10th', which reads as the Lagna",
      _T,
