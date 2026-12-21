@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:50:03Z",
+  "generated_at": "2026-12-21T23:42:32Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 136,
@@ -87,7 +87,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-21T12:20:13Z",
+      "updated": "2026-12-21T22:22:49Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -185,7 +185,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:47:30Z",
-      "updated": "2026-12-21T16:18:05Z",
+      "updated": "2026-12-21T21:58:58Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2271,7 +2271,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-21T20:50:03Z",
+    "generated_at": "2026-12-21T23:42:32Z",
     "window_days": 28,
     "open_now": 136,
     "merged_open_hours": 24,
@@ -3740,14 +3740,14 @@
         "closer": "other"
       }
     ],
-    "timelines_read": 3,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 71,
-          "median_h": 0.7,
-          "p90_h": 3.3,
+          "merged": 72,
+          "median_h": 0.8,
+          "p90_h": 3.6,
           "max_h": 9.7,
           "slowest": [
             {
@@ -3806,6 +3806,25 @@
               }
             },
             {
+              "number": 2060,
+              "title": "learn: link Rashifal 2027 from gochar-2026 and sade-sati now (owner ruling, refs #1979)",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-21T21:58:55Z",
+              "hours": 6.0,
+              "why": {
+                "reason": "4.8h waiting for a QA round; 1.0h QA passed, waiting for the merge",
+                "primary": "awaiting_qa",
+                "hours": {
+                  "no_gates": 0.0,
+                  "gates_running": 0.1,
+                  "awaiting_qa": 4.8,
+                  "awaiting_merge": 1.0
+                },
+                "qa_fails": 0,
+                "pushes": 2
+              }
+            },
+            {
               "number": 2054,
               "title": "Copy Raman Ch. XII's per-house transit prose into vedic_reference.md §2A (refs #1978)",
               "author": "mahAnuj",
@@ -3825,34 +3844,19 @@
                 "qa_fails": 2,
                 "pushes": 5
               }
-            },
-            {
-              "number": 1947,
-              "title": "#1921: required weekly rival-gap step in /discover",
-              "author": "shubhagya-publisher[bot]",
-              "merged_at": "2026-12-18T12:39:44Z",
-              "hours": 4.3,
-              "why": {
-                "reason": "3.7h waiting for gates to start; 4 pushes",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 3.7,
-                  "qa_fail": 0.3,
-                  "gates_running": 0.2,
-                  "awaiting_merge": 0.1
-                },
-                "qa_fails": 2,
-                "pushes": 4
-              }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 3
+              "prs": 2
             },
             {
               "reason": "gates red",
+              "prs": 1
+            },
+            {
+              "reason": "waiting for a QA round",
               "prs": 1
             },
             {
@@ -3862,7 +3866,7 @@
           ]
         },
         "28d": {
-          "merged": 230,
+          "merged": 232,
           "median_h": 0.7,
           "p90_h": 5.1,
           "max_h": 160.3,
@@ -4141,7 +4145,7 @@
         },
         {
           "date": "2026-12-21",
-          "merged": 9,
+          "merged": 11,
           "median_h": 1.2,
           "max_h": 9.7
         }
@@ -4150,21 +4154,14 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 29.4,
+          "age_h": 32.3,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2060,
-          "title": "learn: link Rashifal 2027 from gochar-2026 and sade-sati now (owner ruling, refs #1979)",
-          "age_h": 4.8,
-          "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2065,
-          "title": "#2048 anant-chaturdashi-2027: /learn page, slice 25 (refs #2048)",
-          "age_h": 0.1,
+          "number": 2067,
+          "title": "#2048 pitru-paksha-2027: /learn page for Pitru Paksha 2027, slice 26 (refs #2048)",
+          "age_h": 0.0,
           "waiting_on": "gates / QA",
           "why": null
         }
