@@ -14,10 +14,11 @@ Navratri's `related` losing this slug, the corpus given a source for the festiva
 tests/test_dussehra_2027_claims.py that must go red. Written with the page so the gate is proven able to fail, not
 assumed. The rows are the key rows per group; every test in the claims file is named by at least one.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the
-Navratri 2027 file's row now ends at this slug instead, the same hand-over slices 17 to 20 made). The
-festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file (#1764). The 100-article count
-in tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. No date-gate
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Onam 2027 entry
+(slice 22) now follows it and owns that anchor, so this row ends at that slug instead (the same hand-over slices 17 to 21
+made; the Navratri 2027 file's row ends at this slug). The festival_registry.py rows only mutate the sandbox copy; the
+slice does not edit that file (#1764). The article count (100 when this slice landed) in
+tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. No date-gate
 source was added for this page (one date, the registry's), so there is no date-gate row here."""
 
 _T = "src/astro_ai/templates/learn/dussehra-2027.html"
@@ -70,7 +71,7 @@ _HERO_TICK = "    <path d=\"M230 70L230 250\"/>\n"
 _HERO_BAR = "  <rect x=\"150\" y=\"150\" width=\"110\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#140F1C\"/>"
 _REG_DATES = "dates={2026: \"2026-10-20\", 2027: \"2027-10-09\", 2028: \"2028-09-27\"},\n        rule=\"Ashwina Shukla Dashami\","
 _NAV_REL = ("related=(\"diwali-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"dussehra-2027\"),")
-_DS_REL = "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\"),"
+_DS_REL = "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\"),"
 
 
 def _add(story_tail: str, test: str) -> tuple[str, str, str]:
@@ -293,14 +294,14 @@ MUTATIONS = [
     ("#1749 dussehra-2027: the registry entry's summary gains a rite time", _R, "the sunrise rule points to the day after it, with no clock time and no window for any rite.",
          "the sunrise rule points to the day after it, with the rite at 14:05 IST.", _HYG),
     ("#1749 dussehra-2027: the registry entry's related slugs lose Navratri", _R, _DS_REL,
-         "related=(\"diwali-2027\", \"vivah-muhurat-2027\"),", _HYG),
+         "related=(\"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\"),", _HYG),
     ("#1749 dussehra-2027: the registry entry's related slugs gain Ganga Dussehra", _R, _DS_REL,
-         "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"ganga-dussehra-2027\"),", _LINKS),
+         "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\", \"ganga-dussehra-2027\"),", _LINKS),
     ("#1749 dussehra-2027: the registry entry's hero path changes", _R, "hero_image=\"/static/learn/dussehra-2027/hero.svg\",",
          "hero_image=\"/static/learn/navratri-2027/hero.svg\",", _HYG),
     ("#1749 dussehra-2027: the registry entry opens the LLM path with a summary", _R,
-         "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles",
-         "        llm_summary=\"Keypoints:\\n• Dussehra 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles", _HYG),
+         "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"onam-2027\"",
+         "        llm_summary=\"Keypoints:\\n• Dussehra 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"onam-2027\"", _HYG),
     ("#1749 dussehra-2027: rendering the article calls storage", _RT,
          "    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",",
          "    from astro_ai import storage\n    storage.get(\"x\")\n    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",", _LLM),
