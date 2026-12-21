@@ -1,15 +1,8 @@
 {
- "generated_at": "2026-12-21T03:45:03Z",
+ "generated_at": "2026-12-21T10:46:03Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1340,
-    "at": "2026-11-21T07:14:35Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1340#issuecomment-7059125783",
-    "summary": "QA: FAIL \u2014 verified at `c6db1e09a65f1907ac156a84b21abd6323b8e111` Root-cause fix verified by execution: main gives 2 hashes (81276ed5 cold vs 5d5bf372 after landing call), branch gives 1 (81276ed5) across 4 call orders; new test 6/7 fail on main, 7/7 pass on branch; 4/4 mutation rows killed by hand;",
-    "themes": []
-   },
    {
     "number": 1345,
     "at": "2026-11-21T12:47:18Z",
@@ -167,10 +160,29 @@
      "performance",
      "regression"
     ]
+   },
+   {
+    "number": 2054,
+    "at": "2026-12-21T08:22:20Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2054#issuecomment-7906097448",
+    "summary": "QA: FAIL \u2014 verified at `b372a3a8193dc0e81f39248efb9398b0c16f5a3f` Independent qa round (qa:in-cycle), data/ absent so NO quote/page/raw-line claim was checked against Raman or Rao (NOT RUN). PASSED by execution: diff is only line 453 + EOF append, lines 1-452 and 454-3142 byte-identical to main, 21 ",
+    "themes": []
+   },
+   {
+    "number": 2054,
+    "at": "2026-12-21T09:28:45Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2054#issuecomment-7907649055",
+    "summary": "QA: FAIL \u2014 verified at `523d03537be08ec5df5b8e66456f9d9653607f12` Independent qa round (qa:in-cycle) on the round-1 fix; data/ absent so NO quote/page/raw-line claim was checked against Raman or Rao (NOT RUN) - including the newly added Rao Jupiter 10th quote 'Loss of position and money, ill-health,",
+    "themes": []
    }
   ],
   "reverts": [],
   "verify_production_failed": [
+   {
+    "run": 50728203930,
+    "at": "2026-12-21T04:27:31Z",
+    "sha": "90e38a0"
+   },
    {
     "run": 50630673762,
     "at": "2026-12-20T13:22:22Z",
