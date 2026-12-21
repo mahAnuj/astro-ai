@@ -654,13 +654,14 @@ def test_ds_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.related == ("navratri-2027", "diwali-2027", "vivah-muhurat-2027", "onam-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Navratri 2027 (the registry order the festivals card depends on); Hartalika Teej 2027 is now the LAST
-    # article, Onam 2027 the one before it, and this one the one before that. Nothing else in the
+    # Appended after Navratri 2027 (the registry order the festivals card depends on); Rishi Panchami 2027 is now the LAST
+    # article, then Hartalika Teej 2027, then Onam 2027, and this one the one before those. Nothing else in the
     # registry starts with this slug's stem.
     assert [x.slug for x in ARTICLES if x.slug.startswith("dussehra")] == [SLUG]
-    assert ARTICLES[-1].slug == "hartalika-teej-2027" and ARTICLES[-2].slug == "onam-2027" and ARTICLES[-3] is a
-    assert ARTICLES[-4].slug == "navratri-2027"
-    assert len(ARTICLES) == 102
+    assert ARTICLES[-1].slug == "rishi-panchami-2027" and ARTICLES[-2].slug == "hartalika-teej-2027"
+    assert ARTICLES[-3].slug == "onam-2027" and ARTICLES[-4] is a
+    assert ARTICLES[-5].slug == "navratri-2027"
+    assert len(ARTICLES) == 103
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "dussehra")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")

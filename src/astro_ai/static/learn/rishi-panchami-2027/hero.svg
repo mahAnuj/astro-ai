@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Rishi Panchami 2027: two thin gold vertical ticks, two sunrises, and one dark rounded bar that begins strictly between them and
+     ends past the second, a span that begins after the first sunrise and runs beyond the second. The bar carries nothing: no
+     figure, no text. Purely illustrative: it states no date, time or verdict. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title-rp27 desc-rp27" aria-label="Rishi Panchami 2027 — a dark bar that starts between two gold ticks and ends past the second">
+  <title id="title-rp27">Rishi Panchami 2027</title>
+  <desc id="desc-rp27">Two thin gold vertical ticks, and one short dark rounded bar that begins between them and ends past the second.</desc>
+
+  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#FAF6EF"/>
+
+  <!-- The two ticks -->
+  <g fill="none" stroke="#C8A44D" stroke-width="4" stroke-linecap="round">
+    <path d="M90 70L90 250"/>
+    <path d="M230 70L230 250"/>
+  </g>
+
+  <!-- The bar: starts strictly between the ticks, ends past the right one -->
+  <rect x="150" y="150" width="110" height="20" rx="10" ry="10" fill="#140F1C"/>
+</svg>

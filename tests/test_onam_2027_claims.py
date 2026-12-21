@@ -646,11 +646,13 @@ def test_on_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.related == ("dussehra-2027", "ganesh-chaturthi-2027", "vivah-muhurat-2027", "hartalika-teej-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Dussehra 2027 (the registry order the festivals card depends on); Hartalika Teej 2027 is now the LAST
-    # article and this one the article before it. Nothing else in the registry starts with this slug's stem.
+    # Appended after Dussehra 2027 (the registry order the festivals card depends on); Rishi Panchami 2027 is now the LAST
+    # article, Hartalika Teej 2027 the one before it, and this one the one before that. Nothing else in the registry
+    # starts with this slug's stem.
     assert [x.slug for x in ARTICLES if x.slug.startswith("onam")] == [SLUG]
-    assert ARTICLES[-1].slug == "hartalika-teej-2027" and ARTICLES[-2] is a and ARTICLES[-3].slug == "dussehra-2027"
-    assert len(ARTICLES) == 102
+    assert ARTICLES[-1].slug == "rishi-panchami-2027" and ARTICLES[-2].slug == "hartalika-teej-2027" and ARTICLES[-3] is a
+    assert ARTICLES[-4].slug == "dussehra-2027"
+    assert len(ARTICLES) == 103
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "onam")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
@@ -805,8 +807,11 @@ def test_on_dussehra_links_here_and_the_edge_reaches_the_sitemap_index_and_the_f
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2027, 4, 15))
     r = client.get("/festivals")
     assert r.status_code == 200 and f"/learn/{SLUG}/" in r.text and "2027-09-12" in r.text
-    # The homepage "Coming up" strip uses the same helper: from 1 August 2027 it includes this page.
-    assert SLUG in [art.slug for _d, _f, art in next_with_articles(date(2027, 8, 1), 6)]
+    # The homepage "Coming up" strip uses the same helper: from 1 August 2027 it includes this page. Measured: Rishi Panchami
+    # 2027 shares Ganesh Chaturthi's date (2027-09-04) and sorts after it (priority 20 against 10), so it takes the sixth
+    # place and Onam moves to the seventh; 7 is the smallest n that holds Onam.
+    assert SLUG not in [art.slug for _d, _f, art in next_with_articles(date(2027, 8, 1), 6)]
+    assert SLUG in [art.slug for _d, _f, art in next_with_articles(date(2027, 8, 1), 7)]
     # A SHADOW, recorded and pinned: `learn_article_for` matches by slug prefix only, so once 2027's Onam has passed the
     # card carries the 2028 date (1 September 2028) and still links THIS page, which carries 2027 only. A change to the
     # shadow is a red test, not a silent one.
