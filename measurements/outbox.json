@@ -1,29 +1,34 @@
 {
- "generated_at": "2026-12-21T03:44:54Z",
+ "generated_at": "2026-12-21T10:45:54Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-14T03:44:54Z",
-  "end": "2026-12-21T03:44:54Z",
-  "loop_comments": 627,
-  "on_prs": 263,
-  "prs": 72,
-  "on_issues": 364,
-  "issues": 94,
-  "comments_per_pr": 3.65,
-  "comments_per_issue": 3.87,
-  "duplicates": 12,
-  "duplicate_rate_pct": 1.9,
+  "start": "2026-12-14T10:45:54Z",
+  "end": "2026-12-21T10:45:54Z",
+  "loop_comments": 638,
+  "on_prs": 279,
+  "prs": 76,
+  "on_issues": 359,
+  "issues": 93,
+  "comments_per_pr": 3.67,
+  "comments_per_issue": 3.86,
+  "duplicates": 15,
+  "duplicate_rate_pct": 2.4,
   "sent_by_kind": {
-   "growth-goals": 4,
-   "ops-finding": 24
+   "growth-goals": 2,
+   "ops-finding": 23
   },
-  "via_outbox": 28,
+  "via_outbox": 25,
   "top_threads": [
    {
     "on": "issue",
     "number": 1749,
-    "comments": 28
+    "comments": 23
+   },
+   {
+    "on": "issue",
+    "number": 1978,
+    "comments": 19
    },
    {
     "on": "issue",
@@ -31,54 +36,50 @@
     "comments": 18
    },
    {
-    "on": "issue",
-    "number": 1978,
-    "comments": 15
+    "on": "pr",
+    "number": 2054,
+    "comments": 12
    },
    {
     "on": "issue",
     "number": 1898,
     "comments": 11
-   },
-   {
-    "on": "issue",
-    "number": 390,
-    "comments": 10
    }
   ],
   "owner_touched": {
-   "prs": 72,
+   "prs": 76,
    "owner_commented": 1,
    "pct": 1
   },
   "suppressed": {
    "deduped": 0,
-   "capped": 16,
+   "capped": 13,
    "failed": 0
   }
  },
  "previous": {
-  "start": "2026-12-07T03:44:54Z",
-  "end": "2026-12-14T03:44:54Z",
-  "loop_comments": 462,
-  "on_prs": 212,
-  "prs": 46,
-  "on_issues": 250,
-  "issues": 70,
-  "comments_per_pr": 4.61,
-  "comments_per_issue": 3.57,
-  "duplicates": 13,
-  "duplicate_rate_pct": 2.8,
+  "start": "2026-12-07T10:45:54Z",
+  "end": "2026-12-14T10:45:54Z",
+  "loop_comments": 480,
+  "on_prs": 221,
+  "prs": 48,
+  "on_issues": 259,
+  "issues": 71,
+  "comments_per_pr": 4.6,
+  "comments_per_issue": 3.65,
+  "duplicates": 14,
+  "duplicate_rate_pct": 2.9,
   "sent_by_kind": {
+   "growth-goals": 2,
    "ops-finding": 26,
    "ops-finding-issue": 1
   },
-  "via_outbox": 27,
+  "via_outbox": 29,
   "top_threads": [
    {
     "on": "issue",
     "number": 1749,
-    "comments": 53
+    "comments": 60
    },
    {
     "on": "pr",
@@ -102,7 +103,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 46,
+   "prs": 48,
    "owner_commented": 1,
    "pct": 2
   }

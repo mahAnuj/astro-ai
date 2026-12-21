@@ -1,30 +1,28 @@
 {
-  "generated_at": "2026-12-21T03:38:22Z",
+  "generated_at": "2026-12-21T10:38:58Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 144,
+  "open": 138,
   "with_ask": 36,
   "by_area": {
-    "UNCLASSIFIED": 48,
+    "UNCLASSIFIED": 46,
     "INFRA": 13,
     "OPS": 12,
-    "SEO": 10,
     "REDESIGN": 10,
+    "SEO": 9,
     "FEATURE": 7,
-    "ANALYTICS": 5,
+    "SECURITY": 6,
     "TOKENS": 5,
     "AGENT-MERGE": 4,
     "CORPUS": 4,
     "RETRIEVAL": 3,
     "CHORE": 3,
-    "SECURITY": 2,
-    "AGENT-MEASURE": 2,
     "MATCHING": 2,
     "NUMEROLOGY": 2,
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "MEASURE": 1,
+    "ANALYTICS": 1,
     "UI": 1,
     "PRIVACY": 1,
     "ASK": 1,
@@ -32,21 +30,101 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 49,
-    "enhancement": 29,
+    "untyped": 42,
+    "bug": 29,
     "chore": 27,
-    "bug": 25,
+    "enhancement": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 86,
-    "high": 27,
-    "medium": 20,
+    "unset": 76,
+    "high": 32,
+    "medium": 19,
     "low": 11
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2053,
+      "title": "security: upgrade urllib3, pyasn1, cryptography, anyio, certifi, geopy and run npm audit fix (#2044)",
+      "ask": "",
+      "area": "SECURITY",
+      "type": "bug",
+      "priority": "high",
+      "labels": [
+        "bug",
+        "priority:high"
+      ],
+      "created": "2026-12-21T04:20:58Z",
+      "updated": "2026-12-21T04:21:08Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2052,
+      "title": "security: cap birth name at 80 and place at 120 characters (#2044)",
+      "ask": "",
+      "area": "SECURITY",
+      "type": "bug",
+      "priority": "high",
+      "labels": [
+        "bug",
+        "priority:high"
+      ],
+      "created": "2026-12-21T04:20:58Z",
+      "updated": "2026-12-21T04:21:07Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2051,
+      "title": "security: add security headers and serve htmx from /static (#2044)",
+      "ask": "",
+      "area": "SECURITY",
+      "type": "bug",
+      "priority": "high",
+      "labels": [
+        "bug",
+        "priority:high"
+      ],
+      "created": "2026-12-21T04:20:57Z",
+      "updated": "2026-12-21T04:21:06Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2050,
+      "title": "security: turn off /docs, /redoc and /openapi.json in production (#2044)",
+      "ask": "",
+      "area": "SECURITY",
+      "type": "bug",
+      "priority": "high",
+      "labels": [
+        "bug",
+        "priority:high"
+      ],
+      "created": "2026-12-21T04:20:57Z",
+      "updated": "2026-12-21T04:21:05Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2048,
+      "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+      "ask": "Measured at origin/main 5661834.",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "provenance:trusted",
+        "growth"
+      ],
+      "created": "2026-12-21T03:58:34Z",
+      "updated": "2026-12-21T10:20:31Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2045,
       "title": "security: run agent-gate on astro-ai pull requests",
@@ -66,10 +144,12 @@
       "ask": "",
       "area": "SECURITY",
       "type": "untyped",
-      "priority": "unset",
-      "labels": [],
+      "priority": "high",
+      "labels": [
+        "priority:high"
+      ],
       "created": "2026-12-21T03:32:52Z",
-      "updated": "2026-12-21T03:32:52Z",
+      "updated": "2026-12-21T04:21:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -159,7 +239,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-20T13:22:20Z",
+      "updated": "2026-12-21T10:38:19Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -324,24 +404,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1749,
-      "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth"
-      ],
-      "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-21T01:59:28Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1714,
       "title": "seo: /muhurat and /dasha are 'URL is unknown to Google' (in sitemap, indexable, 0 impressions) — 2026-12-05",
       "ask": "",
@@ -446,21 +508,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1534,
-      "title": "measure: agent-measure never runs fetch_ga4.py --journeys, so no landing x event export exists and short-stay landings cannot be classed",
-      "ask": "",
-      "area": "MEASURE",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "growth"
-      ],
-      "created": "2026-11-27T03:54:15Z",
-      "updated": "2026-12-02T07:24:42Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1518,
       "title": "QA follow-up: minor items from PR #1515",
       "ask": "",
@@ -553,22 +600,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1469,
-      "title": "analytics: muhurat_searched is absent from GA4 in every report — cannot tell broken from unused (half of #1336's metric)",
-      "ask": "",
-      "area": "ANALYTICS",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "seo",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-25T03:58:08Z",
-      "updated": "2026-12-08T03:57:13Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1468,
       "title": "tokens: agent-work.yml runs the code index and uploads the Read log (workflow half) (part of #1256)",
       "ask": "",
@@ -596,74 +627,6 @@
       ],
       "created": "2026-11-25T03:23:10Z",
       "updated": "2026-11-29T13:49:09Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1448,
-      "title": "agent-measure: wire fetch_ga4.py --page-locations and list it for the analyst (wiring half of #1237)",
-      "ask": "",
-      "area": "AGENT-MEASURE",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "provenance:trusted",
-        "growth"
-      ],
-      "created": "2026-11-24T14:00:03Z",
-      "updated": "2026-12-07T01:04:37Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1437,
-      "title": "agent-measure.yml: write gsc-query-page.json (workflow half of #1432)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "enhancement",
-      "priority": "unset",
-      "labels": [
-        "enhancement",
-        "seo",
-        "provenance:trusted",
-        "growth"
-      ],
-      "created": "2026-11-24T05:31:11Z",
-      "updated": "2026-12-08T00:27:56Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1432,
-      "title": "analytics: no export maps a query to the page that serves it — lever 4 names pages by topic only (3 reports)",
-      "ask": "",
-      "area": "ANALYTICS",
-      "type": "enhancement",
-      "priority": "unset",
-      "labels": [
-        "enhancement",
-        "provenance:trusted",
-        "growth"
-      ],
-      "created": "2026-11-24T05:11:41Z",
-      "updated": "2026-12-02T07:24:45Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1364,
-      "title": "analytics: no export sizes automated traffic — the Direct channel (311 sessions, 19% engaged) cannot be split into bots and readers",
-      "ask": "",
-      "area": "ANALYTICS",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-11-22T00:57:54Z",
-      "updated": "2026-12-09T05:53:39Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -858,23 +821,6 @@
       "needs_evidence": true
     },
     {
-      "number": 1237,
-      "title": "analytics: no export carries GA4 page_location — #1066 and #1093 cannot be scored (3 reports in a row)",
-      "ask": "",
-      "area": "ANALYTICS",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-11-19T02:17:38Z",
-      "updated": "2026-12-09T05:53:38Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1219,
       "title": "[OPS] 8 issues still open after a merged PR claimed them",
       "ask": "",
@@ -982,25 +928,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1107,
-      "title": "seo: tool pages link to no article, 10 articles have no in-body inbound link, slash variants 307, nav links four 303s, 55 descriptions over 160 chars",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "medium",
-      "labels": [
-        "seo",
-        "category:technical",
-        "priority:medium",
-        "effort:m",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-15T20:41:37Z",
-      "updated": "2026-12-08T06:25:43Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 1105,
       "title": "privacy: no code path deletes personal data — add account deletion, delete a chart's readings, and enforce retention in the bucket",
       "ask": "Add a signed-in \"delete my account\" action on /account.",
@@ -1018,23 +945,6 @@
       ],
       "created": "2026-11-15T20:41:18Z",
       "updated": "2026-11-18T06:51:47Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1076,
-      "title": "seo investigation: /matching fell from position 4.2 (321 impr) to 7.8 (106) — date the onset with --page-daily before changing anything (#508, #953)",
-      "ask": "This needs the GSC credential, which today only the analyst job holds.",
-      "area": "UNCLASSIFIED",
-      "type": "enhancement",
-      "priority": "unset",
-      "labels": [
-        "enhancement",
-        "seo",
-        "provenance:trusted"
-      ],
-      "created": "2026-11-15T10:19:17Z",
-      "updated": "2026-12-03T20:15:34Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1105,21 +1015,6 @@
       ],
       "created": "2026-11-13T23:26:00Z",
       "updated": "2026-11-14T04:43:37Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 953,
-      "title": "agent-measure: call fetch_gsc.py --page-daily and commit the export (follow-up to #490)",
-      "ask": "",
-      "area": "AGENT-MEASURE",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "growth"
-      ],
-      "created": "2026-11-13T10:59:23Z",
-      "updated": "2026-12-10T04:39:34Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2410,9 +2305,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-21T03:38:22Z",
+    "generated_at": "2026-12-21T10:38:58Z",
     "window_days": 28,
-    "open_now": 144,
+    "open_now": 138,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2791,15 +2686,16 @@
       },
       {
         "date": "2026-12-21",
-        "opened": 2,
-        "closed": 1,
-        "net": 1,
-        "open_end": 144,
+        "opened": 7,
+        "closed": 12,
+        "net": -5,
+        "open_end": 138,
         "opened_by": {
-          "audit": 2
+          "audit": 7
         },
         "closed_by": {
-          "close-on-evidence": 1
+          "close-on-evidence": 1,
+          "owner": 11
         }
       }
     ],
@@ -2856,6 +2752,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 953,
+        "closed_at": "2026-12-21T03:53:56Z",
+        "closer": "owner"
+      },
+      {
         "number": 967,
         "closed_at": "2026-12-05T16:00:51Z",
         "closer": "close-on-evidence"
@@ -2886,6 +2787,16 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1076,
+        "closed_at": "2026-12-21T03:54:07Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1107,
+        "closed_at": "2026-12-21T03:54:09Z",
+        "closer": "owner"
+      },
+      {
         "number": 1163,
         "closed_at": "2026-12-08T15:45:21Z",
         "closer": "owner"
@@ -2899,6 +2810,11 @@
         "number": 1221,
         "closed_at": "2026-11-25T17:51:38Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1237,
+        "closed_at": "2026-12-21T03:54:05Z",
+        "closer": "owner"
       },
       {
         "number": 1243,
@@ -3031,6 +2947,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1364,
+        "closed_at": "2026-12-21T03:54:04Z",
+        "closer": "owner"
+      },
+      {
         "number": 1369,
         "closed_at": "2026-11-25T14:55:58Z",
         "closer": "close-on-evidence"
@@ -3096,6 +3017,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1432,
+        "closed_at": "2026-12-21T03:53:59Z",
+        "closer": "owner"
+      },
+      {
         "number": 1434,
         "closed_at": "2026-11-24T06:09:56Z",
         "closer": "prioritise"
@@ -3103,6 +3029,11 @@
       {
         "number": 1436,
         "closed_at": "2026-11-25T14:33:54Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1437,
+        "closed_at": "2026-12-21T03:53:57Z",
         "closer": "owner"
       },
       {
@@ -3119,6 +3050,11 @@
         "number": 1444,
         "closed_at": "2026-11-26T17:07:29Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1448,
+        "closed_at": "2026-12-21T03:54:01Z",
+        "closer": "owner"
       },
       {
         "number": 1450,
@@ -3144,6 +3080,11 @@
         "number": 1466,
         "closed_at": "2026-11-25T05:08:40Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1469,
+        "closed_at": "2026-12-21T03:54:10Z",
+        "closer": "owner"
       },
       {
         "number": 1477,
@@ -3259,6 +3200,11 @@
         "number": 1530,
         "closed_at": "2026-11-27T08:46:26Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1534,
+        "closed_at": "2026-12-21T03:54:02Z",
+        "closer": "owner"
       },
       {
         "number": 1537,
@@ -3509,6 +3455,11 @@
         "number": 1748,
         "closed_at": "2026-12-11T09:18:00Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1749,
+        "closed_at": "2026-12-21T03:58:47Z",
+        "closer": "owner"
       },
       {
         "number": 1758,
@@ -3801,12 +3752,12 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 11,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 67,
+          "merged": 68,
           "median_h": 0.7,
           "p90_h": 2.9,
           "max_h": 8.4,
@@ -4199,8 +4150,8 @@
         },
         {
           "date": "2026-12-21",
-          "merged": 2,
-          "median_h": 2.0,
+          "merged": 4,
+          "median_h": 1.2,
           "max_h": 2.0
         }
       ],
@@ -4208,14 +4159,28 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 12.2,
+          "age_h": 19.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2046,
-          "title": "#1749 hartalika-teej-2027: /learn page for Hartalika Teej 2027, slice 23 (refs #1749)",
-          "age_h": 0.0,
+          "number": 2054,
+          "title": "Copy Raman Ch. XII's per-house transit prose into vedic_reference.md §2A (refs #1978)",
+          "age_h": 3.1,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2055,
+          "title": "deps: security upgrades (urllib3, pyasn1, cryptography, anyio, certifi, geopy) + npm audit",
+          "age_h": 1.1,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2056,
+          "title": "security: docs off in production, security headers, self-hosted htmx, name/place caps (#20",
+          "age_h": 0.9,
           "waiting_on": "gates / QA",
           "why": null
         }
