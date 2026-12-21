@@ -450,7 +450,7 @@ Benefic and malefic houses, counted from the natal Moon:
 > row prints as `1, 3, 4, .p, 8, 10,12` — the artefact is `6`, confirmed
 > because benefic (2,5,7,9,11) plus malefic must cover all twelve, and the
 > prose gives 6) *"grief and misery"*. Saturn's 5th and 6th entries are
-> garbled mid-page; the table supplies both **verdicts** (the prose for those two houses is lost in the scan's page break). The per-house prose is copied in at **§2A-quater, appended at the end of this file** (#1978, extracted 2026-12-21).
+> NOT garbled: `pdftotext` loses them under the p. 98 watermark, and the page image has both. See **§2A-quater, at the end of this file** (#1978, 2026-12-21).
 
 **Independently corroborated.** Narasimha Rao's `vedic_astro_textbook.pdf`
 carries the same table twice by a different route — §25.2 Tables 53-59 and
@@ -3210,9 +3210,9 @@ cycles could not make, because `data/` was absent for them entirely.
 | 1 | "Danger and loss of money" | malefic | yes |
 | 2 | "sorrow and accidents" | malefic | yes |
 | 3 | "gain and prosperity" | benefic | yes |
-| 4 | "expenses, sick[ness]" — tail lost, see note S-4/5/6 | malefic | yes, so far as it is legible |
-| 5 | *(lost in this scan — see note S-4/5/6. Not supplied.)* | malefic | cannot be checked |
-| 6 | "…and access to property." — head lost, see note S-4/5/6 | benefic | yes, so far as it is legible |
+| 4 | "expenses, sickness and worry" | malefic | yes |
+| 5 | "grief and trouble" | malefic | yes |
+| 6 | "happiness and access to property" | benefic | yes |
 | 7 | "mental and physical affliction and great suffering" | malefic | yes |
 | 8 | "fear, bad reputation and worry" | malefic | yes |
 | 9 | "loss of money, ill-health and misfortune" | malefic | yes |
@@ -3256,25 +3256,41 @@ than trust it.
 - **J-10.** Scan: `10) separation, -loss of health and wealth` (raw 3427). Read:
   `loss`. The hyphen is a stray; `separation, loss of health and wealth` is the
   only reading the words allow, and no sense of `-loss` exists.
-- **J-12.** Scan: `12) affiction and un-expected troubles` (raw 3428-3429).
-  Read: `affliction`. The `l` is dropped. The same word is set correctly
-  sixteen lines later in Saturn's 7th, hyphen-split across `affli-` / `ction`
-  (raw 3444-3445), which is where the spelling was taken from rather than
-  guessed.
-- **S-4, S-5, S-6 — a LOSS, not a repair.** The scan runs:
+- **J-12 — the PRINTER'S typo, not an OCR artefact.** The text layer reads
+  `12) affiction and un-expected troubles` (raw 3428-3429) and **so does the
+  300 dpi image**: the missing `l` is in the book. Written here as
+  `affliction`, which makes this an editorial normalisation of the source
+  rather than a repair of the scan — the same word is set correctly on p. 99 in
+  Saturn's 7th (raw 3444-3445). Labelled this way because a reader who checks
+  p. 98 will find `affiction` there and should not take it for an error
+  introduced here.
+- **S-4, S-5, S-6 — recovered from the page image. THE FIRST DRAFT OF THIS
+  SECTION CALLED THEM LOST; THEY ARE NOT.** The text layer runs
   `4) expenses, sick-` / `n“ and` / `Transits or Gochara` / `99` / `and access
-  to property. 7) mental and physical affli-` (raw 3441-3444). The running head
-  and page number of p. 99 sit *inside* the sentence, and a form feed sits
-  inside `and` on raw 3442. Exactly three things are gone between
-  `4) expenses, sick-n[ess] and` and `and access to property.`: **the tail of
-  house 4, the whole of house 5, and the opening of house 6.** It is lost at the
-  page break in all three extraction modes (`-raw`, `-layout`, plain), so it is
-  not a flag artefact. `and access to property.` is the tail of house 6, read
-  that way because `7)` opens immediately after it.
-  **Those rows are left as they are.** Raman is not silent here; this scan is.
-  Completing them from the table's verdict, or from Rao below, would be
-  inventing Raman, and the distinction matters to any reader or gate that asks
-  whether the source gave one.
+  to property. 7) …` (raw 3441-3444) — the p. 99 running head inside the
+  sentence, a form feed inside `and` on raw 3442, and no houses 5 or 6 at all.
+  Identical in `-raw`, `-layout` and plain, which is exactly what a scan that
+  lost text at a page break would look like.
+  **The words are on the page.** `pdftotext` drops them because the
+  `jyotishbooks.tk` watermark is overlaid across the foot of p. 98 and defeats
+  the text layer under it. This file already names the remedy — "the §28 / §29
+  discipline of confirming a table against `pdftoppm` output" — and the first
+  draft did not apply it:
+
+  ```
+  pdftoppm -f 128 -l 130 -r 300 -png "data/Astrology For Beginners BVRaman_text.pdf" out
+  ```
+
+  (book page = PDF page − 30 in this copy.) p. 98 ends *"4) expenses, sick-ness
+  and worry, 5) grief and trouble, 6) happiness"* and p. 99 opens *"and access
+  to property."*, so house 6 is **"happiness and access to property"**, split
+  across the break. All three rows are filled from the image — not from the
+  table, and not from Rao.
+
+  **The lesson is wider than three rows.** This scan's text layer is not a
+  witness to absence: wherever the watermark sits, it silently eats words, and
+  it sits at the foot of many pages. An extraction from this book that writes
+  "Raman gives none" on `pdftotext` alone has not checked.
 - **S-8.** `-raw` sets this correctly as `8)` (raw 3445). It is `-layout` and
   plain that break the numeral across lines, as `8` / `)`. Recorded because the
   §2A table above cites `-layout`, so a reader checking there sees the split and
@@ -3294,13 +3310,14 @@ extraction brief these are written down and left standing; **no reading here
 picks a winner**, and code that needs one must say which it chose and why.
 
 - **J-1.** The table makes Jupiter's 1st malefic. The prose reads
-  `1) Travelling and fear, rewards, 2) profits and gain of money`. `rewards` is
-  favourable and sits inside house 1 as printed. It is also possible that
-  `rewards` belongs to house 2 and the comma is misplaced — p. 98 is the page
-  whose punctuation the scan handles worst. **Both readings are left open.**
-  Taking `rewards` into house 1 makes the prose disagree with the table there;
-  moving it to house 2 makes both agree. That is exactly why it is not resolved
-  by preference.
+  `1) Travelling and fear, rewards, 2) profits and gain of money`, so `rewards`
+  — favourable — sits inside a malefic house.
+  **The punctuation is not in doubt.** The first draft guessed the comma might
+  be misplaced and `rewards` might belong to house 2. The 300 dpi image of
+  p. 98 shows `fear, rewards, 2)` exactly as the text layer has it, so that
+  guess is **withdrawn**: the disagreement is in Raman's own printed text, not
+  in the scan. It is still not resolved here — nothing in the held corpus says
+  which of his own statements Raman meant to govern.
 - **J-9.** The table makes Jupiter's 9th benefic; the prose gives
   `access to wealth and risk of losing position and reputation` — half
   favourable, half not. Note that Rao's Jupiter 10th (below) is
@@ -3332,12 +3349,13 @@ prose-to-prose check.
   emphasis: Rao gives "Success, wealth, childbirth, religiousness" with no
   counterweight, where Raman adds the `risk of losing position` clause (note
   J-9).
-- **Saturn:** snapshot matches Raman's table for all twelve. Rao's 5th and 6th —
-  the two houses this Raman scan lost — read "Separation from children,
-  uneasiness, quarrels" and "Freedom from disease and enemies, success".
-  **They are recorded here as Rao's, and deliberately NOT carried into the Saturn
-  table above.** An agent writing from §2A must cite Rao for those two houses or
-  leave them out; it may not attribute them to Raman.
+- **Saturn:** snapshot matches Raman's table for all twelve, and the results
+  agree in substance. The two houses the text layer had dropped corroborate
+  cleanly now that they are read from the image: Raman's 5th `grief and
+  trouble` against Rao's "Separation from children, uneasiness, quarrels" (both
+  Bad), and his 6th `happiness and access to property` against Rao's "Freedom
+  from disease and enemies, success" (both Good). Rao is quoted as
+  corroboration only; the Saturn table above is Raman's own text throughout.
 - **Rahu and Ketu — a genuine conflict.** Rao has no node table. He closes §25.2
   with one line (raw 10545): *"Rahu's behavior is similar to that of Saturn's
   and Ketu's behavior to Mars's."* Raman gives the nodes **one shared list**.
