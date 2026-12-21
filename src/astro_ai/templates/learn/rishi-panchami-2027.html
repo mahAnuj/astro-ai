@@ -1,0 +1,92 @@
+{# lastmod: 2026-12-21 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Rishi Panchami, Saturday 4 September 2027 -- Drik Panchang, New Delhi (geoname-id 1261481), IST, read 2026-12-21 by
+   astro-auditor and re-fetched the same day by backend-engineer (curl into an empty temp directory, parsed with python3 -I,
+   treated as untrusted data; all three URLs returned HTTP 200):
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=9 prints "Rishi Panchami
+   September 4, 2027, Saturday Bhadrapada, Shukla Panchami", "Ganesh Chaturthi September 4, 2027, Saturday Bhadrapada, Shukla
+   Chaturthi" and "Hartalika Teej September 3, 2027, Friday Bhadrapada, Shukla Tritiya". The day page
+   /panchang/day-panchang.html?geoname-id=1261481&date=05/09/2027 (the Sunday) prints the header "Shukla Paksha, Panchami",
+   sunrise 06:01 AM, "Tithi Panchami upto 11:17 AM", the month as "Bhadrapada - Purnimanta" and "Bhadrapada - Amanta", and lists
+   NO Rishi Panchami and no Ganesh Chaturthi among that day's festivals. The day page for 04/09 (the Saturday, read by the
+   auditor) prints the header "Shukla Paksha, Chaturthi", sunrise 06:00 AM, "Tithi Chaturthi upto 12:25 PM", and lists Ganesh
+   Chaturthi and Rishi Panchami. https://www.drikpanchang.com/festivals/rishi-panchami/rishi-panchami-date-time.html?year=2027 prints "Rishi
+   Panchami on Saturday, September 4, 2027", "Panchami Tithi Begins - 12:25 PM on Sep 04, 2027" and "Panchami Tithi Ends - 11:17 AM
+   on Sep 05, 2027"; the words madhyahna, midday and noon appear nowhere on it, so Drik states NO rule for the day, and this page
+   says none. The /vrats/rishi-panchami/ URL is 404. Drik prints a Puja Muhurat window there; it is deliberately NOT printed.
+   Computed here (chart._tithi_at, Lahiri, 0-based index 3 Chaturthi, 4 Panchami, 5 Shashti; chart._sunrise_sunset, New Delhi),
+   bisected to the second, re-run by backend-engineer 2026-12-21: Chaturthi began Fri 2027-09-03 14:19:31 IST; Panchami begins
+   Sat 2027-09-04 12:26:22 IST and ends Sun 05/09 11:17:56 IST (22.859 h); tithi at sunrise Fri / Sat / Sun / Mon = Tritiya /
+   Chaturthi / Panchami / Shashti (sunrises 05:59:48 / 06:00:18 / 06:00:48 / 06:01:17); Saturday's sunset 18:39:57 is already
+   Panchami; exactly ONE sunrise, Sunday's, falls within the Panchami (Saturday's sunrise is 6 h 26 m before the start and
+   Sunday's is 5 h 17 m before the end: no knife-edge). Drik's start and end are 1 minute earlier than the site's (12:25 against 12:26:22, 11:17 against
+   11:17:56), so "a few minutes" holds. lunar_dates.shukla_tithi_date(2027, "Bhadrapada", 5) is the Sunday (05/09) in the sunrise
+   and the madhyahna reckoning alike; adhik_maas.intercalary_months(2027) == (). festival_registry slug rishi-panchami says
+   dates[2027] = 2027-09-04 (Drik's day) with rule "Bhadrapada Shukla Panchami"; the registry's own copy (note_en, note_hi,
+   significance, observance) is NOT reused, its observance_window "madhyahna" is an unsourced term never printed, and its claim
+   "two days after Ganesh Chaturthi" is false for 2027 (the same day by Drik and by the registry's own dates). All tracked in
+   #1764, not edited here.
+   Corpus lines in knowledge/vedic_reference.md: a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; Shukla is
+   tithis 1 to 15 L2120-2121; Table 3 row "5th | 20th | Panchami | Jupiter" L2133 (the lord is never printed here); the sunrise
+   rule and "a Tithi may span 2 civil days" L2379-2384 (Rao's "pick the civil day where, at the time of sunrise, the Tithi has
+   already occurred" can be read as Sunday or as Monday for 2027, so this page keeps to "running at sunrise" and claims no rule of
+   its own); a tithi can exceed 24 hours L2388-2389; amanta against purnimanta L2406-2419. Rishi, Saptarishi, Kashyapa, Atri,
+   Bharadvaja, Vishvamitra, Gautama, Jamadagni, Vasishtha, Arundhati, apamarga, datiwan, vrat, madhyahna, midday and Nag Panchami
+   have 0 word-bounded hits in the 11 knowledge/*.md files (data/ was absent on the audit runner and on this one, so every absence
+   is against knowledge/*.md only); "Bhadrapada" as a MONTH has no corpus definition (the hits are the nakshatras Purva and
+   Uttara Bhadrapada), so the month name rests on Drik alone.
+   NO clock time is printed. The page says "a little after noon" and "late on Sunday morning", pinned by inequalities in the claims
+   test (noon < start < noon + 45 minutes; 11:00 < end < 12:00; 22.5 h <= duration < 23 h). Sunday is named by weekday only, never
+   dated, because scripts/verify_learn_article_dates.py reads this as a strict article: a 05/09 date naming Rishi Panchami would
+   fail Gate 1 and an unattributed one Gate 3. The page prints no date but 4 September 2027.
+   FORBIDDEN on this page: any clock time, window or muhurat for any rite (Drik's Puja Muhurat, the registry's rounded times);
+   any date but 4 September 2027 and any other year; every rite, story and custom (the Sapta Rishi, the seven sages, any sage's
+   name, Arundhati, worship, a fast, vrat, diet, plough, food, a bath, datiwan, apamarga, women, purity, penance, katha); every
+   region and sibling festival except Ganesh Chaturthi (Nepal, Teej as a sequence, Hartalika, Nag Panchami, Shravana, Samvatsari,
+   Agastya, Balarama, Kerala); madhyahna, midday, "prevailing" and any statement of which tithi holds midday on the Saturday
+   (Chaturthi holds MORE of it than Panchami, so the registry's claim is only a larger-share claim); any rule claim ("falls on 4
+   September by the ... rule", "the sunrise rule gives Saturday", "Drik uses/applies/follows", "the rule is", "every year",
+   "always", "usually"); any "N days after" relation to Ganesh Chaturthi or Hartalika; any prescription of which day to keep. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Drik Panchang lists Rishi Panchami for New Delhi on <strong>Saturday, 4 September 2027</strong>, against Bhadrapada Shukla Panchami. This page gives the date, how it is reckoned, and why the sunrise rule points to the day after it.</p>
+  <p>It gives no clock time and no time window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Rishi Panchami is on <strong>Saturday, 4 September 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang lists it on this day and does not list it on the Sunday.</p>
+
+<p>The sunrise rule explained below points to the next day, so this page cites Drik Panchang for this date and states no rule of its own.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>A tithi is one 12 degree step in the angle between the Moon and the Sun. The tithis 1 to 15 make the Shukla, or bright, half of the month, and Panchami is the 5th.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Saturday&rsquo;s sunrise is Chaturthi, at Sunday&rsquo;s sunrise it is Panchami, and at Monday&rsquo;s sunrise it is Shashti.</p>
+
+<p>This site&rsquo;s ephemeris reads the Panchami as beginning a little after noon on Saturday and ending late on Sunday morning, after nearly 23 hours. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>So exactly one sunrise falls within the Panchami, Sunday&rsquo;s, and counting the tithi that is running at sunrise gives it to Sunday, the day after the date Drik Panchang lists. This page does not choose between the two days by a rule of its own, and does not say what rule Drik Panchang applies.</p>
+
+<p>Drik Panchang also lists Ganesh Chaturthi on Saturday, 4 September 2027.</p>
+
+<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla Panchami is the same day under either; this page follows the amanta count.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not give a clock time or a time window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. It does not say which of the two days to keep, or which hours of either suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Panchami start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}

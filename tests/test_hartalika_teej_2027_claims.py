@@ -509,14 +509,15 @@ def test_ht_registry_entry_hygiene_and_the_registry_copy_is_not_reused():
                          "window for any rite.")
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     # NOT vivah-muhurat-2027: a "marriage" card under this festival would imply the marriage claim the page does not make.
-    assert a.related == ("ganesh-chaturthi-2027", "onam-2027", "krishna-janmashtami-2027")
+    assert a.related == ("ganesh-chaturthi-2027", "onam-2027", "krishna-janmashtami-2027", "rishi-panchami-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Onam 2027 as the LAST article (the registry order the festivals card depends on); nothing else in the
-    # registry starts with this slug's stem.
+    # Appended after Onam 2027 (the registry order the festivals card depends on); Rishi Panchami 2027 is now the LAST
+    # article and this one the article before it. Nothing else in the registry starts with this slug's stem.
     assert [x.slug for x in ARTICLES if x.slug.startswith("hartalika")] == [SLUG]
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "onam-2027" and ARTICLES[-3].slug == "dussehra-2027"
-    assert len(ARTICLES) == 102
+    assert ARTICLES[-1].slug == "rishi-panchami-2027" and ARTICLES[-2] is a and ARTICLES[-3].slug == "onam-2027"
+    assert ARTICLES[-4].slug == "dussehra-2027"
+    assert len(ARTICLES) == 103
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "hartalika-teej")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")

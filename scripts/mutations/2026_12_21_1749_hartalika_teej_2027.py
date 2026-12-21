@@ -11,9 +11,10 @@ hero, the LLM path opened, Onam's `related` losing this slug, the corpus given a
 names the test in tests/test_hartalika_teej_2027_claims.py that must go red. Written with the page so the gate is proven
 able to fail, not assumed. The rows are the key rows per group; every test in the claims file is named by at least one.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the Onam
-2027 file's row now ends at this slug instead, the same hand-over slices 17 to 22 made). The festival_registry.py rows
-only mutate the sandbox copy; the slice does not edit that file (#1764). The 102-article count in
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Rishi Panchami
+2027 entry (slice 24) now follows it and owns that anchor, so this row ends at that slug instead (the same hand-over
+slices 17 to 23 made; the Rishi Panchami file's row anchors on `def all_articles`). The festival_registry.py rows
+only mutate the sandbox copy; the slice does not edit that file (#1764). The article count (102 when this slice landed) in
 tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. No date-gate
 source was added for this page (the dates are the registry's), so there is no date-gate row here."""
 
@@ -63,10 +64,11 @@ _REG = ("dates={2026: \"2026-09-14\", 2027: \"2027-09-03\", 2028: \"2028-08-22\"
         "        rule=\"Bhadrapada Shukla Tritiya\",\n"
         "        observance_window=\"pratah and pradosh, Tritiya prevailing\",")
 _ON_REL = ("related=(\"dussehra-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"hartalika-teej-2027\"),")
-_HT_REL = "related=(\"ganesh-chaturthi-2027\", \"onam-2027\", \"krishna-janmashtami-2027\"),"
+_HT_REL = ("related=(\"ganesh-chaturthi-2027\", \"onam-2027\", \"krishna-janmashtami-2027\", "
+           "\"rishi-panchami-2027\"),")
 _FAQ2 = "A tithi can span two civil days, so the day is chosen by a sunrise rule: the tithi at sunrise decides. By this site's own"
 _FAQ3_A = "No clock time, no window for any rite, and nothing on what the day is good for; no story and no custom of the day"
-_HT_TAIL = "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles"
+_HT_TAIL = "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"rishi-panchami-2027\""
 
 
 def _add(tail: str, test: str) -> tuple[str, str, str]:
@@ -218,13 +220,16 @@ MUTATIONS = [
          "with no clock time and no window for any rite.\",\n        seo_title=\"Hartalika",
          "with the rite at 05:59 IST.\",\n        seo_title=\"Hartalika", _HYG),
     ("#1749 hartalika-teej-2027: the registry entry's related slugs gain the vivah page", _R, _HT_REL,
-         "related=(\"ganesh-chaturthi-2027\", \"onam-2027\", \"krishna-janmashtami-2027\", \"vivah-muhurat-2027\"),", _HYG),
+         "related=(\"ganesh-chaturthi-2027\", \"onam-2027\", \"krishna-janmashtami-2027\", \"rishi-panchami-2027\", "
+         "\"vivah-muhurat-2027\"),", _HYG),
     ("#1749 hartalika-teej-2027: the registry entry's related slugs lose Ganesh Chaturthi", _R, _HT_REL,
-         "related=(\"onam-2027\", \"krishna-janmashtami-2027\"),", _HYG),
+         "related=(\"onam-2027\", \"krishna-janmashtami-2027\", \"rishi-panchami-2027\"),", _HYG),
+    ("#1749 hartalika-teej-2027: the registry entry's related slugs lose rishi-panchami-2027", _R, _HT_REL,
+         "related=(\"ganesh-chaturthi-2027\", \"onam-2027\", \"krishna-janmashtami-2027\"),", _HYG),
     ("#1749 hartalika-teej-2027: the registry entry's hero path changes", _R, "hero_image=\"/static/learn/hartalika-teej-2027/hero.svg\",",
          "hero_image=\"/static/learn/onam-2027/hero.svg\",", _HYG),
     ("#1749 hartalika-teej-2027: the registry entry opens the LLM path with a summary", _R, _HT_TAIL,
-         "        llm_summary=\"Keypoints:\\n• Hartalika Teej 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles", _HYG),
+         "        llm_summary=\"Keypoints:\\n• Hartalika Teej 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"rishi-panchami-2027\"", _HYG),
     ("#1749 hartalika-teej-2027: rendering the article calls storage", _RT,
          "    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",",
          "    from astro_ai import storage\n    storage.get(\"x\")\n    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",", _INB),
