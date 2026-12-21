@@ -15,7 +15,7 @@ MUTATIONS = [
      "test_the_four_ranking_pages_link_the_2027_edition_under_related_reading"),
     ("#1606: sade-sati gains the 2027 link while its analyst window is open",
      "src/astro_ai/learn_registry.py",
-     '        related=("shani-saturn", "rahu-mahadasha-ketu-antardasha"),',
-     '        related=("shani-saturn", "rahu-mahadasha-ketu-antardasha", "gochar-2027-planetary-transits"),',
+     '        related=("rashifal-2027", "shani-saturn", "rahu-mahadasha-ketu-antardasha"),',
+     '        related=("rashifal-2027", "shani-saturn", "rahu-mahadasha-ketu-antardasha", "gochar-2027-planetary-transits"),',
      "test_pages_with_an_open_analyst_window_do_not_link_the_2027_edition"),
 ]
