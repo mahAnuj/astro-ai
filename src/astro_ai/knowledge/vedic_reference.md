@@ -442,11 +442,11 @@ Benefic and malefic houses, counted from the natal Moon:
 
 > Source: B.V. Raman, *Astrology for Beginners*, Ch. XII "Transits or
 > Gochara" — benefic/malefic table, p.101 (the copy in `data/`; line 5203+
-> under `pdftotext -layout`). The per-house prose on pp.98-100 was read
-> independently and agrees with the table for Jupiter, Saturn and Rahu/Ketu.
+> under `pdftotext -layout`). The per-house prose on pp.98-100 is copied in at
+> §2A-quater; it agrees with this table EXCEPT at Jupiter 1st, 9th, Saturn 11th.
 > Rahu and Ketu share ONE row in Raman; he gives them no separate lists.
 >
-> Two OCR notes, both resolved by cross-reading the prose: Jupiter's malefic
+> Two OCR notes, the second resolved only by the page image: Jupiter's malefic
 > row prints as `1, 3, 4, .p, 8, 10,12` — the artefact is `6`, confirmed
 > because benefic (2,5,7,9,11) plus malefic must cover all twelve, and the
 > prose gives 6) *"grief and misery"*. Saturn's 5th and 6th entries are
@@ -3145,7 +3145,7 @@ contributes nothing to §29 and should not be re-searched for it.*
 
 ## Appendix — §2A-quater, appended here so no existing line number moves
 
-*Placed at the end of the file deliberately: about twenty `/learn` templates, tests and comments cite this
+*Placed at the end of the file deliberately. Measured on this tree: 185 test files read this file, **22 of them pin bare numeric line indices** into it (61 occurrences, highest `ref[2405]`), via `grep -rl vedic_reference tests/ | xargs grep -ohE '\[[0-9]{3,4}\]'`. Templates, tests and comments also cite this
 file by line number (`L2123-2147` and the like), so a block inserted beside §2A shifts every one of them
 (measured on PR #2054: 4 tests red). It belongs to §2A; the pointer under the §2A table says so.*
 
@@ -3220,8 +3220,10 @@ cycles could not make, because `data/` was absent for them entirely.
 | 11 | "cruelty and access to money" | benefic | **mixed** — see note S-11 |
 | 12 | "danger, worry and financial strain" | malefic | yes |
 
-Raman's own Sade Sati note follows this list (raw 3449-3467) and is already
-quoted at §2 and §2.1; it is not repeated here.
+Raman's own Sade Sati note follows this list (raw 3449-3467) and is not
+repeated here. **It is quoted in §2A above, not in §2 or §2.1** — those two
+sections cite *Phaladeepika*, *Brihat Jataka* and *Saravali* and carry no Raman
+text at all. An earlier draft of this line sent the reader to §2; it was wrong.
 
 ##### Rahu and Ketu — pp. 99-100, raw lines 3469-3478
 
@@ -3348,7 +3350,8 @@ prose-to-prose check.
   uneasiness, enemies, worries" ≈ "grief and misery"). The 9th differs in
   emphasis: Rao gives "Success, wealth, childbirth, religiousness" with no
   counterweight, where Raman adds the `risk of losing position` clause (note
-  J-9).
+  J-9). Rao's own 10th, the row note J-9 points at, is **"Loss of position and
+  money, ill-health, wandering"** (Bad; raw 10488).
 - **Saturn:** snapshot matches Raman's table for all twelve, and the results
   agree in substance. The two houses the text layer had dropped corroborate
   cleanly now that they are read from the image: Raman's 5th `grief and
