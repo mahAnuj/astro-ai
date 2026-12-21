@@ -3956,7 +3956,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/onam-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("dussehra-2027", "ganesh-chaturthi-2027", "vivah-muhurat-2027"),
+        related=("dussehra-2027", "ganesh-chaturthi-2027", "vivah-muhurat-2027", "hartalika-teej-2027"),
         faqs=(
             {
                 "q": "When is Onam in 2027?",
@@ -3969,6 +3969,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What is left off this page?",
                 "a": "No clock time, no window for any rite, and no word on what the day is good for; no story and no custom of the day either, because this site holds no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Shravana times are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="hartalika-teej-2027",
+        title="Hartalika Teej 2027: Date, and the Tithi That Fixes It",
+        summary="Hartalika Teej 2027 is on Friday, 3 September 2027 (Drik Panchang, New Delhi), against Bhadrapada Shukla Tritiya. This page states the date and how it is reckoned, with no clock time and no window for any rite.",
+        seo_title="Hartalika Teej 2027: Date, 3 September",
+        seo_description="Hartalika Teej 2027 is on Friday, 3 September (Drik Panchang, New Delhi), against Bhadrapada Shukla Tritiya. How the day is chosen.",
+        category="Life Questions",
+        hero_image="/static/learn/hartalika-teej-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("ganesh-chaturthi-2027", "onam-2027", "krishna-janmashtami-2027"),
+        faqs=(
+            {
+                "q": "When is Hartalika Teej in 2027?",
+                "a": "Hartalika Teej 2027 is on Friday, 3 September 2027, as listed by Drik Panchang for New Delhi, against Bhadrapada Shukla Tritiya.",
+            },
+            {
+                "q": "How is the date of Hartalika Teej reckoned?",
+                "a": "A tithi is one 12 degree step in the angle between the Moon and the Sun, and Tritiya is the 3rd of the tithis 1 to 15 that make the Shukla half of the month. A tithi can span two civil days, so the day is chosen by a sunrise rule: the tithi at sunrise decides. By this site's own calculation Tritiya begins on Thursday afternoon and ends on Friday afternoon, after about 21 and a half hours, and at New Delhi Friday's sunrise is the only sunrise inside it, so the sunrise rule gives Friday, the same day Drik Panchang lists (computed here, not taken from Drik Panchang; another almanac may differ by a few minutes).",
+            },
+            {
+                "q": "What does this page leave out?",
+                "a": "No clock time, no window for any rite, and nothing on what the day is good for; no story and no custom of the day either, because this site holds no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the times in words are this site's own computation.",
             },
         ),
         llm_summary="",
