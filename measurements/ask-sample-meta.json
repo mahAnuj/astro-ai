@@ -1,28 +1,24 @@
 {
- "generated_at": "2026-12-14T09:48:28Z",
+ "generated_at": "2026-12-21T00:40:17Z",
  "window": [
-  "2026-12-08",
-  "2026-12-14"
+  "2026-12-15",
+  "2026-12-21"
  ],
  "window_days": 7,
- "total": 27,
- "fresh": 27,
+ "total": 24,
+ "fresh": 24,
  "cache_hits": 0,
- "with_chart": 27,
+ "with_chart": 24,
  "truncated": false,
  "by_category": {
-  "career": 3,
-  "education": 1,
-  "general": 19,
-  "marriage": 2,
-  "money": 1,
-  "spiritual": 1
+  "career": 6,
+  "general": 12,
+  "marriage": 6
  },
  "by_lang": {
-  "en": 23,
-  "hi": 4
+  "en": 24
  },
  "by_context": {
-  "chart": 27
+  "chart": 24
  }
 }

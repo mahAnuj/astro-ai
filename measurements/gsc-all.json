@@ -2,135 +2,135 @@
   "source": "gsc",
   "site": "sc-domain:shubhagya.com",
   "window": [
-    "2026-11-20",
-    "2026-12-17"
+    "2026-11-21",
+    "2026-12-18"
   ],
   "dimension": "page",
   "note": "window excludes the last 3 days \u2014 GSC data is not final before that",
-  "total_impressions": 46626,
-  "total_clicks": 609,
-  "rows_impressions": 46769,
+  "total_impressions": 47152,
+  "total_clicks": 610,
+  "rows_impressions": 47297,
   "coverage_pct": 100,
-  "emitted_rows": 148,
-  "emitted_impressions": 46769,
+  "emitted_rows": 151,
+  "emitted_impressions": 47297,
   "emitted_coverage_pct": 100,
   "truncated": false,
-  "coverage_note": "rows account for 100% of the property's 46626 impressions",
+  "coverage_note": "rows account for 100% of the property's 47152 impressions",
   "rows": [
     {
       "page": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
-      "impressions": 5363,
-      "clicks": 82,
-      "ctr": 0.0153,
+      "impressions": 5521,
+      "clicks": 84,
+      "ctr": 0.0152,
       "position": 6.9,
-      "band_opportunity": 239.8
+      "band_opportunity": 247.3
     },
     {
       "page": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
-      "impressions": 5324,
-      "clicks": 21,
-      "ctr": 0.0039,
+      "impressions": 5273,
+      "clicks": 20,
+      "ctr": 0.0038,
       "position": 4.0
     },
     {
       "page": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
-      "impressions": 3939,
-      "clicks": 47,
-      "ctr": 0.0119,
+      "impressions": 3934,
+      "clicks": 46,
+      "ctr": 0.0117,
       "position": 6.7,
-      "band_opportunity": 189.3
+      "band_opportunity": 190.0
     },
     {
       "page": "https://shubhagya.com/hi/rashifal",
-      "impressions": 2556,
-      "clicks": 23,
-      "ctr": 0.009,
-      "position": 31.0
+      "impressions": 2821,
+      "clicks": 24,
+      "ctr": 0.0085,
+      "position": 30.9
     },
     {
       "page": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
-      "impressions": 2482,
-      "clicks": 19,
-      "ctr": 0.0077,
+      "impressions": 2488,
+      "clicks": 18,
+      "ctr": 0.0072,
       "position": 6.6,
-      "band_opportunity": 129.9
+      "band_opportunity": 131.3
     },
     {
       "page": "https://shubhagya.com/learn/sade-sati/",
-      "impressions": 2146,
+      "impressions": 2111,
       "clicks": 12,
-      "ctr": 0.0056,
-      "position": 12.2,
-      "band_opportunity": 116.8
+      "ctr": 0.0057,
+      "position": 12.4,
+      "band_opportunity": 114.7
     },
     {
       "page": "https://shubhagya.com/learn/debilitated-sun-career/",
-      "impressions": 1727,
+      "impressions": 1686,
       "clicks": 15,
-      "ctr": 0.0087,
-      "position": 6.4,
-      "band_opportunity": 88.6
+      "ctr": 0.0089,
+      "position": 6.5,
+      "band_opportunity": 86.2
     },
     {
       "page": "https://shubhagya.com/learn/career-during-sade-sati/",
       "impressions": 1667,
-      "clicks": 37,
-      "ctr": 0.0222,
+      "clicks": 36,
+      "ctr": 0.0216,
       "position": 5.3
     },
     {
       "page": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
-      "impressions": 1656,
+      "impressions": 1662,
       "clicks": 38,
       "ctr": 0.0229,
       "position": 7.3,
-      "band_opportunity": 61.4
+      "band_opportunity": 61.7
     },
     {
       "page": "https://shubhagya.com/muhurat/griha-pravesh",
-      "impressions": 1470,
+      "impressions": 1464,
       "clicks": 37,
-      "ctr": 0.0252,
+      "ctr": 0.0253,
       "position": 6.7,
-      "band_opportunity": 51.2
-    },
-    {
-      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
-      "impressions": 1206,
-      "clicks": 18,
-      "ctr": 0.0149,
-      "position": 5.9
+      "band_opportunity": 50.8
     },
     {
       "page": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
-      "impressions": 1190,
-      "clicks": 28,
-      "ctr": 0.0235,
-      "position": 6.5,
-      "band_opportunity": 43.4
+      "impressions": 1215,
+      "clicks": 27,
+      "ctr": 0.0222,
+      "position": 6.4,
+      "band_opportunity": 45.9
     },
     {
       "page": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
-      "impressions": 1190,
+      "impressions": 1199,
       "clicks": 9,
-      "ctr": 0.0076,
-      "position": 7.6,
-      "band_opportunity": 62.4
+      "ctr": 0.0075,
+      "position": 7.7,
+      "band_opportunity": 62.9
+    },
+    {
+      "page": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
+      "impressions": 1190,
+      "clicks": 20,
+      "ctr": 0.0168,
+      "position": 5.9
     },
     {
       "page": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
-      "impressions": 1182,
+      "impressions": 1187,
       "clicks": 9,
       "ctr": 0.0076,
       "position": 5.1
     },
     {
       "page": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
-      "impressions": 874,
-      "clicks": 26,
-      "ctr": 0.0297,
+      "impressions": 896,
+      "clicks": 27,
+      "ctr": 0.0301,
       "position": 6.7,
-      "band_opportunity": 26.4
+      "band_opportunity": 26.8
     },
     {
       "page": "https://shubhagya.com/learn/sun-mahadasha/",
@@ -142,158 +142,158 @@
     },
     {
       "page": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
-      "impressions": 794,
-      "clicks": 8,
-      "ctr": 0.0101,
-      "position": 8.6,
-      "band_opportunity": 39.6
+      "impressions": 778,
+      "clicks": 9,
+      "ctr": 0.0116,
+      "position": 8.7,
+      "band_opportunity": 37.7
     },
     {
       "page": "https://shubhagya.com/learn/chronic-health-issues-kundli/",
       "impressions": 730,
       "clicks": 22,
       "ctr": 0.0301,
-      "position": 4.7
+      "position": 4.8
     },
     {
       "page": "https://shubhagya.com/learn/sun-in-10th-house-career/",
-      "impressions": 724,
+      "impressions": 720,
       "clicks": 10,
-      "ctr": 0.0138,
+      "ctr": 0.0139,
       "position": 6.1,
-      "band_opportunity": 33.4
+      "band_opportunity": 33.2
     },
     {
       "page": "https://shubhagya.com/learn/mercury-remedies/",
-      "impressions": 704,
+      "impressions": 700,
       "clicks": 11,
-      "ctr": 0.0156,
+      "ctr": 0.0157,
       "position": 6.3,
-      "band_opportunity": 31.2
+      "band_opportunity": 31.0
     },
     {
       "page": "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/",
-      "impressions": 700,
+      "impressions": 693,
       "clicks": 7,
-      "ctr": 0.01,
-      "position": 7.0,
-      "band_opportunity": 35.0
+      "ctr": 0.0101,
+      "position": 6.9,
+      "band_opportunity": 34.6
     },
     {
       "page": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
-      "impressions": 660,
-      "clicks": 6,
-      "ctr": 0.0091,
+      "impressions": 648,
+      "clicks": 5,
+      "ctr": 0.0077,
       "position": 7.7,
-      "band_opportunity": 33.6
+      "band_opportunity": 33.9
     },
     {
       "page": "https://shubhagya.com/learn/manglik-dosh/",
-      "impressions": 576,
+      "impressions": 555,
       "clicks": 7,
-      "ctr": 0.0122,
-      "position": 8.6,
-      "band_opportunity": 27.6
+      "ctr": 0.0126,
+      "position": 8.8,
+      "band_opportunity": 26.3
     },
     {
       "page": "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/",
-      "impressions": 543,
+      "impressions": 550,
       "clicks": 5,
-      "ctr": 0.0092,
+      "ctr": 0.0091,
       "position": 6.4,
-      "band_opportunity": 27.6
+      "band_opportunity": 28.0
     },
     {
       "page": "https://shubhagya.com/learn/the-9-grahas-overview/",
-      "impressions": 443,
+      "impressions": 463,
       "clicks": 3,
-      "ctr": 0.0068,
+      "ctr": 0.0065,
       "position": 7.1,
-      "band_opportunity": 23.6
+      "band_opportunity": 24.8
     },
     {
       "page": "https://shubhagya.com/learn/vimshottari-dasha-explained/",
-      "impressions": 441,
+      "impressions": 437,
       "clicks": 5,
-      "ctr": 0.0113,
-      "position": 10.9,
-      "band_opportunity": 21.5
+      "ctr": 0.0114,
+      "position": 10.7,
+      "band_opportunity": 21.2
     },
     {
       "page": "https://shubhagya.com/learn/saturn-remedies/",
-      "impressions": 411,
+      "impressions": 426,
       "clicks": 10,
-      "ctr": 0.0243,
-      "position": 7.2,
-      "band_opportunity": 14.7
+      "ctr": 0.0235,
+      "position": 7.3,
+      "band_opportunity": 15.6
     },
     {
       "page": "https://shubhagya.com/numerology",
-      "impressions": 392,
+      "impressions": 391,
       "clicks": 10,
-      "ctr": 0.0255,
-      "position": 8.0,
+      "ctr": 0.0256,
+      "position": 8.2,
       "band_opportunity": 13.5
     },
     {
       "page": "https://shubhagya.com/muhurat/vidyarambh",
-      "impressions": 313,
+      "impressions": 319,
       "clicks": 11,
-      "ctr": 0.0351,
+      "ctr": 0.0345,
       "position": 5.3
     },
     {
       "page": "https://shubhagya.com/learn/name-numerology-explained/",
-      "impressions": 306,
+      "impressions": 309,
       "clicks": 4,
-      "ctr": 0.0131,
+      "ctr": 0.0129,
+      "position": 5.9
+    },
+    {
+      "page": "https://shubhagya.com/",
+      "impressions": 304,
+      "clicks": 16,
+      "ctr": 0.0526,
       "position": 5.8
     },
     {
       "page": "https://shubhagya.com/learn/guru-jupiter-in-vedic-astrology/",
-      "impressions": 303,
+      "impressions": 296,
       "clicks": 1,
-      "ctr": 0.0033,
+      "ctr": 0.0034,
       "position": 7.0,
-      "band_opportunity": 17.2
-    },
-    {
-      "page": "https://shubhagya.com/",
-      "impressions": 301,
-      "clicks": 16,
-      "ctr": 0.0532,
-      "position": 5.8
+      "band_opportunity": 16.8
     },
     {
       "page": "https://shubhagya.com/learn/mars-remedies/",
-      "impressions": 284,
+      "impressions": 291,
       "clicks": 3,
-      "ctr": 0.0106,
-      "position": 6,
-      "band_opportunity": 14.0
+      "ctr": 0.0103,
+      "position": 6.2,
+      "band_opportunity": 14.5
+    },
+    {
+      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
+      "impressions": 252,
+      "clicks": 1,
+      "ctr": 0.004,
+      "position": 6.4,
+      "band_opportunity": 14.1
     },
     {
       "page": "https://shubhagya.com/learn/magha-nakshatra/",
       "impressions": 245,
       "clicks": 3,
       "ctr": 0.0122,
-      "position": 8.5,
+      "position": 8.6,
       "band_opportunity": 11.7
     },
     {
       "page": "https://shubhagya.com/festivals",
-      "impressions": 217,
+      "impressions": 212,
       "clicks": 0,
       "ctr": 0,
-      "position": 22.5
-    },
-    {
-      "page": "https://shubhagya.com/learn/pushya-nakshatra/",
-      "impressions": 208,
-      "clicks": 1,
-      "ctr": 0.0048,
-      "position": 6.3,
-      "band_opportunity": 11.5
+      "position": 22.0
     },
     {
       "page": "https://shubhagya.com/learn/kaal-sarp-dosh/",
@@ -305,66 +305,73 @@
     },
     {
       "page": "https://shubhagya.com/learn/",
-      "impressions": 168,
+      "impressions": 167,
       "clicks": 0,
       "ctr": 0,
       "position": 11.7,
-      "band_opportunity": 10.1
+      "band_opportunity": 10.0
     },
     {
       "page": "https://shubhagya.com/rashifal",
-      "impressions": 156,
+      "impressions": 159,
       "clicks": 1,
-      "ctr": 0.0064,
+      "ctr": 0.0063,
       "position": 7.5,
-      "band_opportunity": 8.4
+      "band_opportunity": 8.5
     },
     {
       "page": "https://shubhagya.com/panchang/2026-12-02",
-      "impressions": 153,
+      "impressions": 152,
       "clicks": 1,
-      "ctr": 0.0065,
-      "position": 10.1,
-      "band_opportunity": 8.2
+      "ctr": 0.0066,
+      "position": 10.2,
+      "band_opportunity": 8.1
     },
     {
       "page": "https://shubhagya.com/learn/gajakesari-yoga/",
-      "impressions": 131,
+      "impressions": 146,
       "clicks": 2,
-      "ctr": 0.0153,
-      "position": 7.3,
-      "band_opportunity": 5.9
-    },
-    {
-      "page": "https://shubhagya.com/learn/purva-phalguni-nakshatra/",
-      "impressions": 115,
-      "clicks": 3,
-      "ctr": 0.0261,
-      "position": 4.8
-    },
-    {
-      "page": "https://shubhagya.com/learn/krittika-nakshatra/",
-      "impressions": 115,
-      "clicks": 2,
-      "ctr": 0.0174,
-      "position": 6.7,
-      "band_opportunity": 4.9
+      "ctr": 0.0137,
+      "position": 7.4,
+      "band_opportunity": 6.8
     },
     {
       "page": "https://shubhagya.com/kundli",
-      "impressions": 102,
+      "impressions": 124,
       "clicks": 2,
-      "ctr": 0.0196,
-      "position": 7.5,
-      "band_opportunity": 4.1
+      "ctr": 0.0161,
+      "position": 10.2,
+      "band_opportunity": 5.4
+    },
+    {
+      "page": "https://shubhagya.com/learn/purva-phalguni-nakshatra/",
+      "impressions": 120,
+      "clicks": 3,
+      "ctr": 0.025,
+      "position": 4.9
+    },
+    {
+      "page": "https://shubhagya.com/learn/krittika-nakshatra/",
+      "impressions": 120,
+      "clicks": 2,
+      "ctr": 0.0167,
+      "position": 7.4,
+      "band_opportunity": 5.2
     },
     {
       "page": "https://shubhagya.com/matching",
-      "impressions": 94,
+      "impressions": 96,
       "clicks": 3,
-      "ctr": 0.0319,
-      "position": 10.2,
-      "band_opportunity": 2.6
+      "ctr": 0.0312,
+      "position": 11.4,
+      "band_opportunity": 2.8
+    },
+    {
+      "page": "https://shubhagya.com/learn/jupiter-remedies/",
+      "impressions": 95,
+      "clicks": 1,
+      "ctr": 0.0105,
+      "position": 6.0
     },
     {
       "page": "https://shubhagya.com/panchang/2026-12-11",
@@ -375,56 +382,56 @@
       "band_opportunity": 5.6
     },
     {
-      "page": "https://shubhagya.com/learn/jupiter-remedies/",
-      "impressions": 85,
-      "clicks": 1,
-      "ctr": 0.0118,
-      "position": 5.9
-    },
-    {
       "page": "https://shubhagya.com/learn/swati-nakshatra/",
-      "impressions": 83,
+      "impressions": 92,
       "clicks": 0,
       "ctr": 0,
-      "position": 10.9,
-      "band_opportunity": 5.0
+      "position": 11.9,
+      "band_opportunity": 5.5
     },
     {
       "page": "https://shubhagya.com/learn/career-not-progressing/",
-      "impressions": 80,
+      "impressions": 87,
       "clicks": 1,
-      "ctr": 0.0125,
-      "position": 4.6
+      "ctr": 0.0115,
+      "position": 4.7
     },
     {
       "page": "https://shubhagya.com/learn/gochar-2027-planetary-transits/",
-      "impressions": 79,
+      "impressions": 84,
       "clicks": 0,
       "ctr": 0,
-      "position": 4.9
+      "position": 5
     },
     {
       "page": "https://shubhagya.com/learn/shani-saturn/",
-      "impressions": 71,
+      "impressions": 70,
       "clicks": 1,
-      "ctr": 0.0141,
-      "position": 7.8,
-      "band_opportunity": 3.3
+      "ctr": 0.0143,
+      "position": 7.7,
+      "band_opportunity": 3.2
+    },
+    {
+      "page": "https://shubhagya.com/learn/rohini-nakshatra/",
+      "impressions": 69,
+      "clicks": 2,
+      "ctr": 0.029,
+      "position": 5.9
     },
     {
       "page": "https://shubhagya.com/learn/venus-remedies/",
-      "impressions": 57,
+      "impressions": 56,
       "clicks": 0,
       "ctr": 0,
-      "position": 6.5,
+      "position": 6.3,
       "band_opportunity": 3.4
     },
     {
       "page": "https://shubhagya.com/learn/2nd-lord-placement-wealth-guide/",
-      "impressions": 53,
+      "impressions": 52,
       "clicks": 1,
-      "ctr": 0.0189,
-      "position": 5.7
+      "ctr": 0.0192,
+      "position": 5.5
     },
     {
       "page": "https://shubhagya.com/panchang/2026-12-01",
@@ -444,15 +451,23 @@
     },
     {
       "page": "https://shubhagya.com/muhurat/vivah",
-      "impressions": 44,
+      "impressions": 45,
       "clicks": 2,
-      "ctr": 0.0455,
-      "position": 11.4,
-      "band_opportunity": 0.6
+      "ctr": 0.0444,
+      "position": 12.0,
+      "band_opportunity": 0.7
+    },
+    {
+      "page": "https://shubhagya.com/learn/holi-2027/",
+      "impressions": 43,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 12.2,
+      "band_opportunity": 2.6
     },
     {
       "page": "https://shubhagya.com/learn/budha-mercury-in-vedic-astrology/",
-      "impressions": 41,
+      "impressions": 42,
       "clicks": 0,
       "ctr": 0,
       "position": 6,
@@ -460,10 +475,17 @@
     },
     {
       "page": "https://shubhagya.com/learn/ardra-nakshatra/",
-      "impressions": 39,
+      "impressions": 40,
       "clicks": 0,
       "ctr": 0,
-      "position": 5.7
+      "position": 5.8
+    },
+    {
+      "page": "https://shubhagya.com/learn/job-or-business-kundli-guide/",
+      "impressions": 37,
+      "clicks": 1,
+      "ctr": 0.027,
+      "position": 5.6
     },
     {
       "page": "https://shubhagya.com/about",
@@ -472,21 +494,6 @@
       "ctr": 0,
       "position": 8.9,
       "band_opportunity": 2.2
-    },
-    {
-      "page": "https://shubhagya.com/learn/job-or-business-kundli-guide/",
-      "impressions": 35,
-      "clicks": 1,
-      "ctr": 0.0286,
-      "position": 5.2
-    },
-    {
-      "page": "https://shubhagya.com/learn/holi-2027/",
-      "impressions": 33,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8.9,
-      "band_opportunity": 2.0
     },
     {
       "page": "https://shubhagya.com/panchang/2026-12-04",
@@ -512,21 +519,6 @@
       "position": 24.6
     },
     {
-      "page": "https://shubhagya.com/learn/rohini-nakshatra/",
-      "impressions": 26,
-      "clicks": 1,
-      "ctr": 0.0385,
-      "position": 6.2,
-      "band_opportunity": 0.6
-    },
-    {
-      "page": "https://shubhagya.com/learn/bharani-nakshatra/",
-      "impressions": 23,
-      "clicks": 2,
-      "ctr": 0.087,
-      "position": 5.8
-    },
-    {
       "page": "https://shubhagya.com/manglik-check",
       "impressions": 22,
       "clicks": 1,
@@ -541,6 +533,13 @@
       "position": 5.8
     },
     {
+      "page": "https://shubhagya.com/learn/bharani-nakshatra/",
+      "impressions": 21,
+      "clicks": 1,
+      "ctr": 0.0476,
+      "position": 5.3
+    },
+    {
       "page": "https://shubhagya.com/learn/vasant-panchami-2027/",
       "impressions": 20,
       "clicks": 0,
@@ -550,11 +549,10 @@
     },
     {
       "page": "https://shubhagya.com/learn/second-marriage-yoga-kundli/",
-      "impressions": 19,
+      "impressions": 18,
       "clicks": 0,
       "ctr": 0,
-      "position": 6.2,
-      "band_opportunity": 1.1
+      "position": 5.9
     },
     {
       "page": "https://shubhagya.com/panchang/2026-12-03",
@@ -573,10 +571,18 @@
     },
     {
       "page": "https://shubhagya.com/learn/chandra-moon-remedies/",
-      "impressions": 17,
+      "impressions": 15,
       "clicks": 0,
       "ctr": 0,
-      "position": 4.8
+      "position": 5.3
+    },
+    {
+      "page": "https://shubhagya.com/panchang/2026-12-26",
+      "impressions": 13,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.8,
+      "band_opportunity": 0.8
     },
     {
       "page": "https://shubhagya.com/panchang/2027-01-11",
@@ -587,11 +593,19 @@
       "band_opportunity": 0.8
     },
     {
-      "page": "https://shubhagya.com/panchang/2026-12-26",
+      "page": "https://shubhagya.com/learn/love-vs-arranged-marriage-kundli/",
       "impressions": 12,
       "clicks": 0,
       "ctr": 0,
-      "position": 7.9,
+      "position": 9.8,
+      "band_opportunity": 0.7
+    },
+    {
+      "page": "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/",
+      "impressions": 12,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 11.6,
       "band_opportunity": 0.7
     },
     {
@@ -599,22 +613,14 @@
       "impressions": 11,
       "clicks": 0,
       "ctr": 0,
-      "position": 5.3
+      "position": 5.7
     },
     {
-      "page": "https://shubhagya.com/learn/love-vs-arranged-marriage-kundli/",
+      "page": "https://shubhagya.com/panchang/2026-12-31",
       "impressions": 11,
       "clicks": 0,
       "ctr": 0,
-      "position": 9,
-      "band_opportunity": 0.7
-    },
-    {
-      "page": "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/",
-      "impressions": 11,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10.9,
+      "position": 11.4,
       "band_opportunity": 0.7
     },
     {
@@ -648,6 +654,14 @@
       "position": 38.8
     },
     {
+      "page": "https://shubhagya.com/learn/vivah-muhurat-2027/",
+      "impressions": 9,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7,
+      "band_opportunity": 0.5
+    },
+    {
       "page": "https://shubhagya.com/panchang/2027-01-27",
       "impressions": 9,
       "clicks": 0,
@@ -656,12 +670,19 @@
       "band_opportunity": 0.5
     },
     {
-      "page": "https://shubhagya.com/panchang/2026-12-31",
-      "impressions": 8,
+      "page": "https://shubhagya.com/learn/marriage-timing-kundli/",
+      "impressions": 7,
       "clicks": 0,
       "ctr": 0,
-      "position": 12.4,
-      "band_opportunity": 0.5
+      "position": 2.7
+    },
+    {
+      "page": "https://shubhagya.com/panchang/2026-12-19",
+      "impressions": 7,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 14.7,
+      "band_opportunity": 0.4
     },
     {
       "page": "https://shubhagya.com/learn/pitru-dosh-remedies/",
@@ -672,19 +693,19 @@
       "band_opportunity": 0.4
     },
     {
-      "page": "https://shubhagya.com/panchang/2026-12-19",
-      "impressions": 6,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6.3,
-      "band_opportunity": 0.4
-    },
-    {
       "page": "https://shubhagya.com/kaal-sarp-check",
       "impressions": 5,
       "clicks": 0,
       "ctr": 0,
       "position": 8,
+      "band_opportunity": 0.3
+    },
+    {
+      "page": "https://shubhagya.com/learn/maha-shivratri-2027/",
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 7.6,
       "band_opportunity": 0.3
     },
     {
@@ -716,6 +737,29 @@
       "clicks": 0,
       "ctr": 0,
       "position": 24.5
+    },
+    {
+      "page": "https://shubhagya.com/learn/rashifal-2027/",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4.2
+    },
+    {
+      "page": "https://shubhagya.com/panchang/2026-12-08",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.5,
+      "band_opportunity": 0.2
+    },
+    {
+      "page": "https://shubhagya.com/panchang/2026-12-21",
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8.5,
+      "band_opportunity": 0.2
     },
     {
       "page": "https://shubhagya.com/panchang/2027-01-15",
@@ -756,14 +800,6 @@
       "position": 50.7
     },
     {
-      "page": "https://shubhagya.com/learn/maha-shivratri-2027/",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8,
-      "band_opportunity": 0.2
-    },
-    {
       "page": "https://shubhagya.com/learn/manglik-remedies/",
       "impressions": 3,
       "clicks": 0,
@@ -784,14 +820,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 20.3
-    },
-    {
-      "page": "https://shubhagya.com/panchang/2026-12-08",
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 8,
-      "band_opportunity": 0.2
     },
     {
       "page": "https://shubhagya.com/panchang/2026-12-17",
@@ -834,14 +862,6 @@
       "band_opportunity": 0.1
     },
     {
-      "page": "https://shubhagya.com/learn/kaal-sarp-dosh-remedies/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 14.5,
-      "band_opportunity": 0.1
-    },
-    {
       "page": "https://shubhagya.com/learn/karva-chauth-2026/",
       "impressions": 2,
       "clicks": 0,
@@ -855,21 +875,6 @@
       "clicks": 0,
       "ctr": 0,
       "position": 8.5,
-      "band_opportunity": 0.1
-    },
-    {
-      "page": "https://shubhagya.com/learn/rashifal-2027/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "page": "https://shubhagya.com/learn/vivah-muhurat-2027/",
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 10,
       "band_opportunity": 0.1
     },
     {
@@ -937,6 +942,14 @@
       "band_opportunity": 0.1
     },
     {
+      "page": "https://shubhagya.com/panchang/2027-01-24",
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8,
+      "band_opportunity": 0.1
+    },
+    {
       "page": "https://shubhagya.com/panchang/2027-01-28",
       "impressions": 2,
       "clicks": 0,
@@ -992,6 +1005,14 @@
       "band_opportunity": 0.1
     },
     {
+      "page": "https://shubhagya.com/learn/kaal-sarp-dosh-remedies/",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 8,
+      "band_opportunity": 0.1
+    },
+    {
       "page": "https://shubhagya.com/learn/ram-navami-2027/",
       "impressions": 1,
       "clicks": 0,
@@ -1006,6 +1027,13 @@
       "ctr": 0,
       "position": 6,
       "band_opportunity": 0.1
+    },
+    {
+      "page": "https://shubhagya.com/panchang/2026-09-27",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 4
     },
     {
       "page": "https://shubhagya.com/panchang/2026-11-26",
@@ -1055,14 +1083,6 @@
       "band_opportunity": 0.1
     },
     {
-      "page": "https://shubhagya.com/panchang/2026-12-21",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 11,
-      "band_opportunity": 0.1
-    },
-    {
       "page": "https://shubhagya.com/panchang/2026-12-22",
       "impressions": 1,
       "clicks": 0,
@@ -1087,6 +1107,14 @@
       "band_opportunity": 0.1
     },
     {
+      "page": "https://shubhagya.com/panchang/2027-01-05",
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 9,
+      "band_opportunity": 0.1
+    },
+    {
       "page": "https://shubhagya.com/panchang/2027-01-07",
       "impressions": 1,
       "clicks": 0,
@@ -1104,14 +1132,6 @@
     },
     {
       "page": "https://shubhagya.com/panchang/2027-01-14",
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0,
-      "position": 6,
-      "band_opportunity": 0.1
-    },
-    {
-      "page": "https://shubhagya.com/panchang/2027-01-24",
       "impressions": 1,
       "clicks": 0,
       "ctr": 0,

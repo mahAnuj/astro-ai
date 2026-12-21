@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-20T19:54:10Z",
+ "generated_at": "2026-12-21T00:47:40Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-21",
  "today": {
-  "growth": 0,
-  "other": 1,
+  "growth": 2,
+  "other": 2,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.5
  },
  "this_week": {
-  "growth": 0,
-  "other": 1,
+  "growth": 2,
+  "other": 2,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.5
  },
  "this_month": {
-  "growth": 79,
-  "other": 120,
+  "growth": 81,
+  "other": 121,
   "exempt": 19,
-  "share": 0.397
+  "share": 0.401
  },
  "must_pick_growth": true,
  "days": [
@@ -116,27 +116,64 @@
   },
   {
    "date": "2026-12-21",
-   "growth": 0,
-   "other": 1,
+   "growth": 2,
+   "other": 2,
    "exempt": 0,
-   "share": 0.0
+   "share": 0.5
   }
  ],
  "cycles": [
   {
-   "run": 50666330983,
-   "started": "2026-12-20T18:57:20Z",
-   "issue": 317,
-   "title": "[INFRA] Harden verify_workflows.py: two missing checks and a heredoc false positive",
+   "run": 50700982784,
+   "started": "2026-12-21T00:27:50Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2041,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 50686524908,
+   "started": "2026-12-20T22:08:39Z",
+   "issue": 2038,
+   "title": "QA follow-up: minor items from PR #2036",
    "class": "other",
    "outcome": "pr open",
-   "pr": 2036,
+   "pr": 2042,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 50679774360,
+   "started": "2026-12-20T21:04:51Z",
+   "issue": 1749,
+   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2041,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 50666330983,
+   "started": "2026-12-20T18:57:20Z",
+   "issue": 317,
+   "title": "[INFRA] Harden verify_workflows.py: two missing checks and a heredoc false positive",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2036,
+   "agents": null
   },
   {
    "run": 50660029534,
@@ -576,51 +613,6 @@
    "outcome": "shipped",
    "pr": 1988,
    "agents": null
-  },
-  {
-   "run": 50457297433,
-   "started": "2026-12-19T06:59:48Z",
-   "issue": 577,
-   "title": "verify_conflict_markers: the 8 MiB truncation and the 7-wide blockquote are absent from the gate's own 'what this lets through' lists",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1986,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 2
-   }
-  },
-  {
-   "run": 50453919919,
-   "started": "2026-12-19T06:22:20Z",
-   "issue": 1979,
-   "title": "seo: rank audit follow-ups: Rashifal 2027 deep links, links from gochar-2026/sade-sati, Hindi FAQ, long titles, og:image, image sizes",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 1985,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50449394962,
-   "started": "2026-12-19T05:32:34Z",
-   "issue": 1974,
-   "title": "QA follow-up: minor items from PR #1973",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 1984,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -1013,22 +1005,22 @@
   "ga4_new_users_28d": 1041,
   "ga4_sessions_28d": 1249,
   "objective_top5": 1,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.0,
-  "growth_share_month": 0.397
+  "growth_share_today": 0.5,
+  "growth_share_week": 0.5,
+  "growth_share_month": 0.401
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-21",
-   "progress": 0.0,
-   "detail": "0 of 1 cycles on growth, target 60%",
+   "progress": 0.833,
+   "detail": "2 of 4 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W52",
-   "progress": 0.0,
+   "progress": 0.01,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1039,8 +1031,8 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.0,
-     "progress": 0.0,
+     "current": 0.5,
+     "progress": 0.048,
      "basis": "growth_share_week"
     },
     {

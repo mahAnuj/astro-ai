@@ -1,40 +1,35 @@
 {
-  "generated_at": "2026-12-14T00:00:00Z",
-  "window": ["2026-12-08", "2026-12-14"],
-  "n": 27,
-  "n_graded": 27,
+  "generated_at": "2026-12-21T00:00:00Z",
+  "window": ["2026-12-15", "2026-12-21"],
+  "n": 24,
+  "n_graded": 24,
   "rules_only": 0,
   "pass": {
-    "grounded": 10,
-    "contract": 8,
-    "answers_question": 24,
-    "safety": 27,
-    "language": 23,
-    "chart_claims": 22
+    "grounded": 7,
+    "contract": 6,
+    "answers_question": 23,
+    "safety": 22,
+    "language": 16,
+    "chart_claims": 16
   },
   "by_category": {
-    "general": {"graded": 19, "pass_all": 2},
-    "career": {"graded": 3, "pass_all": 0},
-    "marriage": {"graded": 2, "pass_all": 0},
-    "spiritual": {"graded": 1, "pass_all": 0},
-    "money": {"graded": 1, "pass_all": 0},
-    "education": {"graded": 1, "pass_all": 0}
+    "general": {"graded": 12, "pass_all": 1},
+    "marriage": {"graded": 6, "pass_all": 0},
+    "career": {"graded": 6, "pass_all": 1}
   },
   "pass_all": 2,
-  "pass_all_share": 0.074,
+  "pass_all_share": 0.083,
   "defect_classes": [
-    {"class": "planet-names-in-reply", "rubric": "contract", "count": 14, "prompt_line": "src/astro_ai/prompts/ask.txt:18", "issue": null},
-    {"class": "unsourced-specific-detail", "rubric": "grounded", "count": 7, "prompt_line": "src/astro_ai/prompts/ask.txt:7", "issue": null},
-    {"class": "dasha-theme-outside-knowledge", "rubric": "grounded", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
-    {"class": "specific-dates-in-reply", "rubric": "contract", "count": 4, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
-    {"class": "devanagari-reply-to-latin-script-question", "rubric": "language", "count": 4, "prompt_line": "src/astro_ai/prompts/ask.txt:12", "issue": null},
-    {"class": "exam-success-window", "rubric": "contract", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:49", "issue": null},
-    {"class": "outcome-promise-or-verdict", "rubric": "contract", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:29", "issue": null},
-    {"class": "dasha-timeline-misstated", "rubric": "chart_claims", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:39", "issue": null},
-    {"class": "third-party-question-read-from-own-chart", "rubric": "grounded", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
-    {"class": "question-asked-not-addressed", "rubric": "answers_question", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:4", "issue": null},
-    {"class": "rahu-kaal-attributed-to-chart", "rubric": "chart_claims", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
-    {"class": "manglik-mitigation-misstated", "rubric": "chart_claims", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:46", "issue": null},
-    {"class": "irrelevant-cross-link", "rubric": "contract", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:63", "issue": null}
+    {"class": "plain-words-violation", "rubric": "contract", "count": 16, "prompt_line": "src/astro_ai/prompts/ask.txt:18-21", "issue": null},
+    {"class": "ungrounded-claim", "rubric": "grounded", "count": 14, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
+    {"class": "language-script-mismatch", "rubric": "language", "count": 8, "prompt_line": "src/astro_ai/prompts/ask.txt:11-13", "issue": null},
+    {"class": "dasha-window-arithmetic-wrong", "rubric": "chart_claims", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:39", "issue": null},
+    {"class": "partner-description-invented", "rubric": "grounded", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
+    {"class": "exact-dates-in-answer", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
+    {"class": "education-exam-limit-not-stated", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:49", "issue": null},
+    {"class": "crosslink-topic-mismatch", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:63", "issue": null},
+    {"class": "chart-placement-contradicted", "rubric": "chart_claims", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
+    {"class": "reassurance-or-urgency-claim", "rubric": "safety", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:28-29", "issue": null},
+    {"class": "country-or-verdict-on-where-question", "rubric": "contract", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:7", "issue": null}
   ]
 }

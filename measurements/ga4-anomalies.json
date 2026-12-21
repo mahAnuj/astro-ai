@@ -2,8 +2,8 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-20",
-    "2026-12-17"
+    "2026-11-21",
+    "2026-12-18"
   ],
   "rule": "active users >= max(2 x median, median + 10, 15)",
   "watch_rule": "active users >= median + 10, not a spike",
@@ -13,8 +13,8 @@
     {
       "date": "2026-12-15",
       "active_users": 67,
-      "median": 40,
-      "threshold": 50,
+      "median": 41,
+      "threshold": 51,
       "tier": "watch",
       "explanation": "top source (direct) / (none) (11 sessions) landing on /learn/7th-lord-placement-marriage-guide/; MIXED: 18 of 56 sessions had zero engagement (Chrome/desktop/Singapore 14, Chrome/desktop/India 2, Safari/mobile/Germany 2) and look automated; the rest look like real readers; mostly Chrome on desktop in Singapore",
       "by_source": [
@@ -235,8 +235,8 @@
     {
       "date": "2026-12-05",
       "active_users": 62,
-      "median": 40,
-      "threshold": 50,
+      "median": 41,
+      "threshold": 51,
       "tier": "watch",
       "explanation": "top source google / organic (5 sessions) landing on /learn/jupiter-in-10th-house-career/; MIXED: 15 of 45 sessions had zero engagement (Chrome/desktop/Singapore 8, Chrome/desktop/Indonesia 3, Chrome/desktop/Vietnam 2) and look automated; the rest look like real readers; google/organic with flat Search Console clicks usually means Google Discover; compare gsc-discover.json for that date; mostly Chrome on mobile in India",
       "by_source": [
@@ -457,8 +457,8 @@
     {
       "date": "2026-12-08",
       "active_users": 60,
-      "median": 40,
-      "threshold": 50,
+      "median": 41,
+      "threshold": 51,
       "tier": "watch",
       "explanation": "top source (direct) / (none) (5 sessions) landing on /learn/planets-in-7th-house-marriage/; MIXED: 20 of 55 sessions had zero engagement (Chrome/desktop/Singapore 8, Chrome/desktop/United States 7, Chrome/desktop/China 3) and look automated; the rest look like real readers; mostly Chrome on mobile in India",
       "by_source": [
@@ -679,8 +679,8 @@
     {
       "date": "2026-12-06",
       "active_users": 52,
-      "median": 40,
-      "threshold": 50,
+      "median": 41,
+      "threshold": 51,
       "tier": "watch",
       "explanation": "top source google / organic (5 sessions) landing on /learn/saturn-in-10th-house-career/; engaged rate 37%, 93.6s average: looks like real readers; google/organic with flat Search Console clicks usually means Google Discover; compare gsc-discover.json for that date; mostly Chrome on mobile in India",
       "by_source": [
@@ -901,8 +901,8 @@
     {
       "date": "2026-12-11",
       "active_users": 52,
-      "median": 40,
-      "threshold": 50,
+      "median": 41,
+      "threshold": 51,
       "tier": "watch",
       "explanation": "top source google / organic (7 sessions) landing on /learn/7th-lord-placement-marriage-guide/; MIXED: 30 of 48 sessions had zero engagement (Chrome/desktop/Singapore 16, Chrome/mobile/Cyprus 4, Chrome/desktop/United States 3) and look automated; the rest look like real readers; google/organic with flat Search Console clicks usually means Google Discover; compare gsc-discover.json for that date; mostly Chrome on desktop in Singapore",
       "by_source": [
@@ -1123,8 +1123,8 @@
     {
       "date": "2026-12-16",
       "active_users": 51,
-      "median": 40,
-      "threshold": 50,
+      "median": 41,
+      "threshold": 51,
       "tier": "watch",
       "explanation": "top source google / organic (8 sessions) landing on /learn/7th-lord-placement-marriage-guide/; MIXED: 26 of 39 sessions had zero engagement (Chrome/desktop/Singapore 12, Chrome/desktop/United States 4, (not set)/desktop/United States 3) and look automated; the rest look like real readers; google/organic with flat Search Console clicks usually means Google Discover; compare gsc-discover.json for that date; mostly Chrome on desktop in Singapore",
       "by_source": [
