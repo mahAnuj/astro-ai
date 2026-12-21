@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-21T10:38:58Z",
+  "generated_at": "2026-12-21T17:30:02Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 138,
   "with_ask": 36,
   "by_area": {
-    "UNCLASSIFIED": 46,
+    "UNCLASSIFIED": 47,
     "INFRA": 13,
     "OPS": 12,
     "REDESIGN": 10,
     "SEO": 9,
     "FEATURE": 7,
-    "SECURITY": 6,
+    "SECURITY": 5,
     "TOKENS": 5,
     "AGENT-MERGE": 4,
     "CORPUS": 4,
@@ -30,34 +30,33 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 42,
-    "bug": 29,
+    "untyped": 43,
+    "bug": 28,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 76,
-    "high": 32,
+    "unset": 77,
+    "high": 31,
     "medium": 19,
     "low": 11
   },
   "blocked": 14,
   "rows": [
     {
-      "number": 2053,
-      "title": "security: upgrade urllib3, pyasn1, cryptography, anyio, certifi, geopy and run npm audit fix (#2044)",
+      "number": 2059,
+      "title": "Boundary PRs from the loop can never meet chief precondition 1: every loop-run QA round is qa:in-cycle by design (seen on #2054)",
       "ask": "",
-      "area": "SECURITY",
-      "type": "bug",
-      "priority": "high",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
       "labels": [
-        "bug",
-        "priority:high"
+        "chief-guidance"
       ],
-      "created": "2026-12-21T04:20:58Z",
-      "updated": "2026-12-21T04:21:08Z",
+      "created": "2026-12-21T11:44:28Z",
+      "updated": "2026-12-21T11:44:28Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -117,11 +116,13 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "qa-pass",
         "provenance:trusted",
+        "qa:in-cycle",
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-21T10:20:31Z",
+      "updated": "2026-12-21T12:20:13Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -219,7 +220,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:47:30Z",
-      "updated": "2026-12-20T18:12:18Z",
+      "updated": "2026-12-21T16:18:05Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -239,7 +240,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-21T10:38:19Z",
+      "updated": "2026-12-21T17:29:09Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2305,7 +2306,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-21T10:38:58Z",
+    "generated_at": "2026-12-21T17:30:02Z",
     "window_days": 28,
     "open_now": 138,
     "merged_open_hours": 24,
@@ -2686,16 +2687,18 @@
       },
       {
         "date": "2026-12-21",
-        "opened": 7,
-        "closed": 12,
+        "opened": 8,
+        "closed": 13,
         "net": -5,
         "open_end": 138,
         "opened_by": {
-          "audit": 7
+          "audit": 7,
+          "loop": 1
         },
         "closed_by": {
           "close-on-evidence": 1,
-          "owner": 11
+          "owner": 11,
+          "other": 1
         }
       }
     ],
@@ -3750,16 +3753,21 @@
         "number": 2038,
         "closed_at": "2026-12-21T01:09:01Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2053,
+        "closed_at": "2026-12-21T11:43:14Z",
+        "closer": "other"
       }
     ],
-    "timelines_read": 11,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 68,
+          "merged": 69,
           "median_h": 0.7,
-          "p90_h": 2.9,
+          "p90_h": 3.3,
           "max_h": 8.4,
           "slowest": [
             {
@@ -3802,6 +3810,27 @@
               }
             },
             {
+              "number": 2054,
+              "title": "Copy Raman Ch. XII's per-house transit prose into vedic_reference.md §2A (refs #1978)",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-21T12:40:24Z",
+              "hours": 5.1,
+              "why": {
+                "reason": "1.4h waiting for a fix after QA failed (2 QA FAILs); 1.1h QA passed, waiting for the merge; 5 pushes",
+                "primary": "qa_fail",
+                "hours": {
+                  "no_gates": 0.3,
+                  "gates_running": 0.4,
+                  "awaiting_qa": 0.9,
+                  "qa_fail": 1.4,
+                  "awaiting_merge": 1.1,
+                  "held": 1.0
+                },
+                "qa_fails": 2,
+                "pushes": 5
+              }
+            },
+            {
               "number": 1947,
               "title": "#1921: required weekly rival-gap step in /discover",
               "author": "shubhagya-publisher[bot]",
@@ -3837,43 +3866,27 @@
                 "qa_fails": 0,
                 "pushes": 2
               }
-            },
-            {
-              "number": 2023,
-              "title": "Hindi life-area blocks on the rashifal-2027 hub (partial, #1978)",
-              "author": "claude[bot]",
-              "merged_at": "2026-12-20T13:22:18Z",
-              "hours": 3.6,
-              "why": {
-                "reason": "2.0h waiting for gates to start; 1.3h gates red; 5 pushes",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 2.0,
-                  "qa_fail": 0.0,
-                  "gates_running": 0.2,
-                  "gates_red": 1.3,
-                  "awaiting_merge": 0.1
-                },
-                "qa_fails": 1,
-                "pushes": 5
-              }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 4
+              "prs": 3
             },
             {
               "reason": "gates red",
+              "prs": 1
+            },
+            {
+              "reason": "waiting for a fix after QA failed",
               "prs": 1
             }
           ]
         },
         "28d": {
-          "merged": 230,
+          "merged": 229,
           "median_h": 0.7,
-          "p90_h": 4.7,
+          "p90_h": 4.8,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4150,38 +4163,38 @@
         },
         {
           "date": "2026-12-21",
-          "merged": 4,
+          "merged": 7,
           "median_h": 1.2,
-          "max_h": 2.0
+          "max_h": 5.1
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 19.2,
+          "age_h": 26.1,
           "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2054,
-          "title": "Copy Raman Ch. XII's per-house transit prose into vedic_reference.md §2A (refs #1978)",
-          "age_h": 3.1,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 2055,
-          "title": "deps: security upgrades (urllib3, pyasn1, cryptography, anyio, certifi, geopy) + npm audit",
-          "age_h": 1.1,
-          "waiting_on": "merge",
           "why": null
         },
         {
           "number": 2056,
           "title": "security: docs off in production, security headers, self-hosted htmx, name/place caps (#20",
-          "age_h": 0.9,
+          "age_h": 7.8,
           "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2060,
+          "title": "learn: link Rashifal 2027 from gochar-2026 and sade-sati now (owner ruling, refs #1979)",
+          "age_h": 1.5,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2061,
+          "title": "/learn/rashifal-2027/: quote the classical per-house result in each life-area block, Engli",
+          "age_h": 0.1,
+          "waiting_on": "merge",
           "why": null
         }
       ]

@@ -1,17 +1,8 @@
 {
- "generated_at": "2026-12-21T10:46:03Z",
+ "generated_at": "2026-12-21T17:39:12Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1345,
-    "at": "2026-11-21T12:47:18Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1345#issuecomment-7062807749",
-    "summary": "QA: FAIL \u2014 verified at `e166c126ee6423a52b78a215dafe857353e939f9` QA:in-cycle. Behaviour verified by execution: repro prints 2027-01-18; 2026-2028 sweep 74 rows, 71 unchanged, 3 move (2027-01-19->18, 2028-02-07->06, 2028-11-13->12); 2000-2100 97/2499 move, all one day earlier; shukla_tithi_date Marg",
-    "themes": [
-     "grounding"
-    ]
-   },
    {
     "number": 1375,
     "at": "2026-11-22T10:39:55Z",
@@ -226,9 +217,9 @@
  },
  "error_themes": {
   "regression": 6,
-  "grounding": 4,
   "i18n": 4,
   "tests": 4,
+  "grounding": 3,
   "performance": 2,
   "copy": 1
  },
@@ -684,9 +675,9 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 15,
+  "comments": 16,
   "reasons": {
-   "already delivered": 10,
+   "already delivered": 11,
    "other": 2,
    "needs the owner": 2,
    "fails the evidence check": 1
@@ -694,7 +685,7 @@
   "by_issue": [
    {
     "number": 1979,
-    "count": 3,
+    "count": 4,
     "reason": "already delivered"
    }
   ]
