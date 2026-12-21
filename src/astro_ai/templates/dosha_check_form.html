@@ -45,7 +45,7 @@
     <form method="post" action="{{ form_action }}"{% if _tool %} data-tool="{{ _tool }}"{% endif %} class="space-y-4">
       <div>
         <label for="name" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Your name (optional)</label>
-        <input type="text" name="name" id="name" value="{{ prefill.name if prefill else '' }}"
+        <input type="text" name="name" maxlength="80" id="name" value="{{ prefill.name if prefill else '' }}"
                autocomplete="name"
                class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base
                       focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
@@ -71,7 +71,7 @@
 
       <div>
         <label for="birth_place" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Birth city</label>
-        <input type="text" name="birth_place" id="birth_place" required
+        <input type="text" name="birth_place" maxlength="120" id="birth_place" required
                placeholder="e.g. Delhi, India"
                value="{{ prefill.birth_place if prefill else '' }}"
                autocomplete="address-level2"

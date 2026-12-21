@@ -142,7 +142,8 @@ def main() -> int:
                 ctx.close()
                 continue
 
-            # htmx comes from a third party (base.html: unpkg.com), and this
+            # htmx came from a third party (unpkg.com) until #2051 vendored it under
+            # /static; the precondition stays asserted either way. This
             # gate's entire subject is what htmx DOES to the submit. With htmx
             # unreachable — a blocked CDN, an unpkg outage, a sandboxed runner,
             # a CSP change — the form does a native POST, <html lang> updates,
@@ -151,7 +152,7 @@ def main() -> int:
             # problems; htmx unreachable -> PASS. So the precondition is now
             # asserted, not assumed.
             # WAIT for htmx rather than sampling once. Each page gets a fresh
-            # context, so htmx is re-fetched from unpkg with no HTTP cache and
+            # context, so htmx is re-fetched with no HTTP cache and
             # the first one or two lose the race — QA round 10 measured this
             # gate at ~50% flaky across five runs against a healthy server,
             # with unpkg reachable in 0.12s throughout. A gate that fails
@@ -165,7 +166,7 @@ def main() -> int:
                 problems.append(
                     f"{path}: htmx did not load, so hx-boost is inert and this "
                     f"gate cannot observe what it exists to check. Not a PASS — "
-                    f"check network access to unpkg.com."
+                    f"check that /static/js/htmx-2.0.4.min.js is served."
                 )
                 ctx.close()
                 continue

@@ -188,7 +188,9 @@
      that shapes the animation, and disables it under prefers-reduced-motion,
      is in the <style> block below. -->
 <meta name="htmx-config" content='{"responseHandling": [{"code": ".*", "swap": true}], "globalViewTransitions": true}'>
-<script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+{# htmx 2.0.4, vendored from unpkg.com/htmx.org@2.0.4/dist/htmx.min.js on 2026-12-21
+     (sha256 e209dda5…68fb447) so no third-party host serves script to every page (#2051). #}
+<script src="/static/js/htmx-2.0.4.min.js?v={{ asset_v('js/htmx-2.0.4.min.js') }}" defer></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

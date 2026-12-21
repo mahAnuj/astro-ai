@@ -29,6 +29,8 @@ from astro_ai.chart import ChartError, compute_chart
 from astro_ai.llm import generate_matching_narrative, parse_sectioned_reading
 from astro_ai.matching import compute_guna_milan
 from astro_ai.routes.deps import (
+    clip_name,
+    clip_place,
     MATCHING_PROMPT_PATH,
     _ask_cta_ctx,
     _seeker_role,
@@ -78,6 +80,8 @@ async def matching_result(
     b_birth_place: str = Form(...),
 ) -> HTMLResponse:
     """Compute and render Ashtakoot Guna Milan for two charts."""
+    g_name, b_name = clip_name(g_name), clip_name(b_name)
+    g_birth_place, b_birth_place = clip_place(g_birth_place), clip_place(b_birth_place)
     lang = _lang(request)
     try:
         groom_chart = compute_chart(g_birth_date, g_birth_time, g_birth_place)

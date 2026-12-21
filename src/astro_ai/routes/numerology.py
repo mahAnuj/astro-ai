@@ -27,7 +27,7 @@ from fastapi.responses import HTMLResponse
 
 from astro_ai import notify, probe
 from astro_ai.identity import identity_key, short_key
-from astro_ai.routes.deps import _ask_cta_ctx, _lang, templates
+from astro_ai.routes.deps import clip_name, clip_place, _ask_cta_ctx, _lang, templates
 from astro_ai.routes.llm_support import _fire_error_alert
 
 log = logging.getLogger(__name__)
@@ -62,7 +62,7 @@ async def numerology_calculate(
 ) -> HTMLResponse:
     """Compute numerology reading (Issue #112)."""
     from astro_ai import numerology as _num
-    name = (name or "").strip()
+    name = clip_name((name or "").strip())
     if not name or len(name) < 2:
         return templates.TemplateResponse(
             request, "numerology.html",
@@ -203,8 +203,8 @@ async def numerology_compat_compute(
     context: str = Form("general"),
 ) -> HTMLResponse:
     from astro_ai import numerology as _num
-    name_a = (name_a or "").strip()
-    name_b = (name_b or "").strip()
+    name_a = clip_name((name_a or "").strip())
+    name_b = clip_name((name_b or "").strip())
     if not name_a or not name_b or len(name_a) < 2 or len(name_b) < 2:
         return templates.TemplateResponse(
             request, "numerology_compat.html",

@@ -171,7 +171,18 @@ async def _lifespan(_app: FastAPI):
         http_errors.flush_on_shutdown()
 
 
-app = FastAPI(title="astro-ai", version="0.0.1", lifespan=_lifespan)
+# #2050 (security review #2044): no interactive docs or route schema in production.
+# K_REVISION is set only on Cloud Run (the same test `_lifespan` uses), so local dev and
+# TestClient keep /docs; a missing variable on Cloud Run cannot happen.
+_PUBLIC_API_DOCS = not os.environ.get("K_REVISION")
+app = FastAPI(
+    title="astro-ai",
+    version="0.0.1",
+    lifespan=_lifespan,
+    docs_url="/docs" if _PUBLIC_API_DOCS else None,
+    redoc_url="/redoc" if _PUBLIC_API_DOCS else None,
+    openapi_url="/openapi.json" if _PUBLIC_API_DOCS else None,
+)
 
 
 class _RewriteHostFromForwardedMiddleware:
@@ -336,6 +347,70 @@ app.add_middleware(_hindi_routes.RedirectLangParamMiddleware)
 # exclusion list is one more thing that has to stay true. If the image surface
 # ever grows, revisit with a measurement rather than on principle.
 app.add_middleware(GZipMiddleware, minimum_size=500)
+
+
+# ─── Security headers (#2051, from the #2044 review) ───────────────────────
+# Until 2026-12-21 production sent only HSTS (Firebase adds it). Added here, at the
+# origin, because Firebase Hosting rewrites `**` to Cloud Run and sets none of these.
+#
+# - nosniff: a response is only ever read as its declared type.
+# - Referrer-Policy: other sites see our origin, never the path (paths carry
+#   rashi, city and date choices).
+# - frame-ancestors 'self' (and X-Frame-Options for old browsers): no clickjacking
+#   frame. This is the ONLY enforced CSP directive, so it cannot block a script.
+# - The full CSP is REPORT-ONLY on purpose: GTM, Clarity and Google sign-in load
+#   scripts we do not list by hand, and an enforced policy that misses one breaks
+#   analytics or login silently. Enforce it in a follow-up once a browser session
+#   shows no violations in the console.
+# Set only when the handler has not set its own (`setdefault`), on every response
+# including redirects and errors, which is why this is the OUTERMOST middleware.
+_CSP_REPORT_ONLY = "; ".join([
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com "
+    "https://www.google-analytics.com https://*.clarity.ms https://accounts.google.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: https:",
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com "
+    "https://www.googletagmanager.com https://*.clarity.ms https://accounts.google.com",
+    "frame-src https://accounts.google.com https://www.googletagmanager.com",
+    "frame-ancestors 'self'",
+    "base-uri 'self'",
+    "form-action 'self' https://accounts.google.com",
+    "object-src 'none'",
+])
+_SECURITY_HEADERS = (
+    (b"x-content-type-options", b"nosniff"),
+    (b"referrer-policy", b"strict-origin-when-cross-origin"),
+    (b"x-frame-options", b"SAMEORIGIN"),
+    (b"content-security-policy", b"frame-ancestors 'self'"),
+    (b"content-security-policy-report-only", _CSP_REPORT_ONLY.encode()),
+)
+
+
+class _SecurityHeadersMiddleware:
+    """Add `_SECURITY_HEADERS` to every HTTP response that does not set them."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        async def _send(message):
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers", []))
+                present = {k.lower() for k, _ in headers}
+                headers.extend((k, v) for k, v in _SECURITY_HEADERS if k not in present)
+                message = {**message, "headers": headers}
+            await send(message)
+
+        await self.app(scope, receive, _send)
+
+
+app.add_middleware(_SecurityHeadersMiddleware)
 
 
 @app.exception_handler(StarletteHTTPException)

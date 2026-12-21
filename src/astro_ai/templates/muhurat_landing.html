@@ -88,7 +88,7 @@
       <input type="hidden" name="event_type" value="{{ event_key }}">
       <div>
         <label for="city" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Ceremony city</label>
-        <input type="text" name="city" id="city" required autocomplete="address-level2"
+        <input type="text" name="city" maxlength="120" id="city" required autocomplete="address-level2"
                placeholder="e.g. Delhi, India"
                value="{{ prefill_city if prefill_city else '' }}"
                class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">

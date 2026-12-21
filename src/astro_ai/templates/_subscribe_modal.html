@@ -67,7 +67,7 @@
            email (sunrise / Rahu Kaal / Abhijit Muhurta vary by location).
            Skipped entirely if blank — no incorrect Delhi-default times. #}
         <div>
-          <input type="text" name="city" autocomplete="address-level2"
+          <input type="text" name="city" maxlength="120" autocomplete="address-level2"
                  aria-label="{% if lang == 'hi' %}आपका शहर (वैकल्पिक){% else %}Your city (optional){% endif %}"
                  placeholder="{% if lang == 'hi' %}आपका शहर (वैकल्पिक){% else %}Your city (optional){% endif %}"
                  class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm
