@@ -28,7 +28,7 @@ from astro_ai.chart import (
     compute_sade_sati_details,
 )
 from astro_ai.llm import BirthDetails
-from astro_ai.routes.deps import _lang, _save_collection_synced, templates
+from astro_ai.routes.deps import clip_name, clip_place, _lang, _save_collection_synced, templates
 from astro_ai.routes.llm_support import _fire_error_alert
 from astro_ai.session import load_collection
 
@@ -149,6 +149,7 @@ async def manglik_check_result(
     birth_time: str = Form(...),
     birth_place: str = Form(...),
 ) -> HTMLResponse:
+    name, birth_place = clip_name(name), clip_place(birth_place)
     details = _dosha_details_from_form(name, birth_date, birth_time, birth_place)
     try:
         chart = compute_chart(details.birth_date, details.birth_time, details.birth_place)
@@ -215,6 +216,7 @@ async def sade_sati_check_result(
     birth_time: str = Form(...),
     birth_place: str = Form(...),
 ) -> HTMLResponse:
+    name, birth_place = clip_name(name), clip_place(birth_place)
     details = _dosha_details_from_form(name, birth_date, birth_time, birth_place)
     try:
         chart = compute_chart(details.birth_date, details.birth_time, details.birth_place)
@@ -297,6 +299,7 @@ async def kaal_sarp_check_result(
     birth_time: str = Form(...),
     birth_place: str = Form(...),
 ) -> HTMLResponse:
+    name, birth_place = clip_name(name), clip_place(birth_place)
     details = _dosha_details_from_form(name, birth_date, birth_time, birth_place)
     try:
         chart = compute_chart(details.birth_date, details.birth_time, details.birth_place)

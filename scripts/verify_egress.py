@@ -110,6 +110,14 @@ ALLOWED_HOSTS: dict[str, tuple[str, str]] = {
     "shubhagya.com": ("reference", "routes/deps.py default site URL and snapshots.py; our own origin, a link"),
     "www.sitemaps.org": ("reference", "routes/seo.py: sitemap XML namespace URI, an identifier"),
     "www.w3.org": ("reference", "routes/seo.py: xhtml XML namespace URI, an identifier"),
+    "www.googletagmanager.com": ("reference", "main.py _CSP_REPORT_ONLY (#2051): a CSP source the BROWSER may load; the server never fetches it"),
+    "www.google-analytics.com": ("reference", "main.py _CSP_REPORT_ONLY (#2051): a CSP source the BROWSER may load; the server never fetches it"),
+    "*.google-analytics.com": ("reference", "main.py _CSP_REPORT_ONLY (#2051): a CSP source the BROWSER may load; the server never fetches it"),
+    "*.analytics.google.com": ("reference", "main.py _CSP_REPORT_ONLY (#2051): a CSP source the BROWSER may load; the server never fetches it"),
+    "*.clarity.ms": ("reference", "main.py _CSP_REPORT_ONLY (#2051): a CSP source the BROWSER may load; the server never fetches it"),
+    "accounts.google.com": ("reference", "main.py _CSP_REPORT_ONLY (#2051): a CSP source the BROWSER may load; the server never fetches it"),
+    "fonts.googleapis.com": ("reference", "main.py _CSP_REPORT_ONLY (#2051): a CSP source the BROWSER may load; the server never fetches it"),
+    "fonts.gstatic.com": ("reference", "main.py _CSP_REPORT_ONLY (#2051): a CSP source the BROWSER may load; the server never fetches it"),
 }
 
 # Import prefixes that open a network connection. A bare dotted prefix matches

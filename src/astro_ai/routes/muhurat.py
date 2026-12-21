@@ -34,7 +34,7 @@ from starlette.concurrency import run_in_threadpool
 from astro_ai import chart as _chart
 from astro_ai import hot_cache, notify
 from astro_ai.chart import compute_chart, reading_today
-from astro_ai.routes.deps import _lang, _no_cdn_cache, templates
+from astro_ai.routes.deps import clip_name, clip_place, _lang, _no_cdn_cache, templates
 from astro_ai.routes.llm_support import _fire_error_alert
 from astro_ai.session import load_collection, load_user
 
@@ -513,9 +513,11 @@ async def muhurat_finder_compute(
     child_place: str = Form(""),
 ) -> HTMLResponse:
     return await _finder_response(
-        request, event_type=event_type, city=city, start_date=start_date, days=days,
+        request, event_type=event_type, city=clip_place(city), start_date=start_date, days=days,
         use_personal=use_personal,
-        bride_name=bride_name, bride_dob=bride_dob, bride_time=bride_time, bride_place=bride_place,
-        groom_name=groom_name, groom_dob=groom_dob, groom_time=groom_time, groom_place=groom_place,
-        child_dob=child_dob, child_time=child_time, child_place=child_place,
+        bride_name=clip_name(bride_name), bride_dob=bride_dob, bride_time=bride_time,
+        bride_place=clip_place(bride_place),
+        groom_name=clip_name(groom_name), groom_dob=groom_dob, groom_time=groom_time,
+        groom_place=clip_place(groom_place),
+        child_dob=child_dob, child_time=child_time, child_place=clip_place(child_place),
     )

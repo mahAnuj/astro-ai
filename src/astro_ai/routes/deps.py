@@ -88,6 +88,24 @@ load_dotenv(".env.local", override=True)
 HERE = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = HERE / "templates"
 PROMPTS_DIR = HERE / "prompts"
+
+# Free-text birth-form caps (#2052, from the #2044 security review). The name and
+# place reach storage keys, the chart cache and LLM prompts, so a request must not
+# be able to make them arbitrarily long. Clipped rather than refused: the inputs carry
+# the same maxlength, so only a hand-built request ever exceeds them, and a stored
+# chart re-submitted from an older, uncapped form still renders instead of failing.
+NAME_MAX = 80
+PLACE_MAX = 120
+
+
+def clip_name(value: str) -> str:
+    """The birth name, at most NAME_MAX characters."""
+    return (value or "")[:NAME_MAX]
+
+
+def clip_place(value: str) -> str:
+    """A birth place or city, at most PLACE_MAX characters."""
+    return (value or "")[:PLACE_MAX]
 STATIC_DIR = HERE / "static"
 PROMPT_PATH = PROMPTS_DIR / "natal.txt"
 DAILY_PROMPT_PATH = PROMPTS_DIR / "daily.txt"

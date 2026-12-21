@@ -46,7 +46,7 @@
 
     <label class="block">
       <span class="text-sm font-semibold text-bhagya-ink-soft">Name <span class="text-bhagya-muted-2 font-normal">(optional)</span></span>
-      <input type="text" name="{{ prefix }}name" id="{{ prefix }}name" autofocus autocomplete="{{ section }} name"
+      <input type="text" name="{{ prefix }}name" maxlength="80" id="{{ prefix }}name" autofocus autocomplete="{{ section }} name"
              class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
     </label>
     <label class="block">
@@ -61,7 +61,7 @@
     </label>
     <label class="block">
       <span class="text-sm font-semibold text-bhagya-ink-soft">Birth place <span class="text-bhagya-muted-2 font-normal">(city, country)</span></span>
-      <input type="text" name="{{ prefix }}birth_place" id="{{ prefix }}birth_place" required placeholder="{{ placeholder_place }}" autocomplete="{{ section }} address-level2"
+      <input type="text" name="{{ prefix }}birth_place" maxlength="120" id="{{ prefix }}birth_place" required placeholder="{{ placeholder_place }}" autocomplete="{{ section }} address-level2"
              class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
     </label>
   </div>

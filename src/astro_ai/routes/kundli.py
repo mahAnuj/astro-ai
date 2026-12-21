@@ -53,6 +53,8 @@ from astro_ai.i18n import translate as t
 from astro_ai.providers import AllProvidersExhausted, RequestTooLarge
 from astro_ai.reading_quality import banned_by_kind, check_natal_reading
 from astro_ai.routes.deps import (
+    clip_name,
+    clip_place,
     PROMPT_PATH,
     _ask_cta_ctx,
     _lang,
@@ -199,6 +201,7 @@ async def reading(
         a JSON 405 when the lang form tried to redirect back to it).
       - Back button works correctly.
     """
+    name, birth_place = clip_name(name), clip_place(birth_place)
     details = BirthDetails(
         name=name.strip(),
         birth_date=birth_date,
