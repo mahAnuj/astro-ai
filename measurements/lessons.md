@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-20T20:00:13Z)
+# Lessons — last 30 days (generated 2026-12-21T00:53:43Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -33,7 +33,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 2, MET 13, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIAL 1, PENDING 23
+counts: HIT 2, INCONCLUSIVE 2, MET 14, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIAL 1, PENDING 23
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -48,6 +48,7 @@ counts: HIT 2, INCONCLUSIVE 2, MET 13, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIA
 - #1065: MISS — MISS on the primary metric
 - #1066: MISS — MISS on the stated metric; cause not separable
 - #1068: OTHER — ratio not computable this run
+- #1069: MET — MET on the stated metric's first half; the second half is not measurable from any export
 - #1070: PENDING — pending — scoreable from 2026-12-25; blocked on a file nothing writes
 - #1071: MET — MET
 - #1072: MISS — MISS

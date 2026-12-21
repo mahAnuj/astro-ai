@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-20T19:53:38Z",
+  "generated_at": "2026-12-21T00:47:07Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 144,
-  "with_ask": 37,
+  "open": 143,
+  "with_ask": 36,
   "by_area": {
     "UNCLASSIFIED": 49,
-    "INFRA": 14,
+    "INFRA": 13,
     "OPS": 12,
     "SEO": 10,
     "REDESIGN": 10,
@@ -33,13 +33,13 @@
   "by_type": {
     "untyped": 47,
     "enhancement": 29,
-    "bug": 27,
     "chore": 27,
+    "bug": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 85,
+    "unset": 84,
     "high": 27,
     "medium": 20,
     "low": 12
@@ -56,10 +56,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-12-20T19:52:30Z",
-      "updated": "2026-12-20T19:52:30Z",
+      "updated": "2026-12-20T23:52:36Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -90,10 +91,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-12-19T23:47:44Z",
-      "updated": "2026-12-20T12:38:53Z",
+      "updated": "2026-12-20T23:11:39Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -326,7 +328,7 @@
         "growth"
       ],
       "created": "2026-12-08T06:40:05Z",
-      "updated": "2026-12-19T07:24:31Z",
+      "updated": "2026-12-21T00:34:19Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1142,7 +1144,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-20T17:35:18Z",
+      "updated": "2026-12-20T19:53:58Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1850,24 +1852,6 @@
       "needs_evidence": false
     },
     {
-      "number": 317,
-      "title": "[INFRA] Harden verify_workflows.py: two missing checks and a heredoc false positive",
-      "ask": "Add a mutation to scripts/mutate_verify_workflows.py for each new check, and a control for each near-miss that must NOT fail — the prose comment about +, and a && that is not the",
-      "area": "INFRA",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-10-09T16:33:15Z",
-      "updated": "2026-12-20T19:53:03Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 291,
       "title": "Workflow prompts still label GSC pages as 'queries' and GA4 row count as 'landing pages' (follow-up to #272)",
       "ask": "",
@@ -2417,25 +2401,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-20T19:53:38Z",
+    "generated_at": "2026-12-21T00:47:07Z",
     "window_days": 28,
-    "open_now": 144,
+    "open_now": 143,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-23",
-        "opened": 9,
-        "closed": 8,
-        "net": 1,
-        "open_end": 164,
-        "opened_by": {
-          "loop": 9
-        },
-        "closed_by": {
-          "close-on-evidence": 6,
-          "other": 2
-        }
-      },
       {
         "date": "2026-11-24",
         "opened": 14,
@@ -2799,20 +2769,34 @@
       {
         "date": "2026-12-20",
         "opened": 6,
-        "closed": 5,
-        "net": 1,
-        "open_end": 144,
+        "closed": 6,
+        "net": 0,
+        "open_end": 143,
         "opened_by": {
           "loop": 6
         },
         "closed_by": {
-          "close-on-evidence": 4,
+          "close-on-evidence": 5,
           "other": 1
         }
+      },
+      {
+        "date": "2026-12-21",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 143,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
     "closed_rows": [
+      {
+        "number": 317,
+        "closed_at": "2026-12-20T20:08:58Z",
+        "closer": "close-on-evidence"
+      },
       {
         "number": 385,
         "closed_at": "2026-12-19T20:13:06Z",
@@ -2896,11 +2880,6 @@
       {
         "number": 1205,
         "closed_at": "2026-11-25T17:51:35Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1208,
-        "closed_at": "2026-11-23T02:18:17Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2999,11 +2978,6 @@
         "closer": "other"
       },
       {
-        "number": 1330,
-        "closed_at": "2026-11-23T10:30:06Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1339,
         "closed_at": "2026-11-25T14:10:46Z",
         "closer": "other"
@@ -3069,39 +3043,14 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1390,
-        "closed_at": "2026-11-23T02:02:07Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1396,
         "closed_at": "2026-11-26T17:07:32Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1400,
-        "closed_at": "2026-11-23T04:43:08Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1402,
-        "closed_at": "2026-11-23T04:43:04Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1408,
-        "closed_at": "2026-11-23T14:56:07Z",
         "closer": "close-on-evidence"
       },
       {
         "number": 1409,
         "closed_at": "2026-11-25T17:51:40Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1411,
-        "closed_at": "2026-11-23T14:54:57Z",
-        "closer": "other"
       },
       {
         "number": 1413,
@@ -3112,11 +3061,6 @@
         "number": 1415,
         "closed_at": "2026-12-02T04:58:56Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1416,
-        "closed_at": "2026-11-23T16:24:48Z",
-        "closer": "other"
       },
       {
         "number": 1419,
@@ -4072,12 +4016,6 @@
       },
       "days": [
         {
-          "date": "2026-11-23",
-          "merged": 10,
-          "median_h": 0.6,
-          "max_h": 5.9
-        },
-        {
           "date": "2026-11-24",
           "merged": 11,
           "median_h": 0.4,
@@ -4235,24 +4173,37 @@
         },
         {
           "date": "2026-12-20",
-          "merged": 11,
+          "merged": 12,
           "median_h": 1.1,
           "max_h": 4.2
+        },
+        {
+          "date": "2026-12-21",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 4.4,
+          "age_h": 9.3,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2036,
-          "title": "verify_workflows: heredoc-safe stripper, last-command and GNU-regex checks (#317)",
-          "age_h": 0.6,
+          "number": 2041,
+          "title": "#1749 onam-2027: /learn page for Onam 2027, slice 22 (refs #1749)",
+          "age_h": 1.7,
           "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2042,
+          "title": "verify_workflows: four edge cases in checks 6 and 7 (#2038)",
+          "age_h": 0.9,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]

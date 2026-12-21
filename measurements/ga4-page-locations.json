@@ -3,41 +3,41 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-20",
-    "2026-12-17"
+    "2026-11-21",
+    "2026-12-18"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 485,
-  "total_events": 5728,
-  "query_share_pct": 8.5,
-  "rows_events": 485,
+  "events_with_query": 475,
+  "total_events": 5763,
+  "query_share_pct": 8.2,
+  "rows_events": 475,
   "coverage_pct": 100,
-  "row_count": 162,
+  "row_count": 158,
   "truncated": false,
   "other_row_data_loss": false,
   "shape_count": 24,
-  "headline": "485 of 5728 events (8.5%) carry a query string in page_location; watched params city=30, email=1, token=0, q=143",
+  "headline": "475 of 5763 events (8.2%) carry a query string in page_location; watched params city=31, email=1, token=0, q=140",
   "watch": {
     "q": {
-      "events": 143,
+      "events": 140,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 143
+          "events": 140
         }
       ]
     },
     "city": {
-      "events": 30,
+      "events": 31,
       "shapes": 3,
       "top_paths": [
         {
           "path": "/panchang",
-          "events": 28
+          "events": 29
         },
         {
           "path": "/",
@@ -69,22 +69,22 @@
   "by_param": [
     {
       "param": "c",
-      "events": 352,
+      "events": 338,
       "shapes": 4
     },
     {
       "param": "q",
-      "events": 143,
+      "events": 140,
       "shapes": 2
     },
     {
       "param": "needs_chart",
-      "events": 35,
+      "events": 38,
       "shapes": 1
     },
     {
       "param": "city",
-      "events": 30,
+      "events": 31,
       "shapes": 3
     },
     {
@@ -174,7 +174,7 @@
       "params": [
         "c"
       ],
-      "events": 199,
+      "events": 188,
       "locations": 8
     },
     {
@@ -183,15 +183,15 @@
         "c",
         "q"
       ],
-      "events": 136,
-      "locations": 104
+      "events": 133,
+      "locations": 101
     },
     {
       "path": "/",
       "params": [
         "needs_chart"
       ],
-      "events": 35,
+      "events": 38,
       "locations": 4
     },
     {
@@ -199,8 +199,8 @@
       "params": [
         "city"
       ],
-      "events": 28,
-      "locations": 17
+      "events": 29,
+      "locations": 16
     },
     {
       "path": "/ask",
