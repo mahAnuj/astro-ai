@@ -573,7 +573,10 @@ ARTICLES: tuple[Article, ...] = (
         category="Concepts",
         hero_image="/static/learn/gochar-2026-planetary-transits/hero.svg",
         read_time="12 min",
-        related=("sade-sati", "guru-jupiter-in-vedic-astrology", "shani-saturn"),
+        # Owner ruling 2026-12-21 (#1979 item 2): link the Rashifal 2027 hub now, in the
+        # yearly-forecast season, before the #1600 CTR read on 2026-12-30. The read is
+        # confounded by this on purpose; the owner chose the season over a clean read.
+        related=("rashifal-2027", "sade-sati", "guru-jupiter-in-vedic-astrology", "shani-saturn"),
         last_updated="2026-11",
         faqs=(
             {
@@ -649,7 +652,7 @@ ARTICLES: tuple[Article, ...] = (
         # (houses and slow-planet positions only, no per-area forecast). The six area names stay out of this
         # entry on purpose: the test scans the registry text with the banned-word list and strips the exact
         # area strings from the page only. llm_summary stays empty: 0 tokens, out of the
-        # natal prompt. Do not add this slug to sade-sati's `related` while that page's analyst window is open.
+        # natal prompt. Linked from sade-sati and gochar-2026 by the owner's 2026-12-21 ruling (#1979 item 2).
         slug="rashifal-2027",
         title="Rashifal 2027 by life area: which house rules it, and where the slow planets are",
         summary="The 2027 sky read for each of the twelve Moon signs: where Saturn, Jupiter, Rahu and Ketu fall counted from your Moon, what the classical Gochara table counts those houses as, who is in Sade Sati, and six life areas each read from the house the classical texts assign to it. Lahiri sidereal reckoning.",
@@ -780,7 +783,9 @@ ARTICLES: tuple[Article, ...] = (
         category="Doshas",
         hero_image="/static/learn/sade-sati/hero.svg",
         read_time="8 min",
-        related=("shani-saturn", "rahu-mahadasha-ketu-antardasha"),
+        # Owner ruling 2026-12-21 (#1979 item 2): the Rashifal 2027 hub's Sade Sati table
+        # is linked from here now, in the yearly-forecast season.
+        related=("rashifal-2027", "shani-saturn", "rahu-mahadasha-ketu-antardasha"),
         faqs=(
             {
                 "q": "How do I know if I'm currently in Sade Sati?",
