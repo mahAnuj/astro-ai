@@ -442,15 +442,15 @@ Benefic and malefic houses, counted from the natal Moon:
 
 > Source: B.V. Raman, *Astrology for Beginners*, Ch. XII "Transits or
 > Gochara" — benefic/malefic table, p.101 (the copy in `data/`; line 5203+
-> under `pdftotext -layout`). The per-house prose on pp.98-100 was read
-> independently and agrees with the table for Jupiter, Saturn and Rahu/Ketu.
+> under `pdftotext -layout`). The per-house prose on pp.98-100 is copied in at
+> §2A-quater; it agrees with this table EXCEPT at Jupiter 1st, 9th, Saturn 11th.
 > Rahu and Ketu share ONE row in Raman; he gives them no separate lists.
 >
-> Two OCR notes, both resolved by cross-reading the prose: Jupiter's malefic
+> Two OCR notes, the second resolved only by the page image: Jupiter's malefic
 > row prints as `1, 3, 4, .p, 8, 10,12` — the artefact is `6`, confirmed
 > because benefic (2,5,7,9,11) plus malefic must cover all twelve, and the
 > prose gives 6) *"grief and misery"*. Saturn's 5th and 6th entries are
-> garbled mid-page; the table supplies both.
+> NOT garbled: `pdftotext` loses them under the p. 98 watermark, and the page image has both. See **§2A-quater, at the end of this file** (#1978, 2026-12-21).
 
 **Independently corroborated.** Narasimha Rao's `vedic_astro_textbook.pdf`
 carries the same table twice by a different route — §25.2 Tables 53-59 and
@@ -3140,3 +3140,240 @@ or *Vyakarana* (lines 334, 523, 558, 1191, 1243, 1244, 2725, 3670, 3774) and
 none is the anga. The only `panchang` hits are
 line 1399 ("preparing Panchangas") and line 2914 (a stotra name). It
 contributes nothing to §29 and should not be re-searched for it.*
+
+---
+
+## Appendix — §2A-quater, appended here so no existing line number moves
+
+*Placed at the end of the file deliberately. Measured on this tree: **93 files under `tests/` name this file (92 of them `.py`), and 22 pin bare numeric line indices** into it (61 occurrences, highest `ref[2405]`), via `grep -rl vedic_reference tests/ --exclude-dir=__pycache__`. `--exclude-dir=__pycache__` is not optional: without it the same grep answers 185, because every `.py` is counted twice over its compiled `.pyc`. An earlier draft of this line published 185 and the command that produced it, which is how the error was caught. Templates, tests and comments also cite this
+file by line number (`L2123-2147` and the like), so a block inserted beside §2A shifts every one of them
+(measured on PR #2054: 4 tests red). It belongs to §2A; the pointer under the §2A table says so.*
+
+#### 2A-quater. Per-house results — Raman Ch. XII prose, pp. 98-100 (#1978)
+
+The §2A table says **whether** a house is benefic or malefic. This subsection
+carries **what Raman says happens there**, for the three slow planets
+`chart.py:compute_gochar_impacts` evaluates. The §2A source note had recorded
+since 2026-10-17 that this prose "was read independently and agrees with the
+table"; it was never copied in. That is why #1978 could not be built: `data/`
+is absent on the loop's runners, so no cycle could read the book, and the
+life-area sentences had no source for *what a transit does* — only for what a
+house rules (`houses.md`).
+
+**Extraction run, 2026-12-21.** `pdftotext -raw "data/Astrology For Beginners
+BVRaman_text.pdf"` → **3,631 lines** (the same text is 15,409 lines plain and
+5,390 with `-layout`; SOURCES.md requires the flag be stated beside any count,
+because the three disagree by design). Line numbers below are **`-raw`**. The
+§2A table above cites `-layout` line 5203+ for the table itself; both are the
+same page, counted under different flags.
+
+**Books present in `data/` on this run — every source SOURCES.md still lists.**
+`Astrology For Beginners BVRaman_text.pdf` (Raman), `vedic_astro_textbook.pdf`
+(Rao), `book1-for-CD.pdf` (Rao, *Lessons* Vol. I),
+`Astrology-e-book-compressed.pdf` (Vasudev); `data/numerology/` carries Cheiro,
+Goodwin, Johari, Kumar and a Chaldean compilation; `data/matching/` carries the
+Raman *Muhurtha* djvu text that §2A-bis and §2A-ter cite, and a Muhurta
+Chintamani Sanskrit djvu. Nothing SOURCES.md lists is missing here, and the two
+retired OCR-blocked scans stay deleted. So an absence stated anywhere in this
+subsection is an absence from the text of a book that WAS read, never from a
+book that could not be opened — which is the distinction four earlier #1978
+cycles could not make, because `data/` was absent for them entirely.
+
+**Raman introduces all three lists with one sentence** (raw 3380-3382):
+
+> "The following results arc produced by the different planets while transiting
+> the different signs from Janma Rasi (Radical Moon)."
+
+(`arc` is the scan's rendering of `are`; §2A already quotes this line repaired.)
+
+##### Jupiter — p. 98, raw lines 3420-3429
+
+| H | Raman's result, verbatim | Table verdict | Agrees? |
+|---|---|---|---|
+| 1 | "Travelling and fear, rewards" | malefic | **mixed** — see note J-1 |
+| 2 | "profits and gain of money" | benefic | yes |
+| 3 | "obstacles, ill-health" | malefic | yes |
+| 4 | "loss of money and expenses" | malefic | yes |
+| 5 | "happiness, birth of children and pleasure" | benefic | yes |
+| 6 | "grief and misery" | malefic | yes |
+| 7 | "good health and fortune" | benefic | yes |
+| 8 | "danger and dissatisfaction" | malefic | yes |
+| 9 | "access to wealth and risk of losing position and reputation" | benefic | **mixed** — see note J-9 |
+| 10 | "separation, loss of health and wealth" | malefic | yes |
+| 11 | "profit and success in undertakings" | benefic | yes |
+| 12 | "affliction and unexpected troubles and mental worry" | malefic | yes |
+
+##### Saturn — pp. 98-99, raw lines 3439-3448
+
+| H | Raman's result, verbatim | Table verdict | Agrees? |
+|---|---|---|---|
+| 1 | "Danger and loss of money" | malefic | yes |
+| 2 | "sorrow and accidents" | malefic | yes |
+| 3 | "gain and prosperity" | benefic | yes |
+| 4 | "expenses, sickness and worry" | malefic | yes |
+| 5 | "grief and trouble" | malefic | yes |
+| 6 | "happiness and access to property" | benefic | yes |
+| 7 | "mental and physical affliction and great suffering" | malefic | yes |
+| 8 | "fear, bad reputation and worry" | malefic | yes |
+| 9 | "loss of money, ill-health and misfortune" | malefic | yes |
+| 10 | "loss of wealth" | malefic | yes |
+| 11 | "cruelty and access to money" | benefic | **mixed** — see note S-11 |
+| 12 | "danger, worry and financial strain" | malefic | yes |
+
+Raman's own Sade Sati note follows this list (raw 3449-3467) and is not
+repeated here. **It is quoted in §2A above, not in §2 or §2.1** — those two
+sections cite *Phaladeepika*, *Brihat Jataka* and *Saravali* and carry no Raman
+text at all. An earlier draft of this line sent the reader to §2; it was wrong.
+
+##### Rahu and Ketu — pp. 99-100, raw lines 3469-3478
+
+**One shared list, as Raman gives it.** He assigns the nodes a single table row
+and a single prose list, and names no separate results for Ketu. Kept as he has
+it.
+
+| H | Raman's result, verbatim | Table verdict | Agrees? |
+|---|---|---|---|
+| 1 | "Sickness and fear" | malefic | yes |
+| 2 | "loss of wealth, quarrelling and misunderstandings" | malefic | yes |
+| 3 | "happiness and good finances" | benefic | yes |
+| 4 | "sickness, danger and sorrow" | malefic | yes |
+| 5 | "financial loss and worry" | malefic | yes |
+| 6 | "pleasure and happiness" | benefic | yes |
+| 7 | "loss and fear" | malefic | yes |
+| 8 | "danger to life" | malefic | yes |
+| 9 | "quarrelling, mental worry and loss" | malefic | yes |
+| 10 | "enmity" | malefic | yes |
+| 11 | "happiness and acquisition of money" | benefic | yes |
+| 12 | "expenses and danger" | malefic | yes |
+
+Twelve of twelve agree. This is the only one of the three lists with no
+disagreement anywhere, which is worth knowing: it is also the list §2A flagged
+as previously carrying an invented Ketu value in the code.
+
+##### OCR repairs — what the scan printed, what was read, and why
+
+Recorded in the style §2A uses, so a later reader can re-check each one rather
+than trust it.
+
+- **J-10.** Scan: `10) separation, -loss of health and wealth` (raw 3427). Read:
+  `loss`. The hyphen is a stray; `separation, loss of health and wealth` is the
+  only reading the words allow, and no sense of `-loss` exists.
+- **J-12 — the PRINTER'S typo, not an OCR artefact.** The text layer reads
+  `12) affiction and un-expected troubles` (raw 3428-3429) and **so does the
+  300 dpi image**: the missing `l` is in the book. Written here as
+  `affliction`, which makes this an editorial normalisation of the source
+  rather than a repair of the scan — the same word is set correctly on p. 99 in
+  Saturn's 7th (raw 3444-3445). Labelled this way because a reader who checks
+  p. 98 will find `affiction` there and should not take it for an error
+  introduced here.
+- **S-4, S-5, S-6 — recovered from the page image. THE FIRST DRAFT OF THIS
+  SECTION CALLED THEM LOST; THEY ARE NOT.** The text layer runs
+  `4) expenses, sick-` / `n“ and` / `Transits or Gochara` / `99` / `and access
+  to property. 7) …` (raw 3441-3444) — the p. 99 running head inside the
+  sentence, a form feed inside `and` on raw 3442, and no houses 5 or 6 at all.
+  Identical in `-raw`, `-layout` and plain, which is exactly what a scan that
+  lost text at a page break would look like.
+  **The words are on the page.** `pdftotext` drops them because the
+  `jyotishbooks.tk` watermark is overlaid across the foot of p. 98 and defeats
+  the text layer under it. This file already names the remedy — "the §28 / §29
+  discipline of confirming a table against `pdftoppm` output" — and the first
+  draft did not apply it:
+
+  ```
+  pdftoppm -f 128 -l 130 -r 300 -png "data/Astrology For Beginners BVRaman_text.pdf" out
+  ```
+
+  (book page = PDF page − 30 in this copy.) p. 98 ends *"4) expenses, sick-ness
+  and worry, 5) grief and trouble, 6) happiness"* and p. 99 opens *"and access
+  to property."*, so house 6 is **"happiness and access to property"**, split
+  across the break. All three rows are filled from the image — not from the
+  table, and not from Rao.
+
+  **The lesson is wider than three rows.** This scan's text layer is not a
+  witness to absence: wherever the watermark sits, it silently eats words, and
+  it sits at the foot of many pages. An extraction from this book that writes
+  "Raman gives none" on `pdftotext` alone has not checked.
+- **S-8.** `-raw` sets this correctly as `8)` (raw 3445). It is `-layout` and
+  plain that break the numeral across lines, as `8` / `)`. Recorded because the
+  §2A table above cites `-layout`, so a reader checking there sees the split and
+  should not take it for a textual variant. No words affected.
+- **S-11.** Scan: `11 ) cruelty and access to money’` (raw 3447). Read: `money`.
+  The trailing `’` is a stray; the next word is `and 12)`.
+- **RK-2/3.** Scan interleaves a site watermark and the p. 100 running head
+  inside the sentence: `2) loss of wealth, quarrel-` / `jyotishbooks.ti100` /
+  `Astrology for Beginners` / `ling and misunderstandings` (raw 3470-3473).
+  Read: `quarrelling and misunderstandings`. The watermark `jyotishbooks.t*`
+  recurs throughout this scan and is never part of the text.
+
+##### Disagreements with the §2A table — recorded, not resolved
+
+Raman's prose and Raman's own table do not always point the same way. Per the
+extraction brief these are written down and left standing; **no reading here
+picks a winner**, and code that needs one must say which it chose and why.
+
+- **J-1.** The table makes Jupiter's 1st malefic. The prose reads
+  `1) Travelling and fear, rewards, 2) profits and gain of money`, so `rewards`
+  — favourable — sits inside a malefic house.
+  **The punctuation is not in doubt.** The first draft guessed the comma might
+  be misplaced and `rewards` might belong to house 2. The 300 dpi image of
+  p. 98 shows `fear, rewards, 2)` exactly as the text layer has it, so that
+  guess is **withdrawn**: the disagreement is in Raman's own printed text, not
+  in the scan. It is still not resolved here — nothing in the held corpus says
+  which of his own statements Raman meant to govern.
+- **J-9.** The table makes Jupiter's 9th benefic; the prose gives
+  `access to wealth and risk of losing position and reputation` — half
+  favourable, half not. Note that Rao's Jupiter 10th (below) is
+  "Loss of position and money", so the `losing position` clause may be material
+  that belongs to house 10, which Raman's own 10th also carries
+  (`separation, loss of health and wealth`). **Not resolved.**
+- **S-11.** The table makes Saturn's 11th benefic; the prose gives
+  `cruelty and access to money`. `access to money` matches the verdict,
+  `cruelty` does not. **Not resolved.**
+
+Everything else in all three lists agrees with the table, which is what the
+2026-10-17 source note claimed on a read that left no record. The claim was
+broadly right and overstated: it said the prose "agrees with the table for
+Jupiter, Saturn and Rahu/Ketu" without noting these three mixed rows.
+
+##### Corroboration from Narasimha Rao — agreement and one real conflict
+
+`data/vedic_astro_textbook.pdf`, §25.2 "Transits from Moon", Tables 53-59
+(`pdftotext -raw`, 15,712 lines; Jupiter is Table 57 at raw 10467-10492, Saturn
+Table 59 at raw 10519-10544). Rao gives a `Snapshot` (Good/Bad) **and**
+`Typical results` per house, so unlike §2A's table comparison this is a
+prose-to-prose check.
+
+- **Jupiter:** Rao's Good/Bad snapshot matches Raman's table for all twelve
+  houses, and the results agree in substance (2nd "Happiness, domestic harmony,
+  success" ≈ "profits and gain of money"; 5th "Childbirth, intelligence,
+  prosperity, wealth" ≈ "happiness, birth of children and pleasure"; 6th "Mental
+  uneasiness, enemies, worries" ≈ "grief and misery"). The 9th differs in
+  emphasis: Rao gives "Success, wealth, childbirth, religiousness" with no
+  counterweight, where Raman adds the `risk of losing position` clause (note
+  J-9). Rao's own 10th, the row note J-9 points at, is **"Loss of position and
+  money, ill-health, wandering"** (Bad; raw 10488).
+- **Saturn:** snapshot matches Raman's table for all twelve, and the results
+  agree in substance. The two houses the text layer had dropped corroborate
+  cleanly now that they are read from the image: Raman's 5th `grief and
+  trouble` against Rao's "Separation from children, uneasiness, quarrels" (both
+  Bad), and his 6th `happiness and access to property` against Rao's "Freedom
+  from disease and enemies, success" (both Good). Rao is quoted as
+  corroboration only; the Saturn table above is Raman's own text throughout.
+- **Rahu and Ketu — a genuine conflict.** Rao has no node table. He closes §25.2
+  with one line (raw 10545): *"Rahu's behavior is similar to that of Saturn's
+  and Ketu's behavior to Mars's."* Raman gives the nodes **one shared list**.
+  Raman's own table happens to put Mars, Saturn and Rahu/Ketu on identical
+  house lists (3, 6, 11 benefic), so the two sources agree on the *verdicts*
+  and disagree on the *results*: under Rao, Ketu's per-house results would be
+  Mars's, which are not Raman's shared node list (Mars 1st is "Sorrow and
+  accidents", the node 1st is "Sickness and fear"). **Not resolved.** The shared
+  list above is Raman's and is labelled as his.
+
+*Extracted 2026-12-21 for #1978 by reading `data/Astrology For Beginners
+BVRaman_text.pdf` directly (`-raw`, `-layout` and plain, cross-checked against
+each other for the page-break loss) and `data/vedic_astro_textbook.pdf` §25.2.
+`data/book1-for-CD.pdf` was searched for `janma rasi` and `gochara` (9 hits, raw
+1051 / 9403 / 9452 / 9504 / 9574 / 11013 / 12029 / 12035) and carries **no
+per-house transit table**; `data/Astrology-e-book-compressed.pdf` has 0 hits for
+either term. No life-area mapping is made here: which house speaks to career,
+money or marriage stays `houses.md`'s job at page-build time.*
