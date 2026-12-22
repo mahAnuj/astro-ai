@@ -658,11 +658,12 @@ def test_ds_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     # LAST article, then Pitru Paksha 2027, Anant Chaturdashi 2027, Rishi Panchami 2027, Hartalika Teej 2027 and Onam 2027,
     # and this one the one before those. Nothing else in the registry starts with this slug's stem.
     assert [x.slug for x in ARTICLES if x.slug.startswith("dussehra")] == [SLUG]
-    assert ARTICLES[-1].slug == "mahalaya-amavasya-2027" and ARTICLES[-2].slug == "pitru-paksha-2027"
-    assert ARTICLES[-3].slug == "anant-chaturdashi-2027" and ARTICLES[-4].slug == "rishi-panchami-2027"
-    assert ARTICLES[-5].slug == "hartalika-teej-2027" and ARTICLES[-6].slug == "onam-2027"
-    assert ARTICLES[-7] is a and ARTICLES[-8].slug == "navratri-2027"
-    assert len(ARTICLES) == 106
+    assert ARTICLES[-1].slug == "sharad-purnima-2027" and ARTICLES[-2].slug == "mahalaya-amavasya-2027"
+    assert ARTICLES[-3].slug == "pitru-paksha-2027" and ARTICLES[-4].slug == "anant-chaturdashi-2027"
+    assert ARTICLES[-5].slug == "rishi-panchami-2027" and ARTICLES[-6].slug == "hartalika-teej-2027"
+    assert ARTICLES[-7].slug == "onam-2027" and ARTICLES[-8] is a
+    assert ARTICLES[-9].slug == "navratri-2027"
+    assert len(ARTICLES) == 107
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "dussehra")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")

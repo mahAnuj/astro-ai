@@ -911,16 +911,17 @@ def test_ma_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     # The related cards are the registry's own, each a page that exists, and NOT Navratri (a sibling the page never names), NOT
     # the pitru-dosh pages (a "dosh" card would imply a claim the page does not make), NOT vivah-muhurat-2027.
-    assert a.related == ("pitru-paksha-2027", "anant-chaturdashi-2027", "rishi-panchami-2027")
+    assert a.related == ("pitru-paksha-2027", "anant-chaturdashi-2027", "rishi-panchami-2027", "sharad-purnima-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert not [s for s in a.related if s.startswith("pitru-dosh") or s.startswith("vivah") or s.startswith("navratri")]
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
     # Appended after Pitru Paksha 2027 (the registry order the festivals card depends on): this page is the LAST article. The
     # stem "mahalaya-amavasya" is nothing else's prefix.
     assert [x.slug for x in ARTICLES if x.slug.startswith("mahalaya")] == [SLUG]
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "pitru-paksha-2027" and ARTICLES[-3].slug == "anant-chaturdashi-2027"
-    assert ARTICLES[-4].slug == "rishi-panchami-2027" and ARTICLES[-5].slug == "hartalika-teej-2027"
-    assert len(ARTICLES) == 106
+    assert ARTICLES[-1].slug == "sharad-purnima-2027" and ARTICLES[-2] is a and ARTICLES[-3].slug == "pitru-paksha-2027"
+    assert ARTICLES[-4].slug == "anant-chaturdashi-2027" and ARTICLES[-5].slug == "rishi-panchami-2027"
+    assert ARTICLES[-6].slug == "hartalika-teej-2027"
+    assert len(ARTICLES) == 107
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "mahalaya-amavasya")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")

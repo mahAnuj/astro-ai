@@ -4101,7 +4101,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/mahalaya-amavasya-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("pitru-paksha-2027", "anant-chaturdashi-2027", "rishi-panchami-2027"),
+        related=("pitru-paksha-2027", "anant-chaturdashi-2027", "rishi-panchami-2027", "sharad-purnima-2027"),
         faqs=(
             {
                 "q": "When is Sarva Pitru Amavasya in 2027?",
@@ -4114,6 +4114,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It does not describe what is kept on this day, who keeps it, or how it relates to any other day, and it gives no clock time and no time window for any rite, and does not say which of the two days to keep, because this site has no sourced statement of any of these. The Wednesday date is Drik Panchang's for New Delhi; the Thursday date and the start and end of the Amavasya are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="sharad-purnima-2027",
+        title="Sharad Purnima 2027: Two Dates and How They Are Reckoned",
+        summary="Drik Panchang (New Delhi) lists Sharad Purnima on Thursday, 14 October 2027; this site's sunrise reckoning places the Purnima tithi on Friday, 15 October 2027, in New Delhi. This page states both dates and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Sharad Purnima 2027: 14 or 15 October",
+        seo_description="Sharad Purnima 2027: Drik Panchang lists Thursday, 14 October; the sunrise rule in New Delhi gives Friday, 15 October. Why the two days differ.",
+        category="Life Questions",
+        hero_image="/static/learn/sharad-purnima-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027"),
+        faqs=(
+            {
+                "q": "When is Sharad Purnima in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Sharad Purnima on Thursday, 14 October 2027, in Ashwina, Shukla Purnima. This site's sunrise reckoning places the Purnima tithi on Friday, 15 October 2027, in New Delhi. Drik Panchang lists a Purnima on each of these two days, and the sunrise rule gives Friday; this page does not choose between them.",
+            },
+            {
+                "q": "Why does Sharad Purnima 2027 fall on two days?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Thursday's sunrise is Shukla Chaturdashi, the 14th tithi, and at Friday's sunrise it is Purnima. This site's ephemeris reads the Purnima as beginning on Thursday evening, after Thursday's sunset in New Delhi, and ending on Friday evening, after Friday's sunset, so it lasts a little over 24 hours (computed here, not taken from Drik Panchang). Drik Panchang lists Sharad Purnima on the Thursday and Ashwina Purnima on the Friday, and the sunrise rule gives Friday. This page does not say why Drik Panchang lists these on two days and does not choose between the two days.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not describe what is kept on this day, who keeps it, or how it relates to any other day. It does not say which hours of any day suit any rite, and it does not say which of the two days to keep. This site has no sourced statement of any of these. The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Friday, and the start and end of the Purnima, are this site's own computation.",
             },
         ),
         llm_summary="",
