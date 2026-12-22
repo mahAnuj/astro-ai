@@ -4129,7 +4129,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/sharad-purnima-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027"),
+        related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027", "karva-chauth-2027"),
         faqs=(
             {
                 "q": "When is Sharad Purnima in 2027?",
@@ -4142,6 +4142,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It does not describe what is kept on this day, who keeps it, or how it relates to any other day. It does not say which hours of any day suit any rite, and it does not say which of the two days to keep. This site has no sourced statement of any of these. The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Friday, and the start and end of the Purnima, are this site's own computation.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="karva-chauth-2027",
+        title="Karva Chauth 2027: Two Dates and How They Are Reckoned",
+        summary="Drik Panchang (New Delhi) lists Karva Chauth on Monday, 18 October 2027; this site's sunrise reckoning places the Chaturthi tithi on Tuesday, 19 October 2027, in New Delhi. This page states both dates and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Karva Chauth 2027: 18 or 19 October",
+        seo_description="Karva Chauth 2027: Drik Panchang lists Monday, 18 October; the sunrise rule in New Delhi gives Tuesday, 19 October. Why the two days differ.",
+        category="Life Questions",
+        hero_image="/static/learn/karva-chauth-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027"),
+        faqs=(
+            {
+                "q": "When is Karva Chauth in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Karva Chauth on Monday, 18 October 2027, in Kartika, Krishna Chaturthi. This site's sunrise reckoning places the Chaturthi tithi on Tuesday, 19 October 2027, in New Delhi. The two sources name different days, and the sunrise rule gives Tuesday; this page does not choose between them.",
+            },
+            {
+                "q": "Why does Karva Chauth 2027 fall on two days?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Monday's sunrise is Krishna Tritiya, the third tithi of the waning fortnight, and at Tuesday's sunrise it is Krishna Chaturthi, the fourth. This site's ephemeris reads the Chaturthi as beginning on Monday evening, just after Monday's sunset in New Delhi, and ending on Tuesday afternoon, about an hour before Tuesday's sunset, so it lasts a little under 23 hours (computed here, not taken from Drik Panchang). This page does not say why Drik Panchang lists Monday and does not choose between the two days.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not describe what is kept on this day, who keeps it, or how it relates to any other day. It does not say which hours of any day suit any rite, and it does not say which of the two days to keep. This site has no sourced statement of any of these. The Monday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Tuesday, and the start and end of the Chaturthi, are this site's own computation.",
             },
         ),
         llm_summary="",

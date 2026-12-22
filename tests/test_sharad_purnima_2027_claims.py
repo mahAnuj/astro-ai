@@ -938,18 +938,21 @@ def test_sp_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
                          "reckoning places the Purnima tithi on Friday, 15 October 2027, in New Delhi. This page states both "
                          "dates and how the sunrise rule is applied, with no clock time and no window for any rite.")
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
-    # The related cards are the registry's own, each a page that exists, and NOT Karva Chauth, NOT Navratri, NOT a Lakshmi or
-    # puja page (a sibling the page never names would imply a claim the page does not make).
-    assert a.related == ("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027")
+    # The related cards are the registry's own, each a page that exists, and NOT Navratri, NOT a Lakshmi or puja page (a
+    # sibling the page never names would imply a claim the page does not make). Karva Chauth 2027 (#2048 slice 29) is the one
+    # sibling added after this page shipped, as a related card only: this page's own text and template still never name it,
+    # and the older karva-chauth-2026 page (unsourced rite copy) is never a related card of this one.
+    assert a.related == ("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027", "karva-chauth-2027")
     assert all(get_article(s) is not None for s in a.related)
-    assert not [s for s in a.related if s.startswith("karva") or s.startswith("navratri") or "lakshmi" in s or "puja" in s]
+    assert not [s for s in a.related if s == "karva-chauth-2026" or s.startswith("navratri") or "lakshmi" in s or "puja" in s]
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Mahalaya Amavasya 2027 (the registry order the festivals card depends on): this page is the LAST article. The
-    # stem "sharad-purnima" is nothing else's prefix.
+    # Appended after Mahalaya Amavasya 2027 (the registry order the festivals card depends on); Karva Chauth 2027 was appended
+    # after it, so this page is the SECOND-TO-LAST article. The stem "sharad-purnima" is nothing else's prefix.
     assert [x.slug for x in ARTICLES if x.slug.startswith("sharad")] == [SLUG]
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "mahalaya-amavasya-2027" and ARTICLES[-3].slug == "pitru-paksha-2027"
-    assert ARTICLES[-4].slug == "anant-chaturdashi-2027" and ARTICLES[-5].slug == "rishi-panchami-2027"
-    assert len(ARTICLES) == 107
+    assert ARTICLES[-2] is a and ARTICLES[-1].slug == "karva-chauth-2027" and ARTICLES[-3].slug == "mahalaya-amavasya-2027"
+    assert ARTICLES[-4].slug == "pitru-paksha-2027" and ARTICLES[-5].slug == "anant-chaturdashi-2027"
+    assert ARTICLES[-6].slug == "rishi-panchami-2027"
+    assert len(ARTICLES) == 108
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "sharad-purnima")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
@@ -1091,11 +1094,17 @@ def test_sp_mahalaya_links_here_and_the_edge_reaches_the_sitemap_index_the_card_
     ma_body = re.sub(r"\{#.*?#\}", "", ma_src, flags=re.S).lower()  # the audit comment names Sharad to record the ban
     for word in ("sharad", "kojagar", "kheer", "moonrise"):
         assert word not in ma_body and word not in host_text, word
-    # This page links back to Mahalaya, Dussehra and Diwali as related cards, once each, and not to Karva Chauth or Navratri.
+    # This page links to Mahalaya, Dussehra, Diwali and Karva Chauth 2027 as related cards, once each (the Karva Chauth 2027
+    # edge is #2048 slice 29), and not to Navratri or to the older karva-chauth-2026 page.
     page = _page(client)
-    for slug in ("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027"):
+    for slug in ("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027", "karva-chauth-2027"):
         assert page.count(f'href="/learn/{slug}/"') == 1, slug
-    assert 'href="/learn/navratri-2027/"' not in page and "karva-chauth" not in page
+    assert 'href="/learn/navratri-2027/"' not in page and "karva-chauth-2026" not in page
+    assert page.count("/learn/karva-chauth") == 1
+    # The inbound edge is a related card only: this page's template source carries no href to the new page and, outside its
+    # audit comment, never names it.
+    own_src = (_TEMPLATES / f"{SLUG}.html").read_text(encoding="utf-8")
+    assert 'href="/learn/karva-chauth-2027/"' not in own_src and "karva-chauth-2027" not in own_src
     r = client.get("/sitemap.xml")
     assert r.status_code == 200 and r.text.count(f"/learn/{SLUG}/</loc>") == 1
     idx = client.get("/learn/")
