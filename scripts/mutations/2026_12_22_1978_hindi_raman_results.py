@@ -142,12 +142,20 @@ MUTATIONS = [
      _INTRO_4,
      "अपनी कोई व्याख्या जोड़े बिना, दुर्भाग्य के बारे में नहीं।",
      _WORDING),
-    ("#1978 hi: the ENGLISH Gemini Career frame quotes 'loss of money' for Saturn in the 10th; the Hindi page must go red",
+    ("#1978 hi: the ENGLISH Gemini Career Source frame quotes 'loss of money' for Saturn in the 10th; the Hindi page must go red",
      _E,
-     'from 20 October).</p>\n<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is '
-     '"loss of wealth".',
-     'from 20 October).</p>\n<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is '
-     '"loss of money".',
+'<p>Saturn is in the 10th house from your Moon sign until 3 June and from 20 October; the classical text links that '
+     'with loss of wealth. Jupiter also looks at the 6th house from your Moon sign (service, health) from 25 January to 26 June, '
+     'and the 10th house (profession, career, karma) from 25 January to 26 June and from 26 November: Jupiter is the natural '
+     'benefic; its influence on these houses is classically read as supportive.</p>\n<details class="mb-2">\n'
+     '<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source</summary>\n'
+     '<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is "loss of wealth".',
+'<p>Saturn is in the 10th house from your Moon sign until 3 June and from 20 October; the classical text links that '
+     'with loss of wealth. Jupiter also looks at the 6th house from your Moon sign (service, health) from 25 January to 26 June, '
+     'and the 10th house (profession, career, karma) from 25 January to 26 June and from 26 November: Jupiter is the natural '
+     'benefic; its influence on these houses is classically read as supportive.</p>\n<details class="mb-2">\n'
+     '<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source</summary>\n'
+     '<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is "loss of money".',
      _FRAMES),
     ("#1978 hi: the Hindi JSON-LD dateModified lags the shared sitemap lastmod",
      _H,

@@ -25,15 +25,23 @@ _NAMES = "test_page_names_no_author_book_chapter_or_page_for_the_quotes"
 MUTATIONS = [
     ("#1978: Gemini's Career frame quotes 'loss of money' for Saturn in the 10th; the book prints 'loss of wealth'",
      _T,
-     'from 20 October).</p>\n<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is '
+     'and from 26 November: Jupiter is the natural benefic; its influence on these houses is classically read as '
+     'supportive.</p>\n<details class="mb-2">\n<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source'
+     '</summary>\n<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is '
      '"loss of wealth".',
-     'from 20 October).</p>\n<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is '
+     'and from 26 November: Jupiter is the natural benefic; its influence on these houses is classically read as '
+     'supportive.</p>\n<details class="mb-2">\n<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source'
+     '</summary>\n<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is '
      '"loss of money".',
      _EVERY),
     ("#1978: Gemini's Career frame says the 11th house, where Saturn is in the 10th",
      _T,
-     'from 20 October).</p>\n<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is',
-     'from 20 October).</p>\n<p>The classical text\'s result for Saturn in the 11th house (profession, career, karma) is',
+     'and from 26 November: Jupiter is the natural benefic; its influence on these houses is classically read as '
+     'supportive.</p>\n<details class="mb-2">\n<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source'
+     '</summary>\n<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is',
+     'and from 26 November: Jupiter is the natural benefic; its influence on these houses is classically read as '
+     'supportive.</p>\n<details class="mb-2">\n<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source'
+     '</summary>\n<p>The classical text\'s result for Saturn in the 11th house (profession, career, karma) is',
      _EVERY),
     ("#1978: Aries's Family Jupiter frame loses 'It gives one result for the whole house, not one per area.'",
      _T,
@@ -59,21 +67,22 @@ MUTATIONS = [
      _MIXED),
     ("#1978: Libra's Career frame for Saturn in the 6th (not a mixed row) gains the mixed-row sentence",
      _T,
-     f'Ketu as unfavourable in the 10th house (all year).</p>\n<p>The classical text\'s result for Saturn in the 6th '
-     f'house (service, health) is "happiness and access to property". {_END}</p>',
-     f'Ketu as unfavourable in the 10th house (all year).</p>\n<p>The classical text\'s result for Saturn in the 6th '
-     f'house (service, health) is "happiness and access to property". {_END} {_BOTH.format(v="favourable")}</p>',
+     f'and from 26 November: Jupiter is the natural benefic; its influence on this house is classically read as supportive.'
+     f'</p>\n<details class="mb-2">\n<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source</summary>\n'
+     f'<p>The classical text\'s result for Saturn in the 6th house (service, health) is "happiness and access to '
+     f'property". {_END}</p>\n<p>The classical text\'s result for Jupiter in the 10th house (profession, career, karma)',
+     f'and from 26 November: Jupiter is the natural benefic; its influence on this house is classically read as supportive.'
+     f'</p>\n<details class="mb-2">\n<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source</summary>\n'
+     f'<p>The classical text\'s result for Saturn in the 6th house (service, health) is "happiness and access to '
+     f'property". {_END} {_BOTH.format(v="favourable")}</p>\n<p>The classical text\'s result for Jupiter in the 10th '
+     f'house (profession, career, karma)',
      _MIXED),
     ("#1978: Scorpio's Luck mixed sentence for Jupiter in the 9th says unfavourable; the table counts it favourable",
      _T,
-     f'Ketu as unfavourable in the 9th house (all year).</p>\n<p>The classical text\'s result for Saturn in the 5th '
-     f'house (purva punya) is "grief and trouble". {_END}</p>\n<p>The classical text\'s result for Jupiter in the 9th '
-     f'house (fortune) is "access to wealth and risk of losing position and reputation". {_END} '
-     f'{_BOTH.format(v="favourable")}',
-     f'Ketu as unfavourable in the 9th house (all year).</p>\n<p>The classical text\'s result for Saturn in the 5th '
-     f'house (purva punya) is "grief and trouble". {_END}</p>\n<p>The classical text\'s result for Jupiter in the 9th '
-     f'house (fortune) is "access to wealth and risk of losing position and reputation". {_END} '
-     f'{_BOTH.format(v="unfavourable")}',
+     f'and reputation". {_END} {_BOTH.format(v="favourable")}</p>\n<p>The classical text\'s single list for Rahu and '
+     f'Ketu gives, for the 9th house (fortune), "quarrelling, mental worry and loss".',
+     f'and reputation". {_END} {_BOTH.format(v="unfavourable")}</p>\n<p>The classical text\'s single list for Rahu and '
+     f'Ketu gives, for the 9th house (fortune), "quarrelling, mental worry and loss".',
      _MIXED),
     ("#1978: Gemini's Money block loses the Jupiter 2nd-house frame while Family keeps it (filtered by area)",
      _T,
@@ -103,13 +112,13 @@ MUTATIONS = [
      _GLOSS),
     ("#1978: the intro promises what to expect from the quoted results",
      _T,
-     "in that house, with no reading of ours added.",
-     "in that house, with no reading of ours added; expect more.",
+     "Open Source under an area to read the classical text's own words.",
+     "Open Source under an area to read the classical text's own words; expect more.",
      _WORDS),
     ("#1978: the intro names the author of the quoted results",
      _T,
-     "we also quote the classical text's own words for that planet",
-     "we also quote Raman's own words for that planet",
+     "Open Source under an area to read the classical text's own words.",
+     "Open Source under an area to read Raman's own words.",
      _NAMES),
     ("#1978: section 2A-quater's Jupiter 2nd-house result is edited, so the page quotes what the source no longer says",
      _M,
