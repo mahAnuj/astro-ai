@@ -16,7 +16,9 @@ MUTATIONS = [
      _GATE, "if lunar_dates._tithi_index_at_sunrise(day) == 29:", "if lunar_dates._tithi_index_at_madhyahna(day) == 29:",
      _PIN),
     ("#2048 sunrise amavasya: the search window shrinks to the registry day alone (2027 sits one day after it)",
-     _GATE, "for offset in range(-1, 2):", "for offset in range(0, 1):",
+     # The anchor runs on to the tithi line because the Purnima resolver beside it carries the same loop header.
+     _GATE, "for offset in range(-1, 2):\n        day = reg + timedelta(days=offset)\n        if lunar_dates._tithi_index_at_sunrise(day) == 29:",
+     "for offset in range(0, 1):\n        day = reg + timedelta(days=offset)\n        if lunar_dates._tithi_index_at_sunrise(day) == 29:",
      _PIN),
     ("#2048 sunrise amavasya: the phrase key is shortened so it also matches ordinary prose about sunrise reckoning",
      _GATE, 'sources["sunrise reckoning places the amavasya"] = ComputedSource(', 'sources["sunrise reckoning"] = ComputedSource(',
