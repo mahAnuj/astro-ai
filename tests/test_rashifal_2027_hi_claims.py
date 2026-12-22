@@ -75,8 +75,12 @@ from test_rashifal_2027_claims import (  # noqa: E402,F401  #1978: the life-area
     _legacy_en_folds as _en_folds, _parse_area as _en_parse_area,
 )
 from test_rashifal_2027_claims import (  # noqa: E402,F401  #1978 (Raman's results): helpers only, never English test functions
-    _AUDITOR_MIXED, _BLOCKS_RX, _FRAME_FAV, _RAMAN_MIXED, _page_frames as _en_page_frames, _raman_md,
+    _AUDITOR_MIXED, _FRAME_FAV, _RAMAN_MIXED, _page_frames as _en_page_frames, _raman_md,
 )
+
+# The Hindi fold is still h4 + ONE first <p> + bare frame <p>s. The English page no longer is (#2073), so this regex
+# lives here and is no longer imported from the English claims module.
+_BLOCKS_RX = re.compile(r'<h4 class="[^"]*">(.*?)</h4>\s*<p>(.*?)</p>((?:\s*<p>.*?</p>)*)\s*(?=<h4|\Z)', re.S)
 
 ROOT = Path(__file__).resolve().parent.parent
 HI_PATH = f"/hi/learn/{SLUG}/"
