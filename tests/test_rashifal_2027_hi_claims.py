@@ -77,6 +77,9 @@ from test_rashifal_2027_claims import (  # noqa: E402,F401  #1978: the life-area
 from test_rashifal_2027_claims import (  # noqa: E402,F401  #1978 (Raman's results): helpers only, never English test functions
     _AUDITOR_MIXED, _FRAME_FAV, _RAMAN_MIXED, _page_frames as _en_page_frames, _raman_md,
 )
+from test_rashifal_2027_claims import (  # noqa: E402,F401  #2073 (Hindi): the shared choice of what each block says, helpers only
+    _OVERLAY_TEXT, _block_items, _house_gloss, _summary_facts,
+)
 
 # The Hindi fold is still h4 + ONE first <p> + bare frame <p>s. The English page no longer is (#2073), so this regex
 # lives here and is no longer imported from the English claims module.
@@ -233,7 +236,7 @@ def _hi_glance() -> str:
 
 # --------------------------------------------------------------------------- #1978: the six life areas (emitter)
 
-_HI_LABELS = {"Career": HI["profession"], "Money": "धन", "Marriage and partnerships": "विवाह और साझेदारी",
+_HI_LABELS = {"Career": HI["profession"], "Money": "धन", "Marriage and partnerships": "विवाह और रिश्ते",
               "Health": "स्वास्थ्य", "Family": "परिवार", "Luck": "भाग्य"}
 # English gloss word -> Hindi, from the astro-auditor ruling. `career` is dropped (करियर is barred), never replaced:
 # dropping a word keeps the Hindi a subset of the English, adding one with no English counterpart would not.
@@ -241,25 +244,79 @@ _HI_GLOSS = {"profession": HI["profession"], "karma": "कर्म", "service":
              "gains": "लाभ", "marriage": "विवाह", "body": HI["body"], "health": "स्वास्थ्य", "family": "परिवार",
              "speech": "वाणी", "mother": HI["mother"], "fortune": "भाग्य", "purva punya": HI["purva punya"]}
 _HI_GLOSS_DROPPED = ("career",)
-# Typed once. It is the English caveat and nothing more: QA 2026-12-20 failed a clause giving a REASON the table
-# rates the 6th favourable (an upachaya), which the ruling, the English page and the table itself do not carry.
-_HI_CAVEAT = "नीचे का हर आकलन शास्त्रीय तालिका द्वारा ग्रह के भाव का आकलन है, उस क्षेत्र के बारे में कथन नहीं।"
-_HI_SUMMARY = "छह जीवन क्षेत्र"
 _HI_H2 = "जीवन के छह क्षेत्र, चंद्र राशि से पढ़े गए"
-_HI_INTRO = (
-    "हर क्षेत्र उस भाव या उन भावों से पढ़ा जाता है जो शास्त्रीय ग्रंथ उसे देते हैं, और भाव आपकी चंद्र राशि से "
-    "गिने जाते हैं, कुंडली के लग्न से नहीं।",
-    "हर खंड में बताया गया है कि 2027 में शनि, गुरु, राहु और केतु में से कौन उस भाव में है, किस तारीख़ को "
-    "बदलता है, और शास्त्रीय गोचर तालिका उस स्थिति को क्या गिनती है।",
-    "तालिका ग्रह के भाव का आकलन करती है, क्षेत्र का नहीं, और यह आकलन स्वयं किसी घटना का वर्णन नहीं करता।",
-    "जहाँ इन चार ग्रहों में से कोई उस भाव में है, वहाँ हम उस ग्रह के लिए उस भाव में शास्त्रीय ग्रंथ के अपने शब्द भी "
-    "उद्धृत करते हैं, अपनी कोई व्याख्या जोड़े बिना।",
-    "ये उद्धृत फल किसी ग्रह के किसी भाव में होने के बारे में ग्रंथ के सामान्य कथन हैं; ये आपके साथ या उस क्षेत्र में जो "
-    "घटित होता है उसका पूर्वानुमान नहीं हैं।",
-)
 # The Rahu/Ketu declaration (astro-auditor ruling 2026-12-22). It names no author or book, as in English.
 _HI_RK_DECL = ("यह पृष्ठ राहु और केतु के लिए शास्त्रीय ग्रंथ की एक ही सूची को दोनों के लिए लेता है। एक अन्य ग्रंथ केतु को "
                "मंगल की तरह पढ़ता है; यहाँ केतु के लिए दिए शब्द केवल पहले ग्रंथ का अनुसरण करते हैं।")
+# #2073 (Hindi slice): everything below is typed from the astro-auditor's Hindi ruling (2026-12-22, /tmp/2073-hi-ruling.md,
+# decision record docs/decisions/2026-12-22-2073-hindi-readings.md). Every sentence renders an English clause the auditor
+# ruled earlier, keyed by the SAME id as the English tables in tests/test_rashifal_2027_claims.py. The Hindi is NOT reviewed
+# by a native reader (tracked in #2079). `data/` was ABSENT: the quotes are checked only against vedic_reference.md.
+_HI_INTRO = (
+    "हर क्षेत्र उस भाव या उन भावों से पढ़ा जाता है जो शास्त्रीय ग्रंथ उसे देते हैं, और भाव आपकी चंद्र राशि से गिने जाते हैं, "
+    "कुंडली के लग्न से नहीं। हर क्षेत्र के नीचे के वाक्य बताते हैं कि 2027 में शनि, गुरु, राहु और केतु में से कौन उन भावों में है "
+    "या उन पर दृष्टि डालता है, और यह कब बदलता है; ऊपर की तालिका हर स्थिति को आँकती है। हर क्षेत्र के नीचे \"स्रोत\" खोलकर "
+    "शास्त्रीय ग्रंथ के फल पढ़े जा सकते हैं।",
+    # #2075: the one-clause disclosure that the quoted phrases are a rendering of the English text, never the book's Hindi.
+    "उद्धरण चिह्नों में दिए वाक्यांश शास्त्रीय ग्रंथ के अंग्रेज़ी पाठ का हमारा हिंदी अनुवाद हैं, ग्रंथ की अपनी हिंदी पंक्तियाँ नहीं।",
+    _HI_RK_DECL,
+    "जन्म कुंडली और दशा पहले आती हैं, और यह पृष्ठ केवल चंद्र राशि का उपयोग करता है। केवल शनि, गुरु, राहु और केतु गिने जाते हैं: "
+    "शास्त्रीय तालिका शेष पाँच ग्रहों को भी आँकती है, जिनका यहाँ उपयोग नहीं किया गया है।",
+    "प्रयुक्त भाव, और शास्त्रीय ग्रंथ हर एक के बारे में क्या कहते हैं:",
+)
+_HI_SECTION_LEAD = ("हर चंद्र राशि के नीचे पहले उस वर्ष का संक्षेप है, फिर छह जीवन क्षेत्र, हर एक के साथ एक बंद स्रोत टिप्पणी; "
+                    "उसे खोलकर पढ़ें।")
+# The Source <summary> carries the disclosure too: a visitor who opens a fold from a deep link never saw the intro.
+_HI_SOURCE_SUMMARY = "स्रोत (हिंदी अनुवाद)"
+_HI_MIXED_TAIL = "ग्रंथ इस स्थिति के लिए दोनों ओर संकेत करता है"
+# (planet or "nodes", house) -> the clause inserted before "से जोड़ता है"; the mixed cells' tail is added by the renderer.
+_HI_E1 = {
+    ("Jupiter", 1): "यात्रा और कुछ बेचैनी से, और साथ ही पुरस्कार",
+    ("Jupiter", 2): "मुनाफ़ा और धन में लाभ",
+    ("Jupiter", 4): "हानि और व्यय के रूप में धन के बाहर जाने",
+    ("Jupiter", 5): "सुख, संतान के जन्म और आनंद",
+    ("Jupiter", 6): "उदासी और अप्रसन्नता",
+    ("Jupiter", 7): "अच्छे स्वास्थ्य और अच्छे भाग्य",
+    ("Jupiter", 9): "धन तक पहुँच से, और साथ ही पद और प्रतिष्ठा खोने के जोखिम",
+    ("Jupiter", 10): "अलगाव से, और स्वास्थ्य तथा धन की कुछ हानि",
+    ("Jupiter", 11): "मुनाफ़ा और हाथ में लिए कामों में सफलता",
+    ("Saturn", 1): "जोखिम और धन की कुछ हानि",
+    ("Saturn", 2): "उदासी और दुर्घटनाएँ",
+    ("Saturn", 4): "व्यय, कुछ बीमारी और चिंता",
+    ("Saturn", 5): "उदासी और कुछ परेशानी",
+    ("Saturn", 6): "सुख और संपत्ति तक पहुँच",
+    ("Saturn", 7): "मन और शरीर पर दबाव, और काफ़ी कठिनाई",
+    ("Saturn", 9): "धन की हानि, खराब स्वास्थ्य और दुर्भाग्य",     # दुर्भाग्य: the ruling allows it here, by exact count (4 on the page)
+    ("Saturn", 10): "धन की हानि",
+    ("Saturn", 11): "कठोरता से, और साथ ही धन तक पहुँच",
+    ("nodes", 1): "खराब स्वास्थ्य और बेचैनी",
+    ("nodes", 2): "धन की हानि, कहासुनी और ग़लतफ़हमियाँ",
+    ("nodes", 4): "बीमारी, जोखिम और उदासी",
+    ("nodes", 5): "आर्थिक हानि और चिंता",
+    ("nodes", 6): "आनंद और सुख",
+    ("nodes", 7): "हानि और बेचैनी",
+    ("nodes", 9): "कहासुनी, मानसिक चिंता और हानि",
+    ("nodes", 10): "दूसरों के साथ मनमुटाव",
+    ("nodes", 11): "सुख और धन के मिलने",
+}
+_HI_E2_CLAUSE = {  # planet -> (one house, several houses)
+    "Jupiter": ("गुरु एक स्वाभाविक सौम्य ग्रह है; इस भाव पर उसका प्रभाव शास्त्रीय रूप से सहायक माना जाता है",
+                "गुरु एक स्वाभाविक सौम्य ग्रह है; इन भावों पर उसका प्रभाव शास्त्रीय रूप से सहायक माना जाता है"),
+    "Saturn": ("शनि अनुशासन और देरी का प्रतीक है; इस भाव से जुड़े विषय अधिक धीमी गति से आगे बढ़ सकते हैं",
+               "शनि अनुशासन और देरी का प्रतीक है; इन भावों से जुड़े विषय अधिक धीमी गति से आगे बढ़ सकते हैं"),
+}
+_HI_E2_ADDON = {"Jupiter": {2: "धन और परिवार", 5: "संतान", 9: "भाग्य", 11: "लाभ"}, "Saturn": {6: "सेवा"}}
+_HI_OVERLAY = {  # the same ids as the English `_OVERLAY_TEXT`; the emitter adds the closing danda
+    "E3_JUPITER_IN_7": "शास्त्रीय परंपरा गुरु के भाव 7 में गोचर को विवाह के लिए देखे जाने वाले संकेतों में से एक गिनती है, दशा के साथ",
+    "E3_JUPITER_LOOKS_AT_7": "शास्त्रीय परंपरा भाव 7 पर गुरु की दृष्टि को विवाह के लिए सहायक मानती है",
+    "E3_SATURN_IN_7": "एक अन्य शास्त्रीय ग्रंथ शनि के भाव 7 में होने को ऐसा समय मानता है जिसमें किसी रिश्ते या विवाह पर दबाव पड़ सकता है",
+    "E4_SATURN_IN_1": "एक अन्य शास्त्रीय ग्रंथ जोड़ता है कि चंद्र राशि पर शनि का गोचर कुंठा और निरुत्साह पैदा कर सकता है",
+}
+_HI_S_REST = "वर्ष के अन्य समय में शनि, गुरु, राहु या केतु में से कोई भी इन भावों में नहीं है और न ही उन पर दृष्टि डालता है।"
+# vedic_reference.md section 25.3 (Rao), the first sentence only, as the English `_RULE_LINE` quotes it.
+_HI_RULE_LINE = ('गोचर के लिए एक अन्य शास्त्रीय ग्रंथ का नियम: "गोचर में कोई ग्रह जिस राशि में स्थित होता है या जिस पर दृष्टि डालता है, '
+                 'वह जन्म कुंडली में उस राशि में स्थित भावों और ग्रहों से सूचित विषयों को प्रभावित करता है।"')
+_HI_NUMBER = ("शून्य", "एक", "दो", "तीन", "चार")
 # #1978 (Raman's per-house results, in Hindi; astro-auditor ruling 2026-12-22). Keyed by (list, house), never by the
 # English quote, because quotes repeat in part across lists. The 27 phrases are the ruling's, typed once; houses 3, 8 and
 # 12 have none because they are in no life area. English money AND wealth are deliberately collapsed to धन (ruling).
@@ -269,11 +326,11 @@ _HI_RAMAN: dict[tuple[str, int], str] = {
     ("Jupiter", 2): "मुनाफ़ा और धन का लाभ",
     ("Jupiter", 4): "धन की हानि और व्यय",
     ("Jupiter", 5): "सुख, संतान का जन्म और आनंद",
-    ("Jupiter", 6): "शोक और दुर्दशा",
+    ("Jupiter", 6): "शोक और संताप",
     ("Jupiter", 7): "अच्छा स्वास्थ्य और भाग्य",
     ("Jupiter", 9): "धन तक पहुँच और पद तथा प्रतिष्ठा खोने का जोखिम",
     ("Jupiter", 10): "अलगाव, स्वास्थ्य और धन की हानि",
-    ("Jupiter", 11): "मुनाफ़ा और उपक्रमों में सफलता",
+    ("Jupiter", 11): "मुनाफ़ा और हाथ में लिए गए कार्यों में सफलता",
     ("Saturn", 1): "खतरा और धन की हानि",
     ("Saturn", 2): "दुख और दुर्घटनाएँ",
     ("Saturn", 4): "व्यय, बीमारी और चिंता",
@@ -318,23 +375,75 @@ def _hi_area_heading(label: str, houses: tuple) -> str:
     return f"{_HI_LABELS[label]} (चंद्र राशि से {HI['house']} {f' {HI['and']} '.join(str(h) for h in houses)})"
 
 
-def _hi_area_paragraph(moon: str, o: dict, houses: tuple) -> str:
-    only = set(houses)
-    name = f"{_hindi_name(moon)} {HI['rashi']} के लिए"
-    present = [(n, st, fav, _groups(st, only)) for n, st, fav in _planets(o) if _groups(st, only)]
-    if not present:
-        four = _hi_join([HI[n] for n, _, _ in _planets(o)])
-        where = f" {HI['or']} ".join(str(h) for h in houses)
-        return (f"{name}, {four} {HI['in']} {HI['from']} कोई भी 2027 {HI['in']} {HI['house']} {where} {HI['in']} नहीं है, इसलिए "
-                f"इसके लिए बताने को कुछ नहीं है। यह पृष्ठ केवल इन्हीं चार ग्रहों को गिनता है।")
-    placed, rated = [], []
-    for k, (n, st, fav, groups) in enumerate(present):
-        clauses = _hi_join([f"{_hi_when(w)} {HI['house']} {h} {HI['in']}" for h, w in groups.items()])
-        placed.append((f"{name}, " if not placed else "") + f"{HI[n]} {clauses} है।")
-        verdicts = _hi_join([f"{HI['house']} {h} {HI['in']} {HI[_verdict(h, fav)]} ({_hi_when(w)})"
-                             for h, w in groups.items()])
-        rated.append(f"{'शास्त्रीय गोचर तालिका' if k == 0 else 'वही तालिका'} {HI[n]} को {verdicts} गिनती है।")
-    return " ".join(placed + rated)
+def _hi_house_gloss(house: int) -> str:
+    """The English `_house_gloss` words in the same order, each through `_HI_GLOSS`; `career` is dropped (करियर is barred)."""
+    return ", ".join(_HI_GLOSS[w] for w in _house_gloss(house).split(", ") if w not in _HI_GLOSS_DROPPED)
+
+
+def _hi_occupation(key: str, house: int, wins: list[tuple], node: str) -> str:
+    clause = _HI_E1[(key, house)]
+    lead = f"आपकी चंद्र राशि से गिने {HI['house']} {house} {HI['in']}"
+    if key == "nodes":
+        out = f"{lead} {HI[node]} पूरे वर्ष है; शास्त्रीय ग्रंथ की राहु और केतु की एक ही सूची इसे {clause} से जोड़ती है।"
+    else:
+        out = f"{lead} {HI[key]} {_hi_when(wins)} है; शास्त्रीय ग्रंथ इसे {clause} से जोड़ता है।"
+    return out + (f" {_HI_MIXED_TAIL}।" if (key, house) in _RAMAN_MIXED else "")
+
+
+def _hi_aspect(planet: str, targets: dict) -> str:
+    parts = [f"{HI['house']} {t} ({_hi_house_gloss(t)}) पर {_hi_when(w)}" for t, w in targets.items()]
+    clause = _HI_E2_CLAUSE[planet][1 if len(targets) > 1 else 0]
+    addons = [(t, _HI_E2_ADDON[planet][t]) for t in targets if t in _HI_E2_ADDON[planet]]
+    if addons:
+        if len(targets) > 1:
+            clause += f", और {HI[planet]} " + _hi_join([f"{HI['house']} {t} के लिए {x} का" for t, x in addons]) + " भी प्रतीक है"
+        else:
+            clause += f", और {HI[planet]} {addons[0][1]} का भी प्रतीक है"
+    return f"{HI[planet]} की दृष्टि आपकी चंद्र राशि से गिने {', और '.join(parts)} भी रहती है: {clause}।"
+
+
+def _hi_render_item(item: tuple) -> str:
+    kind = item[0]
+    if kind == "occ":
+        return _hi_occupation(item[1], item[2], item[3], item[4])
+    if kind == "asp":
+        return _hi_aspect(item[1], item[2])
+    if kind == "overlay":
+        return _HI_OVERLAY[item[1]] + "।"
+    return _HI_S_REST
+
+
+def _hi_summary_heading(moon: str) -> str:
+    return f"{_hindi_name(moon)} {HI['rashi']} के रूप में आपका 2027"
+
+
+def _hi_summary_parts(moon: str, o: dict) -> list[str]:
+    """The four summary sentences in Hindi, from the same `_summary_facts` the English summary reads."""
+    f = _summary_facts(moon, o)
+    name = f"{_hindi_name(moon)} {HI['rashi']}"
+    s1 = (f"शनि, गुरु, राहु और केतु में से जितने ग्रह आपकी चंद्र राशि से शास्त्रीय तालिका के अनुसार अनुकूल भाव में हैं, उनकी गिनती "
+          f"2027 शुरू होने पर {_HI_NUMBER[f['k0']]} है और वर्ष के अंत में {_HI_NUMBER[f['k5']]}; यह तालिका के आकलनों की गिनती है, "
+          f"कोई अंक नहीं।")
+    jup = f["jup"]
+    where = (f"{HI['house']} {jup[0][1]} से {HI['house']} {jup[1][1]} {HI['in']} {_hi_date(jup[1][0])} को, {HI['house']} {jup[2][1]} "
+             f"{HI['in']} {_hi_date(jup[2][0])} को और {HI['house']} {jup[3][1]} {HI['in']} {_hi_date(jup[3][0])} को")
+    if f["changes"]:
+        tail = ("; तालिका में उसकी गिनती "
+                + _hi_join([f"{_hi_date(d)} को {HI[a]} से {HI[b]} में" for d, a, b in f["changes"]]) + " बदलती है।")
+    else:
+        tail = f"; तालिका में उसकी गिनती नहीं बदलती; वह {HI[_verdict(jup[0][1], JUPITER_FAVOURABLE)]} है।"
+    s2 = (f"आपकी चंद्र राशि से गिनने पर गुरु, जिसे शास्त्रीय ग्रंथ वर्ष के प्रभाव के लिए पढ़ते हैं, {where} जाता है{tail}")
+    if f["sade_sati"]:
+        parts = [f"{_hi_when([w])} " + (f"{HI['sade_sati']} के {HI[_PHASE_BY_HOUSE[h]]} {HI['in']}" if h in _PHASE_BY_HOUSE
+                                       else f"{HI['sade_sati']} {HI['from']} {HI['outside']}")
+                 for w, (_, h) in zip(_windows(f["saturn"]), f["saturn"])]
+        s3 = f"{name} वालों के लिए, शनि {_hi_join(parts)} है। साढ़े साती मन पर बोझ डाल सकती है; चंद्रमा मन का प्रतीक है।"
+    else:
+        s3 = (f"{name} वालों पर 2027 में {HI['sade_sati']} लागू नहीं होती: शनि चंद्र राशि से {HI['house']} 12, 1 या 2 में कभी नहीं "
+              f"रहता।")
+    s4 = (f"बदलाव की तारीख़ें 25 जनवरी, 3 जून, 26 जून, 20 अक्टूबर और 26 नवंबर हैं, जब गुरु या शनि भाव बदलता है; राहु आपकी चंद्र राशि "
+          f"से {HI['house']} {f['rahu']} {HI['in']} और केतु {HI['house']} {f['ketu']} {HI['in']} पूरे वर्ष रहता है।")
+    return [s1, s2, s3, s4]
 
 
 def _hi_raman_frame(kind: str, house: int) -> str:
@@ -362,19 +471,28 @@ def _hi_raman_frames(o: dict, houses: tuple) -> list[str]:
     return out
 
 
-def _hi_fold(i: int) -> str:
+def _hi_source_fold(o: dict, houses: tuple, rule: bool) -> list[str]:
+    inner = [f"      <p>{frame}</p>" for frame in _hi_raman_frames(o, houses)]
+    if rule:
+        inner.append(f"      <p>{_HI_RULE_LINE}</p>")
+    return ['    <details class="mb-2">',
+            f'      <summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">{_HI_SOURCE_SUMMARY}</summary>',
+            *inner, "    </details>"]
+
+
+def _hi_section(i: int) -> str:
+    """One sign: the h3 (no id), the summary, then six x (h4, the readings, one closed Source fold). The choice of what each
+    block says is the English `_block_items`; only the wording is Hindi. Never catches: an unknown key is a KeyError."""
     moon = ZODIAC[i]
     o = _oracle(moon)
     out = [f'    <h3 class="{_HI_H3_CLASS}">{_hindi_name(moon)} {HI["rashi"]}</h3>',
-           '    <details class="mb-2">',
-           f'      <summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">{_HI_SUMMARY}</summary>',
-           f'      <p class="text-sm text-bhagya-muted">{_HI_CAVEAT}</p>']
+           f'    <h4 class="{_HI_H4_CLASS}">{_hi_summary_heading(moon)}</h4>',
+           f"    <p>{' '.join(_hi_summary_parts(moon, o))}</p>"]
     for label, houses in _AUDITOR_AREAS:
-        out.append(f'      <h4 class="{_HI_H4_CLASS}">{_hi_area_heading(label, houses)}</h4>')
-        out.append(f"      <p>{_hi_area_paragraph(moon, o, houses)}</p>")
-        # AFTER the first <p>, never inside it: the strict first-paragraph parser (`_hi_parse_area`) would raise
-        out.extend(f"      <p>{frame}</p>" for frame in _hi_raman_frames(o, houses))
-    out.append("    </details>")
+        b = _block_items(moon, o, label, houses)
+        out.append(f'    <h4 class="{_HI_H4_CLASS}">{_hi_area_heading(label, houses)}</h4>')
+        out.append(f"    <p>{' '.join(_hi_render_item(item) for item in b['items'])}</p>")
+        out.extend(_hi_source_fold(o, houses, b["rule"]))
     return "\n".join(out)
 
 
@@ -384,25 +502,16 @@ def _hi_key_line(label: str, houses: tuple) -> str:
     return f"{_HI_LABELS[label]}: चंद्र राशि से {f' {HI['and']} '.join(parts)}।"
 
 
-def _hi_marriage_empty() -> int:
-    """How many of the 12 Moon signs have none of the four planets in the 7th, counted from the sky."""
-    return sum(1 for m in ZODIAC if not any(_groups(st, {7}) for _, st, _ in _planets(_oracle(m))))
-
-
 def _hi_areas_html() -> str:
-    """Everything after the typed h2 and intro: the key, the Marriage-count paragraph, then 12 x (h3 + fold)."""
+    """Everything after the typed h2 and intro: the key, the section lead, then 12 x (h3 + summary + six readings)."""
     items = "\n".join(f"      <li>{_hi_key_line(label, houses)}</li>" for label, houses in _AUDITOR_AREAS)
-    count = (f"    <p>{_HI_LABELS['Marriage and partnerships']} के लिए केवल {HI['house']} 7 गिना गया है, और 2027 "
-             f"{HI['in']} शनि, गुरु, राहु और केतु {HI['in']} से कोई भी 12 {HI['in']} से {_hi_marriage_empty()} "
-             f"चंद्र राशियों के लिए {HI['house']} 7 {HI['in']} नहीं है। उन खंडों में बताने को कुछ नहीं है, "
-             f"और उन्हें किसी दूसरे भाव से नहीं भरा गया है।</p>")
-    key = f'    <ul class="list-disc pl-6 space-y-2">\n{items}\n    </ul>\n\n{count}'
-    return key + "\n\n" + "\n\n".join(_hi_fold(i) for i in range(12))
+    key = f'    <ul class="list-disc pl-6 space-y-2">\n{items}\n    </ul>\n\n    <p>{_HI_SECTION_LEAD}</p>'
+    return key + "\n\n" + "\n\n".join(_hi_section(i) for i in range(12))
 
 
 def _hi_intro_html() -> str:
     return (f'    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">{_HI_H2}</h2>\n\n'
-            + "\n\n".join(f"    <p>{p}</p>" for p in (*_HI_INTRO, _HI_RK_DECL)))
+            + "\n\n".join(f"    <p>{p}</p>" for p in _HI_INTRO))
 
 
 def _main() -> None:
