@@ -1075,7 +1075,10 @@ def test_typed_area_blocks_equal_the_auditor_table(client):
         "Jupiter, Rahu or Ketu is in or looks at these houses.")
 
 
-def test_no_block_is_empty_and_the_page_never_says_nothing_to_report(client):
+def test_nothing_to_report_for_exactly_the_signs_with_no_slow_planet_in_the_areas_houses(client):
+    """The name is kept (the test-count floor and the mutation rows track it) but the page no longer says "nothing to
+    report": the 19 blocks with no slow planet IN the area's houses are still exactly the auditor's set, and each is now
+    filled by an aspect sentence. The phrase itself is asserted absent, and no block is empty."""
     page = _page(client, SLUG)
     text = _text(page)
     assert text.count("nothing to report") == 0 and text.count("not a forecast") == 0
@@ -1091,6 +1094,37 @@ def test_no_block_is_empty_and_the_page_never_says_nothing_to_report(client):
         from_sky = {m for m in ZODIAC if not _expected_area(m, houses)}
         assert no_occupation == from_sky == _AUDITOR_EMPTY[label], (label, no_occupation, from_sky)
     assert sum(len(v) for v in _AUDITOR_EMPTY.values()) == 19
+
+
+def test_every_area_placement_and_verdict_is_recomputed_from_the_ephemeris(client):
+    """Every 'X is in the Nth house ... (window)' sentence of every block is the ephemeris's own placement, and the one
+    place a block still carries a verdict, a mixed cell's Source sentence, is the table's. (The full sentence-by-sentence
+    comparison against typed clauses is tests/test_rashifal_2027_readings_2073.py.)"""
+    page = _page(client, SLUG)
+    areas = _areas(page)
+    placements = 0
+    for moon in ZODIAC:
+        for (label, houses), (_, text, _) in zip(_AUDITOR_AREAS, areas[moon]["blocks"]):
+            want = _expected_area(moon, houses)
+            got: dict[str, list] = {}
+            for item in _items_of(text):
+                m = _OCCUPATION.match(item)
+                if m:
+                    got.setdefault(m.group(1), []).append((int(m.group(2)), _windows_of(m.group(3))))
+            assert list(got) == list(want), (moon, label, list(got), list(want))
+            for planet, groups in want.items():
+                assert [h for h, _ in got[planet]] == [h for h, _ in groups], (moon, label, planet)
+                for (h, wins), (ph, pwins) in zip(groups, got[planet]):
+                    assert len(pwins) == len(wins) and all(_same_window(a, b) for a, b in zip(pwins, wins)), (
+                        moon, label, planet, h, pwins, wins)
+                    placements += 1
+    # one placement, one Source frame: 77 on the page (a planet in one house for two windows is one of each)
+    assert placements == sum(len(fr) for blocks in _page_frames(page).values() for fr in blocks) == 77, placements
+    for blocks in _page_frames(page).values():
+        for frames in blocks:
+            for kind, house, _, _, mixed in frames:
+                if mixed:
+                    assert mixed == _verdict(house, _FRAME_FAV[kind]), (kind, house, mixed)
 
 
 def _house_sources() -> tuple[dict[int, str], dict[int, str]]:
@@ -1135,7 +1169,7 @@ def test_area_glosses_are_in_both_houses_md_and_rao_7_2(client):
         assert not re.search(rx, new, re.I), rx
 
 
-def test_area_and_gloss_words_appear_only_inside_approved_strings(client):
+def test_no_area_or_gloss_word_in_any_per_sign_paragraph(client):
     """Each area and gloss word may be said only by a heading, a key line, a Raman frame or one of the approved reading
     sentences (each asserted to occur exactly as often as the oracle says). Anything else naming an area trips."""
     rest = _strip_area_strings(_text(_life_area_region(_page(client, SLUG))))
