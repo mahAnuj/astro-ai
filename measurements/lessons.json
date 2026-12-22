@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T11:29:30Z",
+ "generated_at": "2026-12-22T16:42:07Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -166,6 +166,15 @@
      "i18n",
      "regression"
     ]
+   },
+   {
+    "number": 2080,
+    "at": "2026-12-22T12:28:08Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2080#issuecomment-7950853712",
+    "summary": "QA: FAIL \u2014 verified at `6fb9fdb2f870add054edfecd86d658c7728429e7` qa:in-cycle. Content verified: English page byte-identical (269,072 B); Hindi 200, 72 blocks + 12 summaries, 27 occupation cells vs Raman 2A-quater no polarity swap, full pytest 11011 passed, test floor 6650>=6639, preflight 6643 rows",
+    "themes": [
+     "i18n"
+    ]
    }
   ],
   "reverts": [],
@@ -218,7 +227,7 @@
  },
  "error_themes": {
   "regression": 7,
-  "i18n": 5,
+  "i18n": 6,
   "tests": 4,
   "grounding": 2,
   "performance": 2,
