@@ -57,7 +57,9 @@ _KEPT = {
         ("tarpan", "kusha", "aparahna", "by common practice", "many also keep restraints", "remembering"),
         ("श्राद्ध", "तर्पण"),
     ),
-    "mahalaya-amavasya": (("tarpan", "kusha", "aparahna", "by common practice", "by custom"), ()),
+    # #2087: the row was stripped to what Drik prints and a no-source line, so the kept customs are now the attribution
+    # (the stronger bans are in test_festival_copy_2087).
+    "mahalaya-amavasya": (("drik panchang", "new moon", "no source"), ()),
 }
 assert set(_NEEDLES) == set(_KEPT)
 
@@ -66,7 +68,7 @@ _WINDOWS = {
     "diwali": "pradosh (dusk), Amavasya prevailing",
     "chhath-puja": "sunset, Shashthi prevailing",
     "pitru-paksha": "aparahna, Pratipada prevailing",
-    "mahalaya-amavasya": "aparahna, Amavasya prevailing",
+    "mahalaya-amavasya": "Amavasya tithi, as listed by Drik Panchang (New Delhi)",
     "raksha-bandhan": "sunrise, Purnima prevailing",
 }
 

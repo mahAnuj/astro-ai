@@ -201,8 +201,8 @@
     },
     "mahalaya-amavasya": {
       "name_en": "Mahalaya Amavasya (Sarva Pitru)",
-      "rule": "Ashwina Krishna Amavasya (purnimanta), closing Pitru Paksha",
-      "observance_window": "aparahna, Amavasya prevailing",
+      "rule": "Ashwina Krishna Amavasya (purnimanta), as listed by Drik Panchang (New Delhi)",
+      "observance_window": "Amavasya tithi, as listed by Drik Panchang (New Delhi)",
       "tithi_based": true,
       "note": "Drik prints it as 'Sarva Pitru Amavasya'. Purnimanta naming is consistent with Drik's own 'Pitrupaksha Begins = Ashwina Krishna Pratipada'.",
       "dates": {"2026": "2026-10-10", "2027": "2027-09-29", "2028": "2028-09-18"}
