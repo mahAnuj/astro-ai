@@ -81,6 +81,11 @@
       <form id="feedback-form" method="post" action="/feedback" hx-boost="false" class="flex flex-col gap-3">
         {#- #1959: a native POST lands on /feedback, not /hi/..., so this is the only signal of the page language. -#}
         <input type="hidden" name="lang" value="{{ lang }}">
+        {#- Honeypot (routes/feedback.py, spam defences): off-screen, unfocusable, never filled by a
+            person. A bot that fills every field fills this one, and its message is dropped. -#}
+        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" value="" aria-label="Leave this field empty">
+        </div>
         {#- Type chips — same chip pattern as subscribe modal -#}
         <div>
           <div class="text-xs text-bhagya-muted mb-1.5">

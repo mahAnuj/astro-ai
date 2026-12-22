@@ -617,3 +617,17 @@ def rashi_body():
         return f"## {heading}\n" + filler * (n_chars // len(filler) + 1)
 
     return _build
+
+
+@pytest.fixture(autouse=True)
+def _reset_feedback_spam_limits():
+    """POST /feedback keeps per-client and inbox counters in process memory (spam
+    defences, 2026-12-22). Every TestClient request comes from one address, so
+    without a reset the sixth feedback POST in a session reads as a flood."""
+    from astro_ai.routes import feedback as _fb
+
+    _fb._client_hits.clear()
+    _fb._notify_times.clear()
+    yield
+    _fb._client_hits.clear()
+    _fb._notify_times.clear()

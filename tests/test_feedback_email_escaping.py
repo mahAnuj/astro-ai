@@ -50,7 +50,10 @@ def _submit(monkeypatch, sent, **fields):
     asyncio.get_event_loop_policy().new_event_loop().run_until_complete(
         feedback_route.submit_feedback(_Req(), **{
             "feedback_type": entry["type"], "message": entry["message"],
-            "email": entry["email"], "page": entry["page"]}))
+            # The widget always posts a page; a POST without one is saved but never
+            # emailed (spam defences, 2026-12-22), so the route is given one here.
+            # The STORED page (entry) is what the email shows, and stays as given.
+            "email": entry["email"], "page": entry["page"] or "/learn/"}))
     assert sent, "no email was composed"
     return sent[-1]["html"]
 
@@ -72,9 +75,12 @@ def test_every_visitor_supplied_field_is_escaped(monkeypatch, sent, field):
 
 
 def test_an_anchor_cannot_be_injected_into_the_owners_mail(monkeypatch, sent):
-    # The phishing shape: a link that looks like it came from the site.
-    body = _submit(monkeypatch, sent, message='<a href="//evil.test">Reset your password</a>')
-    assert "<a href" not in body
+    # The phishing shape: a link that looks like it came from the site. Since the
+    # 2026-12-22 spam defences an anchor never reaches the mail at all: the message
+    # is dropped as link spam before anything is saved or sent.
+    with pytest.raises(AssertionError, match="no email was composed"):
+        _submit(monkeypatch, sent, message='<a href="//evil.test">Reset your password</a>')
+    assert sent == []
 
 
 def test_the_page_and_email_placeholders_still_work_when_empty(monkeypatch, sent):
