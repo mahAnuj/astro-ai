@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-22T11:22:18Z",
+ "generated_at": "2026-12-22T16:39:32Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-22",
  "today": {
-  "growth": 9,
+  "growth": 11,
   "other": 0,
   "exempt": 0,
   "share": 1.0
  },
  "this_week": {
-  "growth": 18,
+  "growth": 20,
   "other": 3,
   "exempt": 0,
-  "share": 0.857
+  "share": 0.87
  },
  "this_month": {
-  "growth": 97,
+  "growth": 99,
   "other": 122,
   "exempt": 19,
-  "share": 0.443
+  "share": 0.448
  },
  "must_pick_growth": false,
  "days": [
@@ -116,13 +116,43 @@
   },
   {
    "date": "2026-12-22",
-   "growth": 9,
+   "growth": 11,
    "other": 0,
    "exempt": 0,
    "share": 1.0
   }
  ],
  "cycles": [
+  {
+   "run": 51086539827,
+   "started": "2026-12-22T14:46:51Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2083,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 2,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 2
+   }
+  },
+  {
+   "run": 51047170543,
+   "started": "2026-12-22T11:34:55Z",
+   "issue": 2073,
+   "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2080,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 51027751587,
    "started": "2026-12-22T09:56:00Z",
@@ -131,12 +161,7 @@
    "class": "growth",
    "outcome": "pr open",
    "pr": 2080,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 50976868589,
@@ -551,26 +576,6 @@
    "outcome": "shipped",
    "pr": 2016,
    "agents": null
-  },
-  {
-   "run": 50562283894,
-   "started": "2026-12-20T00:58:47Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 2014,
-   "agents": null
-  },
-  {
-   "run": 50554786628,
-   "started": "2026-12-19T23:38:30Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 2010,
-   "agents": null
   }
  ],
  "goals": {
@@ -964,15 +969,15 @@
   "ga4_sessions_28d": 1294,
   "objective_top5": 1,
   "growth_share_today": 1.0,
-  "growth_share_week": 0.857,
-  "growth_share_month": 0.443
+  "growth_share_week": 0.87,
+  "growth_share_month": 0.448
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-22",
    "progress": 1.0,
-   "detail": "9 of 9 cycles on growth, target 60%",
+   "detail": "11 of 11 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -989,7 +994,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.857,
+     "current": 0.87,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
