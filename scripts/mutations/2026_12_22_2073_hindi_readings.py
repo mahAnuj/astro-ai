@@ -15,6 +15,7 @@ must go red against English drift, which the sky-recomputing tests would not sho
 _H = "src/astro_ai/templates/hi/rashifal-2027.html"
 _E = "src/astro_ai/templates/learn/rashifal-2027.html"
 _HC = "tests/test_rashifal_2027_hi_claims.py"
+_RT = "tests/test_rashifal_2027_hi_readings_2073.py"
 
 MUTATIONS = [
     ("#2073 hi: Capricorn's Marriage reading gives Jupiter in the 7th the clause of the 2nd ('profit and gains in money'), a swapped concept",
@@ -136,12 +137,12 @@ MUTATIONS = [
      _HC,
      '    ("Saturn", 10): "धन की हानि",\n    ("Saturn", 11): "कठोरता से, और साथ ही धन तक पहुँच",\n',
      '    ("Saturn", 10): "धन का लाभ",\n    ("Saturn", 11): "कठोरता से, और साथ ही धन तक पहुँच",\n',
-     'test_every_occupation_clause_says_the_same_concepts_in_hindi_as_in_english'),
+     'test_hindi_tables_have_exactly_the_keys_of_the_english_independent_tables'),
     ("#2073 hi: the emitter's Hindi overlay for Saturn over the Moon sign says 'अवसाद' (clinical depression) for low spirits",
      _HC,
      'कुंठा और निरुत्साह पैदा कर सकता है",\n}\n_HI_S_REST',
      'कुंठा और अवसाद पैदा कर सकता है",\n}\n_HI_S_REST',
-     'test_aspect_clauses_addons_overlays_and_rest_sentence_say_the_same_concepts_in_hindi_as_in_english'),
+     'test_hindi_tables_have_exactly_the_keys_of_the_english_independent_tables'),
     ("#2073 hi: the ENGLISH Gemini Career reading drops Jupiter's 10th-house aspect target; the Hindi page must go red against it",
      _E,
      'Jupiter also looks at the 6th house from your Moon sign (service, health) from 25 January to 26 June, and the 10th house (profession, career, karma) from 25 January to 26 June and from 26 November: Jupiter is the natural benefic; its influence on these houses is classically read as supportive.',
@@ -152,4 +153,14 @@ MUTATIONS = [
      'Rahu and Ketu links that with loss and anxiety. Classical practice counts a Jupiter transit through the 7th house as one of the signs read for marriage, together with the dasha.',
      'Rahu and Ketu links that with loss and anxiety.',
      'test_hindi_area_blocks_say_what_the_english_blocks_say_as_a_strict_subset'),
+    ("#2073 hi: the typed Hindi Saturn-10th clause says 'धन का लाभ' (a gain) where the English says 'loss of wealth', so the lexicon must see it",
+     _RT,
+     '    ("Saturn", 10): "धन की हानि",\n    ("Saturn", 11): "कठोरता से, और साथ ही धन तक पहुँच",\n    ("nodes", 1)',
+     '    ("Saturn", 10): "धन का लाभ",\n    ("Saturn", 11): "कठोरता से, और साथ ही धन तक पहुँच",\n    ("nodes", 1)',
+     'test_every_occupation_clause_says_the_same_concepts_in_hindi_as_in_english'),
+    ("#2073 hi: the typed Hindi add-on for Jupiter and the 5th says 'धन' (wealth) where the English says 'children'",
+     _RT,
+     '_T_ADDON = {"Jupiter": {2: "धन और परिवार", 5: "संतान",',
+     '_T_ADDON = {"Jupiter": {2: "धन और परिवार", 5: "धन",',
+     'test_aspect_clauses_addons_overlays_and_rest_sentence_say_the_same_concepts_in_hindi_as_in_english'),
 ]
