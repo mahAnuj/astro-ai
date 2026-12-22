@@ -392,6 +392,30 @@ def _gujarat_nag_pancham_resolver(year: int) -> date | None:
     return None
 
 
+def _sunrise_amavasya_resolver(year: int) -> date | None:
+    """The Amavasya day by THIS SITE's own sunrise rule (New Delhi), NOT a Drik rule.
+
+    The registry's mahalaya-amavasya row is Drik Panchang's day (its observance
+    window is aparahna, so Drik's day can differ from the sunrise-tithi day). This
+    resolves the other day a page may print as "this site's sunrise reckoning":
+    the first day in registry-1 .. registry+1 whose New Delhi tithi at sunrise is
+    Amavasya (0-based index 29). Resolves 2026-10-10, 2027-09-30 (the registry
+    says 2027-09-29) and 2028-09-18. Answers for the registry's DATA_YEARS only,
+    None on no hit, never raises (#2048, slice 27).
+    """
+    if year not in festival_registry.DATA_YEARS:
+        return None
+    iso = _BY_SLUG["mahalaya-amavasya"].dates.get(year)
+    if not iso:
+        return None
+    reg = date.fromisoformat(iso)
+    for offset in range(-1, 2):
+        day = reg + timedelta(days=offset)
+        if lunar_dates._tithi_index_at_sunrise(day) == 29:
+            return day
+    return None
+
+
 def _sankranti_resolver(rashi: str) -> Callable[[int], date | None]:
     def resolve(year: int) -> date | None:
         return sankranti.sankranti_date(year, rashi)
@@ -430,6 +454,13 @@ def computed_sources() -> dict[str, ComputedSource]:
     # strict gate cannot attribute it. Keyed on the phrase that sentence carries.
     sources["for gujarat"] = ComputedSource(
         "Nag Pancham in Gujarat (the day Drik prints)", _gujarat_nag_pancham_resolver)
+
+    # The registry's mahalaya-amavasya row is Drik's day (29 Sep 2027); the page's one
+    # "this site's sunrise reckoning" sentence prints the sunrise-tithi day (30 Sep 2027)
+    # and needs a source of its own. Keyed on the phrase that sentence carries, which
+    # starts after the apostrophe so the typographic-quote spelling cannot break it.
+    sources["sunrise reckoning places the amavasya"] = ComputedSource(
+        "Amavasya at New Delhi sunrise (this site's rule)", _sunrise_amavasya_resolver)
 
     for rashi in _SANKRANTI_RASHIS:
         src = ComputedSource(f"{rashi} Sankranti", _sankranti_resolver(rashi))
