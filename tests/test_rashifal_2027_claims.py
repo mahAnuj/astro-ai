@@ -1491,7 +1491,9 @@ def test_wording_no_unsourced_phrase_superlative_or_harm_promise_stem(client):
     for fixed in sorted(set(fixed_s), key=len, reverse=True):
         assert new.count(fixed) == fixed_s.count(fixed), (fixed, new.count(fixed), fixed_s.count(fixed))
         new = new.replace(fixed, " ")
-    new += " " + _TOP_NOTE
+    note = re.search(r'<div class="callout-label">How to read this page</div>\s*<p>(.*?)</p>', page, re.S)
+    assert note, "the 'How to read this page' note is missing"
+    new += " " + _plain(note.group(1))   # the PAGE's note, not the typed copy: a typed copy cannot catch a template edit
     # ("ill-will" is the approved plain word for Raman's "enmity" in the nodes' 10th: the one hyphenated "will".)
     for rx in (r"(?<!ill-)\bwill\b", r"\blikely\b", r"\bexpect\w*", r"\bbrings?\b", r"\bhelps?\b", r"\bboosts?\b",
                r"\bgood for\b", r"\bbad for\b", r"\btwo of\b", r"\bmixed\b", r"\bbalanced\b",
