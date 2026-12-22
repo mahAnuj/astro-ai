@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T16:38:43Z",
+  "generated_at": "2026-12-22T16:55:24Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 143,
+  "open": 144,
   "with_ask": 37,
   "by_area": {
-    "UNCLASSIFIED": 51,
+    "UNCLASSIFIED": 52,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 11,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 49,
-    "bug": 27,
+    "bug": 28,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
@@ -42,10 +42,27 @@
     "unset": 83,
     "high": 28,
     "medium": 19,
-    "low": 13
+    "low": 14
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2085,
+      "title": "QA follow-up: minor items from PR #2080 (independent round, eec74fa6)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-22T16:46:11Z",
+      "updated": "2026-12-22T16:46:33Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2082,
       "title": "QA follow-up: minor items from PR #2080",
@@ -119,11 +136,11 @@
       "labels": [
         "qa-pass",
         "provenance:trusted",
-        "qa:in-cycle",
+        "qa:independent",
         "growth"
       ],
       "created": "2026-12-22T02:49:07Z",
-      "updated": "2026-12-22T12:44:47Z",
+      "updated": "2026-12-22T16:48:13Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -510,7 +527,7 @@
         "needs-evidence"
       ],
       "created": "2026-12-03T22:43:41Z",
-      "updated": "2026-12-20T09:14:25Z",
+      "updated": "2026-12-22T16:43:03Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2383,9 +2400,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-22T16:38:43Z",
+    "generated_at": "2026-12-22T16:55:24Z",
     "window_days": 28,
-    "open_now": 143,
+    "open_now": 144,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2765,13 +2782,13 @@
       },
       {
         "date": "2026-12-22",
-        "opened": 7,
+        "opened": 8,
         "closed": 0,
-        "net": 7,
-        "open_end": 143,
+        "net": 8,
+        "open_end": 144,
         "opened_by": {
           "audit": 1,
-          "loop": 6
+          "loop": 7
         },
         "closed_by": {}
       }
@@ -3799,9 +3816,9 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 72,
+          "merged": 73,
           "median_h": 0.8,
-          "p90_h": 3.6,
+          "p90_h": 4.2,
           "max_h": 9.7,
           "slowest": [
             {
@@ -3879,24 +3896,23 @@
               }
             },
             {
-              "number": 2054,
-              "title": "Copy Raman Ch. XII's per-house transit prose into vedic_reference.md §2A (refs #1978)",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-21T12:40:24Z",
-              "hours": 5.1,
+              "number": 2080,
+              "title": "issue/2073 hindi readings",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-22T16:48:10Z",
+              "hours": 5.5,
               "why": {
-                "reason": "1.4h waiting for a fix after QA failed (2 QA FAILs); 1.1h QA passed, waiting for the merge; 5 pushes",
-                "primary": "qa_fail",
+                "reason": "4.3h held for chief (trust boundary); 1.1h waiting for gates to start; 8 pushes",
+                "primary": "held",
                 "hours": {
-                  "no_gates": 0.3,
-                  "gates_running": 0.4,
-                  "awaiting_qa": 0.9,
-                  "qa_fail": 1.4,
-                  "awaiting_merge": 1.1,
-                  "held": 1.0
+                  "no_gates": 1.1,
+                  "qa_fail": 0.0,
+                  "gates_running": 0.0,
+                  "held": 4.3,
+                  "awaiting_merge": 0.0
                 },
-                "qa_fails": 2,
-                "pushes": 5
+                "qa_fails": 1,
+                "pushes": 8
               }
             }
           ],
@@ -3914,13 +3930,13 @@
               "prs": 1
             },
             {
-              "reason": "waiting for a fix after QA failed",
+              "reason": "held for chief (trust boundary)",
               "prs": 1
             }
           ]
         },
         "28d": {
-          "merged": 225,
+          "merged": 226,
           "median_h": 0.8,
           "p90_h": 5.8,
           "max_h": 160.3,
@@ -4199,30 +4215,23 @@
         },
         {
           "date": "2026-12-22",
-          "merged": 3,
-          "median_h": 2.1,
-          "max_h": 2.4
+          "merged": 4,
+          "median_h": 2.4,
+          "max_h": 5.5
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 49.2,
+          "age_h": 49.5,
           "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2080,
-          "title": "issue/2073 hindi readings",
-          "age_h": 5.3,
-          "waiting_on": "chief (trust boundary)",
           "why": null
         },
         {
           "number": 2083,
           "title": "partial/2048 mahalaya amavasya 2027",
-          "age_h": 0.0,
+          "age_h": 0.3,
           "waiting_on": "gates / QA",
           "why": null
         }
