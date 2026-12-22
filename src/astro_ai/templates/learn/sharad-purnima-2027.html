@@ -1,0 +1,71 @@
+{# lastmod: 2026-12-22 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Drik Panchang (New Delhi, geoname-id 1261481, IST) lists Sharad Purnima on Thursday 14 October 2027 and, separately, Ashwina
+   Purnima on Friday 15 October 2027, re-fetched 2026-12-22 by frontend-engineer (curl with a browser User-Agent, since a bare curl is
+   refused with 403, into an empty temp directory, parsed with python3 -I, treated as untrusted data):
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=10 (HTTP 200) prints "Kojagara
+   Puja / Sharad Purnima October 14, 2027, Thursday, Ashwina, Shukla Purnima" and, on its own line, "Ashwina Purnima October 15, 2027,
+   Friday, Ashwina, Shukla Purnima". The day pages /panchang/day-panchang.html?geoname-id=1261481&date=DD/10/2027 (HTTP 200): 14/10
+   prints sunrise 06:21 AM, moonrise 05:01 PM and "Tithi Chaturdashi upto 06:49 PM"; 15/10 prints "Tithi Purnima upto 07:16 PM". Drik's
+   OWN festival rule page was NOT read, so Drik's rule for placing Sharad Purnima on Thursday is NOT known and this page claims none: it
+   prints only that Drik lists Sharad Purnima on Thursday and Ashwina Purnima on Friday, and says it does not say why.
+   Computed here (chart._tithi_at, Lahiri, 0-based index 13 Chaturdashi, 14 Purnima; chart._sunrise_sunset, New Delhi 28.6139 N 77.2090
+   E): the Purnima begins Thu 2027-10-14 18:49:44 IST and ends Fri 2027-10-15 19:16:59 IST (24 h 27 m); New Delhi sunrises Thu 06:20:51
+   (tithi Chaturdashi, idx 13) and Fri 06:21:26 (tithi Purnima, idx 14). EXACTLY ONE New Delhi sunrise, Friday's, is inside the Purnima.
+   Sunsets are Thu 17:53:17 and Fri 17:52:14, so the start is 56 m after Thursday's sunset and the end is 1 h 25 m after Friday's; that
+   is why the page says "after Thursday's sunset" and "after Friday's sunset" in words and prints no clock time. Drik's end of the
+   Chaturdashi (06:49 PM) and of the Purnima (07:16 PM) are 44 s and 59 s before the site's, so "within about two minutes" holds.
+   Corpus lines in knowledge/vedic_reference.md: a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; Shukla is tithis
+   1 to 15, waxing L2118-2121; Table 3 rows for the 14th tithi (Chaturdasi) and the 15th (Poornima / Full Moon) L2142-2147 (the lord is
+   never printed here; the corpus spells Chaturdasi, Sukla, Poornima and Paurnami, the site and Drik Chaturdashi, Shukla and Purnima);
+   the sunrise rule and "a Tithi may span 2 civil days" L2379-2381; a tithi can exceed 24 hours L2388. "Sharad Purnima" and "Ashwina"
+   have 0 hits in the 11 knowledge/*.md files (data/ ABSENT on this runner, so every absence is against knowledge/*.md only): both are
+   labels attributed to Drik Panchang and to this site's festival list, never asserted as classical. "Sharad Purnima" appears here as
+   the name Drik prints and the site's list uses; the slug is exempt.
+   NO clock time of any kind is printed. Thursday and Friday are named by weekday only outside the two dated lines. 14 October and 15
+   October 2027 are each printed once, in the callout, and nowhere else. scripts/verify_learn_article_dates.py reads this as a strict
+   article and attributes by line: the Drik line is read against the registry (14 October), the sunrise-reckoning line against the
+   computed source (15 October).
+   FORBIDDEN on this page: moonrise, moonlight, night, nishita, midnight, vigil, jagaran, kheer, Lakshmi, Krishna and the gopis, Braj,
+   Maharaas, snan, daan, ayurveda or medicine, any rite, puja or vrat, Kojagara or Kojagari, Navratri, Dussehra, Diwali, Karwa
+   Chauth, Pratipada, Saturday, any clock time, autumn, Sharad as a season, Kaumudi, Anvadhan, Ishti, Chaturmasa, purnimanta, amanta,
+   favourable, auspicious or shubh, "Drik uses", "Drik follows", "Drik is wrong", "Drik is right", "the night one", "snan-daan",
+   "opposite the Sun", any lord, any other date or year, any prescription of which day to keep. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Drik Panchang (New Delhi) lists Sharad Purnima on <strong>Thursday, 14 October 2027</strong>, in Ashwina, Shukla Purnima.</p>
+  <p>This site&rsquo;s sunrise reckoning places the Purnima tithi on <strong>Friday, 15 October 2027</strong>, in New Delhi.</p>
+  <p>Drik Panchang lists a Purnima on each of these two days, and the sunrise rule gives Friday; this page does not choose between them.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>This site&rsquo;s <a href="/festivals">festivals page</a> lists the Thursday as Sharad Purnima, as Drik Panchang does.</p>
+
+<h2>How the day is reckoned</h2>
+
+<p>Purnima is the fifteenth and last tithi of the waxing, Shukla, fortnight, and the classical table labels it the Full Moon. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Thursday&rsquo;s sunrise is Shukla Chaturdashi, the 14th tithi, and at Friday&rsquo;s sunrise it is Purnima. So by the sunrise rule, the Purnima tithi falls on Friday in New Delhi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Purnima as beginning on Thursday evening, after Thursday&rsquo;s sunset in New Delhi, and ending on Friday evening, after Friday&rsquo;s sunset, so it lasts a little over 24 hours. These times are computed here, not taken from Drik Panchang; the times Drik Panchang prints for the end of the Chaturdashi and of the Purnima agree with them to within about two minutes.</p>
+
+<p>The Purnima spans two civil days, Thursday and Friday. Drik Panchang lists Sharad Purnima on the Thursday and Ashwina Purnima on the Friday, and the sunrise rule gives Friday. This page does not say why Drik Panchang lists these on two days and does not choose between the two days.</p>
+
+<p>This page reads New Delhi only; for another city, use the <a href="/panchang">Panchang</a>.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not describe what is kept on this day, who keeps it, or how it relates to any other day. It does not say which hours of any day suit any rite, and it does not say which of the two days to keep. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The Thursday date is Drik Panchang&rsquo;s for New Delhi. The sunrise-rule placement on Friday, and the start and end of the Purnima, are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}

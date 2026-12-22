@@ -14,10 +14,12 @@ source for the festival, the hero, the date gate's own resolver) and names the t
 that must go red. Written with the page so the gate is proven able to fail, not assumed. The rows are the key rows per group;
 every test in the claims file is named by at least one.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the Pitru
-Paksha 2027 file's row now ends at this slug instead, the same hand-over slices 17 to 26 made). The festival_registry.py rows
-only mutate the sandbox copy; the slice does not edit that file (#1764). The 106-article count in tests/test_learn_inbound_links.py
-and the og card are pinned by test files the harness does not mutate. The date gate's own resolver is covered by
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Sharad Purnima 2027
+entry (scripts/mutations/2026_12_22_2048_sharad_purnima_2027.py) now owns that anchor and this file's row ends at that slug
+instead (the same hand-over slices 17 to 27 made). Mahalaya's `related` gained the sharad-purnima-2027 inbound edge in slice 28,
+so the three related rows and the FAQ 3 question row carry it / a longer anchor. The festival_registry.py rows
+only mutate the sandbox copy; the slice does not edit that file (#1764). The article count (107 since slice 28) in
+tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. The date gate's own resolver is covered by
 2026_12_22_2048_sunrise_amavasya_date_source.py; the three rows on it here name THIS file's tests, so a resolver that moves the
 Thursday date turns the page's claims red as well."""
 
@@ -90,7 +92,12 @@ _FAQ2_END = "This page does not say why Drik Panchang prints Wednesday and does 
 _FAQ3_A = ("It does not describe what is kept on this day, who keeps it, or how it relates to any other day, and it gives no "
            "clock time and no time window for any rite, and does not say which of the two days to keep, because this site has "
            "no sourced statement of any of these.")
-_MA_TAIL = "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles"
+_MA_TAIL = ("        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n"
+           "        slug=\"sharad-purnima-2027\"")
+_MA_REL = ("related=(\"pitru-paksha-2027\", \"anant-chaturdashi-2027\", \"rishi-panchami-2027\", "
+           "\"sharad-purnima-2027\"),")
+_FAQ3_Q = ("\"q\": \"What does this page not give?\",\n                \"a\": \"It does not describe what is kept on this day, "
+           "who keeps it, or how it relates to any other day, and it gives")
 
 
 def _add(tail: str, test: str) -> tuple[str, str, str]:
@@ -344,8 +351,7 @@ MUTATIONS = [
     ("#2048 mahalaya-amavasya-2027: the registry entry's FAQ 3 drops the Wednesday attribution", _R,
          "The Wednesday date is Drik Panchang's for New Delhi; the Thursday date", "The Wednesday date is correct; the Thursday date", _FAQ),
     ("#2048 mahalaya-amavasya-2027: the registry entry's FAQ 3 question changes", _R,
-         "\"q\": \"What does this page not give?\",\n                \"a\": \"It does not describe what is kept",
-         "\"q\": \"What does this page leave out?\",\n                \"a\": \"It does not describe what is kept", _FAQ),
+         _FAQ3_Q, _FAQ3_Q.replace("What does this page not give?", "What does this page leave out?"), _FAQ),
     ("#2048 mahalaya-amavasya-2027: the registry entry's SEO description moves a date", _R,
          "Drik Panchang lists Wednesday, 29 September; the sunrise rule in New Delhi gives Thursday, 30 September.",
          "Drik Panchang lists Tuesday, 28 September; the sunrise rule in New Delhi gives Thursday, 30 September.", _HYG),
@@ -358,18 +364,16 @@ MUTATIONS = [
     ("#2048 mahalaya-amavasya-2027: the registry entry's summary gains a rite time", _R,
          "with no clock time and no window for any rite.\",\n        seo_title=\"Sarva", "with the rite at 10:55 IST.\",\n        seo_title=\"Sarva", _HYG),
     ("#2048 mahalaya-amavasya-2027: the registry entry's related slugs gain Navratri", _R,
-         "related=(\"pitru-paksha-2027\", \"anant-chaturdashi-2027\", \"rishi-panchami-2027\"),",
-         "related=(\"pitru-paksha-2027\", \"anant-chaturdashi-2027\", \"rishi-panchami-2027\", \"navratri-2027\"),", _HYG),
+         _MA_REL, _MA_REL.replace("\"sharad-purnima-2027\"),", "\"sharad-purnima-2027\", \"navratri-2027\"),"), _HYG),
     ("#2048 mahalaya-amavasya-2027: the registry entry's related slugs gain the pitru-dosh page", _R,
-         "related=(\"pitru-paksha-2027\", \"anant-chaturdashi-2027\", \"rishi-panchami-2027\"),",
-         "related=(\"pitru-paksha-2027\", \"anant-chaturdashi-2027\", \"rishi-panchami-2027\", \"pitru-dosh\"),", _HYG),
+         _MA_REL, _MA_REL.replace("\"sharad-purnima-2027\"),", "\"sharad-purnima-2027\", \"pitru-dosh\"),"), _HYG),
     ("#2048 mahalaya-amavasya-2027: the registry entry's related slugs lose Pitru Paksha", _R,
-         "related=(\"pitru-paksha-2027\", \"anant-chaturdashi-2027\", \"rishi-panchami-2027\"),",
-         "related=(\"anant-chaturdashi-2027\", \"rishi-panchami-2027\"),", _INB),
+         _MA_REL, "related=(\"anant-chaturdashi-2027\", \"rishi-panchami-2027\", \"sharad-purnima-2027\"),", _INB),
     ("#2048 mahalaya-amavasya-2027: the registry entry's hero path changes", _R, "hero_image=\"/static/learn/mahalaya-amavasya-2027/hero.svg\",",
          "hero_image=\"/static/learn/dussehra-2027/hero.svg\",", _HYG),
     ("#2048 mahalaya-amavasya-2027: the registry entry opens the LLM path with a summary", _R, _MA_TAIL,
-         "        llm_summary=\"Keypoints:\\n• Sarva Pitru Amavasya 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles", _HYG),
+         "        llm_summary=\"Keypoints:\\n• Sarva Pitru Amavasya 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n"
+         "        slug=\"sharad-purnima-2027\"", _HYG),
     ("#2048 mahalaya-amavasya-2027: rendering the article calls storage", _RT,
          "    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",",
          "    from astro_ai import storage\n    storage.get(\"x\")\n    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",", _LLM),
