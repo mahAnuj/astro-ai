@@ -115,3 +115,5 @@ not older than the sitemap `<lastmod>`.
 - **The Hindi template is 41% larger** (the rendered page 17%). No size gate exists for `/hi/learn/` pages; none was added.
 
 `ARCHITECTURE.md` is not edited: no section-1 count changes and section 10 is frozen.
+
+**Update 2026-12-22 (#2073, Hindi slice).** The frames moved into one closed Source fold per area, the Jupiter 6th quote is now "शोक और संताप" (दुर्दशा retired) and the Jupiter 11th quote "मुनाफ़ा और हाथ में लिए गए कार्यों में सफलता" (उपक्रमों retired), on the astro-auditor's ruling; दुर्भाग्य now appears in four places, not two. See `2026-12-22-2073-hindi-readings.md`. The text above is left as written.
