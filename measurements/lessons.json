@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T23:50:12Z",
+ "generated_at": "2026-12-22T03:13:57Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -302,6 +302,13 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/835#issuecomment-7687614986"
   },
   {
+   "number": 953,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2026-12-22T03:01:49Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/953#issuecomment-7935146329"
+  },
+  {
    "number": 1017,
    "verdict": "PENDING",
    "headline": "pending \u2014 scoreable from 2026-12-26",
@@ -421,18 +428,25 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1229#issuecomment-7857453066"
   },
   {
+   "number": 1322,
+   "verdict": "MISS",
+   "headline": "MISS on the stated bounce bar; cause not separable",
+   "at": "2026-12-22T03:01:24Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1322#issuecomment-7935137231"
+  },
+  {
    "number": 1325,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-22",
-   "at": "2026-11-22T00:56:09Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1325#issuecomment-7071875259"
+   "verdict": "MISS",
+   "headline": "MISS on all three stated bars",
+   "at": "2026-12-22T03:01:25Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1325#issuecomment-7935137591"
   },
   {
    "number": 1336,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-22",
-   "at": "2026-11-22T00:56:10Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1336#issuecomment-7071875487"
+   "verdict": "MISS",
+   "headline": "MISS",
+   "at": "2026-12-22T03:01:26Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1336#issuecomment-7935138011"
   },
   {
    "number": 1400,
@@ -477,6 +491,13 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1430#issuecomment-7541854449"
   },
   {
+   "number": 1432,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2026-12-22T03:01:47Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1432#issuecomment-7935145624"
+  },
+  {
    "number": 1436,
    "verdict": "MET",
    "headline": "MET",
@@ -484,11 +505,39 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1436#issuecomment-7766517763"
   },
   {
+   "number": 1437,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2026-12-22T03:01:48Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1437#issuecomment-7935145997"
+  },
+  {
+   "number": 1448,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2026-12-22T03:01:50Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1448#issuecomment-7935146659"
+  },
+  {
+   "number": 1469,
+   "verdict": "PARTIAL",
+   "headline": "PARTIAL",
+   "at": "2026-12-22T03:01:52Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1469#issuecomment-7935147350"
+  },
+  {
    "number": 1506,
    "verdict": "MET",
    "headline": "MET, with a coverage caveat",
    "at": "2026-12-01T04:41:03Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1506#issuecomment-7300990301"
+  },
+  {
+   "number": 1534,
+   "verdict": "PARTIAL",
+   "headline": "PARTIAL",
+   "at": "2026-12-22T03:01:51Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1534#issuecomment-7935147005"
   },
   {
    "number": 1571,
@@ -608,17 +657,31 @@
    "headline": "pending \u2014 scoreable from 2027-01-19; likely unscoreable at this traffic",
    "at": "2026-12-20T04:38:27Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1969#issuecomment-7880593970"
+  },
+  {
+   "number": 2050,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2026-12-22T03:02:31Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/2050#issuecomment-7935162142"
+  },
+  {
+   "number": 2051,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2026-12-22T03:02:32Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/2051#issuecomment-7935162421"
   }
  ],
  "outcome_counts": {
-  "PENDING": 22,
-  "MET": 13,
+  "PENDING": 20,
+  "MET": 19,
   "OTHER": 3,
-  "MISS": 10,
+  "MISS": 13,
   "INCONCLUSIVE": 2,
+  "PARTIAL": 3,
   "HIT": 2,
-  "MET_QUALIFIED": 1,
-  "PARTIAL": 1
+  "MET_QUALIFIED": 1
  },
  "competitor_patterns": [
   {

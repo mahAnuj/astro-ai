@@ -2,8 +2,8 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-21",
-    "2026-12-18"
+    "2026-11-22",
+    "2026-12-19"
   ],
   "dimensions": [
     "eventName"
@@ -14,35 +14,35 @@
   "rows": [
     {
       "event": "page_view",
-      "count": 2123
+      "count": 2106
     },
     {
       "event": "session_start",
-      "count": 1278
+      "count": 1296
     },
     {
       "event": "first_visit",
-      "count": 1073
+      "count": 1095
     },
     {
       "event": "user_engagement",
-      "count": 459
+      "count": 458
     },
     {
       "event": "tool_submitted",
-      "count": 254
+      "count": 249
     },
     {
       "event": "scroll",
-      "count": 244
+      "count": 238
     },
     {
       "event": "ask_answered",
-      "count": 108
+      "count": 104
     },
     {
       "event": "kundli_generated",
-      "count": 65
+      "count": 64
     },
     {
       "event": "muhurat_searched",
@@ -50,15 +50,11 @@
     },
     {
       "event": "cta_click",
-      "count": 35
+      "count": 36
     },
     {
       "event": "share",
       "count": 26
-    },
-    {
-      "event": "view_search_results",
-      "count": 10
     },
     {
       "event": "matching_completed",
@@ -66,6 +62,10 @@
     },
     {
       "event": "numerology_completed",
+      "count": 7
+    },
+    {
+      "event": "view_search_results",
       "count": 7
     },
     {
@@ -93,10 +93,10 @@
       "count": 1
     }
   ],
-  "events_total": 5763,
-  "coverage_note": "cta_click: 35 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
+  "events_total": 5767,
+  "coverage_note": "cta_click: 36 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
   "cta_click": {
-    "count": 35,
+    "count": 36,
     "split_available": true,
     "rows": [
       {
@@ -185,6 +185,11 @@
         "count": 1
       },
       {
+        "from_path": "/learn/pushya-nakshatra/",
+        "to_path": "/",
+        "count": 1
+      },
+      {
         "from_path": "/learn/rahu-mahadasha-career-problems/",
         "to_path": "/ask",
         "count": 1
@@ -218,12 +223,12 @@
   },
   "journey_events": {
     "tool_submitted": {
-      "count": 254,
+      "count": 249,
       "since": null,
       "partial_history": null
     },
     "kundli_generated": {
-      "count": 65,
+      "count": 64,
       "since": null,
       "partial_history": null
     },
@@ -248,7 +253,7 @@
       "partial_history": false
     },
     "ask_answered": {
-      "count": 108,
+      "count": 104,
       "since": null,
       "partial_history": null
     },
@@ -258,12 +263,12 @@
       "partial_history": null
     },
     "cta_click": {
-      "count": 35,
+      "count": 36,
       "since": "2026-11-03",
       "partial_history": false
     },
     "scroll": {
-      "count": 244,
+      "count": 238,
       "since": null,
       "partial_history": null
     }

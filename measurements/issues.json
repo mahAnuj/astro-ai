@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-21T23:42:32Z",
+  "generated_at": "2026-12-22T03:06:23Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 136,
-  "with_ask": 36,
+  "open": 140,
+  "with_ask": 37,
   "by_area": {
-    "UNCLASSIFIED": 47,
+    "UNCLASSIFIED": 48,
     "INFRA": 14,
     "OPS": 12,
+    "SEO": 11,
     "REDESIGN": 10,
-    "SEO": 9,
     "FEATURE": 7,
     "TOKENS": 5,
     "AGENT-MERGE": 4,
@@ -22,6 +22,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "FUNNEL": 1,
     "ANALYTICS": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -30,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 44,
+    "untyped": 48,
     "chore": 27,
     "enhancement": 26,
     "bug": 25,
@@ -38,13 +39,72 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 78,
+    "unset": 82,
     "high": 28,
     "medium": 19,
     "low": 11
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2074,
+      "title": "seo: site impressions excluding /hi/rashifal fell 27% a day from 2026-12-14 at flat position (1,823 -> 1,332 a day; gochar-2026, jupiter-in-10th, sade-sati lead)",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "seo",
+        "growth"
+      ],
+      "created": "2026-12-22T03:03:42Z",
+      "updated": "2026-12-22T03:03:49Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2073,
+      "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-22T02:49:07Z",
+      "updated": "2026-12-22T02:49:07Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2070,
+      "title": "seo: 6 pages with impressions are Crawled-not-indexed (venus-remedies 56 impr, ashwini-nakshatra, marriage-delayed ...) - internal links + indexing request",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-22T01:59:08Z",
+      "updated": "2026-12-22T01:59:08Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2069,
+      "title": "funnel: 75% of sessions land on /learn but 3.0% reach a tool (29 of 963, GA4 2026-11-22..12-19); add in-context CTA on top 4 learn pages",
+      "ask": "On the top 4 learn pages only, put one contextual CTA after the first answer block (not footer), naming the reader's own chart for that topic, e.g.",
+      "area": "FUNNEL",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-22T01:59:07Z",
+      "updated": "2026-12-22T01:59:07Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2062,
       "title": "[INFRA] QA round launches the qa subagent async and ends its turn: PR #2056 got no verdict, queue entry dropped as 'green run left no trace'",
@@ -54,7 +114,7 @@
       "priority": "unset",
       "labels": [],
       "created": "2026-12-21T17:31:27Z",
-      "updated": "2026-12-21T17:31:27Z",
+      "updated": "2026-12-22T01:16:55Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -87,7 +147,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-21T22:22:49Z",
+      "updated": "2026-12-22T01:49:27Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -205,7 +265,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-21T17:40:19Z",
+      "updated": "2026-12-22T01:29:02Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -241,7 +301,7 @@
         "growth"
       ],
       "created": "2026-12-16T09:43:07Z",
-      "updated": "2026-12-16T11:37:21Z",
+      "updated": "2026-12-22T01:59:09Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2271,26 +2331,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-21T23:42:32Z",
+    "generated_at": "2026-12-22T03:06:23Z",
     "window_days": 28,
-    "open_now": 136,
+    "open_now": 140,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-24",
-        "opened": 14,
-        "closed": 11,
-        "net": 3,
-        "open_end": 167,
-        "opened_by": {
-          "loop": 14
-        },
-        "closed_by": {
-          "close-on-evidence": 4,
-          "prioritise": 1,
-          "other": 6
-        }
-      },
       {
         "date": "2026-11-25",
         "opened": 19,
@@ -2665,6 +2710,18 @@
           "owner": 11,
           "other": 4
         }
+      },
+      {
+        "date": "2026-12-22",
+        "opened": 4,
+        "closed": 0,
+        "net": 4,
+        "open_end": 140,
+        "opened_by": {
+          "audit": 1,
+          "loop": 3
+        },
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -2740,19 +2797,9 @@
         "closer": "owner"
       },
       {
-        "number": 1026,
-        "closed_at": "2026-11-24T22:58:09Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1065,
         "closed_at": "2026-12-08T15:45:13Z",
         "closer": "owner"
-      },
-      {
-        "number": 1070,
-        "closed_at": "2026-11-24T12:49:12Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 1076,
@@ -2805,11 +2852,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1285,
-        "closed_at": "2026-11-24T03:39:03Z",
-        "closer": "other"
-      },
-      {
         "number": 1286,
         "closed_at": "2026-12-02T04:58:34Z",
         "closer": "close-on-evidence"
@@ -2828,11 +2870,6 @@
         "number": 1290,
         "closed_at": "2026-12-02T04:58:38Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1295,
-        "closed_at": "2026-11-24T13:07:10Z",
-        "closer": "other"
       },
       {
         "number": 1296,
@@ -2858,11 +2895,6 @@
         "number": 1303,
         "closed_at": "2026-12-02T04:58:46Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1315,
-        "closed_at": "2026-11-24T02:39:43Z",
-        "closer": "other"
       },
       {
         "number": 1320,
@@ -2910,11 +2942,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1361,
-        "closed_at": "2026-11-24T03:13:38Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1364,
         "closed_at": "2026-12-21T03:54:04Z",
         "closer": "owner"
@@ -2923,11 +2950,6 @@
         "number": 1369,
         "closed_at": "2026-11-25T14:55:58Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1372,
-        "closed_at": "2026-11-24T05:36:01Z",
-        "closer": "other"
       },
       {
         "number": 1376,
@@ -2980,19 +3002,9 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1430,
-        "closed_at": "2026-11-24T10:19:45Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1432,
         "closed_at": "2026-12-21T03:53:59Z",
         "closer": "owner"
-      },
-      {
-        "number": 1434,
-        "closed_at": "2026-11-24T06:09:56Z",
-        "closer": "prioritise"
       },
       {
         "number": 1436,
@@ -3003,16 +3015,6 @@
         "number": 1437,
         "closed_at": "2026-12-21T03:53:57Z",
         "closer": "owner"
-      },
-      {
-        "number": 1439,
-        "closed_at": "2026-11-24T07:59:22Z",
-        "closer": "other"
-      },
-      {
-        "number": 1442,
-        "closed_at": "2026-11-24T09:20:42Z",
-        "closer": "other"
       },
       {
         "number": 1444,
@@ -3745,7 +3747,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 72,
+          "merged": 73,
           "median_h": 0.8,
           "p90_h": 3.6,
           "max_h": 9.7,
@@ -3982,12 +3984,6 @@
       },
       "days": [
         {
-          "date": "2026-11-24",
-          "merged": 11,
-          "median_h": 0.4,
-          "max_h": 3.1
-        },
-        {
           "date": "2026-11-25",
           "merged": 19,
           "median_h": 1.8,
@@ -4148,20 +4144,26 @@
           "merged": 11,
           "median_h": 1.2,
           "max_h": 9.7
+        },
+        {
+          "date": "2026-12-22",
+          "merged": 1,
+          "median_h": 2.1,
+          "max_h": 2.1
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 32.3,
+          "age_h": 35.7,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2067,
-          "title": "#2048 pitru-paksha-2027: /learn page for Pitru Paksha 2027, slice 26 (refs #2048)",
-          "age_h": 0.0,
+          "number": 2072,
+          "title": "#1978: /hi/learn/rashifal-2027/ quotes the classical text's per-house result in Hindi (ref",
+          "age_h": 0.5,
           "waiting_on": "gates / QA",
           "why": null
         }

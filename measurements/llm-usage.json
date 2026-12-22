@@ -1,59 +1,59 @@
 {
- "generated_at": "2026-12-21T00:08:03Z",
+ "generated_at": "2026-12-22T02:31:50Z",
  "days": 7,
- "total_calls": 150,
- "cache_hits": 102,
- "cache_misses": 48,
- "hit_rate_pct": 68,
- "total_input_tokens": 411414,
- "total_output_tokens": 51170,
- "peak_day_tokens": 21083,
- "peak_day": "2026-12-15",
- "peak_day_measured_tokens": 172741,
- "peak_day_measured": "2026-12-15",
- "peak_day_model_tokens": 87939,
+ "total_calls": 141,
+ "cache_hits": 109,
+ "cache_misses": 32,
+ "hit_rate_pct": 77,
+ "total_input_tokens": 264053,
+ "total_output_tokens": 31460,
+ "peak_day_tokens": 15455,
+ "peak_day": "2026-12-18",
+ "peak_day_measured_tokens": 140856,
+ "peak_day_measured": "2026-12-18",
+ "peak_day_model_tokens": 79826,
  "peak_day_model": "openai/gpt-oss-20b",
- "peak_day_model_date": "2026-12-15",
+ "peak_day_model_date": "2026-12-18",
  "fallbacks": 0,
  "fallback_reasons": {},
  "http_5xx_total": 0,
  "http_5xx_by_route": [],
  "http_5xx_window": {
-  "from": "2026-12-15",
-  "to": "2026-12-21",
+  "from": "2026-12-16",
+  "to": "2026-12-22",
   "days": 7
  },
- "http_5xx_days_recorded": 6,
+ "http_5xx_days_recorded": 7,
  "by_route": [
   {
    "route": "natal",
-   "calls": 96,
-   "hits": 81,
-   "hit_rate_pct": 84,
-   "input_tokens": 100339,
-   "output_tokens": 17771,
-   "measured_calls": 15,
-   "tokens_per_call": 6689
+   "calls": 93,
+   "hits": 82,
+   "hit_rate_pct": 88,
+   "input_tokens": 73593,
+   "output_tokens": 13096,
+   "measured_calls": 11,
+   "tokens_per_call": 6690
   },
   {
    "route": "rashifal",
-   "calls": 24,
-   "hits": 20,
-   "hit_rate_pct": 83,
-   "input_tokens": 253692,
-   "output_tokens": 24536,
-   "measured_calls": 58,
-   "tokens_per_call": 4374
+   "calls": 28,
+   "hits": 26,
+   "hit_rate_pct": 92,
+   "input_tokens": 152653,
+   "output_tokens": 14464,
+   "measured_calls": 35,
+   "tokens_per_call": 4361
   },
   {
    "route": "ask",
-   "calls": 24,
+   "calls": 15,
    "hits": 0,
    "hit_rate_pct": 0,
-   "input_tokens": 47650,
-   "output_tokens": 6018,
-   "measured_calls": 24,
-   "tokens_per_call": 1985
+   "input_tokens": 29958,
+   "output_tokens": 3876,
+   "measured_calls": 15,
+   "tokens_per_call": 1997
   },
   {
    "route": "today",
@@ -64,16 +64,6 @@
    "output_tokens": 1468,
    "measured_calls": 4,
    "tokens_per_call": 1962
-  },
-  {
-   "route": "matching",
-   "calls": 1,
-   "hits": 0,
-   "hit_rate_pct": 0,
-   "input_tokens": 1884,
-   "output_tokens": 604,
-   "measured_calls": 1,
-   "tokens_per_call": 1884
   }
  ]
 }
