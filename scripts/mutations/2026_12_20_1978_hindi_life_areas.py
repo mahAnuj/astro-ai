@@ -53,10 +53,8 @@ MUTATIONS = [
      _RECOMPUTE),
     ("#1978 hi: Libra's Career block loses '(पूरे वर्ष)' on its node verdict",
      _H,
-     "वही तालिका केतु को भाव 10 में अनुकूल नहीं (पूरे वर्ष) गिनती है।</p>\n      "
-     "<h4 class=\"font-semibold text-bhagya-ink mt-4 mb-1\">धन",
-     "वही तालिका केतु को भाव 10 में अनुकूल नहीं गिनती है।</p>\n      "
-     "<h4 class=\"font-semibold text-bhagya-ink mt-4 mb-1\">धन",
+     "वही तालिका केतु को भाव 10 में अनुकूल नहीं (पूरे वर्ष) गिनती है।</p>",
+     "वही तालिका केतु को भाव 10 में अनुकूल नहीं गिनती है।</p>",
      _RECOMPUTE),
     ("#1978 hi: Aries's Marriage block loses its 'nothing to report' sentence",
      _H,
@@ -106,8 +104,8 @@ MUTATIONS = [
      _GLOSS),
     ("#1978 hi: the intro says what will happen ('होगा'), which the table does not",
      _H,
-     "और किसी घटना का वर्णन नहीं करती।",
-     "और यह नहीं बताती कि आगे क्या होगा।",
+     "और यह आकलन स्वयं किसी घटना का वर्णन नहीं करता।",
+     "और यह नहीं बताता कि आगे क्या होगा।",
      _BARRED),
     ("#1978 hi: a block says the Jupiter verdict is 'अनुकूल नहीं के लिए' the area, a claim about the area",
      _H,
