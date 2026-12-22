@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-22T16:56:09Z",
+ "generated_at": "2026-12-22T19:13:16Z",
  "target": 0.6,
  "week": "2026-W52",
- "today_date": "2026-12-22",
+ "today_date": "2026-12-23",
  "today": {
-  "growth": 11,
+  "growth": 0,
   "other": 0,
   "exempt": 0,
-  "share": 1.0
+  "share": null
  },
  "this_week": {
-  "growth": 20,
-  "other": 3,
+  "growth": 21,
+  "other": 4,
   "exempt": 0,
-  "share": 0.87
+  "share": 0.84
  },
  "this_month": {
-  "growth": 99,
-  "other": 122,
+  "growth": 100,
+  "other": 123,
   "exempt": 19,
   "share": 0.448
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-09",
-   "growth": 5,
-   "other": 3,
-   "exempt": 0,
-   "share": 0.625
-  },
   {
    "date": "2026-12-10",
    "growth": 6,
@@ -116,20 +109,55 @@
   },
   {
    "date": "2026-12-22",
-   "growth": 11,
+   "growth": 12,
+   "other": 1,
+   "exempt": 0,
+   "share": 0.923
+  },
+  {
+   "date": "2026-12-23",
+   "growth": 0,
    "other": 0,
    "exempt": 0,
-   "share": 1.0
+   "share": null
   }
  ],
  "cycles": [
+  {
+   "run": 51128375624,
+   "started": "2026-12-22T17:52:02Z",
+   "issue": 2087,
+   "title": "QA follow-up: mahalaya-amavasya registry copy unsourced and 2027 festival day is a Chaturdashi sunrise (PR #2083)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2091,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51116073991,
+   "started": "2026-12-22T16:56:32Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2083,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 51086539827,
    "started": "2026-12-22T14:46:51Z",
    "issue": 2048,
    "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2083,
    "agents": null
   },
@@ -546,26 +574,6 @@
    "outcome": "shipped",
    "pr": 2016,
    "agents": null
-  },
-  {
-   "run": 50576651157,
-   "started": "2026-12-20T03:38:35Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 2014,
-   "agents": null
-  },
-  {
-   "run": 50570931930,
-   "started": "2026-12-20T02:33:01Z",
-   "issue": 1978,
-   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2016,
-   "agents": null
   }
  ],
  "goals": {
@@ -958,16 +966,15 @@
   "ga4_new_users_28d": 1095,
   "ga4_sessions_28d": 1294,
   "objective_top5": 1,
-  "growth_share_today": 1.0,
-  "growth_share_week": 0.87,
+  "growth_share_week": 0.84,
   "growth_share_month": 0.448
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-22",
-   "progress": 1.0,
-   "detail": "11 of 11 cycles on growth, target 60%",
+   "period": "2026-12-23",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -984,7 +991,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.87,
+     "current": 0.84,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1242,7 +1249,6 @@
   2048,
   2069,
   2070,
-  2073,
   2074
  ]
 }

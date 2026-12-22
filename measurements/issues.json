@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T16:55:24Z",
+  "generated_at": "2026-12-22T19:12:32Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 144,
+  "open": 145,
   "with_ask": 37,
   "by_area": {
-    "UNCLASSIFIED": 52,
+    "UNCLASSIFIED": 53,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 11,
@@ -31,21 +31,56 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 49,
-    "bug": 28,
+    "untyped": 48,
+    "bug": 30,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 83,
-    "high": 28,
+    "unset": 82,
+    "high": 29,
     "medium": 19,
-    "low": 14
+    "low": 15
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2088,
+      "title": "QA follow-up: minor items from PR #2083",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-22T17:37:28Z",
+      "updated": "2026-12-22T17:37:42Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2087,
+      "title": "QA follow-up: mahalaya-amavasya registry copy unsourced and 2027 festival day is a Chaturdashi sunrise (PR #2083)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "high",
+      "labels": [
+        "bug",
+        "priority:high",
+        "qa",
+        "provenance:trusted"
+      ],
+      "created": "2026-12-22T17:37:22Z",
+      "updated": "2026-12-22T18:50:56Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2085,
       "title": "QA follow-up: minor items from PR #2080 (independent round, eec74fa6)",
@@ -127,24 +162,6 @@
       "needs_evidence": false
     },
     {
-      "number": 2073,
-      "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:independent",
-        "growth"
-      ],
-      "created": "2026-12-22T02:49:07Z",
-      "updated": "2026-12-22T16:48:13Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 2070,
       "title": "seo: 6 pages with impressions are Crawled-not-indexed (venus-remedies 56 impr, ashwini-nakshatra, marriage-delayed ...) - internal links + indexing request",
       "ask": "",
@@ -216,7 +233,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-22T01:49:27Z",
+      "updated": "2026-12-22T17:38:43Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2400,9 +2417,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-22T16:55:24Z",
+    "generated_at": "2026-12-22T19:12:32Z",
     "window_days": 28,
-    "open_now": 144,
+    "open_now": 145,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2782,15 +2799,17 @@
       },
       {
         "date": "2026-12-22",
-        "opened": 8,
-        "closed": 0,
-        "net": 8,
-        "open_end": 144,
+        "opened": 10,
+        "closed": 1,
+        "net": 9,
+        "open_end": 145,
         "opened_by": {
           "audit": 1,
-          "loop": 7
+          "loop": 9
         },
-        "closed_by": {}
+        "closed_by": {
+          "close-on-evidence": 1
+        }
       }
     ],
     "merged_open": [],
@@ -3809,9 +3828,14 @@
         "number": 2053,
         "closed_at": "2026-12-21T11:43:14Z",
         "closer": "other"
+      },
+      {
+        "number": 2073,
+        "closed_at": "2026-12-22T16:57:47Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -3936,7 +3960,7 @@
           ]
         },
         "28d": {
-          "merged": 226,
+          "merged": 228,
           "median_h": 0.8,
           "p90_h": 5.8,
           "max_h": 160.3,
@@ -4215,8 +4239,8 @@
         },
         {
           "date": "2026-12-22",
-          "merged": 4,
-          "median_h": 2.4,
+          "merged": 6,
+          "median_h": 2.1,
           "max_h": 5.5
         }
       ],
@@ -4224,14 +4248,21 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 49.5,
+          "age_h": 51.8,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2083,
-          "title": "partial/2048 mahalaya amavasya 2027",
-          "age_h": 0.3,
+          "number": 2091,
+          "title": "mahalaya-amavasya registry copy: Drik attribution, no unsourced rites (closes #2087)",
+          "age_h": 0.4,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2090,
+          "title": "rashifal: tell the model what changed since yesterday",
+          "age_h": 0.4,
           "waiting_on": "gates / QA",
           "why": null
         }
