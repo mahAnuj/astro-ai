@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-22T03:07:03Z",
+ "generated_at": "2026-12-22T04:59:55Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-22",
  "today": {
-  "growth": 5,
+  "growth": 7,
   "other": 0,
   "exempt": 0,
   "share": 1.0
  },
  "this_week": {
-  "growth": 14,
+  "growth": 16,
   "other": 3,
   "exempt": 0,
-  "share": 0.824
+  "share": 0.842
  },
  "this_month": {
-  "growth": 93,
+  "growth": 95,
   "other": 122,
   "exempt": 19,
-  "share": 0.433
+  "share": 0.438
  },
  "must_pick_growth": false,
  "days": [
@@ -116,13 +116,40 @@
   },
   {
    "date": "2026-12-22",
-   "growth": 5,
+   "growth": 7,
    "other": 0,
    "exempt": 0,
    "share": 1.0
   }
  ],
  "cycles": [
+  {
+   "run": 50965536297,
+   "started": "2026-12-22T03:42:55Z",
+   "issue": 2073,
+   "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2077,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 2,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 50957406424,
+   "started": "2026-12-22T02:48:59Z",
+   "issue": 1978,
+   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2072,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 50942295100,
    "started": "2026-12-22T01:11:54Z",
@@ -131,12 +158,7 @@
    "class": "growth",
    "outcome": "pr open",
    "pr": 2072,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 50930333414,
@@ -549,33 +571,6 @@
    "outcome": "shipped",
    "pr": 2008,
    "agents": null
-  },
-  {
-   "run": 50526419082,
-   "started": "2026-12-19T18:54:45Z",
-   "issue": 385,
-   "title": "verify_no_relaxation floors catch DELETION of a policy phrase, not SOFTENING BY QUALIFICATION",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2006,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50524682508,
-   "started": "2026-12-19T18:37:49Z",
-   "issue": 1484,
-   "title": "QA follow-up: /admin/ops 375px drawer with menu button and sticky header are owned by no slice (PR #1474)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2005,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -962,28 +957,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 610,
-  "gsc_impressions_28d": 47152,
-  "ga4_users_28d": 1128,
-  "ga4_new_users_28d": 1073,
-  "ga4_sessions_28d": 1275,
+  "gsc_clicks_28d": 618,
+  "gsc_impressions_28d": 47818,
+  "ga4_users_28d": 1151,
+  "ga4_new_users_28d": 1095,
+  "ga4_sessions_28d": 1294,
   "objective_top5": 1,
   "growth_share_today": 1.0,
-  "growth_share_week": 0.824,
-  "growth_share_month": 0.433
+  "growth_share_week": 0.842,
+  "growth_share_month": 0.438
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-22",
    "progress": 1.0,
-   "detail": "5 of 5 cycles on growth, target 60%",
+   "detail": "7 of 7 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W52",
-   "progress": 0.359,
+   "progress": 0.541,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -994,7 +989,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.824,
+     "current": 0.842,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1009,8 +1004,8 @@
       1636,
       1978
      ],
-     "current": 610,
-     "progress": 0.032,
+     "current": 618,
+     "progress": 0.29,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1025,8 +1020,8 @@
       1978,
       1979
      ],
-     "current": 47152,
-     "progress": 0.222,
+     "current": 47818,
+     "progress": 0.502,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1040,8 +1035,8 @@
       1978,
       1979
      ],
-     "current": 1073,
-     "progress": 0.542,
+     "current": 1095,
+     "progress": 0.915,
      "basis": "ga4_new_users_28d"
     },
     {
@@ -1078,7 +1073,7 @@
       1635,
       1600
      ],
-     "current": 610,
+     "current": 618,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -1094,7 +1089,7 @@
       1714,
       1065
      ],
-     "current": 47152,
+     "current": 47818,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -1109,7 +1104,7 @@
       1638,
       1107
      ],
-     "current": 1073,
+     "current": 1095,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     },
@@ -1163,7 +1158,7 @@
       1071,
       1072
      ],
-     "current": 610,
+     "current": 618,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -1175,7 +1170,7 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 1073,
+     "current": 1095,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     }
@@ -1189,8 +1184,8 @@
    "queries": [
     {
      "query": "rashifal",
-     "impressions": 1042,
-     "position": 25.9
+     "impressions": 1204,
+     "position": 25.8
     },
     {
      "query": "aaj ka rashifal",
@@ -1200,41 +1195,41 @@
     {
      "query": "jupiter in 10th house",
      "impressions": 322,
-     "position": 8.0
+     "position": 8.1
     },
     {
      "query": "today rashifal",
-     "impressions": 190,
-     "position": 32.1
+     "impressions": 211,
+     "position": 32.2
     },
     {
      "query": "rashifal today",
-     "impressions": 139,
-     "position": 26.7
-    },
-    {
-     "query": "rahu mahadasha ketu antardasha",
-     "impressions": 131,
-     "position": 8.4
+     "impressions": 152,
+     "position": 27.1
     },
     {
      "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 125,
-     "position": 37.4
+     "impressions": 144,
+     "position": 36.7
     },
     {
-     "query": "guru in 10th house",
-     "impressions": 123,
-     "position": 7.9
+     "query": "rahu mahadasha ketu antardasha",
+     "impressions": 140,
+     "position": 8.2
     },
     {
      "query": "7th house lord saturn in 12th house spouse",
-     "impressions": 108,
+     "impressions": 121,
      "position": 8.4
     },
     {
+     "query": "guru in 10th house",
+     "impressions": 114,
+     "position": 8
+    },
+    {
      "query": "yes",
-     "impressions": 102,
+     "impressions": 96,
      "position": 3.5
     }
    ],
@@ -1252,6 +1247,7 @@
   2048,
   2069,
   2070,
+  2073,
   2074
  ]
 }

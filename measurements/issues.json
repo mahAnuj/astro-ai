@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T03:06:23Z",
+  "generated_at": "2026-12-22T04:59:11Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 140,
+  "open": 141,
   "with_ask": 37,
   "by_area": {
-    "UNCLASSIFIED": 48,
+    "UNCLASSIFIED": 49,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 11,
@@ -33,8 +33,8 @@
   "by_type": {
     "untyped": 48,
     "chore": 27,
+    "bug": 26,
     "enhancement": 26,
-    "bug": 25,
     "correctness": 9,
     "design": 5
   },
@@ -42,10 +42,27 @@
     "unset": 82,
     "high": 28,
     "medium": 19,
-    "low": 11
+    "low": 12
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2075,
+      "title": "QA follow-up: minor items from PR #2072",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-22T03:07:21Z",
+      "updated": "2026-12-22T03:07:21Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2074,
       "title": "seo: site impressions excluding /hi/rashifal fell 27% a day from 2026-12-14 at flat position (1,823 -> 1,332 a day; gochar-2026, jupiter-in-10th, sade-sati lead)",
@@ -69,9 +86,12 @@
       "area": "UNCLASSIFIED",
       "type": "untyped",
       "priority": "unset",
-      "labels": [],
+      "labels": [
+        "provenance:trusted",
+        "growth"
+      ],
       "created": "2026-12-22T02:49:07Z",
-      "updated": "2026-12-22T02:49:07Z",
+      "updated": "2026-12-22T04:21:46Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -265,7 +285,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-22T01:29:02Z",
+      "updated": "2026-12-22T03:07:55Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2331,9 +2351,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-22T03:06:23Z",
+    "generated_at": "2026-12-22T04:59:11Z",
     "window_days": 28,
-    "open_now": 140,
+    "open_now": 141,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2713,13 +2733,13 @@
       },
       {
         "date": "2026-12-22",
-        "opened": 4,
+        "opened": 5,
         "closed": 0,
-        "net": 4,
-        "open_end": 140,
+        "net": 5,
+        "open_end": 141,
         "opened_by": {
           "audit": 1,
-          "loop": 3
+          "loop": 4
         },
         "closed_by": {}
       }
@@ -3747,7 +3767,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 73,
+          "merged": 72,
           "median_h": 0.8,
           "p90_h": 3.6,
           "max_h": 9.7,
@@ -3868,9 +3888,9 @@
           ]
         },
         "28d": {
-          "merged": 232,
+          "merged": 230,
           "median_h": 0.7,
-          "p90_h": 5.1,
+          "p90_h": 5.8,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4156,14 +4176,21 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 35.7,
+          "age_h": 37.5,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2072,
           "title": "#1978: /hi/learn/rashifal-2027/ quotes the classical text's per-house result in Hindi (ref",
-          "age_h": 0.5,
+          "age_h": 2.4,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2077,
+          "title": "Rashifal 2027 English hub: plain life-area readings (refs #2073)",
+          "age_h": 0.8,
           "waiting_on": "gates / QA",
           "why": null
         }
