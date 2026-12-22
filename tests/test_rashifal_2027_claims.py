@@ -379,6 +379,10 @@ _E3_JUPITER_LOOKS_AT_7 = "Classical practice reads Jupiter's gaze on the 7th as 
 _E3_SATURN_IN_7 = ("A second classical text reads Saturn in the 7th as a time that may put strain on a relationship or "
                    "marriage.")
 _E4_SATURN_IN_1 = "A second classical text adds that Saturn over the Moon sign may create frustration and low spirits."
+# #2073 (Hindi slice): the overlays are keyed by id so the Hindi emitter can render the SAME choice of overlay through its
+# own table; the English text is unchanged and `_block` below is the English renderer over `_block_items`.
+_OVERLAY_TEXT = {"E3_JUPITER_IN_7": _E3_JUPITER_IN_7, "E3_JUPITER_LOOKS_AT_7": _E3_JUPITER_LOOKS_AT_7,
+                 "E3_SATURN_IN_7": _E3_SATURN_IN_7, "E4_SATURN_IN_1": _E4_SATURN_IN_1}
 _S_REST = "At other times of the year none of Saturn, Jupiter, Rahu or Ketu is in or looks at these houses."
 _FALLBACK = ("None of Saturn, Jupiter, Rahu or Ketu is in or looks at these houses in 2027. The natal chart is the main "
              "thing; transits show when it plays out.")
@@ -446,34 +450,37 @@ def _n_sentences(sentences: list[str]) -> int:
     return len(sentences)
 
 
-def _block(moon: str, o: dict, label: str, houses: tuple, omitted: list | None = None) -> dict:
-    """The readings of one (sign, area): the sentences, and whether any needs the transit-rule line in its Source."""
+def _block_items(moon: str, o: dict, label: str, houses: tuple, omitted: list | None = None) -> dict:
+    """The choice of one (sign, area), with no wording: `items` is ("occ", key, house, windows, node) per occupation in
+    planet order, ("asp", planet, {target: windows}) per aspecting planet, then ("overlay", id) and ("rest",) when they
+    apply. The overlay priority, the four-sentence cap and the rest rule live here once, for the English renderer
+    (`_block`) and the Hindi one (tests/test_rashifal_2027_hi_claims.py)."""
     only = set(houses)
-    items: list[str] = []
+    items: list[tuple] = []
     windows: list[tuple] = []
     for name, stretches, _ in _planets(o):
         for house, wins in _groups(stretches, only).items():
             key = "nodes" if name in ("Rahu", "Ketu") else name
-            items.append(_occupation_sentence(key, house, _when(wins), name))
+            items.append(("occ", key, house, wins, name))
             windows += wins
     aspect_items = 0
     for planet in ("Saturn", "Jupiter"):
         targets = _aspect_windows(planet, o[planet], only)
         if targets:
-            items.append(_aspect_sentence(planet, targets))
+            items.append(("asp", planet, targets))
             aspect_items += 1
             windows += [w for ws in targets.values() for w in ws]
-    sentences = list(items)
+    n_items = len(items)
     # An overlay is a second classical text's reading of a position the block already names; it never replaces a sentence.
     jup, sat = o["Jupiter"], o["Saturn"]
     overlay = ""
     if label == "Marriage and partnerships":
         if any(h == 7 for _, h in jup):
-            overlay = _E3_JUPITER_IN_7
+            overlay = "E3_JUPITER_IN_7"
         elif 7 in _aspect_windows("Jupiter", jup, {7}):
-            overlay = _E3_JUPITER_LOOKS_AT_7
+            overlay = "E3_JUPITER_LOOKS_AT_7"
         elif any(h == 7 for _, h in sat):
-            overlay = _E3_SATURN_IN_7
+            overlay = "E3_SATURN_IN_7"
         # A block that fits two overlay conditions keeps the first; the others are listed so the PR can say so.
         extra = [t for t, c in (("Jupiter in 7th", any(h == 7 for _, h in jup)),
                                 ("Jupiter looks at 7th", 7 in _aspect_windows("Jupiter", jup, {7})),
@@ -481,26 +488,44 @@ def _block(moon: str, o: dict, label: str, houses: tuple, omitted: list | None =
         if len(extra) > 1 and omitted is not None:
             omitted.append((moon, label, f"second overlay not printed: {extra}"))
     elif label == "Health" and any(h == 1 for _, h in sat):
-        overlay = _E4_SATURN_IN_1
+        overlay = "E4_SATURN_IN_1"
     if overlay:
-        if _n_sentences(sentences + [overlay]) > _MAX_SENTENCES:
+        if _n_sentences(items + [("overlay", overlay)]) > _MAX_SENTENCES:
             if omitted is not None:
-                omitted.append((moon, label, overlay))
+                omitted.append((moon, label, _OVERLAY_TEXT[overlay]))
             overlay = ""
         else:
-            sentences.append(overlay)
+            items.append(("overlay", overlay))
     rest = False
-    if len(items) < 2 and items:
+    if n_items < 2 and n_items:
         # "At other times" is only true while no item lasts the whole year, so prove it from the windows.
         assert not _covers_year(windows) and all(w != (None, None) for w in windows), (moon, label)
-        sentences.append(_S_REST)
+        items.append(("rest",))
         rest = True
-    if not sentences:
+    if not items:
         # Never reached on the 2027 data (0 of 72, ruling D1); a future year that reaches it fails loudly here.
         raise AssertionError(f"{moon} {label}: no reading, would fall back to: {_FALLBACK}")
-    assert _n_sentences(sentences) <= _MAX_SENTENCES, (moon, label, sentences)
-    return {"sentences": sentences, "rule": bool(aspect_items or overlay), "rest": rest, "aspects": aspect_items,
+    assert _n_sentences(items) <= _MAX_SENTENCES, (moon, label, items)
+    return {"items": items, "rule": bool(aspect_items or overlay), "rest": rest, "aspects": aspect_items,
             "overlay": overlay}
+
+
+def _render_item(item: tuple) -> str:
+    kind = item[0]
+    if kind == "occ":
+        return _occupation_sentence(item[1], item[2], _when(item[3]), item[4])
+    if kind == "asp":
+        return _aspect_sentence(item[1], item[2])
+    if kind == "overlay":
+        return _OVERLAY_TEXT[item[1]]
+    return _S_REST
+
+
+def _block(moon: str, o: dict, label: str, houses: tuple, omitted: list | None = None) -> dict:
+    """The readings of one (sign, area): the sentences, and whether any needs the transit-rule line in its Source."""
+    b = _block_items(moon, o, label, houses, omitted)
+    return {"sentences": [_render_item(i) for i in b["items"]], "rule": b["rule"], "rest": b["rest"],
+            "aspects": b["aspects"], "overlay": _OVERLAY_TEXT[b["overlay"]] if b["overlay"] else ""}
 
 
 def _source_fold(o: dict, houses: tuple, rule: bool) -> str:
@@ -533,19 +558,32 @@ def _count_phrase(k: int) -> str:
 _SADE_SATI_MIND = " Sade Sati may weigh on the mind; the Moon stands for the mind."
 
 
+def _summary_facts(moon: str, o: dict) -> dict:
+    """What the four summary sentences say, with no wording: the two favourable counts, Jupiter's four stretches and the
+    verdict changes between them as (start, from, to), Saturn's stretches, and the nodes' houses. Shared by the English
+    `_summary_parts` and the Hindi summary."""
+    jup = o["Jupiter"]
+    assert len(jup) == 4, "the Jupiter sentence is written for three moves"
+    changes = [(jup[k][0], _verdict(jup[k - 1][1], JUPITER_FAVOURABLE), _verdict(jup[k][1], JUPITER_FAVOURABLE))
+               for k in range(1, 4) if _verdict(jup[k - 1][1], JUPITER_FAVOURABLE) != _verdict(jup[k][1], JUPITER_FAVOURABLE)]
+    dates = sorted({s for body in ("Saturn", "Jupiter") for s, _ in o[body] if s})
+    assert [f"{d.day} {d:%B}" for d in dates] == ["25 January", "3 June", "26 June", "20 October", "26 November"], dates
+    rahu, ketu = o["nodes"]
+    return {"k0": _favourable_count(o, False), "k5": _favourable_count(o, True), "jup": jup, "changes": changes,
+            "saturn": o["Saturn"], "sade_sati": any(h in _PHASE_BY_HOUSE for _, h in o["Saturn"]),
+            "rahu": rahu, "ketu": ketu}
+
+
 def _summary_parts(moon: str, o: dict) -> list[str]:
     """The four F3 sentences. S3 is the existing Sade Sati sentence unchanged, plus one fixed sentence on four signs."""
-    k0, k5 = _favourable_count(o, False), _favourable_count(o, True)
+    f = _summary_facts(moon, o)
+    k0, k5, jup, changes = f["k0"], f["k5"], f["jup"], f["changes"]
     verb = "is in a house" if k0 == 1 else "are in houses"
     s1 = (f"Of Saturn, Jupiter, Rahu and Ketu, {_count_phrase(k0)} {verb} the classical table counts as favourable from "
           f"your Moon sign when 2027 begins, and {_count_phrase(k5)} when it ends; this counts the table's verdicts "
           f"and is not a score.")
-    jup = o["Jupiter"]
-    assert len(jup) == 4, "the Jupiter sentence is written for three moves"
     where = (f"from the {_ord(jup[0][1])} house to the {_ord(jup[1][1])} on {_full(jup[1][0])}, to the "
              f"{_ord(jup[2][1])} on {_full(jup[2][0])} and to the {_ord(jup[3][1])} on {_full(jup[3][0])}")
-    changes = [(jup[k][0], _verdict(jup[k - 1][1], JUPITER_FAVOURABLE), _verdict(jup[k][1], JUPITER_FAVOURABLE))
-               for k in range(1, 4) if _verdict(jup[k - 1][1], JUPITER_FAVOURABLE) != _verdict(jup[k][1], JUPITER_FAVOURABLE)]
     if changes:
         count = ", ".join(f"from {a} to {b} on {_full(d)}" for d, a, b in changes[:-1])
         last = f"from {changes[-1][1]} to {changes[-1][2]} on {_full(changes[-1][0])}"
@@ -555,14 +593,11 @@ def _summary_parts(moon: str, o: dict) -> list[str]:
         tail = f"; the table's count of it stays {_verdict(jup[0][1], JUPITER_FAVOURABLE)}."
     s2 = (f"Counted from your Moon sign, Jupiter, which the classical texts read for the year's influence, moves "
           f"{where}{tail}")
-    s3 = _sade_sati_sentence(moon, o["Saturn"])
-    if any(h in _PHASE_BY_HOUSE for _, h in o["Saturn"]):
+    s3 = _sade_sati_sentence(moon, f["saturn"])
+    if f["sade_sati"]:
         s3 += _SADE_SATI_MIND
-    dates = sorted({s for body in ("Saturn", "Jupiter") for s, _ in o[body] if s})
-    assert [f"{d.day} {d:%B}" for d in dates] == ["25 January", "3 June", "26 June", "20 October", "26 November"], dates
-    rahu, ketu = o["nodes"]
     s4 = (f"The turning points are 25 January, 3 June, 26 June, 20 October and 26 November, when Jupiter or Saturn "
-          f"changes house; Rahu is in the {_ord(rahu)} house from your Moon sign and Ketu in the {_ord(ketu)} all year.")
+          f"changes house; Rahu is in the {_ord(f['rahu'])} house from your Moon sign and Ketu in the {_ord(f['ketu'])} all year.")
     return [s1, s2, s3, s4]
 
 
