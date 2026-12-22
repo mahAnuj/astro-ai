@@ -217,8 +217,6 @@ _AREA_GLOSS = {
     "Family": {2: ("family", "speech"), 4: ("mother",)},
     "Luck": {9: ("fortune",), 5: ("purva punya",)},
 }
-_FOLD_CAVEAT = ("Each verdict below is the classical table's rating of a planet's house, not a statement about "
-                "the area.")
 _NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 
 
@@ -233,8 +231,13 @@ def _names(names: list[str]) -> str:
     return " and ".join([", ".join(names[:-1]), names[-1]]) if len(names) > 1 else names[0]
 
 
+# #2073: the heading says "relationships" (the 7th row of vedic_reference.md 5A.2: "Spouse, marital bliss, relationships");
+# the internal label stays "Marriage and partnerships" because the Hindi test imports `_AREAS` by that label.
+_DISPLAY = {"Marriage and partnerships": "Marriage and relationships"}
+
+
 def _area_heading(label: str, houses: tuple) -> str:
-    return f"{label} ({' and '.join(_ord(h) for h in houses)} from the Moon sign)"
+    return f"{_DISPLAY.get(label, label)} ({' and '.join(_ord(h) for h in houses)} from the Moon sign)"
 
 
 def _area_paragraph(moon: str, o: dict, houses: tuple) -> str:
@@ -322,40 +325,261 @@ def _raman_frames(o: dict, houses: tuple) -> list[str]:
     return out
 
 
-def _area_fold(i: int) -> str:
-    moon = ZODIAC[i]
-    o = _oracle(moon)
-    out = [f'<details class="mb-2">',
-           f'<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">The six life areas for {moon} Moons</summary>',
-           f'<p class="text-sm text-bhagya-muted">{_FOLD_CAVEAT}</p>']
-    for label, houses in _AREAS:
-        out.append(f'<h4 class="font-semibold text-bhagya-ink mt-4 mb-1">{_area_heading(label, houses)}</h4>')
-        out.append(f"<p>{_area_paragraph(moon, o, houses)}</p>")
-        # AFTER the first <p>, never inside it: the Hindi subset test parses only that first paragraph.
-        out.extend(_raman_frames(o, houses))
-    out.append("</details>")
-    return "\n".join(out)
+# #2073: plain life-area readings. Every sentence below is one of the astro-auditor's pre-approved forms (/tmp/2073-auditor-
+# ruling.md sections E1-E4, F3, A4), typed here and filled only with houses and windows from `_oracle`. The 27 occupation
+# clauses are Raman's per-house result (the `_RAMAN` strings above) put through the ruling's closed softening map and
+# nothing else. `data/` was ABSENT: the clauses are CORRECT as held in knowledge/vedic_reference.md section 2A-quater and
+# UNVERIFIED against the book. The three mixed cells (Jupiter 1, Jupiter 9, Saturn 11) carry both halves and the fixed tail.
+_MIXED_TAIL = "The text points both ways for this position"
+_E1 = {
+    ("Jupiter", 1): f"travel and some anxiety, and also rewards. {_MIXED_TAIL}",
+    ("Jupiter", 2): "profit and gains in money",
+    ("Jupiter", 4): "money going out, through loss and expenses",
+    ("Jupiter", 5): "happiness, the birth of children and pleasure",
+    ("Jupiter", 6): "sadness and unhappiness",
+    ("Jupiter", 7): "good health and good fortune",
+    ("Jupiter", 9): f"access to wealth, and also a risk of losing position and reputation. {_MIXED_TAIL}",
+    ("Jupiter", 10): "separation, and some loss of health and wealth",
+    ("Jupiter", 11): "profit and success in what you take on",
+    ("Saturn", 1): "risk and some loss of money",
+    ("Saturn", 2): "sadness and accidents",
+    ("Saturn", 4): "expenses, some sickness and worry",
+    ("Saturn", 5): "sadness and some trouble",
+    ("Saturn", 6): "happiness and access to property",
+    ("Saturn", 7): "strain on mind and body, and considerable hardship",
+    ("Saturn", 9): "loss of money, ill-health and misfortune",
+    ("Saturn", 10): "loss of wealth",
+    ("Saturn", 11): f"harshness, and also access to money. {_MIXED_TAIL}",
+    ("nodes", 1): "ill-health and anxiety",
+    ("nodes", 2): "loss of wealth, arguments and misunderstandings",
+    ("nodes", 4): "sickness, risk and sadness",
+    ("nodes", 5): "financial loss and worry",
+    ("nodes", 6): "pleasure and happiness",
+    ("nodes", 7): "loss and anxiety",
+    ("nodes", 9): "arguments, mental worry and loss",
+    ("nodes", 10): "ill-will with others",
+    ("nodes", 11): "happiness and gaining money",
+}
+# Saturn aspects its 3rd, 7th and 10th and Jupiter its 5th, 7th and 9th (aspects.md), counting its own house as the 1st,
+# so the offsets are one less. Rahu and Ketu are left out: their only aspect, the 7th, lands on the other node's house,
+# which that node already occupies (ruling A2b). The corpus line aspects.md L128-130 (Saturn in the 12th) is WRONG
+# (it gives the 2nd, 6th and 9th) and is not used.
+_ASPECT_OFFSETS = {"Saturn": (2, 6, 9), "Jupiter": (4, 6, 8)}
+_E2_CLAUSE = {  # (one house, several houses)
+    "Jupiter": ("Jupiter is the natural benefic; its influence on this house is classically read as supportive",
+                "Jupiter is the natural benefic; its influence on these houses is classically read as supportive"),
+    "Saturn": ("Saturn stands for discipline and delay; matters of this house can move more slowly",
+               "Saturn stands for discipline and delay; matters of these houses can move more slowly"),
+}
+# Ruling A3: the one-clause karaka add-on, only where the aspecting planet is a sourced karaka of the aspected house.
+_E2_ADDON = {"Jupiter": {2: "wealth and family", 5: "children", 9: "fortune", 11: "gains"}, "Saturn": {6: "service"}}
+_E3_JUPITER_IN_7 = ("Classical practice counts a Jupiter transit through the 7th house as one of the signs read for "
+                    "marriage, together with the dasha.")
+_E3_JUPITER_LOOKS_AT_7 = "Classical practice reads Jupiter's gaze on the 7th as supportive of marriage."
+_E3_SATURN_IN_7 = ("A second classical text reads Saturn in the 7th as a time that may put strain on a relationship or "
+                   "marriage.")
+_E4_SATURN_IN_1 = "A second classical text adds that Saturn over the Moon sign may create frustration and low spirits."
+_S_REST = "At other times of the year none of Saturn, Jupiter, Rahu or Ketu is in or looks at these houses."
+_FALLBACK = ("None of Saturn, Jupiter, Rahu or Ketu is in or looks at these houses in 2027. The natal chart is the main "
+             "thing; transits show when it plays out.")
+# vedic_reference.md section 25.3 (Rao), the first sentence of the master transit rule, as that file holds it.
+_TRANSIT_RULE = ("A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and "
+                 "planets stationed in that rasi in the natal chart.")
+_RULE_LINE = f"A second classical text's rule for transits: \"{_TRANSIT_RULE}\""
+_MAX_SENTENCES = 4
+
+
+def _occupation_sentence(key: str, house: int, when: str, node: str = "") -> str:
+    clause = _E1[(key, house)]
+    if key == "nodes":
+        return (f"{node} is in the {_ord(house)} house from your Moon sign all year; the classical text's single list "
+                f"for Rahu and Ketu links that with {clause}.")
+    return f"{key} is in the {_ord(house)} house from your Moon sign {when}; the classical text links that with {clause}."
+
+
+def _aspect_targets(planet: str, house: int) -> list[int]:
+    return sorted(((house - 1 + k) % 12) + 1 for k in _ASPECT_OFFSETS[planet])
+
+
+def _aspect_windows(planet: str, stretches: list[tuple], only: set[int]) -> dict[int, list[tuple]]:
+    """target house (inside the area) -> windows in which `planet` looks at it, from the aspecting house's window."""
+    out: dict[int, list[tuple]] = {}
+    last: dict[int, int] = {}
+    for idx, (win, (_, house)) in enumerate(zip(_windows(stretches), stretches)):
+        for t in _aspect_targets(planet, house):
+            if t in only:
+                # Two consecutive stretches hitting one target would need a merged window; the offset sets make that
+                # impossible (shifted by one house they are disjoint), and this proves it on the data.
+                assert last.get(t) != idx - 1, ("adjacent windows on one target", planet, t)
+                last[t] = idx
+                out.setdefault(t, []).append(win)
+    return dict(sorted(out.items()))
+
+
+def _aspect_sentence(planet: str, targets: dict[int, list[tuple]]) -> str:
+    parts = [f"the {_ord(t)} house" + (" from your Moon sign" if k == 0 else "") + f" ({_house_gloss(t)}) {_when(w)}"
+             for k, (t, w) in enumerate(targets.items())]
+    many = len(targets) > 1
+    addons = [(t, _E2_ADDON[planet][t]) for t in targets if t in _E2_ADDON[planet]]
+    clause = _E2_CLAUSE[planet][1 if many else 0]
+    if addons:
+        stood = (" and ".join(f"{x} (the {_ord(t)} house)" for t, x in addons) if many else addons[0][1])
+        clause += f", and {planet} also stands for {stood}"
+    # A colon, not a full stop, between the two halves: the ruling's frame has ". " there, which would print two
+    # sentences per aspect and push most blocks past the four the issue allows.
+    return f"{planet} also looks at {', and '.join(parts)}: {clause}."
+
+
+def _covers_year(windows: list[tuple]) -> bool:
+    """True when the union of the windows is the whole of 2027 (open ends are the year's bounds)."""
+    days = set()
+    for start, end in windows:
+        lo = start.timetuple().tm_yday if start else 1
+        hi = end.timetuple().tm_yday - 1 if end else 365
+        days.update(range(lo, hi + 1))
+    return len(days) == 365
+
+
+def _n_sentences(sentences: list[str]) -> int:
+    """The ruling's count: one per occupation or aspect item, one per overlay. The fixed mixed-cell tail ("The text
+    points both ways for this position.") belongs to its own occupation sentence, so it is not counted twice."""
+    return len(sentences)
+
+
+def _block(moon: str, o: dict, label: str, houses: tuple, omitted: list | None = None) -> dict:
+    """The readings of one (sign, area): the sentences, and whether any needs the transit-rule line in its Source."""
+    only = set(houses)
+    items: list[str] = []
+    windows: list[tuple] = []
+    for name, stretches, _ in _planets(o):
+        for house, wins in _groups(stretches, only).items():
+            key = "nodes" if name in ("Rahu", "Ketu") else name
+            items.append(_occupation_sentence(key, house, _when(wins), name))
+            windows += wins
+    aspect_items = 0
+    for planet in ("Saturn", "Jupiter"):
+        targets = _aspect_windows(planet, o[planet], only)
+        if targets:
+            items.append(_aspect_sentence(planet, targets))
+            aspect_items += 1
+            windows += [w for ws in targets.values() for w in ws]
+    sentences = list(items)
+    # An overlay is a second classical text's reading of a position the block already names; it never replaces a sentence.
+    jup, sat = o["Jupiter"], o["Saturn"]
+    overlay = ""
+    if label == "Marriage and partnerships":
+        if any(h == 7 for _, h in jup):
+            overlay = _E3_JUPITER_IN_7
+        elif 7 in _aspect_windows("Jupiter", jup, {7}):
+            overlay = _E3_JUPITER_LOOKS_AT_7
+        elif any(h == 7 for _, h in sat):
+            overlay = _E3_SATURN_IN_7
+        # A block that fits two overlay conditions keeps the first; the others are listed so the PR can say so.
+        extra = [t for t, c in (("Jupiter in 7th", any(h == 7 for _, h in jup)),
+                                ("Jupiter looks at 7th", 7 in _aspect_windows("Jupiter", jup, {7})),
+                                ("Saturn in 7th", any(h == 7 for _, h in sat))) if c]
+        if len(extra) > 1 and omitted is not None:
+            omitted.append((moon, label, f"second overlay not printed: {extra}"))
+    elif label == "Health" and any(h == 1 for _, h in sat):
+        overlay = _E4_SATURN_IN_1
+    if overlay:
+        if _n_sentences(sentences + [overlay]) > _MAX_SENTENCES:
+            if omitted is not None:
+                omitted.append((moon, label, overlay))
+            overlay = ""
+        else:
+            sentences.append(overlay)
+    rest = False
+    if len(items) < 2 and items:
+        # "At other times" is only true while no item lasts the whole year, so prove it from the windows.
+        assert not _covers_year(windows) and all(w != (None, None) for w in windows), (moon, label)
+        sentences.append(_S_REST)
+        rest = True
+    if not sentences:
+        # Never reached on the 2027 data (0 of 72, ruling D1); a future year that reaches it fails loudly here.
+        raise AssertionError(f"{moon} {label}: no reading, would fall back to: {_FALLBACK}")
+    assert _n_sentences(sentences) <= _MAX_SENTENCES, (moon, label, sentences)
+    return {"sentences": sentences, "rule": bool(aspect_items or overlay), "rest": rest, "aspects": aspect_items,
+            "overlay": overlay}
+
+
+def _source_fold(o: dict, houses: tuple, rule: bool) -> str:
+    inner = list(_raman_frames(o, houses))
+    if rule:
+        inner.append(f"<p>{_RULE_LINE}</p>")
+    return "\n".join(['<details class="mb-2">',
+                      '<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source</summary>',
+                      *inner, "</details>"])
+
+
+def _area_block(moon: str, o: dict, label: str, houses: tuple, omitted: list | None = None) -> str:
+    b = _block(moon, o, label, houses, omitted)
+    return "\n".join([f'<h4 class="font-semibold text-bhagya-ink mt-4 mb-1">{_area_heading(label, houses)}</h4>',
+                      f"<p>{' '.join(b['sentences'])}</p>", _source_fold(o, houses, b["rule"])])
+
+
+def _favourable_count(o: dict, last: bool) -> int:
+    """How many of Saturn, Jupiter, Rahu and Ketu the table counts favourable at 1 January (or after 26 November)."""
+    idx = -1 if last else 0
+    rahu, ketu = o["nodes"]
+    return ((o["Saturn"][idx][1] in SATURN_FAVOURABLE) + (o["Jupiter"][idx][1] in JUPITER_FAVOURABLE)
+            + (rahu in RAHU_FAVOURABLE) + (ketu in RAHU_FAVOURABLE))
+
+
+def _count_phrase(k: int) -> str:
+    return "none" if k == 0 else _NUMBER_WORDS[k]
+
+
+def _summary(moon: str, o: dict) -> str:
+    k0, k5 = _favourable_count(o, False), _favourable_count(o, True)
+    verb = "is in a house" if k0 == 1 else "are in houses"
+    s1 = (f"Of Saturn, Jupiter, Rahu and Ketu, {_count_phrase(k0)} {verb} the classical table counts as favourable from "
+          f"your Moon sign when 2027 begins, and {_count_phrase(k5)} when it ends; this counts the table's verdicts "
+          f"and is not a score.")
+    jup = o["Jupiter"]
+    assert len(jup) == 4, "the Jupiter sentence is written for three moves"
+    where = (f"from the {_ord(jup[0][1])} house to the {_ord(jup[1][1])} on {_full(jup[1][0])}, to the "
+             f"{_ord(jup[2][1])} on {_full(jup[2][0])} and to the {_ord(jup[3][1])} on {_full(jup[3][0])}")
+    changes = [(jup[k][0], _verdict(jup[k - 1][1], JUPITER_FAVOURABLE), _verdict(jup[k][1], JUPITER_FAVOURABLE))
+               for k in range(1, 4) if _verdict(jup[k - 1][1], JUPITER_FAVOURABLE) != _verdict(jup[k][1], JUPITER_FAVOURABLE)]
+    if changes:
+        count = ", ".join(f"from {a} to {b} on {_full(d)}" for d, a, b in changes[:-1])
+        last = f"from {changes[-1][1]} to {changes[-1][2]} on {_full(changes[-1][0])}"
+        count = f"{count} and {last}" if count else last
+        tail = f"; the table's count of it changes {count}."
+    else:
+        tail = f"; the table's count of it stays {_verdict(jup[0][1], JUPITER_FAVOURABLE)}."
+    s2 = (f"Counted from your Moon sign, Jupiter, which the classical texts read for the year's influence, moves "
+          f"{where}{tail}")
+    s3 = _sade_sati_sentence(moon, o["Saturn"])
+    if any(h in _PHASE_BY_HOUSE for _, h in o["Saturn"]):
+        s3 += " Sade Sati may weigh on the mind; the Moon stands for the mind."
+    dates = sorted({s for body in ("Saturn", "Jupiter") for s, _ in o[body] if s})
+    assert [f"{d.day} {d:%B}" for d in dates] == ["25 January", "3 June", "26 June", "20 October", "26 November"], dates
+    rahu, ketu = o["nodes"]
+    s4 = (f"The turning points are 25 January, 3 June, 26 June, 20 October and 26 November, when Jupiter or Saturn "
+          f"changes house; Rahu is in the {_ord(rahu)} house from your Moon sign and Ketu in the {_ord(ketu)} all year.")
+    return (f'<h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as {'an' if moon[0] in 'AEIOU' else 'a'} {moon} Moon</h4>\n'
+            f"<p>{s1} {s2} {s3} {s4}</p>")
 
 
 def _key_line(label: str, houses: tuple) -> str:
     gloss = _AREA_GLOSS[label]
     first, *rest = houses
-    line = (f"{label} {'are' if label.endswith('partnerships') else 'is'} read from the {_ord(first)} house counted "
-            f"from the Moon sign ({', '.join(gloss[first])})")
+    shown = _DISPLAY.get(label, label)
+    line = (f"{shown} {'are' if shown.endswith(('partnerships', 'relationships')) else 'is'} read from the "
+            f"{_ord(first)} house counted from the Moon sign ({', '.join(gloss[first])})")
     for h in rest:
         line += f" and the {_ord(h)} ({', '.join(gloss[h])})"
     return line + "."
 
 
 def _area_key_html() -> str:
-    empty = sum(1 for m in ZODIAC if not any(_groups(st, {7}) for _, st, _ in _planets(_oracle(m))))
     items = "\n".join(f"  <li>{_key_line(label, houses)}</li>" for label, houses in _AREAS)
-    return (f"<ul>\n{items}\n</ul>\n\n<p>Marriage and partnerships are read from the 7th house alone, and in 2027 none "
-            f"of the four planets is in it for {_NUMBER_WORDS[empty]} of the twelve Moon signs. Those blocks say "
-            f"there is nothing to report and are not filled from another house.</p>")
+    return f"<ul>\n{items}\n</ul>"
 
 
-def _section_html(i: int, hi_name: str) -> str:
+def _section_html(i: int, hi_name: str, omitted: list | None = None) -> str:
     moon = ZODIAC[i]
     o = _oracle(moon)
     rahu, ketu = o["nodes"]
@@ -365,7 +589,9 @@ def _section_html(i: int, hi_name: str) -> str:
           + f"Rahu sits in Capricorn, the {_ord(rahu)} house from the Moon sign, and Ketu in Cancer, the "
             f"{_ord(ketu)}, all year (true node); the same table counts Rahu as "
             f"{_verdict(rahu, RAHU_FAVOURABLE)} and Ketu as {_verdict(ketu, RAHU_FAVOURABLE)}.")
-    return f"<h3 id=\"{moon.lower()}\" class=\"scroll-mt-20\">{moon} / {SANSKRIT[i]} / {hi_name}</h3>\n<p>{p1}</p>\n<p>{p2}</p>\n{_area_fold(i)}"
+    blocks = "\n".join(_area_block(moon, o, label, houses, omitted) for label, houses in _AREAS)
+    return (f"<h3 id=\"{moon.lower()}\" class=\"scroll-mt-20\">{moon} / {SANSKRIT[i]} / {hi_name}</h3>\n<p>{p1}</p>\n"
+            f"<p>{p2}</p>\n{_summary(moon, o)}\n{blocks}")
 
 
 def _hindi(i: int) -> str:
@@ -378,7 +604,10 @@ def _main() -> None:
     print("<!-- TABLE ROWS -->")
     print("\n".join(_row_html(i, _hindi(i)) for i in range(12)))
     print("<!-- SECTIONS -->")
-    print("\n\n".join(_section_html(i, _hindi(i)) for i in range(12)))
+    omitted: list = []
+    print("\n\n".join(_section_html(i, _hindi(i), omitted) for i in range(12)))
+    for moon, label, what in omitted:
+        print(f"OMITTED overlay: {moon} / {label}: {what}", file=sys.stderr)
     print("<!-- AREA KEY -->")
     print(_area_key_html())
 
