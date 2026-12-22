@@ -396,7 +396,8 @@ def _sunrise_amavasya_resolver(year: int) -> date | None:
     """The Amavasya day by THIS SITE's own sunrise rule (New Delhi), NOT a Drik rule.
 
     The registry's mahalaya-amavasya row is Drik Panchang's day (its observance
-    window is aparahna, so Drik's day can differ from the sunrise-tithi day). This
+    window says so: "Amavasya tithi, as listed by Drik Panchang"; the sunrise-tithi
+    day can differ from it by one, as in 2027). This
     resolves the other day a page may print as "this site's sunrise reckoning":
     the first day in registry-1 .. registry+1 whose New Delhi tithi at sunrise is
     Amavasya (0-based index 29). Resolves 2026-10-10, 2027-09-30 (the registry
