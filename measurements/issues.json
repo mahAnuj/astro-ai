@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T04:59:11Z",
+  "generated_at": "2026-12-22T11:21:35Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 141,
+  "open": 142,
   "with_ask": 37,
   "by_area": {
-    "UNCLASSIFIED": 49,
+    "UNCLASSIFIED": 50,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 11,
@@ -31,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 48,
+    "untyped": 49,
     "chore": 27,
     "bug": 26,
     "enhancement": 26,
@@ -39,13 +39,26 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 82,
+    "unset": 83,
     "high": 28,
     "medium": 19,
     "low": 12
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2079,
+      "title": "Rashifal 2027 Hindi hub: native Hindi reader review of the life-area readings and quoted phrases",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-22T10:16:17Z",
+      "updated": "2026-12-22T10:16:17Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2075,
       "title": "QA follow-up: minor items from PR #2072",
@@ -87,11 +100,13 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "qa-pass",
         "provenance:trusted",
+        "qa:in-cycle",
         "growth"
       ],
       "created": "2026-12-22T02:49:07Z",
-      "updated": "2026-12-22T04:21:46Z",
+      "updated": "2026-12-22T10:16:25Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -285,7 +300,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-22T03:07:55Z",
+      "updated": "2026-12-22T05:02:10Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -1622,7 +1637,7 @@
         "needs-evidence"
       ],
       "created": "2026-10-20T08:48:15Z",
-      "updated": "2026-12-19T08:11:00Z",
+      "updated": "2026-12-22T10:40:57Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2351,9 +2366,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-22T04:59:11Z",
+    "generated_at": "2026-12-22T11:21:35Z",
     "window_days": 28,
-    "open_now": 141,
+    "open_now": 142,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2733,13 +2748,13 @@
       },
       {
         "date": "2026-12-22",
-        "opened": 5,
+        "opened": 6,
         "closed": 0,
-        "net": 5,
-        "open_end": 141,
+        "net": 6,
+        "open_end": 142,
         "opened_by": {
           "audit": 1,
-          "loop": 4
+          "loop": 5
         },
         "closed_by": {}
       }
@@ -3767,7 +3782,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 72,
+          "merged": 73,
           "median_h": 0.8,
           "p90_h": 3.6,
           "max_h": 9.7,
@@ -3888,8 +3903,8 @@
           ]
         },
         "28d": {
-          "merged": 230,
-          "median_h": 0.7,
+          "merged": 228,
+          "median_h": 0.8,
           "p90_h": 5.8,
           "max_h": 160.3,
           "slowest": [
@@ -4167,30 +4182,23 @@
         },
         {
           "date": "2026-12-22",
-          "merged": 1,
+          "merged": 3,
           "median_h": 2.1,
-          "max_h": 2.1
+          "max_h": 2.4
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 37.5,
+          "age_h": 43.9,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2072,
-          "title": "#1978: /hi/learn/rashifal-2027/ quotes the classical text's per-house result in Hindi (ref",
-          "age_h": 2.4,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 2077,
-          "title": "Rashifal 2027 English hub: plain life-area readings (refs #2073)",
-          "age_h": 0.8,
+          "number": 2080,
+          "title": "issue/2073 hindi readings",
+          "age_h": 0.0,
           "waiting_on": "gates / QA",
           "why": null
         }

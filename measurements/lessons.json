@@ -1,17 +1,8 @@
 {
- "generated_at": "2026-12-22T05:06:40Z",
+ "generated_at": "2026-12-22T11:29:30Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1375,
-    "at": "2026-11-22T10:39:55Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1375#issuecomment-7077938056",
-    "summary": "QA: FAIL \u2014 verified at `4407c6da7908855e40d03097b4ecd624a1a118f8` DEFECT 1: templates/learn/manglik-remedies.html:87 still says 'it is the evenness of the match that does the neutralising; ... tradition does not promise it cancels' right after 'names no severity condition' - re-imports the severity ",
-    "themes": [
-     "grounding"
-    ]
-   },
    {
     "number": 1398,
     "at": "2026-11-23T02:32:22Z",
@@ -165,6 +156,16 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/2054#issuecomment-7907649055",
     "summary": "QA: FAIL \u2014 verified at `523d03537be08ec5df5b8e66456f9d9653607f12` Independent qa round (qa:in-cycle) on the round-1 fix; data/ absent so NO quote/page/raw-line claim was checked against Raman or Rao (NOT RUN) - including the newly added Rao Jupiter 10th quote 'Loss of position and money, ill-health,",
     "themes": []
+   },
+   {
+    "number": 2077,
+    "at": "2026-12-22T05:21:20Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2077#issuecomment-7938226603",
+    "summary": "QA: FAIL \u2014 verified at `5e524505c37fc367f36127f6d6b19babed34759a` DEFECT 1: merging origin/main (c9f53fa9, incl. #2072) into this head breaks collection: tests/test_rashifal_2027_hi_claims.py imports _BLOCKS_RX from test_rashifal_2027_claims, which this PR removed. FIX: merge main, keep _BLOCKS_RX e",
+    "themes": [
+     "i18n",
+     "regression"
+    ]
    }
   ],
   "reverts": [],
@@ -216,10 +217,10 @@
   ]
  },
  "error_themes": {
-  "regression": 6,
-  "i18n": 4,
+  "regression": 7,
+  "i18n": 5,
   "tests": 4,
-  "grounding": 3,
+  "grounding": 2,
   "performance": 2,
   "copy": 1
  },
