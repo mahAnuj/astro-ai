@@ -4045,7 +4045,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/anant-chaturdashi-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("ganesh-chaturthi-2027", "onam-2027", "rishi-panchami-2027"),
+        related=("ganesh-chaturthi-2027", "onam-2027", "rishi-panchami-2027", "pitru-paksha-2027"),
         faqs=(
             {
                 "q": "When is Anant Chaturdashi in 2027?",
@@ -4058,6 +4058,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It gives no clock time and no time window for any rite, says nothing of what the day is good for or what keeping it achieves, tells no story of it, and does not describe Ganesh Visarjan beyond the date Drik Panchang lists for it, because this site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Chaturdashi start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="pitru-paksha-2027",
+        title="Pitru Paksha 2027: Date and How It Is Reckoned",
+        summary="Pitru Paksha 2027 begins on Thursday, 16 September 2027 (Drik Panchang, New Delhi), on Krishna Pratipada. This page states the date, how it is reckoned, and which day the Pratipada belongs to by the sunrise rule in New Delhi, with no clock time and no window for any rite.",
+        seo_title="Pitru Paksha 2027: Date, 16 September",
+        seo_description="Pitru Paksha 2027 begins on Thursday, 16 September (Drik Panchang, New Delhi), on Krishna Pratipada. Why sunrise in New Delhi gives the same day.",
+        category="Life Questions",
+        hero_image="/static/learn/pitru-paksha-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("anant-chaturdashi-2027", "rishi-panchami-2027", "navratri-2027"),
+        faqs=(
+            {
+                "q": "When is Pitru Paksha in 2027?",
+                "a": "Pitru Paksha 2027 begins on Thursday, 16 September 2027, as listed by Drik Panchang for New Delhi, on Krishna Pratipada. Drik Panchang prints the day as Ashwina, Krishna Pratipada, the purnimanta naming, in which a month ends with the waxing fortnight; the amanta count calls the same day Bhadrapada, Krishna Pratipada, so the day is the same under both.",
+            },
+            {
+                "q": "Why does the sunrise rule give Thursday for Pitru Paksha 2027 in New Delhi?",
+                "a": "A tithi belongs to the day on which it is running at sunrise. By this site's ephemeris the Pratipada begins in the early hours of Thursday, before sunrise, and ends early on Friday morning, about a quarter of an hour before Friday's sunrise in New Delhi, after a little over 25 hours (computed here, not taken from Drik Panchang; another almanac may differ by a few minutes), so exactly one New Delhi sunrise falls within it, Thursday's: the tithi at Wednesday's sunrise is Purnima, at Thursday's it is Pratipada, and at Friday's it is Dwitiya. That gives the same Thursday that Drik Panchang lists. The margin at Friday's sunrise is narrow, and sunrise comes earlier in cities further east, so the answer for another city can differ; use the Panchang for your city.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not describe the fortnight, the rites kept in it, who they are for, how long it lasts, how its days are assigned, or its closing day, and it gives no clock time and no time window for any rite, because this site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Pratipada start and end are this site's own computation, given in words.",
             },
         ),
         llm_summary="",

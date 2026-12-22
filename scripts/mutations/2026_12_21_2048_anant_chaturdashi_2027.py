@@ -12,10 +12,12 @@ corpus given a source for the festival, the hero) and names the test in tests/te
 go red. Written with the page so the gate is proven able to fail, not assumed. The rows are the key rows per group; every test
 in the claims file is named by at least one.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the Rishi
-Panchami 2027 file's row now ends at this slug instead, the same hand-over slices 17 to 24 made). The festival_registry.py rows
-only mutate the sandbox copy; the slice does not edit that file (#1764). The 104-article count in
-tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. No date-gate source was
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Pitru Paksha 2027
+file (2026_12_21_2048_pitru_paksha_2027.py) owns that anchor now and this file's row ends at that slug instead (the Rishi
+Panchami 2027 file made the same hand-over to this one in slice 25). This entry's `related` tuple gained the pitru-paksha-2027
+inbound edge, so the related rows carry it. The festival_registry.py rows only mutate the sandbox copy; the slice does not
+edit that file (#1764). The 105-article count in tests/test_learn_inbound_links.py and the og card are pinned by test files
+the harness does not mutate. No date-gate source was
 added for this page (the dates are the registry's), so there is no date-gate row here."""
 
 _T = "src/astro_ai/templates/learn/anant-chaturdashi-2027.html"
@@ -78,7 +80,8 @@ _GREG = ("dates={2026: \"2026-09-14\", 2027: \"2027-09-04\", 2028: \"2028-08-23\
          "        rule=\"Bhadrapada Shukla Chaturthi\",")
 _RP_REL = ("related=(\"ganesh-chaturthi-2027\", \"hartalika-teej-2027\", \"krishna-janmashtami-2027\", "
            "\"anant-chaturdashi-2027\"),")
-_AC_REL = "related=(\"ganesh-chaturthi-2027\", \"onam-2027\", \"rishi-panchami-2027\"),"
+_AC_REL = ("related=(\"ganesh-chaturthi-2027\", \"onam-2027\", \"rishi-panchami-2027\", "
+           "\"pitru-paksha-2027\"),")
 _FAQ1 = ("against Bhadrapada Shukla Chaturdashi. Drik Panchang also lists Ganesh Visarjan on this day. This site's")
 _FAQ2_WIN = ("the Chaturdashi begins a little after midnight at the start of Tuesday and ends in the small hours of "
              "Wednesday, after more than 26 hours (computed here, not taken from Drik Panchang; another almanac may "
@@ -87,7 +90,8 @@ _FAQ2_TITH = "the tithi at Monday's sunrise is Trayodashi, at Tuesday's it is Ch
 _FAQ3_A = ("tells no story of it, and does not describe Ganesh Visarjan beyond the date Drik Panchang lists for it, because "
            "this site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the "
            "Chaturdashi")
-_AC_TAIL = "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles"
+_AC_TAIL = ("        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n"
+           "        slug=\"pitru-paksha-2027\"")
 
 
 def _add(tail: str, test: str) -> tuple[str, str, str]:
@@ -260,13 +264,15 @@ MUTATIONS = [
          "with no clock time and no window for any rite.\",\n        seo_title=\"Anant",
          "with the rite at 00:40 IST.\",\n        seo_title=\"Anant", _HYG),
     ("#2048 anant-chaturdashi-2027: the registry entry's related slugs gain the vivah page", _R, _AC_REL,
-         "related=(\"ganesh-chaturthi-2027\", \"onam-2027\", \"rishi-panchami-2027\", \"vivah-muhurat-2027\"),", _HYG),
+         "related=(\"ganesh-chaturthi-2027\", \"onam-2027\", \"rishi-panchami-2027\", \"pitru-paksha-2027\", "
+         "\"vivah-muhurat-2027\"),", _HYG),
     ("#2048 anant-chaturdashi-2027: the registry entry's related slugs lose Onam", _R, _AC_REL,
-         "related=(\"ganesh-chaturthi-2027\", \"rishi-panchami-2027\"),", _HYG),
+         "related=(\"ganesh-chaturthi-2027\", \"rishi-panchami-2027\", \"pitru-paksha-2027\"),", _HYG),
     ("#2048 anant-chaturdashi-2027: the registry entry's hero path changes", _R, "hero_image=\"/static/learn/anant-chaturdashi-2027/hero.svg\",",
          "hero_image=\"/static/learn/dussehra-2027/hero.svg\",", _HYG),
     ("#2048 anant-chaturdashi-2027: the registry entry opens the LLM path with a summary", _R, _AC_TAIL,
-         "        llm_summary=\"Keypoints:\\n• Anant Chaturdashi 2027\",\n        qa_status=\"unaudited\",\n    ),\n)\n\n\ndef all_articles", _HYG),
+         "        llm_summary=\"Keypoints:\\n• Anant Chaturdashi 2027\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n"
+         "        slug=\"pitru-paksha-2027\"", _HYG),
     ("#2048 anant-chaturdashi-2027: rendering the article calls storage", _RT,
          "    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",",
          "    from astro_ai import storage\n    storage.get(\"x\")\n    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",", _LLM),

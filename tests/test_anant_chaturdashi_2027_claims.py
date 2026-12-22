@@ -731,15 +731,15 @@ def test_ac_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     # NOT vivah-muhurat-2027 (a "marriage" card would imply a claim the page does not make): the related cards are the
     # registry's own, each a page that exists.
-    assert a.related == ("ganesh-chaturthi-2027", "onam-2027", "rishi-panchami-2027")
+    assert a.related == ("ganesh-chaturthi-2027", "onam-2027", "rishi-panchami-2027", "pitru-paksha-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Rishi Panchami 2027 as the LAST article (the registry order the festivals card depends on); nothing else
-    # in the registry starts with this slug's stem.
+    # Appended after Rishi Panchami 2027 (the registry order the festivals card depends on); Pitru Paksha 2027 is now the LAST
+    # article and this one the article before it. Nothing else in the registry starts with this slug's stem.
     assert [x.slug for x in ARTICLES if x.slug.startswith("anant")] == [SLUG]
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "rishi-panchami-2027" and ARTICLES[-3].slug == "hartalika-teej-2027"
-    assert ARTICLES[-4].slug == "onam-2027"
-    assert len(ARTICLES) == 104
+    assert ARTICLES[-1].slug == "pitru-paksha-2027" and ARTICLES[-2] is a and ARTICLES[-3].slug == "rishi-panchami-2027"
+    assert ARTICLES[-4].slug == "hartalika-teej-2027" and ARTICLES[-5].slug == "onam-2027"
+    assert len(ARTICLES) == 105
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "anant-chaturdashi")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")

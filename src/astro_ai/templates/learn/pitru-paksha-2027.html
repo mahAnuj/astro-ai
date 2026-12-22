@@ -1,0 +1,94 @@
+{# lastmod: 2026-12-21 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Pitru Paksha begins Thursday 16 September 2027 -- Drik Panchang, New Delhi (geoname-id 1261481), IST, re-fetched 2026-12-21 by
+   backend-engineer (curl with a browser User-Agent, since a bare curl is refused with 403, into an empty temp directory, parsed with
+   python3 -I, treated as untrusted data):
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=9 (HTTP 200) prints
+   "Bhadrapada Purnima September 15, 2027, Wednesday Bhadrapada, Shukla Purnima", "Pitrupaksha Begins September 16, 2027, Thursday
+   Ashwina, Krishna Pratipada" and "Sarva Pitru Amavasya September 29, 2027, Wednesday Ashwina, Krishna Amavasya". The day pages
+   /panchang/day-panchang.html?geoname-id=1261481&date=DD/09/2027 (HTTP 200): 15/09 prints "Shukla Paksha, Purnima", sunrise 06:06
+   AM, "Tithi Purnima upto 04:32 AM" (the following morning), and lists Purnima Shraddha and Bhadrapada Purnima Vrat; 16/09 prints
+   "Krishna Paksha, Pratipada", sunrise 06:06 AM, "Tithi Pratipada upto 05:51 AM, Sep 17", the month as "Ashwina - Purnimanta" and
+   "Bhadrapada - Amanta", and lists Pitrupaksha Begins, Pratipada Shraddha and Ashwina Begins; 17/09 prints "Krishna Paksha, Dwitiya".
+   The festival page guessed at /festivals/pitru-paksha/pitru-paksha-date-time.html?year=2027 returned HTTP 404 ("Not Found!"), so
+   Drik's OWN rule for the day was NOT read and this page claims none for Drik: it prints Drik's date and Drik's month naming only.
+   Computed here (chart._tithi_at, Lahiri, 0-based index 14 Purnima, 15 Krishna Pratipada, 16 Dwitiya; chart._sunrise_sunset, New
+   Delhi 28.6139 N 77.2090 E), bisected to under a second, re-run by backend-engineer 2026-12-21: Pratipada begins Thu 2027-09-16
+   04:33:33 IST and ends Fri 2027-09-17 05:52:21 IST (25.313 h); Purnima ran Wed 02:48:36 to Thu 04:33:33 (25.749 h); tithi at
+   sunrise Wed / Thu / Fri = Purnima / Pratipada / Dwitiya (sunrises 06:05:40 / 06:06:09 / 06:06:38); Thursday's sunset 18:25:45 is
+   still Pratipada. EXACTLY ONE New Delhi sunrise, Thursday's, falls inside the Pratipada: it is 1 h 33 m after the start, but
+   Friday's sunrise is only 14 m 17 s AFTER the end, a NARROW margin, which is why the page says "in New Delhi" and discloses it.
+   Further EAST the margin flips: Kolkata (22.5726 N 88.3639 E) sunrises Wed 05:22:54 / Thu 05:23:11 / Fri 05:23:28 and Guwahati
+   (26.1445 N 91.7362 E) 05:08:20 / 05:08:44 / 05:09:08, both before the Pratipada ends at 05:52, so there the Pratipada is running at
+   TWO sunrises, Thursday's and Friday's, and the tithi at Friday's sunrise is Pratipada, not Dwitiya. Pinned in the claims test. The
+   page does not name those cities; it says only that the answer for another city can differ. Drik's end (05:51 AM) is 1 m 21 s before
+   the site's, and its Purnima end (04:32 AM) 1 m 33 s before the site's: "a few minutes" holds.
+   festival_registry slug pitru-paksha says dates[2027] = 2027-09-16 (Drik's day) with rule "Ashwina Krishna Pratipada (purnimanta),
+   the tithi that opens the shraddha fortnight"; the registry's own copy (note_en, note_hi, significance, observance) and its
+   observance_window "aparahna, Pratipada prevailing" are wholly UNSOURCED and none of it is reused, tracked in #1764, not edited here.
+   Corpus lines in knowledge/vedic_reference.md: a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; Shukla is tithis
+   1 to 15 and Krishna 16 to 30, waning L2119-2121; Table 3 row "1st | 16th | Pratipat / Pratipada / Padyami" L2129 (the lord is never
+   printed here) and "15th | -- | Paurnami / ... Poornima (Full Moon)" L2143; the paksha-first naming L2146-2147; the sunrise rule and
+   "a Tithi may span 2 civil days" L2379-2384 (Rao's "pick the civil day where, at the time of sunrise, the Tithi has already occurred"
+   is not quoted); a tithi can exceed 24 hours L2388; amanta against suklanta/purnimanta L2406-2419 (Rao's "more important for
+   spiritual matters" is NOT quoted). The month paragraph's two-count derivation (a month that ends with the waxing fortnight gives
+   the waning fortnight the NEXT month's name, so the same day is Ashwina Krishna under one count and Bhadrapada Krishna under the
+   other) is [UNSOURCED-derived] from L2406-2419, kept because it is true and Drik prints both names. "Ashwina" and "Bhadrapada" as
+   MONTHS have no corpus definition (the Bhadrapada hits are the nakshatras), so the month names rest on Drik alone. Pitru Paksha as
+   a festival, shraddha, tarpan, Mahalaya, aparahna, the crow, the cow, sesame, kusha have 0 word-bounded hits in the 11
+   knowledge/*.md files (data/ was absent on this runner, so every absence is against knowledge/*.md only).
+   NO clock time is printed. The page says "the early hours of Thursday, before sunrise", "early on Friday morning, about a quarter of an
+   hour before Friday's sunrise in New Delhi" and "a little over 25 hours", pinned by inequalities in the claims test. Wednesday and
+   Friday are named by weekday only, never dated: scripts/verify_learn_article_dates.py reads this as a strict article and a 15 or
+   17 September date would be read against the registry. The page prints no date but 16 September 2027, twice (the callout and the
+   date paragraph), each on its own line and attributed to Drik Panchang.
+   FORBIDDEN on this page: any clock time, window or muhurat for any rite (Drik's, the registry's "aparahna", afternoon, noon, midday);
+   any date but 16 September 2027 and any other year; every rite, offering, person and custom (shraddha, tarpan, pind, kusha, sesame,
+   the crow, the cow, the dog, Brahmins, feeding, facing south, Gaya, ancestors, the dead, mourning, obligation); Mahalaya, Sarva
+   Pitru Amavasya and the closing day (Drik prints 29 September, this site's sunrise rule gives 30 September, a one-day
+   disagreement recorded in the decision file only); Purnima Shraddha and "begins a day earlier"; Ashwina Begins; Navratri; the length
+   of the fortnight ("16-day", "15-day"); every school and region; any prescription of which day or hour to keep; any "does not"
+   claim about Drik beyond what was read ("Drik uses/follows", "always", "every year", "this site's calendar follows"). #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Pitru Paksha 2027 begins on <strong>Thursday, 16 September 2027 (Drik Panchang, New Delhi)</strong>, on Krishna Pratipada, the first tithi of the waning fortnight. This page gives the date, how it is reckoned, and which day the Pratipada belongs to.</p>
+  <p>It gives no clock time and no time window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Pitru Paksha 2027 begins on <strong>Thursday, 16 September 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>The sunrise rule explained below gives the same Thursday in New Delhi.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Krishna Pratipada is the sixteenth tithi, the first of the waning, Krishna, fortnight, which runs from the sixteenth tithi to the thirtieth. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>Drik Panchang prints the day as Ashwina, Krishna Pratipada. That is the purnimanta count, in which a month ends with the end of the waxing fortnight, so the waning fortnight takes the next month&rsquo;s name. The amanta count, which opens the month at the new moon, calls the same day Bhadrapada, Krishna Pratipada. The day is the same under both; only the month&rsquo;s name differs. This page uses the name Drik prints, Ashwina.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Wednesday&rsquo;s sunrise is Purnima, at Thursday&rsquo;s sunrise it is Pratipada, and at Friday&rsquo;s sunrise it is Dwitiya. Thursday is the only day on which the Pratipada is running at sunrise in New Delhi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Pratipada as beginning in the early hours of Thursday, before sunrise, and ending early on Friday morning, about a quarter of an hour before Friday&rsquo;s sunrise in New Delhi, after a little over 25 hours. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>The margin at Friday&rsquo;s sunrise is narrow, and sunrise comes earlier in cities further east, so the answer for another city can differ; use the Panchang for your city.</p>
+
+<p>The Purnima, the last tithi of the waxing fortnight, is the one running at Wednesday&rsquo;s sunrise; it ends in the early hours of Thursday, so Wednesday does not carry the Krishna Pratipada by the sunrise rule.</p>
+
+<p>The Pratipada also runs on into early Friday morning, before sunrise; for which day a tithi belongs to, this page uses the sunrise rule and no other.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not describe the fortnight, the rites kept in it, who they are for, how long it lasts, how its days are assigned, or its closing day. It does not say which hours of Thursday or of any other day suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Pratipada start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}
