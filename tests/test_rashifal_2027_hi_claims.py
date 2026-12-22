@@ -74,6 +74,9 @@ from test_rashifal_2027_claims import (  # noqa: E402,F401  #1978: the life-area
     _AUDITOR_AREAS, _AUDITOR_EMPTY, _AUDITOR_GLOSS, _expected_area, _groups, _house_sources, _planets, _same_window,
     _folds as _en_folds, _parse_area as _en_parse_area,
 )
+from test_rashifal_2027_claims import (  # noqa: E402,F401  #1978 (Raman's results): helpers only, never English test functions
+    _AUDITOR_MIXED, _BLOCKS_RX, _FRAME_FAV, _RAMAN_MIXED, _page_frames as _en_page_frames, _raman_md,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 HI_PATH = f"/hi/learn/{SLUG}/"
@@ -244,8 +247,51 @@ _HI_INTRO = (
     "गिने जाते हैं, कुंडली के लग्न से नहीं।",
     "हर खंड में बताया गया है कि 2027 में शनि, गुरु, राहु और केतु में से कौन उस भाव में है, किस तारीख़ को "
     "बदलता है, और शास्त्रीय गोचर तालिका उस स्थिति को क्या गिनती है।",
-    "तालिका ग्रह के भाव का आकलन करती है, क्षेत्र का नहीं, और किसी घटना का वर्णन नहीं करती।",
+    "तालिका ग्रह के भाव का आकलन करती है, क्षेत्र का नहीं, और यह आकलन स्वयं किसी घटना का वर्णन नहीं करता।",
+    "जहाँ इन चार ग्रहों में से कोई उस भाव में है, वहाँ हम उस ग्रह के लिए उस भाव में शास्त्रीय ग्रंथ के अपने शब्द भी "
+    "उद्धृत करते हैं, अपनी कोई व्याख्या जोड़े बिना।",
+    "ये उद्धृत फल किसी ग्रह के किसी भाव में होने के बारे में ग्रंथ के सामान्य कथन हैं; ये आपके साथ या उस क्षेत्र में जो "
+    "घटित होता है उसका पूर्वानुमान नहीं हैं।",
 )
+# The Rahu/Ketu declaration (astro-auditor ruling 2026-12-22). It names no author or book, as in English.
+_HI_RK_DECL = ("यह पृष्ठ राहु और केतु के लिए शास्त्रीय ग्रंथ की एक ही सूची को दोनों के लिए लेता है। एक अन्य ग्रंथ केतु को "
+               "मंगल की तरह पढ़ता है; यहाँ केतु के लिए दिए शब्द केवल पहले ग्रंथ का अनुसरण करते हैं।")
+# #1978 (Raman's per-house results, in Hindi; astro-auditor ruling 2026-12-22). Keyed by (list, house), never by the
+# English quote, because quotes repeat in part across lists. The 27 phrases are the ruling's, typed once; houses 3, 8 and
+# 12 have none because they are in no life area. English money AND wealth are deliberately collapsed to धन (ruling).
+# `data/` is absent on the loop's runners: nothing here was checked against the book, only against section 2A-quater.
+_HI_RAMAN: dict[tuple[str, int], str] = {
+    ("Jupiter", 1): "यात्रा और भय, पुरस्कार",
+    ("Jupiter", 2): "मुनाफ़ा और धन का लाभ",
+    ("Jupiter", 4): "धन की हानि और व्यय",
+    ("Jupiter", 5): "सुख, संतान का जन्म और आनंद",
+    ("Jupiter", 6): "शोक और दुर्दशा",
+    ("Jupiter", 7): "अच्छा स्वास्थ्य और भाग्य",
+    ("Jupiter", 9): "धन तक पहुँच और पद तथा प्रतिष्ठा खोने का जोखिम",
+    ("Jupiter", 10): "अलगाव, स्वास्थ्य और धन की हानि",
+    ("Jupiter", 11): "मुनाफ़ा और उपक्रमों में सफलता",
+    ("Saturn", 1): "खतरा और धन की हानि",
+    ("Saturn", 2): "दुख और दुर्घटनाएँ",
+    ("Saturn", 4): "व्यय, बीमारी और चिंता",
+    ("Saturn", 5): "शोक और परेशानी",
+    ("Saturn", 6): "सुख और संपत्ति तक पहुँच",
+    ("Saturn", 7): "मानसिक और शारीरिक पीड़ा तथा बड़ा कष्ट",
+    ("Saturn", 9): "धन की हानि, खराब स्वास्थ्य और दुर्भाग्य",   # दुर्भाग्य is on _HI_BANNED: kept literal (ruling)
+    ("Saturn", 10): "धन की हानि",
+    ("Saturn", 11): "क्रूरता और धन तक पहुँच",
+    ("nodes", 1): "बीमारी और भय",
+    ("nodes", 2): "धन की हानि, झगड़े और ग़लतफ़हमियाँ",
+    ("nodes", 4): "बीमारी, खतरा और दुख",
+    ("nodes", 5): "आर्थिक हानि और चिंता",
+    ("nodes", 6): "आनंद और सुख",
+    ("nodes", 7): "हानि और भय",
+    ("nodes", 9): "झगड़े, मानसिक चिंता और हानि",
+    ("nodes", 10): "शत्रुता",
+    ("nodes", 11): "सुख और धन की प्राप्ति",
+}
+_HI_FRAME_TAIL = "यह ग्रंथ पूरे भाव के लिए एक ही फल देता है, हर क्षेत्र के लिए अलग नहीं।"
+_HI_MIXED = ("शास्त्रीय गोचर तालिका इस स्थिति को {v} गिनती है, पर उसी ग्रंथ का इसके लिए बताया गया फल दोनों ओर संकेत करता है; "
+             "यह पृष्ठ दोनों में सामंजस्य नहीं बिठाता।")
 _HI_H3_CLASS = "font-marcellus text-xl text-bhagya-ink mt-4 mb-1"
 _HI_H4_CLASS = "font-semibold text-bhagya-ink mt-4 mb-1"
 
@@ -287,6 +333,31 @@ def _hi_area_paragraph(moon: str, o: dict, houses: tuple) -> str:
     return " ".join(placed + rated)
 
 
+def _hi_raman_frame(kind: str, house: int) -> str:
+    """`kind` is Saturn, Jupiter or "nodes". The Hindi gloss is dropped (subset rule); a missing (kind, house) is a
+    KeyError, never an empty quote. Never names which node, and adds no reading: the quote is the classical text's."""
+    quote = _HI_RAMAN[(kind, house)]
+    if kind == "nodes":
+        frame = f'शास्त्रीय ग्रंथ में राहु और केतु की एक ही सूची {HI["house"]} {house} के लिए "{quote}" बताती है। {_HI_FRAME_TAIL}'
+    else:
+        frame = f'शास्त्रीय ग्रंथ में {HI["house"]} {house} {HI["in"]} {HI[kind]} का फल "{quote}" बताया गया है। {_HI_FRAME_TAIL}'
+    if (kind, house) in _RAMAN_MIXED:
+        frame += " " + _HI_MIXED.format(v=HI[_verdict(house, _FRAME_FAV[kind])])
+    return frame
+
+
+def _hi_raman_frames(o: dict, houses: tuple) -> list[str]:
+    """One frame per (planet, house) placed in the area's houses, in the page's planet order, the same selection as the
+    English `_raman_frames`. Saturn in the 10th for two windows is ONE frame."""
+    only, out, nodes = set(houses), [], 0
+    for name, stretches, _ in _planets(o):
+        for house in _groups(stretches, only):
+            nodes += name in ("Rahu", "Ketu")
+            out.append(_hi_raman_frame("nodes" if name in ("Rahu", "Ketu") else name, house))
+    assert nodes <= 1, "both nodes in one block: the frame would have to say which is which"
+    return out
+
+
 def _hi_fold(i: int) -> str:
     moon = ZODIAC[i]
     o = _oracle(moon)
@@ -297,6 +368,8 @@ def _hi_fold(i: int) -> str:
     for label, houses in _AUDITOR_AREAS:
         out.append(f'      <h4 class="{_HI_H4_CLASS}">{_hi_area_heading(label, houses)}</h4>')
         out.append(f"      <p>{_hi_area_paragraph(moon, o, houses)}</p>")
+        # AFTER the first <p>, never inside it: the strict first-paragraph parser (`_hi_parse_area`) would raise
+        out.extend(f"      <p>{frame}</p>" for frame in _hi_raman_frames(o, houses))
     out.append("    </details>")
     return "\n".join(out)
 
@@ -325,7 +398,7 @@ def _hi_areas_html() -> str:
 
 def _hi_intro_html() -> str:
     return (f'    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">{_HI_H2}</h2>\n\n'
-            + "\n\n".join(f"    <p>{p}</p>" for p in _HI_INTRO))
+            + "\n\n".join(f"    <p>{p}</p>" for p in (*_HI_INTRO, _HI_RK_DECL)))
 
 
 def _main() -> None:
@@ -616,6 +689,13 @@ _BRAND = "शुभ भाग्य"  # the site's own name (Shubh Bhagya) conta
 
 def test_hindi_wording_no_luck_remedy_career_or_auspiciousness_stem(client):
     text = _hindi_text(_hi_html(client)).replace(_BRAND, " ")
+    # #1978 (Raman's results): दुर्भाग्य is on _HI_BANNED and is the classical text's own word for Saturn in the 9th (ruling
+    # 2026-12-22: keep it literal, never बदक़िस्मती, never edit the ban list). It may occur ONLY inside those two exact frames:
+    # the word is counted, the frames are counted, and only then are exactly those frames stripped from the text that the
+    # unchanged ban list runs over.
+    saturn_9 = _t_hi_frame("Saturn", 9)
+    assert text.count("दुर्भाग्य") == 2 == text.count(saturn_9), (text.count("दुर्भाग्य"), text.count(saturn_9))
+    text = text.replace(saturn_9, " ")
     for stem in _HI_BANNED:
         hit = re.search(rf"(?<![ऀ-ॿ]){stem}", text)
         assert not hit, f"banned Hindi wording {hit.group(0)!r} near {text[max(0, hit.start() - 30):hit.end() + 30]!r}"
@@ -849,23 +929,114 @@ _HI_AREA_WORDS = re.compile(r"(?<![ऀ-ॿ])(?:व्यवसाय|धन|व�
                             r"माता|पूर्वपुण्य)(?![ऀ-ॿ])")
 
 
+# #1978 (Raman's results in Hindi): typed here a SECOND time from the astro-auditor's ruling (2026-12-22), never read from the
+# emitter's `_HI_RAMAN`. (list, house) -> (the English quote section 2A-quater prints, the ruling's Hindi phrase). Houses 3, 8
+# and 12 are in no area, so they have no entry. `data/` was absent when this was written: the English side is checked against
+# section 2A-quater (`_raman_md`), never against the book.
+_T_HI_RAMAN = {
+    ("Jupiter", 1): ("Travelling and fear, rewards", "यात्रा और भय, पुरस्कार"),
+    ("Jupiter", 2): ("profits and gain of money", "मुनाफ़ा और धन का लाभ"),
+    ("Jupiter", 4): ("loss of money and expenses", "धन की हानि और व्यय"),
+    ("Jupiter", 5): ("happiness, birth of children and pleasure", "सुख, संतान का जन्म और आनंद"),
+    ("Jupiter", 6): ("grief and misery", "शोक और दुर्दशा"),
+    ("Jupiter", 7): ("good health and fortune", "अच्छा स्वास्थ्य और भाग्य"),
+    ("Jupiter", 9): ("access to wealth and risk of losing position and reputation",
+                     "धन तक पहुँच और पद तथा प्रतिष्ठा खोने का जोखिम"),
+    ("Jupiter", 10): ("separation, loss of health and wealth", "अलगाव, स्वास्थ्य और धन की हानि"),
+    ("Jupiter", 11): ("profit and success in undertakings", "मुनाफ़ा और उपक्रमों में सफलता"),
+    ("Saturn", 1): ("Danger and loss of money", "खतरा और धन की हानि"),
+    ("Saturn", 2): ("sorrow and accidents", "दुख और दुर्घटनाएँ"),
+    ("Saturn", 4): ("expenses, sickness and worry", "व्यय, बीमारी और चिंता"),
+    ("Saturn", 5): ("grief and trouble", "शोक और परेशानी"),
+    ("Saturn", 6): ("happiness and access to property", "सुख और संपत्ति तक पहुँच"),
+    ("Saturn", 7): ("mental and physical affliction and great suffering", "मानसिक और शारीरिक पीड़ा तथा बड़ा कष्ट"),
+    ("Saturn", 9): ("loss of money, ill-health and misfortune", "धन की हानि, खराब स्वास्थ्य और दुर्भाग्य"),
+    ("Saturn", 10): ("loss of wealth", "धन की हानि"),
+    ("Saturn", 11): ("cruelty and access to money", "क्रूरता और धन तक पहुँच"),
+    ("nodes", 1): ("Sickness and fear", "बीमारी और भय"),
+    ("nodes", 2): ("loss of wealth, quarrelling and misunderstandings", "धन की हानि, झगड़े और ग़लतफ़हमियाँ"),
+    ("nodes", 4): ("sickness, danger and sorrow", "बीमारी, खतरा और दुख"),
+    ("nodes", 5): ("financial loss and worry", "आर्थिक हानि और चिंता"),
+    ("nodes", 6): ("pleasure and happiness", "आनंद और सुख"),
+    ("nodes", 7): ("loss and fear", "हानि और भय"),
+    ("nodes", 9): ("quarrelling, mental worry and loss", "झगड़े, मानसिक चिंता और हानि"),
+    ("nodes", 10): ("enmity", "शत्रुता"),
+    ("nodes", 11): ("happiness and acquisition of money", "सुख और धन की प्राप्ति"),
+}
+_T_HI_FRAME_TAIL = "यह ग्रंथ पूरे भाव के लिए एक ही फल देता है, हर क्षेत्र के लिए अलग नहीं।"
+_T_HI_MIXED_HEAD, _T_HI_MIXED_TAIL = (
+    "शास्त्रीय गोचर तालिका इस स्थिति को ",
+    " गिनती है, पर उसी ग्रंथ का इसके लिए बताया गया फल दोनों ओर संकेत करता है; यह पृष्ठ दोनों में सामंजस्य नहीं बिठाता।")
+_T_HI_VERDICT = {"अनुकूल": "favourable", "अनुकूल नहीं": "unfavourable"}      # the page's word -> the English verdict
+_T_HI_INTRO_NEW = (
+    "तालिका ग्रह के भाव का आकलन करती है, क्षेत्र का नहीं, और यह आकलन स्वयं किसी घटना का वर्णन नहीं करता।",
+    "जहाँ इन चार ग्रहों में से कोई उस भाव में है, वहाँ हम उस ग्रह के लिए उस भाव में शास्त्रीय ग्रंथ के अपने शब्द भी "
+    "उद्धृत करते हैं, अपनी कोई व्याख्या जोड़े बिना।",
+    "ये उद्धृत फल किसी ग्रह के किसी भाव में होने के बारे में ग्रंथ के सामान्य कथन हैं; ये आपके साथ या उस क्षेत्र में जो "
+    "घटित होता है उसका पूर्वानुमान नहीं हैं।",
+)
+_T_HI_INTRO_OLD_3 = "तालिका ग्रह के भाव का आकलन करती है, क्षेत्र का नहीं, और किसी घटना का वर्णन नहीं करती।"
+_T_RK_DECL = ("यह पृष्ठ राहु और केतु के लिए शास्त्रीय ग्रंथ की एक ही सूची को दोनों के लिए लेता है। एक अन्य ग्रंथ केतु को मंगल की "
+              "तरह पढ़ता है; यहाँ केतु के लिए दिए शब्द केवल पहले ग्रंथ का अनुसरण करते हैं।")
+
+
+def _t_hi_frame(kind: str, house: int) -> str:
+    """The frame sentence WITHOUT its mixed sentence, built here from the typed table (never from the emitter)."""
+    quote = _T_HI_RAMAN[(kind, house)][1]
+    if kind == "nodes":
+        return f'शास्त्रीय ग्रंथ में राहु और केतु की एक ही सूची भाव {house} के लिए "{quote}" बताती है। {_T_HI_FRAME_TAIL}'
+    return f'शास्त्रीय ग्रंथ में भाव {house} में {_HI_KIND_WORD[kind]} का फल "{quote}" बताया गया है। {_T_HI_FRAME_TAIL}'
+
+
+_HI_KIND_WORD = {"Saturn": "शनि", "Jupiter": "गुरु"}
+_HI_KIND_BY_WORD = {v: k for k, v in _HI_KIND_WORD.items()}
+# Strict: a paragraph after a block's first one that is not EXACTLY one of these frames raises.
+_HI_FRAME_RX = re.compile(
+    r'^शास्त्रीय ग्रंथ में (?:भाव (\d+) में (शनि|गुरु) का फल "([^"]*)" बताया गया है|'
+    r'राहु और केतु की एक ही सूची भाव (\d+) के लिए "([^"]*)" बताती है)। ' + re.escape(_T_HI_FRAME_TAIL)
+    + "(?: " + re.escape(_T_HI_MIXED_HEAD) + "(अनुकूल नहीं|अनुकूल)" + re.escape(_T_HI_MIXED_TAIL) + ")?$")
+
+
+def _hi_page_frames(blocks_tail: list[str]) -> list[list[tuple]]:
+    """Each block's tail paragraphs -> (kind, house, Hindi quote, the page's mixed verdict word or None); any paragraph that
+    is not an exact frame raises."""
+    out = []
+    for tail in blocks_tail:
+        frames = []
+        for p in re.findall(r"<p>(.*?)</p>", tail, re.S):
+            text = _plain(p)
+            m = _HI_FRAME_RX.match(text)
+            assert m, f"tail paragraph is not an exact Hindi Raman frame: {text!r}"
+            if m.group(2):
+                frames.append((_HI_KIND_BY_WORD[m.group(2)], int(m.group(1)), m.group(3), m.group(6)))
+            else:
+                frames.append(("nodes", int(m.group(4)), m.group(5), m.group(6)))
+        out.append(frames)
+    return out
+
+
 def _hi_article(html: str) -> str:
     return _main_region(html).split("</article>")[0]
 
 
 def _hi_folds(html: str) -> dict[str, dict]:
-    """Moon sign -> {'h3': text, 'summary': text, 'caveat': text, 'blocks': [(h4, paragraph), ...]} for the 12 folds."""
+    """Moon sign -> {'h3': text, 'summary': text, 'caveat': text, 'blocks': [(h4, first paragraph), ...], 'frames': [six
+    lists of Raman frames]} for the 12 folds. #1978 (Raman's results): each block is h4, ONE first <p>, then bare frame
+    <p>s; a stray <p> that is not an exact frame raises, as does anything outside the caveat and the blocks."""
     out = {}
     for attrs, h3, summary, body in _HI_FOLD.findall(_hi_article(html)):
         caveat = re.match(r'\s*<p class="[^"]*">(.*?)</p>', body, re.S)
         assert caveat, h3
-        pairs = re.findall(r'<h4 class="[^"]*">(.*?)</h4>\s*<p>(.*?)</p>', body, re.S)
-        rest = re.sub(r'<h4 class="[^"]*">.*?</h4>\s*<p>.*?</p>', "", body[caveat.end():], flags=re.S)
-        assert not rest.strip(), f"{h3}: markup in the fold that is neither the caveat nor an h4 + p pair: {rest[:80]!r}"
+        rest_body = body[caveat.end():]
+        blocks = _BLOCKS_RX.findall(rest_body)
+        rest = _BLOCKS_RX.sub("", rest_body)
+        assert not rest.strip(), f"{h3}: markup in the fold that is neither the caveat nor an h4 + p block: {rest[:80]!r}"
+        pairs = [(h, p) for h, p, _ in blocks]
+        frames = _hi_page_frames([tail for _, _, tail in blocks])
         sign = next((z for z in ZODIAC if h3 == f"{_hindi_name(z)} {HI['rashi']}"), None)
         assert sign and sign not in out, (h3, sign)
         out[sign] = {"attrs": attrs, "h3": h3, "summary": summary, "caveat": _plain(caveat.group(1)),
-                     "blocks": [(_plain(h), _plain(p)) for h, p in pairs]}
+                     "blocks": [(_plain(h), _plain(p)) for h, p in pairs], "frames": frames}
     assert list(out) == ZODIAC, list(out)
     return out
 
@@ -1085,8 +1256,10 @@ def test_hindi_area_gloss_words_are_the_auditors_ruling_in_key_order_and_nothing
 def test_hindi_area_fixed_strings_appear_exactly_as_often_as_they_should(client):
     html = _hi_html(client)
     text = _hindi_text(html)
-    for fixed in (*_HI_INTRO, *_T_KEY_LINES):
+    for fixed in (*_HI_INTRO, _HI_RK_DECL, *_T_KEY_LINES):
         assert text.count(fixed) == 1, (text.count(fixed), fixed)
+    # every frame carries the one-result-for-the-whole-house sentence once: 77 frames (the English page's count)
+    assert text.count(_T_HI_FRAME_TAIL) == 77, text.count(_T_HI_FRAME_TAIL)
     assert text.count(_HI_CAVEAT) == 12
     assert html.count(f">{_HI_H2}</h2>") == 1 and html.count(f">{_HI_SUMMARY}</summary>") == 12
     assert text.count(_T_EMPTY_TRACKS) == 19, "the 'only these four planets' sentence is the nineteen empty blocks, no more"
@@ -1101,10 +1274,24 @@ _HI_AREA_STRINGS.update({line: 1 for line in _T_KEY_LINES})
 _HI_AREA_STRINGS["विवाह और साझेदारी के लिए केवल भाव 7 गिना गया है"] = 1
 
 
+def _hi_frame_strings() -> dict[str, int]:
+    """Every exact Hindi frame sentence (mixed sentence excluded) with the number of blocks that must carry it, from the
+    sky and the typed table. The quotes name area words (धन, भाग्य, स्वास्थ्य ...) because the classical text does; the
+    word list is not loosened, these exact strings are what the stripping removes, each asserted by count."""
+    counts: dict[tuple, int] = {}
+    for moon in ZODIAC:
+        for _, houses in _AUDITOR_AREAS:
+            for planet, groups in _expected_area(moon, houses).items():
+                for house, _ in groups:
+                    key = ("nodes" if planet in ("Rahu", "Ketu") else planet, house)
+                    counts[key] = counts.get(key, 0) + 1
+    return {_t_hi_frame(k, h): n for (k, h), n in counts.items()}
+
+
 def _strip_hi_area_strings(text: str) -> str:
     """Remove the exact strings that must name an area or a gloss word (headings, key lines, the Marriage count's
-    opening), each asserted to occur exactly as often as it should first. The word list is NOT loosened."""
-    for string, times in _HI_AREA_STRINGS.items():
+    opening, the Raman frames), each asserted to occur exactly as often as it should first. The word list is NOT loosened."""
+    for string, times in {**_HI_AREA_STRINGS, **_hi_frame_strings()}.items():
         assert text.count(string) == times, (text.count(string), times, string)
         text = text.replace(string, " ")
     return text
@@ -1140,6 +1327,189 @@ def test_no_barred_hindi_wording_in_the_life_area_section(client):
     # the barred forms are caught by the same list when they are present (the list is not vacuous)
     for sample in ("आगे अच्छा होगा।", "सुधार की संभावना", "गुरु अनुकूल के लिए", "आपके भाव 10 में"):
         assert any(re.search(rf"(?<![ऀ-ॿ]){rx}", sample) for rx in _HI_BARRED_AREA), sample
+
+
+# --------------------------------------------------------------------------- #1978: Raman's per-house results, in Hindi
+#
+# As above, nothing here calls an emitter: each test parses the PAGE and compares it with the sky, with the English page,
+# with section 2A-quater (re-read by heading) or with strings typed a second time from the astro-auditor's ruling of
+# 2026-12-22 (`_T_HI_RAMAN`, `_T_HI_INTRO_NEW`, `_T_RK_DECL`). The Hindi is UNREVIEWED by a native reader: every phrase and
+# frame in `_T_HI_RAMAN`, plus the intro sentences and the declaration. Higher doubt (ruling): पुरस्कार, दुर्दशा, अलगाव,
+# "तक पहुँच", मुनाफ़ा beside लाभ, उपक्रमों, बड़ा कष्ट, खराब स्वास्थ्य, आनंद, "अनुकूल नहीं गिनती है".
+
+_T_HI_RULING_BARRED = ("वियोग", "महान", "घोर", "प्रयास", "संकट", "पैसा", "दुश्मनी", "कलह", "मिश्रित", "भविष्यवाणी", "होगा")
+# The ruling's no-precedent words. Whole-word, because the existing UNREVIEWED check is a plain substring test and पद, सुख
+# and जोखिम sit inside longer repo words, so adding them there would go red wrongly.
+UNREVIEWED_FRAME_WORDS = (
+    "भय", "हानि", "खतरा", "दुख", "शोक", "दुर्दशा", "कष्ट", "पीड़ा", "परेशानी", "चिंता", "झगड़े", "ग़लतफ़हमियाँ", "शत्रुता",
+    "अलगाव", "क्रूरता", "दुर्घटनाएँ", "मुनाफ़ा", "आनंद", "संतान", "आर्थिक", "प्राप्ति", "संपत्ति", "पहुँच", "प्रतिष्ठा", "पद",
+    "उपक्रम", "सफलता", "खराब", "पूर्वानुमान", "उद्धृत", "कथन", "सुख", "जोखिम")
+_HI_FRAME_PRECEDENT = ("यात्रा", "पुरस्कार", "व्यय", "बीमारी", "मानसिक", "शारीरिक", "अच्छा", "फल", "ग्रंथ", "सूची",
+                       "सामंजस्य", "संकेत", "मंगल", "तथा")
+_HI_WHOLE = r"(?<![ऀ-ॿ]){}(?![ऀ-ॿ])"
+
+
+def _hi_frame_paragraphs(html: str) -> list[str]:
+    """Every frame paragraph on the page as plain text, in page order (planet frames and nodes frames)."""
+    return [_plain(x) for x in re.findall(r"<p>(शास्त्रीय ग्रंथ में .*?)</p>", _hi_area_segment(html), re.S)]
+
+
+def _hi_segment_paragraphs(html: str) -> list[str]:
+    return [_plain(x) for x in re.findall(r"<p>(.*?)</p>", _hi_area_segment(html), re.S)]
+
+
+def test_hindi_raman_table_equals_vedic_reference_2a_quater_through_the_typed_map(client):
+    quotes = _raman_md()[0]
+    houses = (1, 2, 4, 5, 6, 7, 9, 10, 11)          # 3, 8 and 12 are in no area, so they are never printed
+    assert set(_T_HI_RAMAN) == {(k, h) for k in ("Jupiter", "Saturn", "nodes") for h in houses}
+    for (kind, house), (english, hindi) in _T_HI_RAMAN.items():
+        assert english == quotes[kind][house], (kind, house, english, quotes[kind][house])
+        assert not any(re.search(_HI_WHOLE.format(w), hindi) for w in _T_HI_RULING_BARRED), (kind, house, hindi)
+        assert not re.search(r"[A-Za-z]", hindi), (kind, house, hindi)
+    for kind in ("Jupiter", "Saturn", "nodes"):
+        hindis = [hi for (k, _), (_, hi) in _T_HI_RAMAN.items() if k == kind]
+        assert len(set(hindis)) == len(hindis) == 9, (kind, hindis)
+    # the emitter's typed dict is the ruling: a phrase changed there cannot satisfy both this file and the page
+    assert _HI_RAMAN == {k: hi for k, (_, hi) in _T_HI_RAMAN.items()}
+    # दुर्भाग्य is in exactly one phrase (Saturn 9th), the classical text's word, kept literal
+    assert [k for k, (_, hi) in _T_HI_RAMAN.items() if "दुर्भाग्य" in hi] == [("Saturn", 9)]
+    seen = set()
+    for fold in _hi_folds(_hi_html(client)).values():
+        for frames in fold["frames"]:
+            for kind, house, quote, _ in frames:
+                assert quote == _T_HI_RAMAN[(kind, house)][1], (kind, house, quote)
+                seen.add((kind, house))
+    assert seen == set(_T_HI_RAMAN), sorted(set(_T_HI_RAMAN) - seen)
+
+
+def test_hindi_frames_are_the_english_frames_block_for_block_through_the_typed_map(client):
+    hi = _hi_folds(_hi_html(client))
+    en = _en_page_frames(_page(client, SLUG))
+    assert list(hi) == list(en) == ZODIAC
+    verdict_hi = {v: k for k, v in _T_HI_VERDICT.items()}
+    total = nonempty = 0
+    where: dict[tuple, set[str]] = {}
+    for moon in ZODIAC:
+        assert len(hi[moon]["frames"]) == len(en[moon]) == 6
+        for k, (label, _) in enumerate(_AUDITOR_AREAS):
+            want = []
+            for kind, house, _, quote, mv in en[moon][k]:
+                assert quote == _T_HI_RAMAN[(kind, house)][0], (moon, label, kind, house, quote)
+                want.append((kind, house, _T_HI_RAMAN[(kind, house)][1], verdict_hi[mv] if mv else None))
+            have = hi[moon]["frames"][k]
+            assert have == want, (moon, label, have, want)
+            total += len(have)
+            nonempty += bool(have)
+            for kind, house, *_ in have:
+                where.setdefault((kind, house), set()).add(label)
+            # a frame is its own <p>: the block's first paragraph says nothing of the classical text's own wording
+            assert "ग्रंथ" not in hi[moon]["blocks"][k][1], (moon, label)
+            if label in _AUDITOR_EMPTY and moon in _AUDITOR_EMPTY[label]:
+                assert have == [], (moon, label)
+    assert (total, nonempty) == (77, 53), (total, nonempty)
+    # not filtered to a "relevant" area: the 2nd-house frame under BOTH Money and Family, the 6th under BOTH Career and
+    # Health, for at least one sign each, so this cannot pass vacuously
+    assert any({"Money", "Family"} <= where.get((k, 2), set()) for k in ("Jupiter", "Saturn", "nodes"))
+    assert any({"Career", "Health"} <= where.get((k, 6), set()) for k in ("Jupiter", "Saturn", "nodes"))
+
+
+def test_hindi_mixed_sentence_is_on_exactly_jupiter_1_jupiter_9_saturn_11(client):
+    html = _hi_html(client)
+    want = {(k, h): _T_HI_VERDICT_BY_EN[v] for (k, h), v in _AUDITOR_MIXED.items()}
+    assert want == {("Jupiter", 1): "अनुकूल नहीं", ("Jupiter", 9): "अनुकूल", ("Saturn", 11): "अनुकूल"}
+    n = 0
+    for moon, fold in _hi_folds(html).items():
+        for frames in fold["frames"]:
+            for kind, house, _, word in frames:
+                assert word == want.get((kind, house)), (moon, kind, house, word)
+                n += word is not None
+    assert n == 8, n
+    text = _hindi_text(html)
+    assert text.count("दोनों ओर संकेत करता है") == 8 and text.count("सामंजस्य नहीं बिठाता") == 8
+    assert "मिश्रित" not in text
+
+
+_T_HI_VERDICT_BY_EN = {v: k for k, v in _T_HI_VERDICT.items()}
+
+
+def test_hindi_rahu_ketu_declaration_once_and_ketu_is_never_a_subject(client):
+    html = _hi_html(client)
+    text = _hindi_text(html)
+    # Ketu as the doer, which the classical text never says. Checked first and on the whole page, so it is the regex that
+    # trips on "केतु का फल" and not the frame grammar behind it.
+    assert not re.search(r"केतु (?:देता|देती|लाता|करता|का फल)", text)
+    assert text.count(_T_RK_DECL) == 1 and _hi_segment_paragraphs(html)[5] == _T_RK_DECL
+    assert not re.search(r"रमन|अध्याय|\bBV\b|[A-Za-z]", _T_RK_DECL), "the declaration names no author or book"
+    nodes = re.findall(r"<p>(शास्त्रीय ग्रंथ में राहु और केतु की एक ही सूची.*?)</p>", _hi_area_segment(html), re.S)
+    assert nodes, "no nodes frame on the page: this test would pass vacuously"
+    for p in nodes:
+        p = _plain(p)
+        assert p.count("राहु") == 1 and p.count("केतु") == 1 and "की एक ही सूची" in p, p
+    for p in re.findall(r"<p>(शास्त्रीय ग्रंथ में भाव \d+ में .*?)</p>", _hi_area_segment(html), re.S):
+        assert "राहु" not in p and "केतु" not in p, p
+    # every frame is one or the other, and the page's nodes frames are exactly the typed nodes entries
+    assert len(_hi_frame_paragraphs(html)) == 77
+    assert sum(1 for fold in _hi_folds(html).values() for fr in fold["frames"] for k, *_ in fr if k == "nodes") == len(nodes)
+
+
+def test_hindi_intro_changes_are_the_rulings_exact_sentences(client):
+    html = _hi_html(client)
+    text = _hindi_text(html)
+    assert _T_HI_INTRO_OLD_3 not in text, "the old third intro sentence is replaced, not kept beside the new one"
+    paras = _hi_segment_paragraphs(html)
+    assert paras[:2] == list(_HI_INTRO[:2]) and paras[2:5] == list(_T_HI_INTRO_NEW), paras[:6]
+    for sentence in _T_HI_INTRO_NEW:
+        assert text.count(sentence) == 1 and sentence in paras, sentence
+    assert "पूर्वानुमान नहीं हैं" in paras[4] and "व्याख्या जोड़े बिना" in paras[3]
+    assert len(paras) > 6 and paras[5] == _T_RK_DECL
+
+
+def test_hindi_frames_name_no_author_book_chapter_or_page_and_use_no_barred_word(client):
+    html = _hi_html(client)
+    frames = _hi_frame_paragraphs(html)
+    assert len(frames) == 77
+    intro = _hi_segment_paragraphs(html)[2:6]
+    checked = frames + intro
+
+    def problems(text: str) -> list[str]:
+        found = [w for w in ("रमन", "अध्याय", "पृ.", "Raman") if w in text]
+        found += re.findall(r"[A-Za-z]+", text)
+        found += re.findall(r"पृष्ठ\s*\d+|(?<!यह )पृष्ठ", text)        # "यह पृष्ठ" (this page) is the mixed sentence's own words
+        found += [w for w in _T_HI_RULING_BARRED if re.search(_HI_WHOLE.format(w), text)]
+        return found
+
+    for text in checked:
+        assert not problems(text), (problems(text), text)
+    # the same checks are not vacuous: each barred shape trips them
+    for sample in ("रमन के अनुसार", "अध्याय 12", "BV 12", "पृष्ठ 98", "वियोग", "फल होगा", "भविष्यवाणी"):
+        assert problems(sample), sample
+
+
+def test_hindi_frame_words_are_whole_word_unreviewed_or_the_repos_own(client):
+    strings = _all_hindi_strings()
+    hits = lambda w: sum(1 for v in strings if re.search(_HI_WHOLE.format(w), v))  # noqa: E731
+    for w in _HI_FRAME_PRECEDENT:
+        assert hits(w) >= 1, f"{w!r} no longer has a precedent in i18n: move it to UNREVIEWED_FRAME_WORDS"
+    for w in UNREVIEWED_FRAME_WORDS:
+        assert hits(w) == 0, f"{w!r} now has a whole-word precedent in i18n: move it to _HI_FRAME_PRECEDENT"
+    # and each unreviewed word is actually on the page, in the new frames or intro, so the list names real wording
+    html = _hi_html(client)
+    new_text = " ".join(_hi_frame_paragraphs(html) + _hi_segment_paragraphs(html)[2:6])
+    for w in UNREVIEWED_FRAME_WORDS:
+        assert w in new_text, w
+
+
+def test_hindi_json_ld_date_modified_is_not_older_than_the_sitemap_lastmod(client):
+    html = _hi_html(client)
+    article = _hi_ld(html, "Article")[0]
+    xml = client.get("/sitemap.xml").text
+    lastmods = {re.search(r"<loc>([^<]*)</loc>", b).group(1): re.search(r"<lastmod>([^<]*)</lastmod>", b).group(1)
+                for b in re.findall(r"<url>(.*?)</url>", xml, re.S) if re.search(rf"<loc>[^<]*{re.escape(EN_PATH)}</loc>", b)}
+    assert len(lastmods) == 2 and len(set(lastmods.values())) == 1, lastmods
+    stamp = next(iter(lastmods.values()))
+    # ISO dates compare as strings. A Hindi stamp that lags the shared sitemap stamp claims the page is older than we say.
+    assert article["dateModified"] >= stamp, (article["dateModified"], stamp)
+    assert article["datePublished"] <= article["dateModified"]
 
 
 if __name__ == "__main__":
