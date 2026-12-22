@@ -10,6 +10,7 @@ hands `messages` to providers.chat() and gets back text.
 
 from __future__ import annotations
 
+import functools
 import logging
 import re
 import threading
@@ -17,7 +18,7 @@ import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, replace
-from datetime import date as _date, datetime
+from datetime import date as _date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -1038,6 +1039,75 @@ _HOUSE_ORD = {1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th", 6: "6th",
               7: "7th", 8: "8th", 9: "9th", 10: "10th", 11: "11th", 12: "12th"}
 
 
+@functools.lru_cache(maxsize=8)
+def _previous_day_transit(moment: datetime, lagna_rashi: str) -> "TransitSnapshot | None":
+    """The same snapshot one day earlier (same pinned clock time). None on any error.
+
+    Cached by moment: the twelve rashis of one day share it.
+    """
+    try:
+        from types import SimpleNamespace
+
+        from astro_ai.chart import compute_transit_snapshot
+        return compute_transit_snapshot(SimpleNamespace(lagna_rashi=lagna_rashi),
+                                        when=moment - timedelta(days=1))
+    except Exception:  # noqa: BLE001 - a missing comparison must not fail the call
+        return None
+
+
+def _day_change_block(rashi_index: int, transit: "TransitSnapshot") -> str:
+    """WHAT CHANGED SINCE YESTERDAY for one rashi, as prompt text. "" if unavailable.
+
+    Why (owner, 2026-12-22: "daily I get similar rashifal"): the gochara block
+    is dominated by the slow grahas, so for Aries on 15-21 Dec 2026 the per-area
+    counts, the tone and the remedy were IDENTICAL for seven days running; only
+    the Moon moved, every two or three days. The model was handed the same facts
+    daily and asked to sound different, so it re-worded one reading. This block
+    tells it which verdicts actually moved overnight -- the same Raman table
+    (vedic_reference.md §2A), applied to yesterday's positions -- so the reading
+    leads with the change and treats the unchanged weather as already known.
+    It asserts nothing new: every line is a verdict the gochara block already
+    gives, compared across two days.
+    """
+    try:
+        prev = _previous_day_transit(transit.moment, transit.natal_lagna_rashi)
+        if prev is None:
+            return ""
+        now_g = {e["planet"]: e for e in gochara_for_rashi(rashi_index, transit)}
+        old_g = {e["planet"]: e for e in gochara_for_rashi(rashi_index, prev)}
+        if not now_g or not old_g:
+            return ""
+        moved = []
+        for planet, e in now_g.items():
+            o = old_g.get(planet)
+            # A house change with the SAME verdict (Sun 8th -> 9th, both
+            # challenging) changes nothing the reading may say: not a lead.
+            if o and o["house"] != e["house"] and o["verdict"] != e["verdict"]:
+                moved.append(
+                    f"{planet}: {_HOUSE_ORD[o['house']]} ({o['verdict']}) yesterday, "
+                    f"{_HOUSE_ORD[e['house']]} ({e['verdict']}) today")
+        now_a = {a["area"]: a for a in (chart_area_ratings(rashi_index, transit) or [])}
+        old_a = {a["area"]: a for a in (chart_area_ratings(rashi_index, prev) or [])}
+        areas = [f"{k} {old_a[k]['favourable']}/{old_a[k]['total']} -> "
+                 f"{a['favourable']}/{a['total']}"
+                 for k, a in now_a.items()
+                 if k in old_a and old_a[k]["favourable"] != a["favourable"]]
+    except Exception:  # noqa: BLE001 - a missing comparison must not fail the call
+        return ""
+    if moved:
+        head = ("- WHAT CHANGED SINCE YESTERDAY (this reader read yesterday's reading; "
+                "LEAD with this change, and mention the unchanged weather briefly at most):\n"
+                + "".join(f"  {m}\n" for m in moved))
+        if areas:
+            head += f"  Per-area counts that moved: {', '.join(areas)}.\n"
+        return head
+    return ("- WHAT CHANGED SINCE YESTERDAY: no graha's verdict changed overnight, so every "
+            "verdict above is the same as yesterday's and this reader has already been "
+            "told it. Do NOT re-tell it. Build today's reading on what IS new today: the "
+            "weekday and the lunar day in TODAY'S SKY SIGNALS, and give it a different "
+            "lead from yesterday's.\n")
+
+
 def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
     """The day's ACTUAL verdict for one rashi, as prompt text. "" if unavailable.
 
@@ -1145,6 +1215,7 @@ def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
         f"{areas_line}"
         f"{lines_block}"
         f"{remedy_line}"
+        f"{_day_change_block(rashi_index, transit)}"
         f"- {tone}\n"
         f"Do not name any planet in your prose — describe the qualities, as the "
         f"system prompt requires. This block tells you WHAT IS TRUE, not what to "
