@@ -1,0 +1,87 @@
+{# lastmod: 2026-12-22 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Drik Panchang (New Delhi, geoname-id 1261481, IST) lists Sarva Pitru Amavasya on Wednesday 29 September 2027, re-fetched
+   2026-12-22 by frontend-engineer (curl with a browser User-Agent, since a bare curl is refused with 403, into an empty temp directory,
+   parsed with python3 -I, treated as untrusted data):
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=9 (HTTP 200) prints "Sarva
+   Pitru Amavasya September 29, 2027, Wednesday Ashwina, Krishna Amavasya" and "Navratri Begins September 30, 2027, Thursday Ashwina,
+   Shukla Pratipada". The day pages /panchang/day-panchang.html?geoname-id=1261481&date=DD/09/2027 (HTTP 200): 29/09 prints sunrise
+   06:13 AM, "Tithi Chaturdashi upto 10:54 AM" and then Amavasya, lists Sarva Pitru Amavasya, Darsha Amavasya and Anvadhan, and the
+   month as "Ashwina - Purnimanta" and "Bhadrapada - Amanta"; 30/09 prints "Tithi Amavasya upto 08:05 AM" and then Pratipada upto
+   05:34 AM on 1 October, and lists "Ashwina Amavasya" and Ghatasthapana. Drik's OWN festival rule page 404s at the URLs guessed, so
+   Drik's rule for placing the day on Wednesday was NOT read and this page claims none: it prints only that Drik lists Sarva Pitru
+   Amavasya on Wednesday.
+   Computed here (chart._tithi_at, Lahiri, 0-based index 28 Chaturdashi, 29 Amavasya; chart._sunrise_sunset, New Delhi 28.6139 N
+   77.2090 E), bisected to 1 s: the Amavasya begins Wed 2027-09-29 10:55:41 IST and ends Thu 2027-09-30 08:06:06 IST (21.17 h); New
+   Delhi sunrises Wed 06:12:37 (tithi Chaturdashi) and Thu 06:13:08 (tithi Amavasya). EXACTLY ONE New Delhi sunrise, Thursday's, is
+   inside the Amavasya. The margins are wide: Wednesday's sunrise is 4 h 43 m BEFORE the start, Thursday's is 1 h 53 m before the
+   end. Kolkata, Guwahati and Mumbai agree (Wednesday Chaturdashi, Thursday Amavasya). Drik's end of the Chaturdashi (10:54 AM) and of
+   the Amavasya (08:05 AM) are each about a minute before the site's, so "within about two minutes" holds. intercalary_months(2027)
+   is empty: no Adhik trap.
+   festival_registry slug mahalaya-amavasya dates[2027] = 2027-09-29 (Drik's day); the registry's own copy (note_en, note_hi,
+   significance, observance) and any observance window are wholly UNSOURCED and none of it is reused, tracked in #1764, not edited
+   here. "Mahalaya" appears once on this page, as the site's own list label in the date paragraph, and nowhere else; the slug is exempt.
+   Corpus lines in knowledge/vedic_reference.md: a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; Shukla is
+   tithis 1 to 15 and Krishna 16 to 30, waning L2118-2121; Table 3 rows "14th | 29th | Chaturdasi" L2142 and "-- | 30th | Amavasya
+   (New Moon)" L2144 (the lord is never printed here); the paksha-first naming L2146-2147; the sunrise rule and "a Tithi may span 2
+   civil days" L2379-2381; a tithi can exceed 24 hours L2388; amanta against suklanta L2408-2411 (the corpus word is Suklanta;
+   "purnimanta" is Drik's word, as the page says). The month paragraph's derivation (under the count in which a month ends with the
+   waxing fortnight, the waning fortnight takes the NEXT month's name) is [UNSOURCED-derived] from L2406-2419, kept because it is
+   true and Drik prints both names. "Ashwina" and "Bhadrapada" as MONTHS have no corpus definition, so the month names rest on Drik
+   alone. Mahalaya, Sarva Pitru as a rite, shraddha, tarpan, aparahna, Darsha have 0 word-bounded hits in the 11 knowledge/*.md
+   files; data/ was ABSENT on this runner, so every absence is against knowledge/*.md only.
+   NO clock time of any kind is printed. The page says "the late morning of Wednesday", "early on Thursday morning, a little under two
+   hours after Thursday's sunrise in New Delhi" and "about 21 hours". Wednesday and Thursday are named by weekday only outside the two
+   dated lines. scripts/verify_learn_article_dates.py reads this as a strict article and attributes by line: the Drik line (Sarva
+   Pitru) is read against the registry (29 September), the sunrise-reckoning line against the computed source (30 September). The
+   page prints no date but 29 and 30 September 2027, each in the callout and nowhere else.
+   FORBIDDEN on this page: any clock time, window or muhurat (aparahna, afternoon, noon, midday, any hour); any date but 29 and 30
+   September 2027 and any other year; every rite, offering, person, direction and place (shraddha, tarpan, pind, kusha, sesame, the
+   crow, Brahmins, Gaya, feeding, water, ancestors, the dead, mourning); the Bengal Mahalaya as an event and any Devi or Durga link;
+   "Pitru Paksha" and any "closing" of a fortnight; Navratri, either Pratipada, Ghatasthapana, Darsha Amavasya, Anvadhan, Somavati or
+   Shani Amavasya, Chaturmasa, Ishti; nakshatra, yoga, karana, moonrise; Vikram Samvat; any prescription of which day to keep;
+   auspicious or inauspicious; Rahu, lords, tithi indices; kshaya and vriddhi; school and region; "Drik uses", "Drik follows", "Drik
+   is wrong", "Drik is right", "a calendar that uses another test"; any statement that "Drik's Amavasya is Wednesday"; and the tithi
+   at the sunrise of the day after Thursday (that day is not named at all). #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Drik Panchang (New Delhi) lists Sarva Pitru Amavasya on <strong>Wednesday, 29 September 2027</strong>, in Ashwina, Krishna Amavasya.</p>
+  <p>This site&rsquo;s sunrise reckoning places the Amavasya tithi on <strong>Thursday, 30 September 2027</strong>, in New Delhi.</p>
+  <p>The two dates differ by one day; this page shows which day the sunrise rule gives and does not choose between them.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>This site&rsquo;s festival list files this day as Mahalaya Amavasya (Sarva Pitru); Drik Panchang prints it as Sarva Pitru Amavasya.</p>
+
+<p>This site&rsquo;s <a href="/festivals">festivals page</a> lists the Wednesday, as Drik Panchang does.</p>
+
+<h2>How the day is reckoned</h2>
+
+<p>Amavasya is the thirtieth and last tithi of the waning, Krishna, fortnight, and the classical table labels it the New Moon. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Wednesday&rsquo;s sunrise is Krishna Chaturdashi, the 29th tithi, and at Thursday&rsquo;s sunrise it is Amavasya. So by the sunrise rule, the Amavasya falls on Thursday in New Delhi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Amavasya as beginning in the late morning of Wednesday and ending early on Thursday morning, a little under two hours after Thursday&rsquo;s sunrise in New Delhi, after about 21 hours. These times are computed here, not taken from Drik Panchang; the times Drik Panchang prints for the end of the Chaturdashi and of the Amavasya agree with them to within about two minutes.</p>
+
+<p>The Amavasya spans two civil days, Wednesday and Thursday, so two dates are possible. The sunrise rule gives Thursday and Drik Panchang prints Wednesday. This page does not say why Drik Panchang prints Wednesday and does not choose between the two.</p>
+
+<p>Drik Panchang prints the day as Ashwina, Krishna Amavasya. That is the purnimanta count, in which a month ends with the end of the waxing fortnight, so the waning fortnight takes the next month&rsquo;s name. The amanta count starts a new month just after the Amavasya, so there the Amavasya is the last tithi of the month, which Drik Panchang names Bhadrapada. The day is the same under both counts; only the month&rsquo;s name differs.</p>
+
+<p>This page reads New Delhi only; for another city, use the <a href="/panchang">Panchang</a>.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not describe what is kept on this day, who keeps it, or how it relates to any other day. It does not say which hours of any day suit any rite, and it does not say which of the two days to keep. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The Wednesday date is Drik Panchang&rsquo;s for New Delhi. The Thursday date and the start and end of the Amavasya are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}

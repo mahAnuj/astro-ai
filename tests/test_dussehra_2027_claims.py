@@ -654,15 +654,15 @@ def test_ds_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.related == ("navratri-2027", "diwali-2027", "vivah-muhurat-2027", "onam-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Navratri 2027 (the registry order the festivals card depends on); Pitru Paksha 2027 is now the LAST
-    # article, then Anant Chaturdashi 2027, Rishi Panchami 2027, Hartalika Teej 2027 and Onam 2027, and this one the one
-    # before those. Nothing else in the registry starts with this slug's stem.
+    # Appended after Navratri 2027 (the registry order the festivals card depends on); Sarva Pitru Amavasya 2027 is now the
+    # LAST article, then Pitru Paksha 2027, Anant Chaturdashi 2027, Rishi Panchami 2027, Hartalika Teej 2027 and Onam 2027,
+    # and this one the one before those. Nothing else in the registry starts with this slug's stem.
     assert [x.slug for x in ARTICLES if x.slug.startswith("dussehra")] == [SLUG]
-    assert ARTICLES[-1].slug == "pitru-paksha-2027" and ARTICLES[-2].slug == "anant-chaturdashi-2027"
-    assert ARTICLES[-3].slug == "rishi-panchami-2027" and ARTICLES[-4].slug == "hartalika-teej-2027"
-    assert ARTICLES[-5].slug == "onam-2027" and ARTICLES[-6] is a
-    assert ARTICLES[-7].slug == "navratri-2027"
-    assert len(ARTICLES) == 105
+    assert ARTICLES[-1].slug == "mahalaya-amavasya-2027" and ARTICLES[-2].slug == "pitru-paksha-2027"
+    assert ARTICLES[-3].slug == "anant-chaturdashi-2027" and ARTICLES[-4].slug == "rishi-panchami-2027"
+    assert ARTICLES[-5].slug == "hartalika-teej-2027" and ARTICLES[-6].slug == "onam-2027"
+    assert ARTICLES[-7] is a and ARTICLES[-8].slug == "navratri-2027"
+    assert len(ARTICLES) == 106
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "dussehra")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")

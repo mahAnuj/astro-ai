@@ -827,17 +827,19 @@ def test_pp_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     # NOT the pitru-dosh pages (a "dosh" card would imply a claim the page does not make) and NOT vivah-muhurat-2027: the
     # related cards are the registry's own, each a page that exists.
-    assert a.related == ("anant-chaturdashi-2027", "rishi-panchami-2027", "navratri-2027")
+    assert a.related == ("anant-chaturdashi-2027", "rishi-panchami-2027", "navratri-2027", "mahalaya-amavasya-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert not [s for s in a.related if s.startswith("pitru-dosh") or s.startswith("vivah")]
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Anant Chaturdashi 2027 as the LAST article (the registry order the festivals card depends on). The
+    # Appended after Anant Chaturdashi 2027 (the registry order the festivals card depends on); Sarva Pitru Amavasya 2027 is
+    # now the LAST article and this one the article before it. The
     # pitru-dosh pages also start with "pitru", so the stem is "pitru-paksha", and nothing else starts with it.
     assert [x.slug for x in ARTICLES if x.slug.startswith("pitru-paksha")] == [SLUG]
     assert {SLUG, "pitru-dosh", "pitru-dosh-remedies"} <= {x.slug for x in ARTICLES if x.slug.startswith("pitru")}
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "anant-chaturdashi-2027" and ARTICLES[-3].slug == "rishi-panchami-2027"
-    assert ARTICLES[-4].slug == "hartalika-teej-2027"
-    assert len(ARTICLES) == 105
+    assert ARTICLES[-1].slug == "mahalaya-amavasya-2027" and ARTICLES[-2] is a
+    assert ARTICLES[-3].slug == "anant-chaturdashi-2027" and ARTICLES[-4].slug == "rishi-panchami-2027"
+    assert ARTICLES[-5].slug == "hartalika-teej-2027"
+    assert len(ARTICLES) == 106
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "pitru-paksha")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
@@ -999,8 +1001,9 @@ def test_pp_anant_chaturdashi_links_here_and_the_edge_reaches_the_sitemap_index_
     r = client.get("/festivals")
     assert r.status_code == 200 and f"/learn/{SLUG}/" in r.text and "2027-09-16" in r.text
     # The homepage "Coming up" strip uses the same helper. MEASURED, not guessed (2026-12-21): from 1 August 2027 the order
-    # is (date, priority, slug); Anant Chaturdashi (2027-09-14) is the EIGHTH, this page (2027-09-16) the NINTH, and
-    # Navratri (2027-09-30) moves to the tenth place. The eight-slug strip is therefore UNCHANGED by this page.
+    # is (date, priority, slug); Anant Chaturdashi (2027-09-14) is the EIGHTH, this page (2027-09-16) the NINTH, Sarva Pitru
+    # Amavasya (2027-09-29, the registry's day) the TENTH, and Navratri (2027-09-30) the ELEVENTH (re-measured 2026-12-22 when
+    # that page landed). The eight- and nine-slug strips are therefore UNCHANGED by this page.
     strip8 = [art.slug for _d, _f, art in next_with_articles(date(2027, 8, 1), 8)]
     assert strip8 == ["nag-panchami-2027", "raksha-bandhan-2027", "krishna-janmashtami-2027", "hartalika-teej-2027",
                       "ganesh-chaturthi-2027", "rishi-panchami-2027", "onam-2027", "anant-chaturdashi-2027"]
@@ -1008,7 +1011,7 @@ def test_pp_anant_chaturdashi_links_here_and_the_edge_reaches_the_sitemap_index_
     strip9 = [art.slug for _d, _f, art in next_with_articles(date(2027, 8, 1), 9)]
     assert strip9 == strip8 + [SLUG]
     strip10 = [art.slug for _d, _f, art in next_with_articles(date(2027, 8, 1), 10)]
-    assert strip10 == strip9 + ["navratri-2027"]
+    assert strip10 == strip9 + ["mahalaya-amavasya-2027"]
     # A SHADOW, recorded and pinned (#1764): `learn_article_for` matches by slug prefix only, so once 2027's Pitru Paksha has
     # passed the card carries the 2028 date (4 September 2028) and still links THIS page, which carries 2027 only. A change
     # to the shadow is a red test, not a silent one.

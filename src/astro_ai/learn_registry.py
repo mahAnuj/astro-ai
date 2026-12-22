@@ -4073,7 +4073,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/pitru-paksha-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("anant-chaturdashi-2027", "rishi-panchami-2027", "navratri-2027"),
+        related=("anant-chaturdashi-2027", "rishi-panchami-2027", "navratri-2027", "mahalaya-amavasya-2027"),
         faqs=(
             {
                 "q": "When is Pitru Paksha in 2027?",
@@ -4086,6 +4086,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It does not describe the fortnight, the rites kept in it, who they are for, how long it lasts, how its days are assigned, or its closing day, and it gives no clock time and no time window for any rite, because this site has no sourced statement of any of these. The date is Drik Panchang's for New Delhi, and the Pratipada start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="mahalaya-amavasya-2027",
+        title="Sarva Pitru Amavasya 2027: Two Dates and How They Are Reckoned",
+        summary="Drik Panchang (New Delhi) lists Sarva Pitru Amavasya on Wednesday, 29 September 2027; this site's sunrise reckoning places the Amavasya tithi on Thursday, 30 September 2027, in New Delhi. This page states both dates and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Sarva Pitru Amavasya 2027: 29 or 30 September",
+        seo_description="Sarva Pitru Amavasya 2027: Drik Panchang lists Wednesday, 29 September; the sunrise rule in New Delhi gives Thursday, 30 September. Why they differ.",
+        category="Life Questions",
+        hero_image="/static/learn/mahalaya-amavasya-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("pitru-paksha-2027", "anant-chaturdashi-2027", "rishi-panchami-2027"),
+        faqs=(
+            {
+                "q": "When is Sarva Pitru Amavasya in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Sarva Pitru Amavasya on Wednesday, 29 September 2027, in Ashwina, Krishna Amavasya. This site's sunrise reckoning places the Amavasya tithi on Thursday, 30 September 2027, in New Delhi. The two dates differ by one day, and this page shows which day the sunrise rule gives and does not choose between them.",
+            },
+            {
+                "q": "Why do the two dates differ for Sarva Pitru Amavasya 2027?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By this site's ephemeris the Amavasya begins in the late morning of Wednesday and ends early on Thursday morning, a little under two hours after Thursday's sunrise in New Delhi, after about 21 hours (computed here, not taken from Drik Panchang). The tithi at Wednesday's sunrise is Krishna Chaturdashi and at Thursday's sunrise it is Amavasya, so the sunrise rule gives Thursday and Drik Panchang prints Wednesday. This page does not say why Drik Panchang prints Wednesday and does not choose between the two.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not describe what is kept on this day, who keeps it, or how it relates to any other day, and it gives no clock time and no time window for any rite, and does not say which of the two days to keep, because this site has no sourced statement of any of these. The Wednesday date is Drik Panchang's for New Delhi; the Thursday date and the start and end of the Amavasya are this site's own computation, given in words.",
             },
         ),
         llm_summary="",
