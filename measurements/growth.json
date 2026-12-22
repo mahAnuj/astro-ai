@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-22T04:59:55Z",
+ "generated_at": "2026-12-22T11:22:18Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-22",
  "today": {
-  "growth": 7,
+  "growth": 9,
   "other": 0,
   "exempt": 0,
   "share": 1.0
  },
  "this_week": {
-  "growth": 16,
+  "growth": 18,
   "other": 3,
   "exempt": 0,
-  "share": 0.842
+  "share": 0.857
  },
  "this_month": {
-  "growth": 95,
+  "growth": 97,
   "other": 122,
   "exempt": 19,
-  "share": 0.438
+  "share": 0.443
  },
  "must_pick_growth": false,
  "days": [
@@ -116,7 +116,7 @@
   },
   {
    "date": "2026-12-22",
-   "growth": 7,
+   "growth": 9,
    "other": 0,
    "exempt": 0,
    "share": 1.0
@@ -124,19 +124,41 @@
  ],
  "cycles": [
   {
+   "run": 51027751587,
+   "started": "2026-12-22T09:56:00Z",
+   "issue": 2073,
+   "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2080,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 50976868589,
+   "started": "2026-12-22T04:59:45Z",
+   "issue": 2073,
+   "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2077,
+   "agents": {
+    "qa": 2
+   }
+  },
+  {
    "run": 50965536297,
    "started": "2026-12-22T03:42:55Z",
    "issue": 2073,
    "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2077,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 2,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 50957406424,
@@ -144,11 +166,9 @@
    "issue": 1978,
    "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2072,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 50942295100,
@@ -156,7 +176,7 @@
    "issue": 1978,
    "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2072,
    "agents": null
   },
@@ -551,26 +571,6 @@
    "outcome": "shipped",
    "pr": 2010,
    "agents": null
-  },
-  {
-   "run": 50544522688,
-   "started": "2026-12-19T21:54:26Z",
-   "issue": 1133,
-   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
-   "class": "exempt",
-   "outcome": "shipped",
-   "pr": 2010,
-   "agents": null
-  },
-  {
-   "run": 50526626025,
-   "started": "2026-12-19T18:56:50Z",
-   "issue": 1794,
-   "title": "QA follow-up: minor items from PR #1792",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2008,
-   "agents": null
   }
  ],
  "goals": {
@@ -964,15 +964,15 @@
   "ga4_sessions_28d": 1294,
   "objective_top5": 1,
   "growth_share_today": 1.0,
-  "growth_share_week": 0.842,
-  "growth_share_month": 0.438
+  "growth_share_week": 0.857,
+  "growth_share_month": 0.443
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-22",
    "progress": 1.0,
-   "detail": "7 of 7 cycles on growth, target 60%",
+   "detail": "9 of 9 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -989,7 +989,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.842,
+     "current": 0.857,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
