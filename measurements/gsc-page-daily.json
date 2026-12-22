@@ -7,28 +7,21 @@
     "date"
   ],
   "window": [
-    "2026-11-21",
-    "2026-12-18"
+    "2026-11-22",
+    "2026-12-19"
   ],
   "note": "a day with no row had no impressions or its data was withheld by Google; it is NOT a measured zero and is not zero-filled. Window excludes the last 3 days \u2014 GSC data is not final before that",
-  "total_impressions": 47152,
-  "rows_impressions": 47297,
+  "total_impressions": 47818,
+  "rows_impressions": 47968,
   "coverage_pct": 100,
-  "coverage_note": "rows account for 100% of the property's 47152 impressions",
+  "coverage_note": "rows account for 100% of the property's 47818 impressions",
   "truncated": false,
   "watchlist": null,
   "unmatched_pages": [],
-  "emitted_pages": 151,
-  "emitted_impressions": 47297,
+  "emitted_pages": 158,
+  "emitted_impressions": 47968,
   "pages": {
     "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 79,
-        "clicks": 1,
-        "ctr": 0.0127,
-        "position": 5.9
-      },
       {
         "date": "2026-11-22",
         "impressions": 84,
@@ -217,16 +210,16 @@
         "clicks": 5,
         "ctr": 0.0236,
         "position": 7.6
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 211,
+        "clicks": 1,
+        "ctr": 0.0047,
+        "position": 8.4
       }
     ],
     "https://shubhagya.com/learn/gochar-2026-planetary-transits/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 151,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.7
-      },
       {
         "date": "2026-11-22",
         "impressions": 133,
@@ -415,16 +408,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 3.2
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 87,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3.7
       }
     ],
     "https://shubhagya.com/learn/jupiter-in-10th-house-career/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 83,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.7
-      },
       {
         "date": "2026-11-22",
         "impressions": 96,
@@ -613,6 +606,13 @@
         "clicks": 0,
         "ctr": 0,
         "position": 7.2
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 75,
+        "clicks": 3,
+        "ctr": 0.04,
+        "position": 7.7
       }
     ],
     "https://shubhagya.com/hi/rashifal": [
@@ -804,16 +804,16 @@
         "clicks": 1,
         "ctr": 0.0038,
         "position": 29.9
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 325,
+        "clicks": 7,
+        "ctr": 0.0215,
+        "position": 29.2
       }
     ],
     "https://shubhagya.com/learn/planets-in-7th-house-marriage/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 59,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
       {
         "date": "2026-11-22",
         "impressions": 61,
@@ -1002,16 +1002,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6.0
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 86,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
       }
     ],
     "https://shubhagya.com/learn/sade-sati/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 69,
-        "clicks": 2,
-        "ctr": 0.029,
-        "position": 8.2
-      },
       {
         "date": "2026-11-22",
         "impressions": 60,
@@ -1200,16 +1200,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 23.9
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 19.9
       }
     ],
     "https://shubhagya.com/learn/debilitated-sun-career/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 63,
-        "clicks": 1,
-        "ctr": 0.0159,
-        "position": 5.7
-      },
       {
         "date": "2026-11-22",
         "impressions": 83,
@@ -1398,16 +1398,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6.9
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 80,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.5
       }
     ],
     "https://shubhagya.com/learn/career-during-sade-sati/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 35,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.7
-      },
       {
         "date": "2026-11-22",
         "impressions": 65,
@@ -1596,16 +1596,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 7.1
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 56,
+        "clicks": 1,
+        "ctr": 0.0179,
+        "position": 4.9
       }
     ],
     "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 56,
-        "clicks": 3,
-        "ctr": 0.0536,
-        "position": 7.8
-      },
       {
         "date": "2026-11-22",
         "impressions": 67,
@@ -1794,16 +1794,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 5.9
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 67,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.5
       }
     ],
     "https://shubhagya.com/muhurat/griha-pravesh": [
-      {
-        "date": "2026-11-21",
-        "impressions": 33,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
       {
         "date": "2026-11-22",
         "impressions": 50,
@@ -1992,16 +1992,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 12.8
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 16,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.3
       }
     ],
     "https://shubhagya.com/learn/saturn-in-10th-house-career/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 36,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.5
-      },
       {
         "date": "2026-11-22",
         "impressions": 24,
@@ -2190,16 +2190,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6.3
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 55,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.6
       }
     ],
     "https://shubhagya.com/learn/panch-mahapurush-yoga/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 38,
-        "clicks": 1,
-        "ctr": 0.0263,
-        "position": 6.7
-      },
       {
         "date": "2026-11-22",
         "impressions": 40,
@@ -2388,214 +2388,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 9
-      }
-    ],
-    "https://shubhagya.com/learn/rahu-mahadasha-career-problems/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 55,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.6
       },
       {
-        "date": "2026-11-22",
-        "impressions": 41,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-11-23",
-        "impressions": 35,
-        "clicks": 1,
-        "ctr": 0.0286,
-        "position": 5.7
-      },
-      {
-        "date": "2026-11-24",
-        "impressions": 49,
-        "clicks": 1,
-        "ctr": 0.0204,
-        "position": 4.8
-      },
-      {
-        "date": "2026-11-25",
-        "impressions": 56,
-        "clicks": 1,
-        "ctr": 0.0179,
-        "position": 6.5
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 36,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.2
-      },
-      {
-        "date": "2026-11-27",
-        "impressions": 44,
-        "clicks": 2,
-        "ctr": 0.0455,
-        "position": 5.0
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 34,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.1
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 48,
-        "clicks": 1,
-        "ctr": 0.0208,
-        "position": 6.2
-      },
-      {
-        "date": "2026-11-30",
-        "impressions": 42,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.6
-      },
-      {
-        "date": "2026-12-01",
-        "impressions": 60,
-        "clicks": 1,
-        "ctr": 0.0167,
-        "position": 6.3
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 37,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.1
-      },
-      {
-        "date": "2026-12-03",
-        "impressions": 35,
-        "clicks": 1,
-        "ctr": 0.0286,
-        "position": 7.1
-      },
-      {
-        "date": "2026-12-04",
-        "impressions": 47,
-        "clicks": 1,
-        "ctr": 0.0213,
-        "position": 6.8
-      },
-      {
-        "date": "2026-12-05",
-        "impressions": 42,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.5
-      },
-      {
-        "date": "2026-12-06",
-        "impressions": 33,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.1
-      },
-      {
-        "date": "2026-12-07",
-        "impressions": 37,
-        "clicks": 1,
-        "ctr": 0.027,
-        "position": 5.0
-      },
-      {
-        "date": "2026-12-08",
+        "date": "2026-12-19",
         "impressions": 54,
-        "clicks": 1,
-        "ctr": 0.0185,
-        "position": 5.3
-      },
-      {
-        "date": "2026-12-09",
-        "impressions": 59,
         "clicks": 0,
         "ctr": 0,
-        "position": 6.0
-      },
-      {
-        "date": "2026-12-10",
-        "impressions": 53,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.3
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 39,
-        "clicks": 1,
-        "ctr": 0.0256,
-        "position": 5.9
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 34,
-        "clicks": 2,
-        "ctr": 0.0588,
-        "position": 5.8
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 37,
-        "clicks": 2,
-        "ctr": 0.0541,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 46,
-        "clicks": 1,
-        "ctr": 0.0217,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 39,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.3
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 38,
-        "clicks": 1,
-        "ctr": 0.0263,
-        "position": 6.8
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 32,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.8
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 28,
-        "clicks": 2,
-        "ctr": 0.0714,
-        "position": 5.9
+        "position": 7.5
       }
     ],
     "https://shubhagya.com/learn/marriage-mahadasha-timing/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 47,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.7
-      },
       {
         "date": "2026-11-22",
         "impressions": 54,
@@ -2784,16 +2586,214 @@
         "clicks": 0,
         "ctr": 0,
         "position": 5.9
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 34,
+        "clicks": 2,
+        "ctr": 0.0588,
+        "position": 6.6
+      }
+    ],
+    "https://shubhagya.com/learn/rahu-mahadasha-career-problems/": [
+      {
+        "date": "2026-11-22",
+        "impressions": 41,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-11-23",
+        "impressions": 35,
+        "clicks": 1,
+        "ctr": 0.0286,
+        "position": 5.7
+      },
+      {
+        "date": "2026-11-24",
+        "impressions": 49,
+        "clicks": 1,
+        "ctr": 0.0204,
+        "position": 4.8
+      },
+      {
+        "date": "2026-11-25",
+        "impressions": 56,
+        "clicks": 1,
+        "ctr": 0.0179,
+        "position": 6.5
+      },
+      {
+        "date": "2026-11-26",
+        "impressions": 36,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "date": "2026-11-27",
+        "impressions": 44,
+        "clicks": 2,
+        "ctr": 0.0455,
+        "position": 5.0
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 34,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.1
+      },
+      {
+        "date": "2026-11-29",
+        "impressions": 48,
+        "clicks": 1,
+        "ctr": 0.0208,
+        "position": 6.2
+      },
+      {
+        "date": "2026-11-30",
+        "impressions": 42,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.6
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 60,
+        "clicks": 1,
+        "ctr": 0.0167,
+        "position": 6.3
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 37,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.1
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 35,
+        "clicks": 1,
+        "ctr": 0.0286,
+        "position": 7.1
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 47,
+        "clicks": 1,
+        "ctr": 0.0213,
+        "position": 6.8
+      },
+      {
+        "date": "2026-12-05",
+        "impressions": 42,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.5
+      },
+      {
+        "date": "2026-12-06",
+        "impressions": 33,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.1
+      },
+      {
+        "date": "2026-12-07",
+        "impressions": 37,
+        "clicks": 1,
+        "ctr": 0.027,
+        "position": 5.0
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 54,
+        "clicks": 1,
+        "ctr": 0.0185,
+        "position": 5.3
+      },
+      {
+        "date": "2026-12-09",
+        "impressions": 59,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.0
+      },
+      {
+        "date": "2026-12-10",
+        "impressions": 53,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.3
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 39,
+        "clicks": 1,
+        "ctr": 0.0256,
+        "position": 5.9
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 34,
+        "clicks": 2,
+        "ctr": 0.0588,
+        "position": 5.8
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 37,
+        "clicks": 2,
+        "ctr": 0.0541,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 46,
+        "clicks": 1,
+        "ctr": 0.0217,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 39,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.3
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 38,
+        "clicks": 1,
+        "ctr": 0.0263,
+        "position": 6.8
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 32,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.8
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 28,
+        "clicks": 2,
+        "ctr": 0.0714,
+        "position": 5.9
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 34,
+        "clicks": 1,
+        "ctr": 0.0294,
+        "position": 6.3
       }
     ],
     "https://shubhagya.com/learn/10th-lord-in-6th-house-career/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 27,
-        "clicks": 1,
-        "ctr": 0.037,
-        "position": 7.5
-      },
       {
         "date": "2026-11-22",
         "impressions": 30,
@@ -2982,16 +2982,16 @@
         "clicks": 1,
         "ctr": 0.0227,
         "position": 7.2
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 51,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.6
       }
     ],
     "https://shubhagya.com/learn/sun-mahadasha/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 16,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9.9
-      },
       {
         "date": "2026-11-22",
         "impressions": 21,
@@ -3180,16 +3180,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 7.7
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 21,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.5
       }
     ],
     "https://shubhagya.com/learn/rahu-in-vedic-astrology/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 16,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9
-      },
       {
         "date": "2026-11-22",
         "impressions": 26,
@@ -3378,16 +3378,16 @@
         "clicks": 1,
         "ctr": 0.0667,
         "position": 10.9
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 9.4
       }
     ],
     "https://shubhagya.com/learn/chronic-health-issues-kundli/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 31,
-        "clicks": 1,
-        "ctr": 0.0323,
-        "position": 4.2
-      },
       {
         "date": "2026-11-22",
         "impressions": 17,
@@ -3576,16 +3576,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 49,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.6
       }
     ],
     "https://shubhagya.com/learn/sun-in-10th-house-career/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 21,
-        "clicks": 1,
-        "ctr": 0.0476,
-        "position": 5.0
-      },
       {
         "date": "2026-11-22",
         "impressions": 11,
@@ -3774,16 +3774,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 7.3
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 17,
+        "clicks": 1,
+        "ctr": 0.0588,
+        "position": 6.7
       }
     ],
     "https://shubhagya.com/learn/mercury-remedies/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 23,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.7
-      },
       {
         "date": "2026-11-22",
         "impressions": 23,
@@ -3972,16 +3972,16 @@
         "clicks": 1,
         "ctr": 0.0769,
         "position": 5.4
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 22,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.6
       }
     ],
     "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 27,
-        "clicks": 1,
-        "ctr": 0.037,
-        "position": 6.7
-      },
       {
         "date": "2026-11-22",
         "impressions": 31,
@@ -4170,16 +4170,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6.1
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 1.5
       }
     ],
     "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 18,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.4
-      },
       {
         "date": "2026-11-22",
         "impressions": 23,
@@ -4368,214 +4368,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 10.1
-      }
-    ],
-    "https://shubhagya.com/learn/manglik-dosh/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 29,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.4
       },
       {
-        "date": "2026-11-22",
-        "impressions": 25,
-        "clicks": 1,
-        "ctr": 0.04,
-        "position": 4.5
-      },
-      {
-        "date": "2026-11-23",
-        "impressions": 18,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.9
-      },
-      {
-        "date": "2026-11-24",
-        "impressions": 17,
-        "clicks": 1,
-        "ctr": 0.0588,
-        "position": 5.7
-      },
-      {
-        "date": "2026-11-25",
+        "date": "2026-12-19",
         "impressions": 15,
         "clicks": 0,
         "ctr": 0,
-        "position": 5.5
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 27,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 11.8
-      },
-      {
-        "date": "2026-11-27",
-        "impressions": 14,
-        "clicks": 1,
-        "ctr": 0.0714,
-        "position": 5.6
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 20,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.5
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 21,
-        "clicks": 1,
-        "ctr": 0.0476,
-        "position": 12.2
-      },
-      {
-        "date": "2026-11-30",
-        "impressions": 21,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.6
-      },
-      {
-        "date": "2026-12-01",
-        "impressions": 30,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.3
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 29,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-03",
-        "impressions": 29,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10.4
-      },
-      {
-        "date": "2026-12-04",
-        "impressions": 41,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.0
-      },
-      {
-        "date": "2026-12-05",
-        "impressions": 36,
-        "clicks": 1,
-        "ctr": 0.0278,
-        "position": 10.9
-      },
-      {
-        "date": "2026-12-06",
-        "impressions": 32,
-        "clicks": 1,
-        "ctr": 0.0312,
-        "position": 8.9
-      },
-      {
-        "date": "2026-12-07",
-        "impressions": 22,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.4
-      },
-      {
-        "date": "2026-12-08",
-        "impressions": 31,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.4
-      },
-      {
-        "date": "2026-12-09",
-        "impressions": 18,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "date": "2026-12-10",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3.7
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 10,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.6
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 17,
-        "clicks": 1,
-        "ctr": 0.0588,
-        "position": 7.1
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.6
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 11.2
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 19,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 24.6
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.8
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 28.2
+        "position": 6.5
       }
     ],
     "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 20,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.4
-      },
       {
         "date": "2026-11-22",
         "impressions": 18,
@@ -4764,16 +4566,214 @@
         "clicks": 0,
         "ctr": 0,
         "position": 4.9
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 20,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.5
+      }
+    ],
+    "https://shubhagya.com/learn/manglik-dosh/": [
+      {
+        "date": "2026-11-22",
+        "impressions": 25,
+        "clicks": 1,
+        "ctr": 0.04,
+        "position": 4.5
+      },
+      {
+        "date": "2026-11-23",
+        "impressions": 18,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.9
+      },
+      {
+        "date": "2026-11-24",
+        "impressions": 17,
+        "clicks": 1,
+        "ctr": 0.0588,
+        "position": 5.7
+      },
+      {
+        "date": "2026-11-25",
+        "impressions": 15,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.5
+      },
+      {
+        "date": "2026-11-26",
+        "impressions": 27,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 11.8
+      },
+      {
+        "date": "2026-11-27",
+        "impressions": 14,
+        "clicks": 1,
+        "ctr": 0.0714,
+        "position": 5.6
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 20,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.5
+      },
+      {
+        "date": "2026-11-29",
+        "impressions": 21,
+        "clicks": 1,
+        "ctr": 0.0476,
+        "position": 12.2
+      },
+      {
+        "date": "2026-11-30",
+        "impressions": 21,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.6
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 30,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.3
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 29,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 29,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10.4
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 41,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.0
+      },
+      {
+        "date": "2026-12-05",
+        "impressions": 36,
+        "clicks": 1,
+        "ctr": 0.0278,
+        "position": 10.9
+      },
+      {
+        "date": "2026-12-06",
+        "impressions": 32,
+        "clicks": 1,
+        "ctr": 0.0312,
+        "position": 8.9
+      },
+      {
+        "date": "2026-12-07",
+        "impressions": 22,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.4
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 31,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.4
+      },
+      {
+        "date": "2026-12-09",
+        "impressions": 18,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-12-10",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3.7
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.6
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 17,
+        "clicks": 1,
+        "ctr": 0.0588,
+        "position": 7.1
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.6
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 11.2
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 19,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 24.6
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.8
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 28.2
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 11,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 13.2
       }
     ],
     "https://shubhagya.com/learn/the-9-grahas-overview/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3
-      },
       {
         "date": "2026-11-22",
         "impressions": 4,
@@ -4962,214 +4962,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6.8
-      }
-    ],
-    "https://shubhagya.com/learn/vimshottari-dasha-explained/": [
+      },
       {
-        "date": "2026-11-21",
-        "impressions": 41,
+        "date": "2026-12-19",
+        "impressions": 27,
         "clicks": 0,
         "ctr": 0,
-        "position": 8.1
-      },
-      {
-        "date": "2026-11-22",
-        "impressions": 24,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.2
-      },
-      {
-        "date": "2026-11-23",
-        "impressions": 18,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.4
-      },
-      {
-        "date": "2026-11-24",
-        "impressions": 17,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.6
-      },
-      {
-        "date": "2026-11-25",
-        "impressions": 21,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.6
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 21,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9.4
-      },
-      {
-        "date": "2026-11-27",
-        "impressions": 15,
-        "clicks": 1,
-        "ctr": 0.0667,
-        "position": 13.9
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 22,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 17.3
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 18,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9.8
-      },
-      {
-        "date": "2026-11-30",
-        "impressions": 20,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 16.4
-      },
-      {
-        "date": "2026-12-01",
-        "impressions": 21,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 20.4
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 12,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.5
-      },
-      {
-        "date": "2026-12-03",
-        "impressions": 15,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 11.6
-      },
-      {
-        "date": "2026-12-04",
-        "impressions": 30,
-        "clicks": 1,
-        "ctr": 0.0333,
-        "position": 22
-      },
-      {
-        "date": "2026-12-05",
-        "impressions": 21,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 17.9
-      },
-      {
-        "date": "2026-12-06",
-        "impressions": 10,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.4
-      },
-      {
-        "date": "2026-12-07",
-        "impressions": 16,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.8
-      },
-      {
-        "date": "2026-12-08",
-        "impressions": 20,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.4
-      },
-      {
-        "date": "2026-12-09",
-        "impressions": 9,
-        "clicks": 1,
-        "ctr": 0.1111,
-        "position": 4.3
-      },
-      {
-        "date": "2026-12-10",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.4
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 5,
-        "clicks": 1,
-        "ctr": 0.2,
-        "position": 8.4
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 11.5
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.9
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 14,
-        "clicks": 1,
-        "ctr": 0.0714,
-        "position": 6.1
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.3
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 8,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
+        "position": 6.7
       }
     ],
     "https://shubhagya.com/learn/saturn-remedies/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 13.8
-      },
       {
         "date": "2026-11-22",
         "impressions": 7,
@@ -5358,16 +5160,214 @@
         "clicks": 0,
         "ctr": 0,
         "position": 8.1
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 16,
+        "clicks": 2,
+        "ctr": 0.125,
+        "position": 8.2
       }
     ],
-    "https://shubhagya.com/numerology": [
+    "https://shubhagya.com/learn/vimshottari-dasha-explained/": [
       {
-        "date": "2026-11-21",
+        "date": "2026-11-22",
+        "impressions": 24,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "date": "2026-11-23",
+        "impressions": 18,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.4
+      },
+      {
+        "date": "2026-11-24",
+        "impressions": 17,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.6
+      },
+      {
+        "date": "2026-11-25",
+        "impressions": 21,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.6
+      },
+      {
+        "date": "2026-11-26",
+        "impressions": 21,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 9.4
+      },
+      {
+        "date": "2026-11-27",
+        "impressions": 15,
+        "clicks": 1,
+        "ctr": 0.0667,
+        "position": 13.9
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 22,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 17.3
+      },
+      {
+        "date": "2026-11-29",
+        "impressions": 18,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 9.8
+      },
+      {
+        "date": "2026-11-30",
+        "impressions": 20,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 16.4
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 21,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 20.4
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.5
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 15,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 11.6
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 30,
+        "clicks": 1,
+        "ctr": 0.0333,
+        "position": 22
+      },
+      {
+        "date": "2026-12-05",
+        "impressions": 21,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 17.9
+      },
+      {
+        "date": "2026-12-06",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.4
+      },
+      {
+        "date": "2026-12-07",
+        "impressions": 16,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.8
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 20,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.4
+      },
+      {
+        "date": "2026-12-09",
+        "impressions": 9,
+        "clicks": 1,
+        "ctr": 0.1111,
+        "position": 4.3
+      },
+      {
+        "date": "2026-12-10",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.4
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 5,
+        "clicks": 1,
+        "ctr": 0.2,
+        "position": 8.4
+      },
+      {
+        "date": "2026-12-13",
         "impressions": 6,
         "clicks": 0,
         "ctr": 0,
-        "position": 5
+        "position": 6.2
       },
+      {
+        "date": "2026-12-14",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 11.5
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.9
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 14,
+        "clicks": 1,
+        "ctr": 0.0714,
+        "position": 6.1
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.3
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.2
+      }
+    ],
+    "https://shubhagya.com/numerology": [
       {
         "date": "2026-11-22",
         "impressions": 3,
@@ -5556,16 +5556,214 @@
         "clicks": 0,
         "ctr": 0,
         "position": 10.1
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.7
       }
     ],
-    "https://shubhagya.com/muhurat/vidyarambh": [
+    "https://shubhagya.com/learn/name-numerology-explained/": [
       {
-        "date": "2026-11-21",
+        "date": "2026-11-22",
+        "impressions": 15,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.7
+      },
+      {
+        "date": "2026-11-23",
+        "impressions": 19,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.5
+      },
+      {
+        "date": "2026-11-24",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.8
+      },
+      {
+        "date": "2026-11-25",
         "impressions": 8,
         "clicks": 0,
         "ctr": 0,
-        "position": 9.5
+        "position": 4.1
       },
+      {
+        "date": "2026-11-26",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.8
+      },
+      {
+        "date": "2026-11-27",
+        "impressions": 12,
+        "clicks": 1,
+        "ctr": 0.0833,
+        "position": 5.7
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "date": "2026-11-29",
+        "impressions": 15,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "date": "2026-11-30",
+        "impressions": 17,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.8
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.4
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 13,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.1
+      },
+      {
+        "date": "2026-12-05",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.9
+      },
+      {
+        "date": "2026-12-06",
+        "impressions": 13,
+        "clicks": 1,
+        "ctr": 0.0769,
+        "position": 5.2
+      },
+      {
+        "date": "2026-12-07",
+        "impressions": 16,
+        "clicks": 1,
+        "ctr": 0.0625,
+        "position": 5.4
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 11,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.1
+      },
+      {
+        "date": "2026-12-09",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.8
+      },
+      {
+        "date": "2026-12-10",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.2
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.8
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.4
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 12,
+        "clicks": 1,
+        "ctr": 0.0833,
+        "position": 5.8
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.3
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 13,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.7
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.1
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 32,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.3
+      }
+    ],
+    "https://shubhagya.com/muhurat/vidyarambh": [
       {
         "date": "2026-11-22",
         "impressions": 7,
@@ -5754,214 +5952,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6.3
-      }
-    ],
-    "https://shubhagya.com/learn/name-numerology-explained/": [
+      },
       {
-        "date": "2026-11-21",
+        "date": "2026-12-19",
         "impressions": 7,
         "clicks": 0,
         "ctr": 0,
-        "position": 6.1
-      },
-      {
-        "date": "2026-11-22",
-        "impressions": 15,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.7
-      },
-      {
-        "date": "2026-11-23",
-        "impressions": 19,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.5
-      },
-      {
-        "date": "2026-11-24",
-        "impressions": 12,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.8
-      },
-      {
-        "date": "2026-11-25",
-        "impressions": 8,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.1
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.8
-      },
-      {
-        "date": "2026-11-27",
-        "impressions": 12,
-        "clicks": 1,
-        "ctr": 0.0833,
-        "position": 5.7
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 15,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.2
-      },
-      {
-        "date": "2026-11-30",
-        "impressions": 17,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.8
-      },
-      {
-        "date": "2026-12-01",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.4
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 10,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.2
-      },
-      {
-        "date": "2026-12-03",
-        "impressions": 13,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.2
-      },
-      {
-        "date": "2026-12-04",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.1
-      },
-      {
-        "date": "2026-12-05",
-        "impressions": 14,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.9
-      },
-      {
-        "date": "2026-12-06",
-        "impressions": 13,
-        "clicks": 1,
-        "ctr": 0.0769,
-        "position": 5.2
-      },
-      {
-        "date": "2026-12-07",
-        "impressions": 16,
-        "clicks": 1,
-        "ctr": 0.0625,
-        "position": 5.4
-      },
-      {
-        "date": "2026-12-08",
-        "impressions": 11,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.1
-      },
-      {
-        "date": "2026-12-09",
-        "impressions": 14,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.8
-      },
-      {
-        "date": "2026-12-10",
-        "impressions": 8,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.2
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 8,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.8
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.4
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 12,
-        "clicks": 1,
-        "ctr": 0.0833,
-        "position": 5.8
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 10,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.2
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.3
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 13,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.7
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 14,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.1
+        "position": 7.4
       }
     ],
     "https://shubhagya.com/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 8,
-        "clicks": 1,
-        "ctr": 0.125,
-        "position": 3.5
-      },
       {
         "date": "2026-11-22",
         "impressions": 7,
@@ -6150,214 +6150,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 7.2
-      }
-    ],
-    "https://shubhagya.com/learn/guru-jupiter-in-vedic-astrology/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.9
       },
       {
-        "date": "2026-11-22",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.8
-      },
-      {
-        "date": "2026-11-23",
-        "impressions": 16,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.3
-      },
-      {
-        "date": "2026-11-24",
-        "impressions": 14,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.6
-      },
-      {
-        "date": "2026-11-25",
-        "impressions": 11,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 18,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.6
-      },
-      {
-        "date": "2026-11-27",
-        "impressions": 12,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.3
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 16,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 15,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.5
-      },
-      {
-        "date": "2026-11-30",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.6
-      },
-      {
-        "date": "2026-12-01",
+        "date": "2026-12-19",
         "impressions": 10,
         "clicks": 0,
         "ctr": 0,
-        "position": 5.9
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 11,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.5
-      },
-      {
-        "date": "2026-12-03",
-        "impressions": 16,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.1
-      },
-      {
-        "date": "2026-12-04",
-        "impressions": 11,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.9
-      },
-      {
-        "date": "2026-12-05",
-        "impressions": 10,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.4
-      },
-      {
-        "date": "2026-12-06",
-        "impressions": 14,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.6
-      },
-      {
-        "date": "2026-12-07",
-        "impressions": 11,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.8
-      },
-      {
-        "date": "2026-12-08",
-        "impressions": 12,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "date": "2026-12-09",
-        "impressions": 8,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3.9
-      },
-      {
-        "date": "2026-12-10",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9.8
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 6,
-        "clicks": 1,
-        "ctr": 0.1667,
-        "position": 7.8
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.9
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 8,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.5
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 11,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.4
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 8,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.4
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.7
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.8
+        "position": 4.1
       }
     ],
     "https://shubhagya.com/learn/mars-remedies/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.7
-      },
       {
         "date": "2026-11-22",
         "impressions": 5,
@@ -6546,6 +6348,13 @@
         "clicks": 0,
         "ctr": 0,
         "position": 12.3
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 15,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.7
       }
     ],
     "https://shubhagya.com/learn/pushya-nakshatra/": [
@@ -6604,16 +6413,214 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6.8
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 46,
+        "clicks": 1,
+        "ctr": 0.0217,
+        "position": 6.7
       }
     ],
-    "https://shubhagya.com/learn/magha-nakshatra/": [
+    "https://shubhagya.com/learn/guru-jupiter-in-vedic-astrology/": [
       {
-        "date": "2026-11-21",
+        "date": "2026-11-22",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.8
+      },
+      {
+        "date": "2026-11-23",
+        "impressions": 16,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.3
+      },
+      {
+        "date": "2026-11-24",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.6
+      },
+      {
+        "date": "2026-11-25",
+        "impressions": 11,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-11-26",
+        "impressions": 18,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.6
+      },
+      {
+        "date": "2026-11-27",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.3
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 16,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "date": "2026-11-29",
+        "impressions": 15,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.5
+      },
+      {
+        "date": "2026-11-30",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.6
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.9
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 11,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.5
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 16,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.1
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 11,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.9
+      },
+      {
+        "date": "2026-12-05",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.4
+      },
+      {
+        "date": "2026-12-06",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.6
+      },
+      {
+        "date": "2026-12-07",
+        "impressions": 11,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.8
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "date": "2026-12-09",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3.9
+      },
+      {
+        "date": "2026-12-10",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 9.8
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 6,
+        "clicks": 1,
+        "ctr": 0.1667,
+        "position": 7.8
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.9
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.5
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 11,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.4
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.4
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.7
+      },
+      {
+        "date": "2026-12-18",
         "impressions": 5,
         "clicks": 0,
         "ctr": 0,
-        "position": 8
+        "position": 8.8
       },
+      {
+        "date": "2026-12-19",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.6
+      }
+    ],
+    "https://shubhagya.com/learn/magha-nakshatra/": [
       {
         "date": "2026-11-22",
         "impressions": 8,
@@ -6802,16 +6809,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 8.1
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 7,
+        "clicks": 1,
+        "ctr": 0.1429,
+        "position": 5.6
       }
     ],
     "https://shubhagya.com/festivals": [
-      {
-        "date": "2026-11-21",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 53.5
-      },
       {
         "date": "2026-11-22",
         "impressions": 2,
@@ -6993,16 +7000,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 56
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 38.5
       }
     ],
     "https://shubhagya.com/learn/kaal-sarp-dosh/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3
-      },
       {
         "date": "2026-11-22",
         "impressions": 3,
@@ -7191,16 +7198,200 @@
         "clicks": 0,
         "ctr": 0,
         "position": 9
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 17.6
       }
     ],
-    "https://shubhagya.com/learn/": [
+    "https://shubhagya.com/kundli": [
       {
-        "date": "2026-11-21",
+        "date": "2026-11-22",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.5
+      },
+      {
+        "date": "2026-11-24",
         "impressions": 1,
         "clicks": 0,
         "ctr": 0,
+        "position": 2
+      },
+      {
+        "date": "2026-11-25",
+        "impressions": 3,
+        "clicks": 1,
+        "ctr": 0.3333,
+        "position": 3.7
+      },
+      {
+        "date": "2026-11-26",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.3
+      },
+      {
+        "date": "2026-11-27",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 13
+      },
+      {
+        "date": "2026-11-29",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.7
+      },
+      {
+        "date": "2026-11-30",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "date": "2026-12-05",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.5
+      },
+      {
+        "date": "2026-12-06",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.6
+      },
+      {
+        "date": "2026-12-07",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 7,
+        "clicks": 1,
+        "ctr": 0.1429,
         "position": 6
       },
+      {
+        "date": "2026-12-09",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 14.8
+      },
+      {
+        "date": "2026-12-10",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.6
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.3
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.1
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 24,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 21.6
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 55,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 14.0
+      }
+    ],
+    "https://shubhagya.com/learn/": [
       {
         "date": "2026-11-22",
         "impressions": 5,
@@ -7389,16 +7580,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 10
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10.4
       }
     ],
     "https://shubhagya.com/rashifal": [
-      {
-        "date": "2026-11-21",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      },
       {
         "date": "2026-11-22",
         "impressions": 2,
@@ -7573,16 +7764,109 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6.8
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.8
+      }
+    ],
+    "https://shubhagya.com/learn/gajakesari-yoga/": [
+      {
+        "date": "2026-12-07",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.9
+      },
+      {
+        "date": "2026-12-09",
+        "impressions": 15,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "date": "2026-12-10",
+        "impressions": 20,
+        "clicks": 1,
+        "ctr": 0.05,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 20,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 12.1
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 13,
+        "clicks": 1,
+        "ctr": 0.0769,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.2
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 11,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3.9
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.4
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.3
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 15,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.9
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.2
       }
     ],
     "https://shubhagya.com/panchang/2026-12-02": [
-      {
-        "date": "2026-11-21",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.5
-      },
       {
         "date": "2026-11-22",
         "impressions": 1,
@@ -7710,482 +7994,7 @@
         "position": 10.5
       }
     ],
-    "https://shubhagya.com/learn/gajakesari-yoga/": [
-      {
-        "date": "2026-12-07",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 1
-      },
-      {
-        "date": "2026-12-08",
-        "impressions": 14,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.9
-      },
-      {
-        "date": "2026-12-09",
-        "impressions": 15,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "date": "2026-12-10",
-        "impressions": 20,
-        "clicks": 1,
-        "ctr": 0.05,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 20,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.2
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 12,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 12.1
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 13,
-        "clicks": 1,
-        "ctr": 0.0769,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.2
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 11,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3.9
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.4
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.3
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 15,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.9
-      }
-    ],
-    "https://shubhagya.com/kundli": [
-      {
-        "date": "2026-11-21",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.5
-      },
-      {
-        "date": "2026-11-22",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.5
-      },
-      {
-        "date": "2026-11-24",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 2
-      },
-      {
-        "date": "2026-11-25",
-        "impressions": 3,
-        "clicks": 1,
-        "ctr": 0.3333,
-        "position": 3.7
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.3
-      },
-      {
-        "date": "2026-11-27",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 13
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.7
-      },
-      {
-        "date": "2026-11-30",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-01",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5
-      },
-      {
-        "date": "2026-12-03",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-04",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 2
-      },
-      {
-        "date": "2026-12-05",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.5
-      },
-      {
-        "date": "2026-12-06",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.6
-      },
-      {
-        "date": "2026-12-07",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3
-      },
-      {
-        "date": "2026-12-08",
-        "impressions": 7,
-        "clicks": 1,
-        "ctr": 0.1429,
-        "position": 6
-      },
-      {
-        "date": "2026-12-09",
-        "impressions": 8,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 14.8
-      },
-      {
-        "date": "2026-12-10",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.6
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 11
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.3
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.1
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 24,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 21.6
-      }
-    ],
-    "https://shubhagya.com/learn/krittika-nakshatra/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.7
-      },
-      {
-        "date": "2026-11-22",
-        "impressions": 7,
-        "clicks": 1,
-        "ctr": 0.1429,
-        "position": 4.6
-      },
-      {
-        "date": "2026-11-23",
-        "impressions": 8,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.2
-      },
-      {
-        "date": "2026-11-24",
-        "impressions": 9,
-        "clicks": 1,
-        "ctr": 0.1111,
-        "position": 7.6
-      },
-      {
-        "date": "2026-11-25",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-11-27",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 2
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 20.3
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.7
-      },
-      {
-        "date": "2026-11-30",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 1
-      },
-      {
-        "date": "2026-12-01",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 11
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9
-      },
-      {
-        "date": "2026-12-03",
-        "impressions": 8,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.8
-      },
-      {
-        "date": "2026-12-04",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.4
-      },
-      {
-        "date": "2026-12-05",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 18
-      },
-      {
-        "date": "2026-12-06",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.6
-      },
-      {
-        "date": "2026-12-07",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 14
-      },
-      {
-        "date": "2026-12-08",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.6
-      },
-      {
-        "date": "2026-12-09",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
-      },
-      {
-        "date": "2026-12-10",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 1
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 11
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.5
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.2
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.7
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 1.8
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 18.4
-      }
-    ],
     "https://shubhagya.com/learn/purva-phalguni-nakshatra/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.3
-      },
       {
         "date": "2026-11-22",
         "impressions": 4,
@@ -8374,16 +8183,474 @@
         "clicks": 0,
         "ctr": 0,
         "position": 5.6
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.3
       }
     ],
-    "https://shubhagya.com/matching": [
+    "https://shubhagya.com/learn/jupiter-remedies/": [
       {
-        "date": "2026-11-21",
-        "impressions": 3,
+        "date": "2026-12-10",
+        "impressions": 1,
         "clicks": 0,
         "ctr": 0,
         "position": 8
       },
+      {
+        "date": "2026-12-11",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.2
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 11,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.5
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.1
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.8
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 17,
+        "clicks": 1,
+        "ctr": 0.0588,
+        "position": 3.5
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.3
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 21,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.0
+      }
+    ],
+    "https://shubhagya.com/learn/krittika-nakshatra/": [
+      {
+        "date": "2026-11-22",
+        "impressions": 7,
+        "clicks": 1,
+        "ctr": 0.1429,
+        "position": 4.6
+      },
+      {
+        "date": "2026-11-23",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.2
+      },
+      {
+        "date": "2026-11-24",
+        "impressions": 9,
+        "clicks": 1,
+        "ctr": 0.1111,
+        "position": 7.6
+      },
+      {
+        "date": "2026-11-25",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-11-26",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-11-27",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 20.3
+      },
+      {
+        "date": "2026-11-29",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.7
+      },
+      {
+        "date": "2026-11-30",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.8
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.4
+      },
+      {
+        "date": "2026-12-05",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 18
+      },
+      {
+        "date": "2026-12-06",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.6
+      },
+      {
+        "date": "2026-12-07",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 14
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.6
+      },
+      {
+        "date": "2026-12-09",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "date": "2026-12-10",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.5
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.7
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 1.8
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 18.4
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3.5
+      }
+    ],
+    "https://shubhagya.com/learn/career-not-progressing/": [
+      {
+        "date": "2026-12-11",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 11,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3.5
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.9
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 22,
+        "clicks": 1,
+        "ctr": 0.0455,
+        "position": 5.2
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 18,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.4
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.6
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.4
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 19,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.1
+      }
+    ],
+    "https://shubhagya.com/learn/gochar-2027-planetary-transits/": [
+      {
+        "date": "2026-12-13",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 2.9
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 32,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.6
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 22,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3.0
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.7
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.8
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 20,
+        "clicks": 1,
+        "ctr": 0.05,
+        "position": 3.4
+      }
+    ],
+    "https://shubhagya.com/learn/swati-nakshatra/": [
+      {
+        "date": "2026-12-10",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.2
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 13,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 18.8
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 16,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 12.6
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 17,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 9.1
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 14.2
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.7
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.1
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 22
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.7
+      }
+    ],
+    "https://shubhagya.com/matching": [
       {
         "date": "2026-11-22",
         "impressions": 3,
@@ -8551,71 +8818,13 @@
         "clicks": 0,
         "ctr": 0,
         "position": 28.8
-      }
-    ],
-    "https://shubhagya.com/learn/jupiter-remedies/": [
-      {
-        "date": "2026-12-10",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8
       },
       {
-        "date": "2026-12-11",
-        "impressions": 6,
+        "date": "2026-12-19",
+        "impressions": 2,
         "clicks": 0,
         "ctr": 0,
-        "position": 7.2
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 14,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 10,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.2
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 11,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.5
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 14,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.1
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 12,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.8
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 17,
-        "clicks": 1,
-        "ctr": 0.0588,
-        "position": 3.5
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 10,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.3
+        "position": 9
       }
     ],
     "https://shubhagya.com/panchang/2026-12-11": [
@@ -8732,181 +8941,37 @@
         "position": 2
       }
     ],
-    "https://shubhagya.com/learn/swati-nakshatra/": [
-      {
-        "date": "2026-12-10",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.2
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 13,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 18.8
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 16,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 12.6
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 17,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9.1
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 14.2
-      },
+    "https://shubhagya.com/learn/rohini-nakshatra/": [
       {
         "date": "2026-12-16",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.7
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.1
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 22
-      }
-    ],
-    "https://shubhagya.com/learn/career-not-progressing/": [
-      {
-        "date": "2026-12-11",
         "impressions": 1,
         "clicks": 0,
         "ctr": 0,
-        "position": 9
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 11,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3.5
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 9,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.9
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 22,
-        "clicks": 1,
-        "ctr": 0.0455,
-        "position": 5.2
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 18,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.4
+        "position": 10
       },
       {
         "date": "2026-12-17",
-        "impressions": 14,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.6
+        "impressions": 25,
+        "clicks": 1,
+        "ctr": 0.04,
+        "position": 6.1
       },
       {
         "date": "2026-12-18",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.4
-      }
-    ],
-    "https://shubhagya.com/learn/gochar-2027-planetary-transits/": [
-      {
-        "date": "2026-12-13",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 2.9
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 32,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.6
-      },
-      {
-        "date": "2026-12-15",
-        "impressions": 22,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3.0
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 6,
-        "clicks": 0,
-        "ctr": 0,
+        "impressions": 43,
+        "clicks": 1,
+        "ctr": 0.0233,
         "position": 5.7
       },
       {
-        "date": "2026-12-17",
-        "impressions": 12,
+        "date": "2026-12-19",
+        "impressions": 21,
         "clicks": 0,
         "ctr": 0,
-        "position": 5
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.8
+        "position": 6.3
       }
     ],
     "https://shubhagya.com/learn/shani-saturn/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 1.5
-      },
       {
         "date": "2026-11-22",
         "impressions": 1,
@@ -9074,164 +9139,57 @@
         "clicks": 0,
         "ctr": 0,
         "position": 10
-      }
-    ],
-    "https://shubhagya.com/learn/rohini-nakshatra/": [
-      {
-        "date": "2026-12-16",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
       },
       {
-        "date": "2026-12-17",
-        "impressions": 25,
-        "clicks": 1,
-        "ctr": 0.04,
-        "position": 6.1
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 43,
-        "clicks": 1,
-        "ctr": 0.0233,
-        "position": 5.7
-      }
-    ],
-    "https://shubhagya.com/learn/venus-remedies/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
-      },
-      {
-        "date": "2026-11-22",
+        "date": "2026-12-19",
         "impressions": 5,
         "clicks": 0,
         "ctr": 0,
         "position": 6.2
-      },
-      {
-        "date": "2026-11-24",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "date": "2026-11-25",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "date": "2026-11-27",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 2
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.7
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4
-      },
-      {
-        "date": "2026-12-01",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.3
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.4
-      },
-      {
-        "date": "2026-12-04",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.7
-      },
-      {
-        "date": "2026-12-05",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.2
-      },
-      {
-        "date": "2026-12-06",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.8
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.3
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.5
-      },
+      }
+    ],
+    "https://shubhagya.com/learn/holi-2027/": [
       {
         "date": "2026-12-14",
         "impressions": 2,
         "clicks": 0,
         "ctr": 0,
-        "position": 4
+        "position": 10
       },
       {
         "date": "2026-12-15",
-        "impressions": 2,
+        "impressions": 12,
         "clicks": 0,
         "ctr": 0,
-        "position": 8
+        "position": 9.2
       },
       {
         "date": "2026-12-16",
-        "impressions": 1,
+        "impressions": 7,
         "clicks": 0,
         "ctr": 0,
-        "position": 11
+        "position": 8.4
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.6
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 23.1
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 50.6
       }
     ],
     "https://shubhagya.com/learn/2nd-lord-placement-wealth-guide/": [
@@ -9395,6 +9353,141 @@
         "clicks": 0,
         "ctr": 0,
         "position": 2
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.5
+      }
+    ],
+    "https://shubhagya.com/learn/venus-remedies/": [
+      {
+        "date": "2026-11-22",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-11-24",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-11-25",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-11-26",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "date": "2026-11-27",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.7
+      },
+      {
+        "date": "2026-11-29",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.3
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.4
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.7
+      },
+      {
+        "date": "2026-12-05",
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.2
+      },
+      {
+        "date": "2026-12-06",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.8
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.3
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.5
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 11
       }
     ],
     "https://shubhagya.com/panchang/2026-12-01": [
@@ -9602,6 +9695,13 @@
         "clicks": 0,
         "ctr": 0,
         "position": 11
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
       }
     ],
     "https://shubhagya.com/muhurat/vivah": [
@@ -9723,202 +9823,16 @@
         "clicks": 0,
         "ctr": 0,
         "position": 21.5
-      }
-    ],
-    "https://shubhagya.com/learn/holi-2027/": [
-      {
-        "date": "2026-12-14",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
       },
       {
-        "date": "2026-12-15",
-        "impressions": 12,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9.2
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 7,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.4
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 12,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.6
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 10,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 23.1
-      }
-    ],
-    "https://shubhagya.com/learn/budha-mercury-in-vedic-astrology/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5.8
-      },
-      {
-        "date": "2026-11-22",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 2.7
-      },
-      {
-        "date": "2026-11-23",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5
-      },
-      {
-        "date": "2026-11-24",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 1
-      },
-      {
-        "date": "2026-11-25",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 18
-      },
-      {
-        "date": "2026-11-27",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8
-      },
-      {
-        "date": "2026-11-30",
+        "date": "2026-12-19",
         "impressions": 1,
         "clicks": 0,
         "ctr": 0,
         "position": 8
-      },
-      {
-        "date": "2026-12-01",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.2
-      },
-      {
-        "date": "2026-12-03",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
-      },
-      {
-        "date": "2026-12-05",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3.5
-      },
-      {
-        "date": "2026-12-06",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9
-      },
-      {
-        "date": "2026-12-07",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.3
-      },
-      {
-        "date": "2026-12-08",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
-      },
-      {
-        "date": "2026-12-09",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.2
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3.5
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
       }
     ],
     "https://shubhagya.com/learn/ardra-nakshatra/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 4,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3.5
-      },
       {
         "date": "2026-11-22",
         "impressions": 2,
@@ -10065,6 +9979,13 @@
         "clicks": 0,
         "ctr": 0,
         "position": 8.5
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.6
       }
     ],
     "https://shubhagya.com/learn/job-or-business-kundli-guide/": [
@@ -10130,16 +10051,165 @@
         "clicks": 0,
         "ctr": 0,
         "position": 12
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.3
       }
     ],
-    "https://shubhagya.com/about": [
+    "https://shubhagya.com/learn/budha-mercury-in-vedic-astrology/": [
       {
-        "date": "2026-11-21",
+        "date": "2026-11-22",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 2.7
+      },
+      {
+        "date": "2026-11-23",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "date": "2026-11-24",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-11-25",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 18
+      },
+      {
+        "date": "2026-11-27",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "date": "2026-11-28",
         "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "date": "2026-11-29",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-11-30",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "date": "2026-12-05",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3.5
+      },
+      {
+        "date": "2026-12-06",
+        "impressions": 1,
         "clicks": 0,
         "ctr": 0,
         "position": 9
       },
+      {
+        "date": "2026-12-07",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.3
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "date": "2026-12-09",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.2
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3.5
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.3
+      }
+    ],
+    "https://shubhagya.com/about": [
       {
         "date": "2026-11-22",
         "impressions": 2,
@@ -10265,6 +10335,13 @@
         "clicks": 0,
         "ctr": 0,
         "position": 1
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 12
       }
     ],
     "https://shubhagya.com/panchang/2026-12-04": [
@@ -10462,13 +10539,6 @@
     ],
     "https://shubhagya.com/rashifal/taurus": [
       {
-        "date": "2026-11-21",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      },
-      {
         "date": "2026-11-22",
         "impressions": 1,
         "clicks": 0,
@@ -10565,185 +10635,57 @@
         "clicks": 0,
         "ctr": 0,
         "position": 33
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 33
       }
     ],
-    "https://shubhagya.com/manglik-check": [
-      {
-        "date": "2026-11-21",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.3
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 65
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 21
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3
-      },
-      {
-        "date": "2026-12-01",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 54
-      },
-      {
-        "date": "2026-12-03",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 77
-      },
-      {
-        "date": "2026-12-04",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 49
-      },
-      {
-        "date": "2026-12-05",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10.7
-      },
-      {
-        "date": "2026-12-10",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 2
-      },
+    "https://shubhagya.com/learn/vasant-panchami-2027/": [
       {
         "date": "2026-12-13",
-        "impressions": 1,
+        "impressions": 3,
         "clicks": 0,
         "ctr": 0,
-        "position": 16
+        "position": 13
       },
       {
         "date": "2026-12-14",
-        "impressions": 1,
-        "clicks": 1,
-        "ctr": 1,
-        "position": 6
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10.5
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
       },
       {
         "date": "2026-12-16",
         "impressions": 2,
         "clicks": 0,
         "ctr": 0,
-        "position": 57.5
-      }
-    ],
-    "https://shubhagya.com/learn/bharani-nakshatra/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
+        "position": 10
       },
       {
-        "date": "2026-11-22",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.5
-      },
-      {
-        "date": "2026-11-23",
-        "impressions": 5,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6.4
-      },
-      {
-        "date": "2026-11-25",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8
-      },
-      {
-        "date": "2026-11-28",
+        "date": "2026-12-17",
         "impressions": 3,
         "clicks": 0,
         "ctr": 0,
-        "position": 6.3
+        "position": 10
       },
       {
-        "date": "2026-12-01",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "date": "2026-12-02",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 2
-      },
-      {
-        "date": "2026-12-04",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 1
-      },
-      {
-        "date": "2026-12-06",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 5
-      },
-      {
-        "date": "2026-12-07",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 2
-      },
-      {
-        "date": "2026-12-08",
+        "date": "2026-12-19",
         "impressions": 2,
         "clicks": 0,
         "ctr": 0,
-        "position": 6
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 1,
-        "clicks": 1,
-        "ctr": 1,
-        "position": 3
+        "position": 7.5
       }
     ],
     "https://shubhagya.com/muhurat/namkaran": [
@@ -10846,41 +10788,169 @@
         "position": 4
       }
     ],
-    "https://shubhagya.com/learn/vasant-panchami-2027/": [
+    "https://shubhagya.com/learn/bharani-nakshatra/": [
       {
-        "date": "2026-12-13",
-        "impressions": 3,
+        "date": "2026-11-22",
+        "impressions": 2,
         "clicks": 0,
         "ctr": 0,
-        "position": 13
+        "position": 4.5
       },
       {
-        "date": "2026-12-14",
-        "impressions": 6,
+        "date": "2026-11-23",
+        "impressions": 5,
         "clicks": 0,
         "ctr": 0,
-        "position": 10.5
+        "position": 6.4
       },
       {
-        "date": "2026-12-15",
-        "impressions": 6,
+        "date": "2026-11-25",
+        "impressions": 1,
         "clicks": 0,
         "ctr": 0,
         "position": 8
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.3
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-12-06",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "date": "2026-12-07",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 1,
+        "clicks": 1,
+        "ctr": 1,
+        "position": 3
+      }
+    ],
+    "https://shubhagya.com/manglik-check": [
+      {
+        "date": "2026-11-26",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 65
+      },
+      {
+        "date": "2026-11-28",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 21
+      },
+      {
+        "date": "2026-11-29",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "date": "2026-12-01",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "date": "2026-12-02",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 54
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 77
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 49
+      },
+      {
+        "date": "2026-12-05",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10.7
+      },
+      {
+        "date": "2026-12-10",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 16
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 1,
+        "clicks": 1,
+        "ctr": 1,
+        "position": 6
       },
       {
         "date": "2026-12-16",
         "impressions": 2,
         "clicks": 0,
         "ctr": 0,
-        "position": 10
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
+        "position": 57.5
       }
     ],
     "https://shubhagya.com/learn/second-marriage-yoga-kundli/": [
@@ -10957,6 +11027,13 @@
       {
         "date": "2026-12-17",
         "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
         "clicks": 0,
         "ctr": 0,
         "position": 5
@@ -11106,6 +11183,45 @@
         "position": 3
       }
     ],
+    "https://shubhagya.com/learn/marriage-timing-kundli/": [
+      {
+        "date": "2026-12-18",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 2.7
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.7
+      }
+    ],
+    "https://shubhagya.com/learn/vivah-muhurat-2027/": [
+      {
+        "date": "2026-12-17",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6.1
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.5
+      }
+    ],
     "https://shubhagya.com/learn/chandra-moon-remedies/": [
       {
         "date": "2026-11-23",
@@ -11183,6 +11299,13 @@
         "clicks": 0,
         "ctr": 0,
         "position": 3
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6
       }
     ],
     "https://shubhagya.com/panchang/2026-12-26": [
@@ -11248,78 +11371,13 @@
         "clicks": 0,
         "ctr": 0,
         "position": 7
-      }
-    ],
-    "https://shubhagya.com/panchang/2027-01-11": [
+      },
       {
-        "date": "2026-11-21",
+        "date": "2026-12-19",
         "impressions": 2,
         "clicks": 0,
         "ctr": 0,
-        "position": 9.5
-      },
-      {
-        "date": "2026-11-24",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 2
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "date": "2026-12-03",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "date": "2026-12-10",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "date": "2026-12-11",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.5
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 11
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "date": "2026-12-16",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 9
-      },
-      {
-        "date": "2026-12-17",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7
+        "position": 44
       }
     ],
     "https://shubhagya.com/learn/love-vs-arranged-marriage-kundli/": [
@@ -11406,6 +11464,13 @@
         "clicks": 0,
         "ctr": 0,
         "position": 18
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
       }
     ],
     "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/": [
@@ -11582,14 +11647,72 @@
         "position": 8.7
       }
     ],
-    "https://shubhagya.com/rashifal/pisces": [
+    "https://shubhagya.com/panchang/2027-01-11": [
       {
-        "date": "2026-11-21",
+        "date": "2026-11-24",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "date": "2026-11-26",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-12-10",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.5
+      },
+      {
+        "date": "2026-12-13",
         "impressions": 1,
         "clicks": 0,
         "ctr": 0,
         "position": 11
       },
+      {
+        "date": "2026-12-14",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7
+      }
+    ],
+    "https://shubhagya.com/rashifal/pisces": [
       {
         "date": "2026-11-23",
         "impressions": 2,
@@ -11645,43 +11768,6 @@
         "clicks": 0,
         "ctr": 0,
         "position": 11
-      }
-    ],
-    "https://shubhagya.com/learn/surya-sun-remedies/": [
-      {
-        "date": "2026-11-21",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
-      },
-      {
-        "date": "2026-11-22",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.7
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4
-      },
-      {
-        "date": "2026-11-29",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 3
-      },
-      {
-        "date": "2026-12-14",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 6
       }
     ],
     "https://shubhagya.com/sade-sati-check": [
@@ -11800,20 +11886,41 @@
         "position": 92
       }
     ],
-    "https://shubhagya.com/learn/vivah-muhurat-2027/": [
+    "https://shubhagya.com/learn/surya-sun-remedies/": [
       {
-        "date": "2026-12-17",
+        "date": "2026-11-22",
+        "impressions": 3,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.7
+      },
+      {
+        "date": "2026-11-28",
         "impressions": 2,
         "clicks": 0,
         "ctr": 0,
-        "position": 10
+        "position": 4
       },
       {
-        "date": "2026-12-18",
-        "impressions": 7,
+        "date": "2026-11-29",
+        "impressions": 1,
         "clicks": 0,
         "ctr": 0,
-        "position": 6.1
+        "position": 3
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 1
       }
     ],
     "https://shubhagya.com/panchang/2027-01-27": [
@@ -11860,13 +11967,48 @@
         "position": 9
       }
     ],
-    "https://shubhagya.com/learn/marriage-timing-kundli/": [
+    "https://shubhagya.com/learn/pitru-dosh-remedies/": [
       {
-        "date": "2026-12-18",
-        "impressions": 7,
+        "date": "2026-11-23",
+        "impressions": 1,
         "clicks": 0,
         "ctr": 0,
-        "position": 2.7
+        "position": 6
+      },
+      {
+        "date": "2026-12-03",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "date": "2026-12-04",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 13
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7
       }
     ],
     "https://shubhagya.com/panchang/2026-12-19": [
@@ -11913,41 +12055,57 @@
         "position": 65
       }
     ],
-    "https://shubhagya.com/learn/pitru-dosh-remedies/": [
+    "https://shubhagya.com/panchang/2026-12-21": [
       {
-        "date": "2026-11-23",
+        "date": "2026-12-10",
         "impressions": 1,
         "clicks": 0,
         "ctr": 0,
-        "position": 6
+        "position": 11
       },
       {
-        "date": "2026-12-03",
-        "impressions": 1,
+        "date": "2026-12-18",
+        "impressions": 3,
         "clicks": 0,
         "ctr": 0,
-        "position": 5
+        "position": 7.7
       },
       {
-        "date": "2026-12-04",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4
-      },
-      {
-        "date": "2026-12-12",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 13
-      },
-      {
-        "date": "2026-12-17",
+        "date": "2026-12-19",
         "impressions": 2,
         "clicks": 0,
         "ctr": 0,
-        "position": 4
+        "position": 9
+      }
+    ],
+    "https://shubhagya.com/hi/rashifal/aries": [
+      {
+        "date": "2026-11-26",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 25
+      },
+      {
+        "date": "2026-12-08",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 30
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 97
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 40.5
       }
     ],
     "https://shubhagya.com/kaal-sarp-check": [
@@ -12008,6 +12166,38 @@
         "clicks": 0,
         "ctr": 0,
         "position": 7
+      }
+    ],
+    "https://shubhagya.com/learn/rashifal-2027/": [
+      {
+        "date": "2026-12-17",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.5
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      }
+    ],
+    "https://shubhagya.com/muhurat/business": [
+      {
+        "date": "2026-12-19",
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.2
       }
     ],
     "https://shubhagya.com/panchang/2027-01-17": [
@@ -12130,22 +12320,6 @@
         "position": 84
       }
     ],
-    "https://shubhagya.com/learn/rashifal-2027/": [
-      {
-        "date": "2026-12-17",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 4.5
-      }
-    ],
     "https://shubhagya.com/panchang/2026-12-08": [
       {
         "date": "2026-11-30",
@@ -12174,22 +12348,6 @@
         "clicks": 0,
         "ctr": 0,
         "position": 10
-      }
-    ],
-    "https://shubhagya.com/panchang/2026-12-21": [
-      {
-        "date": "2026-12-10",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 11
-      },
-      {
-        "date": "2026-12-18",
-        "impressions": 3,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 7.7
       }
     ],
     "https://shubhagya.com/panchang/2027-01-15": [
@@ -12277,29 +12435,6 @@
         "position": 1
       }
     ],
-    "https://shubhagya.com/hi/rashifal/aries": [
-      {
-        "date": "2026-11-26",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 25
-      },
-      {
-        "date": "2026-12-08",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 30
-      },
-      {
-        "date": "2026-12-13",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 97
-      }
-    ],
     "https://shubhagya.com/learn/manglik-remedies/": [
       {
         "date": "2026-11-22",
@@ -12321,6 +12456,38 @@
         "clicks": 0,
         "ctr": 0,
         "position": 1
+      }
+    ],
+    "https://shubhagya.com/learn/raksha-bandhan-2027/": [
+      {
+        "date": "2026-12-16",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8.5
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
+      }
+    ],
+    "https://shubhagya.com/learn/ram-navami-2027/": [
+      {
+        "date": "2026-12-16",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
       }
     ],
     "https://shubhagya.com/panchang/2026-11-01": [
@@ -12346,6 +12513,29 @@
         "clicks": 0,
         "ctr": 0,
         "position": 20.3
+      }
+    ],
+    "https://shubhagya.com/panchang/2026-12-15": [
+      {
+        "date": "2026-12-13",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
       }
     ],
     "https://shubhagya.com/panchang/2026-12-17": [
@@ -12426,6 +12616,22 @@
         "position": 5
       }
     ],
+    "https://shubhagya.com/learn/akshaya-tritiya-2027/": [
+      {
+        "date": "2026-12-17",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 48
+      }
+    ],
     "https://shubhagya.com/learn/diwali-muhurat-2026/": [
       {
         "date": "2026-11-25",
@@ -12442,6 +12648,15 @@
         "position": 14
       }
     ],
+    "https://shubhagya.com/learn/guru-purnima-2027/": [
+      {
+        "date": "2026-12-19",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
+      }
+    ],
     "https://shubhagya.com/learn/karva-chauth-2026/": [
       {
         "date": "2026-11-24",
@@ -12456,15 +12671,6 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6
-      }
-    ],
-    "https://shubhagya.com/learn/raksha-bandhan-2027/": [
-      {
-        "date": "2026-12-16",
-        "impressions": 2,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 8.5
       }
     ],
     "https://shubhagya.com/panchang/2026-11-27": [
@@ -12494,20 +12700,29 @@
         "position": 7
       }
     ],
-    "https://shubhagya.com/panchang/2026-12-15": [
+    "https://shubhagya.com/panchang/2026-12-16": [
       {
-        "date": "2026-12-13",
+        "date": "2026-12-15",
         "impressions": 1,
         "clicks": 0,
         "ctr": 0,
-        "position": 8
+        "position": 10
       },
       {
-        "date": "2026-12-14",
+        "date": "2026-12-19",
         "impressions": 1,
         "clicks": 0,
         "ctr": 0,
-        "position": 8
+        "position": 1
+      }
+    ],
+    "https://shubhagya.com/panchang/2026-12-20": [
+      {
+        "date": "2026-12-19",
+        "impressions": 2,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4
       }
     ],
     "https://shubhagya.com/panchang/2026-12-24": [
@@ -12642,13 +12857,13 @@
         "position": 9
       }
     ],
-    "https://shubhagya.com/learn/akshaya-tritiya-2027/": [
+    "https://shubhagya.com/hi/rashifal/virgo": [
       {
-        "date": "2026-12-17",
+        "date": "2026-12-19",
         "impressions": 1,
         "clicks": 0,
         "ctr": 0,
-        "position": 8
+        "position": 11
       }
     ],
     "https://shubhagya.com/learn/diwali-2027/": [
@@ -12669,13 +12884,13 @@
         "position": 8
       }
     ],
-    "https://shubhagya.com/learn/ram-navami-2027/": [
+    "https://shubhagya.com/panchang/2026-08-09": [
       {
-        "date": "2026-12-16",
+        "date": "2026-12-19",
         "impressions": 1,
         "clicks": 0,
         "ctr": 0,
-        "position": 8
+        "position": 58
       }
     ],
     "https://shubhagya.com/panchang/2026-09-09": [
@@ -12741,15 +12956,6 @@
         "position": 7
       }
     ],
-    "https://shubhagya.com/panchang/2026-12-16": [
-      {
-        "date": "2026-12-15",
-        "impressions": 1,
-        "clicks": 0,
-        "ctr": 0,
-        "position": 10
-      }
-    ],
     "https://shubhagya.com/panchang/2026-12-22": [
       {
         "date": "2026-11-22",
@@ -12757,6 +12963,15 @@
         "clicks": 0,
         "ctr": 0,
         "position": 7
+      }
+    ],
+    "https://shubhagya.com/panchang/2026-12-23": [
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 8
       }
     ],
     "https://shubhagya.com/panchang/2026-12-27": [
@@ -12811,6 +13026,15 @@
         "clicks": 0,
         "ctr": 0,
         "position": 6
+      }
+    ],
+    "https://shubhagya.com/panchang/2027-01-25": [
+      {
+        "date": "2026-12-19",
+        "impressions": 1,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 11
       }
     ],
     "https://shubhagya.com/panchang/2027-01-31": [
@@ -12870,192 +13094,192 @@
   },
   "page_totals": {
     "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/": {
-      "impressions": 5521,
+      "impressions": 5653,
       "clicks": 84,
-      "ctr": 0.0152,
-      "position": 6.9,
+      "ctr": 0.0149,
+      "position": 7.0,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/gochar-2026-planetary-transits/": {
-      "impressions": 5273,
+      "impressions": 5209,
       "clicks": 20,
       "ctr": 0.0038,
       "position": 3.9,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/jupiter-in-10th-house-career/": {
-      "impressions": 3934,
-      "clicks": 46,
-      "ctr": 0.0117,
+      "impressions": 3926,
+      "clicks": 49,
+      "ctr": 0.0125,
       "position": 6.7,
       "days_with_data": 28
     },
     "https://shubhagya.com/hi/rashifal": {
-      "impressions": 2821,
-      "clicks": 24,
-      "ctr": 0.0085,
-      "position": 30.9,
-      "days_with_data": 27
+      "impressions": 3146,
+      "clicks": 31,
+      "ctr": 0.0099,
+      "position": 30.7,
+      "days_with_data": 28
     },
     "https://shubhagya.com/learn/planets-in-7th-house-marriage/": {
-      "impressions": 2488,
+      "impressions": 2515,
       "clicks": 18,
       "ctr": 0.0072,
       "position": 6.6,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/sade-sati/": {
-      "impressions": 2111,
-      "clicks": 12,
-      "ctr": 0.0057,
-      "position": 12.4,
+      "impressions": 2049,
+      "clicks": 10,
+      "ctr": 0.0049,
+      "position": 12.5,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/debilitated-sun-career/": {
-      "impressions": 1686,
-      "clicks": 15,
-      "ctr": 0.0089,
+      "impressions": 1703,
+      "clicks": 14,
+      "ctr": 0.0082,
       "position": 6.5,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/career-during-sade-sati/": {
-      "impressions": 1667,
-      "clicks": 36,
-      "ctr": 0.0216,
+      "impressions": 1688,
+      "clicks": 37,
+      "ctr": 0.0219,
       "position": 5.3,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/": {
-      "impressions": 1662,
-      "clicks": 38,
-      "ctr": 0.0229,
-      "position": 7.3,
+      "impressions": 1673,
+      "clicks": 35,
+      "ctr": 0.0209,
+      "position": 7.2,
       "days_with_data": 28
     },
     "https://shubhagya.com/muhurat/griha-pravesh": {
-      "impressions": 1464,
+      "impressions": 1447,
       "clicks": 37,
-      "ctr": 0.0253,
+      "ctr": 0.0256,
       "position": 6.7,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/saturn-in-10th-house-career/": {
-      "impressions": 1215,
+      "impressions": 1234,
       "clicks": 27,
-      "ctr": 0.0222,
+      "ctr": 0.0219,
       "position": 6.4,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/panch-mahapurush-yoga/": {
-      "impressions": 1199,
-      "clicks": 9,
-      "ctr": 0.0075,
+      "impressions": 1215,
+      "clicks": 8,
+      "ctr": 0.0066,
       "position": 7.7,
       "days_with_data": 28
     },
+    "https://shubhagya.com/learn/marriage-mahadasha-timing/": {
+      "impressions": 1174,
+      "clicks": 11,
+      "ctr": 0.0094,
+      "position": 5.2,
+      "days_with_data": 28
+    },
     "https://shubhagya.com/learn/rahu-mahadasha-career-problems/": {
-      "impressions": 1190,
-      "clicks": 20,
-      "ctr": 0.0168,
+      "impressions": 1169,
+      "clicks": 21,
+      "ctr": 0.018,
       "position": 5.9,
       "days_with_data": 28
     },
-    "https://shubhagya.com/learn/marriage-mahadasha-timing/": {
-      "impressions": 1187,
-      "clicks": 9,
-      "ctr": 0.0076,
-      "position": 5.1,
-      "days_with_data": 28
-    },
     "https://shubhagya.com/learn/10th-lord-in-6th-house-career/": {
-      "impressions": 896,
-      "clicks": 27,
-      "ctr": 0.0301,
-      "position": 6.7,
+      "impressions": 920,
+      "clicks": 26,
+      "ctr": 0.0283,
+      "position": 6.8,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/sun-mahadasha/": {
-      "impressions": 810,
+      "impressions": 815,
       "clicks": 15,
-      "ctr": 0.0185,
+      "ctr": 0.0184,
       "position": 6.6,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/rahu-in-vedic-astrology/": {
-      "impressions": 778,
+      "impressions": 770,
       "clicks": 9,
-      "ctr": 0.0116,
+      "ctr": 0.0117,
       "position": 8.7,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/chronic-health-issues-kundli/": {
-      "impressions": 730,
-      "clicks": 22,
-      "ctr": 0.0301,
-      "position": 4.7,
+      "impressions": 748,
+      "clicks": 21,
+      "ctr": 0.0281,
+      "position": 4.8,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/sun-in-10th-house-career/": {
-      "impressions": 720,
+      "impressions": 716,
       "clicks": 10,
-      "ctr": 0.0139,
+      "ctr": 0.014,
       "position": 6.1,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/mercury-remedies/": {
-      "impressions": 700,
+      "impressions": 699,
       "clicks": 11,
       "ctr": 0.0157,
-      "position": 6.3,
+      "position": 6.2,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/": {
-      "impressions": 693,
-      "clicks": 7,
-      "ctr": 0.0101,
+      "impressions": 670,
+      "clicks": 6,
+      "ctr": 0.009,
       "position": 6.9,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/": {
-      "impressions": 648,
+      "impressions": 645,
       "clicks": 5,
-      "ctr": 0.0077,
-      "position": 7.7,
-      "days_with_data": 28
-    },
-    "https://shubhagya.com/learn/manglik-dosh/": {
-      "impressions": 555,
-      "clicks": 7,
-      "ctr": 0.0126,
-      "position": 8.8,
+      "ctr": 0.0078,
+      "position": 7.8,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/": {
       "impressions": 550,
       "clicks": 5,
       "ctr": 0.0091,
-      "position": 6.4,
+      "position": 6.5,
+      "days_with_data": 28
+    },
+    "https://shubhagya.com/learn/manglik-dosh/": {
+      "impressions": 537,
+      "clicks": 7,
+      "ctr": 0.013,
+      "position": 9.0,
       "days_with_data": 28
     },
     "https://shubhagya.com/learn/the-9-grahas-overview/": {
-      "impressions": 463,
+      "impressions": 489,
       "clicks": 3,
-      "ctr": 0.0065,
+      "ctr": 0.0061,
       "position": 7.1,
       "days_with_data": 28
     },
-    "https://shubhagya.com/learn/vimshottari-dasha-explained/": {
+    "https://shubhagya.com/learn/saturn-remedies/": {
       "impressions": 437,
-      "clicks": 5,
-      "ctr": 0.0114,
-      "position": 10.7,
+      "clicks": 12,
+      "ctr": 0.0275,
+      "position": 7.2,
       "days_with_data": 28
     },
-    "https://shubhagya.com/learn/saturn-remedies/": {
-      "impressions": 426,
-      "clicks": 10,
-      "ctr": 0.0235,
-      "position": 7.3,
+    "https://shubhagya.com/learn/vimshottari-dasha-explained/": {
+      "impressions": 408,
+      "clicks": 5,
+      "ctr": 0.0123,
+      "position": 10.8,
       "days_with_data": 28
     },
     "https://shubhagya.com/numerology": {
@@ -13065,110 +13289,103 @@
       "position": 8.2,
       "days_with_data": 28
     },
-    "https://shubhagya.com/muhurat/vidyarambh": {
-      "impressions": 319,
-      "clicks": 11,
-      "ctr": 0.0345,
-      "position": 5.3,
+    "https://shubhagya.com/learn/name-numerology-explained/": {
+      "impressions": 334,
+      "clicks": 4,
+      "ctr": 0.012,
+      "position": 6.1,
       "days_with_data": 28
     },
-    "https://shubhagya.com/learn/name-numerology-explained/": {
-      "impressions": 309,
-      "clicks": 4,
-      "ctr": 0.0129,
-      "position": 5.9,
+    "https://shubhagya.com/muhurat/vidyarambh": {
+      "impressions": 318,
+      "clicks": 11,
+      "ctr": 0.0346,
+      "position": 5.2,
       "days_with_data": 28
     },
     "https://shubhagya.com/": {
-      "impressions": 304,
-      "clicks": 16,
-      "ctr": 0.0526,
+      "impressions": 306,
+      "clicks": 15,
+      "ctr": 0.049,
       "position": 5.8,
       "days_with_data": 28
     },
+    "https://shubhagya.com/learn/mars-remedies/": {
+      "impressions": 303,
+      "clicks": 3,
+      "ctr": 0.0099,
+      "position": 6.2,
+      "days_with_data": 28
+    },
+    "https://shubhagya.com/learn/pushya-nakshatra/": {
+      "impressions": 298,
+      "clicks": 2,
+      "ctr": 0.0067,
+      "position": 6.4,
+      "days_with_data": 9
+    },
     "https://shubhagya.com/learn/guru-jupiter-in-vedic-astrology/": {
-      "impressions": 296,
+      "impressions": 294,
       "clicks": 1,
       "ctr": 0.0034,
       "position": 7.0,
       "days_with_data": 28
     },
-    "https://shubhagya.com/learn/mars-remedies/": {
-      "impressions": 291,
-      "clicks": 3,
-      "ctr": 0.0103,
-      "position": 6.1,
-      "days_with_data": 28
-    },
-    "https://shubhagya.com/learn/pushya-nakshatra/": {
-      "impressions": 252,
-      "clicks": 1,
-      "ctr": 0.004,
-      "position": 6.4,
-      "days_with_data": 8
-    },
     "https://shubhagya.com/learn/magha-nakshatra/": {
-      "impressions": 245,
-      "clicks": 3,
-      "ctr": 0.0122,
-      "position": 8.6,
+      "impressions": 247,
+      "clicks": 4,
+      "ctr": 0.0162,
+      "position": 8.5,
       "days_with_data": 28
     },
     "https://shubhagya.com/festivals": {
-      "impressions": 212,
+      "impressions": 210,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 22.0,
+      "position": 21.5,
       "days_with_data": 27
     },
     "https://shubhagya.com/learn/kaal-sarp-dosh/": {
-      "impressions": 200,
+      "impressions": 203,
       "clicks": 1,
-      "ctr": 0.005,
-      "position": 8.4,
+      "ctr": 0.0049,
+      "position": 9.0,
       "days_with_data": 28
     },
+    "https://shubhagya.com/kundli": {
+      "impressions": 177,
+      "clicks": 2,
+      "ctr": 0.0113,
+      "position": 11.4,
+      "days_with_data": 26
+    },
     "https://shubhagya.com/learn/": {
-      "impressions": 167,
+      "impressions": 171,
       "clicks": 0,
       "ctr": 0.0,
       "position": 11.7,
       "days_with_data": 28
     },
     "https://shubhagya.com/rashifal": {
-      "impressions": 159,
+      "impressions": 163,
       "clicks": 1,
-      "ctr": 0.0063,
+      "ctr": 0.0061,
       "position": 7.5,
       "days_with_data": 26
     },
-    "https://shubhagya.com/panchang/2026-12-02": {
-      "impressions": 152,
-      "clicks": 1,
-      "ctr": 0.0066,
-      "position": 10.2,
-      "days_with_data": 19
-    },
     "https://shubhagya.com/learn/gajakesari-yoga/": {
-      "impressions": 146,
+      "impressions": 151,
       "clicks": 2,
-      "ctr": 0.0137,
-      "position": 7.4,
-      "days_with_data": 12
+      "ctr": 0.0132,
+      "position": 7.3,
+      "days_with_data": 13
     },
-    "https://shubhagya.com/kundli": {
-      "impressions": 124,
-      "clicks": 2,
-      "ctr": 0.0161,
+    "https://shubhagya.com/panchang/2026-12-02": {
+      "impressions": 148,
+      "clicks": 1,
+      "ctr": 0.0068,
       "position": 10.2,
-      "days_with_data": 26
-    },
-    "https://shubhagya.com/learn/krittika-nakshatra/": {
-      "impressions": 120,
-      "clicks": 2,
-      "ctr": 0.0167,
-      "position": 7.4,
-      "days_with_data": 28
+      "days_with_data": 18
     },
     "https://shubhagya.com/learn/purva-phalguni-nakshatra/": {
       "impressions": 120,
@@ -13177,19 +13394,47 @@
       "position": 4.9,
       "days_with_data": 28
     },
+    "https://shubhagya.com/learn/jupiter-remedies/": {
+      "impressions": 116,
+      "clicks": 1,
+      "ctr": 0.0086,
+      "position": 5.8,
+      "days_with_data": 10
+    },
+    "https://shubhagya.com/learn/krittika-nakshatra/": {
+      "impressions": 115,
+      "clicks": 2,
+      "ctr": 0.0174,
+      "position": 7.5,
+      "days_with_data": 28
+    },
+    "https://shubhagya.com/learn/career-not-progressing/": {
+      "impressions": 106,
+      "clicks": 1,
+      "ctr": 0.0094,
+      "position": 4.6,
+      "days_with_data": 9
+    },
+    "https://shubhagya.com/learn/gochar-2027-planetary-transits/": {
+      "impressions": 104,
+      "clicks": 1,
+      "ctr": 0.0096,
+      "position": 4.7,
+      "days_with_data": 7
+    },
+    "https://shubhagya.com/learn/swati-nakshatra/": {
+      "impressions": 99,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 11.5,
+      "days_with_data": 10
+    },
     "https://shubhagya.com/matching": {
-      "impressions": 96,
+      "impressions": 95,
       "clicks": 3,
-      "ctr": 0.0312,
+      "ctr": 0.0316,
       "position": 11.4,
       "days_with_data": 25
-    },
-    "https://shubhagya.com/learn/jupiter-remedies/": {
-      "impressions": 95,
-      "clicks": 1,
-      "ctr": 0.0105,
-      "position": 6.0,
-      "days_with_data": 9
     },
     "https://shubhagya.com/panchang/2026-12-11": {
       "impressions": 93,
@@ -13198,54 +13443,40 @@
       "position": 8.1,
       "days_with_data": 16
     },
-    "https://shubhagya.com/learn/swati-nakshatra/": {
-      "impressions": 92,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 11.9,
-      "days_with_data": 9
-    },
-    "https://shubhagya.com/learn/career-not-progressing/": {
-      "impressions": 87,
-      "clicks": 1,
-      "ctr": 0.0115,
-      "position": 4.7,
-      "days_with_data": 8
-    },
-    "https://shubhagya.com/learn/gochar-2027-planetary-transits/": {
-      "impressions": 84,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 5.0,
-      "days_with_data": 6
+    "https://shubhagya.com/learn/rohini-nakshatra/": {
+      "impressions": 90,
+      "clicks": 2,
+      "ctr": 0.0222,
+      "position": 6.0,
+      "days_with_data": 4
     },
     "https://shubhagya.com/learn/shani-saturn/": {
-      "impressions": 70,
+      "impressions": 73,
       "clicks": 1,
-      "ctr": 0.0143,
-      "position": 7.7,
+      "ctr": 0.0137,
+      "position": 7.8,
       "days_with_data": 25
     },
-    "https://shubhagya.com/learn/rohini-nakshatra/": {
-      "impressions": 69,
-      "clicks": 2,
-      "ctr": 0.029,
-      "position": 5.9,
-      "days_with_data": 3
+    "https://shubhagya.com/learn/holi-2027/": {
+      "impressions": 57,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 21.6,
+      "days_with_data": 6
+    },
+    "https://shubhagya.com/learn/2nd-lord-placement-wealth-guide/": {
+      "impressions": 54,
+      "clicks": 1,
+      "ctr": 0.0185,
+      "position": 5.6,
+      "days_with_data": 24
     },
     "https://shubhagya.com/learn/venus-remedies/": {
-      "impressions": 56,
+      "impressions": 54,
       "clicks": 0,
       "ctr": 0.0,
       "position": 6.3,
-      "days_with_data": 19
-    },
-    "https://shubhagya.com/learn/2nd-lord-placement-wealth-guide/": {
-      "impressions": 52,
-      "clicks": 1,
-      "ctr": 0.0192,
-      "position": 5.5,
-      "days_with_data": 23
+      "days_with_data": 18
     },
     "https://shubhagya.com/panchang/2026-12-01": {
       "impressions": 52,
@@ -13255,52 +13486,45 @@
       "days_with_data": 10
     },
     "https://shubhagya.com/panchang/2026-12-18": {
-      "impressions": 47,
+      "impressions": 48,
       "clicks": 1,
-      "ctr": 0.0213,
-      "position": 9.1,
-      "days_with_data": 19
+      "ctr": 0.0208,
+      "position": 9.0,
+      "days_with_data": 20
     },
     "https://shubhagya.com/muhurat/vivah": {
-      "impressions": 45,
+      "impressions": 46,
       "clicks": 2,
-      "ctr": 0.0444,
-      "position": 12.0,
-      "days_with_data": 17
+      "ctr": 0.0435,
+      "position": 11.9,
+      "days_with_data": 18
     },
-    "https://shubhagya.com/learn/holi-2027/": {
-      "impressions": 43,
+    "https://shubhagya.com/learn/ardra-nakshatra/": {
+      "impressions": 41,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 12.2,
-      "days_with_data": 5
+      "position": 6.0,
+      "days_with_data": 22
+    },
+    "https://shubhagya.com/learn/job-or-business-kundli-guide/": {
+      "impressions": 40,
+      "clicks": 1,
+      "ctr": 0.025,
+      "position": 5.7,
+      "days_with_data": 10
     },
     "https://shubhagya.com/learn/budha-mercury-in-vedic-astrology/": {
-      "impressions": 42,
+      "impressions": 40,
       "clicks": 0,
       "ctr": 0.0,
       "position": 6.0,
       "days_with_data": 21
     },
-    "https://shubhagya.com/learn/ardra-nakshatra/": {
-      "impressions": 40,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 5.8,
-      "days_with_data": 22
-    },
-    "https://shubhagya.com/learn/job-or-business-kundli-guide/": {
-      "impressions": 37,
-      "clicks": 1,
-      "ctr": 0.027,
-      "position": 5.6,
-      "days_with_data": 9
-    },
     "https://shubhagya.com/about": {
-      "impressions": 37,
+      "impressions": 36,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 8.9,
+      "position": 9.0,
       "days_with_data": 19
     },
     "https://shubhagya.com/panchang/2026-12-04": {
@@ -13321,22 +13545,15 @@
       "impressions": 27,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 24.6,
+      "position": 25.4,
       "days_with_data": 15
     },
-    "https://shubhagya.com/manglik-check": {
+    "https://shubhagya.com/learn/vasant-panchami-2027/": {
       "impressions": 22,
-      "clicks": 1,
-      "ctr": 0.0455,
-      "position": 25.4,
-      "days_with_data": 13
-    },
-    "https://shubhagya.com/learn/bharani-nakshatra/": {
-      "impressions": 21,
-      "clicks": 1,
-      "ctr": 0.0476,
-      "position": 5.3,
-      "days_with_data": 12
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 9.8,
+      "days_with_data": 6
     },
     "https://shubhagya.com/muhurat/namkaran": {
       "impressions": 21,
@@ -13345,19 +13562,26 @@
       "position": 5.8,
       "days_with_data": 14
     },
-    "https://shubhagya.com/learn/vasant-panchami-2027/": {
-      "impressions": 20,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 10.0,
-      "days_with_data": 5
+    "https://shubhagya.com/learn/bharani-nakshatra/": {
+      "impressions": 19,
+      "clicks": 1,
+      "ctr": 0.0526,
+      "position": 5.3,
+      "days_with_data": 11
+    },
+    "https://shubhagya.com/manglik-check": {
+      "impressions": 19,
+      "clicks": 1,
+      "ctr": 0.0526,
+      "position": 28.7,
+      "days_with_data": 12
     },
     "https://shubhagya.com/learn/second-marriage-yoga-kundli/": {
-      "impressions": 18,
+      "impressions": 19,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 5.9,
-      "days_with_data": 11
+      "position": 5.8,
+      "days_with_data": 12
     },
     "https://shubhagya.com/panchang/2026-12-03": {
       "impressions": 18,
@@ -13373,33 +13597,40 @@
       "position": 5.6,
       "days_with_data": 11
     },
+    "https://shubhagya.com/learn/marriage-timing-kundli/": {
+      "impressions": 17,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 4.5,
+      "days_with_data": 2
+    },
+    "https://shubhagya.com/learn/vivah-muhurat-2027/": {
+      "impressions": 17,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 7.2,
+      "days_with_data": 3
+    },
     "https://shubhagya.com/learn/chandra-moon-remedies/": {
+      "impressions": 16,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 5.4,
+      "days_with_data": 12
+    },
+    "https://shubhagya.com/panchang/2026-12-26": {
       "impressions": 15,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 5.3,
-      "days_with_data": 11
-    },
-    "https://shubhagya.com/panchang/2026-12-26": {
-      "impressions": 13,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 7.8,
-      "days_with_data": 9
-    },
-    "https://shubhagya.com/panchang/2027-01-11": {
-      "impressions": 13,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 8.2,
+      "position": 12.7,
       "days_with_data": 10
     },
     "https://shubhagya.com/learn/love-vs-arranged-marriage-kundli/": {
-      "impressions": 12,
+      "impressions": 13,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 9.8,
-      "days_with_data": 12
+      "position": 9.6,
+      "days_with_data": 13
     },
     "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/": {
       "impressions": 12,
@@ -13422,19 +13653,19 @@
       "position": 11.4,
       "days_with_data": 8
     },
-    "https://shubhagya.com/rashifal/pisces": {
+    "https://shubhagya.com/panchang/2027-01-11": {
       "impressions": 11,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 9.7,
+      "position": 8.0,
       "days_with_data": 9
     },
-    "https://shubhagya.com/learn/surya-sun-remedies/": {
+    "https://shubhagya.com/rashifal/pisces": {
       "impressions": 10,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 4.9,
-      "days_with_data": 5
+      "position": 9.6,
+      "days_with_data": 8
     },
     "https://shubhagya.com/sade-sati-check": {
       "impressions": 10,
@@ -13450,12 +13681,12 @@
       "position": 38.8,
       "days_with_data": 8
     },
-    "https://shubhagya.com/learn/vivah-muhurat-2027/": {
+    "https://shubhagya.com/learn/surya-sun-remedies/": {
       "impressions": 9,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 7.0,
-      "days_with_data": 2
+      "position": 4.2,
+      "days_with_data": 5
     },
     "https://shubhagya.com/panchang/2027-01-27": {
       "impressions": 9,
@@ -13464,12 +13695,12 @@
       "position": 9.3,
       "days_with_data": 6
     },
-    "https://shubhagya.com/learn/marriage-timing-kundli/": {
+    "https://shubhagya.com/learn/pitru-dosh-remedies/": {
       "impressions": 7,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 2.7,
-      "days_with_data": 1
+      "position": 6.1,
+      "days_with_data": 6
     },
     "https://shubhagya.com/panchang/2026-12-19": {
       "impressions": 7,
@@ -13478,12 +13709,19 @@
       "position": 14.7,
       "days_with_data": 6
     },
-    "https://shubhagya.com/learn/pitru-dosh-remedies/": {
+    "https://shubhagya.com/panchang/2026-12-21": {
       "impressions": 6,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 6.0,
-      "days_with_data": 5
+      "position": 8.7,
+      "days_with_data": 3
+    },
+    "https://shubhagya.com/hi/rashifal/aries": {
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 46.6,
+      "days_with_data": 4
     },
     "https://shubhagya.com/kaal-sarp-check": {
       "impressions": 5,
@@ -13498,6 +13736,20 @@
       "ctr": 0.0,
       "position": 7.6,
       "days_with_data": 3
+    },
+    "https://shubhagya.com/learn/rashifal-2027/": {
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 5.0,
+      "days_with_data": 3
+    },
+    "https://shubhagya.com/muhurat/business": {
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 8.2,
+      "days_with_data": 1
     },
     "https://shubhagya.com/panchang/2027-01-17": {
       "impressions": 5,
@@ -13527,26 +13779,12 @@
       "position": 24.5,
       "days_with_data": 4
     },
-    "https://shubhagya.com/learn/rashifal-2027/": {
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 4.2,
-      "days_with_data": 2
-    },
     "https://shubhagya.com/panchang/2026-12-08": {
       "impressions": 4,
       "clicks": 0,
       "ctr": 0.0,
       "position": 8.5,
       "days_with_data": 4
-    },
-    "https://shubhagya.com/panchang/2026-12-21": {
-      "impressions": 4,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 8.5,
-      "days_with_data": 2
     },
     "https://shubhagya.com/panchang/2027-01-15": {
       "impressions": 4,
@@ -13576,19 +13814,26 @@
       "position": 4.3,
       "days_with_data": 3
     },
-    "https://shubhagya.com/hi/rashifal/aries": {
-      "impressions": 3,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 50.7,
-      "days_with_data": 3
-    },
     "https://shubhagya.com/learn/manglik-remedies/": {
       "impressions": 3,
       "clicks": 0,
       "ctr": 0.0,
       "position": 5.3,
       "days_with_data": 3
+    },
+    "https://shubhagya.com/learn/raksha-bandhan-2027/": {
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 7.0,
+      "days_with_data": 2
+    },
+    "https://shubhagya.com/learn/ram-navami-2027/": {
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 8.0,
+      "days_with_data": 2
     },
     "https://shubhagya.com/panchang/2026-11-01": {
       "impressions": 3,
@@ -13603,6 +13848,13 @@
       "ctr": 0.0,
       "position": 20.3,
       "days_with_data": 1
+    },
+    "https://shubhagya.com/panchang/2026-12-15": {
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 8.0,
+      "days_with_data": 3
     },
     "https://shubhagya.com/panchang/2026-12-17": {
       "impressions": 3,
@@ -13632,6 +13884,13 @@
       "position": 8.0,
       "days_with_data": 3
     },
+    "https://shubhagya.com/learn/akshaya-tritiya-2027/": {
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 28.0,
+      "days_with_data": 2
+    },
     "https://shubhagya.com/learn/diwali-muhurat-2026/": {
       "impressions": 2,
       "clicks": 0,
@@ -13639,19 +13898,19 @@
       "position": 11.0,
       "days_with_data": 2
     },
+    "https://shubhagya.com/learn/guru-purnima-2027/": {
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 8.0,
+      "days_with_data": 1
+    },
     "https://shubhagya.com/learn/karva-chauth-2026/": {
       "impressions": 2,
       "clicks": 0,
       "ctr": 0.0,
       "position": 8.0,
       "days_with_data": 2
-    },
-    "https://shubhagya.com/learn/raksha-bandhan-2027/": {
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 8.5,
-      "days_with_data": 1
     },
     "https://shubhagya.com/panchang/2026-11-27": {
       "impressions": 2,
@@ -13674,12 +13933,19 @@
       "position": 7.0,
       "days_with_data": 1
     },
-    "https://shubhagya.com/panchang/2026-12-15": {
+    "https://shubhagya.com/panchang/2026-12-16": {
       "impressions": 2,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 8.0,
+      "position": 5.5,
       "days_with_data": 2
+    },
+    "https://shubhagya.com/panchang/2026-12-20": {
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 4.0,
+      "days_with_data": 1
     },
     "https://shubhagya.com/panchang/2026-12-24": {
       "impressions": 2,
@@ -13751,11 +14017,11 @@
       "position": 9.0,
       "days_with_data": 1
     },
-    "https://shubhagya.com/learn/akshaya-tritiya-2027/": {
+    "https://shubhagya.com/hi/rashifal/virgo": {
       "impressions": 1,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 8.0,
+      "position": 11.0,
       "days_with_data": 1
     },
     "https://shubhagya.com/learn/diwali-2027/": {
@@ -13772,11 +14038,11 @@
       "position": 8.0,
       "days_with_data": 1
     },
-    "https://shubhagya.com/learn/ram-navami-2027/": {
+    "https://shubhagya.com/panchang/2026-08-09": {
       "impressions": 1,
       "clicks": 0,
       "ctr": 0.0,
-      "position": 8.0,
+      "position": 58.0,
       "days_with_data": 1
     },
     "https://shubhagya.com/panchang/2026-09-09": {
@@ -13828,18 +14094,18 @@
       "position": 7.0,
       "days_with_data": 1
     },
-    "https://shubhagya.com/panchang/2026-12-16": {
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0.0,
-      "position": 10.0,
-      "days_with_data": 1
-    },
     "https://shubhagya.com/panchang/2026-12-22": {
       "impressions": 1,
       "clicks": 0,
       "ctr": 0.0,
       "position": 7.0,
+      "days_with_data": 1
+    },
+    "https://shubhagya.com/panchang/2026-12-23": {
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 8.0,
       "days_with_data": 1
     },
     "https://shubhagya.com/panchang/2026-12-27": {
@@ -13882,6 +14148,13 @@
       "clicks": 0,
       "ctr": 0.0,
       "position": 6.0,
+      "days_with_data": 1
+    },
+    "https://shubhagya.com/panchang/2027-01-25": {
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0.0,
+      "position": 11.0,
       "days_with_data": 1
     },
     "https://shubhagya.com/panchang/2027-01-31": {

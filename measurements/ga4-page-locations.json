@@ -3,31 +3,31 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-21",
-    "2026-12-18"
+    "2026-11-22",
+    "2026-12-19"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 475,
-  "total_events": 5763,
-  "query_share_pct": 8.2,
-  "rows_events": 475,
+  "events_with_query": 456,
+  "total_events": 5767,
+  "query_share_pct": 7.9,
+  "rows_events": 456,
   "coverage_pct": 100,
-  "row_count": 158,
+  "row_count": 154,
   "truncated": false,
   "other_row_data_loss": false,
   "shape_count": 24,
-  "headline": "475 of 5763 events (8.2%) carry a query string in page_location; watched params city=31, email=1, token=0, q=140",
+  "headline": "456 of 5767 events (7.9%) carry a query string in page_location; watched params city=31, email=1, token=0, q=137",
   "watch": {
     "q": {
-      "events": 140,
+      "events": 137,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 140
+          "events": 137
         }
       ]
     },
@@ -69,17 +69,17 @@
   "by_param": [
     {
       "param": "c",
-      "events": 338,
+      "events": 319,
       "shapes": 4
     },
     {
       "param": "q",
-      "events": 140,
+      "events": 137,
       "shapes": 2
     },
     {
       "param": "needs_chart",
-      "events": 38,
+      "events": 41,
       "shapes": 1
     },
     {
@@ -88,14 +88,14 @@
       "shapes": 3
     },
     {
-      "param": "hl",
-      "events": 27,
-      "shapes": 6
-    },
-    {
       "param": "ctx",
       "events": 24,
       "shapes": 3
+    },
+    {
+      "param": "hl",
+      "events": 24,
+      "shapes": 6
     },
     {
       "param": "googsrc",
@@ -174,7 +174,7 @@
       "params": [
         "c"
       ],
-      "events": 188,
+      "events": 172,
       "locations": 8
     },
     {
@@ -183,15 +183,15 @@
         "c",
         "q"
       ],
-      "events": 133,
-      "locations": 101
+      "events": 130,
+      "locations": 98
     },
     {
       "path": "/",
       "params": [
         "needs_chart"
       ],
-      "events": 38,
+      "events": 41,
       "locations": 4
     },
     {
@@ -209,14 +209,6 @@
         "ctx"
       ],
       "events": 10,
-      "locations": 2
-    },
-    {
-      "path": "/learn/gochar-2026-planetary-transits",
-      "params": [
-        "hl"
-      ],
-      "events": 8,
       "locations": 2
     },
     {
@@ -251,6 +243,14 @@
         "googsrc"
       ],
       "events": 7,
+      "locations": 1
+    },
+    {
+      "path": "/learn/gochar-2026-planetary-transits",
+      "params": [
+        "hl"
+      ],
+      "events": 5,
       "locations": 1
     },
     {

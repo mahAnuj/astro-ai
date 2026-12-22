@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-21T23:50:12Z)
+# Lessons — last 30 days (generated 2026-12-22T03:13:57Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -33,7 +33,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 2, MET 13, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIAL 1, PENDING 22
+counts: HIT 2, INCONCLUSIVE 2, MET 19, MET_QUALIFIED 1, MISS 13, OTHER 3, PARTIAL 3, PENDING 20
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -44,6 +44,7 @@ counts: HIT 2, INCONCLUSIVE 2, MET 13, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIA
 - #735: MET — MET — the tag no longer boots on admin pages
 - #782: MET — MET
 - #835: MISS — MISS on the clicks bar; position held
+- #953: MET — MET
 - #1017: PENDING — pending — scoreable from 2026-12-26
 - #1065: MISS — MISS on the primary metric
 - #1066: MISS — MISS on the stated metric; cause not separable
@@ -61,16 +62,22 @@ counts: HIT 2, INCONCLUSIVE 2, MET 13, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIA
 - #1217: MET — MET
 - #1226: OTHER — cannot be scored as written
 - #1229: PARTIAL — PARTIAL
-- #1325: PENDING — pending — scoreable from 2026-12-22
-- #1336: PENDING — pending — scoreable from 2026-12-22
+- #1322: MISS — MISS on the stated bounce bar; cause not separable
+- #1325: MISS — MISS on all three stated bars
+- #1336: MISS — MISS
 - #1400: OTHER — delivered; re-crawl of the ten largest pages is 6 of 10 on the 2026-11-26 capture
 - #1408: MET — MET
 - #1409: MET — MET
 - #1411: PENDING — pending — scoreable from 2026-12-24
 - #1416: PENDING — pending — scoreable from 2026-12-24
 - #1430: PENDING — pending — scoreable from 2026-12-25
+- #1432: MET — MET
 - #1436: MET — MET
+- #1437: MET — MET
+- #1448: MET — MET
+- #1469: PARTIAL — PARTIAL
 - #1506: MET — MET, with a coverage caveat
+- #1534: PARTIAL — PARTIAL
 - #1571: PENDING — pending — scoreable from 2027-02-28
 - #1600: PENDING — pending — scoreable from 2026-12-30
 - #1606: PENDING — pending — scoreable from 2026-12-30
@@ -88,6 +95,8 @@ counts: HIT 2, INCONCLUSIVE 2, MET 13, MET_QUALIFIED 1, MISS 10, OTHER 3, PARTIA
 - #1912: PENDING — pending — scoreable from 2027-01-18
 - #1926: PENDING — pending — scoreable from 2027-01-31
 - #1969: PENDING — pending — scoreable from 2027-01-19; likely unscoreable at this traffic
+- #2050: MET — MET
+- #2051: MET — MET
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 
