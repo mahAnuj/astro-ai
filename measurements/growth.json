@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T16:39:32Z",
+ "generated_at": "2026-12-22T16:56:09Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-22",
@@ -131,15 +131,7 @@
    "class": "growth",
    "outcome": "pr open",
    "pr": 2083,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 2,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 2
-   }
+   "agents": null
   },
   {
    "run": 51047170543,
@@ -147,11 +139,9 @@
    "issue": 2073,
    "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2080,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51027751587,
@@ -159,7 +149,7 @@
    "issue": 2073,
    "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2080,
    "agents": null
   },
