@@ -1,54 +1,53 @@
-# /discover report — 2026-12-15
+# /discover report — 2026-12-22
 
-Window: GSC/GA4 2026-11-15 → 2026-12-12. Read first: `/tmp/gsc-band.json`, `/tmp/ga4.json`, `/tmp/measure/report.md` (analyst, 12-14), `measurements/lessons.md`, `measurements/sync/chief-guidance.md`.
+Inputs read first: /tmp/gsc-band.json (window 2026-11-22..12-19, 100% of 47,818 impressions; band rows = 69%), /tmp/ga4.json (1,289 sessions, 100%), /tmp/measure/report.md (analyst 2026-12-21, §4.4 and §4.5 are the inbox), measurements/lessons.md, rivals.json, chief-guidance.md (seo-growth row: file 6–20 band issues and one CTR test).
 
-Dispatches: `seo-growth` (foreground, first), then `product-manager` (foreground).
+## Dispatches
+- `seo-growth` (foreground): ran, 8 rival fetches, none blocked.
+- `product-manager` (foreground): first pass was shallow — it skipped social, corpus and the chief-guidance row. It was re-dispatched to finish them; see "Follow-up" below.
 
-## Headline
-Sessions are up 57% and organic up 67% against the prior window, and 1 of the top-10 pages is in the top 5. Six content and SEO ships (#835, #518, #426, #685, #508, #528) missed or were inconclusive. This run therefore avoided more copy edits to band pages Google has not recrawled.
+## Filed
+- **#2069** (growth, funnel): /learn landers are 963 of 1,289 sessions (75%); only 29 fired `tool_submitted` (3.0%). Top 4 organic learn landers (269 sessions) gave 6 tool sessions. Fix: one contextual CTA after the first answer block. Metric: tool_submitted per landing session, baseline 2.2%, target >5%.
+- **#2070** (growth, indexing): `venus-remedies` has 56 impressions and is crawled-not-indexed; 5 more pages with impressions are in the same state. Fix: internal links plus an indexing request.
+- Comment on **#1920**: AstroSage Horoscope 2027 structure (12-sign at-a-glance table, transit table, FAQ). Transit content is [UNSOURCED] until checked against knowledge Gochara.
+- No `competitor-pattern` issue filed: every pattern found maps to an open issue.
 
-## Filed: 1
-- **#1898** (`growth`, from seo-growth): the sitemap `<lastmod>` is month-precision, taken from `Article.last_updated`.
-  - By seo-growth's script, 74 of 94 learn templates were last committed in a later month than their `last_updated`. That is an upper bound.
-  - `index-status.json` shows 111 pages changed after Google's last crawl. Five of them are band pages: planets-in-7th, sade-sati, saturn-in-10th, rahu-in-vedic and vimshottari-dasha-explained.
-  - Proposed fix: a truthful day-precision lastmod, enforced by a gate, plus a human Request-indexing step. No copy changes.
-  - Why it is not a repeat of the MISS ships: it changes no copy and is judged on stale count and crawl lag, not clicks. It costs 0 Groq tokens.
+## Analyst inbox (§4.4 / §4.5), item by item
+- rashifal cluster, 2,626 impr at pos 26–47 → already #124, #1920, #1978. A second page would cannibalise `/hi/rashifal`. Not filed.
+- `jupiter in 10th house` head terms (322+123+76 impr, ~1 click, pos 8) → CTR/title candidate, no open issue. See Follow-up.
+- `7th lord` queries (251 impr, pos 7.8–8.9), `which mahadasha is best for career` (53) → map to existing pages; per-query volume too thin to name title words. Not filed.
+- rahu-mahadasha → #1791. sade-sati start/end date → #1748/#1979. `sun debilitated` −82% → cannot separate lost demand from lost rank at 19% query coverage. `yes`→gochar-2026 → uninterpretable.
+- Festival pages (Dattatreya 12-23, Makar Sankranti/Pongal 01-15, Vasant Panchami 02-11) → pages exist; the gap is indexing: #1636, #1749, #2048. Makar Sankranti is 25 days out and unknown to Google.
+- gochar-2027 (84 impr, pos 5.0, 0 clicks) → near #1922 (gochar-2026 CTR). Not filed separately.
+- `/festivals` hub (212 impr, pos 22) → indexing/linking cluster above. Not filed.
 
-## Commented on existing issues: 2
-- **#1636:** makar-sankranti-2027 is discovered-not-indexed and was never crawled, 31 days before the festival. Proposed Request-indexing and an inbound link from a frequently crawled page.
-- **#1749:** the Gita Jayanti and Dattatreya Jayanti pages exist (200). Only indexing remains, and demand is unmeasured.
+## Rival gaps
+`gsc-query-page.json` coverage_pct is 19% (window 2026-11-21..12-18). Demand = visible-query impressions only.
 
-## Inbox items not filed (one line each)
-- **sade-sati (position 11.9, head term "sade sati" at 26.5):** #1748 shipped on 12-11 and its score is pending until 2027-01-11. A new edit would be the fourth to one page and would confound it. The 11.9 average is mostly a three-day collapse on 11-28 to 11-30; the daily position was back to 7.5–10.7 from 12-01. The head term shows only 15 impressions.
-- **"aries sade sati start and end date" (52 impressions, pos 10.2):** too thin. A per-sign date table is computable from `chart.py` at 0 tokens, so revisit after #1748 scores.
-- **/hi/rashifal ("rashifal", "aaj ka rashifal" at pos 31–37):** 347 of 527 impressions came on one day (12-11), so persistence is unknown. hreflang and canonicals are correct. Revisit if it holds next window.
-- **gochar-2027 (0 impressions):** expected while "gochar 2026" holds the query. It is indexed and linked; #1606 and #1636 cover it.
-- **gochar-2026 CTR (0.44%):** #1600 is CLOSED, though the analyst treats it as pending. Per the analyst, 82 of 130 impressions on that page come from the query "yes", so the true CTR is undetermined.
-- **Returning share (13.0% → 9.7%):** dilution, not loss. Returning user-days rose from 87 to 99 while new users grew 59%. One window only.
-- **"jupiter in 10th house" and "guru in 10th house":** the page is top-3 and has had about ten edits. #1073 is the same kind of change and is unscored. Nothing justifies a new edit without a rival structure to point to.
-- **"7th lord", "7th house lord saturn in 12th house spouse":** #1430, #1634 and #1635 are pending. A per-house reading needs a `knowledge/*.md` source, and `data/` was absent.
-- **"which mahadasha is best for career":** #1072 added the section on 11-17, after Google's 10-24 crawl, so this is a staleness problem, covered by #1898, not a content problem.
-- **"sun mahadasha" (12 → 44 impressions):** too small and the cause is unknown.
-- **Gita and Dattatreya Jayanti:** pages exist (#1749). With the festivals on 12-20 and 12-23, a new page cannot be indexed in time. Demand is unmeasured: no query in the 15% export mentions either.
-- **Funnel:** `kundli_generated` is 55 of 1,113 sessions and `form_start` is 9, so `form_start` looks under-instrumented. #1834 blocks any per-tool number and no duplicate was filed.
-- **Vivah Panchami:** the page returns 404 and its date (12-14) has passed.
+| Rival | Page (URL) | Feature | Do we have it? (shubhagya.com URL or "no") | Buildable from knowledge/*.md? (file section, "structure only", or [UNSOURCED]) | Demand (our GSC impressions for the matching query and window, or "seasonal") | Disposition (filed #N, or "not filed: <one-line reason>") |
+|---|---|---|---|---|---|---|
+| AstroSage | https://www.astrosage.com/horoscope/daily-horoscope.asp | Dated list of 12 signs, each linking to its own daily page | https://shubhagya.com/rashifal | structure only | rashifal 1,042 + aaj ka rashifal 545 (GSC 2026-11-21..12-18) | not filed: we already have the page, and the Hindi page is the ranking issue (#124) |
+| Astrotalk | https://astrotalk.com/horoscope/daily-horoscope | Life-area cards (love, career, money, health) plus a 5-question FAQ | no | structure only | today rashifal 190 (GSC 2026-11-21..12-18) | not filed: overlaps the open #1978 and #1979 |
+| GaneshaSpeaks | https://www.ganeshaspeaks.com/horoscopes/daily-horoscope/ | Daily/Yesterday/Tomorrow/Weekly/Monthly/Yearly tabs and per-area daily links | no | structure only | rashifal today 139 (GSC 2026-11-21..12-18) | not filed: tabs are a product decision; the cheaper lever (Hindi page position ~26-35) is already tracked |
+| AstroSage | https://www.astrosage.com/2027/horoscope-2027.asp | 12-sign at-a-glance table, 2027 transit table, per-sign remedy, 6-question FAQ | no (/learn/rashifal-2027/, 4 impr; Hindi twin unknown to Google) | transit table [UNSOURCED] until checked against knowledge Gochara | seasonal (December) | not filed: commented on #1920 |
+| Astrotalk | https://astrotalk.com/horoscope/yearly-horoscope | Sign grid, life-area cards, long explainer, 4-question FAQ | no | structure only | seasonal (December) | not filed: duplicate of #1920/#1978 |
+| GaneshaSpeaks | https://www.ganeshaspeaks.com/horoscopes/yearly-horoscope/ | Period tabs and a 12-sign "Get Your 2027 Horoscope" link grid | no | structure only | seasonal (December) | not filed: duplicate of #1920 |
+| Drik Panchang | https://www.drikpanchang.com/festivals/hindu-festivals.html | Lunar-month sections, Amanta/Purnimanta toggle, Jan–Feb festival cards | https://shubhagya.com/festivals (212 impr, pos 22.0, 0 clicks) | structure only | seasonal (January festivals, 25–52 days out) | not filed: gap is indexing (#1636, #1749, #2048), not hub layout |
+| AstroSage | https://www.astrosage.com/festival/ | Grid of ~40 festival articles with years in titles | https://shubhagya.com/festivals | structure only | seasonal (January festivals) | not filed: we already cover the dates with /learn pages |
 
-## Competitor patterns: 0 filed, and why
-The rival and social steps were **blocked, not done**.
-- WebSearch was unavailable. Google and DuckDuckGo returned error or bot-challenge pages, and Bing returned irrelevant results.
-- Reddit was blocked for WebFetch. Quora and X were unreachable.
-- Direct guesses at rival URLs on astrosage, astrotalk, astroyogi and drikpanchang all returned 404, so no rival page was fetched and no pattern can be recorded truthfully.
-- Open competitor-pattern issues on file: #203 (open) and #1639 and #835 (closed).
+Blocked: none.
+Rival set changes: none.
 
-**Process fix for next run:** keep a short list of fetchable rival URLs in the repo for this step. Without one, discovery can only report that it was blocked.
+## Lessons applied
+Repeated error themes (grounding, i18n, regression, tests) and #1979 stand-downs (already delivered, close via /prioritise) noted; nothing filed that touches #1979. Did not repeat MISS-type changes without a differing reason; #2069 is a CTA change, unlike the MISSed #1072–#1075 (not re-examined here — flag for the analyst).
 
-## Corpus
-`data/` does not exist in this checkout, so no books were present and `corpus_search.py` could not return a line range. Any rule-shaped issue would have had to be `[UNSOURCED]`. None was filed.
+## Follow-up (product-manager, second dispatch)
+Filed nothing more. Not done, and not claimed:
+- **Social step: NOT RUN** — `WebSearch` returned a tool error in the subagent's environment. No r/vedicastrology, r/astrology, Quora or X findings this week.
+- **Corpus step: NOT RUN** — `data/` is absent in this checkout (no books present); a search against it would prove nothing. Any rule-shaped issue would carry `corpus: [UNSOURCED]`.
+- **chief-guidance product-manager row:** none exists (grep returned nothing); only the seo-growth row was followed.
+- **jupiter-in-10th-house head-term CTR issue: NOT filed.** Baseline confirmed (`/learn/jupiter-in-10th-house-career/`, GSC 2026-11-21..12-18): `jupiter in 10th house` 322 impr / 1 click / pos 8.0; `guru in 10th house` 123 / 0 / 7.9; `jupiter 10th house` 76 / 0 / 8.8 = 1 click in 521 impressions. Missing: competing SERP URL and a corpus cite for any new title claim. Zero token cost (title/meta edit). **Next cycle should file it** from a session with WebSearch and `data/`; metric: clicks on the three head terms in the 28 days after deploy vs baseline 1/521.
+- Neither #2069 nor #2070 was re-checked by the product-manager against the evidence rule; they were filed by seo-growth.
 
-## Chief guidance
-The row for seo-growth says "file band-page issues from `gsc-band.json`". It was followed in spirit: the band pages were examined, and one cause shared across them (staleness) was filed instead of 88 copy edits. It was not followed literally, because `lessons.md` records six missed copy ships and no band-page edit is scoreable until Google recrawls.
-
-## Limits
-- The query export covers 15% of impressions, so band queries cannot be named.
-- Token cost: nothing proposed needs Groq tokens.
-- Nothing was built, closed or pushed.
+## Rival step status
+Rival step: SHORT — 4 rivals and 8 distinct fetched pages (need 10); seo-growth fetched 8 of the 20 allowed and no fetch failed, so the shortfall is under-fetching, not blocking. Not padded. `check_rival_report.py` exits 1 on the 10-URL minimum for this reason.
