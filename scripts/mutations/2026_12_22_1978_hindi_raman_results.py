@@ -9,8 +9,14 @@ so these rows are the proof that the Hindi tests can fail on them. `data/` was a
 quotes are checked against knowledge/vedic_reference.md section 2A-quater (through the typed English-to-Hindi map in
 the test file), not against the book. The native Hindi review is still owed.
 
-Row 17 mutates the ENGLISH template: the Hindi page must go red against English drift, which the sky-recomputing
-tests would not show on their own."""
+The ENGLISH-template row (Gemini Career Source frame) mutates the English page: the Hindi page must go red against English
+drift, which the sky-recomputing tests would not show on their own.
+
+#2073 (Hindi slice) moved the frames from bare paragraphs after a block's first paragraph into ONE closed Source <details> per
+block, rebuilt the intro (five paragraphs, the disclosure in the second) and changed two quote cells (संताप for दुर्दशा, हाथ में
+लिए गए कार्यों for उपक्रमों). The rows below were RE-ANCHORED on that text and still name the test they named; none was
+retired. The two rows whose old claim is gone in form (a frame 'merged INTO the first paragraph', 'intro sentence 5 is dropped')
+now break the nearest surviving claim: a frame sentence inside the reading, and the fourth intro paragraph dropped."""
 
 _H = "src/astro_ai/templates/hi/rashifal-2027.html"
 _E = "src/astro_ai/templates/learn/rashifal-2027.html"
@@ -55,21 +61,44 @@ _INTRO_5 = ("ये उद्धृत फल किसी ग्रह के �
 _DECL = ("यह पृष्ठ राहु और केतु के लिए शास्त्रीय ग्रंथ की एक ही सूची को दोनों के लिए लेता है। एक अन्य ग्रंथ केतु को मंगल की तरह "
          "पढ़ता है; यहाँ केतु के लिए दिए शब्द केवल पहले ग्रंथ का अनुसरण करते हैं।")
 
+_SRC = ('</p>\n    <details class="mb-2">\n      <summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">'
+        'स्रोत (हिंदी अनुवाद)</summary>\n      ')
+# Gemini Career: Saturn in the 10th (both windows) is the only frame; Jupiter's aspect sentence is the reading's last.
+_GEM_PRE = ('और 26 नवंबर से भी रहती है: गुरु एक स्वाभाविक सौम्य ग्रह है; इन भावों पर उसका प्रभाव शास्त्रीय रूप से सहायक माना जाता है।'
+            + _SRC)
+_GEM_FRAME = f'<p>शास्त्रीय ग्रंथ में भाव 10 में शनि का फल "धन की हानि" बताया गया है। {_TAIL}</p>\n      <p>गोचर के लिए'
+_P4_TEXT = ("जन्म कुंडली और दशा पहले आती हैं, और यह पृष्ठ केवल चंद्र राशि का उपयोग करता है। केवल शनि, गुरु, राहु और केतु गिने जाते हैं: "
+            "शास्त्रीय तालिका शेष पाँच ग्रहों को भी आँकती है, जिनका यहाँ उपयोग नहीं किया गया है।")
+_P2_TEXT = "उद्धरण चिह्नों में दिए वाक्यांश शास्त्रीय ग्रंथ के अंग्रेज़ी पाठ का हमारा हिंदी अनुवाद हैं, ग्रंथ की अपनी हिंदी पंक्तियाँ नहीं।"
+_P1_END = "ऊपर की तालिका हर स्थिति को आँकती है।"
+_P5_TEXT = "प्रयुक्त भाव, और शास्त्रीय ग्रंथ हर एक के बारे में क्या कहते हैं:"
+# Frames repeat across signs (Leo and Virgo Health carry the same Jupiter-1 frame, Scorpio Career the same Saturn-6 frame, Leo
+# Luck the same Saturn-9 frame), so each anchor starts in the block's own last reading sentence, which carries its windows.
+_CAN_HEALTH_PRE = ('प्रतीक है। गुरु की दृष्टि आपकी चंद्र राशि से गिने भाव 6 (सेवा, स्वास्थ्य) पर 25 जनवरी तक और 26 जून से 26 नवंबर तक '
+                   'भी रहती है: गुरु एक स्वाभाविक सौम्य ग्रह है; इस भाव पर उसका प्रभाव शास्त्रीय रूप से सहायक माना जाता है।' + _SRC)
+_LIB_CAREER_PRE = ('जोड़ती है। गुरु की दृष्टि आपकी चंद्र राशि से गिने भाव 6 (सेवा, स्वास्थ्य) पर 25 जनवरी से 26 जून तक और 26 नवंबर '
+                   'से भी रहती है: गुरु एक स्वाभाविक सौम्य ग्रह है; इस भाव पर उसका प्रभाव शास्त्रीय रूप से सहायक माना जाता है।' + _SRC)
+_SCO_LUCK_PRE = ('नवंबर से भी रहती है: गुरु एक स्वाभाविक सौम्य ग्रह है; इस भाव पर उसका प्रभाव शास्त्रीय रूप से सहायक माना जाता है, '
+                 'और गुरु संतान का भी प्रतीक है।' + _SRC
+                 + f'<p>शास्त्रीय ग्रंथ में {_SCO_S5}{_GAP}')
+_CAN_LUCK_PRE = ('से भी रहती है: गुरु एक स्वाभाविक सौम्य ग्रह है; इन भावों पर उसका प्रभाव शास्त्रीय रूप से सहायक माना जाता है, '
+                 'और गुरु भाव 5 के लिए संतान का और भाव 9 के लिए भाग्य का भी प्रतीक है।' + _SRC)
+_CAN_V9S = _CAN_LUCK_PRE + '<p>शास्त्रीय ग्रंथ में भाव 9 में शनि का फल "धन की हानि, खराब स्वास्थ्य और दुर्भाग्य"'
 MUTATIONS = [
     ("#1978 hi: Gemini's Career frame quotes Jupiter's 4th-house list for Saturn in the 10th",
      _H,
-     f'{_GEM_VERDICT}{_GAP}{_P}भाव 10 में शनि का फल "धन की हानि" बताया',
-     f'{_GEM_VERDICT}{_GAP}{_P}भाव 10 में शनि का फल "धन की हानि और व्यय" बताया',
+     _GEM_PRE + '<p>शास्त्रीय ग्रंथ में भाव 10 में शनि का फल "धन की हानि" बताया',
+     _GEM_PRE + '<p>शास्त्रीय ग्रंथ में भाव 10 में शनि का फल "धन की हानि और व्यय" बताया',
      _FRAMES),
     ("#1978 hi: Gemini's Career frame says the 11th house, where Saturn is in the 10th",
      _H,
-     f'{_GEM_VERDICT}{_GAP}{_P}भाव 10 में शनि का फल',
-     f'{_GEM_VERDICT}{_GAP}{_P}भाव 11 में शनि का फल',
+     _GEM_PRE + '<p>शास्त्रीय ग्रंथ में भाव 10 में शनि का फल',
+     _GEM_PRE + '<p>शास्त्रीय ग्रंथ में भाव 11 में शनि का फल',
      _FRAMES),
     ("#1978 hi: Gemini's Career frame loses 'यह ग्रंथ पूरे भाव के लिए एक ही फल देता है, हर क्षेत्र के लिए अलग नहीं।'",
      _H,
-     f'{_GEM_VERDICT}{_GAP}{_P}भाव 10 में शनि का फल "धन की हानि" बताया गया है। {_TAIL}</p>',
-     f'{_GEM_VERDICT}{_GAP}{_P}भाव 10 में शनि का फल "धन की हानि" बताया गया है।</p>',
+     _GEM_PRE + f'<p>शास्त्रीय ग्रंथ में भाव 10 में शनि का फल "धन की हानि" बताया गया है। {_TAIL}</p>',
+     _GEM_PRE + '<p>शास्त्रीय ग्रंथ में भाव 10 में शनि का फल "धन की हानि" बताया गया है।</p>',
      _FRAMES),
     ("#1978 hi: Gemini's Money block drops the Jupiter 2nd-house frame, which its Family block keeps",
      _H,
@@ -77,30 +106,31 @@ MUTATIONS = [
      f'{_P}राहु और केतु की एक ही सूची भाव 2 के लिए',
      f'सामंजस्य नहीं बिठाता।{_GAP}{_P}राहु और केतु की एक ही सूची भाव 2 के लिए',
      _FRAMES),
-    ("#1978 hi: Gemini's Career frame is merged INTO the block's first paragraph instead of following it",
+    ("#1978 hi: Gemini's Career reading gains the frame sentence INSIDE its paragraph, besides the Source fold's",
      _H,
-     f'{_GEM_VERDICT}{_GAP}{_P}भाव 10 में शनि का फल',
-     f'{_GEM_VERDICT} शास्त्रीय ग्रंथ में भाव 10 में शनि का फल',
+     'और 26 नवंबर से भी रहती है: गुरु एक स्वाभाविक सौम्य ग्रह है; इन भावों पर उसका प्रभाव शास्त्रीय रूप से सहायक माना जाता है।</p>\n    <details class="mb-2">',
+     'और 26 नवंबर से भी रहती है: गुरु एक स्वाभाविक सौम्य ग्रह है; इन भावों पर उसका प्रभाव शास्त्रीय रूप से सहायक माना जाता है। '
+     'शास्त्रीय ग्रंथ में भाव 10 में शनि का फल "धन की हानि" बताया गया है।</p>\n    <details class="mb-2">',
      _RECOMPUTE),
-    ("#1978 hi: Gemini's Career block gains a stray paragraph after its frame that is not an exact frame",
+    ("#1978 hi: Gemini's Career Source fold gains a stray paragraph after its frame that is not an exact frame",
      _H,
-     f'{_GEM_VERDICT}{_GAP}{_P}भाव 10 में शनि का फल "धन की हानि" बताया गया है। {_TAIL}</p>',
-     f'{_GEM_VERDICT}{_GAP}{_P}भाव 10 में शनि का फल "धन की हानि" बताया गया है। {_TAIL}</p>\n      <p>अतिरिक्त वाक्य।</p>',
+     _GEM_PRE + f'<p>शास्त्रीय ग्रंथ में भाव 10 में शनि का फल "धन की हानि" बताया गया है। {_TAIL}</p>',
+     _GEM_PRE + f'<p>शास्त्रीय ग्रंथ में भाव 10 में शनि का फल "धन की हानि" बताया गया है। {_TAIL}</p>\n      <p>अतिरिक्त वाक्य।</p>',
      _STRUCTURE),
     ("#1978 hi: Cancer's Health frame for Jupiter in the 1st drops the mixed-row sentence",
      _H,
-     f'{_CAN_KETU}{_GAP}{_P}{_CAN_J1} {_BOTH_HEAD}अनुकूल नहीं{_BOTH_TAIL}</p>',
-     f'{_CAN_KETU}{_GAP}{_P}{_CAN_J1}</p>',
+     _CAN_HEALTH_PRE + f'<p>शास्त्रीय ग्रंथ में {_CAN_J1} {_BOTH_HEAD}अनुकूल नहीं{_BOTH_TAIL}</p>',
+     _CAN_HEALTH_PRE + f'<p>शास्त्रीय ग्रंथ में {_CAN_J1}</p>',
      _MIXED),
     ("#1978 hi: Libra's Career frame for Saturn in the 6th (not a mixed row) gains the mixed-row sentence",
      _H,
-     f'{_LIB_KETU}{_GAP}{_P}{_LIB_S6}</p>',
-     f'{_LIB_KETU}{_GAP}{_P}{_LIB_S6} {_BOTH_HEAD}अनुकूल{_BOTH_TAIL}</p>',
+     _LIB_CAREER_PRE + f'<p>शास्त्रीय ग्रंथ में {_LIB_S6}</p>',
+     _LIB_CAREER_PRE + f'<p>शास्त्रीय ग्रंथ में {_LIB_S6} {_BOTH_HEAD}अनुकूल{_BOTH_TAIL}</p>',
      _MIXED),
     ("#1978 hi: Scorpio's Luck mixed sentence for Jupiter in the 9th says अनुकूल नहीं; the table counts it अनुकूल",
      _H,
-     f'{_SCO_KETU}{_GAP}{_P}{_SCO_S5}{_GAP}{_P}{_SCO_J9} {_BOTH_HEAD}अनुकूल{_BOTH_TAIL}',
-     f'{_SCO_KETU}{_GAP}{_P}{_SCO_S5}{_GAP}{_P}{_SCO_J9} {_BOTH_HEAD}अनुकूल नहीं{_BOTH_TAIL}',
+     _SCO_LUCK_PRE + f'<p>शास्त्रीय ग्रंथ में {_SCO_J9} {_BOTH_HEAD}अनुकूल{_BOTH_TAIL}',
+     _SCO_LUCK_PRE + f'<p>शास्त्रीय ग्रंथ में {_SCO_J9} {_BOTH_HEAD}अनुकूल नहीं{_BOTH_TAIL}',
      _MIXED),
     ("#1978 hi: Libra's Career nodes frame makes Ketu the doer ('केतु का फल')",
      _H,
@@ -112,35 +142,35 @@ MUTATIONS = [
      f"    <p>{_DECL}</p>\n\n",
      "",
      _NODES),
-    ("#1978 hi: intro sentence 5 (the quotes are not a forecast) is dropped",
+    ("#1978 hi: the fourth intro paragraph (the page uses only the Moon sign) is dropped",
      _H,
-     f"    <p>{_INTRO_5}</p>\n\n",
+     f"    <p>{_P4_TEXT}</p>\n\n",
      "",
      _INTRO),
-    ("#1978 hi: intro sentence 4 gains the area word धन",
+    ("#1978 hi: the fourth intro paragraph gains the area word धन",
      _H,
-     _INTRO_4,
-     "अपनी कोई व्याख्या जोड़े बिना, धन के बारे में भी।",
+     "जिनका यहाँ उपयोग नहीं किया गया है।</p>",
+     "जिनका यहाँ उपयोग नहीं किया गया है, धन के बारे में भी।</p>",
      _WORDS),
-    ("#1978 hi: intro sentence 5 says भविष्यवाणी for पूर्वानुमान",
+    ("#1978 hi: the first intro paragraph says भविष्यवाणी for what the table does",
      _H,
-     "उसका पूर्वानुमान नहीं हैं।",
-     "उसकी भविष्यवाणी नहीं हैं।",
+     _P1_END,
+     "ऊपर की तालिका हर स्थिति की भविष्यवाणी करती है।",
      _WORDING),
-    ("#1978 hi: the intro names the author of the quoted results",
+    ("#1978 hi: the translation disclosure names the author of the quoted results",
      _H,
-     "उस ग्रह के लिए उस भाव में शास्त्रीय ग्रंथ के अपने शब्द भी",
-     "उस ग्रह के लिए उस भाव में रमन के अपने शब्द भी",
+     "शास्त्रीय ग्रंथ के अंग्रेज़ी पाठ का हमारा हिंदी अनुवाद हैं",
+     "रमन के अंग्रेज़ी पाठ का हमारा हिंदी अनुवाद हैं",
      _NAMES),
     ("#1978 hi: Cancer's Saturn-9th frame says बदक़िस्मती for the classical text's दुर्भाग्य",
      _H,
-     f'{_CAN_V9}{_GAP}{_P}{_CAN_S9}',
-     f'{_CAN_V9}{_GAP}{_P}{_CAN_S9.replace("दुर्भाग्य", "बदक़िस्मती")}',
+     _CAN_V9S,
+     _CAN_V9S.replace("दुर्भाग्य", "बदक़िस्मती"),
      _FRAMES),
-    ("#1978 hi: दुर्भाग्य appears in an intro sentence, outside the two Saturn-9th frames",
+    ("#1978 hi: दुर्भाग्य appears in an intro paragraph, outside the four places the ruling allows",
      _H,
-     _INTRO_4,
-     "अपनी कोई व्याख्या जोड़े बिना, दुर्भाग्य के बारे में नहीं।",
+     _P5_TEXT,
+     _P5_TEXT + " दुर्भाग्य नहीं।",
      _WORDING),
     ("#1978 hi: the ENGLISH Gemini Career Source frame quotes 'loss of money' for Saturn in the 10th; the Hindi page must go red",
      _E,
