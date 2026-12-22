@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-22T19:13:16Z",
+ "generated_at": "2026-12-22T22:38:49Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-23",
  "today": {
-  "growth": 0,
-  "other": 0,
+  "growth": 1,
+  "other": 1,
   "exempt": 0,
-  "share": null
+  "share": 0.5
  },
  "this_week": {
-  "growth": 21,
-  "other": 4,
+  "growth": 22,
+  "other": 5,
   "exempt": 0,
-  "share": 0.84
+  "share": 0.815
  },
  "this_month": {
-  "growth": 100,
-  "other": 123,
+  "growth": 101,
+  "other": 124,
   "exempt": 19,
-  "share": 0.448
+  "share": 0.449
  },
  "must_pick_growth": true,
  "days": [
@@ -116,28 +116,52 @@
   },
   {
    "date": "2026-12-23",
-   "growth": 0,
-   "other": 0,
+   "growth": 1,
+   "other": 1,
    "exempt": 0,
-   "share": null
+   "share": 0.5
   }
  ],
  "cycles": [
+  {
+   "run": 51163742797,
+   "started": "2026-12-22T20:36:55Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2096,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 2,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51145734907,
+   "started": "2026-12-22T19:12:12Z",
+   "issue": 2087,
+   "title": "QA follow-up: mahalaya-amavasya registry copy unsourced and 2027 festival day is a Chaturdashi sunrise (PR #2083)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2091,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 51128375624,
    "started": "2026-12-22T17:52:02Z",
    "issue": 2087,
    "title": "QA follow-up: mahalaya-amavasya registry copy unsourced and 2027 festival day is a Chaturdashi sunrise (PR #2083)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2091,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51116073991,
@@ -549,31 +573,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 50580895406,
-   "started": "2026-12-20T04:28:14Z",
-   "issue": 2017,
-   "title": "collect_lessons: analyst verdicts starting \"MET\" are classed OTHER (17 of 54 rows), hiding real results on /admin/ops",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2021,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50579303449,
-   "started": "2026-12-20T04:09:58Z",
-   "issue": 1978,
-   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2016,
-   "agents": null
   }
  ],
  "goals": {
@@ -966,15 +965,16 @@
   "ga4_new_users_28d": 1095,
   "ga4_sessions_28d": 1294,
   "objective_top5": 1,
-  "growth_share_week": 0.84,
-  "growth_share_month": 0.448
+  "growth_share_today": 0.5,
+  "growth_share_week": 0.815,
+  "growth_share_month": 0.449
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-23",
-   "progress": null,
-   "detail": "0 of 0 cycles on growth, target 60%",
+   "progress": 0.833,
+   "detail": "1 of 2 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -991,7 +991,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.84,
+     "current": 0.815,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

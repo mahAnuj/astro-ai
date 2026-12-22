@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-22T19:20:36Z)
+# Lessons — last 30 days (generated 2026-12-22T22:46:07Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;

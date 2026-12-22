@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T19:12:32Z",
+  "generated_at": "2026-12-22T22:38:09Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 145,
@@ -12,8 +12,8 @@
     "REDESIGN": 10,
     "FEATURE": 7,
     "TOKENS": 5,
-    "AGENT-MERGE": 4,
     "CORPUS": 4,
+    "AGENT-MERGE": 3,
     "RETRIEVAL": 3,
     "CHORE": 3,
     "SECURITY": 2,
@@ -22,6 +22,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "FUNNEL": 1,
     "ANALYTICS": 1,
     "UI": 1,
@@ -31,8 +32,8 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 48,
-    "bug": 30,
+    "untyped": 47,
+    "bug": 31,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
@@ -40,12 +41,44 @@
   },
   "by_priority": {
     "unset": 82,
-    "high": 29,
+    "high": 28,
     "medium": 19,
-    "low": 15
+    "low": 16
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2094,
+      "title": "[main-red] pr-gates did not pass on main at 3a5f636",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-22T19:37:01Z",
+      "updated": "2026-12-22T19:37:01Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2093,
+      "title": "QA follow-up: minor items from PR #2091",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-22T19:34:37Z",
+      "updated": "2026-12-22T19:34:43Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2088,
       "title": "QA follow-up: minor items from PR #2083",
@@ -60,24 +93,6 @@
       ],
       "created": "2026-12-22T17:37:28Z",
       "updated": "2026-12-22T17:37:42Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2087,
-      "title": "QA follow-up: mahalaya-amavasya registry copy unsourced and 2027 festival day is a Chaturdashi sunrise (PR #2083)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "high",
-      "labels": [
-        "bug",
-        "priority:high",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-12-22T17:37:22Z",
-      "updated": "2026-12-22T18:50:56Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -532,21 +547,6 @@
       "updated": "2026-12-05T09:44:15Z",
       "blocked": false,
       "needs_evidence": false
-    },
-    {
-      "number": 1687,
-      "title": "agent-merge: the pull_request_target labeled leg ends in startup_failure since 2026-12-03 14:11Z (no job, no log); workflow_run and sweep still merge",
-      "ask": "",
-      "area": "AGENT-MERGE",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "needs-evidence"
-      ],
-      "created": "2026-12-03T22:43:41Z",
-      "updated": "2026-12-22T16:43:03Z",
-      "blocked": false,
-      "needs_evidence": true
     },
     {
       "number": 1659,
@@ -2417,7 +2417,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-22T19:12:32Z",
+    "generated_at": "2026-12-22T22:38:09Z",
     "window_days": 28,
     "open_now": 145,
     "merged_open_hours": 24,
@@ -2799,16 +2799,18 @@
       },
       {
         "date": "2026-12-22",
-        "opened": 10,
-        "closed": 1,
+        "opened": 12,
+        "closed": 3,
         "net": 9,
         "open_end": 145,
         "opened_by": {
           "audit": 1,
-          "loop": 9
+          "loop": 11
         },
         "closed_by": {
-          "close-on-evidence": 1
+          "close-on-evidence": 1,
+          "owner": 1,
+          "other": 1
         }
       }
     ],
@@ -3455,6 +3457,11 @@
         "closer": "main-red-report"
       },
       {
+        "number": 1687,
+        "closed_at": "2026-12-22T19:44:40Z",
+        "closer": "owner"
+      },
+      {
         "number": 1690,
         "closed_at": "2026-12-04T09:40:35Z",
         "closer": "close-on-evidence"
@@ -3833,14 +3840,19 @@
         "number": 2073,
         "closed_at": "2026-12-22T16:57:47Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2087,
+        "closed_at": "2026-12-22T19:52:26Z",
+        "closer": "other"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 73,
+          "merged": 75,
           "median_h": 0.8,
           "p90_h": 4.2,
           "max_h": 9.7,
@@ -3960,7 +3972,7 @@
           ]
         },
         "28d": {
-          "merged": 228,
+          "merged": 230,
           "median_h": 0.8,
           "p90_h": 5.8,
           "max_h": 160.3,
@@ -4239,8 +4251,8 @@
         },
         {
           "date": "2026-12-22",
-          "merged": 6,
-          "median_h": 2.1,
+          "merged": 8,
+          "median_h": 2.0,
           "max_h": 5.5
         }
       ],
@@ -4248,21 +4260,14 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 51.8,
+          "age_h": 55.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2091,
-          "title": "mahalaya-amavasya registry copy: Drik attribution, no unsourced rites (closes #2087)",
-          "age_h": 0.4,
-          "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2090,
-          "title": "rashifal: tell the model what changed since yesterday",
-          "age_h": 0.4,
+          "number": 2096,
+          "title": "partial/2048 sharad purnima 2027",
+          "age_h": 0.0,
           "waiting_on": "gates / QA",
           "why": null
         }
