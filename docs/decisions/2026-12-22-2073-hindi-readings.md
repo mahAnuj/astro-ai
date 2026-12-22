@@ -63,9 +63,8 @@ ruling a SECOND time (`_T_*`) and compares the PAGE with it, not with the emitte
    table, and the rule line through Rao 25.3 (L1043).
 
 Eleven tests are added (6,639 -> 6,650 by `verify_test_floor.py`, 0 removed); the rewritten ones keep their names. Mutation rows:
-29 new in `scripts/mutations/2026_12_22_2073_hindi_readings.py`; 31 rows in the two older Hindi files were re-anchored on the new
-text, and 4 were retired with the reason written in the file (a verdict printed in a block, the nothing-to-report sentence twice
-and its Gemini variant, the Marriage count; the caveat and the legacy-paragraph rows were re-pointed, not dropped). The anchor
+29 new in `scripts/mutations/2026_12_22_2073_hindi_readings.py`. Of the 31 rows in the two older Hindi files that no longer anchored, 27 were re-anchored on the new
+text (the 'verdict printed in a block' row now swaps a clause concept instead) and 4 were retired with the reason written in the file (the nothing-to-report sentence in two Aries Marriage rows and a Gemini Health row, and the Marriage count; the two caveat rows were re-pointed at the disclosure, not dropped). The anchor
 pre-flight passes at 6,643 rows (6,618 before). `mutate_behaviour_suite.py --changed-since origin/main`: 289 of 289 caught. It
 reported 3 mis-pointed rows (caught, but by another test than the one named): two were mine (the emitter-table rows named the
 lexicon tests; they now name the key-alignment test and each was run red against it by hand) and one is older and not touched
