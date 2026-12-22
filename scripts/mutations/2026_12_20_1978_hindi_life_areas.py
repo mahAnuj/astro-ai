@@ -7,15 +7,15 @@ the article, an area word where the ruling bars one) and names the test in
 tests/test_rashifal_2027_hi_claims.py that must go red. The Hindi blocks are read by no article-dates gate,
 so these rows are the proof that the Hindi tests can fail on them, not an assumption that they can.
 
-The last row mutates the ENGLISH template: it proves the Hindi-equals-English test goes red when the
-English block drifts, which none of the sky-recomputing tests would show on their own."""
+#2073 retired the last row, which mutated the ENGLISH template to prove the Hindi-equals-English test went red. That
+test now compares the Hindi blocks with the pre-#2073 English paragraph rebuilt from the oracle (`_legacy_en_folds`), so
+no English-template edit can move it; the same English drift is caught by
+scripts/mutations/2026_12_22_2073_rashifal_readings.py against tests/test_rashifal_2027_readings_2073.py."""
 
 _H = "src/astro_ai/templates/hi/rashifal-2027.html"
-_E = "src/astro_ai/templates/learn/rashifal-2027.html"
 
 _STRUCTURE = "test_hindi_area_folds_are_twelve_in_order_each_after_its_own_sign_with_six_headings"
 _RECOMPUTE = "test_every_hindi_area_placement_and_verdict_is_recomputed_from_the_ephemeris"
-_SUBSET = "test_hindi_area_blocks_say_what_the_english_blocks_say_as_a_strict_subset"
 _EMPTY = "test_hindi_nothing_to_report_is_exactly_the_auditors_nineteen_blocks_and_marriage_says_six"
 _TYPED = "test_three_typed_hindi_area_blocks_equal_the_auditor_table"
 _GLOSS = "test_hindi_area_gloss_words_are_the_auditors_ruling_in_key_order_and_nothing_else"
@@ -145,11 +145,4 @@ MUTATIONS = [
      '    <details class="group"><summary>x</summary><p>x</p></details>\n'
      '    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">आगे कहाँ</h2>',
      _STRUCTURE),
-    ("#1978 hi: the English page moves Gemini's Family Jupiter stretch to 26 October; the Hindi block must go red against it",
-     _E,
-     "Jupiter is in the 2nd house from 25 January to 26 June and the 4th house from 26 November. Ketu is in the 2nd "
-     "house all year.",
-     "Jupiter is in the 2nd house from 25 January to 26 June and the 4th house from 26 October. Ketu is in the 2nd "
-     "house all year.",
-     _SUBSET),
 ]

@@ -54,8 +54,11 @@ MUTATIONS = [
     # ---- the sections --------------------------------------------------------------------------
     ("#1920: Aries's peak phase is called the setting phase in its section",
      _T,
-     "in the peak phase of Sade Sati from 3 June to 20 October, and in the rising phase of Sade Sati from 20 October",
-     "in the setting phase of Sade Sati from 3 June to 20 October, and in the rising phase of Sade Sati from 20 October",
+     # `<p>For Aries Moons, ` anchors the section's own paragraph: since #2073 the "Your 2027" summary repeats the sentence
+     "<p>For Aries Moons, Saturn is in the rising phase of Sade Sati until 3 June, in the peak phase of Sade Sati from 3 "
+     "June to 20 October, and in the rising phase of Sade Sati from 20 October",
+     "<p>For Aries Moons, Saturn is in the rising phase of Sade Sati until 3 June, in the setting phase of Sade Sati from "
+     "3 June to 20 October, and in the rising phase of Sade Sati from 20 October",
      _PHASES),
     ("#1920: Gemini's favourable Saturn window is cut to 26 June, a real date but the wrong one",
      _T,
