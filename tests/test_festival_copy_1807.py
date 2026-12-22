@@ -6,7 +6,8 @@ pyswisseph recompute put the date on the day Purnima prevails at SUNRISE (3 of 3
 aparahna, so the window is now "sunrise, Purnima prevailing" (Gate B then demands offset 0, and gets it). Its
 bhadra advice is kept only as an almanac's statement. pitru-paksha and mahalaya-amavasya stated pind daan, the
 crow/cow/dog/fire portions and cloth as flat fact, plus "a debt being paid on time"; those are now labelled
-practice. The Kaal Sarp pages said Nag Panchami was "widely kept for Kaal Sarp" and called three customs "Safe
+practice (mahalaya-amavasya's whole body was later stripped in #2087, whose banned-phrase test is stronger
+than the pins left here for pitru-paksha). The Kaal Sarp pages said Nag Panchami was "widely kept for Kaal Sarp" and called three customs "Safe
 remedies"; knowledge/vedic_reference.md L651-659, L1299 and L1400 hold no source for the tie.
 
 A phrase test: it catches only the wordings it names, not every possible rewording. The kept-custom checks stop
@@ -29,11 +30,11 @@ _TEMPLATE = (
     Path(__file__).parent.parent / "src" / "astro_ai" / "templates" / "learn" / "kaal-sarp-dosh-remedies.html"
 )
 
-# Lowercase. Scanned over the row's observance body.
+# Lowercase. Scanned over the row's observance body. mahalaya-amavasya left this table in #2087: its observance is
+# now a one-line no-source statement, and the stronger bans moved to test_festival_copy_2087.
 _BANNED = {
     "raksha-bandhan": ("aparahna", "traditionally avoided", "importantly"),
     "pitru-paksha": ("debt being paid", "given cloth", "where the family keeps it"),
-    "mahalaya-amavasya": ("given cloth", "speak the names aloud if you know"),
 }
 # What each row must still say, so emptying it cannot pass the banned list.
 _KEPT = {
@@ -41,7 +42,6 @@ _KEPT = {
         "almanacs advise against tying", "by common practice", "aarti", "tilak", "light fast",
     ),
     "pitru-paksha": ("by the same practice", "tarpan", "kusha", "pind of rice", "none of this is mourning."),
-    "mahalaya-amavasya": ("by the same practice", "tarpan", "kusha", "pind of rice", "many speak the names aloud"),
 }
 
 

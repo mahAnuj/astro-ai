@@ -855,36 +855,25 @@ _DECLARED: tuple[Festival, ...] = (
     # verified 2026-08-07 · Drik Panchang, New Delhi — year calendar page and monthly
     # calendar page, both "Sarva Pitru Amavasya", printed as Ashwina Krishna Amavasya
     # (purnimanta, consistent with Drik's "Pitrupaksha Begins = Ashwina Krishna
-    # Pratipada"). Tithi confirmed independently (pyswisseph): Amavasya through the
-    # aparahna window on all three dates.
+    # Pratipada"). Drik's date kept; sunrise reckoning places 2027's Amavasya on
+    # 2027-09-30; see docs/decisions/2026-12-22-2048-mahalaya-amavasya-2027.md.
     Festival(
         slug="mahalaya-amavasya",
         name_en="Mahalaya Amavasya (Sarva Pitru)",
         name_hi="महालया अमावस्या (सर्वपितृ)",
-        note_en="Last day of Pitru Paksha — shraddha for every ancestor, including those whose tithi is not known.",
-        note_hi="पितृ पक्ष का अन्तिम दिन — सभी पितरों का श्राद्ध, उनका भी जिनकी तिथि ज्ञात नहीं।",
+        note_en="Listed by Drik Panchang (New Delhi): the Amavasya (New Moon) tithi of the Krishna paksha.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की अमावस्या तिथि।",
         dates={2026: "2026-10-10", 2027: "2027-09-29", 2028: "2028-09-18"},
-        rule="Ashwina Krishna Amavasya (purnimanta), closing Pitru Paksha",
-        observance_window="aparahna, Amavasya prevailing",
+        rule="Ashwina Krishna Amavasya (purnimanta), as listed by Drik Panchang (New Delhi)",
+        observance_window="Amavasya tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "The amavasya that closes the fortnight of Pitru Paksha. Shraddha through that "
-            "fortnight is normally offered on the tithi an ancestor died; this last day "
-            "gathers all of them at once, which is why it is called Sarva Pitru — and, by "
-            "custom, it is also the day kept for anyone whose date was never written down, "
-            "who died away from home, or whose rites were never completed. In Bengal the same dawn is "
-            "Mahalaya, when the Devi is invoked and the count to Durga Puja begins, so the "
-            "fortnight given to the dead hands straight over to the fortnight given to the "
-            "Goddess. The tone is obligation quietly discharged rather than mourning."
+            "Amavasya is the thirtieth and last tithi of the waning Krishna paksha, the New Moon. "
+            "A tithi can begin partway through one civil day and end partway through the next, so "
+            "the day listed here and the day the tithi is at sunrise can differ by one. Amavasya "
+            "is widely kept as a day for ancestral rites; we cite no source that describes them, "
+            "so this card gives none."
         ),
-        observance=(
-            "By common practice, tarpan is offered with water, black sesame and kusha "
-            "grass, facing south, in the afternoon (aparahna) hours. "
-            "By the same practice, pind of rice follows, portions are set aside for the crow, "
-            "the cow, the dog and the fire before anyone in the house eats, and a brahmana "
-            "or a guest is fed. Many speak the names aloud when they know them. Many who keep "
-            "the fortnight's restraints (no new purchases, no new beginnings) end them "
-            "with this day."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     Festival(
         slug="navratri",

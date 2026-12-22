@@ -39,8 +39,10 @@ exit 0 or 1. It is deliberately structured like `scripts/verify_festivals.py`.
       at dusk on day X either was already running at sunrise on X (offset 0) or
       is still running at sunrise on X+1 (offset -1), and there is no third
       case. Diwali is the textbook instance (Kartika Amavasya at pradosh) but it
-      is not special-cased; Sharad Purnima at moonrise and Mahalaya at aparahna
-      behave identically. `holi` is the one rule-level exception: it is the day
+      is not special-cased; Sharad Purnima at moonrise behaves identically (the
+      Mahalaya Amavasya row is a Drik listing with no sunrise window; its 2027
+      date is one day earlier than the sunrise day, inside the same allowance).
+      `holi` is the one rule-level exception: it is the day
       AFTER the pradosh-reckoned Phalguna Purnima, so the computed Purnima must
       be its date or its date minus one.
 

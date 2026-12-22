@@ -2,6 +2,7 @@
 sentences, and the Nag Panchami <-> Kaal Sarp tie stop asserting what nothing in the corpus holds.
 
 Each row restores one pre-fix string and names the test in tests/test_festival_copy_1807.py that must go red.
+The three mahalaya-amavasya rows moved to 2026_12_22_2087_mahalaya_registry_copy.py when #2087 stripped that row.
 No `note_en` / `note_hi` text moves, so the LLM path (llm.py reads only those) is not covered by any row here."""
 
 _REG = "src/astro_ai/festival_registry.py"
@@ -58,25 +59,6 @@ MUTATIONS = [
      _REG,
      "By the same practice, families that keep it also ",
      "Families that keep it also ",
-     _KEPT),
-    ("#1807: mahalaya-amavasya pind daan, the four portions and 'given cloth' are flat fact again",
-     _REG,
-     "\"By the same practice, pind of rice follows, portions are set aside for the crow, \"\n"
-     "            \"the cow, the dog and the fire before anyone in the house eats, and a brahmana \"\n"
-     "            \"or a guest is fed. Many speak",
-     "\"Pind daan of rice follows. Portions are set aside for the crow, the cow, the \"\n"
-     "            \"dog and the fire before anyone in the house eats, and a brahmana or a guest is \"\n"
-     "            \"fed and given cloth. Many speak",
-     _BANNED),
-    ("#1807: mahalaya-amavasya says 'Speak the names aloud if you know them' again",
-     _REG,
-     "Many speak the names aloud when they know them.",
-     "Speak the names aloud if you know them.",
-     _BANNED),
-    ("#1807: mahalaya-amavasya loses the 'By the same practice' label on pind daan",
-     _REG,
-     "\"By the same practice, pind of rice follows",
-     "\"Pind of rice follows",
      _KEPT),
     ("#1807: kaal-sarp-dosh llm_summary calls the three customs 'Safe remedies' again",
      _LEARN,

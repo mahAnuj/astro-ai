@@ -9,7 +9,8 @@ sunrise inside it and wide margins (Wednesday's sunrise 4 h 43 m before the star
 Guwahati and Mumbai give the same Wednesday 28 / Thursday 29. For 2026 (10 October) and 2028 (18 September) the sunrise rule
 and the registry agree, so only 2027 differs. The page states both, attributes each to its own source, and never says why Drik
 prints Wednesday: Drik's own rule was NOT read (its festival-rule page returned HTTP 404 at the URLs guessed), and the registry's
-own unsourced comment ("Amavasya prevailing through the aparahna window") is a term the corpus does not have (0 hits).
+own then-unsourced comment ("Amavasya prevailing through the aparahna window") was a term the corpus does not have (0 hits);
+the comment is gone since #2087.
 
 The date gate reads each date on its own physical line: the Drik line carries "Sarva Pitru" (the registry source), the other
 carries "sunrise reckoning places the Amavasya" (a ComputedSource in scripts/verify_learn_article_dates.py: the first day in
@@ -30,9 +31,10 @@ Ghatasthapana, Ashwina as a month have 0 word-bounded hits in knowledge/*.md (da
 L2782 says "Amavasya-as-ancestral-rites" is "widely held but not in these books", so the page claims no rite. The month
 paragraph's two-count derivation is [UNSOURCED-derived] from L2406-2419.
 
-DATA FLAGS for #1764, pinned and never printed: (1) the registry's observance_window "aparahna, Amavasya prevailing" is an
-unsourced term; (2) the registry's significance and observance copy (shraddha, tarpan, sesame, kusha, the crow, Bengal Mahalaya
-and the Devi) is unsourced and none of it is on the page; (3) the registry's navratri row is also 2027-09-30 (Thursday) while the
+DATA FLAGS, pinned and never printed: (1) and (2), the registry's unsourced observance_window "aparahna, Amavasya
+prevailing" and its unsourced significance and observance copy (shraddha, tarpan, sesame, kusha, the crow, Bengal Mahalaya and
+the Devi), were RESOLVED by #2087 (the row now says only what Drik prints, plus a no-source line); flags (3) and (4) remain
+open; (3) the registry's navratri row is also 2027-09-30 (Thursday) while the
 Pratipada runs Thursday 08:06 to Friday early morning and holds no New Delhi sunrise: DATA only, the page never mentions it;
 (4) the festivals card for 2028 is a year-blind shadow. The ban list below is class by class, each class with positive controls
 and each word the page DOES print with a survivor control.
@@ -444,7 +446,7 @@ def test_ma_registry_row_the_weekdays_the_ephemeris_and_the_one_year_disagreemen
     row = next(f for f in FESTIVALS if f.slug == "mahalaya-amavasya")
     assert _ma_iso() == "2027-09-29" and row.name_en == "Mahalaya Amavasya (Sarva Pitru)"
     assert row.dates == {2026: "2026-10-10", 2027: "2027-09-29", 2028: "2028-09-18"}
-    assert row.rule == "Ashwina Krishna Amavasya (purnimanta), closing Pitru Paksha"
+    assert row.rule == "Ashwina Krishna Amavasya (purnimanta), as listed by Drik Panchang (New Delhi)"
     assert json.loads(_EXPECTED.read_text(encoding="utf-8"))["festivals"]["mahalaya-amavasya"]["dates"]["2027"] == _ma_iso()
     wed, thu = _wed(), _thu()
     assert [d.strftime("%A") for d in (wed, thu)] == ["Wednesday", "Thursday"]
@@ -466,11 +468,11 @@ def test_ma_registry_row_the_weekdays_the_ephemeris_and_the_one_year_disagreemen
     # The same finding through the date gate's own resolver: the registry and the computed source differ in 2027 only.
     src = _gate().SOURCES[_KEY]
     assert [src.date_for(y) == date.fromisoformat(row.dates[y]) for y in (2026, 2027, 2028)] == [True, False, True]
-    # DATA FLAG for #1764, never printed: the registry's observance_window is an unsourced term (0 hits in knowledge/*.md).
-    assert row.observance_window == "aparahna, Amavasya prevailing"
-    # DATA FLAG: the registry's copy is wholly unsourced (shraddha, tarpan, sesame, kusha, the crow, Bengal Mahalaya, the Devi).
-    assert "tarpan" in row.observance and "sesame" in row.observance and "Mahalaya" in row.significance
-    assert "Devi" in row.significance and "shraddha" in row.note_en.lower()
+    # Resolved by #2087 (was DATA FLAGS 1 and 2 for #1764): the window is Drik's attribution, not the unsourced "aparahna"
+    # term, and the unsourced shraddha / tarpan / Bengal copy is gone from every field.
+    assert row.observance_window == "Amavasya tithi, as listed by Drik Panchang (New Delhi)"
+    assert "tarpan" not in row.observance.lower() and "shraddha" not in row.note_en.lower()
+    assert "shraddha" not in row.significance.lower() and "devi" not in row.significance.lower()
     # DATA FLAG: the registry's navratri row is also Thursday 30 September 2027; never on the page.
     nav = next(f for f in FESTIVALS if f.slug == "navratri")
     assert nav.dates[2027] == "2027-09-30" and date.fromisoformat(nav.dates[2027]) == thu
@@ -929,12 +931,15 @@ def test_ma_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
             s = " ".join(sentence.lower().split()).strip()
             n_sentences += 1
             assert not s or s not in page, sentence
-    assert n_sentences >= 8
+    # The row shrank by design in #2087 (four fields down to about six sentences), so the floor fell from 8 to 6; the
+    # comparison above still runs on every sentence the row has.
+    assert n_sentences >= 6
     for word in ("shraddha", "tarpan", "sesame", "kusha", "crow", "pind", "brahmin", "gaya", "anvadhan", "obligation",
                  "remembrance", "mourning", "aparahna", "bengal", "durga", "devi", "goddess", "pitru paksha", "ancestor"):
         assert not re.search(rf"\b{word}", page), word
-    # The registry's observance_window is an unsourced term (#1764): it is data here, never printed or repeated.
-    assert row.observance_window == "aparahna, Amavasya prevailing"
+    # The registry's observance_window (Drik's attribution since #2087; the unsourced "aparahna" term is gone) is data here,
+    # never printed or repeated.
+    assert row.observance_window == "Amavasya tithi, as listed by Drik Panchang (New Delhi)"
     assert "observance_window" not in page and "aparahna" not in page and "prevailing" not in page
     # The entry stays out of the LLM path: an empty `llm_summary` is what `topic_summaries_for_chart` skips.
     from astro_ai import chart
