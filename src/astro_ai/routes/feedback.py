@@ -14,6 +14,8 @@ from __future__ import annotations
 import html as _html
 import logging
 import os
+import re
+import time
 
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import Response
@@ -22,6 +24,62 @@ from astro_ai import email_sender, feedback, notify
 from astro_ai.routes.form_reply import form_reply
 
 router = APIRouter()
+
+log = logging.getLogger(__name__)
+
+# ─── Spam defences (2026-12-22) ────────────────────────────────────────────
+# ~20 bot submissions arrived in a few minutes on 2026-12-22, each carrying
+# `<a href="https://...">SCAM SERVICE 24/7</a>` and no `page`, and each became an
+# email in the owner's inbox. POST /feedback is anonymous by design, so the
+# defences are layered and cheap, with no third-party captcha:
+#
+# 1. HONEYPOT. The widget carries a visually hidden `website` input a person
+#    never sees or fills; form-filling bots fill every field. Dropped silently.
+# 2. MARKUP LINKS. A message with an HTML anchor or BBCode link is link spam:
+#    nobody types `<a href=` into a feedback box. Dropped silently. Bare URLs
+#    are still allowed (a reader may paste the page they mean).
+# 3. NOT FROM THE WIDGET. The widget's script always appends `page`
+#    (location.pathname). A POST without it did not come from the widget: it is
+#    SAVED (a no-JS reader is still heard, in /admin/feedback) but never emailed.
+# 4. PER-CLIENT LIMIT. At most _PER_CLIENT_MAX submissions per hour per client
+#    address; over it, a 429.
+# 5. INBOX CAP. At most _NOTIFY_MAX_PER_HOUR notifications per hour per instance,
+#    whatever the source. Over it, entries are still saved, only not emailed.
+#    This is the backstop if the client address is shared or spoofed.
+#
+# "Dropped silently" answers with the normal thank-you, so a bot learns nothing.
+_LINK_MARKUP = re.compile(r"<\s*a\b|href\s*=|\[url\b", re.IGNORECASE)
+_PER_CLIENT_MAX = 5
+_NOTIFY_MAX_PER_HOUR = 10
+_WINDOW = 3600.0
+_client_hits: dict[str, list[float]] = {}
+_notify_times: list[float] = []
+
+
+def _recent(times: list[float], now: float) -> list[float]:
+    return [t for t in times if now - t < _WINDOW]
+
+
+def _client_allowed(key: str, now: float) -> bool:
+    """Record one submission for `key`; False once it is over the hourly limit."""
+    if len(_client_hits) > 500:  # keys whose every hit has expired are garbage
+        for k in [k for k, v in _client_hits.items() if not _recent(v, now)]:
+            _client_hits.pop(k, None)
+    hits = _recent(_client_hits.get(key, []), now)
+    if len(hits) >= _PER_CLIENT_MAX:
+        _client_hits[key] = hits
+        return False
+    _client_hits[key] = hits + [now]
+    return True
+
+
+def _notify_allowed(now: float) -> bool:
+    """Spend one notification from the hourly inbox budget, if any is left."""
+    _notify_times[:] = _recent(_notify_times, now)
+    if len(_notify_times) >= _NOTIFY_MAX_PER_HOUR:
+        return False
+    _notify_times.append(now)
+    return True
 
 
 @router.post("/feedback")
@@ -35,6 +93,8 @@ async def submit_feedback(
     # The widget's hidden input; only picks the language of a native-POST reply page
     # (#1959). Not stored.
     lang: str = Form(""),
+    # Honeypot (see the spam defences above): empty for every real reader.
+    website: str = Form(""),
 ) -> Response:
     """Persist a feedback entry to GCS + notify admin via email.
 
@@ -44,6 +104,24 @@ async def submit_feedback(
     caller (a native form POST, `*/*`, no Accept) gets an error.html page with
     the same status (#1951; see routes/form_reply.py).
     """
+    def thanks() -> Response:
+        return form_reply(request, True, title_key="form_feedback_thanks_title",
+                          body_key="form_feedback_thanks_body", submitted_lang=lang)
+
+    # Direct callers (tests) may omit the honeypot, leaving the Form() default object.
+    honeypot = website.strip() if isinstance(website, str) else ""
+    if honeypot or _LINK_MARKUP.search(message or ""):
+        log.warning("feedback dropped as spam (honeypot=%s)", bool(honeypot))
+        return thanks()
+    now = time.monotonic()
+    peer = getattr(request, "client", None)
+    client = peer.host if peer else "unknown"
+    if not _client_allowed(client, now):
+        log.warning("feedback rate-limited for one client")
+        return form_reply(request, False, title_key="form_error_title",
+                          body="Too many messages in a short time. Please try again in an hour.",
+                          status=429, submitted_lang=lang)
+
     user_agent = request.headers.get("user-agent", "")
     ok, msg, entry = feedback.add(
         type=feedback_type, message=message, email=email,
@@ -52,6 +130,14 @@ async def submit_feedback(
     if not ok:
         return form_reply(request, False, title_key="form_error_title",
                           body=msg, status=400, submitted_lang=lang)
+
+    # Saved. Notify only for a widget submission inside the inbox budget.
+    if not (page if isinstance(page, str) else "").strip():
+        log.warning("feedback saved without notification: no page, so not from the widget")
+        return thanks()
+    if not _notify_allowed(now):
+        log.warning("feedback saved without notification: hourly inbox cap reached")
+        return thanks()
 
     # Telegram alert for the owner — feedback should never sit unread.
     try:
@@ -136,5 +222,4 @@ async def submit_feedback(
     except Exception as err:
         logging.getLogger(__name__).warning("admin feedback notification failed: %s", err)
 
-    return form_reply(request, True, title_key="form_feedback_thanks_title",
-                      body_key="form_feedback_thanks_body", submitted_lang=lang)
+    return thanks()
