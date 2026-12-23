@@ -11,6 +11,11 @@ A phrase test: it catches only the wordings it names, not every possible rewordi
 `observance` have no Hindi twin, and every `note_hi` was already clean after slices 1-2, so no Hindi text
 changed here; only its script is asserted. `observance_window`, `rule` and the dates are not touched and are
 not scanned for "classical" (the `rule` text is date reckoning).
+
+govardhan-puja's row was rewritten in #2048 slice 32 (the Drik attribution and a no-source line;
+tests/test_festival_copy_2048_govardhan.py pins it field by field). Its entries below stay, repointed: _NEEDLES holds the
+old wordings that must not come back, _KEPT holds what the rewrite keeps. The row-wide ban on "classical" has NO exemption:
+the new significance says "numbered from the waxing fortnight".
 """
 from __future__ import annotations
 
@@ -45,7 +50,11 @@ _NEEDLES = {
     "dussehra": ("observance window is aparahna", "late afternoon"),
     "sharad-purnima": ("sixteen of its kalas", "classical texts", "most transparent", "one night of the year"),
     "diwali": ("classical instruction", "sthir lagna preferred", "performed in the pradosh window"),
-    "govardhan-puja": ("drawn classically", "actually comes from"),
+    # Rewritten in #2048 slice 32: the old Krishna/annakut/cow customs were unsourced (0 corpus hits) and must not return.
+    "govardhan-puja": (
+        "drawn classically", "actually comes from", "lesson often drawn", "sustenance comes from", "annakut",
+        "krishna lifting",
+    ),
 }
 
 # Kept customs: without these the absence test would pass on an emptied row.
@@ -60,7 +69,8 @@ _KEPT = {
     "dussehra": ("shami puja", "effigies", "regional almanac custom"),
     "sharad-purnima": ("kojagari", "ko jagarti", "kheer"),
     "diwali": ("almanac gives a pradosh window", "tidy home", "diyas"),
-    "govardhan-puja": ("a lesson often drawn", "annakut", "sustenance comes from"),
+    # What the slice-32 rewrite keeps: the Drik attribution, the tithi, and the no-source line.
+    "govardhan-puja": ("listed by drik panchang", "pratipada", "we cite no source"),
 }
 assert set(_NEEDLES) == set(_KEPT) == set(_SLUGS)
 

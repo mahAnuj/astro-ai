@@ -1080,18 +1080,21 @@ def test_nc_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
                          "with no clock time and no window for any rite.")
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     # The related cards are the registry's own, each a page that exists, and NOT the older diwali-muhurat-2026 or karva-chauth-2026
-    # pages (their copy is unsourced rite copy), NOT Navratri, NOT a puja or a Lakshmi page.
-    assert a.related == ("dhanteras-2027", "diwali-2027", "karva-chauth-2027")
+    # pages (their copy is unsourced rite copy), NOT Navratri, NOT a puja or a Lakshmi page -- except govardhan-puja-2027, the fourth
+    # card since slice 32 (the inbound edge to the next 2027 page; this template is not edited, and the card renders outside <article>).
+    assert a.related == ("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert not [s for s in a.related if s in ("karva-chauth-2026", "diwali-muhurat-2026") or s.startswith("navratri")
-                or "lakshmi" in s or "puja" in s]
+                or "lakshmi" in s or ("puja" in s and s != "govardhan-puja-2027")]
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Dhanteras 2027 (the registry order the festivals card depends on): this page is the LAST article. The stem
-    # "narak-chaturdashi" is nothing else's prefix, so `learn_article_for` finds this page and no other.
+    # Appended after Dhanteras 2027 (the registry order the festivals card depends on); Govardhan Puja 2027 was appended after it, so
+    # this page is the SECOND-TO-LAST article. The stem "narak-chaturdashi" is nothing else's prefix, so `learn_article_for` finds
+    # this page and no other.
     assert [x.slug for x in ARTICLES if x.slug.startswith("narak-chaturdashi")] == [SLUG]
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "dhanteras-2027" and ARTICLES[-3].slug == "karva-chauth-2027"
-    assert ARTICLES[-4].slug == "sharad-purnima-2027" and ARTICLES[-5].slug == "mahalaya-amavasya-2027"
-    assert len(ARTICLES) == 110
+    assert ARTICLES[-1].slug == "govardhan-puja-2027"  # slice 32; the pins below shifted by one
+    assert ARTICLES[-2] is a and ARTICLES[-3].slug == "dhanteras-2027" and ARTICLES[-4].slug == "karva-chauth-2027"
+    assert ARTICLES[-5].slug == "sharad-purnima-2027" and ARTICLES[-6].slug == "mahalaya-amavasya-2027"
+    assert len(ARTICLES) == 111
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "narak-chaturdashi")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
@@ -1243,10 +1246,14 @@ def test_nc_dhanteras_links_here_the_edge_reaches_the_sitemap_the_index_and_ther
     # outside <article>.
     host_text = _html.unescape(_squash(_article_element(host.text))).lower()
     assert "narak" not in host_text and "narak" not in _nocomment(dh_src).lower()
-    # This page links to Dhanteras, Diwali and Karva Chauth 2027 as related cards, once each, and not to the older pages.
+    # This page links to Dhanteras, Diwali, Karva Chauth and (slice 32) Govardhan Puja 2027 as related cards, once each, and not to
+    # the older pages. The Govardhan card renders OUTSIDE the <article>, so this page's own body still never names Govardhan (the
+    # banned-classes test reads the <article> and this template's SOURCE, neither edited by slice 32).
     page = _page(client)
-    for slug in ("dhanteras-2027", "diwali-2027", "karva-chauth-2027"):
+    for slug in ("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027"):
         assert page.count(f'href="/learn/{slug}/"') == 1, slug
+    assert "govardhan" not in _article_element(page).lower() and "govardhan" not in _template_nocomment().lower()
+    assert "govardhan" not in _html.unescape(_squash(_article_element(page))).lower()
     assert "karva-chauth-2026" not in page and "diwali-muhurat-2026" not in page
     r = client.get("/sitemap.xml")
     assert r.status_code == 200 and r.text.count(f"/learn/{SLUG}/</loc>") == 1

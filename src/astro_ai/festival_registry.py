@@ -1065,30 +1065,34 @@ _DECLARED: tuple[Festival, ...] = (
         # same Gregorian date in Drik's listing.
         priority=20,
     ),
+    # verified 2026-12-23 · Drik Panchang, New Delhi (geoname-id 1261481) — the monthly calendar
+    # page for October 2027 prints "Govardhan Puja / October 30, 2027, Saturday / Kartika, Shukla
+    # Pratipada", and the 30/10/2027 day page lists it. These are Drik's days; the copy attributes
+    # the date to Drik and cites no custom (none is in knowledge/*.md; 0 hits for Govardhan,
+    # Annakut, Bali, Gujarat). This site's sunrise reckoning (vedic_reference.md L2379-2384) agrees
+    # in 2026 and 2027; the 2028 date is Drik's alone (see
+    # docs/decisions/2026-12-23-2048-govardhan-puja-2027.md and
+    # docs/decisions/2026-12-23-2106-2122-dhanteras-narak-registry-copy-drik-convention.md).
+    # The rule carries neither "Purnima" nor "Amavasya" so verify_lunar_observances Gate B does
+    # not read this row.
     Festival(
         slug="govardhan-puja",
         name_en="Govardhan Puja",
         name_hi="गोवर्धन पूजा",
-        note_en="The day Krishna lifted Mt Govardhan — honour cows, prepare annakut (mountain of food).",
-        note_hi="जिस दिन कृष्ण ने गोवर्धन पर्वत उठाया — गायों का सम्मान, अन्नकूट तैयार करें।",
+        note_en="Listed by Drik Panchang (New Delhi): the Pratipada (1st) tithi of the Shukla paksha, the tithi after Amavasya.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — शुक्ल पक्ष की प्रतिपदा तिथि, अमावस्या के बाद की तिथि।",
         dates={2026: "2026-11-10", 2027: "2027-10-30", 2028: "2028-10-18"},
-        rule="Kartika Shukla Pratipada",
-        observance_window="sunrise",
+        rule="Kartika Shukla Pratipada, as listed by Drik Panchang (New Delhi)",
+        observance_window="Pratipada tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "Govardhan Puja falls on the first tithi of Kartika's bright fortnight, the day after "
-            "Diwali. It remembers Krishna lifting Mount Govardhan on one finger for seven days to "
-            "shelter Braj from Indra's rain, and a lesson often drawn is where "
-            "sustenance comes from — the hill, the cattle, the land — rather than "
-            "the miracle itself. In Braj and Gujarat it is also Annakut, the mountain of food, "
-            "and in Gujarat it begins the new year."
+            "Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis "
+            "when a lunar month is numbered from the waxing fortnight, and the tithi after Amavasya. A tithi can begin "
+            "partway through one civil day and end partway through the next, so the day listed "
+            "here and the day on which the tithi is running at sunrise need not be the same. "
+            "We cite no source for the customs of this day, so "
+            "this card gives none."
         ),
-        observance=(
-            "A small hill of cowdung or earth is shaped in the courtyard, decorated with flowers and "
-            "grass, and worshipped at sunrise with parikrama around it. Annakut — dozens of dishes, "
-            "fifty-six by custom — is offered to Krishna and then shared. Cows and bullocks are "
-            "bathed, garlanded and fed first. Where the shila tradition holds, the Govardhan stone "
-            "is given abhishek. It is a day of feeding, not of fasting."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     Festival(
         slug="bhai-dooj",

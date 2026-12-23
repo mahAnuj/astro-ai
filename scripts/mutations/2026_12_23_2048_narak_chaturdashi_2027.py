@@ -17,9 +17,10 @@ instants moved off the chain, the hero) and names the test in tests/test_narak_c
 Written with the page so the gate is proven able to fail, not assumed. The rows are the key rows per group; every test in the
 claims file is named by at least one.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the Dhanteras
-2027 file's row now ends at this slug instead, the same hand-over slices 17 to 30 made; its four related rows and its host row
-carry the new fourth card). The festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Govardhan Puja 2027 entry
+(slice 32) was appended after it, so the two LLM-path rows now end at that slug and 2026_12_23_2048_govardhan_puja_2027.py owns the
+`def all_articles` anchor (the Dhanteras 2027 file's rows ended at this slug the same way in slice 31; this entry's related rows now
+carry the fourth card, govardhan-puja-2027, and two new rows drop and double it). The festival_registry.py rows only mutate the sandbox copy; the slice does not edit that file
 (the unsourced copy was rewritten to Drik's attribution by #2122, whose own rows are in
 2026_12_23_2106_2122_dhanteras_narak_registry_copy.py). The 110-article count in tests/test_learn_inbound_links.py and the og card are
 pinned by test files the harness does not mutate. NO ComputedSource was added for this slice: the two sources agree, so the
@@ -85,8 +86,10 @@ _REG_OBS = 'observance_window="Chaturdashi tithi, as listed by Drik Panchang (Ne
 _REG_NAME = 'name_en="Narak Chaturdashi (Choti Diwali)",\n        name_hi="नरक चतुर्दशी (छोटी दीवाली)",'
 _REG_NOTE = 'note_en="Listed by Drik Panchang (New Delhi): the Chaturdashi (14th)'
 _DH_REL = 'related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"),'
-_NC_REL = 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027"),'
-_NC_TAIL = '        llm_summary="",\n        qa_status="unaudited",\n    ),\n)\n\n\ndef all_articles'
+_NC_REL = 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027"),'
+# Govardhan Puja 2027 is the last Article since slice 32, so this entry's tail now runs into ITS slug and the Govardhan file owns
+# `def all_articles` (the same hand-over slices 17 to 31 made).
+_NC_TAIL = '        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n        slug="govardhan-puja-2027",'
 # FAQ 1 and FAQ 3 open or close with sentences the Dhanteras 2027 entry also carries, so the anchors reach into the part that
 # names THIS festival's weekday (the preflight needs each anchor to match exactly once).
 _FAQ1_A = "Krishna Chaturdashi. This site's own sunrise rule, applied for New Delhi, gives the same day."
@@ -498,20 +501,26 @@ MUTATIONS = [
          'hero_image="/static/learn/narak-chaturdashi-2027/hero.svg",\n        read_time="3 min",',
          'hero_image="/static/learn/narak-chaturdashi-2027/hero.svg",\n        read_time="9 min",', _HYG),
     ("#2048 narak-chaturdashi-2027: the registry entry's last_updated moves", _R,
-         'last_updated="2026-12",\n        related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027"),',
-         'last_updated="2026-11",\n        related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027"),', _HYG),
+         'last_updated="2026-12",\n        related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027"),',
+         'last_updated="2026-11",\n        related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027"),', _HYG),
     ("#2048 narak-chaturdashi-2027: the registry entry's related slugs gain the older Diwali page", _R,
-         _NC_REL, 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "diwali-muhurat-2026"),', _HYG),
+         _NC_REL, 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027", "diwali-muhurat-2026"),', _HYG),
     ("#2048 narak-chaturdashi-2027: the registry entry's related slugs gain the older Karva Chauth page", _R,
-         _NC_REL, 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "karva-chauth-2026"),', _HYG),
+         _NC_REL, 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027", "karva-chauth-2026"),', _HYG),
     ("#2048 narak-chaturdashi-2027: the registry entry's related slugs gain Navratri", _R,
-         _NC_REL, 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "navratri-2027"),', _HYG),
+         _NC_REL, 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027", "navratri-2027"),', _HYG),
     ("#2048 narak-chaturdashi-2027: the registry entry's related slugs lose Diwali", _R,
-         _NC_REL, 'related=("dhanteras-2027", "karva-chauth-2027"),', _HYG),
+         _NC_REL, 'related=("dhanteras-2027", "karva-chauth-2027", "govardhan-puja-2027"),', _HYG),
     ("#2048 narak-chaturdashi-2027: the registry entry's related slugs lose Dhanteras", _R,
-         _NC_REL, 'related=("diwali-2027", "karva-chauth-2027"),', _HYG),
+         _NC_REL, 'related=("diwali-2027", "karva-chauth-2027", "govardhan-puja-2027"),', _HYG),
     ("#2048 narak-chaturdashi-2027: the registry entry's related slugs gain Dhanteras' page twice", _R,
-         _NC_REL, 'related=("dhanteras-2027", "dhanteras-2027", "diwali-2027", "karva-chauth-2027"),', _INB),
+         _NC_REL, 'related=("dhanteras-2027", "dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027"),', _INB),
+    ("#2048 govardhan-puja-2027: Narak's related slugs lose the inbound edge to govardhan-puja-2027 (slice 32)", _R,
+         _NC_REL, 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027"),', _HYG),
+    ("#2048 govardhan-puja-2027: Narak's page loses its fourth related card (the edge, rendered once outside the article)", _R,
+         _NC_REL, 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027"),', _INB),
+    ("#2048 govardhan-puja-2027: Narak's related slugs gain govardhan-puja-2027 twice (the card would render twice)", _R,
+         _NC_REL, 'related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027", "govardhan-puja-2027"),', _INB),
     ("#2048 narak-chaturdashi-2027: the registry entry's hero path changes", _R, 'hero_image="/static/learn/narak-chaturdashi-2027/hero.svg",',
          'hero_image="/static/learn/dhanteras-2027/hero.svg",', _HYG),
     ("#2048 narak-chaturdashi-2027: the registry entry opens the LLM path with a summary", _R, _NC_TAIL,
