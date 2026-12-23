@@ -1,8 +1,9 @@
 """#2048 slice 29: the date gate's "sunrise reckoning places the Chaturthi" source = the first New Delhi sunrise-tithi
 Krishna Chaturthi in registry-1 .. registry+1 of the karva-chauth row (this site's own rule, NOT Drik's).
 
-Seven rows on the gate edit itself. The tithi index (18 Krishna Chaturthi, 17 Krishna Tritiya) and the sampler (sunrise,
-not madhyahna) decide which day it lands on; the window, the registry slug and the DATA_YEARS guard decide where it looks
+Seven rows on the gate edit itself. (A madhyahna-sampler row was tried and ESCAPED: Chaturthi holds at madhyahna on the same
+three days, so that mutant is equivalent here and is not a row.) The tithi index (18 Krishna Chaturthi, 17 Krishna Tritiya) and the sampled day (this day's
+sunrise, not the next day's) decide which day it lands on; the window, the registry slug and the DATA_YEARS guard decide where it looks
 and for which years; the phrase key and the resolver it is bound to decide which page sentence it answers for. Unlike
 Purnima the sunrise day is the registry day in 2026 and 2028 and one day later only in 2027, so the pin names all three
 years. Written with the source so the new check is proven able to fail, not assumed."""
@@ -14,9 +15,9 @@ MUTATIONS = [
     ("#2048 sunrise chaturthi: the resolver looks for Krishna Tritiya (index 17) instead of Chaturthi (18)",
      _GATE, "if lunar_dates._tithi_index_at_sunrise(day) == 18:", "if lunar_dates._tithi_index_at_sunrise(day) == 17:",
      _PIN),
-    ("#2048 sunrise chaturthi: the resolver reckons the tithi at madhyahna instead of sunrise",
-     _GATE, "if lunar_dates._tithi_index_at_sunrise(day) == 18:", "if lunar_dates._tithi_index_at_madhyahna(day) == 18:",
-     _PIN),
+    ("#2048 sunrise chaturthi: the resolver reads the NEXT day's sunrise tithi, so 2027 lands on Drik's Monday",
+     _GATE, "if lunar_dates._tithi_index_at_sunrise(day) == 18:",
+     "if lunar_dates._tithi_index_at_sunrise(day + timedelta(days=1)) == 18:", _PIN),
     ("#2048 sunrise chaturthi: the search window drops registry+1 (the 2027 sunrise day sits one day after Drik's day)",
      _GATE, "for offset in range(-1, 2):\n        day = reg + timedelta(days=offset)\n        if lunar_dates._tithi_index_at_sunrise(day) == 18:",
      "for offset in range(-1, 1):\n        day = reg + timedelta(days=offset)\n        if lunar_dates._tithi_index_at_sunrise(day) == 18:",
