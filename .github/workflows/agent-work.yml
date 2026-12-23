@@ -342,6 +342,15 @@ jobs:
           echo "args=$args" >> "$GITHUB_OUTPUT"
           echo "cycle arguments: \`/agent-cycle $args\`" >> "$GITHUB_STEP_SUMMARY"
 
+      # INDEPENDENT VERDICTS (2026-12-23). The moment a dispatched QA round
+      # starts, so the relay below re-stamps only a PASS this round wrote. See
+      # scripts/relay_qa_pass.py for why agent-merge takes a PASS only from the
+      # publisher App, which this job mints after the agent has finished.
+      - name: Note when the QA round began
+        id: qa-start
+        if: github.event.inputs.pr != ''
+        run: echo "since=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -474,6 +483,25 @@ jobs:
         with:
           app-id: ${{ secrets.PUBLISHER_APP_ID }}
           private-key: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
+
+      # A QA ROUND'S PASS, RELAYED BY THE PUBLISHER APP (2026-12-23). The agent
+      # above acts as `claude[bot]`, like every cycle, so its PASS no longer
+      # merges anything on its own. This round reviewed a PR it did not write,
+      # so its PASS is the independent one: re-post it as the publisher App,
+      # whose token no agent ever holds. Never runs for a writer cycle (no
+      # `pr` input). continue-on-error: a failed relay leaves the PR as the
+      # round left it, and qa-on-green dispatches another round.
+      - name: Relay this QA round's PASS
+        if: always() && github.event.inputs.pr != '' && steps.rescue-token.outputs.token != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.rescue-token.outputs.token }}
+          FALLBACK_GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.inputs.pr }}
+          SINCE: ${{ steps.qa-start.outputs.since }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/relay_qa_pass.py --since "$SINCE" --pr "$PR" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Push the branch and open the PR
         if: always()

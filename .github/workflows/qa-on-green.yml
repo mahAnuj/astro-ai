@@ -190,12 +190,15 @@ jobs:
           # PR refused by one workflow and ignored by the other. Same comment
           # test as agent-merge; anything unreadable reads as stale, which only
           # costs a round.
+          # Same author set too (2026-12-23): only the publisher App's relayed
+          # PASS counts, so a writer cycle's own in-cycle PASS reads as stale
+          # here and earns the independent round (scripts/relay_qa_pass.py).
           stale_pass=false
           case ",$labels," in
             *",qa-pass,"*)
               owner="${GH_REPO%%/*}"
               bound=$(gh api "repos/$GH_REPO/issues/$num/comments?per_page=100" --paginate \
-                  --jq ".[] | select(.user.login == \"claude[bot]\" or .user.login == \"$owner\")
+                  --jq ".[] | select(.user.login == \"shubhagya-publisher[bot]\" or .user.login == \"$owner\")
                             | select(.body | startswith(\"QA: PASS\"))
                             | select(.body | split(\"\\n\")[0] | contains(\"$head\")) | .id" \
                   2>/dev/null | grep -c . || true)

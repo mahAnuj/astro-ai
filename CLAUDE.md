@@ -75,8 +75,13 @@ permission from the top-level session to the loop. What has NOT changed:
 - **Every QA label is written by `scripts/qa_verdict.sh` and by nothing else.** It binds a PASS
   to the SHA examined; a PASS clears an earlier `qa-fail` — only a QA round may clear one.
 - **`qa-pass` counts only for the commit it was given on**: `agent-merge` also needs a
-  `QA: PASS` comment by `claude[bot]` or the owner whose first line names the head SHA. A `main`
-  merge into a passed PR needs a new QA round.
+  `QA: PASS` comment by the publisher App (`shubhagya-publisher[bot]`) or the owner whose first
+  line names the head SHA. A `main` merge into a passed PR needs a new QA round.
+- **Only an independent round's PASS merges (2026-12-23)**: every agent step acts as `claude[bot]`,
+  the writer cycle included, so a `claude[bot]` PASS no longer merges on its own.
+  `scripts/relay_qa_pass.py` re-posts a dispatched QA round's (or chief's cold review's) PASS as
+  the publisher App from a `run:` step no agent controls; a writer's in-cycle PASS earns that round
+  through qa-on-green. Nothing waits on a person.
 - **Trust-boundary PRs are held for `chief` (#354)**: `agent-merge` labels `needs-human-review`
   on any change to `src/astro_ai/prompts/`, `src/astro_ai/knowledge/`, `.github/workflows/`,
   `events.py`, `notify.py`, `email_sender.py` or `storage.py` (`TRUST_BOUNDARY` in

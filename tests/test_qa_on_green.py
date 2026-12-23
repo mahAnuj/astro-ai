@@ -698,7 +698,7 @@ def _stale_block() -> str:
 
 
 def _stale(tmp_path, *, labels="qa-pass,qa:in-cycle", verdict=f"QA: PASS — verified at `{SHA_HEAD}`",
-           author="claude[bot]", head=SHA_HEAD):
+           author="shubhagya-publisher[bot]", head=SHA_HEAD):
     """Drive the REAL block; the fake `gh` applies the block's own --jq with real jq."""
     import json as _j
     b = tmp_path / "bin"
@@ -735,6 +735,13 @@ def test_a_qa_pass_from_an_EARLIER_commit_earns_a_round(tmp_path):
 
 def test_an_outsiders_PASS_comment_does_not_bind(tmp_path):
     assert "STALE=true" in _stale(tmp_path, author="drive-by")
+
+
+def test_a_writer_cycles_own_claude_bot_PASS_earns_the_independent_round(tmp_path):
+    """2026-12-23: agent-merge takes a PASS only from the publisher App (the
+    relayed independent round) or the owner. A claude[bot] PASS reads as stale
+    here, so qa-on-green dispatches the round whose PASS gets relayed."""
+    assert "STALE=true" in _stale(tmp_path, author="claude[bot]")
 
 
 def test_the_owners_PASS_comment_binds(tmp_path):

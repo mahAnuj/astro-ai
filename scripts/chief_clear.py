@@ -91,7 +91,11 @@ def qa_authors(repo: str) -> tuple[str, ...]:
     dots and dashes either side of one slash before this runs, so the owner
     is safe to interpolate into a jq filter.
     """
-    return (RULER, repo.split("/")[0])
+    # The publisher App joined on 2026-12-23 (scripts/relay_qa_pass.py), when
+    # agent-merge stopped taking a PASS from `claude[bot]` alone. `claude[bot]`
+    # stays here: chief rules on the cold review's PASS in the same run, before
+    # the relay re-posts it, and the merge gate still demands the relayed one.
+    return (RULER, "shubhagya-publisher[bot]", repo.split("/")[0])
 
 
 def _count_matches(gh: Runner, repo: str, pr: int, who: str, body_filters: str) -> int:
@@ -204,7 +208,7 @@ def refusal(gh: Runner, repo: str, pr: int, sha: str) -> str | None:
     except RuntimeError as exc:
         return f"could not read the QA verdicts ({exc})"
     if passed == 0:
-        return (f"no `{authors[0]}` or `{authors[1]}` `QA: PASS` verdict names {sha[:7]}; "
+        return (f"no {' / '.join('`' + a + '`' for a in authors)} `QA: PASS` verdict names {sha[:7]}; "
                 f"the QA labels may be left over from an earlier commit")
     return None
 

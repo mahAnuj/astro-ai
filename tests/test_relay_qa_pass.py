@@ -1,0 +1,146 @@
+"""An independent QA round's PASS is re-posted as the publisher App (scripts/relay_qa_pass.py).
+
+agent-merge stopped taking a PASS from `claude[bot]` on 2026-12-23, because every
+agent step, the writer cycle included, acts as `claude[bot]`.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("rqp", ROOT / "scripts" / "relay_qa_pass.py")
+rqp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rqp)
+
+REPO = "o/r"
+HEAD = "a" * 40
+OLD = "b" * 40
+SINCE = "2026-12-23T08:00:00Z"
+
+
+def verdict(sha=HEAD, who="claude[bot]", at="2026-12-23T08:30:00Z", word="PASS"):
+    return {"user": {"login": who}, "created_at": at, "html_url": "https://x/c/1",
+            "body": f"QA: {word} — verified at `{sha}`\nDetails."}
+
+
+class Gh:
+    def __init__(self, comments=(), labels=("qa-pass",), state="open", add_fails_as_app=False):
+        self.pr = {"state": state, "head": {"sha": HEAD},
+                   "labels": [{"name": l} for l in labels]}
+        self.comments, self.calls, self.add_fails_as_app = list(comments), [], add_fails_as_app
+
+    def __call__(self, args, token=None):
+        self.calls.append((args, token))
+        if self.add_fails_as_app and args[:2] == ["pr", "edit"] and args[-2] == "--add-label" and token is None:
+            raise RuntimeError("HTTP 403")
+        if args[0] == "api" and args[-1] == f"repos/{REPO}/pulls/7":
+            return json.dumps(self.pr)
+        if args[0] == "api" and "comments" in args[-1]:
+            assert "--paginate" in args and "--slurp" in args
+            return json.dumps([self.comments])
+        if args[:2] in (["pr", "comment"], ["pr", "edit"]):
+            return ""
+        raise AssertionError(args)
+
+    def writes(self):
+        return [(a, t) for a, t in self.calls if a[:2] in (["pr", "comment"], ["pr", "edit"])]
+
+
+def test_a_fresh_pass_on_the_head_is_relayed_with_its_first_line_verbatim():
+    gh = Gh(comments=[verdict()])
+    d = rqp.decide(gh, REPO, 7, SINCE)
+    assert d["action"] == "relay"
+    rqp.relay(gh, REPO, d, "https://run", "FB")
+    comment = gh.writes()[0][0]
+    body = comment[comment.index("--body") + 1]
+    assert body.split("\n")[0] == f"QA: PASS — verified at `{HEAD}`"
+    # agent-merge's own test: first line names the full head
+    assert HEAD in body.split("\n")[0]
+
+
+def test_the_label_is_reapplied_to_start_agent_merge():
+    gh = Gh(comments=[verdict()])
+    rqp.relay(gh, REPO, rqp.decide(gh, REPO, 7, SINCE), "", None)
+    edits = [a for a, _ in gh.writes() if a[:2] == ["pr", "edit"]]
+    assert edits[0][-2:] == ["--remove-label", "qa-pass"]
+    assert edits[1][-2:] == ["--add-label", "qa-pass"]
+
+
+def test_a_failed_add_restores_the_label_with_the_fallback_token():
+    gh = Gh(comments=[verdict()], add_fails_as_app=True)
+    notes = rqp.relay(gh, REPO, rqp.decide(gh, REPO, 7, SINCE), "", "FB")
+    assert any("restored" in n for n in notes)
+    assert (["pr", "edit", "7", "--repo", REPO, "--add-label", "qa-pass"], "FB") in gh.calls
+
+
+@pytest.mark.parametrize("c, why", [
+    (verdict(at="2026-12-23T07:59:59Z"), "since"),          # before this round began
+    (verdict(sha=OLD), "since"),                             # an earlier head
+    (verdict(who="someone"), "since"),                       # not the agent
+    (verdict(who="mahAnuj"), "since"),                       # the owner's own verdict needs no relay
+    (verdict(word="FAIL"), "since"),                         # a FAIL is never relayed
+])
+def test_nothing_else_is_relayed(c, why):
+    d = rqp.decide(Gh(comments=[c]), REPO, 7, SINCE)
+    assert d["action"] == "none" and why in d["why"]
+
+
+def test_it_never_relays_twice_for_one_head():
+    d = rqp.decide(Gh(comments=[verdict(), verdict(who=rqp.RELAYER)]), REPO, 7, SINCE)
+    assert d["action"] == "none" and "already" in d["why"]
+
+
+def test_no_label_reapplied_when_qa_fail_is_present():
+    gh = Gh(comments=[verdict()], labels=("qa-pass", "qa-fail"))
+    rqp.relay(gh, REPO, rqp.decide(gh, REPO, 7, SINCE), "", None)
+    assert all(a[:2] != ["pr", "edit"] for a, _ in gh.writes())
+
+
+def test_bad_since_is_refused(monkeypatch):
+    monkeypatch.setenv("GH_REPO", REPO)
+    assert rqp.main(["x", "--since", "yesterday", "--pr", "7"], Gh()) == 2
+
+
+# ------------------------------------------------------------------ wiring
+
+def _steps(name):
+    wf = yaml.safe_load((ROOT / ".github" / "workflows" / name).read_text())
+    return [s for j in wf["jobs"].values() for s in j["steps"]]
+
+
+def test_agent_merge_takes_a_pass_from_the_publisher_app_not_claude_bot():
+    text = (ROOT / ".github/workflows/agent-merge.yml").read_text()
+    assert 'select(.user.login == \\"shubhagya-publisher[bot]\\" or .user.login == \\"$REPO_OWNER\\")' in text
+    assert 'select(.user.login == \\"claude[bot]\\" or .user.login == \\"$REPO_OWNER\\")' not in text
+
+
+def test_qa_on_green_reads_passes_the_same_way():
+    text = (ROOT / ".github/workflows/qa-on-green.yml").read_text()
+    assert 'select(.user.login == \\"shubhagya-publisher[bot]\\" or .user.login == \\"$owner\\")' in text
+
+
+def test_agent_work_relays_only_for_a_dispatched_qa_round_after_the_agent():
+    steps = _steps("agent-work.yml")
+    names = [s.get("name") or s.get("uses") for s in steps]
+    relay = names.index("Relay this QA round's PASS")
+    agent = max(i for i, s in enumerate(steps) if "claude-code-action" in str(s.get("uses")))
+    assert relay > agent
+    s = steps[relay]
+    assert "github.event.inputs.pr != ''" in s["if"]
+    assert "rescue-token" in s["env"]["GH_TOKEN"]
+    # the publisher token is never handed to an agent step
+    for st in steps:
+        if "claude-code-action" in str(st.get("uses")):
+            assert "PUBLISHER" not in json.dumps(st) and "rescue-token" not in json.dumps(st)
+
+
+def test_steward_relays_after_chief_and_before_the_clearance_is_carried():
+    steps = _steps("agent-steward.yml")
+    names = [s.get("name") or s.get("uses") for s in steps]
+    agents = [i for i, s in enumerate(steps) if "claude-code-action" in str(s.get("uses"))]
+    assert agents[-1] < names.index("Relay the cold QA review's PASS") < names.index("Carry out chief's clearance ruling")

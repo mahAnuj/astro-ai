@@ -507,6 +507,13 @@ jobs:
             echo "::warning::$demanded stall(s) demanded an action and NOTHING happened — no cycle dispatched, no issue filed. Waking chief."
           fi
 
+      # INDEPENDENT VERDICTS (2026-12-23): when chief's step starts, so the relay
+      # after it re-stamps only a PASS from the cold `qa` review chief runs here.
+      - name: Note when chief's step began
+        id: chief-start
+        if: steps.acted.outputs.ok == 'false'
+        run: echo "since=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
       # CHIEF, and only here. Not on a schedule, not on every steward run —
       # only when the steward was handed actionable findings and produced no
       # action. That is a Shape B decision: the options are known, the choice
@@ -635,6 +642,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: bash scripts/dispatch_cycle.sh /tmp/chief-dispatch.txt chief
+
+      # Shape C's cold `qa` review records its PASS as `claude[bot]`, which
+      # agent-merge no longer takes on its own (scripts/relay_qa_pass.py).
+      # Relay it as the publisher App, minted here, after every agent step.
+      - name: Mint a publisher token for the QA relay
+        id: relay-token
+        if: always() && steps.chief-start.outputs.since != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.PUBLISHER_APP_ID }}
+          private-key: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
+
+      - name: Relay the cold QA review's PASS
+        if: always() && steps.relay-token.outputs.token != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.relay-token.outputs.token }}
+          FALLBACK_GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SINCE: ${{ steps.chief-start.outputs.since }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/relay_qa_pass.py --since "$SINCE" --all-open | tee -a "$GITHUB_STEP_SUMMARY"
 
       # CHIEF CLEARS, CODE LABELS (#719). The owner granted chief the right to
       # clear `needs-human-review` (CLAUDE.md, 2026-11-01), but both agent

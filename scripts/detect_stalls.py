@@ -316,7 +316,9 @@ _VERDICT_LINE = re.compile(r"^QA: (PASS|FAIL) — verified at `?([0-9a-f]{7,40})
 #: source of truth now, so a look-alike pasted by anyone else must not be able
 #: to re-date a verdict (or, via its sha, mark a head as already judged).
 _VERDICT_AUTHORS = frozenset({"claude[bot]", "claude",
-                              "github-actions[bot]", "github-actions"})
+                              "github-actions[bot]", "github-actions",
+                              # the relayed independent PASS (relay_qa_pass.py, 2026-12-23)
+                              "shubhagya-publisher[bot]", "shubhagya-publisher"})
 
 
 def _newest_verdict(pr: int) -> tuple[str, str, str] | None:
