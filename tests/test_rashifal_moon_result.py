@@ -71,6 +71,21 @@ def test_the_line_tells_the_model_to_lead_with_it_and_not_to_quote_it():
     assert "never quote it and never name the planet or the house" in block
 
 
+def test_the_line_is_a_tendency_and_yields_to_the_shape_and_tone_rules():
+    """QA FAIL at 3db5373 (#2108): the lead instruction pulled against
+    rashifal_single.txt's 'no warning of harm' and 'no money arriving', and
+    against the shape that says not to mention money. Six of the Moon's twelve
+    results are harm and four are gain, so without this clause nearly every day
+    of the year hits one of those rules. Checked on a harm day (4th), a gain day
+    (3rd) and a day with neither."""
+    for day in (date(2026, 12, 20), date(2026, 12, 24), date(2026, 12, 26)):
+        block = llm._gochara_block(0, _tr(day))
+        assert "THE MOON TODAY" in block
+        assert ("It is a tendency, never a promise or a warning: forecast no "
+                "accident, illness, payment or gain") in block
+        assert "where the SHAPE or the tone rules say otherwise, they win" in block
+
+
 def test_an_unreadable_table_drops_the_line_and_the_reading_survives(monkeypatch):
     """THE DEGRADATION. A knowledge file this cannot parse must cost the line,
     never the reading."""

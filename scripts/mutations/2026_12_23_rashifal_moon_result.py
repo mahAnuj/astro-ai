@@ -29,6 +29,13 @@ MUTATIONS = [
      'f"this one input among many; describe it in "',
      "test_the_line_tells_the_model_to_lead_with_it_and_not_to_quote_it"),
 
+    # The softening clause is dropped, so the lead instruction again orders a
+    # harm or payment forecast the tone rules forbid (QA FAIL at 3db5373).
+    ("rashifal moon: the tendency-not-a-warning clause is dropped",
+     _L, 'f"is a tendency, never a promise or a warning: forecast no accident, "',
+     'f"is a fact: forecast the accident, "',
+     "test_the_line_is_a_tendency_and_yields_to_the_shape_and_tone_rules"),
+
     # A partial table is accepted, so the line vanishes for some houses only.
     ("rashifal moon: a partial knowledge table is accepted",
      _K, "    if set(rows) != set(range(1, 13)):", "    if False:",
