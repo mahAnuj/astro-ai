@@ -64,7 +64,7 @@ MUTATIONS = [
      "test_a_qa_pass_from_an_EARLIER_commit_earns_a_round"),
     ("qa-on-green: anyone's PASS comment binds the label",
      ".github/workflows/qa-on-green.yml",
-     '                  --jq ".[] | select(.user.login == \\"claude[bot]\\" or .user.login == \\"$owner\\")',
+     '                  --jq ".[] | select(.user.login == \\"shubhagya-publisher[bot]\\" or .user.login == \\"$owner\\")',
      '                  --jq ".[] | select(.user.login != \\"nobody\\")',
      "test_an_outsiders_PASS_comment_does_not_bind"),
     ("qa-on-green: a FAIL naming the head counts as a pass",
