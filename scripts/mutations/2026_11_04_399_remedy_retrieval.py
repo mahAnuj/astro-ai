@@ -47,8 +47,12 @@ MUTATIONS = [
      "test_a_missing_empty_or_unparseable_file_returns_empty_and_logs_error"),
     ("knowledge_lookup: non-UTF-8 remedies.md escapes as UnicodeDecodeError (catch narrowed to OSError)",
      _KL,
-     '    except (OSError, ValueError) as exc:',
-     '    except OSError as exc:',
+     # Anchor carries its trailing comment since 2026-12-23: a SECOND
+     # `except (OSError, ValueError) as exc:` now exists in this file, for the
+     # Moon-Gochara read, and the bare line matched both. The mutant keeps the
+     # comment so the row still tests only the remedies read.
+     '    except (OSError, ValueError) as exc:  # ValueError: UnicodeDecodeError on non-UTF-8 bytes',
+     '    except OSError as exc:  # ValueError: UnicodeDecodeError on non-UTF-8 bytes',
      "test_a_non_utf8_file_returns_empty_and_logs_error_not_a_unicode_error"),
     ("knowledge_lookup: unreadable remedies.md fails silently (no ERROR logged)",
      _KL,

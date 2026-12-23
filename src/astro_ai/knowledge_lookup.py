@@ -204,3 +204,101 @@ def remedy_rules_for(dignities: Iterable[tuple[str, Sequence[str]]]) -> str:
     if not lines:
         return ""
     return "--- REMEDY RULES ---\n" + "\n".join(lines)
+
+
+# ---------------------------------------------------------------- Moon Gochara
+#
+# The Moon's per-house transit result, for the DAILY Rashifal (§2A-quinquies).
+#
+# WHY THIS EXISTS. `_gochara_block` told the model only a verdict -- "Moon in
+# your 1st: favourable" -- and never what the Moon DOES there. The other eight
+# grahas move a few times a year, so twelve readings were written from a set of
+# facts that barely changed: measured for Aries over 15-21 Dec 2026, the area
+# counts, the tone and the remedy were identical for seven days. The Moon
+# crosses a house in about 2¼ days and is the only per-house result in Raman's
+# chapter that makes today differ from yesterday.
+#
+# READ FROM THE FILE, NOT HARD-CODED (#399's rule). The table is the source of
+# truth; a copy in Python is a second one, and the two drift. `remedies.md` is
+# read the same way directly above.
+#
+# WHAT NEVER REACHES THE MODEL: the book, the author, the chapter. The caller
+# renders the RESULT PHRASE only, and `_CITATION_RE` below is the same defence
+# in depth the remedy block uses -- a row that somehow gained a citation is
+# dropped rather than shipped.
+_REFERENCE_PATH = Path(__file__).parent / "knowledge" / "vedic_reference.md"
+
+#: The Moon's sub-table inside §2A-quinquies. Matched on the PLANET NAME, which
+#: is the one part of that heading that cannot be renamed into something else --
+#: unlike §7.1 above, whose title carries an author's name. The page and line
+#: numbers in the rest of the heading are deliberately not matched: a re-extract
+#: would change them and must not break this.
+_MOON_HEADING = re.compile(r"^#####\s+The Moon\b")
+_QUINQUIES_HEADING = re.compile(r"^####\s+2A-quinquies(?:\s|\.|$)")
+
+
+def _read_reference() -> str:
+    """The file's text. Its own function so a test can stub or count the reads."""
+    return _REFERENCE_PATH.read_text(encoding="utf-8")
+
+
+@lru_cache(maxsize=1)
+def _moon_gochara_results() -> dict[int, str]:
+    """{house 1-12: Raman's result phrase}. {} if the table cannot be read.
+
+    FAILS CLOSED, AND FAILS QUIET. Every caller is a prompt builder, and a
+    reading must never fail over a line that enriches it. An empty dict makes
+    the caller drop its line, which is the designed degradation.
+
+    ALL TWELVE OR NOTHING. A partial parse is the dangerous outcome: it would
+    silently stop varying the reading for some rashis and not others, which
+    looks like a model mood rather than a bug. If the table does not yield
+    exactly houses 1..12 it is treated as unreadable.
+    """
+    try:
+        text = _read_reference()
+    except (OSError, ValueError) as exc:  # ValueError: a non-UTF-8 reference file
+        _log.warning("moon gochara: cannot read %s: %s", _REFERENCE_PATH.name, exc)
+        return {}
+
+    rows: dict[int, str] = {}
+    in_appendix = in_moon = False
+    for line in text.splitlines():
+        if _QUINQUIES_HEADING.match(line):
+            in_appendix = True
+            continue
+        if in_appendix and _MOON_HEADING.match(line):
+            in_moon = True
+            continue
+        if in_moon:
+            # The Moon's table ends at the next heading of ANY level.
+            if line.startswith("#"):
+                break
+            if not line.lstrip().startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) < 2 or not cells[0].isdigit():
+                continue  # header row, or the |---| rule
+            house = int(cells[0])
+            result = cells[1].strip().strip('"').strip()
+            if not result or _CITATION_RE.search(result):
+                continue
+            rows[house] = result
+
+    if set(rows) != set(range(1, 13)):
+        _log.warning(
+            "moon gochara: §2A-quinquies yielded houses %s, not 1-12; "
+            "the layout this reads has changed", sorted(rows))
+        return {}
+    return rows
+
+
+def moon_gochara_result(house: int) -> str | None:
+    """Raman's result for the Moon in `house` counted from the janma rashi.
+
+    None when the house is out of range or the table is unreadable — the caller
+    drops its prompt line and the reading goes out without it.
+    """
+    if not isinstance(house, int) or isinstance(house, bool) or not 1 <= house <= 12:
+        return None
+    return _moon_gochara_results().get(house)
