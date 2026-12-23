@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T16:09:30Z",
+ "generated_at": "2026-12-23T16:50:17Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -247,6 +247,15 @@
      "security",
      "regression"
     ]
+   },
+   {
+    "number": 2124,
+    "at": "2026-12-23T16:30:15Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2124#issuecomment-8000313210",
+    "summary": "QA: FAIL \u2014 verified at `451c5a2496628792074603582849b205a978df1c` DEFECT: dhanteras note_en (festival_registry.py L997) says 'the first of the five Diwali days'; no source in knowledge/*.md (0 hits diwali/deepavali; data/ absent) and learn/dhanteras-2027.html L12-14,L50 deliberately refuses that cla",
+    "themes": [
+     "grounding"
+    ]
    }
   ],
   "reverts": [],
@@ -300,8 +309,8 @@
  "error_themes": {
   "regression": 12,
   "i18n": 9,
+  "grounding": 4,
   "tests": 4,
-  "grounding": 3,
   "performance": 3,
   "copy": 2,
   "tokens": 2,

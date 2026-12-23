@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:03:00Z",
+  "generated_at": "2026-12-23T16:44:10Z",
   "ok": true,
   "why": null,
   "windows": [
@@ -138,8 +138,8 @@
           "reran": 0
         },
         "7": {
-          "total": 62,
-          "success": 56,
+          "total": 63,
+          "success": 57,
           "failure": 5,
           "cancelled": 0,
           "skipped": 0,
@@ -147,8 +147,8 @@
           "reran": 0
         },
         "30": {
-          "total": 248,
-          "success": 238,
+          "total": 249,
+          "success": 239,
           "failure": 9,
           "cancelled": 0,
           "skipped": 0,
@@ -168,29 +168,29 @@
       "pausable": false,
       "counts": {
         "1": {
-          "total": 181,
-          "success": 148,
-          "failure": 0,
+          "total": 192,
+          "success": 154,
+          "failure": 3,
           "cancelled": 14,
-          "skipped": 19,
+          "skipped": 21,
           "other": 0,
           "reran": 0
         },
         "7": {
-          "total": 865,
-          "success": 584,
-          "failure": 141,
+          "total": 880,
+          "success": 594,
+          "failure": 144,
           "cancelled": 22,
-          "skipped": 118,
+          "skipped": 120,
           "other": 0,
           "reran": 0
         },
         "30": {
-          "total": 2950,
-          "success": 2066,
-          "failure": 324,
+          "total": 2960,
+          "success": 2071,
+          "failure": 327,
           "cancelled": 53,
-          "skipped": 507,
+          "skipped": 509,
           "other": 0,
           "reran": 0
         }
@@ -243,30 +243,30 @@
       "pausable": true,
       "counts": {
         "1": {
-          "total": 163,
-          "success": 156,
+          "total": 166,
+          "success": 158,
           "failure": 1,
           "cancelled": 6,
           "skipped": 0,
-          "other": 0,
+          "other": 1,
           "reran": 0
         },
         "7": {
-          "total": 934,
-          "success": 905,
+          "total": 939,
+          "success": 909,
           "failure": 3,
           "cancelled": 26,
           "skipped": 0,
-          "other": 0,
+          "other": 1,
           "reran": 0
         },
         "30": {
-          "total": 3608,
-          "success": 3504,
+          "total": 3611,
+          "success": 3506,
           "failure": 9,
           "cancelled": 95,
           "skipped": 0,
-          "other": 0,
+          "other": 1,
           "reran": 0
         }
       },
@@ -318,30 +318,30 @@
       "pausable": true,
       "counts": {
         "1": {
-          "total": 12,
+          "total": 11,
           "success": 11,
           "failure": 0,
           "cancelled": 0,
           "skipped": 0,
-          "other": 1,
+          "other": 0,
           "reran": 0
         },
         "7": {
-          "total": 58,
-          "success": 48,
+          "total": 59,
+          "success": 50,
           "failure": 9,
           "cancelled": 0,
           "skipped": 0,
-          "other": 1,
+          "other": 0,
           "reran": 0
         },
         "30": {
-          "total": 225,
-          "success": 213,
+          "total": 226,
+          "success": 215,
           "failure": 11,
           "cancelled": 0,
           "skipped": 0,
-          "other": 1,
+          "other": 0,
           "reran": 0
         }
       },
@@ -393,29 +393,29 @@
       "counts": {
         "1": {
           "total": 29,
-          "success": 26,
+          "success": 27,
           "failure": 0,
           "cancelled": 2,
           "skipped": 0,
-          "other": 1,
+          "other": 0,
           "reran": 0
         },
         "7": {
           "total": 149,
-          "success": 133,
+          "success": 134,
           "failure": 9,
           "cancelled": 6,
           "skipped": 0,
-          "other": 1,
+          "other": 0,
           "reran": 0
         },
         "30": {
           "total": 515,
-          "success": 496,
+          "success": 497,
           "failure": 9,
           "cancelled": 9,
           "skipped": 0,
-          "other": 1,
+          "other": 0,
           "reran": 0
         }
       },
@@ -447,8 +447,8 @@
           "reran": 0
         },
         "30": {
-          "total": 240,
-          "success": 232,
+          "total": 239,
+          "success": 231,
           "failure": 1,
           "cancelled": 0,
           "skipped": 7,
@@ -503,29 +503,29 @@
       "pausable": false,
       "counts": {
         "1": {
-          "total": 65,
-          "success": 18,
+          "total": 67,
+          "success": 19,
           "failure": 2,
           "cancelled": 13,
-          "skipped": 32,
+          "skipped": 33,
           "other": 0,
           "reran": 0
         },
         "7": {
-          "total": 348,
-          "success": 126,
+          "total": 351,
+          "success": 127,
           "failure": 2,
           "cancelled": 39,
-          "skipped": 181,
+          "skipped": 183,
           "other": 0,
           "reran": 0
         },
         "30": {
-          "total": 1211,
-          "success": 467,
+          "total": 1213,
+          "success": 468,
           "failure": 2,
           "cancelled": 64,
-          "skipped": 678,
+          "skipped": 679,
           "other": 0,
           "reran": 0
         }
@@ -542,30 +542,30 @@
       "pausable": false,
       "counts": {
         "1": {
-          "total": 65,
-          "success": 46,
+          "total": 66,
+          "success": 45,
           "failure": 3,
-          "cancelled": 16,
+          "cancelled": 17,
           "skipped": 0,
-          "other": 0,
+          "other": 1,
           "reran": 0
         },
         "7": {
-          "total": 349,
-          "success": 287,
+          "total": 353,
+          "success": 289,
           "failure": 13,
-          "cancelled": 49,
+          "cancelled": 50,
           "skipped": 0,
-          "other": 0,
+          "other": 1,
           "reran": 0
         },
         "30": {
-          "total": 1236,
+          "total": 1238,
           "success": 1081,
           "failure": 48,
-          "cancelled": 107,
+          "cancelled": 108,
           "skipped": 0,
-          "other": 0,
+          "other": 1,
           "reran": 4
         }
       },
@@ -578,8 +578,8 @@
       "pausable": false,
       "counts": {
         "1": {
-          "total": 103,
-          "success": 103,
+          "total": 108,
+          "success": 108,
           "failure": 0,
           "cancelled": 0,
           "skipped": 0,
@@ -587,8 +587,8 @@
           "reran": 0
         },
         "7": {
-          "total": 541,
-          "success": 541,
+          "total": 548,
+          "success": 548,
           "failure": 0,
           "cancelled": 0,
           "skipped": 0,
@@ -596,8 +596,8 @@
           "reran": 0
         },
         "30": {
-          "total": 1954,
-          "success": 1953,
+          "total": 1959,
+          "success": 1958,
           "failure": 1,
           "cancelled": 0,
           "skipped": 0,
@@ -653,8 +653,8 @@
       "pausable": false,
       "counts": {
         "1": {
-          "total": 51,
-          "success": 45,
+          "total": 52,
+          "success": 46,
           "failure": 6,
           "cancelled": 0,
           "skipped": 0,
@@ -662,8 +662,8 @@
           "reran": 0
         },
         "7": {
-          "total": 267,
-          "success": 251,
+          "total": 271,
+          "success": 255,
           "failure": 16,
           "cancelled": 0,
           "skipped": 0,
@@ -671,8 +671,8 @@
           "reran": 0
         },
         "30": {
-          "total": 960,
-          "success": 916,
+          "total": 963,
+          "success": 919,
           "failure": 44,
           "cancelled": 0,
           "skipped": 0,
@@ -709,8 +709,8 @@
           "reran": 0
         },
         "30": {
-          "total": 254,
-          "success": 239,
+          "total": 253,
+          "success": 238,
           "failure": 7,
           "cancelled": 8,
           "skipped": 0,
@@ -995,7 +995,7 @@
   },
   "loop_paused": {
     "value": null,
-    "read_at": "2026-12-23T16:03:00Z",
+    "read_at": "2026-12-23T16:44:10Z",
     "why": "not passed to the collector"
   },
   "deployments": {
