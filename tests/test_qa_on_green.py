@@ -817,3 +817,51 @@ def test_the_group_puts_each_event_on_its_path():
     assert _group_for("PR gates", "failure") == "red"
     assert _group_for("verify-build", "failure") == "red"
     assert _group_for("PR gates", "cancelled") == "red"
+
+
+# --- 10. one independent round per head, on its own marker (2026-12-23) -------
+
+def _guard_block() -> str:
+    m = re.search(r'(marker="qa-on-green: dispatched at \$head"\n.*?\n\s*exit 0\n\s*fi)', PICK, re.S)
+    assert m, "the loop guard is no longer recognisable"
+    return m.group(1)
+
+
+def _guard(tmp_path, *, stale, bodies):
+    b = tmp_path / "bin"
+    b.mkdir(exist_ok=True)
+    (tmp_path / "bodies.txt").write_text("\n".join(bodies) + "\n")
+    (b / "gh").write_text(f"#!/usr/bin/env bash\ncat {tmp_path}/bodies.txt\n")
+    (b / "gh").chmod(0o755)
+    script = ('set -uo pipefail\nnum=2113; head="$1"; stale_pass="$2"; GH_REPO=o/r\n'
+              'say() { echo "SAY: $1"; }\n' + _guard_block() + '\necho "PASSED-GUARD"\n')
+    p = subprocess.run(["bash", "-c", script, "bash", SHA_HEAD, stale], capture_output=True, text=True,
+                       env={"PATH": f"{b}:/usr/bin:/bin"}, timeout=60)
+    return p.stdout
+
+
+def test_an_issue_aimed_cycle_at_this_head_still_leaves_room_for_the_independent_round(tmp_path):
+    """QA FAIL on #2113: an `issue/` branch's first dispatch is a writer cycle,
+    whose `claude[bot]` PASS is never relayed. Under one marker per head the PR
+    then sat at `qa-pass` forever. A stale pass gets one `pr=` round."""
+    out = _guard(tmp_path, stale="true", bodies=[f"qa-on-green: dispatched at {SHA_HEAD}"])
+    assert "PASSED-GUARD" in out
+
+
+def test_the_independent_round_is_dispatched_once_per_head(tmp_path):
+    out = _guard(tmp_path, stale="true", bodies=[f"qa-on-green: dispatched at {SHA_HEAD}",
+                                                f"qa-on-green: independent round at {SHA_HEAD}"])
+    assert "PASSED-GUARD" not in out and "already had a cycle dispatched" in out
+
+
+def test_without_a_stale_pass_the_first_marker_still_guards(tmp_path):
+    out = _guard(tmp_path, stale="false", bodies=[f"qa-on-green: dispatched at {SHA_HEAD}"])
+    assert "PASSED-GUARD" not in out
+
+
+def test_the_comment_writes_the_marker_the_guard_reads_for_a_stale_round():
+    rec = _step("Record the dispatch on the PR")
+    assert rec["env"]["STALE"] == "${{ steps.pick.outputs.stale }}"
+    assert '[ "$STALE" = true ] && first="qa-on-green: independent round at $PR_HEAD"' in rec["run"]
+    assert '"$first\n' in rec["run"]
+    assert 'echo "stale=$stale_pass"' in PICK

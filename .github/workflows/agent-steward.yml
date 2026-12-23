@@ -87,6 +87,11 @@ jobs:
     # step having taken 72s and 156s and chief's step 1698s and 1620s -- killed mid-review
     # every time, so nothing was recorded and the PRs sat held. Six steward runs that week
     # ended `cancelled`. 75 leaves chief ~70 minutes for a review plus a ruling.
+    # Data for the `relay` job: when chief's step began and the verdict
+    # comment URLs qa_verdict.sh listed on this runner. Strings, nothing run.
+    outputs:
+      qa_since: ${{ steps.chief-start.outputs.since }}
+      qa_verdicts: ${{ steps.qa-handoff.outputs.verdicts }}
     timeout-minutes: 75
     permissions:
       contents: write         # push a BRANCH for its repair PR — never main
@@ -648,27 +653,20 @@ jobs:
         run: bash scripts/dispatch_cycle.sh /tmp/chief-dispatch.txt chief
 
       # Shape C's cold `qa` review records its PASS as `claude[bot]`, which
-      # agent-merge no longer takes on its own (scripts/relay_qa_pass.py).
-      # Relay it as the publisher App, minted here, after every agent step.
-      - name: Mint a publisher token for the QA relay
-        id: relay-token
+      # agent-merge no longer takes on its own. Hand its verdict URLs (data
+      # only, one strict pattern) to the `relay` job, which re-posts the PASS
+      # as the publisher App on a fresh runner (scripts/relay_qa_pass.py).
+      - name: Hand chief's cold review verdicts to the relay job
+        id: qa-handoff
         if: always() && steps.chief-start.outputs.since != ''
-        continue-on-error: true
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ secrets.PUBLISHER_APP_ID }}
-          private-key: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
-
-      - name: Relay the cold QA review's PASS
-        if: always() && steps.relay-token.outputs.token != ''
-        continue-on-error: true
         env:
-          GH_TOKEN: ${{ steps.relay-token.outputs.token }}
-          FALLBACK_GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          SINCE: ${{ steps.chief-start.outputs.since }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python3 scripts/relay_qa_pass.py --since "$SINCE" --verdict-log "$QA_VERDICT_LOG" --all-open | tee -a "$GITHUB_STEP_SUMMARY"
+          REPO: ${{ github.repository }}
+        run: |
+          log="${QA_VERDICT_LOG:-}"
+          [ -n "$log" ] && [ -f "$log" ] || { echo "no verdict recorded on this runner"; exit 0; }
+          ok=$(grep -E "^https://github\.com/${REPO}/pull/[0-9]+#issuecomment-[0-9]+$" "$log" | sort -u | tr '\n' ' ')
+          echo "verdicts=${ok% }" >> "$GITHUB_OUTPUT"
+          echo "handing over: ${ok:-none}"
 
       # CHIEF CLEARS, CODE LABELS (#719). The owner granted chief the right to
       # clear `needs-human-review` (CLAUDE.md, 2026-11-01), but both agent
@@ -728,3 +726,39 @@ jobs:
               echo "and dead trigger legs, and found none. No agent was invoked."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # INDEPENDENT VERDICTS (2026-12-23): chief's cold review runs the PR's code
+  # (its tests) on the steward's runner, so its PASS is relayed from a FRESH
+  # runner at this workflow's own commit, with only the URLs above as input --
+  # never from the steward job, where a changed scripts/, $GITHUB_ENV or
+  # $GITHUB_PATH could reach the publisher token (QA FAIL on #2113).
+  relay:
+    needs: steward
+    if: always() && needs.steward.result != 'skipped' && needs.steward.outputs.qa_verdicts != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      pull-requests: write   # the fallback label restore only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Mint a publisher token for the relay
+        id: relay-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.PUBLISHER_APP_ID }}
+          private-key: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
+      - name: Relay the cold QA review's PASS
+        env:
+          GH_TOKEN: ${{ steps.relay-token.outputs.token }}
+          FALLBACK_GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SINCE: ${{ needs.steward.outputs.qa_since }}
+          VERDICTS: ${{ needs.steward.outputs.qa_verdicts }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf '%s\n' $VERDICTS > "$RUNNER_TEMP/qa-verdicts.log"
+          python3 -I scripts/relay_qa_pass.py --since "$SINCE" --verdict-log "$RUNNER_TEMP/qa-verdicts.log" --all-open | tee -a "$GITHUB_STEP_SUMMARY"

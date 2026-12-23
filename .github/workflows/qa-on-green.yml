@@ -360,9 +360,19 @@ jobs:
           # without this it would dispatch at its own output, forever, at ~50
           # Actions minutes a turn. One dispatch per HEAD: a new commit is new
           # information and earns another; the same commit never does.
+          #
+          # ONE INDEPENDENT ROUND PER HEAD, ON ITS OWN MARKER (2026-12-23). The
+          # first dispatch for an issue/partial/fix branch is a WRITER cycle
+          # (`issue=<n>`), whose in-cycle PASS is `claude[bot]`'s and is never
+          # relayed, so agent-merge refuses it. Under the one marker that PR
+          # would then sit at `qa-pass` with no accepted PASS forever (QA FAIL
+          # on #2113). A stale pass therefore earns exactly one `pr=<n>` round
+          # at this head under its own marker: still bounded, never a loop.
+          marker="qa-on-green: dispatched at $head"
+          [ "$stale_pass" = true ] && marker="qa-on-green: independent round at $head"
           if gh pr view "$num" --repo "$GH_REPO" --json comments \
                --jq '.comments[].body' 2>/dev/null \
-               | grep -qF "qa-on-green: dispatched at $head"; then
+               | grep -qF "$marker"; then
             say "PR #$num already had a cycle dispatched at \`${head:0:7}\` — not dispatching again for the same commit."
             exit 0
           fi
@@ -377,6 +387,7 @@ jobs:
             echo "head=$head"
             echo "judge_only=$judge_only"
             echo "refix=$refix"
+            echo "stale=$stale_pass"
             echo "go=true"
           } >> "$GITHUB_OUTPUT"
           if [ "$judge_only" = true ]; then
@@ -398,8 +409,13 @@ jobs:
           TARGET: ${{ steps.pick.outputs.target }}
           JUDGE_ONLY: ${{ steps.pick.outputs.judge_only }}
           REFIX: ${{ steps.pick.outputs.refix }}
+          STALE: ${{ steps.pick.outputs.stale }}
         run: |
           set -uo pipefail
+          # The marker the pick step's loop guard reads: a stale pass's
+          # independent round has its own, so it is bounded once per head too.
+          first="qa-on-green: dispatched at $PR_HEAD"
+          [ "$STALE" = true ] && first="qa-on-green: independent round at $PR_HEAD"
           # The aim is re-derived from the `kind=digits` output rather than
           # passed as prose, so nothing free-text crosses a step boundary.
           case "$TARGET" in
@@ -410,6 +426,9 @@ jobs:
           esac
           if [ "$REFIX" = true ]; then
             aim="this PR itself, to judge the fix pushed since its \`qa-fail\` verdict (a round on the fix, not a cycle that may rebuild)."
+          fi
+          if [ "$STALE" = true ]; then
+            aim="this PR itself, for the independent round its \`qa-pass\` needs: agent-merge takes only a PASS the publisher App relayed from such a round."
           fi
           # The judge-only paragraph is a REMINDER, not the rule. The rule lives
           # in `.claude/commands/agent-cycle.md` Step 2.5, because a comment on a
@@ -422,7 +441,7 @@ jobs:
             scope="\`/agent-cycle\` Step 2.5 adopts this branch and PR rather than starting over."
           fi
           gh pr comment "$PR_NUMBER" --repo "$GH_REPO" --body \
-            "qa-on-green: dispatched at $PR_HEAD
+            "$first
 
           Both gates are green on this head and no QA round has ruled on it, so a cycle at $aim is queued to run one; \`agent-queue\` starts it when its lane is free (\`scripts/cycle_queue.py\`). $scope
 

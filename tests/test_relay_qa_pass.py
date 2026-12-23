@@ -148,26 +148,57 @@ def test_qa_on_green_reads_passes_the_same_way():
     assert 'select(.user.login == \\"shubhagya-publisher[bot]\\" or .user.login == \\"$owner\\")' in text
 
 
-def test_agent_work_relays_only_for_a_dispatched_qa_round_after_the_agent():
-    steps = _steps("agent-work.yml")
-    names = [s.get("name") or s.get("uses") for s in steps]
-    relay = names.index("Relay this QA round's PASS")
-    agent = max(i for i, s in enumerate(steps) if "claude-code-action" in str(s.get("uses")))
-    assert relay > agent
-    s = steps[relay]
-    assert "github.event.inputs.pr != ''" in s["if"]
-    assert "rescue-token" in s["env"]["GH_TOKEN"]
-    # the publisher token is never handed to an agent step
-    for st in steps:
+def _jobs(name):
+    return yaml.safe_load((ROOT / ".github" / "workflows" / name).read_text())["jobs"]
+
+
+def _assert_fresh_relay_job(jobs, writer, flag):
+    relay = jobs["relay"]
+    assert relay["needs"] == writer
+    assert "always()" in relay["if"] and f"needs.{writer}.outputs.qa_verdicts != ''" in relay["if"]
+    steps = relay["steps"]
+    co = steps[0]
+    assert co["uses"].startswith("actions/checkout@")
+    # the workflow's own commit, never the PR the review ran
+    assert co["with"]["ref"] == "${{ github.sha }}"
+    assert co["with"]["persist-credentials"] is False
+    run = next(st for st in steps if "relay_qa_pass.py" in st.get("run", ""))
+    assert "python3 -I scripts/relay_qa_pass.py" in run["run"] and flag in run["run"]
+    assert "relay-token" in run["env"]["GH_TOKEN"]
+    # only strings cross the job line: the verdict URLs and the start time
+    assert run["env"]["VERDICTS"] == f"${{{{ needs.{writer}.outputs.qa_verdicts }}}}"
+    assert run["env"]["SINCE"] == f"${{{{ needs.{writer}.outputs.qa_since }}}}"
+    assert "QA_VERDICT_LOG" not in run["run"]
+    # no publisher token in the job that ran the review
+    assert "relay_qa_pass.py" not in json.dumps(jobs[writer])
+    for st in jobs[writer]["steps"]:
         if "claude-code-action" in str(st.get("uses")):
-            assert "PUBLISHER" not in json.dumps(st) and "rescue-token" not in json.dumps(st)
+            assert "PUBLISHER" not in json.dumps(st) and "relay-token" not in json.dumps(st)
+    hand = next(st for st in jobs[writer]["steps"] if st.get("id") == "qa-handoff")
+    assert "issuecomment-[0-9]+$" in hand["run"] and "grep -E" in hand["run"]
+    agents = [i for i, st in enumerate(jobs[writer]["steps"]) if "claude-code-action" in str(st.get("uses"))]
+    assert jobs[writer]["steps"].index(hand) > agents[-1]
+    assert jobs[writer]["outputs"]["qa_verdicts"] == "${{ steps.qa-handoff.outputs.verdicts }}"
+
+
+def test_agent_work_relays_only_for_a_dispatched_qa_round_after_the_agent():
+    jobs = _jobs("agent-work.yml")
+    _assert_fresh_relay_job(jobs, "cycle", '--pr "$PR"')
+    assert "github.event.inputs.pr != ''" in jobs["relay"]["if"]
+    hand = next(st for st in jobs["cycle"]["steps"] if st.get("id") == "qa-handoff")
+    assert "github.event.inputs.pr != ''" in hand["if"]
+    # this PR's comments only
+    assert "pull/${PR}#issuecomment" in hand["run"]
 
 
 def test_steward_relays_after_chief_and_before_the_clearance_is_carried():
-    steps = _steps("agent-steward.yml")
-    names = [s.get("name") or s.get("uses") for s in steps]
-    agents = [i for i, s in enumerate(steps) if "claude-code-action" in str(s.get("uses"))]
-    assert agents[-1] < names.index("Relay the cold QA review's PASS") < names.index("Carry out chief's clearance ruling")
+    # The relay now runs after the steward job ends, so after the clearance:
+    # chief_clear.qa_authors still takes chief's own claude[bot] PASS, and
+    # agent-merge needs the relayed one. The handoff still precedes it.
+    jobs = _jobs("agent-steward.yml")
+    _assert_fresh_relay_job(jobs, "steward", "--all-open")
+    names = [st.get("name") for st in jobs["steward"]["steps"]]
+    assert names.index("Hand chief's cold review verdicts to the relay job") < names.index("Carry out chief's clearance ruling")
 
 
 def test_the_verdict_log_is_set_only_where_an_independent_review_runs():

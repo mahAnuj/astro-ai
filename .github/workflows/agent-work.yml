@@ -171,6 +171,11 @@ jobs:
     # every Claude-spending loop job; delete it (or set anything else) to resume.
     if: vars.LOOP_PAUSED != 'true'
     runs-on: ubuntu-latest
+    # Data for the `relay` job below: this QA round's start and the verdict
+    # comment URLs qa_verdict.sh listed on this runner. Strings, nothing run.
+    outputs:
+      qa_since: ${{ steps.qa-start.outputs.since }}
+      qa_verdicts: ${{ steps.qa-handoff.outputs.verdicts }}
     timeout-minutes: 120
     permissions:
       contents: write        # push a branch — never main
@@ -487,25 +492,6 @@ jobs:
         with:
           app-id: ${{ secrets.PUBLISHER_APP_ID }}
           private-key: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
-
-      # A QA ROUND'S PASS, RELAYED BY THE PUBLISHER APP (2026-12-23). The agent
-      # above acts as `claude[bot]`, like every cycle, so its PASS no longer
-      # merges anything on its own. This round reviewed a PR it did not write,
-      # so its PASS is the independent one: re-post it as the publisher App,
-      # whose token no agent ever holds. Never runs for a writer cycle (no
-      # `pr` input). continue-on-error: a failed relay leaves the PR as the
-      # round left it, and qa-on-green dispatches another round.
-      - name: Relay this QA round's PASS
-        if: always() && github.event.inputs.pr != '' && steps.rescue-token.outputs.token != ''
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ steps.rescue-token.outputs.token }}
-          FALLBACK_GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          PR: ${{ github.event.inputs.pr }}
-          SINCE: ${{ steps.qa-start.outputs.since }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python3 scripts/relay_qa_pass.py --since "$SINCE" --verdict-log "$QA_VERDICT_LOG" --pr "$PR" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Push the branch and open the PR
         if: always()
@@ -849,6 +835,21 @@ jobs:
             bash scripts/dispatch_cycle.sh /tmp/qa-fix-dispatch.txt agent-work-qa-fix
           fi
 
+      # Hand the relay job only DATA: verdict comment URLs on this PR, checked
+      # against one strict pattern, so nothing free-text crosses the job line.
+      - name: Hand this QA round's verdicts to the relay job
+        id: qa-handoff
+        if: always() && github.event.inputs.pr != ''
+        env:
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.inputs.pr }}
+        run: |
+          log="${QA_VERDICT_LOG:-}"
+          [ -n "$log" ] && [ -f "$log" ] || { echo "no verdict recorded on this runner"; exit 0; }
+          ok=$(grep -E "^https://github\.com/${REPO}/pull/${PR}#issuecomment-[0-9]+$" "$log" | sort -u | tr '\n' ' ')
+          echo "verdicts=${ok% }" >> "$GITHUB_OUTPUT"
+          echo "handing over: ${ok:-none}"
+
       - name: Wake agent-queue when this run completes
         if: always() && github.event_name == 'workflow_dispatch'
         continue-on-error: true
@@ -891,3 +892,42 @@ jobs:
             branch=none
           fi
           printf 'LOOP-RECEIPT issue=%s branch=%s pr=%s\n' "$issue" "$branch" "$pr"
+
+  # INDEPENDENT VERDICTS (2026-12-23): a dispatched QA round's PASS is re-posted
+  # as the publisher App, on a FRESH runner, from this workflow's own commit.
+  # The round above runs the PR's code (its tests), so anything it leaves behind
+  # -- a changed scripts/, $GITHUB_ENV, $GITHUB_PATH, a planted module -- must
+  # not reach the publisher token (QA FAIL on #2113). This job checks out
+  # this workflow's own commit (github.sha), never the PR, and takes only the URLs above as input.
+  # See scripts/relay_qa_pass.py. Never runs for a writer cycle (no `pr`).
+  relay:
+    needs: cycle
+    if: always() && needs.cycle.result != 'skipped' && github.event.inputs.pr != '' && needs.cycle.outputs.qa_verdicts != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      pull-requests: write   # the fallback label restore only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Mint a publisher token for the relay
+        id: relay-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.PUBLISHER_APP_ID }}
+          private-key: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
+      - name: Relay this QA round's PASS
+        env:
+          GH_TOKEN: ${{ steps.relay-token.outputs.token }}
+          FALLBACK_GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.inputs.pr }}
+          SINCE: ${{ needs.cycle.outputs.qa_since }}
+          VERDICTS: ${{ needs.cycle.outputs.qa_verdicts }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf '%s\n' $VERDICTS > "$RUNNER_TEMP/qa-verdicts.log"
+          python3 -I scripts/relay_qa_pass.py --since "$SINCE" --verdict-log "$RUNNER_TEMP/qa-verdicts.log" --pr "$PR" | tee -a "$GITHUB_STEP_SUMMARY"
