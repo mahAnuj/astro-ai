@@ -836,10 +836,11 @@ def test_pp_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     # pitru-dosh pages also start with "pitru", so the stem is "pitru-paksha", and nothing else starts with it.
     assert [x.slug for x in ARTICLES if x.slug.startswith("pitru-paksha")] == [SLUG]
     assert {SLUG, "pitru-dosh", "pitru-dosh-remedies"} <= {x.slug for x in ARTICLES if x.slug.startswith("pitru")}
-    assert ARTICLES[-1].slug == "sharad-purnima-2027" and ARTICLES[-2].slug == "mahalaya-amavasya-2027"
-    assert ARTICLES[-3] is a and ARTICLES[-4].slug == "anant-chaturdashi-2027"
-    assert ARTICLES[-5].slug == "rishi-panchami-2027" and ARTICLES[-6].slug == "hartalika-teej-2027"
-    assert len(ARTICLES) == 107
+    assert ARTICLES[-1].slug == "karva-chauth-2027"  # slice 29; the comment above predates slices 28 and 29
+    assert ARTICLES[-2].slug == "sharad-purnima-2027" and ARTICLES[-3].slug == "mahalaya-amavasya-2027"
+    assert ARTICLES[-4] is a and ARTICLES[-5].slug == "anant-chaturdashi-2027"
+    assert ARTICLES[-6].slug == "rishi-panchami-2027" and ARTICLES[-7].slug == "hartalika-teej-2027"
+    assert len(ARTICLES) == 108
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "pitru-paksha")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
