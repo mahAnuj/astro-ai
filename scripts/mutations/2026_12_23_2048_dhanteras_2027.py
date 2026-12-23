@@ -14,11 +14,14 @@ flipped, the date gate gaining a Trayodashi ComputedSource, the corpus given a s
 the test in tests/test_dhanteras_2027_claims.py that must go red. Written with the page so the gate is proven able to fail,
 not assumed. The rows are the key rows per group; every test in the claims file is named by at least one.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the Karva
-Chauth 2027 file's row now ends at this slug instead, the same hand-over slices 17 to 29 made; its four related rows and its
-host row carry the new fourth card). The festival_registry.py rows only mutate the sandbox copy; the slice does not edit that
-file (#1764 and the unsourced copy are a follow-up). The 109-article count in tests/test_learn_inbound_links.py and the og card
-are pinned by test files the harness does not mutate. NO ComputedSource was added for this slice: the two sources agree, so the
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Narak Chaturdashi 2027
+entry (scripts/mutations/2026_12_23_2048_narak_chaturdashi_2027.py, slice 31) now owns that anchor and this file's row ends at
+that slug instead (the same hand-over slices 17 to 30 made). This entry's `related` is also the host of the slice-31 inbound
+edge: it gained narak-chaturdashi-2027 as its fourth card, so the related rows carry it. Its FAQ 1 and FAQ 3 and the "lasts a
+little under 22 hours" sentence of its FAQ 2 are echoed by the Narak entry's, so those anchors reach into the part that names
+THIS festival's weekday (the preflight needs each anchor to match exactly once). The festival_registry.py rows only mutate the
+sandbox copy; the slice does not edit that file (#1764 and the unsourced copy are a follow-up). The article count (110 since
+slice 31) in tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. NO ComputedSource was added for this slice: the two sources agree, so the
 gate rows here only prove that adding a Trayodashi key, or dropping the festival name, turns the page's claims red."""
 
 _T = "src/astro_ai/templates/learn/dhanteras-2027.html"
@@ -80,9 +83,10 @@ _REG_OBS = 'observance_window="pradosh (dusk)",'
 _REG_NAME = 'name_en="Dhanteras (Dhantrayodashi)",\n        name_hi="धनतेरस (धनत्रयोदशी)",'
 _REG_NOTE = 'note_en="First day of the Diwali sequence — Dhanvantari\'s day.'
 _KC_REL = 'related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027"),'
-_DH_TAIL = '        llm_summary="",\n        qa_status="unaudited",\n    ),\n)\n\n\ndef all_articles'
-_DH_REL = 'related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027"),'
-_FAQ1_A = "This site's own sunrise rule, applied for New Delhi, gives the same day."
+_DH_TAIL = ('        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n'
+            '        slug="narak-chaturdashi-2027"')
+_DH_REL = 'related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"),'
+_FAQ1_A = "Krishna Trayodashi. This site's own sunrise rule, applied for New Delhi, gives the same day."
 _FAQ2_WIN = ("reads the Trayodashi as beginning in the small hours of Wednesday, a little after midnight and well before "
              "Wednesday's sunrise in New Delhi, and ending late on Wednesday evening, after Wednesday's sunset, so it lasts a "
              "little under 22 hours (computed here, not taken from Drik Panchang)")
@@ -90,7 +94,7 @@ _FAQ2_TITH = ("By that rule, in New Delhi the tithi at Tuesday's sunrise is Kris
               "fortnight, and at Wednesday's sunrise it is Krishna Trayodashi, the thirteenth.")
 _FAQ2_END = "The Trayodashi begins and ends on Wednesday, so Wednesday's is the only sunrise inside it."
 _FAQ3_A = ("It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not "
-           "say which hours of any day suit any rite. This site has no sourced statement of any of these.")
+           "say which hours of any day suit any rite. This site has no sourced statement of any of these. The Wednesday date")
 
 
 def _add(tail: str, test: str) -> tuple[str, str, str]:
@@ -383,8 +387,8 @@ MUTATIONS = [
     ("#2048 dhanteras-2027: the registry entry's FAQ 2 moves the end to Wednesday afternoon", _R,
          "ending late on Wednesday evening, after Wednesday's sunset, so it lasts",
          "ending on Wednesday afternoon, before Wednesday's sunset, so it lasts", _WIN),
-    ("#2048 dhanteras-2027: the registry entry's FAQ 2 says under 24 hours", _R, "so it lasts a little under 22 hours (computed here",
-         "so it lasts a little under 24 hours (computed here", _WIN),
+    ("#2048 dhanteras-2027: the registry entry's FAQ 2 says under 24 hours", _R, "Wednesday's sunset, so it lasts a little under 22 hours (computed here",
+         "Wednesday's sunset, so it lasts a little under 24 hours (computed here", _WIN),
     ("#2048 dhanteras-2027: the registry entry's FAQ 2 says long after midnight", _R, "a little after midnight and well before Wednesday's sunrise",
          "long after midnight and well before Wednesday's sunrise", _WIN),
     ("#2048 dhanteras-2027: the registry entry's FAQ 2 drops the computed-here disclosure", _R,
@@ -399,8 +403,8 @@ MUTATIONS = [
     ("#2048 dhanteras-2027: the registry entry's FAQ 2 says why Drik lists the day", _R, _FAQ2_END,
          _FAQ2_END + " Drik Panchang lists it because the pradosh decides.", _FAQ),
     ("#2048 dhanteras-2027: the registry entry's FAQ 2 drops its final sentence", _R, " " + _FAQ2_END, "", _FAQ),
-    ("#2048 dhanteras-2027: the registry entry's FAQ 2 dates the Thursday", _R, "so it lasts a little under 22 hours (computed here",
-         "so it lasts a little under 22 hours (Thursday 28 October follows) (computed here", _FAQ),
+    ("#2048 dhanteras-2027: the registry entry's FAQ 2 dates the Thursday", _R, "Wednesday's sunset, so it lasts a little under 22 hours (computed here",
+         "Wednesday's sunset, so it lasts a little under 22 hours (Thursday 28 October follows) (computed here", _FAQ),
     ("#2048 dhanteras-2027: the registry entry's FAQ 2 question changes", _R, '"q": "Why is Dhanteras 2027 on a Wednesday?",',
          '"q": "Why is Dhanteras 2027 on two days?",', _FAQ),
     ("#2048 dhanteras-2027: the registry entry's FAQ 3 describes the rites", _R, _FAQ3_A,
@@ -440,20 +444,20 @@ MUTATIONS = [
          'hero_image="/static/learn/dhanteras-2027/hero.svg",\n        read_time="3 min",',
          'hero_image="/static/learn/dhanteras-2027/hero.svg",\n        read_time="9 min",', _HYG),
     ("#2048 dhanteras-2027: the registry entry's last_updated moves", _R,
-         'last_updated="2026-12",\n        related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027"),',
-         'last_updated="2026-11",\n        related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027"),', _HYG),
+         'last_updated="2026-12",\n        related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"),',
+         'last_updated="2026-11",\n        related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"),', _HYG),
     ("#2048 dhanteras-2027: the registry entry's related slugs gain the older Diwali page", _R,
-         _DH_REL, 'related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "diwali-muhurat-2026"),', _HYG),
+         _DH_REL, 'related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027", "diwali-muhurat-2026"),', _HYG),
     ("#2048 dhanteras-2027: the registry entry's related slugs gain the older Karva Chauth page", _R,
-         _DH_REL, 'related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "karva-chauth-2026"),', _HYG),
+         _DH_REL, 'related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027", "karva-chauth-2026"),', _HYG),
     ("#2048 dhanteras-2027: the registry entry's related slugs gain Navratri", _R,
-         _DH_REL, 'related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "navratri-2027"),', _HYG),
+         _DH_REL, 'related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027", "navratri-2027"),', _HYG),
     ("#2048 dhanteras-2027: the registry entry's related slugs lose Diwali", _R,
-         _DH_REL, 'related=("karva-chauth-2027", "sharad-purnima-2027"),', _HYG),
+         _DH_REL, 'related=("karva-chauth-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"),', _HYG),
     ("#2048 dhanteras-2027: the registry entry's related slugs lose Karva Chauth", _R,
-         _DH_REL, 'related=("diwali-2027", "sharad-purnima-2027"),', _HYG),
+         _DH_REL, 'related=("diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"),', _HYG),
     ("#2048 dhanteras-2027: the registry entry's related slugs gain Karva Chauth's page twice", _R,
-         _DH_REL, 'related=("karva-chauth-2027", "karva-chauth-2027", "diwali-2027", "sharad-purnima-2027"),', _INB),
+         _DH_REL, 'related=("karva-chauth-2027", "karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"),', _INB),
     ("#2048 dhanteras-2027: the registry entry's hero path changes", _R, 'hero_image="/static/learn/dhanteras-2027/hero.svg",',
          'hero_image="/static/learn/karva-chauth-2027/hero.svg",', _HYG),
     ("#2048 dhanteras-2027: the registry entry opens the LLM path with a summary", _R, _DH_TAIL,

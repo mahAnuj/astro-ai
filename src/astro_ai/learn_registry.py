@@ -4185,7 +4185,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/dhanteras-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027"),
+        related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"),
         faqs=(
             {
                 "q": "When is Dhanteras in 2027?",
@@ -4198,6 +4198,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Wednesday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Wednesday, and the start and end of the Trayodashi, are this site's own computation.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="narak-chaturdashi-2027",
+        title="Narak Chaturdashi 2027: Date and How the Day Is Reckoned",
+        summary="Drik Panchang (New Delhi) lists Narak Chaturdashi on Thursday, 28 October 2027; this site's own sunrise rule for New Delhi gives the same day. This page states the date and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Narak Chaturdashi 2027: Thursday, 28 October",
+        seo_description="Narak Chaturdashi 2027: Drik Panchang lists Thursday, 28 October, and the sunrise rule in New Delhi gives the same day. How the day is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/narak-chaturdashi-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027"),
+        faqs=(
+            {
+                "q": "When is Narak Chaturdashi in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Narak Chaturdashi on Thursday, 28 October 2027, in Kartika, Krishna Chaturdashi. This site's own sunrise rule, applied for New Delhi, gives the same day.",
+            },
+            {
+                "q": "Why is Narak Chaturdashi 2027 on a Thursday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Wednesday's sunrise is Krishna Trayodashi, the thirteenth tithi of the waning fortnight, and at Thursday's sunrise it is Krishna Chaturdashi, the fourteenth. This site's ephemeris reads the Chaturdashi as beginning late on Wednesday evening, after Wednesday's sunset, and ending late in the evening on Thursday, after Thursday's sunset, so it lasts a little under 22 hours (computed here, not taken from Drik Panchang). The Chaturdashi begins on Wednesday and ends on Thursday, so Thursday's is the only sunrise inside it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Thursday, and the start and end of the Chaturdashi, are this site's own computation.",
             },
         ),
         llm_summary="",

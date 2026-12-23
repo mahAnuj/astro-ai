@@ -1006,17 +1006,20 @@ def test_dh_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     # The related cards are the registry's own, each a page that exists, and NOT the older diwali-muhurat-2026 or karva-chauth-2026
     # pages (their copy is unsourced rite copy), NOT Navratri, NOT a puja or a Lakshmi page.
-    assert a.related == ("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027")
+    # narak-chaturdashi-2027 is the fourth card since slice 31 (the inbound edge to the next 2027 page; the template is not edited).
+    assert a.related == ("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert not [s for s in a.related if s in ("karva-chauth-2026", "diwali-muhurat-2026") or s.startswith("navratri")
                 or "lakshmi" in s or "puja" in s]
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Karva Chauth 2027 (the registry order the festivals card depends on): this page is the LAST article. The stem
-    # "dhanteras" is nothing else's prefix, so `learn_article_for` finds this page and no other.
+    # Appended after Karva Chauth 2027 (the registry order the festivals card depends on); Narak Chaturdashi 2027 was appended after
+    # it, so this page is the SECOND-TO-LAST article. The stem "dhanteras" is nothing else's prefix, so `learn_article_for` finds this
+    # page and no other.
     assert [x.slug for x in ARTICLES if x.slug.startswith("dhanteras")] == [SLUG]
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "karva-chauth-2027" and ARTICLES[-3].slug == "sharad-purnima-2027"
-    assert ARTICLES[-4].slug == "mahalaya-amavasya-2027" and ARTICLES[-5].slug == "pitru-paksha-2027"
-    assert len(ARTICLES) == 109
+    assert ARTICLES[-1].slug == "narak-chaturdashi-2027"  # slice 31; the pins below shifted by one
+    assert ARTICLES[-2] is a and ARTICLES[-3].slug == "karva-chauth-2027" and ARTICLES[-4].slug == "sharad-purnima-2027"
+    assert ARTICLES[-5].slug == "mahalaya-amavasya-2027" and ARTICLES[-6].slug == "pitru-paksha-2027"
+    assert len(ARTICLES) == 110
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "dhanteras")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
@@ -1159,10 +1162,13 @@ def test_dh_karva_links_here_the_edge_reaches_the_sitemap_the_index_and_there_is
     # Karva's page still names Dhanteras nowhere in its body (its own claims test pins the bans): the card renders outside <article>.
     host_text = _html.unescape(_squash(_article_element(host.text))).lower()
     assert "dhanteras" not in host_text and "dhanteras" not in re.sub(r"\{#.*?#\}", "", kc_src, flags=re.S).lower()
-    # This page links to Karva Chauth 2027, Diwali and Sharad Purnima as related cards, once each, and not to the older pages.
+    # This page links to Karva Chauth 2027, Diwali, Sharad Purnima and (slice 31) Narak Chaturdashi as related cards, once each, and
+    # not to the older pages. The Narak card renders OUTSIDE the <article>, so this page's own body still never names Narak (the
+    # banned-classes test reads the <article> and this template's SOURCE, neither edited by slice 31).
     page = _page(client)
-    for slug in ("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027"):
+    for slug in ("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"):
         assert page.count(f'href="/learn/{slug}/"') == 1, slug
+    assert "narak" not in _article_element(page).lower() and "narak" not in _template_nocomment().lower()
     assert "karva-chauth-2026" not in page and "diwali-muhurat-2026" not in page
     r = client.get("/sitemap.xml")
     assert r.status_code == 200 and r.text.count(f"/learn/{SLUG}/</loc>") == 1
