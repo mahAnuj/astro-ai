@@ -206,6 +206,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0     # project-manager diffs against origin/main
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
 
       # enable-cache MUST be an explicit false. The action defaults to `auto`,
       # which turns caching on for hosted runners, so merely deleting

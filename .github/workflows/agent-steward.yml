@@ -107,6 +107,8 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
 
       - uses: astral-sh/setup-uv@v5
         with:
@@ -226,6 +228,15 @@ jobs:
             *) echo "stalled=true"  >> "$GITHUB_OUTPUT"
                echo "::warning::detector exited $code, unexpected — waking the steward" ;;
           esac
+
+      # SECRET SCRUB FOR THE AGENT, ONLY WHERE IT CAN RUN (2026-12-23). Installs
+      # bubblewrap + socat and exports CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 for the
+      # agent steps below; without them the scrub stops the agent's Bash from
+      # starting, so on any failure it exports nothing and warns instead.
+      - name: Enable the agent's subprocess secret scrub
+        if: steps.detect.outputs.stalled == 'true'
+        continue-on-error: true
+        run: bash scripts/enable_subprocess_scrub.sh
 
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         if: steps.detect.outputs.stalled == 'true'
