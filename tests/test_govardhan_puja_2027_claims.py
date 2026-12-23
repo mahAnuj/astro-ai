@@ -805,6 +805,9 @@ def test_gv_the_page_states_each_sentence_once_and_the_paragraphs_are_exactly_th
     src = " ".join(_template_source().split())
     assert "geoname-id 1261481" in src and "HTTP 200" in src and "FORBIDDEN" in src and "UNSOURCED" in src
     assert "govardhan-puja-date-time" in src
+    # The festival page's own HTTP 200 (unlike Narak Chaturdashi's 404) is recorded as a separate fact: the "HTTP 200" above is also
+    # the month and day pages', so this is the pin that fails if the festival page's record is dropped.
+    assert "returned HTTP 200 (unlike Narak Chaturdashi's, which was 404)" in src
     assert "geoname-id" not in text and "HTTP" not in text and "FORBIDDEN" not in text and "frontend-engineer" not in text
     assert "UNSOURCED" not in text and "drikpanchang" not in text.lower() and "date-time" not in text
     # Control: the paragraph pin is the whole text, so a sentence inside a longer paragraph, or a dropped one, is red.
@@ -1159,7 +1162,7 @@ def test_gv_the_month_names_are_drik_s_and_the_derived_same_tithi_sentence_is_st
                    "tithi under either.")
     assert "classical" not in M1E and "Drik" not in M1E and "follow" not in text and "which reckoning" not in text
     src = " ".join(_template_source().split())
-    assert "UNSOURCED" in src and "same tithi" in src
+    assert "[UNSOURCED-derived]" in src and "same tithi" in src
     assert "every state" not in text and "every state" not in _registry_text() and "Gujarat" not in text
     assert [x for x in re.split(r"(?<=\.)\s+", text) if "Kartika" in x and "Drik Panchang" not in x] == [M1E]
     # The corpus has ONE line with a word-bounded "Kartika" (L3111, three mentions in the Chaturmas row: a Raman marriage and
