@@ -1427,7 +1427,8 @@ def test_nc_the_chaturdashi_starts_when_dhanteras_trayodashi_ends_and_ends_when_
     assert t_end.date() == wed and timedelta(hours=4) < t_end - _sun(wed)[1] and t_end < _at(thu, 0)
     dh_text = _html.unescape(_squash(_nocomment(_source_of("dhanteras-2027"))))
     assert "ending late on Wednesday evening, after Wednesday’s sunset" in dh_text
-    assert f"reads the Chaturdashi as beginning {_start_words(start)}" in W1 and _start_words(t_end) == _start_words(start)
+    own = _visible_template_text()  # this page's own words, read from its template (W1 is only the contract's copy)
+    assert f"reads the Chaturdashi as beginning {_start_words(start)}" in own and _start_words(t_end) == _start_words(start)
     # Diwali: the Amavasya is the tithi at Friday's sunrise; it BEGINS (page: "beginning in the late evening on Thursday") when the
     # Chaturdashi ends.
     a_start, a_end = _bounds(_sun(fri)[0], _AMAVASYA)
@@ -1435,7 +1436,8 @@ def test_nc_the_chaturdashi_starts_when_dhanteras_trayodashi_ends_and_ends_when_
     assert a_start.date() == thu and timedelta(hours=2) < a_start - _sun(thu)[1] and a_start < _at(fri, 0)
     dv_text = _html.unescape(_squash(_nocomment(_source_of("diwali-2027"))))
     assert "beginning in the late evening on Thursday" in dv_text
-    assert f"ending {_end_words(end)}," in W1 and _end_words(a_start) == _end_words(end)
+    assert f"ending {_end_words(end)}," in own and _end_words(a_start) == _end_words(end)
+    assert f"reads the Chaturdashi as beginning {_start_words(start)}" in W1 and f"ending {_end_words(end)}," in W1
     # The three pages never name one another's tithis in their own bodies (Dhanteras says no Chaturdashi, this page no Trayodashi
     # beyond R2B): the agreement is in the instants, not in cross-reference.
     assert "Chaturdashi" not in dh_text and "Amavasya" in dv_text
