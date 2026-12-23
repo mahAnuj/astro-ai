@@ -1,66 +1,66 @@
 {
- "generated_at": "2026-12-23T04:58:58Z",
+ "generated_at": "2026-12-23T11:42:47Z",
  "window_hours": 48,
  "latest": {
   "workflow": "agent-work",
-  "run": 51234898296,
-  "at": "2026-12-23T03:09:26Z",
-  "five_hour": 0.22,
-  "seven_day": 0.57,
+  "run": 51306646608,
+  "at": "2026-12-23T10:13:23Z",
+  "five_hour": 0.32,
+  "seven_day": 0.61,
   "status": "allowed",
   "resets": {
-   "five_hour": 1798005000,
+   "five_hour": 1798023600,
    "seven_day": 1798178400
   }
  },
- "peak_seven_day": 0.57,
+ "peak_seven_day": 0.62,
  "rejected_runs": [],
  "readings": [
   {
    "workflow": "agent-work",
-   "run": 51191844964,
-   "at": "2026-12-22T22:56:12Z",
-   "five_hour": 0.06,
-   "seven_day": 0.54,
+   "run": 51299191679,
+   "at": "2026-12-23T09:34:25Z",
+   "five_hour": 0.28,
+   "seven_day": 0.61,
    "status": "allowed",
    "resets": {
-    "five_hour": 1797987000,
+    "five_hour": 1798023600,
     "seven_day": 1798178400
    }
   },
   {
    "workflow": "agent-work",
-   "run": 51200072560,
-   "at": "2026-12-22T23:40:49Z",
-   "five_hour": 0.1,
-   "seven_day": 0.55,
+   "run": 51299648199,
+   "at": "2026-12-23T09:36:47Z",
+   "five_hour": 0.32,
+   "seven_day": 0.61,
    "status": "allowed",
    "resets": {
-    "five_hour": 1798005000,
+    "five_hour": 1798023600,
     "seven_day": 1798178400
    }
   },
   {
    "workflow": "agent-work",
-   "run": 51223329052,
-   "at": "2026-12-23T01:57:29Z",
-   "five_hour": 0.04,
-   "seven_day": 0.55,
+   "run": 51300599427,
+   "at": "2026-12-23T09:41:50Z",
+   "five_hour": 0.37,
+   "seven_day": 0.62,
    "status": "allowed",
    "resets": {
-    "five_hour": 1798005000,
+    "five_hour": 1798041600,
     "seven_day": 1798178400
    }
   },
   {
    "workflow": "agent-work",
-   "run": 51234898296,
-   "at": "2026-12-23T03:09:26Z",
-   "five_hour": 0.22,
-   "seven_day": 0.57,
+   "run": 51306646608,
+   "at": "2026-12-23T10:13:23Z",
+   "five_hour": 0.32,
+   "seven_day": 0.61,
    "status": "allowed",
    "resets": {
-    "five_hour": 1798005000,
+    "five_hour": 1798023600,
     "seven_day": 1798178400
    }
   }

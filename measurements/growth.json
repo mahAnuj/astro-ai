@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-23T04:52:38Z",
+ "generated_at": "2026-12-23T11:36:37Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-23",
  "today": {
-  "growth": 5,
+  "growth": 7,
   "other": 1,
   "exempt": 0,
-  "share": 0.833
+  "share": 0.875
  },
  "this_week": {
-  "growth": 26,
+  "growth": 28,
   "other": 5,
   "exempt": 0,
-  "share": 0.839
+  "share": 0.848
  },
  "this_month": {
-  "growth": 105,
+  "growth": 107,
   "other": 124,
   "exempt": 19,
-  "share": 0.459
+  "share": 0.463
  },
  "must_pick_growth": false,
  "days": [
@@ -116,21 +116,21 @@
   },
   {
    "date": "2026-12-23",
-   "growth": 5,
+   "growth": 7,
    "other": 1,
    "exempt": 0,
-   "share": 0.833
+   "share": 0.875
   }
  ],
  "cycles": [
   {
-   "run": 51234898296,
-   "started": "2026-12-23T03:09:26Z",
+   "run": 51300599427,
+   "started": "2026-12-23T09:41:50Z",
    "issue": 2048,
    "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
    "class": "growth",
    "outcome": "pr open",
-   "pr": 2104,
+   "pr": 2119,
    "agents": {
     "architect": 1,
     "astro-auditor": 1,
@@ -140,6 +140,28 @@
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 51254005885,
+   "started": "2026-12-23T05:12:39Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2104,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 51234898296,
+   "started": "2026-12-23T03:09:26Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2104,
+   "agents": null
   },
   {
    "run": 51223329052,
@@ -550,31 +572,6 @@
    "outcome": "shipped",
    "pr": 2023,
    "agents": null
-  },
-  {
-   "run": 50622372016,
-   "started": "2026-12-20T12:01:15Z",
-   "issue": 2026,
-   "title": "[main-red] pr-gates did not pass on main at 787dcbf",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2027,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50616469413,
-   "started": "2026-12-20T11:00:20Z",
-   "issue": 1978,
-   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2023,
-   "agents": null
   }
  ],
  "goals": {
@@ -967,16 +964,16 @@
   "ga4_new_users_28d": 1115,
   "ga4_sessions_28d": 1317,
   "objective_top5": 0,
-  "growth_share_today": 0.833,
-  "growth_share_week": 0.839,
-  "growth_share_month": 0.459
+  "growth_share_today": 0.875,
+  "growth_share_week": 0.848,
+  "growth_share_month": 0.463
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-23",
    "progress": 1.0,
-   "detail": "5 of 6 cycles on growth, target 60%",
+   "detail": "7 of 8 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -993,7 +990,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.839,
+     "current": 0.848,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

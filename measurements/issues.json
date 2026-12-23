@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T04:49:32Z",
+  "generated_at": "2026-12-23T11:35:54Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 147,
+  "open": 154,
   "with_ask": 39,
   "by_area": {
-    "UNCLASSIFIED": 54,
+    "UNCLASSIFIED": 59,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 11,
@@ -16,6 +16,7 @@
     "AGENT-MERGE": 3,
     "RETRIEVAL": 3,
     "CHORE": 3,
+    "DETECT_STALLS": 2,
     "ANALYTICS": 2,
     "SECURITY": 2,
     "MATCHING": 2,
@@ -23,7 +24,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "DETECT_STALLS": 1,
+    "MAIN-RED": 1,
     "FUNNEL": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -32,21 +33,132 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 50,
-    "bug": 30,
+    "untyped": 52,
+    "bug": 35,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 84,
-    "high": 28,
-    "medium": 19,
-    "low": 16
+    "unset": 86,
+    "high": 29,
+    "medium": 20,
+    "low": 19
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2118,
+      "title": "QA follow-up: minor items from PR #2113",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-23T10:22:03Z",
+      "updated": "2026-12-23T10:22:03Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2117,
+      "title": "QA follow-up: the weekly /ask audit cannot run Bash under the subprocess scrub, so it files nothing (found on PR #2114)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "medium",
+      "labels": [
+        "bug",
+        "priority:medium",
+        "qa"
+      ],
+      "created": "2026-12-23T09:23:40Z",
+      "updated": "2026-12-23T09:23:40Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2116,
+      "title": "QA follow-up: minor items from PR #2108",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-23T09:16:20Z",
+      "updated": "2026-12-23T09:16:20Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2115,
+      "title": "QA follow-up: minor items from PR #2112",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-23T08:55:28Z",
+      "updated": "2026-12-23T08:55:28Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2110,
+      "title": "detect_stalls: a CONFLICTING, superseded PR re-fires no-qa-verdict and steward-ineffective forever",
+      "ask": "",
+      "area": "DETECT_STALLS",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-23T07:51:24Z",
+      "updated": "2026-12-23T07:51:24Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2107,
+      "title": "[main-red] pr-gates did not pass on main at d4be056",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-23T06:08:23Z",
+      "updated": "2026-12-23T06:08:23Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2106,
+      "title": "QA follow-up: dhanteras registry copy unsourced (PR #2104)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "high",
+      "labels": [
+        "priority:high"
+      ],
+      "created": "2026-12-23T05:22:10Z",
+      "updated": "2026-12-23T05:22:10Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2103,
       "title": "Rashifal: the daily reading has no daily ingredient — add the Moon's per-house Gochara result",
@@ -54,9 +166,12 @@
       "area": "UNCLASSIFIED",
       "type": "untyped",
       "priority": "unset",
-      "labels": [],
+      "labels": [
+        "qa-fail",
+        "qa:independent"
+      ],
       "created": "2026-12-23T04:25:45Z",
-      "updated": "2026-12-23T04:25:45Z",
+      "updated": "2026-12-23T07:50:53Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -274,7 +389,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-23T02:14:25Z",
+      "updated": "2026-12-23T05:22:15Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2443,9 +2558,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-23T04:49:32Z",
+    "generated_at": "2026-12-23T11:35:54Z",
     "window_days": 28,
-    "open_now": 147,
+    "open_now": 154,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2825,13 +2940,13 @@
       },
       {
         "date": "2026-12-23",
-        "opened": 3,
+        "opened": 10,
         "closed": 1,
-        "net": 2,
-        "open_end": 147,
+        "net": 9,
+        "open_end": 154,
         "opened_by": {
           "audit": 1,
-          "loop": 2
+          "loop": 9
         },
         "closed_by": {
           "main-red-report": 1
@@ -3776,12 +3891,12 @@
         "closer": "main-red-report"
       }
     ],
-    "timelines_read": 187,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 75,
+          "merged": 77,
           "median_h": 0.8,
           "p90_h": 4.2,
           "max_h": 9.7,
@@ -3901,7 +4016,7 @@
           ]
         },
         "28d": {
-          "merged": 228,
+          "merged": 230,
           "median_h": 0.8,
           "p90_h": 5.8,
           "max_h": 160.3,
@@ -4180,22 +4295,43 @@
         },
         {
           "date": "2026-12-23",
-          "merged": 1,
-          "median_h": 0.6,
-          "max_h": 0.6
+          "merged": 5,
+          "median_h": 1.7,
+          "max_h": 2.6
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 61.4,
+          "age_h": 68.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2104,
-          "title": "partial/2048 dhanteras",
+          "number": 2109,
+          "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
+          "age_h": 3.9,
+          "waiting_on": "a fix after QA failed",
+          "why": null
+        },
+        {
+          "number": 2114,
+          "title": "Keep the job's keys out of reach of the agent steps",
+          "age_h": 3.5,
+          "waiting_on": "chief (trust boundary)",
+          "why": null
+        },
+        {
+          "number": 2113,
+          "title": "Merge only on an independent QA round's PASS, relayed by the publisher App",
+          "age_h": 3.5,
+          "waiting_on": "a fix after QA failed",
+          "why": null
+        },
+        {
+          "number": 2119,
+          "title": "partial/2048 narak chaturdashi",
           "age_h": 0.0,
           "waiting_on": "gates / QA",
           "why": null
