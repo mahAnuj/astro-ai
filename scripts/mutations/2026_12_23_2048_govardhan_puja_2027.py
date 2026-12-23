@@ -18,8 +18,10 @@ a Govardhan alias, the corpus given a source for the festival, the Diwali page's
 and scale) and names the test in tests/test_govardhan_puja_2027_claims.py that must go red. Written with the page so the gate is
 proven able to fail, not assumed. The rows are the key rows per group; every test in the claims file is named by at least one.
 
-This entry is the LAST Article, so its LLM-path and tail rows anchor on `def all_articles` (the hand-over slices 17 to 31 made; the
-Narak Chaturdashi file's tail rows now end at THIS slug). Narak's own related-tuple rows (the fourth card, govardhan-puja-2027) are in
+This entry was the last Article when it landed, so its LLM-path and tail rows anchored on `def all_articles`; the Bhai Dooj 2027 entry
+(slice 33) was appended after it, so those rows now end at that slug and the Bhai Dooj file owns `def all_articles` (the hand-over
+slices 17 to 32 made; the Narak Chaturdashi file's tail rows end at THIS slug). This entry's related rows now carry the fourth card,
+bhai-dooj-2027, and three new rows drop and double it. Narak's own related-tuple rows (the fourth card, govardhan-puja-2027) are in
 2026_12_23_2048_narak_chaturdashi_2027.py and are not repeated here; the rows below that touch Narak's TEMPLATE or the Diwali and
 Dhanteras templates name this page's inbound test, which the Narak file's rows do not. The festival_registry.py rows only mutate the
 sandbox copy; the slice does not move a date. The registry row's own copy (note, rule, window, significance, observance) has its rows in
@@ -90,8 +92,10 @@ _REG_RULE = 'rule="Kartika Shukla Pratipada, as listed by Drik Panchang (New Del
 _REG_OBS = 'observance_window="Pratipada tithi, as listed by Drik Panchang (New Delhi)",'
 _REG_NAME = 'name_en="Govardhan Puja",\n        name_hi="गोवर्धन पूजा",'
 _REG_NOTE = 'note_en="Listed by Drik Panchang (New Delhi): the Pratipada (1st) tithi'
-_GV_REL = 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027"),'
-_GV_TAIL = '        llm_summary="",\n        qa_status="unaudited",\n    ),\n)\n\n\ndef all_articles'
+_GV_REL = 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027"),'
+# Bhai Dooj 2027 is the last Article since slice 33, so this entry's tail now runs into ITS slug and the Bhai Dooj file owns
+# `def all_articles` (the same hand-over slices 17 to 32 made).
+_GV_TAIL = '        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n        slug="bhai-dooj-2027",'
 _FAQ1_A = "Kartika, Shukla Pratipada. This site's own sunrise rule, applied for New Delhi, gives the same day."
 _FAQ2_WIN = ("reads the Pratipada as beginning in the evening on Friday, after Friday's sunset, and ending on Saturday evening, "
              "just after Saturday's sunset, so it lasts more than 22 hours (computed here, not taken from Drik Panchang)")
@@ -636,28 +640,34 @@ MUTATIONS = [
          'category="Life Questions",\n        hero_image="/static/learn/govardhan-puja-2027/hero.svg",',
          'category="Festivals",\n        hero_image="/static/learn/govardhan-puja-2027/hero.svg",', _HYG),
     ("#2048 govardhan-puja-2027: the registry entry's last_updated moves", _R,
-         'last_updated="2026-12",\n        related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027"),',
-         'last_updated="2026-11",\n        related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027"),', _HYG),
+         'last_updated="2026-12",\n        related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027"),',
+         'last_updated="2026-11",\n        related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027"),', _HYG),
     ("#2048 govardhan-puja-2027: the registry entry's related slugs gain the older Diwali page", _R,
-         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "diwali-muhurat-2026"),', _HYG),
+         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027", "diwali-muhurat-2026"),', _HYG),
     ("#2048 govardhan-puja-2027: the registry entry's related slugs gain the older Karva Chauth page", _R,
-         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "karva-chauth-2026"),', _HYG),
+         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027", "karva-chauth-2026"),', _HYG),
     ("#2048 govardhan-puja-2027: the registry entry's related slugs gain Dhanteras", _R,
-         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "dhanteras-2027"),', _HYG),
+         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027", "dhanteras-2027"),', _HYG),
     ("#2048 govardhan-puja-2027: the registry entry's related slugs lose Diwali", _R,
-         _GV_REL, 'related=("narak-chaturdashi-2027", "navratri-2027"),', _HYG),
+         _GV_REL, 'related=("narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027"),', _HYG),
     ("#2048 govardhan-puja-2027: the registry entry's related slugs lose Narak Chaturdashi (the card on this page)", _R,
-         _GV_REL, 'related=("diwali-2027", "navratri-2027"),', _INB),
+         _GV_REL, 'related=("diwali-2027", "navratri-2027", "bhai-dooj-2027"),', _INB),
     ("#2048 govardhan-puja-2027: the registry entry's related slugs gain Narak Chaturdashi's card twice", _R,
-         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "narak-chaturdashi-2027", "navratri-2027"),', _INB),
+         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027"),', _INB),
+    ("#2048 govardhan-puja-2027: the registry entry's related slugs lose the inbound edge to bhai-dooj-2027 (slice 33)", _R,
+         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027"),', _HYG),
+    ("#2048 govardhan-puja-2027: the page loses its fourth related card (the edge, rendered once outside the article)", _R,
+         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027"),', _INB),
+    ("#2048 govardhan-puja-2027: the registry entry's related slugs gain bhai-dooj-2027 twice (the card would render twice)", _R,
+         _GV_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027", "bhai-dooj-2027"),', _INB),
     ("#2048 govardhan-puja-2027: the registry entry's hero path changes", _R, 'hero_image="/static/learn/govardhan-puja-2027/hero.svg",',
          'hero_image="/static/learn/narak-chaturdashi-2027/hero.svg",', _HYG),
     ("#2048 govardhan-puja-2027: the registry entry opens the LLM path with a summary", _R, _GV_TAIL,
          _GV_TAIL.replace('llm_summary=""', 'llm_summary="Keypoints:\\n• Govardhan Puja 2027"'), _HYG),
     ("#2048 govardhan-puja-2027: the registry entry is marked audited", _R, _GV_TAIL,
          _GV_TAIL.replace('qa_status="unaudited"', 'qa_status="audited"'), _HYG),
-    ("#2048 govardhan-puja-2027: the registry is given a second article after this one (this is no longer the last)", _R, _GV_TAIL,
-         '        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n        slug="govardhan-puja-2028",\n        title="x",\n        summary="x",\n        seo_title="x",\n        seo_description="x",\n        category="Life Questions",\n        hero_image="/static/learn/govardhan-puja-2027/hero.svg",\n        read_time="3 min",\n        last_updated="2026-12",\n        related=(),\n        faqs=(),\n        llm_summary="",\n        qa_status="unaudited",\n    ),\n)\n\n\ndef all_articles', _HYG),
+    ("#2048 govardhan-puja-2027: the registry is given another article between this one and Bhai Dooj (this is no longer second-to-last)", _R, _GV_TAIL,
+         '        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n        slug="govardhan-puja-2028",\n        title="x",\n        summary="x",\n        seo_title="x",\n        seo_description="x",\n        category="Life Questions",\n        hero_image="/static/learn/govardhan-puja-2027/hero.svg",\n        read_time="3 min",\n        last_updated="2026-12",\n        related=(),\n        faqs=(),\n        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n        slug="bhai-dooj-2027",', _HYG),
     ("#2048 govardhan-puja-2027: the chart's topic summaries stop skipping an entry with an empty llm_summary", _CH,
          'if art and getattr(art, "llm_summary", ""):', 'if art and getattr(art, "summary", ""):', _HYG),
     ("#2048 govardhan-puja-2027: rendering the article calls storage", _RT,

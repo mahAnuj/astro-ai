@@ -4241,7 +4241,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/govardhan-puja-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027"),
+        related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027"),
         faqs=(
             {
                 "q": "When is Govardhan Puja in 2027?",
@@ -4254,6 +4254,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Saturday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Saturday, and the start and end of the Pratipada, are this site's own computation.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="bhai-dooj-2027",
+        title="Bhai Dooj 2027: Date and How the Day Is Reckoned",
+        summary="Drik Panchang (New Delhi) lists Bhai Dooj on Sunday, 31 October 2027; this site's own sunrise rule for New Delhi gives the same day. This page states the date and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Bhai Dooj 2027: Sunday, 31 October",
+        seo_description="Bhai Dooj 2027: Drik Panchang lists Sunday, 31 October, and the sunrise rule in New Delhi gives the same day. How the day is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/bhai-dooj-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027"),
+        faqs=(
+            {
+                "q": "When is Bhai Dooj in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Bhai Dooj on Sunday, 31 October 2027, in Kartika, Shukla Dwitiya, the 2nd tithi of the waxing fortnight. This site's own sunrise rule, applied for New Delhi, gives the same day.",
+            },
+            {
+                "q": "Why is Bhai Dooj 2027 on a Sunday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Saturday's sunrise is Shukla Pratipada, the 1st, and at Sunday's sunrise it is Shukla Dwitiya, the 2nd. So by the sunrise rule, Sunday is the day assigned to the Dwitiya in New Delhi. This site's ephemeris reads the Dwitiya as beginning on Saturday evening, just after Saturday's sunset, and ending on Sunday, before Sunday's sunset, so it lasts more than 23 hours (computed here, not taken from Drik Panchang). The Dwitiya begins on Saturday and ends on Sunday, so Sunday's is the only sunrise inside it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Sunday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Sunday, and the start and end of the Dwitiya, are this site's own computation.",
             },
         ),
         llm_summary="",
