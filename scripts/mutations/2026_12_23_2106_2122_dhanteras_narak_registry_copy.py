@@ -18,8 +18,7 @@ _WINDOW = "test_the_window_is_not_a_date_selector_and_not_a_worship_time"
 _PAGE = "test_acceptance_the_panchang_date_page_shows_the_new_note_and_none_of_the_old"
 _TABLE = "test_the_prompt_and_email_table_carries_the_new_notes_on_all_three_dates"
 
-_DH_NOTE = ('note_en="Listed by Drik Panchang (New Delhi): the Trayodashi (13th) tithi of the Krishna paksha, the first of the '
-            'five Diwali days.",')
+_DH_NOTE = ('note_en="Listed by Drik Panchang (New Delhi): the Trayodashi (13th) tithi of the Krishna paksha.",')
 _DH_NOTE_HI = 'note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की त्रयोदशी तिथि।",'
 _DH_WIN = 'observance_window="Trayodashi tithi, as listed by Drik Panchang (New Delhi)",'
 _DH_OBS = 'observance="We cite no source for how this day is observed, so this card does not say.",\n    ),\n    Festival(\n        slug="diwali",'
@@ -53,6 +52,11 @@ MUTATIONS = [
      _DH_NOTE,
      "note_en=\"First day of the Diwali sequence — Dhanvantari's day. Buy metal, light the yama deepam, and do Kubera-Lakshmi "
      "puja at pradosh.\",",
+     _COPY),
+    ("#2106: dhanteras note_en claims 'the first of the five Diwali days' again (QA of #2124: no source, the learn page refuses it)",
+     _REG,
+     _DH_NOTE,
+     'note_en="Listed by Drik Panchang (New Delhi): the Trayodashi (13th) tithi of the Krishna paksha, the first of the five Diwali days.",',
      _COPY),
     ("#2106: dhanteras note_hi says 'Dhanvantari jayanti, buy metal, yama deepak' again",
      _REG,

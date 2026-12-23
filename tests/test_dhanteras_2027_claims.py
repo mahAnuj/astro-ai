@@ -535,7 +535,7 @@ def test_dh_registry_row_the_weekdays_the_ephemeris_and_the_one_year_agreement()
     # DATA FLAG 1 (resolved by #2106): the registry copy is Drik's attribution and a no-source line, and none of it is on the
     # page (pinned in the hygiene test).
     assert row.note_en.startswith("Listed by Drik Panchang (New Delhi)") and "Dhanvantari" not in row.note_en
-    assert "Kubera" not in row.observance and "Diwali" in row.note_en
+    assert "Kubera" not in row.observance and "Diwali" not in row.note_en
     # Controls: the weekday and date checks are not vacuous.
     assert _day(wed + timedelta(days=-1)) == "Tuesday, 26 October 2027" and _day(wed) != _day(thu)
     assert _sunrise_idx(wed + timedelta(days=3)) != _TRAYODASHI and _sunrise_idx(wed - timedelta(days=1)) != _TRAYODASHI

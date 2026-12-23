@@ -45,8 +45,7 @@ _ROWS = {
     "dhanteras": {
         "name_en": "Dhanteras (Dhantrayodashi)",
         "name_hi": "धनतेरस (धनत्रयोदशी)",
-        "note_en": "Listed by Drik Panchang (New Delhi): the Trayodashi (13th) tithi of the Krishna paksha, the first of the five "
-                   "Diwali days.",
+        "note_en": "Listed by Drik Panchang (New Delhi): the Trayodashi (13th) tithi of the Krishna paksha.",
         "note_hi": "दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की त्रयोदशी तिथि।",
         "rule": "Kartika Krishna Trayodashi (purnimanta), as listed by Drik Panchang (New Delhi)",
         "observance_window": "Trayodashi tithi, as listed by Drik Panchang (New Delhi)",
@@ -84,7 +83,7 @@ _BANNED_EN_SUBSTR = (
     "pradosh", "dusk", "pre-dawn", "before dawn", "before sunrise", "arunodaya", "deepam", "deepak", "facing south", "kubera",
     "lakshmi", "puja", "metal", "silver", "brass", "vessel", "dhanvantari", "jayanti", "amrita", "churning", "ayurveda",
     "abhyanga", "ubtan", "snan", "ganga", "apamarga", "narakasura", "satyabhama", "sixteen thousand", "kali chaudas",
-    "roop chaudas", "texts rate", "fixed by", "almanac working correctly", "drik uses", "drik follows",
+    "roop chaudas", "diwali days", "diwali sequence", "texts rate", "fixed by", "almanac working correctly", "drik uses", "drik follows",
 )
 _BANNED_EN_WORD = ("yama", "diya", "lamp", "oil", "bath", "buy", "gold", "ocean", "central")
 _BANNED_HI = (

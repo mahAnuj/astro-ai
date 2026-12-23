@@ -32,7 +32,7 @@ The astro-auditor ruled on `knowledge/*.md` alone and fixed the replacement copy
 
 | field | dhanteras old | dhanteras new |
 | --- | --- | --- |
-| `note_en` | First day of the Diwali sequence — Dhanvantari's day. Buy metal, light the yama deepam, and do Kubera-Lakshmi puja at pradosh. | Listed by Drik Panchang (New Delhi): the Trayodashi (13th) tithi of the Krishna paksha, the first of the five Diwali days. |
+| `note_en` | First day of the Diwali sequence — Dhanvantari's day. Buy metal, light the yama deepam, and do Kubera-Lakshmi puja at pradosh. | Listed by Drik Panchang (New Delhi): the Trayodashi (13th) tithi of the Krishna paksha. |
 | `note_hi` | दीपावली पर्व का प्रथम दिन — धन्वन्तरि जयन्ती। धातु खरीदें, यम दीपक जलाएँ, प्रदोष काल में कुबेर-लक्ष्मी पूजन करें। | दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की त्रयोदशी तिथि। |
 | `rule` | Kartika Krishna Trayodashi (purnimanta) | Kartika Krishna Trayodashi (purnimanta), as listed by Drik Panchang (New Delhi) |
 | `observance_window` | pradosh (dusk) | Trayodashi tithi, as listed by Drik Panchang (New Delhi) |
@@ -64,13 +64,14 @@ the Amavasya on one Gregorian day"; its dates and verdict are unchanged.
 
 - `templates/learn/diwali-muhurat-2026.html` and `learn_registry.py` (~L3201-3213) assert a "Pradosh Kaal buying window", metal,
   Lakshmi puja and Naraka cleansing: a separate unsourced class, on pages this change does not edit.
+- The `rishi-panchami` registry row's observance (apamarga, a ritual bath, Sapta Rishi puja) is the same unsourced-rite class (found in QA of this PR, 2026-12-23), not touched here.
 - The `diwali` registry row's own copy (Lakshmi Puja at pradosh, Rama's return, account books) is the same class, not touched here.
 - The Hindi notes are the auditor's plain-language draft and are **unreviewed by a Hindi speaker**; no gate checks Hindi grammar
   (cross-reference #2079 and #2007).
 
 ## Evidence Block
 - **corpus:** knowledge/vedic_reference.md L2374-2386 (the sunrise rule; a tithi may span two civil days); L2141 and L2142 (Table 3, Trayodasi 13th/28th, Chaturdasi 14th/29th); L2118-2121 (Krishna 16-30, waning). Pradosh, arunodaya, Dhanvantari, yama deepam, abhyanga, ubtan, apamarga, Narakasura, Satyabhama, Kali Chaudas, Roop Chaudas: 0 hits in knowledge/*.md. `data/` absent: no source books were present, so every absence is against `knowledge/*.md` only. Drik Panchang (New Delhi) year and month pages, read 2026-08-07 (the registry comment's own date).
-- **tokens:** 0 LLM calls added; about zero tokens. `note_en` is read by `llm.py` on 3 dates a year per row: dhanteras 126 -> 122 characters (21 -> 21 words, about -1 token), narak-chaturdashi 96 -> 113 characters (18 -> 18 words, about +4 tokens). 0 GCS, 0 new services.
+- **tokens:** 0 LLM calls added; about zero tokens. `note_en` is read by `llm.py` on 3 dates a year per row: dhanteras 126 -> 87 characters (21 -> 14 words, about -10 tokens), narak-chaturdashi 96 -> 113 characters (18 -> 18 words, about +4 tokens). 0 GCS, 0 new services.
 - **repro:** `uv run pytest tests/test_festival_copy_2122.py tests/test_festival_copy_1779.py tests/test_festival_copy_1807.py tests/test_festival_note_name_echo_1794.py tests/test_dhanteras_2027_claims.py tests/test_narak_chaturdashi_2027_claims.py tests/test_diwali_2027_claims.py tests/test_festival_copy_2087.py -q`; `uv run python scripts/verify_festivals.py`; `uv run python scripts/verify_lunar_observances.py`; `uv run python scripts/verify_learn_article_dates.py`; `uv run python scripts/mutate_behaviour_suite.py --preflight-only`; `TestClient(app).get("/panchang/2027-10-27")` and `/panchang/2027-10-28` and grep for "Dhanvantari", "oil bath", "yama".
 - **thesis:** a visitor on any of the six dates sees a festival box that says what Drik Panchang prints and nothing the corpus cannot back, and the owner can still decide which day the site follows.
-- **metric:** 0 occurrences of the old customs and legends on the six /panchang date pages; the two rows' six text fields cut from 1,544 to 723 characters (dhanteras) and from 1,401 to 767 (narak-chaturdashi); 18 new mutation rows.
+- **metric:** 0 occurrences of the old customs and legends on the six /panchang date pages; the two rows' six text fields cut from 1,544 to 688 characters (dhanteras) and from 1,401 to 767 (narak-chaturdashi); 19 new mutation rows.
