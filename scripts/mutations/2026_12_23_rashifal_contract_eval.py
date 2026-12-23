@@ -28,10 +28,17 @@ MUTATIONS = [
      "test_the_self_test_passes"),
 
     # A planet name in the prose is the prompt's first STRICT OUTPUT RULE.
+    # Re-anchored 2026-12-23: the check gained a second pass over
+    # PLANET_ADJECTIVES, so the two-line anchor no longer resolved.
     ("rashifal eval: a named graha in the prose is no longer caught",
-     _F, "    leaked = [p for p in PLANETS if re.search(rf\"\\b{p}\\b\", body)]\n"
-         '    out["planet leak"] = ", ".join(leaked) if leaked else ""',
+     _F, '    out["planet leak"] = ", ".join(leaked) if leaked else ""',
      '    out["planet leak"] = ""',
+     "test_the_self_test_passes"),
+
+    # The adjective pass alone, which is the gap a live reading exposed.
+    ("rashifal eval: a planet named by its adjective stops being caught",
+     _F, '    leaked += [a for a in PLANET_ADJECTIVES if re.search(rf"\\b{a}\\b", body, re.IGNORECASE)]\n',
+     "",
      "test_the_self_test_passes"),
 
     # Only the English body is read, so the Hindi line that actually carried the
