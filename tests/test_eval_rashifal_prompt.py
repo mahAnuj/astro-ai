@@ -104,6 +104,19 @@ def test_a_denial_with_no_sourced_claim_behind_it_is_not_flagged():
 
 
 @pytest.mark.parametrize("case", erp.CORE_CASES, ids=lambda c: f"{c[0]}-{c[1]}")
+def test_each_default_cases_rashi_actually_resolves(case):
+    """Caught live, and the self-test could not: `chart.RASHIS` holds
+    "Aries (Mesha)", not "Aries", so the first real run of the A/B died on
+    `ValueError: 'Aries' is not in list` before spending a token.
+
+    The self-test exercises `check()` only — it never builds a chart — so a
+    typo or a naming mismatch in the case list was invisible to it. This test
+    is the cheap half of that gap: it resolves every default case's rashi
+    without any network."""
+    assert erp._rashi_index(case[0]) in range(12)
+
+
+@pytest.mark.parametrize("case", erp.CORE_CASES, ids=lambda c: f"{c[0]}-{c[1]}")
 def test_each_default_case_names_why_it_is_in_the_default_run(case):
     """The default run is three rashi-days and costs tokens, so each must earn
     its place with a stated reason rather than being a spread for its own sake."""

@@ -69,6 +69,20 @@ because they are the ones that can fail:
 
     GROQ_API_KEY=... uv run python scripts/eval_rashifal_prompt.py
 
+ONE READING PER CELL CANNOT SETTLE AN A/B. MEASURED 2026-12-23, twice over the
+same three cases against the same two prompt variants:
+
+    run 1   baseline 3/3 clean   current 2/3   (current leaked the word "Moon")
+    run 2   baseline 1/3 clean   current 2/3   (baseline ran short; both tripped
+                                                other rules on the control day)
+
+Combined, 4/6 against 4/6 -- no difference at all. Read alone, run 1 says the
+new prompt causes a planet leak and run 2 says the old one is worse. Both
+readings of it are wrong: the failures are model variance, and at n=1 per cell
+this script cannot tell variance from a prompt effect. `--repeats N` is how you
+get an answer; `eval_natal_prompt.py` has the same shape and the same limit, and
+the default run here is for "did I break a rule outright", not "is this better".
+
 `--self-test` runs every check against synthetic readings with **no API key and
 no network**, and is what CI runs. Anything over COST_CONFIRM_TOKENS prints the
 estimate and stops unless you pass `--yes`, so a big run cannot happen by
@@ -232,7 +246,7 @@ def check(reading: str, rashi: str, moon_result: str) -> tuple[dict[str, str], i
     heads = HEADING.findall(reading)
     if len(heads) != 1:
         out["heading"] = f"{len(heads)} `## X / Y` heading(s), want exactly 1"
-    elif heads[0][0].strip() != rashi:
+    elif heads[0][0].strip().casefold() != rashi.strip().casefold():
         out["heading"] = f"names {heads[0][0].strip()!r}, want {rashi!r}"
     else:
         out["heading"] = ""
@@ -437,9 +451,22 @@ def self_test() -> int:
     return 0
 
 
+def _rashi_index(name: str) -> int:
+    """Index of a rashi named in ENGLISH.
+
+    `chart.RASHIS` holds "Aries (Mesha)", not "Aries": a bare `.index()` raises.
+    Matched on the English head so the cases above read as a person would write
+    them, and so a rename of the Sanskrit half cannot break them.
+    """
+    for i, full in enumerate(RASHIS):
+        if full.split(" (")[0].strip().casefold() == name.strip().casefold():
+            return i
+    raise ValueError(f"{name!r} is not a rashi; RASHIS holds {RASHIS}")
+
+
 def _context(rashi: str, day: _date):
     """(rashi_index, transit, moon result phrase) for one rashi-day."""
-    idx = RASHIS.index(rashi)
+    idx = _rashi_index(rashi)
     natal = compute_chart(*NEUTRAL)
     transit = compute_transit_snapshot(natal, when=rashifal_day_moment(day))
     entries = gochara_for_rashi(idx, transit)
@@ -462,7 +489,12 @@ def _context(rashi: str, day: _date):
 def generate(rashi: str, day: _date, prompt_path: Path, provider: str) -> str:
     import os
 
-    os.environ["BHAGYA_LLM_PROVIDERS"] = provider
+    # `--provider legacy` leaves the chain unset, which is how providers.py
+    # falls back to OPENAI_API_KEY + ASTRO_AI_API_BASE. That is the only shape a
+    # developer with a bare .env can run, and an eval nobody can run locally
+    # does not get run. The DEFAULT is still groq120, what production uses.
+    if provider != "legacy":
+        os.environ["BHAGYA_LLM_PROVIDERS"] = provider
     idx, transit, natal, _ = _context(rashi, day)
     when = rashifal_day_moment(day)
     return llm.generate_rashifal_for_rashi(
@@ -481,7 +513,7 @@ def estimate_and_confirm(cases, variants, args) -> bool:
     number at RUN time. The input side reuses the estimators the runtime size
     guard uses, so this number and the 413 guard's cannot drift apart.
     """
-    calls = len(cases) * len(variants)
+    calls = len(cases) * len(variants) * max(1, getattr(args, "repeats", 1))
     per_call = 0
     for _variant, path in variants:
         try:
@@ -490,16 +522,24 @@ def estimate_and_confirm(cases, variants, args) -> bool:
             print(f"cannot read {path}: {exc}")
             return False
         per_call = max(per_call, providers.estimate_prose_tokens(system))
+    # The user message, built through the REAL functions on a representative
+    # rashi-day. An earlier draft guessed at their signatures behind `hasattr`
+    # and died on the first run with a TypeError -- `hasattr` says a name
+    # exists, never that it takes the arguments you are about to pass. The
+    # estimate is a ceiling anyway, so one case prices the run.
     rashi, day, _house, _why = cases[0]
     idx, transit, natal, _ = _context(rashi, day)
     when = rashifal_day_moment(day)
+    signals = llm._build_rashifal_day_signals(
+        transit, day.isoformat(), "en",
+        compute_panchang(natal, when=when), festivals.festival_for_date(day))
+    # `llm._RASHI_ANCHORS[idx]`, not a dict assembled here: the anchor carries
+    # en/sa/lord/element/quality and the formatter reads several of them. A
+    # hand-made one raised KeyError on the first run, which is the second time
+    # guessing at an internal shape cost a round-trip on this script.
     user = llm._format_rashifal_message(
-        llm._rashifal_anchor(idx, day.isoformat()) if hasattr(llm, "_rashifal_anchor")
-        else {"rashi": rashi},
-        llm._build_rashifal_day_signals(
-            compute_panchang(natal, when=when), festivals.festival_for_date(day),
-            day.isoformat()) if hasattr(llm, "_build_rashifal_day_signals") else "",
-        "", llm._gochara_block(idx, transit), "")
+        llm._RASHI_ANCHORS[idx], "\n".join(signals), "",
+        llm._gochara_block(idx, transit), llm._RASHIFAL_SHAPES[0])
     per_call += providers.estimate_data_tokens(user) + COMPLETION_TOKENS_PER_CALL
     total = per_call * calls
 
@@ -526,9 +566,15 @@ def main() -> int:
     ap.add_argument("--all", action="store_true",
                     help="all twelve rashis on the first core date instead of the three core cases")
     ap.add_argument("--provider", default="groq120",
-                    help="provider chain, default groq120 (what production uses)")
+                    help="provider chain, default groq120 (what production uses); "
+                         "`legacy` uses OPENAI_API_KEY + ASTRO_AI_API_BASE instead")
     ap.add_argument("--yes", action="store_true",
                     help="skip the cost confirmation")
+    ap.add_argument("--show", action="store_true",
+                    help="print each reading in full, for an A/B a human reads")
+    ap.add_argument("--repeats", type=int, default=1, metavar="N",
+                    help="generate each case N times per variant. ONE IS NOT "
+                         "ENOUGH FOR AN A/B — see the note in the header")
     args = ap.parse_args()
 
     if args.self_test:
@@ -537,7 +583,7 @@ def main() -> int:
     cases = list(CORE_CASES)
     if args.all:
         day = CORE_CASES[0][1]
-        cases = [(r, day, 0, "--all") for r in RASHIS]
+        cases = [(r.split(" (")[0], day, 0, "--all") for r in RASHIS]
 
     variants = [("current", PROMPT)]
     if args.baseline:
@@ -547,6 +593,7 @@ def main() -> int:
         return 2
 
     results: list[Result] = []
+    cases = [c for c in cases for _ in range(max(1, args.repeats))]
     for rashi, day, house, why in cases:
         _idx, _t, _n, phrase = _context(rashi, day)
         label = f"{rashi} {day.isoformat()} (Moon {house or '?'}: {phrase or 'none'})"
@@ -562,6 +609,12 @@ def main() -> int:
             print(f"  {mark}  {label} [{variant}] — {words}w  ({why})")
             for f in Result(label, variant, checks, words, phrase).failures:
                 print(f"          {f}")
+            # An A/B whose output is a pass count tells a reader which variant
+            # scored better and never why. The readings are the evidence.
+            if args.show:
+                for line in reading.strip().splitlines():
+                    print(f"        | {line}")
+                print()
 
     print()
     failed = [r for r in results if r.failures]
