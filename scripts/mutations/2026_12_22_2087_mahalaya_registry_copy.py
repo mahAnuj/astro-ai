@@ -20,7 +20,9 @@ _NOTE_EN = "note_en=\"Listed by Drik Panchang (New Delhi): the Amavasya (New Moo
 _NOTE_HI = "note_hi=\"दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की अमावस्या तिथि।\","
 _RULE = "rule=\"Ashwina Krishna Amavasya (purnimanta), as listed by Drik Panchang (New Delhi)\","
 _WIN = "observance_window=\"Amavasya tithi, as listed by Drik Panchang (New Delhi)\","
-_OBS = "observance=\"We cite no source for how this day is observed, so this card does not say.\","
+# Anchored on the mahalaya significance's closing line: since #2122 two more rows carry the same observance sentence.
+_MAH_SIG_END = "\"so this card gives none.\"\n        ),\n        "
+_OBS = _MAH_SIG_END + "observance=\"We cite no source for how this day is observed, so this card does not say.\","
 _SIG_HEAD = "\"Amavasya is the thirtieth and last tithi of the waning Krishna paksha, the New Moon. \"\n"
 _CONVENTION = (
     "\"A tithi can begin partway through one civil day and end partway through the next, so \"\n"
@@ -59,7 +61,7 @@ MUTATIONS = [
     ("#2087: mahalaya-amavasya observance has tarpan with sesame and kusha, facing south, again",
      _REG,
      _OBS,
-     "observance=\"By common practice, tarpan is offered with water, black sesame and kusha grass, facing south, in the "
+     _MAH_SIG_END + "observance=\"By common practice, tarpan is offered with water, black sesame and kusha grass, facing south, in the "
      "afternoon (aparahna) hours.\",",
      _BANNED),
     ("#2087: mahalaya-amavasya window is 'aparahna, Amavasya prevailing' again (an unsourced term)",

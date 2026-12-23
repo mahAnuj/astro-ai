@@ -11,8 +11,8 @@ Chaturdashi runs Wednesday 22:50:22 to Thursday 20:48:36 IST (21 h 58 m 15 s), s
 start 5 h 09 m after Wednesday's sunset 17:40:42 and the end 3 h 09 m after Thursday's sunset 17:39:50, both before midnight. UNLIKE
 Dhanteras it agrees in all three registry years (8 November 2026 a Sunday, 28 October 2027 a Thursday, 17 October 2028 a Tuesday:
 the sunrise tithi is the Chaturdashi on each registry day), pinned as DATA and never printed: the page is 2027-only and says
-"every year" nowhere. The registry's own window is "pre-dawn, Chaturdashi prevailing", an unsourced rule that is DATA here. The
-22 h margin is only 1 m 45 s ("a little under 22 hours" is pinned as [21 h 30 m, 22 h)); the page never says "22 hours". Kolkata,
+"every year" nowhere. (The registry's own window was "pre-dawn, Chaturdashi prevailing", an unsourced rule, until #2122
+rewrote it to Drik's attribution.) The 22 h margin is only 1 m 45 s ("a little under 22 hours" is pinned as [21 h 30 m, 22 h)); the page never says "22 hours". Kolkata,
 Guwahati and Mumbai give the same 27 / 28 / 29 at the three sunrises.
 
 Because the two sources agree there is no second date: the page prints "28 October 2027" ONCE, on its own physical line, attributed
@@ -41,10 +41,11 @@ L1670 (the Bharani deity) and L1820 (Yama Ghantaka), never a lamp. So "Narak Cha
 are labels attributed to Drik Panchang and to this site's festival list, never asserted as classical.
 
 DATA FLAGS, pinned and never printed: (1) the registry row's own copy (note_en, note_hi, significance, observance) and the code
-comment's "fixed by the Chaturdashi prevailing before dawn rather than at sunrise" are wholly unsourced (the pre-dawn oil bath,
-the Yama lamp, Narakasura and Satyabhama, abhyanga, ubtan, apamarga, Kali Chaudas, Roop Chaudas): note_en ships to /panchang, the
-emails and the rashifal prompt, significance and observance to /festivals; none of it is on this page (pinned absent sentence by
-sentence); a #2087-style follow-up is recommended, not done here. (2) NO SHADOW: `learn_article_for` returns the first article
+comment's "fixed by the Chaturdashi prevailing before dawn rather than at sunrise" were wholly unsourced (the pre-dawn oil bath,
+the Yama lamp, Narakasura and Satyabhama, abhyanga, ubtan, apamarga, Kali Chaudas, Roop Chaudas): RESOLVED by #2122, which rewrote
+the row to Drik's attribution and a no-source line (tests/test_festival_copy_2122.py); the new copy still ships to /panchang
+(note_en), the emails and the rashifal prompt, and significance and observance to /festivals, and none of it is on this page (pinned
+absent sentence by sentence). (2) NO SHADOW: `learn_article_for` returns the first article
 whose slug starts "narak-chaturdashi-", which is THIS page, so the /festivals card and the homepage "Coming up" strip link it from
 the day it lands (pinned), and the card is year-blind (a 2028 card still links the 2027 page; pinned as data). The ban list below
 is class by class, each class with positive controls and each word the page DOES print with a survivor control.
@@ -541,7 +542,7 @@ def test_nc_registry_row_the_weekdays_the_ephemeris_and_the_year_agreement():
     row = next(f for f in FESTIVALS if f.slug == "narak-chaturdashi")
     assert _nc_iso() == "2027-10-28" and row.name_en == "Narak Chaturdashi (Choti Diwali)"
     assert row.dates == {2026: "2026-11-08", 2027: "2027-10-28", 2028: "2028-10-17"}
-    assert row.rule == "Kartika Krishna Chaturdashi (purnimanta)"
+    assert row.rule == "Kartika Krishna Chaturdashi (purnimanta), as listed by Drik Panchang (New Delhi)"
     assert json.loads(_EXPECTED.read_text(encoding="utf-8"))["festivals"]["narak-chaturdashi"]["dates"]["2027"] == _nc_iso()
     wed, thu, fri = _wed(), _thu(), _fri()
     assert [d.strftime("%A") for d in (wed, thu, fri)] == ["Wednesday", "Thursday", "Friday"]
@@ -565,14 +566,17 @@ def test_nc_registry_row_the_weekdays_the_ephemeris_and_the_year_agreement():
         assert d.strftime("%A") == weekday, year
         assert (_sunrise_idx(d - timedelta(days=1)), _sunrise_idx(d), _sunrise_idx(d + timedelta(days=1))) == (27, 28, 29), year
         assert _first_sunrise_day(d) == d, year
-    # DATA FLAG 3: the registry's window is "pre-dawn, Chaturdashi prevailing", an unsourced rule, never printed. It happens to land
-    # on the same day: the Chaturdashi had begun (Wednesday night) before Thursday's dawn and had not before Wednesday's.
-    assert row.observance_window == "pre-dawn, Chaturdashi prevailing"
+    # DATA FLAG 3 (resolved by #2122): the registry's window was "pre-dawn, Chaturdashi prevailing", an unsourced rule; it is now
+    # Drik's attribution, never printed. The ephemeris facts below still hold, as DATA: the Chaturdashi had begun (Wednesday night)
+    # before Thursday's dawn and had not before Wednesday's.
+    assert row.observance_window == "Chaturdashi tithi, as listed by Drik Panchang (New Delhi)"
     start, end = _nc_bounds()
     assert _idx(_sun(thu)[0] - timedelta(minutes=90)) == _CHATURDASHI and _idx(_sun(wed)[0] - timedelta(minutes=90)) == _TRAYODASHI
     assert start < _sun(thu)[0] < end
-    # DATA FLAG 1: the registry copy is wholly unsourced and none of it is on the page (pinned in the hygiene test).
-    assert "oil bath" in row.note_en and "Yama" in row.note_en and "Narakasura" in row.significance and "ubtan" in row.observance
+    # DATA FLAG 1 (resolved by #2122): the registry copy is Drik's attribution and a no-source line, and none of it is on the page
+    # (pinned in the hygiene test).
+    assert row.note_en.startswith("Listed by Drik Panchang (New Delhi)")
+    assert "oil bath" not in row.note_en and "Narakasura" not in row.significance and "ubtan" not in row.observance
     # Drik's own listings for the neighbouring days (hinducalendar, New Delhi, fetched 2026-12-23, HTTP 200): Kali Chaudas on the
     # Wednesday, Kali Puja and Tamil Deepavali on the Thursday, Lakshmi Puja and Diwali on the Friday. DATA only: the page names
     # none of them, so none of those words is asserted here beyond the ban list.
@@ -1098,13 +1102,15 @@ def test_nc_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
             s = " ".join(sentence.lower().split()).strip()
             n_sentences += 1
             assert not s or s not in page, sentence
-    # The row has 10+ fragments (four fields split on . ; and the dash); a row that shrank would lower this floor on purpose.
-    assert n_sentences >= 10
+    # MEASURED 2026-12-23 after #2122: the row has 7 fragments (four fields split on . ; and the dash: 1 + 2 + 3 + 1); a row that
+    # shrank would lower this floor on purpose. It was 10+ before the row was rewritten to Drik's attribution.
+    assert n_sentences >= 7
     for word in ("narakasura", "satyabhama", "abhyanga", "ubtan", "apamarga", "yama", "deepak", "kali chaudas", "roop chaudas",
                  "sixteen thousand", "ganga", "oil bath", "massage", "threshold", "dusk", "pre-dawn", "lamp"):
         assert word not in page, word
     # The registry's observance_window and rule are data here, never printed or repeated; neither is the code comment's rule.
-    assert row.observance_window == "pre-dawn, Chaturdashi prevailing" and row.rule == "Kartika Krishna Chaturdashi (purnimanta)"
+    assert row.observance_window == "Chaturdashi tithi, as listed by Drik Panchang (New Delhi)"
+    assert row.rule == "Kartika Krishna Chaturdashi (purnimanta), as listed by Drik Panchang (New Delhi)"
     assert "observance_window" not in page and "kartika krishna chaturdashi (purnimanta)" not in page and "prevailing" not in page
     assert "fixed by the chaturdashi prevailing" not in page and "rather than at sunrise" not in page
     # The entry stays out of the LLM path: an empty `llm_summary` is what `topic_summaries_for_chart` skips.
@@ -1112,10 +1118,10 @@ def test_nc_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
 
     assert 'getattr(art, "llm_summary", "")' in Path(chart.__file__).read_text(encoding="utf-8")
     assert not getattr(a, "llm_summary", "")
-    # The registry copy is not edited by this slice (a #2087-style follow-up): it still ships as written, including the code
-    # comment's unsourced claim that the day is "fixed by the Chaturdashi prevailing before dawn rather than at sunrise".
-    assert row.note_en.startswith("The pre-dawn oil bath, and one lamp facing south for Yama.")
-    assert "fixed by the Chaturdashi prevailing before dawn rather than at sunrise" in " ".join(row.significance.split())
+    # The registry copy was rewritten to Drik's attribution by #2122 (a #2087-style follow-up), not by this slice; the code
+    # comment's old claim that the day is "fixed by the Chaturdashi prevailing before dawn rather than at sunrise" went with it.
+    assert row.note_en.startswith("Listed by Drik Panchang (New Delhi)")
+    assert "fixed by the Chaturdashi prevailing before dawn" not in " ".join(row.significance.split())
     # Controls: a copied registry sentence would be caught by the comparison above.
     first = " ".join(re.split(r"(?<=[.;—।])\s+", row.significance)[0].lower().split())
     assert first and first in (first + " " + page)
@@ -1266,8 +1272,9 @@ def test_nc_dhanteras_links_here_the_edge_reaches_the_sitemap_the_index_and_ther
     flat = _flat(r.text)
     assert re.search(r"Narak Chaturdashi \(Choti Diwali\) नरक चतुर्दशी \(छोटी दीवाली\) .{0,40}?28 October 2027 · Thursday", flat)
     assert "Read the full guide: Narak Chaturdashi 2027: Date and How the Day Is Reckoned" in flat
-    # DATA FLAG 1, as shipped today: the card carries the registry's unsourced observance copy.
-    assert "The abhyanga snan is the central act" in flat and "Yama deepak" in flat
+    # DATA FLAG 1 (resolved by #2122): the card carries the registry's Drik-attributed copy and its no-source observance line.
+    assert row.observance in flat and row.significance in flat
+    assert "The abhyanga snan is the central act" not in flat and "Yama deepak" not in flat
     # The homepage "Coming up" strip uses the same helper. MEASURED (2026-12-23): from 1 August 2027 the order is (date, priority,
     # slug); Dussehra (2027-10-09) is the TWELFTH, Sharad Purnima (2027-10-14) the THIRTEENTH, Karva Chauth's 2026-keyed page
     # (2027-10-18) the FOURTEENTH, Dhanteras (2027-10-27) the FIFTEENTH and THIS page (2027-10-28) the SIXTEENTH.
@@ -1290,15 +1297,19 @@ def test_nc_dhanteras_links_here_the_edge_reaches_the_sitemap_the_index_and_ther
 
 def test_nc_the_panchang_pages_show_the_chaturdashi_at_sunrise_on_the_thursday_and_the_registry_copy_as_it_ships(client):
     # DATA (measured 2026-12-23, New Delhi): /panchang/2027-10-28 reads Krishna Chaturdashi at sunrise and carries the registry's
-    # unsourced note_en in its festival box; the Wednesday reads Krishna Trayodashi and the Friday Krishna Amavasya at sunrise and
+    # Drik-attributed note_en in its festival box (unsourced rite copy before #2122); the Wednesday reads Krishna Trayodashi and the Friday Krishna Amavasya at sunrise and
     # carry no Narak Chaturdashi box. This page states the Thursday and the Chaturdashi, and none of the registry copy.
     wed = _flat(client.get("/panchang/2027-10-27?city=New Delhi").text)
     thu = _flat(client.get("/panchang/2027-10-28?city=New Delhi").text)
     fri = _flat(client.get("/panchang/2027-10-29?city=New Delhi").text)
     assert "Krishna Trayodashi at sunrise" in wed and "Krishna Chaturdashi at sunrise" in thu and "Krishna Amavasya at sunrise" in fri
     assert "Narak Chaturdashi" in thu and "Narak Chaturdashi" not in wed and "Narak Chaturdashi" not in fri
-    assert "The pre-dawn oil bath, and one lamp facing south for Yama." in thu
-    assert "oil bath" not in wed and "oil bath" not in fri
+    from astro_ai.festival_registry import FESTIVALS
+
+    row_note = next(f for f in FESTIVALS if f.slug == "narak-chaturdashi").note_en
+    assert row_note.startswith("Listed by Drik Panchang (New Delhi)")
+    assert row_note in thu and row_note not in wed and row_note not in fri
+    assert "oil bath" not in thu and "oil bath" not in wed and "oil bath" not in fri
     # The same registry note_en ships to the emails and the rashifal prompt through FESTIVALS_BY_DATE (festivals.py); DATA.
     from astro_ai import festivals
 
