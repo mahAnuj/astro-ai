@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T01:31:48Z",
+  "generated_at": "2026-12-23T04:49:32Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 146,
-  "with_ask": 37,
+  "open": 147,
+  "with_ask": 39,
   "by_area": {
-    "UNCLASSIFIED": 53,
+    "UNCLASSIFIED": 54,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 11,
@@ -23,7 +23,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "MAIN-RED": 1,
+    "DETECT_STALLS": 1,
     "FUNNEL": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -32,21 +32,47 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 48,
-    "bug": 31,
+    "untyped": 50,
+    "bug": 30,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 83,
+    "unset": 84,
     "high": 28,
     "medium": 19,
     "low": 16
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2103,
+      "title": "Rashifal: the daily reading has no daily ingredient — add the Moon's per-house Gochara result",
+      "ask": "Extract the Moon's twelve per-house results verbatim from Raman",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-23T04:25:45Z",
+      "updated": "2026-12-23T04:25:45Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2102,
+      "title": "detect_stalls: no-qa-verdict (and steward-ineffective) fires on a NON-draft PR whose owning issue is already CLOSED, waking steward and chief on superseded work (#2032)",
+      "ask": "Apply the #1594 exemption to the no-qa-verdict arm (and the pr-conflicting / no-checks-ever arms where the issue is named): when the owning issue is CLOSED, print a note",
+      "area": "DETECT_STALLS",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-23T01:43:10Z",
+      "updated": "2026-12-23T01:43:13Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2099,
       "title": "analytics: no previous-window cohort export, so Direct growth cannot be split into people and automated traffic (follow-up to closed #1364)",
@@ -59,21 +85,6 @@
       ],
       "created": "2026-12-23T01:28:53Z",
       "updated": "2026-12-23T01:28:53Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2094,
-      "title": "[main-red] pr-gates did not pass on main at 3a5f636",
-      "ask": "",
-      "area": "MAIN-RED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2026-12-22T19:37:01Z",
-      "updated": "2026-12-22T23:55:57Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -263,7 +274,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-22T23:09:28Z",
+      "updated": "2026-12-23T02:14:25Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2432,6 +2443,1764 @@
     }
   ],
   "trend": {
-    "error": "RuntimeError: gh api repos/mahAnuj/astro-ai/issues?state=all&since=2026-11-26T00:00:00Z&sort=updated&direction=desc&per_page=100&page=5: gh: No server is currently available to service your request. Sorry about tha"
+    "generated_at": "2026-12-23T04:49:32Z",
+    "window_days": 28,
+    "open_now": 147,
+    "merged_open_hours": 24,
+    "days": [
+      {
+        "date": "2026-11-26",
+        "opened": 11,
+        "closed": 10,
+        "net": 1,
+        "open_end": 167,
+        "opened_by": {
+          "loop": 11
+        },
+        "closed_by": {
+          "close-on-evidence": 9,
+          "owner": 1
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "opened": 14,
+        "closed": 14,
+        "net": 0,
+        "open_end": 167,
+        "opened_by": {
+          "loop": 14
+        },
+        "closed_by": {
+          "close-on-evidence": 13,
+          "other": 1
+        }
+      },
+      {
+        "date": "2026-11-28",
+        "opened": 6,
+        "closed": 13,
+        "net": -7,
+        "open_end": 160,
+        "opened_by": {
+          "loop": 6
+        },
+        "closed_by": {
+          "close-on-evidence": 7,
+          "main-red-report": 1,
+          "other": 5
+        }
+      },
+      {
+        "date": "2026-11-29",
+        "opened": 8,
+        "closed": 10,
+        "net": -2,
+        "open_end": 158,
+        "opened_by": {
+          "loop": 8
+        },
+        "closed_by": {
+          "close-on-evidence": 7,
+          "main-red-report": 2,
+          "other": 1
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "opened": 1,
+        "closed": 0,
+        "net": 1,
+        "open_end": 159,
+        "opened_by": {
+          "loop": 1
+        },
+        "closed_by": {}
+      },
+      {
+        "date": "2026-12-01",
+        "opened": 10,
+        "closed": 8,
+        "net": 2,
+        "open_end": 161,
+        "opened_by": {
+          "loop": 10
+        },
+        "closed_by": {
+          "close-on-evidence": 8
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "opened": 4,
+        "closed": 18,
+        "net": -14,
+        "open_end": 147,
+        "opened_by": {
+          "loop": 4
+        },
+        "closed_by": {
+          "close-on-evidence": 15,
+          "main-red-report": 1,
+          "other": 2
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "opened": 4,
+        "closed": 4,
+        "net": 0,
+        "open_end": 147,
+        "opened_by": {
+          "loop": 4
+        },
+        "closed_by": {
+          "close-on-evidence": 1,
+          "main-red-report": 2,
+          "other": 1
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "opened": 7,
+        "closed": 6,
+        "net": 1,
+        "open_end": 148,
+        "opened_by": {
+          "loop": 7
+        },
+        "closed_by": {
+          "close-on-evidence": 5,
+          "main-red-report": 1
+        }
+      },
+      {
+        "date": "2026-12-05",
+        "opened": 5,
+        "closed": 6,
+        "net": -1,
+        "open_end": 147,
+        "opened_by": {
+          "loop": 5
+        },
+        "closed_by": {
+          "close-on-evidence": 5,
+          "main-red-report": 1
+        }
+      },
+      {
+        "date": "2026-12-06",
+        "opened": 0,
+        "closed": 1,
+        "net": -1,
+        "open_end": 146,
+        "opened_by": {},
+        "closed_by": {
+          "close-on-evidence": 1
+        }
+      },
+      {
+        "date": "2026-12-07",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 146,
+        "opened_by": {},
+        "closed_by": {}
+      },
+      {
+        "date": "2026-12-08",
+        "opened": 6,
+        "closed": 7,
+        "net": -1,
+        "open_end": 145,
+        "opened_by": {
+          "loop": 6
+        },
+        "closed_by": {
+          "close-on-evidence": 1,
+          "owner": 6
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "opened": 7,
+        "closed": 1,
+        "net": 6,
+        "open_end": 151,
+        "opened_by": {
+          "loop": 6,
+          "ops": 1
+        },
+        "closed_by": {
+          "close-on-evidence": 1
+        }
+      },
+      {
+        "date": "2026-12-10",
+        "opened": 4,
+        "closed": 4,
+        "net": 0,
+        "open_end": 151,
+        "opened_by": {
+          "loop": 4
+        },
+        "closed_by": {
+          "close-on-evidence": 2,
+          "other": 2
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "opened": 3,
+        "closed": 5,
+        "net": -2,
+        "open_end": 149,
+        "opened_by": {
+          "loop": 3
+        },
+        "closed_by": {
+          "close-on-evidence": 5
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "opened": 10,
+        "closed": 9,
+        "net": 1,
+        "open_end": 150,
+        "opened_by": {
+          "loop": 10
+        },
+        "closed_by": {
+          "close-on-evidence": 5,
+          "main-red-report": 2,
+          "other": 2
+        }
+      },
+      {
+        "date": "2026-12-13",
+        "opened": 2,
+        "closed": 2,
+        "net": 0,
+        "open_end": 150,
+        "opened_by": {
+          "loop": 2
+        },
+        "closed_by": {
+          "close-on-evidence": 1,
+          "other": 1
+        }
+      },
+      {
+        "date": "2026-12-14",
+        "opened": 2,
+        "closed": 3,
+        "net": -1,
+        "open_end": 149,
+        "opened_by": {
+          "loop": 2
+        },
+        "closed_by": {
+          "close-on-evidence": 1,
+          "other": 2
+        }
+      },
+      {
+        "date": "2026-12-15",
+        "opened": 9,
+        "closed": 6,
+        "net": 3,
+        "open_end": 152,
+        "opened_by": {
+          "loop": 9
+        },
+        "closed_by": {
+          "close-on-evidence": 2,
+          "main-red-report": 2,
+          "other": 2
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "opened": 9,
+        "closed": 4,
+        "net": 5,
+        "open_end": 157,
+        "opened_by": {
+          "audit": 2,
+          "loop": 7
+        },
+        "closed_by": {
+          "close-on-evidence": 3,
+          "other": 1
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "opened": 0,
+        "closed": 1,
+        "net": -1,
+        "open_end": 156,
+        "opened_by": {},
+        "closed_by": {
+          "close-on-evidence": 1
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "opened": 4,
+        "closed": 11,
+        "net": -7,
+        "open_end": 149,
+        "opened_by": {
+          "loop": 4
+        },
+        "closed_by": {
+          "close-on-evidence": 10,
+          "prioritise": 1
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "opened": 12,
+        "closed": 18,
+        "net": -6,
+        "open_end": 143,
+        "opened_by": {
+          "audit": 2,
+          "loop": 10
+        },
+        "closed_by": {
+          "close-on-evidence": 15,
+          "prioritise": 1,
+          "other": 2
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "opened": 6,
+        "closed": 6,
+        "net": 0,
+        "open_end": 143,
+        "opened_by": {
+          "loop": 6
+        },
+        "closed_by": {
+          "close-on-evidence": 5,
+          "other": 1
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "opened": 9,
+        "closed": 16,
+        "net": -7,
+        "open_end": 136,
+        "opened_by": {
+          "audit": 7,
+          "loop": 2
+        },
+        "closed_by": {
+          "close-on-evidence": 1,
+          "owner": 11,
+          "other": 4
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "opened": 12,
+        "closed": 3,
+        "net": 9,
+        "open_end": 145,
+        "opened_by": {
+          "audit": 1,
+          "loop": 11
+        },
+        "closed_by": {
+          "close-on-evidence": 1,
+          "owner": 1,
+          "other": 1
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "opened": 3,
+        "closed": 1,
+        "net": 2,
+        "open_end": 147,
+        "opened_by": {
+          "audit": 1,
+          "loop": 2
+        },
+        "closed_by": {
+          "main-red-report": 1
+        }
+      }
+    ],
+    "merged_open": [],
+    "closed_rows": [
+      {
+        "number": 317,
+        "closed_at": "2026-12-20T20:08:58Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 385,
+        "closed_at": "2026-12-19T20:13:06Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 386,
+        "closed_at": "2026-12-19T20:13:08Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 390,
+        "closed_at": "2026-12-20T18:08:40Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 460,
+        "closed_at": "2026-12-12T05:22:38Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 462,
+        "closed_at": "2026-12-19T02:04:44Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 464,
+        "closed_at": "2026-12-12T04:22:44Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 467,
+        "closed_at": "2026-12-04T19:43:18Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 577,
+        "closed_at": "2026-12-19T07:30:42Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 953,
+        "closed_at": "2026-12-21T03:53:56Z",
+        "closer": "owner"
+      },
+      {
+        "number": 967,
+        "closed_at": "2026-12-05T16:00:51Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1017,
+        "closed_at": "2026-12-08T15:45:11Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1065,
+        "closed_at": "2026-12-08T15:45:13Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1076,
+        "closed_at": "2026-12-21T03:54:07Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1107,
+        "closed_at": "2026-12-21T03:54:09Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1163,
+        "closed_at": "2026-12-08T15:45:21Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1237,
+        "closed_at": "2026-12-21T03:54:05Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1272,
+        "closed_at": "2026-12-08T15:45:16Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1283,
+        "closed_at": "2026-12-02T04:58:28Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1284,
+        "closed_at": "2026-12-02T04:58:31Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1286,
+        "closed_at": "2026-12-02T04:58:34Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1287,
+        "closed_at": "2026-11-28T15:53:37Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1289,
+        "closed_at": "2026-11-27T14:46:06Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1290,
+        "closed_at": "2026-12-02T04:58:38Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1296,
+        "closed_at": "2026-11-28T21:57:13Z",
+        "closer": "other"
+      },
+      {
+        "number": 1297,
+        "closed_at": "2026-11-28T18:18:42Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1298,
+        "closed_at": "2026-11-28T14:12:21Z",
+        "closer": "other"
+      },
+      {
+        "number": 1299,
+        "closed_at": "2026-12-02T04:58:41Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1303,
+        "closed_at": "2026-12-02T04:58:46Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1324,
+        "closed_at": "2026-11-28T11:20:38Z",
+        "closer": "other"
+      },
+      {
+        "number": 1343,
+        "closed_at": "2026-11-28T13:17:42Z",
+        "closer": "other"
+      },
+      {
+        "number": 1344,
+        "closed_at": "2026-11-26T01:40:47Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1346,
+        "closed_at": "2026-11-28T06:29:40Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1354,
+        "closed_at": "2026-12-02T04:01:58Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1364,
+        "closed_at": "2026-12-21T03:54:04Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1384,
+        "closed_at": "2026-12-02T04:58:49Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1396,
+        "closed_at": "2026-11-26T17:07:32Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1413,
+        "closed_at": "2026-12-02T04:58:52Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1415,
+        "closed_at": "2026-12-02T04:58:56Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1419,
+        "closed_at": "2026-11-26T17:07:35Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1423,
+        "closed_at": "2026-11-29T01:39:44Z",
+        "closer": "other"
+      },
+      {
+        "number": 1427,
+        "closed_at": "2026-11-28T18:22:18Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1432,
+        "closed_at": "2026-12-21T03:53:59Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1437,
+        "closed_at": "2026-12-21T03:53:57Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1444,
+        "closed_at": "2026-11-26T17:07:29Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1448,
+        "closed_at": "2026-12-21T03:54:01Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1464,
+        "closed_at": "2026-11-28T13:03:14Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1469,
+        "closed_at": "2026-12-21T03:54:10Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1477,
+        "closed_at": "2026-11-27T05:26:07Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1478,
+        "closed_at": "2026-11-27T11:00:35Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1479,
+        "closed_at": "2026-11-26T17:07:38Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1484,
+        "closed_at": "2026-12-19T19:11:08Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1485,
+        "closed_at": "2026-12-19T17:15:25Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1486,
+        "closed_at": "2026-12-02T04:58:59Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1487,
+        "closed_at": "2026-12-02T04:59:03Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1488,
+        "closed_at": "2026-12-02T04:59:07Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1492,
+        "closed_at": "2026-11-27T10:19:12Z",
+        "closer": "other"
+      },
+      {
+        "number": 1497,
+        "closed_at": "2026-11-26T03:49:23Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1501,
+        "closed_at": "2026-11-26T05:35:54Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1504,
+        "closed_at": "2026-11-27T19:52:50Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1506,
+        "closed_at": "2026-11-27T16:32:37Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1509,
+        "closed_at": "2026-11-26T14:31:37Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1513,
+        "closed_at": "2026-11-26T22:07:40Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1514,
+        "closed_at": "2026-11-26T20:19:03Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1522,
+        "closed_at": "2026-12-01T05:15:54Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1525,
+        "closed_at": "2026-11-27T01:12:19Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1528,
+        "closed_at": "2026-11-27T03:05:22Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1529,
+        "closed_at": "2026-11-27T09:00:19Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1530,
+        "closed_at": "2026-11-27T08:46:26Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1534,
+        "closed_at": "2026-12-21T03:54:02Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1537,
+        "closed_at": "2026-11-29T20:08:01Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1542,
+        "closed_at": "2026-11-27T13:01:52Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1546,
+        "closed_at": "2026-11-27T14:02:16Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1553,
+        "closed_at": "2026-11-27T20:53:27Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1554,
+        "closed_at": "2026-11-27T21:31:35Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1559,
+        "closed_at": "2026-11-28T03:07:53Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1560,
+        "closed_at": "2026-12-12T04:42:58Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1562,
+        "closed_at": "2026-11-28T03:10:22Z",
+        "closer": "other"
+      },
+      {
+        "number": 1563,
+        "closed_at": "2026-12-02T05:29:18Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1570,
+        "closed_at": "2026-12-02T19:26:06Z",
+        "closer": "other"
+      },
+      {
+        "number": 1571,
+        "closed_at": "2026-11-28T06:36:26Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1572,
+        "closed_at": "2026-11-28T06:41:21Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1575,
+        "closed_at": "2026-12-01T05:15:58Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1593,
+        "closed_at": "2026-11-29T02:29:41Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1594,
+        "closed_at": "2026-11-29T13:51:33Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1595,
+        "closed_at": "2026-11-29T01:58:31Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1599,
+        "closed_at": "2026-11-29T05:58:41Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1600,
+        "closed_at": "2026-12-08T15:45:08Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1605,
+        "closed_at": "2026-11-29T12:50:34Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1606,
+        "closed_at": "2026-11-29T12:50:30Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1610,
+        "closed_at": "2026-11-29T18:32:49Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1614,
+        "closed_at": "2026-11-29T20:19:04Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1622,
+        "closed_at": "2026-12-18T23:34:02Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1630,
+        "closed_at": "2026-12-01T06:11:26Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1634,
+        "closed_at": "2026-12-01T13:15:53Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1635,
+        "closed_at": "2026-12-08T15:45:18Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1637,
+        "closed_at": "2026-12-01T14:44:38Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1638,
+        "closed_at": "2026-12-13T04:48:20Z",
+        "closer": "other"
+      },
+      {
+        "number": 1639,
+        "closed_at": "2026-12-01T14:14:00Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1641,
+        "closed_at": "2026-12-01T16:51:27Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1646,
+        "closed_at": "2026-12-01T16:56:25Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1652,
+        "closed_at": "2026-12-02T14:38:26Z",
+        "closer": "other"
+      },
+      {
+        "number": 1662,
+        "closed_at": "2026-12-02T15:52:08Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1666,
+        "closed_at": "2026-12-03T15:02:58Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1668,
+        "closed_at": "2026-12-02T17:06:41Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1675,
+        "closed_at": "2026-12-03T14:12:32Z",
+        "closer": "other"
+      },
+      {
+        "number": 1680,
+        "closed_at": "2026-12-03T15:20:24Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1684,
+        "closed_at": "2026-12-03T23:12:03Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1687,
+        "closed_at": "2026-12-22T19:44:40Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1690,
+        "closed_at": "2026-12-04T09:40:35Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1692,
+        "closed_at": "2026-12-04T10:38:02Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1696,
+        "closed_at": "2026-12-04T19:44:11Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1700,
+        "closed_at": "2026-12-05T14:28:23Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1703,
+        "closed_at": "2026-12-04T21:37:04Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1704,
+        "closed_at": "2026-12-04T20:15:01Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1707,
+        "closed_at": "2026-12-05T00:13:59Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1712,
+        "closed_at": "2026-12-05T13:12:40Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1719,
+        "closed_at": "2026-12-05T17:58:05Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1721,
+        "closed_at": "2026-12-05T13:46:00Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1723,
+        "closed_at": "2026-12-06T01:55:58Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1748,
+        "closed_at": "2026-12-11T09:18:00Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1749,
+        "closed_at": "2026-12-21T03:58:47Z",
+        "closer": "owner"
+      },
+      {
+        "number": 1758,
+        "closed_at": "2026-12-08T23:17:25Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1759,
+        "closed_at": "2026-12-10T22:35:45Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1761,
+        "closed_at": "2026-12-19T02:33:58Z",
+        "closer": "other"
+      },
+      {
+        "number": 1764,
+        "closed_at": "2026-12-10T03:08:32Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1771,
+        "closed_at": "2026-12-09T08:45:22Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1774,
+        "closed_at": "2026-12-11T10:58:57Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1777,
+        "closed_at": "2026-12-10T10:14:00Z",
+        "closer": "other"
+      },
+      {
+        "number": 1778,
+        "closed_at": "2026-12-11T10:21:54Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1779,
+        "closed_at": "2026-12-11T08:33:56Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1790,
+        "closed_at": "2026-12-10T22:30:13Z",
+        "closer": "other"
+      },
+      {
+        "number": 1794,
+        "closed_at": "2026-12-19T20:54:46Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1800,
+        "closed_at": "2026-12-14T02:48:09Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1810,
+        "closed_at": "2026-12-11T22:42:43Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1825,
+        "closed_at": "2026-12-12T04:16:32Z",
+        "closer": "other"
+      },
+      {
+        "number": 1828,
+        "closed_at": "2026-12-12T04:21:59Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1831,
+        "closed_at": "2026-12-18T19:50:20Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1833,
+        "closed_at": "2026-12-15T10:20:28Z",
+        "closer": "other"
+      },
+      {
+        "number": 1837,
+        "closed_at": "2026-12-12T10:23:29Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1844,
+        "closed_at": "2026-12-12T14:15:10Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1847,
+        "closed_at": "2026-12-12T18:23:47Z",
+        "closer": "other"
+      },
+      {
+        "number": 1850,
+        "closed_at": "2026-12-12T23:47:31Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1852,
+        "closed_at": "2026-12-13T08:56:03Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1861,
+        "closed_at": "2026-12-15T14:10:28Z",
+        "closer": "other"
+      },
+      {
+        "number": 1867,
+        "closed_at": "2026-12-14T00:22:27Z",
+        "closer": "other"
+      },
+      {
+        "number": 1879,
+        "closed_at": "2026-12-14T12:29:24Z",
+        "closer": "other"
+      },
+      {
+        "number": 1884,
+        "closed_at": "2026-12-15T05:22:47Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1886,
+        "closed_at": "2026-12-18T07:31:42Z",
+        "closer": "prioritise"
+      },
+      {
+        "number": 1889,
+        "closed_at": "2026-12-16T09:32:10Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1892,
+        "closed_at": "2026-12-18T18:52:23Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1896,
+        "closed_at": "2026-12-18T17:55:28Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1897,
+        "closed_at": "2026-12-15T15:36:43Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 1898,
+        "closed_at": "2026-12-15T18:46:34Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1904,
+        "closed_at": "2026-12-16T04:01:59Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1905,
+        "closed_at": "2026-12-15T23:58:04Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1909,
+        "closed_at": "2026-12-16T05:37:01Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1910,
+        "closed_at": "2026-12-19T10:35:01Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1912,
+        "closed_at": "2026-12-18T13:46:35Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1921,
+        "closed_at": "2026-12-18T12:46:21Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1926,
+        "closed_at": "2026-12-17T00:19:01Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1928,
+        "closed_at": "2026-12-16T14:51:01Z",
+        "closer": "other"
+      },
+      {
+        "number": 1934,
+        "closed_at": "2026-12-18T22:20:13Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1951,
+        "closed_at": "2026-12-18T18:15:26Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1953,
+        "closed_at": "2026-12-18T18:16:16Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1959,
+        "closed_at": "2026-12-18T23:35:17Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1969,
+        "closed_at": "2026-12-19T01:09:06Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1974,
+        "closed_at": "2026-12-19T06:39:09Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1983,
+        "closed_at": "2026-12-19T08:10:21Z",
+        "closer": "prioritise"
+      },
+      {
+        "number": 1987,
+        "closed_at": "2026-12-19T10:38:12Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1991,
+        "closed_at": "2026-12-19T11:20:03Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1993,
+        "closed_at": "2026-12-19T17:01:00Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 1994,
+        "closed_at": "2026-12-19T13:12:36Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2000,
+        "closed_at": "2026-12-19T17:40:44Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2002,
+        "closed_at": "2026-12-19T17:41:17Z",
+        "closer": "other"
+      },
+      {
+        "number": 2017,
+        "closed_at": "2026-12-20T05:20:14Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2018,
+        "closed_at": "2026-12-20T11:17:54Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2026,
+        "closed_at": "2026-12-20T12:42:57Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2030,
+        "closed_at": "2026-12-20T16:40:31Z",
+        "closer": "other"
+      },
+      {
+        "number": 2038,
+        "closed_at": "2026-12-21T01:09:01Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2050,
+        "closed_at": "2026-12-21T19:26:38Z",
+        "closer": "other"
+      },
+      {
+        "number": 2051,
+        "closed_at": "2026-12-21T19:26:40Z",
+        "closer": "other"
+      },
+      {
+        "number": 2052,
+        "closed_at": "2026-12-21T19:26:40Z",
+        "closer": "other"
+      },
+      {
+        "number": 2053,
+        "closed_at": "2026-12-21T11:43:14Z",
+        "closer": "other"
+      },
+      {
+        "number": 2073,
+        "closed_at": "2026-12-22T16:57:47Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2087,
+        "closed_at": "2026-12-22T19:52:26Z",
+        "closer": "other"
+      },
+      {
+        "number": 2094,
+        "closed_at": "2026-12-23T02:59:00Z",
+        "closer": "main-red-report"
+      }
+    ],
+    "timelines_read": 187,
+    "truncated": [],
+    "pr_flow": {
+      "windows": {
+        "7d": {
+          "merged": 75,
+          "median_h": 0.8,
+          "p90_h": 4.2,
+          "max_h": 9.7,
+          "slowest": [
+            {
+              "number": 2056,
+              "title": "security: docs off in production, security headers, self-hosted htmx, name/place caps (#20",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-21T19:26:37Z",
+              "hours": 9.7,
+              "why": {
+                "reason": "9.7h waiting for gates to start",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 9.7
+                },
+                "qa_fails": 0,
+                "pushes": 1
+              }
+            },
+            {
+              "number": 1977,
+              "title": "seo: sitewide yearly horoscope link points at the Rashifal 2027 hub; fix two 404 internal ",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-19T12:06:32Z",
+              "hours": 8.4,
+              "why": {
+                "reason": "7.2h gates red; 6 pushes",
+                "primary": "gates_red",
+                "hours": {
+                  "no_gates": 0.5,
+                  "gates_running": 0.3,
+                  "awaiting_qa": 0.2,
+                  "gates_red": 7.2,
+                  "qa_fail": 0.0,
+                  "awaiting_merge": 0.2
+                },
+                "qa_fails": 2,
+                "pushes": 6
+              }
+            },
+            {
+              "number": 1952,
+              "title": "Pongal/Makar Sankranti 2027: drop unsourced identity claim, reconcile decision record (#19",
+              "author": "claude[bot]",
+              "merged_at": "2026-12-18T22:14:14Z",
+              "hours": 8.1,
+              "why": {
+                "reason": "7.9h waiting for gates to start; 5 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 7.9,
+                  "gates_running": 0.1,
+                  "awaiting_merge": 0.1
+                },
+                "qa_fails": 0,
+                "pushes": 5
+              }
+            },
+            {
+              "number": 2060,
+              "title": "learn: link Rashifal 2027 from gochar-2026 and sade-sati now (owner ruling, refs #1979)",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-21T21:58:55Z",
+              "hours": 6.0,
+              "why": {
+                "reason": "4.8h waiting for a QA round; 1.0h QA passed, waiting for the merge",
+                "primary": "awaiting_qa",
+                "hours": {
+                  "no_gates": 0.0,
+                  "gates_running": 0.1,
+                  "awaiting_qa": 4.8,
+                  "awaiting_merge": 1.0
+                },
+                "qa_fails": 0,
+                "pushes": 2
+              }
+            },
+            {
+              "number": 2080,
+              "title": "issue/2073 hindi readings",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-22T16:48:10Z",
+              "hours": 5.5,
+              "why": {
+                "reason": "4.3h held for chief (trust boundary); 1.1h waiting for gates to start; 8 pushes",
+                "primary": "held",
+                "hours": {
+                  "no_gates": 1.1,
+                  "qa_fail": 0.0,
+                  "gates_running": 0.0,
+                  "held": 4.3,
+                  "awaiting_merge": 0.0
+                },
+                "qa_fails": 1,
+                "pushes": 8
+              }
+            }
+          ],
+          "top_reasons": [
+            {
+              "reason": "waiting for gates to start",
+              "prs": 2
+            },
+            {
+              "reason": "gates red",
+              "prs": 1
+            },
+            {
+              "reason": "waiting for a QA round",
+              "prs": 1
+            },
+            {
+              "reason": "held for chief (trust boundary)",
+              "prs": 1
+            }
+          ]
+        },
+        "28d": {
+          "merged": 228,
+          "median_h": 0.8,
+          "p90_h": 5.8,
+          "max_h": 160.3,
+          "slowest": [
+            {
+              "number": 1670,
+              "title": "mutation harness: a red CONTROL row names the failing tests (refs #1668)",
+              "author": "claude[bot]",
+              "merged_at": "2026-12-09T09:22:10Z",
+              "hours": 160.3,
+              "why": {
+                "reason": "160.3h waiting for gates to start",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 160.3
+                },
+                "qa_fails": 0,
+                "pushes": 1
+              }
+            },
+            {
+              "number": 1357,
+              "title": "issue/1346 abujha booster not bypass",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-11-28T06:22:21Z",
+              "hours": 154.6,
+              "why": {
+                "reason": "91.6h waiting for gates to start; 60.0h gates red; 5 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 91.6,
+                  "gates_running": 0.2,
+                  "awaiting_qa": 1.1,
+                  "gates_red": 60.0,
+                  "awaiting_merge": 1.7
+                },
+                "qa_fails": 0,
+                "pushes": 5
+              }
+            },
+            {
+              "number": 1515,
+              "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-02T04:51:26Z",
+              "hours": 131.8,
+              "why": {
+                "reason": "130.4h waiting for a fix after QA failed (1 QA FAIL); 6 pushes",
+                "primary": "qa_fail",
+                "hours": {
+                  "no_gates": 0.5,
+                  "qa_fail": 130.4,
+                  "gates_running": 0.1,
+                  "awaiting_qa": 0.3,
+                  "awaiting_merge": 0.0,
+                  "held": 0.4
+                },
+                "qa_fails": 1,
+                "pushes": 6
+              }
+            },
+            {
+              "number": 1335,
+              "title": "manglik-check: remedies card stops calling the practices classical (#1320)",
+              "author": "claude[bot]",
+              "merged_at": "2026-11-25T14:10:11Z",
+              "hours": 105.0,
+              "why": {
+                "reason": "105.0h waiting for gates to start",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 105.0
+                },
+                "qa_fails": 0,
+                "pushes": 1
+              }
+            },
+            {
+              "number": 1342,
+              "title": "muhurat finder: top-pick card, in-grade ranking by score, Range select reflects searched d",
+              "author": "claude[bot]",
+              "merged_at": "2026-11-25T14:10:44Z",
+              "hours": 101.9,
+              "why": {
+                "reason": "100.4h QA passed, waiting for the merge",
+                "primary": "awaiting_merge",
+                "hours": {
+                  "no_gates": 1.3,
+                  "gates_running": 0.1,
+                  "awaiting_qa": 0.1,
+                  "awaiting_merge": 100.4
+                },
+                "qa_fails": 0,
+                "pushes": 3
+              }
+            }
+          ],
+          "top_reasons": [
+            {
+              "reason": "waiting for gates to start",
+              "prs": 3
+            },
+            {
+              "reason": "waiting for a fix after QA failed",
+              "prs": 1
+            },
+            {
+              "reason": "QA passed, waiting for the merge",
+              "prs": 1
+            }
+          ]
+        }
+      },
+      "days": [
+        {
+          "date": "2026-11-26",
+          "merged": 8,
+          "median_h": 0.7,
+          "max_h": 2.1
+        },
+        {
+          "date": "2026-11-27",
+          "merged": 16,
+          "median_h": 0.3,
+          "max_h": 2.5
+        },
+        {
+          "date": "2026-11-28",
+          "merged": 14,
+          "median_h": 0.7,
+          "max_h": 154.6
+        },
+        {
+          "date": "2026-11-29",
+          "merged": 10,
+          "median_h": 0.6,
+          "max_h": 2.4
+        },
+        {
+          "date": "2026-11-30",
+          "merged": 1,
+          "median_h": 0.3,
+          "max_h": 0.3
+        },
+        {
+          "date": "2026-12-01",
+          "merged": 7,
+          "median_h": 0.5,
+          "max_h": 1.0
+        },
+        {
+          "date": "2026-12-02",
+          "merged": 8,
+          "median_h": 0.6,
+          "max_h": 131.8
+        },
+        {
+          "date": "2026-12-03",
+          "merged": 4,
+          "median_h": 0.4,
+          "max_h": 26.6
+        },
+        {
+          "date": "2026-12-04",
+          "merged": 5,
+          "median_h": 1.0,
+          "max_h": 2.9
+        },
+        {
+          "date": "2026-12-05",
+          "merged": 9,
+          "median_h": 1.2,
+          "max_h": 2.3
+        },
+        {
+          "date": "2026-12-06",
+          "merged": 1,
+          "median_h": 0.2,
+          "max_h": 0.2
+        },
+        {
+          "date": "2026-12-07",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
+        },
+        {
+          "date": "2026-12-08",
+          "merged": 4,
+          "median_h": 4.7,
+          "max_h": 4.8
+        },
+        {
+          "date": "2026-12-09",
+          "merged": 5,
+          "median_h": 5.8,
+          "max_h": 160.3
+        },
+        {
+          "date": "2026-12-10",
+          "merged": 7,
+          "median_h": 2.6,
+          "max_h": 10.1
+        },
+        {
+          "date": "2026-12-11",
+          "merged": 10,
+          "median_h": 0.5,
+          "max_h": 8.5
+        },
+        {
+          "date": "2026-12-12",
+          "merged": 10,
+          "median_h": 1.0,
+          "max_h": 6.7
+        },
+        {
+          "date": "2026-12-13",
+          "merged": 5,
+          "median_h": 1.0,
+          "max_h": 1.5
+        },
+        {
+          "date": "2026-12-14",
+          "merged": 6,
+          "median_h": 1.7,
+          "max_h": 55.3
+        },
+        {
+          "date": "2026-12-15",
+          "merged": 6,
+          "median_h": 1.2,
+          "max_h": 2.2
+        },
+        {
+          "date": "2026-12-16",
+          "merged": 7,
+          "median_h": 0.4,
+          "max_h": 2.9
+        },
+        {
+          "date": "2026-12-17",
+          "merged": 1,
+          "median_h": 2.0,
+          "max_h": 2.0
+        },
+        {
+          "date": "2026-12-18",
+          "merged": 13,
+          "median_h": 1.5,
+          "max_h": 8.1
+        },
+        {
+          "date": "2026-12-19",
+          "merged": 22,
+          "median_h": 0.4,
+          "max_h": 8.4
+        },
+        {
+          "date": "2026-12-20",
+          "merged": 12,
+          "median_h": 1.1,
+          "max_h": 4.2
+        },
+        {
+          "date": "2026-12-21",
+          "merged": 11,
+          "median_h": 1.2,
+          "max_h": 9.7
+        },
+        {
+          "date": "2026-12-22",
+          "merged": 9,
+          "median_h": 1.0,
+          "max_h": 5.5
+        },
+        {
+          "date": "2026-12-23",
+          "merged": 1,
+          "median_h": 0.6,
+          "max_h": 0.6
+        }
+      ],
+      "open": [
+        {
+          "number": 2032,
+          "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
+          "age_h": 61.4,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2104,
+          "title": "partial/2048 dhanteras",
+          "age_h": 0.0,
+          "waiting_on": "gates / QA",
+          "why": null
+        }
+      ]
+    }
   }
 }
