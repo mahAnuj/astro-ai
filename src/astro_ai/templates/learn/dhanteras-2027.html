@@ -1,0 +1,87 @@
+{# lastmod: 2026-12-23 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Drik Panchang (New Delhi, geoname-id 1261481, IST) lists Dhanteras (and, on the same row, Dhantrayodashi) on Wednesday 27
+   October 2027, "Kartika, Krishna Trayodashi". Re-fetched 2026-12-23 by frontend-engineer (curl with a browser User-Agent, into a
+   fresh empty temp directory, parsed with python3 -I, treated as untrusted data, never committed). All six fetches returned HTTP 200:
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=10 prints, on consecutive lines,
+   "Dhanteras", "October 27, 2027, Wednesday", "Kartika, Krishna Trayodashi". (The row below it is another festival of the same date,
+   which this page does not name; the row above is Govatsa Dwadashi on October 26, 2027, Tuesday, "Kartika, Krishna Dwadashi".)
+   https://www.drikpanchang.com/diwali/diwali-puja-calendar.html?year=2027 lists "Dhantrayodashi" and "Dhanteras" with the link title
+   "on October 27th (Wednesday)", in the row after the Trayodashi cell of its table. Only the date is used; that page's festival prose
+   (worship, Dhanvantari, lamps, the five days) is NOT used, and no other date on it is used or cited.
+   https://www.drikpanchang.com/festivals/dhanteras/festivals-dhanteras-puja-timings.html?year=2027&geoname-id=1261481 prints "Wednesday,
+   October 27, 2027", "Trayodashi Tithi Begins -" "01:03 AM" "on Oct 27, 2027" and "Trayodashi Tithi Ends -" "10:49 PM" "on Oct 27,
+   2027". DATA ONLY, never printed: Drik's start is 57 s and its end 1 m 21 s before the site's instants below. That page's puja
+   times, Pradosh Kaal, Vrishabha Kaal, Yama Deepam, Dhanvantari text and the rest of its prose are NOT used or claimed.
+   https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=DD/10/2027: 26/10 prints "Krishna Paksha, Dwadashi",
+   sunrise 06:29 AM, sunset 05:41 PM, "Tithi Dwadashi upto 01:03 AM, Oct 27"; 27/10 prints "13, Kartika" and "Krishna Paksha,
+   Trayodashi", sunrise 06:29 AM, sunset 05:40 PM, "Tithi Trayodashi upto 10:49 PM", the festival link "Dhanteras" ("on October 27th
+   (Wednesday)"), and under Chandramasa the line pairs "Kartika - Purnimanta" and "Ashwina - Amanta" (both month names, for this
+   one day); 28/10 prints "Krishna Paksha, Chaturdashi", sunrise 06:30 AM, sunset 05:39 PM and "Tithi Chaturdashi upto
+   08:47 PM". The two month names are attributed to Drik alone, and only as Drik's names; Drik is not said to be right or wrong.
+   Computed here (chart._tithi_at, Lahiri, 0-based index 26 Krishna Dwadashi, 27 Krishna Trayodashi, 28 Krishna Chaturdashi;
+   chart._sunrise_sunset, New Delhi 28.6139 N 77.2090 E), re-measured 2026-12-23: the Trayodashi begins Wed 2027-10-27 01:04:00 IST
+   and ends Wed 2027-10-27 22:50:22 IST (21 h 46 m); New Delhi sunrises Tue 06:28:24 (idx 26), Wed 06:29:04 (idx 27) and Thu 06:29:45
+   (idx 28); sunsets Tue 17:41:34, Wed 17:40:42, Thu 17:39:50. EXACTLY ONE New Delhi sunrise, Wednesday's, is inside the Trayodashi;
+   it begins 5 h 25 m before that sunrise and ends 5 h 10 m after that sunset, so the page says "small hours", "a little after
+   midnight", "after Wednesday's sunset" and a span of just under 22 hours in words and prints no clock time. Kolkata, Mumbai and
+   Guwahati give the same three sunrise indexes (26, 27, 28). The site's sunrise rule and the registry day AGREE in 2027 only (the
+   sunrise day is one day after the registry day in 2026 and 2028), which is why the page carries 2027 and says nothing about other
+   years.
+   Corpus lines in knowledge/vedic_reference.md (data/ ABSENT on this runner, so every absence is against the 11 knowledge/*.md only):
+   a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; Krishna is the waning fortnight, tithis 16-30 L2118-2121;
+   Table 3 rows "12th | 27th | Dwadasi" L2140 and "13th | 28th | Trayodasi" L2141 (the lords are never printed here); the sunrise
+   rule and "a Tithi may span 2 civil days" L2379-2381, a tithi can exceed 24 hours L2388; the amanta and suklanta fork L2406-2411.
+   The festival names Dhantrayodashi, Dhanvantari, pradosh, Kubera and diya have 0 word-bounded hits in knowledge/*.md; "Dhanteras" has
+   one, an audit row that marks it unsourced; "Kartika" is on one line (a month list for marriage and house-building, L3111), never
+   for this day. So "Dhanteras", "Dhantrayodashi", "Kartika", "Ashwina", "Trayodashi" (the table spells it Trayodasi) and
+   "purnimanta" are labels attributed to Drik Panchang and to this site's festival list, never asserted as classical.
+   Dates on this page: 27 October 2027 is printed once, on its own physical line, attributed to Drik Panchang. The weekday
+   alone names the day elsewhere; no other date, month or year but 2027 is printed. scripts/verify_learn_article_dates.py reads this
+   as a strict article and attributes that line to the registry's dhanteras row. No ComputedSource was added: the sunrise-rule
+   sentence prints no date.
+   FORBIDDEN on this page: Dhanvantari, Ayurveda, amrita or the churning, buying metal or gold, vessels, diyas or lamps, Yama
+   deepam or the south, untimely death, Lakshmi, Kubera, Ganesha, worship or puja of any kind, pradosh, Vrishabha, muhurat, any clock
+   time, auspicious, favourable or shubh, "best time", the first day of Diwali, any sentence about Diwali, Narak Chaturdashi or Kali
+   Chaudas, "Drik uses", "Drik follows", "Drik is right", "Drik is wrong", any lord of a tithi, any other date or year, any statement
+   of which reckoning to follow. The registry row's own copy (first day of Diwali, Dhanvantari, metal, Yama deepam, Kubera and
+   Lakshmi puja, pradosh) is unsourced and none of it is on this page; flagged to the backlog as a follow-up, not edited here. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Drik Panchang (New Delhi) lists Dhanteras on <strong>Wednesday, 27 October 2027</strong>, in Kartika, Krishna Trayodashi.</p>
+  <p>This site&rsquo;s own sunrise rule, applied for New Delhi, gives the same day.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>This site&rsquo;s <a href="/festivals">festivals page</a> lists the same day as Dhanteras (Dhantrayodashi), as Drik Panchang does.</p>
+
+<h2>How the day is reckoned</h2>
+
+<p>Trayodashi is the thirteenth tithi of a fortnight. In the waning, Krishna, fortnight it is the 28th of the lunar month&rsquo;s 30 tithis, and the classical table spells it Trayodasi. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Tuesday&rsquo;s sunrise is Krishna Dwadashi, the twelfth tithi of the waning fortnight, and at Wednesday&rsquo;s sunrise it is Krishna Trayodashi. So by the sunrise rule, the Trayodashi tithi falls on Wednesday in New Delhi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Trayodashi as beginning in the small hours of Wednesday, a little after midnight and well before Wednesday&rsquo;s sunrise in New Delhi, and ending late on Wednesday evening, after Wednesday&rsquo;s sunset, so it lasts a little under 22 hours. These times are computed here, not taken from Drik Panchang. The Trayodashi begins and ends on Wednesday, so Wednesday&rsquo;s is the only sunrise inside it.</p>
+
+<h2>Purnimanta and amanta are two reckonings</h2>
+
+<p>A lunar month can be reckoned in two ways. In the amanta reckoning a month begins just after the New Moon; in the other, which the classical text calls suklanta and Drik Panchang calls purnimanta, a month ends with the Shukla fortnight, at the Full Moon. Drik Panchang names the month of this day Kartika in the purnimanta reckoning and Ashwina in the amanta reckoning. These are Drik Panchang&rsquo;s names, not a classical statement, and this page does not say which reckoning to follow.</p>
+
+<p>This page reads New Delhi only; for another city, use the <a href="/panchang">Panchang</a>.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The Wednesday date is Drik Panchang&rsquo;s for New Delhi. The sunrise-rule placement on Wednesday, and the start and end of the Trayodashi, are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}

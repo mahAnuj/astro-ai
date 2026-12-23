@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dhanteras 2027: three thin gold vertical ticks, three sunrises, and one short dark rounded bar lying across only the
+     middle one, a span that holds only that sunrise. The bar carries nothing: no figure, no text. Purely illustrative: it
+     states no date, time or verdict. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title-dh27 desc-dh27" aria-label="Dhanteras 2027 — a dark bar lying across only the middle of three gold ticks">
+  <title id="title-dh27">Dhanteras 2027</title>
+  <desc id="desc-dh27">Three thin gold vertical ticks, and one short dark rounded bar lying across only the middle one.</desc>
+
+  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#FAF6EF"/>
+
+  <!-- The ticks -->
+  <g fill="none" stroke="#C8A44D" stroke-width="4" stroke-linecap="round">
+    <path d="M70 70L70 250"/>
+    <path d="M170 70L170 250"/>
+    <path d="M270 70L270 250"/>
+  </g>
+
+  <!-- The bar: begins between the first two ticks and ends between the last two -->
+  <rect x="140" y="150" width="95" height="20" rx="10" ry="10" fill="#140F1C"/>
+</svg>
