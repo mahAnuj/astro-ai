@@ -55,8 +55,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
           fetch-depth: 0   # it diffs against the SHA in BACKLOG.md's header
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
 
       - uses: astral-sh/setup-uv@v5
         with:

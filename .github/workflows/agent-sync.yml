@@ -56,8 +56,8 @@ jobs:
       # commit for a week of ~48 merged PRs, and three syncs in a row named it.
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
           fetch-depth: 0
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: false

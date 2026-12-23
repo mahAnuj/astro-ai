@@ -87,8 +87,8 @@ jobs:
       # the checkout is not shallow (every file would carry the tip's date).
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
           fetch-depth: 0
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       # enable-cache MUST be an explicit false. The action defaults to `auto`,
       # which turns caching on for hosted runners, so merely deleting
       # `enable-cache: true` left it on — and its POST step kept exiting 2 while
