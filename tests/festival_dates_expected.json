@@ -269,9 +269,10 @@
     },
     "bhai-dooj": {
       "name_en": "Bhai Dooj",
-      "rule": "Kartika Shukla Dwitiya",
-      "observance_window": "aparahna",
+      "rule": "Kartika Shukla Dwitiya, as listed by Drik Panchang (New Delhi)",
+      "observance_window": "Dwitiya tithi, as listed by Drik Panchang (New Delhi)",
       "tithi_based": true,
+      "note": "Read 2026-12-23 off the Drik New Delhi monthly calendars for November 2026 ('Bhaiya Dooj / Wednesday, November 11, 2026'), October 2027 ('Bhaiya Dooj / October 31, 2027, Sunday / Kartika, Shukla Dwitiya') and October 2028 ('Thursday, October 19, 2028'), and the 30/10, 31/10 and 01/11/2027 day pages (Pratipada upto 05:51 PM, Dwitiya upto 05:12 PM, Tritiya upto 05:15 PM). These are Drik's days. This site's sunrise reckoning (vedic_reference.md L2379-2384) agrees in all three years (sunrise tithi index 1 on each, no kshaya); for 2027 Dwitiya begins Sat 30 Oct 17:52:24 IST and ends Sun 31 Oct 17:13:35 IST, so Sunday's is the only sunrise inside it. Drik's other names, aparahna times and story prose are data, none is used (#2048 slice 33).",
       "dates": {"2026": "2026-11-11", "2027": "2027-10-31", "2028": "2028-10-19"}
     },
     "chhath-puja": {

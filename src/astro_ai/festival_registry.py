@@ -1094,30 +1094,39 @@ _DECLARED: tuple[Festival, ...] = (
         ),
         observance="We cite no source for how this day is observed, so this card does not say.",
     ),
+    # verified 2026-12-23 · Drik Panchang, New Delhi (geoname-id 1261481) — the monthly calendar
+    # page for October 2027 prints "Bhaiya Dooj / October 31, 2027, Sunday / Kartika, Shukla
+    # Dwitiya"; the 31/10/2027 day page prints "Tithi Dwitiya upto 05:12 PM" with Chandramasa
+    # "Kartika - Purnimanta, Kartika - Amanta", and its neighbours print "Pratipada upto 05:51 PM"
+    # (30/10) and "Tritiya upto 05:15 PM" (01/11). The November 2026 month page prints Bhaiya Dooj
+    # Wednesday November 11, 2026 and the October 2028 page Thursday October 19, 2028 (both
+    # "Kartika, Shukla Dwitiya"): the dates below. Drik's month and day pages say "Bhaiya Dooj" and
+    # its festival page title says "Bhai Dooj | Bhau Beej"; the copy uses only the registry name.
+    # Drik's other names (Yama Dwitiya, Chitragupta Puja, Bhau Beej), its aparahna times and its
+    # story and rite prose are DATA only, none is used (none is in knowledge/*.md: 0 hits for Bhai,
+    # Dooj, Yamuna, tilak, Raksha, aparahna). This site's sunrise reckoning (vedic_reference.md
+    # L2379-2384) gives the same day in 2026, 2027 and 2028 (sunrise tithi index 1 on each; no
+    # kshaya). The rule carries neither "Purnima" nor "Amavasya" so verify_lunar_observances Gate B
+    # does not read this row. See docs/decisions/2026-12-23-2048-bhai-dooj-2027.md and
+    # docs/decisions/2026-12-23-2106-2122-dhanteras-narak-registry-copy-drik-convention.md.
     Festival(
         slug="bhai-dooj",
         name_en="Bhai Dooj",
         name_hi="भाई दूज",
-        note_en="Sisters apply tilak on brothers' foreheads, pray for their long life. Brothers gift in return.",
-        note_hi="बहनें भाई के माथे पर तिलक लगाती हैं, उनकी दीर्घायु की प्रार्थना। भाई बदले में उपहार देते हैं।",
+        note_en="Listed by Drik Panchang (New Delhi): the Dwitiya (2nd) tithi of the Shukla paksha, the tithi after Pratipada.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — शुक्ल पक्ष की द्वितीया तिथि, प्रतिपदा के बाद की तिथि।",
         dates={2026: "2026-11-11", 2027: "2027-10-31", 2028: "2028-10-19"},
-        rule="Kartika Shukla Dwitiya",
-        observance_window="aparahna",
+        rule="Kartika Shukla Dwitiya, as listed by Drik Panchang (New Delhi)",
+        observance_window="Dwitiya tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "Bhai Dooj falls on the second tithi of Kartika's bright fortnight and closes the five "
-            "days of Diwali. The story kept is of Yamuna receiving her brother Yama at her home, "
-            "feeding him and marking his forehead, and of the boon he gave in return — that a "
-            "brother who takes his sister's tilak on this day need not fear an untimely end. Where "
-            "Raksha Bandhan places the sister under her brother's protection, Bhai Dooj turns the "
-            "direction around: here it is her blessing, at her house."
+            "Dwitiya is the second tithi of the waxing Shukla paksha, the 2nd of the 30 tithis "
+            "when a lunar month is numbered from the waxing fortnight, and the tithi after Pratipada. A tithi can begin "
+            "partway through one civil day and end partway through the next, so the day listed "
+            "here and the day on which the tithi is running at sunrise need not be the same. "
+            "We cite no source for the customs of this day, so "
+            "this card gives none."
         ),
-        observance=(
-            "The tilak is applied in the aparahna hours, at the sister's home by custom. She "
-            "performs aarti, marks his forehead with roli and rice, feeds him a full meal she has "
-            "cooked herself, and prays for his long life; he gives a gift in return. Many sisters "
-            "eat only once the tilak is done. Brothers without a sister traditionally go to a "
-            "cousin's house, or to a riverbank."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     # verified 2026-08-07 · Drik Panchang, New Delhi — year calendar page and monthly
     # calendar page, both "Chhath Puja" on Kartika Shukla Shashthi. Tithi confirmed
