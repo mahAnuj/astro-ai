@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-23T16:43:42Z",
+ "generated_at": "2026-12-23T19:47:23Z",
  "target": 0.6,
  "week": "2026-W52",
- "today_date": "2026-12-23",
+ "today_date": "2026-12-24",
  "today": {
-  "growth": 8,
-  "other": 3,
+  "growth": 0,
+  "other": 0,
   "exempt": 0,
-  "share": 0.727
+  "share": null
  },
  "this_week": {
-  "growth": 29,
+  "growth": 30,
   "other": 7,
   "exempt": 0,
-  "share": 0.806
+  "share": 0.811
  },
  "this_month": {
-  "growth": 108,
+  "growth": 109,
   "other": 126,
   "exempt": 19,
-  "share": 0.462
+  "share": 0.464
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-10",
-   "growth": 6,
-   "other": 6,
-   "exempt": 0,
-   "share": 0.5
-  },
   {
    "date": "2026-12-11",
    "growth": 5,
@@ -116,24 +109,46 @@
   },
   {
    "date": "2026-12-23",
-   "growth": 8,
+   "growth": 9,
    "other": 3,
    "exempt": 0,
-   "share": 0.727
+   "share": 0.75
+  },
+  {
+   "date": "2026-12-24",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
   }
  ],
  "cycles": [
+  {
+   "run": 51398148948,
+   "started": "2026-12-23T17:45:37Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2129,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 2,
+    "backend-engineer": 3,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 51376133497,
    "started": "2026-12-23T16:01:41Z",
    "issue": 2122,
    "title": "QA follow-up: narak-chaturdashi registry copy states unsourced rites and a story, now linked from /festivals to the new page (PR #2119)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2124,
-   "agents": {
-    "qa": 2
-   }
+   "agents": null
   },
   {
    "run": 51358232809,
@@ -141,7 +156,7 @@
    "issue": 2122,
    "title": "QA follow-up: narak-chaturdashi registry copy states unsourced rites and a story, now linked from /festivals to the new page (PR #2119)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2124,
    "agents": null
   },
@@ -554,20 +569,6 @@
    "outcome": "shipped",
    "pr": 2034,
    "agents": null
-  },
-  {
-   "run": 50645043683,
-   "started": "2026-12-20T15:38:39Z",
-   "issue": 2030,
-   "title": "[main-red] pr-gates did not pass on main at 6705ae3",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2033,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -960,16 +961,15 @@
   "ga4_new_users_28d": 1115,
   "ga4_sessions_28d": 1317,
   "objective_top5": 0,
-  "growth_share_today": 0.727,
-  "growth_share_week": 0.806,
-  "growth_share_month": 0.462
+  "growth_share_week": 0.811,
+  "growth_share_month": 0.464
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-23",
-   "progress": 1.0,
-   "detail": "8 of 11 cycles on growth, target 60%",
+   "period": "2026-12-24",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -986,7 +986,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.806,
+     "current": 0.811,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
