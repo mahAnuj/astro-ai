@@ -149,6 +149,13 @@ PLANETS = ("Sun", "Moon", "Jupiter", "Saturn", "Mercury", "Mars", "Venus",
            "Rahu", "Ketu")
 TECHNICAL = ("house", "transit", "gochar", "dasha", "nakshatra", "ascendant",
              "lagna", "conjunction", "retrograde", "aspect of")
+#: The planets by ADJECTIVE. The prompt bans naming a graha; a reading that says
+#: "the lunar influence has shifted" has named one without using the noun, and
+#: `PLANETS` above does not catch it. Found in a live reading on 2026-12-23
+#: (PR #2108's gain day) that this script passed clean — recorded and fixed
+#: rather than quietly widened after the miss.
+PLANET_ADJECTIVES = ("lunar", "solar", "martial", "mercurial", "jovian",
+                     "venusian", "saturnine")
 # The five measured frames the prompt names outright (line ~100).
 BANNED_FRAMES = ("Take a", "At work", "Hold off", "A modest", "Family conversations")
 BANNED_HEDGES = (
@@ -259,6 +266,7 @@ def check(reading: str, rashi: str, moon_result: str) -> tuple[dict[str, str], i
     out["body length"] = "" if 110 <= words <= 170 else f"{words} words, want 110-170"
 
     leaked = [p for p in PLANETS if re.search(rf"\b{p}\b", body)]
+    leaked += [a for a in PLANET_ADJECTIVES if re.search(rf"\b{a}\b", body, re.IGNORECASE)]
     out["planet leak"] = ", ".join(leaked) if leaked else ""
 
     leaked = [t for t in TECHNICAL if re.search(rf"\b{t}\b", body, re.IGNORECASE)]
@@ -349,6 +357,8 @@ _SELF_TEST_CASES = [
     ("a short body is caught", {"{body}": "Too short."}, ["body length"], ""),
     ("a planet name is caught",
      {"steady weight": "steady Saturn weight"}, ["planet leak"], ""),
+    ("a planet named by its ADJECTIVE is caught",
+     {"steady weight": "a lunar weight"}, ["planet leak"], ""),
     ("a technical term is caught",
      {"steady weight": "weight from a transit"}, ["technical"], ""),
     ("markdown is caught", {"steady weight": "**steady** weight"}, ["markdown"], ""),
