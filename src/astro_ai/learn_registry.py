@@ -4213,7 +4213,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/narak-chaturdashi-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027"),
+        related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027"),
         faqs=(
             {
                 "q": "When is Narak Chaturdashi in 2027?",
@@ -4226,6 +4226,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Thursday, and the start and end of the Chaturdashi, are this site's own computation.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="govardhan-puja-2027",
+        title="Govardhan Puja 2027: Date and How the Day Is Reckoned",
+        summary="Drik Panchang (New Delhi) lists Govardhan Puja on Saturday, 30 October 2027; this site's own sunrise rule for New Delhi gives the same day. This page states the date and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Govardhan Puja 2027: Saturday, 30 October",
+        seo_description="Govardhan Puja 2027: Drik Panchang lists Saturday, 30 October, and the sunrise rule in New Delhi gives the same day. How the day is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/govardhan-puja-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027"),
+        faqs=(
+            {
+                "q": "When is Govardhan Puja in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Govardhan Puja on Saturday, 30 October 2027, in Kartika, Shukla Pratipada. This site's own sunrise rule, applied for New Delhi, gives the same day.",
+            },
+            {
+                "q": "Why is Govardhan Puja 2027 on a Saturday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Friday's sunrise is Krishna Amavasya, the 30th and last tithi of the classical table, and at Saturday's sunrise it is Shukla Pratipada, the 1st. This site's ephemeris reads the Pratipada as beginning in the evening on Friday, after Friday's sunset, and ending on Saturday evening, just after Saturday's sunset, so it lasts more than 22 hours (computed here, not taken from Drik Panchang). The Pratipada begins on Friday and ends on Saturday, so Saturday's is the only sunrise inside it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Saturday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Saturday, and the start and end of the Pratipada, are this site's own computation.",
             },
         ),
         llm_summary="",
