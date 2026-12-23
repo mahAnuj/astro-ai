@@ -1,8 +1,8 @@
-"""#1764 slice 3 (#1778): "classically", "No fast is ..." and "prescribed" leave the body copy of eleven
+"""#1764 slice 3 (#1778): "classically", "No fast is ..." and "prescribed" leave the body copy of ten
 /festivals rows.
 
 holi, akshaya-tritiya, ganga-dussehra, guru-purnima, onam, ganesh-chaturthi, navratri, dussehra,
-sharad-purnima, diwali and govardhan-puja said "classically", "the classical texts say", "the classical
+sharad-purnima and diwali said "classically", "the classical texts say", "the classical
 instruction", "No fast is prescribed/kept", "the prescribed window" or "the observance window is aparahna". None
 of it is in knowledge/*.md: the only sourced festival selector is tithi-at-sunrise (vedic_reference.md section
 29.6). Each sentence is now a labelled custom ("by custom", "commonly", "the almanac gives") or gone.
@@ -11,6 +11,10 @@ A phrase test: it catches only the wordings it names, not every possible rewordi
 `observance` have no Hindi twin, and every `note_hi` was already clean after slices 1-2, so no Hindi text
 changed here; only its script is asserted. `observance_window`, `rule` and the dates are not touched and are
 not scanned for "classical" (the `rule` text is date reckoning).
+
+govardhan-puja left the per-row tables in #2048 slice 32: its whole copy was replaced by the Drik attribution and a
+no-source line (tests/test_festival_copy_2048_govardhan.py pins it field by field), so the pins for the old wording
+("a lesson often drawn", "annakut", "sustenance comes from") have nothing left to find (same move as #2087).
 """
 from __future__ import annotations
 
@@ -24,11 +28,14 @@ from astro_ai.festival_registry import FESTIVALS
 
 _SLUGS = (
     "holi", "akshaya-tritiya", "ganga-dussehra", "guru-purnima", "onam", "ganesh-chaturthi",
-    "navratri", "dussehra", "sharad-purnima", "diwali", "govardhan-puja",
+    "navratri", "dussehra", "sharad-purnima", "diwali",
 )
 
 # Standing rule: no row, any text field, claims a classical authority or a negative prescription.
 _GLOBAL_BANNED = ("classical", "no fast is", "prescribed")
+
+# Lowercase. The one allowed use of a banned word, keyed by slug (see the test below).
+_ALLOWED_CLASSICAL = {"govardhan-puja": "the classical table's numbering"}
 
 # Lowercase. Each is a pre-fix wording; scanned over note_en + note_hi + significance + observance + window.
 _NEEDLES = {
@@ -45,7 +52,6 @@ _NEEDLES = {
     "dussehra": ("observance window is aparahna", "late afternoon"),
     "sharad-purnima": ("sixteen of its kalas", "classical texts", "most transparent", "one night of the year"),
     "diwali": ("classical instruction", "sthir lagna preferred", "performed in the pradosh window"),
-    "govardhan-puja": ("drawn classically", "actually comes from"),
 }
 
 # Kept customs: without these the absence test would pass on an emptied row.
@@ -60,11 +66,10 @@ _KEPT = {
     "dussehra": ("shami puja", "effigies", "regional almanac custom"),
     "sharad-purnima": ("kojagari", "ko jagarti", "kheer"),
     "diwali": ("almanac gives a pradosh window", "tidy home", "diyas"),
-    "govardhan-puja": ("a lesson often drawn", "annakut", "sustenance comes from"),
 }
 assert set(_NEEDLES) == set(_KEPT) == set(_SLUGS)
 
-# upcoming() lists a six-month window; the two dates together cover all eleven rows (asserted below).
+# upcoming() lists a six-month window; the two dates together cover all ten rows (asserted below).
 _READING_DATES = (date(2027, 3, 1), date(2027, 5, 1))
 
 
@@ -77,9 +82,14 @@ def _all_text(f):
 
 
 def test_no_festival_row_says_classical_or_prescribed():
-    """Every row, not only the eleven: the standing rule is that no card body or note borrows an authority."""
+    """Every row, not only the ten: the standing rule is that no card body or note borrows an authority."""
     for f in FESTIVALS:
         text = _all_text(f)
+        # #2048 slice 32: ONE phrase, in ONE row, is allowed. govardhan-puja's significance names "the classical table's
+        # numbering" because that is where Pratipada is the 1st of 30 tithis (vedic_reference.md Table 3, L2129); it
+        # borrows no authority for a custom. Exactly this phrase, nowhere else: tests/test_festival_copy_2048_govardhan.py
+        # pins that it is the row's only "classical".
+        text = text.replace(_ALLOWED_CLASSICAL.get(f.slug, "\0"), "")
         for needle in _GLOBAL_BANNED:
             assert needle not in text, (f.slug, needle)
 

@@ -1,5 +1,7 @@
-"""#1778 (#1764 slice 3): "classically", "No fast is ..." and "prescribed" leave the body copy of eleven
+"""#1778 (#1764 slice 3): "classically", "No fast is ..." and "prescribed" leave the body copy of ten
 /festivals rows.
+
+The Govardhan row moved to 2026_12_23_2048_govardhan_registry_copy.py when #2048 slice 32 replaced that row's copy.
 
 Each row restores one pre-fix sentence (or drops one kept custom, or splices a sentence) and names the test
 that must go red. Body copy is not read by the rashifal prompt (only `note_en` / `note_hi` are), so no row
@@ -96,11 +98,6 @@ MUTATIONS = [
      _REG,
      "Clean the house first; it is the custom to welcome Lakshmi into \"\n            \"a tidy home.",
      "Clean the house first — the classical instruction is that \"\n            \"Lakshmi enters where things are in order.",
-     _GLOBAL),
-    ("#1778: Govardhan Puja significance gets 'the lesson drawn classically' back",
-     _REG,
-     "and a lesson often drawn is where",
-     "and the lesson drawn classically is where",
      _GLOBAL),
     ("#1778: Holi significance loses 'levelling of age, rank and formality'",
      _REG,
