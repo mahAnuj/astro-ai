@@ -153,6 +153,19 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # ONE COPY, READ BY TWO JOBS. `scope` forces code=true when one of these
+  # differs from main, and the `Prompts changed?` step in `gates` -- which is
+  # gated on that code=true -- decides whether the eval runs. Two copies of this
+  # list would drift, and the drift is silent: the eval simply stops running.
+  # One entry per line, like TRUST_BOUNDARY in agent-merge.yml. Add a file when
+  # it starts rendering text into a system or user message; `routes/rashifal.py`
+  # only PASSES blocks through and is deliberately not listed.
+  PROMPT_SOURCES: |
+    src/astro_ai/prompts/
+    src/astro_ai/llm.py
+    src/astro_ai/knowledge_lookup.py
+
 jobs:
   # PARALLEL SINCE 2026-11-19 (owner: "there is no way to speed the gates?"). Until then one
   # job ran everything in sequence on one 4-core runner: measured median ~14 min per PR, 28-45
@@ -206,11 +219,30 @@ jobs:
           # code=false and skip the eval while gates went green (QA FAIL on
           # PR #1000). Written as if/else so a diff that cannot be computed
           # lands in the else -- full gates -- rather than in a skip.
-          if git diff --quiet origin/main...HEAD -- src/astro_ai/prompts/; then
+          # PROMPT_SOURCES, not `src/astro_ai/prompts/`. This forces code=true so
+          # the eval can run, and the eval's own step is gated on that code=true
+          # -- so a list here that is narrower than the one there means the eval
+          # never runs for the difference. Measured 2026-12-23: widening only
+          # the eval's step left a builder-only branch with a docs-only last
+          # commit reading code=false, which is #1000's defect one layer up.
+          # AN EMPTY LIST MEANS EVERYTHING, which is why this is explicit.
+          # `git diff -- ` with no pathspec diffs the whole tree, so an unset or
+          # empty PROMPT_SOURCES would quietly force the full gates and the
+          # ~45-minute eval onto every PR. Fail closed, loudly, and say so.
+          prompt_paths=()
+          while IFS= read -r p; do
+            if [ -n "$p" ]; then prompt_paths+=("$p"); fi
+          done <<< "${PROMPT_SOURCES:-}"
+          if [ ${#prompt_paths[@]} -eq 0 ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::PROMPT_SOURCES is empty; running the full gates rather than guessing"
+            exit 0
+          fi
+          if git diff --quiet origin/main...HEAD -- "${prompt_paths[@]}"; then
             :
           else
             echo "code=true" >> "$GITHUB_OUTPUT"
-            echo "-> a prompt differs from main: running the full gates and prompt evaluation"
+            echo "-> a prompt or a message builder differs from main: running the full gates and prompt evaluation"
             exit 0
           fi
           base="${{ github.event.pull_request.base.sha }}"
@@ -698,15 +730,6 @@ jobs:
       - name: Prompts changed?
         id: prompts
         if: needs.scope.outputs.code == 'true'
-        env:
-          # One entry per line, like TRUST_BOUNDARY in agent-merge.yml. Add a
-          # file here when it starts rendering text into a system or user
-          # message; `routes/rashifal.py` only PASSES blocks through and is
-          # deliberately not listed.
-          PROMPT_SOURCES: |
-            src/astro_ai/prompts/
-            src/astro_ai/llm.py
-            src/astro_ai/knowledge_lookup.py
         run: |
           set -uo pipefail
           # if/then, NOT `[ -n "$p" ] && paths+=(...)`. GitHub runs `run:` under
@@ -718,7 +741,15 @@ jobs:
           paths=()
           while IFS= read -r p; do
             if [ -n "$p" ]; then paths+=("$p"); fi
-          done <<< "$PROMPT_SOURCES"
+          done <<< "${PROMPT_SOURCES:-}"
+          # Same reason as the scope step: `git diff -- ` with no pathspec is
+          # the whole tree, so an empty list would read as "everything changed"
+          # and run the eval on every PR.
+          if [ ${#paths[@]} -eq 0 ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::PROMPT_SOURCES is empty; evaluating rather than guessing"
+            exit 0
+          fi
           if git diff --quiet origin/main...HEAD -- "${paths[@]}"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "no prompt, message builder or knowledge renderer changed"

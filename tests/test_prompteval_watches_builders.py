@@ -39,8 +39,41 @@ def _step():
     return found[0]
 
 
+WF_DOC = yaml.safe_load(WF.read_text(encoding="utf-8"))
 STEP = _step()
-SOURCES = [l.strip() for l in STEP["env"]["PROMPT_SOURCES"].splitlines() if l.strip()]
+SOURCES = [l.strip() for l in WF_DOC["env"]["PROMPT_SOURCES"].splitlines() if l.strip()]
+
+
+def test_one_list_serves_both_the_scope_gate_and_the_eval_gate():
+    """TWO JOBS, ONE COPY, and the reason it must stay that way.
+
+    `scope` forces `code=true` when one of these differs from main. The
+    `Prompts changed?` step is gated on that same `code=true`. So a list in one
+    place narrower than the list in the other means the eval never runs for the
+    difference — and nothing reports it, because both jobs go green.
+
+    Measured 2026-12-23: widening only the eval's step left a builder-only
+    branch whose last commit was docs-only reading `code=false`, which is
+    #1000's defect one layer up. The list therefore lives at workflow level and
+    both steps read `$PROMPT_SOURCES`; this test pins that neither has gone back
+    to a literal path.
+    """
+    # Selected by `prompt_paths`, the array this check builds — not by
+    # "code=true", which several steps in `scope` write, and which picked the
+    # summary step when this test was first written.
+    scope_run = next(s["run"] for s in WF_DOC["jobs"]["scope"]["steps"]
+                     if "prompt_paths" in s.get("run", ""))
+    # `PROMPT_SOURCES`, not `$PROMPT_SOURCES`: both steps read it as
+    # `"${PROMPT_SOURCES:-}"`, which does not contain the bare `$NAME` form.
+    assert "PROMPT_SOURCES" in scope_run, (
+        "the scope step hard-codes its paths again; it gates the eval's own "
+        "step, so a narrower list here silently disables the eval"
+    )
+    assert "src/astro_ai/prompts/; then" not in scope_run
+    assert "PROMPT_SOURCES" in STEP["run"]
+    assert "env" not in STEP or "PROMPT_SOURCES" not in (STEP.get("env") or {}), (
+        "a second copy of the list on the step would drift from the workflow one"
+    )
 
 
 def test_the_prompt_files_are_still_watched():
@@ -81,7 +114,7 @@ def _run(diff_rc: int, tmp_path) -> tuple[str, str]:
         ["bash", "-c", STEP["run"]],
         capture_output=True, text=True,
         env={"PATH": f"{bin_dir}:/usr/bin:/bin",
-             "PROMPT_SOURCES": STEP["env"]["PROMPT_SOURCES"],
+             "PROMPT_SOURCES": WF_DOC["env"]["PROMPT_SOURCES"],
              "GITHUB_OUTPUT": str(out)},
     )
     assert p.returncode == 0, p.stderr

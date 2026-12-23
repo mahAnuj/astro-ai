@@ -311,7 +311,12 @@ def test_a_dispatched_run_evaluates_a_changed_prompt(tmp_path):
     assert _holds(prompts["if"], ctx), (
         f"`Prompts changed?` does not run on workflow_dispatch (if: {prompts['if']}), so a "
         "#322 rescue-net run of pr-gates skips the eval and reports green")
-    assert _bash(prompts["run"], repo, env, prompts.get("env")).get("changed") == "true"
+    # The step's own `env:` AND the workflow-level one. PROMPT_SOURCES moved to
+    # workflow level on 2026-12-23 so `scope` and this step read one copy;
+    # taking both here means a future step with its own block still works.
+    wf_env = yaml.safe_load(WF.read_text())
+    step_env = {**(wf_env.get("env") or {}), **(prompts.get("env") or {})}
+    assert _bash(prompts["run"], repo, env, step_env).get("changed") == "true"
     for name in ("Install Claude Code and prompteval", "Capture the eval datasets at this commit",
                  "Evaluate the changed prompts"):
         assert _holds(_step(name)["if"], {"steps.prompts.outputs.changed": "true"}), name
