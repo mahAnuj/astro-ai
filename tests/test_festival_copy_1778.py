@@ -14,7 +14,8 @@ not scanned for "classical" (the `rule` text is date reckoning).
 
 govardhan-puja left the per-row tables in #2048 slice 32: its whole copy was replaced by the Drik attribution and a
 no-source line (tests/test_festival_copy_2048_govardhan.py pins it field by field), so the pins for the old wording
-("a lesson often drawn", "annakut", "sustenance comes from") have nothing left to find (same move as #2087).
+("a lesson often drawn", "annakut", "sustenance comes from") have nothing left to find (same move as #2087). The row-wide
+ban on "classical" below still covers it with NO exemption: the new significance says "numbered from the waxing fortnight".
 """
 from __future__ import annotations
 
@@ -33,9 +34,6 @@ _SLUGS = (
 
 # Standing rule: no row, any text field, claims a classical authority or a negative prescription.
 _GLOBAL_BANNED = ("classical", "no fast is", "prescribed")
-
-# Lowercase. The one allowed use of a banned word, keyed by slug (see the test below).
-_ALLOWED_CLASSICAL = {"govardhan-puja": "the classical table's numbering"}
 
 # Lowercase. Each is a pre-fix wording; scanned over note_en + note_hi + significance + observance + window.
 _NEEDLES = {
@@ -85,11 +83,6 @@ def test_no_festival_row_says_classical_or_prescribed():
     """Every row, not only the ten: the standing rule is that no card body or note borrows an authority."""
     for f in FESTIVALS:
         text = _all_text(f)
-        # #2048 slice 32: ONE phrase, in ONE row, is allowed. govardhan-puja's significance names "the classical table's
-        # numbering" because that is where Pratipada is the 1st of 30 tithis (vedic_reference.md Table 3, L2129); it
-        # borrows no authority for a custom. Exactly this phrase, nowhere else: tests/test_festival_copy_2048_govardhan.py
-        # pins that it is the row's only "classical".
-        text = text.replace(_ALLOWED_CLASSICAL.get(f.slug, "\0"), "")
         for needle in _GLOBAL_BANNED:
             assert needle not in text, (f.slug, needle)
 

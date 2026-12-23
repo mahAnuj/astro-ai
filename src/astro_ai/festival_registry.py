@@ -1086,7 +1086,7 @@ _DECLARED: tuple[Festival, ...] = (
         observance_window="Pratipada tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
             "Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis "
-            "in the classical table's numbering, and the tithi after Amavasya. A tithi can begin "
+            "when a lunar month is numbered from the waxing fortnight, and the tithi after Amavasya. A tithi can begin "
             "partway through one civil day and end partway through the next, so the day listed "
             "here and the day on which the tithi is running at sunrise need not be the same. "
             "We cite no source for the customs of this day, so "

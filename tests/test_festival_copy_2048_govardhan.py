@@ -9,7 +9,7 @@ knowledge/*.md: 0 hits for Govardhan, Annakut, Bali, Gujarat and Kartik; Pratipa
 of tithi names). "The day after Diwali" was also false in 2026: Drik lists Diwali on 2026-11-08 and Govardhan Puja on 2026-11-10.
 data/ was absent, so every absence is against the 11 knowledge/*.md files only.
 
-The row now says what Drik Panchang (New Delhi) lists, one sentence about the tithi in the classical table's numbering and the sunrise
+The row now says what Drik Panchang (New Delhi) lists, one sentence about the tithi's place in the numbering of the lunar month and the sunrise
 convention, and says outright that no observance source is cited. The registry dates are unchanged (Drik's). This site's sunrise rule
 gives the same day in 2026 and 2027 and a DIFFERENT one in 2028 (Pratipada has no sunrise that year); which reckoning the site follows
 is a product call, not made here (docs/decisions/2026-12-23-2048-govardhan-puja-2027.md).
@@ -43,8 +43,8 @@ _NEW = {
     "rule": "Kartika Shukla Pratipada, as listed by Drik Panchang (New Delhi)",
     "observance_window": "Pratipada tithi, as listed by Drik Panchang (New Delhi)",
     "significance": (
-        "Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis in the classical table's numbering, "
-        "and the tithi after Amavasya. A tithi can begin partway through one civil day and end partway through the next, so the "
+        "Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis when a lunar month is numbered "
+        "from the waxing fortnight, and the tithi after Amavasya. A tithi can begin partway through one civil day and end partway through the next, so the "
         "day listed here and the day on which the tithi is running at sunrise need not be the same. We cite no source for the "
         "customs of this day, so this card gives none."
     ),
@@ -63,9 +63,9 @@ _OLD = {
 }
 _TEXT_FIELDS = ("note_en", "note_hi", "rule", "observance_window", "significance", "observance")
 
-# The one allowed "classical": the significance names the classical table because that is where Pratipada is the 1st of 30 tithis
-# (vedic_reference.md Table 3, L2129; numbering L2114-2121). It borrows no authority for a custom.
-_ALLOWED = "the classical table's numbering"
+# The standing rule of tests/test_festival_copy_1778.py is that NO registry row says "classical". The numbering sentence was first
+# drafted "the classical table's numbering" and reworded to "numbered from the waxing fortnight" so that rule is not narrowed; the PAGE
+# (templates/learn/govardhan-puja-2027.html) keeps its auditor-approved "classical table" sentences, this registry row does not.
 
 # Lowercase English. name_en is exempt ('Govardhan Puja' is the festival's name). Short tokens that sit inside longer innocent words
 # are word-bounded; the rest are substrings.
@@ -89,7 +89,7 @@ def _en_fields(f):
 
 
 def _banned_en_hits(text):
-    low = text.lower().replace(_ALLOWED, "")
+    low = text.lower()
     hits = [w for w in _BANNED_EN_SUBSTR if w in low]
     hits += [w for w in _BANNED_EN_WORD if re.search(rf"\b{w}\b", low)]
     if "classical" in low:
@@ -121,14 +121,14 @@ def test_no_banned_phrase_survives_in_any_user_facing_field():
         assert needle not in f.note_hi, needle
 
 
-def test_the_only_classical_is_the_classical_tables_numbering():
-    """tests/test_festival_copy_1778.py exempts exactly this phrase from its row-wide ban on "classical"; if the row gained a second
-    use (a classical rule, a classical instruction) it would be hidden by that exemption, so it is pinned here."""
+def test_no_field_of_the_row_says_classical():
+    """The standing rule (tests/test_festival_copy_1778.py scans every row, with no exemption) is that no registry row claims a
+    classical authority. That test does not read `rule`, so the row's own test reads every field, rule and window included, and the
+    numbering sentence is pinned to its reworded form."""
     f = _row()
-    body = _en_fields(f) + " " + f.note_hi
-    assert body.lower().count("classical") == 1
-    assert f.significance.count(_ALLOWED) == 1
-    assert _ALLOWED not in (f.note_en + f.rule + f.observance_window + f.observance)
+    for field in ("name_en", "name_hi", "note_en", "note_hi", "rule", "observance_window", "significance", "observance"):
+        assert "classical" not in getattr(f, field).lower(), field
+    assert "numbered from the waxing fortnight" in f.significance
 
 
 def test_the_ban_list_is_not_vacuous_it_catches_the_old_copy():
@@ -137,10 +137,11 @@ def test_the_ban_list_is_not_vacuous_it_catches_the_old_copy():
     assert {"diwali", "day after", "after diwali"} <= set(_banned_en_hits(_OLD["significance_head"]))
     assert {"cowdung", "hill"} <= set(_banned_en_hits(_OLD["observance_head"]))
     assert [n for n in _BANNED_HI if n in _OLD["note_hi"]] == ["गोवर्धन", "अन्नकूट", "कृष्ण", "गाय", "पर्वत"]
-    # Controls: the new copy trips none; the word-bounded tokens do not fire inside innocent words; a second "classical" does.
+    # Controls: the new copy trips none; the word-bounded tokens do not fire inside innocent words; "classical" in any form does.
     assert _banned_en_hits(_NEW["note_en"] + " " + _NEW["significance"]) == []
     assert _banned_en_hits("a boiling kettle, a cowled monk and a chilly amount") == []
     assert _banned_en_hits("the classical instruction is") == ["classical"]
+    assert _banned_en_hits("the classical table's numbering") == ["classical"]
     assert _banned_en_hits("a hill of cattle") == ["cattle", "hill"]
 
 

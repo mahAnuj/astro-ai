@@ -8,6 +8,8 @@ festivals templates that print the copy to the visitor.
 The Govardhan row of 2026_12_11_1778_festival_copy_slice3.py ('a lesson often drawn') moved here: that anchor no longer exists once
 the significance is replaced. The row's closing literal is `"this card gives none."` on its own line (as Narak's row wraps), so the
 2026_12_11_1779_festival_copy_slice4.py anchor on `"so this card gives none."` still matches the Mahalaya row only.
+The significance's numbering sentence reads "numbered from the waxing fortnight", not "the classical table's numbering": the standing rule
+of tests/test_festival_copy_1778.py (no row says "classical") is not narrowed, and two rows restore the old wording against it.
 Every anchor below is pinned to text only the govardhan row carries; `observance=` is shared by several rows, so its anchor runs on
 into the bhai-dooj row that follows."""
 
@@ -20,7 +22,8 @@ _T = "tests/test_festival_copy_2048_govardhan.py"
 _COPY = "test_the_row_carries_the_exact_new_english_copy"
 _HI = "test_the_hindi_note_is_exact_devanagari_attributed_and_ends_in_a_danda"
 _BANNED = "test_no_banned_phrase_survives_in_any_user_facing_field"
-_CLASSICAL = "test_the_only_classical_is_the_classical_tables_numbering"
+_CLASSICAL = "test_no_field_of_the_row_says_classical"
+_STANDING = "test_no_festival_row_says_classical_or_prescribed"
 _RULE = "test_the_rule_names_neither_purnima_nor_amavasya"
 _ECHO = "test_the_note_does_not_open_with_the_festival_name"
 _FROZEN = "test_the_name_dates_and_priority_are_unchanged"
@@ -37,7 +40,7 @@ _RULE_LINE = 'rule="Kartika Shukla Pratipada, as listed by Drik Panchang (New De
 _WIN = 'observance_window="Pratipada tithi, as listed by Drik Panchang (New Delhi)",'
 _SIG_HEAD = (
     '"Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis "\n'
-    '            "in the classical table\'s numbering, and the tithi after Amavasya. A tithi can begin "\n'
+    '            "when a lunar month is numbered from the waxing fortnight, and the tithi after Amavasya. A tithi can begin "\n'
 )
 _SIG_DIFF = '"here and the day on which the tithi is running at sunrise need not be the same. "\n'
 _SIG_NO_SOURCE = (
@@ -145,14 +148,26 @@ MUTATIONS = [
      _REG,
      _SIG_HEAD,
      '"Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis "\n'
-     '            "in the classical table\'s numbering. A tithi can begin "\n',
+     '            "when a lunar month is numbered from the waxing fortnight. A tithi can begin "\n',
      _COPY),
-    ("#2048: govardhan significance borrows a second 'classical' (a classical instruction) beside the table's numbering",
+    ("#2048: govardhan significance borrows a 'classical instruction' for Annakut beside the numbering",
      _REG,
      _SIG_HEAD,
      '"Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis "\n'
-     '            "in the classical table\'s numbering, and the tithi after Amavasya; the classical instruction is Annakut. A tithi can begin "\n',
+     '            "when a lunar month is numbered from the waxing fortnight, and the tithi after Amavasya; the classical instruction is Annakut. A tithi can begin "\n',
      _CLASSICAL),
+    ("#2048: govardhan significance goes back to 'the classical table's numbering' (the wording the standing rule of #1778 does not allow in a row)",
+     _REG,
+     _SIG_HEAD,
+     '"Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis "\n'
+     '            "in the classical table\'s numbering, and the tithi after Amavasya. A tithi can begin "\n',
+     _STANDING),
+    ("#2048: govardhan significance goes back to 'the classical table's numbering' (the row's own test names the reworded sentence)",
+     _REG,
+     _SIG_HEAD,
+     '"Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis "\n'
+     '            "in the classical table\'s numbering, and the tithi after Amavasya. A tithi can begin "\n',
+     _COPY),
     ("#2048: govardhan significance drops the sentence that the listed day and the sunrise day need not be the same",
      _REG,
      _SIG_DIFF,
