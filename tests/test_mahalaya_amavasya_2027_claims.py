@@ -918,11 +918,12 @@ def test_ma_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     # Appended after Pitru Paksha 2027 (the registry order the festivals card depends on): this page is the LAST article. The
     # stem "mahalaya-amavasya" is nothing else's prefix.
     assert [x.slug for x in ARTICLES if x.slug.startswith("mahalaya")] == [SLUG]
-    assert ARTICLES[-1].slug == "karva-chauth-2027"  # slice 29; the comment above predates slices 28 and 29
-    assert ARTICLES[-2].slug == "sharad-purnima-2027" and ARTICLES[-3] is a and ARTICLES[-4].slug == "pitru-paksha-2027"
-    assert ARTICLES[-5].slug == "anant-chaturdashi-2027" and ARTICLES[-6].slug == "rishi-panchami-2027"
-    assert ARTICLES[-7].slug == "hartalika-teej-2027"
-    assert len(ARTICLES) == 108
+    assert ARTICLES[-1].slug == "dhanteras-2027"  # slice 30; the pins below shifted by one
+    assert ARTICLES[-2].slug == "karva-chauth-2027"  # slice 29; the comment above predates slices 28 and 29
+    assert ARTICLES[-3].slug == "sharad-purnima-2027" and ARTICLES[-4] is a and ARTICLES[-5].slug == "pitru-paksha-2027"
+    assert ARTICLES[-6].slug == "anant-chaturdashi-2027" and ARTICLES[-7].slug == "rishi-panchami-2027"
+    assert ARTICLES[-8].slug == "hartalika-teej-2027"
+    assert len(ARTICLES) == 109
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "mahalaya-amavasya")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")

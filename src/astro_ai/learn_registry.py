@@ -4157,7 +4157,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/karva-chauth-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027"),
+        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027"),
         faqs=(
             {
                 "q": "When is Karva Chauth in 2027?",
@@ -4170,6 +4170,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It does not describe what is kept on this day, who keeps it, or how it relates to any other day. It does not say which hours of any day suit any rite, and it does not say which of the two days to keep. This site has no sourced statement of any of these. The Monday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Tuesday, and the start and end of the Chaturthi, are this site's own computation.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="dhanteras-2027",
+        title="Dhanteras 2027: Date and How the Day Is Reckoned",
+        summary="Drik Panchang (New Delhi) lists Dhanteras on Wednesday, 27 October 2027; this site's own sunrise rule for New Delhi gives the same day. This page states the date and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Dhanteras 2027: Wednesday, 27 October",
+        seo_description="Dhanteras 2027: Drik Panchang lists Wednesday, 27 October, and the sunrise rule in New Delhi gives the same day. How the day is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/dhanteras-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027"),
+        faqs=(
+            {
+                "q": "When is Dhanteras in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Dhanteras on Wednesday, 27 October 2027, in Kartika, Krishna Trayodashi. This site's own sunrise rule, applied for New Delhi, gives the same day.",
+            },
+            {
+                "q": "Why is Dhanteras 2027 on a Wednesday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Tuesday's sunrise is Krishna Dwadashi, the twelfth tithi of the waning fortnight, and at Wednesday's sunrise it is Krishna Trayodashi, the thirteenth. This site's ephemeris reads the Trayodashi as beginning in the small hours of Wednesday, a little after midnight and well before Wednesday's sunrise in New Delhi, and ending late on Wednesday evening, after Wednesday's sunset, so it lasts a little under 22 hours (computed here, not taken from Drik Panchang). The Trayodashi begins and ends on Wednesday, so Wednesday's is the only sunrise inside it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Wednesday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Wednesday, and the start and end of the Trayodashi, are this site's own computation.",
             },
         ),
         llm_summary="",

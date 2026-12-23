@@ -1041,7 +1041,8 @@ def test_kc_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     # The related cards are the registry's own, each a page that exists, and NOT the older karva-chauth-2026 page (its copy is
     # unsourced rite copy), NOT Navratri, NOT a puja or a Lakshmi page.
-    assert a.related == ("sharad-purnima-2027", "diwali-2027", "dussehra-2027")
+    # dhanteras-2027 is the fourth card since slice 30 (the inbound edge to the next 2027 page; the template is not edited).
+    assert a.related == ("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert not [s for s in a.related if s == "karva-chauth-2026" or s.startswith("navratri") or "lakshmi" in s or "puja" in s]
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
@@ -1049,9 +1050,10 @@ def test_kc_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     # stem "karva-chauth" is also the prefix of the older karva-chauth-2026 page, which comes BEFORE this one.
     slugs = [x.slug for x in ARTICLES if x.slug.startswith("karva-chauth")]
     assert slugs == ["karva-chauth-2026", SLUG]
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "sharad-purnima-2027" and ARTICLES[-3].slug == "mahalaya-amavasya-2027"
-    assert ARTICLES[-4].slug == "pitru-paksha-2027" and ARTICLES[-5].slug == "anant-chaturdashi-2027"
-    assert len(ARTICLES) == 108
+    assert ARTICLES[-1].slug == "dhanteras-2027"  # slice 30; the pins below shifted by one
+    assert ARTICLES[-2] is a and ARTICLES[-3].slug == "sharad-purnima-2027" and ARTICLES[-4].slug == "mahalaya-amavasya-2027"
+    assert ARTICLES[-5].slug == "pitru-paksha-2027" and ARTICLES[-6].slug == "anant-chaturdashi-2027"
+    assert len(ARTICLES) == 109
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "karva-chauth")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
@@ -1201,10 +1203,13 @@ def test_kc_sharad_links_here_the_edge_reaches_the_sitemap_the_index_and_the_car
     sp_body = re.sub(r"\{#.*?#\}", "", sp_src, flags=re.S).lower()
     for word in ("karva", "karwa", "kartika", "chaturthi", "tritiya"):
         assert word not in sp_body and word not in host_text, word
-    # This page links to Sharad Purnima, Diwali and Dussehra as related cards, once each, and not to the older 2026 page.
+    # This page links to Sharad Purnima, Diwali, Dussehra and (slice 30) Dhanteras as related cards, once each, and not to the
+    # older 2026 page. The Dhanteras card renders OUTSIDE the <article>, so this page's own body still never names Dhanteras
+    # (the banned-classes test reads the <article> and this template's SOURCE, neither edited by slice 30).
     page = _page(client)
-    for slug in ("sharad-purnima-2027", "diwali-2027", "dussehra-2027"):
+    for slug in ("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027"):
         assert page.count(f'href="/learn/{slug}/"') == 1, slug
+    assert "dhanteras" not in _article_element(page).lower() and "dhanteras" not in _template_nocomment().lower()
     assert 'href="/learn/karva-chauth-2026/"' not in page and "karva-chauth-2026" not in page
     r = client.get("/sitemap.xml")
     assert r.status_code == 200 and r.text.count(f"/learn/{SLUG}/</loc>") == 1
