@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T22:46:07Z",
+ "generated_at": "2026-12-23T01:37:36Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -340,6 +340,13 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1066#issuecomment-7759440511"
   },
   {
+   "number": 1067,
+   "verdict": "MET",
+   "headline": "MET on the GA4 half; the headless full-load half is not measurable",
+   "at": "2026-12-23T01:28:38Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1067#issuecomment-7974953870"
+  },
+  {
    "number": 1068,
    "verdict": "OTHER",
    "headline": "ratio not computable this run",
@@ -408,6 +415,13 @@
    "headline": "MET",
    "at": "2026-11-26T03:47:12Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1115#issuecomment-7182022124"
+  },
+  {
+   "number": 1175,
+   "verdict": "OTHER",
+   "headline": "NO MEASURABLE EFFECT on the readable proxy; structural half already closed on production evidence",
+   "at": "2026-12-23T01:28:39Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1175#issuecomment-7974954271"
   },
   {
    "number": 1208,
@@ -684,8 +698,8 @@
   }
  ],
  "outcome_counts": {
-  "MET": 19,
-  "OTHER": 3,
+  "MET": 20,
+  "OTHER": 4,
   "MISS": 13,
   "PENDING": 20,
   "INCONCLUSIVE": 2,
