@@ -349,7 +349,11 @@ jobs:
       - name: Note when the QA round began
         id: qa-start
         if: github.event.inputs.pr != ''
-        run: echo "since=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "since=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          # qa_verdict.sh lists the verdict comments it posts here; the relay
+          # takes only these, so a PASS from another runner is never relayed.
+          echo "QA_VERDICT_LOG=$RUNNER_TEMP/qa-verdicts.log" >> "$GITHUB_ENV"
 
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         with:
@@ -501,7 +505,7 @@ jobs:
           PR: ${{ github.event.inputs.pr }}
           SINCE: ${{ steps.qa-start.outputs.since }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python3 scripts/relay_qa_pass.py --since "$SINCE" --pr "$PR" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python3 scripts/relay_qa_pass.py --since "$SINCE" --verdict-log "$QA_VERDICT_LOG" --pr "$PR" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Push the branch and open the PR
         if: always()

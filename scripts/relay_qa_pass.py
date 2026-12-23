@@ -28,6 +28,10 @@ WHAT IT RELAYS, AND WHAT IT REFUSES
     the PR's CURRENT full head SHA (qa_verdict.sh always writes the full SHA);
   * only one created at or after `--since`, the moment this run's review began,
     so a verdict some other session left earlier is never re-stamped;
+  * only one whose URL qa_verdict.sh wrote to `--verdict-log`, a file on THIS
+    runner (QA_VERDICT_LOG). A writer cycle on another runner posting a PASS on
+    the same PR in the same minutes cannot add to it, so its PASS is never
+    laundered into the independent one (QA FAIL on #2113);
   * never twice for the same head (idempotent);
   * never a FAIL -- a FAIL blocks, and every reader already accepts it from
     `claude[bot]`.
@@ -39,7 +43,7 @@ the fallback token so the PR never loses it; agent-merge's sweep and
 detect_stalls.py's `mergeable-but-open` arm then pick the PR up later.
 
 Usage:
-  relay_qa_pass.py --since <ISO-8601 UTC> (--pr <n> | --all-open)
+  relay_qa_pass.py --since <ISO-8601 UTC> --verdict-log <file> (--pr <n> | --all-open)
 
 Env: GH_REPO; GH_TOKEN (the publisher App token, required); FALLBACK_GH_TOKEN
 (github.token, used only to restore a label); RUN_URL (optional, cited).
@@ -85,7 +89,7 @@ def _names_head(comment: dict, head: str) -> bool:
     return bool(m) and m.group(1) == head
 
 
-def decide(gh: Runner, repo: str, pr: int, since: str) -> dict:
+def decide(gh: Runner, repo: str, pr: int, since: str, mine: set[str]) -> dict:
     """What to do for one PR. Pure apart from the reads, so tests drive it."""
     data = json.loads(gh(["api", f"repos/{repo}/pulls/{pr}"], None))
     if data.get("state") != "open":
@@ -109,6 +113,10 @@ def decide(gh: Runner, repo: str, pr: int, since: str) -> dict:
     if not fresh:
         return {"action": "none",
                 "why": f"#{pr}: no {SOURCE} PASS naming {head[:7]} since {since}"}
+    fresh = [c for c in fresh if (c.get("html_url") or "") in mine]
+    if not fresh:
+        return {"action": "none",
+                "why": f"#{pr}: a {SOURCE} PASS names {head[:7]}, but not one this run's review wrote"}
     src = fresh[-1]
     return {"action": "relay", "pr": pr, "head": head, "line": _first_line(src.get("body")),
             "source_url": src.get("html_url") or "",
@@ -144,6 +152,7 @@ def relay(gh: Runner, repo: str, d: dict, run_url: str, fallback: str | None) ->
 def main(argv: list[str], gh: Runner = run_gh) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--since", required=True)
+    ap.add_argument("--verdict-log", required=True)
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--pr", type=int)
     g.add_argument("--all-open", action="store_true")
@@ -161,11 +170,19 @@ def main(argv: list[str], gh: Runner = run_gh) -> int:
                                     "--jq", ".[].number"], None).split()]
     else:
         prs = [a.pr]
+    try:
+        with open(a.verdict_log, encoding="utf-8") as fh:
+            mine = {ln.strip() for ln in fh if ln.strip().startswith("https://")}
+    except OSError:
+        mine = set()
+    if not mine:
+        print("this run's review recorded no verdict comment; nothing to relay")
+        return 0
     fallback = os.environ.get("FALLBACK_GH_TOKEN") or None
     run_url = os.environ.get("RUN_URL", "")
     for pr in prs:
         try:
-            d = decide(gh, repo, pr, a.since)
+            d = decide(gh, repo, pr, a.since, mine)
             if d["action"] == "relay":
                 for n in relay(gh, repo, d, run_url, fallback):
                     print(n)

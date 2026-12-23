@@ -19,7 +19,7 @@ MUTATIONS = [
      "test_a_PASS_comment_from_a_stranger_does_not_count_as_binding"),
     ("queue: the owner's PASS no longer binds the head (a top-level session's verdict)",
      "scripts/cycle_queue.py",
-     '    trusted = {"claude[bot]", repo.split("/")[0]}',
-     '    trusted = {"claude[bot]"}',
+     '    trusted = {"shubhagya-publisher[bot]", repo.split("/")[0]}',
+     '    trusted = {"shubhagya-publisher[bot]"}',
      "test_a_PASS_comment_from_the_repo_owner_binds_the_head"),
 ]

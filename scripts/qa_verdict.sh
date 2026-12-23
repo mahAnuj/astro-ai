@@ -356,7 +356,16 @@ if [ "$VERDICT" = PASS ]; then
 \`qa-fail\` from an earlier round is being cleared by this PASS on $clears: this round passed on \`$FULL\`. Recorded by \`scripts/qa_verdict.sh\`." ;;
   esac
 fi
-gh pr comment "$PR" --repo "$GH_REPO" --body "$body" || fail "pr comment"
+comment_url=$(gh pr comment "$PR" --repo "$GH_REPO" --body "$body") || fail "pr comment"
+[ -z "$comment_url" ] || printf '%s\n' "$comment_url"
+# THIS RUNNER'S OWN VERDICTS (2026-12-23). A workflow that relays an independent
+# round's PASS (scripts/relay_qa_pass.py) sets QA_VERDICT_LOG to a file on its
+# own runner, and relays only the comments listed there: a writer cycle on
+# another runner, posting a PASS on the same PR at the same time, cannot add to
+# it, so its PASS is never re-stamped as the independent one.
+if [ -n "${QA_VERDICT_LOG:-}" ] && [ -n "$comment_url" ]; then
+  printf '%s\n' "$comment_url" >> "$QA_VERDICT_LOG" || true
+fi
 
 # A draft cannot merge, and only a PASS earns the un-drafting. agent-cycle.md:
 # "A DRAFT CARRYING qa-fail STAYS A DRAFT" -- the draft is a gate somebody shut

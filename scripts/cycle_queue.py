@@ -427,10 +427,12 @@ def _mergeable_passed_pr(gh: Runner, repo: str, issue: int) -> int | None:
 
 
 def _pass_names_head(lines: str, repo: str, head: str) -> bool:
-    """True when a `QA: PASS` verdict from `claude[bot]` or the repo owner names
+    """True when a `QA: PASS` verdict from the publisher App or the repo owner names
     `head` on its first line -- the same test agent-merge's `QA verdict` step
-    applies before it will merge."""
-    trusted = {"claude[bot]", repo.split("/")[0]}
+    applies before it will merge. Not `claude[bot]` since 2026-12-23
+    (scripts/relay_qa_pass.py): a writer's in-cycle PASS must not drop the
+    independent round qa-on-green queued for the head."""
+    trusted = {"shubhagya-publisher[bot]", repo.split("/")[0]}
     for line in lines.splitlines():
         who, _, first = line.partition("\t")
         if who in trusted and head in first:

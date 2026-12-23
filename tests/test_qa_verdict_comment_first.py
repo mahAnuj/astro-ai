@@ -76,6 +76,7 @@ case "$verb" in
       done
     fi
     [ "${{GH_FAIL:-}}" = "$verb" ] && {{ echo "stub: $verb failing" >&2; exit 1; }}
+    [ "$verb" = "pr comment" ] && [ -n "${{GH_COMMENT_URL:-}}" ] && echo "$GH_COMMENT_URL"
     if [ "$verb" = "pr edit" ] && [ -n "${{GH_FAIL_NTH:-}}" ]; then
       n=$(grep -c '^pr edit' "$GH_LOG")
       [ "$n" = "$GH_FAIL_NTH" ] && {{ echo "stub: pr edit #$n failing" >&2; exit 1; }}
@@ -353,3 +354,22 @@ def test_an_uppercase_sha_naming_another_commit_is_written_lowercase(tmp_path):
     m = _VERDICT_LINE.match(first)
     assert m and m.group(2) == other, first
     assert HEAD not in body
+
+
+# ------------------------------------------------ this runner's verdict log
+
+def test_the_posted_comment_is_listed_in_QA_VERDICT_LOG(tmp_path):
+    """2026-12-23: scripts/relay_qa_pass.py relays only verdicts this runner wrote."""
+    log = tmp_path / "qa-verdicts.log"
+    r, _, _ = _run(tmp_path, "--sha", HEAD, env_extra={
+        "GH_COMMENT_URL": "https://github.com/owner/repo/pull/536#issuecomment-1",
+        "QA_VERDICT_LOG": str(log)})
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert log.read_text() == "https://github.com/owner/repo/pull/536#issuecomment-1\n"
+
+
+def test_no_log_is_written_without_QA_VERDICT_LOG(tmp_path):
+    r, _, _ = _run(tmp_path, "--sha", HEAD, env_extra={
+        "GH_COMMENT_URL": "https://github.com/owner/repo/pull/536#issuecomment-1"})
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert not list(tmp_path.glob("*.log*")) or not (tmp_path / "qa-verdicts.log").exists()

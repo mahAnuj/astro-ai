@@ -21,10 +21,11 @@ REPO = "o/r"
 HEAD = "a" * 40
 OLD = "b" * 40
 SINCE = "2026-12-23T08:00:00Z"
+MINE = {"https://x/c/1"}   # the verdict URLs this runner's review wrote
 
 
-def verdict(sha=HEAD, who="claude[bot]", at="2026-12-23T08:30:00Z", word="PASS"):
-    return {"user": {"login": who}, "created_at": at, "html_url": "https://x/c/1",
+def verdict(sha=HEAD, who="claude[bot]", at="2026-12-23T08:30:00Z", word="PASS", url="https://x/c/1"):
+    return {"user": {"login": who}, "created_at": at, "html_url": url,
             "body": f"QA: {word} — verified at `{sha}`\nDetails."}
 
 
@@ -53,7 +54,7 @@ class Gh:
 
 def test_a_fresh_pass_on_the_head_is_relayed_with_its_first_line_verbatim():
     gh = Gh(comments=[verdict()])
-    d = rqp.decide(gh, REPO, 7, SINCE)
+    d = rqp.decide(gh, REPO, 7, SINCE, MINE)
     assert d["action"] == "relay"
     rqp.relay(gh, REPO, d, "https://run", "FB")
     comment = gh.writes()[0][0]
@@ -65,7 +66,7 @@ def test_a_fresh_pass_on_the_head_is_relayed_with_its_first_line_verbatim():
 
 def test_the_label_is_reapplied_to_start_agent_merge():
     gh = Gh(comments=[verdict()])
-    rqp.relay(gh, REPO, rqp.decide(gh, REPO, 7, SINCE), "", None)
+    rqp.relay(gh, REPO, rqp.decide(gh, REPO, 7, SINCE, MINE), "", None)
     edits = [a for a, _ in gh.writes() if a[:2] == ["pr", "edit"]]
     assert edits[0][-2:] == ["--remove-label", "qa-pass"]
     assert edits[1][-2:] == ["--add-label", "qa-pass"]
@@ -73,7 +74,7 @@ def test_the_label_is_reapplied_to_start_agent_merge():
 
 def test_a_failed_add_restores_the_label_with_the_fallback_token():
     gh = Gh(comments=[verdict()], add_fails_as_app=True)
-    notes = rqp.relay(gh, REPO, rqp.decide(gh, REPO, 7, SINCE), "", "FB")
+    notes = rqp.relay(gh, REPO, rqp.decide(gh, REPO, 7, SINCE, MINE), "", "FB")
     assert any("restored" in n for n in notes)
     assert (["pr", "edit", "7", "--repo", REPO, "--add-label", "qa-pass"], "FB") in gh.calls
 
@@ -86,24 +87,47 @@ def test_a_failed_add_restores_the_label_with_the_fallback_token():
     (verdict(word="FAIL"), "since"),                         # a FAIL is never relayed
 ])
 def test_nothing_else_is_relayed(c, why):
-    d = rqp.decide(Gh(comments=[c]), REPO, 7, SINCE)
+    d = rqp.decide(Gh(comments=[c]), REPO, 7, SINCE, MINE)
     assert d["action"] == "none" and why in d["why"]
 
 
 def test_it_never_relays_twice_for_one_head():
-    d = rqp.decide(Gh(comments=[verdict(), verdict(who=rqp.RELAYER)]), REPO, 7, SINCE)
+    d = rqp.decide(Gh(comments=[verdict(), verdict(who=rqp.RELAYER)]), REPO, 7, SINCE, MINE)
     assert d["action"] == "none" and "already" in d["why"]
 
 
 def test_no_label_reapplied_when_qa_fail_is_present():
     gh = Gh(comments=[verdict()], labels=("qa-pass", "qa-fail"))
-    rqp.relay(gh, REPO, rqp.decide(gh, REPO, 7, SINCE), "", None)
+    rqp.relay(gh, REPO, rqp.decide(gh, REPO, 7, SINCE, MINE), "", None)
     assert all(a[:2] != ["pr", "edit"] for a, _ in gh.writes())
 
 
-def test_bad_since_is_refused(monkeypatch):
+def test_a_pass_another_runner_wrote_is_never_relayed():
+    """QA FAIL on #2113: a writer cycle on another runner can post a claude[bot]
+    PASS on the same PR while this round runs. Only this runner's log counts."""
+    d = rqp.decide(Gh(comments=[verdict(url="https://x/c/99")]), REPO, 7, SINCE, MINE)
+    assert d["action"] == "none" and "not one this run's review wrote" in d["why"]
+
+
+def test_no_verdict_log_relays_nothing(monkeypatch, tmp_path):
     monkeypatch.setenv("GH_REPO", REPO)
-    assert rqp.main(["x", "--since", "yesterday", "--pr", "7"], Gh()) == 2
+    gh = Gh(comments=[verdict()])
+    assert rqp.main(["x", "--since", SINCE, "--verdict-log", str(tmp_path / "none"), "--pr", "7"], gh) == 0
+    assert gh.writes() == []
+
+
+def test_main_relays_a_logged_pass(monkeypatch, tmp_path):
+    monkeypatch.setenv("GH_REPO", REPO)
+    log = tmp_path / "qa-verdicts.log"
+    log.write_text("https://x/c/1\n")
+    gh = Gh(comments=[verdict()])
+    assert rqp.main(["x", "--since", SINCE, "--verdict-log", str(log), "--pr", "7"], gh) == 0
+    assert gh.writes()[0][0][:2] == ["pr", "comment"]
+
+
+def test_bad_since_is_refused(monkeypatch, tmp_path):
+    monkeypatch.setenv("GH_REPO", REPO)
+    assert rqp.main(["x", "--since", "yesterday", "--verdict-log", str(tmp_path / "l"), "--pr", "7"], Gh()) == 2
 
 
 # ------------------------------------------------------------------ wiring
@@ -144,3 +168,12 @@ def test_steward_relays_after_chief_and_before_the_clearance_is_carried():
     names = [s.get("name") or s.get("uses") for s in steps]
     agents = [i for i, s in enumerate(steps) if "claude-code-action" in str(s.get("uses"))]
     assert agents[-1] < names.index("Relay the cold QA review's PASS") < names.index("Carry out chief's clearance ruling")
+
+
+def test_the_verdict_log_is_set_only_where_an_independent_review_runs():
+    for wf, step in (("agent-work.yml", "Note when the QA round began"),
+                     ("agent-steward.yml", "Note when chief's step began")):
+        s = next(x for x in _steps(wf) if x.get("name") == step)
+        assert 'QA_VERDICT_LOG=$RUNNER_TEMP/qa-verdicts.log' in s["run"] and "GITHUB_ENV" in s["run"]
+    work = next(x for x in _steps("agent-work.yml") if x.get("name") == "Note when the QA round began")
+    assert "github.event.inputs.pr != ''" in work["if"]   # never for a writer cycle

@@ -3,11 +3,11 @@ into it. tests/test_qa_verdict_comment_first.py drives the real script against a
 logs its writes in order."""
 
 _S = "scripts/qa_verdict.sh"
-_COMMENT = 'gh pr comment "$PR" --repo "$GH_REPO" --body "$body" || fail "pr comment"'
+_COMMENT = 'comment_url=$(gh pr comment "$PR" --repo "$GH_REPO" --body "$body") || fail "pr comment"'
 
 MUTATIONS = [
     ("#1285 qa_verdict: a failed comment post is ignored and the labels are written anyway",
-     _S, '--body "$body" || fail "pr comment"', '--body "$body" || true',
+     _S, '--body "$body") || fail "pr comment"', '--body "$body") || true',
      "test_a_failed_comment_writes_no_label_and_exits_4"),
     ("#1285 qa_verdict: a label is written before the comment",
      _S, _COMMENT,
