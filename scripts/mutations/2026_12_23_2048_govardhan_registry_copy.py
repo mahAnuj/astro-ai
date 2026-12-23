@@ -11,7 +11,8 @@ here: the old anchor no longer exists once the significance is replaced. The row
 The significance's numbering sentence reads "numbered from the waxing fortnight", not "the classical table's numbering": the standing rule
 of tests/test_festival_copy_1778.py (no row says "classical") is not narrowed, and two rows restore the old wording against it.
 Every anchor below is pinned to text only the govardhan row carries; `observance=` is shared by several rows, so its anchor runs on
-into the bhai-dooj row that follows."""
+into the comment block that opens the bhai-dooj row (slice 33 put one there), and the significance tail anchors start at
+Govardhan's own "Amavasya. A tithi can begin" because the bhai-dooj row repeats the rest of that sentence word for word."""
 
 _REG = "src/astro_ai/festival_registry.py"
 _JSON = "tests/festival_dates_expected.json"
@@ -42,14 +43,25 @@ _SIG_HEAD = (
     '"Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis "\n'
     '            "when a lunar month is numbered from the waxing fortnight, and the tithi after Amavasya. A tithi can begin "\n'
 )
-_SIG_DIFF = '"here and the day on which the tithi is running at sunrise need not be the same. "\n'
+# The tail of the significance is shared word for word with the bhai-dooj row (slice 33), so these anchors start at the one
+# word that differs, Govardhan's "Amavasya. A tithi can begin", and run on from there.
+_SIG_PRE = (
+    'Amavasya. A tithi can begin "\n'
+    '            "partway through one civil day and end partway through the next, so the day listed "\n'
+    '            '
+)
+_SIG_HERE = '"here and the day on which the tithi is running at sunrise need not be the same. "\n'
+_SIG_DIFF = _SIG_PRE + _SIG_HERE
 _SIG_NO_SOURCE = (
-    '"We cite no source for the customs of this day, so "\n'
+    _SIG_PRE + _SIG_HERE +
+    '            "We cite no source for the customs of this day, so "\n'
     '            "this card gives none."\n'
 )
+# `observance=` is shared by several rows, so the anchor runs on into the comment block that opens the bhai-dooj row.
+_BD_OPEN = '    ),\n    # verified 2026-12-23 · Drik Panchang, New Delhi (geoname-id 1261481) — the monthly calendar\n    # page for October 2027 prints "Bhaiya Dooj'
 _OBS = (
     'observance="We cite no source for how this day is observed, so this card does not say.",\n'
-    '    ),\n    Festival(\n        slug="bhai-dooj",'
+    + _BD_OPEN
 )
 _DATES = 'dates={2026: "2026-11-10", 2027: "2027-10-30", 2028: "2028-10-18"},\n        rule="Kartika Shukla Pratipada'
 _NAME_HI = 'name_hi="गोवर्धन पूजा",'
@@ -171,28 +183,28 @@ MUTATIONS = [
     ("#2048: govardhan significance drops the sentence that the listed day and the sunrise day need not be the same",
      _REG,
      _SIG_DIFF,
-     '"here and the day on which the tithi is running at sunrise are the same. "\n',
+     _SIG_PRE + '"here and the day on which the tithi is running at sunrise are the same. "\n',
      _COPY),
     ("#2048: govardhan significance drops the 'we cite no source' sentence",
      _REG,
      _SIG_NO_SOURCE,
-     '"Annakut is offered."\n',
+     _SIG_PRE + _SIG_HERE + '            "Annakut is offered."\n',
      _BANNED),
     ("#2048: govardhan significance ends at the convention sentence (the no-source line deleted)",
      _REG,
      _SIG_NO_SOURCE,
-     '"Nothing more."\n',
+     _SIG_PRE + _SIG_HERE + '            "Nothing more."\n',
      _COPY),
     ("#2048: govardhan observance has the cowdung hill / parikrama / fifty-six dishes custom again",
      _REG,
      _OBS,
      'observance="A small hill of cowdung or earth is shaped in the courtyard and worshipped with parikrama; fifty-six dishes '
-     'are offered.",\n    ),\n    Festival(\n        slug="bhai-dooj",',
+     'are offered.",\n' + _BD_OPEN,
      _BANNED),
     ("#2048: govardhan observance says 'It is a day of feeding, not of fasting' (a negative prescription with no source)",
      _REG,
      _OBS,
-     'observance="It is a day of feeding, not of fasting.",\n    ),\n    Festival(\n        slug="bhai-dooj",',
+     'observance="It is a day of feeding, not of fasting.",\n' + _BD_OPEN,
      _COPY),
     ("#2048: govardhan 2028 date moves to the sunrise day 2028-10-19 (the product call, not made here)",
      _REG,

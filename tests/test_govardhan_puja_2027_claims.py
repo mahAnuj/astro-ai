@@ -1203,16 +1203,18 @@ def test_gv_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     # The related cards are the registry's own, each a page that exists, and NOT the older diwali-muhurat-2026 or karva-chauth-2026
     # pages (their copy is unsourced rite copy).
-    assert a.related == ("diwali-2027", "narak-chaturdashi-2027", "navratri-2027")
+    assert a.related == ("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027")  # 4th card: slice 33 inbound edge
     assert all(get_article(s) is not None for s in a.related)
     assert not [s for s in a.related if s in ("karva-chauth-2026", "diwali-muhurat-2026", "dhanteras-2027")]
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Narak Chaturdashi 2027 (the registry order the festivals card depends on): this page is the LAST article. The
+    # Appended after Narak Chaturdashi 2027 (the registry order the festivals card depends on): this page was the LAST article until
+    # Bhai Dooj 2027 (slice 33) was appended behind it, so it is the second-to-last. The
     # stem "govardhan-puja" is nothing else's prefix, so `learn_article_for` finds this page and no other.
     assert [x.slug for x in ARTICLES if x.slug.startswith("govardhan-puja")] == [SLUG]
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "narak-chaturdashi-2027" and ARTICLES[-3].slug == "dhanteras-2027"
-    assert ARTICLES[-4].slug == "karva-chauth-2027" and ARTICLES[-5].slug == "sharad-purnima-2027"
-    assert len(ARTICLES) == 111
+    assert ARTICLES[-1].slug == "bhai-dooj-2027"  # slice 33; every pin below shifted by one again
+    assert ARTICLES[-2] is a and ARTICLES[-3].slug == "narak-chaturdashi-2027" and ARTICLES[-4].slug == "dhanteras-2027"
+    assert ARTICLES[-5].slug == "karva-chauth-2027" and ARTICLES[-6].slug == "sharad-purnima-2027"
+    assert len(ARTICLES) == 112
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence (the page never repeats the card's
     # Drik-attributed note, its tithi sentence or its no-source lines, and none of the OLD copy survives anywhere).
     row = next(f for f in FESTIVALS if f.slug == "govardhan-puja")
@@ -1360,9 +1362,10 @@ def test_gv_narak_links_here_the_edge_reaches_the_sitemap_the_index_and_there_is
     # Narak's page still names Govardhan nowhere in its body (its own claims test pins the bans): the card renders outside <article>.
     host_text = _html.unescape(_squash(_article_element(host.text))).lower()
     assert "govardhan" not in host_text and "govardhan" not in _nocomment(nk_src).lower()
-    # This page links to Diwali, Narak Chaturdashi and Navratri 2027 as related cards, once each, and not to the older pages.
+    # This page links to Diwali, Narak Chaturdashi, Navratri and Bhai Dooj 2027 (the fourth card, slice 33) as related cards, once each,
+    # and not to the older pages. The Bhai Dooj card renders outside <article> (the body test above reads only the article element).
     page = _page(client)
-    for slug in ("diwali-2027", "narak-chaturdashi-2027", "navratri-2027"):
+    for slug in ("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027"):
         assert page.count(f'href="/learn/{slug}/"') == 1, slug
     assert "karva-chauth-2026" not in page and "diwali-muhurat-2026" not in page
     r = client.get("/sitemap.xml")
