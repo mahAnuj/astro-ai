@@ -67,7 +67,7 @@ def test_an_unread_chief_ruling_keeps_the_label():
     """#1286: non-numeric counted as zero, and the step then removed `chief-cleared` as stale."""
     run = next(s["run"] for s in _doc("agent-merge.yml")["jobs"]["merge"]["steps"] if s.get("id") == "boundary")
     # Since 2026-12-23 the count reads REST and a failed read sets `unreadable` itself.
-    assert "                ruled=unreadable\n" in run
+    assert "ruled=unreadable\n" in run
     keep = run.index("keeping the hold and the label")
     assert run.index("exit 0", keep) < run.index('--remove-label "chief-cleared"')
 
