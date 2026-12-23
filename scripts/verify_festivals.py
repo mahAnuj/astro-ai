@@ -382,7 +382,7 @@ EXPECTED_SHARED_DATES: dict[str, tuple[str, tuple[str, ...], str]] = {
     ),
     "2026-11-08": (
         "diwali", ("diwali", "narak-chaturdashi"),
-        "pre-dawn Chaturdashi and pradosh Amavasya on one Gregorian day; "
+        "Drik lists the Chaturdashi and the Amavasya on one Gregorian day; "
         "Diwali leads any night it falls on",
     ),
     "2027-01-15": (
@@ -401,7 +401,7 @@ EXPECTED_SHARED_DATES: dict[str, tuple[str, tuple[str, ...], str]] = {
     ),
     "2028-10-17": (
         "diwali", ("diwali", "narak-chaturdashi"),
-        "pre-dawn Chaturdashi and pradosh Amavasya on one Gregorian day; "
+        "Drik lists the Chaturdashi and the Amavasya on one Gregorian day; "
         "Diwali leads any night it falls on",
     ),
 }

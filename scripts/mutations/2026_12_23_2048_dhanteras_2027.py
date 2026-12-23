@@ -20,7 +20,8 @@ that slug instead (the same hand-over slices 17 to 30 made). This entry's `relat
 edge: it gained narak-chaturdashi-2027 as its fourth card, so the related rows carry it. Its FAQ 1 and FAQ 3 and the "lasts a
 little under 22 hours" sentence of its FAQ 2 are echoed by the Narak entry's, so those anchors reach into the part that names
 THIS festival's weekday (the preflight needs each anchor to match exactly once). The festival_registry.py rows only mutate the
-sandbox copy; the slice does not edit that file (#1764 and the unsourced copy are a follow-up). The article count (110 since
+sandbox copy; the slice does not edit that file (the row's unsourced copy was rewritten to Drik's attribution by #2106, whose own
+rows are in 2026_12_23_2106_2122_dhanteras_narak_registry_copy.py). The article count (110 since
 slice 31) in tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. NO ComputedSource was added for this slice: the two sources agree, so the
 gate rows here only prove that adding a Trayodashi key, or dropping the festival name, turns the page's claims red."""
 
@@ -78,10 +79,10 @@ _HERO_T2 = '    <path d="M170 70L170 250"/>\n'
 _HERO_T3 = '    <path d="M270 70L270 250"/>\n'
 _HERO_BAR = '  <rect x="140" y="150" width="95" height="20" rx="10" ry="10" fill="#140F1C"/>'
 _REG_D = 'dates={2026: "2026-11-06", 2027: "2027-10-27", 2028: "2028-10-15"},'
-_REG_RULE = 'rule="Kartika Krishna Trayodashi (purnimanta)",'
-_REG_OBS = 'observance_window="pradosh (dusk)",'
+_REG_RULE = 'rule="Kartika Krishna Trayodashi (purnimanta), as listed by Drik Panchang (New Delhi)",'
+_REG_OBS = 'observance_window="Trayodashi tithi, as listed by Drik Panchang (New Delhi)",'
 _REG_NAME = 'name_en="Dhanteras (Dhantrayodashi)",\n        name_hi="धनतेरस (धनत्रयोदशी)",'
-_REG_NOTE = 'note_en="First day of the Diwali sequence — Dhanvantari\'s day.'
+_REG_NOTE = 'note_en="Listed by Drik Panchang (New Delhi): the Trayodashi (13th)'
 _KC_REL = 'related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027"),'
 _DH_TAIL = ('        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n'
             '        slug="narak-chaturdashi-2027"')
@@ -356,8 +357,8 @@ MUTATIONS = [
     ("#2048 dhanteras-2027: the festival registry row's slug no longer matches the article", _FR,
          '        slug="dhanteras",\n        name_en="Dhanteras (Dhantrayodashi)",',
          '        slug="dhan-teras",\n        name_en="Dhanteras (Dhantrayodashi)",', _INB),
-    ("#2048 dhanteras-2027: the festival registry row's note_en loses Dhanvantari (the panchang box ships it)", _FR, _REG_NOTE,
-         'note_en="First day of the Diwali sequence — the day.', _PAN),
+    ("#2048 dhanteras-2027: the festival registry row's note_en loses the Drik attribution (the panchang box ships it)", _FR, _REG_NOTE,
+         'note_en="The Trayodashi (13th)', _PAN),
     ("#2048 dhanteras-2027: the festival registry row's note_en is rewritten (the registry copy ships as written)", _FR, _REG_NOTE,
          'note_en="Dhanteras (Dhantrayodashi) is on this day.', _HYG),
     ("#2048 dhanteras-2027: the card lookup requires another year", _FR, '    prefix = fest.slug + "-"\n',

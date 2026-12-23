@@ -984,43 +984,28 @@ _DECLARED: tuple[Festival, ...] = (
         ),
     ),
     # verified 2026-08-07 · Drik Panchang, New Delhi — year calendar page and monthly
-    # calendar page, both "Dhanteras", Kartika Krishna Trayodashi. Confirmed
-    # independently (pyswisseph) against the pradosh window rather than sunrise,
-    # which is the rule that actually places this day: in 2028 Trayodashi does not
-    # begin until 19:20 IST on 15 Oct, so sunrise that morning is still Dwadashi
-    # (Drik prints Govatsa Dwadashi there) and only the pradosh test puts Dhanteras
-    # on the 15th rather than the 16th — on the 16th Trayodashi has already ended
-    # at 15:50, before pradosh opens.
+    # calendar page, both "Dhanteras", Kartika Krishna Trayodashi. Drik's dates kept
+    # for all three years; this site's own sunrise reckoning (vedic_reference.md
+    # L2374-2386) places 2026 and 2028 one day later, and which reckoning the site
+    # follows is a product call, not made here. The copy attributes the date to Drik
+    # and cites no custom; see
+    # docs/decisions/2026-12-23-2106-2122-dhanteras-narak-registry-copy-drik-convention.md.
     Festival(
         slug="dhanteras",
         name_en="Dhanteras (Dhantrayodashi)",
         name_hi="धनतेरस (धनत्रयोदशी)",
-        note_en="First day of the Diwali sequence — Dhanvantari's day. Buy metal, light the yama deepam, and do Kubera-Lakshmi puja at pradosh.",
-        note_hi="दीपावली पर्व का प्रथम दिन — धन्वन्तरि जयन्ती। धातु खरीदें, यम दीपक जलाएँ, प्रदोष काल में कुबेर-लक्ष्मी पूजन करें।",
+        note_en="Listed by Drik Panchang (New Delhi): the Trayodashi (13th) tithi of the Krishna paksha.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की त्रयोदशी तिथि।",
         dates={2026: "2026-11-06", 2027: "2027-10-27", 2028: "2028-10-15"},
-        rule="Kartika Krishna Trayodashi (purnimanta)",
-        observance_window="pradosh (dusk)",
+        rule="Kartika Krishna Trayodashi (purnimanta), as listed by Drik Panchang (New Delhi)",
+        observance_window="Trayodashi tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "Dhanteras opens the five days of Diwali on the thirteenth tithi of Kartika's "
-            "waning fortnight. It is Dhanvantari Jayanti — the physician of the gods rose "
-            "from the churning of the ocean on this tithi carrying the pot of amrita — so "
-            "the day belongs as much to health as to wealth, and Ayurveda keeps it as its "
-            "own. The dhan of the name is Dhanvantari before it is money, though the "
-            "mercantile reading has long since become the popular one. Because the day is "
-            "fixed at pradosh rather than at sunrise, the almanac will sometimes place it on "
-            "a morning that still belongs to the previous tithi; that is the rule working "
-            "correctly, not a slip."
+            "Trayodashi is the thirteenth tithi, the 28th of the lunar month, in the waning "
+            "Krishna paksha. A tithi can begin partway through one civil day and end partway "
+            "through the next, so the day listed here and the day the tithi is at sunrise can "
+            "differ by one. We cite no source for the customs of this day, so this card gives none."
         ),
-        observance=(
-            "Buying metal is the day's best-known custom — gold or silver if the household "
-            "can, otherwise brass, steel or simply a new vessel, which is the older and "
-            "entirely sufficient form. Lakshmi and Kubera are worshipped together in the "
-            "pradosh window at dusk, with Dhanvantari invoked for the health of the house. "
-            "Thirteen diyas are lit, and one is set outside the door facing south after "
-            "nightfall as the yama deepam, offered to Yama for protection against untimely "
-            "death — the one lamp in the year that is deliberately turned away from the "
-            "house. Clean and light the threshold; the rest of the sequence follows from here."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     Festival(
         slug="diwali",
@@ -1054,40 +1039,30 @@ _DECLARED: tuple[Festival, ...] = (
     # calendar page. Both print "Lakshmi Puja / Narak Chaturdashi / Diwali" together on
     # 8 Nov 2026 and again on 17 Oct 2028, and put Narak Chaturdashi one day BEFORE
     # Diwali in 2027 (28 Oct vs 29 Oct). Read twice on two pages precisely because the
-    # 2026 collision is the load-bearing claim here. Tithi confirmed independently
-    # (pyswisseph): Krishna Chaturdashi is current before dawn on all three dates,
-    # which is the window that fixes this festival — hence the same-day landings.
+    # 2026 collision is the load-bearing claim here. All three dates agree with this
+    # site's sunrise reckoning (vedic_reference.md L2374-2386). The copy attributes the
+    # date to Drik and cites no custom; see
+    # docs/decisions/2026-12-23-2106-2122-dhanteras-narak-registry-copy-drik-convention.md.
     # Declared after Diwali so the single-slot surfaces lead with Diwali.
     Festival(
         slug="narak-chaturdashi",
         name_en="Narak Chaturdashi (Choti Diwali)",
         name_hi="नरक चतुर्दशी (छोटी दीवाली)",
-        note_en="The pre-dawn oil bath, and one lamp facing south for Yama. Some years it falls on Diwali itself.",
-        note_hi="प्रातःकाल अभ्यंग स्नान और द्वार पर दक्षिणमुखी यम दीपक। कुछ वर्षों में यह दीपावली के दिन ही पड़ती है।",
+        note_en="Listed by Drik Panchang (New Delhi): the Chaturdashi (14th) tithi of the Krishna paksha, the day before Amavasya.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की चतुर्दशी तिथि, अमावस्या से एक दिन पहले।",
         dates={2026: "2026-11-08", 2027: "2027-10-28", 2028: "2028-10-17"},
-        rule="Kartika Krishna Chaturdashi (purnimanta)",
-        observance_window="pre-dawn, Chaturdashi prevailing",
+        rule="Kartika Krishna Chaturdashi (purnimanta), as listed by Drik Panchang (New Delhi)",
+        observance_window="Chaturdashi tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "The fourteenth tithi of Kartika's dark fortnight, the day before Amavasya, "
-            "remembers Krishna and Satyabhama killing Narakasura and releasing the sixteen "
-            "thousand he held. Because the day is fixed by the Chaturdashi prevailing before "
-            "dawn rather than at sunrise, it lands on the same Gregorian date as Diwali in "
-            "some years and the day before in others — the almanac working correctly, not a "
-            "contradiction, and worth saying plainly because the two readings both circulate. "
-            "It is Kali Chaudas in Gujarat and the west, where the night is given to Kali "
-            "instead, and Roop Chaudas for the bath that is the day's other name."
+            "Chaturdashi is the fourteenth tithi, the 29th of the lunar month, in the waning "
+            "Krishna paksha, the day before Amavasya. A tithi can begin partway through one civil "
+            "day and end partway through the next, so the day listed here and the day the tithi "
+            "is at sunrise can differ by one. We cite no source for the customs of this day, so "
+            "this card gives none."
         ),
-        observance=(
-            "The abhyanga snan is the central act and it has to be done in the dark: an oil "
-            "massage with til or coconut oil, an ubtan of chickpea flour and haldi, and a "
-            "bath before sunrise while the Chaturdashi still runs, which the texts rate "
-            "alongside a bath in the Ganga. Apamarga leaves are circled over the head "
-            "beforehand. At dusk a single lamp — the Yama deepak — is lit at the threshold "
-            "facing south, the only lamp of the year set in that direction, and it is not "
-            "moved. Food stays light; the house is finished for Diwali."
-        ),
-        # Behind Diwali on 2026-11-08 and 2028-10-17, the years the pre-dawn
-        # Chaturdashi and the pradosh Amavasya land on the same Gregorian day.
+        observance="We cite no source for how this day is observed, so this card does not say.",
+        # Behind Diwali on 2026-11-08 and 2028-10-17, the years both land on the
+        # same Gregorian date in Drik's listing.
         priority=20,
     ),
     Festival(

@@ -88,8 +88,9 @@ MUTATIONS = [
     # no-source line, which 2026_12_22_2087_mahalaya_registry_copy.py mutates field by field.
     ("#1779: Mahalaya Amavasya observance gets 'the kutup muhurat ... the classical window' back",
      _REG,
-     "observance=\"We cite no source for how this day is observed, so this card does not say.\",",
-     "observance=\"The kutup muhurat around midday is the classical window.\",",
+     # Anchored on the mahalaya significance's closing line: since #2122 two more rows carry the same observance sentence.
+     "\"so this card gives none.\"\n        ),\n        observance=\"We cite no source for how this day is observed, so this card does not say.\",",
+     "\"so this card gives none.\"\n        ),\n        observance=\"The kutup muhurat around midday is the classical window.\",",
      _BANNED),
     ("#1779: Mahalaya Amavasya significance gets 'no auspicious beginnings' back",
      _REG,
@@ -98,8 +99,8 @@ MUTATIONS = [
      _BANNED),
     ("#1779: narak-chaturdashi window reads as a worship time again",
      _REG,
-     "observance_window=\"pre-dawn, Chaturdashi prevailing\"",
-     "observance_window=\"pre-dawn, Chaturdashi prevailing at Chandrodaya (Abhyanga Snan)\"",
+     "observance_window=\"Chaturdashi tithi, as listed by Drik Panchang (New Delhi)\"",
+     "observance_window=\"Chaturdashi tithi, as listed by Drik Panchang (New Delhi), at Chandrodaya (Abhyanga Snan)\"",
      _WINDOW),
     ("#1779: diwali window reads as a worship time again",
      _REG,
