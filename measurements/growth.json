@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-23T19:47:23Z",
+ "generated_at": "2026-12-23T22:28:19Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-24",
  "today": {
-  "growth": 0,
+  "growth": 2,
   "other": 0,
   "exempt": 0,
-  "share": null
+  "share": 1.0
  },
  "this_week": {
-  "growth": 30,
+  "growth": 32,
   "other": 7,
   "exempt": 0,
-  "share": 0.811
+  "share": 0.821
  },
  "this_month": {
-  "growth": 109,
+  "growth": 111,
   "other": 126,
   "exempt": 19,
-  "share": 0.464
+  "share": 0.468
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
   {
    "date": "2026-12-11",
@@ -116,29 +116,51 @@
   },
   {
    "date": "2026-12-24",
-   "growth": 0,
+   "growth": 2,
    "other": 0,
    "exempt": 0,
-   "share": null
+   "share": 1.0
   }
  ],
  "cycles": [
+  {
+   "run": 51428707086,
+   "started": "2026-12-23T20:17:05Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2134,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 4,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 51427848234,
+   "started": "2026-12-23T20:12:45Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2129,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 51398148948,
    "started": "2026-12-23T17:45:37Z",
    "issue": 2048,
    "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2129,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 2,
-    "backend-engineer": 3,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 51376133497,
@@ -547,28 +569,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 50657802016,
-   "started": "2026-12-20T17:37:38Z",
-   "issue": 390,
-   "title": "_walk's non-greedy extraction can lift an unterminated fragment, and two negative tests then pass against code that never ran",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2029,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 50647093124,
-   "started": "2026-12-20T15:58:03Z",
-   "issue": 1636,
-   "title": "seo: indexing \u2014 vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2034,
-   "agents": null
   }
  ],
  "goals": {
@@ -961,15 +961,16 @@
   "ga4_new_users_28d": 1115,
   "ga4_sessions_28d": 1317,
   "objective_top5": 0,
-  "growth_share_week": 0.811,
-  "growth_share_month": 0.464
+  "growth_share_today": 1.0,
+  "growth_share_week": 0.821,
+  "growth_share_month": 0.468
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-24",
-   "progress": null,
-   "detail": "0 of 0 cycles on growth, target 60%",
+   "progress": 1.0,
+   "detail": "2 of 2 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -986,7 +987,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.811,
+     "current": 0.821,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

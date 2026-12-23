@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T19:46:48Z",
+  "generated_at": "2026-12-23T22:27:42Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 157,
+  "open": 159,
   "with_ask": 39,
   "by_area": {
-    "UNCLASSIFIED": 62,
+    "UNCLASSIFIED": 65,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 11,
@@ -24,7 +24,6 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "MAIN-RED": 1,
     "FUNNEL": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -33,8 +32,8 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 51,
-    "bug": 39,
+    "untyped": 52,
+    "bug": 40,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
@@ -43,11 +42,60 @@
   "by_priority": {
     "unset": 86,
     "high": 28,
-    "medium": 22,
-    "low": 21
+    "medium": 23,
+    "low": 22
   },
-  "blocked": 14,
+  "blocked": 15,
   "rows": [
+    {
+      "number": 2133,
+      "title": "QA follow-up: minor items from PR #2129",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-23T20:28:31Z",
+      "updated": "2026-12-23T20:28:31Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2132,
+      "title": "QA follow-up: govardhan-puja 2028-10-18 is Amavasya at sunrise, the sunrise rule gives no Pratipada day (PR #2129)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "medium",
+      "labels": [
+        "bug",
+        "priority:medium",
+        "qa"
+      ],
+      "created": "2026-12-23T20:28:21Z",
+      "updated": "2026-12-23T20:28:21Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2130,
+      "title": "PR #2113: qa-pass + chief-cleared + all green, but merge refused 5x 'base branch policy prohibits the merge' (mergeable_state=blocked)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "needs-human-review"
+      ],
+      "created": "2026-12-23T19:48:57Z",
+      "updated": "2026-12-23T19:48:57Z",
+      "blocked": true,
+      "needs_evidence": false
+    },
     {
       "number": 2127,
       "title": "QA follow-up: a non-draft issue/ PR whose writer pushes nothing never gets its independent round (PR #2113)",
@@ -194,21 +242,6 @@
       "labels": [],
       "created": "2026-12-23T07:51:24Z",
       "updated": "2026-12-23T07:51:24Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2107,
-      "title": "[main-red] pr-gates did not pass on main at d4be056",
-      "ask": "",
-      "area": "MAIN-RED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2026-12-23T06:08:23Z",
-      "updated": "2026-12-23T17:36:49Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -438,11 +471,11 @@
       "labels": [
         "qa-pass",
         "provenance:trusted",
-        "qa:in-cycle",
+        "qa:independent",
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-23T12:10:29Z",
+      "updated": "2026-12-23T20:29:17Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2611,9 +2644,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-23T19:46:48Z",
+    "generated_at": "2026-12-23T22:27:42Z",
     "window_days": 28,
-    "open_now": 157,
+    "open_now": 159,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2993,16 +3026,16 @@
       },
       {
         "date": "2026-12-23",
-        "opened": 15,
-        "closed": 3,
-        "net": 12,
-        "open_end": 157,
+        "opened": 18,
+        "closed": 4,
+        "net": 14,
+        "open_end": 159,
         "opened_by": {
           "audit": 1,
-          "loop": 14
+          "loop": 17
         },
         "closed_by": {
-          "main-red-report": 1,
+          "main-red-report": 2,
           "other": 2
         }
       }
@@ -3950,18 +3983,23 @@
         "closer": "other"
       },
       {
+        "number": 2107,
+        "closed_at": "2026-12-23T21:09:57Z",
+        "closer": "main-red-report"
+      },
+      {
         "number": 2122,
         "closed_at": "2026-12-23T16:50:17Z",
         "closer": "other"
       }
     ],
-    "timelines_read": 2,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
           "merged": 77,
-          "median_h": 0.9,
+          "median_h": 0.8,
           "p90_h": 4.2,
           "max_h": 9.7,
           "slowest": [
@@ -4354,8 +4392,8 @@
         },
         {
           "date": "2026-12-23",
-          "merged": 8,
-          "median_h": 1.7,
+          "merged": 9,
+          "median_h": 1.2,
           "max_h": 3.8
         }
       ],
@@ -4363,27 +4401,27 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 76.3,
+          "age_h": 79.0,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 12.1,
+          "age_h": 14.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2113,
           "title": "Merge only on an independent QA round's PASS, relayed by the publisher App",
-          "age_h": 11.7,
+          "age_h": 14.4,
           "waiting_on": "merge",
           "why": null
         },
         {
-          "number": 2129,
-          "title": "partial/2048 govardhan puja",
+          "number": 2134,
+          "title": "partial/2048 bhai dooj",
           "age_h": 0.0,
           "waiting_on": "gates / QA",
           "why": null
