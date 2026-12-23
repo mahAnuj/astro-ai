@@ -489,6 +489,13 @@ jobs:
           if [ -n "$CREDS" ] && [ -e "$CREDS" ]; then echo "::error::credentials survived"; exit 1; fi
           ls "$GITHUB_WORKSPACE"/gha-creds-*.json 2>/dev/null && { echo "::error::credentials survived"; exit 1; } || echo "no credentials left in the workspace"
 
+      # The audit step below sets the scrub itself; without bubblewrap + socat its
+      # Bash never started (run 50698711549, every audit issue null). Install them.
+      - name: Install the subprocess isolation the audit's scrub needs
+        if: "!cancelled() && steps.ask_creds_gone.outcome == 'success'"
+        continue-on-error: true
+        run: bash scripts/enable_subprocess_scrub.sh
+
       # show_full_output "false" is the load-bearing line: "true" prints every
       # tool result -- every Read of the sample -- into this public log.
       # display_report "false" explicitly, not by default: v1 defaults it off

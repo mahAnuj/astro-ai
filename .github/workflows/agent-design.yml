@@ -44,14 +44,15 @@ jobs:
           enable-cache: false
       - run: uv sync --all-groups
 
+      # SECRET SCRUB FOR THE AGENT, ONLY WHERE IT CAN RUN (2026-12-23). Installs
+      # bubblewrap + socat and exports CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 for the
+      # agent steps below; without them the scrub stops the agent's Bash from
+      # starting, so on any failure it exports nothing and warns instead.
+      - name: Enable the agent's subprocess secret scrub
+        continue-on-error: true
+        run: bash scripts/enable_subprocess_scrub.sh
+
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
-        env:
-          # Strips the Claude OAuth token, Google and OIDC credentials from every
-          # tool subprocess, so Bash cannot print or send them (2026-12-23; the
-          # same scrub the /ask audit step uses). GITHUB_TOKEN/GH_TOKEN stay, so
-          # `gh` keeps working. No Google credentials are live in this job while
-          # the agent runs, so nothing the agent does needs them.
-          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
