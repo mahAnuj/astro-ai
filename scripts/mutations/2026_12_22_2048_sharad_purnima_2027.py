@@ -15,9 +15,11 @@ own resolver) and names the test in tests/test_sharad_purnima_2027_claims.py tha
 gate is proven able to fail, not assumed. The rows are the key rows per group; every test in the claims file is named by at
 least one.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the Mahalaya
-Amavasya 2027 file's row now ends at this slug instead, the same hand-over slices 17 to 27 made). The festival_registry.py
-rows only mutate the sandbox copy; the slice does not edit that file (#1764). The 107-article count in
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Karva Chauth 2027 entry
+(scripts/mutations/2026_12_22_2048_karva_chauth_2027.py, slice 29) now owns that anchor and this file's row ends at that slug
+instead (the same hand-over slices 17 to 28 made). This entry's `related` gained the karva-chauth-2027 inbound edge in slice 29,
+so the four related rows carry it. The festival_registry.py
+rows only mutate the sandbox copy; the slice does not edit that file (#1764). The article count (108 since slice 29) in
 tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. The date gate's own
 resolver is covered by 2026_12_22_2048_sunrise_purnima_date_source.py; the rows on it here name THIS file's tests, so a
 resolver that moves the Friday date turns the page's claims red as well."""
@@ -75,7 +77,9 @@ _REG_NAME = 'name_en="Sharad Purnima (Kojagari)",'
 _REG_NOTE = 'note_en="The Ashwina full moon night; by custom kheer is left in the moonlight,'
 _MA_REL = ('related=("pitru-paksha-2027", "anant-chaturdashi-2027", "rishi-panchami-2027", '
            '"sharad-purnima-2027"),')
-_SP_TAIL = '        llm_summary="",\n        qa_status="unaudited",\n    ),\n)\n\n\ndef all_articles'
+_SP_REL = 'related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027", "karva-chauth-2027"),'
+_SP_TAIL = ('        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n'
+            '        slug="karva-chauth-2027"')
 _FAQ1_A = ("Drik Panchang lists a Purnima on each of these two days, and the sunrise rule gives Friday; this page does not "
            "choose between them.")
 _FAQ2_WIN = ("reads the Purnima as beginning on Thursday evening, after Thursday's sunset in New Delhi, and ending on Friday "
@@ -86,6 +90,8 @@ _FAQ2_END = "This page does not say why Drik Panchang lists these on two days an
 _FAQ3_A = ("It does not describe what is kept on this day, who keeps it, or how it relates to any other day. It does not say "
            "which hours of any day suit any rite, and it does not say which of the two days to keep. This site has no sourced "
            "statement of any of these.")
+# FAQ 3 of this entry and of Karva Chauth 2027 (slice 29) open with the same sentences; the tail names this entry's Thursday.
+_FAQ3_UNIQ = _FAQ3_A + " The Thursday date"
 
 
 def _add(tail: str, test: str) -> tuple[str, str, str]:
@@ -336,14 +342,14 @@ MUTATIONS = [
     ("#2048 sharad-purnima-2027: the registry entry's FAQ 2 drops its final disclaimer", _R, " " + _FAQ2_END, "", _FAQ),
     ("#2048 sharad-purnima-2027: the registry entry's FAQ 2 dates the Saturday", _R, "so it lasts a little over 24 hours (computed here",
          "so it lasts a little over 24 hours (Saturday 16 October follows) (computed here", _FAQ),
-    ("#2048 sharad-purnima-2027: the registry entry's FAQ 3 describes the rites", _R, _FAQ3_A,
-         _FAQ3_A.replace("It does not describe what is kept on this day, who keeps it", "It describes the kheer kept on this day, and who keeps it"), _FAQ),
+    ("#2048 sharad-purnima-2027: the registry entry's FAQ 3 describes the rites", _R, _FAQ3_UNIQ,
+         _FAQ3_UNIQ.replace("It does not describe what is kept on this day, who keeps it", "It describes the kheer kept on this day, and who keeps it"), _FAQ),
     ("#2048 sharad-purnima-2027: the registry entry's FAQ 3 drops the Thursday attribution", _R,
          "The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement",
          "The Thursday date is correct. The sunrise-rule placement", _FAQ),
     ("#2048 sharad-purnima-2027: the registry entry's FAQ 3 question changes", _R,
-         '"q": "What does this page not give?",\n                "a": "It does not describe what is kept on this day, who keeps it, or how it relates to any other day. It does',
-         '"q": "What does this page leave out?",\n                "a": "It does not describe what is kept on this day, who keeps it, or how it relates to any other day. It does', _FAQ),
+         '"q": "What does this page not give?",\n                "a": "' + _FAQ3_UNIQ,
+         '"q": "What does this page leave out?",\n                "a": "' + _FAQ3_UNIQ, _FAQ),
     ("#2048 sharad-purnima-2027: the registry entry's FAQ 3 gains a because", _R, "This site has no sourced statement of any of these. The Thursday",
          "This site has no sourced statement of any of these, because none exists. The Thursday", _FAQ),
     ("#2048 sharad-purnima-2027: the registry entry's SEO description moves a date", _R,
@@ -359,21 +365,17 @@ MUTATIONS = [
          'with no clock time and no window for any rite.",\n        seo_title="Sharad',
          'with the rite at 18:49 IST.",\n        seo_title="Sharad', _HYG),
     ("#2048 sharad-purnima-2027: the registry entry's related slugs gain Karva Chauth", _R,
-         'related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027"),',
-         'related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027", "karva-chauth-2026"),', _HYG),
+         _SP_REL, 'related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027", "karva-chauth-2027", "karva-chauth-2026"),', _HYG),
     ("#2048 sharad-purnima-2027: the registry entry's related slugs gain Navratri", _R,
-         'related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027"),',
-         'related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027", "navratri-2027"),', _HYG),
+         _SP_REL, 'related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027", "karva-chauth-2027", "navratri-2027"),', _HYG),
     ("#2048 sharad-purnima-2027: the registry entry's related slugs lose Diwali", _R,
-         'related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027"),',
-         'related=("mahalaya-amavasya-2027", "dussehra-2027"),', _HYG),
+         _SP_REL, 'related=("mahalaya-amavasya-2027", "dussehra-2027", "karva-chauth-2027"),', _HYG),
     ("#2048 sharad-purnima-2027: the registry entry's related slugs lose Mahalaya (the page no longer links back)", _R,
-         'related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027"),',
-         'related=("dussehra-2027", "diwali-2027"),', _INB),
+         _SP_REL, 'related=("dussehra-2027", "diwali-2027", "karva-chauth-2027"),', _INB),
     ("#2048 sharad-purnima-2027: the registry entry's hero path changes", _R, 'hero_image="/static/learn/sharad-purnima-2027/hero.svg",',
          'hero_image="/static/learn/dussehra-2027/hero.svg",', _HYG),
     ("#2048 sharad-purnima-2027: the registry entry opens the LLM path with a summary", _R, _SP_TAIL,
-         '        llm_summary="Keypoints:\\n• Sharad Purnima 2027",\n        qa_status="unaudited",\n    ),\n)\n\n\ndef all_articles', _HYG),
+         _SP_TAIL.replace('llm_summary=""', 'llm_summary="Keypoints:\\n• Sharad Purnima 2027"'), _HYG),
     ("#2048 sharad-purnima-2027: rendering the article calls storage", _RT,
          "    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",",
          "    from astro_ai import storage\n    storage.get(\"x\")\n    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",", _LLM),

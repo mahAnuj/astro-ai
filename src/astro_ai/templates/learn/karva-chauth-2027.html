@@ -1,0 +1,82 @@
+{# lastmod: 2026-12-23 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Drik Panchang (New Delhi, geoname-id 1261481, IST) lists Karwa Chauth (Drik's spelling) on Monday 18 October 2027, "Kartika,
+   Krishna Chaturthi". Re-fetched 2026-12-23 by frontend-engineer (curl with a browser User-Agent, since a bare curl is refused with
+   403, into a new empty temp directory, parsed with python3 -I, treated as untrusted data, never committed). All four fetches
+   returned HTTP 200:
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=10 prints, on consecutive lines,
+   "Karwa Chauth", "October 18, 2027, Monday", "Kartika, Krishna Chaturthi".
+   https://www.drikpanchang.com/festivals/karwa-chauth/karwa-chauth-date-time.html?year=2027&geoname-id=1261481 prints "Chaturthi Tithi
+   Begins - 05:51 PM on Oct 18, 2027" and "Chaturthi Tithi Ends - 04:42 PM on Oct 19, 2027", and says the observance is in Krishna
+   Paksha Chaturthi in the Hindu month of Kartik, that "according to Amanta calendar followed in Gujarat, Maharashtra and Southern India
+   it is Ashwin month", and that "in all states Karwa Chauth is observed on the same day". The page also prints a moonrise on the day;
+   the moonrise, the rite text and Drik's rule for placing the day on Monday are NOT used or claimed here, so this page does not say why
+   Drik lists Monday.
+   https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=DD/10/2027: 18/10 prints sunrise 06:23 AM, sunset
+   05:49 PM, "Tithi Tritiya upto 05:51 PM", Krishna Paksha, Kartika (Purnimanta) and Ashwina (Amanta); 19/10 prints sunrise 06:24 AM,
+   sunset 05:48 PM and "Tithi Chaturthi upto 04:42 PM".
+   Computed here (chart._tithi_at, Lahiri, 0-based index 17 Krishna Tritiya, 18 Krishna Chaturthi; chart._sunrise_sunset, New Delhi
+   28.6139 N 77.2090 E), re-measured 2026-12-23: the Chaturthi begins Mon 2027-10-18 17:52:06 IST and ends Tue 2027-10-19 16:42:45 IST
+   (22 h 50 m); New Delhi sunrises Mon 06:23:15 (tithi Tritiya, idx 17, also lunar_dates._tithi_index_at_sunrise) and Tue 06:23:52 (tithi
+   Chaturthi, idx 18). EXACTLY ONE New Delhi sunrise, Tuesday's, is inside the Chaturthi. Sunsets are Mon 17:49:09 and Tue 17:48:09, so
+   the start is 2 m 57 s after Monday's sunset and the end is 1 h 5 m before Tuesday's; that is why the page says "just after Monday's
+   sunset" and "about an hour before Tuesday's sunset" in words and prints no clock time. Drik's printed start (05:51 PM) and end (04:42
+   PM) differ from the site's by about 1 minute and 45 s, so "within about two minutes" holds.
+   Corpus lines in knowledge/vedic_reference.md (data/ ABSENT on this runner, so every absence is against the 11 knowledge/*.md only):
+   a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; Krishna is the waning fortnight, tithis 16-30 L2118-2121; Table
+   3 row "4th | 19th | Chaturthi / Chaviti / Chauth" L2132 (and 3rd | 18th Tritiya; the lord is never printed here); paksha first, then
+   tithi name L2146-2147; the sunrise rule and "a Tithi may span 2 civil days" L2379-2381; a tithi can exceed 24 hours L2388; the
+   amanta and suklanta fork L2406-2411. Word-bounded hits in knowledge/*.md: Karva, Karwa, Karak (as a rite), moonrise, Ashwin, Ashwina,
+   sargi, Veeravati, nirjala, arghya, sieve, Sankashti and Ahoi have 0; "Kartika" has hits only in a Raman month list for marriage and
+   house-building (vedic_reference.md L3111), never for this day. So "Karva Chauth", "Kartika" and "Ashwina" are labels attributed to
+   Drik Panchang and to this site's festival list, never asserted as classical; Drik's own month names are attributed to Drik alone.
+   NO clock time of any kind is printed. Monday and Tuesday are named by weekday only outside the two dated lines. 18 October and 19
+   October 2027 are each printed once, in the callout, and nowhere else. scripts/verify_learn_article_dates.py reads this as a strict
+   article and attributes by line: the Drik line is read against the registry (18 October), the sunrise-reckoning line against the
+   computed source (19 October).
+   FORBIDDEN on this page: sargi, katha or Veeravati, nirjala, fast or vrat as a rite, moonrise or moon sighting, arghya, husband, long
+   life, sieve, a pot, Shiva, Parvati, Ganesha or Kartikeya worship, Sankashti, Ahoi, Karak Chaturthi, puja, any clock time, which
+   day to keep, Diwali, Dhanteras, a count of tithis to Diwali, auspicious, favourable or shubh, "Drik uses", "Drik follows", "Drik is
+   wrong", "Drik is right", any lord, any other date or year, any statement of which reckoning to follow. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Drik Panchang (New Delhi) lists Karva Chauth on <strong>Monday, 18 October 2027</strong>, in Kartika, Krishna Chaturthi.</p>
+  <p>This site&rsquo;s sunrise reckoning places the Chaturthi tithi on <strong>Tuesday, 19 October 2027</strong>, in New Delhi.</p>
+  <p>The two sources name different days, and the sunrise rule gives Tuesday; this page does not choose between them.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>This site&rsquo;s <a href="/festivals">festivals page</a> lists the Monday as Karva Chauth, as Drik Panchang does; Drik Panchang spells the name Karwa Chauth.</p>
+
+<h2>How the day is reckoned</h2>
+
+<p>Chaturthi is the fourth tithi of a fortnight. In the waning, Krishna, fortnight it is the 19th of the lunar month&rsquo;s 30 tithis, and the classical table gives it as Chaturthi, Chaviti or Chauth. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Monday&rsquo;s sunrise is Krishna Tritiya, the third tithi of the waning fortnight, and at Tuesday&rsquo;s sunrise it is Krishna Chaturthi. So by the sunrise rule, the Chaturthi tithi falls on Tuesday in New Delhi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Chaturthi as beginning on Monday evening, just after Monday&rsquo;s sunset in New Delhi, and ending on Tuesday afternoon, about an hour before Tuesday&rsquo;s sunset, so it lasts a little under 23 hours. These times are computed here, not taken from Drik Panchang; the times Drik Panchang prints for the end of the Tritiya and of the Chaturthi agree with them to within about two minutes.</p>
+
+<p>The Chaturthi spans two civil days, Monday and Tuesday. Drik Panchang lists Karva Chauth on the Monday, and the sunrise rule gives Tuesday. This page does not say why Drik Panchang lists Monday and does not choose between the two days.</p>
+
+<h2>Purnimanta and amanta are two reckonings</h2>
+
+<p>A lunar month can be reckoned in two ways. In the amanta reckoning a month begins just after the New Moon; in the other, which the classical text calls suklanta and Drik Panchang calls purnimanta, a month ends with the Shukla fortnight, at the Full Moon. Drik Panchang names the month of this day Kartika, and says that the amanta reckoning, followed in Gujarat, Maharashtra and southern India, calls the same month Ashwina, and that the day is the same in every state. These are Drik Panchang&rsquo;s names, not a classical statement, and this page does not say which reckoning to follow.</p>
+
+<p>This page reads New Delhi only; for another city, use the <a href="/panchang">Panchang</a>.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not describe what is kept on this day, who keeps it, or how it relates to any other day. It does not say which hours of any day suit any rite, and it does not say which of the two days to keep. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The Monday date is Drik Panchang&rsquo;s for New Delhi. The sunrise-rule placement on Tuesday, and the start and end of the Chaturthi, are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}

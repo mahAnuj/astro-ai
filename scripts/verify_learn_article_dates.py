@@ -441,6 +441,31 @@ def _sunrise_purnima_resolver(year: int) -> date | None:
     return None
 
 
+def _sunrise_chaturthi_resolver(year: int) -> date | None:
+    """The Karva Chauth Chaturthi day by THIS SITE's own sunrise rule (New Delhi), NOT a Drik rule.
+
+    The registry's karva-chauth row is Drik Panchang's "Karwa Chauth" day (Kartika,
+    Krishna Chaturthi). This resolves the day a page may print as "this site's
+    sunrise reckoning": the first day in registry-1 .. registry+1 whose New Delhi
+    tithi at sunrise is Krishna Chaturthi (0-based index 18). It is NOT a
+    systematic offset: it equals the registry day in 2026 (2026-10-29) and 2028
+    (2028-10-07) and is one day after it only in 2027 (2027-10-19; the registry
+    says 2027-10-18). Answers for the registry's DATA_YEARS only, None on no hit,
+    never raises (#2048).
+    """
+    if year not in festival_registry.DATA_YEARS:
+        return None
+    iso = _BY_SLUG["karva-chauth"].dates.get(year)
+    if not iso:
+        return None
+    reg = date.fromisoformat(iso)
+    for offset in range(-1, 2):
+        day = reg + timedelta(days=offset)
+        if lunar_dates._tithi_index_at_sunrise(day) == 18:
+            return day
+    return None
+
+
 def _sankranti_resolver(rashi: str) -> Callable[[int], date | None]:
     def resolve(year: int) -> date | None:
         return sankranti.sankranti_date(year, rashi)
@@ -492,6 +517,12 @@ def computed_sources() -> dict[str, ComputedSource]:
     # own reckoning. Never Drik's rule; the registry row keeps winning its own names.
     sources["sunrise reckoning places the purnima"] = ComputedSource(
         "Purnima at New Delhi sunrise (this site's rule)", _sunrise_purnima_resolver)
+
+    # Same shape for Karva Chauth, with one difference: the sunrise-Chaturthi day equals the
+    # registry's Drik day in 2026 and 2028 and differs (one day later) only in 2027, so the
+    # page prints it as this site's own reckoning, never as a systematic offset from Drik.
+    sources["sunrise reckoning places the chaturthi"] = ComputedSource(
+        "Chaturthi at New Delhi sunrise (this site's rule)", _sunrise_chaturthi_resolver)
 
     for rashi in _SANKRANTI_RASHIS:
         src = ComputedSource(f"{rashi} Sankranti", _sankranti_resolver(rashi))
