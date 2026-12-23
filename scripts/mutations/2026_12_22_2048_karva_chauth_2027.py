@@ -15,9 +15,11 @@ panchang box copy, the hero, the date gate's own resolver) and names the test in
 must go red. Written with the page so the gate is proven able to fail, not assumed. The rows are the key rows per group;
 every test in the claims file is named by at least one.
 
-This entry IS the last Article, so the LLM-path row anchors on `def all_articles` and this file owns that anchor (the Sharad
-Purnima 2027 file's row now ends at this slug instead, the same hand-over slices 17 to 28 made). The festival_registry.py
-rows only mutate the sandbox copy; the slice does not edit that file (#1764). The 108-article count in
+This entry was the last Article when it landed, so its LLM-path row anchored on `def all_articles`; the Dhanteras 2027 entry
+(scripts/mutations/2026_12_23_2048_dhanteras_2027.py, slice 30) now owns that anchor and this file's row ends at that slug
+instead (the same hand-over slices 17 to 29 made). This entry's `related` is also the host of the slice-30 inbound edge: it
+gained dhanteras-2027 as its fourth card, so the five related rows carry it. The festival_registry.py
+rows only mutate the sandbox copy; the slice does not edit that file (#1764). The article count (109 since slice 30) in
 tests/test_learn_inbound_links.py and the og card are pinned by test files the harness does not mutate. The date gate's own
 resolver is covered by 2026_12_22_2048_sunrise_chaturthi_date_source.py; the rows on it here name THIS file's tests, so a
 resolver that moves the Tuesday date turns the page's claims red as well."""
@@ -83,8 +85,9 @@ _REG_OBS = 'observance_window="moonrise",'
 _REG_NAME = 'name_en="Karva Chauth",\n        name_hi="करवा चौथ",'
 _REG_NOTE = 'note_en="Married women fast for the long life of their husband. Sight the moon, then break the fast.",'
 _SP_REL = 'related=("mahalaya-amavasya-2027", "dussehra-2027", "diwali-2027", "karva-chauth-2027"),'
-_KC_REL = 'related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027"),'
-_KC_TAIL = '        llm_summary="",\n        qa_status="unaudited",\n    ),\n)\n\n\ndef all_articles'
+_KC_REL = 'related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027"),'
+_KC_TAIL = ('        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n'
+            '        slug="dhanteras-2027"')
 _FAQ1_A = ("The two sources name different days, and the sunrise rule gives Tuesday; this page does not choose between them.")
 _FAQ2_WIN = ("reads the Chaturthi as beginning on Monday evening, just after Monday's sunset in New Delhi, and ending on "
              "Tuesday afternoon, about an hour before Tuesday's sunset, so it lasts a little under 23 hours (computed here, not "
@@ -451,27 +454,27 @@ MUTATIONS = [
          "Drik Panchang (New Delhi) lists Karva Chauth on Monday, 18 October 2027; this site's sunrise",
          "Drik Panchang (New Delhi) lists Karva Chauth on Tuesday, 19 October 2027; this site's sunrise", _HYG),
     ("#2048 karva-chauth-2027: the registry entry's category changes", _R,
-         'hero_image="/static/learn/karva-chauth-2027/hero.svg",\n        read_time="3 min",\n        last_updated="2026-12",\n        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027"),',
-         'hero_image="/static/learn/karva-chauth-2027/hero.svg",\n        read_time="9 min",\n        last_updated="2026-12",\n        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027"),', _HYG),
+         'hero_image="/static/learn/karva-chauth-2027/hero.svg",\n        read_time="3 min",\n        last_updated="2026-12",\n        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027"),',
+         'hero_image="/static/learn/karva-chauth-2027/hero.svg",\n        read_time="9 min",\n        last_updated="2026-12",\n        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027"),', _HYG),
     ("#2048 karva-chauth-2027: the registry entry's last_updated moves", _R,
-         'last_updated="2026-12",\n        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027"),',
-         'last_updated="2026-11",\n        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027"),', _HYG),
+         'last_updated="2026-12",\n        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027"),',
+         'last_updated="2026-11",\n        related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027"),', _HYG),
     ("#2048 karva-chauth-2027: the registry entry's related slugs gain the older Karva Chauth page", _R,
          _KC_REL, 'related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "karva-chauth-2026"),', _HYG),
     ("#2048 karva-chauth-2027: the registry entry's related slugs gain Navratri", _R,
          _KC_REL, 'related=("sharad-purnima-2027", "diwali-2027", "dussehra-2027", "navratri-2027"),', _HYG),
     ("#2048 karva-chauth-2027: the registry entry's related slugs lose Diwali", _R,
-         _KC_REL, 'related=("sharad-purnima-2027", "dussehra-2027"),', _HYG),
+         _KC_REL, 'related=("sharad-purnima-2027", "dussehra-2027", "dhanteras-2027"),', _HYG),
     ("#2048 karva-chauth-2027: the registry entry's related slugs lose Sharad Purnima", _R,
-         _KC_REL, 'related=("diwali-2027", "dussehra-2027"),', _HYG),
+         _KC_REL, 'related=("diwali-2027", "dussehra-2027", "dhanteras-2027"),', _HYG),
     ("#2048 karva-chauth-2027: the registry entry's related slugs gain Sharad Purnima's page twice", _R,
-         _KC_REL, 'related=("sharad-purnima-2027", "sharad-purnima-2027", "diwali-2027", "dussehra-2027"),', _INB),
+         _KC_REL, 'related=("sharad-purnima-2027", "sharad-purnima-2027", "diwali-2027", "dussehra-2027", "dhanteras-2027"),', _INB),
     ("#2048 karva-chauth-2027: the registry entry's hero path changes", _R, 'hero_image="/static/learn/karva-chauth-2027/hero.svg",',
          'hero_image="/static/learn/sharad-purnima-2027/hero.svg",', _HYG),
     ("#2048 karva-chauth-2027: the registry entry opens the LLM path with a summary", _R, _KC_TAIL,
-         '        llm_summary="Keypoints:\\n• Karva Chauth 2027",\n        qa_status="unaudited",\n    ),\n)\n\n\ndef all_articles', _HYG),
+         _KC_TAIL.replace('llm_summary=""', 'llm_summary="Keypoints:\\n• Karva Chauth 2027"'), _HYG),
     ("#2048 karva-chauth-2027: the registry entry is marked audited", _R, _KC_TAIL,
-         '        llm_summary="",\n        qa_status="audited",\n    ),\n)\n\n\ndef all_articles', _HYG),
+         _KC_TAIL.replace('qa_status="unaudited"', 'qa_status="audited"'), _HYG),
     ("#2048 karva-chauth-2027: rendering the article calls storage", _RT,
          "    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",",
          "    from astro_ai import storage\n    storage.get(\"x\")\n    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",", _LLM),
