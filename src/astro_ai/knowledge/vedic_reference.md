@@ -3377,3 +3377,190 @@ each other for the page-break loss) and `data/vedic_astro_textbook.pdf` §25.2.
 per-house transit table**; `data/Astrology-e-book-compressed.pdf` has 0 hits for
 either term. No life-area mapping is made here: which house speaks to career,
 money or marriage stays `houses.md`'s job at page-build time.*
+
+---
+
+#### 2A-quinquies. Per-house results for the FAST planets — Raman Ch. XII prose, pp. 96-98
+
+§2A-quater carried Jupiter, Saturn and Rahu/Ketu — the slow movers, which change
+a reading a few times a year. This carries **the Moon, the Sun, Mars, Mercury and
+Venus** from the same chapter. The Moon is the point of it: she crosses a house
+in about 2¼ days, so she is the only per-house result that makes today's reading
+differ from yesterday's.
+
+**Extraction run, 2026-12-23.** `pdftotext -raw "data/Astrology For Beginners
+BVRaman_text.pdf"` → **3,631 lines** (15,409 plain, 5,390 under `-layout`;
+SOURCES.md requires the flag beside any count). Line numbers below are
+**`-raw`**. Every quote was then checked against the pages rendered at 300 dpi —
+
+```
+pdftoppm -f 126 -l 128 -r 300 -png "data/Astrology For Beginners BVRaman_text.pdf" out
+```
+
+— book page = PDF page − 30. That check was not optional here: the
+`jyotishbooks.tk` watermark eats the foot of **both** p. 96 and p. 97, and
+`pdftotext` loses the Sun's 9th-11th and Mercury's 9th-10th under it, exactly as
+it lost Saturn's 4th-6th in §2A-quater. **All of them are legible on the page.**
+Nothing in this subsection is recorded as unreadable, because nothing is.
+
+**Books present in `data/` on this run:** `Astrology For Beginners
+BVRaman_text.pdf` (Raman), `vedic_astro_textbook.pdf` (Rao),
+`book1-for-CD.pdf` (Rao, *Lessons* Vol. I), `Astrology-e-book-compressed.pdf`
+(Vasudev); `data/numerology/` (Cheiro, Goodwin, Johari, Kumar, a Chaldean
+compilation); `data/matching/` (Raman *Muhurtha* djvu, Muhurta Chintamani
+Sanskrit djvu). Every source SOURCES.md lists.
+
+##### The Moon — p. 97, raw lines 3395-3403
+
+Raman frames this list himself: *"The Moon transiting the 12 houses from her
+radical position signifies the following results"*.
+
+| H | Raman's result, verbatim | Table verdict | Agrees? |
+|---|---|---|---|
+| 1 | "Good disposition and food" | benefic | yes |
+| 2 | "expenditure" | malefic | yes |
+| 3 | "gain of money" | benefic | yes |
+| 4 | "accidents or ill-health" | malefic | yes |
+| 5 | "unpleasantness" | malefic | yes |
+| 6 | "auspicious results" | benefic | yes |
+| 7 | "friendship and gains" | benefic | yes |
+| 8 | "trouble and expenses" | malefic | yes |
+| 9 | "intimidation and worry" | malefic | yes |
+| 10 | "gains and well-being" | benefic | yes |
+| 11 | "happiness and pecuniary gain" | benefic | yes |
+| 12 | "misery and loss" | malefic | yes |
+
+**Twelve of twelve agree with the §2A table, and twelve of twelve agree with Rao
+(Table 54, raw 10389-10414): his Good houses are 1, 3, 6, 7, 10, 11, which is
+Raman's benefic row exactly.** The Moon is the cleanest of the nine rows in this
+chapter — no mixed row, no scan damage, no cross-source conflict. That matters,
+because it is the row the daily reading leans on.
+
+##### The Sun — pp. 96-97, raw lines 3383-3394
+
+Raman writes this one as prose, not a numbered list, and keys house 1 by
+description: *"The Sun, transiting through the sign occupied by the Moon (at
+birth)"*.
+
+| H | Raman's result, verbatim | Table verdict | Agrees? |
+|---|---|---|---|
+| 1 | "change of place" | malefic | **wording is neutral** — see note U-1 |
+| 2 | "loss of wealth" | malefic | yes |
+| 3 | "advent of money and success" | benefic | yes |
+| 4 | "portends dishonour" | malefic | yes |
+| 5 | "sorrow, ill-health and embarrassment" | malefic | yes |
+| 6 | "causes ruin to foes" | benefic | yes |
+| 7 | "travelling and ill-health" | malefic | yes |
+| 8 | "quarrels and unpleasantness" | malefic | yes |
+| 9 | "humiliation and separation" | malefic | yes |
+| 10 | "success in undertaking" | benefic | yes |
+| 11 | "honour, health and earnings" | benefic | yes |
+| 12 | "quarrels and pecuniary loss" | malefic | yes |
+
+Rao's Table 53 (raw 10363-10388) marks 3, 6, 10, 11 Good — Raman's benefic row
+exactly.
+
+##### Mars — p. 97, raw lines 3404-3412
+
+| H | Raman's result, verbatim | Table verdict | Agrees? |
+|---|---|---|---|
+| 1 | "Sorrow and accidents" | malefic | yes |
+| 2 | "loss and expenses" | malefic | yes |
+| 3 | "pecuniary gain and pleasure" | benefic | yes |
+| 4 | "trouble from foes" | malefic | yes |
+| 5 | "loss of money and illness to children" | malefic | yes |
+| 6 | "gain of money" | benefic | yes |
+| 7 | "quarrelling, fatigue, accident to wife" | malefic | yes |
+| 8 | "fear and danger" | malefic | yes |
+| 9 | "indisposition and expenses" | malefic | yes |
+| 10 | "change and sorrow" | malefic | yes |
+| 11 | "acquisition of money and peace of mind" | benefic | yes |
+| 12 | "disease and falls from elevations" | malefic | yes |
+
+Twelve of twelve. Rao's Table 55 (raw 10415-10440) marks 3, 6, 11 Good — the
+same. One oddity inside **Rao**, not between the sources: his 10th row reads
+`Bad  Change of place, unexpected wealth`, and "unexpected wealth" is not a bad
+result. Raman's 10th is "change and sorrow", which is not in doubt.
+
+##### Mercury — p. 97, raw lines 3413-3419 and the page image
+
+| H | Raman's result, verbatim | Table verdict | Agrees? |
+|---|---|---|---|
+| 1 | "Trouble and servitude" | malefic | yes |
+| 2 | "gain of money" | benefic | yes |
+| 3 | "ill-luck" | malefic | yes |
+| 4 | "good fortune" | benefic | yes |
+| 5 | "poverty and loss" | malefic | yes |
+| 6 | "success" | benefic | yes |
+| 7 | "illness and vice" | malefic | yes |
+| 8 | "pleasure and auspicious events" | benefic | yes |
+| 9 | "misery and worry" | malefic | yes |
+| 10 | "comfort" | benefic | yes |
+| 11 | "happiness and profit" | benefic | yes |
+| 12 | "expenses and misunderstandings" | malefic | yes |
+
+Twelve of twelve, and Rao's Table 56 (raw 10441-10466) marks 2, 4, 6, 8, 10, 11
+Good — the same. **Houses 9 and 10 are in the page image only** (note M-9/10).
+
+##### Venus — p. 98, raw lines 3431-3438
+
+| H | Raman's result, verbatim | Table verdict | Agrees? |
+|---|---|---|---|
+| 1 | "Good health and pleasure" | benefic | yes |
+| 2 | "gain of money and good luck in general" | benefic | yes |
+| 3 | "happiness and pleasant associations" | benefic | yes |
+| 4 | "pecuniary gain" | benefic | yes |
+| 5 | "happiness and birth of a son" | benefic | yes |
+| 6 | "fear of foes and unexpected expenses" | malefic | yes |
+| 7 | "worry, grief and quarrels with wife" | malefic | yes |
+| 8 | "good income" | benefic | yes |
+| 9 | "gain of money, apparel and friends" | benefic | yes |
+| 10 | "indisposition and scandal" | malefic | yes |
+| 11 | "pleasure and profit" | benefic | yes |
+| 12 | "good finance and peace of mind" | benefic | yes |
+
+Twelve of twelve against Raman's own table. **Rao disagrees at the 8th and the
+12th** — his Table 58 (raw 10493-10518) marks both `Bad`, where Raman has both
+benefic. This is not a new finding: §2A above already records that Rao's Table
+58 contradicts **his own** Table 63, which lists both as auspicious, and that
+this file follows Raman. Two details support reading Table 58 as the outlier
+rather than a real second opinion: its 12th row reads `Bad  New friends, money,
+pleasures, gains`, where every listed result is favourable, and its 4th reads
+`Good  Prosperity, success of enemies, comforts`, where one is not. **Not
+resolved here.** A reading that uses Venus's 8th or 12th must say which it took.
+
+##### OCR notes — what the scan printed, what was read, and why
+
+- **U-9/10/11 — recovered from the page image.** `pdftotext` ends the Sun at
+  `in the 8th, quarreis and unpleasantness ;` + the p. 97 running head, then
+  resumes mid-phrase at `earnings ;` (raw 3392-3393). The 9th, 10th and the head
+  of the 11th are missing from the text layer, under the watermark at the foot
+  of p. 96. The page gives them: *"in the 9th, humiliation and separation ; in
+  the 10th, success in undertaking ; in the 11th, honour, health and"* → p. 97
+  → *"earnings"*.
+- **U-8.** Scan: `quarreis` (raw 3392). Read: `quarrels`. The image shows
+  `quarrels`; `i` for `l` is this scan's recurring confusion.
+- **M-9/10 — recovered from the page image.** `pdftotext` jumps from
+  `8) pleasure and aus-picious events` to `11) happiness` (raw 3417-3418),
+  losing the 9th and 10th under the same watermark. The page gives
+  *"9) misery and worry, 10) comfort,"*.
+- **M-12.** The 12th runs across the page break: `12) expenses and` at the foot
+  of p. 97, `misunderstandings` at the head of p. 98 (raw 3418-3419). Joined as
+  `expenses and misunderstandings`.
+- **MO-8 — a PRINTER'S mark, not an OCR artefact.** The Moon's eighth prints
+  `8—` with an em dash where every other item has `8)`, in the text layer **and
+  in the image**. Read as the numeral 8. No words affected.
+- **MA-11.** Scan: `1 1)` (raw 3410). The image shows `11)`; a spacing artefact
+  of the text layer only. No words affected.
+- **U-1 — not an OCR note, a reading note.** The Sun's first result is "change
+  of place", which is the one result in these five lists whose wording carries no
+  verdict of its own, in a house the table calls malefic. Recorded so a reader
+  does not take the neutral wording for a disagreement, or for permission to
+  render it as good news.
+
+*Extracted 2026-12-23 by reading `data/Astrology For Beginners BVRaman_text.pdf`
+(`-raw`, cross-checked against `-layout` and plain, and every quote checked
+against pp. 96-98 at 300 dpi) and `data/vedic_astro_textbook.pdf` §25.2 Tables
+53-56 and 58. No life-area mapping is made here, and nothing is paraphrased:
+which house speaks to work, money or family stays `houses.md`'s job at
+page-build time.*
