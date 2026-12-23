@@ -738,8 +738,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     continue-on-error: true
-    permissions:
-      pull-requests: write   # the fallback label restore only
+    # No GITHUB_TOKEN power at all: the relay acts only through the publisher
+    # App token it mints, so this job widens nothing (verify_workflow_permissions).
+    permissions: {}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -754,7 +755,6 @@ jobs:
       - name: Relay the cold QA review's PASS
         env:
           GH_TOKEN: ${{ steps.relay-token.outputs.token }}
-          FALLBACK_GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           SINCE: ${{ needs.steward.outputs.qa_since }}
           VERDICTS: ${{ needs.steward.outputs.qa_verdicts }}

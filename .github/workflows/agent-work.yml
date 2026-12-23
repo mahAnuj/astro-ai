@@ -906,8 +906,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     continue-on-error: true
-    permissions:
-      pull-requests: write   # the fallback label restore only
+    # No GITHUB_TOKEN power at all: the relay acts only through the publisher
+    # App token it mints, so this job widens nothing (verify_workflow_permissions).
+    permissions: {}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -922,7 +923,6 @@ jobs:
       - name: Relay this QA round's PASS
         env:
           GH_TOKEN: ${{ steps.relay-token.outputs.token }}
-          FALLBACK_GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR: ${{ github.event.inputs.pr }}
           SINCE: ${{ needs.cycle.outputs.qa_since }}

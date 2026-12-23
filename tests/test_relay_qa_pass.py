@@ -155,6 +155,9 @@ def _jobs(name):
 def _assert_fresh_relay_job(jobs, writer, flag):
     relay = jobs["relay"]
     assert relay["needs"] == writer
+    # no GITHUB_TOKEN power: a new job may widen nothing (verify_workflow_permissions)
+    assert relay["permissions"] == {}
+    assert "github.token" not in json.dumps(relay)
     assert "always()" in relay["if"] and f"needs.{writer}.outputs.qa_verdicts != ''" in relay["if"]
     steps = relay["steps"]
     co = steps[0]
