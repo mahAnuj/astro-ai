@@ -72,7 +72,7 @@ _D2 = ('<p>This site&rsquo;s <a href="/festivals">festivals page</a> lists the s
 _W1S = "beginning in the evening on Friday, after Friday&rsquo;s sunset,"
 _W1E = "ending on Saturday evening, just after Saturday&rsquo;s sunset,"
 _T1 = "The Pratipada begins on Friday and ends on Saturday, so Saturday&rsquo;s is the only sunrise inside it."
-_M1B = ('In the amanta reckoning a month begins just after the New Moon; in the other, which the classical text calls suklanta '
+_M1B = ('In the amanta reckoning a month begins just after the New Moon; in the other, which the reference text this site draws on calls suklanta '
         'and Drik Panchang calls purnimanta, a month ends with the Shukla fortnight, at the Full Moon.')
 _M1C = 'Drik Panchang names the month of this day Kartika in both the purnimanta and the amanta reckoning.'
 _M1D = 'These are Drik Panchang&rsquo;s names, not a classical statement.'
@@ -297,11 +297,13 @@ MUTATIONS = [
     # --- the month paragraph: Drik's one name and the corpus's one fork -----------------------------------------------------------------------
     ("#2048 govardhan-puja-2027: M1 says there are three ways to reckon a month", _T, "A lunar month can be reckoned in two ways.", "A lunar month can be reckoned in three ways.", _SENT),
     ("#2048 govardhan-puja-2027: M1B makes the amanta month begin at the Full Moon", _T, "a month begins just after the New Moon;", "a month begins just after the Full Moon;", _SENT),
-    ("#2048 govardhan-puja-2027: M1B gives suklanta to Drik instead of the classical text", _T, "which the classical text calls suklanta and Drik Panchang calls purnimanta",
-         "which Drik Panchang calls suklanta and the classical text calls purnimanta", _MON),
-    ("#2048 govardhan-puja-2027: M1B gives purnimanta a classical voice", _T, "and Drik Panchang calls purnimanta,", "and the classical text calls purnimanta,", _MON),
-    ("#2048 govardhan-puja-2027: M1B drops Drik from the purnimanta name", _T, "which the classical text calls suklanta and Drik Panchang calls purnimanta,",
-         "which the classical text calls suklanta,", _CNT),
+    ("#2048 govardhan-puja-2027: M1B gives suklanta to Drik instead of the reference text", _T, "which the reference text this site draws on calls suklanta and Drik Panchang calls purnimanta",
+         "which Drik Panchang calls suklanta and the reference text this site draws on calls purnimanta", _MON),
+    ("#2048 govardhan-puja-2027: M1B goes back to 'the classical text calls suklanta' (the astro-auditor ruled it CONTESTED: no referent in the corpus)", _T,
+         "which the reference text this site draws on calls suklanta", "which the classical text calls suklanta", _MON),
+    ("#2048 govardhan-puja-2027: M1B gives purnimanta the reference text's voice", _T, "and Drik Panchang calls purnimanta,", "and the reference text this site draws on calls purnimanta,", _MON),
+    ("#2048 govardhan-puja-2027: M1B drops Drik from the purnimanta name", _T, "which the reference text this site draws on calls suklanta and Drik Panchang calls purnimanta,",
+         "which the reference text this site draws on calls suklanta,", _CNT),
     ("#2048 govardhan-puja-2027: M1B ends the month with the Krishna fortnight", _T, "a month ends with the Shukla fortnight, at the Full Moon.", "a month ends with the Krishna fortnight, at the New Moon.", _SENT),
     ("#2048 govardhan-puja-2027: M1C gives the month names a classical voice", _T, "Drik Panchang names the month of this day Kartika", "The classical text names the month of this day Kartika", _MON),
     ("#2048 govardhan-puja-2027: M1C names the month Kartik", _T, "names the month of this day Kartika in", "names the month of this day Kartik in", _BAN),

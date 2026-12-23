@@ -5,8 +5,8 @@ reads, and names the test in tests/test_festival_copy_2048_govardhan.py that mus
 reach the rashifal prompt, the daily email and /panchang/<date> (llm.py reads only those); the last rows break the panchang and
 festivals templates that print the copy to the visitor.
 
-The Govardhan row of 2026_12_11_1778_festival_copy_slice3.py ('a lesson often drawn') moved here: that anchor no longer exists once
-the significance is replaced. The row's closing literal is `"this card gives none."` on its own line (as Narak's row wraps), so the
+The Govardhan row of 2026_12_11_1778_festival_copy_slice3.py ('a lesson often drawn') is re-pointed there at the new significance, not moved
+here: the old anchor no longer exists once the significance is replaced. The row's closing literal is `"this card gives none."` on its own line (as Narak's row wraps), so the
 2026_12_11_1779_festival_copy_slice4.py anchor on `"so this card gives none."` still matches the Mahalaya row only.
 The significance's numbering sentence reads "numbered from the waxing fortnight", not "the classical table's numbering": the standing rule
 of tests/test_festival_copy_1778.py (no row says "classical") is not narrowed, and two rows restore the old wording against it.

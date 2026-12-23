@@ -109,7 +109,7 @@ W1 = ("This site’s ephemeris reads the Pratipada as beginning in the evening o
 W1B = "These times are computed here, not taken from Drik Panchang."
 T1 = "The Pratipada begins on Friday and ends on Saturday, so Saturday’s is the only sunrise inside it."
 M1 = "A lunar month can be reckoned in two ways."
-M1B = ("In the amanta reckoning a month begins just after the New Moon; in the other, which the classical text calls suklanta "
+M1B = ("In the amanta reckoning a month begins just after the New Moon; in the other, which the reference text this site draws on calls suklanta "
        "and Drik Panchang calls purnimanta, a month ends with the Shukla fortnight, at the Full Moon.")
 M1C = "Drik Panchang names the month of this day Kartika in both the purnimanta and the amanta reckoning."
 M1D = "These are Drik Panchang’s names, not a classical statement."
@@ -347,7 +347,7 @@ _SURVIVORS = (
     "amanta", "purnimanta", "suklanta", "Shukla fortnight", "New Moon", "Full Moon", "Moon", "Sun", "in the evening on Friday",
     "Saturday evening", "just after Saturday’s sunset", "more than 22 hours", "Friday", "Saturday", "the 1st", "the 30th",
     "30 tithis", "12 degrees", "first tithi", "last tithi", "lunar month", "Drik Panchang", "New Delhi", "ephemeris", "sunrise",
-    "sunset", "fortnight", "waxing", "classical table", "classical text", "festivals page", "festival", "panchang", "Panchang",
+    "sunset", "fortnight", "waxing", "classical table", "reference text this site draws on", "festivals page", "festival", "panchang", "Panchang",
     "Change city", "clock time", "30 October 2027", "suit any rite", "window for any rite", "sunrise rule", "which hours of any day",
     "civil days", "tithi", "what is done on it", "the days around it", "a local panchang", "the same tithi", "same month name",
     "both counts", "the only sunrise inside it", "computed here", "own computation", "sourced statement", "sunrise-rule placement",
@@ -1018,7 +1018,7 @@ def test_gv_counted_words_are_printed_exactly_as_often_as_the_sentences_print_th
     # Computed from the pinned sentences, then pinned as literals so a miscount of either shows.
     expected = {"Govardhan Puja": 2, "Pratipada": 8, "Kartika": 3, "Krishna": 1, "Shukla": 5, "Amavasya": 1, "Friday": 4,
                 "Saturday": 9, "New Delhi": 6, "Drik Panchang": 7, "sunrise": 9, "sunset": 3, "tithi": 10,
-                "festivals page": 2, "Panchang": 9, "panchang": 1, "classical": 4, "30th": 1, "1st": 2, "rite": 1, "clock time": 1,
+                "festivals page": 2, "Panchang": 9, "panchang": 1, "classical": 3, "30th": 1, "1st": 2, "rite": 1, "clock time": 1,
                 "fortnight": 4, "sunrise rule": 2, "sunrise-rule": 1, "evening": 2, "Full Moon": 1, "New Moon": 1, "civil days": 1,
                 "amanta": 2, "purnimanta": 2, "suklanta": 1, "lists": 2, "gives the same day": 1, "differs": 1, "differ": 2,
                 "first": 1, "last tithi": 1, "lunar month": 2, "waxing": 3, "same tithi": 1, "both": 2}
@@ -1044,9 +1044,11 @@ def test_gv_counted_words_are_printed_exactly_as_often_as_the_sentences_print_th
     assert text.count("Amavasya") == 1 == R2B.count("Amavasya") and "Amavasya" in registry
     assert "Dwitiya" not in text and "Dwitiya" not in registry and "Dwitiya" not in template
     assert "<a" not in re.search(r"<p>A tithi belongs.*?</p>", _template_nocomment(), flags=re.S).group(0)
-    # "classical" is in R1B ("the classical table"), R2B ("the classical table"), M1B ("the classical text") and M1D ("not a classical
-    # statement") only; the page never says the site follows a classical rule.
-    assert text.count("classical") == 4 == R1B.count("classical") + R2B.count("classical") + M1B.count("classical") + M1D.count("classical")
+    # "classical" is in R1B ("the classical table"), R2B ("the classical table") and M1D ("not a classical statement") only; M1B says
+    # "the reference text this site draws on" (the astro-auditor ruled "the classical text" CONTESTED, 2026-12-23: the corpus has no
+    # referent for it); the page never says the site follows a classical rule.
+    assert text.count("classical") == 3 == R1B.count("classical") + R2B.count("classical") + M1D.count("classical")
+    assert M1B.count("classical") == 0
     assert "classical rule" not in text and "classical instruction" not in text
     # "evening" is the window's two ends (W1), and "sunset" is the tip's and the two ends' anchor.
     assert text.count("evening") == 2 == W1.count("evening")
@@ -1139,14 +1141,16 @@ def test_gv_banned_classes_are_absent_in_the_rendered_body_the_template_and_the_
 def test_gv_the_month_names_are_drik_s_and_the_derived_same_tithi_sentence_is_stated_as_unsourced(client):
     text = _text(client)
     # M1B: the amanta and suklanta definitions are the corpus's (Rao Lessons #5, as vedic_reference.md L2408-2411); the page says "the
-    # classical text calls suklanta" and attributes "purnimanta" to Drik, because the corpus has the word only in an editorial
+    # reference text this site draws on calls suklanta" (not "the classical text": the corpus supports only that the reference text
+    # used here uses the word suklanta, L2408 and L2413) and attributes "purnimanta" to Drik, because the corpus has the word only in an editorial
     # heading (L2406) and an audit row (L2955), never in a source quotation.
     ref = (_KNOWLEDGE / "vedic_reference.md").read_text(encoding="utf-8").splitlines()
     assert "AMANTA and SUKLANTA" in ref[2407] and "AMANTA, new months starts just after AMAVASYA" in ref[2408]
     assert "SUKLANTA, month ends" in ref[2408] + " " + ref[2409] and "with end of SUKLA PAKSHA" in ref[2409]
     assert ref[2405].startswith("**Purnimanta vs amanta is a real, sourced fork**")
     assert M1B.startswith("In the amanta reckoning a month begins just after the New Moon")
-    assert "which the classical text calls suklanta and Drik Panchang calls purnimanta" in M1B
+    assert "classical text" not in text and "classical text" not in M1B
+    assert "which the reference text this site draws on calls suklanta and Drik Panchang calls purnimanta" in M1B
     assert M1B.endswith("a month ends with the Shukla fortnight, at the Full Moon.")
     # M1C and M1D: the month name Kartika is DRIK's (its day pages, New Delhi, fetched 2026-12-23: the 30 and 31 October pages print
     # "Kartika - Purnimanta, Kartika - Amanta"). The page ATTRIBUTES it, says it is the same in both reckonings, and the next

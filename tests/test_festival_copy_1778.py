@@ -1,8 +1,8 @@
-"""#1764 slice 3 (#1778): "classically", "No fast is ..." and "prescribed" leave the body copy of ten
+"""#1764 slice 3 (#1778): "classically", "No fast is ..." and "prescribed" leave the body copy of eleven
 /festivals rows.
 
 holi, akshaya-tritiya, ganga-dussehra, guru-purnima, onam, ganesh-chaturthi, navratri, dussehra,
-sharad-purnima and diwali said "classically", "the classical texts say", "the classical
+sharad-purnima, diwali and govardhan-puja said "classically", "the classical texts say", "the classical
 instruction", "No fast is prescribed/kept", "the prescribed window" or "the observance window is aparahna". None
 of it is in knowledge/*.md: the only sourced festival selector is tithi-at-sunrise (vedic_reference.md section
 29.6). Each sentence is now a labelled custom ("by custom", "commonly", "the almanac gives") or gone.
@@ -12,10 +12,10 @@ A phrase test: it catches only the wordings it names, not every possible rewordi
 changed here; only its script is asserted. `observance_window`, `rule` and the dates are not touched and are
 not scanned for "classical" (the `rule` text is date reckoning).
 
-govardhan-puja left the per-row tables in #2048 slice 32: its whole copy was replaced by the Drik attribution and a
-no-source line (tests/test_festival_copy_2048_govardhan.py pins it field by field), so the pins for the old wording
-("a lesson often drawn", "annakut", "sustenance comes from") have nothing left to find (same move as #2087). The row-wide
-ban on "classical" below still covers it with NO exemption: the new significance says "numbered from the waxing fortnight".
+govardhan-puja's row was rewritten in #2048 slice 32 (the Drik attribution and a no-source line;
+tests/test_festival_copy_2048_govardhan.py pins it field by field). Its entries below stay, repointed: _NEEDLES holds the
+old wordings that must not come back, _KEPT holds what the rewrite keeps. The row-wide ban on "classical" has NO exemption:
+the new significance says "numbered from the waxing fortnight".
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ from astro_ai.festival_registry import FESTIVALS
 
 _SLUGS = (
     "holi", "akshaya-tritiya", "ganga-dussehra", "guru-purnima", "onam", "ganesh-chaturthi",
-    "navratri", "dussehra", "sharad-purnima", "diwali",
+    "navratri", "dussehra", "sharad-purnima", "diwali", "govardhan-puja",
 )
 
 # Standing rule: no row, any text field, claims a classical authority or a negative prescription.
@@ -50,6 +50,11 @@ _NEEDLES = {
     "dussehra": ("observance window is aparahna", "late afternoon"),
     "sharad-purnima": ("sixteen of its kalas", "classical texts", "most transparent", "one night of the year"),
     "diwali": ("classical instruction", "sthir lagna preferred", "performed in the pradosh window"),
+    # Rewritten in #2048 slice 32: the old Krishna/annakut/cow customs were unsourced (0 corpus hits) and must not return.
+    "govardhan-puja": (
+        "drawn classically", "actually comes from", "lesson often drawn", "sustenance comes from", "annakut",
+        "krishna lifting",
+    ),
 }
 
 # Kept customs: without these the absence test would pass on an emptied row.
@@ -64,10 +69,12 @@ _KEPT = {
     "dussehra": ("shami puja", "effigies", "regional almanac custom"),
     "sharad-purnima": ("kojagari", "ko jagarti", "kheer"),
     "diwali": ("almanac gives a pradosh window", "tidy home", "diyas"),
+    # What the slice-32 rewrite keeps: the Drik attribution, the tithi, and the no-source line.
+    "govardhan-puja": ("listed by drik panchang", "pratipada", "we cite no source"),
 }
 assert set(_NEEDLES) == set(_KEPT) == set(_SLUGS)
 
-# upcoming() lists a six-month window; the two dates together cover all ten rows (asserted below).
+# upcoming() lists a six-month window; the two dates together cover all eleven rows (asserted below).
 _READING_DATES = (date(2027, 3, 1), date(2027, 5, 1))
 
 
@@ -80,7 +87,7 @@ def _all_text(f):
 
 
 def test_no_festival_row_says_classical_or_prescribed():
-    """Every row, not only the ten: the standing rule is that no card body or note borrows an authority."""
+    """Every row, not only the eleven: the standing rule is that no card body or note borrows an authority."""
     for f in FESTIVALS:
         text = _all_text(f)
         for needle in _GLOBAL_BANNED:
