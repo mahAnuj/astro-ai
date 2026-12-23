@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T16:01:43Z",
+  "generated_at": "2026-12-23T16:43:02Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 157,
+  "open": 159,
   "with_ask": 39,
   "by_area": {
-    "UNCLASSIFIED": 62,
+    "UNCLASSIFIED": 64,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 11,
@@ -34,7 +34,7 @@
   },
   "by_type": {
     "untyped": 52,
-    "bug": 38,
+    "bug": 40,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
@@ -43,11 +43,45 @@
   "by_priority": {
     "unset": 86,
     "high": 30,
-    "low": 21,
-    "medium": 20
+    "medium": 22,
+    "low": 21
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2127,
+      "title": "QA follow-up: a non-draft issue/ PR whose writer pushes nothing never gets its independent round (PR #2113)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "medium",
+      "labels": [
+        "bug",
+        "priority:medium",
+        "qa"
+      ],
+      "created": "2026-12-23T16:20:11Z",
+      "updated": "2026-12-23T16:20:25Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2126,
+      "title": "QA follow-up: a PR's own code can forge the PASS the relay re-posts as the publisher App (PR #2113)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "medium",
+      "labels": [
+        "bug",
+        "priority:medium",
+        "qa"
+      ],
+      "created": "2026-12-23T16:20:09Z",
+      "updated": "2026-12-23T16:20:29Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2123,
       "title": "QA follow-up: minor items from PR #2119",
@@ -76,10 +110,12 @@
         "bug",
         "priority:high",
         "qa",
-        "provenance:trusted"
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-23T12:09:02Z",
-      "updated": "2026-12-23T15:37:11Z",
+      "updated": "2026-12-23T16:34:58Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -113,7 +149,7 @@
         "qa"
       ],
       "created": "2026-12-23T10:22:03Z",
-      "updated": "2026-12-23T10:22:03Z",
+      "updated": "2026-12-23T16:20:17Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -208,7 +244,7 @@
         "provenance:trusted"
       ],
       "created": "2026-12-23T05:22:10Z",
-      "updated": "2026-12-23T15:37:11Z",
+      "updated": "2026-12-23T16:34:56Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2611,9 +2647,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-23T16:01:43Z",
+    "generated_at": "2026-12-23T16:43:02Z",
     "window_days": 28,
-    "open_now": 157,
+    "open_now": 159,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2993,13 +3029,13 @@
       },
       {
         "date": "2026-12-23",
-        "opened": 13,
+        "opened": 15,
         "closed": 1,
-        "net": 12,
-        "open_end": 157,
+        "net": 14,
+        "open_end": 159,
         "opened_by": {
           "audit": 1,
-          "loop": 12
+          "loop": 14
         },
         "closed_by": {
           "main-red-report": 1
@@ -4352,29 +4388,29 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 72.6,
+          "age_h": 73.3,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 8.3,
+          "age_h": 9.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2113,
           "title": "Merge only on an independent QA round's PASS, relayed by the publisher App",
-          "age_h": 8.0,
-          "waiting_on": "chief (trust boundary)",
+          "age_h": 8.7,
+          "waiting_on": "merge",
           "why": null
         },
         {
           "number": 2124,
           "title": "dhanteras + narak-chaturdashi registry copy: Drik attribution, no unsourced customs (#2122",
-          "age_h": 0.4,
-          "waiting_on": "gates / QA",
+          "age_h": 1.1,
+          "waiting_on": "merge",
           "why": null
         }
       ]

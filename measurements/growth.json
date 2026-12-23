@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-23T16:02:29Z",
+ "generated_at": "2026-12-23T16:43:42Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-23",
  "today": {
   "growth": 8,
-  "other": 2,
+  "other": 3,
   "exempt": 0,
-  "share": 0.8
+  "share": 0.727
  },
  "this_week": {
   "growth": 29,
-  "other": 6,
+  "other": 7,
   "exempt": 0,
-  "share": 0.829
+  "share": 0.806
  },
  "this_month": {
   "growth": 108,
-  "other": 125,
+  "other": 126,
   "exempt": 19,
-  "share": 0.464
+  "share": 0.462
  },
  "must_pick_growth": false,
  "days": [
@@ -117,12 +117,24 @@
   {
    "date": "2026-12-23",
    "growth": 8,
-   "other": 2,
+   "other": 3,
    "exempt": 0,
-   "share": 0.8
+   "share": 0.727
   }
  ],
  "cycles": [
+  {
+   "run": 51376133497,
+   "started": "2026-12-23T16:01:41Z",
+   "issue": 2122,
+   "title": "QA follow-up: narak-chaturdashi registry copy states unsourced rites and a story, now linked from /festivals to the new page (PR #2119)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2124,
+   "agents": {
+    "qa": 2
+   }
+  },
   {
    "run": 51358232809,
    "started": "2026-12-23T14:38:09Z",
@@ -131,13 +143,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 2124,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51326290683,
@@ -562,16 +568,6 @@
     "backend-engineer": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 50635069114,
-   "started": "2026-12-20T14:05:22Z",
-   "issue": 2030,
-   "title": "[main-red] pr-gates did not pass on main at 6705ae3",
-   "class": "other",
-   "outcome": "pr open",
-   "pr": 2032,
-   "agents": null
   }
  ],
  "goals": {
@@ -964,16 +960,16 @@
   "ga4_new_users_28d": 1115,
   "ga4_sessions_28d": 1317,
   "objective_top5": 0,
-  "growth_share_today": 0.8,
-  "growth_share_week": 0.829,
-  "growth_share_month": 0.464
+  "growth_share_today": 0.727,
+  "growth_share_week": 0.806,
+  "growth_share_month": 0.462
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-23",
    "progress": 1.0,
-   "detail": "8 of 10 cycles on growth, target 60%",
+   "detail": "8 of 11 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -990,7 +986,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.829,
+     "current": 0.806,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
