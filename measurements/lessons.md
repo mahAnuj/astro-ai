@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-22T22:46:07Z)
+# Lessons — last 30 days (generated 2026-12-23T01:37:36Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -33,7 +33,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 2, MET 19, MET_QUALIFIED 1, MISS 13, OTHER 3, PARTIAL 3, PENDING 20
+counts: HIT 2, INCONCLUSIVE 2, MET 20, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIAL 3, PENDING 20
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -48,6 +48,7 @@ counts: HIT 2, INCONCLUSIVE 2, MET 19, MET_QUALIFIED 1, MISS 13, OTHER 3, PARTIA
 - #1017: PENDING — pending — scoreable from 2026-12-26
 - #1065: MISS — MISS on the primary metric
 - #1066: MISS — MISS on the stated metric; cause not separable
+- #1067: MET — MET on the GA4 half; the headless full-load half is not measurable
 - #1068: OTHER — ratio not computable this run
 - #1069: MET — MET on the stated metric's first half; the second half is not measurable from any export
 - #1070: PENDING — pending — scoreable from 2026-12-25; blocked on a file nothing writes
@@ -58,6 +59,7 @@ counts: HIT 2, INCONCLUSIVE 2, MET 19, MET_QUALIFIED 1, MISS 13, OTHER 3, PARTIA
 - #1075: MISS — MISS
 - #1093: MISS — MISS by 1 event — and the one event is not the `/unsubscribe` path
 - #1115: MET — MET
+- #1175: OTHER — NO MEASURABLE EFFECT on the readable proxy; structural half already closed on production evidence
 - #1208: MET — MET
 - #1217: MET — MET
 - #1226: OTHER — cannot be scored as written

@@ -3,31 +3,31 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-22",
-    "2026-12-19"
+    "2026-11-23",
+    "2026-12-20"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 456,
-  "total_events": 5767,
-  "query_share_pct": 7.9,
-  "rows_events": 456,
+  "events_with_query": 489,
+  "total_events": 5887,
+  "query_share_pct": 8.3,
+  "rows_events": 489,
   "coverage_pct": 100,
-  "row_count": 154,
+  "row_count": 162,
   "truncated": false,
   "other_row_data_loss": false,
   "shape_count": 24,
-  "headline": "456 of 5767 events (7.9%) carry a query string in page_location; watched params city=31, email=1, token=0, q=137",
+  "headline": "489 of 5887 events (8.3%) carry a query string in page_location; watched params city=31, email=1, token=0, q=147",
   "watch": {
     "q": {
-      "events": 137,
+      "events": 147,
       "shapes": 2,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 137
+          "events": 147
         }
       ]
     },
@@ -69,12 +69,12 @@
   "by_param": [
     {
       "param": "c",
-      "events": 319,
+      "events": 352,
       "shapes": 4
     },
     {
       "param": "q",
-      "events": 137,
+      "events": 147,
       "shapes": 2
     },
     {
@@ -93,14 +93,14 @@
       "shapes": 3
     },
     {
-      "param": "hl",
-      "events": 24,
-      "shapes": 6
+      "param": "googsrc",
+      "events": 20,
+      "shapes": 5
     },
     {
-      "param": "googsrc",
-      "events": 16,
-      "shapes": 4
+      "param": "hl",
+      "events": 20,
+      "shapes": 5
     },
     {
       "param": "utm_source",
@@ -174,7 +174,7 @@
       "params": [
         "c"
       ],
-      "events": 172,
+      "events": 195,
       "locations": 8
     },
     {
@@ -183,8 +183,8 @@
         "c",
         "q"
       ],
-      "events": 130,
-      "locations": 98
+      "events": 140,
+      "locations": 106
     },
     {
       "path": "/",
@@ -262,9 +262,9 @@
       "locations": 1
     },
     {
-      "path": "/learn/jupiter-in-10th-house-career",
+      "path": "/learn/gochar-2026-planetary-transits",
       "params": [
-        "hl"
+        "googsrc"
       ],
       "events": 4,
       "locations": 1
