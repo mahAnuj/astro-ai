@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T16:43:02Z",
+  "generated_at": "2026-12-23T19:46:48Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 159,
+  "open": 157,
   "with_ask": 39,
   "by_area": {
-    "UNCLASSIFIED": 64,
+    "UNCLASSIFIED": 62,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 11,
@@ -33,8 +33,8 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 52,
-    "bug": 40,
+    "untyped": 51,
+    "bug": 39,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
@@ -42,7 +42,7 @@
   },
   "by_priority": {
     "unset": 86,
-    "high": 30,
+    "high": 28,
     "medium": 22,
     "low": 21
   },
@@ -96,26 +96,6 @@
       ],
       "created": "2026-12-23T12:09:08Z",
       "updated": "2026-12-23T12:09:21Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2122,
-      "title": "QA follow-up: narak-chaturdashi registry copy states unsourced rites and a story, now linked from /festivals to the new page (PR #2119)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "high",
-      "labels": [
-        "bug",
-        "priority:high",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-23T12:09:02Z",
-      "updated": "2026-12-23T16:34:58Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -228,23 +208,7 @@
         "bug"
       ],
       "created": "2026-12-23T06:08:23Z",
-      "updated": "2026-12-23T13:26:26Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2106,
-      "title": "QA follow-up: dhanteras registry copy unsourced (PR #2104)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "high",
-      "labels": [
-        "priority:high",
-        "provenance:trusted"
-      ],
-      "created": "2026-12-23T05:22:10Z",
-      "updated": "2026-12-23T16:34:56Z",
+      "updated": "2026-12-23T17:36:49Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1033,7 +997,7 @@
         "chore"
       ],
       "created": "2026-11-21T11:29:41Z",
-      "updated": "2026-12-18T23:03:50Z",
+      "updated": "2026-12-23T18:22:04Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2647,9 +2611,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-23T16:43:02Z",
+    "generated_at": "2026-12-23T19:46:48Z",
     "window_days": 28,
-    "open_now": 159,
+    "open_now": 157,
     "merged_open_hours": 24,
     "days": [
       {
@@ -3030,15 +2994,16 @@
       {
         "date": "2026-12-23",
         "opened": 15,
-        "closed": 1,
-        "net": 14,
-        "open_end": 159,
+        "closed": 3,
+        "net": 12,
+        "open_end": 157,
         "opened_by": {
           "audit": 1,
           "loop": 14
         },
         "closed_by": {
-          "main-red-report": 1
+          "main-red-report": 1,
+          "other": 2
         }
       }
     ],
@@ -3978,14 +3943,24 @@
         "number": 2094,
         "closed_at": "2026-12-23T02:59:00Z",
         "closer": "main-red-report"
+      },
+      {
+        "number": 2106,
+        "closed_at": "2026-12-23T16:50:18Z",
+        "closer": "other"
+      },
+      {
+        "number": 2122,
+        "closed_at": "2026-12-23T16:50:17Z",
+        "closer": "other"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 76,
+          "merged": 77,
           "median_h": 0.9,
           "p90_h": 4.2,
           "max_h": 9.7,
@@ -4105,9 +4080,9 @@
           ]
         },
         "28d": {
-          "merged": 221,
+          "merged": 220,
           "median_h": 0.7,
-          "p90_h": 4.0,
+          "p90_h": 4.2,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4379,7 +4354,7 @@
         },
         {
           "date": "2026-12-23",
-          "merged": 7,
+          "merged": 8,
           "median_h": 1.7,
           "max_h": 3.8
         }
@@ -4388,29 +4363,29 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 73.3,
+          "age_h": 76.3,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 9.0,
+          "age_h": 12.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2113,
           "title": "Merge only on an independent QA round's PASS, relayed by the publisher App",
-          "age_h": 8.7,
+          "age_h": 11.7,
           "waiting_on": "merge",
           "why": null
         },
         {
-          "number": 2124,
-          "title": "dhanteras + narak-chaturdashi registry copy: Drik attribution, no unsourced customs (#2122",
-          "age_h": 1.1,
-          "waiting_on": "merge",
+          "number": 2129,
+          "title": "partial/2048 govardhan puja",
+          "age_h": 0.0,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]
