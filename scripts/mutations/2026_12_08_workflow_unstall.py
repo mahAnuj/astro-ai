@@ -20,8 +20,11 @@ MUTATIONS = [
      "test_each_export_runs_non_fatally_and_reaches_the_analyst_and_the_commit"),
     ("#1518: pr-gates' prompts diff follows renames again",
      ".github/workflows/pr-gates.yml",
-     "            git diff --name-only --no-renames origin/main...HEAD -- src/astro_ai/prompts/\n",
-     "            git diff --name-only origin/main...HEAD -- src/astro_ai/prompts/\n",
+     # Re-anchored 2026-12-23: the step now diffs a PATH LIST (`"${paths[@]}"`)
+     # rather than `src/astro_ai/prompts/` literally, so the old anchor stopped
+     # resolving. `--no-renames` is the thing #1518 is about and it is unchanged.
+     "            git diff --name-only --no-renames origin/main...HEAD -- \"${paths[@]}\"\n",
+     "            git diff --name-only origin/main...HEAD -- \"${paths[@]}\"\n",
      "test_the_prompts_diff_lists_both_sides_of_a_rename"),
     ("#1288: a failed marker read counts as zero and wakes chief again",
      ".github/workflows/agent-merge.yml",
