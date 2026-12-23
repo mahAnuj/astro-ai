@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23T11:35:54Z",
+  "generated_at": "2026-12-23T16:01:43Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 154,
+  "open": 157,
   "with_ask": 39,
   "by_area": {
-    "UNCLASSIFIED": 59,
+    "UNCLASSIFIED": 62,
     "INFRA": 14,
     "OPS": 12,
     "SEO": 11,
@@ -34,7 +34,7 @@
   },
   "by_type": {
     "untyped": 52,
-    "bug": 35,
+    "bug": 38,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
@@ -42,12 +42,64 @@
   },
   "by_priority": {
     "unset": 86,
-    "high": 29,
-    "medium": 20,
-    "low": 19
+    "high": 30,
+    "low": 21,
+    "medium": 20
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2123,
+      "title": "QA follow-up: minor items from PR #2119",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-23T12:09:08Z",
+      "updated": "2026-12-23T12:09:21Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2122,
+      "title": "QA follow-up: narak-chaturdashi registry copy states unsourced rites and a story, now linked from /festivals to the new page (PR #2119)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "high",
+      "labels": [
+        "bug",
+        "priority:high",
+        "qa",
+        "provenance:trusted"
+      ],
+      "created": "2026-12-23T12:09:02Z",
+      "updated": "2026-12-23T15:37:11Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2121,
+      "title": "QA follow-up: minor items from PR #2114",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-23T11:52:27Z",
+      "updated": "2026-12-23T11:52:33Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2118,
       "title": "QA follow-up: minor items from PR #2113",
@@ -140,7 +192,7 @@
         "bug"
       ],
       "created": "2026-12-23T06:08:23Z",
-      "updated": "2026-12-23T06:08:23Z",
+      "updated": "2026-12-23T13:26:26Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -152,10 +204,11 @@
       "type": "untyped",
       "priority": "high",
       "labels": [
-        "priority:high"
+        "priority:high",
+        "provenance:trusted"
       ],
       "created": "2026-12-23T05:22:10Z",
-      "updated": "2026-12-23T05:22:10Z",
+      "updated": "2026-12-23T15:37:11Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -389,7 +442,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-23T05:22:15Z",
+      "updated": "2026-12-23T12:10:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2558,9 +2611,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-23T11:35:54Z",
+    "generated_at": "2026-12-23T16:01:43Z",
     "window_days": 28,
-    "open_now": 154,
+    "open_now": 157,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2940,13 +2993,13 @@
       },
       {
         "date": "2026-12-23",
-        "opened": 10,
+        "opened": 13,
         "closed": 1,
-        "net": 9,
-        "open_end": 154,
+        "net": 12,
+        "open_end": 157,
         "opened_by": {
           "audit": 1,
-          "loop": 9
+          "loop": 12
         },
         "closed_by": {
           "main-red-report": 1
@@ -3896,8 +3949,8 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 77,
-          "median_h": 0.8,
+          "merged": 76,
+          "median_h": 0.9,
           "p90_h": 4.2,
           "max_h": 9.7,
           "slowest": [
@@ -4016,9 +4069,9 @@
           ]
         },
         "28d": {
-          "merged": 230,
-          "median_h": 0.8,
-          "p90_h": 5.8,
+          "merged": 221,
+          "median_h": 0.7,
+          "p90_h": 4.0,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4079,52 +4132,47 @@
               }
             },
             {
-              "number": 1335,
-              "title": "manglik-check: remedies card stops calling the practices classical (#1320)",
-              "author": "claude[bot]",
-              "merged_at": "2026-11-25T14:10:11Z",
-              "hours": 105.0,
+              "number": 1819,
+              "title": "liveness: catch TimeoutExpired in dispatch_merge_sweep; move GATE_WORKFLOWS comment (#1800",
+              "author": "shubhagya-publisher[bot]",
+              "merged_at": "2026-12-14T02:41:25Z",
+              "hours": 55.3,
               "why": {
-                "reason": "105.0h waiting for gates to start",
+                "reason": "55.1h waiting for gates to start",
                 "primary": "no_gates",
                 "hours": {
-                  "no_gates": 105.0
+                  "no_gates": 55.1,
+                  "gates_running": 0.1,
+                  "awaiting_merge": 0.0
                 },
                 "qa_fails": 0,
-                "pushes": 1
+                "pushes": 2
               }
             },
             {
-              "number": 1342,
-              "title": "muhurat finder: top-pick card, in-grade ranking by score, Range select reflects searched d",
+              "number": 1667,
+              "title": "#1518 slice 2: --no-renames in eval_prompts and the mutation harness scoper, with behaviou",
               "author": "claude[bot]",
-              "merged_at": "2026-11-25T14:10:44Z",
-              "hours": 101.9,
+              "merged_at": "2026-12-03T18:37:49Z",
+              "hours": 26.6,
               "why": {
-                "reason": "100.4h QA passed, waiting for the merge",
-                "primary": "awaiting_merge",
+                "reason": "26.6h waiting for gates to start",
+                "primary": "no_gates",
                 "hours": {
-                  "no_gates": 1.3,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 0.1,
-                  "awaiting_merge": 100.4
+                  "no_gates": 26.6
                 },
                 "qa_fails": 0,
-                "pushes": 3
+                "pushes": 1
               }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 3
+              "prs": 4
             },
             {
               "reason": "waiting for a fix after QA failed",
-              "prs": 1
-            },
-            {
-              "reason": "QA passed, waiting for the merge",
               "prs": 1
             }
           ]
@@ -4295,44 +4343,37 @@
         },
         {
           "date": "2026-12-23",
-          "merged": 5,
+          "merged": 7,
           "median_h": 1.7,
-          "max_h": 2.6
+          "max_h": 3.8
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 68.2,
+          "age_h": 72.6,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 3.9,
+          "age_h": 8.3,
           "waiting_on": "a fix after QA failed",
-          "why": null
-        },
-        {
-          "number": 2114,
-          "title": "Keep the job's keys out of reach of the agent steps",
-          "age_h": 3.5,
-          "waiting_on": "chief (trust boundary)",
           "why": null
         },
         {
           "number": 2113,
           "title": "Merge only on an independent QA round's PASS, relayed by the publisher App",
-          "age_h": 3.5,
-          "waiting_on": "a fix after QA failed",
+          "age_h": 8.0,
+          "waiting_on": "chief (trust boundary)",
           "why": null
         },
         {
-          "number": 2119,
-          "title": "partial/2048 narak chaturdashi",
-          "age_h": 0.0,
+          "number": 2124,
+          "title": "dhanteras + narak-chaturdashi registry copy: Drik attribution, no unsourced customs (#2122",
+          "age_h": 0.4,
           "waiting_on": "gates / QA",
           "why": null
         }
