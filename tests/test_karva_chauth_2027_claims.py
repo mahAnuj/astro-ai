@@ -1195,7 +1195,7 @@ def test_kc_sharad_links_here_the_edge_reaches_the_sitemap_the_index_and_the_car
     host = client.get("/learn/sharad-purnima-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
     sp_src = (_TEMPLATES / "sharad-purnima-2027.html").read_text(encoding="utf-8")
-    assert f'href="/learn/{SLUG}/"' not in sp_src and SLUG not in sp_src
+    assert f'href="/learn/{SLUG}/"' not in sp_src and SLUG not in sp_src and sp_src.startswith("{# lastmod: 2026-12-22 #}")
     # Sharad's page still names neither Karva Chauth nor its sources in its body (its own claims test pins the bans).
     host_text = _html.unescape(_squash(_article_element(host.text))).lower()
     sp_body = re.sub(r"\{#.*?#\}", "", sp_src, flags=re.S).lower()
