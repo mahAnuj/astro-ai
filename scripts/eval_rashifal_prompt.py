@@ -37,7 +37,7 @@ the only check here that reads the PROMPT INPUT as well as the output.
 WHAT IT CHECKS, all of it the prompt's own contract
 ----------------------------------------------------
   heading         exactly one `## English / Sanskrit` line, first, matching
-  body length     110-170 words of English prose
+  body length     80-130 words of English prose
   planet leak     none of the nine graha names
   technical       house / transit / gochar / dasha / nakshatra / rashi-as-term
   markdown        no **bold**, *italics*, backticks or inner headings
@@ -47,9 +47,9 @@ WHAT IT CHECKS, all of it the prompt's own contract
   ai mention      no "AI", no "rough reading" hedge
   banned frames   none of the five measured sentence openers
   banned hedges   none of the ten listed
-  simple words    none of the seven the prompt gives replacements for
+  simple words    none of the four the prompt gives replacements for
   furniture       no lucky colour, direction, object or ritual
-  eight lines     the eight Hindi reader-group lines, in order
+  eight lines     EXACTLY the eight Hindi reader-group lines, in the prompt's order
   contradicts moon  the sourced Moon result is not denied in the prose
 
 It deliberately does NOT score whether the prose is GOOD. That is `qa`'s job
@@ -59,13 +59,13 @@ that admits it cannot. Same position as the natal eval.
 WHAT IT COSTS
 -------------
 A rashifal call is much smaller than a natal one: ~4,340 tok in (measured by
-`verify_token_budget` on `rashifal_single+payload`) and a 110-170 word body
+`verify_token_budget` on `rashifal_single+payload`) and an 80-130 word body
 plus eight short Hindi lines out. The default run is three rashi-days chosen
 because they are the ones that can fail:
 
-    3 rashi-days, current prompt only  (the DEFAULT)   ~15,000 tok    7% of a day
-    3 rashi-days, old vs new (--baseline)              ~30,000 tok   15% of a day
-    12 rashis one day (--all)                          ~59,000 tok   29% of a day
+    3 rashi-days, current prompt only  (the DEFAULT)   ~16,000 tok    8% of a day
+    3 rashi-days, old vs new (--baseline)              ~32,000 tok   16% of a day
+    12 rashis one day (--all)                          ~64,000 tok   32% of a day
 
     GROQ_API_KEY=... uv run python scripts/eval_rashifal_prompt.py
 
@@ -141,7 +141,7 @@ CORE_CASES = (
 DAILY_TOKEN_BUDGET = 200_000
 # Above this, print the estimate and stop unless --yes.
 COST_CONFIRM_TOKENS = 50_000
-# 170-word cap + eight short Hindi lines, at ~1.5 tok/word, taken as a CEILING
+# 130-word cap + eight short Hindi lines, at ~1.5 tok/word, taken as a CEILING
 # rather than a typical value: this estimate exists to stop an overspend.
 COMPLETION_TOKENS_PER_CALL = 700
 
@@ -165,9 +165,8 @@ BANNED_HEDGES = (
     "communication is highlighted", "important decisions await",
     "an old friend may reach out", "avoid unnecessary conflicts",
 )
-# The seven the prompt gives replacements for (line ~168).
-HARD_WORDS = ("introspection", "consolidation", "endeavour", "manifest",
-              "navigate", "amplify", "facilitates")
+# The four the prompt gives replacements for ("SIMPLE WORDS", line ~150).
+HARD_WORDS = ("introspection", "endeavour", "manifest", "navigate")
 # "the day's furniture" (line ~106): a colour, direction, object or ritual
 # invented in prose contradicts a computed FIELD the reader can see.
 FURNITURE = re.compile(
@@ -263,7 +262,7 @@ def check(reading: str, rashi: str, moon_result: str) -> tuple[dict[str, str], i
     body, hindi = _split(reading)
 
     words = len(body.split())
-    out["body length"] = "" if 110 <= words <= 170 else f"{words} words, want 110-170"
+    out["body length"] = "" if 80 <= words <= 130 else f"{words} words, want 80-130"
 
     leaked = [p for p in PLANETS if re.search(rf"\b{p}\b", body)]
     leaked += [a for a in PLANET_ADJECTIVES if re.search(rf"\b{a}\b", body, re.IGNORECASE)]
@@ -300,8 +299,20 @@ def check(reading: str, rashi: str, moon_result: str) -> tuple[dict[str, str], i
     hit = FURNITURE.search(body)
     out["furniture"] = hit.group(0) if hit else ""
 
+    # The prompt: "EXACTLY eight lines, in this order, each ... starting with
+    # its label and a colon". Missing labels first; then the count of non-blank
+    # lines; then the order of the labels that opened a line.
     missing = [m for m in EIGHT_LINES if m not in hindi]
-    out["eight lines"] = f"missing {', '.join(missing)}" if missing else ""
+    hindi_lines = [ln.strip() for ln in hindi.splitlines() if ln.strip()]
+    opened = [m for ln in hindi_lines for m in EIGHT_LINES if ln.startswith(m)]
+    if missing:
+        out["eight lines"] = f"missing {', '.join(missing)}"
+    elif len(hindi_lines) != len(EIGHT_LINES):
+        out["eight lines"] = f"{len(hindi_lines)} lines, want exactly {len(EIGHT_LINES)}"
+    elif opened != list(EIGHT_LINES):
+        out["eight lines"] = "labels out of the prompt's order"
+    else:
+        out["eight lines"] = ""
 
     # THE CHECK THIS SCRIPT EXISTS FOR. A sourced classical result must not be
     # DENIED in the prose. Silence is not a failure here -- the shape may not
@@ -343,9 +354,7 @@ _BODY = (
     "and a short walk after sunrise will settle both of them better than a "
     "hard effort would. At home, a conversation that has been left hanging "
     "can be finished kindly if you speak less than you listen, and the "
-    "evening will be quieter for it. Keep the list short and let the rest "
-    "wait until tomorrow, when the pace turns in your favour again and the "
-    "same effort buys more ground than it does today."
+    "evening will be quieter for it. Keep the list short."
 )
 
 _SELF_TEST_CASES = [
@@ -379,7 +388,19 @@ _SELF_TEST_CASES = [
     ("a banned hedge is caught",
      {"Money asks for a careful eye today": "Money matters need attention"},
      ["banned hedges"], ""),
-    ("a hard word is caught", {"settle both": "amplify both"}, ["simple words"], ""),
+    ("a hard word is caught", {"settle both": "manifest both"}, ["simple words"], ""),
+    # 80-130 is the prompt's own range: the old 110-170 passed a 160-word body.
+    ("a body over the prompt's 130 words is caught",
+     {"Keep the list short.": "Keep the list short. " + "Rest a little more and go slowly. " * 5},
+     ["body length"], ""),
+    ("Hindi lines out of the prompt's order are caught",
+     {"परिवार: घर की बातें शांति से सुलझाएँ।\nरिश्ते में: साथी को समय दें, धैर्य रखें।":
+      "रिश्ते में: साथी को समय दें, धैर्य रखें।\nपरिवार: घर की बातें शांति से सुलझाएँ।"},
+     ["eight lines"], ""),
+    ("a ninth Hindi line is caught (EXACTLY eight)",
+     {"शादी की तलाश में: जल्दबाज़ी से बचें, बात आगे बढ़ाएँ।":
+      "शादी की तलाश में: जल्दबाज़ी से बचें, बात आगे बढ़ाएँ।\nसलाह: आज आराम करें।"},
+     ["eight lines"], ""),
     ("the day's furniture is caught",
      {"a short walk after sunrise": "wear blue and carry a small stone"},
      ["furniture"], ""),

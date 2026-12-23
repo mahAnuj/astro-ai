@@ -21,9 +21,9 @@ MUTATIONS = [
      '    out["contradicts moon"] = "no mention" if moon_result else ""\n',
      "test_silence_about_a_sourced_result_is_not_a_failure"),
 
-    # The body-length floor stops being checked, so a two-line reading passes.
-    ("rashifal eval: the 110-170 word body rule stops being enforced",
-     _F, '    out["body length"] = "" if 110 <= words <= 170 else f"{words} words, want 110-170"',
+    # The body-length rule stops being checked, so a two-line reading passes.
+    ("rashifal eval: the 80-130 word body rule stops being enforced",
+     _F, '    out["body length"] = "" if 80 <= words <= 130 else f"{words} words, want 80-130"',
      '    out["body length"] = ""',
      "test_the_self_test_passes"),
 
