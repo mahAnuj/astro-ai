@@ -205,6 +205,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
           fetch-depth: 0     # project-manager diffs against origin/main
 
       # enable-cache MUST be an explicit false. The action defaults to `auto`,

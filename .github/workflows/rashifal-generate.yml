@@ -96,6 +96,8 @@ jobs:
       date: ${{ steps.pick.outputs.date }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       - id: pick
         env:
           EVENT: ${{ github.event_name }}
@@ -138,6 +140,8 @@ jobs:
       RUNDIR: ${{ github.workspace }}/.rashifal-run
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
 
       - name: Scratch directory inside the workspace
         run: mkdir -p "$RUNDIR"
@@ -165,6 +169,13 @@ jobs:
           else echo "MERGE=--merge" >> "$GITHUB_ENV"; fi
 
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
+        env:
+          # Strips the Claude OAuth token, Google and OIDC credentials from every
+          # tool subprocess, so Bash cannot print or send them (2026-12-23; the
+          # same scrub the /ask audit step uses). GITHUB_TOKEN/GH_TOKEN stay, so
+          # `gh` keeps working. No Google credentials are live in this job while
+          # the agent runs, so nothing the agent does needs them.
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Write is NOT in the action's default tool set, and a denial does

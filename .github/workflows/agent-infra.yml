@@ -35,6 +35,8 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: false
@@ -197,6 +199,8 @@ jobs:
       actions: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       - uses: actions/download-artifact@v4
         with:
           name: infra-report

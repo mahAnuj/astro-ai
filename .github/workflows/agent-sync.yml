@@ -56,6 +56,7 @@ jobs:
       # commit for a week of ~48 merged PRs, and three syncs in a row named it.
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v5
         with:
@@ -102,6 +103,13 @@ jobs:
       - name: Sync
         if: github.event.schedule != '41 17 * * 2' && github.event.schedule != '23 15 * * 0' && (github.event_name != 'workflow_dispatch' || inputs.goals_for == 'none')
         uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
+        env:
+          # Strips the Claude OAuth token, Google and OIDC credentials from every
+          # tool subprocess, so Bash cannot print or send them (2026-12-23; the
+          # same scrub the /ask audit step uses). GITHUB_TOKEN/GH_TOKEN stay, so
+          # `gh` keeps working. No Google credentials are live in this job while
+          # the agent runs, so nothing the agent does needs them.
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
@@ -205,6 +213,13 @@ jobs:
       - name: Chief review
         if: always()
         uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
+        env:
+          # Strips the Claude OAuth token, Google and OIDC credentials from every
+          # tool subprocess, so Bash cannot print or send them (2026-12-23; the
+          # same scrub the /ask audit step uses). GITHUB_TOKEN/GH_TOKEN stay, so
+          # `gh` keeps working. No Google credentials are live in this job while
+          # the agent runs, so nothing the agent does needs them.
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
@@ -363,6 +378,8 @@ jobs:
       actions: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       - uses: actions/download-artifact@v4
         with:
           name: sync-report

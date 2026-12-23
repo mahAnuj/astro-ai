@@ -87,6 +87,7 @@ jobs:
       # the checkout is not shallow (every file would carry the tip's date).
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
           fetch-depth: 0
       # enable-cache MUST be an explicit false. The action defaults to `auto`,
       # which turns caching on for hosted runners, so merely deleting
@@ -710,6 +711,8 @@ jobs:
       issues: read           # `gh issue list` in the backlog collector below
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       # Is a refresh due? Always for a scheduled or dispatched run; for a
       # `workflow_run` (a cycle finished), not within 60 min of the last
       # measurement and not while the previous measurement PR is open

@@ -107,6 +107,8 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
 
       - uses: astral-sh/setup-uv@v5
         with:
@@ -229,6 +231,13 @@ jobs:
 
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         if: steps.detect.outputs.stalled == 'true'
+        env:
+          # Strips the Claude OAuth token, Google and OIDC credentials from every
+          # tool subprocess, so Bash cannot print or send them (2026-12-23; the
+          # same scrub the /ask audit step uses). GITHUB_TOKEN/GH_TOKEN stay, so
+          # `gh` keeps working. No Google credentials are live in this job while
+          # the agent runs, so nothing the agent does needs them.
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # WITHOUT THIS THE workflow_run PATH DIES IN 1.5 SECONDS, which is
@@ -514,6 +523,13 @@ jobs:
       # notice the watcher failed.
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         if: steps.acted.outputs.ok == 'false'
+        env:
+          # Strips the Claude OAuth token, Google and OIDC credentials from every
+          # tool subprocess, so Bash cannot print or send them (2026-12-23; the
+          # same scrub the /ask audit step uses). GITHUB_TOKEN/GH_TOKEN stay, so
+          # `gh` keeps working. No Google credentials are live in this job while
+          # the agent runs, so nothing the agent does needs them.
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Same reason as the steward step above (#421). chief is woken when the
