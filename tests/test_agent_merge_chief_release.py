@@ -71,7 +71,19 @@ def _real_boundary() -> str:
 FAKE_GH = r"""#!/bin/sh
 case "$1" in
   api)
-    printf '%s' "$FAKE_FILES"
+    case "$*" in
+      *"/comments"*)
+        # The ruling count: run the step's OWN --jq over the REST comment list.
+        expr=""; want=0
+        for a in "$@"; do
+          if [ "$want" = 1 ]; then expr="$a"; want=0; fi
+          if [ "$a" = "--jq" ]; then want=1; fi
+        done
+        [ -n "$FAKE_COMMENTS_FAIL" ] && exit 1
+        printf '%s' "$FAKE_COMMENTS" | jq -r "$expr" ;;
+      *)
+        printf '%s' "$FAKE_FILES" ;;
+    esac
     ;;
   pr)
     case "$*" in
@@ -100,7 +112,8 @@ esac
 
 
 def _drive(tmp_path: Path, *, files: list[str], labels: str = "",
-           comments: list[str] | None = None, sha: str = HEAD) -> tuple[int, str, str, str]:
+           comments: list[str] | None = None, sha: str = HEAD,
+           comments_fail: bool = False) -> tuple[int, str, str, str]:
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     gh = bin_dir / "gh"
@@ -112,7 +125,11 @@ def _drive(tmp_path: Path, *, files: list[str], labels: str = "",
     calls = tmp_path / "gh_calls"
     calls.write_text("")
 
-    payload = {"comments": [{"body": b} for b in (comments or [])]}
+    # REST shape. A bare string is chief's comment (the Claude App, `claude[bot]`
+    # on the REST API); a (login, body) pair is anyone else's.
+    payload = [{"id": i + 1, "user": {"login": c[0]}, "body": c[1]} if isinstance(c, tuple)
+               else {"id": i + 1, "user": {"login": "claude[bot]"}, "body": c}
+               for i, c in enumerate(comments or [])]
     p = subprocess.run(
         ["bash", "-e", "-c", _boundary_step()["run"]],
         capture_output=True, text=True,
@@ -121,6 +138,7 @@ def _drive(tmp_path: Path, *, files: list[str], labels: str = "",
             "FAKE_FILES": "".join(f"{f}\n" for f in files),
             "FAKE_LABELS": labels,
             "FAKE_COMMENTS": json.dumps(payload),
+            "FAKE_COMMENTS_FAIL": "1" if comments_fail else "",
             "GH_CALLS": str(calls),
             "GITHUB_OUTPUT": str(out_file),
             "GH_REPO": "mahAnuj/astro-ai",
@@ -365,4 +383,47 @@ def test_a_BOUND_clearance_label_is_left_alone(tmp_path):
     _, log, out, calls = _drive(tmp_path, files=["src/astro_ai/prompts/ask.txt"],
                                 labels="chief-cleared", comments=[RULING])
     assert "ok=true" in out, log
+    assert "--remove-label" not in calls
+
+
+@pytest.mark.parametrize("who", ["mahAnuj-lookalike", "someone", "github-actions",
+                                 # a real person's login, and GraphQL's spelling of the App:
+                                 # it must never pass for chief (QA FAIL on #2112)
+                                 "claude"])
+def test_a_ruling_posted_by_anyone_but_chief_does_not_release(who, tmp_path):
+    """The repo is public: anyone can comment `chief-cleared at <head>`.
+
+    Before 2026-12-23 the count had no author filter, so an outsider naming the
+    new head after a push released the hold on workflows and prompts.
+    """
+    rc, log, out, _ = _drive(tmp_path, files=[".github/workflows/agent-merge.yml"],
+                             labels="qa-pass,chief-cleared",
+                             comments=[(who, RULING)])
+    assert rc == 0, log
+    assert "ok=true" not in out, f"a ruling by {who} released the hold"
+    assert "no ruling comment names" in log
+
+
+def test_chief_is_recognised_by_its_rest_login(tmp_path):
+    rc, log, out, _ = _drive(tmp_path, files=["src/astro_ai/prompts/natal.txt"],
+                             labels="chief-cleared", comments=[("claude[bot]", RULING)])
+    assert rc == 0, log
+    assert "ok=true" in out, log
+
+
+def test_rulings_across_pages_are_counted_not_parsed_as_one_number(tmp_path):
+    """--paginate runs --jq once per page; ids are counted line by line."""
+    rc, log, out, _ = _drive(tmp_path, files=["src/astro_ai/storage.py"],
+                             labels="chief-cleared", comments=[RULING, RULING])
+    assert "ok=true" in out, log
+
+
+def test_an_unreadable_ruling_keeps_the_hold_and_the_label(tmp_path):
+    """#1286: a failed read is not a missing ruling, so nothing is removed."""
+    rc, log, out, calls = _drive(tmp_path, files=[".github/workflows/agent-merge.yml"],
+                                 labels="qa-pass,chief-cleared", comments=[RULING],
+                                 comments_fail=True)
+    assert rc == 0, log
+    assert "ok=true" not in out
+    assert "could not read chief's ruling" in log
     assert "--remove-label" not in calls
