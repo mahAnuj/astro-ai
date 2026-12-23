@@ -1050,10 +1050,11 @@ def test_kc_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     # stem "karva-chauth" is also the prefix of the older karva-chauth-2026 page, which comes BEFORE this one.
     slugs = [x.slug for x in ARTICLES if x.slug.startswith("karva-chauth")]
     assert slugs == ["karva-chauth-2026", SLUG]
-    assert ARTICLES[-1].slug == "dhanteras-2027"  # slice 30; the pins below shifted by one
-    assert ARTICLES[-2] is a and ARTICLES[-3].slug == "sharad-purnima-2027" and ARTICLES[-4].slug == "mahalaya-amavasya-2027"
-    assert ARTICLES[-5].slug == "pitru-paksha-2027" and ARTICLES[-6].slug == "anant-chaturdashi-2027"
-    assert len(ARTICLES) == 109
+    assert ARTICLES[-1].slug == "narak-chaturdashi-2027"  # slice 31; every pin below shifted by one again
+    assert ARTICLES[-2].slug == "dhanteras-2027"  # slice 30; the pins below shifted by one
+    assert ARTICLES[-3] is a and ARTICLES[-4].slug == "sharad-purnima-2027" and ARTICLES[-5].slug == "mahalaya-amavasya-2027"
+    assert ARTICLES[-6].slug == "pitru-paksha-2027" and ARTICLES[-7].slug == "anant-chaturdashi-2027"
+    assert len(ARTICLES) == 110
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "karva-chauth")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
