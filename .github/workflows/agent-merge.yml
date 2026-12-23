@@ -797,12 +797,20 @@ jobs:
           # with no ruling above it is the fabrication shape this repo has been
           # burned by twice, and it is the only thing that makes a ruling
           # auditable after the fact.
+          # ONLY CHIEF'S OWN COMMENT COUNTS (2026-12-23). The repo is public, so
+          # anyone can comment, and this used to count a ruling from any author:
+          # after a push, an outsider's "chief-cleared at <new sha>" released the
+          # hold before the stale label came off. chief posts as the Claude App,
+          # which `gh pr view --json` spells `claude` (no `[bot]`); both
+          # spellings are accepted, nothing else. scripts/chief_clear.py already
+          # required `claude[bot]` before it applies the label.
           labels=$(gh pr view "$PR_NUMBER" --repo "$GH_REPO" \
                      --json labels --jq '[.labels[].name] | join(",")')
           case ",$labels," in
             *,chief-cleared,*)
               ruled=$(gh pr view "$PR_NUMBER" --repo "$GH_REPO" --json comments \
                         --jq "[.comments[]\
+                               | select(.author.login == \"claude\" or .author.login == \"claude[bot]\")\
                                | select(.body | contains(\"chief-cleared at $PR_SHA\"))]\
                               | length" 2>/dev/null || echo unreadable)
               # AN UNREAD RULING IS NOT A MISSING ONE (#1286). Non-numeric used to

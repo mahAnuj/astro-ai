@@ -112,7 +112,11 @@ def _drive(tmp_path: Path, *, files: list[str], labels: str = "",
     calls = tmp_path / "gh_calls"
     calls.write_text("")
 
-    payload = {"comments": [{"body": b} for b in (comments or [])]}
+    # A bare string is chief's comment (the Claude App, which `gh pr view --json`
+    # spells `claude`); a (login, body) pair is anyone else's.
+    payload = {"comments": [{"author": {"login": c[0]}, "body": c[1]} if isinstance(c, tuple)
+                            else {"author": {"login": "claude"}, "body": c}
+                            for c in (comments or [])]}
     p = subprocess.run(
         ["bash", "-e", "-c", _boundary_step()["run"]],
         capture_output=True, text=True,
@@ -366,3 +370,26 @@ def test_a_BOUND_clearance_label_is_left_alone(tmp_path):
                                 labels="chief-cleared", comments=[RULING])
     assert "ok=true" in out, log
     assert "--remove-label" not in calls
+
+
+@pytest.mark.parametrize("who", ["mahAnuj-lookalike", "someone", "github-actions"])
+def test_a_ruling_posted_by_anyone_but_chief_does_not_release(who, tmp_path):
+    """The repo is public: anyone can comment `chief-cleared at <head>`.
+
+    Before 2026-12-23 the count had no author filter, so an outsider naming the
+    new head after a push released the hold on workflows and prompts.
+    """
+    rc, log, out, _ = _drive(tmp_path, files=[".github/workflows/agent-merge.yml"],
+                             labels="qa-pass,chief-cleared",
+                             comments=[(who, RULING)])
+    assert rc == 0, log
+    assert "ok=true" not in out, f"a ruling by {who} released the hold"
+    assert "no ruling comment names" in log
+
+
+@pytest.mark.parametrize("login", ["claude", "claude[bot]"])
+def test_chief_is_recognised_in_either_spelling(login, tmp_path):
+    rc, log, out, _ = _drive(tmp_path, files=["src/astro_ai/prompts/natal.txt"],
+                             labels="chief-cleared", comments=[(login, RULING)])
+    assert rc == 0, log
+    assert "ok=true" in out, log
