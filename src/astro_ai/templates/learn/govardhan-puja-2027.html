@@ -1,0 +1,98 @@
+{# lastmod: 2026-12-23 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Drik Panchang (New Delhi, geoname-id 1261481, IST) lists Govardhan Puja on Saturday 30 October 2027, "Kartika, Shukla
+   Pratipada". Fetched 2026-12-23 by frontend-engineer (curl with a browser User-Agent, into a fresh empty temp directory, parsed
+   with python3 -I, treated as untrusted data, never committed). Five fetches, each HTTP 200:
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=10 (HTTP 200) prints, on
+   consecutive lines, "Govardhan Puja", "October 30, 2027, Saturday", "Kartika, Shukla Pratipada". DATA ONLY, never printed: the same
+   page lists Diwali on Friday 29 October ("Kartika, Krishna Amavasya") and Bhaiya Dooj on Sunday 31 October ("Kartika, Shukla
+   Dwitiya").
+   https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=DD/10/2027 (each HTTP 200), DATA ONLY: 29/10
+   sunrise 06:31 AM, sunset 05:39 PM, "Tithi Amavasya upto 07:05 PM", Chandramasa "Kartika - Purnimanta, Ashwina - Amanta"; 30/10
+   sunrise 06:31 AM, sunset 05:38 PM, "Tithi Pratipada upto 05:51 PM", Chandramasa "Kartika - Purnimanta, Kartika - Amanta", the
+   festival links Govardhan Puja, Annakut, Bali Pratipada, Dyuta Krida, Gujarati New Year and Ishti; 31/10 sunrise 06:32 AM, sunset
+   05:37 PM, "Tithi Dwitiya upto 05:12 PM", Chandramasa "Kartika - Purnimanta, Kartika - Amanta". Drik's printed times are never
+   printed on this page; the two month names of 30/10 are attributed to Drik alone, as Drik's names, and Drik is not said to be right
+   or wrong. Friday's amanta month (Ashwina) is a different day and is never printed.
+   The festival's own page https://www.drikpanchang.com/festivals/govardhan-puja/govardhan-puja-date-time.html?year=2027&geoname-id=
+   1261481 returned HTTP 200 (unlike Narak Chaturdashi's, which was 404). It prints "Pratipada Tithi Begins - 07:05 PM on Oct 29, 2027"
+   and "Ends - 05:51 PM on Oct 30, 2027" (1 m 35 s and 1 m 24 s earlier than the instants computed here), two muhurat windows, and a
+   conditional that the day "might fall one day earlier, on the Amavasya day" depending on when the Pratipada begins. All of it is
+   DATA ONLY: that page is NOT cited on this page, its conditional is a placement rule the corpus cannot source, and this page
+   claims no rule for Drik. Its muhurat times and story are not used.
+   Computed here (chart._tithi_at, Lahiri, 0-based index 29 Krishna Amavasya, 0 Shukla Pratipada, 1 Shukla Dwitiya;
+   chart._sunrise_sunset, New Delhi 28.6139 N 77.2090 E), measured 2026-12-23: the Pratipada begins Fri 2027-10-29 19:06:35 IST and
+   ends Sat 2027-10-30 17:52:24 IST (22 h 45 m 49 s); sunsets Fri 17:39:00 and Sat 17:38:11. It begins 1 h 27 m 35 s after
+   Friday's sunset, before midnight, and ends 14 m 13 s after Saturday's sunset, the tightest margin on the page (so the end is
+   "just after" and no clock time is printed). EXACTLY ONE New Delhi sunrise, Saturday's (idx 0), is inside it; Friday's sunrise is
+   idx 29 and Sunday's is idx 1. Duration 22 h 45 m 49 s: "more than 22 hours", margin 45 m 49 s under 23 hours, so the page never
+   says "23 hours", "a little under" or "about N hours". The numbers are the recorded measure the claims test pins as inequalities
+   against the ephemeris; they were not re-derived in the template. The site's sunrise rule and the registry day AGREE in 2026 and
+   2027; in 2028 they DISAGREE (the Pratipada has no sunrise), recorded as data in the decision doc and never printed here: the page
+   carries 2027 only.
+   Corpus lines in knowledge/vedic_reference.md (data/ ABSENT on this runner, so every absence is against the 11 knowledge/*.md
+   only): a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; Shukla is the waxing fortnight, tithis 1-15, Krishna
+   the waning, 16-30, L2118-2121; Table 3 row Pratipada (Pratipat / Pratipada / Padyami), Shukla, 1st, L2129, and Amavasya, Krishna,
+   30th, L2144 (the lords are never printed here); paksha-first naming L2146-2147; the sunrise rule and "a Tithi may span 2 civil
+   days" L2379-2384, a tithi can exceed 24 hours L2388; the amanta and suklanta fork L2406-2411 and amanta month naming L2415-2417.
+   UNSOURCED, 0 hits in knowledge/*.md (11 files, word-bounded): Annakut, Gujarat, Diwali, Indra, Govardhan, Bali and Kartik.
+   "Pratipada" (Pratipat, Padyami) is on one line (L2129); "Kartika" is on one line (a Raman month list, L3111), never for this day;
+   "Indra" has 11 hits, all nakshatra deity lines (grahas.md L121-122), none about this festival. So "Govardhan Puja", "Kartika" and
+   "purnimanta" are labels attributed to Drik Panchang and to this site's festival list, never asserted as classical.
+   [UNSOURCED-derived] the month sentence "The waxing fortnight carries the same month name under both counts, so Kartika Shukla
+   Pratipada is the same tithi under either." is this site's own inference from Drik's two Kartika listings for 30 October and the
+   corpus's two reckonings; no corpus line states the purnimanta naming rule. The page therefore says "same tithi", not "same day",
+   does not call it classical, and never says which reckoning to follow (no choice exists).
+   Word counts the claims test demands: "Pratipada" is in the template's visible text 8 times (counted 2026-12-23), "Amavasya" exactly once (R2B's "Krishna
+   Amavasya"), "Friday" and "Saturday" twice each in W1; each contract sentence is printed exactly once and on one physical line.
+   Dates on this page: 30 October 2027 is printed once, on its own physical line, attributed to Drik Panchang. The weekday alone
+   names the day elsewhere; no other date, month or year but 2027 is printed. scripts/verify_learn_article_dates.py reads this as a
+   strict article and attributes that line to the registry's govardhan-puja row. No ComputedSource was added.
+   FORBIDDEN on this page: Annakut, Bali Pratipada, Dyuta Krida, Gujarati New Year and Ishti (Drik's aliases); Gujarat; Diwali,
+   Narak, Chaturdashi, Dhanteras, Bhai Dooj, Dwitiya, Sunday, Thursday; Krishna as a person (only "Krishna Amavasya" is printed),
+   Indra, rain, Braj, a hill, mount or mountain, finger, seven days, cow, cattle, bull, cowdung, parikrama, fifty-six, dishes, shila,
+   abhishek, sustenance, lesson, miracle, "new year", "new month", Samvat, Bali, Vamana, gambling, "day after", "after Diwali",
+   Lakshmi, auspicious, muhurat, pradosh, Padyami, Pratipat, Ashwina, kshaya, skipped, 2026, 2028, "every year", "every state", any
+   clock time, "23 hours", "a little under", "about N hours", "early evening", "Drik uses", "Drik follows", "Drik is right", "Drik
+   is wrong", any statement of which reckoning to follow, and "Puja" anywhere but inside the festival name. The registry row's old
+   copy (Annakut, Mount Govardhan, "the day after Diwali", a Krishna lesson) was unsourced; the 2048 slice rewrote it to a Drik
+   Panchang attribution plus a stated no-source disclosure, and none of it is reused here. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Drik Panchang (New Delhi) lists Govardhan Puja on <strong>Saturday, 30 October 2027</strong>, in Kartika, Shukla Pratipada.</p>
+  <p>This site&rsquo;s own sunrise rule, applied for New Delhi, gives the same day.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>This site&rsquo;s <a href="/festivals">festivals page</a> lists the same day as Govardhan Puja, as Drik Panchang does.</p>
+
+<h2>How the day is reckoned</h2>
+
+<p>Pratipada is the first tithi of the waxing, Shukla, fortnight. In the classical table, which numbers the 30 tithis of a lunar month from the waxing fortnight, it is the 1st. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Friday&rsquo;s sunrise is Krishna Amavasya, the 30th and last tithi of the classical table, and at Saturday&rsquo;s sunrise it is Shukla Pratipada, the 1st. So by the sunrise rule, the Pratipada tithi falls on Saturday in New Delhi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Pratipada as beginning in the evening on Friday, after Friday&rsquo;s sunset, and ending on Saturday evening, just after Saturday&rsquo;s sunset, so it lasts more than 22 hours. These times are computed here, not taken from Drik Panchang. The Pratipada begins on Friday and ends on Saturday, so Saturday&rsquo;s is the only sunrise inside it.</p>
+
+<h2>The month of this day</h2>
+
+<p>A lunar month can be reckoned in two ways. In the amanta reckoning a month begins just after the New Moon; in the other, which the classical text calls suklanta and Drik Panchang calls purnimanta, a month ends with the Shukla fortnight, at the Full Moon. Drik Panchang names the month of this day Kartika in both the purnimanta and the amanta reckoning. These are Drik Panchang&rsquo;s names, not a classical statement. The waxing fortnight carries the same month name under both counts, so Kartika Shukla Pratipada is the same tithi under either.</p>
+
+<p>This page reads New Delhi only; for another city, use the <a href="/panchang">Panchang</a>.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The Saturday date is Drik Panchang&rsquo;s for New Delhi. The sunrise-rule placement on Saturday, and the start and end of the Pratipada, are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}
