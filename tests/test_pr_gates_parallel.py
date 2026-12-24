@@ -1,11 +1,12 @@
 """pr-gates runs as parallel jobs (2026-11-19, owner: "there is no way to speed the gates?").
 
 One job ran everything in sequence: median ~14 min per PR, 28-45 min for a full sweep. Now
-`scope` decides once; `suite`, four `mutants` shards and `verify` run side by side; `gates`, the
+`scope` decides once; `suite`, the `mutants` shards and `verify` run side by side; `gates`, the
 required check, waits for them. These pin the properties that keep that as strict as before.
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -57,10 +58,13 @@ def test_the_marker_main_red_report_reads_keeps_its_meaning():
 
 
 def test_the_sweep_is_split_four_ways_on_both_branches():
+    """The matrix and the `/N` in both commands agree; a mismatch would drop rows, or run them
+    twice, silently. (Eight ways since 2026-12-24. The name stays for verify_test_floor.)"""
     m = _jobs()["mutants"]
-    assert m["strategy"]["matrix"]["shard"] == [0, 1, 2, 3] and m["strategy"]["fail-fast"] is False
+    shards = m["strategy"]["matrix"]["shard"]
+    assert shards == list(range(len(shards))) and m["strategy"]["fail-fast"] is False
     step = next(s for s in m["steps"] if s.get("name") == "Prove the suite can fail")
-    assert step["run"].count('--shard "$SHARD/4"') == 2, "the PR leg AND the full-sweep leg"
+    assert re.findall(r'--shard "\$SHARD/(\d+)"', step["run"]) == [str(len(shards))] * 2, "the PR leg AND the full sweep"
     assert step["env"]["SHARD"] == "${{ matrix.shard }}"
 
 

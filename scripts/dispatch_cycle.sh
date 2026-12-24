@@ -154,6 +154,13 @@ if [ "$state" != "OPEN" ]; then
   echo "::error::$WHO ruled a dispatch at $kind #$target, which is $state. Not dispatching."
   exit 1
 fi
+# ONLY OUR OWN PRs (2026-12-24). Every ruling passes here, in queue mode and
+# again in drain mode, whichever role or script made it. An unreadable answer
+# is refused like an outside one.
+if [ "$kind" != issue ] && ! say=$(python3 "$(dirname "$0")/outside_guard.py" pr "$target"); then
+  echo "::error::$WHO ruled a dispatch at $kind #$target. ${say:-The check did not run.} Not dispatching."
+  exit 1
+fi
 
 # QUEUE MODE: APPEND, WAKE, AND STOP (#1185). Everything below this block is
 # the drain's. The handler's only side effect is the entry, so a handler run

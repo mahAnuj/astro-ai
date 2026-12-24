@@ -348,6 +348,18 @@ jobs:
           echo "args=$args" >> "$GITHUB_OUTPUT"
           echo "cycle arguments: \`/agent-cycle $args\`" >> "$GITHUB_STEP_SUMMARY"
 
+      # ONLY OUR OWN PRs, checked again on the runner that would do the work
+      # (2026-12-24). The carrier checks before it starts a run, but a run can also
+      # be started by hand. Fails the job before the agent step. This checkout is
+      # the default branch's, never the PR's.
+      - name: Refuse a PR that is not the loop's own
+        if: github.event.inputs.pr != '' || github.event.inputs.fix_pr != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.inputs.pr || github.event.inputs.fix_pr }}
+        run: python3 scripts/outside_guard.py pr "$PR"
+
       # INDEPENDENT VERDICTS (2026-12-23). The moment a dispatched QA round
       # starts, so the relay below re-stamps only a PASS this round wrote. See
       # scripts/relay_qa_pass.py for why agent-merge takes a PASS only from the
@@ -360,6 +372,13 @@ jobs:
           # qa_verdict.sh lists the verdict comments it posts here; the relay
           # takes only these, so a PASS from another runner is never relayed.
           echo "QA_VERDICT_LOG=$RUNNER_TEMP/qa-verdicts.log" >> "$GITHUB_ENV"
+
+      # THE BUILD CLOCK (#821, 2026-12-24). The token the next step gets expires after
+      # an hour, so a build opens its PR by minute 45 and leaves the judging to its
+      # own QA round. scripts/build_clock.py reads this; QA and fix runs have no clock.
+      - name: Start the build clock
+        if: github.event.inputs.pr == '' && github.event.inputs.fix_pr == ''
+        run: echo "BUILD_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
 
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         with:

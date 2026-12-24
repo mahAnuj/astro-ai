@@ -50,6 +50,11 @@ today's share leaves room for an other pick, or the week is at the target on at 
 MIN_WEEK_CYCLES cycles. A held issue starts no NEW slice until the next IST day; its open PR is
 still finished, and an EXEMPT issue is never held.
 
+An issue labelled `parked` was set aside by the owner (scripts/parked_issues.py). It is left out of
+`open_growth_issues`, listed under `parked`, and not ranked until he comments on it or the label
+comes off. One labelled `owner-first` is listed under `owner_first` and ranked right after an EXEMPT
+issue, ahead of started work and the split, as long as it is eligible.
+
 A goal's progress is `(current - baseline) / (target - baseline)`, clamped to 0..1, so a target
 below its baseline (a position) works the same way. `current` comes from METRICS, read from the
 committed `measurements/` files this run; a goal whose `metric_key` is not in METRICS falls back to
@@ -95,6 +100,7 @@ Runner = Callable[[list[str]], str]
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import outbox  # noqa: E402  -- the one posting path (#1188)
+import parked_issues  # noqa: E402  -- what the owner set aside
 
 IST = timezone(timedelta(hours=5, minutes=30))
 TARGET = 0.6
@@ -689,8 +695,11 @@ def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | Non
         return 0
     try:
         slices = slices_today(gh, a.repo, now)
+        parked, back = parked_issues.split(
+            gh, a.repo, parked_issues.open_issues(gh, a.repo, parked_issues.LABEL))
+        first = sorted(i["number"] for i in parked_issues.open_issues(gh, a.repo, parked_issues.FIRST_LABEL))
     except (RuntimeError, ValueError, TypeError, KeyError) as e:
-        print(f"::error::GitHub read failed, today's slices are unknown: {e}")
+        print(f"::error::GitHub read failed, today's slices or the parked issues are unknown: {e}")
         return 1
     met = growth_met(doc["today"], doc["this_week"])
     lv = doc["goals"].get("levels") or {}
@@ -708,7 +717,10 @@ def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | Non
                      or ((lv.get("weekly") or {}).get("previous_score") or {}).get("direction"),
         "goals_issue": doc["goals"].get("issue"),
         "metric_keys": list(METRIC_KEYS),
-        "open_growth_issues": doc["open_growth"][:30],
+        "open_growth_issues": [n for n in doc["open_growth"] if n not in parked][:30],
+        "owner_first": [n for n in first if n not in parked],
+        "parked": sorted(parked),
+        "back_from_parked": sorted(back),
     }, indent=1))
     return 0
 

@@ -96,6 +96,9 @@ then label `needs-evidence` and move on.
 uv run python scripts/verify_issue_evidence.py <n>
 ```
 
+**Exit 3 means the issue is parked**: the owner set it aside. Leave it as it is, add no label, and
+pick another. An open PR of its own is still finished.
+
 No Evidence Block, or a failing one → label `needs-evidence` and move on. An agent must not reach
 an engineer on a guess.
 
@@ -120,6 +123,10 @@ closed 'cannot do' list in agent-cycle.md Step 4 still blocks it.
 ONE SLICE A DAY (2026-12-24): an issue in growth_split.py's `held_until_tomorrow` already merged a
 slice today and growth is met. Do not rank it for a new slice, started or not; rank the next
 eligible item. An open PR of its own is still finished.
+OWNER FIRST (2026-12-24): an eligible issue in growth_split.py's `owner_first` is the top item, unless
+production is broken.
+PARKED (owner, 2026-12-24): never rank an issue in growth_split.py's `parked`. List the rest with
+python3 scripts/parked_issues.py active.
 THE 60/40 GROWTH SPLIT (owner, 2026-11-19): run python3 scripts/growth_split.py first and follow
 'The 60/40 growth split' in your definition -- when must_pick_growth is true the top item is a
 growth issue, unless production is broken. Quote today's split in your answer.
@@ -164,7 +171,7 @@ Before dispatching anyone, establish what exists:
 
 ```bash
 git ls-remote --heads origin "issue/<n>-*" "partial/<n>-*" "fix/<n>-*"   # a branch from an earlier cycle? (all three forms; see Step 4)
-gh issue view <n> --comments                        # a design? a QA verdict? a failure?
+python3 scripts/outside_guard.py comments <n>       # a design? a QA verdict? a failure? (trusted accounts only)
 gh pr list --repo "$GH_REPO" --head "<branch>"      # a PR already open?
 ```
 
@@ -217,7 +224,7 @@ The order, every build (owner, 2026-11-19):
   steps verbatim.
 - **`qa` as a separate dispatch, always.** Verification by the reasoning that produced the change is
   not verification. This project has run fifteen QA passes and *every one failed its first
-  submission*, twice on defects the fix itself introduced. Budget two or three rounds.
+  submission*, twice on defects the fix itself introduced. Rounds past minute 45 are not yours (below).
 - **Run the cheap gates before EVERY `qa` dispatch, a re-QA after a fix included.** Commit, then
   `uv run python scripts/pre_qa_check.py`. It runs the pr-gates checks that need no network, LLM
   or server, plus the tests the diff touches. FAIL: fix and re-run. Exit 2: it did not run, which
@@ -225,6 +232,14 @@ The order, every build (owner, 2026-11-19):
   rounds 1 and 2 each failed only on a stale `ARCHITECTURE.md` count that
   `verify_architecture_counts.py` reports in seconds. A PASS here is not a verdict; it only means
   the round will not be spent on what a script could see.
+- **By minute 45, push, open the PR and stop (#821, 2026-12-24).** `pre_qa_check.py` prints the
+  build clock (`python3 scripts/build_clock.py status` prints it alone). Past 45 minutes do not
+  dispatch `qa`; a hook refuses it. Finish the step in hand, run the cheap gates and fix what they
+  find, commit, push, open the PR ready for review, say in it that QA has not run, and end the
+  run. `qa-on-green` sends the QA round, which every PR needs anyway. Your GitHub token dies at 60
+  minutes: 79 of 218 build runs from 2026-12-10 went past it, and 50 of their 78 PRs were opened
+  only by the rescue step. **This is about when to hand over, not what to deliver:** unfinished
+  work is pushed as a draft that names what is left, and the next cycle continues it (Step 2.5).
 
 ### Dispatch in the FOREGROUND and wait. This is not a style preference.
 
@@ -275,8 +290,8 @@ produced PR #292 took 19 turns and pushed inside the hour, which is the only rea
 A pushed branch survives the runner, the token and the job timeout. An unpushed one survives
 nothing.
 
-Open the PR as soon as the branch is pushed, in draft if QA has not run yet, and let the later
-pushes update it. A PR that exists and is not ready is recoverable; work that never left the
+Open the PR as soon as the branch is pushed, in draft while this run is still working on it, and
+let the later pushes update it. `gh pr ready` it when you hand over (Step 3, minute 45). A PR that exists and is not ready is recoverable; work that never left the
 runner is not.
 
 ## Step 4 — branch and PR

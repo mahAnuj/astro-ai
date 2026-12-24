@@ -1,66 +1,66 @@
 {
- "generated_at": "2026-12-24T12:05:36Z",
+ "generated_at": "2026-12-24T18:16:28Z",
  "window_hours": 48,
  "latest": {
   "workflow": "agent-work",
-  "run": 51574730482,
-  "at": "2026-12-24T11:23:47Z",
-  "five_hour": 0.58,
-  "seven_day": 0.81,
+  "run": 51641178319,
+  "at": "2026-12-24T18:10:53Z",
+  "five_hour": 0.13,
+  "seven_day": 0.88,
   "status": "allowed_warning",
   "resets": {
-   "five_hour": 1798113600,
+   "five_hour": 1798149600,
    "seven_day": 1798178400
   }
  },
- "peak_seven_day": 0.81,
+ "peak_seven_day": 0.88,
  "rejected_runs": [],
  "readings": [
   {
    "workflow": "agent-work",
-   "run": 51565918200,
-   "at": "2026-12-24T10:29:52Z",
-   "five_hour": 0.55,
-   "seven_day": 0.81,
+   "run": 51626792247,
+   "at": "2026-12-24T16:40:02Z",
+   "five_hour": 0.31,
+   "seven_day": 0.86,
    "status": "allowed_warning",
    "resets": {
-    "five_hour": 1798113600,
+    "five_hour": 1798131600,
     "seven_day": 1798178400
    }
   },
   {
    "workflow": "agent-work",
-   "run": 51571603108,
-   "at": "2026-12-24T11:04:46Z",
-   "five_hour": 0.56,
-   "seven_day": 0.81,
+   "run": 51631100442,
+   "at": "2026-12-24T17:06:55Z",
+   "five_hour": 0.01,
+   "seven_day": 0.86,
    "status": "allowed_warning",
    "resets": {
-    "five_hour": 1798113600,
+    "five_hour": 1798149600,
     "seven_day": 1798178400
    }
   },
   {
    "workflow": "agent-work",
-   "run": 51573586280,
-   "at": "2026-12-24T11:16:43Z",
-   "five_hour": 0.56,
-   "seven_day": 0.81,
+   "run": 51635584151,
+   "at": "2026-12-24T17:34:52Z",
+   "five_hour": 0.09,
+   "seven_day": 0.88,
    "status": "allowed_warning",
    "resets": {
-    "five_hour": 1798113600,
+    "five_hour": 1798149600,
     "seven_day": 1798178400
    }
   },
   {
    "workflow": "agent-work",
-   "run": 51574730482,
-   "at": "2026-12-24T11:23:47Z",
-   "five_hour": 0.58,
-   "seven_day": 0.81,
+   "run": 51641178319,
+   "at": "2026-12-24T18:10:53Z",
+   "five_hour": 0.13,
+   "seven_day": 0.88,
    "status": "allowed_warning",
    "resets": {
-    "five_hour": 1798113600,
+    "five_hour": 1798149600,
     "seven_day": 1798178400
    }
   }
