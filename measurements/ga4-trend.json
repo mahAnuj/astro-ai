@@ -3,58 +3,58 @@
   "property": "543505751",
   "mode": "trend",
   "window": [
-    "2026-11-23",
-    "2026-12-20"
+    "2026-11-24",
+    "2026-12-21"
   ],
   "window_prev": [
-    "2026-10-26",
-    "2026-11-22"
+    "2026-10-27",
+    "2026-11-23"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
   "totals": {
     "current": {
-      "sessions": 1312,
-      "active_users": 1116,
-      "new_users": 1115,
-      "engaged_sessions": 459,
-      "engagement_seconds": 103031
+      "sessions": 1315,
+      "active_users": 1117,
+      "new_users": 1118,
+      "engaged_sessions": 456,
+      "engagement_seconds": 96350
     },
     "previous": {
-      "sessions": 800,
-      "active_users": 666,
-      "new_users": 659,
-      "engaged_sessions": 347,
-      "engagement_seconds": 94300
+      "sessions": 817,
+      "active_users": 680,
+      "new_users": 672,
+      "engaged_sessions": 352,
+      "engagement_seconds": 99719
     },
     "delta": {
-      "sessions": 512,
-      "active_users": 450,
-      "new_users": 456,
-      "engaged_sessions": 112,
-      "engagement_seconds": 8731
+      "sessions": 498,
+      "active_users": 437,
+      "new_users": 446,
+      "engaged_sessions": 104,
+      "engagement_seconds": -3369
     },
     "delta_pct": {
-      "sessions": 64.0,
-      "active_users": 67.6,
-      "new_users": 69.2,
-      "engaged_sessions": 32.3,
-      "engagement_seconds": 9.3
+      "sessions": 61.0,
+      "active_users": 64.3,
+      "new_users": 66.4,
+      "engaged_sessions": 29.5,
+      "engagement_seconds": -3.4
     }
   },
   "returning": {
     "current": {
       "status": "ok",
-      "user_days": 110,
+      "user_days": 108,
       "active_user_days": 1220,
-      "share_pct": 9.0
+      "share_pct": 8.9
     },
     "previous": {
       "status": "ok",
-      "user_days": 88,
-      "active_user_days": 746,
-      "share_pct": 11.8
+      "user_days": 92,
+      "active_user_days": 763,
+      "share_pct": 12.1
     },
-    "share_delta_pp": -2.8,
+    "share_delta_pp": -3.2,
     "note": "User-days, not unique people: a person active on three days counts three times, so the share is of daily active users who were returning, not of visitors. Rows whose newVsReturning is (not set) are excluded from user_days and kept in active_user_days."
   },
   "channels_now": 6,
@@ -64,32 +64,32 @@
     {
       "channel": "Organic Search",
       "current": {
-        "sessions": 785,
-        "active_users": 606,
-        "new_users": 600,
-        "engaged_sessions": 403,
-        "engagement_seconds": 88656
+        "sessions": 777,
+        "active_users": 599,
+        "new_users": 592,
+        "engaged_sessions": 400,
+        "engagement_seconds": 85114
       },
       "previous": {
-        "sessions": 515,
-        "active_users": 421,
-        "new_users": 416,
-        "engaged_sessions": 294,
-        "engagement_seconds": 78693
+        "sessions": 528,
+        "active_users": 431,
+        "new_users": 425,
+        "engaged_sessions": 297,
+        "engagement_seconds": 81134
       },
       "delta": {
-        "sessions": 270,
-        "active_users": 185,
-        "new_users": 184,
-        "engaged_sessions": 109,
-        "engagement_seconds": 9963
+        "sessions": 249,
+        "active_users": 168,
+        "new_users": 167,
+        "engaged_sessions": 103,
+        "engagement_seconds": 3980
       },
       "delta_pct": {
-        "sessions": 52.4,
-        "active_users": 43.9,
-        "new_users": 44.2,
-        "engaged_sessions": 37.1,
-        "engagement_seconds": 12.7
+        "sessions": 47.2,
+        "active_users": 39.0,
+        "new_users": 39.3,
+        "engaged_sessions": 34.7,
+        "engagement_seconds": 4.9
       },
       "is_new": false,
       "is_gone": false
@@ -97,32 +97,32 @@
     {
       "channel": "Direct",
       "current": {
-        "sessions": 519,
-        "active_users": 501,
-        "new_users": 507,
-        "engaged_sessions": 52,
-        "engagement_seconds": 12852
+        "sessions": 526,
+        "active_users": 507,
+        "new_users": 516,
+        "engaged_sessions": 51,
+        "engagement_seconds": 9644
       },
       "previous": {
-        "sessions": 281,
-        "active_users": 240,
-        "new_users": 238,
-        "engaged_sessions": 52,
-        "engagement_seconds": 14940
+        "sessions": 284,
+        "active_users": 244,
+        "new_users": 242,
+        "engaged_sessions": 54,
+        "engagement_seconds": 17918
       },
       "delta": {
-        "sessions": 238,
-        "active_users": 261,
-        "new_users": 269,
-        "engaged_sessions": 0,
-        "engagement_seconds": -2088
+        "sessions": 242,
+        "active_users": 263,
+        "new_users": 274,
+        "engaged_sessions": -3,
+        "engagement_seconds": -8274
       },
       "delta_pct": {
-        "sessions": 84.7,
-        "active_users": 108.7,
-        "new_users": 113.0,
-        "engaged_sessions": 0.0,
-        "engagement_seconds": -14.0
+        "sessions": 85.2,
+        "active_users": 107.8,
+        "new_users": 113.2,
+        "engaged_sessions": -5.6,
+        "engagement_seconds": -46.2
       },
       "is_new": false,
       "is_gone": false
@@ -130,8 +130,8 @@
     {
       "channel": "Unassigned",
       "current": {
-        "sessions": 3,
-        "active_users": 3,
+        "sessions": 4,
+        "active_users": 4,
         "new_users": 0,
         "engaged_sessions": 0,
         "engagement_seconds": 534
@@ -144,15 +144,15 @@
         "engagement_seconds": 186
       },
       "delta": {
-        "sessions": 2,
-        "active_users": 2,
+        "sessions": 3,
+        "active_users": 3,
         "new_users": 0,
         "engaged_sessions": 0,
         "engagement_seconds": 348
       },
       "delta_pct": {
-        "sessions": 200.0,
-        "active_users": 200.0,
+        "sessions": 300.0,
+        "active_users": 300.0,
         "new_users": null,
         "engaged_sessions": null,
         "engagement_seconds": 187.1
@@ -163,11 +163,11 @@
     {
       "channel": "AI Assistant",
       "current": {
-        "sessions": 6,
-        "active_users": 6,
-        "new_users": 6,
-        "engaged_sessions": 3,
-        "engagement_seconds": 150
+        "sessions": 7,
+        "active_users": 7,
+        "new_users": 7,
+        "engaged_sessions": 4,
+        "engagement_seconds": 219
       },
       "previous": {
         "sessions": 5,
@@ -177,20 +177,53 @@
         "engagement_seconds": 481
       },
       "delta": {
-        "sessions": 1,
-        "active_users": 1,
-        "new_users": 1,
-        "engaged_sessions": 2,
-        "engagement_seconds": -331
+        "sessions": 2,
+        "active_users": 2,
+        "new_users": 2,
+        "engaged_sessions": 3,
+        "engagement_seconds": -262
       },
       "delta_pct": {
-        "sessions": 20.0,
-        "active_users": 20.0,
-        "new_users": 20.0,
-        "engaged_sessions": 200.0,
-        "engagement_seconds": -68.8
+        "sessions": 40.0,
+        "active_users": 40.0,
+        "new_users": 40.0,
+        "engaged_sessions": 300.0,
+        "engagement_seconds": -54.5
       },
       "is_new": false,
+      "is_gone": false
+    },
+    {
+      "channel": "Referral",
+      "current": {
+        "sessions": 2,
+        "active_users": 2,
+        "new_users": 2,
+        "engaged_sessions": 0,
+        "engagement_seconds": 0
+      },
+      "previous": {
+        "sessions": 0,
+        "active_users": 0,
+        "new_users": 0,
+        "engaged_sessions": 0,
+        "engagement_seconds": 0
+      },
+      "delta": {
+        "sessions": 2,
+        "active_users": 2,
+        "new_users": 2,
+        "engaged_sessions": 0,
+        "engagement_seconds": 0
+      },
+      "delta_pct": {
+        "sessions": null,
+        "active_users": null,
+        "new_users": null,
+        "engaged_sessions": null,
+        "engagement_seconds": null
+      },
+      "is_new": true,
       "is_gone": false
     },
     {
@@ -215,39 +248,6 @@
         "new_users": 1,
         "engaged_sessions": 1,
         "engagement_seconds": 839
-      },
-      "delta_pct": {
-        "sessions": null,
-        "active_users": null,
-        "new_users": null,
-        "engaged_sessions": null,
-        "engagement_seconds": null
-      },
-      "is_new": true,
-      "is_gone": false
-    },
-    {
-      "channel": "Referral",
-      "current": {
-        "sessions": 1,
-        "active_users": 1,
-        "new_users": 1,
-        "engaged_sessions": 0,
-        "engagement_seconds": 0
-      },
-      "previous": {
-        "sessions": 0,
-        "active_users": 0,
-        "new_users": 0,
-        "engaged_sessions": 0,
-        "engagement_seconds": 0
-      },
-      "delta": {
-        "sessions": 1,
-        "active_users": 1,
-        "new_users": 1,
-        "engaged_sessions": 0,
-        "engagement_seconds": 0
       },
       "delta_pct": {
         "sessions": null,

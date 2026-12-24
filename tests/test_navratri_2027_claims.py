@@ -696,13 +696,19 @@ def test_nv_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     # article, then Pitru Paksha 2027, Anant Chaturdashi 2027, Rishi Panchami 2027, Hartalika Teej 2027, Onam 2027 and
     # Dussehra 2027.
     assert [x.slug for x in ARTICLES if x.slug.startswith("navratri")] == [SLUG]
-    assert ARTICLES[-1].slug == "dhanteras-2027"  # slice 30; the pins below shifted by one
-    assert ARTICLES[-2].slug == "karva-chauth-2027"  # slice 29; the comment above predates slices 28 and 29
-    assert ARTICLES[-3].slug == "sharad-purnima-2027" and ARTICLES[-4].slug == "mahalaya-amavasya-2027"
-    assert ARTICLES[-5].slug == "pitru-paksha-2027" and ARTICLES[-6].slug == "anant-chaturdashi-2027"
-    assert ARTICLES[-7].slug == "rishi-panchami-2027" and ARTICLES[-8].slug == "hartalika-teej-2027"
-    assert ARTICLES[-9].slug == "onam-2027" and ARTICLES[-10].slug == "dussehra-2027"
-    assert ARTICLES[-11] is a and ARTICLES[-12].slug == "pongal-2027"
+    # Chhath Puja 2027 (slice 34) is now the LAST article: any "last", "second-to-last" or "before those" in the comment above
+    # predates it, and the pins below are the authority.
+    assert ARTICLES[-1].slug == "chhath-puja-2027"  # slice 34; every pin below shifted by one again
+    assert ARTICLES[-2].slug == "bhai-dooj-2027"  # slice 33; every pin below shifted by one again
+    assert ARTICLES[-3].slug == "govardhan-puja-2027"  # slice 32; every pin below shifted by one again
+    assert ARTICLES[-4].slug == "narak-chaturdashi-2027"  # slice 31; every pin below shifted by one again
+    assert ARTICLES[-5].slug == "dhanteras-2027"  # slice 30; the pins below shifted by one
+    assert ARTICLES[-6].slug == "karva-chauth-2027"  # slice 29; the comment above predates slices 28 and 29
+    assert ARTICLES[-7].slug == "sharad-purnima-2027" and ARTICLES[-8].slug == "mahalaya-amavasya-2027"
+    assert ARTICLES[-9].slug == "pitru-paksha-2027" and ARTICLES[-10].slug == "anant-chaturdashi-2027"
+    assert ARTICLES[-11].slug == "rishi-panchami-2027" and ARTICLES[-12].slug == "hartalika-teej-2027"
+    assert ARTICLES[-13].slug == "onam-2027" and ARTICLES[-14].slug == "dussehra-2027"
+    assert ARTICLES[-15] is a and ARTICLES[-16].slug == "pongal-2027"
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "navratri")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
@@ -858,7 +864,9 @@ def test_nv_the_festivals_card_links_here_and_the_year_blind_shadow_is_pinned(cl
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2028, 4, 20))
     r = client.get("/festivals")
     assert r.status_code == 200 and "2028-09-19" in r.text and "2027-09-30" not in r.text
-    assert f"/learn/{SLUG}/" in r.text
+    # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
+    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    assert f"/learn/{SLUG}/" not in r.text
     # Control: the page itself prints neither of the other years' dates.
     page = _html.unescape(_squash(_article_element(_page(client))))
     assert "2026" not in page and "2028" not in page and "11 October" not in page and "19 September" not in page

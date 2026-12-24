@@ -88,6 +88,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       # enable-cache MUST be an explicit false. The action defaults to `auto`,
       # which turns caching on for hosted runners, so merely deleting
       # `enable-cache: true` left it on — and its POST step kept exiting 2 while
@@ -488,6 +489,13 @@ jobs:
           if [ -n "$CREDS" ] && [ -e "$CREDS" ]; then echo "::error::credentials survived"; exit 1; fi
           ls "$GITHUB_WORKSPACE"/gha-creds-*.json 2>/dev/null && { echo "::error::credentials survived"; exit 1; } || echo "no credentials left in the workspace"
 
+      # The audit step below sets the scrub itself; without bubblewrap + socat its
+      # Bash never started (run 50698711549, every audit issue null). Install them.
+      - name: Install the subprocess isolation the audit's scrub needs
+        if: "!cancelled() && steps.ask_creds_gone.outcome == 'success'"
+        continue-on-error: true
+        run: bash scripts/enable_subprocess_scrub.sh
+
       # show_full_output "false" is the load-bearing line: "true" prints every
       # tool result -- every Read of the sample -- into this public log.
       # display_report "false" explicitly, not by default: v1 defaults it off
@@ -710,6 +718,8 @@ jobs:
       issues: read           # `gh issue list` in the backlog collector below
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       # Is a refresh due? Always for a scheduled or dispatched run; for a
       # `workflow_run` (a cycle finished), not within 60 min of the last
       # measurement and not while the previous measurement PR is open

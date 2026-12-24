@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T04:59:38Z",
+ "generated_at": "2026-12-24T04:35:26Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -168,6 +168,103 @@
     "themes": [
      "i18n"
     ]
+   },
+   {
+    "number": 2108,
+    "at": "2026-12-23T07:50:44Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2108#issuecomment-7984444394",
+    "summary": "QA: FAIL at 3db5373077bbeafcabf9eecdc31cd8103f80849d (independent round; provenance qa:independent)  Verdict: FAIL, one blocker, narrow and cheap to fix. Everything mechanical and every table row I could check holds. The failure is one prompt line that pulls against the product's two honesty rules, ",
+    "themes": [
+     "tokens",
+     "i18n"
+    ]
+   },
+   {
+    "number": 2103,
+    "at": "2026-12-23T07:50:45Z",
+    "url": "https://github.com/mahAnuj/astro-ai/issues/2103#issuecomment-7984445033",
+    "summary": "QA: FAIL at 3db5373077bbeafcabf9eecdc31cd8103f80849d (independent round; provenance qa:independent)  Verdict: FAIL, one blocker, narrow and cheap to fix. Everything mechanical and every table row I could check holds. The failure is one prompt line that pulls against the product's two honesty rules, ",
+    "themes": [
+     "grounding",
+     "tokens",
+     "i18n"
+    ]
+   },
+   {
+    "number": 2112,
+    "at": "2026-12-23T08:55:17Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2112#issuecomment-7986272777",
+    "summary": "QA: FAIL at cb60019aa87119eb89224fa05bfe9b6e14464198 (qa:independent, judge-only round; I did not edit the workflow)  **Why it fails.** The PR's stated claim is \"only chief's own comment counts\". It doesn't hold, because the filter accepts the login `claude`. That is also the login of a real human G",
+    "themes": [
+     "regression"
+    ]
+   },
+   {
+    "number": 2114,
+    "at": "2026-12-23T09:24:03Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2114#issuecomment-7987118873",
+    "summary": "QA: FAIL at 9f814e0c9ff431b6b1bfd04bf54510860178af22 (independent round, `qa:independent`; the earlier in-cycle comment was not used as evidence)  **Blocking: `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: \"1\"` stops the agent's Bash tool from starting in this repo's runner, so `gh` cannot run.** The PR's claim",
+    "themes": [
+     "security",
+     "regression"
+    ]
+   },
+   {
+    "number": 2111,
+    "at": "2026-12-23T08:59:44Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2111#issuecomment-7986398981",
+    "summary": "QA: FAIL \u2014 verified at `c2f4dd4dedacccee6cb7d79d3f99f41ad14119b6` DEFECT: the eval's 'body length' check enforces 110-170 words, but rashifal_single.txt:67 says '80-130 words of substantive content'. Nothing in src/ or the prompt says 110-170 (grep over src/ and scripts/ finds it only in this PR). M",
+    "themes": [
+     "i18n",
+     "copy",
+     "regression"
+    ]
+   },
+   {
+    "number": 2109,
+    "at": "2026-12-23T09:02:36Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2109#issuecomment-7986482015",
+    "summary": "QA: FAIL \u2014 verified at `53008bee8718cc3b34f65900ac86895416da3bad` DEFECT: the widened trigger fires the eval but the eval still evaluates nothing for a builder-only change. scripts/eval_prompts.py changed_prompts() (line 83-88) diffs only src/astro_ai/prompts/*.txt; main() lines 228-232 then writes ",
+    "themes": [
+     "performance"
+    ]
+   },
+   {
+    "number": 2113,
+    "at": "2026-12-23T09:06:41Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2113#issuecomment-7986603194",
+    "summary": "QA: FAIL \u2014 verified at `6c77a637f3c2dd71c61f3ea65849342f515f70a0` cycle_queue._pass_names_head still trusts claude[bot], so the independent round is dropped as already passed and the PR strands; steward --all-open relay can launder a concurrent writer's in-cycle PASS. Patch in comment.",
+    "themes": [
+     "regression"
+    ]
+   },
+   {
+    "number": 2113,
+    "at": "2026-12-23T10:22:26Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2113#issuecomment-7988863949",
+    "summary": "QA: FAIL \u2014 verified at `b3ca316e15ac9e8644383ccd9790716dc9927b95`  Independent, judge-only round on PR #2113. Head matched at start. Merge base d4be0568 (main is 2 commits ahead; neither touches these files).  ## Answers to the four questions  **(1) Does any merge-authority path get weaker? No.** ag",
+    "themes": [
+     "security",
+     "regression"
+    ]
+   },
+   {
+    "number": 2124,
+    "at": "2026-12-23T16:30:15Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2124#issuecomment-8000313210",
+    "summary": "QA: FAIL \u2014 verified at `451c5a2496628792074603582849b205a978df1c` DEFECT: dhanteras note_en (festival_registry.py L997) says 'the first of the five Diwali days'; no source in knowledge/*.md (0 hits diwali/deepavali; data/ absent) and learn/dhanteras-2027.html L12-14,L50 deliberately refuses that cla",
+    "themes": [
+     "grounding"
+    ]
+   },
+   {
+    "number": 2136,
+    "at": "2026-12-24T00:04:07Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2136#issuecomment-8013899042",
+    "summary": "QA: FAIL \u2014 verified at `ad062c1a167723bdf9b967769e117e6b384fa495` UNVERIFIABLE, not wrong. Executed: git diff (pure 10-line append to vedic_reference.md, no existing line moves, as claimed); verify_rule_citations PASS; pre_qa_check PASS (33 gates, themes, 89s); the L7318 Rahu Kalam hit agrees with t",
+    "themes": [
+     "grounding"
+    ]
    }
   ],
   "reverts": [],
@@ -212,26 +309,31 @@
    {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-design.yml, agent-research.yml: last run failed",
+    "title": "agent-design.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "regression": 7,
-  "i18n": 6,
+  "regression": 12,
+  "i18n": 9,
+  "grounding": 5,
   "tests": 4,
-  "grounding": 2,
-  "performance": 2,
-  "copy": 1
+  "performance": 3,
+  "copy": 2,
+  "tokens": 2,
+  "security": 2
  },
  "repeated_themes": [
+  "copy",
   "grounding",
   "i18n",
   "performance",
   "regression",
-  "tests"
+  "security",
+  "tests",
+  "tokens"
  ],
  "outcomes": [
   {
@@ -488,17 +590,17 @@
   },
   {
    "number": 1411,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-24",
-   "at": "2026-11-26T03:47:25Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1411#issuecomment-7182025394"
+   "verdict": "PARTIAL",
+   "headline": "PARTIAL",
+   "at": "2026-12-24T01:35:57Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1411#issuecomment-8016273249"
   },
   {
    "number": 1416,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-24",
-   "at": "2026-11-26T03:47:24Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1416#issuecomment-7182025123"
+   "verdict": "PARTIAL",
+   "headline": "PARTIAL",
+   "at": "2026-12-24T01:35:58Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1416#issuecomment-8016273660"
   },
   {
    "number": 1430,
@@ -691,10 +793,10 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 20,
-  "MET": 20,
   "INCONCLUSIVE": 2,
-  "PARTIAL": 3,
+  "MET": 20,
+  "PENDING": 18,
+  "PARTIAL": 5,
   "MISS": 13,
   "OTHER": 4,
   "HIT": 2,
@@ -755,12 +857,13 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 18,
+  "comments": 19,
   "reasons": {
    "already delivered": 11,
    "other": 3,
    "fails the evidence check": 2,
-   "needs the owner": 2
+   "needs the owner": 2,
+   "needs a workflow edit": 1
   },
   "by_issue": [
    {

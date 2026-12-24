@@ -856,7 +856,9 @@ def test_gj_the_festivals_card_after_the_date_still_links_this_2026_page(client,
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2027, 12, 1))
     r = client.get("/festivals")
     assert r.status_code == 200
-    assert f"/learn/{SLUG}/" in r.text
+    # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
+    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    assert f"/learn/{SLUG}/" not in r.text
 
 
 def test_gj_the_page_is_reached_by_the_inbound_edge_the_sitemap_and_the_learn_index(client):

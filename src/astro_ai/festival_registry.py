@@ -48,6 +48,7 @@ from __future__ import annotations
 
 import calendar
 import logging
+import re
 from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
@@ -984,43 +985,28 @@ _DECLARED: tuple[Festival, ...] = (
         ),
     ),
     # verified 2026-08-07 · Drik Panchang, New Delhi — year calendar page and monthly
-    # calendar page, both "Dhanteras", Kartika Krishna Trayodashi. Confirmed
-    # independently (pyswisseph) against the pradosh window rather than sunrise,
-    # which is the rule that actually places this day: in 2028 Trayodashi does not
-    # begin until 19:20 IST on 15 Oct, so sunrise that morning is still Dwadashi
-    # (Drik prints Govatsa Dwadashi there) and only the pradosh test puts Dhanteras
-    # on the 15th rather than the 16th — on the 16th Trayodashi has already ended
-    # at 15:50, before pradosh opens.
+    # calendar page, both "Dhanteras", Kartika Krishna Trayodashi. Drik's dates kept
+    # for all three years; this site's own sunrise reckoning (vedic_reference.md
+    # L2374-2386) places 2026 and 2028 one day later, and which reckoning the site
+    # follows is a product call, not made here. The copy attributes the date to Drik
+    # and cites no custom; see
+    # docs/decisions/2026-12-23-2106-2122-dhanteras-narak-registry-copy-drik-convention.md.
     Festival(
         slug="dhanteras",
         name_en="Dhanteras (Dhantrayodashi)",
         name_hi="धनतेरस (धनत्रयोदशी)",
-        note_en="First day of the Diwali sequence — Dhanvantari's day. Buy metal, light the yama deepam, and do Kubera-Lakshmi puja at pradosh.",
-        note_hi="दीपावली पर्व का प्रथम दिन — धन्वन्तरि जयन्ती। धातु खरीदें, यम दीपक जलाएँ, प्रदोष काल में कुबेर-लक्ष्मी पूजन करें।",
+        note_en="Listed by Drik Panchang (New Delhi): the Trayodashi (13th) tithi of the Krishna paksha.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की त्रयोदशी तिथि।",
         dates={2026: "2026-11-06", 2027: "2027-10-27", 2028: "2028-10-15"},
-        rule="Kartika Krishna Trayodashi (purnimanta)",
-        observance_window="pradosh (dusk)",
+        rule="Kartika Krishna Trayodashi (purnimanta), as listed by Drik Panchang (New Delhi)",
+        observance_window="Trayodashi tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "Dhanteras opens the five days of Diwali on the thirteenth tithi of Kartika's "
-            "waning fortnight. It is Dhanvantari Jayanti — the physician of the gods rose "
-            "from the churning of the ocean on this tithi carrying the pot of amrita — so "
-            "the day belongs as much to health as to wealth, and Ayurveda keeps it as its "
-            "own. The dhan of the name is Dhanvantari before it is money, though the "
-            "mercantile reading has long since become the popular one. Because the day is "
-            "fixed at pradosh rather than at sunrise, the almanac will sometimes place it on "
-            "a morning that still belongs to the previous tithi; that is the rule working "
-            "correctly, not a slip."
+            "Trayodashi is the thirteenth tithi, the 28th of the lunar month, in the waning "
+            "Krishna paksha. A tithi can begin partway through one civil day and end partway "
+            "through the next, so the day listed here and the day the tithi is at sunrise can "
+            "differ by one. We cite no source for the customs of this day, so this card gives none."
         ),
-        observance=(
-            "Buying metal is the day's best-known custom — gold or silver if the household "
-            "can, otherwise brass, steel or simply a new vessel, which is the older and "
-            "entirely sufficient form. Lakshmi and Kubera are worshipped together in the "
-            "pradosh window at dusk, with Dhanvantari invoked for the health of the house. "
-            "Thirteen diyas are lit, and one is set outside the door facing south after "
-            "nightfall as the yama deepam, offered to Yama for protection against untimely "
-            "death — the one lamp in the year that is deliberately turned away from the "
-            "house. Clean and light the threshold; the rest of the sequence follows from here."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     Festival(
         slug="diwali",
@@ -1054,126 +1040,131 @@ _DECLARED: tuple[Festival, ...] = (
     # calendar page. Both print "Lakshmi Puja / Narak Chaturdashi / Diwali" together on
     # 8 Nov 2026 and again on 17 Oct 2028, and put Narak Chaturdashi one day BEFORE
     # Diwali in 2027 (28 Oct vs 29 Oct). Read twice on two pages precisely because the
-    # 2026 collision is the load-bearing claim here. Tithi confirmed independently
-    # (pyswisseph): Krishna Chaturdashi is current before dawn on all three dates,
-    # which is the window that fixes this festival — hence the same-day landings.
+    # 2026 collision is the load-bearing claim here. All three dates agree with this
+    # site's sunrise reckoning (vedic_reference.md L2374-2386). The copy attributes the
+    # date to Drik and cites no custom; see
+    # docs/decisions/2026-12-23-2106-2122-dhanteras-narak-registry-copy-drik-convention.md.
     # Declared after Diwali so the single-slot surfaces lead with Diwali.
     Festival(
         slug="narak-chaturdashi",
         name_en="Narak Chaturdashi (Choti Diwali)",
         name_hi="नरक चतुर्दशी (छोटी दीवाली)",
-        note_en="The pre-dawn oil bath, and one lamp facing south for Yama. Some years it falls on Diwali itself.",
-        note_hi="प्रातःकाल अभ्यंग स्नान और द्वार पर दक्षिणमुखी यम दीपक। कुछ वर्षों में यह दीपावली के दिन ही पड़ती है।",
+        note_en="Listed by Drik Panchang (New Delhi): the Chaturdashi (14th) tithi of the Krishna paksha, the day before Amavasya.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की चतुर्दशी तिथि, अमावस्या से एक दिन पहले।",
         dates={2026: "2026-11-08", 2027: "2027-10-28", 2028: "2028-10-17"},
-        rule="Kartika Krishna Chaturdashi (purnimanta)",
-        observance_window="pre-dawn, Chaturdashi prevailing",
+        rule="Kartika Krishna Chaturdashi (purnimanta), as listed by Drik Panchang (New Delhi)",
+        observance_window="Chaturdashi tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "The fourteenth tithi of Kartika's dark fortnight, the day before Amavasya, "
-            "remembers Krishna and Satyabhama killing Narakasura and releasing the sixteen "
-            "thousand he held. Because the day is fixed by the Chaturdashi prevailing before "
-            "dawn rather than at sunrise, it lands on the same Gregorian date as Diwali in "
-            "some years and the day before in others — the almanac working correctly, not a "
-            "contradiction, and worth saying plainly because the two readings both circulate. "
-            "It is Kali Chaudas in Gujarat and the west, where the night is given to Kali "
-            "instead, and Roop Chaudas for the bath that is the day's other name."
+            "Chaturdashi is the fourteenth tithi, the 29th of the lunar month, in the waning "
+            "Krishna paksha, the day before Amavasya. A tithi can begin partway through one civil "
+            "day and end partway through the next, so the day listed here and the day the tithi "
+            "is at sunrise can differ by one. We cite no source for the customs of this day, so "
+            "this card gives none."
         ),
-        observance=(
-            "The abhyanga snan is the central act and it has to be done in the dark: an oil "
-            "massage with til or coconut oil, an ubtan of chickpea flour and haldi, and a "
-            "bath before sunrise while the Chaturdashi still runs, which the texts rate "
-            "alongside a bath in the Ganga. Apamarga leaves are circled over the head "
-            "beforehand. At dusk a single lamp — the Yama deepak — is lit at the threshold "
-            "facing south, the only lamp of the year set in that direction, and it is not "
-            "moved. Food stays light; the house is finished for Diwali."
-        ),
-        # Behind Diwali on 2026-11-08 and 2028-10-17, the years the pre-dawn
-        # Chaturdashi and the pradosh Amavasya land on the same Gregorian day.
+        observance="We cite no source for how this day is observed, so this card does not say.",
+        # Behind Diwali on 2026-11-08 and 2028-10-17, the years both land on the
+        # same Gregorian date in Drik's listing.
         priority=20,
     ),
+    # verified 2026-12-23 · Drik Panchang, New Delhi (geoname-id 1261481) — the monthly calendar
+    # page for October 2027 prints "Govardhan Puja / October 30, 2027, Saturday / Kartika, Shukla
+    # Pratipada", and the 30/10/2027 day page lists it. These are Drik's days; the copy attributes
+    # the date to Drik and cites no custom (none is in knowledge/*.md; 0 hits for Govardhan,
+    # Annakut, Bali, Gujarat). This site's sunrise reckoning (vedic_reference.md L2379-2384) agrees
+    # in 2026 and 2027; the 2028 date is Drik's alone (see
+    # docs/decisions/2026-12-23-2048-govardhan-puja-2027.md and
+    # docs/decisions/2026-12-23-2106-2122-dhanteras-narak-registry-copy-drik-convention.md).
+    # The rule carries neither "Purnima" nor "Amavasya" so verify_lunar_observances Gate B does
+    # not read this row.
     Festival(
         slug="govardhan-puja",
         name_en="Govardhan Puja",
         name_hi="गोवर्धन पूजा",
-        note_en="The day Krishna lifted Mt Govardhan — honour cows, prepare annakut (mountain of food).",
-        note_hi="जिस दिन कृष्ण ने गोवर्धन पर्वत उठाया — गायों का सम्मान, अन्नकूट तैयार करें।",
+        note_en="Listed by Drik Panchang (New Delhi): the Pratipada (1st) tithi of the Shukla paksha, the tithi after Amavasya.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — शुक्ल पक्ष की प्रतिपदा तिथि, अमावस्या के बाद की तिथि।",
         dates={2026: "2026-11-10", 2027: "2027-10-30", 2028: "2028-10-18"},
-        rule="Kartika Shukla Pratipada",
-        observance_window="sunrise",
+        rule="Kartika Shukla Pratipada, as listed by Drik Panchang (New Delhi)",
+        observance_window="Pratipada tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "Govardhan Puja falls on the first tithi of Kartika's bright fortnight, the day after "
-            "Diwali. It remembers Krishna lifting Mount Govardhan on one finger for seven days to "
-            "shelter Braj from Indra's rain, and a lesson often drawn is where "
-            "sustenance comes from — the hill, the cattle, the land — rather than "
-            "the miracle itself. In Braj and Gujarat it is also Annakut, the mountain of food, "
-            "and in Gujarat it begins the new year."
+            "Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis "
+            "when a lunar month is numbered from the waxing fortnight, and the tithi after Amavasya. A tithi can begin "
+            "partway through one civil day and end partway through the next, so the day listed "
+            "here and the day on which the tithi is running at sunrise need not be the same. "
+            "We cite no source for the customs of this day, so "
+            "this card gives none."
         ),
-        observance=(
-            "A small hill of cowdung or earth is shaped in the courtyard, decorated with flowers and "
-            "grass, and worshipped at sunrise with parikrama around it. Annakut — dozens of dishes, "
-            "fifty-six by custom — is offered to Krishna and then shared. Cows and bullocks are "
-            "bathed, garlanded and fed first. Where the shila tradition holds, the Govardhan stone "
-            "is given abhishek. It is a day of feeding, not of fasting."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
+    # verified 2026-12-23 · Drik Panchang, New Delhi (geoname-id 1261481) — the monthly calendar
+    # page for October 2027 prints "Bhaiya Dooj / October 31, 2027, Sunday / Kartika, Shukla
+    # Dwitiya"; the 31/10/2027 day page prints "Tithi Dwitiya upto 05:12 PM" with Chandramasa
+    # "Kartika - Purnimanta, Kartika - Amanta", and its neighbours print "Pratipada upto 05:51 PM"
+    # (30/10) and "Tritiya upto 05:15 PM" (01/11). The November 2026 month page prints Bhaiya Dooj
+    # Wednesday November 11, 2026 and the October 2028 page Thursday October 19, 2028 (both
+    # "Kartika, Shukla Dwitiya"): the dates below. Drik's month and day pages say "Bhaiya Dooj" and
+    # its festival page title says "Bhai Dooj | Bhau Beej"; the copy uses only the registry name.
+    # Drik's other names (Yama Dwitiya, Chitragupta Puja, Bhau Beej), its aparahna times and its
+    # story and rite prose are DATA only, none is used (none is in knowledge/*.md: 0 hits for Bhai,
+    # Dooj, Yamuna, tilak, Raksha, aparahna). This site's sunrise reckoning (vedic_reference.md
+    # L2379-2384) gives the same day in 2026, 2027 and 2028 (sunrise tithi index 1 on each; no
+    # kshaya). The rule carries neither "Purnima" nor "Amavasya" so verify_lunar_observances Gate B
+    # does not read this row. See docs/decisions/2026-12-23-2048-bhai-dooj-2027.md and
+    # docs/decisions/2026-12-23-2106-2122-dhanteras-narak-registry-copy-drik-convention.md.
     Festival(
         slug="bhai-dooj",
         name_en="Bhai Dooj",
         name_hi="भाई दूज",
-        note_en="Sisters apply tilak on brothers' foreheads, pray for their long life. Brothers gift in return.",
-        note_hi="बहनें भाई के माथे पर तिलक लगाती हैं, उनकी दीर्घायु की प्रार्थना। भाई बदले में उपहार देते हैं।",
+        note_en="Listed by Drik Panchang (New Delhi): the Dwitiya (2nd) tithi of the Shukla paksha, the tithi after Pratipada.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — शुक्ल पक्ष की द्वितीया तिथि, प्रतिपदा के बाद की तिथि।",
         dates={2026: "2026-11-11", 2027: "2027-10-31", 2028: "2028-10-19"},
-        rule="Kartika Shukla Dwitiya",
-        observance_window="aparahna",
+        rule="Kartika Shukla Dwitiya, as listed by Drik Panchang (New Delhi)",
+        observance_window="Dwitiya tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "Bhai Dooj falls on the second tithi of Kartika's bright fortnight and closes the five "
-            "days of Diwali. The story kept is of Yamuna receiving her brother Yama at her home, "
-            "feeding him and marking his forehead, and of the boon he gave in return — that a "
-            "brother who takes his sister's tilak on this day need not fear an untimely end. Where "
-            "Raksha Bandhan places the sister under her brother's protection, Bhai Dooj turns the "
-            "direction around: here it is her blessing, at her house."
+            "Dwitiya is the second tithi of the waxing Shukla paksha, the 2nd of the 30 tithis "
+            "when a lunar month is numbered from the waxing fortnight, and the tithi after Pratipada. A tithi can begin "
+            "partway through one civil day and end partway through the next, so the day listed "
+            "here and the day on which the tithi is running at sunrise need not be the same. "
+            "We cite no source for the customs of this day, so "
+            "this card gives none."
         ),
-        observance=(
-            "The tilak is applied in the aparahna hours, at the sister's home by custom. She "
-            "performs aarti, marks his forehead with roli and rice, feeds him a full meal she has "
-            "cooked herself, and prays for his long life; he gives a gift in return. Many sisters "
-            "eat only once the tilak is done. Brothers without a sister traditionally go to a "
-            "cousin's house, or to a riverbank."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
-    # verified 2026-08-07 · Drik Panchang, New Delhi — year calendar page and monthly
-    # calendar page, both "Chhath Puja" on Kartika Shukla Shashthi. Tithi confirmed
-    # independently (pyswisseph): Shukla Shashthi current at the sandhya-arghya window
-    # on all three dates. The date shipped is the Shashthi — the sandhya arghya — which
-    # is day three of four; the usha arghya that ends the vrat is the next morning.
+    # verified 2026-12-23 · Drik Panchang, New Delhi (geoname-id 1261481) — the monthly calendar
+    # pages print "Chhath Puja / November 15, 2026, Sunday" (November 2026), "November 4, 2027,
+    # Thursday" (November 2027) and "October 23, 2028, Monday" (October 2028), each "Kartika,
+    # Shukla Shashthi"; the day pages for 3, 4 and 5 November 2027 print "Tithi Panchami upto
+    # 07:31 PM", "Tithi Shashthi upto 09:37 PM" and "Saptami upto 12:09 AM", and Drik's festival
+    # page prints Shashthi beginning 07:31 PM on 3 November and ending 09:37 PM on 4 November, with
+    # Chandramasa "Kartika - Purnimanta, Kartika - Amanta". The dates below are Drik's. This
+    # site's sunrise reckoning (vedic_reference.md L2379-2384) gives the same day in 2026, 2027 and
+    # 2028 (sunrise tithi index 5 on each, no kshaya); the sunset tithi on the day is also index 5,
+    # kept as data only and not as a rule. Table 3 (vedic_reference.md L2134) spells the tithi
+    # "Shashti" while this repo, Drik and Raman use "Shashthi". Drik's customs prose, the names of
+    # the four days, "Skanda Sashti" (listed on 4 November 2027) and "Yamuna Chhath" (a different
+    # festival, in Chaitra) are DATA only, none is used (none is in knowledge/*.md: 0 hits for
+    # Chhath, Chhathi, arghya, nahay, kharna, nirjala, thekua, or Surya as the deity of a festival).
+    # The old sandhya-arghya-is-day-three claim is gone: Drik's page does not map it. The rule
+    # carries neither "Purnima" nor "Amavasya" so verify_lunar_observances Gate B does not read
+    # this row. See docs/decisions/2026-12-23-2048-chhath-puja-2027.md and
+    # docs/decisions/2026-12-23-2048-bhai-dooj-2027.md.
     Festival(
         slug="chhath-puja",
         name_en="Chhath Puja",
         name_hi="छठ पूजा",
-        note_en="Arghya to the setting Sun, then to the rising one, standing in water — the hardest vrat in the calendar.",
-        note_hi="जल में खड़े होकर पहले अस्ताचल और फिर उदयाचल सूर्य को अर्घ्य — पञ्चाङ्ग का कठिनतम व्रत।",
+        note_en="Listed by Drik Panchang (New Delhi): the Shashthi (6th) tithi of the Shukla paksha.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — शुक्ल पक्ष की षष्ठी तिथि।",
         dates={2026: "2026-11-15", 2027: "2027-11-04", 2028: "2028-10-23"},
-        rule="Kartika Shukla Shashthi",
-        observance_window="sunset, Shashthi prevailing",
+        rule="Kartika Shukla Shashthi, as listed by Drik Panchang (New Delhi)",
+        observance_window="Shashthi tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "Chhath is kept on the sixth tithi of Kartika's bright fortnight for Surya and "
-            "for Chhathi Maiya, whom the tradition names as his sister and the protector of "
-            "children, chiefly in Bihar, Jharkhand, eastern UP and the Nepal Terai. What "
-            "sets it apart is the order of the offering: arghya goes first to the setting "
-            "Sun and only afterwards to the rising one, and the tradition's own reading of "
-            "that is direct — a thing in decline is owed the same regard as a thing at its "
-            "height. It is also a lay observance in a way little else in the calendar is. "
-            "There is no priest, no idol and no intermediary; the vrati stands in the water "
-            "herself."
+            "Shashthi is the sixth tithi of the waxing Shukla paksha, the 6th of the 30 tithis "
+            "when a lunar month is numbered from the waxing fortnight, and the tithi after Panchami. A tithi can begin "
+            "partway through one civil day and end partway through the next, so the day listed "
+            "here and the day on which the tithi is running at sunrise need not be the same. "
+            "We cite no source for the customs of this day, so "
+            "this card gives none."
         ),
-        observance=(
-            "Four days: nahay-khay, then kharna with a single evening meal, then a nirjala "
-            "fast of roughly thirty-six hours. On Shashthi evening the vrati stands in a "
-            "river or pond and offers water and milk to the setting Sun from a bamboo soop "
-            "carrying thekua, sugarcane, coconut, turmeric root and the season's fruit; the "
-            "usha arghya at sunrise the next morning ends the fast. The prasad is cooked on "
-            "a mud stove without salt or onion, and the cleanliness of its preparation is "
-            "held to weigh as much as the fast itself."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     # verified 2026-08-08 · computed FIRST, not typed:
     # `lunar_dates.shukla_tithi_date(y, "Kartika", 11)` for y in 2026/2027/2028
@@ -1618,13 +1609,28 @@ def month_grid(
     return out
 
 
-def learn_article_for(fest: Festival) -> "Article | None":
+# A year in an article slug: `-2027` at the end or before another segment, and
+# both ends of a span (`-2026-2027`) because the lookahead does not consume the
+# separator. 20xx only, so `-1008-names` style numbers never read as years.
+_SLUG_YEAR_RE = re.compile(r"-(20\d\d)(?=-|$)")
+
+
+def learn_article_for(fest: Festival, on: date | None = None) -> "Article | None":
     """The /learn article for this festival, if one exists.
 
     Matches an article whose slug is exactly the festival slug or begins with
     `<slug>-` — so `karva-chauth` finds `karva-chauth-2026` and `diwali` finds
     `diwali-muhurat-2026`, while a short slug cannot swallow an unrelated
     article (`guru-purnima` will not match `guru-jupiter-in-vedic-astrology`).
+
+    `on` is the date the caller is about to PRINT for this festival (#2123).
+    Without it the first slug match wins whatever year it is for, so a card
+    that printed 17 October 2028 linked `narak-chaturdashi-2027`. With it, an
+    article whose slug carries a year (`-2027`, or a span such as
+    `-2026-2027`) is eligible only when `on.year` is one of them; a year-less
+    slug is always eligible. An exact-year match beats a year-less one. None when nothing is eligible: a
+    card with no link is honest, a card linking another year's page is not.
+    `on=None` keeps the old first-match behaviour for callers with no date.
 
     Most festivals have no article; None is the normal answer, not an error.
     Imported lazily — learn_registry is a large module and the emails that use
@@ -1633,10 +1639,18 @@ def learn_article_for(fest: Festival) -> "Article | None":
     from astro_ai import learn_registry
 
     prefix = fest.slug + "-"
+    yearless = None
     for article in learn_registry.all_articles():
         if article.slug == fest.slug or article.slug.startswith(prefix):
-            return article
-    return None
+            if on is None:
+                return article
+            years = _SLUG_YEAR_RE.findall(article.slug)
+            if not years:
+                if yearless is None:
+                    yearless = article
+            elif str(on.year) in years:
+                return article
+    return yearless
 
 
 def next_with_articles(
@@ -1660,7 +1674,7 @@ def next_with_articles(
         if len(out) >= n:
             break
         try:
-            article = learn_article_for(fest)
+            article = learn_article_for(fest, fest_date)
         except Exception as err:
             log.warning(
                 "festival_registry: skipping %r in next_with_articles: %s",

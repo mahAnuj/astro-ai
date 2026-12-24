@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-23T04:59:38Z)
+# Lessons — last 30 days (generated 2026-12-24T04:35:26Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,30 +10,33 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **grounding** — 2 QA FAIL(s): #1590, #2023
-- **i18n** — 6 QA FAIL(s): #1511, #1708, #2023, #2077, #2080
-- **performance** — 2 QA FAIL(s): #1590, #2023
-- **regression** — 7 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077
+- **copy** — 2 QA FAIL(s): #1590, #2111
+- **grounding** — 5 QA FAIL(s): #1590, #2023, #2103, #2124, #2136
+- **i18n** — 9 QA FAIL(s): #1511, #1708, #2023, #2077, #2080, #2103, #2108, #2111
+- **performance** — 3 QA FAIL(s): #1590, #2023, #2109
+- **regression** — 12 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114
+- **security** — 2 QA FAIL(s): #2113, #2114
 - **tests** — 4 QA FAIL(s): #1836, #1838, #1977, #1979
+- **tokens** — 2 QA FAIL(s): #2103, #2108
 
 ## Why cycles stood down (last 7 days): act on these
 
-18 stand-down comments; reasons: already delivered 11, other 3, fails the evidence check 2, needs the owner 2
+19 stand-down comments; reasons: already delivered 11, other 3, fails the evidence check 2, needs the owner 2, needs a workflow edit 1
 - #1979: 4 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 19
+- QA FAIL verdicts: 29
 - reverted commits on main: 0
 - failed verify-production runs: 7
 - ops findings now: 1
-  - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
+  - [amber] loop-last-run-failed: agent-design.yml: last run failed
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 2, MET 20, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIAL 3, PENDING 20
+counts: HIT 2, INCONCLUSIVE 2, MET 20, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIAL 5, PENDING 18
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -70,8 +73,8 @@ counts: HIT 2, INCONCLUSIVE 2, MET 20, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIA
 - #1400: OTHER — delivered; re-crawl of the ten largest pages is 6 of 10 on the 2026-11-26 capture
 - #1408: MET — MET
 - #1409: MET — MET
-- #1411: PENDING — pending — scoreable from 2026-12-24
-- #1416: PENDING — pending — scoreable from 2026-12-24
+- #1411: PARTIAL — PARTIAL
+- #1416: PARTIAL — PARTIAL
 - #1430: PENDING — pending — scoreable from 2026-12-25
 - #1432: MET — MET
 - #1436: MET — MET

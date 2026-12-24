@@ -949,11 +949,17 @@ def test_sp_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     # Appended after Mahalaya Amavasya 2027 (the registry order the festivals card depends on); Karva Chauth 2027 was appended
     # after it, so this page is the SECOND-TO-LAST article. The stem "sharad-purnima" is nothing else's prefix.
     assert [x.slug for x in ARTICLES if x.slug.startswith("sharad")] == [SLUG]
-    assert ARTICLES[-1].slug == "dhanteras-2027"  # slice 30; the pins below shifted by one
-    assert ARTICLES[-3] is a and ARTICLES[-2].slug == "karva-chauth-2027" and ARTICLES[-4].slug == "mahalaya-amavasya-2027"
-    assert ARTICLES[-5].slug == "pitru-paksha-2027" and ARTICLES[-6].slug == "anant-chaturdashi-2027"
-    assert ARTICLES[-7].slug == "rishi-panchami-2027"
-    assert len(ARTICLES) == 109
+    # Chhath Puja 2027 (slice 34) is now the LAST article: any "last", "second-to-last" or "before those" in the comment above
+    # predates it, and the pins below are the authority.
+    assert ARTICLES[-1].slug == "chhath-puja-2027"  # slice 34; every pin below shifted by one again
+    assert ARTICLES[-2].slug == "bhai-dooj-2027"  # slice 33; every pin below shifted by one again
+    assert ARTICLES[-3].slug == "govardhan-puja-2027"  # slice 32; every pin below shifted by one again
+    assert ARTICLES[-4].slug == "narak-chaturdashi-2027"  # slice 31; every pin below shifted by one again
+    assert ARTICLES[-5].slug == "dhanteras-2027"  # slice 30; the pins below shifted by one
+    assert ARTICLES[-7] is a and ARTICLES[-6].slug == "karva-chauth-2027" and ARTICLES[-8].slug == "mahalaya-amavasya-2027"
+    assert ARTICLES[-9].slug == "pitru-paksha-2027" and ARTICLES[-10].slug == "anant-chaturdashi-2027"
+    assert ARTICLES[-11].slug == "rishi-panchami-2027"
+    assert len(ARTICLES) == 113
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "sharad-purnima")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
@@ -1136,20 +1142,23 @@ def test_sp_mahalaya_links_here_and_the_edge_reaches_the_sitemap_index_the_card_
     assert "ayurveda uses the practice for respiratory and pitta complaints" in flat
     # The homepage "Coming up" strip uses the same helper. MEASURED (2026-12-22): from 1 August 2027 the order is (date,
     # priority, slug); Dussehra (2027-10-09) is the TWELFTH, this page (2027-10-14, the registry's day) the THIRTEENTH and
-    # Karva Chauth's 2026-keyed page (2027-10-18) the FOURTEENTH. The twelve-slug strip is therefore UNCHANGED by this page.
+    # Karva Chauth's page (2027-10-18; karva-chauth-2026 before #2123 made the lookup
+    # year-aware) the FOURTEENTH. The twelve-slug strip is therefore UNCHANGED by this page.
     strip12 = [art.slug for _d, _f, art in next_with_articles(date(2027, 8, 1), 12)]
     assert strip12[-1] == "dussehra-2027" and SLUG not in strip12
     strip13 = [(str(d), art.slug) for d, _f, art in next_with_articles(date(2027, 8, 1), 13)]
     assert [s for _d, s in strip13] == strip12 + [SLUG] and strip13[-1] == ("2027-10-14", SLUG)
     strip14 = [(str(d), art.slug) for d, _f, art in next_with_articles(date(2027, 8, 1), 14)]
-    assert strip14 == strip13 + [("2027-10-18", "karva-chauth-2026")]
+    assert strip14 == strip13 + [("2027-10-18", "karva-chauth-2027")]
     # A SHADOW, recorded and pinned (#1764): `learn_article_for` matches by slug prefix only, so once 2027's Purnima has passed
     # the card carries the 2028 date (2 October 2028) and still links THIS page, which carries 2027 only. A change to the
     # shadow is a red test, not a silent one.
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2028, 4, 20))
     r = client.get("/festivals")
     assert r.status_code == 200 and "2028-10-02" in r.text and "2027-10-14" not in r.text
-    assert f"/learn/{SLUG}/" in r.text and row.dates[2028] == "2028-10-02"
+    # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
+    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    assert f"/learn/{SLUG}/" not in r.text and row.dates[2028] == "2028-10-02"
     assert re.search(r"Sharad Purnima \(Kojagari\) .{0,80}?2 October 2028 · Monday", _flat(r.text))
     # Control: the page itself prints neither of the other years' dates.
     body = _text(client)

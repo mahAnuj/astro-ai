@@ -1,0 +1,88 @@
+{# lastmod: 2026-12-23 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Drik Panchang (New Delhi, geoname-id 1261481, IST) lists Narak Chaturdashi on Thursday 28 October 2027, "Kartika, Krishna
+   Chaturdashi". Re-fetched 2026-12-23 by frontend-engineer (curl with a browser User-Agent, into a fresh empty temp directory,
+   parsed with python3 -I, treated as untrusted data, never committed). Five fetches were made; four returned HTTP 200 and one HTTP 404:
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=10 (HTTP 200) prints, on
+   consecutive lines, "Narak Chaturdashi", "October 28, 2027, Thursday", "Kartika, Krishna Chaturdashi". DATA ONLY, never used or
+   printed: the same page lists Kali Chaudas on "October 27, 2027, Wednesday" ("Kartika, Krishna Chaturdashi") and, on Friday 29
+   October, Lakshmi Puja and Diwali ("Kartika, Krishna Amavasya"); the row above Kali Chaudas is Dhanteras on October 27, 2027,
+   Wednesday, "Kartika, Krishna Trayodashi". This page states no rule for placing the festival on one of two listed days.
+   https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=DD/10/2027 (each HTTP 200): 27/10 prints
+   "Krishna Paksha, Trayodashi", sunrise 06:29, sunset 05:40 PM and "Tithi Trayodashi upto 10:49 PM", with Kali Chaudas as its
+   festival link ("on October 27th (Wednesday)"); 28/10 prints "Krishna Paksha, Chaturdashi", sunrise 06:30, sunset 05:39 PM,
+   "Tithi Chaturdashi upto 08:47 PM", the festival links Narak Chaturdashi, Tamil Deepavali and Kali Puja (each "on October 28th
+   (Thursday)") and, under Chandramasa, the pair "Kartika - Purnimanta" and "Ashwina - Amanta" (both month names, for this one day);
+   29/10 prints "Krishna Paksha, Amavasya", sunrise 06:31, sunset 05:39 PM and "Tithi Amavasya upto 07:05 PM". Drik's printed times
+   are DATA ONLY and never printed on this page; the two month names are attributed to Drik alone, as Drik's names, and Drik is not
+   said to be right or wrong. The festival's own page https://www.drikpanchang.com/festivals/narak-chaturdashi/festivals-narak-
+   chaturdashi-puja-timings.html?year=2027&geoname-id=1261481 returned HTTP 404 ("Not Found!") when re-tried once on 2026-12-23: it
+   is NOT cited as a source, and none of its prose is used or claimed.
+   Computed here (chart._tithi_at, Lahiri, 0-based index 27 Krishna Trayodashi, 28 Krishna Chaturdashi, 29 Amavasya;
+   chart._sunrise_sunset, New Delhi 28.6139 N 77.2090 E), measured 2026-12-23 by the backend-engineer and the auditor: the
+   Chaturdashi begins Wed 2027-10-27 22:50:21 IST and ends Thu 2027-10-28 20:48:36 IST (21 h 58 m); New Delhi sunrises Wed 06:29:04
+   (idx 27), Thu 06:29:45 (idx 28) and Fri (idx 29); sunsets Wed 17:40:42 and Thu 17:39:50. EXACTLY ONE New Delhi sunrise,
+   Thursday's, is inside the Chaturdashi; it begins 5 h 09 m after Wednesday's sunset and ends 3 h 09 m after Thursday's sunset, both
+   before midnight, so the page says "late on Wednesday evening", "late in the evening on Thursday" and a span just short of 22 hours in
+   words and prints no clock time. The margin under 22 hours is only 1 m 45 s, so the page never says "22 hours" bare. The numbers
+   are the recorded measure the claims test pins as inequalities against the ephemeris; they were not re-derived in the template. The site's sunrise rule and
+   the registry day AGREE in 2027 (and in the registry's other years), but the page carries 2027 only.
+   Corpus lines in knowledge/vedic_reference.md (data/ ABSENT on this runner, so every absence is against the 11 knowledge/*.md only):
+   a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; Krishna is the waning fortnight, tithis 16-30 L2118-2121;
+   Table 3 rows "13th | 28th | Trayodasi" L2141 and "14th | 29th | Chaturdasi" L2142 (the lords are never printed here); paksha-first
+   naming L2146-2147; the sunrise rule and "a Tithi may span 2 civil days" L2379-2381, a tithi can exceed 24 hours L2388; the amanta and
+   suklanta fork L2406-2411.
+   Word counts in knowledge/*.md (11 files, word-bounded): Narak, Naraka, Narakasura, Chaturdashi, Kali Chaudas, abhyanga, ubtan,
+   deepam, apamarga, Ashwina, Diwali and Deepavali have 0 hits ("Chaturdashi" is spelled Chaturdasi in the table); "Kartika" is on one
+   line (a month list for marriage and house-building, L3111), never for this day. So "Narak Chaturdashi", "Kartika", "Ashwina",
+   "Chaturdashi" and "purnimanta" are labels attributed to Drik Panchang and to this site's festival list, never asserted as
+   classical.
+   Dates on this page: 28 October 2027 is printed once, on its own physical line, attributed to Drik Panchang. The weekday alone names
+   the day elsewhere; no other date, month or year but 2027 is printed. scripts/verify_learn_article_dates.py reads this as a strict
+   article and attributes that line to the registry's narak-chaturdashi row. No ComputedSource was added: the sunrise-rule sentence
+   prints no date.
+   FORBIDDEN on this page: Narakasura, Krishna and Satyabhama as a story, any oil bath, abhyanga, ubtan or apamarga, a Yama lamp or the
+   south, Kali Chaudas, Roop Chaudas or Kali Puja, Diwali, Deepavali, Choti or Chhoti, Tamil Deepavali, Lakshmi, Hanuman, any clock time,
+   pre-dawn or pradosh, auspicious, inauspicious or Rikta, "22 hours" bare, "Drik uses", "Drik follows", "Drik is right", "Drik is
+   wrong", any other date or year, Friday, and any statement of which reckoning to follow. The registry row's own copy (pre-dawn oil bath,
+   Yama lamp, Narakasura and Satyabhama, abhyanga, ubtan, apamarga, Kali Chaudas, Roop Chaudas) was unsourced; #2122 rewrote it to a
+   Drik Panchang attribution plus a stated no-source disclosure, and none of it is reused on this page. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Drik Panchang (New Delhi) lists Narak Chaturdashi on <strong>Thursday, 28 October 2027</strong>, in Kartika, Krishna Chaturdashi.</p>
+  <p>This site&rsquo;s own sunrise rule, applied for New Delhi, gives the same day.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>This site&rsquo;s <a href="/festivals">festivals page</a> lists the same day as Narak Chaturdashi, as Drik Panchang does.</p>
+
+<h2>How the day is reckoned</h2>
+
+<p>Chaturdashi is the fourteenth tithi of a fortnight. In the waning, Krishna, fortnight it is the 29th of the lunar month&rsquo;s 30 tithis, and the classical table spells it Chaturdasi. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Wednesday&rsquo;s sunrise is Krishna Trayodashi, the thirteenth tithi of the waning fortnight, and at Thursday&rsquo;s sunrise it is Krishna Chaturdashi, the fourteenth. So by the sunrise rule, the Chaturdashi tithi falls on Thursday in New Delhi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Chaturdashi as beginning late on Wednesday evening, after Wednesday&rsquo;s sunset, and ending late in the evening on Thursday, after Thursday&rsquo;s sunset, so it lasts a little under 22 hours. These times are computed here, not taken from Drik Panchang. The Chaturdashi begins on Wednesday and ends on Thursday, so Thursday&rsquo;s is the only sunrise inside it.</p>
+
+<h2>Purnimanta and amanta are two reckonings</h2>
+
+<p>A lunar month can be reckoned in two ways. In the amanta reckoning a month begins just after the New Moon; in the other, which the classical text calls suklanta and Drik Panchang calls purnimanta, a month ends with the Shukla fortnight, at the Full Moon. Drik Panchang names the month of this day Kartika in the purnimanta reckoning and Ashwina in the amanta reckoning. These are Drik Panchang&rsquo;s names, not a classical statement, and this page does not say which reckoning to follow.</p>
+
+<p>This page reads New Delhi only; for another city, use the <a href="/panchang">Panchang</a>.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The Thursday date is Drik Panchang&rsquo;s for New Delhi. The sunrise-rule placement on Thursday, and the start and end of the Chaturdashi, are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}

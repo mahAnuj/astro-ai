@@ -4185,7 +4185,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/dhanteras-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027"),
+        related=("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"),
         faqs=(
             {
                 "q": "When is Dhanteras in 2027?",
@@ -4198,6 +4198,118 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Wednesday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Wednesday, and the start and end of the Trayodashi, are this site's own computation.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="narak-chaturdashi-2027",
+        title="Narak Chaturdashi 2027: Date and How the Day Is Reckoned",
+        summary="Drik Panchang (New Delhi) lists Narak Chaturdashi on Thursday, 28 October 2027; this site's own sunrise rule for New Delhi gives the same day. This page states the date and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Narak Chaturdashi 2027: Thursday, 28 October",
+        seo_description="Narak Chaturdashi 2027: Drik Panchang lists Thursday, 28 October, and the sunrise rule in New Delhi gives the same day. How the day is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/narak-chaturdashi-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("dhanteras-2027", "diwali-2027", "karva-chauth-2027", "govardhan-puja-2027"),
+        faqs=(
+            {
+                "q": "When is Narak Chaturdashi in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Narak Chaturdashi on Thursday, 28 October 2027, in Kartika, Krishna Chaturdashi. This site's own sunrise rule, applied for New Delhi, gives the same day.",
+            },
+            {
+                "q": "Why is Narak Chaturdashi 2027 on a Thursday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Wednesday's sunrise is Krishna Trayodashi, the thirteenth tithi of the waning fortnight, and at Thursday's sunrise it is Krishna Chaturdashi, the fourteenth. This site's ephemeris reads the Chaturdashi as beginning late on Wednesday evening, after Wednesday's sunset, and ending late in the evening on Thursday, after Thursday's sunset, so it lasts a little under 22 hours (computed here, not taken from Drik Panchang). The Chaturdashi begins on Wednesday and ends on Thursday, so Thursday's is the only sunrise inside it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Thursday, and the start and end of the Chaturdashi, are this site's own computation.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="govardhan-puja-2027",
+        title="Govardhan Puja 2027: Date and How the Day Is Reckoned",
+        summary="Drik Panchang (New Delhi) lists Govardhan Puja on Saturday, 30 October 2027; this site's own sunrise rule for New Delhi gives the same day. This page states the date and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Govardhan Puja 2027: Saturday, 30 October",
+        seo_description="Govardhan Puja 2027: Drik Panchang lists Saturday, 30 October, and the sunrise rule in New Delhi gives the same day. How the day is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/govardhan-puja-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("diwali-2027", "narak-chaturdashi-2027", "navratri-2027", "bhai-dooj-2027"),
+        faqs=(
+            {
+                "q": "When is Govardhan Puja in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Govardhan Puja on Saturday, 30 October 2027, in Kartika, Shukla Pratipada. This site's own sunrise rule, applied for New Delhi, gives the same day.",
+            },
+            {
+                "q": "Why is Govardhan Puja 2027 on a Saturday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Friday's sunrise is Krishna Amavasya, the 30th and last tithi of the classical table, and at Saturday's sunrise it is Shukla Pratipada, the 1st. This site's ephemeris reads the Pratipada as beginning in the evening on Friday, after Friday's sunset, and ending on Saturday evening, just after Saturday's sunset, so it lasts more than 22 hours (computed here, not taken from Drik Panchang). The Pratipada begins on Friday and ends on Saturday, so Saturday's is the only sunrise inside it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Saturday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Saturday, and the start and end of the Pratipada, are this site's own computation.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="bhai-dooj-2027",
+        title="Bhai Dooj 2027: Date and How the Day Is Reckoned",
+        summary="Drik Panchang (New Delhi) lists Bhai Dooj on Sunday, 31 October 2027; this site's own sunrise rule for New Delhi gives the same day. This page states the date and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Bhai Dooj 2027: Sunday, 31 October",
+        seo_description="Bhai Dooj 2027: Drik Panchang lists Sunday, 31 October, and the sunrise rule in New Delhi gives the same day. How the day is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/bhai-dooj-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027"),
+        faqs=(
+            {
+                "q": "When is Bhai Dooj in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Bhai Dooj on Sunday, 31 October 2027, in Kartika, Shukla Dwitiya, the 2nd tithi of the waxing fortnight. This site's own sunrise rule, applied for New Delhi, gives the same day.",
+            },
+            {
+                "q": "Why is Bhai Dooj 2027 on a Sunday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Saturday's sunrise is Shukla Pratipada, the 1st, and at Sunday's sunrise it is Shukla Dwitiya, the 2nd. So by the sunrise rule, Sunday is the day assigned to the Dwitiya in New Delhi. This site's ephemeris reads the Dwitiya as beginning on Saturday evening, just after Saturday's sunset, and ending on Sunday, before Sunday's sunset, so it lasts more than 23 hours (computed here, not taken from Drik Panchang). The Dwitiya begins on Saturday and ends on Sunday, so Sunday's is the only sunrise inside it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Sunday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Sunday, and the start and end of the Dwitiya, are this site's own computation.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="chhath-puja-2027",
+        title="Chhath Puja 2027: Date and How the Day Is Reckoned",
+        summary="Drik Panchang (New Delhi) lists Chhath Puja on Thursday, 4 November 2027; this site's own sunrise rule for New Delhi gives the same day. This page states the date and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Chhath Puja 2027: Thursday, 4 November",
+        seo_description="Chhath Puja 2027: Drik Panchang lists Thursday, 4 November, and the sunrise rule in New Delhi gives the same day. How the day is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/chhath-puja-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("bhai-dooj-2027", "diwali-2027", "narak-chaturdashi-2027"),
+        faqs=(
+            {
+                "q": "When is Chhath Puja in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Chhath Puja on Thursday, 4 November 2027, in Kartika, Shukla Shashthi, the 6th tithi of the waxing fortnight. This site's own sunrise rule, applied for New Delhi, gives the same day.",
+            },
+            {
+                "q": "Why is Chhath Puja 2027 on a Thursday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Wednesday's sunrise is Shukla Panchami, the 5th, and at Thursday's sunrise it is Shukla Shashthi, the 6th. So by the sunrise rule, Thursday is the day assigned to the Shashthi in New Delhi. This site's ephemeris reads the Shashthi as beginning on Wednesday, after Wednesday's sunset, and ending on Thursday, after Thursday's sunset, so it lasts more than 24 hours. These times are computed here, not taken from Drik Panchang. The Shashthi begins on Wednesday and ends on Thursday, so Thursday's is the only sunrise inside it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Thursday, and the start and end of the Shashthi, are this site's own computation.",
             },
         ),
         llm_summary="",

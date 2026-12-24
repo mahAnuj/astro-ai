@@ -10,8 +10,8 @@ Tuesday's New Delhi sunrise and Krishna Trayodashi (index 27) at Wednesday's, wi
 runs Wednesday 01:04:00 to 22:50:22 IST, 21 h 46 m, so it BEGINS AND ENDS ON WEDNESDAY: the start is 5 h 25 m before Wednesday's
 sunrise 06:29:04 and the end 5 h 10 m after its sunset 17:40:42). It agrees in 2027 ONLY: in 2026 and 2028 the sunrise-Trayodashi
 day is one day AFTER the registry day (7 November 2026 against 6 November, 16 October 2028 against 15 October), which is why the
-page carries 2027 only and says "every year" nowhere. The registry's own rule is the pradosh (dusk) window, an unsourced rule
-that is DATA here and never printed. Kolkata, Guwahati and Mumbai give the same 26 / 27 / 28 for the three sunrises.
+page carries 2027 only and says "every year" nowhere. (The registry's rule and window were a pradosh (dusk) window, an unsourced
+rule, until #2106 rewrote the row to Drik's attribution; they are still DATA here and never printed.) Kolkata, Guwahati and Mumbai give the same 26 / 27 / 28 for the three sunrises.
 
 Because the two sources agree there is no second date: the page prints "27 October 2027" ONCE, on its own physical line, attributed
 to Drik Panchang, and the date gate reads it against the registry's `dhanteras` source. NO ComputedSource key is added to
@@ -31,14 +31,16 @@ on ONE line (L3111, a Raman month list for marriage and house-building), never f
 "Kartika", "Ashwina" and "purnimanta" are labels attributed to Drik Panchang and to this site's festival list, never asserted as
 classical, and the page claims no rite, no purchase, no worship, no lamp.
 
-DATA FLAGS, pinned and never printed: (1) the registry row's own copy (note_en, note_hi, significance, observance) is wholly
-unsourced (first day of Diwali, Dhanvantari, buying metal, the yama deepam, Kubera-Lakshmi puja, pradosh): note_en ships to
-/panchang, the emails and the rashifal prompt, significance and observance to /festivals; none of it is on this page (pinned absent
-sentence by sentence); a #2087-style follow-up is recommended, not done here. (2) NO SHADOW this time: `learn_article_for` returns
+DATA FLAGS, pinned and never printed: (1) the registry row's own copy (note_en, note_hi, significance, observance) was wholly
+unsourced (first day of Diwali, Dhanvantari, buying metal, the yama deepam, Kubera-Lakshmi puja, pradosh): RESOLVED by #2106, which
+rewrote the row to Drik's attribution and a no-source line (tests/test_festival_copy_2122.py); the new copy still ships to
+/panchang (note_en), the emails and the rashifal prompt, and significance and observance to /festivals, and none of it is on this
+page (pinned absent sentence by sentence). (2) NO SHADOW this time: `learn_article_for` returns
 the first article whose slug starts "dhanteras-", which is THIS page, so the /festivals card and the homepage "Coming up" strip
 link it from the day it lands (pinned), and the card is year-blind (a 2028 card still links the 2027 page; pinned as data).
-(3) the registry row's window is "pradosh (dusk)", an unsourced rule; the site's Trayodashi has not ended at Wednesday's sunset
-(it ends 5 h 10 m after it) and had begun long before it. The ban list below is class by class, each class with positive controls
+(3) the registry row's window was "pradosh (dusk)", an unsourced rule, resolved by #2106 (it now reads "Trayodashi tithi, as listed
+by Drik Panchang (New Delhi)"); the site's Trayodashi has not ended at Wednesday's sunset (it ends 5 h 10 m after it) and had begun
+long before it. The ban list below is class by class, each class with positive controls
 and each word the page DOES print with a survivor control.
 """
 from __future__ import annotations
@@ -503,7 +505,7 @@ def test_dh_registry_row_the_weekdays_the_ephemeris_and_the_one_year_agreement()
     row = next(f for f in FESTIVALS if f.slug == "dhanteras")
     assert _dh_iso() == "2027-10-27" and row.name_en == "Dhanteras (Dhantrayodashi)"
     assert row.dates == {2026: "2026-11-06", 2027: "2027-10-27", 2028: "2028-10-15"}
-    assert row.rule == "Kartika Krishna Trayodashi (purnimanta)"
+    assert row.rule == "Kartika Krishna Trayodashi (purnimanta), as listed by Drik Panchang (New Delhi)"
     assert json.loads(_EXPECTED.read_text(encoding="utf-8"))["festivals"]["dhanteras"]["dates"]["2027"] == _dh_iso()
     tue, wed, thu = _tue(), _wed(), _thu()
     assert [d.strftime("%A") for d in (tue, wed, thu)] == ["Tuesday", "Wednesday", "Thursday"]
@@ -525,13 +527,15 @@ def test_dh_registry_row_the_weekdays_the_ephemeris_and_the_one_year_agreement()
         assert _sunrise_idx(d) == _DWADASHI, year
         assert _sunrise_idx(d + timedelta(days=1)) == _TRAYODASHI and _first_sunrise_day(d) == sunrise_day == d + timedelta(days=1)
         assert _first_sunrise_day(d) != d, year
-    # DATA FLAG 3: the registry's window is "pradosh (dusk)", an unsourced rule, never printed. The site's Trayodashi had begun
-    # long before Wednesday's sunset and has not ended at it.
-    assert row.observance_window == "pradosh (dusk)"
+    # DATA FLAG 3 (resolved by #2106): the registry's window is Drik's attribution, never printed. The site's Trayodashi had
+    # begun long before Wednesday's sunset and has not ended at it.
+    assert row.observance_window == "Trayodashi tithi, as listed by Drik Panchang (New Delhi)"
     start, end = _dh_bounds()
     assert start < _sun(wed)[1] < end
-    # DATA FLAG 1: the registry copy is wholly unsourced and none of it is on the page (pinned in the hygiene test).
-    assert "Dhanvantari" in row.note_en and "Kubera" in row.observance and "Diwali" in row.significance
+    # DATA FLAG 1 (resolved by #2106): the registry copy is Drik's attribution and a no-source line, and none of it is on the
+    # page (pinned in the hygiene test).
+    assert row.note_en.startswith("Listed by Drik Panchang (New Delhi)") and "Dhanvantari" not in row.note_en
+    assert "Kubera" not in row.observance and "Diwali" not in row.note_en
     # Controls: the weekday and date checks are not vacuous.
     assert _day(wed + timedelta(days=-1)) == "Tuesday, 26 October 2027" and _day(wed) != _day(thu)
     assert _sunrise_idx(wed + timedelta(days=3)) != _TRAYODASHI and _sunrise_idx(wed - timedelta(days=1)) != _TRAYODASHI
@@ -1006,17 +1010,25 @@ def test_dh_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     # The related cards are the registry's own, each a page that exists, and NOT the older diwali-muhurat-2026 or karva-chauth-2026
     # pages (their copy is unsourced rite copy), NOT Navratri, NOT a puja or a Lakshmi page.
-    assert a.related == ("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027")
+    # narak-chaturdashi-2027 is the fourth card since slice 31 (the inbound edge to the next 2027 page; the template is not edited).
+    assert a.related == ("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert not [s for s in a.related if s in ("karva-chauth-2026", "diwali-muhurat-2026") or s.startswith("navratri")
                 or "lakshmi" in s or "puja" in s]
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Karva Chauth 2027 (the registry order the festivals card depends on): this page is the LAST article. The stem
-    # "dhanteras" is nothing else's prefix, so `learn_article_for` finds this page and no other.
+    # Appended after Karva Chauth 2027 (the registry order the festivals card depends on); Narak Chaturdashi 2027 was appended after
+    # it, so this page is the SECOND-TO-LAST article. The stem "dhanteras" is nothing else's prefix, so `learn_article_for` finds this
+    # page and no other.
     assert [x.slug for x in ARTICLES if x.slug.startswith("dhanteras")] == [SLUG]
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "karva-chauth-2027" and ARTICLES[-3].slug == "sharad-purnima-2027"
-    assert ARTICLES[-4].slug == "mahalaya-amavasya-2027" and ARTICLES[-5].slug == "pitru-paksha-2027"
-    assert len(ARTICLES) == 109
+    # Chhath Puja 2027 (slice 34) is now the LAST article: any "last", "second-to-last" or "before those" in the comment above
+    # predates it, and the pins below are the authority.
+    assert ARTICLES[-1].slug == "chhath-puja-2027"  # slice 34; every pin below shifted by one again
+    assert ARTICLES[-2].slug == "bhai-dooj-2027"  # slice 33; every pin below shifted by one again
+    assert ARTICLES[-3].slug == "govardhan-puja-2027"  # slice 32; every pin below shifted by one again
+    assert ARTICLES[-4].slug == "narak-chaturdashi-2027"  # slice 31; the pins below shifted by one
+    assert ARTICLES[-5] is a and ARTICLES[-6].slug == "karva-chauth-2027" and ARTICLES[-7].slug == "sharad-purnima-2027"
+    assert ARTICLES[-8].slug == "mahalaya-amavasya-2027" and ARTICLES[-9].slug == "pitru-paksha-2027"
+    assert len(ARTICLES) == 113
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "dhanteras")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")
@@ -1027,21 +1039,23 @@ def test_dh_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
             s = " ".join(sentence.lower().split()).strip()
             n_sentences += 1
             assert not s or s not in page, sentence
-    # The row has 18+ fragments (four fields split on . ; and the dash); a row that shrank would lower this floor on purpose.
-    assert n_sentences >= 15
+    # MEASURED 2026-12-23 after #2106: the row has 7 fragments (four fields split on . ; and the dash: 1 + 2 + 3 + 1); a row that
+    # shrank would lower this floor on purpose. It was 18+ before the row was rewritten to Drik's attribution.
+    assert n_sentences >= 7
     for word in ("dhanvantari", "kubera", "lakshmi", "yama", "untimely", "diya", "pradosh", "amrita", "ayurveda", "metal",
                  "first day of the diwali", "mercantile", "brass", "threshold", "churning", "jayanti"):
         assert word not in page, word
     # The registry's observance_window and rule are data here, never printed or repeated.
-    assert row.observance_window == "pradosh (dusk)" and row.rule == "Kartika Krishna Trayodashi (purnimanta)"
+    assert row.observance_window == "Trayodashi tithi, as listed by Drik Panchang (New Delhi)"
+    assert row.rule == "Kartika Krishna Trayodashi (purnimanta), as listed by Drik Panchang (New Delhi)"
     assert "observance_window" not in page and "kartika krishna trayodashi (purnimanta)" not in page and "dusk" not in page
     # The entry stays out of the LLM path: an empty `llm_summary` is what `topic_summaries_for_chart` skips.
     from astro_ai import chart
 
     assert 'getattr(art, "llm_summary", "")' in Path(chart.__file__).read_text(encoding="utf-8")
     assert not getattr(a, "llm_summary", "")
-    # The registry copy is not edited by this slice (a #2087-style follow-up): it still ships as written.
-    assert row.note_en.startswith("First day of the Diwali sequence")
+    # The registry copy was rewritten to Drik's attribution by #2106 (a #2087-style follow-up), not by this slice.
+    assert row.note_en.startswith("Listed by Drik Panchang (New Delhi)")
     # Controls: a copied registry sentence would be caught by the comparison above.
     first = " ".join(re.split(r"(?<=[.;—।])\s+", row.significance)[0].lower().split())
     assert first and first in (first + " " + page)
@@ -1159,10 +1173,13 @@ def test_dh_karva_links_here_the_edge_reaches_the_sitemap_the_index_and_there_is
     # Karva's page still names Dhanteras nowhere in its body (its own claims test pins the bans): the card renders outside <article>.
     host_text = _html.unescape(_squash(_article_element(host.text))).lower()
     assert "dhanteras" not in host_text and "dhanteras" not in re.sub(r"\{#.*?#\}", "", kc_src, flags=re.S).lower()
-    # This page links to Karva Chauth 2027, Diwali and Sharad Purnima as related cards, once each, and not to the older pages.
+    # This page links to Karva Chauth 2027, Diwali, Sharad Purnima and (slice 31) Narak Chaturdashi as related cards, once each, and
+    # not to the older pages. The Narak card renders OUTSIDE the <article>, so this page's own body still never names Narak (the
+    # banned-classes test reads the <article> and this template's SOURCE, neither edited by slice 31).
     page = _page(client)
-    for slug in ("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027"):
+    for slug in ("karva-chauth-2027", "diwali-2027", "sharad-purnima-2027", "narak-chaturdashi-2027"):
         assert page.count(f'href="/learn/{slug}/"') == 1, slug
+    assert "narak" not in _article_element(page).lower() and "narak" not in _template_nocomment().lower()
     assert "karva-chauth-2026" not in page and "diwali-muhurat-2026" not in page
     r = client.get("/sitemap.xml")
     assert r.status_code == 200 and r.text.count(f"/learn/{SLUG}/</loc>") == 1
@@ -1188,22 +1205,25 @@ def test_dh_karva_links_here_the_edge_reaches_the_sitemap_the_index_and_there_is
     flat = _flat(r.text)
     assert re.search(r"Dhanteras \(Dhantrayodashi\) धनतेरस \(धनत्रयोदशी\) .{0,40}?27 October 2027 · Wednesday", flat)
     assert "Read the full guide: Dhanteras 2027: Date and How the Day Is Reckoned" in flat
-    # DATA FLAG 1, as shipped today: the card carries the registry's unsourced observance copy.
-    assert "Buying metal is the day's best-known custom" in flat and "yama deepam" in flat
+    # DATA FLAG 1 (resolved by #2106): the card carries the registry's Drik-attributed copy and its no-source observance line.
+    assert row.observance in flat and row.significance in flat
+    assert "Buying metal is the day's best-known custom" not in flat and "yama deepam" not in flat
     # The homepage "Coming up" strip uses the same helper. MEASURED (2026-12-23): from 1 August 2027 the order is (date, priority,
-    # slug); Dussehra (2027-10-09) is the TWELFTH, Sharad Purnima (2027-10-14) the THIRTEENTH, Karva Chauth's 2026-keyed page
-    # (2027-10-18) the FOURTEENTH and THIS page (2027-10-27) the FIFTEENTH.
+    # slug); Dussehra (2027-10-09) is the TWELFTH, Sharad Purnima (2027-10-14) the THIRTEENTH, Karva Chauth's page karva-chauth-2027
+    # (2027-10-18; karva-chauth-2026 before #2123 made the lookup year-aware) the FOURTEENTH and THIS page (2027-10-27) the FIFTEENTH.
     strip14 = [(str(d), art.slug) for d, _f, art in next_with_articles(date(2027, 8, 1), 14)]
-    assert strip14[-1] == ("2027-10-18", "karva-chauth-2026") and SLUG not in [s for _d, s in strip14]
+    assert strip14[-1] == ("2027-10-18", "karva-chauth-2027") and SLUG not in [s for _d, s in strip14]
     strip15 = [(str(d), art.slug) for d, _f, art in next_with_articles(date(2027, 8, 1), 15)]
     assert strip15[-4:] == [("2027-10-09", "dussehra-2027"), ("2027-10-14", "sharad-purnima-2027"),
-                            ("2027-10-18", "karva-chauth-2026"), ("2027-10-27", SLUG)]
+                            ("2027-10-18", "karva-chauth-2027"), ("2027-10-27", SLUG)]
     # Year-blindness of the card, as for every festival: once 2027's day has passed the card carries 2028's date (15 October 2028)
     # and still links the 2027 page (the page says 2027 only), recorded as data.
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2028, 4, 20))
     r = client.get("/festivals")
     assert r.status_code == 200 and "2028-10-15" in r.text and "2027-10-27" not in r.text
-    assert f"/learn/{SLUG}/" in r.text and row.dates[2028] == "2028-10-15"
+    # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
+    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    assert f"/learn/{SLUG}/" not in r.text and row.dates[2028] == "2028-10-15"
     assert re.search(r"Dhanteras \(Dhantrayodashi\) धनतेरस \(धनत्रयोदशी\) .{0,40}?15 October 2028 · Sunday", _flat(r.text))
     # Control: the page itself prints neither of the other years' dates.
     body = _text(client)
@@ -1212,14 +1232,19 @@ def test_dh_karva_links_here_the_edge_reaches_the_sitemap_the_index_and_there_is
 
 def test_dh_the_panchang_pages_show_the_trayodashi_at_sunrise_on_the_wednesday_and_the_registry_copy_as_it_ships(client):
     # DATA (measured 2026-12-23, New Delhi): /panchang/2027-10-27 reads Krishna Trayodashi at sunrise and carries the registry's
-    # unsourced note_en in its festival box; the Tuesday reads Krishna Dwadashi and the Thursday Krishna Chaturdashi at sunrise and
-    # carry no Dhanteras box. This page states the Wednesday and the Trayodashi, and none of the registry copy.
+    # Drik-attributed note_en in its festival box (unsourced rite copy before #2106); the Tuesday reads Krishna Dwadashi and the
+    # Thursday Krishna Chaturdashi at sunrise and carry no Dhanteras box. This page states the Wednesday and the Trayodashi, and none of the registry copy.
     tue = _flat(client.get("/panchang/2027-10-26?city=New Delhi").text)
     wed = _flat(client.get("/panchang/2027-10-27?city=New Delhi").text)
     thu = _flat(client.get("/panchang/2027-10-28?city=New Delhi").text)
     assert "Krishna Dwadashi at sunrise" in tue and "Krishna Trayodashi at sunrise" in wed and "Krishna Chaturdashi at sunrise" in thu
     assert "Dhanteras" in wed and "Dhanteras" not in tue and "Dhanteras" not in thu
-    assert "Dhanvantari" in wed and "Dhanvantari" not in tue and "Dhanvantari" not in thu
+    from astro_ai.festival_registry import FESTIVALS
+
+    row_note = next(f for f in FESTIVALS if f.slug == "dhanteras").note_en
+    assert row_note.startswith("Listed by Drik Panchang (New Delhi)")
+    assert row_note in wed and row_note not in tue and row_note not in thu
+    assert "Dhanvantari" not in wed
     # The same registry note_en ships to the emails and the rashifal prompt through FESTIVALS_BY_DATE (festivals.py); DATA.
     from astro_ai import festivals
 

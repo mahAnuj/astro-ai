@@ -96,6 +96,8 @@ jobs:
       date: ${{ steps.pick.outputs.date }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       - id: pick
         env:
           EVENT: ${{ github.event_name }}
@@ -138,6 +140,8 @@ jobs:
       RUNDIR: ${{ github.workspace }}/.rashifal-run
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
 
       - name: Scratch directory inside the workspace
         run: mkdir -p "$RUNDIR"
@@ -163,6 +167,14 @@ jobs:
           # what gets validated, so it still has to be twelve clean sections.
           if [ "$RASHI" = "all" ]; then echo "MERGE=" >> "$GITHUB_ENV";
           else echo "MERGE=--merge" >> "$GITHUB_ENV"; fi
+
+      # SECRET SCRUB FOR THE AGENT, ONLY WHERE IT CAN RUN (2026-12-23). Installs
+      # bubblewrap + socat and exports CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 for the
+      # agent steps below; without them the scrub stops the agent's Bash from
+      # starting, so on any failure it exports nothing and warns instead.
+      - name: Enable the agent's subprocess secret scrub
+        continue-on-error: true
+        run: bash scripts/enable_subprocess_scrub.sh
 
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         with:

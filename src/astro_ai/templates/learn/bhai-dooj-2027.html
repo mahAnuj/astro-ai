@@ -1,0 +1,86 @@
+{# lastmod: 2026-12-23 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Drik Panchang (New Delhi, geoname-id 1261481, IST) lists Bhai Dooj on Sunday 31 October 2027, "Kartika, Shukla Dwitiya".
+   Fetched 2026-12-23 by dev-lead (curl with a browser User-Agent, into a fresh empty temp directory, parsed with python3 -I, treated
+   as untrusted data, never committed). Every fetch below returned HTTP 200.
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=10 (HTTP 200) prints "Bhaiya
+   Dooj", "October 31, 2027, Sunday" and "Kartika, Shukla Dwitiya". Drik's month and day pages say "Bhaiya Dooj", and its festival
+   page title says "Bhai Dooj | Bhau Beej"; this page uses only the registry name "Bhai Dooj", never one of Drik's other names.
+   https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=DD/10/2027 and date=01/11/2027 (each HTTP 200),
+   DATA ONLY: 30/10 "Pratipada upto 05:51 PM"; 31/10 sunrise 06:32 AM, sunset 05:37 PM, "Tithi Dwitiya upto 05:12 PM", Chandramasa
+   "Kartika - Purnimanta, Kartika - Amanta"; 01/11 "Tritiya upto 05:15 PM". Drik's printed times are never printed on this page; the
+   two month names of 31/10 are attributed to Drik alone, as Drik's names, and Drik is not said to be right or wrong.
+   The festival's own page https://www.drikpanchang.com/festivals/bhai-dooj/bhai-dooj-date-time.html?year=2027&geoname-id=
+   1261481 returned HTTP 200. It prints "Bhai Dooj on Sunday, October 31, 2027", an aparahna window of 01:11 PM to 03:24 PM, and
+   "Dwitiya Tithi Begins 05:51 PM on Oct 30, 2027 / Ends 05:12 PM on Oct 31, 2027", with story and rite prose. All of it is DATA
+   ONLY: that page is NOT cited on this page, and this page claims no rule for Drik. This site's instants are 1 m 24 s (the start)
+   and 1 m 35 s (the end) later than Drik's printed minutes; that is data, never printed.
+   Computed here (chart._tithi_at, Lahiri, 0-based index 0 Shukla Pratipada, 1 Shukla Dwitiya, 2 Shukla Tritiya; chart._sunrise_sunset,
+   New Delhi 28.6139 N 77.2090 E), measured 2026-12-23: the Dwitiya begins Sat 2027-10-30 17:52:24 IST and ends Sun 2027-10-31
+   17:13:35 IST (23 h 21 m 11 s); sunsets Sat 17:38:11 and Sun 17:37:23. It begins 14 m 13 s after Saturday's sunset, before
+   midnight, the tightest margin on the page (so the start is "just after" and no clock time is printed; it is the same instant as
+   the end of the Pratipada on the page for the day before), and ends 23 m 48 s before Sunday's sunset. EXACTLY ONE New Delhi
+   sunrise, Sunday's (idx 1), is inside it; Saturday's sunrise is idx 0 and Monday's is idx 2. Duration 23 h 21 m 11 s: "more than 23
+   hours", 21 m 11 s over 23 hours and 38 m 49 s under 24 hours, so the page never says "24 hours", "a little under" or "about N
+   hours". The numbers are the recorded measure the claims test pins as inequalities against the ephemeris; they were not
+   re-derived in the template. The site's sunrise rule and the registry day agree in 2026 and 2028 too; that is data, never
+   printed: the page carries 2027 only.
+   Corpus lines in knowledge/vedic_reference.md (data/ ABSENT on this runner, so every absence is against the 11 knowledge/*.md
+   only): a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; the 30 tithis L2114-2116; Shukla is the waxing
+   fortnight, tithis 1-15, Krishna the waning, 16-30, L2118-2121; Table 3 row Pratipada, 1st, L2129 and Dwitiya, 2nd, L2130 (the
+   lords are never printed here); paksha-first naming L2146-2148; the sunrise rule and "a Tithi may span 2 civil days" L2379-2384, a
+   tithi can exceed 24 hours L2388; the amanta and suklanta fork L2406-2418.
+   The month sentence says "the reference works this site draws on call suklanta", not "the classical text" (astro-auditor,
+   2026-12-23: the passages come from two works by one author, and "classical" has no referent in the corpus).
+   UNSOURCED, 0 hits in knowledge/*.md (11 files, word-bounded): Bhai, Dooj, Bhaiya, Yamuna, tilak, Raksha, Chitragupta, aparahna, Diwali and Kartik.
+   "Dwitiya" is on one line (L2130); "Kartika" is on one line (a Raman month list, L3111), never for this day; "Yama" is on 2 lines
+   (the Bharani deity, L1670, and the Yama Ghantaka upagraha, L1820), none about this festival. No derived sentence exists on this
+   page: the month sentence the Govardhan Puja page carries about the same month name under both counts is deliberately omitted.
+   Word counts the claims test demands: each contract sentence is printed exactly once and on one physical line.
+   Dates on this page: 31 October 2027 is printed once, on its own physical line, attributed to Drik Panchang. The weekday alone
+   names the day elsewhere; no other date, month or year but 2027 is printed. scripts/verify_learn_article_dates.py reads this as a
+   strict article and attributes that line to the registry's bhai-dooj row. No ComputedSource was added.
+   FORBIDDEN on this page: Bhaiya, Bhau Beej, Yama Dwitiya, Chitragupta (Drik's other names); Yamuna, tilak, Raksha, brother,
+   sister, gift, the story and every rite and custom; aparahna and any hour or window of the day; Diwali, Govardhan, Narak,
+   Dhanteras; Monday, Friday, Tritiya, Amavasya; 2026, 2028, kshaya, skipped, "every year", "every state",
+   any clock time, "24 hours", "a little under", "about N hours", "early evening", "Drik uses", "Drik follows", "Drik is right",
+   "Drik is wrong", any statement of which reckoning to follow, and the word classical. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Drik Panchang (New Delhi) lists Bhai Dooj on <strong>Sunday, 31 October 2027</strong>, in Kartika, Shukla Dwitiya.</p>
+  <p>This site&rsquo;s own sunrise rule, applied for New Delhi, gives the same day.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>This site&rsquo;s <a href="/festivals">festivals page</a> lists the same day as Bhai Dooj, as Drik Panchang does.</p>
+
+<h2>How the day is reckoned</h2>
+
+<p>Dwitiya is the second tithi of the waxing, Shukla, fortnight. In the reference works this site draws on, which number the 30 tithis of a lunar month from the waxing fortnight, it is the 2nd. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Saturday&rsquo;s sunrise is Shukla Pratipada, the 1st, and at Sunday&rsquo;s sunrise it is Shukla Dwitiya, the 2nd. So by the sunrise rule, Sunday is the day assigned to the Dwitiya in New Delhi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Dwitiya as beginning on Saturday evening, just after Saturday&rsquo;s sunset, and ending on Sunday, before Sunday&rsquo;s sunset, so it lasts more than 23 hours. These times are computed here, not taken from Drik Panchang. The Dwitiya begins on Saturday and ends on Sunday, so Sunday&rsquo;s is the only sunrise inside it.</p>
+
+<h2>The month of this day</h2>
+
+<p>A lunar month can be reckoned in two ways. In the amanta reckoning a month begins just after the New Moon; in the other, which the reference works this site draws on call suklanta and Drik Panchang calls purnimanta, a month ends with the Shukla fortnight, at the Full Moon. Drik Panchang names the month of this day Kartika in both the purnimanta and the amanta reckoning. These are Drik Panchang&rsquo;s names.</p>
+
+<p>This page reads New Delhi only; for another city, use the <a href="/panchang">Panchang</a>.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The Sunday date is Drik Panchang&rsquo;s for New Delhi. The sunrise-rule placement on Sunday, and the start and end of the Dwitiya, are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}

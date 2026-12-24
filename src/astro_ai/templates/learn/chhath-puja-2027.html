@@ -1,0 +1,97 @@
+{# lastmod: 2026-12-24 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Drik Panchang (New Delhi, geoname-id 1261481, IST) lists Chhath Puja on Thursday 4 November 2027, "Kartika, Shukla Shashthi".
+   Fetched 2026-12-23 by dev-lead (curl with a browser User-Agent, into a fresh empty temp directory, parsed with python3 -I, treated
+   as untrusted data, never committed). Every fetch below returned HTTP 200.
+   The monthly calendar pages print "Chhath Puja" with "Kartika, Shukla Shashthi" on Sunday 15 November 2026, Thursday 4 November 2027
+   and Monday 23 October 2028:
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2026&geoname-id=1261481&month=11 (HTTP 200)
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=11 (HTTP 200)
+   https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2028&geoname-id=1261481&month=10 (HTTP 200)
+   The 2027 day pages, DATA ONLY (the times are never printed on this page):
+   https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=03/11/2027 (HTTP 200) sunrise 06:34 AM, sunset
+   05:35 PM, "Tithi Panchami upto 07:31 PM";
+   https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=04/11/2027 (HTTP 200) sunrise 06:35 AM, sunset
+   05:34 PM, "Tithi Shashthi upto 09:37 PM";
+   https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=05/11/2027 (HTTP 200) sunrise 06:36 AM, sunset
+   05:33 PM, "Saptami upto 12:09 AM" (6 November). Chandramasa on each: "Kartika - Purnimanta, Kartika - Amanta". The two month names
+   are attributed to Drik alone, as Drik's names; Drik is not said to be right or wrong.
+   The festival's own page https://www.drikpanchang.com/festivals/chhath-puja/chhath-puja-date-time.html?year=2027&geoname-id=
+   1261481 returned HTTP 200. It prints "Chhath Puja on Thursday, November 4, 2027", "Shashthi Tithi Begins - 07:31 PM on Nov 03,
+   2027" and "Ends - 09:37 PM on Nov 04, 2027", with story and rite prose. All of it is DATA ONLY: that page is NOT cited on this
+   page, and this page claims no rule for Drik. This site's instants are later than Drik's printed minutes by 1 m 16 s (the start,
+   against 07:31 PM) and 1 m 28 s (the end, against 09:37 PM); data, never printed. Drik also lists Skanda Sashti on 4 November 2027
+   and, on the same month pages, Yamuna Chhath (a different festival, in Chaitra); neither is said here.
+   Computed here (chart._tithi_at, Lahiri, 0-based index 4 Shukla Panchami, 5 Shukla Shashthi, 6 Shukla Saptami; chart._sunrise_sunset,
+   New Delhi 28.6139 N 77.2090 E), measured 2026-12-23, bisected to 1 s: the Shashthi begins Wed 2027-11-03 19:32:16 IST and ends
+   Thu 2027-11-04 21:38:28 IST (26 h 06 m 12 s). Wednesday's sunset is 17:35:06 and Thursday's 17:34:23; Wednesday's sunrise is
+   06:34:00 and Thursday's 06:34:44. The start is 1 h 57 m 10 s after Wednesday's sunset and the end 4 h 04 m 05 s after Thursday's
+   sunset, each before midnight, so the page says "after Wednesday's sunset" and "after Thursday's sunset" and never "just after",
+   "shortly after" or "evening" about either. The duration is "more than 24 hours" (2 h 06 m 12 s over the bound); the page never
+   says "more than 26 hours" (6 m 12 s over). EXACTLY ONE New Delhi sunrise, Thursday's (idx 5), is inside the Shashthi;
+   Wednesday's sunrise is idx 4 and Friday's idx 6. Kolkata, Mumbai and Guwahati give the same three indices. The site's sunrise rule
+   and the registry day agree in 2026, 2027 and 2028 too, with no kshaya; that is data, never printed: the page carries 2027 only.
+   The Shashthi is also running at Thursday's sunset (idx 5): data only, never printed, because "running at sunrise and at sunset"
+   would read as a second placement rule. The numbers are the recorded measure the claims test pins; they were not re-derived here.
+   Corpus lines in knowledge/vedic_reference.md (data/ ABSENT on this runner, so every absence is against the 11 knowledge/*.md
+   only): a tithi is a 12 degree change in the Moon-Sun difference L2108-2112; the 30 tithis and the Shukla and Krishna fortnights
+   L2114-2121; Table 3 rows Panchami, 5th, L2133 and Shashti, 6th, L2134 (spelled "Shashti" there; the lords are never printed
+   here), so L2129-2134; paksha-first naming L2146-2148; the sunrise rule, "a Tithi may span 2 civil days" and "a tithi can exceed
+   24 hours" L2379-2388; the amanta and suklanta fork L2406-2418.
+   The month sentence says "the reference works this site draws on call suklanta", not "the classical text" (astro-auditor: the
+   passages come from two works by one author, and "classical" has no referent in the corpus).
+   UNSOURCED, 0 hits in knowledge/*.md (11 files, word-bounded): Chhath, Chhathi, arghya, nahay, kharna, nirjala, thekua, Skanda and Kartik.
+   "Shashthi" is on 3 lines of the audit tables (L2982, L3016, L3088: Raman "highly auspicious" for education against Rao's
+   omission, CONTESTED), so the page never calls the Shashthi auspicious or inauspicious. "Kartika" is on one line (L3111, a Raman
+   month list), never for this day. "Surya" is on 9 lines, all the Sun as a graha or a retired-remedy audit row on Surya, none about a festival.
+   No derived sentence exists on this page: the month sentence the Govardhan Puja page carries about the same month name under both
+   counts (#2133) is deliberately omitted.
+   Word counts the claims test demands: each contract sentence is printed exactly once and on one physical line.
+   Dates on this page: 4 November 2027 is printed once, on its own physical line, attributed to Drik Panchang. The weekday alone
+   names the day elsewhere; no other date, month or year but 2027 is printed. scripts/verify_learn_article_dates.py reads this as a
+   strict article and attributes that line to the registry's chhath-puja row. No ComputedSource was added.
+   FORBIDDEN on this page: Surya, Chhathi, Chhathi Maiya, arghya, nahay, kharna, nirjala, thekua, soop, Skanda Sashti, Yamuna Chhath,
+   Surya Shashti, Chhath Parv, Dala Chhath, Chhath Devi (Drik's other names and the different festivals near it); Bihar, Jharkhand,
+   the Terai, sister, the story and every rite and custom, the river, the fast; Diwali, Bhai Dooj, Govardhan, Narak, Dhanteras;
+   Friday, Saptami; evening, "just after" a sunset, "26 hours", "a little under", "about N hours", any clock time; kshaya,
+   skipped, 2026, 2028, "every year", "every state", any statement of which reckoning to follow, auspicious and inauspicious,
+   and the word classical. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Drik Panchang (New Delhi) lists Chhath Puja on <strong>Thursday, 4 November 2027</strong>, in Kartika, Shukla Shashthi.</p>
+  <p>This site&rsquo;s own sunrise rule, applied for New Delhi, gives the same day.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>This site&rsquo;s <a href="/festivals">festivals page</a> lists the same day as Chhath Puja, as Drik Panchang does.</p>
+
+<h2>How the day is reckoned</h2>
+
+<p>Shashthi is the sixth tithi of the waxing, Shukla, fortnight. In the reference works this site draws on, which number the 30 tithis of a lunar month from the waxing fortnight, it is the 6th. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Wednesday&rsquo;s sunrise is Shukla Panchami, the 5th, and at Thursday&rsquo;s sunrise it is Shukla Shashthi, the 6th. So by the sunrise rule, Thursday is the day assigned to the Shashthi in New Delhi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Shashthi as beginning on Wednesday, after Wednesday&rsquo;s sunset, and ending on Thursday, after Thursday&rsquo;s sunset, so it lasts more than 24 hours. These times are computed here, not taken from Drik Panchang. The Shashthi begins on Wednesday and ends on Thursday, so Thursday&rsquo;s is the only sunrise inside it.</p>
+
+<h2>The month of this day</h2>
+
+<p>A lunar month can be reckoned in two ways. In the amanta reckoning a month begins just after the New Moon; in the other, which the reference works this site draws on call suklanta and Drik Panchang calls purnimanta, a month ends with the Shukla fortnight, at the Full Moon. Drik Panchang names the month of this day Kartika in both the purnimanta and the amanta reckoning. These are Drik Panchang&rsquo;s names.</p>
+
+<p>This page reads New Delhi only; for another city, use the <a href="/panchang">Panchang</a>.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The Thursday date is Drik Panchang&rsquo;s for New Delhi. The sunrise-rule placement on Thursday, and the start and end of the Shashthi, are this site&rsquo;s own computation, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>.</p>
+</div>
+
+{% endblock %}

@@ -1108,6 +1108,48 @@ def _day_change_block(rashi_index: int, transit: "TransitSnapshot") -> str:
             "lead from yesterday's.\n")
 
 
+def _moon_result_line(entries: list[dict]) -> str:
+    """The Moon's classical per-house result for today, as one prompt line.
+
+    "" when the Moon is absent from the entries or the knowledge table cannot be
+    read — the line is dropped and the reading goes out without it. A reading
+    must never fail over the line that enriches it.
+
+    WHY THIS LINE. Everything else in this block moves a few times a year, so
+    twelve readings came out of a set of facts that barely changed: for Aries
+    over 15-21 Dec 2026 the area counts, the tone and the remedy were identical
+    for seven days running, and subscribers were reading the same day twelve
+    times. The Moon crosses a house in about 2¼ days, and Raman gives her a
+    result per house (§2A-quinquies) — the classical ingredient that is actually
+    daily.
+
+    The text is READ FROM THE KNOWLEDGE FILE, never hard-coded: a copy here
+    would be a second source of truth and the two would drift (#399).
+    """
+    moon = next((e for e in entries if e.get("planet") == "Moon"), None)
+    if not moon:
+        return ""
+    house = moon.get("house")
+    try:
+        result = knowledge_lookup.moon_gochara_result(house)
+    except Exception:  # noqa: BLE001 - a knowledge read must not fail the call
+        return ""
+    if not result:
+        return ""
+    ordinal = _HOUSE_ORD.get(house)
+    if not ordinal:
+        return ""
+    return (
+        f"- THE MOON TODAY, in the {ordinal} from this rashi "
+        f"({moon.get('verdict', 'unknown')}), classically: \"{result}\". Make "
+        f"this the day's lead unless WHAT CHANGED says otherwise; describe it in "
+        f"plain words, never quote it and never name the planet or the house. It "
+        f"is a tendency, never a promise or a warning: forecast no accident, "
+        f"illness, payment or gain, and where the SHAPE or the tone rules say "
+        f"otherwise, they win.\n"
+    )
+
+
 def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
     """The day's ACTUAL verdict for one rashi, as prompt text. "" if unavailable.
 
@@ -1216,6 +1258,7 @@ def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
         f"{lines_block}"
         f"{remedy_line}"
         f"{_day_change_block(rashi_index, transit)}"
+        f"{_moon_result_line(entries)}"
         f"- {tone}\n"
         f"Do not name any planet in your prose — describe the qualities, as the "
         f"system prompt requires. This block tells you WHAT IS TRUE, not what to "

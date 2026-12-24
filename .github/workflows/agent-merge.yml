@@ -803,14 +803,29 @@ jobs:
           # with no ruling above it is the fabrication shape this repo has been
           # burned by twice, and it is the only thing that makes a ruling
           # auditable after the fact.
+          # ONLY CHIEF'S OWN COMMENT COUNTS (2026-12-23). The repo is public, so
+          # anyone can comment, and this used to count a ruling from any author:
+          # after a push, an outsider's "chief-cleared at <new sha>" released the
+          # hold before the stale label came off. chief posts as the Claude App,
+          # `claude[bot]` on the REST API, the same author scripts/chief_clear.py
+          # requires before it applies the label.
           labels=$(gh pr view "$PR_NUMBER" --repo "$GH_REPO" \
                      --json labels --jq '[.labels[].name] | join(",")')
           case ",$labels," in
             *,chief-cleared,*)
-              ruled=$(gh pr view "$PR_NUMBER" --repo "$GH_REPO" --json comments \
-                        --jq "[.comments[]\
-                               | select(.body | contains(\"chief-cleared at $PR_SHA\"))]\
-                              | length" 2>/dev/null || echo unreadable)
+              # REST, not `gh pr view --json`: GraphQL spells the App `claude`,
+              # which is also a real person's login, so only the REST login
+              # `claude[bot]` (a Bot no person can hold) identifies chief, as
+              # scripts/chief_clear.py's RULER does. --paginate runs --jq per
+              # page, so ids are counted, never one number parsed; a failed
+              # read is `unreadable`, never zero (#1286).
+              if ruled_ids=$(gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments?per_page=100" \
+                        --jq ".[] | select(.user.login == \"claude[bot]\")
+                                  | select(.body | contains(\"chief-cleared at $PR_SHA\")) | .id" 2>/dev/null); then
+                ruled=$(printf '%s\n' "$ruled_ids" | grep -c '[0-9]' || true)
+              else
+                ruled=unreadable
+              fi
               # AN UNREAD RULING IS NOT A MISSING ONE (#1286). Non-numeric used to
               # count as zero, which kept the hold but then removed `chief-cleared`
               # as stale, destroying a valid ruling on one API hiccup. Now an
