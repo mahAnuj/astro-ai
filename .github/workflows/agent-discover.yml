@@ -107,8 +107,10 @@ jobs:
             /discover ${{ github.event.inputs.focus }}
 
             The numbers are already fetched — read these first, before any opinion:
-              /tmp/gsc-band.json   queries at positions 6-20, ranked by opportunity
-              /tmp/ga4.json        landing pages, sessions, bounce, pages/session
+              /tmp/gsc-band.json   PAGES at positions 6-20, ranked by opportunity (for the
+                                   searches behind a page, measurements/gsc-query-page.json)
+              /tmp/ga4.json        one row per landing x channel: sessions, bounce,
+                                   pages/session (`landing_count` = number of landings)
 
             /tmp/measure/report.md, if present, is the analyst's most recent
             analysis — what moved, what did not, and which theses were scored.

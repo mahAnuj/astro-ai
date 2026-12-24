@@ -14,6 +14,7 @@ EXPORTS = {  # flag in the run line -> file the analyst reads
     "fetch_ga4.py --days 28 --page-locations": "ga4-page-locations.json",
     "fetch_ga4.py --days 28 --journeys": "ga4-journeys.json",
     "fetch_ga4.py --days 28 --cohorts": "ga4-cohorts.json",
+    "fetch_ga4.py --days 28 --cohorts --previous": "ga4-cohorts-prev.json",  # #2099
 }
 
 
