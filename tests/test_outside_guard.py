@@ -7,6 +7,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -110,6 +111,9 @@ READS = [
     "gh -R own/repo issue view 5 --comments",
     'N=5; gh pr view "$N" --comments',
     'gh pr comment 6 --body "$(gh issue view 5 --comments)"',
+    "cat <<EOF && gh issue view 5 --comments\nnotes\nEOF",
+    "bash <<'EOF'\ngh issue view 5 --comments\nEOF",
+    "gh api --method GET repos/own/repo/issues/5/comments -f per_page=100",
 ]
 
 
@@ -134,6 +138,16 @@ def test_a_thread_only_trusted_accounts_wrote_on_is_read_as_before(command, prs)
 @pytest.mark.parametrize("event", [[1], {"tool_name": "Bash", "tool_input": "x"}, {}])
 def test_an_event_of_another_shape_is_let_through(event):
     assert og.hook(GH(THREAD), R, event) == (0, "")
+
+
+def test_a_prs_reviews_are_checked_in_the_short_form_too():
+    assert og.targets("Bash", {"command": "gh pr view 5 -c"}) == ({5}, False, True)
+
+
+def test_a_long_command_full_of_open_heredocs_is_read_in_a_moment():
+    began = time.monotonic()
+    og.targets("Bash", {"command": "cat <<A\n" * 40_000})
+    assert time.monotonic() - began < 2
 
 
 def test_a_web_page_of_the_thread_counts_too():

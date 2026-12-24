@@ -140,7 +140,9 @@ _API = re.compile(r"/(?:comments|reviews|timeline)\b")
 _API_TARGET = re.compile(r"(?:issues|pulls|pull)/(\$?\{?\w+\}?)/(?:comments|reviews|timeline)\b")
 _WEB = re.compile(r"github\.com/(?:repos/)?[^\s/]+/[^\s/]+/(?:issues|pulls?)/(\d+)")
 _WRITE = re.compile(r"(?:-X|--method)[\s=]*['\"]?(?:POST|PATCH|PUT|DELETE)\b|\s-[fF]\s|\s--(?:raw-)?field\b|\s--input\b")
-_HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?^\s*\2\s*$", re.S | re.M)
+_READ = re.compile(r"(?:-X|--method)[\s=]*['\"]?GET\b")
+_HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?")
+_RUNS = re.compile(r"\b(?:ba|z|da)?sh\b|\bpython3?\b")
 #: Quoted text a command only prints or posts. One holding `$(` or a backtick runs what is in it.
 _TEXT = re.compile(r"(\b(?:echo|printf)\s+|\s(?:-m|--message|-b|--body|-t|--title)[\s=]+)"
                    r"(?:'[^']*'|\"(?:[^\"\\`$]|\\.|\$(?!\())*\")")
@@ -148,17 +150,32 @@ _ASSIGNED = re.compile(r"(?:^|[\s;&(])(\w+)=['\"]?(\d+)['\"]?(?=[\s;&)]|$)")
 _LOOP = re.compile(r"\bfor\s+\w+\s+in\s+([\d\s]+?)\s*(?:;|\n)")
 
 
+def printed(cmd: str) -> str:
+    """The command without the heredoc bodies it only prints or posts. The line that opens one
+    stays, and so does the body of one that a shell or Python runs."""
+    out, until = [], None
+    for line in cmd.split("\n"):
+        if until:
+            until = None if line.strip() == until else until
+            continue
+        out.append(line)
+        opened = _HEREDOC.search(line)
+        if opened and not _RUNS.search(line[:opened.start()]):
+            until = opened[1]
+    return "\n".join(out)
+
+
 def targets(tool: str, given: dict) -> tuple[set[int], bool, bool]:
     """(numbers whose discussion this call reads, a target it does not name, reads reviews)."""
     if tool == "WebFetch":
         return {int(n) for n in _WEB.findall(str(given.get("url") or ""))}, False, True
-    cmd = _TEXT.sub(r"\1", _HEREDOC.sub("", str(given.get("command") or "")))
+    cmd = _TEXT.sub(r"\1", printed(str(given.get("command") or "")))
     for name, number in _ASSIGNED.findall(cmd):
         cmd = re.sub(rf"\$(?:{name}\b|{{{name}}})", number, cmd)
     named = []
     if _VIEW_COMMENTS.search(cmd):
         named += [m.group(2) for m in _VIEW.finditer(cmd)]
-    if re.search(r"\bgh\s+api\b", cmd) and _API.search(cmd) and not _WRITE.search(cmd):
+    if re.search(r"\bgh\s+api\b", cmd) and _API.search(cmd) and (_READ.search(cmd) or not _WRITE.search(cmd)):
         named += _API_TARGET.findall(cmd) or ["?"]
     if re.search(r"\b(?:curl|wget)\b", cmd):
         named += _WEB.findall(cmd)
@@ -168,7 +185,7 @@ def targets(tool: str, given: dict) -> tuple[set[int], bool, bool]:
         looped = {int(n) for run in _LOOP.findall(cmd) for n in run.split()}
         numbers |= looped
         unnamed = not looped
-    return numbers, unnamed, bool(re.search(r"reviews|pulls/|\bpr\s+view\b.*--comments\b", cmd))
+    return numbers, unnamed, bool(re.search(r"reviews|pulls/|\bpr\s+view\b.*(?:--comments\b|\s-c\b)", cmd))
 
 
 def hook(gh: Gh, repo: str, event: dict, sleep=time.sleep) -> tuple[int, str]:
