@@ -22,8 +22,8 @@ closed none: `prioritise.md` said "the human closes them", which overrode the wo
 
 **The decision:**
 - `scripts/finished_issues.py`, daily at 01:23 UTC in `agent-prioritise.yml`: code lists up to 15
-  candidates, `project-manager` checks each against `main` and writes a verdict, and a separate job
-  with no agent re-reads the facts and closes.
+  candidates, `project-manager` checks each against `main` and writes a verdict, and a `run:` step
+  re-reads the facts with the committed script and closes.
 - A close needs a merged PR linked to the issue, whose merge commit the live commit contains, no
   reopen since, and the command, output and SHA of the check. The agent cannot close, comment or label.
 - A kept issue gets one comment saying what remains, and is not looked at again until another PR
@@ -38,6 +38,10 @@ closed none: `prioritise.md` said "the human closes them", which overrode the wo
 - *Let the agent close.* The grant in the weekly run allows it, but a daily unattended close should not
   rest on one agent's word.
 - *A bulk close by hand.* It clears today's list and leaves the cause.
+
+- *A separate job for the close.* Cleaner, but a new job's grants are refused by
+  `verify_workflow_permissions.py`, and this job already holds `issues: write`. The agent and the
+  close share a runner; the weekly run already lets that agent close by itself, so this is narrower.
 
 ## Not covered
 

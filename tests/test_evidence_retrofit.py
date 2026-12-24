@@ -224,7 +224,7 @@ def test_each_mode_runs_only_its_own_agent_and_the_retrofit_commits_nothing():
     assert steps["Retrofit or close"]["if"] == "inputs.mode == 'evidence'"
     assert steps["List the issues the build loop refuses"]["if"] == "inputs.mode == 'evidence'"
     assert "scripts/evidence_backlog.py" in steps["List the issues the build loop refuses"]["run"]
-    assert steps["Rank"]["if"] == "inputs.mode != 'evidence'"
+    assert steps["Rank"]["if"] == "env.MODE == 'rank'"
     assert "uses" in steps["Rank"] and "uses" in steps["Retrofit or close"]
     assert "inputs.mode != 'evidence'" in _wf()["jobs"]["persist"]["if"]
 

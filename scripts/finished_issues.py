@@ -16,20 +16,25 @@ TWO HALVES, SO NO AGENT HOLDS THE CLOSE
 ---------------------------------------
   list    deterministic: which open issues MAY be finished (below). No model, no writes.
   (agent) project-manager reads each one against `main` and writes a verdict file. It closes nothing.
-  apply   deterministic, in a job no agent ran in: re-checks every close against the API and only
-          then posts the evidence and closes. The agent's word alone never closes an issue.
+  apply   deterministic, a `run:` step after the agent on the committed copy of this file: re-checks
+          every close against the API and only then posts the evidence and closes. The agent's word
+          alone never closes an issue.
+
+It reads only what `issues: read` and `contents: read` allow -- a PR is an item of the issues
+endpoint, and its merge commit is its `merged` event -- because agent-prioritise's job holds no
+pull-requests scope and `verify_workflow_permissions.py` rightly refuses to add one.
 
 A CANDIDATE is an open issue by a trusted author that no open PR is working, and either a merged PR
-is linked to it (branch `issue|partial|fix/<n>-`, or refs/closes/fixes #<n>), or the loop itself
+is linked to it (its title or body says refs/closes/fixes #<n>), or the loop itself
 wrote that it is already done. Not candidates: `[OPS]` and `[main-red]` alarms (their own carriers
 close them), the weekly-goals issue, outsiders' issues, an issue whose last slice merged under
 FRESH ago (work is moving), and one already checked with nothing new since.
 
 APPLY CLOSES ONLY WHEN ALL OF THIS IS TRUE, read from the API and not from the verdict:
   * the issue is still a candidate
-  * the PR the verdict names is merged into `main`, and is linked to the issue: it names #<n>, or a
-    trusted comment on the issue older than this run names the PR
-  * the commit `/health` says is serving contains that PR's merge commit
+  * the PR the verdict names is merged, and is linked to the issue: it names #<n>, or a trusted
+    comment on the issue older than this run names the PR
+  * the commit `/health` says is serving contains that PR's merge commit, so it is on `main` and live
   * nobody reopened the issue after that PR merged
   * the verdict carries the command that was run, its output and the SHA it ran at
 Anything else is refused and said. A `keep` verdict leaves one comment saying what remains, and the
@@ -66,8 +71,8 @@ MAX_ISSUES = 15
 FRESH = timedelta(hours=24)
 #: A kept issue is looked at again after this long even with nothing new.
 RECHECK = timedelta(days=30)
-#: Page caps: 1,204 pull requests existed on 2026-12-24 (13 pages).
-MAX_PAGES = 40
+#: A bound on a runaway listing: 2,143 issues and PRs existed on 2026-12-24 (22 pages).
+MAX_PAGES = 300
 
 KIND = "finished-check"
 MARK = "<!-- finished-check -->"
@@ -76,7 +81,6 @@ CLOSED_HEAD = "Closed on a finished-work check"
 SKIP_LABELS = frozenset({"weekly-goals", "provenance:outsider"})
 SKIP_TITLE = re.compile(r"^\s*\[(?:OPS|main-red)\]", re.I)
 
-_BRANCH = re.compile(r"^(?:issue|partial|fix)/(\d+)-")
 _LINK = re.compile(r"\b(?:refs?|clos(?:e|es|ed)|fix(?:es|ed)?|resolv(?:e|es|ed))\s+#(\d+)\b", re.I)
 #: What the loop writes when a cycle finds the work already done.
 _PROPOSES = re.compile(
@@ -119,10 +123,8 @@ def _pages(gh: Runner, path: str) -> list[dict]:
 
 
 def linked(pr: dict) -> set[int]:
-    """The issues a PR is about, by branch or by an explicit word. A bare mention is not a link."""
-    found = {int(n) for n in _LINK.findall(f"{pr.get('title') or ''}\n{pr.get('body') or ''}")}
-    m = _BRANCH.match((pr.get("head") or {}).get("ref") or "")
-    return found | ({int(m.group(1))} if m else set())
+    """The issues a PR is about, by an explicit word. A bare mention is not a link."""
+    return {int(n) for n in _LINK.findall(f"{pr.get('title') or ''}\n{pr.get('body') or ''}")}
 
 
 def mentions(pr: dict, number: int) -> bool:
@@ -137,13 +139,15 @@ class Repo:
     def __init__(self, gh: Runner, name: str, now: datetime):
         self.gh, self.name, self.now = gh, name, now
         self.trusted = outbox.LOOP_IDENTITIES | {name.split("/")[0]}
-        self.issues = {i["number"]: i for i in _pages(gh, f"repos/{name}/issues?state=open")
-                       if "pull_request" not in i}
+        items = _pages(gh, f"repos/{name}/issues?state=all")
+        self.issues = {i["number"]: i for i in items if "pull_request" not in i and i["state"] == "open"}
+        self.prs = {i["number"]: {**i, "merged_at": i["pull_request"].get("merged_at")}
+                    for i in items if "pull_request" in i}
         self.merged: dict[int, list[dict]] = {}
         self.busy: set[int] = set()
-        for pr in _pages(gh, f"repos/{name}/pulls?state=all"):
+        for pr in self.prs.values():
             for n in linked(pr):
-                if pr.get("merged_at"):
+                if pr["merged_at"]:
                     self.merged.setdefault(n, []).append(pr)
                 elif pr.get("state") == "open":
                     self.busy.add(n)
@@ -208,14 +212,18 @@ def refuse(repo: Repo, v: dict, live: str, before: datetime) -> str | None:
             return f"the verdict has no {field}, so nobody can check it"
     if not _SHA.match(str(v.get("sha") or "")):
         return "the verdict names no commit it was checked at"
-    pr = json.loads(repo.gh(["api", f"repos/{repo.name}/pulls/{m}"]))
-    if not pr.get("merged_at") or (pr.get("base") or {}).get("ref") != "main":
-        return f"PR #{m} is not merged into main"
+    pr = repo.prs.get(m)
+    if pr is None or not pr["merged_at"]:
+        return f"PR #{m} is not merged"
     cited = any(re.search(rf"#{m}\b", c.get("body") or "")
                 and (t := _ts(c.get("created_at"))) and t < before for c in repo.comments(n))
     if not mentions(pr, n) and not cited:
         return f"nothing links PR #{m} to this issue"
-    status = json.loads(repo.gh(["api", f"repos/{repo.name}/compare/{pr['merge_commit_sha']}...{live}"]))["status"]
+    merge = [e.get("commit_id") for e in _pages(repo.gh, f"repos/{repo.name}/issues/{m}/events")
+             if e.get("event") == "merged"]
+    if not merge or not _SHA.match(merge[-1] or ""):
+        return f"PR #{m}'s merge commit could not be read"
+    status = json.loads(repo.gh(["api", f"repos/{repo.name}/compare/{merge[-1]}...{live}"]))["status"]
     if status not in ("ahead", "identical"):
         return f"the live commit does not contain PR #{m}"
     for e in _pages(repo.gh, f"repos/{repo.name}/issues/{n}/events"):

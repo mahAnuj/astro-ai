@@ -27,13 +27,14 @@ LIVE = "b" * 40
 
 
 def issue(n=5, login="claude[bot]", labels=(), title="t", comments=1):
-    return {"number": n, "title": title, "user": {"login": login}, "comments": comments,
+    return {"number": n, "state": "open", "title": title, "user": {"login": login}, "comments": comments,
             "labels": [{"name": x} for x in labels]}
 
 
-def pull(n=9, ref="partial/5-x", merged="2026-12-20T00:00:00Z", state="closed", body="refs #5", base="main"):
-    return {"number": n, "state": state, "title": "p", "body": body, "head": {"ref": ref},
-            "merged_at": merged, "merge_commit_sha": "a" * 40, "base": {"ref": base}}
+def pull(n=9, merged="2026-12-20T00:00:00Z", state="closed", body="refs #5"):
+    """A PR as the issues endpoint lists it: no branch, no base, no merge commit."""
+    return {"number": n, "state": state, "title": "p", "body": body, "user": {"login": "claude[bot]"},
+            "pull_request": {"merged_at": merged}}
 
 
 def note(body, login="claude[bot]", at="2026-12-21T00:00:00Z"):
@@ -41,10 +42,11 @@ def note(body, login="claude[bot]", at="2026-12-21T00:00:00Z"):
 
 
 class Gh:
-    def __init__(self, issues=None, pulls=None, comments=(), events=(), compare="ahead"):
+    def __init__(self, issues=None, pulls=None, comments=(), events=(), compare="ahead", merge="a" * 40):
         self.issues = [issue()] if issues is None else issues
         self.pulls = [pull()] if pulls is None else pulls
         self.comments, self.events, self.compare = list(comments), list(events), compare
+        self.merge = merge
         self.posted, self.closed = [], []
 
     def __call__(self, args):
@@ -57,18 +59,18 @@ class Gh:
             return "77"
         if "/comments?since=" in path:                     # the outbox's dedupe read
             return ""
-        if "/issues?state=open" in path:
-            return json.dumps(self.issues)
-        if "/pulls?state=all" in path:
-            return json.dumps(self.pulls)
+        assert "/pulls" not in path, "the job holds no pull-requests scope"
+        if "/issues?state=all" in path:
+            page = int(path.rsplit("page=", 1)[1])
+            return json.dumps((self.issues + self.pulls)[(page - 1) * 100: page * 100])
         if "/comments?" in path:
             return json.dumps(self.comments)
         if "/events?" in path:
-            return json.dumps(self.events)
-        if "/compare/" in path:
-            return json.dumps({"status": self.compare})
-        n = int(path.rsplit("/", 1)[1])
-        return json.dumps(next(p for p in self.pulls if p["number"] == n))
+            n = int(path.split("/issues/")[1].split("/")[0])
+            return json.dumps([{"event": "merged", "commit_id": self.merge}]
+                              if any(p["number"] == n for p in self.pulls) else self.events)
+        assert path == f"repos/{NAME}/compare/{self.merge}...{LIVE}", path
+        return json.dumps({"status": self.compare})
 
 
 def verdict(**kw):
@@ -121,7 +123,7 @@ def test_a_checked_issue_returns_when_another_pr_merges():
 
 def test_the_list_is_capped_and_starts_with_what_the_loop_found_done(tmp_path):
     many = [issue(n, comments=0) for n in range(100, 130)]
-    prs = [pull(1000 + n, f"partial/{n}-x", body="") for n in range(100, 130)]
+    prs = [pull(1000 + n, body=f"refs #{n}") for n in range(100, 130)]
     out = tmp_path / "c.json"
     assert fi.main(["--repo", NAME, "list", "--out", str(out)], gh=Gh(many, prs), now=NOW) == 0
     assert len(json.loads(out.read_text())) == fi.MAX_ISSUES
@@ -145,9 +147,10 @@ def test_a_proven_close_posts_its_evidence_then_closes(tmp_path):
     (Gh(), verdict(sha="main")),
     (Gh(compare="behind"), verdict()),                                            # merged, not live
     (Gh(compare="diverged"), verdict()),
-    (Gh(pulls=[pull(), pull(12, "feat/x", merged=None, body="")]), verdict(pr=12)),   # never merged
-    (Gh(pulls=[pull(), pull(12, "feat/x", body="other work")]), verdict(pr=12)),      # unrelated PR
-    (Gh(pulls=[pull(base="release")]), verdict()),
+    (Gh(pulls=[pull(), pull(12, merged=None, body="refs #7")]), verdict(pr=12)),   # never merged
+    (Gh(pulls=[pull(), pull(12, body="other work")]), verdict(pr=12)),      # unrelated PR
+    (Gh(), verdict(pr=99)),                                                       # no such PR
+    (Gh(merge=None), verdict()),                                                  # merge commit unread
     (Gh(events=[{"event": "reopened", "created_at": "2026-12-22T00:00:00Z"}]), verdict()),
     (Gh(issues=[]), verdict()),                                                   # already closed
     (Gh(issues=[issue(login="stranger")]), verdict()),
@@ -158,7 +161,7 @@ def test_an_unproven_close_is_refused(gh, v, tmp_path):
 
 
 def test_a_comment_can_link_the_pr_only_if_it_predates_the_run(tmp_path):
-    prs = [pull(12, "partial/1133-x", body="")]
+    prs = [pull(12, body="refs #1133")]
     old = Gh(pulls=prs, comments=[note("already fixed on main in PR #12")])
     assert run(old, verdict(pr=12), tmp_path=tmp_path) == 0 and old.closed == [5]
     planted = Gh(pulls=prs, comments=[note("already fixed on main"),
@@ -203,29 +206,34 @@ def _wf():
     return yaml.safe_load((ROOT / ".github" / "workflows" / "agent-prioritise.yml").read_text())
 
 
+def _steps():
+    return {s.get("name"): s for s in _wf()["jobs"]["prioritise"]["steps"]}
+
+
 def test_the_daily_run_checks_and_closes_and_never_ranks():
     wf = _wf()
-    crons = [s["cron"] for s in wf.get(True, wf.get("on"))["schedule"]]
-    daily = crons[1]
+    daily = [s["cron"] for s in wf.get(True, wf.get("on"))["schedule"]][1]
     assert daily.endswith("* * *"), "every day"
-    jobs = wf["jobs"]
-    assert f"github.event.schedule == '{daily}'" in jobs["finished-check"]["if"]
-    assert f"github.event.schedule != '{daily}'" in jobs["prioritise"]["if"]
-    assert "inputs.mode != 'close'" in jobs["prioritise"]["if"]
+    job, steps = wf["jobs"]["prioritise"], _steps()
+    assert f"(github.event.schedule == '{daily}' && 'close') || 'rank'" in job["env"]["MODE"]
     assert f"github.event.schedule == '{daily}'" in wf["run-name"]
+    assert steps["Rank"]["if"] == "env.MODE == 'rank'"
+    for name in ("Check each one against main", "Re-check every fact, then close or keep"):
+        assert "env.MODE == 'close'" in steps[name]["if"]
+    assert "env.MODE != 'close'" in steps["Publish the queue"]["if"], "no queue file is not a failure here"
+    persist = wf["jobs"]["persist"]["if"]
+    assert "inputs.mode != 'close'" in persist and f"github.event.schedule != '{daily}'" in persist
 
 
 def test_the_agent_never_holds_the_close():
-    jobs = _wf()["jobs"]
-    check, close = jobs["finished-check"], jobs["finished-close"]
-    assert check["permissions"]["issues"] == "read"
-    agent = next(s for s in check["steps"] if "claude-code-action" in str(s.get("uses")))
-    denied = agent["with"]["claude_args"].split("--disallowedTools")[1]
+    steps = _steps()
+    denied = steps["Check each one against main"]["with"]["claude_args"].split("--disallowedTools")[1]
     for verb in ("gh issue close", "gh issue edit", "gh issue comment", "gh pr merge", "git push"):
         assert f"Bash({verb}:*)" in denied
-    assert not any("claude-code-action" in str(s.get("uses")) for s in close["steps"])
-    run_step = next(s["run"] for s in close["steps"] if "finished_issues.py apply" in s.get("run", ""))
+    run_step = steps["Re-check every fact, then close or keep"]["run"]
     assert "set -o pipefail" in run_step
+    assert run_step.index('git checkout -f "$GITHUB_SHA" -- scripts') < run_step.index("finished_issues.py apply"), \
+        "the committed script closes, not a copy the agent could have edited"
 
 
 def test_issue_flow_names_the_closer():
