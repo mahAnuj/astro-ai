@@ -109,6 +109,10 @@ work, and only 3 open issues were labelled for it.
    (`severity:blocker`, or an `[OPS]` finding at `priority:high`) ranks first and does not count
    against the split. Started work (a merged `partial/<n>-` PR, "Started work ranks first") comes
    next. Only then does `must_pick_growth` choose between growth and other.
+   **An issue in the script's `held_until_tomorrow` starts no new slice today**, however it ranks:
+   it merged one today and growth is met (2026-12-24, #2048 took 22 of 41 build runs). Skip it as
+   "held until tomorrow" and rank the next eligible item. Its open PR is still finished. A held
+   issue is not eligible in step 3 either, so when it was the only growth issue, step 4 applies.
 3. **When `must_pick_growth` is true, the top item must be an ELIGIBLE growth issue** — one that
    passes everything any ranked item must: trusted provenance, `scripts/validate_issue.py` says it
    is live, and a complete Evidence Block. Growth means one labelled `growth`
@@ -167,7 +171,7 @@ Then, separately:
 
 - **Stale list** — close these, with the evidence
 - **Blocked list** — what each one waits on. A blocked *value* often has an unblocked *disclosure* fix: propose it as its **own sub-issue** that can close, never as a `partial/` slice of the blocked one. A slice of an issue that never closes is how 38 `partial/` PRs and 14 open `qa-pass` issues piled up by 2026-11-06.
-- **Started work ranks first.** An open issue with a merged `partial/<n>-` PR and no open PR outranks any unstarted issue of the same or lower priority. For each one, either rank it to be finished, or name which item of `agent-cycle.md` Step 4's closed "cannot do" list still blocks it. An outcome metric measurable only after deploy is not on that list: if everything buildable has merged, **propose it for closing**, with the PRs as evidence. Do this for a `refs #<n>` issue too: `close-on-evidence` reads only `closes #<n>`, so "leave it to close-on-evidence" is never a verdict for one. Put it on the stale list as already fixed once the last merge commit is an ancestor of the `build_sha` that `/health` serves (`git merge-base --is-ancestor`).
+- **Started work ranks first.** An open issue with a merged `partial/<n>-` PR and no open PR outranks any unstarted issue of the same or lower priority, unless `growth_split.py` lists it in `held_until_tomorrow` (one slice a day once growth is met). For each one, either rank it to be finished, or name which item of `agent-cycle.md` Step 4's closed "cannot do" list still blocks it. An outcome metric measurable only after deploy is not on that list: if everything buildable has merged, **propose it for closing**, with the PRs as evidence. Do this for a `refs #<n>` issue too: `close-on-evidence` reads only `closes #<n>`, so "leave it to close-on-evidence" is never a verdict for one. Put it on the stale list as already fixed once the last merge commit is an ancestor of the `build_sha` that `/health` serves (`git merge-base --is-ancestor`).
 - **Ops findings rank by severity.** An `[OPS]` issue, filed by `scripts/file_ops_findings.py` and carrying a hidden `ops-finding` marker, is the dashboard telling the loop it is unhealthy. If it carries `priority:high` (a red finding: a broken loop, stale measurements, the quota about to bind), it ranks **above all feature work**. If it carries `priority:medium` (amber), it ranks with the other priority-medium items on its stated harm.
 
   Read the finding's **lever** first. When the lever is something the loop can build, rank it to be worked. When the lever is an owner-only act (a cron slot in a workflow, spacing out the weekly loops, a credential), it **cannot be queued**: put it on the blocked list naming the owner's single act, and say so once on the issue.

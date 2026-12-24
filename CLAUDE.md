@@ -122,7 +122,8 @@ permission from the top-level session to the loop. What has NOT changed:
   **No eligible growth issue means the best eligible OTHER issue is built, never nothing**
   (owner, 2026-12-08: *"do both 2 and 3"*; `docs/decisions/2026-12-08-growth-fallback.md`). The
   other side is probed, never ranked by title, and guidance alone never makes a cycle stand down
-  (`docs/decisions/2026-12-08-loop-unstall.md`).
+  (`docs/decisions/2026-12-08-loop-unstall.md`). **Once growth is met, a started issue gets one
+  slice a day** (`held_until_tomorrow`; `docs/decisions/2026-12-24-one-slice-a-day.md`).
   `chief`'s **Sunday** review (weeks are Mon–Sun, IST) posts weekly, monthly and quarterly goals
   on the `weekly-goals` issue; `/admin/ops` meters them.
   `docs/decisions/2026-11-19-growth-goals-and-split.md`.
