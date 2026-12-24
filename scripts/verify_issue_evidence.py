@@ -371,6 +371,12 @@ def main() -> int:
         return 2
     d = json.loads(out.stdout)
     labels = [l["name"] for l in d.get("labels") or []]
+    if "parked" in labels:
+        # The owner set it aside, so its Evidence Block is beside the point. 3, not 1: a 1 means
+        # "label it needs-evidence", and nothing is missing from this issue.
+        import parked_issues
+        if parked_issues.main(["", "check", str(args.issue)]) == 3:
+            return 3
     # Comments count, exactly as they do in scripts/validate_issue.py:
     # "several in this repo carry corrections that invert the original finding,
     # and a repro added in a comment is the current one." An Evidence Block

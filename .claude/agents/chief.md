@@ -469,7 +469,7 @@ The rules:
   it. Baseline = that key's value today. A goal no key can measure names its `issues` instead;
   its meter is the share of them closed.
 - **Every baseline, target and actual is read from `measurements/` this run**, never remembered.
-- **`issues` names open issues that serve the goal.** Any cycle on them counts as growth, so this
+- **`issues` names open issues that serve the goal**, never one labelled `parked`. Any cycle on them counts as growth, so this
   is how a goal gets built. If none exists yet, say so in `direction` so `seo-growth` or
   `product-manager` files one.
 - **Score honestly.** `partial` and `missed` are expected outcomes, not failures to hide.

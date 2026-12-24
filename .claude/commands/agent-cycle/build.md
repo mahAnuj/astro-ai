@@ -96,6 +96,9 @@ then label `needs-evidence` and move on.
 uv run python scripts/verify_issue_evidence.py <n>
 ```
 
+**Exit 3 means the issue is parked**: the owner set it aside. Leave it as it is, add no label, and
+pick another. An open PR of its own is still finished.
+
 No Evidence Block, or a failing one → label `needs-evidence` and move on. An agent must not reach
 an engineer on a guess.
 
@@ -120,6 +123,10 @@ closed 'cannot do' list in agent-cycle.md Step 4 still blocks it.
 ONE SLICE A DAY (2026-12-24): an issue in growth_split.py's `held_until_tomorrow` already merged a
 slice today and growth is met. Do not rank it for a new slice, started or not; rank the next
 eligible item. An open PR of its own is still finished.
+OWNER FIRST (2026-12-24): an eligible issue in growth_split.py's `owner_first` is the top item, unless
+production is broken.
+PARKED (owner, 2026-12-24): never rank an issue in growth_split.py's `parked`. List the rest with
+python3 scripts/parked_issues.py active.
 THE 60/40 GROWTH SPLIT (owner, 2026-11-19): run python3 scripts/growth_split.py first and follow
 'The 60/40 growth split' in your definition -- when must_pick_growth is true the top item is a
 growth issue, unless production is broken. Quote today's split in your answer.
