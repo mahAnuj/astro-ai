@@ -841,11 +841,17 @@ def drain(gh: Runner, repo: str, carrier: Carrier = run_carrier, now: datetime |
             busy_lanes.add(lane)
             _fold(gh, repo, e, run_id, queue, handled)
             continue
-        if rc == 1 and any(t in out for t in TRANSIENT) and "concluded 'success'" in out:
+        green_blank = rc == 1 and any(t in out for t in TRANSIENT) and "concluded 'success'" in out
+        if green_blank and e.kind != "pr":
             # The run SUCCEEDED and left no trace on the target (#1207): the cycle
             # found nothing to do and stood down. A retry is the same cycle on the
             # same state, so it repeats itself -- measured 2026-11-17, three cycles
             # on #1163. A `failure` is a dead run and keeps its two retries below.
+            # NOT FOR A QA ROUND (2026-12-24): its whole job is to write a verdict, so
+            # writing nothing is never a decision. #2148's round sent its QA agent to
+            # the background, ended after 7 turns and killed it; dropped here, with
+            # qa-on-green's one marker spent, the PR had no route to a verdict. A
+            # `pr` entry takes the same two bounded retries as a dead run.
             restate(gh, repo, e.comment_id, body, "claimed", "dropped",
                     "the run succeeded and left no trace on the target; not retried, because "
                     "a green run that wrote nothing repeats itself.")
@@ -862,7 +868,7 @@ def drain(gh: Runner, repo: str, carrier: Carrier = run_carrier, now: datetime |
             # than reported as a green run that quietly dropped work. BOUNDED:
             # the third failure falls through to the drop below.
             restate(gh, repo, e.comment_id, body, "claimed", "pending",
-                    f"the dispatched run did not start or died on arrival; "
+                    f"the dispatched run {'ended without writing a verdict' if green_blank else 'did not start or died on arrival'}; "
                     f"retry {retries + 1} of {MAX_RETRIES}.")
             print(f"::error::{e.kind}={e.target}: the dispatched run did not start or died "
                   f"on arrival. Returned to the queue (retry {retries + 1} of {MAX_RETRIES}); "
