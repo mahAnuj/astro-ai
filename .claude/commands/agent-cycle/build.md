@@ -224,7 +224,7 @@ The order, every build (owner, 2026-11-19):
   steps verbatim.
 - **`qa` as a separate dispatch, always.** Verification by the reasoning that produced the change is
   not verification. This project has run fifteen QA passes and *every one failed its first
-  submission*, twice on defects the fix itself introduced. Budget two or three rounds.
+  submission*, twice on defects the fix itself introduced. Rounds past minute 45 are not yours (below).
 - **Run the cheap gates before EVERY `qa` dispatch, a re-QA after a fix included.** Commit, then
   `uv run python scripts/pre_qa_check.py`. It runs the pr-gates checks that need no network, LLM
   or server, plus the tests the diff touches. FAIL: fix and re-run. Exit 2: it did not run, which
@@ -232,6 +232,14 @@ The order, every build (owner, 2026-11-19):
   rounds 1 and 2 each failed only on a stale `ARCHITECTURE.md` count that
   `verify_architecture_counts.py` reports in seconds. A PASS here is not a verdict; it only means
   the round will not be spent on what a script could see.
+- **By minute 45, push, open the PR and stop (#821, 2026-12-24).** `pre_qa_check.py` prints the
+  build clock (`python3 scripts/build_clock.py status` prints it alone). Past 45 minutes do not
+  dispatch `qa`; a hook refuses it. Finish the step in hand, run the cheap gates and fix what they
+  find, commit, push, open the PR ready for review, say in it that QA has not run, and end the
+  run. `qa-on-green` sends the QA round, which every PR needs anyway. Your GitHub token dies at 60
+  minutes: 79 of 218 build runs from 2026-12-10 went past it, and 50 of their 78 PRs were opened
+  only by the rescue step. **This is about when to hand over, not what to deliver:** unfinished
+  work is pushed as a draft that names what is left, and the next cycle continues it (Step 2.5).
 
 ### Dispatch in the FOREGROUND and wait. This is not a style preference.
 

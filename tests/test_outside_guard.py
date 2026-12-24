@@ -167,7 +167,8 @@ def test_the_hook_acts_in_actions_only_and_is_wired(monkeypatch, capsys):
     assert "outside_guard.py comments" in capsys.readouterr().err
     monkeypatch.delenv("GITHUB_ACTIONS")
     assert og.main(["x", "hook"], gh=GH(THREAD), stdin=io.StringIO(event)) == 0
-    (entry,) = json.loads((ROOT / ".claude/settings.json").read_text())["hooks"]["PreToolUse"]
+    entry = next(h for h in json.loads((ROOT / ".claude/settings.json").read_text())["hooks"]["PreToolUse"]
+                 if "Bash" in h["matcher"])
     assert re.fullmatch(entry["matcher"], "Bash") and re.fullmatch(entry["matcher"], "WebFetch")
     command = entry["hooks"][0]["command"]
 

@@ -48,6 +48,16 @@
             "timeout": 60
           }
         ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/scripts/build_clock.py\"; if [ -f \"$f\" ]; then python3 \"$f\" hook; fi",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }

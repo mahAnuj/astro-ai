@@ -373,6 +373,13 @@ jobs:
           # takes only these, so a PASS from another runner is never relayed.
           echo "QA_VERDICT_LOG=$RUNNER_TEMP/qa-verdicts.log" >> "$GITHUB_ENV"
 
+      # THE BUILD CLOCK (#821, 2026-12-24). The token the next step gets expires after
+      # an hour, so a build opens its PR by minute 45 and leaves the judging to its
+      # own QA round. scripts/build_clock.py reads this; QA and fix runs have no clock.
+      - name: Start the build clock
+        if: github.event.inputs.pr == '' && github.event.inputs.fix_pr == ''
+        run: echo "BUILD_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
