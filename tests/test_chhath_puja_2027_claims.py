@@ -1652,7 +1652,8 @@ def test_ch_there_is_no_shadow_the_festivals_card_and_the_homepage_strip_link_th
     # #2123 changed this: the lookup is year-aware, so gita-jayanti-2026 no longer follows on the card printing 2027-12-09
     # (it was the 21st before): this page is now the LAST article-bearing festival in the six-month window.
     strip21 = [(str(d), art.slug) for d, _f, art in next_with_articles(date(2027, 8, 1), 21)]
-    assert strip21 == strip20 and strip21[-1] == ("2027-11-04", SLUG)
+    # #2048 slice 35: devuthani-ekadashi-2027 (2027-11-10) is now the 21st, so this page is the last of the first twenty only.
+    assert strip21[:20] == strip20 and strip21[-1] == ("2027-11-10", "devuthani-ekadashi-2027") and len(strip21) == 21
     # Year-blindness of the card, as for every festival: once 2027's day has passed the card carries 2028's date (23 October 2028)
     # and still links the 2027 page (the page says 2027 only), recorded as data (#2123).
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2028, 4, 20))
