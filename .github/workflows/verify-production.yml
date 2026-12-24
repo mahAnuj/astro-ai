@@ -179,13 +179,17 @@ jobs:
           #   no        neither: keep waiting
           #   unread    GitHub could not say: keep waiting, and ask again
           # 300 files is the compare API's cap; a full list may be cut short.
+          # `gh api` prints an HTTP error's body on STDOUT, so a failed call's
+          # output is dropped, not joined to the word (#2148's QA).
           relation() {
-            gh api "repos/$GH_REPO/compare/$1...$GITHUB_SHA" --jq '
+            local word
+            word=$(gh api "repos/$GH_REPO/compare/$1...$GITHUB_SHA" --jq '
               if .status == "behind" then "contains"
               elif .status == "ahead" and (.files | length) > 0 and (.files | length) < 300
                    and all(.files[]; (.filename | startswith("measurements/"))
                                      and ((.previous_filename // "measurements/") | startswith("measurements/")))
-              then "same-app" else "no" end' 2>/dev/null || echo unread
+              then "same-app" else "no" end' 2>/dev/null) || word=unread
+            echo "$word"
           }
 
           code=$(probe)
