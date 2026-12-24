@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-24T11:59:43Z",
+ "generated_at": "2026-12-24T16:09:57Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-24",
  "today": {
-  "growth": 5,
+  "growth": 6,
   "other": 3,
   "exempt": 0,
-  "share": 0.625
+  "share": 0.667
  },
  "this_week": {
-  "growth": 35,
+  "growth": 36,
   "other": 10,
   "exempt": 0,
-  "share": 0.778
+  "share": 0.783
  },
  "this_month": {
-  "growth": 114,
+  "growth": 115,
   "other": 129,
   "exempt": 19,
-  "share": 0.469
+  "share": 0.471
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
   {
    "date": "2026-12-11",
@@ -116,13 +116,29 @@
   },
   {
    "date": "2026-12-24",
-   "growth": 5,
+   "growth": 6,
    "other": 3,
    "exempt": 0,
-   "share": 0.625
+   "share": 0.667
   }
  ],
  "cycles": [
+  {
+   "run": 51606313584,
+   "started": "2026-12-24T14:37:36Z",
+   "issue": 2163,
+   "title": "seo: /hi/rashifal has none of the day's 12 readings in the page (3,753 impressions, position 30.6)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2165,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 51560564456,
    "started": "2026-12-24T09:57:40Z",
@@ -566,16 +582,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 50710445483,
-   "started": "2026-12-21T01:53:27Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2046,
-   "agents": null
   }
  ],
  "goals": {
@@ -968,16 +974,16 @@
   "ga4_new_users_28d": 1118,
   "ga4_sessions_28d": 1317,
   "objective_top5": 0,
-  "growth_share_today": 0.625,
-  "growth_share_week": 0.778,
-  "growth_share_month": 0.469
+  "growth_share_today": 0.667,
+  "growth_share_week": 0.783,
+  "growth_share_month": 0.471
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-24",
    "progress": 1.0,
-   "detail": "5 of 8 cycles on growth, target 60%",
+   "detail": "6 of 9 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -994,7 +1000,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.778,
+     "current": 0.783,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1242,6 +1248,9 @@
   }
  },
  "open_growth": [
+  124,
+  140,
+  267,
   1636,
   1791,
   1834,
@@ -1252,6 +1261,7 @@
   2048,
   2069,
   2070,
-  2074
+  2074,
+  2163
  ]
 }
