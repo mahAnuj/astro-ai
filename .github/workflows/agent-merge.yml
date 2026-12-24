@@ -655,13 +655,19 @@ jobs:
               # CLAUDE.md's merge procedure step 8 forbids ("send the MERGE
               # RESULT through QA"). `qa_verdict.sh` writes
               # "QA: PASS — verified at `<sha>`" as the comment's first line;
-              # require one naming $PR_SHA, from claude[bot] or the owner (a
-              # top-level session records its verdict as the owner). Anything
+              # require one naming $PR_SHA, from the publisher App or the owner
+              # (a top-level session records its verdict as the owner). Anything
               # unreadable counts as no verdict, so a hiccup holds the PR.
+              # NOT FROM claude[bot] (2026-12-23): every agent step, the writer
+              # cycle included, acts as claude[bot], so a writer could approve
+              # its own change. Only scripts/relay_qa_pass.py posts as the
+              # publisher App, for an independent QA round, from a `run:` step
+              # no agent controls. A writer's in-cycle PASS still labels the
+              # PR; qa-on-green then dispatches the independent round.
               # qa-on-green treats the same stale label as "no verdict yet" and
               # dispatches a round, so the PR is not stranded.
               passed=$(gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments?per_page=100" \
-                         --jq ".[] | select(.user.login == \"claude[bot]\" or .user.login == \"$REPO_OWNER\")
+                         --jq ".[] | select(.user.login == \"shubhagya-publisher[bot]\" or .user.login == \"$REPO_OWNER\")
                                    | select(.body | startswith(\"QA: PASS\"))
                                    | select(.body | split(\"\\n\")[0] | contains(\"$PR_SHA\"))
                                    | .id" 2>/dev/null | grep -c . || true)

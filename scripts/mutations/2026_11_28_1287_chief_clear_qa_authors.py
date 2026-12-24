@@ -3,8 +3,8 @@
 MUTATIONS = [
     ("chief clear: an owner-authored QA: PASS is refused again",
      "scripts/chief_clear.py",
-     '    return (RULER, repo.split("/")[0])',
-     "    return (RULER,)",
+     '    return (RULER, "shubhagya-publisher[bot]", repo.split("/")[0])',
+     '    return (RULER, "shubhagya-publisher[bot]")',
      "test_an_owner_authored_QA_PASS_is_accepted"),
     ("chief clear: anyone's QA: PASS counts since the author filter is open",
      "scripts/chief_clear.py",

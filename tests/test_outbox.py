@@ -505,6 +505,9 @@ ALLOWED = {
     # outbox normalises SHAs, so it would dedupe a PASS at a new head against the PASS
     # at the old one and the PR would never merge. qa_verdict.sh stays the only writer.
     "scripts/qa_verdict.sh": "SHA-bound verdict, the merge trigger",
+    # The relayed independent PASS is that same verdict re-posted by the publisher App
+    # (2026-12-23): SHA-bound and the merge trigger, so the same dedupe would strand a PR.
+    "scripts/relay_qa_pass.py": "SHA-bound relayed verdict, the merge trigger",
     # Landed on main (#1167, PR #1169) while #1188 was being built: the /ask audit's
     # guarded poster, which only posts a body file under its work dir and labels the
     # issue provenance:outsider first. Its leak guard is freshly QA'd and the outbox

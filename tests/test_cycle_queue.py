@@ -284,7 +284,7 @@ def test_a_pr_that_already_carries_qa_pass_is_dropped_without_a_cycle():
     """`qa-pass` AND a `QA: PASS` verdict naming the head: really decided."""
     sha = "a" * 40
     gh = FakeGh(labels={649: "qa-pass,qa:in-cycle"}, heads={649: sha})
-    gh.add(f"QA: PASS — verified at `{sha}`\nnotes", login="claude[bot]", on=649)
+    gh.add(f"QA: PASS — verified at `{sha}`\nnotes", login="shubhagya-publisher[bot]", on=649)
     gh.add(entry("pr", 649), on=649)
     car = FakeCarrier([])
     cq.drain(gh, REPO, car)
@@ -292,7 +292,7 @@ def test_a_pr_that_already_carries_qa_pass_is_dropped_without_a_cycle():
     assert "already carries `qa-pass`" in gh.comments[-1]["body"]
 
 
-def _stale_pass(pass_login="claude[bot]", head="b" * 40, passed_at="a" * 40, labels="qa-pass,qa:in-cycle"):
+def _stale_pass(pass_login="shubhagya-publisher[bot]", head="b" * 40, passed_at="a" * 40, labels="qa-pass,qa:in-cycle"):
     gh = FakeGh(labels={812: labels}, heads={812: head})
     gh.add(f"QA: PASS — verified at `{passed_at}`\nnotes", login=pass_login, on=812)
     gh.add(entry("pr", 812), on=812)
@@ -313,8 +313,16 @@ def test_a_qa_pass_bound_to_an_EARLIER_commit_does_not_drop_the_round():
 
 
 def test_a_PASS_comment_from_a_stranger_does_not_count_as_binding():
-    """agent-merge accepts only claude[bot] or the repo owner."""
+    """agent-merge accepts only the publisher App or the repo owner."""
     gh = _stale_pass(pass_login="someone-else", head="a" * 40, passed_at="a" * 40)
+    assert cq.stale_reason(gh, REPO, cq.pending(gh, REPO)[0]) is None
+
+
+def test_a_writers_claude_bot_PASS_does_not_drop_the_independent_round():
+    """2026-12-23: agent-merge no longer takes a claude[bot] PASS, so neither
+    may the queue, or it drops the round qa-on-green queued and the PR strands
+    (QA FAIL on #2113)."""
+    gh = _stale_pass(pass_login="claude[bot]", head="a" * 40, passed_at="a" * 40)
     assert cq.stale_reason(gh, REPO, cq.pending(gh, REPO)[0]) is None
 
 
@@ -365,7 +373,7 @@ def _issue_431(mergeable="true", ref="issue/431-prefix-row-known-shapes", pr_lab
                 gates={HEAD_694: gates} if gates is not None else None)
     gh.add(entry("issue", 431))
     if pass_at:
-        gh.add(f"QA: PASS — verified at `{pass_at}`", login="claude[bot]", on=694)
+        gh.add(f"QA: PASS — verified at `{pass_at}`", login="shubhagya-publisher[bot]", on=694)
     return gh
 
 
@@ -419,7 +427,7 @@ def test_an_ISSUE_entry_with_qa_pass_but_NO_open_PR_is_still_started():
     # bound PASS, the head-binding check added 2026-11-15 dropped it first and the prefix row
     # was "caught" only by the anchor tripwires.
     gh.heads[650] = "5" * 40
-    gh.add(f"QA: PASS — verified at `{'5' * 40}`", login="claude[bot]", on=650)
+    gh.add(f"QA: PASS — verified at `{'5' * 40}`", login="shubhagya-publisher[bot]", on=650)
     car = FakeCarrier([(0, "1")])
     cq.drain(gh, REPO, car)
     assert car.calls and car.calls[0][0] == "issue=431"

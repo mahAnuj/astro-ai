@@ -39,7 +39,8 @@ def _qa_step() -> dict:
 HEAD = "c" * 40
 
 
-def _drive(labels: str, tmp_path: Path, passed_at: str = HEAD) -> tuple[int, str, str]:
+def _drive(labels: str, tmp_path: Path, passed_at: str = HEAD,
+           author: str = "shubhagya-publisher[bot]") -> tuple[int, str, str]:
     """Run the step's own `run:` block with a fake `gh` returning `labels`."""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
@@ -50,7 +51,7 @@ def _drive(labels: str, tmp_path: Path, passed_at: str = HEAD) -> tuple[int, str
     # over a PASS bound to PR_SHA, so the SHA binding is exercised, not stubbed.
     comments = tmp_path / "comments.json"
     comments.write_text(json.dumps(
-        [{"id": 1, "user": {"login": "claude[bot]"}, "body": f"QA: PASS — verified at `{passed_at}`\nok"}]))
+        [{"id": 1, "user": {"login": author}, "body": f"QA: PASS — verified at `{passed_at}`\nok"}]))
     gh.write_text(f"""#!/usr/bin/env bash
 filter=""; prev=""
 for a in "$@"; do [ "$prev" = "--jq" ] && filter="$a"; prev="$a"; done
@@ -160,3 +161,19 @@ def test_a_qa_pass_for_an_EARLIER_commit_does_not_merge(tmp_path):
     assert rc == 0, log
     assert "ok=true" not in out
     assert "from an earlier commit" in log
+
+
+
+@pytest.mark.parametrize("author", ["claude[bot]", "someone", "github-actions[bot]"])
+def test_a_pass_from_anyone_but_the_publisher_app_or_owner_does_not_merge(author, tmp_path):
+    """2026-12-23: every agent step acts as claude[bot], the writer cycle
+    included, so a claude[bot] PASS can no longer merge a change on its own.
+    Only scripts/relay_qa_pass.py posts as the publisher App."""
+    rc, log, out = _drive("qa-pass,qa:independent", tmp_path, author=author)[:3]
+    assert "ok=true" not in out, f"a PASS by {author} merged: {log}"
+
+
+@pytest.mark.parametrize("author", ["shubhagya-publisher[bot]", "mahAnuj"])
+def test_the_relayed_or_owner_pass_merges(author, tmp_path):
+    rc, log, out = _drive("qa-pass", tmp_path, author=author)[:3]
+    assert "ok=true" in out, log

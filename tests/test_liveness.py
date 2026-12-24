@@ -137,7 +137,7 @@ def test_young_entries_and_dropped_ones_are_not_stale():
 def _ready(api, num=1127, *, pass_age=8.0, labels=("qa-pass",)):
     api.pr(num, labels=labels)
     api.gate("pr-gates.yml", H, "success", age=9)
-    api.say(num, f"QA: PASS — verified at `{H}`\nnotes", age=pass_age)
+    api.say(num, f"QA: PASS — verified at `{H}`\nnotes", login="shubhagya-publisher[bot]", age=pass_age)
 
 
 def test_ready_unmerged_fires_after_6h_and_clears_when_merged():
@@ -157,7 +157,7 @@ def test_ready_is_not_raised_before_6h_or_on_a_stale_pass_or_a_qa_fail():
     api = Api()
     api.pr(1, labels=("qa-pass",))
     api.gate("pr-gates.yml", H, "success")
-    api.say(1, f"QA: PASS — verified at `{OLD}`", age=20)       # an earlier commit
+    api.say(1, f"QA: PASS — verified at `{OLD}`", login="shubhagya-publisher[bot]", age=20)       # an earlier commit
     assert "ready-unmerged" not in kinds(api)
     api = Api()
     _ready(api, labels=("qa-pass", "qa-fail"))
@@ -182,7 +182,7 @@ def test_a_stranger_PASS_and_an_outside_author_do_not_count():
     api.say(1, f"QA: PASS — verified at `{H}`", login="someone", age=20)
     api.pr(2, head=OLD, labels=("qa-pass",), login="outsider")
     api.gate("pr-gates.yml", OLD, "success")
-    api.say(2, f"QA: PASS — verified at `{OLD}`", age=20)
+    api.say(2, f"QA: PASS — verified at `{OLD}`", login="shubhagya-publisher[bot]", age=20)
     assert "ready-unmerged" not in kinds(api)
 
 
@@ -233,7 +233,7 @@ def test_REPLAY_2026_11_17_pass_at_head_gates_red_fix_entry_dropped():
     'waiting to merge'; nothing raised anything and the PR sat ~24h."""
     api = Api()
     api.pr(1127, ref="issue/1120-ops-panel", labels=("qa-pass", "qa:in-cycle"))
-    api.say(1127, f"QA: PASS — verified at `{H}`\nall green", age=26)
+    api.say(1127, f"QA: PASS — verified at `{H}`\nall green", login="shubhagya-publisher[bot]", age=26)
     api.gate("pr-gates.yml", H, "failure", age=22)
     api.say(1127, f"qa-on-green: fix dispatched at {H}\n...", login=cq.WRITER, age=22)
     api.entry("issue", 1120, state="dropped", on=1127, head=H, age=22,
@@ -253,7 +253,7 @@ def test_a_PR_whose_gates_ran_before_the_shared_page_is_still_seen():
     PR stranded longer than that is the case this check exists for."""
     api = Api()
     api.pr(1136, labels=("qa-pass",))
-    api.say(1136, f"QA: PASS — verified at `{H}`", age=30)
+    api.say(1136, f"QA: PASS — verified at `{H}`", login="shubhagya-publisher[bot]", age=30)
     api.old_runs.append({"id": 9, "head_sha": H, "status": "completed", "conclusion": "success",
                          "created_at": ago(31), "updated_at": ago(30), "name": "PR gates"})
     assert "PR #1136" in kinds(api)["ready-unmerged"]["detail"]
@@ -349,7 +349,7 @@ def test_one_sweep_is_dispatched_however_many_PRs_are_ready(monkeypatch, tmp_pat
     _ready(api, 1)
     api.pr(2, head=OLD, labels=("qa-pass",))
     api.gate("pr-gates.yml", OLD, "success", age=9)
-    api.say(2, f"QA: PASS — verified at `{OLD}`", age=8)
+    api.say(2, f"QA: PASS — verified at `{OLD}`", login="shubhagya-publisher[bot]", age=8)
     assert len(kinds(api)["ready-unmerged"]["targets"]) == 2
     code, _ = _run(api, tmp_path, monkeypatch, dispatch_merge=True)
     assert code == 1
@@ -496,13 +496,13 @@ def test_nothing_not_ready_is_swept_at_2h(monkeypatch, tmp_path):
     api = fresh(); api.runs["pr-gates.yml"].clear(); api.gate("pr-gates.yml", H, "failure", age=3)
     cases["red gates"] = api
     api = Api(); api.pr(1, labels=("qa-pass",)); api.gate("pr-gates.yml", H, "success")
-    api.say(1, f"QA: PASS — verified at `{OLD}`", age=2); cases["PASS names an old head"] = api
+    api.say(1, f"QA: PASS — verified at `{OLD}`", login="shubhagya-publisher[bot]", age=2); cases["PASS names an old head"] = api
     api = Api(); api.pr(1, labels=("qa-pass",)); api.gate("pr-gates.yml", H, "success")
     api.say(1, f"QA: PASS — verified at `{H}`", login="someone", age=2); cases["a stranger's PASS"] = api
     api = Api(); api.pr(2, labels=("qa-pass",), login="outsider"); api.gate("pr-gates.yml", H, "success")
-    api.say(2, f"QA: PASS — verified at `{H}`", age=2); cases["outside author"] = api
+    api.say(2, f"QA: PASS — verified at `{H}`", login="shubhagya-publisher[bot]", age=2); cases["outside author"] = api
     api = Api(); api.pr(3, ref="measurements/1-1", labels=("qa-pass",), login="shubhagya-publisher[bot]")
-    api.gate("pr-gates.yml", H, "success"); api.say(3, f"QA: PASS — verified at `{H}`", age=2)
+    api.gate("pr-gates.yml", H, "success"); api.say(3, f"QA: PASS — verified at `{H}`", login="shubhagya-publisher[bot]", age=2)
     cases["measurements PR"] = api
     for name, api in cases.items():
         _run(api, tmp_path, monkeypatch, dispatch_merge=True)
@@ -548,3 +548,13 @@ def test_no_sweep_at_2h_unless_dispatch_merge_is_passed(monkeypatch, tmp_path):
     _ready(api, pass_age=2)
     assert _run(api, tmp_path, monkeypatch)[0] == 0
     assert api.dispatches == []
+
+
+def test_a_claude_bot_PASS_alone_is_not_merge_ready():
+    """2026-12-23: agent-merge takes a PASS only from the publisher App (the
+    relayed independent round) or the owner, so liveness must agree."""
+    api = Api()
+    api.pr(1, labels=("qa-pass",))
+    api.gate("pr-gates.yml", H, "success")
+    api.say(1, f"QA: PASS — verified at `{H}`", login="claude[bot]", age=20)
+    assert "ready-unmerged" not in kinds(api)

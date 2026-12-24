@@ -336,7 +336,7 @@ def test_a_strangers_QA_PASS_is_still_refused(tmp_path, monkeypatch, capsys):
     gh = FakeGh(comments=[("someone", f"QA: PASS — verified at {SHA}"),
                           (cc.RULER, f"chief-cleared at {SHA}")])
     assert run(tmp_path, monkeypatch, gh) == 1 and gh.writes == []
-    assert f"no `claude[bot]` or `{OWNER}` `QA: PASS` verdict" in capsys.readouterr().out
+    assert f"no `claude[bot]` / `shubhagya-publisher[bot]` / `{OWNER}` `QA: PASS` verdict" in capsys.readouterr().out
 
 
 def test_a_ruling_by_the_owner_is_still_refused(tmp_path, monkeypatch, capsys):
@@ -368,7 +368,13 @@ def test_matches_on_two_pages_are_counted_not_parsed_as_one_number(tmp_path, mon
 
 
 def test_qa_authors_are_claude_bot_and_the_repo_owner():
-    assert cc.qa_authors("o/r") == ("claude[bot]", "o")
+    assert "claude[bot]" in cc.qa_authors("o/r") and "o" in cc.qa_authors("o/r")
+    assert cc.RULER == "claude[bot]"
+
+
+def test_qa_authors_include_the_publisher_app():
+    # The publisher App joined on 2026-12-23 (scripts/relay_qa_pass.py).
+    assert cc.qa_authors("o/r") == ("claude[bot]", "shubhagya-publisher[bot]", "o")
     assert cc.RULER == "claude[bot]"
 
 

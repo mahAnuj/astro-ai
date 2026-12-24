@@ -201,7 +201,8 @@ def _handled(es: list[cycle_queue.Entry], pr: dict, status: dict[str, str]) -> b
 def find(gh: Runner, repo: str, now: datetime, authors: set[str],
          due: list[int] | None = None) -> list[dict]:
     owner = repo.split("/")[0]
-    trusted = {"claude[bot]", owner}
+    trusted = {"claude[bot]", owner}                  # chief's ruling, as before
+    pass_authors = {"shubhagya-publisher[bot]", owner}  # agent-merge's PASS authors (relay_qa_pass.py)
     es = cycle_queue.entries(gh, repo, now)
     status = run_status(gh, repo)
     findings: list[dict] = []
@@ -235,7 +236,7 @@ def find(gh: Runner, repo: str, now: datetime, authors: set[str],
                   and r.get("conclusion") == "failure"]
         if green and "qa-pass" in labels and "qa-fail" not in labels:
             comments = _comments(gh, repo, num)
-            when = _pass_at(comments, head, trusted)
+            when = _pass_at(comments, head, pass_authors)
             held = "needs-human-review" in labels
             cleared = "chief-cleared" in labels and any(
                 f"chief-cleared at {head}" in (c.get("body") or "") for c in comments
