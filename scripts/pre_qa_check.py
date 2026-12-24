@@ -104,11 +104,12 @@ SLOW_GATES: dict[str, str] = {
     "verify_behaviour": "the whole behaviour suite, 152.7s; the diff's own tests run instead",
     "verify_devanagari_serif": "needs the app serving on 127.0.0.1:8000 (NEEDS_SERVER in pr-gates)",
     "verify_lang_switch_browser": "drives Chromium against the app (NEEDS_SERVER in pr-gates)",
+    "verify_english_surface": "needs the app serving on 127.0.0.1:8000 (NEEDS_SERVER in pr-gates)",
 }
 
 #: Not in pr-gates' sweep at all (NEEDS_LIVE_LLM there); listed so the
 #: partition test can account for every verify_*.py.
-LIVE_LLM_GATES: tuple[str, ...] = ("verify_english_surface", "verify_hindi_surface")
+LIVE_LLM_GATES: tuple[str, ...] = ("verify_hindi_surface",)
 
 GATE_TIMEOUT = 300
 TAIL = 25

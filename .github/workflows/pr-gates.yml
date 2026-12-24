@@ -519,14 +519,17 @@ jobs:
           # failures, so disable the shell's.
           set +e
 
-          # Two gates need a WORKING LLM, not a stub: they fetch rendered pages
-          # and assert on the prose. Without a key the app answers "API key not
-          # configured", which they correctly report as English text on a Hindi
+          # One gate needs a WORKING LLM, not a stub: it fetches rendered pages
+          # and asserts on the prose. Without a key the app answers "API key not
+          # configured", which it correctly reports as English text on a Hindi
           # URL. CI has no key by design — settings.json stubs it and a real one
-          # would spend the free Groq budget on every PR. They belong in
-          # verify-production.yml, which runs against the deployed site where
-          # the LLM works, and that is where they should move.
-          NEEDS_LIVE_LLM="verify_english_surface verify_hindi_surface"
+          # would spend the free Groq budget on every PR. verify-production.yml
+          # runs it weekly against the deployed site, where the LLM works.
+          # verify_english_surface was here too until 2026-12-24 (#423), and ran
+          # nowhere. It reads status, path, title and head tags, never prose, so
+          # it needs the server and no LLM: 20 of its 32 pages matched with no key,
+          # and the other 12 differed only in the wording of their 503 title.
+          NEEDS_LIVE_LLM="verify_hindi_surface"
 
           # RUN THEM IN PARALLEL, except the ones that cannot be.
           # Measured 2026-10-20: this step was 170s and 110s on two consecutive
@@ -539,7 +542,7 @@ jobs:
           # CLAUDE.md records that port being squatted by foreign processes as a
           # live hazard. They run after, serially, with no concurrency to add a
           # second failure mode to a check that has already been flaky.
-          NEEDS_SERVER="verify_devanagari_serif verify_lang_switch_browser"
+          NEEDS_SERVER="verify_devanagari_serif verify_lang_switch_browser verify_english_surface"
 
           # NO HEREDOC. The first version wrote the per-gate helper with
           # `cat > ... <<'GATE'` inside this block scalar, which made the whole

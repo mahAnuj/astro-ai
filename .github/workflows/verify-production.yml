@@ -144,6 +144,9 @@ jobs:
       # push / workflow_dispatch only. See the header for what each tier proves.
       - name: Wait for the deploy
         if: github.event_name != 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -uo pipefail
 
@@ -165,6 +168,25 @@ jobs:
           # page yields empty here instead of the string "unknown" — which
           # would have differed from the baseline and falsely reported a deploy.
           read_rev() { jq -er '.revision' /tmp/health.json 2>/dev/null || echo ""; }
+          # THIS COMMIT MAY NEVER BE THE ONE SERVING (#341), and waiting for it
+          # then burns 12 minutes and goes red over a healthy site. Two shapes,
+          # both measured: a later merge deploys first (runs 42868967144,
+          # 48460296281, 48153434043), or the commit only touches
+          # `measurements/`, which the Cloud Build trigger ignores, so it is
+          # never built (run 38333011428). Prints one word:
+          #   contains  what serves is this commit plus later ones
+          #   same-app  what serves is older, and everything since is measurements/
+          #   no        neither: keep waiting
+          #   unread    GitHub could not say: keep waiting, and ask again
+          # 300 files is the compare API's cap; a full list may be cut short.
+          relation() {
+            gh api "repos/$GH_REPO/compare/$1...$GITHUB_SHA" --jq '
+              if .status == "behind" then "contains"
+              elif .status == "ahead" and (.files | length) > 0 and (.files | length) < 300
+                   and all(.files[]; (.filename | startswith("measurements/"))
+                                     and ((.previous_filename // "measurements/") | startswith("measurements/")))
+              then "same-app" else "no" end' 2>/dev/null || echo unread
+          }
 
           code=$(probe)
           BASE_REV=""
@@ -173,6 +195,7 @@ jobs:
           echo "baseline revision: $BASE_REV"
           echo "expecting commit:  $GITHUB_SHA"
           LAST_TIER=unknown
+          asked=""; rel=no
 
           # 48 tries x 15s = 12 min, inside the 20 min job timeout with room
           # for the assertions.
@@ -196,6 +219,18 @@ jobs:
                 echo "DEPLOY GATE: exact — build_sha ${sha:0:7} matches this commit (revision $rev), after ${i} tries"
                 echo "DEPLOY_GATE=exact" >> "$GITHUB_ENV"
                 echo "DEPLOY_REV=$rev"   >> "$GITHUB_ENV"
+                exit 0
+              fi
+              # One question per commit seen serving.
+              if [ "$sha" != "$asked" ]; then
+                rel=$(relation "$sha")
+                if [ "$rel" != unread ]; then asked="$sha"; fi
+              fi
+              if [ "$rel" = contains ] || [ "$rel" = same-app ]; then
+                echo "DEPLOY GATE: $rel — serving ${sha:0:7}, which covers ${GITHUB_SHA:0:7} (revision $rev), after ${i} tries"
+                echo "DEPLOY_GATE=$rel"   >> "$GITHUB_ENV"
+                echo "DEPLOY_REV=$rev"    >> "$GITHUB_ENV"
+                echo "DEPLOY_SHA=$sha"    >> "$GITHUB_ENV"
                 exit 0
               fi
               echo "try $i: serving build_sha ${sha:0:7}, want ${GITHUB_SHA:0:7} (revision $rev)"
@@ -777,6 +812,31 @@ jobs:
           echo "  labels citing Rao with a section: $rao (want >0)"
           [ "$rao" -gt 0 ] || { echo "::error::#218 regressed — no label cites Rao with a section"; exit 1; }
 
+      # THE HINDI PAGES, ONCE A WEEK (#423). pr-gates cannot run this gate: it
+      # reads rendered prose, which needs a live LLM, and it was excluded there
+      # "because it belongs in verify-production" for two months while nothing
+      # here ran it. WEEKLY LEG ONLY: a wording slip must not stop
+      # close-on-evidence closing the issue of an unrelated merge, and the
+      # weekly run closes nothing. Cost: the daily pages are written ahead by
+      # rashifal-generate.yml, so these are cache hits; a full miss would be 12
+      # calls, ~40k of the 200k daily free-tier tokens. It imports `astro_ai`,
+      # which imports `openai`, so it needs the project installed: a bare
+      # `python3` dies on the import (QA on #2148, 2026-12-24).
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        if: github.event_name == 'schedule'
+        with:
+          enable-cache: false
+      - name: Install the project for the Hindi gate
+        if: github.event_name == 'schedule'
+        run: uv sync
+      - name: "#124 the Hindi pages render Hindi (weekly)"
+        if: github.event_name == 'schedule'
+        run: uv run python scripts/verify_hindi_surface.py --url "$SITE"
+
       # CLOSE THE LOOP. This step is the last mile of the whole system.
       #
       # close-on-evidence.yml listens for this workflow's `workflow_run`
@@ -810,11 +870,15 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -uo pipefail
+          # A measurements-only commit is not what serves, so hand over the one
+          # that does; close-on-evidence would refuse the other (#341).
+          verified="$GITHUB_SHA"
+          if [ "${DEPLOY_GATE:-}" = "same-app" ]; then verified="$DEPLOY_SHA"; fi
           if gh workflow run close-on-evidence.yml --repo "$GH_REPO" \
-               --ref main -f sha="$GITHUB_SHA"; then
-            echo "::notice::dispatched close-on-evidence for ${GITHUB_SHA:0:7}"
+               --ref main -f sha="$verified"; then
+            echo "::notice::dispatched close-on-evidence for ${verified:0:7}"
           else
-            echo "::warning::could not dispatch close-on-evidence for ${GITHUB_SHA:0:7}. Production IS verified; nothing will close the issue. Run it by hand: gh workflow run close-on-evidence.yml --ref main -f sha=$GITHUB_SHA"
+            echo "::warning::could not dispatch close-on-evidence for ${verified:0:7}. Production IS verified; nothing will close the issue. Run it by hand: gh workflow run close-on-evidence.yml --ref main -f sha=$verified"
           fi
 
       - name: Summary
@@ -830,6 +894,13 @@ jobs:
                 echo "**Deploy gate: exact.** \`/health\` reported \`build_sha\` matching"
                 echo "\`${GITHUB_SHA:0:7}\` on revision \`${DEPLOY_REV:-?}\`, so a green run below means"
                 echo "**this commit is the revision serving**." ;;
+              contains)
+                echo "**Deploy gate: contains.** A later merge deployed first: \`${DEPLOY_SHA:0:7}\` is serving"
+                echo "on revision \`${DEPLOY_REV:-?}\` and its history includes \`${GITHUB_SHA:0:7}\`, so a green run"
+                echo "below means **this commit's code is live**, with later commits on top." ;;
+              same-app)
+                echo "**Deploy gate: nothing to deploy.** Everything between \`${DEPLOY_SHA:0:7}\`, which is serving,"
+                echo "and \`${GITHUB_SHA:0:7}\` is under \`measurements/\`, which production never builds." ;;
               revision-changed)
                 echo "**Deploy gate: revision-changed (weaker).** A new Cloud Run revision"
                 echo "(\`${DEPLOY_REV:-?}\`) is serving, but \`build_sha\` is null, so this run"
