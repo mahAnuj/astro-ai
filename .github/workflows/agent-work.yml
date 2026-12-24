@@ -441,14 +441,25 @@ jobs:
             #   git push --force / reset --hard   discards history, not a fix
             #   gh repo / gh secret               deletes repos, rotates creds
             #   gcloud                            the deploy trigger and IAM live there
+            #   gh pr merge / review / edit / close   agent-merge decides what lands, and a
+            #                                     hold label is chief's to clear (#633). A
+            #                                     verdict's labels go on through
+            #                                     scripts/qa_verdict.sh, never by hand.
+            #
+            # `gh pr ready` stays, and so does `gh issue close`: step 0 closes an issue
+            # five live probes could not reproduce (owner's grant, 2026-10-08).
             #
             # A push to `main` is not in that list because the loop should not
             # want one: it branches and opens a PR, which is what makes pr-gates
             # run at all. A direct commit to main would deploy with no gate
             # between the agent and production.
             --allowedTools "Agent,Read,Write,Edit,Glob,Grep,Skill,WebFetch,WebSearch,TodoWrite,Bash"
-            --disallowedTools "Bash(rm:*),Bash(sudo:*),Bash(git push --force:*),Bash(git push -f:*),Bash(git reset --hard:*),Bash(gh repo:*),Bash(gh secret:*),Bash(gcloud:*)"
+            --disallowedTools "Bash(rm:*),Bash(sudo:*),Bash(git push --force:*),Bash(git push -f:*),Bash(git reset --hard:*),Bash(gh repo:*),Bash(gh secret:*),Bash(gcloud:*),Bash(gh pr merge:*),Bash(gh pr review:*),Bash(gh pr edit:*),Bash(gh pr close:*)"
         env:
+          # The commands use "$GH_REPO" throughout. Without it a cycle asked
+          # `gh repo view`, which the list above denies, and three cycles died on
+          # that first call in 24 hours (#698).
+          GH_REPO: ${{ github.repository }}
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
 
@@ -850,6 +861,39 @@ jobs:
           ok=$(grep -E "^https://github\.com/${REPO}/pull/${PR}#issuecomment-[0-9]+$" "$log" | sort -u | tr '\n' ' ')
           echo "verdicts=${ok% }" >> "$GITHUB_OUTPUT"
           echo "handing over: ${ok:-none}"
+
+      # A CYCLE THAT STOPPED AFTER THE ENGINEER ENDS GREEN (#413): the action
+      # exits 0, so "Report an unfinished cycle" never fires, and an open PR with
+      # no verdict reads like a finished one. Say it by name. It does NOT fail the
+      # run: chain_cycle.py starts the next cycle only after a success, and this
+      # PR already has its way on (gates run on a draft, and qa-on-green gives a
+      # green head with no verdict a round). A writer cycle only; a QA round's
+      # own missing verdict is the relay's to report.
+      - name: Say when a cycle leaves work nobody verified
+        if: always() && github.event.inputs.pr == ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          branch=$(git for-each-ref --sort=-committerdate --count=1 \
+            --format='%(refname:short)' \
+            refs/heads/issue/ refs/heads/partial/ refs/heads/fix/ || true)
+          if [ -z "$branch" ]; then echo "no work branch on this runner"; exit 0; fi
+          left=$(gh pr list --repo "$GH_REPO" --head "$branch" --state open --json number,isDraft,labels \
+            --jq '.[0] | select(.) | select([.labels[].name] | (index("qa-pass") // index("qa-fail")) | not)
+                  | "#\(.number)\(if .isDraft then ", still a draft" else "" end)"') || {
+            echo "::warning::could not read the PR on $branch, so whether it was verified is unknown"
+            exit 0
+          }
+          if [ -z "$left" ]; then echo "$branch: nothing open without a QA verdict"; exit 0; fi
+          echo "::warning::shipped but unverified: PR $left has no QA verdict. This run did not finish its cycle."
+          {
+            echo "### Shipped but unverified"
+            echo "PR $left on \`$branch\` is open with **no QA verdict**. The cycle stopped after the engineer."
+            echo ""
+            echo "Nothing is lost: \`qa-on-green\` queues a round when the gates are green."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Wake agent-queue when this run completes
         if: always() && github.event_name == 'workflow_dispatch'

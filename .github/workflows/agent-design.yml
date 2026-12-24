@@ -87,6 +87,21 @@ jobs:
             must carry: the page, what is wrong, the cheapest change that would
             test it — NOT a redesign — and the metric that would show it worked.
 
+            END EVERY ISSUE WITH AN `## Evidence Block`. The build cycle refuses an
+            issue without one, so 0 of the 11 design issues open on 2026-11-06 could
+            be picked up (#733). One bullet each, as `- **name:** value`:
+              ga4 or gsc   a number for that page WITH its date window, read from
+                           measurements/ga4.json or measurements/gsc-all.json. A page
+                           with no row there: say so, with the window you searched
+              competing    a rival URL you fetched, or "not checked — <reason>"
+              corpus       "n/a — <why no astrological claim is made>" for a UI change
+              tokens       0, measured, for a template-only change
+              repro        a command and what it prints today: `<command>` -> `<result>`
+              thesis       one sentence: why this keeps a visitor
+              metric       a number and the date or sample that settles it
+            Then run `python3 scripts/verify_issue_evidence.py <issue number>` and
+            correct the issue until it prints PASS. Never invent a number to pass it.
+
             Do not propose redesigning a page that already ranks without a CTR
             or funnel number to beat. #244 is flagged highest-silent-breakage-
             risk in the redesign epic for exactly that instinct.

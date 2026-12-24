@@ -143,6 +143,18 @@ jobs:
           uv run python scripts/collect_kundli_submissions.py --out /tmp/measure/kundli-submissions.json \
             || echo "::warning::kundli submissions export failed; measurements/kundli-submissions.json is absent or the previous one"
 
+      # The server's own count of sign-ins per day (#1861, wired by #1895), the
+      # control GA4's `login` never had. The event log keeps 30 days, so a day not
+      # collected is lost. Same bucket, credentials and failure rule as above.
+      - name: Count server-side sign-ins
+        continue-on-error: true
+        env:
+          BHAGYA_STORAGE_BUCKET: shubhagya-cache-us
+        run: |
+          mkdir -p /tmp/measure
+          uv run python scripts/collect_signins.py --out /tmp/measure/signins.json \
+            || echo "::warning::sign-in export failed; measurements/signins.json is absent or the previous one"
+
       - name: Pull the numbers
         env:
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
@@ -200,11 +212,15 @@ jobs:
             || { echo "::warning::GA4 landing x event export failed; absent this run (#1534)"; rm -f /tmp/ga4-journeys.json; }
           uv run python scripts/fetch_ga4.py --days 28 --cohorts > /tmp/ga4-cohorts.json \
             || { echo "::warning::GA4 cohort export failed; absent this run (#1364)"; rm -f /tmp/ga4-cohorts.json; }
+          # The same report for the 28 days before (#2099), so a rise in Direct can
+          # be split into people and automated traffic.
+          uv run python scripts/fetch_ga4.py --days 28 --cohorts --previous > /tmp/ga4-cohorts-prev.json \
+            || { echo "::warning::GA4 previous-window cohort export failed; absent this run (#2099)"; rm -f /tmp/ga4-cohorts-prev.json; }
           {
             echo "### Window"
             jq -r '.window | "\(.[0]) to \(.[1])"' /tmp/ga4.json
-            echo "- band queries (6-20): $(jq '.rows | length' /tmp/gsc-band.json)"
-            echo "- landing pages: $(jq '.rows | length' /tmp/ga4.json)"
+            echo "- pages at positions 6-20: $(jq '.rows | length' /tmp/gsc-band.json)"
+            echo "- landings with sessions: $(jq '.landing_count' /tmp/ga4.json)"
             echo "- daily series: $(jq '.days_with_traffic' /tmp/ga4-daily.json) of $(jq '.days' /tmp/ga4-daily.json) days with traffic"
             echo "- biggest page move: $(jq -r '.rows[0] | "\(.page) \(.impressions_prev) -> \(.impressions)"' /tmp/gsc-trend-page.json)"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -256,9 +272,12 @@ jobs:
             Act as the `analyst` agent. Follow .claude/agents/analyst.md exactly.
 
             The data is already fetched — read these, do not re-call the APIs:
-              /tmp/gsc-band.json         the 6-20 position band, ranked by opportunity
-              /tmp/gsc-all.json          all queries in the window
-              /tmp/ga4.json              landing pages, sessions, bounce, pages/session
+              /tmp/gsc-band.json         PAGES at positions 6-20, ranked by opportunity
+              /tmp/gsc-all.json          every PAGE with impressions in the window (one row
+                                         per page; `dimension` says so)
+              /tmp/ga4.json              one row per landing x channel: sessions, bounce,
+                                         pages/session. `landing_count` is the number of
+                                         landings; the row count is higher
               /tmp/gsc-daily.json        site-level clicks/impressions per day
               /tmp/ga4-daily.json        site-level sessions per day
               /tmp/gsc-trend-page.json   per-page change, this window vs the previous one
@@ -278,6 +297,11 @@ jobs:
                                          bad-intent (#1534); may be absent
               /tmp/ga4-cohorts.json      sessions by channel x browser x device x country, to size the
                                          automated share of Direct (#1364); may be absent
+              /tmp/ga4-cohorts-prev.json the same for the 28 days before (#2099): state the automated
+                                         share of Direct in BOTH windows and the change in points,
+                                         before calling any rise in Direct growth; may be absent
+              /tmp/measure/signins.json  successful sign-ins the server counted per day (#1861);
+                                         null is unknown, never 0; may be absent
               /tmp/ga4-anomalies.json    spike days, each broken down by source, landing,
                                          browser and engagement, with an explanation; may be absent
               /tmp/gsc-discover.json     Google Discover clicks per day and top pages; may be absent
@@ -422,7 +446,7 @@ jobs:
           cp -f /tmp/ga4-anomalies.json /tmp/gsc-discover.json /tmp/measure/ 2>/dev/null || true
           cp -f /tmp/ga4-trend.json /tmp/measure/ 2>/dev/null || true
           cp -f /tmp/gsc-query-page.json /tmp/gsc-page-daily.json /tmp/ga4-page-locations.json \
-                /tmp/ga4-journeys.json /tmp/ga4-cohorts.json /tmp/measure/ 2>/dev/null || true
+                /tmp/ga4-journeys.json /tmp/ga4-cohorts.json /tmp/ga4-cohorts-prev.json /tmp/measure/ 2>/dev/null || true
           date -u +%Y-%m-%dT%H:%M:%SZ > /tmp/measure/generated-at.txt
 
       # ---- The weekly /ask answer audit (#1167) -------------------------------
@@ -490,11 +514,19 @@ jobs:
           ls "$GITHUB_WORKSPACE"/gha-creds-*.json 2>/dev/null && { echo "::error::credentials survived"; exit 1; } || echo "no credentials left in the workspace"
 
       # The audit step below sets the scrub itself; without bubblewrap + socat its
-      # Bash never started (run 50698711549, every audit issue null). Install them.
+      # Bash never started (run 50698711549, every audit issue null). Install them,
+      # only on the weekly run that uses them (#2121).
       - name: Install the subprocess isolation the audit's scrub needs
-        if: "!cancelled() && steps.ask_creds_gone.outcome == 'success'"
+        if: "!cancelled() && steps.ask_due.outputs.due == 'true' && steps.ask_creds_gone.outcome == 'success'"
         continue-on-error: true
         run: bash scripts/enable_subprocess_scrub.sh
+
+      # NO SANDBOX, NO AUDIT (#2121). The script exports the scrub only once bwrap has
+      # started. Without it the audit would spend its run with no Bash and grade
+      # nothing, so it is skipped and said so. It stays due, so the next run tries again.
+      - name: Say when the audit has no sandbox to run in
+        if: "!cancelled() && steps.ask_due.outputs.due == 'true' && env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB != '1' && steps.ask_creds_gone.outcome == 'success'"
+        run: echo "::warning::the /ask audit was SKIPPED - its sandbox could not start; it stays due and the next measurement run retries it (#2121)"
 
       # show_full_output "false" is the load-bearing line: "true" prints every
       # tool result -- every Read of the sample -- into this public log.
@@ -527,7 +559,7 @@ jobs:
         # survived"), but !cancelled() is true after a failed step, so the audit
         # still ran with the bucket credentials on disk. It now runs only when
         # the removal SUCCEEDED.
-        if: "!cancelled() && steps.ask_creds_gone.outcome == 'success' && steps.ask_due.outputs.due == 'true' && steps.ask_sample.outcome == 'success' && steps.ask_sample.outputs.n != '0'"
+        if: "!cancelled() && steps.ask_creds_gone.outcome == 'success' && steps.ask_due.outputs.due == 'true' && steps.ask_sample.outcome == 'success' && steps.ask_sample.outputs.n != '0' && env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB == '1'"
         continue-on-error: true
         timeout-minutes: 25
         uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278

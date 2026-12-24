@@ -402,14 +402,16 @@ jobs:
             for cand in $candidates; do
               m=""
               for _ask in 1 2 3 4; do
-                m=$(gh pr view "$cand" --repo "$GH_REPO" --json mergeable --jq .mergeable 2>/dev/null || echo "")
+                # The status decides, not the text (#391): `$(gh ... || echo "")` kept
+                # whatever a failing `gh` had already printed.
+                if ! m=$(gh pr view "$cand" --repo "$GH_REPO" --json mergeable --jq .mergeable 2>/dev/null); then m=""; fi
                 [ "$m" = "UNKNOWN" ] || break
                 [ "$_ask" = 4 ] || sleep "${MERGEABLE_WAIT:-5}"
               done  # asks
               if [ "$m" = "MERGEABLE" ]; then
                 # Checks too, or one red PR low in the range is picked forever
                 # and blocks every green PR above it (#1335, 2026-11-21..23).
-                csha=$(gh pr view "$cand" --repo "$GH_REPO" --json headRefOid --jq .headRefOid 2>/dev/null || echo "")
+                if ! csha=$(gh pr view "$cand" --repo "$GH_REPO" --json headRefOid --jq .headRefOid 2>/dev/null); then csha=""; fi
                 clines=""
                 # `|| clines=""` (#1413): under bash -e a failed head_checks as
                 # the last command of an && list ended the whole walk.
@@ -417,6 +419,17 @@ jobs:
                 cred=$(printf '%s\n' "$clines" | grep -v ":success$" | grep -v '^$' || true)
                 if [ -z "$clines" ] || [ -n "$cred" ]; then
                   echo "  skipping #$cand — checks not green: $(printf '%s' "${cred:-unreadable}" | tr '\n' ' ' | cut -c1-200)"
+                  continue
+                fi
+                # GitHub already refused THIS head (#931): only a push changes that,
+                # and picking it again would stop the walk below every PR above it.
+                # An unreadable answer is not a refusal; the merge step asks again.
+                refused=$(gh api --paginate "repos/$GH_REPO/issues/$cand/comments?per_page=100" \
+                            --jq ".[] | select(.user.login == \"github-actions[bot]\")
+                                      | select(.body | startswith(\"agent-merge: GitHub refused the merge at $csha\")) | .id" \
+                            2>/dev/null | grep -c '[0-9]' || true)
+                if [ "${refused:-0}" -gt 0 ]; then
+                  echo "  skipping #$cand — GitHub refused to merge ${csha:0:7} (main moved on a workflow file it edits); it needs main merged in"
                   continue
                 fi
                 n="$cand"
@@ -974,14 +987,64 @@ jobs:
             echo "not a draft"
           fi
 
+      # THE SQUASH MESSAGE MUST NOT CLOSE THE ISSUE (#975). GitHub closes on a
+      # closing word in a commit that lands on `main`, at merge, before anything
+      # has looked at production. Measured 2026-12-24 over the last 48 merged
+      # `issue/` PRs: the 10 whose squash message carried "closes #N" closed
+      # their issue within seconds of the merge, and none of the other 38 did.
+      # So the word becomes `refs` HERE; the PR body keeps its claim, which is
+      # what close-on-evidence reads. `jq`, not `sed`: the case-insensitive flag
+      # and `\b` are GNU-only in sed.
+      - name: Write the squash message
+        if: steps.boundary.outputs.ok == 'true'
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          keep_open='gsub("(?i)\\b(close[sd]?|fix(e[sd])?|resolve[sd]?)(?<sep>:?\\s+)(?<ref>([\\w.-]+/[\\w.-]+)?#[0-9]+|https://github\\.com/[^\\s]+/issues/[0-9]+)"; "refs" + .sep + .ref)'
+          gh pr view "$PR_NUMBER" --repo "$GH_REPO" --json title \
+            | jq -r --arg n "$PR_NUMBER" "(.title | $keep_open) + \" (#\" + \$n + \")\"" > /tmp/merge-subject.txt
+          # An empty subject would make gh fall back to GitHub's default one.
+          [ -s /tmp/merge-subject.txt ] || { echo "::error::could not read PR #$PR_NUMBER's title"; exit 1; }
+          if ! messages=$(gh api --paginate "repos/$GH_REPO/pulls/$PR_NUMBER/commits?per_page=100" --jq '.[].commit.message | "* " + .'); then
+            messages="See PR #$PR_NUMBER."
+          fi
+          printf '%s' "$messages" | jq -Rrs ".[0:60000] | $keep_open" > /tmp/merge-body.txt
+
       - name: Merge
         if: steps.boundary.outputs.ok == 'true'
+        id: merge
         env:
           PR_BRANCH: ${{ steps.pr.outputs.branch }}
           PR_NUMBER: ${{ steps.pr.outputs.number }}
           PR_SHA: ${{ steps.pr.outputs.sha }}
         run: |
-          gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch
+          gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch \
+            --subject "$(cat /tmp/merge-subject.txt)" --body-file /tmp/merge-body.txt \
+            2> /tmp/merge.err || refused=true
+          # GITHUB CAN REFUSE A CLEARED, GREEN, MERGEABLE PR (#931): when `main`
+          # has changed a workflow file the PR also edits, the squash is a new
+          # version of that file, which this token may not write. #899 sat ~6h
+          # behind a red run nobody read. Say so on the PR once per head and end
+          # green: nothing here can fix it, and the sweep then skips this head.
+          if [ "${refused:-false}" = true ]; then
+            cat /tmp/merge.err >&2
+            if ! grep -qi 'without .workflows. permission' /tmp/merge.err; then exit 1; fi
+            told=$(gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments?per_page=100" \
+                     --jq ".[] | select(.user.login == \"github-actions[bot]\")
+                              | select(.body | startswith(\"agent-merge: GitHub refused the merge at $PR_SHA\")) | .id" \
+                     2>/dev/null | grep -c '[0-9]' || true)
+            if [ "${told:-0}" -eq 0 ]; then
+              gh pr comment "$PR_NUMBER" --repo "$GH_REPO" --body \
+                "agent-merge: GitHub refused the merge at $PR_SHA
+
+          Every condition holds, but \`main\` has since changed a workflow file this PR also edits, so the merged file would be a new version of it, and this workflow's token may not write one. No check was skipped and no label changed.
+
+          **What moves it:** a session or the owner merges \`main\` into this branch and pushes, or merges the PR by hand. A cycle cannot; its token is refused the same way (#421)."
+            fi
+            echo "::warning::GitHub refused to merge PR #$PR_NUMBER at ${PR_SHA:0:7}: main moved on a workflow file it edits (#931)"
+            exit 0
+          fi
+          echo "merged=true" >> "$GITHUB_OUTPUT"
 
           # Link both ways so a reviewer can follow the thread from either end.
           #
@@ -1048,7 +1111,7 @@ jobs:
       # verification is visible as an absent run on the commit; a red
       # agent-merge on a PR that merged cleanly is a misleading signal.
       - name: Verify production after the merge
-        if: steps.boundary.outputs.ok == 'true'
+        if: steps.boundary.outputs.ok == 'true' && steps.merge.outputs.merged == 'true'
         continue-on-error: true
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
@@ -1079,7 +1142,7 @@ jobs:
       # already held. The reporter accepts a dispatched `main` run as well as a
       # pushed one.
       - name: Gate the merge result on main
-        if: steps.boundary.outputs.ok == 'true' && success()
+        if: steps.boundary.outputs.ok == 'true' && steps.merge.outputs.merged == 'true' && success()
         continue-on-error: true
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}

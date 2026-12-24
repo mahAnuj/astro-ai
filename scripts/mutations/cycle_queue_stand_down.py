@@ -18,8 +18,8 @@ MUTATIONS = [
 
     ("queue: a green carrier run that left no trace is retried like a dead one",
      "scripts/cycle_queue.py",
-     'any(t in out for t in TRANSIENT) and "concluded \'success\'" in out:',
-     'any(t in out for t in TRANSIENT) and "concluded \'never\'" in out:',
+     'any(t in out for t in TRANSIENT) and "concluded \'success\'" in out\n',
+     'any(t in out for t in TRANSIENT) and "concluded \'never\'" in out\n',
      "test_a_run_that_SUCCEEDED_and_left_no_trace_is_dropped_not_retried"),
 
     # QA on PR #1271: verify-build is a required workflow too.

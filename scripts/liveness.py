@@ -33,11 +33,18 @@ Findings are the shape `file_ops_findings.py` files (`kind`, `level`, `title`,
 they get one issue per kind, a comment only when the finding changes, and one
 "cleared" comment when it goes.
 
-ONE WRITE, ON PURPOSE (#1759). Everything above is an API read, with a single
-exception: the hourly run dispatches one `agent-merge` sweep itself
-(`dispatch_merge_sweep`). agent-merge's scheduled runs came 6-11h apart and its
+THREE WRITES, ON PURPOSE. Everything above is an API read. The hourly run also
+does the one thing each of these PRs is waiting for and no event will do:
+  - dispatches one `agent-merge` sweep (`dispatch_merge_sweep`, #1759);
+  - queues the independent QA round of a green `qa-pass` PR whose head no accepted
+    PASS names (`queue_independent_rounds`, #2127). qa-on-green queues it when the
+    gates finish again, and a ready PR whose writer pushed nothing gives no event;
+  - re-runs `PR gates` once after chief's `test-count-drop-ruled at <head>`
+    (`rerun_ruled_gates`, #770). The gate reads that comment, but a comment starts
+    no run, so PR #747 stayed red four hours after the ruling.
+The sweep, first of the three: agent-merge's scheduled runs came 6-11h apart and its
 `labeled` leg is a startup_failure (#1687), so PR #1795 sat `qa-pass` and
-unmerged while this check named it and nothing acted. It is off unless
+unmerged while this check named it and nothing acted. All three are off unless
 `main(dispatch_merge=True)`, which only the `__main__` block sets, and only under
 GitHub Actions.
 
@@ -69,6 +76,7 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cycle_queue  # noqa: E402
+import verify_test_floor  # noqa: E402  (its `find_ruling` is what the gate itself applies)
 
 Runner = Callable[[list[str]], str]
 
@@ -80,6 +88,11 @@ READY_STALE = timedelta(hours=6)
 #: hourly run is the clock, so a value under 1h would gain nothing.
 SWEEP_AFTER = timedelta(hours=1)
 RED_STALE = timedelta(hours=2)
+#: How long qa-on-green gets to queue the independent round itself (#2127). It acts
+#: within minutes of the gates finishing, so an hour is not a race.
+ROUND_AFTER = timedelta(hours=1)
+#: qa-on-green's own marker for that round: one per head, whoever queued it.
+ROUND_MARKER = "qa-on-green: independent round at {head}"
 #: The workflow the hourly run dispatches (#1759).
 AGENT_MERGE = "agent-merge.yml"
 #: Run states that mean a sweep is already waiting. agent-merge's concurrency group
@@ -186,6 +199,16 @@ def _pass_at(comments: list[dict], head: str, trusted: set[str]) -> datetime | N
     return None
 
 
+def _ruled_since(comments: list[dict], head: str, owner: str, run: dict) -> bool:
+    """Did chief rule this head's test-count drop AFTER the failed run's latest attempt
+    began? A re-run starts a new attempt, so this is true once per ruling, never a loop.
+    Who may rule, and the exact line, are `verify_test_floor`'s own test."""
+    began = _ts(run.get("run_started_at") or run["created_at"])
+    later = [{"user": {"login": c.get("login")}, "body": c.get("body")}
+             for c in comments if _ts(c["created_at"]) > began]
+    return verify_test_floor.find_ruling(later, head.lower(), owner) is not None
+
+
 def _handled(es: list[cycle_queue.Entry], pr: dict, status: dict[str, str]) -> bool:
     num, head = pr["number"], pr["head"]["sha"]
     m = _BRANCH_ISSUE.match(pr["head"].get("ref") or "")
@@ -199,7 +222,10 @@ def _handled(es: list[cycle_queue.Entry], pr: dict, status: dict[str, str]) -> b
 
 
 def find(gh: Runner, repo: str, now: datetime, authors: set[str],
-         due: list[int] | None = None) -> list[dict]:
+         due: list[int] | None = None, unjudged: list[tuple[int, str]] | None = None,
+         ruled: list[tuple[int, int]] | None = None) -> list[dict]:
+    """The findings. `due`, `unjudged` (PR, head) and `ruled` (PR, run id) are filled
+    with what the hourly run then acts on; see the header's THREE WRITES."""
     owner = repo.split("/")[0]
     trusted = {"claude[bot]", owner}                  # chief's ruling, as before
     pass_authors = {"shubhagya-publisher[bot]", owner}  # agent-merge's PASS authors (relay_qa_pass.py)
@@ -241,6 +267,11 @@ def find(gh: Runner, repo: str, now: datetime, authors: set[str],
             cleared = "chief-cleared" in labels and any(
                 f"chief-cleared at {head}" in (c.get("body") or "") for c in comments
                 if c.get("login") in trusted)
+            green_at = _ts(runs["PR gates"].get("updated_at") or runs["PR gates"]["created_at"])
+            if (when is None and not held and unjudged is not None and now - green_at > ROUND_AFTER
+                    and not any(ROUND_MARKER.format(head=head) in (c.get("body") or "")
+                                for c in comments if c.get("login") == cycle_queue.WRITER)):
+                unjudged.append((num, head))
             if when and (not held or cleared):
                 age = now - when
                 if age > SWEEP_AFTER and due is not None:
@@ -249,6 +280,11 @@ def find(gh: Runner, repo: str, now: datetime, authors: set[str],
                     ready.append(f"PR #{num} at `{head[:7]}`: QA PASS {_hours(now - when)} ago, gates "
                                  f"green{', chief-cleared' if held else ''}")
         elif failed:
+            gate = runs.get("PR gates") or {}
+            if ruled is not None and gate in failed and _ruled_since(
+                    _comments(gh, repo, num), head, owner, gate):
+                ruled.append((num, int(gate["id"])))
+                continue
             red_at = max(_ts(r.get("updated_at") or r["created_at"]) for r in failed)
             if now - red_at <= RED_STALE or _handled(es, pr, status):
                 continue
@@ -317,6 +353,40 @@ def dispatch_merge_sweep(gh: Runner, repo: str) -> None:
         print("dispatched one agent-merge sweep for the ready PR(s)")
 
 
+def queue_independent_rounds(gh: Runner, repo: str, prs: list[tuple[int, str]]) -> None:
+    """Queue ONE `pr=<n>` round per head for a green `qa-pass` PR nobody independent has
+    judged (#2127), under qa-on-green's own marker so the two cannot both do it.
+
+    The queue entry goes first: it is the event, and the marker only stops a repeat. A
+    marker with no entry behind it would strand the PR for good. This run's own drain is
+    already past, so the next one (an hour at most) starts the round. It writes no
+    verdict and no label; the round it queues is judge-only."""
+    for num, head in prs:
+        try:
+            if cycle_queue.enqueue(gh, repo, "pr", num, "liveness", num, head=head) != 0:
+                print(f"::warning::could not queue the independent round for PR #{num}")
+                continue
+            gh(["api", "-X", "POST", f"repos/{repo}/issues/{num}/comments", "-f",
+                f"body={ROUND_MARKER.format(head=head)}\n\nGates are green and `qa-pass` is on, but no "
+                f"accepted `QA: PASS` names this head and no event will ask for one, so the hourly "
+                f"liveness check queued one judge-only round (#2127). One per commit."])
+        except _GH_ERRORS as exc:
+            print(f"::warning::independent round for PR #{num}: {exc}")
+
+
+def rerun_ruled_gates(gh: Runner, repo: str, runs: list[tuple[int, int]]) -> None:
+    """Re-run the failed `PR gates` jobs of a PR whose test-count drop chief has ruled
+    on since they ran (#770). The gate decides again from the comment; nothing here
+    passes it. Warning-only, like the sweep: the next hour tries again."""
+    for num, run in runs:
+        try:
+            gh(["run", "rerun", str(run), "--repo", repo, "--failed"])
+        except _GH_ERRORS as exc:
+            print(f"::warning::could not re-run PR gates {run} for PR #{num}: {exc}")
+        else:
+            print(f"re-ran PR gates {run} for PR #{num}: its test-count drop has been ruled on")
+
+
 def main(argv: list[str], gh: Runner = cycle_queue.run_gh, now: datetime | None = None,
          dispatch_merge: bool = False) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -330,8 +400,10 @@ def main(argv: list[str], gh: Runner = cycle_queue.run_gh, now: datetime | None 
         "claude[bot]", "github-actions[bot]", "shubhagya-publisher[bot]", repo.split("/")[0]}
     now = now or datetime.now(timezone.utc)
     due: list[int] = []
+    unjudged: list[tuple[int, str]] = []
+    ruled: list[tuple[int, int]] = []
     try:
-        findings = find(gh, repo, now, authors, due)
+        findings = find(gh, repo, now, authors, due, unjudged, ruled)
     except (RuntimeError, ValueError, KeyError) as exc:
         print(f"::error::liveness could not read the API: {exc}")
         return 2
@@ -345,6 +417,9 @@ def main(argv: list[str], gh: Runner = cycle_queue.run_gh, now: datetime | None 
         print(f"{f['level'].upper()} {f['kind']}: {f['title']}", file=sys.stderr)
     if dispatch_merge and due:
         dispatch_merge_sweep(gh, repo)
+    if dispatch_merge:
+        queue_independent_rounds(gh, repo, unjudged)
+        rerun_ruled_gates(gh, repo, ruled)
     return 1 if findings else 0
 
 
