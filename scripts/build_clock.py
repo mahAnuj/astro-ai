@@ -61,7 +61,8 @@ def status(env=os.environ, now: float | None = None) -> str:
 
 def hook(event: dict, env=os.environ, now: float | None = None) -> tuple[int, str]:
     m = minutes(env, now)
-    if m is None or m < LIMIT_MIN or (event.get("tool_input") or {}).get("subagent_type") != "qa":
+    given = event.get("tool_input")
+    if m is None or m < LIMIT_MIN or not isinstance(given, dict) or given.get("subagent_type") != "qa":
         return 0, ""
     return 2, f"This build has run {m} minutes, past the {LIMIT_MIN}-minute limit (#821). {WHAT_NOW}"
 

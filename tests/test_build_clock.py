@@ -32,6 +32,10 @@ def test_only_a_late_qa_dispatch_is_stopped(minute, event, stopped):
     assert ("push the branch, open the PR" in say) is stopped
 
 
+def test_an_event_of_another_shape_is_let_through():
+    assert bc.hook({"tool_name": "Agent", "tool_input": "qa"}, {bc.ENV: "1"}, START) == (0, "")
+
+
 def test_a_qa_round_a_fix_run_and_a_persons_session_have_no_clock():
     assert bc.hook(QA, {}, START) == (0, "") and bc.status({}, START) == ""
     steps = yaml.safe_load((ROOT / ".github/workflows/agent-work.yml").read_text())["jobs"]["cycle"]["steps"]

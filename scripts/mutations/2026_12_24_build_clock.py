@@ -7,7 +7,7 @@ MUTATIONS = [
      "m is None or m < LIMIT_MIN or", "m is None or m >= LIMIT_MIN or",
      "test_only_a_late_qa_dispatch_is_stopped"),
     ("build clock: a fix in hand is stopped too", _BC,
-     '.get("subagent_type") != "qa":', '.get("subagent_type") == "":',
+     'given.get("subagent_type") != "qa":', 'given.get("subagent_type") == "":',
      "test_only_a_late_qa_dispatch_is_stopped"),
     ("build clock: a QA round is put on the clock", ".github/workflows/agent-work.yml",
      "if: github.event.inputs.pr == '' && github.event.inputs.fix_pr == ''\n        run: echo \"BUILD_STARTED_AT",

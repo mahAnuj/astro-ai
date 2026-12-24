@@ -144,6 +144,14 @@ def test_a_prs_reviews_are_checked_in_the_short_form_too():
     assert og.targets("Bash", {"command": "gh pr view 5 -c"}) == ({5}, False, True)
 
 
+@pytest.mark.parametrize("first", [
+    "cat <<< word", "cat <<<word", "x=$((1<<3))", "x=$((a<<b))", "grep '<<<<<<< HEAD' f", 'echo "see <<EOF"',
+])
+def test_text_that_only_looks_like_a_heredoc_hides_nothing(first):
+    given = {"command": f"{first}\ngh api repos/own/repo/issues/5/comments\nword\n3"}
+    assert og.targets("Bash", given)[0] == {5}
+
+
 def test_a_long_command_full_of_open_heredocs_is_read_in_a_moment():
     began = time.monotonic()
     og.targets("Bash", {"command": "cat <<A\n" * 40_000})

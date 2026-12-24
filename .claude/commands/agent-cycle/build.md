@@ -290,8 +290,8 @@ produced PR #292 took 19 turns and pushed inside the hour, which is the only rea
 A pushed branch survives the runner, the token and the job timeout. An unpushed one survives
 nothing.
 
-Open the PR as soon as the branch is pushed, in draft if QA has not run yet, and let the later
-pushes update it. A PR that exists and is not ready is recoverable; work that never left the
+Open the PR as soon as the branch is pushed, in draft while this run is still working on it, and
+let the later pushes update it. `gh pr ready` it when you hand over (Step 3, minute 45). A PR that exists and is not ready is recoverable; work that never left the
 runner is not.
 
 ## Step 4 — branch and PR

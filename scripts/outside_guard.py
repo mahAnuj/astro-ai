@@ -141,7 +141,7 @@ _API_TARGET = re.compile(r"(?:issues|pulls|pull)/(\$?\{?\w+\}?)/(?:comments|revi
 _WEB = re.compile(r"github\.com/(?:repos/)?[^\s/]+/[^\s/]+/(?:issues|pulls?)/(\d+)")
 _WRITE = re.compile(r"(?:-X|--method)[\s=]*['\"]?(?:POST|PATCH|PUT|DELETE)\b|\s-[fF]\s|\s--(?:raw-)?field\b|\s--input\b")
 _READ = re.compile(r"(?:-X|--method)[\s=]*['\"]?GET\b")
-_HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?")
+_HEREDOC = re.compile(r"(?<!<)<<(?!<)-?\s*['\"]?([A-Za-z_]\w*)['\"]?")
 _RUNS = re.compile(r"\b(?:ba|z|da)?sh\b|\bpython3?\b")
 #: Quoted text a command only prints or posts. One holding `$(` or a backtick runs what is in it.
 _TEXT = re.compile(r"(\b(?:echo|printf)\s+|\s(?:-m|--message|-b|--body|-t|--title)[\s=]+)"
@@ -152,15 +152,18 @@ _LOOP = re.compile(r"\bfor\s+\w+\s+in\s+([\d\s]+?)\s*(?:;|\n)")
 
 def printed(cmd: str) -> str:
     """The command without the heredoc bodies it only prints or posts. The line that opens one
-    stays, and so does the body of one that a shell or Python runs."""
+    stays, and so does the body of one that a shell or Python runs. `<<word` opens one only when
+    a later line is that word: a here-string, a shift or a merge marker hides nothing."""
+    lines = cmd.split("\n")
+    last = {line.strip(): i for i, line in enumerate(lines)}
     out, until = [], None
-    for line in cmd.split("\n"):
+    for i, line in enumerate(lines):
         if until:
             until = None if line.strip() == until else until
             continue
         out.append(line)
         opened = _HEREDOC.search(line)
-        if opened and not _RUNS.search(line[:opened.start()]):
+        if opened and last.get(opened[1], -1) > i and not _RUNS.search(line[:opened.start()]):
             until = opened[1]
     return "\n".join(out)
 
