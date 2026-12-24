@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-24T16:09:20Z",
+  "generated_at": "2026-12-24T16:36:01Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 150,
+  "open": 149,
   "with_ask": 34,
   "by_area": {
-    "UNCLASSIFIED": 58,
+    "UNCLASSIFIED": 57,
     "SEO": 12,
     "INFRA": 12,
     "OPS": 12,
@@ -34,7 +34,7 @@
   },
   "by_type": {
     "untyped": 47,
-    "bug": 39,
+    "bug": 38,
     "enhancement": 26,
     "chore": 24,
     "correctness": 9,
@@ -43,7 +43,7 @@
   "by_priority": {
     "unset": 74,
     "high": 29,
-    "low": 25,
+    "low": 24,
     "medium": 22
   },
   "blocked": 14,
@@ -62,23 +62,6 @@
       ],
       "created": "2026-12-24T15:54:27Z",
       "updated": "2026-12-24T15:54:34Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2164,
-      "title": "QA follow-up: minor items from PR #2161",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-12-24T15:07:09Z",
-      "updated": "2026-12-24T15:07:09Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1442,7 +1425,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-24T15:56:35Z",
+      "updated": "2026-12-24T16:17:29Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2548,9 +2531,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-24T16:09:20Z",
+    "generated_at": "2026-12-24T16:36:01Z",
     "window_days": 28,
-    "open_now": 150,
+    "open_now": 149,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2932,15 +2915,15 @@
       {
         "date": "2026-12-24",
         "opened": 11,
-        "closed": 20,
-        "net": -9,
-        "open_end": 150,
+        "closed": 21,
+        "net": -10,
+        "open_end": 149,
         "opened_by": {
           "audit": 1,
           "loop": 10
         },
         "closed_by": {
-          "close-on-evidence": 19,
+          "close-on-evidence": 20,
           "main-red-report": 1
         }
       }
@@ -3946,14 +3929,19 @@
         "number": 2151,
         "closed_at": "2026-12-24T11:33:51Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2164,
+        "closed_at": "2026-12-24T16:23:04Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 3,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 91,
+          "merged": 92,
           "median_h": 0.9,
           "p90_h": 3.8,
           "max_h": 23.2,
@@ -4074,9 +4062,9 @@
           ]
         },
         "28d": {
-          "merged": 230,
+          "merged": 231,
           "median_h": 0.8,
-          "p90_h": 4.2,
+          "p90_h": 4.0,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4348,7 +4336,7 @@
         },
         {
           "date": "2026-12-24",
-          "merged": 14,
+          "merged": 15,
           "median_h": 1.0,
           "max_h": 23.2
         }
@@ -4357,35 +4345,35 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 96.7,
+          "age_h": 97.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 32.4,
+          "age_h": 32.9,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 16.4,
+          "age_h": 16.9,
           "waiting_on": "a fix after QA failed",
-          "why": null
-        },
-        {
-          "number": 2161,
-          "title": "Agent runs start only at the loop's own PRs, and read trusted accounts' comments",
-          "age_h": 2.2,
-          "waiting_on": "chief (trust boundary)",
           "why": null
         },
         {
           "number": 2165,
           "title": "Put the day's 12 readings in the /hi/rashifal HTML (#2163)",
-          "age_h": 0.9,
+          "age_h": 1.4,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2168,
+          "title": "A build opens its PR by minute 45 and leaves the judging to a QA round (#821)",
+          "age_h": 0.3,
           "waiting_on": "gates / QA",
           "why": null
         }
