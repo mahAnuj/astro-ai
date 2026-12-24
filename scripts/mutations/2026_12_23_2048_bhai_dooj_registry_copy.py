@@ -8,7 +8,7 @@ festivals templates that print the copy to the visitor.
 The significance tail ("A tithi can begin ... this card gives none.") is shared word for word with the govardhan row, so the anchors
 that touch it start at the bhai-dooj row's own "Pratipada. A tithi can begin" and run on from there; the govardhan file anchors on
 its own "Amavasya. A tithi can begin" for the same reason. `observance=` is shared by several rows, so its anchor runs on into the
-comment block that opens the chhath-puja row. Every other anchor is pinned to text only the bhai-dooj row carries."""
+comment block that opens the chhath-puja row (its first two lines, which only that comment carries). Every other anchor is pinned to text only the bhai-dooj row carries."""
 
 _REG = "src/astro_ai/festival_registry.py"
 _JSON = "tests/festival_dates_expected.json"
@@ -53,10 +53,10 @@ _SIG_NO_SOURCE = (
 )
 _OBS = (
     'observance="We cite no source for how this day is observed, so this card does not say.",\n'
-    '    ),\n    # verified 2026-08-07 · Drik Panchang, New Delhi — year calendar page and monthly\n'
-    '    # calendar page, both "Chhath Puja"'
+    '    ),\n    # verified 2026-12-23 · Drik Panchang, New Delhi (geoname-id 1261481) — the monthly calendar\n'
+    '    # pages print "Chhath Puja'
 )
-_OBS_TAIL = '    ),\n    # verified 2026-08-07 · Drik Panchang, New Delhi — year calendar page and monthly\n    # calendar page, both "Chhath Puja"'
+_OBS_TAIL = '    ),\n    # verified 2026-12-23 · Drik Panchang, New Delhi (geoname-id 1261481) — the monthly calendar\n    # pages print "Chhath Puja'
 _DATES = 'dates={2026: "2026-11-11", 2027: "2027-10-31", 2028: "2028-10-19"},\n        rule="Kartika Shukla Dwitiya'
 _NAME_HI = 'name_hi="भाई दूज",'
 _JSON_WIN = '"observance_window": "Dwitiya tithi, as listed by Drik Panchang (New Delhi)",'

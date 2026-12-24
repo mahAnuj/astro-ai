@@ -918,15 +918,18 @@ def test_ma_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     # Appended after Pitru Paksha 2027 (the registry order the festivals card depends on): this page is the LAST article. The
     # stem "mahalaya-amavasya" is nothing else's prefix.
     assert [x.slug for x in ARTICLES if x.slug.startswith("mahalaya")] == [SLUG]
-    assert ARTICLES[-1].slug == "bhai-dooj-2027"  # slice 33; every pin below shifted by one again
-    assert ARTICLES[-2].slug == "govardhan-puja-2027"  # slice 32; every pin below shifted by one again
-    assert ARTICLES[-3].slug == "narak-chaturdashi-2027"  # slice 31; every pin below shifted by one again
-    assert ARTICLES[-4].slug == "dhanteras-2027"  # slice 30; the pins below shifted by one
-    assert ARTICLES[-5].slug == "karva-chauth-2027"  # slice 29; the comment above predates slices 28 and 29
-    assert ARTICLES[-6].slug == "sharad-purnima-2027" and ARTICLES[-7] is a and ARTICLES[-8].slug == "pitru-paksha-2027"
-    assert ARTICLES[-9].slug == "anant-chaturdashi-2027" and ARTICLES[-10].slug == "rishi-panchami-2027"
-    assert ARTICLES[-11].slug == "hartalika-teej-2027"
-    assert len(ARTICLES) == 112
+    # Chhath Puja 2027 (slice 34) is now the LAST article: any "last", "second-to-last" or "before those" in the comment above
+    # predates it, and the pins below are the authority.
+    assert ARTICLES[-1].slug == "chhath-puja-2027"  # slice 34; every pin below shifted by one again
+    assert ARTICLES[-2].slug == "bhai-dooj-2027"  # slice 33; every pin below shifted by one again
+    assert ARTICLES[-3].slug == "govardhan-puja-2027"  # slice 32; every pin below shifted by one again
+    assert ARTICLES[-4].slug == "narak-chaturdashi-2027"  # slice 31; every pin below shifted by one again
+    assert ARTICLES[-5].slug == "dhanteras-2027"  # slice 30; the pins below shifted by one
+    assert ARTICLES[-6].slug == "karva-chauth-2027"  # slice 29; the comment above predates slices 28 and 29
+    assert ARTICLES[-7].slug == "sharad-purnima-2027" and ARTICLES[-8] is a and ARTICLES[-9].slug == "pitru-paksha-2027"
+    assert ARTICLES[-10].slug == "anant-chaturdashi-2027" and ARTICLES[-11].slug == "rishi-panchami-2027"
+    assert ARTICLES[-12].slug == "hartalika-teej-2027"
+    assert len(ARTICLES) == 113
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "mahalaya-amavasya")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")

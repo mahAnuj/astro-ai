@@ -277,10 +277,10 @@
     },
     "chhath-puja": {
       "name_en": "Chhath Puja",
-      "rule": "Kartika Shukla Shashthi",
-      "observance_window": "sunset, Shashthi prevailing",
+      "rule": "Kartika Shukla Shashthi, as listed by Drik Panchang (New Delhi)",
+      "observance_window": "Shashthi tithi, as listed by Drik Panchang (New Delhi)",
       "tithi_based": true,
-      "note": "The date shipped is the Shashthi (sandhya arghya), day three of four; the usha arghya that ends the vrat is the following morning.",
+      "note": "Read 2026-12-23 off the Drik New Delhi monthly calendars for November 2026 ('Chhath Puja / November 15, 2026, Sunday'), November 2027 ('November 4, 2027, Thursday / Kartika, Shukla Shashthi') and October 2028 ('October 23, 2028, Monday'), and the 3, 4 and 5 November 2027 day pages (Panchami upto 07:31 PM, Shashthi upto 09:37 PM, Saptami upto 12:09 AM). These are Drik's days. This site's sunrise reckoning (vedic_reference.md L2379-2384) agrees in all three years (sunrise tithi index 5 on each, no kshaya); for 2027 Shashthi begins Wed 3 Nov 19:32:16 IST and ends Thu 4 Nov 21:38:28 IST, so Thursday's is the only sunrise inside it. Drik's customs prose, the names of the four days, Skanda Sashti and Yamuna Chhath (a different festival) are data, none is used (#2048 slice 34).",
       "dates": {"2026": "2026-11-15", "2027": "2027-11-04", "2028": "2028-10-23"}
     },
     "devuthani-ekadashi": {
@@ -492,7 +492,7 @@
     {
       "a": "diwali", "b": "chhath-puja", "tithis": 6, "min_days": 5, "max_days": 8,
       "same_lunar_month": true,
-      "why": "Kartika Amavasya -> Kartika Shukla Shashthi, 6 tithis. Chhath's sandhya arghya is day three of the four-day vrat."
+      "why": "Kartika Amavasya -> Kartika Shukla Shashthi, 6 tithis."
     },
     {
       "a": "devuthani-ekadashi", "b": "kartika-purnima", "tithis": 4, "min_days": 3, "max_days": 5,

@@ -4269,7 +4269,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/bhai-dooj-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027"),
+        related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027"),
         faqs=(
             {
                 "q": "When is Bhai Dooj in 2027?",
@@ -4282,6 +4282,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Sunday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Sunday, and the start and end of the Dwitiya, are this site's own computation.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="chhath-puja-2027",
+        title="Chhath Puja 2027: Date and How the Day Is Reckoned",
+        summary="Drik Panchang (New Delhi) lists Chhath Puja on Thursday, 4 November 2027; this site's own sunrise rule for New Delhi gives the same day. This page states the date and how the sunrise rule is applied, with no clock time and no window for any rite.",
+        seo_title="Chhath Puja 2027: Thursday, 4 November",
+        seo_description="Chhath Puja 2027: Drik Panchang lists Thursday, 4 November, and the sunrise rule in New Delhi gives the same day. How the day is reckoned.",
+        category="Life Questions",
+        hero_image="/static/learn/chhath-puja-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("bhai-dooj-2027", "diwali-2027", "narak-chaturdashi-2027"),
+        faqs=(
+            {
+                "q": "When is Chhath Puja in 2027?",
+                "a": "Drik Panchang (New Delhi) lists Chhath Puja on Thursday, 4 November 2027, in Kartika, Shukla Shashthi, the 6th tithi of the waxing fortnight. This site's own sunrise rule, applied for New Delhi, gives the same day.",
+            },
+            {
+                "q": "Why is Chhath Puja 2027 on a Thursday?",
+                "a": "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Wednesday's sunrise is Shukla Panchami, the 5th, and at Thursday's sunrise it is Shukla Shashthi, the 6th. So by the sunrise rule, Thursday is the day assigned to the Shashthi in New Delhi. This site's ephemeris reads the Shashthi as beginning on Wednesday, after Wednesday's sunset, and ending on Thursday, after Thursday's sunset, so it lasts more than 24 hours. These times are computed here, not taken from Drik Panchang. The Shashthi begins on Wednesday and ends on Thursday, so Thursday's is the only sunrise inside it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not say which hours of any day suit any rite. This site has no sourced statement of any of these. The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Thursday, and the start and end of the Shashthi, are this site's own computation.",
             },
         ),
         llm_summary="",

@@ -1128,40 +1128,42 @@ _DECLARED: tuple[Festival, ...] = (
         ),
         observance="We cite no source for how this day is observed, so this card does not say.",
     ),
-    # verified 2026-08-07 · Drik Panchang, New Delhi — year calendar page and monthly
-    # calendar page, both "Chhath Puja" on Kartika Shukla Shashthi. Tithi confirmed
-    # independently (pyswisseph): Shukla Shashthi current at the sandhya-arghya window
-    # on all three dates. The date shipped is the Shashthi — the sandhya arghya — which
-    # is day three of four; the usha arghya that ends the vrat is the next morning.
+    # verified 2026-12-23 · Drik Panchang, New Delhi (geoname-id 1261481) — the monthly calendar
+    # pages print "Chhath Puja / November 15, 2026, Sunday" (November 2026), "November 4, 2027,
+    # Thursday" (November 2027) and "October 23, 2028, Monday" (October 2028), each "Kartika,
+    # Shukla Shashthi"; the day pages for 3, 4 and 5 November 2027 print "Tithi Panchami upto
+    # 07:31 PM", "Tithi Shashthi upto 09:37 PM" and "Saptami upto 12:09 AM", and Drik's festival
+    # page prints Shashthi beginning 07:31 PM on 3 November and ending 09:37 PM on 4 November, with
+    # Chandramasa "Kartika - Purnimanta, Kartika - Amanta". The dates below are Drik's. This
+    # site's sunrise reckoning (vedic_reference.md L2379-2384) gives the same day in 2026, 2027 and
+    # 2028 (sunrise tithi index 5 on each, no kshaya); the sunset tithi on the day is also index 5,
+    # kept as data only and not as a rule. Table 3 (vedic_reference.md L2134) spells the tithi
+    # "Shashti" while this repo, Drik and Raman use "Shashthi". Drik's customs prose, the names of
+    # the four days, "Skanda Sashti" (listed on 4 November 2027) and "Yamuna Chhath" (a different
+    # festival, in Chaitra) are DATA only, none is used (none is in knowledge/*.md: 0 hits for
+    # Chhath, Chhathi, arghya, nahay, kharna, nirjala, thekua, or Surya as the deity of a festival).
+    # The old sandhya-arghya-is-day-three claim is gone: Drik's page does not map it. The rule
+    # carries neither "Purnima" nor "Amavasya" so verify_lunar_observances Gate B does not read
+    # this row. See docs/decisions/2026-12-23-2048-chhath-puja-2027.md and
+    # docs/decisions/2026-12-23-2048-bhai-dooj-2027.md.
     Festival(
         slug="chhath-puja",
         name_en="Chhath Puja",
         name_hi="छठ पूजा",
-        note_en="Arghya to the setting Sun, then to the rising one, standing in water — the hardest vrat in the calendar.",
-        note_hi="जल में खड़े होकर पहले अस्ताचल और फिर उदयाचल सूर्य को अर्घ्य — पञ्चाङ्ग का कठिनतम व्रत।",
+        note_en="Listed by Drik Panchang (New Delhi): the Shashthi (6th) tithi of the Shukla paksha.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — शुक्ल पक्ष की षष्ठी तिथि।",
         dates={2026: "2026-11-15", 2027: "2027-11-04", 2028: "2028-10-23"},
-        rule="Kartika Shukla Shashthi",
-        observance_window="sunset, Shashthi prevailing",
+        rule="Kartika Shukla Shashthi, as listed by Drik Panchang (New Delhi)",
+        observance_window="Shashthi tithi, as listed by Drik Panchang (New Delhi)",
         significance=(
-            "Chhath is kept on the sixth tithi of Kartika's bright fortnight for Surya and "
-            "for Chhathi Maiya, whom the tradition names as his sister and the protector of "
-            "children, chiefly in Bihar, Jharkhand, eastern UP and the Nepal Terai. What "
-            "sets it apart is the order of the offering: arghya goes first to the setting "
-            "Sun and only afterwards to the rising one, and the tradition's own reading of "
-            "that is direct — a thing in decline is owed the same regard as a thing at its "
-            "height. It is also a lay observance in a way little else in the calendar is. "
-            "There is no priest, no idol and no intermediary; the vrati stands in the water "
-            "herself."
+            "Shashthi is the sixth tithi of the waxing Shukla paksha, the 6th of the 30 tithis "
+            "when a lunar month is numbered from the waxing fortnight, and the tithi after Panchami. A tithi can begin "
+            "partway through one civil day and end partway through the next, so the day listed "
+            "here and the day on which the tithi is running at sunrise need not be the same. "
+            "We cite no source for the customs of this day, so "
+            "this card gives none."
         ),
-        observance=(
-            "Four days: nahay-khay, then kharna with a single evening meal, then a nirjala "
-            "fast of roughly thirty-six hours. On Shashthi evening the vrati stands in a "
-            "river or pond and offers water and milk to the setting Sun from a bamboo soop "
-            "carrying thekua, sugarcane, coconut, turmeric root and the season's fruit; the "
-            "usha arghya at sunrise the next morning ends the fast. The prasad is cooked on "
-            "a mud stove without salt or onion, and the cleanliness of its preparation is "
-            "held to weigh as much as the fast itself."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     # verified 2026-08-08 · computed FIRST, not typed:
     # `lunar_dates.shukla_tithi_date(y, "Kartika", 11)` for y in 2026/2027/2028

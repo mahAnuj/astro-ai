@@ -109,7 +109,7 @@ MUTATIONS = [
      _WINDOW),
     ("#1779: chhath-puja window reads as a worship time again",
      _REG,
-     "observance_window=\"sunset, Shashthi prevailing\"",
+     "observance_window=\"Shashthi tithi, as listed by Drik Panchang (New Delhi)\"",
      "observance_window=\"sandhya arghya at sunset, then usha arghya at sunrise\"",
      _WINDOW),
     ("#1779: pitru-paksha window is 'aparahna (kutup muhurat)' again",
@@ -129,7 +129,7 @@ MUTATIONS = [
      _WINDOW),
     ("#1779: the expected table keeps the old chhath window, so JSON and registry diverge",
      _JSON,
-     "\"observance_window\": \"sunset, Shashthi prevailing\"",
+     "\"observance_window\": \"Shashthi tithi, as listed by Drik Panchang (New Delhi)\"",
      "\"observance_window\": \"sandhya arghya at sunset, then usha arghya at sunrise\"",
      _WINDOW),
 ]
