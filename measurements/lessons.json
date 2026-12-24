@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T16:42:43Z",
+ "generated_at": "2026-12-24T18:17:01Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -283,6 +283,13 @@
     "themes": [
      "regression"
     ]
+   },
+   {
+    "number": 2168,
+    "at": "2026-12-24T16:46:56Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2168#issuecomment-8039985783",
+    "summary": "QA: FAIL \u2014 verified at `4eca6cb8a139868ed22102ea865185430e353f8e` DEFECT: scripts/outside_guard.py (#2166) _HEREDOC is now a bare '<<word' opener, so non-heredocs open a phantom heredoc and printed() hides every later line. Fail-open; the old code blocked each. Reproduced by comparing targets() on o",
+    "themes": []
    }
   ],
   "reverts": [],
@@ -334,7 +341,7 @@
    {
     "kind": "claude-quota",
     "level": "amber",
-    "title": "Claude weekly quota 86% used",
+    "title": "Claude weekly quota 88% used",
     "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    }
