@@ -454,3 +454,96 @@ def test_no_eligible_growth_issue_falls_back_to_other_work():
     claude_md = (ROOT / "CLAUDE.md").read_text()
     assert "best eligible OTHER issue is built, never nothing" in claude_md
     assert (ROOT / "docs" / "decisions" / "2026-12-08-growth-fallback.md").exists()
+
+
+# --------------------------------------------------------------- one slice a day (2026-12-24)
+
+def _pull(n, ref, merged, updated=None):
+    return {"number": n, "head": {"ref": ref}, "merged_at": merged, "updated_at": updated or merged}
+
+
+class SliceGh(Gh):
+    """Gh plus the closed-PR listing, served in pages as GitHub serves it."""
+
+    def __init__(self, pulls=(), **kw):
+        super().__init__(**kw)
+        self.pulls = list(pulls)
+
+    def __call__(self, args):
+        path = next(a for a in args if a.startswith("repos/"))
+        if "/pulls?" in path:
+            self.calls.append(args)
+            page = int(path.rsplit("page=", 1)[1])
+            return json.dumps(self.pulls[(page - 1) * 100: page * 100])
+        return super().__call__(args)
+
+
+def test_slices_today_counts_merged_partial_prs_since_midnight_ist():
+    gh = SliceGh([
+        _pull(1, "partial/2048-a", "2026-11-19T11:00:00Z"),
+        _pull(2, "partial/2048-b", "2026-11-18T18:31:00Z"),     # 00:01 IST on the 19th
+        _pull(3, "partial/2048-c", "2026-11-18T18:29:00Z"),     # 23:59 IST on the 18th
+        _pull(4, "issue/77-x", "2026-11-19T11:00:00Z"),         # a finished fix, not a slice
+        _pull(5, "partial/88-x", None, "2026-11-19T11:00:00Z"),  # closed unmerged
+    ])
+    assert gs.slices_today(gh, REPO, NOW) == {2048: [1, 2]}
+
+
+def test_slices_today_reads_past_a_full_page_of_todays_prs():
+    busy = [_pull(1000 + i, "measurements/1-1", "2026-11-19T11:00:00Z") for i in range(100)]
+    gh = SliceGh([*busy, _pull(5, "partial/2048-a", "2026-11-19T01:00:00Z")])
+    assert gs.slices_today(gh, REPO, NOW) == {2048: [5]}
+
+
+@pytest.mark.parametrize("today,week,met", [
+    ((0, 0), (32, 7), True),       # 2026-12-23: the week at 82%, the day's first pick
+    ((2, 0), (2, 0), True),        # today's share leaves room for an other pick
+    ((0, 0), (4, 0), False),       # four cycles say nothing about a week
+    ((0, 1), (5, 5), False),       # below target: nothing is held
+])
+def test_growth_met_is_todays_room_or_a_week_at_target(today, week, met):
+    d = lambda t: {"growth": t[0], "other": t[1], "exempt": 0}
+    assert gs.growth_met(d(today), d(week)) is met
+
+
+def test_a_sliced_issue_is_held_only_once_growth_is_met_and_never_when_exempt():
+    issues = {2048: _issue(2048, ["growth"]), 9: _issue(9, ["severity:blocker"])}
+    slices = {2048: [1], 9: [2]}
+    assert gs.held(slices, issues, set(), True) == [2048]
+    assert gs.held(slices, issues, set(), False) == []
+
+
+def test_the_ranking_output_names_the_held_issue(tmp_path, capsys):
+    """2026-12-23 replayed: #2048 merged a slice today, the week is far over target."""
+    loop = tmp_path / "loop.json"
+    loop.write_text(json.dumps({"rows": [_row(i, "2026-11-17T10:00:00Z", 2048) for i in range(6)]}))
+    gh = SliceGh([_pull(1, "partial/2048-a", "2026-11-19T11:00:00Z")], issues=[_issue(2048, ["growth"])])
+    assert gs.main(["--loop", str(loop), "--measurements", str(tmp_path), "--repo", REPO], gh=gh, now=NOW) == 0
+    doc = json.loads(capsys.readouterr().out)
+    assert doc["held_until_tomorrow"] == [2048] and doc["growth_met"] is True
+    assert doc["slices_merged_today"] == {"2048": [1]}
+
+
+def test_unreadable_slices_are_an_error_not_an_empty_list(tmp_path, capsys):
+    loop = tmp_path / "loop.json"
+    loop.write_text(json.dumps({"rows": []}))
+
+    class Down(SliceGh):
+        def __call__(self, args):
+            if any("/pulls?" in a for a in args):
+                raise RuntimeError("HTTP 502")
+            return super().__call__(args)
+    assert gs.main(["--loop", str(loop), "--measurements", str(tmp_path), "--repo", REPO], gh=Down(), now=NOW) == 1
+    assert "held_until_tomorrow" not in capsys.readouterr().out
+
+
+def test_every_copy_of_started_work_first_carries_the_daily_limit():
+    build = (ROOT / ".claude" / "commands" / "agent-cycle" / "build.md").read_text()
+    prompt = build.split("## Step 2")[1].split('prompt="""')[1].split('""")')[0]
+    assert "STARTED WORK FIRST" in prompt and "held_until_tomorrow" in prompt
+    pm = (ROOT / ".claude" / "agents" / "project-manager.md").read_text()
+    order = pm.split("**The order is: exempt, then started work")[1].split("\n3. ")[0]
+    rule = pm.split("- **Started work ranks first.**")[1].split("\n- ")[0]
+    assert "held_until_tomorrow" in order and "held_until_tomorrow" in rule
+    assert "open PR is still finished" in order
+    assert "slice a day" in (ROOT / "CLAUDE.md").read_text()

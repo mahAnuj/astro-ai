@@ -117,6 +117,9 @@ items. Read BACKLOG.md as a cache, not evidence. Read-only — propose closures,
 STARTED WORK FIRST: an open issue with a merged partial/<n>- PR and no open PR outranks any
 unstarted issue of the same or lower priority -- finish it, or say exactly which item of the
 closed 'cannot do' list in agent-cycle.md Step 4 still blocks it.
+ONE SLICE A DAY (2026-12-24): an issue in growth_split.py's `held_until_tomorrow` already merged a
+slice today and growth is met. Do not rank it for a new slice, started or not; rank the next
+eligible item. An open PR of its own is still finished.
 THE 60/40 GROWTH SPLIT (owner, 2026-11-19): run python3 scripts/growth_split.py first and follow
 'The 60/40 growth split' in your definition -- when must_pick_growth is true the top item is a
 growth issue, unless production is broken. Quote today's split in your answer.
@@ -143,6 +146,12 @@ backlog stayed at about 130 while the loop merged four PRs a day. When the top i
 partial PRs, read what each one said remains. Then do one of two things: **build what remains
 and use `issue/<n>-` with `closes #<n>`**, or, if what remains is entirely on the closed list in
 Step 4, comment that on the issue and move to the next item.
+
+**But one slice a day once growth is met (2026-12-24).** With no limit, #2048 took 22 of 41 build
+runs in three days while the week stood at 81% growth. `growth_split.py` prints
+`held_until_tomorrow`; a cycle starts no new slice of an issue on that list
+(`docs/decisions/2026-12-24-one-slice-a-day.md`). A run given an issue number by the queue is
+finishing a PR, not picking, and is unaffected.
 
 ## Step 2.5 — check what a previous cycle already did, and continue from it
 

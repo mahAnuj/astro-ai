@@ -39,6 +39,17 @@ Days, weeks (Mon-Sun), months and quarters are IST (UTC+5:30), like /admin/ops. 
 choices of work). `must_pick_growth` is `growth < ceil(0.6 * (growth + other + 1))` over TODAY's
 non-exempt cycles: true for a day's first pick, then it holds the running share at or just above 60%.
 
+ONE SLICE A DAY FOR A STARTED ISSUE, ONCE GROWTH IS MET (2026-12-24)
+---------------------------------------------------------------------
+"Started work ranks first" has no limit, so an issue shipped as `partial/<n>-` slices takes the
+lane until its list is empty. Measured 2026-12-21..24: #2048 (2027 festival pages, dates 8 to 12
+months out) took 22 of 41 build runs and 24% of the week's list cost while the week stood at 81%
+growth against the 60% target, and 32 issues opened against 8 closed. So `held_until_tomorrow`
+lists every issue that already merged a slice today (IST), and is empty until growth is met:
+today's share leaves room for an other pick, or the week is at the target on at least
+MIN_WEEK_CYCLES cycles. A held issue starts no NEW slice until the next IST day; its open PR is
+still finished, and an EXEMPT issue is never held.
+
 A goal's progress is `(current - baseline) / (target - baseline)`, clamped to 0..1, so a target
 below its baseline (a position) works the same way. `current` comes from METRICS, read from the
 committed `measurements/` files this run; a goal whose `metric_key` is not in METRICS falls back to
@@ -95,6 +106,10 @@ GROWTH_LABELS = frozenset({GROWTH_LABEL, "seo", "content", "engagement", "fricti
 GOALS_LABEL = "weekly-goals"
 COUNTED_KINDS = ("issue", "ranked")
 DAYS = 14
+#: Counted cycles before the week's share can say "met": Monday's first growth pick is 100%.
+MIN_WEEK_CYCLES = 5
+#: The branch a slice ships from (.claude/commands/agent-cycle/build.md, Step 4).
+SLICE_BRANCH = re.compile(r"^partial/(\d+)-")
 TRUSTED = frozenset({"claude[bot]", "github-actions[bot]", "mahAnuj"})
 JSON_BLOCK = re.compile(r"```json\s*(\{.*?\})\s*```", re.S)
 STATUSES = ("met", "partial", "missed")
@@ -181,6 +196,38 @@ def classify(issue: dict | None, goal_issues: set[int]) -> str:
 
 def must_pick_growth(growth: int, other: int) -> bool:
     return growth < math.ceil(TARGET * (growth + other + 1))
+
+
+def growth_met(today: dict, week: dict) -> bool:
+    """Is there room for other work: today's share allows an other pick, or the week is at target."""
+    g, o = week["growth"], week["other"]
+    return (not must_pick_growth(today["growth"], today["other"])
+            or (g + o >= MIN_WEEK_CYCLES and g / (g + o) >= TARGET))
+
+
+def slices_today(gh: Runner, repo: str, now: datetime) -> dict[int, list[int]]:
+    """{issue: [PRs]} for every `partial/<n>-` slice merged since midnight IST. Read from GitHub,
+    not loop.json, which lags by up to an hour: the pick this rule stops comes minutes after the
+    merge. A PR updated before midnight was not merged after it, so the walk stops there."""
+    midnight = now.astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0)
+    out: dict[int, list[int]] = {}
+    for page in range(1, 6):
+        prs = json.loads(gh(["api", f"repos/{repo}/pulls?state=closed&sort=updated&direction=desc"
+                                    f"&per_page=100&page={page}"]))
+        for p in prs:
+            merged = _ts(p.get("merged_at"))
+            m = SLICE_BRANCH.match((p.get("head") or {}).get("ref") or "")
+            if m and merged and merged >= midnight:
+                out.setdefault(int(m.group(1)), []).append(p["number"])
+        if len(prs) < 100 or (_ts(prs[-1].get("updated_at")) or midnight) < midnight:
+            break
+    return out
+
+
+def held(slices: dict[int, list[int]], issues: dict[int, dict], goal_issues: set[int],
+         met: bool) -> list[int]:
+    """The issues that start no new slice until tomorrow. See the header."""
+    return sorted(n for n in slices if met and classify(issues.get(n), goal_issues) != "exempt")
 
 
 def _share(g: int, o: int) -> float | None:
@@ -640,11 +687,20 @@ def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | Non
         Path(a.out).write_text(json.dumps(doc, indent=1) + "\n")
         print(f"growth split: today {doc['today']}, week {doc['this_week']} -> {a.out}")
         return 0
+    try:
+        slices = slices_today(gh, a.repo, now)
+    except (RuntimeError, ValueError, TypeError, KeyError) as e:
+        print(f"::error::GitHub read failed, today's slices are unknown: {e}")
+        return 1
+    met = growth_met(doc["today"], doc["this_week"])
     lv = doc["goals"].get("levels") or {}
     print(json.dumps({
         "week": doc["week"], "today": doc["today"], "this_week": doc["this_week"],
         "this_month": doc["this_month"],
         "must_pick_growth": doc["must_pick_growth"], "target": TARGET,
+        "growth_met": met,
+        "slices_merged_today": {str(n): prs for n, prs in sorted(slices.items())},
+        "held_until_tomorrow": held(slices, issues, goal_issue_numbers(goals), met),
         "meters": {k: {"progress": m["progress"], "detail": m["detail"]} for k, m in doc["meters"].items()},
         "goals": {k: [{f: g.get(f) for f in ("id", "goal", "metric_key", "target", "issues")}
                       for g in ((v.get("current") or {}).get("goals") or [])] for k, v in lv.items()},
