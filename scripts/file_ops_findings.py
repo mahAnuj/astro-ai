@@ -317,11 +317,14 @@ def carry(gh: Runner, repo: str, findings: list[dict], now: str,
             since = None if unreadable else quiet_since(gh, repo, cur["number"])
             if since and when - since >= CLOSE_AFTER:
                 _, repro = SOURCES[scope]
-                _send(box.post(cur["number"], KIND_COMMENT,
+                o = box.post(cur["number"], KIND_COMMENT,
                                f"{CLEARED}\n{CLOSED}\n**Closed: the `{kind}` alarm has stayed quiet since "
                                f"{since:%Y-%m-%dT%H:%MZ}** ({(when - since).days} days), and it did not fire at {now}. "
                                f"Check it: `{repro}` -> no finding of kind `{kind}`. If it fires again, a new "
-                               f"issue is filed."), stats, "closed")
+                               f"issue is filed.")
+                _send(o, stats, "closed")
+                if o.outcome == "capped":
+                    continue               # the dates were not posted, so it waits a run
                 gh(["api", "-X", "PATCH", f"repos/{repo}/issues/{cur['number']}",
                     "-f", "state=closed", "-f", "state_reason=completed"])
             continue

@@ -169,6 +169,12 @@ def test_a_comment_can_link_the_pr_only_if_it_predates_the_run(tmp_path):
     assert run(planted, verdict(pr=12), tmp_path=tmp_path) == 0 and planted.closed == []
 
 
+def test_no_close_without_its_evidence_on_the_issue(monkeypatch, tmp_path):
+    monkeypatch.setitem(fi.outbox.KINDS, fi.KIND, {"cap": 0, "window_days": 30, "dedupe": "window"})
+    gh = Gh()
+    assert run(gh, verdict(), tmp_path=tmp_path) == 0 and gh.posted == [] and gh.closed == []
+
+
 def test_a_keep_says_what_remains_and_closes_nothing(tmp_path):
     gh = Gh()
     assert run(gh, {"issue": 5, "verdict": "keep", "why": "waits on a Hindi reader"}, tmp_path=tmp_path) == 0

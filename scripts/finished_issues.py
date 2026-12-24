@@ -269,7 +269,10 @@ def apply(repo: Repo, verdicts: list[dict], live: str, before: datetime,
                 print(f"#{n}: NOT closed -- {why}")
                 stats["refused"].append(n)
                 continue
-            _posted(box.post(n, KIND, closing_comment(v, live)))
+            if not _posted(box.post(n, KIND, closing_comment(v, live))):
+                print(f"#{n}: NOT closed -- its evidence was not posted (daily cap)")
+                stats["refused"].append(n)
+                continue
             repo.gh(["api", "-X", "PATCH", f"repos/{repo.name}/issues/{n}",
                      "-f", "state=closed", "-f", "state_reason=completed"])
             print(f"#{n}: closed on PR #{v['pr']}")
@@ -284,9 +287,12 @@ def apply(repo: Repo, verdicts: list[dict], live: str, before: datetime,
     return stats
 
 
-def _posted(o: "outbox.Outcome") -> None:
+def _posted(o: "outbox.Outcome") -> bool:
+    """Is the text on the issue? A deduped one already is: an earlier run posted it and its
+    close failed. A capped one is not."""
     if o.outcome == "failed":
         raise RuntimeError(f"comment on {o.target} failed: {o.error}")
+    return o.outcome != "capped"
 
 
 def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | None = None,
