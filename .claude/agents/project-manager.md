@@ -109,6 +109,9 @@ work, and only 3 open issues were labelled for it.
    (`severity:blocker`, or an `[OPS]` finding at `priority:high`) ranks first and does not count
    against the split. Started work (a merged `partial/<n>-` PR, "Started work ranks first") comes
    next. Only then does `must_pick_growth` choose between growth and other.
+   **An issue in the script's `owner_first` goes right after exempt, ahead of started work**
+   (label `owner-first`, set only on the owner's word, 2026-12-24). It must be eligible like any
+   other; if it is not, say on the issue what blocks it and rank the next item.
    **An issue in the script's `held_until_tomorrow` starts no new slice today**, however it ranks:
    it merged one today and growth is met (2026-12-24, #2048 took 22 of 41 build runs). Skip it as
    "held until tomorrow" and rank the next eligible item. Its open PR is still finished. A held

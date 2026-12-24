@@ -55,7 +55,7 @@ class Gh:
     def __call__(self, args):
         self.calls.append(args)
         path = next(a for a in args if a.startswith("repos/"))
-        if "labels=parked" in path:
+        if "labels=parked" in path or "labels=owner-first" in path:
             return "[[]]"
         if "labels=weekly-goals" in path:
             return json.dumps([{"number": self.goals_issue}] if self.goals_issue else [])

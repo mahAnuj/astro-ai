@@ -27,4 +27,10 @@ MUTATIONS = [
     ("parked: growth_split offers a parked issue as the growth pick", "scripts/growth_split.py",
      'if n not in parked][:30]', "][:30]",
      "test_the_ranking_output_names_the_parked_issues_and_offers_none_as_growth"),
+    ("owner-first: a parked issue is still named as the first pick", "scripts/growth_split.py",
+     "[n for n in first if n not in parked]", "first",
+     "test_the_owners_first_pick_is_named_unless_it_is_parked"),
+    ("owner-first: the prompt the cycle sends drops it", ".claude/commands/agent-cycle/build.md",
+     "OWNER FIRST (2026-12-24): an eligible issue", "NOTE (2026-12-24): an eligible issue",
+     "test_the_ranking_prompt_and_definition_carry_the_rule"),
 ]

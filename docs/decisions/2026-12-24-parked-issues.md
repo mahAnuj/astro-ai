@@ -19,6 +19,9 @@ a comment bringing one back, the owner answered *"Yes, do both"*.
   No other account's comment counts, nor one signed by a Claude Code session, which posts as him.
 - It stays open. An open PR of its own is finished, and shipped work still closes it.
 - Only the owner decides what is parked. No script or agent adds the label.
+- `owner-first` is its opposite, for the second half of the same answer (the Hindi rashifal page
+  goes first). `growth_split.py` prints `owner_first`, and an eligible issue there is ranked right
+  after production breakage. Without it, a started issue or a goal's issue would come first.
 
 **Rejected:**
 - *Close them as "not planned".* That loses the list, and he said to close nothing.

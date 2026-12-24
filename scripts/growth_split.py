@@ -52,7 +52,8 @@ still finished, and an EXEMPT issue is never held.
 
 An issue labelled `parked` was set aside by the owner (scripts/parked_issues.py). It is left out of
 `open_growth_issues`, listed under `parked`, and not ranked until he comments on it or the label
-comes off.
+comes off. One labelled `owner-first` is listed under `owner_first` and ranked right after an EXEMPT
+issue, ahead of started work and the split, as long as it is eligible.
 
 A goal's progress is `(current - baseline) / (target - baseline)`, clamped to 0..1, so a target
 below its baseline (a position) works the same way. `current` comes from METRICS, read from the
@@ -696,6 +697,7 @@ def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | Non
         slices = slices_today(gh, a.repo, now)
         parked, back = parked_issues.split(
             gh, a.repo, parked_issues.open_issues(gh, a.repo, parked_issues.LABEL))
+        first = sorted(i["number"] for i in parked_issues.open_issues(gh, a.repo, parked_issues.FIRST_LABEL))
     except (RuntimeError, ValueError, TypeError, KeyError) as e:
         print(f"::error::GitHub read failed, today's slices or the parked issues are unknown: {e}")
         return 1
@@ -716,6 +718,7 @@ def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | Non
         "goals_issue": doc["goals"].get("issue"),
         "metric_keys": list(METRIC_KEYS),
         "open_growth_issues": [n for n in doc["open_growth"] if n not in parked][:30],
+        "owner_first": [n for n in first if n not in parked],
         "parked": sorted(parked),
         "back_from_parked": sorted(back),
     }, indent=1))

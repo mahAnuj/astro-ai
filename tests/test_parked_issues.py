@@ -56,7 +56,8 @@ class Gh:
             return json.dumps([[{"event": "labeled", "label": {"name": "bug"}, "created_at": "2027-01-01T00:00:00Z"},
                                 {"event": "labeled", "label": {"name": "parked"}, "created_at": PUT_ON}]])
         if "?state=open" in path:
-            rows = [i for i in self.issues if "labels=parked" not in path or "parked" in pk.names(i)]
+            want = path.partition("labels=")[2].partition("&")[0]
+            rows = [i for i in self.issues if not want or want in pk.names(i)]
             return json.dumps([rows] if "--slurp" in args else rows)
         return json.dumps(next(i for i in self.issues if path.endswith(f"/issues/{i['number']}")))
 
@@ -125,17 +126,20 @@ def test_the_evidence_retrofit_spends_nothing_on_a_parked_issue():
     assert [r["number"] for r in eb.failing(gh, R)] == [1]
 
 
+class Split(Gh):
+    """The same, plus the reads growth_split.py makes."""
+
+    def __call__(self, args):
+        path = next(a for a in args if a.startswith("repos/"))
+        if "labels=weekly-goals" in path or "/pulls?" in path:
+            return "[]"
+        if "issues?state=all" in path:
+            return "\n".join(json.dumps({**i, "labels": [x["name"] for x in i["labels"]]}) for i in self.issues)
+        return super().__call__(args)
+
+
 def test_the_ranking_output_names_the_parked_issues_and_offers_none_as_growth(tmp_path, capsys):
     both = [issue(5, "growth"), issue(6, "growth", "parked"), issue(8, "growth", "parked")]
-
-    class Split(Gh):
-        def __call__(self, args):
-            path = next(a for a in args if a.startswith("repos/"))
-            if "labels=weekly-goals" in path or "/pulls?" in path:
-                return "[]"
-            if "issues?state=all" in path:
-                return "\n".join(json.dumps({**i, "labels": [x["name"] for x in i["labels"]]}) for i in self.issues)
-            return super().__call__(args)
     loop = tmp_path / "loop.json"
     loop.write_text('{"rows": []}')
     now = datetime(2026, 12, 25, 12, 0, tzinfo=timezone.utc)
@@ -146,10 +150,20 @@ def test_the_ranking_output_names_the_parked_issues_and_offers_none_as_growth(tm
     assert doc["open_growth_issues"] == [5, 8]
 
 
+def test_the_owners_first_pick_is_named_unless_it_is_parked(tmp_path, capsys):
+    loop = tmp_path / "loop.json"
+    loop.write_text('{"rows": []}')
+    gh = Split([issue(9, "growth"), issue(4, "owner-first"), issue(5, "owner-first", "parked")])
+    assert gs.main(["--loop", str(loop), "--measurements", str(tmp_path), "--repo", R], gh=gh,
+                   now=datetime(2026, 12, 25, 12, 0, tzinfo=timezone.utc)) == 0
+    assert json.loads(capsys.readouterr().out)["owner_first"] == [4]
+
+
 def test_the_ranking_prompt_and_definition_carry_the_rule():
     build = (ROOT / ".claude" / "commands" / "agent-cycle" / "build.md").read_text()
     prompt = build.split("## Step 2")[1].split('prompt="""')[1].split('""")')[0]
     assert "never rank an issue in growth_split.py's `parked`" in prompt
     assert "Exit 3 means the issue is parked" in build.split("## Step 1")[1].split("## Step 2")[0]
     pm = (ROOT / ".claude" / "agents" / "project-manager.md").read_text()
+    assert "OWNER FIRST" in prompt and "`owner_first` goes right after exempt" in pm
     assert "python3 scripts/parked_issues.py active" in pm and "gh issue list --state open --limit 100" not in pm
