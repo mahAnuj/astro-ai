@@ -15,6 +15,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 _spec = importlib.util.spec_from_file_location("liveness", ROOT / "scripts" / "liveness.py")
@@ -53,6 +55,10 @@ class Api:
         self.merge_runs_error: str | Exception | None = None  # make the agent-merge runs read fail
         self._id = 0
         self.old_runs: list[dict] = []       # gate runs older than the shared page
+        self.posts: list[tuple[int, str]] = []   # comments written (#2127)
+        self.post_error = ""                 # a POST whose body holds this text fails
+        self.reruns: list[list[str]] = []    # `gh run rerun ...` calls (#770)
+        self.rerun_error: str | Exception | None = None
 
     def entry(self, kind, target, *, state="", on, head="", age=8.0, note=""):
         self._id += 1
@@ -79,6 +85,23 @@ class Api:
             if self.dispatch_error:
                 raise _err(self.dispatch_error)
             self.dispatches.append(args)
+            return ""
+        if args[:2] == ["run", "rerun"]:
+            if self.rerun_error:
+                raise _err(self.rerun_error)
+            self.reruns.append(args)
+            return ""
+        if args[:3] == ["api", "-X", "POST"]:
+            if self.post_error and self.post_error in args[5]:
+                raise RuntimeError("post refused")
+            n = int(args[3].split("/issues/")[1].split("/")[0])
+            body = args[5].removeprefix("body=")
+            self.posts.append((n, body))
+            self._id += 1
+            when = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
+            self.comments.setdefault(n, []).append({"body": body, "created_at": when, "login": cq.WRITER})
+            self.queue.append({"id": self._id, "body": body, "created_at": when, "updated_at": when,
+                               "login": cq.WRITER, "issue_url": f"https://api.github.com/repos/{REPO}/issues/{n}"})
             return ""
         if args[0] == "api" and "/actions/workflows/agent-merge.yml/" in args[1] and self.merge_runs_error:
             raise _err(self.merge_runs_error)
@@ -558,3 +581,124 @@ def test_a_claude_bot_PASS_alone_is_not_merge_ready():
     api.gate("pr-gates.yml", H, "success")
     api.say(1, f"QA: PASS — verified at `{H}`", login="claude[bot]", age=20)
     assert "ready-unmerged" not in kinds(api)
+
+
+# ------------------------------- the independent round nobody else will queue (#2127)
+
+ROUND = f"qa-on-green: independent round at {H}"
+
+
+def _unjudged(num=2113, *, green_age=3.0, labels=("qa-pass",), writer_pass=True):
+    api = Api()
+    api.pr(num, labels=labels)
+    api.gate("pr-gates.yml", H, "success", age=green_age)
+    if writer_pass:
+        api.say(num, f"QA: PASS — verified at `{H}`", login="claude[bot]", age=4)
+    return api
+
+
+def _rounds(api):
+    return [n for n, body in api.posts if f"kind=pr target={n} by=liveness head={H}" in body]
+
+
+def test_a_green_qa_pass_PR_with_only_the_writers_PASS_gets_one_independent_round(monkeypatch, tmp_path):
+    """The writer cycle's own PASS is `claude[bot]`'s and agent-merge refuses it; with no
+    push, no gates run follows and qa-on-green never fires again."""
+    api = _unjudged()
+    code, _ = _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert code == 0 and _rounds(api) == [2113]
+    assert [b.split("\n")[0] for n, b in api.posts][1:] == [ROUND]
+
+
+def test_the_independent_round_is_queued_once_per_head(monkeypatch, tmp_path):
+    api = _unjudged()
+    for _ in range(3):
+        _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert _rounds(api) == [2113] and len(api.posts) == 2
+
+
+@pytest.mark.parametrize("why,build", [
+    ("qa-on-green already queued it", lambda a: a.say(2113, ROUND, login="github-actions[bot]", age=2)),
+    ("the publisher's PASS names the head",
+     lambda a: a.say(2113, f"QA: PASS — verified at `{H}`", login="shubhagya-publisher[bot]", age=2)),
+])
+def test_no_round_when_one_was_queued_or_an_accepted_PASS_exists(monkeypatch, tmp_path, why, build):
+    api = _unjudged()
+    build(api)
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert api.posts == [], why
+
+
+def test_an_outsider_cannot_block_the_round_with_the_marker(monkeypatch, tmp_path):
+    api = _unjudged()
+    api.say(2113, ROUND, login="stranger", age=2)
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert _rounds(api) == [2113]
+
+
+@pytest.mark.parametrize("kw", [
+    dict(green_age=0.5),                                   # qa-on-green's hour is not up
+    dict(labels=("qa-pass", "needs-human-review")),        # held: chief's to judge
+    dict(labels=("qa-pass", "qa-fail")),
+    dict(labels=()),
+])
+def test_no_round_for_a_fresh_held_failed_or_unlabelled_PR(monkeypatch, tmp_path, kw):
+    api = _unjudged(**kw)
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert api.posts == []
+
+
+def test_a_round_that_could_not_be_queued_leaves_no_marker(monkeypatch, tmp_path, capsys):
+    """The marker alone would read as "already had its round" for good."""
+    api = _unjudged()
+    api.post_error = cq.MARK
+    code, _ = _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert code == 0 and api.posts == []
+    assert "could not queue the independent round for PR #2113" in capsys.readouterr().out
+
+
+# ------------------------------------- a ruled test-count drop re-runs the gate (#770)
+
+def _ruled(*, ruling_age=1.0, red_age=5.0, login="claude[bot]", body=f"test-count-drop-ruled at {H}"):
+    api = Api()
+    api.pr(747)
+    api.gate("pr-gates.yml", H, "failure", age=red_age)
+    api.say(747, body, login=login, age=ruling_age)
+    return api
+
+
+def test_a_ruling_after_the_red_gates_reruns_them_once(monkeypatch, tmp_path):
+    """PR #747: ruled 10:05Z, still red at 14:00Z, because a comment starts no run."""
+    api = _ruled()
+    code, _ = _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert api.reruns == [["run", "rerun", "1", "--repo", REPO, "--failed"]]
+    assert code == 0, "a PR just re-run is not also reported as red with no fix"
+    # The re-run failed for another reason: its attempt began after the ruling.
+    api.runs["pr-gates.yml"][0]["run_started_at"] = ago(0.5)
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert len(api.reruns) == 1
+
+
+@pytest.mark.parametrize("kw", [
+    dict(ruling_age=7.0),                                       # the gate already read it
+    dict(login="stranger"),
+    dict(body=f"test-count-drop-ruled at {OLD}"),               # another head
+    dict(body=f"> test-count-drop-ruled at {H}"),               # a quotation
+])
+def test_an_old_foreign_or_quoted_ruling_reruns_nothing(monkeypatch, tmp_path, kw):
+    api = _ruled(**kw)
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert api.reruns == []
+
+
+def test_a_failed_rerun_warns_and_does_not_fail_the_check(monkeypatch, tmp_path, capsys):
+    api = _ruled()
+    api.rerun_error = "HTTP 403"
+    code, _ = _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert code == 0 and "could not re-run PR gates 1 for PR #747" in capsys.readouterr().out
+
+
+def test_neither_new_write_happens_outside_the_hourly_run(monkeypatch, tmp_path):
+    for api in (_unjudged(), _ruled()):
+        _run(api, tmp_path, monkeypatch)
+        assert api.posts == [] and api.reruns == []

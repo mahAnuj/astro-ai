@@ -294,10 +294,14 @@ def _target_fragment() -> str:
     return "\n".join(lines[start:end + 1])
 
 
-def _target_for(branch: str, num: str = "999") -> str:
-    """What the dispatch would actually aim at, by executing the workflow."""
-    script = f'HEAD_BRANCH="$1"\nnum="$2"\n{_target_fragment()}\nprintf "%s" "$target"'
-    p = subprocess.run(["bash", "-c", script, "bash", branch, num],
+def _target_for(branch: str, num: str = "999", state: str = "open") -> str:
+    """What the dispatch would actually aim at, by executing the workflow. `gh` answers
+    with the issue's `state` (#657), or fails when it is "unreadable". Run under `-e`,
+    as Actions does, so a failed read must not end the step."""
+    script = ('set -euo pipefail\nHEAD_BRANCH="$1"\nnum="$2"\nSTATE="$3"\nGH_REPO=o/r\nrefix=false\n'
+              'gh() { [ "$STATE" = unreadable ] && return 1; printf "%s\\n" "$STATE"; }\n'
+              f'{_target_fragment()}\nprintf "%s" "$target"')
+    p = subprocess.run(["bash", "-c", script, "bash", branch, num, state],
                        capture_output=True, text=True,
                        env={"PATH": "/usr/bin:/bin"})
     assert p.returncode == 0, p.stderr
@@ -314,6 +318,15 @@ def test_a_numbered_branch_still_aims_at_its_issue(branch, issue):
     issue and can finish work that is not built yet. The PR fallback only ever
     buys a verdict."""
     assert _target_for(branch) == f"issue={issue}"
+
+
+@pytest.mark.parametrize("state", ["closed", "pull", "unreadable"])
+def test_a_branch_naming_a_closed_issue_aims_at_the_pr(state):
+    """#657: PR #636's branch names #610, closed at 03:09Z on 2026-11-01. Three rounds
+    were aimed at #610, each refused by the carrier with the per-head marker already
+    spent, so the green PR had no verdict in 14h and nothing left to try. A number that
+    turns out to be a pull request, or cannot be read, is refused the same way."""
+    assert _target_for("fix/610-relaxation-gate-permissions", "636", state) == "pr=636"
 
 
 @pytest.mark.parametrize("branch", [
