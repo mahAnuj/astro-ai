@@ -15,6 +15,7 @@ Moved verbatim from ``main.py``; only the decorator prefix changed
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 import time as _time
@@ -29,8 +30,8 @@ from astro_ai.chart import (compute_chart, compute_panchang,
                             RASHIFAL_REFERENCE_PLACE, rashifal_day_moment,
                             reading_today,
                             area_ratings_for_rashi, remedy_for_rashi)
-from astro_ai.llm import parse_sectioned_reading
-from astro_ai.rashifal_derive import derive_single_reading
+from astro_ai.llm import RASHI_CANONICAL_SLUGS, parse_sectioned_reading
+from astro_ai.rashifal_derive import derive_all_readings, derive_single_reading
 from astro_ai import providers as llm_providers
 from astro_ai.providers import AllProvidersExhausted
 from astro_ai.routes.deps import (
@@ -136,12 +137,33 @@ async def rashifal(request: Request) -> HTMLResponse:
     """
     lang = _lang(request)
     today_iso = reading_today().isoformat()
+    # The day's readings are put IN the HTML (#2163), read from the combined text
+    # the nightly job already stored: no LLM on any path here, so a missing day
+    # is the cards alone with a 200, exactly as before. In a thread because a
+    # cold instance does one GCS GET, and this is the single event loop (#144).
+    stored = await asyncio.to_thread(derive_all_readings, lang, today_iso)
+    prefix = _lang_prefix(lang, request.url.path)
+    readings = []
+    for idx, slug in enumerate(RASHI_CANONICAL_SLUGS):
+        body = stored.get(idx)
+        if not body:
+            continue                    # skipped, never filled from another sign
+        opening, _, rest = body.strip().partition("\n\n")
+        readings.append({
+            "slug": slug,
+            # The localised sign name; the template wraps it in the heading text.
+            "heading": t(lang, f"rashi_name_{slug}"),
+            "opening": opening.strip(),
+            "rest": rest.strip(),
+            "href": f"{prefix}/rashifal/{slug}",
+        })
     return _no_cdn_cache(templates.TemplateResponse(
         request, "rashifal_grid.html",
         {
             "lang": lang,
             "today_date": today_iso,
             "today_pretty": _pretty_date(today_iso, lang),
+            "readings": readings,
             # The reading names Rahu Kaal and Abhijit but never clocks them,
             # because one national text cannot. This is where the reader's own
             # computed times come from. Cached per (day, city); no new compute.

@@ -99,35 +99,45 @@ def sections_by_rashi(text: str) -> dict[int, str]:
     return {i: bodies[0] for i, bodies in hits.items() if len(bodies) == 1}
 
 
-def derive_single_reading(idx: int, lang: str, today_iso: str) -> str | None:
-    """One rashi's reading cut from today's combined text, or None. Never raises.
+def _combined_text(lang: str, today_iso: str) -> str | None:
+    """The day's combined reading text, or None. Raises only what its readers raise.
 
     Read order: this instance's tier-0 file, then the GCS blob (negative misses
     bounded by `_durable_get`'s 30s dict). SQLite is skipped on purpose — it is
-    per-instance /tmp and the warm job fills the other two.
+    per-instance /tmp and the warm job fills the other two. Shared by the single
+    and the all-signs readers so the "gate before caching a GCS blob" rule below
+    lives once.
     """
+    text: str | None = None
+    from_gcs = False
+    hit = daily_cache.get("rashifal", lang, today_iso)
+    if hit is not None and isinstance(hit.get("text"), str) and hit["text"].strip():
+        text = hit["text"]
+    else:
+        text = _durable_get(combined_keys(lang, today_iso)[1])
+        from_gcs = text is not None
+    if not text:
+        return None
+
+    if from_gcs:
+        # Gate BEFORE caching, and refuse to derive from a failing blob.
+        # `_daily_rashifal_text` returns a tier-0 hit with no quality check,
+        # so a corrupt blob written here would be emailed by the 07:00 blast.
+        ok, reason = llm_providers.passes_quality(text, "rashifal")
+        if not ok:
+            log.warning("rashifal derive: GCS blob for %s fails the gate (%s)", lang, reason)
+            return None
+        daily_cache.put("rashifal", lang,
+                        {"text": text, "lang": lang, "date_iso": today_iso}, today_iso)
+    return text
+
+
+def derive_single_reading(idx: int, lang: str, today_iso: str) -> str | None:
+    """One rashi's reading cut from today's combined text, or None. Never raises."""
     try:
-        text: str | None = None
-        from_gcs = False
-        hit = daily_cache.get("rashifal", lang, today_iso)
-        if hit is not None and isinstance(hit.get("text"), str) and hit["text"].strip():
-            text = hit["text"]
-        else:
-            text = _durable_get(combined_keys(lang, today_iso)[1])
-            from_gcs = text is not None
+        text = _combined_text(lang, today_iso)
         if not text:
             return None
-
-        if from_gcs:
-            # Gate BEFORE caching, and refuse to derive from a failing blob.
-            # `_daily_rashifal_text` returns a tier-0 hit with no quality check,
-            # so a corrupt blob written here would be emailed by the 07:00 blast.
-            ok, reason = llm_providers.passes_quality(text, "rashifal")
-            if not ok:
-                log.warning("rashifal derive: GCS blob for %s fails the gate (%s)", lang, reason)
-                return None
-            daily_cache.put("rashifal", lang,
-                            {"text": text, "lang": lang, "date_iso": today_iso}, today_iso)
 
         body = sections_by_rashi(text).get(idx)
         if body is None:
@@ -142,3 +152,29 @@ def derive_single_reading(idx: int, lang: str, today_iso: str) -> str | None:
     except Exception:  # noqa: BLE001 — a derive failure is a miss, never a 500
         log.warning("rashifal derive failed for idx=%s lang=%s (swallowed)", idx, lang, exc_info=True)
         return None
+
+
+def derive_all_readings(lang: str, today_iso: str) -> dict[int, str]:
+    """{rashi index: reading} for every rashi whose section is present and passes
+    the single route's gate; `{}` when the day's text is missing. Never raises (#2163).
+
+    The grid page (`/rashifal`, `/hi/rashifal`) puts the day's readings in its HTML.
+    One read and one parse here, not twelve `derive_single_reading` calls. Same
+    gates, same read-only contract: no LLM, and a sign with no usable section is
+    left out, never filled from another sign.
+    """
+    try:
+        text = _combined_text(lang, today_iso)
+        if not text:
+            return {}
+        out: dict[int, str] = {}
+        for idx, body in sections_by_rashi(text).items():
+            ok, reason = llm_providers.passes_quality(body, "rashifal_single")
+            if not ok:
+                log.warning("rashifal derive: section %d/%s fails the gate (%s)", idx, lang, reason)
+                continue
+            out[idx] = body
+        return out
+    except Exception:  # noqa: BLE001 — a derive failure is a miss, never a 500
+        log.warning("rashifal derive_all failed for lang=%s (swallowed)", lang, exc_info=True)
+        return {}

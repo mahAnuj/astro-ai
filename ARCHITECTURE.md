@@ -157,7 +157,9 @@ src/astro_ai/
   llm.py           1,566  prompt assembly, rashifal fan-out (re-measured 2026-11-06)
   knowledge_lookup.py 206  chart-keyed read of knowledge/remedies.md §5.1 + §7.1 for the natal REMEDY RULES
                         block; the first runtime read of knowledge/ (#399)
-  rashifal_derive.py 144  /rashifal/{rashi} reading cut from the cached combined text (#268)
+  rashifal_derive.py 180  /rashifal/{rashi} reading cut from the cached combined text (#268); the grid
+                        `/rashifal` and `/hi/rashifal` read the same text once via `derive_all_readings` (tier 0, then GCS
+                        with the 30s miss memo) and put the 12 readings in the HTML, never calling the LLM (#2163)
   reading_quality.py 148  deterministic verdict on a fresh natal reading vs natal.txt's own bans; log-only, recorded
                         as q_* on the form_kundli event, or on a `natal_snapshot_verdict` event for a
                         snapshot-route generation (#967), and as one QUALITY line on the `kundli_generated`

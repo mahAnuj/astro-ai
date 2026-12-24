@@ -9,8 +9,8 @@ MUTATIONS = [
 
     ("#794: the /rashifal grid dates the page by the server's UTC date",
      "src/astro_ai/routes/rashifal.py",
-     "    lang = _lang(request)\n    today_iso = reading_today().isoformat()\n    return _no_cdn_cache(",
-     "    lang = _lang(request)\n    today_iso = __import__(\"datetime\").date.today().isoformat()\n    return _no_cdn_cache(",
+     "    lang = _lang(request)\n    today_iso = reading_today().isoformat()\n    # The day's readings",
+     "    lang = _lang(request)\n    today_iso = __import__(\"datetime\").date.today().isoformat()\n    # The day's readings",
      "test_the_rashifal_grid_names_the_ist_day"),
 
     ("#794: /rashifal/{rashi} reads and writes the daily cache under the UTC date",
