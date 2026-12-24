@@ -3,28 +3,28 @@
   "property": "543505751",
   "mode": "journeys",
   "window": [
-    "2026-11-23",
-    "2026-12-20"
+    "2026-11-24",
+    "2026-12-21"
   ],
   "dimensions": [
     "landingPage",
     "eventName"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "row_count": 138,
+  "row_count": 130,
   "truncated": false,
   "landing_count": 52,
   "event_totals": {
-    "tool_submitted": 257,
-    "kundli_generated": 66,
-    "matching_completed": 6,
+    "tool_submitted": 239,
+    "kundli_generated": 65,
+    "matching_completed": 4,
     "numerology_completed": 7,
-    "muhurat_searched": 53,
+    "muhurat_searched": 48,
     "dosha_check_completed": 5,
-    "ask_answered": 112,
+    "ask_answered": 103,
     "subscribe_completed": 1,
-    "cta_click": 36,
-    "scroll": 245
+    "cta_click": 34,
+    "scroll": 239
   },
   "events": {
     "tool_submitted": {
@@ -73,37 +73,37 @@
       "landing": "/",
       "event": "tool_submitted",
       "sessions": 37,
-      "event_count": 108
+      "event_count": 104
     },
     {
       "landing": "/",
       "event": "ask_answered",
-      "sessions": 25,
-      "event_count": 66
-    },
-    {
-      "landing": "/muhurat/griha-pravesh",
-      "event": "tool_submitted",
-      "sessions": 26,
-      "event_count": 45
-    },
-    {
-      "landing": "/muhurat/griha-pravesh",
-      "event": "muhurat_searched",
-      "sessions": 26,
-      "event_count": 44
+      "sessions": 24,
+      "event_count": 63
     },
     {
       "landing": "/",
       "event": "scroll",
-      "sessions": 34,
-      "event_count": 41
+      "sessions": 33,
+      "event_count": 40
+    },
+    {
+      "landing": "/muhurat/griha-pravesh",
+      "event": "tool_submitted",
+      "sessions": 25,
+      "event_count": 40
+    },
+    {
+      "landing": "/muhurat/griha-pravesh",
+      "event": "muhurat_searched",
+      "sessions": 25,
+      "event_count": 39
     },
     {
       "landing": "/",
       "event": "kundli_generated",
-      "sessions": 26,
-      "event_count": 35
+      "sessions": 27,
+      "event_count": 36
     },
     {
       "landing": "/learn/7th-lord-placement-marriage-guide",
@@ -114,8 +114,8 @@
     {
       "landing": "/muhurat/griha-pravesh",
       "event": "scroll",
-      "sessions": 21,
-      "event_count": 22
+      "sessions": 20,
+      "event_count": 21
     },
     {
       "landing": "/learn/career-during-sade-sati",
@@ -172,27 +172,21 @@
       "event_count": 7
     },
     {
-      "landing": "/learn/debilitated-sun-career",
-      "event": "scroll",
-      "sessions": 5,
-      "event_count": 7
-    },
-    {
       "landing": "/learn/jupiter-in-10th-house-career",
       "event": "scroll",
       "sessions": 6,
       "event_count": 7
     },
     {
-      "landing": "/learn/name-numerology-explained",
-      "event": "cta_click",
-      "sessions": 1,
+      "landing": "/learn/debilitated-sun-career",
+      "event": "scroll",
+      "sessions": 4,
       "event_count": 6
     },
     {
-      "landing": "/learn/panch-mahapurush-yoga",
-      "event": "tool_submitted",
-      "sessions": 2,
+      "landing": "/learn/name-numerology-explained",
+      "event": "cta_click",
+      "sessions": 1,
       "event_count": 6
     },
     {
@@ -214,12 +208,6 @@
       "event_count": 6
     },
     {
-      "landing": "/ask",
-      "event": "scroll",
-      "sessions": 4,
-      "event_count": 5
-    },
-    {
       "landing": "/kundli",
       "event": "scroll",
       "sessions": 4,
@@ -235,12 +223,6 @@
       "landing": "/learn/chronic-health-issues-kundli",
       "event": "kundli_generated",
       "sessions": 4,
-      "event_count": 5
-    },
-    {
-      "landing": "/learn/krittika-nakshatra",
-      "event": "tool_submitted",
-      "sessions": 1,
       "event_count": 5
     },
     {
@@ -298,7 +280,13 @@
       "event_count": 5
     },
     {
-      "landing": "(not set)",
+      "landing": "/ask",
+      "event": "scroll",
+      "sessions": 3,
+      "event_count": 4
+    },
+    {
+      "landing": "/hi/rashifal",
       "event": "scroll",
       "sessions": 4,
       "event_count": 4
@@ -335,14 +323,8 @@
     },
     {
       "landing": "/learn/panch-mahapurush-yoga",
-      "event": "ask_answered",
-      "sessions": 2,
-      "event_count": 4
-    },
-    {
-      "landing": "/learn/panch-mahapurush-yoga",
-      "event": "scroll",
-      "sessions": 3,
+      "event": "tool_submitted",
+      "sessions": 1,
       "event_count": 4
     },
     {
@@ -394,13 +376,7 @@
       "event_count": 4
     },
     {
-      "landing": "/",
-      "event": "matching_completed",
-      "sessions": 3,
-      "event_count": 3
-    },
-    {
-      "landing": "/hi/rashifal",
+      "landing": "(not set)",
       "event": "scroll",
       "sessions": 3,
       "event_count": 3
@@ -424,15 +400,21 @@
       "event_count": 3
     },
     {
-      "landing": "/learn/krittika-nakshatra",
+      "landing": "/learn/mars-remedies",
       "event": "ask_answered",
       "sessions": 1,
       "event_count": 3
     },
     {
-      "landing": "/learn/mars-remedies",
+      "landing": "/learn/panch-mahapurush-yoga",
       "event": "ask_answered",
       "sessions": 1,
+      "event_count": 3
+    },
+    {
+      "landing": "/learn/panch-mahapurush-yoga",
+      "event": "scroll",
+      "sessions": 2,
       "event_count": 3
     },
     {
@@ -478,15 +460,9 @@
       "event_count": 3
     },
     {
-      "landing": "/ask",
-      "event": "ask_answered",
-      "sessions": 1,
-      "event_count": 2
-    },
-    {
-      "landing": "/ask",
-      "event": "tool_submitted",
-      "sessions": 1,
+      "landing": "/",
+      "event": "matching_completed",
+      "sessions": 2,
       "event_count": 2
     },
     {
@@ -526,12 +502,6 @@
       "event_count": 2
     },
     {
-      "landing": "/learn/magha-nakshatra",
-      "event": "scroll",
-      "sessions": 2,
-      "event_count": 2
-    },
-    {
       "landing": "/learn/manglik-dosh",
       "event": "cta_click",
       "sessions": 2,
@@ -559,12 +529,6 @@
       "landing": "/learn/name-numerology-explained",
       "event": "numerology_completed",
       "sessions": 1,
-      "event_count": 2
-    },
-    {
-      "landing": "/learn/panch-mahapurush-yoga",
-      "event": "kundli_generated",
-      "sessions": 2,
       "event_count": 2
     },
     {
@@ -664,30 +628,6 @@
       "event_count": 1
     },
     {
-      "landing": "/learn/krittika-nakshatra",
-      "event": "cta_click",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
-      "landing": "/learn/krittika-nakshatra",
-      "event": "kundli_generated",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
-      "landing": "/learn/krittika-nakshatra",
-      "event": "matching_completed",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
-      "landing": "/learn/krittika-nakshatra",
-      "event": "scroll",
-      "sessions": 1,
-      "event_count": 1
-    },
-    {
       "landing": "/learn/kundali-matching-ashtakoot-guna-milan",
       "event": "kundli_generated",
       "sessions": 1,
@@ -714,6 +654,12 @@
     {
       "landing": "/learn/magha-nakshatra",
       "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/magha-nakshatra",
+      "event": "scroll",
       "sessions": 1,
       "event_count": 1
     },
@@ -779,7 +725,7 @@
     },
     {
       "landing": "/learn/panch-mahapurush-yoga",
-      "event": "cta_click",
+      "event": "kundli_generated",
       "sessions": 1,
       "event_count": 1
     },
@@ -828,6 +774,12 @@
     {
       "landing": "/learn/sade-sati",
       "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/swati-nakshatra",
+      "event": "scroll",
       "sessions": 1,
       "event_count": 1
     },

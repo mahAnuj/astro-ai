@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T22:35:00Z",
+ "generated_at": "2026-12-24T01:45:38Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -256,6 +256,15 @@
     "themes": [
      "grounding"
     ]
+   },
+   {
+    "number": 2136,
+    "at": "2026-12-24T00:04:07Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2136#issuecomment-8013899042",
+    "summary": "QA: FAIL \u2014 verified at `ad062c1a167723bdf9b967769e117e6b384fa495` UNVERIFIABLE, not wrong. Executed: git diff (pure 10-line append to vedic_reference.md, no existing line moves, as claimed); verify_rule_citations PASS; pre_qa_check PASS (33 gates, themes, 89s); the L7318 Rahu Kalam hit agrees with t",
+    "themes": [
+     "grounding"
+    ]
    }
   ],
   "reverts": [],
@@ -300,7 +309,7 @@
    {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-design.yml, agent-research.yml: last run failed",
+    "title": "agent-design.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    }
@@ -309,7 +318,7 @@
  "error_themes": {
   "regression": 12,
   "i18n": 9,
-  "grounding": 4,
+  "grounding": 5,
   "tests": 4,
   "performance": 3,
   "copy": 2,
@@ -581,17 +590,17 @@
   },
   {
    "number": 1411,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-24",
-   "at": "2026-11-26T03:47:25Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1411#issuecomment-7182025394"
+   "verdict": "PARTIAL",
+   "headline": "PARTIAL",
+   "at": "2026-12-24T01:35:57Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1411#issuecomment-8016273249"
   },
   {
    "number": 1416,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-24",
-   "at": "2026-11-26T03:47:24Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1416#issuecomment-7182025123"
+   "verdict": "PARTIAL",
+   "headline": "PARTIAL",
+   "at": "2026-12-24T01:35:58Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1416#issuecomment-8016273660"
   },
   {
    "number": 1430,
@@ -784,10 +793,10 @@
   }
  ],
  "outcome_counts": {
-  "PENDING": 20,
+  "PENDING": 18,
   "INCONCLUSIVE": 2,
   "MET": 20,
-  "PARTIAL": 3,
+  "PARTIAL": 5,
   "MISS": 13,
   "OTHER": 4,
   "HIT": 2,
@@ -848,12 +857,13 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 18,
+  "comments": 19,
   "reasons": {
    "already delivered": 11,
    "other": 3,
    "fails the evidence check": 2,
-   "needs the owner": 2
+   "needs the owner": 2,
+   "needs a workflow edit": 1
   },
   "by_issue": [
    {
