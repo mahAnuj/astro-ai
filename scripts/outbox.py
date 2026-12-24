@@ -119,6 +119,9 @@ KINDS: dict[str, dict] = {
     # `weekly-goals` issue -- up to six files a Sunday (weekly, monthly, quarterly,
     # goals and score each). A re-posted identical file is a duplicate.
     "growth-goals": {"cap": 6, "window_days": 7, "dedupe": "window"},
+    # finished_issues.py (2026-12-24): the one comment that closes an issue or says
+    # what keeps it open. An issue is checked at most once a day.
+    "finished-check": {"cap": 1, "window_days": 30, "dedupe": "window"},
     # growth_split.py creating that standing issue, once, when none is open.
     "growth-goals-issue": {"cap": 1, "window_days": 30, "dedupe": "window"},
 }

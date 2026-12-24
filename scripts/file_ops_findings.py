@@ -21,9 +21,13 @@ THE RULES THAT KEEP IT FROM BECOMING NOISE
   an OPEN issue this workflow filed (`github-actions[bot]`). Never a second.
 * An existing issue gets a comment only when the finding CHANGED (level or
   title); the same finding twice a day is silence.
-* A finding that has gone gets ONE "cleared" comment and is left open. Closing
-  is not this script's: CLAUDE.md names the three things that close issues, and
-  a measurement dipping under a threshold for one run is not "fixed".
+* A finding that has gone gets ONE "cleared" comment and is left open: a
+  measurement dipping under a threshold for one run is not "fixed".
+* An alarm that then stays quiet for CLOSE_AFTER is closed with the dates
+  (2026-12-24). Until then nothing closed one, ever: on 2026-12-24 ten of the 14
+  open alarms were not firing, seven of them for over three days, and #697 had
+  been clean since 12-11. A run with an unreadable source closes nothing, and an
+  alarm somebody reopened is left to them. If it fires again, a new issue is filed.
 * `unreadable` sources are not filed: the detector already counts them, and an
   issue saying "could not read a file" is the stale-measurement finding's job.
 * Every issue and comment goes through `scripts/outbox.py` (#1188), which adds a
@@ -55,6 +59,10 @@ MARK = "ops-finding"
 _KIND = re.compile(r"<!-- ops-finding: ([a-z0-9-]+) -->")
 _STATE = re.compile(r"<!-- ops-state: (.*?) -->")
 CLEARED = "<!-- ops-cleared -->"
+CLOSED = "<!-- ops-closed -->"
+#: How long an alarm must stay quiet before it closes. A week, because the weekly
+#: Claude quota and the weekly loops each go quiet for days inside one cycle.
+CLOSE_AFTER = timedelta(days=7)
 
 Runner = Callable[[list[str]], str]
 
@@ -152,6 +160,24 @@ ESCALATE_RETURNS = 2
 HOLD = "needs-human-review"
 
 
+def quiet_since(gh: Runner, repo: str, number: int) -> datetime | None:
+    """When the alarm went quiet, or None: it is not quiet, or this script already
+    closed it once and someone reopened it."""
+    raw = gh(["api", "--paginate", f"repos/{repo}/issues/{number}/comments?per_page=100",
+              "--jq", f'.[] | select(.user.login == "{WRITER}") | {{created_at, body}}'])
+    since = None
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        c = json.loads(line)
+        body = c.get("body") or ""
+        if CLOSED in body:
+            return None
+        if CLEARED in body:
+            since = datetime.strptime(c["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    return since
+
+
 def escalation(f: dict, cur: dict, returns: int, now: datetime) -> str | None:
     """Why this still-firing finding escalates, or None."""
     if f.get("level") == "red":
@@ -230,16 +256,19 @@ def _send(o: "outbox.Outcome", stats: dict, counted: str) -> None:
 
 def carry(gh: Runner, repo: str, findings: list[dict], now: str,
           keep_prefix: str | None = None, scope: str = "ops",
-          box: "outbox.Outbox | None" = None, now_dt: datetime | None = None) -> dict:
+          box: "outbox.Outbox | None" = None, now_dt: datetime | None = None,
+          unreadable: bool = False) -> dict:
     """`keep_prefix`: kinds that were NOT read this run (the app watcher could not
     reach the bucket). Their open issues are left untouched rather than told
     'cleared' -- an unreadable source is not a clean one.
+    `unreadable`: some source could not be read this run, so silence proves nothing
+    and no quiet alarm is closed.
 
     Every post goes through `box` (scripts/outbox.py, #1188): dedupe, a daily cap,
     retry, a ledger line. This file's own rules -- one issue per kind, a comment
     only on a change -- still decide WHETHER to speak; the outbox is the second line."""
     box = box or outbox.Outbox(gh, repo)
-    stats = {"filed": 0, "updated": 0, "unchanged": 0, "cleared": 0, "suppressed": 0}
+    stats = {"filed": 0, "updated": 0, "unchanged": 0, "cleared": 0, "suppressed": 0, "closed": 0}
     existing = open_findings(gh, repo)
     seen = set()
     for f in findings:
@@ -284,11 +313,22 @@ def carry(gh: Runner, repo: str, findings: list[dict], now: str,
             continue
         _, cleared = last_comment_state(gh, repo, cur["number"])
         if cleared:
+            when = now_dt or datetime.now(timezone.utc)
+            since = None if unreadable else quiet_since(gh, repo, cur["number"])
+            if since and when - since >= CLOSE_AFTER:
+                _, repro = SOURCES[scope]
+                _send(box.post(cur["number"], KIND_COMMENT,
+                               f"{CLEARED}\n{CLOSED}\n**Closed: the `{kind}` alarm has stayed quiet since "
+                               f"{since:%Y-%m-%dT%H:%MZ}** ({(when - since).days} days), and it did not fire at {now}. "
+                               f"Check it: `{repro}` -> no finding of kind `{kind}`. If it fires again, a new "
+                               f"issue is filed."), stats, "closed")
+                gh(["api", "-X", "PATCH", f"repos/{repo}/issues/{cur['number']}",
+                    "-f", "state=closed", "-f", "state_reason=completed"])
             continue
         _send(box.post(cur["number"], KIND_COMMENT,
                        f"{CLEARED}\nThe `{kind}` finding did not fire at {now}. Left open: one "
-                       f"clean reading is not a fix, and closing belongs to the mechanisms CLAUDE.md "
-                       f"names. It is commented on again if the finding returns."), stats, "cleared")
+                       f"clean reading is not a fix. It closes if it stays quiet for {CLOSE_AFTER.days} "
+                       f"days, and is commented on again if the finding returns."), stats, "cleared")
     return stats
 
 
@@ -306,6 +346,7 @@ def main(argv: list[str], gh: Runner = run_gh, now: datetime | None = None) -> i
         print(f"::error::file_ops_findings.py: bad input ({exc})")
         return 2
     findings = list(doc.get("findings") or [])
+    unreadable = bool(doc.get("unreadable"))
     keep = APP_PREFIX            # app-* issues are left alone unless the app was READ this run
     if a.app:
         try:
@@ -320,7 +361,7 @@ def main(argv: list[str], gh: Runner = run_gh, now: datetime | None = None) -> i
     stamp = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%MZ")
     try:
         stats = carry(gh, a.repo, findings, stamp, keep_prefix=keep, scope=a.scope,
-                      now_dt=now or datetime.now(timezone.utc))
+                      now_dt=now or datetime.now(timezone.utc), unreadable=unreadable)
     except (RuntimeError, ValueError) as exc:
         print(f"::error::ops findings could not be filed: {exc}")
         return 1

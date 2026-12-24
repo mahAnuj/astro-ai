@@ -215,7 +215,7 @@ def test_the_title_chain_cycle_matches_on_is_the_one_the_workflow_writes():
 def test_evidence_mode_is_a_dispatch_choice_defaulting_to_rank():
     on = _wf()[next(k for k in _wf() if str(k) in ("on", "True"))]
     mode = on["workflow_dispatch"]["inputs"]["mode"]
-    assert mode["options"] == ["rank", "evidence"] and mode["default"] == "rank"
+    assert mode["options"] == ["rank", "evidence", "close"] and mode["default"] == "rank"
     assert "schedule" in on, "the weekly ranking must keep its cron"
 
 
