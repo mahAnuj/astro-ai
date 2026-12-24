@@ -627,6 +627,10 @@ _EN: Final[dict[str, str]] = {
     "rashifal_grid_reveal":   "Reveal today's reading for {rashi}",
     "rashifal_grid_subtitle": "Pick your rashi",
     "rashifal_grid_cta_heading": "Want a deeper reading?",
+    # #2163: the readings block under the card grid.
+    "rashifal_grid_readings_heading": "Today's rashifal for all 12 Moon signs",
+    "rashifal_grid_reading_heading": "{rashi} Rashifal",
+    "rashifal_grid_read_rest": "Read the rest",
     # #1920: the homepage "Coming up" row for /learn/rashifal-2027/ (routes/home.py).
     "home_coming_up_rashifal": "Rashifal 2027 by Moon sign",
     # #1926: the grid's pointer to the year hub, one sentence in two halves around the link. The English
@@ -1156,6 +1160,10 @@ _HI: Final[dict[str, str]] = {
     "rashifal_grid_reveal":   "{rashi} का आज का राशिफल देखें",
     "rashifal_grid_subtitle": "अपनी राशि चुनें",
     "rashifal_grid_cta_heading": "अधिक विस्तृत पठन चाहते हैं?",
+    # #2163, COMPOSED not harvested, for the native-reader list: short plain sentences.
+    "rashifal_grid_readings_heading": "सभी 12 राशियों का आज का राशिफल",
+    "rashifal_grid_reading_heading": "{rashi} राशि",
+    "rashifal_grid_read_rest": "पूरा पढ़ें",
     "home_coming_up_rashifal": "राशिफल 2027",
     # COMPOSED, not harvested — for the native-reader list (#1926). Repo words only: राशिफल, गोचर, चंद्र राशि,
     # शास्त्रीय, भाव, शनि, गुरु, राहु, केतु, वर्ष.

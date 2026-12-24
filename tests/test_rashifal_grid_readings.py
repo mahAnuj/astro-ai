@@ -11,11 +11,13 @@ Hermetic: storage is an in-memory dict, the LLM is a counter (`stub_llm`, confte
 `gcs`, `seed` and `exhausted` are copied from test_rashifal_derived.py because tests/
 is not a package.
 
-TEMPLATE-DEPENDENT assertions (12 `<a href>`, `मेष राशि` before `वृषभ राशि`, no
-"Reading today", escaping in the served HTML, English block, `पढ़ाई देखें` gone)
-belong to the frontend dispatch (step 2 of the #2163 plan) and are not here yet.
+The template half (12 `<a href>`, `मेष राशि` before `वृषभ राशि`, no "Reading today",
+escaping in the served HTML, the English block, `पढ़ाई देखें` gone, Hindi card faces
+without English) is the last section of this file.
 """
 from __future__ import annotations
+
+import re
 
 import pytest
 
@@ -269,3 +271,140 @@ def test_a_failing_derive_does_not_break_the_page(client, exhausted, monkeypatch
 
     assert client.get("/rashifal").status_code == 200
     assert not ctx[-1]["readings"]
+
+
+# --- the template -------------------------------------------------------------
+
+def _main(html: str) -> str:
+    m = re.search(r"<main\b[^>]*>(.*?)</main>", html, re.S | re.I)
+    assert m, "no <main>"
+    return m.group(1)
+
+
+def _articles(html: str) -> dict[str, str]:
+    return {m.group(1): m.group(2)
+            for m in re.finditer(r'<article id="([a-z]+)"[^>]*>(.*?)</article>', html, re.S)}
+
+
+def _visible_text(fragment: str) -> str:
+    fragment = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", fragment, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment)).strip()
+
+
+def test_hi_grid_serves_twelve_linked_hindi_readings_in_order(client, exhausted, seed):
+    seed(_combined(headings=HINDI, filler=_HI_FILLER), lang="hi")
+
+    r = client.get("/hi/rashifal")
+
+    assert r.status_code == 200
+    main = _main(r.text)
+    for s in SLUGS:
+        assert f'<a href="/hi/rashifal/{s}"' in main
+    heads = [f"{h} राशि" for h in HINDI]
+    pos = [main.index(f">{h}</a>") for h in heads]
+    assert pos == sorted(pos), "headings are not in classical order"
+    assert "Reading today" not in r.text
+    assert exhausted["n"] == 0
+
+
+def test_each_marker_sits_in_its_own_sign_article(client, exhausted, seed):
+    seed(_combined(headings=HINDI, filler=_HI_FILLER), lang="hi")
+
+    arts = _articles(client.get("/hi/rashifal").text)
+
+    assert list(arts) == SLUGS
+    for i, slug in enumerate(SLUGS):
+        assert _marker(i) in arts[slug]
+        assert not [j for j in range(12) if j != i and _marker(j) in arts[slug]]
+
+
+def test_opening_is_visible_and_the_rest_is_in_the_html_inside_details(client, exhausted, seed):
+    seed(_combined(headings=HINDI, filler=_HI_FILLER), lang="hi")
+
+    art = _articles(client.get("/hi/rashifal").text)["aries"]
+
+    before, _, inside = art.partition("<details")
+    assert _marker(0) in before, "the opening must not be inside <details>"
+    assert "Work: steady. Money: careful." in inside, "the rest must be in the HTML"
+    assert "पूरा पढ़ें" in inside
+    assert 'open' not in art.split(">", 1)[0]
+
+
+def test_a_one_paragraph_reading_renders_no_details(client, exhausted, seed):
+    text = "\n\n".join(f"## {h}\n{_body(i, two_paragraphs=False)}" for i, h in enumerate(NAMES))
+    seed(text)
+
+    html = client.get("/rashifal").text
+
+    assert len(_articles(html)) == 12
+    assert "<details" not in _main(html)
+
+
+@pytest.mark.parametrize("path", ["/rashifal", "/hi/rashifal"])
+def test_missing_day_renders_cards_and_no_readings_block(client, exhausted, gcs, path):
+    html = client.get(path).text
+
+    assert html.count("hx-get=") >= 12
+    assert "<article" not in _main(html)
+    assert "rashifal-readings-heading" not in html
+    assert "Reading today" not in html
+
+
+def test_one_missing_sign_is_absent_from_the_page_not_filled(client, exhausted, seed):
+    seed(_combined(skip=11))
+
+    arts = _articles(client.get("/rashifal").text)
+
+    assert list(arts) == SLUGS[:11]
+    assert not any(_marker(11) in a for a in arts.values())
+
+
+def test_a_reading_is_escaped_in_the_served_html(client, exhausted, seed):
+    evil = "<script>alert(1)</script>"
+    text = _combined().replace(_marker(0), _marker(0) + evil, 1).replace("Work: steady.", "Work: <b>x</b>", 1)
+    seed(text)
+
+    html = client.get("/rashifal").text
+
+    assert evil not in html
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
+    assert "<b>x</b>" not in _articles(html)["aries"]
+
+
+def test_en_grid_gets_the_same_block_with_english_headings(client, exhausted, seed):
+    seed(_combined())
+
+    html = client.get("/rashifal").text
+
+    arts = _articles(html)
+    assert list(arts) == SLUGS
+    assert '<a href="/rashifal/aries"' in arts["aries"] and ">Aries Rashifal</a>" in arts["aries"]
+    assert "Read the rest" in arts["aries"]
+
+
+@pytest.mark.parametrize("with_day", [False, True])
+def test_hi_meta_and_intro_never_say_padhai_dekhen(client, exhausted, seed, with_day):
+    """Parametrized, not looped: a miss is remembered for 30s, so a second fetch in
+    one test would still see the miss."""
+    if with_day:
+        seed(_combined(headings=HINDI, filler=_HI_FILLER), lang="hi")
+    html = client.get("/hi/rashifal").text
+    assert "पढ़ाई" not in html
+    meta = re.search(r'name="description" content="([^"]*)"', html).group(1)
+    assert ("आज का भविष्यफल एक ही पन्ने पर" in meta) is with_day, meta
+
+
+def test_hi_card_faces_and_placeholder_have_no_english(client, exhausted, gcs):
+    html = client.get("/hi/rashifal").text
+
+    text = _visible_text(_main(html))
+    assert "Reading today" not in text and "Mesha" not in text and "Aries" not in text
+    assert "आज का आकाश पढ़ा जा रहा है" in text
+    assert "मेष" in text
+    assert not re.findall(r"[A-Za-z]{3,}", text), re.findall(r"[A-Za-z]{3,}", text)[:5]
+
+
+def test_en_card_faces_keep_the_english_and_sanskrit_names(client, exhausted, gcs):
+    text = _visible_text(_main(client.get("/rashifal").text))
+
+    assert "Aries" in text and "Mesha" in text

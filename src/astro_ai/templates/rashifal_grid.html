@@ -2,7 +2,7 @@
 {% extends "base.html" %}
 
 {% block title %}{{ t(lang, 'rashifal_title') }} — {{ today_pretty }} · {{ t(lang, 'rashifal_grid_subtitle') }} · Shubh Bhagya{% endblock %}
-{% block meta_description %}{% if lang == 'hi' %}आज का राशिफल — {{ today_pretty }}। अपनी राशि पर क्लिक करें और आज के लिए विस्तृत पढ़ाई देखें। सभी 12 राशियों के लिए मुफ्त।{% else %}Today's Rashifal for {{ today_pretty }} — pick your Moon sign to reveal a substantive daily reading. All 12 rashis, generated fresh, free.{% endif %}{% endblock %}
+{% block meta_description %}{% if lang == 'hi' %}{% if readings %}आज का राशिफल — {{ today_pretty }}। सभी 12 राशियों का आज का भविष्यफल एक ही पन्ने पर, मुफ़्त।{% else %}आज का राशिफल — {{ today_pretty }}। अपनी राशि पर क्लिक करें और आज का राशिफल देखें। सभी 12 राशियों के लिए मुफ़्त, कोई साइनअप नहीं।{% endif %}{% else %}Today's Rashifal for {{ today_pretty }} — pick your Moon sign to reveal a substantive daily reading. All 12 rashis, generated fresh, free.{% endif %}{% endblock %}
 
 {% block content %}
 {% set active_page = "rashifal" %}
@@ -56,7 +56,7 @@
     <h1 class="font-marcellus text-3xl sm:text-4xl md:text-5xl text-bhagya-ink">{{ t(lang, 'rashifal_title') }}</h1>
     <p class="text-base sm:text-lg text-bhagya-muted max-w-2xl mx-auto">
       {% if lang == 'hi' %}
-        अपनी राशि पर क्लिक करें और आज के लिए पढ़ाई देखें। सभी 12 राशियों के लिए मुफ्त, कोई साइनअप नहीं।
+        अपनी राशि पर क्लिक करें और आज का राशिफल देखें। सभी 12 राशियों के लिए मुफ़्त, कोई साइनअप नहीं।
       {% else %}
         Tap your Moon sign to reveal today's reading. Written fresh every morning, free, no signup.
       {% endif %}
@@ -122,8 +122,15 @@
                  loading="lazy" decoding="async"
                  class="max-h-32 sm:max-h-40 w-auto object-contain">
           </div>
+          {# #2163: the Hindi card face is Hindi. English "Aries" / Sanskrit "Mesha" lines
+             sat in <main> of the Hindi hub, one pair per card. The English and Sanskrit
+             names remain in the image alt, an attribute. #}
+          {% if lang == 'hi' %}
+          <div class="font-marcellus text-lg sm:text-xl text-bhagya-ink">{{ t(lang, 'rashi_name_' ~ slug) }}</div>
+          {% else %}
           <div class="font-marcellus text-lg sm:text-xl text-bhagya-ink">{{ en }}</div>
           <div class="text-xs text-bhagya-muted mt-0.5 italic">{{ sa }}</div>
+          {% endif %}
           <div class="mt-2 text-xs uppercase tracking-[0.14em] font-bold text-bhagya-muted-2">
             {% if lang == 'hi' %}{{ hi_element }} · {{ hi_quality }}{% else %}{{ element | capitalize }}{% endif %}
           </div>
@@ -143,7 +150,7 @@
                 <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" class="opacity-25"></circle>
                 <path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
               </svg>
-              <span class="text-xs">Reading today's sky…</span>
+              <span class="text-xs">{{ t(lang, 'rashifal_card_busy') }}</span>
             </div>
           </div>
         </div>
@@ -151,6 +158,31 @@
     </div>
     {% endfor %}
   </section>
+
+  {# THE DAY'S 12 READINGS (#2163). The hub held none of them in its HTML: they
+     loaded only after a tap, so a search engine saw twelve placeholders. They come
+     from the stored combined text (routes/rashifal.py, no LLM on this path); a
+     missing day leaves `readings` empty and this block does not render. The
+     opening paragraph is always visible and the rest sits in a native <details>
+     (no JS), so all of the text is in the HTML. Text is autoescaped, never |safe:
+     it is model output. #}
+  {% if readings %}
+  <section aria-labelledby="rashifal-readings-heading" class="space-y-4">
+    <h2 id="rashifal-readings-heading" class="font-marcellus text-2xl text-bhagya-ink">{{ t(lang, 'rashifal_grid_readings_heading') }}</h2>
+    {% for r in readings %}
+    <article id="{{ r.slug }}" class="bg-white border border-bhagya-line p-5 sm:p-6 space-y-3 scroll-mt-4">
+      <h3 class="font-marcellus text-xl text-bhagya-ink"><a href="{{ r.href }}" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_reading_heading', rashi=r.heading) }}</a></h3>
+      <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed break-words">{{ r.opening }}</p>
+      {% if r.rest %}
+      <details>
+        <summary class="cursor-pointer py-3 text-sm font-semibold text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_read_rest') }}</summary>
+        <div class="text-sm sm:text-base text-bhagya-ink leading-relaxed whitespace-pre-line break-words">{{ r.rest }}</div>
+      </details>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
 
   {# SEO body — after grid, so users see cards first but Google sees
      content. Card design matches Privacy/Terms/numerology (Tailwind
