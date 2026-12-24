@@ -681,8 +681,8 @@ MUTATIONS = [
     ("#2048 bhai-dooj-2027: the JSON fixture's 2027 date moves", _JSON,
          '"dates": {"2026": "2026-11-11", "2027": "2027-10-31", "2028": "2028-10-19"}',
          '"dates": {"2026": "2026-11-11", "2027": "2027-10-30", "2028": "2028-10-19"}', _ROW),
-    ("#2048 bhai-dooj-2027: the JSON fixture stops recording the three-year agreement", _JSON, "agrees in all three years",
-         "agrees in two years", _Y3),
+    ("#2048 bhai-dooj-2027: the JSON fixture stops recording the three-year agreement", _JSON, "agrees in all three years (sunrise tithi index 1",
+         "agrees in two years (sunrise tithi index 1", _Y3),
     ("#2048 bhai-dooj-2027: the JSON fixture's note drops the Dwitiya start instant", _JSON, "17:52:24", "17:52:99", _Y3),
     ("#2048 bhai-dooj-2027: the JSON fixture's note drops the Dwitiya end instant", _JSON, "17:13:35", "17:13:99", _Y3),
     # --- the date gate: no Dwitiya ComputedSource, the festival name stays the registry's, no alias -----------------------------------------------

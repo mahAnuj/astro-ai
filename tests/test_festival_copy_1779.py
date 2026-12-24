@@ -66,7 +66,7 @@ assert set(_NEEDLES) == set(_KEPT)
 _WINDOWS = {
     "narak-chaturdashi": "Chaturdashi tithi, as listed by Drik Panchang (New Delhi)",
     "diwali": "pradosh (dusk), Amavasya prevailing",
-    "chhath-puja": "sunset, Shashthi prevailing",
+    "chhath-puja": "Shashthi tithi, as listed by Drik Panchang (New Delhi)",
     "pitru-paksha": "aparahna, Pratipada prevailing",
     "mahalaya-amavasya": "Amavasya tithi, as listed by Drik Panchang (New Delhi)",
     "raksha-bandhan": "sunrise, Purnima prevailing",
