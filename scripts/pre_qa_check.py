@@ -59,6 +59,9 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_clock  # noqa: E402  -- a build stops dispatching qa at minute 45 (#821)
+
 ROOT = Path(__file__).resolve().parent.parent
 
 #: pr-gates gates that are cheap and need nothing outside the checkout.
@@ -508,6 +511,10 @@ def main(gates: tuple[str, ...] | None = None) -> int:
                 print("    " + "\n    ".join(out.rstrip().splitlines()[-TAIL:]))
 
     total = time.monotonic() - t0
+    # Before the verdict line, which stays last: agents read the last line for the result.
+    clock = build_clock.status()
+    if clock:
+        print(clock)
     if failed:
         print(f"pre-QA check: FAIL ({', '.join(failed)}) in {total:.0f}s -- fix before dispatching QA")
         return 1
