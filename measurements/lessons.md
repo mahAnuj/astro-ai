@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-24T12:06:22Z)
+# Lessons — last 30 days (generated 2026-12-24T16:16:36Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -14,7 +14,7 @@ deterministic, no LLM.
 - **grounding** — 5 QA FAIL(s): #1590, #2023, #2103, #2124, #2136
 - **i18n** — 10 QA FAIL(s): #1511, #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148
 - **performance** — 3 QA FAIL(s): #1590, #2023, #2109
-- **regression** — 12 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114
+- **regression** — 13 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161
 - **security** — 2 QA FAIL(s): #2113, #2114
 - **tests** — 4 QA FAIL(s): #1836, #1838, #1977, #1979
 - **tokens** — 2 QA FAIL(s): #2103, #2108
@@ -28,11 +28,12 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 30
+- QA FAIL verdicts: 31
 - reverted commits on main: 0
 - failed verify-production runs: 7
-- ops findings now: 1
+- ops findings now: 2
   - [amber] loop-last-run-failed: agent-design.yml: last run failed
+  - [amber] claude-quota: Claude weekly quota 86% used
 
 ## Our outcomes (analyst verdicts, latest per issue)
 

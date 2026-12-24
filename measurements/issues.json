@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-24T11:58:59Z",
+  "generated_at": "2026-12-24T16:09:20Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 148,
-  "with_ask": 35,
+  "open": 150,
+  "with_ask": 34,
   "by_area": {
-    "UNCLASSIFIED": 57,
-    "INFRA": 13,
+    "UNCLASSIFIED": 58,
+    "SEO": 12,
+    "INFRA": 12,
     "OPS": 12,
-    "SEO": 11,
     "REDESIGN": 10,
     "FEATURE": 7,
     "TOKENS": 5,
@@ -23,6 +23,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "FUNNEL": 1,
     "ANALYTICS": 1,
     "UI": 1,
@@ -32,21 +33,102 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 46,
-    "bug": 37,
+    "untyped": 47,
+    "bug": 39,
     "enhancement": 26,
-    "chore": 25,
+    "chore": 24,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 75,
-    "high": 28,
-    "low": 24,
-    "medium": 21
+    "unset": 74,
+    "high": 29,
+    "low": 25,
+    "medium": 22
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2166,
+      "title": "QA follow-up: outside_guard heredoc stripping hides a real read on the opener line (PR #2161)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "medium",
+      "labels": [
+        "bug",
+        "priority:medium",
+        "qa"
+      ],
+      "created": "2026-12-24T15:54:27Z",
+      "updated": "2026-12-24T15:54:34Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2164,
+      "title": "QA follow-up: minor items from PR #2161",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-24T15:07:09Z",
+      "updated": "2026-12-24T15:07:09Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2163,
+      "title": "seo: /hi/rashifal has none of the day's 12 readings in the page (3,753 impressions, position 30.6)",
+      "ask": "Keep it useful.",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "high",
+      "labels": [
+        "seo",
+        "priority:high",
+        "provenance:trusted",
+        "growth",
+        "owner-first"
+      ],
+      "created": "2026-12-24T14:08:02Z",
+      "updated": "2026-12-24T15:12:36Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2160,
+      "title": "[main-red] pr-gates did not pass on main at 102c859",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-24T12:44:03Z",
+      "updated": "2026-12-24T16:05:19Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2158,
+      "title": "verify-production relation(): an HTTP error body is not reported as 'unread'; stale Hindi-gate docstring",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-24T12:37:07Z",
+      "updated": "2026-12-24T12:37:07Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2155,
       "title": "QA follow-up: minor items from PR #2150",
@@ -1065,10 +1147,11 @@
         "ui",
         "design-proposal",
         "provenance:trusted",
-        "needs-evidence"
+        "needs-evidence",
+        "parked"
       ],
       "created": "2026-11-20T01:31:13Z",
-      "updated": "2026-12-18T13:33:00Z",
+      "updated": "2026-12-24T14:01:37Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -1204,10 +1287,11 @@
       "priority": "unset",
       "labels": [
         "enhancement",
-        "category:technical"
+        "category:technical",
+        "parked"
       ],
       "created": "2026-11-17T18:01:37Z",
-      "updated": "2026-11-17T18:01:37Z",
+      "updated": "2026-12-24T14:01:36Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1222,10 +1306,11 @@
         "enhancement",
         "category:technical",
         "priority:high",
-        "architecture"
+        "architecture",
+        "parked"
       ],
       "created": "2026-11-17T18:01:33Z",
-      "updated": "2026-11-17T18:01:56Z",
+      "updated": "2026-12-24T14:01:36Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1357,7 +1442,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-24T11:58:42Z",
+      "updated": "2026-12-24T15:56:35Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1531,10 +1616,11 @@
       "priority": "unset",
       "labels": [
         "enhancement",
-        "category:technical"
+        "category:technical",
+        "parked"
       ],
       "created": "2026-11-06T06:30:25Z",
-      "updated": "2026-11-06T06:30:25Z",
+      "updated": "2026-12-24T14:01:35Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1570,7 +1656,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-06T06:30:23Z",
-      "updated": "2026-11-07T19:14:02Z",
+      "updated": "2026-12-24T14:09:39Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -1772,22 +1858,6 @@
       "needs_evidence": false
     },
     {
-      "number": 447,
-      "title": "close-on-evidence: an issue closed with three of four parts undone — the three facts it checks cannot see scope",
-      "ask": "Refuse to close when the merged PR's body says the work is partial — grep the PR body and the issue for PARTIAL/part N of M/Pending.",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "high",
-      "labels": [
-        "category:technical",
-        "priority:high"
-      ],
-      "created": "2026-10-20T09:27:40Z",
-      "updated": "2026-10-20T09:27:40Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 444,
       "title": "[INFRA] Loop outcome report (weekly)",
       "ask": "",
@@ -1801,21 +1871,6 @@
       "updated": "2026-12-22T10:40:57Z",
       "blocked": false,
       "needs_evidence": true
-    },
-    {
-      "number": 423,
-      "title": "verify_hindi_surface and verify_english_surface run nowhere — excluded from pr-gates on a move that was never made",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2026-10-19T09:37:16Z",
-      "updated": "2026-12-23T23:43:11Z",
-      "blocked": false,
-      "needs_evidence": false
     },
     {
       "number": 403,
@@ -1885,21 +1940,6 @@
       "needs_evidence": false
     },
     {
-      "number": 341,
-      "title": "[INFRA] verify-production's exact deploy gate waits 12 min for a SHA that may never deploy (measurements-only HEAD) and fails red",
-      "ask": "Free-tier: no cost change (fewer wasted 12-min waits: each timeout burns 12 min of runner time).",
-      "area": "INFRA",
-      "type": "chore",
-      "priority": "unset",
-      "labels": [
-        "chore"
-      ],
-      "created": "2026-10-13T23:19:30Z",
-      "updated": "2026-12-15T15:45:50Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 340,
       "title": "[INFRA] The exact tier is live, but the tree still says it never ran - and prints --set-env-vars, which CLAUDE.md forbids",
       "ask": "Edit the four strings and the two agent prompts; remove or build verify_token_budget.py (a separate decision - building it is the #212 work).",
@@ -1943,7 +1983,7 @@
         "provenance:trusted"
       ],
       "created": "2026-10-11T18:12:08Z",
-      "updated": "2026-11-13T21:55:10Z",
+      "updated": "2026-12-24T14:09:38Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1968,10 +2008,13 @@
       "ask": "Build an opportunity map over all search-visible pages, classified 🟢 working / 🟡 quick win / 🔵 emerging / 🟠 investigate / 🔴 technical, and pick the 10–20 highest-ROI pages.",
       "area": "SEO",
       "type": "untyped",
-      "priority": "unset",
-      "labels": [],
+      "priority": "high",
+      "labels": [
+        "priority:high",
+        "growth"
+      ],
       "created": "2026-09-19T13:44:15Z",
-      "updated": "2026-09-19T17:06:34Z",
+      "updated": "2026-12-24T14:09:59Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1983,10 +2026,11 @@
       "type": "enhancement",
       "priority": "unset",
       "labels": [
-        "enhancement"
+        "enhancement",
+        "parked"
       ],
       "created": "2026-09-04T04:49:03Z",
-      "updated": "2026-09-04T04:49:03Z",
+      "updated": "2026-12-24T14:01:34Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2015,10 +2059,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-09-02T10:10:01Z",
-      "updated": "2026-09-04T14:56:20Z",
+      "updated": "2026-12-24T14:01:33Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2031,10 +2076,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-09-02T10:09:40Z",
-      "updated": "2026-09-04T14:56:18Z",
+      "updated": "2026-12-24T14:01:32Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2047,10 +2093,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-09-02T10:09:19Z",
-      "updated": "2026-09-04T14:56:12Z",
+      "updated": "2026-12-24T14:01:31Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2063,10 +2110,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-09-02T10:09:02Z",
-      "updated": "2026-09-04T14:53:46Z",
+      "updated": "2026-12-24T14:01:30Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2079,10 +2127,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-09-02T10:08:41Z",
-      "updated": "2026-09-04T14:56:10Z",
+      "updated": "2026-12-24T14:01:30Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2095,10 +2144,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-09-02T10:08:23Z",
-      "updated": "2026-09-04T14:56:02Z",
+      "updated": "2026-12-24T14:01:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2111,10 +2161,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-09-02T10:08:07Z",
-      "updated": "2026-09-04T14:56:00Z",
+      "updated": "2026-12-24T14:01:28Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2127,10 +2178,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-09-02T10:07:49Z",
-      "updated": "2026-09-04T14:55:54Z",
+      "updated": "2026-12-24T14:01:27Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2143,10 +2195,11 @@
       "priority": "high",
       "labels": [
         "enhancement",
-        "priority:high"
+        "priority:high",
+        "parked"
       ],
       "created": "2026-09-02T10:07:28Z",
-      "updated": "2026-09-04T14:54:11Z",
+      "updated": "2026-12-24T14:01:26Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2160,10 +2213,11 @@
       "labels": [
         "enhancement",
         "priority:high",
-        "page:homepage"
+        "page:homepage",
+        "parked"
       ],
       "created": "2026-09-02T10:07:02Z",
-      "updated": "2026-09-04T14:55:51Z",
+      "updated": "2026-12-24T14:01:25Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2177,10 +2231,11 @@
       "labels": [
         "enhancement",
         "design-proposal",
-        "needs-human-review"
+        "needs-human-review",
+        "parked"
       ],
       "created": "2026-09-02T10:03:54Z",
-      "updated": "2026-09-04T14:53:44Z",
+      "updated": "2026-12-24T14:01:24Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2193,7 +2248,7 @@
       "priority": "unset",
       "labels": [],
       "created": "2026-08-22T08:07:10Z",
-      "updated": "2026-08-26T06:49:14Z",
+      "updated": "2026-12-24T14:09:38Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2209,7 +2264,7 @@
         "astrology-correctness"
       ],
       "created": "2026-08-20T17:30:19Z",
-      "updated": "2026-08-20T17:30:19Z",
+      "updated": "2026-12-24T14:09:37Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2271,10 +2326,11 @@
       "priority": "unset",
       "labels": [
         "enhancement",
-        "provenance:trusted"
+        "provenance:trusted",
+        "parked"
       ],
       "created": "2026-08-08T18:59:03Z",
-      "updated": "2026-12-07T13:03:27Z",
+      "updated": "2026-12-24T14:01:23Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2331,10 +2387,11 @@
       "type": "enhancement",
       "priority": "unset",
       "labels": [
-        "enhancement"
+        "enhancement",
+        "parked"
       ],
       "created": "2026-08-08T08:31:53Z",
-      "updated": "2026-08-25T14:17:18Z",
+      "updated": "2026-12-24T14:01:22Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2380,10 +2437,11 @@
       "priority": "unset",
       "labels": [
         "enhancement",
-        "category:content"
+        "category:content",
+        "parked"
       ],
       "created": "2026-08-06T11:56:00Z",
-      "updated": "2026-08-07T15:42:27Z",
+      "updated": "2026-12-24T14:01:22Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2396,10 +2454,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-07-31T04:32:11Z",
-      "updated": "2026-08-05T05:26:45Z",
+      "updated": "2026-12-24T14:01:21Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2412,10 +2471,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-07-31T04:31:25Z",
-      "updated": "2026-07-31T14:39:02Z",
+      "updated": "2026-12-24T14:01:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2428,10 +2488,11 @@
       "priority": "medium",
       "labels": [
         "enhancement",
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-07-31T04:31:23Z",
-      "updated": "2026-07-31T14:44:38Z",
+      "updated": "2026-12-24T14:01:19Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2445,10 +2506,11 @@
       "labels": [
         "seo",
         "category:technical",
-        "priority:high"
+        "priority:high",
+        "growth"
       ],
       "created": "2026-07-31T04:30:11Z",
-      "updated": "2026-10-31T19:43:20Z",
+      "updated": "2026-12-24T14:09:58Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2460,10 +2522,11 @@
       "type": "untyped",
       "priority": "medium",
       "labels": [
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-07-29T19:04:36Z",
-      "updated": "2026-07-29T19:58:18Z",
+      "updated": "2026-12-24T14:01:18Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2475,18 +2538,19 @@
       "type": "untyped",
       "priority": "medium",
       "labels": [
-        "priority:medium"
+        "priority:medium",
+        "parked"
       ],
       "created": "2026-07-29T19:04:05Z",
-      "updated": "2026-07-29T19:58:16Z",
+      "updated": "2026-12-24T14:01:17Z",
       "blocked": false,
       "needs_evidence": false
     }
   ],
   "trend": {
-    "generated_at": "2026-12-24T11:58:59Z",
+    "generated_at": "2026-12-24T16:09:20Z",
     "window_days": 28,
-    "open_now": 148,
+    "open_now": 150,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2867,15 +2931,16 @@
       },
       {
         "date": "2026-12-24",
-        "opened": 6,
-        "closed": 17,
-        "net": -11,
-        "open_end": 148,
+        "opened": 11,
+        "closed": 20,
+        "net": -9,
+        "open_end": 150,
         "opened_by": {
-          "loop": 6
+          "audit": 1,
+          "loop": 10
         },
         "closed_by": {
-          "close-on-evidence": 16,
+          "close-on-evidence": 19,
           "main-red-report": 1
         }
       }
@@ -2890,6 +2955,11 @@
       {
         "number": 317,
         "closed_at": "2026-12-20T20:08:58Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 341,
+        "closed_at": "2026-12-24T12:44:45Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2915,6 +2985,16 @@
       {
         "number": 413,
         "closed_at": "2026-12-24T10:35:10Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 423,
+        "closed_at": "2026-12-24T12:44:48Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 447,
+        "closed_at": "2026-12-24T12:44:50Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3868,14 +3948,14 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 17,
+    "timelines_read": 3,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 88,
+          "merged": 91,
           "median_h": 0.9,
-          "p90_h": 4.2,
+          "p90_h": 3.8,
           "max_h": 23.2,
           "slowest": [
             {
@@ -3994,7 +4074,7 @@
           ]
         },
         "28d": {
-          "merged": 228,
+          "merged": 230,
           "median_h": 0.8,
           "p90_h": 4.2,
           "max_h": 160.3,
@@ -4268,8 +4348,8 @@
         },
         {
           "date": "2026-12-24",
-          "merged": 11,
-          "median_h": 0.9,
+          "merged": 14,
+          "median_h": 1.0,
           "max_h": 23.2
         }
       ],
@@ -4277,29 +4357,36 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 92.5,
+          "age_h": 96.7,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 28.3,
+          "age_h": 32.4,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 12.3,
+          "age_h": 16.4,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
-          "number": 2148,
-          "title": "The production check waits only for commits that deploy, and a slice never closes its issu",
-          "age_h": 2.4,
-          "waiting_on": "a fix after QA failed",
+          "number": 2161,
+          "title": "Agent runs start only at the loop's own PRs, and read trusted accounts' comments",
+          "age_h": 2.2,
+          "waiting_on": "chief (trust boundary)",
+          "why": null
+        },
+        {
+          "number": 2165,
+          "title": "Put the day's 12 readings in the /hi/rashifal HTML (#2163)",
+          "age_h": 0.9,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]
