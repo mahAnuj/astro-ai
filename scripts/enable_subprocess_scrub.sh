@@ -13,7 +13,9 @@
 # cc98b3a, "Install subprocess isolation dependencies"), proves bwrap can start, and
 # only then exports the scrub through $GITHUB_ENV. If anything is missing it warns
 # and exports nothing: the agent then runs WITHOUT the scrub, as before, rather than
-# without Bash. The loop never stops because of this step.
+# without Bash. The loop never stops because of this step. The one exception is
+# agent-measure's /ask audit, which reads outsiders' text: without the scrub it is
+# skipped until the next run (#2121).
 set -uo pipefail
 : "${GITHUB_ENV:=/dev/null}"   # a local run has nowhere to export to, and must not fail
 

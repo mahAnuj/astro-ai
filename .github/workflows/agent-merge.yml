@@ -421,8 +421,9 @@ jobs:
                   echo "  skipping #$cand — checks not green: $(printf '%s' "${cred:-unreadable}" | tr '\n' ' ' | cut -c1-200)"
                   continue
                 fi
-                # GitHub already refused THIS head (#931): only a push changes that,
-                # and picking it again would stop the walk below every PR above it.
+                # GitHub already refused THIS head (#931), and picking it again would
+                # stop the walk below every PR above it. A push clears this. Reverting
+                # the workflow change on main would too, and is not looked for here.
                 # An unreadable answer is not a refusal; the merge step asks again.
                 refused=$(gh api --paginate "repos/$GH_REPO/issues/$cand/comments?per_page=100" \
                             --jq ".[] | select(.user.login == \"github-actions[bot]\")
@@ -1000,9 +1001,9 @@ jobs:
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: |
-          keep_open='gsub("(?i)\\b(close[sd]?|fix(e[sd])?|resolve[sd]?)(?<sep>:?\\s+)(?<ref>([\\w.-]+/[\\w.-]+)?#[0-9]+|https://github\\.com/[^\\s]+/issues/[0-9]+)"; "refs" + .sep + .ref)'
+          keep_open='gsub("(?i)\\b(close[sd]?|fix(e[sd])?|resolve[sd]?)(?<sep>:\\s*|\\s+)(?<ref>([\\w.-]+/[\\w.-]+)?#[0-9]+|https://github\\.com/[^\\s]+/issues/[0-9]+)"; "refs" + .sep + .ref)'
           gh pr view "$PR_NUMBER" --repo "$GH_REPO" --json title \
-            | jq -r --arg n "$PR_NUMBER" "(.title | $keep_open) + \" (#\" + \$n + \")\"" > /tmp/merge-subject.txt
+            | jq -r --arg n "$PR_NUMBER" "(.title | $keep_open) + (if .title | endswith(\"(#\" + \$n + \")\") then \"\" else \" (#\" + \$n + \")\" end)" > /tmp/merge-subject.txt
           # An empty subject would make gh fall back to GitHub's default one.
           [ -s /tmp/merge-subject.txt ] || { echo "::error::could not read PR #$PR_NUMBER's title"; exit 1; }
           if ! messages=$(gh api --paginate "repos/$GH_REPO/pulls/$PR_NUMBER/commits?per_page=100" --jq '.[].commit.message | "* " + .'); then
@@ -1021,13 +1022,13 @@ jobs:
           gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch \
             --subject "$(cat /tmp/merge-subject.txt)" --body-file /tmp/merge-body.txt \
             2> /tmp/merge.err || refused=true
+          cat /tmp/merge.err >&2   # a warning on a merge that worked is worth reading too
           # GITHUB CAN REFUSE A CLEARED, GREEN, MERGEABLE PR (#931): when `main`
           # has changed a workflow file the PR also edits, the squash is a new
           # version of that file, which this token may not write. #899 sat ~6h
           # behind a red run nobody read. Say so on the PR once per head and end
           # green: nothing here can fix it, and the sweep then skips this head.
           if [ "${refused:-false}" = true ]; then
-            cat /tmp/merge.err >&2
             if ! grep -qi 'without .workflows. permission' /tmp/merge.err; then exit 1; fi
             told=$(gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments?per_page=100" \
                      --jq ".[] | select(.user.login == \"github-actions[bot]\")
@@ -1180,11 +1181,15 @@ jobs:
         continue-on-error: true
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
+          MERGED: ${{ steps.merge.outputs.merged }}
         run: |
+          # A refused merge (#931) sweeps too: the walk now skips that head, so the
+          # PRs above it need not wait for the cron. It must not be called a merge (#2151).
+          did="merged"; [ "$MERGED" = true ] || did="GitHub refused"
           if gh workflow run agent-merge.yml --repo "$GH_REPO" --ref main; then
-            echo "::notice::merged #$PR_NUMBER; dispatched another sweep for the next eligible PR"
+            echo "::notice::$did #$PR_NUMBER; dispatched another sweep for the next eligible PR"
           else
-            echo "::warning::merged #$PR_NUMBER but could not dispatch the next sweep; the cron will reach it"
+            echo "::warning::$did #$PR_NUMBER but could not dispatch the next sweep; the cron will reach it"
           fi
 
       # A red gate is information the issue needs, not just a failed run nobody reads.

@@ -37,9 +37,12 @@ Set from **#267** — *"Organic traction is real and unpromoted — optimise the
 publishing more."* Queries sitting at positions 6–20 are one or two places from page-one traffic.
 They need no new content, which is why they outrank writing more of it.
 
-**North star:** organic sessions. **This quarter's lever:** the band. Monetisation comes later and
-is not an agent's decision; the metrics that serve it — sessions, pages per session, returning
-users — are the same ones here.
+**North star:** organic sessions. **This quarter's lever:** the band.
+
+**Stage 2, once growth supports it (owner, 2026-12-24):** paid features chosen from analytics
+evidence and competitor research. Agents may propose and build them behind an off switch;
+switching on charging, prices, payment accounts or terms is the owner's step. Until then, the
+metrics that serve it — sessions, pages per session, returning users — are the same ones here.
 
 ---
 

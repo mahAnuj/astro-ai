@@ -8,7 +8,7 @@ MUTATIONS = [
      "test_a_successful_merge_dispatches_another_sweep"),
     ("resweep: every run dispatches, merged or not, so the chain never ends",
      ".github/workflows/agent-merge.yml",
-     "        if: steps.boundary.outputs.ok == 'true' && success()\n        continue-on-error: true\n        env:\n          PR_NUMBER: ${{ steps.pr.outputs.number }}\n        run: |\n          if gh workflow run agent-merge.yml",
-     "        if: always()\n        continue-on-error: true\n        env:\n          PR_NUMBER: ${{ steps.pr.outputs.number }}\n        run: |\n          if gh workflow run agent-merge.yml",
+     "        if: steps.boundary.outputs.ok == 'true' && success()\n        continue-on-error: true\n        env:\n          PR_NUMBER: ${{ steps.pr.outputs.number }}\n          MERGED:",
+     "        if: always()\n        continue-on-error: true\n        env:\n          PR_NUMBER: ${{ steps.pr.outputs.number }}\n          MERGED:",
      "test_only_a_run_that_merged_dispatches_so_the_chain_ends"),
 ]

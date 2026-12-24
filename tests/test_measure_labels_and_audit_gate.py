@@ -90,7 +90,8 @@ def _runs(name: str, *, due: str, scrub: str, creds: str = "success") -> bool:
 
 
 def test_the_sandbox_is_installed_only_on_the_run_that_audits():
-    """#2121: an apt install on each of about 8 runs a day, for an audit that is weekly."""
+    """#2121: an apt install every day, for an audit that is weekly. (The issue says about 8 a day;
+    the other runs that day skip this job.)"""
     assert _runs(INSTALL, due="true", scrub="")
     assert not _runs(INSTALL, due="false", scrub="")
 
