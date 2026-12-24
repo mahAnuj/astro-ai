@@ -15,10 +15,16 @@
 # and exports nothing: the agent then runs WITHOUT the scrub, as before, rather than
 # without Bash. The loop never stops because of this step.
 set -uo pipefail
+: "${GITHUB_ENV:=/dev/null}"   # a local run has nowhere to export to, and must not fail
+
+# Bounded (#2121): a held dpkg lock or a dead mirror would otherwise hang the step, and
+# the only other limit is the job's own timeout. `timeout` runs under sudo so it can
+# stop apt itself.
+apt() { sudo timeout -k 5 90 apt-get -o DPkg::Lock::Timeout=30 "$@"; }
 
 if command -v apt-get >/dev/null && command -v sudo >/dev/null; then
   for i in 1 2 3; do
-    sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends bubblewrap socat && break
+    apt update -qq && apt install -y -qq --no-install-recommends bubblewrap socat && break
     echo "apt-get attempt $i failed, retrying..."
     sleep 5
   done

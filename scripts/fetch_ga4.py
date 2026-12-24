@@ -133,7 +133,9 @@ recomputed from sums, never averaged over cohorts.
 
 WIRED INTO CI: `agent-measure.yml` runs `--days 28 --cohorts > /tmp/ga4-cohorts.json`
 (#1364), non-fatally. An absent file is "not measured", never zero. The analyst's row 6b
-names it.
+names it. `--cohorts --previous` is the same report for the same-length window before
+(`previous_window`, as `--trend` uses), written to /tmp/ga4-cohorts-prev.json (#2099). One
+window says how much of Direct is automated; only two say whether its GROWTH is.
 
 --page-locations SIZES WHAT STILL REACHES GA4 WITH A QUERY STRING (#1237)
 -------------------------------------------------------------------------
@@ -1276,7 +1278,11 @@ def main() -> int:
                     help="page_location values that still carry a query string, folded to "
                          "path + parameter names, with the watched PII params counted "
                          "(mutually exclusive with the other reports)")
+    ap.add_argument("--previous", action="store_true",
+                    help="with --cohorts: the same-length window just before this one (#2099)")
     args = ap.parse_args()
+    if args.previous and not args.cohorts:
+        sys.exit("--previous applies to --cohorts only; --trend already compares two windows")
     if args.journeys and (args.daily or args.events or args.anomalies or args.trend
                           or args.page_locations):
         sys.exit("--journeys is a separate report from --daily, --events, --anomalies, "
@@ -1299,6 +1305,8 @@ def main() -> int:
                  "(GA4 > Admin > Property Settings), not the G- measurement id")
 
     start, end = window(args.days)
+    if args.previous:
+        start, end = previous_window(start, end)
     bearer = token()
 
     if args.daily:
