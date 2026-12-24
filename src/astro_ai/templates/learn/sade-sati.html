@@ -1,4 +1,4 @@
-{# lastmod: 2026-12-11 #}
+{# lastmod: 2026-12-24 #}
 {% extends "learn_article_base.html" %}
 
 {% block article_body %}
@@ -27,6 +27,120 @@
 <h2>How often does Sade Sati come?</h2>
 
 <p>Saturn moves slowly enough that Sade Sati comes only 2-3 times in a lifetime. The first one begins somewhere between birth and about age 23, depending on how far Saturn sits from your Moon sign when you are born, and for some people it is already under way at birth. Saturn needs at most about 23 years to reach the sign before your Moon, so a first Sade Sati cannot start later than that. Each later one begins roughly 29-30 years after the previous, one Saturn orbit on. The first is often the most defining.</p>
+
+{# #2176. The twelve rows (48 date cells) are the output of the oracle in tests/test_learn_sade_sati_dates.py (swisseph, Lahiri
+   sidereal, IST, as of 24 December 2026) and are pinned cell by cell by that test. Do not edit a cell or a date by hand: re-run the
+   oracle and paste. The H2, the lead, the note and the swipe cue are hand-typed. The Moon-sign header and the twelve row `th` carry
+   `sticky left-0 bg-bhagya-cream` and the cue is `md:hidden`, copied from the rashifal-2027 table (#1969). Refresh the table, the
+   lead's "as of" date, AS_OF in the test and the registry note together. The three date cells after Starts add `whitespace-nowrap` (the emitter
+   does not print it) so a date never wraps; Starts may, for "under way (began ...)". No Arambha/Madhya/Uttara (SOURCES.md:530). #}
+<h2>Sade Sati dates by Moon sign</h2>
+
+<p>Sade Sati start and end date by Moon sign: for Aries Moon, it began 29 March 2025, Saturn enters Aries on 3 June 2027, it ends 31 May 2032, and the next Sade Sati starts 14 May 2054. All twelve signs are below; these are ephemeris computations (Swiss Ephemeris, Lahiri, IST) as of 24 December 2026, so confirm exact days in a Panchang.</p>
+
+<p class="md:hidden text-xs text-bhagya-muted" style="margin-bottom: 0.5rem">Swipe the table sideways to see when it ends and when the next one starts. Your Moon sign stays in view.</p>
+
+<div class="overflow-x-auto">
+  <table class="w-full text-sm" style="min-width: 38rem">
+    <thead>
+      <tr class="border-b border-bhagya-line align-top">
+        <th scope="col" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink">Moon sign</th>
+        <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">Starts</th>
+        <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">Saturn enters your Moon sign</th>
+        <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">Ends</th>
+        <th scope="col" class="py-2 text-left font-semibold text-bhagya-ink">Next one starts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Aries<br><span class="text-xs font-normal text-bhagya-muted">Mesha · मेष</span></th>
+        <td class="py-2 pr-3">under way (began 29 Mar 2025)</td>
+        <td class="py-2 pr-3 whitespace-nowrap">3 Jun 2027</td>
+        <td class="py-2 pr-3 whitespace-nowrap">31 May 2032</td>
+        <td class="py-2 whitespace-nowrap">14 May 2054</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Taurus<br><span class="text-xs font-normal text-bhagya-muted">Vrishabha · वृषभ</span></th>
+        <td class="py-2 pr-3">3 Jun 2027</td>
+        <td class="py-2 pr-3 whitespace-nowrap">8 Aug 2029</td>
+        <td class="py-2 pr-3 whitespace-nowrap">13 Jul 2034</td>
+        <td class="py-2 whitespace-nowrap">7 Apr 2057</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Gemini<br><span class="text-xs font-normal text-bhagya-muted">Mithuna · मिथुन</span></th>
+        <td class="py-2 pr-3">8 Aug 2029</td>
+        <td class="py-2 pr-3 whitespace-nowrap">31 May 2032</td>
+        <td class="py-2 pr-3 whitespace-nowrap">27 Aug 2036</td>
+        <td class="py-2 whitespace-nowrap">27 May 2059</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Cancer<br><span class="text-xs font-normal text-bhagya-muted">Karka · कर्क</span></th>
+        <td class="py-2 pr-3">31 May 2032</td>
+        <td class="py-2 pr-3 whitespace-nowrap">13 Jul 2034</td>
+        <td class="py-2 pr-3 whitespace-nowrap">13 Jul 2039</td>
+        <td class="py-2 whitespace-nowrap">11 Jul 2061</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Leo<br><span class="text-xs font-normal text-bhagya-muted">Simha · सिंह</span></th>
+        <td class="py-2 pr-3">13 Jul 2034</td>
+        <td class="py-2 pr-3 whitespace-nowrap">27 Aug 2036</td>
+        <td class="py-2 pr-3 whitespace-nowrap">26 Sep 2041</td>
+        <td class="py-2 whitespace-nowrap">24 Aug 2063</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Virgo<br><span class="text-xs font-normal text-bhagya-muted">Kanya · कन्या</span></th>
+        <td class="py-2 pr-3">27 Aug 2036</td>
+        <td class="py-2 pr-3 whitespace-nowrap">22 Oct 2038</td>
+        <td class="py-2 pr-3 whitespace-nowrap">30 Aug 2044</td>
+        <td class="py-2 whitespace-nowrap">13 Oct 2065</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Libra<br><span class="text-xs font-normal text-bhagya-muted">Tula · तुला</span></th>
+        <td class="py-2 pr-3">22 Oct 2038</td>
+        <td class="py-2 pr-3 whitespace-nowrap">28 Jan 2041</td>
+        <td class="py-2 pr-3 whitespace-nowrap">8 Dec 2046</td>
+        <td class="py-2 whitespace-nowrap">30 Aug 2068</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Scorpio<br><span class="text-xs font-normal text-bhagya-muted">Vrishchika · वृश्चिक</span></th>
+        <td class="py-2 pr-3">28 Jan 2041</td>
+        <td class="py-2 pr-3 whitespace-nowrap">11 Dec 2043</td>
+        <td class="py-2 pr-3 whitespace-nowrap">4 Dec 2049</td>
+        <td class="py-2 whitespace-nowrap">4 Nov 2070</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Sagittarius<br><span class="text-xs font-normal text-bhagya-muted">Dhanu · धनु</span></th>
+        <td class="py-2 pr-3">11 Dec 2043</td>
+        <td class="py-2 pr-3 whitespace-nowrap">8 Dec 2046</td>
+        <td class="py-2 pr-3 whitespace-nowrap">25 Feb 2052</td>
+        <td class="py-2 whitespace-nowrap">5 Feb 2073</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Capricorn<br><span class="text-xs font-normal text-bhagya-muted">Makara · मकर</span></th>
+        <td class="py-2 pr-3">8 Dec 2046</td>
+        <td class="py-2 pr-3 whitespace-nowrap">6 Mar 2049</td>
+        <td class="py-2 pr-3 whitespace-nowrap">5 Feb 2055</td>
+        <td class="py-2 whitespace-nowrap">16 Jan 2076</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Aquarius<br><span class="text-xs font-normal text-bhagya-muted">Kumbha · कुम्भ</span></th>
+        <td class="py-2 pr-3">under way (began 24 Jan 2020)</td>
+        <td class="py-2 pr-3 whitespace-nowrap">29 Apr 2022</td>
+        <td class="py-2 pr-3 whitespace-nowrap">23 Feb 2028</td>
+        <td class="py-2 whitespace-nowrap">6 Mar 2049</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Pisces<br><span class="text-xs font-normal text-bhagya-muted">Meena · मीन</span></th>
+        <td class="py-2 pr-3">under way (began 29 Apr 2022)</td>
+        <td class="py-2 pr-3 whitespace-nowrap">29 Mar 2025</td>
+        <td class="py-2 pr-3 whitespace-nowrap">17 Apr 2030</td>
+        <td class="py-2 whitespace-nowrap">25 Feb 2052</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>A start is Saturn's first entry into the sign before your Moon sign; an end is its last exit from the sign after it, counted through Saturn's retrograde re-entries, so a window can run past the first time Saturn leaves. That is why Aquarius Moons end on 23 February 2028, when Saturn finally leaves Pisces, and not on 3 June 2027, the first time it leaves: the 3 June, 20 October 2027 and 23 February 2028 crossings are set out further down this page. "Under way" means the start date has already passed. For the sign-by-sign reading of 2027 itself, see <a href="/learn/rashifal-2027/">Rashifal 2027</a>.</p>
 
 <h2>The three phases — what each 2.5-year window teaches</h2>
 

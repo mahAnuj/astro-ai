@@ -565,6 +565,18 @@ def _unmatched_dates(text: str) -> list[str]:
     return bad
 
 
+def _without_sade_sati_dates_table(html: str) -> str:
+    """The sade-sati page minus its "Sade Sati dates by Moon sign" section (#2176).
+
+    That section names 48 Saturn ingresses out to 2076, far past the 2025-2029 window this file scans
+    hourly (a 55-year hourly scan would cost ~10 s per run). Its dates are not left unchecked: every
+    cell, and the lead's Aries sentence, is recomputed from the ephemeris by
+    tests/test_learn_sade_sati_dates.py, which is the stronger check. Everything else on the page,
+    including the FAQs and the paragraphs around the section, is still scanned here.
+    """
+    return re.sub(r"<h2>Sade Sati dates by Moon sign</h2>.*?(?=<h2>)", "", html, flags=re.S)
+
+
 def test_every_dated_claim_on_the_page_and_registry_is_an_ephemeris_event(client):
     """A date anywhere on the page, in its FAQs or in sade-sati's Saturn dates names a real ingress/station.
 
@@ -574,7 +586,7 @@ def test_every_dated_claim_on_the_page_and_registry_is_an_ephemeris_event(client
     for label, text in (
         ("page", _text(_page(client))),
         ("registry", _registry_text()),
-        ("sade-sati page", _text(_html(client, "/learn/sade-sati/"))),
+        ("sade-sati page", _text(_without_sade_sati_dates_table(_html(client, "/learn/sade-sati/")))),
         ("sade-sati registry", _registry_text("sade-sati")),
     ):
         assert _DATE_RX.search(text), label
