@@ -39,7 +39,7 @@ If you find yourself writing acceptance criteria, stop — you are doing product
    never restamp an unchecked verdict with today's SHA. This repo has already paid for a note
    that outlived its evidence by two days (the "do not re-search" absences in CLAUDE.md); that
    is the exact failure this file could reintroduce if you trust it.
-1. **Every open issue** — `gh issue list --state open --limit 100`, then read the ones you intend to rank. Comments matter: several carry corrections that invert the original finding.
+1. **Every open issue that is not parked** — `python3 scripts/parked_issues.py active`, then read the ones you intend to rank. An issue labelled `parked` was set aside by the owner (2026-12-24): never rank it, retrofit it or put it in a goal. It comes back by itself when he comments on it. Comments matter: several carry corrections that invert the original finding.
 2. **Deploy state** — `git log origin/main`, `git status`, and whether local `main` is ahead. A fix sitting unpushed is not shipped. `main` here auto-deploys, so pushed means live.
 3. **What is in flight** — `AGENT_STATUS.md` and any live branches. **Never queue work another loop is already doing.**
 4. **Blocking chains.** Some issues gate others, and the gating is not always in the labels. Establish it.
@@ -178,7 +178,7 @@ Then, separately:
 
   Measured 2026-11-06: #697 (build lane idle) and #726 (Claude quota 89%) had sat for days unranked, because nothing here mentioned them, and both levers are workflow edits.
 - **Explicitly not recommended** — things that look urgent and are not, with the reason. This is as useful as the queue; it stops the same item being re-raised.
-- **A full open-issue index** — every open issue, one row each: number, short title, its state
+- **A full open-issue index** — every open issue that is not parked, one row each: number, short title, its state
   in this scan (queue position / propose-close / blocked / live / not-recommended), and the SHA
   you verified it at. Rows you did **not** individually re-verify this pass must say so with an
   em-dash rather than today's SHA. The parent session writes this into `BACKLOG.md`, so a

@@ -42,6 +42,8 @@ _HERE = Path(__file__).resolve().parent
 _spec = importlib.util.spec_from_file_location("verify_issue_evidence", _HERE / "verify_issue_evidence.py")
 vie = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(vie)
+sys.path.insert(0, str(_HERE))
+import parked_issues  # noqa: E402
 
 
 def run_gh(args: list[str]) -> str:
@@ -69,6 +71,10 @@ def failing(gh: Runner, repo: str) -> list[dict]:
     out = []
     for i in issues:
         labels = [lb["name"] for lb in i.get("labels") or []]
+        if parked_issues.LABEL in labels:
+            # Set aside by the owner; a retrofit would spend a run on work nobody will build.
+            # The next ranking takes the label off if he has commented since.
+            continue
         if "provenance:outsider" in labels:
             # An outsider's issue is triaged before it is built
             # (triage_outsider_issues.py); a retrofit would launder its claims.
