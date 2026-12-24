@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-23T22:27:42Z",
+  "generated_at": "2026-12-24T01:39:13Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 159,
+  "open": 160,
   "with_ask": 39,
   "by_area": {
     "UNCLASSIFIED": 65,
@@ -24,6 +24,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MAIN-RED": 1,
     "FUNNEL": 1,
     "UI": 1,
     "PRIVACY": 1,
@@ -33,20 +34,35 @@
   },
   "by_type": {
     "untyped": 52,
-    "bug": 40,
+    "bug": 41,
     "chore": 27,
     "enhancement": 26,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 86,
+    "unset": 87,
     "high": 28,
     "medium": 23,
     "low": 22
   },
   "blocked": 15,
   "rows": [
+    {
+      "number": 2137,
+      "title": "[main-red] pr-gates did not pass on main at 462c7af",
+      "ask": "",
+      "area": "MAIN-RED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-24T00:08:48Z",
+      "updated": "2026-12-24T00:08:48Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2133,
       "title": "QA follow-up: minor items from PR #2129",
@@ -92,7 +108,7 @@
         "needs-human-review"
       ],
       "created": "2026-12-23T19:48:57Z",
-      "updated": "2026-12-23T19:48:57Z",
+      "updated": "2026-12-23T22:29:51Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -471,11 +487,11 @@
       "labels": [
         "qa-pass",
         "provenance:trusted",
-        "qa:independent",
+        "qa:in-cycle",
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-23T20:29:17Z",
+      "updated": "2026-12-23T23:44:16Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -593,7 +609,7 @@
         "growth"
       ],
       "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-22T05:02:10Z",
+      "updated": "2026-12-23T23:43:10Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -1320,7 +1336,7 @@
         "chore"
       ],
       "created": "2026-11-14T13:51:32Z",
-      "updated": "2026-12-10T08:09:30Z",
+      "updated": "2026-12-23T23:43:09Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1338,7 +1354,7 @@
         "chore"
       ],
       "created": "2026-11-14T13:51:31Z",
-      "updated": "2026-12-10T08:09:29Z",
+      "updated": "2026-12-23T23:43:08Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1387,7 +1403,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-20T19:53:58Z",
+      "updated": "2026-12-23T22:27:51Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1452,7 +1468,7 @@
         "qa:independent"
       ],
       "created": "2026-11-12T01:26:53Z",
-      "updated": "2026-12-10T08:09:32Z",
+      "updated": "2026-12-23T23:43:09Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1511,7 +1527,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-12-19T02:18:40Z",
+      "updated": "2026-12-23T22:27:50Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1930,7 +1946,7 @@
         "bug"
       ],
       "created": "2026-10-19T09:37:16Z",
-      "updated": "2026-12-10T08:09:31Z",
+      "updated": "2026-12-23T23:43:11Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2644,25 +2660,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-23T22:27:42Z",
+    "generated_at": "2026-12-24T01:39:13Z",
     "window_days": 28,
-    "open_now": 159,
+    "open_now": 160,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-26",
-        "opened": 11,
-        "closed": 10,
-        "net": 1,
-        "open_end": 167,
-        "opened_by": {
-          "loop": 11
-        },
-        "closed_by": {
-          "close-on-evidence": 9,
-          "owner": 1
-        }
-      },
       {
         "date": "2026-11-27",
         "opened": 14,
@@ -3038,6 +3040,17 @@
           "main-red-report": 2,
           "other": 2
         }
+      },
+      {
+        "date": "2026-12-24",
+        "opened": 1,
+        "closed": 0,
+        "net": 1,
+        "open_end": 160,
+        "opened_by": {
+          "loop": 1
+        },
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -3198,11 +3211,6 @@
         "closer": "other"
       },
       {
-        "number": 1344,
-        "closed_at": "2026-11-26T01:40:47Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1346,
         "closed_at": "2026-11-28T06:29:40Z",
         "closer": "close-on-evidence"
@@ -3223,11 +3231,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1396,
-        "closed_at": "2026-11-26T17:07:32Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1413,
         "closed_at": "2026-12-02T04:58:52Z",
         "closer": "close-on-evidence"
@@ -3235,11 +3238,6 @@
       {
         "number": 1415,
         "closed_at": "2026-12-02T04:58:56Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1419,
-        "closed_at": "2026-11-26T17:07:35Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3261,11 +3259,6 @@
         "number": 1437,
         "closed_at": "2026-12-21T03:53:57Z",
         "closer": "owner"
-      },
-      {
-        "number": 1444,
-        "closed_at": "2026-11-26T17:07:29Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 1448,
@@ -3291,11 +3284,6 @@
         "number": 1478,
         "closed_at": "2026-11-27T11:00:35Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1479,
-        "closed_at": "2026-11-26T17:07:38Z",
-        "closer": "owner"
       },
       {
         "number": 1484,
@@ -3328,16 +3316,6 @@
         "closer": "other"
       },
       {
-        "number": 1497,
-        "closed_at": "2026-11-26T03:49:23Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1501,
-        "closed_at": "2026-11-26T05:35:54Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1504,
         "closed_at": "2026-11-27T19:52:50Z",
         "closer": "close-on-evidence"
@@ -3345,21 +3323,6 @@
       {
         "number": 1506,
         "closed_at": "2026-11-27T16:32:37Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1509,
-        "closed_at": "2026-11-26T14:31:37Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1513,
-        "closed_at": "2026-11-26T22:07:40Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1514,
-        "closed_at": "2026-11-26T20:19:03Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3993,7 +3956,7 @@
         "closer": "other"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -4229,12 +4192,6 @@
       },
       "days": [
         {
-          "date": "2026-11-26",
-          "merged": 8,
-          "median_h": 0.7,
-          "max_h": 2.1
-        },
-        {
           "date": "2026-11-27",
           "merged": 16,
           "median_h": 0.3,
@@ -4392,38 +4349,44 @@
         },
         {
           "date": "2026-12-23",
-          "merged": 9,
+          "merged": 10,
           "median_h": 1.2,
           "max_h": 3.8
+        },
+        {
+          "date": "2026-12-24",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 79.0,
+          "age_h": 82.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 14.7,
+          "age_h": 17.9,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2113,
           "title": "Merge only on an independent QA round's PASS, relayed by the publisher App",
-          "age_h": 14.4,
+          "age_h": 17.6,
           "waiting_on": "merge",
           "why": null
         },
         {
-          "number": 2134,
-          "title": "partial/2048 bhai dooj",
-          "age_h": 0.0,
-          "waiting_on": "gates / QA",
+          "number": 2136,
+          "title": "corpus: extractions from the research loop",
+          "age_h": 1.9,
+          "waiting_on": "a fix after QA failed",
           "why": null
         }
       ]
