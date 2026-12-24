@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-24T18:10:22Z",
+  "generated_at": "2026-12-24T21:00:45Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 148,
-  "with_ask": 34,
+  "open": 147,
+  "with_ask": 33,
   "by_area": {
-    "UNCLASSIFIED": 56,
-    "SEO": 12,
+    "UNCLASSIFIED": 57,
     "INFRA": 12,
     "OPS": 12,
+    "SEO": 11,
     "REDESIGN": 10,
     "FEATURE": 7,
     "TOKENS": 5,
@@ -23,7 +23,6 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "MAIN-RED": 1,
     "FUNNEL": 1,
     "ANALYTICS": 1,
     "UI": 1,
@@ -34,20 +33,35 @@
   },
   "by_type": {
     "untyped": 46,
-    "bug": 38,
+    "bug": 37,
     "enhancement": 26,
     "chore": 24,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 73,
-    "high": 29,
+    "unset": 72,
+    "high": 28,
     "low": 24,
-    "medium": 22
+    "medium": 23
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2173,
+      "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "medium",
+      "labels": [
+        "priority:medium"
+      ],
+      "created": "2026-12-24T19:42:22Z",
+      "updated": "2026-12-24T19:42:22Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2170,
       "title": "QA follow-up: outside_guard hides a heredoc fed to node, perl, source or eval (PR #2168)",
@@ -62,42 +76,6 @@
       ],
       "created": "2026-12-24T17:32:06Z",
       "updated": "2026-12-24T17:32:06Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2163,
-      "title": "seo: /hi/rashifal has none of the day's 12 readings in the page (3,753 impressions, position 30.6)",
-      "ask": "Keep it useful.",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "high",
-      "labels": [
-        "seo",
-        "priority:high",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth",
-        "owner-first"
-      ],
-      "created": "2026-12-24T14:08:02Z",
-      "updated": "2026-12-24T18:09:34Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2160,
-      "title": "[main-red] pr-gates did not pass on main at 102c859",
-      "ask": "",
-      "area": "MAIN-RED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2026-12-24T12:44:03Z",
-      "updated": "2026-12-24T17:03:46Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -544,7 +522,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-24T02:57:35Z",
+      "updated": "2026-12-24T21:00:02Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1427,7 +1405,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-24T17:12:29Z",
+      "updated": "2026-12-24T18:14:13Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2520,9 +2498,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-24T18:10:22Z",
+    "generated_at": "2026-12-24T21:00:45Z",
     "window_days": 28,
-    "open_now": 148,
+    "open_now": 147,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2903,17 +2881,17 @@
       },
       {
         "date": "2026-12-24",
-        "opened": 12,
-        "closed": 23,
-        "net": -11,
-        "open_end": 148,
+        "opened": 13,
+        "closed": 25,
+        "net": -12,
+        "open_end": 147,
         "opened_by": {
-          "audit": 1,
+          "audit": 2,
           "loop": 11
         },
         "closed_by": {
-          "close-on-evidence": 22,
-          "main-red-report": 1
+          "close-on-evidence": 23,
+          "main-red-report": 2
         }
       }
     ],
@@ -3925,6 +3903,16 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2160,
+        "closed_at": "2026-12-24T19:02:31Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 2163,
+        "closed_at": "2026-12-24T19:40:27Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 2164,
         "closed_at": "2026-12-24T16:23:04Z",
         "closer": "close-on-evidence"
@@ -3940,9 +3928,9 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 93,
+          "merged": 95,
           "median_h": 0.9,
-          "p90_h": 3.8,
+          "p90_h": 4.2,
           "max_h": 23.2,
           "slowest": [
             {
@@ -4061,9 +4049,9 @@
           ]
         },
         "28d": {
-          "merged": 231,
+          "merged": 232,
           "median_h": 0.8,
-          "p90_h": 4.0,
+          "p90_h": 4.2,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4335,7 +4323,7 @@
         },
         {
           "date": "2026-12-24",
-          "merged": 16,
+          "merged": 18,
           "median_h": 1.0,
           "max_h": 23.2
         }
@@ -4344,35 +4332,28 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 98.7,
+          "age_h": 101.6,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 34.4,
+          "age_h": 37.3,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 18.4,
+          "age_h": 21.3,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
-          "number": 2165,
-          "title": "Put the day's 12 readings in the /hi/rashifal HTML (#2163)",
-          "age_h": 3.0,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 2171,
-          "title": "The full mutation sweep runs in eight shards, so it finishes inside its limit",
-          "age_h": 0.2,
+          "number": 2174,
+          "title": "Devuthani Ekadashi 2027 page: registry copy cites Drik, Article, claims tests (#2048 slice",
+          "age_h": 0.1,
           "waiting_on": "gates / QA",
           "why": null
         }
