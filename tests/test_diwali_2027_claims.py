@@ -823,6 +823,10 @@ def test_dw_the_festivals_card_still_links_the_older_diwali_page_not_this_one(cl
 
     row = next(f for f in FESTIVALS if f.slug == "diwali")
     assert learn_article_for(row).slug == "diwali-muhurat-2026"
+    # #2123 changed this: with the date the card prints, the lookup is year-aware, so the 2027 card (29 October 2027) links THIS
+    # page and the 2026 card still links diwali-muhurat-2026. The no-date answer above is the unchanged first match.
+    assert learn_article_for(row, date(2027, 10, 29)).slug == SLUG
+    assert learn_article_for(row, date(2026, 11, 8)).slug == "diwali-muhurat-2026"
     assert SLUG.startswith(row.slug + "-")
     from astro_ai.learn_registry import all_articles
 

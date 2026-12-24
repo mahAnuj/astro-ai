@@ -1142,20 +1142,23 @@ def test_sp_mahalaya_links_here_and_the_edge_reaches_the_sitemap_index_the_card_
     assert "ayurveda uses the practice for respiratory and pitta complaints" in flat
     # The homepage "Coming up" strip uses the same helper. MEASURED (2026-12-22): from 1 August 2027 the order is (date,
     # priority, slug); Dussehra (2027-10-09) is the TWELFTH, this page (2027-10-14, the registry's day) the THIRTEENTH and
-    # Karva Chauth's 2026-keyed page (2027-10-18) the FOURTEENTH. The twelve-slug strip is therefore UNCHANGED by this page.
+    # Karva Chauth's page (2027-10-18; karva-chauth-2026 before #2123 made the lookup
+    # year-aware) the FOURTEENTH. The twelve-slug strip is therefore UNCHANGED by this page.
     strip12 = [art.slug for _d, _f, art in next_with_articles(date(2027, 8, 1), 12)]
     assert strip12[-1] == "dussehra-2027" and SLUG not in strip12
     strip13 = [(str(d), art.slug) for d, _f, art in next_with_articles(date(2027, 8, 1), 13)]
     assert [s for _d, s in strip13] == strip12 + [SLUG] and strip13[-1] == ("2027-10-14", SLUG)
     strip14 = [(str(d), art.slug) for d, _f, art in next_with_articles(date(2027, 8, 1), 14)]
-    assert strip14 == strip13 + [("2027-10-18", "karva-chauth-2026")]
+    assert strip14 == strip13 + [("2027-10-18", "karva-chauth-2027")]
     # A SHADOW, recorded and pinned (#1764): `learn_article_for` matches by slug prefix only, so once 2027's Purnima has passed
     # the card carries the 2028 date (2 October 2028) and still links THIS page, which carries 2027 only. A change to the
     # shadow is a red test, not a silent one.
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2028, 4, 20))
     r = client.get("/festivals")
     assert r.status_code == 200 and "2028-10-02" in r.text and "2027-10-14" not in r.text
-    assert f"/learn/{SLUG}/" in r.text and row.dates[2028] == "2028-10-02"
+    # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
+    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    assert f"/learn/{SLUG}/" not in r.text and row.dates[2028] == "2028-10-02"
     assert re.search(r"Sharad Purnima \(Kojagari\) .{0,80}?2 October 2028 · Monday", _flat(r.text))
     # Control: the page itself prints neither of the other years' dates.
     body = _text(client)

@@ -1227,9 +1227,9 @@ def test_kc_sharad_links_here_the_edge_reaches_the_sitemap_the_index_and_the_car
                   "mahalaya-amavasya-2027", "sharad-purnima-2027", "karva-chauth-2026", "pitru-dosh", "pitru-dosh-remedies",
                   "vivah-muhurat-2027"):
         assert f'href="/learn/{SLUG}/"' not in (_TEMPLATES / f"{other}.html").read_text(encoding="utf-8"), other
-    # THE SHADOW (#1764), recorded and pinned: `learn_article_for` matches by slug prefix and returns the FIRST article, and
-    # karva-chauth-2026 comes BEFORE this one, so the /festivals card and the homepage strip keep linking the 2026 page (same as
-    # Diwali, tests/test_diwali_2027_claims.py). A change to the shadow is a red test, not a silent one.
+    # THE SHADOW (#1764), lifted by #2123: `learn_article_for(row)` with no date still returns the FIRST slug match, and
+    # karva-chauth-2026 comes BEFORE this one, but the /festivals card and the homepage strip pass the date they print, so a
+    # card printing a 2027 date now links THIS page (see below). The no-date answer is pinned unchanged.
     row = next(f for f in FESTIVALS if f.slug == "karva-chauth")
     assert learn_article_for(row).slug == "karva-chauth-2026"
     for fest, slug in (("sharad-purnima", "sharad-purnima-2027"), ("mahalaya-amavasya", "mahalaya-amavasya-2027"),
@@ -1237,31 +1237,34 @@ def test_kc_sharad_links_here_the_edge_reaches_the_sitemap_the_index_and_the_car
         assert learn_article_for(next(f for f in FESTIVALS if f.slug == fest)).slug == slug
     # /festivals cuts its cards to six months ahead, so the card for 18 October 2027 is on the page from April 2027: `today` is
     # pinned, so the test does not depend on the date it runs. MEASURED (2026-12-23, today pinned to 2027-05-15): the card shows
-    # the REGISTRY's day, "18 October 2027 · Monday", and links the 2026-keyed guide, not this page.
+    # the REGISTRY's day, "18 October 2027 · Monday", and (since #2123) links THIS page, not the 2026-keyed guide.
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2027, 5, 15))
     r = client.get("/festivals")
     assert r.status_code == 200 and "2027-10-18" in r.text
-    assert "/learn/karva-chauth-2026/" in r.text and f"/learn/{SLUG}/" not in r.text
+    assert f"/learn/{SLUG}/" in r.text
     flat = _flat(r.text)
+    # (the page's static "related guides" block still links karva-chauth-2026 itself, so the card is checked by its own link text)
+    assert "Read the full guide: Karva Chauth 2026" not in flat
     assert re.search(r"Karva Chauth करवा चौथ .{0,40}?18 October 2027 · Monday", flat)
-    assert "Read the full guide: Karva Chauth 2026" in flat
+    assert "Read the full guide: Karva Chauth 2027: Two Dates and How They Are Reckoned" in flat
     # DATA FLAG 1, as shipped today: the card carries the registry's unsourced observance copy.
     assert "Married women fast for the long life of their husband" in flat and "arghya is offered" in flat
     # The homepage "Coming up" strip uses the same helper. MEASURED (2026-12-23): from 1 August 2027 the order is (date,
     # priority, slug); Dussehra (2027-10-09) is the TWELFTH, Sharad Purnima (2027-10-14) the THIRTEENTH and Karva Chauth's
-    # 2026-keyed page (2027-10-18) the FOURTEENTH. This page is in NONE of the first twenty entries.
+    # page (2027-10-18) the FOURTEENTH, and since #2123 it is THIS page (karva-chauth-2026 before).
     strip14 = [(str(d), art.slug) for d, _f, art in next_with_articles(date(2027, 8, 1), 14)]
     assert strip14[-3:] == [("2027-10-09", "dussehra-2027"), ("2027-10-14", "sharad-purnima-2027"),
-                            ("2027-10-18", "karva-chauth-2026")]
+                            ("2027-10-18", SLUG)]
     strip20 = [art.slug for _d, _f, art in next_with_articles(date(2027, 8, 1), 20)]
-    assert SLUG not in strip20 and "karva-chauth-2026" in strip20
-    # Year-blindness of the card, as for every festival: once 2027's day has passed the card carries 2028's date (7 October 2028)
-    # and still links the 2026-keyed page, never this one.
+    assert SLUG in strip20 and "karva-chauth-2026" not in strip20
+    # Once 2027's day has passed the card carries 2028's date (7 October 2028) and links neither the 2026-keyed page nor this
+    # one: no karva-chauth article carries 2028 (#2123; before it the card still linked the 2026-keyed page).
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2028, 4, 20))
     r = client.get("/festivals")
     assert r.status_code == 200 and "2028-10-07" in r.text and "2027-10-18" not in r.text
     assert f"/learn/{SLUG}/" not in r.text and row.dates[2028] == "2028-10-07"
     assert re.search(r"Karva Chauth करवा चौथ .{0,40}?7 October 2028 · Saturday", _flat(r.text))
+    assert "Read the full guide: Karva Chauth" not in _flat(r.text)
     # Control: the page itself prints neither of the other years' dates.
     body = _text(client)
     assert "2026" not in body and "2028" not in body and "7 October" not in body and "29 October" not in body

@@ -48,6 +48,7 @@ from __future__ import annotations
 
 import calendar
 import logging
+import re
 from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
@@ -1608,13 +1609,28 @@ def month_grid(
     return out
 
 
-def learn_article_for(fest: Festival) -> "Article | None":
+# A year in an article slug: `-2027` at the end or before another segment, and
+# both ends of a span (`-2026-2027`) because the lookahead does not consume the
+# separator. 20xx only, so `-1008-names` style numbers never read as years.
+_SLUG_YEAR_RE = re.compile(r"-(20\d\d)(?=-|$)")
+
+
+def learn_article_for(fest: Festival, on: date | None = None) -> "Article | None":
     """The /learn article for this festival, if one exists.
 
     Matches an article whose slug is exactly the festival slug or begins with
     `<slug>-` — so `karva-chauth` finds `karva-chauth-2026` and `diwali` finds
     `diwali-muhurat-2026`, while a short slug cannot swallow an unrelated
     article (`guru-purnima` will not match `guru-jupiter-in-vedic-astrology`).
+
+    `on` is the date the caller is about to PRINT for this festival (#2123).
+    Without it the first slug match wins whatever year it is for, so a card
+    that printed 17 October 2028 linked `narak-chaturdashi-2027`. With it, an
+    article whose slug carries a year (`-2027`, or a span such as
+    `-2026-2027`) is eligible only when `on.year` is one of them; a year-less
+    slug is always eligible. An exact-year match beats a year-less one. None when nothing is eligible: a
+    card with no link is honest, a card linking another year's page is not.
+    `on=None` keeps the old first-match behaviour for callers with no date.
 
     Most festivals have no article; None is the normal answer, not an error.
     Imported lazily — learn_registry is a large module and the emails that use
@@ -1623,10 +1639,18 @@ def learn_article_for(fest: Festival) -> "Article | None":
     from astro_ai import learn_registry
 
     prefix = fest.slug + "-"
+    yearless = None
     for article in learn_registry.all_articles():
         if article.slug == fest.slug or article.slug.startswith(prefix):
-            return article
-    return None
+            if on is None:
+                return article
+            years = _SLUG_YEAR_RE.findall(article.slug)
+            if not years:
+                if yearless is None:
+                    yearless = article
+            elif str(on.year) in years:
+                return article
+    return yearless
 
 
 def next_with_articles(
@@ -1650,7 +1674,7 @@ def next_with_articles(
         if len(out) >= n:
             break
         try:
-            article = learn_article_for(fest)
+            article = learn_article_for(fest, fest_date)
         except Exception as err:
             log.warning(
                 "festival_registry: skipping %r in next_with_articles: %s",

@@ -665,7 +665,9 @@ def test_ht_no_llm_or_storage_call_links_and_the_inbound_edge(client, monkeypatc
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2028, 4, 20))
     r = client.get("/festivals")
     assert r.status_code == 200 and "2028-08-22" in r.text and "2027-09-03" not in r.text
-    assert f"/learn/{SLUG}/" in r.text
+    # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
+    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    assert f"/learn/{SLUG}/" not in r.text
     # Control: the page itself prints neither of the other years' dates.
     page = _text(client)
     assert "2026" not in page and "2028" not in page and "22 August" not in page and "14 September" not in page

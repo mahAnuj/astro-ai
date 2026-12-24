@@ -70,7 +70,7 @@ async def festivals_page(request: Request) -> HTMLResponse:
         # One malformed registry row should cost us that row, not the page —
         # but it gets logged, never silently dropped.
         try:
-            article = _fest_reg.learn_article_for(fest)
+            article = _fest_reg.learn_article_for(fest, fest_date)
             days_away = (fest_date - today).days
             festivals_ctx.append({
                 "slug": fest.slug,

@@ -439,7 +439,9 @@ def test_dj_the_festivals_card_links_here_even_after_the_date_and_the_hero_is_fi
     assert row.dates[2027] == "2027-12-13"
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2027, 12, 1))
     r = client.get("/festivals")
-    assert r.status_code == 200 and f"/learn/{SLUG}/" in r.text
+    # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
+    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    assert r.status_code == 200 and f"/learn/{SLUG}/" not in r.text
     # The hero: abstract only, fourteen plain dots and a fifteenth, larger.
     path = _STATIC / f"learn/{SLUG}/hero.svg"
     svg = path.read_text(encoding="utf-8")

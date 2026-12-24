@@ -919,7 +919,9 @@ def test_ac_rishi_panchami_links_here_and_the_edge_reaches_the_sitemap_index_the
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2028, 4, 20))
     r = client.get("/festivals")
     assert r.status_code == 200 and "2028-09-02" in r.text and "2027-09-14" not in r.text
-    assert f"/learn/{SLUG}/" in r.text and row.dates[2028] == "2028-09-02"
+    # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
+    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    assert f"/learn/{SLUG}/" not in r.text and row.dates[2028] == "2028-09-02"
     # Control: the page itself prints neither of the other years' dates.
     page = _text(client)
     assert "2026" not in page and "2028" not in page and "2 September" not in page and "15 September" not in page
