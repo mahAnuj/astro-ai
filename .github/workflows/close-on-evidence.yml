@@ -240,12 +240,30 @@ jobs:
             # different states, and only the first is a mistake to correct.
             refs=$(printf '%s' "$body" | grep -oiE 'refs?[[:space:]]+#[0-9]+' \
                    | grep -oE '[0-9]+' | sort -u || true)
+            # A `partial/` BRANCH NEVER CLOSES WHAT ITS BODY REFS, NOR ITS OWN
+            # NUMBER (#447). The keyword grep above reads prose too. PR #414 said
+            # "refs #405 (PARTIAL, part 1 of 4 — does not close it)" and, about
+            # later work, "C (mutation rows as files, `closes #405`)": #405
+            # closed with three parts undone. #2006 did the same to #385, and
+            # #1814 to #1774 in a sentence saying why it does NOT close it. An
+            # `issue/` branch keeps the opposite rule: its `closes` stands even
+            # beside a `refs` (#1579).
+            branch=$(gh pr view "$pr" --repo "$GH_REPO" --json headRefName --jq .headRefName)
+            case "$branch" in
+              partial/*)
+                own=$(printf '%s' "$branch" | grep -oE '^partial/[0-9]+' | grep -oE '[0-9]+' || true)
+                for r in $refs $own; do
+                  if printf '%s\n' $issues | grep -qx "$r"; then
+                    echo "PR #$pr is a partial slice of #$r — leaving it open"
+                    issues=$(printf '%s\n' $issues | grep -vx "$r" || true)
+                  fi
+                done ;;
+            esac
             if [ -n "$refs" ]; then
               echo "PR #$pr explicitly REFS (does not claim) #$(printf '%s' "$refs" | tr '\n' ' ')— fallback suppressed for those"
             fi
 
             if [ -z "$issues" ]; then
-              branch=$(gh pr view "$pr" --repo "$GH_REPO" --json headRefName --jq .headRefName)
               # grep -oE, not `sed 's|...\([0-9]\+\)...|'`: `\+` is a GNU
               # extension, so that pattern works on ubuntu-latest and silently
               # matches NOTHING on a BSD sed. A branch-name parser that cannot be

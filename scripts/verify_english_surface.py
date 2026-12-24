@@ -278,6 +278,17 @@ def _commit() -> str:
         return "unknown"
 
 
+#: The app's own "no reading today" titles on a 503. Which one a page carries says whether the
+#: machine has no LLM key (CI) or a dead one (a dev box, where the baseline was captured), never
+#: anything about the URL. Two of these on two 503s are the same surface (#423).
+DEGRADED_TITLES = {"High demand right now — Shubh Bhagya", "API key not configured — Shubh Bhagya"}
+
+
+def _same_degraded(was: dict, now: dict) -> bool:
+    return (was.get("status") == now.get("status") == 503
+            and {was.get("title"), now.get("title")} <= DEGRADED_TITLES)
+
+
 def _compare(baseline: dict, current: dict) -> list[str]:
     diffs = []
     for path in sorted(set(baseline) | set(current)):
@@ -290,6 +301,8 @@ def _compare(baseline: dict, current: dict) -> list[str]:
         for field in FIELDS:
             was, now = baseline[path].get(field), current[path].get(field)
             if was != now:
+                if field == "title" and _same_degraded(baseline[path], current[path]):
+                    continue
                 diffs.append(
                     f"{path}  {field}:\n"
                     f"      baseline: {was!r}\n"

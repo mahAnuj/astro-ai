@@ -26,9 +26,11 @@ case "$*" in
   *"compare/"*) # compare/X...Y -> ahead when X is A and Y is B, identical when equal
      spec=$(echo "$*" | grep -oE 'compare/[0-9a-f]+\.\.\.[0-9a-f]+'); x=${spec#compare/}; x=${x%%...*}; y=${spec##*...}
      if [ "$x" = "$y" ]; then echo identical; elif [ "$x" = "$A" ] && [ "$y" = "$B" ]; then echo ahead; else echo behind; fi ;;
-  *"issues?state=open"*) echo '[1056, 1201, 1202, 1203, 998, 1301]' ;;
+  *"issues?state=open"*) echo '[1056, 1201, 1202, 1203, 998, 1301, 405, 446, 1464]' ;;
   *"pulls?state=closed"*)
-     printf '%s\n' "{\"n\":1300,\"m\":\"$B\",\"t\":\"Lift the sticky CTA (#1301)\",\"b\":\"issue/1301-w\"}" \
+     printf '%s\n' "{\"n\":414,\"m\":\"$B\",\"t\":\"refs #405, closes #405, closes #446\",\"b\":\"partial/405-counts\"}" \
+                   "{\"n\":1579,\"m\":\"$B\",\"t\":\"legend (refs #1464) closes #1464\",\"b\":\"issue/1464-l\"}" \
+                   "{\"n\":1300,\"m\":\"$B\",\"t\":\"Lift the sticky CTA (#1301)\",\"b\":\"issue/1301-w\"}" \
                    "{\"n\":1077,\"m\":\"$A\",\"t\":\"x closes #1056\",\"b\":\"issue/1056-x\"}" \
                    "{\"n\":1200,\"m\":\"$B\",\"t\":\"Closes #1201, #1202 and #1203\",\"b\":\"issue/1201-y\"}" \
                    "{\"n\":999,\"m\":\"$C\",\"t\":\"closes #998\",\"b\":\"issue/998-z\"}" \
@@ -36,6 +38,11 @@ case "$*" in
   *"/events"*) # one page; prints what --jq would: reopens after the PR merged
      if [ -n "${REOPENED:-}" ] && [[ "$*" == *"issues/$REOPENED/events"* ]]; then echo 1; else echo 0; fi ;;
   "pr view"*"mergedAt"*) echo "2026-11-15T10:00:00Z" ;;
+  "pr view 414 "*"headRefName"*) echo "partial/405-counts" ;;
+  "pr view 414 "*) printf '%s\n' "Stop hand-storing counts (PARTIAL, #405 part A)" "refs #405 (PARTIAL, part 1 of 4 — does not close it)" \
+                    "Ordered B, D, then C (mutation rows as files, \`closes #405\`)." "${EXTRA_414:-}" ;;
+  "pr view 1579 "*"headRefName"*) echo "issue/1464-l" ;;
+  "pr view 1579 "*) printf 'legend no longer logs twice (refs #1464)\ncloses #1464\n' ;;
   "pr view 1300"*"headRefName"*) echo "issue/1301-w" ;;
   "pr view 1300"*) printf 'Lift the sticky CTA (#1301)\nA mention, not a closing keyword.\n' ;;
   "pr view 1077"*"headRefName"*) echo "issue/1056-x" ;;
@@ -172,3 +179,30 @@ def test_a_keyword_less_pr_listed_first_falls_back_to_its_branch_and_the_rest_st
     closed = " ".join(ln for ln in calls.splitlines() if ln.startswith("issue close"))
     assert "1301" in closed and "taking #1301 from branch" in r.stdout
     assert "1056" in closed and "1201" in closed, "PRs after it still close"
+
+
+# --- a slice never closes the issue it is a slice of (#447) ------------------
+
+def _closed_by(tmp, **env):
+    r, _, calls = _run(tmp, _step("Close what this commit shipped")["run"], sha=B, live=B,
+                       extra_env={"LIVE": B, **env})
+    assert r.returncode == 0, r.stderr
+    return r.stdout, [ln.split()[2] for ln in calls.splitlines() if ln.startswith("issue close")]
+
+
+def test_a_partial_slice_that_mentions_closes_leaves_its_issue_open(tmp_path):
+    """The real pair: #405 closed on PR #414, "part 1 of 4", with three parts undone. The body
+    named `closes #405` only to say which LATER part would carry it."""
+    out, closed = _closed_by(tmp_path)
+    assert "405" not in closed and "partial slice of #405" in out
+    assert "1056" in closed and "1301" in closed, "whole fixes still close"
+
+
+def test_a_partial_slice_still_closes_another_issue_it_finished(tmp_path):
+    _, closed = _closed_by(tmp_path, EXTRA_414="closes #446")
+    assert "446" in closed and "405" not in closed
+
+
+def test_a_whole_fix_that_also_says_refs_still_closes(tmp_path):
+    """#1579: titled "(refs #1464)", body "closes #1464", on an issue/ branch."""
+    assert "1464" in _closed_by(tmp_path)[1]
