@@ -288,7 +288,7 @@
       "rule": "Kartika Shukla Ekadashi",
       "observance_window": "sunrise",
       "tithi_based": true,
-      "note": "Typed from the Drik Panchang New Delhi MONTHLY calendars for November 2026, November 2027 and October 2028 (geoname-id 1261481), read 2026-08-08 — 'Devutthana Ekadashi' / 'Prabodhini Ekadashi' against the label 'Kartika, Shukla Ekadashi'. Not copied from festival_registry.py. Tulsi Vivah is the next tithi and sits one day later on each of the same three pages, which is the invariant recorded below.",
+      "note": "Typed from the Drik Panchang New Delhi MONTHLY calendars for November 2026, November 2027 and October 2028 (geoname-id 1261481), read 2026-08-08 — 'Devutthana Ekadashi' / 'Prabodhini Ekadashi' against the label 'Kartika, Shukla Ekadashi'. Not copied from festival_registry.py. Tulsi Vivah is the next tithi and sits one day later on each of the same three pages, which is the invariant recorded below. Re-read 2026-12-24 (#2048 slice 35), data only: the Drik month page for November 2027 and the 9, 10 and 11 Nov 2027 day pages (Dashami upto 07:34 AM, Ekadashi upto 09:11 AM with sunrise 06:39 AM, Dwadashi upto 10:07 AM) print Kartika Shukla Ekadashi on 2027-11-10; this site's sunrise rule agrees (one sunrise inside, no kshaya or vriddhi).",
       "dates": {"2026": "2026-11-20", "2027": "2027-11-10", "2028": "2028-10-28"}
     },
     "tulsi-vivah": {
@@ -487,7 +487,7 @@
     {
       "a": "devuthani-ekadashi", "b": "tulsi-vivah", "tithis": 1, "min_days": 1, "max_days": 2,
       "same_lunar_month": true,
-      "why": "Kartika Shukla Ekadashi -> Kartika Shukla Dwadashi, the next tithi. Tulsi Vivah was Drik-verified independently and is Devuthani + 1 day in all three shipped years — Vishnu wakes, and the season's first wedding is performed the following day. This is what ties the new Devuthani row arithmetically to an already-checked one."
+      "why": "Kartika Shukla Ekadashi -> Kartika Shukla Dwadashi, the next tithi. Tulsi Vivah was Drik-verified independently and is Devuthani + 1 day in all three shipped years. This is what ties the new Devuthani row arithmetically to an already-checked one."
     },
     {
       "a": "diwali", "b": "chhath-puja", "tithis": 6, "min_days": 5, "max_days": 8,
