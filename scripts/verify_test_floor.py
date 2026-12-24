@@ -351,7 +351,7 @@ def check_ruling(reason: str, fetch: Fetch, env: Mapping[str, str]) -> int:
     print(f"       Post this on the pull request, as claude[bot] or {repo.split('/', 1)[0]}:")
     print(f"           {RULING_PHRASE} {sha}")
     print("       The FULL sha is required, and a push invalidates it. A comment does not trigger")
-    print("       pr-gates, so re-run the `gates` job afterwards.")
+    print("       pr-gates, so scripts/liveness.py re-runs the failed jobs within the hour (#770).")
     return 1
 
 

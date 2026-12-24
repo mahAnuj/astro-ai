@@ -542,7 +542,8 @@ When a PR with a declared drop is brought to you:
   defect that shipped, so that is coverage loss, and `insufficient-evidence` is the ruling.
 - **The comment is written AFTER the ruling, never before it**, and it names the reason you
   accepted. A pre-written ruling is the fabrication shape this file already forbids.
-- The comment does not trigger `pr-gates`; the `gates` job has to be re-run afterwards. You
+- The comment does not trigger `pr-gates`; the hourly `scripts/liveness.py` re-runs the failed
+  jobs once after your ruling (#770). You
   still apply no label, and you clear no verdict: this lets one gate read a decision, nothing
   more. A `claude[bot]` comment is the same identity the loop's author runs as, so this makes a
   drop a visible, SHA-bound, separately posted act and not a cryptographic one.
