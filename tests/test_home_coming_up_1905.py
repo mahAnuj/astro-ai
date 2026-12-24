@@ -108,7 +108,7 @@ def test_home_skips_a_festival_with_no_article(client, monkeypatch):
     real = festival_registry.learn_article_for
     monkeypatch.setattr(
         festival_registry, "learn_article_for",
-        lambda fest: None if fest.slug == first_slug else real(fest),
+        lambda fest, *a, **kw: None if fest.slug == first_slug else real(fest, *a, **kw),
     )
     strip = _strip(client.get("/").text)
     assert f'href="/learn/{rows[0][2].slug}/"' not in strip

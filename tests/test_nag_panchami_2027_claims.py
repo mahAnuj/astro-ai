@@ -575,7 +575,9 @@ def test_np_the_festivals_card_links_here_and_the_year_blind_shadow_is_pinned(cl
     assert row.dates[2028] == "2028-07-26" and row.dates[2026] == "2026-08-17"
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2028, 2, 1))
     r = client.get("/festivals")
-    assert r.status_code == 200 and f"/learn/{SLUG}/" in r.text
+    # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
+    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    assert r.status_code == 200 and f"/learn/{SLUG}/" not in r.text
 
 
 def test_np_the_hero_is_abstract_fourteen_ticks_and_one_gold_fifth(client):

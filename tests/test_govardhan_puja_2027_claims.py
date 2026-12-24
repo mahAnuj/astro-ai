@@ -1404,20 +1404,22 @@ def test_gv_narak_links_here_the_edge_reaches_the_sitemap_the_index_and_there_is
     assert "the day after Diwali" not in card and "cowdung" not in card and "fifty-six" not in card and "Annakut" not in card
     assert "Krishna" not in card and "Braj" not in card and "Gujarat" not in card and "lesson" not in card
     # The homepage "Coming up" strip uses the same helper. MEASURED (2026-12-23): from 1 August 2027 the order is (date, priority,
-    # slug); Narak Chaturdashi (2027-10-28) is the SIXTEENTH, Diwali's 2026-keyed page diwali-muhurat-2026 (2027-10-29) the
+    # slug); Narak Chaturdashi (2027-10-28) is the SIXTEENTH, Diwali's page diwali-2027 (2027-10-29; diwali-muhurat-2026 before #2123 made the lookup year-aware) the
     # SEVENTEENTH and THIS page (2027-10-30) the EIGHTEENTH.
     strip17 = [(str(d), art.slug) for d, _f, art in next_with_articles(date(2027, 8, 1), 17)]
-    assert strip17[-1] == ("2027-10-29", "diwali-muhurat-2026") and SLUG not in [s for _d, s in strip17]
+    assert strip17[-1] == ("2027-10-29", "diwali-2027") and SLUG not in [s for _d, s in strip17]
     strip18 = [(str(d), art.slug) for d, _f, art in next_with_articles(date(2027, 8, 1), 18)]
     assert strip18[-4:] == [("2027-10-27", "dhanteras-2027"), ("2027-10-28", "narak-chaturdashi-2027"),
-                            ("2027-10-29", "diwali-muhurat-2026"), ("2027-10-30", SLUG)]
+                            ("2027-10-29", "diwali-2027"), ("2027-10-30", SLUG)]
     # Year-blindness of the card, as for every festival: once 2027's day has passed the card carries 2028's date (18 October 2028)
     # and still links the 2027 page (the page says 2027 only), recorded as data (and 2028-10-18 is the Drik-listed day the sunrise
     # rule does not give: the kshaya data).
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2028, 4, 20))
     r = client.get("/festivals")
     assert r.status_code == 200 and "2028-10-18" in r.text and "2027-10-30" not in r.text
-    assert f"/learn/{SLUG}/" in r.text and row.dates[2028] == "2028-10-18"
+    # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
+    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    assert f"/learn/{SLUG}/" not in r.text and row.dates[2028] == "2028-10-18"
     assert re.search(r"Govardhan Puja गोवर्धन पूजा .{0,40}?18 October 2028 · Wednesday", _flat(r.text))
     # Control: the page itself prints neither of the other years' dates.
     body = _text(client)
