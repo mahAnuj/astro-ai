@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-24T18:10:55Z",
+ "generated_at": "2026-12-24T21:01:19Z",
  "target": 0.6,
  "week": "2026-W52",
- "today_date": "2026-12-24",
+ "today_date": "2026-12-25",
  "today": {
-  "growth": 7,
-  "other": 3,
+  "growth": 1,
+  "other": 0,
   "exempt": 0,
-  "share": 0.7
+  "share": 1.0
  },
  "this_week": {
-  "growth": 37,
+  "growth": 38,
   "other": 10,
   "exempt": 0,
-  "share": 0.787
+  "share": 0.792
  },
  "this_month": {
-  "growth": 116,
+  "growth": 117,
   "other": 129,
   "exempt": 19,
-  "share": 0.473
+  "share": 0.476
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-11",
-   "growth": 5,
-   "other": 13,
-   "exempt": 0,
-   "share": 0.278
-  },
   {
    "date": "2026-12-12",
    "growth": 4,
@@ -120,20 +113,41 @@
    "other": 3,
    "exempt": 0,
    "share": 0.7
+  },
+  {
+   "date": "2026-12-25",
+   "growth": 1,
+   "other": 0,
+   "exempt": 0,
+   "share": 1.0
   }
  ],
  "cycles": [
+  {
+   "run": 51660641973,
+   "started": "2026-12-24T20:21:23Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2174,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 51635584151,
    "started": "2026-12-24T17:34:52Z",
    "issue": 2163,
    "title": "seo: /hi/rashifal has none of the day's 12 readings in the page (3,753 impressions, position 30.6)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2165,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51606313584,
@@ -141,7 +155,7 @@
    "issue": 2163,
    "title": "seo: /hi/rashifal has none of the day's 12 readings in the page (3,753 impressions, position 30.6)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2165,
    "agents": null
   },
@@ -566,16 +580,6 @@
    "outcome": "shipped",
    "pr": 2054,
    "agents": null
-  },
-  {
-   "run": 50753943961,
-   "started": "2026-12-21T07:45:31Z",
-   "issue": 1978,
-   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2054,
-   "agents": null
   }
  ],
  "goals": {
@@ -968,16 +972,16 @@
   "ga4_new_users_28d": 1118,
   "ga4_sessions_28d": 1317,
   "objective_top5": 0,
-  "growth_share_today": 0.7,
-  "growth_share_week": 0.787,
-  "growth_share_month": 0.473
+  "growth_share_today": 1.0,
+  "growth_share_week": 0.792,
+  "growth_share_month": 0.476
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-24",
+   "period": "2026-12-25",
    "progress": 1.0,
-   "detail": "7 of 10 cycles on growth, target 60%",
+   "detail": "1 of 1 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -994,7 +998,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.787,
+     "current": 0.792,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1255,7 +1259,6 @@
   2048,
   2069,
   2070,
-  2074,
-  2163
+  2074
  ]
 }
