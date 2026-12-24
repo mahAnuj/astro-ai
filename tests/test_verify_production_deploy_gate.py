@@ -21,14 +21,15 @@ def _step(name: str) -> dict:
 
 
 def wait(tmp_path: Path, serving: str, compare: dict | None):
-    """Run the wait step with /health always reporting `serving`. `compare=None`: gh fails."""
+    """Run the wait step with /health always reporting `serving`. `compare=None`: gh fails, with
+    the error body on stdout, as `gh api` does."""
     b = tmp_path / "bin"
     b.mkdir()
     (b / "curl").write_text(
         '#!/bin/bash\necho x >> "$POLLS"\n'
         f'echo \'{{"revision": "rev-1", "build_sha": "{serving}"}}\' > "$HEALTH"\nprintf 200\n')
     (b / "gh").write_text(
-        '#!/bin/bash\na="$*"; echo "${a%%--jq*}" >> "$CALLS"\n' + ("exit 1\n" if compare is None else
+        '#!/bin/bash\na="$*"; echo "${a%%--jq*}" >> "$CALLS"\n' + ("echo '{\"message\":\"Bad gateway\"}'; exit 1\n" if compare is None else
         'while [ $# -gt 0 ]; do if [ "$1" = --jq ]; then f="$2"; fi; shift; done\n'
         'printf "%s" "$COMPARE" | jq -r "$f"\n'))
     (b / "sleep").write_text("#!/bin/bash\n")

@@ -68,8 +68,8 @@ measurement is the drift CLAUDE.md names, and this is the one that was wrong.
 
 The cost is invisible on a dev box because the .env default model 404s and
 every page degrades to 503, and the QA convention of a scratch cache dir
-guarantees the cold path. So: run it warm, or against production. It is
-deliberately NOT in any CI workflow.
+guarantees the cold path. So: run it warm, or against production. It is NOT in
+pr-gates; verify-production.yml runs it against production once a week (#423).
 
 Needs a running server: pass --url. Exits 2 when it cannot reach one, never 0,
 because an unrunnable gate must not read as a green one.
