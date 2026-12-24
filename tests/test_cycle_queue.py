@@ -961,14 +961,37 @@ def test_a_run_that_SUCCEEDED_and_left_no_trace_is_dropped_not_retried():
     """2026-11-17, #1163: three cycles on one target, each standing down in under
     90s. A retry is the same cycle on the same state; it repeats itself."""
     gh = FakeGh()
-    gh.add(entry("pr", 649))
+    gh.add(entry("issue", 649))
     car = FakeCarrier([(1, None, "agent-work run 9 concluded 'success' within 90s of dispatch "
-                                 "at pr #649 -- it did not run a cycle. See #421.")])
+                                 "at issue #649 -- it did not run a cycle. See #421.")])
     assert cq.drain(gh, REPO, car) == 1, "red once, so the stand-down is seen"
     assert len(car.calls) == 1
     assert cq.pending(gh, REPO) == []
     assert f"{cq.MARK}-dropped: " in gh.comments[0]["body"]
     assert "repeats itself" in gh.comments[0]["body"]
+
+
+def test_a_QA_round_that_wrote_no_verdict_is_retried_twice_and_then_dropped():
+    """2026-12-24, #2148: the round put its `qa` agent in the background and ended green in 72s.
+    Dropped, the PR had no verdict and qa-on-green's one dispatch for the head was spent.
+    A QA round exists to write a verdict, so writing nothing is a dead run."""
+    blank = (1, None, "agent-work run 9 concluded 'success' within 90s of dispatch "
+                      "at pr #649 -- it did not run a cycle. See #421.")
+    gh = FakeGh()
+    gh.add(entry("pr", 649))
+    for n in (1, 2):
+        assert cq.drain(gh, REPO, FakeCarrier([blank])) == 1, "red, so it is seen"
+        assert [e.target for e in cq.pending(gh, REPO)] == [649]
+        assert f"ended without writing a verdict; retry {n} of 2" in gh.comments[0]["body"]
+    assert cq.drain(gh, REPO, FakeCarrier([blank])) == 1
+    assert cq.pending(gh, REPO) == [] and f"{cq.MARK}-dropped: " in gh.comments[0]["body"]
+
+
+def test_the_QA_round_instructions_run_the_qa_agent_in_the_foreground():
+    """The rule lived only in agent-cycle/build.md, which a QA round is told not to read."""
+    text = (ROOT / ".claude" / "commands" / "agent-cycle.md").read_text()
+    step = text[text.index("## Step 0c"):text.index("## Step 0d")]
+    assert "`run_in_background: false` on the `qa` `Agent` call" in " ".join(step.split())
 
 
 def test_a_run_that_FAILED_still_keeps_its_retries():
