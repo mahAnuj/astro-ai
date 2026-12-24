@@ -108,12 +108,27 @@ def test_the_hindi_pages_are_read_weekly_and_never_on_a_merge():
     assert checkout["if"] == s["if"] and STEPS.index(checkout) < STEPS.index(s)
 
 
+def test_the_hindi_gate_runs_with_the_project_installed():
+    """QA FAIL on #2148: the step ran bare `python3` under a comment saying "stdlib only". The
+    script imports astro_ai, which imports openai, so every Monday run would have died there."""
+    s = _step("#124 the Hindi pages render Hindi (weekly)")
+    assert s["run"].startswith("uv run python scripts/")
+    before = STEPS[:STEPS.index(s)]
+    checkout = next(i for i, x in enumerate(before) if x.get("uses", "").startswith("actions/checkout"))
+    uv = next(i for i, x in enumerate(before) if x.get("uses", "").startswith("astral-sh/setup-uv"))
+    sync = next(i for i, x in enumerate(before) if x.get("run", "").strip() == "uv sync")
+    assert checkout < uv < sync and all(before[i]["if"] == s["if"] for i in (uv, sync))
+    # Why: the bare interpreter this step used to call cannot import what the gate needs.
+    p = subprocess.run(["python3", "-I", "-S", "-c", "import astro_ai.llm"], capture_output=True, text=True)
+    assert "ModuleNotFoundError" in p.stderr
+
+
 def test_every_verify_gate_runs_in_some_workflow():
     """#423: two gates were excluded from pr-gates for a move that was never made."""
     from test_pre_qa_check import _pr_gates_list
     live = (ROOT / ".github/workflows/verify-production.yml").read_text()
     for gate in _pr_gates_list("NEEDS_LIVE_LLM"):
-        assert f"python3 scripts/{gate}.py" in live, f"{gate} is excluded from pr-gates and runs nowhere"
+        assert f"python scripts/{gate}.py --url" in live, f"{gate} is excluded from pr-gates and runs nowhere"
 
 
 # --- the English gate, now in pr-gates ---------------------------------------

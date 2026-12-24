@@ -819,15 +819,23 @@ jobs:
       # close-on-evidence closing the issue of an unrelated merge, and the
       # weekly run closes nothing. Cost: the daily pages are written ahead by
       # rashifal-generate.yml, so these are cache hits; a full miss would be 12
-      # calls, ~40k of the 200k daily free-tier tokens. The script and the two
-      # modules it imports are stdlib only, so there is nothing to install.
+      # calls, ~40k of the 200k daily free-tier tokens. It imports `astro_ai`,
+      # which imports `openai`, so it needs the project installed: a bare
+      # `python3` dies on the import (QA on #2148, 2026-12-24).
       - uses: actions/checkout@v4
         if: github.event_name == 'schedule'
         with:
           persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        if: github.event_name == 'schedule'
+        with:
+          enable-cache: false
+      - name: Install the project for the Hindi gate
+        if: github.event_name == 'schedule'
+        run: uv sync
       - name: "#124 the Hindi pages render Hindi (weekly)"
         if: github.event_name == 'schedule'
-        run: python3 scripts/verify_hindi_surface.py --url "$SITE"
+        run: uv run python scripts/verify_hindi_surface.py --url "$SITE"
 
       # CLOSE THE LOOP. This step is the last mile of the whole system.
       #
