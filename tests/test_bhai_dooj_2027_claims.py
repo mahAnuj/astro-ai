@@ -1370,16 +1370,18 @@ def test_bd_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     # The related cards are the registry's own, each a page that exists, and NOT the older diwali-muhurat-2026 or karva-chauth-2026
     # pages (their copy is unsourced rite copy).
-    assert a.related == ("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027")
+    assert a.related == ("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert not [s for s in a.related if s in ("karva-chauth-2026", "diwali-muhurat-2026", "dhanteras-2027")]
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    # Appended after Govardhan Puja 2027 (the registry order the festivals card depends on): this page is the LAST article. The
-    # stem "bhai-dooj" is nothing else's prefix, so `learn_article_for` finds this page and no other.
+    # Appended after Govardhan Puja 2027 (the registry order the festivals card depends on): this page was the LAST article until
+    # Chhath Puja 2027 (slice 34) was appended behind it, so it is the second-to-last. The stem "bhai-dooj" is nothing else's
+    # prefix, so `learn_article_for` finds this page and no other.
     assert [x.slug for x in ARTICLES if x.slug.startswith("bhai-dooj")] == [SLUG]
-    assert ARTICLES[-1] is a and ARTICLES[-2].slug == "govardhan-puja-2027" and ARTICLES[-3].slug == "narak-chaturdashi-2027"
-    assert ARTICLES[-4].slug == "dhanteras-2027" and ARTICLES[-5].slug == "karva-chauth-2027"
-    assert len(ARTICLES) == 112
+    assert ARTICLES[-1].slug == "chhath-puja-2027"  # slice 34
+    assert ARTICLES[-2] is a and ARTICLES[-3].slug == "govardhan-puja-2027" and ARTICLES[-4].slug == "narak-chaturdashi-2027"
+    assert ARTICLES[-5].slug == "dhanteras-2027" and ARTICLES[-6].slug == "karva-chauth-2027"
+    assert len(ARTICLES) == 113
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence (the page never repeats the card's
     # Drik-attributed note, its tithi sentence or its no-source lines, and none of the OLD copy survives anywhere).
     row = next(f for f in FESTIVALS if f.slug == "bhai-dooj")
@@ -1530,16 +1532,17 @@ def test_bd_govardhan_links_here_once_the_edge_reaches_the_sitemap_the_index_and
     host_text = _html.unescape(_squash(_article_element(host.text))).lower()
     assert "bhai dooj" not in host_text and "dwitiya" not in host_text
     assert "bhai dooj" not in _nocomment(gv_src).lower() and "dwitiya" not in _nocomment(gv_src).lower()
-    # The only article whose related cards carry this page is Govardhan's: the edge is one inbound link, and no other registry entry
-    # was edited to add a second.
-    assert [x.slug for x in ARTICLES if SLUG in x.related] == ["govardhan-puja-2027"]
+    # The only articles whose related cards carry this page are Govardhan's and Chhath Puja's (slice 34, whose own first card this
+    # page is): no other registry entry was edited to add a third.
+    assert [x.slug for x in ARTICLES if SLUG in x.related] == ["govardhan-puja-2027", "chhath-puja-2027"]
     # Controls: no other learn template links here (the edge is the registry's `related` tuple only).
     for p in sorted(_TEMPLATES.glob("*.html")):
         if p.stem != SLUG:
             assert f'href="/learn/{SLUG}/"' not in p.read_text(encoding="utf-8"), p.name
-    # This page links to Govardhan Puja, Diwali and Narak Chaturdashi 2027 as related cards, once each, and not to the older pages.
+    # This page links to Govardhan Puja, Diwali, Narak Chaturdashi and (slice 34, a registry-only edge with no edit to this
+    # template) Chhath Puja 2027 as related cards, once each, and not to the older pages.
     page = _page(client)
-    for slug in ("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027"):
+    for slug in ("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027"):
         assert page.count(f'href="/learn/{slug}/"') == 1, slug
         assert f'href="/learn/{slug}/"' not in _article_element(page), slug
     assert "karva-chauth-2026" not in page and "diwali-muhurat-2026" not in page

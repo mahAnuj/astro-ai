@@ -23,10 +23,12 @@ required strings dropped, the hero's geometry, scale, ids and colours) and names
 that must go red. Written with the page so the gate is proven able to fail, not assumed. The rows are the key rows per group;
 every one of the 25 tests in the claims file is named by at least one.
 
-This entry is the LAST Article (slice 33), so its LLM-path and tail rows anchor on `def all_articles`: THIS file owns that anchor
-now (the hand-over slices 17 to 32 made; the Govardhan Puja file's tail rows end at the `bhai-dooj-2027` slug). Govardhan's fourth
-related card, bhai-dooj-2027, is this page's only inbound edge; the three rows that drop, double and test that card are in
-2026_12_23_2048_govardhan_puja_2027.py and are not repeated here. The rows below that touch Govardhan's TEMPLATE name this page's
+This entry was the LAST Article when it landed (slice 33), so its LLM-path and tail rows anchored on `def all_articles`; the
+Chhath Puja 2027 entry (slice 34) is now last, so those rows end at its `chhath-puja-2027` slug and THIS file no longer owns
+`def all_articles` (the hand-over slices 17 to 33 made; the Chhath Puja file, B4 of slice 34, takes the anchor, and until it lands
+no file owns it). Govardhan's fourth related card, bhai-dooj-2027, is this page's only inbound edge; the three rows that drop,
+double and test that card are in 2026_12_23_2048_govardhan_puja_2027.py and are not repeated here. This entry's own fourth related
+card, chhath-puja-2027, is Chhath's only inbound edge (slice 34): its rows drop and double it here. The rows below that touch Govardhan's TEMPLATE name this page's
 inbound test and its chain test. The festival_registry.py rows only mutate the sandbox copy; the slice does not move a date. The
 registry row's own copy (note, rule, window, significance, observance) has its rows in 2026_12_23_2048_bhai_dooj_registry_copy.py.
 NO ComputedSource was added for this slice: the two sources agree in 2026, 2027 and 2028 (there is no kshaya and no disagreement,
@@ -102,9 +104,10 @@ _REG_RULE = 'rule="Kartika Shukla Dwitiya, as listed by Drik Panchang (New Delhi
 _REG_OBS = 'observance_window="Dwitiya tithi, as listed by Drik Panchang (New Delhi)",'
 _REG_NAME = 'name_en="Bhai Dooj",\n        name_hi="भाई दूज",'
 _REG_NOTE = 'note_en="Listed by Drik Panchang (New Delhi): the Dwitiya (2nd) tithi'
-_BD_REL = 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027"),'
-# Bhai Dooj 2027 is the LAST Article, so its LLM-path and tail rows anchor on `def all_articles`: this file owns that anchor.
-_BD_TAIL = '        llm_summary="",\n        qa_status="unaudited",\n    ),\n)\n\n\ndef all_articles'
+_BD_REL = 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027"),'
+# Chhath Puja 2027 is the last Article since slice 34, so this entry's tail now runs into ITS slug, as Govardhan's `_GV_TAIL` runs into
+# this one's. NOBODY owns `def all_articles` between the slice-34 registry commit and the Chhath mutation file (B4), which takes it.
+_BD_TAIL = '        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n        slug="chhath-puja-2027",'
 _FAQ1_A = ("Drik Panchang (New Delhi) lists Bhai Dooj on Sunday, 31 October 2027, in Kartika, Shukla Dwitiya, the 2nd tithi of "
            "the waxing fortnight. This site's own sunrise rule, applied for New Delhi, gives the same day.")
 _FAQ2_WIN = ("reads the Dwitiya as beginning on Saturday evening, just after Saturday's sunset, and ending on Sunday, before "
@@ -816,26 +819,30 @@ MUTATIONS = [
          'category="Life Questions",\n        hero_image="/static/learn/bhai-dooj-2027/hero.svg",',
          'category="Festivals",\n        hero_image="/static/learn/bhai-dooj-2027/hero.svg",', _HYG),
     ("#2048 bhai-dooj-2027: the registry entry's last_updated moves", _R,
-         'last_updated="2026-12",\n        related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027"),',
-         'last_updated="2026-11",\n        related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027"),', _HYG),
+         'last_updated="2026-12",\n        related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027"),',
+         'last_updated="2026-11",\n        related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027"),', _HYG),
     ("#2048 bhai-dooj-2027: the registry entry's related slugs gain the older Diwali page", _R,
-         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "diwali-muhurat-2026"),', _HYG),
+         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027", "diwali-muhurat-2026"),', _HYG),
     ("#2048 bhai-dooj-2027: the registry entry's related slugs gain the older Karva Chauth page", _R,
-         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "karva-chauth-2026"),', _HYG),
+         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027", "karva-chauth-2026"),', _HYG),
     ("#2048 bhai-dooj-2027: the registry entry's related slugs gain Dhanteras", _R,
-         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "dhanteras-2027"),', _HYG),
+         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027", "dhanteras-2027"),', _HYG),
     ("#2048 bhai-dooj-2027: the registry entry's related slugs lose Govardhan Puja (the card on this page)", _R,
-         _BD_REL, 'related=("diwali-2027", "narak-chaturdashi-2027"),', _INB),
+         _BD_REL, 'related=("diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027"),', _INB),
     ("#2048 bhai-dooj-2027: the registry entry's related slugs lose Diwali (the card on this page)", _R,
-         _BD_REL, 'related=("govardhan-puja-2027", "narak-chaturdashi-2027"),', _INB),
+         _BD_REL, 'related=("govardhan-puja-2027", "narak-chaturdashi-2027", "chhath-puja-2027"),', _INB),
     ("#2048 bhai-dooj-2027: the registry entry's related slugs lose Narak Chaturdashi (the card on this page)", _R,
-         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027"),', _INB),
+         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "chhath-puja-2027"),', _INB),
     ("#2048 bhai-dooj-2027: the registry entry's related slugs gain Narak Chaturdashi's card twice", _R,
-         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "narak-chaturdashi-2027"),', _INB),
+         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "narak-chaturdashi-2027", "chhath-puja-2027"),', _INB),
     ("#2048 bhai-dooj-2027: the registry entry's related slugs gain Govardhan Puja's card twice", _R,
-         _BD_REL, 'related=("govardhan-puja-2027", "govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027"),', _INB),
+         _BD_REL, 'related=("govardhan-puja-2027", "govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027"),', _INB),
     ("#2048 bhai-dooj-2027: the registry entry's related slugs point back at itself", _R,
-         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "bhai-dooj-2027"),', _HYG),
+         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027", "bhai-dooj-2027"),', _HYG),
+    ("#2048 bhai-dooj-2027: the registry entry's related slugs lose Chhath Puja (the fourth card on this page, slice 34)", _R,
+         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027"),', _INB),
+    ("#2048 bhai-dooj-2027: the registry entry's related slugs gain Chhath Puja's card twice (the card would render twice)", _R,
+         _BD_REL, 'related=("govardhan-puja-2027", "diwali-2027", "narak-chaturdashi-2027", "chhath-puja-2027", "chhath-puja-2027"),', _INB),
     ("#2048 bhai-dooj-2027: the registry entry's hero path changes", _R, 'hero_image="/static/learn/bhai-dooj-2027/hero.svg",',
          'hero_image="/static/learn/govardhan-puja-2027/hero.svg",', _HYG),
     ("#2048 bhai-dooj-2027: the hero is not served (its path is wrong in the registry)", _R,
@@ -845,8 +852,8 @@ MUTATIONS = [
          _BD_TAIL.replace('llm_summary=""', 'llm_summary="Keypoints:\\n• Bhai Dooj 2027"'), _HYG),
     ("#2048 bhai-dooj-2027: the registry entry is marked audited", _R, _BD_TAIL,
          _BD_TAIL.replace('qa_status="unaudited"', 'qa_status="audited"'), _HYG),
-    ("#2048 bhai-dooj-2027: the registry is given a second article after this one (this is no longer the last)", _R, _BD_TAIL,
-         '        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n        slug="bhai-dooj-2028",\n        title="x",\n        summary="x",\n        seo_title="x",\n        seo_description="x",\n        category="Life Questions",\n        hero_image="/static/learn/bhai-dooj-2027/hero.svg",\n        read_time="3 min",\n        last_updated="2026-12",\n        related=(),\n        faqs=(),\n        llm_summary="",\n        qa_status="unaudited",\n    ),\n)\n\n\ndef all_articles', _HYG),
+    ("#2048 bhai-dooj-2027: the registry is given another article between this page and Chhath Puja (this is no longer second from the end)", _R, _BD_TAIL,
+         '        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n        slug="bhai-dooj-2028",\n        title="x",\n        summary="x",\n        seo_title="x",\n        seo_description="x",\n        category="Life Questions",\n        hero_image="/static/learn/bhai-dooj-2027/hero.svg",\n        read_time="3 min",\n        last_updated="2026-12",\n        related=(),\n        faqs=(),\n        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n        slug="chhath-puja-2027",', _HYG),
     ("#2048 bhai-dooj-2027: the registry is given another article between Govardhan and this page (this is no longer third from the Narak)", _R,
          '    ),\n    Article(\n        slug="bhai-dooj-2027",',
          '    ),\n    Article(\n        slug="bhai-dooj-2026",\n        title="x",\n        summary="x",\n        seo_title="x",\n        seo_description="x",\n        category="Life Questions",\n        hero_image="/static/learn/bhai-dooj-2027/hero.svg",\n        read_time="3 min",\n        last_updated="2026-12",\n        related=(),\n        faqs=(),\n        llm_summary="",\n        qa_status="unaudited",\n    ),\n    Article(\n        slug="bhai-dooj-2027",', _SHD),

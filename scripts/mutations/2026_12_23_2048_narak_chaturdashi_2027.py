@@ -101,7 +101,9 @@ _FAQ2_TITH = ("By that rule, in New Delhi the tithi at Wednesday's sunrise is Kr
 _FAQ2_END = "The Chaturdashi begins on Wednesday and ends on Thursday, so Thursday's is the only sunrise inside it."
 _FAQ3_A = ("It does not explain what the festival is, what is done on it, or how it relates to the days around it. It does not "
            "say which hours of any day suit any rite. This site has no sourced statement of any of these.")
-_FAQ3_TAIL = " The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Thursday"
+# The tail runs on to "of the Chaturdashi" because the Chhath Puja 2027 entry (slice 34, also a Wednesday-to-Thursday tithi) repeats
+# everything before it word for word; the anchors must reach the one clause only this entry carries.
+_FAQ3_TAIL = " The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Thursday, and the start and end of the Chaturdashi"
 _FAQ3_UNIQ = _FAQ3_A + _FAQ3_TAIL
 _ANCHOR_K = '> "Look at the sunrise to determine a Tithi.'
 
@@ -453,8 +455,8 @@ MUTATIONS = [
     ("#2048 narak-chaturdashi-2027: the registry entry's FAQ 2 puts Trayodashi at Thursday's sunrise", _R, _FAQ2_TITH,
          _FAQ2_TITH.replace("it is Krishna Chaturdashi, the fourteenth", "it is Krishna Trayodashi, the thirteenth"), _FAQ),
     ("#2048 narak-chaturdashi-2027: the registry entry's FAQ 2 gives Drik the sunrise rule", _R,
-         "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Wednesday's",
-         "Drik Panchang follows the rule that a tithi belongs to the day on which it is running at sunrise. By that rule, in New Delhi the tithi at Wednesday's", _FAQ),
+         "A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule, in New Delhi the tithi at Wednesday's sunrise is Krishna",
+         "Drik Panchang follows the rule that a tithi belongs to the day on which it is running at sunrise. By that rule, in New Delhi the tithi at Wednesday's sunrise is Krishna", _FAQ),
     ("#2048 narak-chaturdashi-2027: the registry entry's FAQ 2 says why Drik lists the day", _R, _FAQ2_END,
          _FAQ2_END + " Drik Panchang lists it because the pre-dawn decides.", _FAQ),
     ("#2048 narak-chaturdashi-2027: the registry entry's FAQ 2 drops its final sentence", _R, " " + _FAQ2_END, "", _FAQ),
@@ -469,8 +471,8 @@ MUTATIONS = [
          _FAQ3_UNIQ.replace("It does not explain what the festival is, what is done on it, or how it relates to the days around it.",
                             "It does not describe what is kept on this day, who keeps it, or how it relates to any other day."), _FAQ),
     ("#2048 narak-chaturdashi-2027: the registry entry's FAQ 3 drops the Thursday attribution", _R,
-         "The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Thursday",
-         "The Thursday date is correct. The sunrise-rule placement on Thursday", _FAQ),
+         "The Thursday date is Drik Panchang's for New Delhi. The sunrise-rule placement on Thursday, and the start and end of the Chaturdashi",
+         "The Thursday date is correct. The sunrise-rule placement on Thursday, and the start and end of the Chaturdashi", _FAQ),
     ("#2048 narak-chaturdashi-2027: the registry entry's FAQ 3 question changes", _R,
          '"q": "What does this page not give?",\n                "a": "' + _FAQ3_UNIQ,
          '"q": "What does this page leave out?",\n                "a": "' + _FAQ3_UNIQ, _FAQ),
