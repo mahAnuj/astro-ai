@@ -11,7 +11,7 @@
 - **#1895.** Nothing ran `collect_signins.py`. The event log keeps 30 days, so each day it is not run
   is lost, and GA4 `login` has no control.
 - **#2099.** One cohort window says how much of Direct is automated, not whether its rise is.
-- **#2121.** Every measurement run (about 8 a day) installed a sandbox only the weekly /ask audit
+- **#2121.** Every full measurement run (one a day) installed a sandbox only the weekly /ask audit
   uses. If that install failed the audit still ran, with no Bash, and graded nothing.
 - **#733.** The design prompt never asked for an Evidence Block. 0 of the 11 design issues open on
   2026-11-06 passed the gate, so no build cycle could take one.

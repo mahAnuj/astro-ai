@@ -21,7 +21,7 @@ REFUSAL = ("GraphQL: refusing to allow a GitHub App to create or update workflow
            "`.github/workflows/x.yml` without `workflows` permission (mergePullRequest)")
 
 GH = r'''#!/usr/bin/env python3
-import json, os, sys
+import json, os, subprocess, sys
 a = sys.argv[1:]
 with open(os.environ["LOG"], "a") as f:
     f.write(json.dumps(a) + "\n")
@@ -35,7 +35,9 @@ elif a[0] == "api" and "/commits" in " ".join(a):
     for m in json.loads(os.environ["COMMITS"]):
         print("* " + m)
 elif a[0] == "api" and "/comments" in " ".join(a):
-    print("\n".join(json.loads(os.environ.get("TOLD", "[]"))))
+    # The real filter over a canned payload (#2151): printing ids whatever the filter
+    # says would leave the login and the head it matches untested.
+    subprocess.run(["jq", "-r", a[a.index("--jq") + 1]], input=os.environ.get("TOLD", "[]"), text=True, check=True)
 elif a[:2] == ["pr", "merge"] and os.environ.get("REFUSE"):
     print(os.environ["REFUSE"], file=sys.stderr)
     sys.exit(1)
@@ -79,13 +81,14 @@ def _merge_call(calls):
 
 
 @pytest.mark.parametrize("word", ["closes #12", "Close #12", "fixes: #12", "Fixed #12", "resolves  #12",
-                                  "RESOLVED #12", "closes o/r#12", "fix https://github.com/o/r/issues/12"])
+                                  "RESOLVED #12", "closes o/r#12", "fix https://github.com/o/r/issues/12",
+                                  "closes:#12"])
 def test_no_closing_word_reaches_the_squash_commit(tmp_path, word):
     p, calls, _ = merge(tmp_path, title=f"Do it, {word}", commits=(f"Do it\n\n{word}", f"More ({word})"))
     assert p.returncode == 0, p.stderr
     m = _merge_call(calls)
     text = _arg(m, "--subject") + "\n" + Path(_arg(m, "--body-file")).read_text()
-    assert not re.search(r"(?i)\b(close[sd]?|fix(e[sd])?|resolve[sd]?):?\s+(\S*#\d+|https://)", text), text
+    assert not re.search(r"(?i)\b(close[sd]?|fix(e[sd])?|resolve[sd]?)(:\s*|\s+)(\S*#\d+|https://)", text), text
     assert text.lower().count("refs") == 3 and text.count("12") >= 3, "the number must survive as a reference"
 
 
@@ -126,9 +129,34 @@ def test_a_workflows_refusal_is_said_on_the_pr_and_does_not_read_as_a_merge(tmp_
     assert "merged=true" not in out and not any(c[:2] == ["issue", "comment"] for c in calls)
 
 
+def _told(login="github-actions[bot]", sha=SHA):
+    return json.dumps([{"id": 991, "user": {"login": login}, "body": f"agent-merge: GitHub refused the merge at {sha}\n\nWhy"}])
+
+
 def test_the_refusal_is_said_once_per_head(tmp_path):
-    p, calls, _ = merge(tmp_path, REFUSE=REFUSAL, TOLD='["991"]')
+    p, calls, _ = merge(tmp_path, REFUSE=REFUSAL, TOLD=_told())
     assert p.returncode == 0 and not any(c[:2] == ["pr", "comment"] for c in calls)
+
+
+@pytest.mark.parametrize("told", [_told(login="stranger"), _told(sha="b" * 40)])
+def test_an_outsiders_or_an_older_heads_comment_does_not_silence_the_refusal(tmp_path, told):
+    p, calls, _ = merge(tmp_path, REFUSE=REFUSAL, TOLD=told)
+    assert p.returncode == 0 and sum(c[:2] == ["pr", "comment"] for c in calls) == 1
+
+
+def test_a_title_that_already_names_the_pr_is_not_given_the_number_twice(tmp_path):
+    _, calls, _ = merge(tmp_path, title="Do it (#7)")
+    assert _arg(_merge_call(calls), "--subject") == "Do it (#7)"
+
+
+@pytest.mark.parametrize("merged,says", [("true", "merged #7"), ("", "GitHub refused #7")])
+def test_the_next_sweep_does_not_call_a_refusal_a_merge(tmp_path, merged, says):
+    """#2151: a refused merge ends green, so this step ran and announced "merged #N"."""
+    step = _step("Sweep again after a merge")
+    assert step["env"]["MERGED"] == "${{ steps.merge.outputs.merged }}"
+    p = subprocess.run(["bash", "-e", "-c", "gh() { :; }\n" + step["run"]], capture_output=True, text=True,
+                       env={"PATH": os.environ["PATH"], "MERGED": merged, "PR_NUMBER": "7", "GH_REPO": "o/r"})
+    assert p.returncode == 0 and p.stdout.startswith(f"::notice::{says}; dispatched another sweep"), p.stdout
 
 
 def test_any_other_merge_failure_stays_red(tmp_path):

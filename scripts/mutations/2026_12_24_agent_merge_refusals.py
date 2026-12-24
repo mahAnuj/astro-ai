@@ -37,4 +37,13 @@ MUTATIONS = [
      '--json headRefOid --jq .headRefOid 2>/dev/null); then csha=""; fi',
      "--json headRefOid --jq .headRefOid 2>/dev/null); then :; fi",
      "test_a_head_that_prints_and_then_fails_is_not_checked"),
+    ("agent-merge: a refused merge is announced as a merge again (#2151)", _WF,
+     'did="merged"; [ "$MERGED" = true ] || did="GitHub refused"', 'did="merged"',
+     "test_the_next_sweep_does_not_call_a_refusal_a_merge"),
+    ("agent-merge: anyone's comment silences the refusal (#2151)", _WF,
+     """            told=$(gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments?per_page=100" \\
+                     --jq ".[] | select(.user.login == \\"github-actions[bot]\\")""",
+     """            told=$(gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments?per_page=100" \\
+                     --jq ".[]""",
+     "test_an_outsiders_or_an_older_heads_comment_does_not_silence_the_refusal"),
 ]
