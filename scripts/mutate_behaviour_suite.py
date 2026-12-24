@@ -469,26 +469,26 @@ MUTATIONS = [
 
     ("#268: the derived body skips the single route's read gate (regeneration loop)",
      "src/astro_ai/rashifal_derive.py",
-     "        ok, reason = llm_providers.passes_quality(body, \"rashifal_single\")",
-     "        ok, reason = True, \"\"",
+     "        ok, reason = llm_providers.passes_quality(body, \"rashifal_single\")\n        if not ok:",
+     "        ok, reason = True, \"\"\n        if not ok:",
      "test_a_derived_body_the_read_gate_would_reject_is_not_served_and_does_not_loop"),
 
     ("#268: the bucket is read raw, bypassing the negative-miss cache (a GCS read per request)",
      "src/astro_ai/rashifal_derive.py",
-     "            text = _durable_get(combined_keys(lang, today_iso)[1])",
-     "            text = __import__(\"astro_ai.storage\", fromlist=[\"get\"]).get(combined_keys(lang, today_iso)[1])",
+     "        text = _durable_get(combined_keys(lang, today_iso)[1])",
+     "        text = __import__(\"astro_ai.storage\", fromlist=[\"get\"]).get(combined_keys(lang, today_iso)[1])",
      "test_a_missing_blob_costs_one_bucket_read_per_negative_cache_window"),
 
     ("#268: a bucket hit is not written back to tier 0 (a GCS read per rashi)",
      "src/astro_ai/rashifal_derive.py",
-     "            daily_cache.put(\"rashifal\", lang,\n                            {\"text\": text, \"lang\": lang, \"date_iso\": today_iso}, today_iso)",
-     "            pass",
+     "        daily_cache.put(\"rashifal\", lang,\n                        {\"text\": text, \"lang\": lang, \"date_iso\": today_iso}, today_iso)",
+     "        pass",
      "test_the_blob_is_fetched_once_for_all_twelve_rashis"),
 
     ("#268: a corrupt blob is promoted into the cache the 07:00 blast reads",
      "src/astro_ai/rashifal_derive.py",
-     "            ok, reason = llm_providers.passes_quality(text, \"rashifal\")",
-     "            ok, reason = True, \"\"",
+     "        ok, reason = llm_providers.passes_quality(text, \"rashifal\")",
+     "        ok, reason = True, \"\"",
      "test_a_corrupt_blob_is_not_promoted_into_the_cache_the_blast_reads"),
 
     ("#268: warm_rashifal writes the blob under a different key than derive reads",
@@ -524,8 +524,8 @@ MUTATIONS = [
     # #268 QA round: five re-breaks that left the first 13 tests green.
     ("#268: tier 0 is read with lang hard-coded to en (English reading on a Hindi page)",
      "src/astro_ai/rashifal_derive.py",
-     "        hit = daily_cache.get(\"rashifal\", lang, today_iso)",
-     "        hit = daily_cache.get(\"rashifal\", \"en\", today_iso)",
+     "    hit = daily_cache.get(\"rashifal\", lang, today_iso)",
+     "    hit = daily_cache.get(\"rashifal\", \"en\", today_iso)",
      "test_a_hindi_page_never_reads_the_english_tier_zero_file"),
 
     ("#268: a section naming two rashis is attributed to the first (multi-match guard gone)",
