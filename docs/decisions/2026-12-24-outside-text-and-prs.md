@@ -18,7 +18,8 @@ agents it starts. Comments had no filter at all: a build reads an issue's whole 
 - `outside_guard.py comments <n>` prints a thread's trusted comments and counts the rest. Trusted
   is `resolve_provenance.py`'s test: this repo's own Apps, or a person with write access.
 - A `PreToolUse` hook in `.claude/settings.json` sends an agent to that command when somebody else
-  has written on the thread it is about to read. It acts in Actions only.
+  has written on the thread it is about to read. It acts in Actions only, and it knows the common
+  forms of such a command, not every one.
 
 An outside contributor's PR still gets the full gates, and a maintainer reviews and merges it, as before.
 

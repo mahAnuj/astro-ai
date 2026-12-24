@@ -39,8 +39,9 @@ class GH:
         if m := re.fullmatch(r"repos/own/repo/issues/(\d+)/comments", path):
             return Result(0, json.dumps([[{"user": u, "body": b, "created_at": "2026-12-24"}
                                           for u, b in self.comments.get(int(m[1]), [])]]))
-        if re.fullmatch(r"repos/own/repo/pulls/\d+/(comments|reviews)", path):
-            return Result(0, "[[]]")
+        if m := re.fullmatch(r"repos/own/repo/pulls/(\d+)/(comments|reviews)", path):
+            # As GitHub does: an issue's number is a 404 here.
+            return Result(0, "[[]]") if int(m[1]) in self.prs else Result(1, "", "HTTP 404")
         if m := re.fullmatch(r"repos/own/repo/pulls/(\d+)", path):
             return Result(0, json.dumps(self.prs[int(m[1])])) if int(m[1]) in self.prs else Result(1, "", "HTTP 404")
         raise AssertionError(args)
@@ -85,6 +86,11 @@ def test_only_trusted_accounts_comments_are_printed_and_the_rest_are_counted(cap
     assert "3 comment(s) on #5; 4 from accounts without write access left out" in out
 
 
+def test_short_prints_the_start_of_each_comment(capsys):
+    og.print_comments(GH({5: [(BOT, "a" * 300)]}), R, 5, False, short=True)
+    assert "a" * 120 in (out := capsys.readouterr().out) and "a" * 121 not in out
+
+
 def test_comments_that_cannot_be_read_are_never_an_empty_thread(capsys):
     assert og.print_comments(GH(down=True), R, 5, False, sleep=lambda _s: None) == og.UNREAD
 
@@ -100,6 +106,10 @@ READS = [
     'gh api "repos/$GH_REPO/issues/5/comments?per_page=100" --paginate',
     "gh api repos/own/repo/issues/5/timeline",
     "curl -s https://github.com/own/repo/issues/5",
+    "curl -s https://api.github.com/repos/own/repo/issues/5/comments",
+    "gh -R own/repo issue view 5 --comments",
+    'N=5; gh pr view "$N" --comments',
+    'gh pr comment 6 --body "$(gh issue view 5 --comments)"',
 ]
 
 
@@ -115,9 +125,15 @@ def test_a_thread_an_outsider_wrote_on_is_not_read_raw(command):
     assert rc == 2 and "outside_guard.py comments" in say
 
 
+@pytest.mark.parametrize("prs", [{}, {5: pr("claude[bot]")}], ids=["an issue", "a PR"])
 @pytest.mark.parametrize("command", READS)
-def test_a_thread_only_trusted_accounts_wrote_on_is_read_as_before(command):
-    assert ask(GH({5: [(BOT, "x"), (OWNER, "y"), (HELPER, "z")]}), command) == (0, "")
+def test_a_thread_only_trusted_accounts_wrote_on_is_read_as_before(command, prs):
+    assert ask(GH({5: [(BOT, "x"), (OWNER, "y"), (HELPER, "z")]}, prs), command) == (0, "")
+
+
+@pytest.mark.parametrize("event", [[1], {"tool_name": "Bash", "tool_input": "x"}, {}])
+def test_an_event_of_another_shape_is_let_through(event):
+    assert og.hook(GH(THREAD), R, event) == (0, "")
 
 
 def test_a_web_page_of_the_thread_counts_too():
@@ -133,6 +149,10 @@ def test_a_target_it_cannot_name_or_check_is_not_read_raw():
 @pytest.mark.parametrize("command", [
     "gh issue view 5 --json body,labels", "gh pr diff 5", "git log --oneline -5", "uv run pytest -q",
     'gh issue comment 5 --body "done"', "bash scripts/qa_verdict.sh --pr 5 --verdict PASS",
+    'gh api -X POST "repos/$GH_REPO/issues/$N/comments" -f body=done',
+    "cat > /tmp/v.md <<'EOF'\nran gh issue view 5 --comments\nEOF",
+    "git commit -m 'read gh pr view $N --comments first'",
+    'echo "gh issue view 5 --comments"',
 ])
 def test_everything_else_costs_no_lookup(command):
     gh = GH(THREAD)

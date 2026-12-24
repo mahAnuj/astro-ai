@@ -195,7 +195,7 @@ a number someone else is scored on. `agent-measure` refreshes it on a schedule; 
 did what and why — read it rather than inferring from labels:
 
 ```bash
-python3 scripts/outside_guard.py comments <n>   # an issue or a PR; trusted accounts only
+python3 scripts/outside_guard.py comments <n> --short   # an issue or a PR; trusted accounts only
 ```
 
 `dev-lead`'s comment is the densest and worth finding first: it names **which agents ran in the
