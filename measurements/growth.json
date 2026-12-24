@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-24T16:36:35Z",
+ "generated_at": "2026-12-24T18:10:55Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-24",
  "today": {
-  "growth": 6,
+  "growth": 7,
   "other": 3,
   "exempt": 0,
-  "share": 0.667
+  "share": 0.7
  },
  "this_week": {
-  "growth": 36,
+  "growth": 37,
   "other": 10,
   "exempt": 0,
-  "share": 0.783
+  "share": 0.787
  },
  "this_month": {
-  "growth": 115,
+  "growth": 116,
   "other": 129,
   "exempt": 19,
-  "share": 0.471
+  "share": 0.473
  },
  "must_pick_growth": false,
  "days": [
@@ -116,13 +116,25 @@
   },
   {
    "date": "2026-12-24",
-   "growth": 6,
+   "growth": 7,
    "other": 3,
    "exempt": 0,
-   "share": 0.667
+   "share": 0.7
   }
  ],
  "cycles": [
+  {
+   "run": 51635584151,
+   "started": "2026-12-24T17:34:52Z",
+   "issue": 2163,
+   "title": "seo: /hi/rashifal has none of the day's 12 readings in the page (3,753 impressions, position 30.6)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2165,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 51606313584,
    "started": "2026-12-24T14:37:36Z",
@@ -564,18 +576,6 @@
    "outcome": "shipped",
    "pr": 2054,
    "agents": null
-  },
-  {
-   "run": 50724178253,
-   "started": "2026-12-21T03:53:02Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2046,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -968,16 +968,16 @@
   "ga4_new_users_28d": 1118,
   "ga4_sessions_28d": 1317,
   "objective_top5": 0,
-  "growth_share_today": 0.667,
-  "growth_share_week": 0.783,
-  "growth_share_month": 0.471
+  "growth_share_today": 0.7,
+  "growth_share_week": 0.787,
+  "growth_share_month": 0.473
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-24",
    "progress": 1.0,
-   "detail": "6 of 9 cycles on growth, target 60%",
+   "detail": "7 of 10 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -994,7 +994,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.783,
+     "current": 0.787,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

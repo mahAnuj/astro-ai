@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-24T16:36:01Z",
+  "generated_at": "2026-12-24T18:10:22Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 149,
+  "open": 148,
   "with_ask": 34,
   "by_area": {
-    "UNCLASSIFIED": 57,
+    "UNCLASSIFIED": 56,
     "SEO": 12,
     "INFRA": 12,
     "OPS": 12,
@@ -33,7 +33,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 47,
+    "untyped": 46,
     "bug": 38,
     "enhancement": 26,
     "chore": 24,
@@ -41,7 +41,7 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 74,
+    "unset": 73,
     "high": 29,
     "low": 24,
     "medium": 22
@@ -49,8 +49,8 @@
   "blocked": 14,
   "rows": [
     {
-      "number": 2166,
-      "title": "QA follow-up: outside_guard heredoc stripping hides a real read on the opener line (PR #2161)",
+      "number": 2170,
+      "title": "QA follow-up: outside_guard hides a heredoc fed to node, perl, source or eval (PR #2168)",
       "ask": "",
       "area": "UNCLASSIFIED",
       "type": "bug",
@@ -60,8 +60,8 @@
         "priority:medium",
         "qa"
       ],
-      "created": "2026-12-24T15:54:27Z",
-      "updated": "2026-12-24T15:54:34Z",
+      "created": "2026-12-24T17:32:06Z",
+      "updated": "2026-12-24T17:32:06Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -75,12 +75,14 @@
       "labels": [
         "seo",
         "priority:high",
+        "qa-pass",
         "provenance:trusted",
+        "qa:in-cycle",
         "growth",
         "owner-first"
       ],
       "created": "2026-12-24T14:08:02Z",
-      "updated": "2026-12-24T15:12:36Z",
+      "updated": "2026-12-24T18:09:34Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -95,7 +97,7 @@
         "bug"
       ],
       "created": "2026-12-24T12:44:03Z",
-      "updated": "2026-12-24T16:05:19Z",
+      "updated": "2026-12-24T17:03:46Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1408,7 +1410,7 @@
         "chore"
       ],
       "created": "2026-11-13T03:30:48Z",
-      "updated": "2026-12-18T17:38:53Z",
+      "updated": "2026-12-24T17:12:30Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1425,7 +1427,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-24T16:17:29Z",
+      "updated": "2026-12-24T17:12:29Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1509,19 +1511,6 @@
       "created": "2026-11-10T15:40:41Z",
       "updated": "2026-12-09T23:33:30Z",
       "blocked": true,
-      "needs_evidence": false
-    },
-    {
-      "number": 821,
-      "title": "Build cycles past 60 minutes lose push and comment access (claude[bot] token expiry)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [],
-      "created": "2026-11-09T03:39:09Z",
-      "updated": "2026-11-10T08:54:44Z",
-      "blocked": false,
       "needs_evidence": false
     },
     {
@@ -2531,9 +2520,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-24T16:36:01Z",
+    "generated_at": "2026-12-24T18:10:22Z",
     "window_days": 28,
-    "open_now": 149,
+    "open_now": 148,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2914,16 +2903,16 @@
       },
       {
         "date": "2026-12-24",
-        "opened": 11,
-        "closed": 21,
-        "net": -10,
-        "open_end": 149,
+        "opened": 12,
+        "closed": 23,
+        "net": -11,
+        "open_end": 148,
         "opened_by": {
           "audit": 1,
-          "loop": 10
+          "loop": 11
         },
         "closed_by": {
-          "close-on-evidence": 20,
+          "close-on-evidence": 22,
           "main-red-report": 1
         }
       }
@@ -3028,6 +3017,11 @@
       {
         "number": 770,
         "closed_at": "2026-12-24T10:35:07Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 821,
+        "closed_at": "2026-12-24T17:41:06Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3934,14 +3928,19 @@
         "number": 2164,
         "closed_at": "2026-12-24T16:23:04Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2166,
+        "closed_at": "2026-12-24T17:41:03Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 92,
+          "merged": 93,
           "median_h": 0.9,
           "p90_h": 3.8,
           "max_h": 23.2,
@@ -4336,7 +4335,7 @@
         },
         {
           "date": "2026-12-24",
-          "merged": 15,
+          "merged": 16,
           "median_h": 1.0,
           "max_h": 23.2
         }
@@ -4345,35 +4344,35 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 97.2,
+          "age_h": 98.7,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 32.9,
+          "age_h": 34.4,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 16.9,
+          "age_h": 18.4,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2165,
           "title": "Put the day's 12 readings in the /hi/rashifal HTML (#2163)",
-          "age_h": 1.4,
-          "waiting_on": "gates / QA",
+          "age_h": 3.0,
+          "waiting_on": "merge",
           "why": null
         },
         {
-          "number": 2168,
-          "title": "A build opens its PR by minute 45 and leaves the judging to a QA round (#821)",
-          "age_h": 0.3,
+          "number": 2171,
+          "title": "The full mutation sweep runs in eight shards, so it finishes inside its limit",
+          "age_h": 0.2,
           "waiting_on": "gates / QA",
           "why": null
         }
