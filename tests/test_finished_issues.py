@@ -147,7 +147,7 @@ def test_a_proven_close_posts_its_evidence_then_closes(tmp_path):
     (Gh(), verdict(sha="main")),
     (Gh(compare="behind"), verdict()),                                            # merged, not live
     (Gh(compare="diverged"), verdict()),
-    (Gh(pulls=[pull(), pull(12, merged=None, body="refs #7")]), verdict(pr=12)),   # never merged
+    (Gh(pulls=[pull(), pull(12, merged=None)]), verdict(pr=12)),   # never merged
     (Gh(pulls=[pull(), pull(12, body="other work")]), verdict(pr=12)),      # unrelated PR
     (Gh(), verdict(pr=99)),                                                       # no such PR
     (Gh(merge=None), verdict()),                                                  # merge commit unread
