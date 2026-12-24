@@ -195,8 +195,7 @@ a number someone else is scored on. `agent-measure` refreshes it on a schedule; 
 did what and why — read it rather than inferring from labels:
 
 ```bash
-gh issue view <n> --json comments --jq '.comments[] | "\(.createdAt) \(.body[0:120])"'
-gh pr view <n>   --json comments --jq '.comments[] | "\(.createdAt) \(.body[0:120])"'
+python3 scripts/outside_guard.py comments <n>   # an issue or a PR; trusted accounts only
 ```
 
 `dev-lead`'s comment is the densest and worth finding first: it names **which agents ran in the
@@ -696,7 +695,7 @@ issue and they mean opposite things:
   gap.** Re-dispatching it to get a different answer is shopping, and it is forbidden
   below. Rule on what it found.
 
-Check both before deciding which it is: `gh issue view <n> --comments`, and the run history
+Check both before deciding which it is: `python3 scripts/outside_guard.py comments <n>`, and the run history
 for the loop that would have dispatched it.
 
 ### Dispatching, and the limit that keeps it honest

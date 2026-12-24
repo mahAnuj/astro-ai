@@ -348,6 +348,18 @@ jobs:
           echo "args=$args" >> "$GITHUB_OUTPUT"
           echo "cycle arguments: \`/agent-cycle $args\`" >> "$GITHUB_STEP_SUMMARY"
 
+      # ONLY OUR OWN PRs, checked again on the runner that would do the work
+      # (2026-12-24). The carrier checks before it starts a run, but a run can also
+      # be started by hand. Fails the job before the agent step. This checkout is
+      # the default branch's, never the PR's.
+      - name: Refuse a PR that is not the loop's own
+        if: github.event.inputs.pr != '' || github.event.inputs.fix_pr != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.inputs.pr || github.event.inputs.fix_pr }}
+        run: python3 scripts/outside_guard.py pr "$PR"
+
       # INDEPENDENT VERDICTS (2026-12-23). The moment a dispatched QA round
       # starts, so the relay below re-stamps only a PASS this round wrote. See
       # scripts/relay_qa_pass.py for why agent-merge takes a PASS only from the

@@ -515,6 +515,7 @@ echo "$*" >> "{tmp_path}/gh.log"
 case "$*" in
   *"issue view"*"--json url"*) echo 'https://github.com/owner/repo/issues/1' ;;
   *"pr view"*|*"issue view"*) echo 'OPEN' ;;
+  "api repos/owner/repo/pulls/"*) echo '{{"user":{{"login":"claude[bot]"}},"head":{{"repo":{{"full_name":"owner/repo"}}}}}}' ;;
   *"run list"*) echo '1' ;;
   *"api --paginate"*) : ;;
   *"api -X POST"*) echo '{{}}' ;;

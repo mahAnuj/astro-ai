@@ -164,7 +164,7 @@ Before dispatching anyone, establish what exists:
 
 ```bash
 git ls-remote --heads origin "issue/<n>-*" "partial/<n>-*" "fix/<n>-*"   # a branch from an earlier cycle? (all three forms; see Step 4)
-gh issue view <n> --comments                        # a design? a QA verdict? a failure?
+python3 scripts/outside_guard.py comments <n>       # a design? a QA verdict? a failure? (trusted accounts only)
 gh pr list --repo "$GH_REPO" --head "<branch>"      # a PR already open?
 ```
 
