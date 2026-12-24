@@ -1,66 +1,66 @@
 {
- "generated_at": "2026-12-24T04:34:44Z",
+ "generated_at": "2026-12-24T12:05:36Z",
  "window_hours": 48,
  "latest": {
   "workflow": "agent-work",
-  "run": 51496792592,
-  "at": "2026-12-24T03:02:38Z",
-  "five_hour": 0.13,
-  "seven_day": 0.7,
-  "status": "allowed",
+  "run": 51574730482,
+  "at": "2026-12-24T11:23:47Z",
+  "five_hour": 0.58,
+  "seven_day": 0.81,
+  "status": "allowed_warning",
   "resets": {
-   "five_hour": 1798095600,
+   "five_hour": 1798113600,
    "seven_day": 1798178400
   }
  },
- "peak_seven_day": 0.7,
+ "peak_seven_day": 0.81,
  "rejected_runs": [],
  "readings": [
   {
    "workflow": "agent-work",
-   "run": 51468953783,
-   "at": "2026-12-24T00:01:22Z",
-   "five_hour": 0.11,
-   "seven_day": 0.67,
-   "status": "allowed",
+   "run": 51565918200,
+   "at": "2026-12-24T10:29:52Z",
+   "five_hour": 0.55,
+   "seven_day": 0.81,
+   "status": "allowed_warning",
    "resets": {
-    "five_hour": 1798077600,
+    "five_hour": 1798113600,
     "seven_day": 1798178400
    }
   },
   {
    "workflow": "agent-work",
-   "run": 51484606119,
-   "at": "2026-12-24T01:41:03Z",
-   "five_hour": 0.22,
-   "seven_day": 0.68,
-   "status": "allowed",
+   "run": 51571603108,
+   "at": "2026-12-24T11:04:46Z",
+   "five_hour": 0.56,
+   "seven_day": 0.81,
+   "status": "allowed_warning",
    "resets": {
-    "five_hour": 1798077600,
+    "five_hour": 1798113600,
     "seven_day": 1798178400
    }
   },
   {
    "workflow": "agent-work",
-   "run": 51489737266,
-   "at": "2026-12-24T02:15:19Z",
-   "five_hour": 0.02,
-   "seven_day": 0.68,
-   "status": "allowed",
+   "run": 51573586280,
+   "at": "2026-12-24T11:16:43Z",
+   "five_hour": 0.56,
+   "seven_day": 0.81,
+   "status": "allowed_warning",
    "resets": {
-    "five_hour": 1798095600,
+    "five_hour": 1798113600,
     "seven_day": 1798178400
    }
   },
   {
    "workflow": "agent-work",
-   "run": 51496792592,
-   "at": "2026-12-24T03:02:38Z",
-   "five_hour": 0.13,
-   "seven_day": 0.7,
-   "status": "allowed",
+   "run": 51574730482,
+   "at": "2026-12-24T11:23:47Z",
+   "five_hour": 0.58,
+   "seven_day": 0.81,
+   "status": "allowed_warning",
    "resets": {
-    "five_hour": 1798095600,
+    "five_hour": 1798113600,
     "seven_day": 1798178400
    }
   }

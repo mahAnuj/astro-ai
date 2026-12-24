@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:29:04Z",
+  "generated_at": "2026-12-24T12:00:10Z",
   "repo": "mahAnuj/astro-ai",
   "window_days": 30,
   "loops": [
@@ -10,7 +10,7 @@
         "00 20 * * 4"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -26,7 +26,7 @@
         "00 20 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -42,7 +42,7 @@
         "00 19 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
       "runs_scheduled": 5,
       "runs_total": 5,
@@ -59,11 +59,11 @@
         "23 09 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
       "runs_scheduled": 23,
       "runs_total": 100,
-      "last_run": "2026-12-24T04:27:31Z",
+      "last_run": "2026-12-24T11:58:10Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "not-due-yet"
@@ -75,21 +75,22 @@
       "cadence_error": "only a fixed minute and hour are supported: '*/30 * * * *'",
       "schedule_since": null,
       "slots_due": null,
-      "runs_scheduled": 3,
+      "runs_scheduled": 1,
       "runs_total": 100,
-      "last_run": "2026-12-24T04:00:09Z",
-      "last_conclusion": "failure",
-      "last_run_health": "red",
+      "last_run": "2026-12-24T11:51:26Z",
+      "last_conclusion": "success",
+      "last_run_health": "green",
       "verdict": "on-demand"
     },
     {
       "workflow": "agent-prioritise.yml",
       "display": "Agent prioritise",
       "cadence": [
-        "00 17 * * 0"
+        "00 17 * * 0",
+        "23 01 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 54,
@@ -105,9 +106,9 @@
       "cadence_error": "only a fixed minute and hour are supported: '17 * * * *'",
       "schedule_since": null,
       "slots_due": null,
-      "runs_scheduled": 3,
+      "runs_scheduled": 2,
       "runs_total": 100,
-      "last_run": "2026-12-24T04:28:21Z",
+      "last_run": "2026-12-24T11:59:02Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "on-demand"
@@ -119,7 +120,7 @@
         "00 19 * * 3"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
       "runs_scheduled": 5,
       "runs_total": 5,
@@ -135,9 +136,9 @@
       "cadence_error": "only a fixed minute and hour are supported: '0 9,15 * * *'",
       "schedule_since": null,
       "slots_due": null,
-      "runs_scheduled": 14,
+      "runs_scheduled": 13,
       "runs_total": 100,
-      "last_run": "2026-12-24T04:27:31Z",
+      "last_run": "2026-12-24T11:58:10Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "on-demand"
@@ -151,7 +152,7 @@
         "23 15 * * 0"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
       "runs_scheduled": 13,
       "runs_total": 13,
@@ -172,14 +173,14 @@
         "00 19 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
-      "slots_due": 1,
-      "runs_scheduled": 27,
+      "schedule_since": "2026-12-24T16:57:02+05:30",
+      "slots_due": 0,
+      "runs_scheduled": 25,
       "runs_total": 100,
-      "last_run": "2026-12-24T03:02:38Z",
+      "last_run": "2026-12-24T11:23:47Z",
       "last_conclusion": "success",
       "last_run_health": "green",
-      "verdict": "ok"
+      "verdict": "not-due-yet"
     },
     {
       "workflow": "close-on-evidence.yml",
@@ -190,7 +191,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-24T03:03:39Z",
+      "last_run": "2026-12-24T11:33:08Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -202,7 +203,7 @@
         "30 03 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -220,9 +221,9 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-24T02:57:40Z",
-      "last_conclusion": "success",
-      "last_run_health": "green",
+      "last_run": "2026-12-24T11:27:09Z",
+      "last_conclusion": "in_progress",
+      "last_run_health": "running",
       "verdict": "on-demand"
     },
     {
@@ -232,11 +233,11 @@
         "47 20 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
       "runs_scheduled": 2,
       "runs_total": 100,
-      "last_run": "2026-12-24T04:27:12Z",
+      "last_run": "2026-12-24T11:53:38Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "not-due-yet"
@@ -250,7 +251,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-24T02:57:18Z",
+      "last_run": "2026-12-24T11:23:14Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -262,7 +263,7 @@
         "17 06 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
       "runs_scheduled": 28,
       "runs_total": 28,
@@ -280,7 +281,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-24T04:27:12Z",
+      "last_run": "2026-12-24T11:53:38Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "on-demand"
@@ -292,11 +293,11 @@
         "17 06 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-24T02:57:32Z",
+      "schedule_since": "2026-12-24T16:57:02+05:30",
       "slots_due": 0,
-      "runs_scheduled": 2,
+      "runs_scheduled": 1,
       "runs_total": 100,
-      "last_run": "2026-12-24T02:57:37Z",
+      "last_run": "2026-12-24T11:27:06Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "not-due-yet"
@@ -416,83 +417,83 @@
   ],
   "delivery": {
     "ok": true,
-    "cycles": 1157,
+    "cycles": 1170,
     "outcomes": {
-      "shipped": 718,
-      "judged": 220,
+      "shipped": 720,
+      "judged": 231,
       "nothing": 184,
-      "failed": 29,
+      "failed": 30,
       "unknown": 4,
-      "pr open": 2
+      "pr open": 1
     },
     "yield_pct": 62,
     "median_minutes": 20.9,
-    "minutes_total": 36626.4,
-    "minutes_per_shipped": 51.0
+    "minutes_total": 36914.1,
+    "minutes_per_shipped": 51.3
   },
   "agents": {
     "window_days": 30,
-    "comments_total": 2641,
-    "comments_by_agents": 1229,
-    "comments_by_automation": 1369,
+    "comments_total": 2701,
+    "comments_by_agents": 1237,
+    "comments_by_automation": 1412,
     "by_agent": {
-      "qa": 389,
-      "agent-cycle": 300,
+      "qa": 403,
+      "agent-cycle": 293,
       "analyst": 69,
       "project-manager": 60,
       "architect": 54,
-      "chief": 28,
+      "chief": 34,
       "steward": 14,
       "seo-growth": 4
     },
-    "unmatched_count": 311,
+    "unmatched_count": 306,
     "unmatched_pct": 25,
     "unmatched_sample": [
       {
-        "issue": "685",
-        "at": "2026-11-24T05:11:51Z",
-        "head": "**analyst, 2026-11-24 — an update to the 2026-11-20 confound, from `measurements/index-sta"
+        "issue": "1070",
+        "at": "2026-11-24T12:42:08Z",
+        "head": "Cycle 2026-11-24 (agent-cycle, QA round on the queued dispatch from qa-on-green). Provenan"
       },
       {
-        "issue": "1372",
-        "at": "2026-11-24T05:23:28Z",
-        "head": "**Landed in PR #1433** (head `11ad25c`, branch `issue/1372-chain-cycle-non-string-timestam"
+        "issue": "1237",
+        "at": "2026-11-24T14:00:15Z",
+        "head": "Cycle note: provenance trusted; premise re-established (`grep -n -i pageLocation scripts/f"
       },
       {
-        "issue": "1434",
-        "at": "2026-11-24T06:09:55Z",
-        "head": "**Closing: does not reproduce (retrofit, measured at 18fc6aa).** The red run was an extern"
-      },
-      {
-        "issue": "1430",
-        "at": "2026-11-24T06:10:41Z",
-        "head": "**Evidence Block (retrofit, measured at 18fc6aa)** repro: python3 -c \"import re,urllib.re"
-      },
-      {
-        "issue": "1438",
-        "at": "2026-11-24T06:24:35Z",
-        "head": "Gates are red on this head because of #1439 (date-bombed `tests/test_outbox_evals.py::test"
+        "issue": "1237",
+        "at": "2026-11-24T14:17:15Z",
+        "head": "Landed locally and pushed to `partial/1237-ga4-page-locations` @ 99c99fc, PR #1449 (refs,"
       },
       {
         "issue": "1428",
-        "at": "2026-11-24T07:54:56Z",
+        "at": "2026-11-24T14:20:13Z",
         "head": "**steward** — kind: `boundary-hold-clearable`, head `c2621f7cf2bebc77bc2440958e2a08f66ef7b"
       },
       {
-        "issue": "1442",
-        "at": "2026-11-24T09:14:40Z",
-        "head": "Landed in PR #1445 at bf36e29 (not deployed yet; issue stays open until agent-merge / clos"
+        "issue": "1448",
+        "at": "2026-11-24T18:26:26Z",
+        "head": "**Evidence Block (retrofit, measured at 9465786)** The issue's own block is complete exce"
       },
       {
-        "issue": "1440",
-        "at": "2026-11-24T10:12:05Z",
-        "head": "Fix for #1444 pushed at `04cd01a` (reworded the empty-7th opener to the sourced fact; test"
+        "issue": "1254",
+        "at": "2026-11-24T18:26:43Z",
+        "head": "**Retrofit check at 9465786: still `needs-evidence`, still no Evidence Block, because no b"
+      },
+      {
+        "issue": "1269",
+        "at": "2026-11-24T18:26:44Z",
+        "head": "**Retrofit check at 9465786: premise still holds; still `needs-evidence`. One number moved"
+      },
+      {
+        "issue": "1438",
+        "at": "2026-11-24T19:05:13Z",
+        "head": "**steward** — kind: `mergeable-but-open`, head `78bab7e4d8221f3674886b50d6a2e269d75aacc9`."
       }
     ],
     "qa": {
-      "issues_with_a_verdict": 277,
-      "issues_reaching_pass": 272,
-      "first_submission_failed": 22,
+      "issues_with_a_verdict": 283,
+      "issues_reaching_pass": 277,
+      "first_submission_failed": 23,
       "first_submission_fail_pct": 8,
       "rounds_per_issue": {
         "2108": [
@@ -536,11 +537,6 @@
         ],
         "2080": [
           "FAIL",
-          "PASS",
-          "PASS",
-          "PASS"
-        ],
-        "1438": [
           "PASS",
           "PASS",
           "PASS"
@@ -645,7 +641,37 @@
           "PASS",
           "PASS"
         ],
-        "1440": [
+        "2144": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "2146": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "2147": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "2149": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "2150": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "2154": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "1438": [
           "PASS",
           "PASS"
         ],
@@ -791,18 +817,6 @@
         ],
         "2129": [
           "PASS",
-          "PASS"
-        ],
-        "1428": [
-          "PASS"
-        ],
-        "1433": [
-          "PASS"
-        ],
-        "1441": [
-          "PASS"
-        ],
-        "1445": [
           "PASS"
         ],
         "1446": [
@@ -1431,6 +1445,21 @@
         ],
         "2138": [
           "PASS"
+        ],
+        "2140": [
+          "PASS"
+        ],
+        "2143": [
+          "PASS"
+        ],
+        "2152": [
+          "PASS"
+        ],
+        "2156": [
+          "PASS"
+        ],
+        "2148": [
+          "FAIL"
         ]
       },
       "max_rounds": 6

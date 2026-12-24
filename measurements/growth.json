@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-24T04:28:35Z",
+ "generated_at": "2026-12-24T11:59:43Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-24",
  "today": {
   "growth": 5,
-  "other": 1,
+  "other": 3,
   "exempt": 0,
-  "share": 0.833
+  "share": 0.625
  },
  "this_week": {
   "growth": 35,
-  "other": 8,
+  "other": 10,
   "exempt": 0,
-  "share": 0.814
+  "share": 0.778
  },
  "this_month": {
   "growth": 114,
-  "other": 127,
+  "other": 129,
   "exempt": 19,
-  "share": 0.473
+  "share": 0.469
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
   {
    "date": "2026-12-11",
@@ -117,25 +117,48 @@
   {
    "date": "2026-12-24",
    "growth": 5,
-   "other": 1,
+   "other": 3,
    "exempt": 0,
-   "share": 0.833
+   "share": 0.625
   }
  ],
  "cycles": [
+  {
+   "run": 51560564456,
+   "started": "2026-12-24T09:57:40Z",
+   "issue": 2133,
+   "title": "QA follow-up: minor items from PR #2129",
+   "class": "other",
+   "outcome": "failed",
+   "pr": null,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 51513221180,
+   "started": "2026-12-24T04:55:53Z",
+   "issue": 2123,
+   "title": "QA follow-up: minor items from PR #2119",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2140,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 51496792592,
    "started": "2026-12-24T03:02:38Z",
    "issue": 2123,
    "title": "QA follow-up: minor items from PR #2119",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2140,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 51489737266,
@@ -553,28 +576,6 @@
    "outcome": "shipped",
    "pr": 2046,
    "agents": null
-  },
-  {
-   "run": 50701758220,
-   "started": "2026-12-21T00:34:50Z",
-   "issue": 2038,
-   "title": "QA follow-up: minor items from PR #2036",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2042,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 50700982784,
-   "started": "2026-12-21T00:27:50Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2041,
-   "agents": null
   }
  ],
  "goals": {
@@ -967,16 +968,16 @@
   "ga4_new_users_28d": 1118,
   "ga4_sessions_28d": 1317,
   "objective_top5": 0,
-  "growth_share_today": 0.833,
-  "growth_share_week": 0.814,
-  "growth_share_month": 0.473
+  "growth_share_today": 0.625,
+  "growth_share_week": 0.778,
+  "growth_share_month": 0.469
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-24",
    "progress": 1.0,
-   "detail": "5 of 6 cycles on growth, target 60%",
+   "detail": "5 of 8 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -993,7 +994,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.814,
+     "current": 0.778,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1251,7 +1252,6 @@
   2048,
   2069,
   2070,
-  2074,
-  2099
+  2074
  ]
 }
