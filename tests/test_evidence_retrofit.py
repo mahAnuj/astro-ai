@@ -215,7 +215,7 @@ def test_the_title_chain_cycle_matches_on_is_the_one_the_workflow_writes():
 def test_evidence_mode_is_a_dispatch_choice_defaulting_to_rank():
     on = _wf()[next(k for k in _wf() if str(k) in ("on", "True"))]
     mode = on["workflow_dispatch"]["inputs"]["mode"]
-    assert mode["options"] == ["rank", "evidence"] and mode["default"] == "rank"
+    assert mode["options"] == ["rank", "evidence", "close"] and mode["default"] == "rank"
     assert "schedule" in on, "the weekly ranking must keep its cron"
 
 
@@ -224,7 +224,7 @@ def test_each_mode_runs_only_its_own_agent_and_the_retrofit_commits_nothing():
     assert steps["Retrofit or close"]["if"] == "inputs.mode == 'evidence'"
     assert steps["List the issues the build loop refuses"]["if"] == "inputs.mode == 'evidence'"
     assert "scripts/evidence_backlog.py" in steps["List the issues the build loop refuses"]["run"]
-    assert steps["Rank"]["if"] == "inputs.mode != 'evidence'"
+    assert steps["Rank"]["if"] == "env.MODE == 'rank'"
     assert "uses" in steps["Rank"] and "uses" in steps["Retrofit or close"]
     assert "inputs.mode != 'evidence'" in _wf()["jobs"]["persist"]["if"]
 

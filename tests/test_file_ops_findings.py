@@ -10,6 +10,7 @@ import importlib.util
 import json
 import re
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -27,6 +28,8 @@ class FakeGh:
     def __init__(self):
         self.issues: dict[int, dict] = {}
         self.n = 700
+        self.at: dict = {}          # (issue, comment index) -> created_at
+        self.closed: dict = {}
 
     def __call__(self, args):
         if args[:3] == ["api", "-X", "POST"] and args[3].endswith("/issues"):
@@ -69,6 +72,9 @@ class FakeGh:
                              for k, v in self.issues.items())
         if args[:2] == ["api", "--paginate"] and "/comments" in args[2]:
             n = int(args[2].split("/issues/")[1].split("/")[0])
+            if "created_at" in args[-1]:          # quiet_since(): one JSON object a line
+                return "\n".join(json.dumps({"created_at": self.at.get((n, k), "2026-12-01T00:00:00Z"), "body": b})
+                                 for k, b in enumerate(self.issues[n]["comments"]))
             return "\n".join(self.issues[n]["comments"])
         if args[:2] == ["api", "--paginate"] and "/issues?" in args[2]:
             # The API's own `creator=` filter, honoured as GitHub does: drop it
@@ -77,6 +83,10 @@ class FakeGh:
             return "\n".join(json.dumps({"number": k, "body": v["body"], "labels": v["labels"],
                                          "created_at": v.get("created_at", "")})
                              for k, v in self.issues.items() if m is None or v["by"] == m.group(1))
+        if args[:3] == ["api", "-X", "PATCH"]:
+            n = int(args[3].rsplit("/", 1)[1])
+            self.closed[n] = args
+            return "{}"
         raise AssertionError(args)
 
 
@@ -96,7 +106,7 @@ def test_the_same_finding_on_the_next_run_is_SILENCE():
     gh = FakeGh()
     fo.carry(gh, REPO, [F()], "t1")
     s = fo.carry(gh, REPO, [F(detail="numbers moved")], "t2")
-    assert s == {"filed": 0, "updated": 0, "unchanged": 1, "cleared": 0, "suppressed": 0}
+    assert s == {"filed": 0, "updated": 0, "unchanged": 1, "cleared": 0, "suppressed": 0, "closed": 0}
     assert all(not i["comments"] for i in gh.issues.values())
 
 
@@ -113,7 +123,7 @@ def test_a_finding_that_clears_gets_one_note_and_stays_OPEN():
     gh = FakeGh()
     fo.carry(gh, REPO, [F()], "t1")
     fo.carry(gh, REPO, [], "t2")
-    fo.carry(gh, REPO, [], "t3")
+    fo.carry(gh, REPO, [], "t3", now_dt=datetime(2026, 12, 2, tzinfo=timezone.utc))
     (i,) = gh.issues.values()
     assert len(i["comments"]) == 1 and fo.CLEARED in i["comments"][0]
 
@@ -249,3 +259,67 @@ def test_a_young_finding_that_returned_once_stays_amber():
     fo.carry(gh, REPO, [F()], "t2", now_dt=NOW)
     assert "Escalated" not in gh.issues[n]["comments"][-1]
     assert "needs-human-review" not in gh.issues[n]["labels"]
+
+
+# --------------------------------------------------- a quiet alarm closes (2026-12-24)
+
+def _quiet(days, findings=(), comments_after=(), **kw):
+    """One alarm filed, cleared on 12-01, then carried again `days` later."""
+    gh = FakeGh()
+    fo.carry(gh, REPO, [F()], "t1")
+    fo.carry(gh, REPO, [], "t2")
+    (n,) = gh.issues
+    gh.issues[n]["comments"] += list(comments_after)
+    when = datetime(2026, 12, 1, tzinfo=timezone.utc) + timedelta(days=days)
+    return gh, n, fo.carry(gh, REPO, list(findings), "t3", now_dt=when, **kw)
+
+
+def test_an_alarm_quiet_for_a_week_closes_with_its_dates():
+    gh, n, s = _quiet(7)
+    assert s["closed"] == 1 and "state=closed" in gh.closed[n]
+    said = gh.issues[n]["comments"][-1]
+    assert "2026-12-01T00:00Z" in said and "no finding of kind `claude-quota`" in said and fo.CLOSED in said
+
+
+def test_an_alarm_quiet_for_six_days_stays_open():
+    gh, n, s = _quiet(6)
+    assert s["closed"] == 0 and not gh.closed and len(gh.issues[n]["comments"]) == 1
+
+
+def test_an_unreadable_source_closes_no_alarm():
+    gh, _, s = _quiet(30, unreadable=True)
+    assert s["closed"] == 0 and not gh.closed
+
+
+def test_an_alarm_that_fires_again_is_not_closed():
+    gh, _, s = _quiet(30, findings=[F()])
+    assert not gh.closed and s["updated"] == 1
+
+
+def test_a_reopened_alarm_is_left_to_whoever_reopened_it():
+    gh, _, s = _quiet(30, comments_after=[f"{fo.CLEARED}\n{fo.CLOSED}\nClosed"])
+    assert s["closed"] == 0 and not gh.closed
+
+
+def test_a_return_restarts_the_quiet_week():
+    back = ["<!-- ops-state: amber|x -->\nNow AMBER", f"{fo.CLEARED}\nagain"]
+    gh = FakeGh()
+    fo.carry(gh, REPO, [F()], "t1")
+    fo.carry(gh, REPO, [], "t2")
+    (n,) = gh.issues
+    gh.issues[n]["comments"] += back
+    gh.at[(n, 2)] = "2026-12-09T00:00:00Z"
+    fo.carry(gh, REPO, [], "t3", now_dt=datetime(2026, 12, 10, tzinfo=timezone.utc))
+    assert not gh.closed
+
+
+def test_main_passes_the_detectors_unreadable_list_through(tmp_path):
+    gh = FakeGh()
+    fo.carry(gh, REPO, [F()], "t1")
+    fo.carry(gh, REPO, [], "t2")
+    p = tmp_path / "f.json"
+    p.write_text(json.dumps({"findings": [], "unreadable": ["loop.json (OSError)"]}))
+    late = datetime(2026, 12, 20, tzinfo=timezone.utc)
+    assert fo.main(["x", "--repo", REPO, "--findings", str(p)], gh=gh, now=late) == 0 and not gh.closed
+    p.write_text(json.dumps({"findings": [], "unreadable": []}))
+    assert fo.main(["x", "--repo", REPO, "--findings", str(p)], gh=gh, now=late) == 0 and gh.closed

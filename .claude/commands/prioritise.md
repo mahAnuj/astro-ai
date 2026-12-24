@@ -69,6 +69,9 @@ never does. Update it in place rather than regenerating it:
 - Record the environment gaps that limited the scan (unreachable production, a partial
   `data/`, no venv), so a later reader knows which verdicts are narrower than they look.
 
+(`scripts/finished_issues.py` closes shipped `refs` issues every day since 2026-12-24, and a quiet
+`[OPS]` alarm closes itself after 7 days, so this sweep is for what those two cannot prove.)
+
 Then **close the stale list** (below), commit `BACKLOG.md` with the scan, and relay the queue
 and what you closed.
 

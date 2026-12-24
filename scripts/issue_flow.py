@@ -176,8 +176,8 @@ def closer_of(actor: str, comment: str, labels: list[str], owner: str) -> str:
         return "close-on-evidence"
     if head.startswith("Green again on main"):
         return "main-red-report"
-    if actor == "claude[bot]":
-        return "prioritise"
+    if actor == "claude[bot]" or head.startswith("Closed on a finished-work check"):
+        return "prioritise"        # finished_issues.py closes what project-manager checked
     if owner and actor.lower() == owner.lower():
         return "prioritise" if re.match(r"closing\b", head, re.I) else "owner"
     return "other"
