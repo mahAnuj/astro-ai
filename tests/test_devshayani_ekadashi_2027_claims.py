@@ -603,7 +603,8 @@ def test_de_seo_copy_is_inside_the_hard_gate():
     from astro_ai.learn_registry import get_article
 
     assert all(get_article(s) is not None for s in a.related)
-    assert a.related == ("ganga-dussehra-2027", "vivah-muhurat-2027", "griha-pravesh-muhurat-2026-2027")
+    # The fourth card is the inbound edge for devuthani-ekadashi-2027 (#2048 slice 35), added in the registry, not the template.
+    assert a.related == ("ganga-dussehra-2027", "vivah-muhurat-2027", "griha-pravesh-muhurat-2026-2027", "devuthani-ekadashi-2027")
     assert "14 July" in a.seo_title and "14 July" in a.seo_description
     assert a.last_updated == "2026-12"
 
@@ -707,7 +708,7 @@ def test_de_the_festivals_card_links_here(client, monkeypatch):
     assert learn_article_for(row).slug == SLUG
     # The Devuthani row has its own slug and must not be linked to this page.
     dev = next(f for f in FESTIVALS if f.slug == "devuthani-ekadashi")
-    assert learn_article_for(dev) is None or learn_article_for(dev).slug != SLUG
+    assert learn_article_for(dev).slug == "devuthani-ekadashi-2027"  # its own page since #2048 slice 35, never this one
     # 12 days ahead, as the earlier slices' card tests read it: inside the card's lead window.
     monkeypatch.setattr(festivals_route, "reading_today", lambda: _de() - timedelta(days=12))
     r = client.get("/festivals")

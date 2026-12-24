@@ -1180,40 +1180,32 @@ _DECLARED: tuple[Festival, ...] = (
     # tithi (Kartika Shukla Dwadashi) and is already Drik-verified in the row
     # below at 2026-11-21 / 2027-11-11 / 2028-10-29 — exactly one civil day after
     # these in all three years. Checked against that row, not assumed.
+    # Re-read 2026-12-24 (#2048 slice 35), data only: Drik Panchang, New Delhi,
+    # month page `https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=11`
+    # and the day pages for 9, 10 and 11 Nov 2027 print "Devutthana Ekadashi"
+    # against Kartika Shukla Ekadashi on 2027-11-10 (and 2026-11-20, 2028-10-28
+    # on their month pages). This site's sunrise rule agrees: one sunrise falls
+    # inside the tithi, no kshaya or vriddhi. Tulsi Vivah is Drik's next-day
+    # entry (2027-11-11). The copy below cites no source for customs because
+    # none is held in knowledge/*.md.
     Festival(
         slug="devuthani-ekadashi",
         name_en="Devuthani Ekadashi (Prabodhini)",
         name_hi="देवउठनी एकादशी",
-        note_en="Vishnu wakes and Chaturmas ends: the wedding season reopens. Regional almanac custom calls the day abujha; confirm the tithi, star and Panchak for any wedding or griha pravesh.",
-        note_hi="विष्णु का जागरण, चातुर्मास समाप्त: विवाह ऋतु पुनः आरम्भ। क्षेत्रीय पंचांग-प्रथा इसे अबूझ कहती है; विवाह या गृहप्रवेश के लिए तिथि, नक्षत्र और पंचक जाँचें।",
+        note_en="Listed by Drik Panchang (New Delhi): the Ekadashi (11th) tithi of the Shukla paksha.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — शुक्ल पक्ष की एकादशी तिथि।",
         dates={2026: "2026-11-20", 2027: "2027-11-10", 2028: "2028-10-28"},
         rule="Kartika Shukla Ekadashi",
         observance_window="sunrise",
         significance=(
-            "Devuthani Ekadashi — Prabodhini or Devutthana in the almanacs — falls on the "
-            "eleventh tithi of Kartika's bright fortnight, the day Vishnu is held to wake "
-            "from the four months of yoganidra that began at Devshayani. Chaturmas ends "
-            "here, and with it the pause on samskaras: the muhurat calendar reopens, and "
-            "Tulsi Vivah the following day performs the season's first wedding. Regional "
-            "almanac custom lists it among the abujha days, taken as favourable; no book this "
-            "site holds names the custom, and the day can fall inside Panchak, so a wedding, a "
-            "griha pravesh or a new venture still needs the tithi, star and Panchak checked "
-            "with your priest or panchang. The name "
-            "is prabodhana, an awakening, and the tradition reads it in both directions: "
-            "the deity is roused, and so is the household that has kept four months of "
-            "restraint."
+            "Ekadashi is the eleventh tithi of the waxing Shukla paksha, the 11th of the 30 tithis "
+            "when a lunar month is numbered from the waxing fortnight, and the tithi after Dashami. A tithi can begin "
+            "partway through one civil day and end partway through the next, so the day listed "
+            "here and the day on which the tithi is running at sunrise need not be the same. "
+            "We cite no source for the customs of this day, so "
+            "this card gives none."
         ),
-        observance=(
-            "Keep the Ekadashi fast — no grains or beans, phalahar through the day, and "
-            "parana the next morning inside the Dwadashi window. At pradosh the courtyard "
-            "is washed and Vishnu's footprints drawn in rangoli, a small mandap of sugarcane "
-            "is raised over the tulsi pot, and the family wakes the deity by name with "
-            "conch, bell and clapping. What is offered is the season's first produce — "
-            "sugarcane, singhada, ber, amla and the new radish — and lamps are lit at the "
-            "tulsi, the threshold and the water. Any Chaturmas vow taken at Devshayani is "
-            "released today, and what was given up for the four months is traditionally "
-            "given away rather than simply resumed."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     Festival(
         slug="tulsi-vivah",

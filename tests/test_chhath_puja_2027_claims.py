@@ -1443,7 +1443,7 @@ def test_ch_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert ARTICLES[-2].slug == "bhai-dooj-2027" and ARTICLES[-3].slug == "govardhan-puja-2027"
     assert ARTICLES[-4].slug == "narak-chaturdashi-2027" and ARTICLES[-5].slug == "dhanteras-2027"
     assert ARTICLES[-6].slug == "karva-chauth-2027"
-    assert len(ARTICLES) == 113
+    assert len(ARTICLES) == 114
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence (the page never repeats the card's
     # Drik-attributed note, its tithi sentence or its no-source lines, and none of the OLD copy survives anywhere).
     row = next(f for f in FESTIVALS if f.slug == REG)
@@ -1595,8 +1595,9 @@ def test_ch_bhai_dooj_links_here_once_the_edge_reaches_the_sitemap_the_index_and
     host_text = _html.unescape(_squash(_article_element(host.text))).lower()
     assert "chhath" not in host_text and "shashthi" not in host_text
     assert "chhath" not in _nocomment(bd_src).lower() and "shashthi" not in _nocomment(bd_src).lower()
-    # The only article whose related cards carry this page is Bhai Dooj's: no other registry entry was edited to add a second.
-    assert [x.slug for x in ARTICLES if SLUG in x.related] == ["bhai-dooj-2027"]
+    # Bhai Dooj's entry is the one that was EDITED to carry this page; devuthani-ekadashi-2027 (#2048 slice 35) lists it in its own
+    # related tuple at birth, so it is the only other article that does.
+    assert sorted(x.slug for x in ARTICLES if SLUG in x.related) == ["bhai-dooj-2027", "devuthani-ekadashi-2027"]
     # Controls: no other learn template links here (the edge is the registry's `related` tuple only).
     for p in sorted(_TEMPLATES.glob("*.html")):
         if p.stem != SLUG:

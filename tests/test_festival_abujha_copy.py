@@ -5,7 +5,7 @@ Tritiya, Ugadi/Gudi Padwa and Dussehra were each "one of the three and a half ab
 further calculation", and (Dussehra's observance, no "abujha" in it) that a new undertaking "needs no further
 muhurat check". The astro-auditor ruling on #1359: abujha is an UNSOURCED regional almanac custom (the four held
 books record 0 hits for it, knowledge/vedic_reference.md section 29.14), so the copy may say the custom exists
-and must send the reader to the tithi, star and Panchak. Devuthani is Panchak-flagged on 2026-11-20 and
+and must send the reader to the tithi, star and Panchak (Devuthani left this set in #2048 slice 35). Devuthani was Panchak-flagged on 2026-11-20 and
 2027-11-10, so "whole day auspicious" was also false on a date this registry prints. The "three and a half"
 count is unsourced and contradicted by the registry itself (five days claim it). The Moon-in-Taurus reason for
 Akshaya Tritiya holds in one year of three (Moon in Aries 29.7 deg in 2026, Gemini 1.8 deg in 2027, Taurus in
@@ -41,7 +41,9 @@ _FORBIDDEN_EN = (
 _FORBIDDEN_HI = (r"पूरा दिन शुभ", r"पूरे दिन", r"साढ़े तीन", r"स्वयं मुहूर्त")
 
 # Slugs whose copy claimed abujha when #1359 was filed; the markers test must see them, or it is vacuous.
-_ABUJHA_SLUGS = {"vasant-panchami", "ugadi-gudi-padwa", "akshaya-tritiya", "dussehra", "devuthani-ekadashi"}
+# devuthani-ekadashi was retired from this set in #2048 slice 35: its card now cites no custom at all (a sentence naming
+# abujha and Panchak would have named an unsourced rule), pinned absent in tests/test_festival_copy_2048_devuthani_ekadashi.py.
+_ABUJHA_SLUGS = {"vasant-panchami", "ugadi-gudi-padwa", "akshaya-tritiya", "dussehra"}
 
 
 def _fields(f) -> str:

@@ -8,16 +8,6 @@ _MARKERS = "test_abujha_copy_names_the_almanac_custom_and_panchak"
 _PINS = "test_the_unsourced_astrology_stays_out_of_the_pinned_entries"
 
 MUTATIONS = [
-    ("#1359: Devuthani note_en says the day is auspicious the whole day through again",
-     _REG,
-     "Vishnu wakes and Chaturmas ends: the wedding season reopens. Regional almanac custom calls the day abujha; confirm the tithi, star and Panchak for any wedding or griha pravesh.",
-     "Vishnu wakes and Chaturmas ends — the wedding season reopens on an abujha muhurat, auspicious the whole day through.",
-     _FORBID),
-    ("#1359: Devuthani significance says the day needs no muhurat looked up at all again",
-     _REG,
-     "almanac custom lists it among the abujha days, taken as favourable; no book this ",
-     "almanac custom lists it among the abujha days, which needs no muhurat looked up at all; no book this ",
-     _FORBID),
     ("#1359: Ugadi regains the unsourced 'three and a half abujha muhurats' count",
      _REG,
      "to have begun creation. Regional almanac custom also lists it as an abujha ",
@@ -42,11 +32,6 @@ MUTATIONS = [
      _REG,
      "for a wedding or griha pravesh confirm the tithi, star and Panchak with your priest or ",
      "for a wedding or griha pravesh confirm the tithi and star with your priest or ",
-     _MARKERS),
-    ("#1359: Devuthani note_hi calls the day abujha but drops the Hindi Panchak (पंचक)",
-     _REG,
-     "पुनः आरम्भ। क्षेत्रीय पंचांग-प्रथा इसे अबूझ कहती है; विवाह या गृहप्रवेश के लिए तिथि, नक्षत्र और पंचक जाँचें।",
-     "पुनः आरम्भ। क्षेत्रीय पंचांग-प्रथा इसे अबूझ कहती है; विवाह या गृहप्रवेश के लिए तिथि और नक्षत्र जाँचें।",
      _MARKERS),
     ("#1359: Akshaya Tritiya note_en says the day is its own muhurat again (QA FAIL finding)",
      _REG,
