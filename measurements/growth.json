@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-24T01:39:44Z",
+ "generated_at": "2026-12-24T04:28:35Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-24",
  "today": {
-  "growth": 3,
-  "other": 0,
+  "growth": 5,
+  "other": 1,
   "exempt": 0,
-  "share": 1.0
+  "share": 0.833
  },
  "this_week": {
-  "growth": 33,
-  "other": 7,
+  "growth": 35,
+  "other": 8,
   "exempt": 0,
-  "share": 0.825
+  "share": 0.814
  },
  "this_month": {
-  "growth": 112,
-  "other": 126,
+  "growth": 114,
+  "other": 127,
   "exempt": 19,
-  "share": 0.471
+  "share": 0.473
  },
  "must_pick_growth": false,
  "days": [
@@ -116,13 +116,56 @@
   },
   {
    "date": "2026-12-24",
-   "growth": 3,
-   "other": 0,
+   "growth": 5,
+   "other": 1,
    "exempt": 0,
-   "share": 1.0
+   "share": 0.833
   }
  ],
  "cycles": [
+  {
+   "run": 51496792592,
+   "started": "2026-12-24T03:02:38Z",
+   "issue": 2123,
+   "title": "QA follow-up: minor items from PR #2119",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2140,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 51489737266,
+   "started": "2026-12-24T02:15:19Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2138,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 51465515547,
+   "started": "2026-12-23T23:39:47Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2138,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 4,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 51458508703,
    "started": "2026-12-23T22:57:56Z",
@@ -532,36 +575,6 @@
    "outcome": "shipped",
    "pr": 2041,
    "agents": null
-  },
-  {
-   "run": 50686524908,
-   "started": "2026-12-20T22:08:39Z",
-   "issue": 2038,
-   "title": "QA follow-up: minor items from PR #2036",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2042,
-   "agents": null
-  },
-  {
-   "run": 50679774360,
-   "started": "2026-12-20T21:04:51Z",
-   "issue": 1749,
-   "title": "seo: festival pages for Vivah Panchami (12-14), Gita Jayanti (12-20), Dattatreya Jayanti (12-23) do not exist, and a page built now would not be indexed in time",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2041,
-   "agents": null
-  },
-  {
-   "run": 50666330983,
-   "started": "2026-12-20T18:57:20Z",
-   "issue": 317,
-   "title": "[INFRA] Harden verify_workflows.py: two missing checks and a heredoc false positive",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2036,
-   "agents": null
   }
  ],
  "goals": {
@@ -948,28 +961,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 620,
-  "gsc_impressions_28d": 48406,
-  "ga4_users_28d": 1172,
-  "ga4_new_users_28d": 1115,
+  "gsc_clicks_28d": 610,
+  "gsc_impressions_28d": 49089,
+  "ga4_users_28d": 1173,
+  "ga4_new_users_28d": 1118,
   "ga4_sessions_28d": 1317,
   "objective_top5": 0,
-  "growth_share_today": 1.0,
-  "growth_share_week": 0.825,
-  "growth_share_month": 0.471
+  "growth_share_today": 0.833,
+  "growth_share_week": 0.814,
+  "growth_share_month": 0.473
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-24",
    "progress": 1.0,
-   "detail": "3 of 3 cycles on growth, target 60%",
+   "detail": "5 of 6 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W52",
-   "progress": 0.621,
+   "progress": 0.606,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -980,7 +993,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.825,
+     "current": 0.814,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -995,8 +1008,8 @@
       1636,
       1978
      ],
-     "current": 620,
-     "progress": 0.355,
+     "current": 610,
+     "progress": 0.032,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1011,8 +1024,8 @@
       1978,
       1979
      ],
-     "current": 48406,
-     "progress": 0.75,
+     "current": 49089,
+     "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
     {
@@ -1026,7 +1039,7 @@
       1978,
       1979
      ],
-     "current": 1115,
+     "current": 1118,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     },
@@ -1064,7 +1077,7 @@
       1635,
       1600
      ],
-     "current": 620,
+     "current": 610,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -1080,7 +1093,7 @@
       1714,
       1065
      ],
-     "current": 48406,
+     "current": 49089,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -1095,7 +1108,7 @@
       1638,
       1107
      ],
-     "current": 1115,
+     "current": 1118,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     },
@@ -1149,7 +1162,7 @@
       1071,
       1072
      ],
-     "current": 620,
+     "current": 610,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -1161,7 +1174,7 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 1115,
+     "current": 1118,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     }
@@ -1175,53 +1188,53 @@
    "queries": [
     {
      "query": "rashifal",
-     "impressions": 1323,
-     "position": 25.9
+     "impressions": 1450,
+     "position": 25.7
     },
     {
      "query": "aaj ka rashifal",
-     "impressions": 545,
-     "position": 35.5
-    },
-    {
-     "query": "jupiter in 10th house",
-     "impressions": 320,
-     "position": 8.1
-    },
-    {
-     "query": "today rashifal",
-     "impressions": 235,
-     "position": 32.1
-    },
-    {
-     "query": "rashifal today",
-     "impressions": 184,
-     "position": 27.4
-    },
-    {
-     "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 162,
+     "impressions": 553,
      "position": 35.9
     },
     {
+     "query": "jupiter in 10th house",
+     "impressions": 314,
+     "position": 8.2
+    },
+    {
+     "query": "today rashifal",
+     "impressions": 260,
+     "position": 31.7
+    },
+    {
+     "query": "rashifal today",
+     "impressions": 218,
+     "position": 27.2
+    },
+    {
+     "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
+     "impressions": 176,
+     "position": 35.4
+    },
+    {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 152,
-     "position": 7.9
+     "impressions": 159,
+     "position": 7.7
     },
     {
      "query": "7th house lord saturn in 12th house spouse",
-     "impressions": 130,
+     "impressions": 137,
      "position": 8.5
     },
     {
      "query": "guru in 10th house",
-     "impressions": 111,
-     "position": 8.0
+     "impressions": 107,
+     "position": 8.1
     },
     {
-     "query": "7th lord",
-     "impressions": 100,
-     "position": 8.1
+     "query": "\u0930\u093e\u0936\u093f\u092b\u0932",
+     "impressions": 102,
+     "position": 35.6
     }
    ],
    "goals": []
