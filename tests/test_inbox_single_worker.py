@@ -389,6 +389,8 @@ elif "pr view" in line and "headRefOid" in line:
     print({head!r})
 elif "pr view" in line or "issue view" in line:
     print({state!r})
+elif args[0] == "api" and args[1].startswith("repos/owner/repo/pulls/"):
+    print('{{"user":{{"login":"claude[bot]"}},"head":{{"repo":{{"full_name":"owner/repo"}}}}}}')
 elif args[:2] == ["api", "--paginate"]:
     for i, c in enumerate(cs):
         print(json.dumps({{"id": i + 1, "body": c["body"], "created_at": "2026-11-17T10:00:00Z",

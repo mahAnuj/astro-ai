@@ -36,5 +36,19 @@
       "Bash(gh repo delete:*)",
       "Bash(rm -rf /:*)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/scripts/outside_guard.py\"; [ ! -f \"$f\" ] || python3 \"$f\" hook",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
   }
 }

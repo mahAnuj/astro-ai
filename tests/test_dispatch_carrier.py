@@ -33,7 +33,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "dispatch_cycle.sh"
 
 def _fake_gh(tmp_path: Path, *, state="OPEN", busy=0, busy_qa=0, runs=("11", "22"),
              status_seq=("in_progress",), pr_state=None, issue_url=None,
-             comments_left=0) -> Path:
+             comments_left=0, author="claude[bot]", head_repo="owner/repo") -> Path:
     """A `gh` that answers only what the script asks, from shell case matching.
 
     `issue view` and `pr view` are answered SEPARATELY because the script must
@@ -61,6 +61,9 @@ case "$*" in
   *"workflow run"*)       : > "{tmp_path}/dispatched"; echo 'dispatched' ;;
   *"run view"*)           echo '{status_seq[0]} ' ;;
   *"api repos/"*"/comments"*) echo '{comments_left}' ;;
+  "api repos/owner/repo/pulls/"*)
+      [ -n '{author}' ] || {{ echo 'HTTP 404' >&2; exit 1; }}
+      echo '{{"user":{{"login":"{author}"}},"head":{{"repo":{{"full_name":"{head_repo}"}}}}}}' ;;
   *) echo "UNEXPECTED gh $*" >&2; exit 9 ;;
 esac
 """)
@@ -286,6 +289,8 @@ case "$*" in
       if [ -f "{tmp_path}/d" ]; then echo '22'; else echo '11'; fi ;;
   *"workflow run"*)       echo "gh $*" >> "{calls}"; : > "{tmp_path}/d" ;;
   *"run view"*)           echo 'in_progress ' ;;
+  "api repos/owner/repo/pulls/"*)
+      echo '{{"user":{{"login":"claude[bot]"}},"head":{{"repo":{{"full_name":"owner/repo"}}}}}}' ;;
   *) echo "UNEXPECTED gh $*" >&2; exit 9 ;;
 esac
 """)
@@ -425,3 +430,19 @@ def test_a_fix_pr_ruling_is_checked_as_a_PR(tmp_path):
 def test_a_fix_run_waits_in_the_BUILD_lane_because_it_pushes(tmp_path):
     assert "QUEUED" in _run(tmp_path, "fix_pr=951", busy=1, busy_qa=0).stdout
     assert "would dispatch" in _run(tmp_path, "fix_pr=951", busy=0, busy_qa=1).stdout
+
+
+# ------------------------------------------- only this loop's own PRs (2026-12-24)
+
+@pytest.mark.parametrize("mode", ["drain", "queue"])
+@pytest.mark.parametrize("ruling", ["pr=649", "fix_pr=649"])
+@pytest.mark.parametrize("origin", [
+    {"author": "someone", "head_repo": "someone/repo"},     # a fork
+    {"author": "mallory", "head_repo": "owner/repo"},       # not one of the loop's authors
+    {"author": "owner", "head_repo": "owner-fork/repo"},    # the owner's name, another repository
+    {"author": ""},                                         # could not be read
+])
+def test_a_pr_from_outside_starts_nothing_whoever_ruled_it(tmp_path, mode, ruling, origin):
+    r = _run(tmp_path, ruling + "\n", dry=False, mode=mode, **origin)
+    assert r.returncode == 1 and "Not dispatching" in r.stdout, r.stdout + r.stderr
+    assert not (tmp_path / "dispatched").exists()

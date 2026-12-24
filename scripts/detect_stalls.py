@@ -49,6 +49,9 @@ from datetime import datetime, timedelta, timezone
 
 REPO = "mahAnuj/astro-ai"
 
+#: The loop's own Apps, as agent-merge.yml's AGENT_AUTHORS spells them.
+LOOP_BOTS = ("claude[bot]", "github-actions[bot]", "shubhagya-publisher[bot]")
+
 # A PR needs longer than a gate run to be judged stalled. pr-gates takes ~8-11
 # min and the agent cycle can push again mid-flight, so anything under an hour
 # is normal operation rather than a stall.
@@ -509,10 +512,17 @@ def find_stalls(hours: float) -> list[dict]:
 
     prs = json.loads(gh("pr", "list", "--repo", REPO, "--state", "open", "--limit", "50",
                         "--json", "number,title,isDraft,labels,headRefName,headRefOid,"
-                        "createdAt,updatedAt,mergeable"))
+                        "createdAt,updatedAt,mergeable,author,isCrossRepository"))
 
     for pr in prs:
         n, age = pr["number"], age_hours(pr["createdAt"])
+        # NOT OURS, NOT OUR STALL. `steward.md` already says so; here the steward is
+        # never handed one. scripts/dispatch_cycle.sh refuses it too.
+        login = str((pr.get("author") or {}).get("login") or "")
+        login = f"{login[4:]}[bot]" if login.startswith("app/") else login
+        if pr.get("isCrossRepository") or (login and login not in LOOP_BOTS and login != REPO.split("/")[0]):
+            print(f"  (PR #{n}: opened from outside the loop -- not this loop's to drive)")
+            continue
         # A HELD PR THAT IS READY FOR CHIEF IS NOT TOO YOUNG (2026-11-08). The
         # age gate exists so a PR still being built is not called stuck. A PR
         # held by `needs-human-review` with `qa-pass` and no `qa-fail` has
