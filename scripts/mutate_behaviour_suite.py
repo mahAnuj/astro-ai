@@ -5138,11 +5138,19 @@ _CONTROL = (
 # `pytest tests/the_file.py::NAME`, and the difference is collection, not the
 # test. Across 467 rows that is ~140s of pure import, repeated.
 #
-# A name that is ambiguous or missing falls back to the whole directory, so the
-# map can only ever make the run FASTER, never change its verdict. All 467
-# named tests resolve uniquely on this tree; the fallback is for the row added
-# next week that does not.
-_TEST_FILE_CACHE: dict[str, str] | None = None
+# A name that is missing falls back to the whole directory, so the map can only
+# ever make the run FASTER, never change its verdict.
+#
+# A name defined in SEVERAL files (#2173) is narrowed to exactly those files, not
+# to the whole directory. 98 test names are defined in 2 to 7 files (the per-festival
+# `test_the_row_carries_the_exact_new_english_copy` family), and 312 of 9,310 rows name
+# one, so a row paid a 504-file collection for a question 2-7 files answer. Measured on
+# this tree: one such row is 18.6-19.2s against 2.4s for a single-file row, and the
+# slowest CI shard, 37 of its 45 minutes, carried 39 of them. `-k NAME` over exactly the
+# files that define NAME selects the same tests the directory run selected, bar tests
+# elsewhere whose name merely CONTAINS NAME; losing one of those falls through to the
+# full-suite run below, which still counts as a catch.
+_TEST_FILE_CACHE: dict[str, list[str]] | None = None
 
 
 def _test_nodeid(sandbox: pathlib.Path, test: str) -> list[str]:
@@ -5156,12 +5164,18 @@ def _test_nodeid(sandbox: pathlib.Path, test: str) -> list[str]:
                 body = f.read_text(errors="replace")
             except OSError:
                 continue
-            for name in re.findall(r"^def (test_\w+)\(", body, re.M):
-                found.setdefault(name, []).append(f.relative_to(ROOT).as_posix())
-        _TEST_FILE_CACHE = {k: v[0] for k, v in found.items() if len(v) == 1}
-    rel = _TEST_FILE_CACHE.get(base)
-    if rel and (sandbox / rel).exists():
-        return [str(sandbox / rel), "-k", base]
+            # Indented too: a test method in a class is collected by `-k NAME` like any other
+            # (16 rows name one and used to collect the whole directory).
+            for name in re.findall(r"^\s*(?:async\s+)?def (test_\w+)\(", body, re.M):
+                files = found.setdefault(name, [])
+                rel_f = f.relative_to(ROOT).as_posix()
+                if rel_f not in files:
+                    files.append(rel_f)
+        _TEST_FILE_CACHE = found
+    paths = [str(sandbox / rel) for rel in _TEST_FILE_CACHE.get(base, ())
+             if (sandbox / rel).exists()]
+    if paths:
+        return [*paths, "-k", base]
     return [str(sandbox / "tests"), "-k", base]
 
 
