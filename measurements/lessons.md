@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-25T01:45:05Z)
+# Lessons — last 30 days (generated 2026-12-25T03:52:55Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -33,7 +33,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - failed verify-production runs: 7
 - ops findings now: 2
   - [amber] claude-quota: Claude weekly quota 95% used
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.6% -> 3.5%
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.9% -> 3.5%
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
