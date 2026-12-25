@@ -459,12 +459,32 @@ def test_the_module_and_its_partials_name_no_book_the_repo_does_not_hold():
 
 # --- 12: cost tripwire -------------------------------------------------------------------------
 
-def test_cold_windows_stay_cheap():
-    # Measured 2026-11-24 at Delhi: about 4 ms a day cold. 50 ms is a tripwire for a regression
-    # to a fine-grid scan (26 ms a day measured), not a benchmark.
-    lat, lon, tz_name = DELHI
-    for day in ORACLE_DATES[:5]:
-        ml._windows_for.cache_clear()
+def test_cold_windows_stay_cheap(monkeypatch):
+    """A return to a fine-grid scan fails on the number of sky reads, which no busy machine can
+    change. Measured 2026-12-25 at Delhi: at most 161 ascendant and 43 planet reads a day; half
+    the ascendant grid takes 195 or more, a one-minute grid of either kind over 600.
+
+    Slower reads fail on time, and only when the best of five runs is over 50 ms (about 4 ms
+    measured). One run used to decide, and on 2026-12-24 a shared runner took 60 ms once and held
+    up a PR that touched none of this."""
+    reads = {"_lagna_sign": 0, "_sky": 0}
+
+    def counted(name, real):
+        def call(*args):
+            reads[name] += 1
+            return real(*args)
+        return call
+
+    def took(day) -> float:
         t = time.perf_counter()
-        ml._windows_for(day, lat, lon, tz_name)
-        assert (time.perf_counter() - t) < 0.05, day
+        ml._windows_for.__wrapped__(day, *DELHI)
+        return time.perf_counter() - t
+
+    for day in ORACLE_DATES[:5]:
+        assert min(took(day) for _ in range(5)) < 0.05, day
+    for name in reads:
+        monkeypatch.setattr(ml, name, counted(name, getattr(ml, name)))
+    for day in ORACLE_DATES:
+        reads.update(dict.fromkeys(reads, 0))
+        ml._windows_for.__wrapped__(day, *DELHI)
+        assert reads["_lagna_sign"] <= 180 and reads["_sky"] <= 60, (day, reads)
