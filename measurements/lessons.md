@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-25T11:14:38Z)
+# Lessons — last 30 days (generated 2026-12-25T15:15:52Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -16,12 +16,12 @@ deterministic, no LLM.
 - **performance** — 3 QA FAIL(s): #1590, #2023, #2109
 - **regression** — 13 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161
 - **security** — 2 QA FAIL(s): #2113, #2114
-- **tests** — 4 QA FAIL(s): #1836, #1838, #1977, #1979
+- **tests** — 5 QA FAIL(s): #1836, #1838, #1977, #1979, #2201
 - **tokens** — 2 QA FAIL(s): #2103, #2108
 
 ## Why cycles stood down (last 7 days): act on these
 
-19 stand-down comments; reasons: already delivered 11, other 3, fails the evidence check 2, needs the owner 2, needs a workflow edit 1
+23 stand-down comments; reasons: already delivered 12, other 5, fails the evidence check 3, needs the owner 2, needs a workflow edit 1
 - #1979: 4 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
@@ -31,9 +31,8 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 32
 - reverted commits on main: 0
 - failed verify-production runs: 7
-- ops findings now: 2
-  - [amber] loop-last-run-failed: agent-prioritise.yml: last run failed
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 2.0% -> 3.3%
+- ops findings now: 1
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.7% -> 3.1%
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
