@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:37:29Z",
+  "generated_at": "2026-12-25T03:45:20Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 149,
@@ -107,10 +107,13 @@
       "labels": [
         "bug",
         "priority:medium",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-24T17:32:06Z",
-      "updated": "2026-12-24T17:32:06Z",
+      "updated": "2026-12-25T03:44:36Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1047,7 +1050,7 @@
         "chore"
       ],
       "created": "2026-11-21T22:43:25Z",
-      "updated": "2026-12-20T17:47:04Z",
+      "updated": "2026-12-25T02:06:21Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2534,7 +2537,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-25T01:37:29Z",
+    "generated_at": "2026-12-25T03:45:20Z",
     "window_days": 28,
     "open_now": 149,
     "merged_open_hours": 24,
@@ -4012,9 +4015,9 @@
           ]
         },
         "28d": {
-          "merged": 231,
-          "median_h": 0.8,
-          "p90_h": 4.2,
+          "merged": 230,
+          "median_h": 0.9,
+          "p90_h": 4.3,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4295,28 +4298,35 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 106.2,
+          "age_h": 108.3,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 41.9,
+          "age_h": 44.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 25.9,
+          "age_h": 28.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2177,
           "title": "Sade Sati dates by Moon sign on /learn/sade-sati/ (#2176)",
-          "age_h": 1.9,
+          "age_h": 4.1,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2181,
+          "title": "Hide a heredoc body only when a known printer takes it (#2170)",
+          "age_h": 0.2,
           "waiting_on": "merge",
           "why": null
         }
