@@ -732,6 +732,10 @@ def test_the_hindi_table_says_what_the_english_table_says(client):
         for planet in ("Saturn", "Jupiter"):
             assert [_hi_parse_line(x) for x in hi[moon][planet]] == [_parse_line(x) for x in en[moon][planet]], (moon, planet)
         assert _hi_nodes(hi[moon]["nodes"]) == _en_nodes(en[moon]["nodes"]), moon
+    # #2082: the table intro is the astro-auditor's wording; the old "...गिनती हैं, घटनाओं का पूर्वानुमान नहीं" is gone
+    text = _hindi_text(_hi_html(client))
+    assert text.count("अनुकूल या अनुकूल नहीं का अर्थ केवल इतना है कि शास्त्रीय तालिका उस भाव को ऐसा गिनती है; यह घटनाओं का पूर्वानुमान नहीं है।") == 1
+    assert "तालिका की भावों की गिनती हैं, घटनाओं का पूर्वानुमान नहीं" not in text
 
 
 def test_three_typed_hindi_rows_equal_the_auditor_table(client):
@@ -854,6 +858,8 @@ def test_hindi_page_head_is_hindi_and_self_canonical(client):
     meta = _htmllib.unescape(re.search(r'<meta name="description" content="([^"]*)"', html).group(1))
     assert 50 <= len(meta) <= 160, (len(meta), meta)
     assert gate._devanagari_share(meta) >= 0.5, meta
+    # #2082: the description names the six life areas (the English description is the model), not only the table
+    assert "छह जीवन क्षेत्रों" in meta and "साढ़े साती" in meta, meta
     h1s = re.findall(r"<h1\b[^>]*>(.*?)</h1>", html, re.S)
     assert len(h1s) == 1, len(h1s)
     assert any("ऀ" <= c <= "ॿ" for c in _plain(h1s[0])), h1s[0]

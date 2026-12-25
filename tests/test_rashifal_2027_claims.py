@@ -1591,6 +1591,10 @@ def test_convention_and_links_and_registry_wiring(client):
     for href in (f"/learn/{GOCHAR}/", "/kundli", "/?needs_chart=yearly", "/learn/sade-sati/", "/sade-sati-check"):
         assert f'href="{href}"' in page, f"missing link {href}"
     assert 'href="/yearly"' not in page, "a bare /yearly link redirects for a visitor with no chart (#1546)"
+    # #2082: the href loop above is satisfied by the "How to read this page" callout alone, so the closing section's
+    # own link to the personal 12-month outlook is pinned where it sits, under "A personal reading needs your full chart"
+    closing = re.search(r"<h2>A personal reading needs your full chart</h2>\s*<p>(.*?)</p>", page, re.S)
+    assert closing and 'href="/?needs_chart=yearly">12-month outlook</a>' in closing.group(1), closing and closing.group(1)
     # one contextual link to the gochar guide in the intro and one in "Where to go next", not twelve
     assert page.count(f'href="/learn/{GOCHAR}/"') == 2, page.count(f'href="/learn/{GOCHAR}/"')
     assert len(re.findall(r'<h3 id="[a-z]+" class="scroll-mt-20">', page)) == 12 and "<h2>The 12 Moon signs at a glance</h2>" in page
