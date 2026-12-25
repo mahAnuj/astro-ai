@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-25T20:26:19Z",
+  "generated_at": "2026-12-25T23:42:34Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 139,
+  "open": 138,
   "with_ask": 31,
   "by_area": {
-    "UNCLASSIFIED": 53,
+    "UNCLASSIFIED": 52,
     "INFRA": 12,
     "OPS": 12,
     "SEO": 10,
@@ -30,7 +30,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 41,
+    "untyped": 40,
     "bug": 34,
     "enhancement": 26,
     "chore": 24,
@@ -38,29 +38,13 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 67,
+    "unset": 66,
     "high": 28,
     "low": 22,
     "medium": 22
   },
   "blocked": 13,
   "rows": [
-    {
-      "number": 2220,
-      "title": "Slice of #267: 7th-lord guide never says Saturn is the 7th lord for Cancer and Leo rising; answer 'saturn in 12th' under the table",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "provenance:trusted",
-        "growth"
-      ],
-      "created": "2026-12-25T19:35:03Z",
-      "updated": "2026-12-25T20:25:06Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
     {
       "number": 2193,
       "title": "QA follow-up: minor items from PR #2192",
@@ -299,10 +283,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-12-22T16:46:11Z",
-      "updated": "2026-12-22T16:46:33Z",
+      "updated": "2026-12-25T23:41:26Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -316,10 +301,13 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:independent"
       ],
       "created": "2026-12-22T12:27:29Z",
-      "updated": "2026-12-22T12:27:29Z",
+      "updated": "2026-12-25T23:41:25Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1298,7 +1286,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-25T20:25:50Z",
+      "updated": "2026-12-25T23:42:21Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2392,9 +2380,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-25T20:26:19Z",
+    "generated_at": "2026-12-25T23:42:34Z",
     "window_days": 28,
-    "open_now": 139,
+    "open_now": 138,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2776,15 +2764,15 @@
       },
       {
         "date": "2026-12-25",
-        "opened": 12,
-        "closed": 21,
-        "net": -9,
-        "open_end": 139,
+        "opened": 13,
+        "closed": 23,
+        "net": -10,
+        "open_end": 138,
         "opened_by": {
-          "loop": 12
+          "loop": 13
         },
         "closed_by": {
-          "close-on-evidence": 18,
+          "close-on-evidence": 20,
           "prioritise": 3
         }
       }
@@ -3850,14 +3838,24 @@
         "number": 2217,
         "closed_at": "2026-12-25T19:17:15Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2220,
+        "closed_at": "2026-12-25T22:34:01Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2222,
+        "closed_at": "2026-12-25T21:06:48Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 6,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 112,
+          "merged": 109,
           "median_h": 0.9,
           "p90_h": 3.6,
           "max_h": 23.2,
@@ -3940,28 +3938,29 @@
               }
             },
             {
-              "number": 1952,
-              "title": "Pongal/Makar Sankranti 2027: drop unsourced identity claim, reconcile decision record (#19",
-              "author": "claude[bot]",
-              "merged_at": "2026-12-18T22:14:14Z",
-              "hours": 8.1,
+              "number": 2060,
+              "title": "learn: link Rashifal 2027 from gochar-2026 and sade-sati now (owner ruling, refs #1979)",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-21T21:58:55Z",
+              "hours": 6.0,
               "why": {
-                "reason": "7.9h waiting for gates to start; 5 pushes",
-                "primary": "no_gates",
+                "reason": "4.8h waiting for a QA round; 1.0h QA passed, waiting for the merge",
+                "primary": "awaiting_qa",
                 "hours": {
-                  "no_gates": 7.9,
+                  "no_gates": 0.0,
                   "gates_running": 0.1,
-                  "awaiting_merge": 0.1
+                  "awaiting_qa": 4.8,
+                  "awaiting_merge": 1.0
                 },
                 "qa_fails": 0,
-                "pushes": 5
+                "pushes": 2
               }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 3
+              "prs": 2
             },
             {
               "reason": "QA passed, waiting for the merge",
@@ -3970,11 +3969,15 @@
             {
               "reason": "gates red",
               "prs": 1
+            },
+            {
+              "reason": "waiting for a QA round",
+              "prs": 1
             }
           ]
         },
         "28d": {
-          "merged": 243,
+          "merged": 242,
           "median_h": 0.9,
           "p90_h": 4.2,
           "max_h": 160.3,
@@ -4248,7 +4251,7 @@
         },
         {
           "date": "2026-12-25",
-          "merged": 24,
+          "merged": 26,
           "median_h": 1.1,
           "max_h": 12.1
         }
@@ -4257,43 +4260,43 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 125.0,
+          "age_h": 128.3,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 60.7,
+          "age_h": 64.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 44.7,
+          "age_h": 48.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 7.4,
+          "age_h": 10.6,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2200,
           "title": "Hedge the unsourced month-name rule on 14 learn pages as this site's own reading (#2133)",
-          "age_h": 5.9,
+          "age_h": 9.2,
           "waiting_on": "merge",
           "why": null
         },
         {
-          "number": 2221,
-          "title": "Answer 'Saturn as 7th lord in the 12th' under the 7th-lord table (#2220)",
-          "age_h": 0.2,
-          "waiting_on": "gates / QA",
+          "number": 2225,
+          "title": "Hindi hub: table-intro wording, meta names the six areas, re-point #1920 row, fix decision",
+          "age_h": 0.1,
+          "waiting_on": "merge",
           "why": null
         }
       ]

@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-25T20:27:02Z",
+ "generated_at": "2026-12-25T23:43:14Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-26",
  "today": {
-  "growth": 2,
-  "other": 0,
+  "growth": 3,
+  "other": 2,
   "exempt": 0,
-  "share": 1.0
+  "share": 0.6
  },
  "this_week": {
-  "growth": 55,
-  "other": 24,
+  "growth": 56,
+  "other": 26,
   "exempt": 0,
-  "share": 0.696
+  "share": 0.683
  },
  "this_month": {
-  "growth": 129,
-  "other": 148,
+  "growth": 130,
+  "other": 150,
   "exempt": 19,
-  "share": 0.466
+  "share": 0.464
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
   {
    "date": "2026-12-13",
@@ -116,26 +116,64 @@
   },
   {
    "date": "2026-12-26",
-   "growth": 2,
-   "other": 0,
+   "growth": 3,
+   "other": 2,
    "exempt": 0,
-   "share": 1.0
+   "share": 0.6
   }
  ],
  "cycles": [
+  {
+   "run": 51863312370,
+   "started": "2026-12-25T23:19:46Z",
+   "issue": 2082,
+   "title": "QA follow-up: minor items from PR #2080",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2225,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51845298950,
+   "started": "2026-12-25T20:43:00Z",
+   "issue": 2220,
+   "title": "Slice of #267: 7th-lord guide never says Saturn is the 7th lord for Cancer and Leo rising; answer 'saturn in 12th' under the table",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2221,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 51843712018,
+   "started": "2026-12-25T20:29:37Z",
+   "issue": 2222,
+   "title": "QA round past 60 minutes loses its token, posts no verdict, and ends green (PR #2200)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2224,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 2,
+    "qa": 2
+   }
+  },
   {
    "run": 51836179531,
    "started": "2026-12-25T19:25:30Z",
    "issue": 2220,
    "title": "Slice of #267: 7th-lord guide never says Saturn is the 7th lord for Cancer and Leo rising; answer 'saturn in 12th' under the table",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2221,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 51833952366,
@@ -583,47 +621,6 @@
    "outcome": "shipped",
    "pr": 2140,
    "agents": null
-  },
-  {
-   "run": 51489737266,
-   "started": "2026-12-24T02:15:19Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2138,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51465515547,
-   "started": "2026-12-23T23:39:47Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2138,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 4,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
-  },
-  {
-   "run": 51458508703,
-   "started": "2026-12-23T22:57:56Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2134,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -1016,16 +1013,16 @@
   "ga4_new_users_28d": 1141,
   "ga4_sessions_28d": 1337,
   "objective_top5": 0,
-  "growth_share_today": 1.0,
-  "growth_share_week": 0.696,
-  "growth_share_month": 0.466
+  "growth_share_today": 0.6,
+  "growth_share_week": 0.683,
+  "growth_share_month": 0.464
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-26",
    "progress": 1.0,
-   "detail": "2 of 2 cycles on growth, target 60%",
+   "detail": "3 of 5 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1042,7 +1039,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.696,
+     "current": 0.683,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1301,7 +1298,6 @@
   1978,
   1979,
   2048,
-  2074,
-  2220
+  2074
  ]
 }
