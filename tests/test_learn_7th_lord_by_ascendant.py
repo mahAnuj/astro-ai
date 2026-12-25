@@ -9,6 +9,8 @@ Ascendant, and its ruler is that sign's lord (knowledge/rashis.md:78-91). It add
   satisfy both.
 * STRUCTURE: one heading in the right place, one scroller, twelve sticky opaque row headers, no
   `font-bold`, no attribution wording (test_learn_7th_lord_claims.py bans it on this page), no nodes.
+* #2220 SATURN BLOCK: a callout between the table and "Reading order" names Saturn as 7th lord for Cancer
+  and Leo rising and links to the 7th-lord-in-12th-house section; sign lordship only, no outcome words.
 
 What this does NOT catch: it reads markup, not pixels. The table uses the same classes as the Sade Sati
 dates table; a 375px screenshot is the visual check.
@@ -117,3 +119,59 @@ def test_the_section_is_lordship_only_with_no_attribution_or_nodes(client):
     assert "classical" not in sec
     for node in ("rahu", "ketu"):
         assert node not in sec, node
+
+
+# ----------------------------------------------------------------------------- #2220 Saturn block
+
+BLOCK_LABEL = "Saturn as your 7th lord"
+TWELFTH_H2 = "<h2>7th lord in the 12th house: spouse, foreign residence and expenditure</h2>"
+ANCHOR = 'id="7th-lord-in-12th-house"'
+
+
+def _block(client) -> str:
+    art = _article(client)
+    i = art.index("</table>")
+    return art[i: art.index(">Reading order<", i)]
+
+
+def _text(html: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+
+def test_saturn_block_sits_between_the_table_and_reading_order(client):
+    art = _article(client)
+    assert art.count(BLOCK_LABEL) == 1
+    assert art.index("</table>") < art.index(BLOCK_LABEL) < art.index(">Reading order<")
+
+
+def test_saturn_block_names_both_ascendants_and_signs(client):
+    txt = _text(_block(client))
+    assert "Saturn is the 7th lord for Cancer rising (7th house Capricorn)" in txt
+    assert "Leo rising (7th house Aquarius)" in txt
+    assert "12th" in txt
+
+
+def test_saturn_block_links_to_the_twelfth_house_section(client):
+    art = _article(client)
+    assert 'href="#7th-lord-in-12th-house"' in _block(client)
+    assert art.count(ANCHOR) == 1
+    assert art.count(TWELFTH_H2) == 1
+    a = art.index(ANCHOR)
+    end = art.index(">", a) + 1
+    end = art.index("</div>", end) + len("</div>")
+    assert art.index(TWELFTH_H2) > a
+    assert art[end: art.index(TWELFTH_H2)].strip() == ""
+
+
+def test_saturn_block_has_no_attribution_outcome_or_nodes(client):
+    blk = _block(client)
+    # the block is the slice from </table> to the Reading-order label; start it at its own label
+    blk = blk[blk.index(BLOCK_LABEL):]
+    low = _text(blk).lower()
+    for w in ("classical", "rahu", "ketu"):
+        assert w not in low, w
+    banned = ("delay", "denial", "late", "divorce", "separation", "karmic", "hardship", "foreign",
+              "abroad", "spouse", "profession", "meeting", "strong", "weak", "malefic")
+    for w in banned:
+        assert not re.search(rf"\b{w}\b", low), w
+    assert "font-bold" not in blk
