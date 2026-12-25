@@ -1,4 +1,5 @@
-"""#1594: a draft whose owning issue is CLOSED is a printed note, not a stall. Exercised by
+"""#1594: a draft whose owning issue is CLOSED is a printed note, not a stall. #2102 / #2110:
+so is a NON-draft PR with no verdict label on a closed issue. Exercised by
 tests/test_stall_overtaken_draft.py. One area file, a literal list (test_mutation_tables.py
 requires it)."""
 
@@ -23,4 +24,24 @@ MUTATIONS = [
      '            if issue is not None and issue_is_closed(issue):\n',
      '            if issue_is_closed(issue):\n',
      "test_no_branch_issue_makes_no_lookup"),
+    ("overtaken-nondraft: the non-draft guard never suppresses (the #2102 defect, restored)",
+     "scripts/detect_stalls.py",
+     '                and issue_is_closed(issue)):\n',
+     '                and False):\n',
+     "test_closed_owner_nondraft_is_not_a_stall"),
+    ("overtaken-nondraft: the guard drops `issue is not None` (a branch with no issue triggers a lookup)",
+     "scripts/detect_stalls.py",
+     '        if (not pr["isDraft"] and issue is not None\n',
+     '        if (not pr["isDraft"]\n',
+     "test_no_branch_issue_makes_no_lookup_nondraft"),
+    ("overtaken-nondraft: the guard drops the verdict-label line (a qa-pass / qa-fail PR is silenced)",
+     "scripts/detect_stalls.py",
+     '                and labels.isdisjoint({"qa-pass", "qa-fail"})\n',
+     '',
+     "test_verdict_labelled_prs_on_closed_issue_still_report"),
+    ("overtaken-nondraft: the guard drops the reach clause (a healthy PR costs an issue lookup)",
+     "scripts/detect_stalls.py",
+     '                and (pr.get("mergeable") == "CONFLICTING" or not checks or green)\n',
+     '',
+     "test_no_lookup_for_pr_that_would_not_report"),
 ]
