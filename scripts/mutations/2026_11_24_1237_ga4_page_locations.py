@@ -36,7 +36,7 @@ MUTATIONS = [
      _GA,
      '"stringFilter": {"matchType": "CONTAINS", "value": "?"}}},\n        "metricAggregations"',
      '"stringFilter": {"matchType": "CONTAINS", "value": ""}}},\n        "metricAggregations"',
-     "test_three_requests_with_the_declared_dimension_metric_filter_and_window"),
+     "test_two_requests_with_the_declared_dimension_metric_filter_and_window"),
     ("#1237: coverage_pct is divided by ALL events, so it reads ~0% and looks like a failed fetch",
      _GA,
      _COVERAGE,

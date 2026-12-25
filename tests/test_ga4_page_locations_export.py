@@ -97,15 +97,12 @@ def _go(monkeypatch, capsys, rows, total=1000, totals=None, daily=None, **kw):
     return run(monkeypatch, capsys, fake, "--page-locations"), fake
 
 
-def test_three_requests_with_the_declared_dimension_metric_filter_and_window(monkeypatch, capsys):
+def test_two_requests_with_the_declared_dimension_metric_filter_and_window(monkeypatch, capsys):
+    """Requests (A) and (B) are unchanged by #2179; (C), the by_day request, is the next test.
+    The name stays so the test-floor gate sees no deletion."""
     (rc, out, _), fake = _go(monkeypatch, capsys, [(f"{HOST}/panchang?city=Delhi", 5)])
     assert rc == 0 and len(fake.bodies) == 3
     loc, total, day = fake.bodies
-    # (C) is the same filter, metric, order and cap as (A) with the date added (#2179)
-    assert [d["name"] for d in day["dimensions"]] == ["date", "pageLocation"]
-    for k in ("metrics", "dimensionFilter", "orderBys", "limit"):
-        assert day[k] == loc[k]
-    assert "metricAggregations" not in day
     assert [d["name"] for d in loc["dimensions"]] == ["pageLocation"]
     assert [m["name"] for m in loc["metrics"]] == ["eventCount"]
     assert loc["dimensionFilter"] == {"filter": {
@@ -120,6 +117,15 @@ def test_three_requests_with_the_declared_dimension_metric_filter_and_window(mon
         assert b["dateRanges"] == [{"startDate": WIN[0], "endDate": WIN[1]}]
     assert out["mode"] == "page-locations" and out["window"] == list(WIN)
     assert out["dimensions"] == ["pageLocation"]
+
+
+def test_the_by_day_request_is_the_same_filter_with_the_date_added(monkeypatch, capsys):
+    (_, _, _), fake = _go(monkeypatch, capsys, [(f"{HOST}/panchang?city=Delhi", 5)])
+    loc, _, day = fake.bodies
+    assert [d["name"] for d in day["dimensions"]] == ["date", "pageLocation"]
+    for k in ("metrics", "dimensionFilter", "orderBys", "limit", "dateRanges"):
+        assert day[k] == loc[k]
+    assert "metricAggregations" not in day
 
 
 def test_no_canary_value_or_address_reaches_stdout(monkeypatch, capsys):
@@ -380,9 +386,17 @@ def test_the_notes_say_events_not_pageviews(monkeypatch, capsys):
     assert "deploy date" in out["watch_note"] and "understate" in out["watch_note"]
 
 
-@pytest.mark.parametrize("fail_on", ["loc", "total", "daily"])
-def test_any_request_failing_is_fatal_with_no_partial_file(monkeypatch, capsys, fail_on):
+@pytest.mark.parametrize("fail_on", ["loc", "total"])
+def test_either_request_failing_is_fatal_with_no_partial_file(monkeypatch, capsys, fail_on):
     fake = Fake(_loc_rows([(f"{HOST}/p?city=X", 3)], totals=3), _total(10), fail_on=fail_on,
+                daily=_day_rows([("20261105", f"{HOST}/p?city=X", 3)]))
+    with pytest.raises(ga.ApiError):
+        run(monkeypatch, capsys, fake, "--page-locations")
+    assert capsys.readouterr().out == ""
+
+
+def test_the_by_day_request_failing_is_fatal_with_no_partial_file(monkeypatch, capsys):
+    fake = Fake(_loc_rows([(f"{HOST}/p?city=X", 3)], totals=3), _total(10), fail_on="daily",
                 daily=_day_rows([("20261105", f"{HOST}/p?city=X", 3)]))
     with pytest.raises(ga.ApiError):
         run(monkeypatch, capsys, fake, "--page-locations")
