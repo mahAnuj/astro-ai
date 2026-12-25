@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-24T21:01:19Z",
+ "generated_at": "2026-12-24T23:57:54Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-25",
  "today": {
-  "growth": 1,
+  "growth": 3,
   "other": 0,
   "exempt": 0,
   "share": 1.0
  },
  "this_week": {
-  "growth": 38,
+  "growth": 40,
   "other": 10,
   "exempt": 0,
-  "share": 0.792
+  "share": 0.8
  },
  "this_month": {
-  "growth": 117,
+  "growth": 119,
   "other": 129,
   "exempt": 19,
-  "share": 0.476
+  "share": 0.48
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
   {
    "date": "2026-12-12",
@@ -116,7 +116,7 @@
   },
   {
    "date": "2026-12-25",
-   "growth": 1,
+   "growth": 3,
    "other": 0,
    "exempt": 0,
    "share": 1.0
@@ -124,20 +124,41 @@
  ],
  "cycles": [
   {
+   "run": 51685425425,
+   "started": "2026-12-24T23:21:01Z",
+   "issue": 2176,
+   "title": "seo: /learn/sade-sati/ answers none of the 'start and end date by Moon sign' queries (slice of #267)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2177,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51669184515,
+   "started": "2026-12-24T21:21:39Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2174,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
    "run": 51660641973,
    "started": "2026-12-24T20:21:23Z",
    "issue": 2048,
    "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2174,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 51635584151,
@@ -553,33 +574,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 50778267219,
-   "started": "2026-12-21T10:15:25Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2058,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "dev-lead": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50757718664,
-   "started": "2026-12-21T08:11:36Z",
-   "issue": 1978,
-   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2054,
-   "agents": null
   }
  ],
  "goals": {
@@ -973,15 +967,15 @@
   "ga4_sessions_28d": 1317,
   "objective_top5": 0,
   "growth_share_today": 1.0,
-  "growth_share_week": 0.792,
-  "growth_share_month": 0.476
+  "growth_share_week": 0.8,
+  "growth_share_month": 0.48
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-25",
    "progress": 1.0,
-   "detail": "1 of 1 cycles on growth, target 60%",
+   "detail": "3 of 3 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -998,7 +992,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.792,
+     "current": 0.8,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1259,6 +1253,7 @@
   2048,
   2069,
   2070,
-  2074
+  2074,
+  2176
  ]
 }

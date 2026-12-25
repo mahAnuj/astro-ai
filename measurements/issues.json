@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-24T21:00:45Z",
+  "generated_at": "2026-12-24T23:57:00Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 147,
+  "open": 148,
   "with_ask": 33,
   "by_area": {
     "UNCLASSIFIED": 57,
+    "SEO": 12,
     "INFRA": 12,
     "OPS": 12,
-    "SEO": 11,
     "REDESIGN": 10,
     "FEATURE": 7,
     "TOKENS": 5,
@@ -32,7 +32,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 46,
+    "untyped": 47,
     "bug": 37,
     "enhancement": 26,
     "chore": 24,
@@ -42,11 +42,30 @@
   "by_priority": {
     "unset": 72,
     "high": 28,
-    "low": 24,
-    "medium": 23
+    "medium": 24,
+    "low": 24
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2176,
+      "title": "seo: /learn/sade-sati/ answers none of the 'start and end date by Moon sign' queries (slice of #267)",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "medium",
+      "labels": [
+        "priority:medium",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
+      ],
+      "created": "2026-12-24T23:28:29Z",
+      "updated": "2026-12-24T23:56:42Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2173,
       "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
@@ -522,7 +541,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-24T21:00:02Z",
+      "updated": "2026-12-24T23:48:48Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1405,7 +1424,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-24T18:14:13Z",
+      "updated": "2026-12-24T21:00:50Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1961,10 +1980,11 @@
       "priority": "high",
       "labels": [
         "priority:high",
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-09-19T13:44:15Z",
-      "updated": "2026-12-24T14:09:59Z",
+      "updated": "2026-12-24T23:26:06Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2498,9 +2518,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-24T21:00:45Z",
+    "generated_at": "2026-12-24T23:57:00Z",
     "window_days": 28,
-    "open_now": 147,
+    "open_now": 148,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2881,13 +2901,13 @@
       },
       {
         "date": "2026-12-24",
-        "opened": 13,
+        "opened": 14,
         "closed": 25,
-        "net": -12,
-        "open_end": 147,
+        "net": -11,
+        "open_end": 148,
         "opened_by": {
           "audit": 2,
-          "loop": 11
+          "loop": 12
         },
         "closed_by": {
           "close-on-evidence": 23,
@@ -3923,12 +3943,12 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 2,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 95,
+          "merged": 96,
           "median_h": 0.9,
           "p90_h": 4.2,
           "max_h": 23.2,
@@ -4323,7 +4343,7 @@
         },
         {
           "date": "2026-12-24",
-          "merged": 18,
+          "merged": 19,
           "median_h": 1.0,
           "max_h": 23.2
         }
@@ -4332,29 +4352,29 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 101.6,
+          "age_h": 104.5,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 37.3,
+          "age_h": 40.2,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 21.3,
+          "age_h": 24.2,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
-          "number": 2174,
-          "title": "Devuthani Ekadashi 2027 page: registry copy cites Drik, Article, claims tests (#2048 slice",
-          "age_h": 0.1,
-          "waiting_on": "gates / QA",
+          "number": 2177,
+          "title": "Sade Sati dates by Moon sign on /learn/sade-sati/ (#2176)",
+          "age_h": 0.3,
+          "waiting_on": "merge",
           "why": null
         }
       ]
