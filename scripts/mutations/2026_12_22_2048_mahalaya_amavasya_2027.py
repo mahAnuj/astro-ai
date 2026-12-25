@@ -311,6 +311,8 @@ MUTATIONS = [
          _NAV_D.replace("2027-09-30", "2027-10-01"), _ROW),
     ("#2048 mahalaya-amavasya-2027: the card lookup requires another year", _FR, "    prefix = fest.slug + \"-\"\n",
          "    prefix = fest.slug + \"-2026\"\n", _INB),
+    ("#2048 mahalaya-amavasya-2027: the registry row's significance loses a sentence boundary (the sentence floor is eight)", _FR,
+         "ancestral rites; we cite no source", "ancestral rites, we cite no source", _HYG),
     # --- the date gate's resolver (named here so the page's claims are red too) ----------------------------------------------------------
     ("#2048 mahalaya-amavasya-2027: the date gate's resolver looks for Krishna Chaturdashi (index 28) instead of Amavasya", _GATE,
          "if lunar_dates._tithi_index_at_sunrise(day) == 29:", "if lunar_dates._tithi_index_at_sunrise(day) == 28:", _GT),
