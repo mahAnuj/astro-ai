@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-25T16:40:34Z",
+ "generated_at": "2026-12-25T20:27:02Z",
  "target": 0.6,
  "week": "2026-W52",
- "today_date": "2026-12-25",
+ "today_date": "2026-12-26",
  "today": {
-  "growth": 13,
-  "other": 10,
+  "growth": 2,
+  "other": 0,
   "exempt": 0,
-  "share": 0.565
+  "share": 1.0
  },
  "this_week": {
-  "growth": 50,
-  "other": 20,
+  "growth": 55,
+  "other": 24,
   "exempt": 0,
-  "share": 0.714
+  "share": 0.696
  },
  "this_month": {
-  "growth": 124,
-  "other": 144,
+  "growth": 129,
+  "other": 148,
   "exempt": 19,
-  "share": 0.463
+  "share": 0.466
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
-  {
-   "date": "2026-12-12",
-   "growth": 4,
-   "other": 9,
-   "exempt": 4,
-   "share": 0.308
-  },
   {
    "date": "2026-12-13",
    "growth": 7,
@@ -116,21 +109,72 @@
   },
   {
    "date": "2026-12-25",
-   "growth": 13,
-   "other": 10,
+   "growth": 16,
+   "other": 14,
    "exempt": 0,
-   "share": 0.565
+   "share": 0.533
+  },
+  {
+   "date": "2026-12-26",
+   "growth": 2,
+   "other": 0,
+   "exempt": 0,
+   "share": 1.0
   }
  ],
  "cycles": [
   {
-   "run": 51811971050,
-   "started": "2026-12-25T16:07:23Z",
-   "issue": 2207,
-   "title": "Slice of #267: mercury-remedies ranks for 'which god to worship for mercury' and answers it low on the page",
+   "run": 51836179531,
+   "started": "2026-12-25T19:25:30Z",
+   "issue": 2220,
+   "title": "Slice of #267: 7th-lord guide never says Saturn is the 7th lord for Cancer and Leo rising; answer 'saturn in 12th' under the table",
    "class": "growth",
    "outcome": "pr open",
-   "pr": 2208,
+   "pr": 2221,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 51833952366,
+   "started": "2026-12-25T19:07:10Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2219,
+   "agents": {
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 51829165704,
+   "started": "2026-12-25T18:27:30Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2219,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51825257699,
+   "started": "2026-12-25T17:55:36Z",
+   "issue": 2217,
+   "title": "Slice of #267: panch-mahapurush-yoga names no yoga in its first screen; add a planet-to-yoga lookup",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2218,
    "agents": {
     "architect": 1,
     "frontend-engineer": 1,
@@ -139,19 +183,99 @@
    }
   },
   {
+   "run": 51822165849,
+   "started": "2026-12-25T17:30:12Z",
+   "issue": 2093,
+   "title": "QA follow-up: minor items from PR #2091",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2216,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51821335767,
+   "started": "2026-12-25T17:23:13Z",
+   "issue": 2214,
+   "title": "Slice of #267: marriage-mahadasha-timing ranks for 'which mahadasha is best for marriage' with no answer-first block",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2215,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51819694060,
+   "started": "2026-12-25T17:10:03Z",
+   "issue": 2212,
+   "title": "Slice of #267: pushya-nakshatra ranks for 'is pushya nakshatra auspicious' and answers it low on the page",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2213,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51818258271,
+   "started": "2026-12-25T16:58:34Z",
+   "issue": 2155,
+   "title": "QA follow-up: minor items from PR #2150",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2211,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51814932133,
+   "started": "2026-12-25T16:31:07Z",
+   "issue": 2145,
+   "title": "QA follow-up: minor items from PR #2144",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2209,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51811971050,
+   "started": "2026-12-25T16:07:23Z",
+   "issue": 2207,
+   "title": "Slice of #267: mercury-remedies ranks for 'which god to worship for mercury' and answers it low on the page",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2208,
+   "agents": null
+  },
+  {
    "run": 51810142677,
    "started": "2026-12-25T15:52:32Z",
    "issue": 2205,
    "title": "Slice of #267: manglik-dosh ranks for 'cancelled after 28/30 years' and answers it low on the page",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2206,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 2
-   }
+   "agents": null
   },
   {
    "run": 51807883252,
@@ -176,9 +300,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 2200,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51804505498,
@@ -502,102 +624,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 51428707086,
-   "started": "2026-12-23T20:17:05Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2134,
-   "agents": null
-  },
-  {
-   "run": 51427848234,
-   "started": "2026-12-23T20:12:45Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2129,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51398148948,
-   "started": "2026-12-23T17:45:37Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2129,
-   "agents": null
-  },
-  {
-   "run": 51376133497,
-   "started": "2026-12-23T16:01:41Z",
-   "issue": 2122,
-   "title": "QA follow-up: narak-chaturdashi registry copy states unsourced rites and a story, now linked from /festivals to the new page (PR #2119)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2124,
-   "agents": null
-  },
-  {
-   "run": 51358232809,
-   "started": "2026-12-23T14:38:09Z",
-   "issue": 2122,
-   "title": "QA follow-up: narak-chaturdashi registry copy states unsourced rites and a story, now linked from /festivals to the new page (PR #2119)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2124,
-   "agents": null
-  },
-  {
-   "run": 51326290683,
-   "started": "2026-12-23T11:56:57Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2119,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51300599427,
-   "started": "2026-12-23T09:41:50Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2119,
-   "agents": null
-  },
-  {
-   "run": 51254005885,
-   "started": "2026-12-23T05:12:39Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2104,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51234898296,
-   "started": "2026-12-23T03:09:26Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2104,
-   "agents": null
   }
  ],
  "goals": {
@@ -990,16 +1016,16 @@
   "ga4_new_users_28d": 1141,
   "ga4_sessions_28d": 1337,
   "objective_top5": 0,
-  "growth_share_today": 0.565,
-  "growth_share_week": 0.714,
-  "growth_share_month": 0.463
+  "growth_share_today": 1.0,
+  "growth_share_week": 0.696,
+  "growth_share_month": 0.466
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-25",
-   "progress": 0.942,
-   "detail": "13 of 23 cycles on growth, target 60%",
+   "period": "2026-12-26",
+   "progress": 1.0,
+   "detail": "2 of 2 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1016,7 +1042,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.714,
+     "current": 0.696,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1276,7 +1302,6 @@
   1979,
   2048,
   2074,
-  2205,
-  2207
+  2220
  ]
 }
