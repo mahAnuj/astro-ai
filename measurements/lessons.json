@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T15:15:52Z",
+ "generated_at": "2026-12-25T16:48:14Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -292,6 +292,15 @@
     "themes": [
      "tests"
     ]
+   },
+   {
+    "number": 2206,
+    "at": "2026-12-25T16:03:12Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2206#issuecomment-8070601120",
+    "summary": "QA: FAIL 92f9c41fee73f006d64d10fe3be82cf420cacae1  Provenance: qa:in-cycle. Label not applied by me (the dispatching prompt said not to write labels); the cycle should record FAIL via scripts/qa_verdict.sh.  **Blocking finding: the first sentence asserts more than the sources support.** The new text",
+    "themes": [
+     "tokens"
+    ]
    }
   ],
   "reverts": [],
@@ -336,8 +345,8 @@
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: duplicate rate 1.7% -> 3.1%",
-    "detail": "1143 loop comments in the last 7d against 412 the window before; busiest threads #2048 (30), #2113 (27), #1978 (26). 30 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: duplicate rate 1.7% -> 3.0%; comments per PR 3.9 -> 5.98",
+    "detail": "1183 loop comments in the last 7d against 418 the window before; busiest threads #2048 (30), #2113 (27), #1978 (26). 28 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -348,8 +357,8 @@
   "grounding": 5,
   "tests": 5,
   "performance": 3,
+  "tokens": 3,
   "copy": 2,
-  "tokens": 2,
   "security": 2
  },
  "repeated_themes": [
