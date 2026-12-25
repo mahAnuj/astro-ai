@@ -161,7 +161,7 @@ def test_one_lookup_per_draft(monkeypatch):
     assert calls[0][:3] == ("issue", "view", "1562")
 
 
-def test_scope_keeps_a_draft_held_by_qa_fail(monkeypatch):
+def test_scope_is_the_draft_arm_only(monkeypatch):
     """A draft carrying `qa-fail` is the gate, whatever state its issue is in (#425)."""
     _install(monkeypatch, [_pr(labels=("qa-fail",))], issue_answer=_state("CLOSED"))
     assert "draft-held-by-qa-fail" in _kinds(det.find_stalls(4))
