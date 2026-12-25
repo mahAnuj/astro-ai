@@ -5142,9 +5142,10 @@ _CONTROL = (
 # ever make the run FASTER, never change its verdict.
 #
 # A name defined in SEVERAL files (#2173) is narrowed to exactly those files, not
-# to the whole directory. 98 test names are defined in 2 to 7 files (the per-festival
-# `test_the_row_carries_the_exact_new_english_copy` family), and 312 of 9,310 rows name
-# one, so a row paid a 504-file collection for a question 2-7 files answer. Measured on
+# to the whole directory. 56 of the test names the rows use are defined in 2 to 7 files (the
+# per-festival `test_the_row_carries_the_exact_new_english_copy` family), and 312 of 9,310
+# rows name one (class methods included), so a row paid a ~500-file collection for a
+# question 2-7 files answer. Measured on
 # this tree: one such row is 18.6-19.2s against 2.4s for a single-file row, and the
 # slowest CI shard, 37 of its 45 minutes, carried 39 of them. `-k NAME` over exactly the
 # files that define NAME selects the same tests the directory run selected, bar tests

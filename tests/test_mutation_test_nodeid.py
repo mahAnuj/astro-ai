@@ -3,9 +3,9 @@
 `scripts/mutate_behaviour_suite.py` cannot be imported (importing it starts the sweep), so this
 lifts `_test_nodeid` out of its source and runs it against a throwaway tests tree.
 
-Why it matters: 312 of 9,310 rows name a test defined in 2-7 files (the per-festival
+Why it matters: 312 of 9,310 rows name a test defined in 2-7 files or as a class method (the per-festival
 `test_the_row_carries_the_exact_new_english_copy` family). Those rows used to collect the whole
-504-file `tests/` directory, 18.6-19.2s a row against 2.4s for a row narrowed to its file, and the
+~500-file `tests/` directory, 18.6-19.2s a row against 2.4s for a row narrowed to its file, and the
 slowest CI shard (37 of its 45 minutes) carried 39 of them.
 """
 from __future__ import annotations
