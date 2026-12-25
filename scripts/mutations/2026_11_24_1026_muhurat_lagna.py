@@ -97,4 +97,8 @@ MUTATIONS = [
     ("#1026 page: the caveat is dropped from the row block",
      "src/astro_ai/templates/_muhurat_lagna.html", "<p>{{ lagna.caveat }}</p>\n", "",
      "test_a_block_shows_the_ruled_heading_caveat_and_the_unchanged_note"),
+    ("#1026: the ascendant is read twice as often (the cost test must count, not time)",
+     _M, "_LAGNA_GRID_S = 600.0 ", "_LAGNA_GRID_S = 300.0 ", "test_cold_windows_stay_cheap"),
+    ("#1026: the slow planets go back to a one-minute scan",
+     _M, "_SLOW_GRID_S = 10800.0 ", "_SLOW_GRID_S = 60.0 ", "test_cold_windows_stay_cheap"),
 ]
