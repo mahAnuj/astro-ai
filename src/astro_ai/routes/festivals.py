@@ -37,6 +37,15 @@ log = logging.getLogger(__name__)
 
 router = APIRouter()
 
+# (festival slug, card blurb) for the Related block. The link and title come from
+# the festival's own card row, whose article learn_article_for already chose for
+# the year that card prints (#2123) — so this block can never link a year the
+# page does not print (#2142; it used to hardcode the 2026 slugs).
+_RELATED_GUIDES = (
+    ("diwali", "The five days of Diwali and the puja window for each"),
+    ("karva-chauth", "Vrat timing, moon sighting and the fast, hour by hour"),
+)
+
 
 @router.get("/festivals", response_class=HTMLResponse)
 async def festivals_page(request: Request) -> HTMLResponse:
@@ -201,6 +210,14 @@ async def festivals_page(request: Request) -> HTMLResponse:
     except Exception as err:  # pragma: no cover - degrade to festivals-only
         log.warning("festivals: lunar observances unavailable: %s", err)
 
+    # Built from the named-festival rows only (lunar observances have no learn
+    # link). No row, or no article for the printed year, means no card.
+    related_guides = []
+    for _slug, _blurb in _RELATED_GUIDES:
+        _row = next((f for f in festivals_ctx if f["slug"] == _slug and f.get("learn_url")), None)
+        if _row:
+            related_guides.append({"url": _row["learn_url"], "title": _row["learn_title"], "blurb": _blurb})
+
     # Source link for the reckoning block — current year where we have it,
     # otherwise any year we do, so a rollover past DATA_YEARS degrades to a
     # stale-but-valid citation instead of a broken link.
@@ -213,6 +230,7 @@ async def festivals_page(request: Request) -> HTMLResponse:
         {
             "festivals": festivals_ctx,
             "festival_count": festival_count,
+            "related_guides": related_guides,
             "calendar_months": calendar_months,
             "window_start_pretty": _pretty_date(first_iso, lang),
             "window_end_pretty": _pretty_date(last_iso, lang),

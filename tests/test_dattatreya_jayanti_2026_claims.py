@@ -433,6 +433,7 @@ def test_dj_the_festivals_card_links_here_even_after_the_date_and_the_hero_is_fi
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2026, 12, 11))
     r = client.get("/festivals")
     assert r.status_code == 200 and f"/learn/{SLUG}/" in r.text
+    assert "23 December 2026" in r.text  # the printed date (#2142)
     # A SHADOW, recorded and pinned (docs/decisions/2026-12-14-1749-dattatreya-jayanti-2026.md): `learn_article_for`
     # matches by slug prefix only, so once 2026-12-23 has passed the card carries the 2027 date (a year-blind
     # shadow) and still links THIS page, which carries 2026 only. A change to the shadow is a red test.
@@ -442,6 +443,7 @@ def test_dj_the_festivals_card_links_here_even_after_the_date_and_the_hero_is_fi
     # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
     # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
     assert r.status_code == 200 and f"/learn/{SLUG}/" not in r.text
+    assert "13 December 2027" in r.text  # #2142: the card prints the 2027 date; an empty page has no link either
     # The hero: abstract only, fourteen plain dots and a fifteenth, larger.
     path = _STATIC / f"learn/{SLUG}/hero.svg"
     svg = path.read_text(encoding="utf-8")
