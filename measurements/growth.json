@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-25T15:08:21Z",
+ "generated_at": "2026-12-25T16:40:34Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-25",
  "today": {
-  "growth": 11,
-  "other": 7,
+  "growth": 13,
+  "other": 10,
   "exempt": 0,
-  "share": 0.611
+  "share": 0.565
  },
  "this_week": {
-  "growth": 48,
-  "other": 17,
+  "growth": 50,
+  "other": 20,
   "exempt": 0,
-  "share": 0.738
+  "share": 0.714
  },
  "this_month": {
-  "growth": 122,
-  "other": 141,
+  "growth": 124,
+  "other": 144,
   "exempt": 19,
-  "share": 0.464
+  "share": 0.463
  },
  "must_pick_growth": true,
  "days": [
@@ -116,27 +116,91 @@
   },
   {
    "date": "2026-12-25",
-   "growth": 11,
-   "other": 7,
+   "growth": 13,
+   "other": 10,
    "exempt": 0,
-   "share": 0.611
+   "share": 0.565
   }
  ],
  "cycles": [
+  {
+   "run": 51811971050,
+   "started": "2026-12-25T16:07:23Z",
+   "issue": 2207,
+   "title": "Slice of #267: mercury-remedies ranks for 'which god to worship for mercury' and answers it low on the page",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2208,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51810142677,
+   "started": "2026-12-25T15:52:32Z",
+   "issue": 2205,
+   "title": "Slice of #267: manglik-dosh ranks for 'cancelled after 28/30 years' and answers it low on the page",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2206,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 2
+   }
+  },
+  {
+   "run": 51807883252,
+   "started": "2026-12-25T15:34:10Z",
+   "issue": 2203,
+   "title": "Slice of #267: gochar-2026 page ranks for 'moon gochar 2026' and does not answer it",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2204,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51805233356,
+   "started": "2026-12-25T15:12:58Z",
+   "issue": 2133,
+   "title": "QA follow-up: minor items from PR #2129",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2200,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 51804505498,
+   "started": "2026-12-25T15:07:13Z",
+   "issue": 2173,
+   "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2197,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 51799889619,
    "started": "2026-12-25T14:29:47Z",
    "issue": 2142,
    "title": "QA follow-up: minor items from PR #2140",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2201,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 2
-   }
+   "agents": null
   },
   {
    "run": 51794737192,
@@ -146,11 +210,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 2200,
-   "agents": {
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 51791844757,
@@ -173,12 +233,9 @@
    "issue": 2173,
    "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2197,
-   "agents": {
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51784753851,
@@ -541,67 +598,6 @@
    "outcome": "shipped",
    "pr": 2104,
    "agents": null
-  },
-  {
-   "run": 51223329052,
-   "started": "2026-12-23T01:57:29Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2101,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51200072560,
-   "started": "2026-12-22T23:40:49Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2101,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 2,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
-  },
-  {
-   "run": 51191844964,
-   "started": "2026-12-22T22:56:12Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2096,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51163742797,
-   "started": "2026-12-22T20:36:55Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2096,
-   "agents": null
-  },
-  {
-   "run": 51145734907,
-   "started": "2026-12-22T19:12:12Z",
-   "issue": 2087,
-   "title": "QA follow-up: mahalaya-amavasya registry copy unsourced and 2027 festival day is a Chaturdashi sunrise (PR #2083)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2091,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -994,16 +990,16 @@
   "ga4_new_users_28d": 1141,
   "ga4_sessions_28d": 1337,
   "objective_top5": 0,
-  "growth_share_today": 0.611,
-  "growth_share_week": 0.738,
-  "growth_share_month": 0.464
+  "growth_share_today": 0.565,
+  "growth_share_week": 0.714,
+  "growth_share_month": 0.463
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-25",
-   "progress": 1.0,
-   "detail": "11 of 18 cycles on growth, target 60%",
+   "progress": 0.942,
+   "detail": "13 of 23 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1020,7 +1016,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.738,
+     "current": 0.714,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1279,6 +1275,8 @@
   1978,
   1979,
   2048,
-  2074
+  2074,
+  2205,
+  2207
  ]
 }

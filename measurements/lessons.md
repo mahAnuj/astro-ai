@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-25T15:15:52Z)
+# Lessons — last 30 days (generated 2026-12-25T16:48:14Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -17,7 +17,7 @@ deterministic, no LLM.
 - **regression** — 13 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161
 - **security** — 2 QA FAIL(s): #2113, #2114
 - **tests** — 5 QA FAIL(s): #1836, #1838, #1977, #1979, #2201
-- **tokens** — 2 QA FAIL(s): #2103, #2108
+- **tokens** — 3 QA FAIL(s): #2103, #2108, #2206
 
 ## Why cycles stood down (last 7 days): act on these
 
@@ -28,11 +28,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 32
+- QA FAIL verdicts: 33
 - reverted commits on main: 0
 - failed verify-production runs: 7
 - ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.7% -> 3.1%
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.7% -> 3.0%; comments per PR 3.9 -> 5.98
 
 ## Our outcomes (analyst verdicts, latest per issue)
 

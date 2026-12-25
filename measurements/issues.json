@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-25T15:07:29Z",
+  "generated_at": "2026-12-25T16:39:43Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 140,
+  "open": 141,
   "with_ask": 31,
   "by_area": {
-    "UNCLASSIFIED": 54,
+    "UNCLASSIFIED": 55,
     "INFRA": 12,
     "OPS": 12,
     "SEO": 10,
@@ -30,21 +30,57 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 40,
-    "bug": 36,
+    "untyped": 42,
+    "bug": 35,
     "enhancement": 26,
     "chore": 24,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 66,
+    "unset": 68,
     "high": 28,
-    "low": 24,
+    "low": 23,
     "medium": 22
   },
   "blocked": 13,
   "rows": [
+    {
+      "number": 2207,
+      "title": "Slice of #267: mercury-remedies ranks for 'which god to worship for mercury' and answers it low on the page",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
+      ],
+      "created": "2026-12-25T16:13:50Z",
+      "updated": "2026-12-25T16:19:20Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2205,
+      "title": "Slice of #267: manglik-dosh ranks for 'cancelled after 28/30 years' and answers it low on the page",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
+      ],
+      "created": "2026-12-25T15:58:44Z",
+      "updated": "2026-12-25T16:05:44Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2193,
       "title": "QA follow-up: minor items from PR #2192",
@@ -74,7 +110,7 @@
         "provenance:trusted"
       ],
       "created": "2026-12-24T19:42:22Z",
-      "updated": "2026-12-25T13:39:24Z",
+      "updated": "2026-12-25T16:09:00Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -122,29 +158,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-12-24T09:06:59Z",
-      "updated": "2026-12-24T09:06:59Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2142,
-      "title": "QA follow-up: minor items from PR #2140",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-24T05:17:36Z",
-      "updated": "2026-12-25T15:06:10Z",
+      "updated": "2026-12-25T16:39:19Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -159,10 +177,12 @@
         "bug",
         "priority:low",
         "qa",
-        "provenance:trusted"
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-23T20:28:31Z",
-      "updated": "2026-12-25T14:31:36Z",
+      "updated": "2026-12-25T15:32:54Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1311,7 +1331,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-25T12:16:57Z",
+      "updated": "2026-12-25T16:17:06Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1871,7 +1891,7 @@
         "growth"
       ],
       "created": "2026-09-19T13:44:15Z",
-      "updated": "2026-12-25T12:30:50Z",
+      "updated": "2026-12-25T15:39:42Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2405,9 +2425,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-25T15:07:29Z",
+    "generated_at": "2026-12-25T16:39:43Z",
     "window_days": 28,
-    "open_now": 140,
+    "open_now": 141,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2789,15 +2809,15 @@
       },
       {
         "date": "2026-12-25",
-        "opened": 5,
-        "closed": 13,
-        "net": -8,
-        "open_end": 140,
+        "opened": 8,
+        "closed": 15,
+        "net": -7,
+        "open_end": 141,
         "opened_by": {
-          "loop": 5
+          "loop": 8
         },
         "closed_by": {
-          "close-on-evidence": 10,
+          "close-on-evidence": 12,
           "prioritise": 3
         }
       }
@@ -3765,6 +3785,11 @@
         "closer": "main-red-report"
       },
       {
+        "number": 2142,
+        "closed_at": "2026-12-25T15:35:44Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 2151,
         "closed_at": "2026-12-24T11:33:51Z",
         "closer": "close-on-evidence"
@@ -3823,14 +3848,19 @@
         "number": 2198,
         "closed_at": "2026-12-25T14:08:45Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2203,
+        "closed_at": "2026-12-25T16:29:46Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 8,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 105,
+          "merged": 108,
           "median_h": 0.9,
           "p90_h": 3.8,
           "max_h": 23.2,
@@ -3947,7 +3977,7 @@
           ]
         },
         "28d": {
-          "merged": 234,
+          "merged": 236,
           "median_h": 0.9,
           "p90_h": 4.3,
           "max_h": 160.3,
@@ -4221,8 +4251,8 @@
         },
         {
           "date": "2026-12-25",
-          "merged": 12,
-          "median_h": 1.4,
+          "merged": 15,
+          "median_h": 1.2,
           "max_h": 12.1
         }
       ],
@@ -4230,48 +4260,48 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 119.7,
+          "age_h": 121.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 55.4,
+          "age_h": 56.9,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 39.4,
+          "age_h": 40.9,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 2.1,
-          "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2197,
-          "title": "Narrow a mutation row's named test to the files that define it (refs #2173)",
-          "age_h": 1.9,
+          "age_h": 3.6,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2200,
           "title": "Hedge the unsourced month-name rule on 14 learn pages as this site's own reading (#2133)",
-          "age_h": 0.6,
-          "waiting_on": "gates / QA",
+          "age_h": 2.1,
+          "waiting_on": "merge",
           "why": null
         },
         {
-          "number": 2201,
-          "title": "/festivals Related guides follow the printed year, not hardcoded 2026 slugs (#2142)",
+          "number": 2206,
+          "title": "Answer 'does Manglik Dosh end at 28 or 30' above the definition (#2205)",
+          "age_h": 0.6,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2208,
+          "title": "Answer 'which god to worship for Mercury' near the top of mercury-remedies (#2207)",
           "age_h": 0.4,
           "waiting_on": "merge",
           "why": null
