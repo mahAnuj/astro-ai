@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T23:57:54Z",
+ "generated_at": "2026-12-25T01:38:08Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-25",
@@ -131,12 +131,7 @@
    "class": "growth",
    "outcome": "pr open",
    "pr": 2177,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51669184515,
@@ -1254,6 +1249,7 @@
   2069,
   2070,
   2074,
-  2176
+  2176,
+  2179
  ]
 }

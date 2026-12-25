@@ -3,28 +3,28 @@
   "property": "543505751",
   "mode": "journeys",
   "window": [
-    "2026-11-24",
-    "2026-12-21"
+    "2026-11-25",
+    "2026-12-22"
   ],
   "dimensions": [
     "landingPage",
     "eventName"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "row_count": 130,
+  "row_count": 129,
   "truncated": false,
   "landing_count": 52,
   "event_totals": {
-    "tool_submitted": 239,
-    "kundli_generated": 65,
+    "tool_submitted": 240,
+    "kundli_generated": 64,
     "matching_completed": 4,
     "numerology_completed": 7,
     "muhurat_searched": 48,
-    "dosha_check_completed": 5,
-    "ask_answered": 103,
+    "dosha_check_completed": 4,
+    "ask_answered": 106,
     "subscribe_completed": 1,
-    "cta_click": 34,
-    "scroll": 239
+    "cta_click": 32,
+    "scroll": 242
   },
   "events": {
     "tool_submitted": {
@@ -72,20 +72,20 @@
     {
       "landing": "/",
       "event": "tool_submitted",
-      "sessions": 37,
-      "event_count": 104
+      "sessions": 38,
+      "event_count": 107
     },
     {
       "landing": "/",
       "event": "ask_answered",
-      "sessions": 24,
-      "event_count": 63
+      "sessions": 25,
+      "event_count": 66
     },
     {
       "landing": "/",
       "event": "scroll",
-      "sessions": 33,
-      "event_count": 40
+      "sessions": 34,
+      "event_count": 41
     },
     {
       "landing": "/muhurat/griha-pravesh",
@@ -138,8 +138,8 @@
     {
       "landing": "/learn/rahu-mahadasha-ketu-antardasha",
       "event": "scroll",
-      "sessions": 12,
-      "event_count": 12
+      "sessions": 13,
+      "event_count": 13
     },
     {
       "landing": "/kundli",
@@ -160,15 +160,15 @@
       "event_count": 8
     },
     {
-      "landing": "/learn/chronic-health-issues-kundli",
-      "event": "cta_click",
-      "sessions": 4,
+      "landing": "/hi/rashifal",
+      "event": "scroll",
+      "sessions": 7,
       "event_count": 7
     },
     {
       "landing": "/learn/chronic-health-issues-kundli",
-      "event": "scroll",
-      "sessions": 5,
+      "event": "cta_click",
+      "sessions": 4,
       "event_count": 7
     },
     {
@@ -176,6 +176,18 @@
       "event": "scroll",
       "sessions": 6,
       "event_count": 7
+    },
+    {
+      "landing": "/learn/saturn-in-10th-house-career",
+      "event": "scroll",
+      "sessions": 7,
+      "event_count": 7
+    },
+    {
+      "landing": "/learn/chronic-health-issues-kundli",
+      "event": "scroll",
+      "sessions": 4,
+      "event_count": 6
     },
     {
       "landing": "/learn/debilitated-sun-career",
@@ -190,13 +202,7 @@
       "event_count": 6
     },
     {
-      "landing": "/learn/sade-sati",
-      "event": "scroll",
-      "sessions": 6,
-      "event_count": 6
-    },
-    {
-      "landing": "/learn/saturn-in-10th-house-career",
+      "landing": "/learn/name-numerology-explained",
       "event": "scroll",
       "sessions": 6,
       "event_count": 6
@@ -214,12 +220,6 @@
       "event_count": 5
     },
     {
-      "landing": "/learn/10th-lord-in-6th-house-career",
-      "event": "scroll",
-      "sessions": 5,
-      "event_count": 5
-    },
-    {
       "landing": "/learn/chronic-health-issues-kundli",
       "event": "kundli_generated",
       "sessions": 4,
@@ -245,8 +245,8 @@
     },
     {
       "landing": "/learn/sade-sati",
-      "event": "tool_submitted",
-      "sessions": 2,
+      "event": "scroll",
+      "sessions": 5,
       "event_count": 5
     },
     {
@@ -286,15 +286,15 @@
       "event_count": 4
     },
     {
-      "landing": "/hi/rashifal",
-      "event": "scroll",
-      "sessions": 4,
-      "event_count": 4
-    },
-    {
       "landing": "/kundli",
       "event": "kundli_generated",
       "sessions": 3,
+      "event_count": 4
+    },
+    {
+      "landing": "/learn/10th-lord-in-6th-house-career",
+      "event": "scroll",
+      "sessions": 4,
       "event_count": 4
     },
     {
@@ -316,12 +316,6 @@
       "event_count": 4
     },
     {
-      "landing": "/learn/name-numerology-explained",
-      "event": "scroll",
-      "sessions": 4,
-      "event_count": 4
-    },
-    {
       "landing": "/learn/panch-mahapurush-yoga",
       "event": "tool_submitted",
       "sessions": 1,
@@ -337,6 +331,12 @@
       "landing": "/learn/rahu-mahadasha-ketu-antardasha",
       "event": "cta_click",
       "sessions": 4,
+      "event_count": 4
+    },
+    {
+      "landing": "/learn/sade-sati",
+      "event": "tool_submitted",
+      "sessions": 1,
       "event_count": 4
     },
     {
@@ -409,12 +409,6 @@
       "landing": "/learn/panch-mahapurush-yoga",
       "event": "ask_answered",
       "sessions": 1,
-      "event_count": 3
-    },
-    {
-      "landing": "/learn/panch-mahapurush-yoga",
-      "event": "scroll",
-      "sessions": 2,
       "event_count": 3
     },
     {
@@ -496,12 +490,6 @@
       "event_count": 2
     },
     {
-      "landing": "/learn/career-not-progressing",
-      "event": "scroll",
-      "sessions": 1,
-      "event_count": 2
-    },
-    {
       "landing": "/learn/manglik-dosh",
       "event": "cta_click",
       "sessions": 2,
@@ -532,32 +520,14 @@
       "event_count": 2
     },
     {
+      "landing": "/learn/panch-mahapurush-yoga",
+      "event": "scroll",
+      "sessions": 1,
+      "event_count": 2
+    },
+    {
       "landing": "/learn/planets-in-7th-house-marriage",
       "event": "scroll",
-      "sessions": 2,
-      "event_count": 2
-    },
-    {
-      "landing": "/learn/sade-sati",
-      "event": "cta_click",
-      "sessions": 2,
-      "event_count": 2
-    },
-    {
-      "landing": "/learn/sun-in-10th-house-career",
-      "event": "cta_click",
-      "sessions": 2,
-      "event_count": 2
-    },
-    {
-      "landing": "/learn/sun-in-10th-house-career",
-      "event": "kundli_generated",
-      "sessions": 2,
-      "event_count": 2
-    },
-    {
-      "landing": "/learn/sun-in-10th-house-career",
-      "event": "tool_submitted",
       "sessions": 2,
       "event_count": 2
     },
@@ -582,6 +552,12 @@
     {
       "landing": "/",
       "event": "subscribe_completed",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn",
+      "event": "scroll",
       "sessions": 1,
       "event_count": 1
     },
@@ -767,13 +743,31 @@
     },
     {
       "landing": "/learn/sade-sati",
-      "event": "dosha_check_completed",
+      "event": "cta_click",
       "sessions": 1,
       "event_count": 1
     },
     {
       "landing": "/learn/sade-sati",
       "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/sun-in-10th-house-career",
+      "event": "cta_click",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/sun-in-10th-house-career",
+      "event": "kundli_generated",
+      "sessions": 1,
+      "event_count": 1
+    },
+    {
+      "landing": "/learn/sun-in-10th-house-career",
+      "event": "tool_submitted",
       "sessions": 1,
       "event_count": 1
     },

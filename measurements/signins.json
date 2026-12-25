@@ -1,0 +1,138 @@
+{
+ "generated_at": "2026-12-25T01:02:15Z",
+ "window": {
+  "from": "2026-11-26",
+  "to": "2026-12-25"
+ },
+ "retention_days": 30,
+ "instrumented_from": "2026-12-17",
+ "today_partial": true,
+ "semantics": "Counts successful POST /auth/google sign-ins written as `signin` events, NOT unique users: a returning user on a new session counts again. The file is a rolling window of at most 30 days (events.EVENT_RETENTION_DAYS); older history exists only in the git history of this file. Days before `instrumented_from` are null, never 0 (the event did not exist yet), as are days with no events of any type and days at the per-day event cap. Compare to GA4 `login` only over non-null days. GA4's default window starts 30 days back, so it never fits wholly inside this window: sum only the dates both cover. Days are UTC.",
+ "days": [
+  {
+   "date": "2026-11-26",
+   "signins": null
+  },
+  {
+   "date": "2026-11-27",
+   "signins": null
+  },
+  {
+   "date": "2026-11-28",
+   "signins": null
+  },
+  {
+   "date": "2026-11-29",
+   "signins": null
+  },
+  {
+   "date": "2026-11-30",
+   "signins": null
+  },
+  {
+   "date": "2026-12-01",
+   "signins": null
+  },
+  {
+   "date": "2026-12-02",
+   "signins": null
+  },
+  {
+   "date": "2026-12-03",
+   "signins": null
+  },
+  {
+   "date": "2026-12-04",
+   "signins": null
+  },
+  {
+   "date": "2026-12-05",
+   "signins": null
+  },
+  {
+   "date": "2026-12-06",
+   "signins": null
+  },
+  {
+   "date": "2026-12-07",
+   "signins": null
+  },
+  {
+   "date": "2026-12-08",
+   "signins": null
+  },
+  {
+   "date": "2026-12-09",
+   "signins": null
+  },
+  {
+   "date": "2026-12-10",
+   "signins": null
+  },
+  {
+   "date": "2026-12-11",
+   "signins": null
+  },
+  {
+   "date": "2026-12-12",
+   "signins": null
+  },
+  {
+   "date": "2026-12-13",
+   "signins": null
+  },
+  {
+   "date": "2026-12-14",
+   "signins": null
+  },
+  {
+   "date": "2026-12-15",
+   "signins": null
+  },
+  {
+   "date": "2026-12-16",
+   "signins": null
+  },
+  {
+   "date": "2026-12-17",
+   "signins": 0
+  },
+  {
+   "date": "2026-12-18",
+   "signins": 0
+  },
+  {
+   "date": "2026-12-19",
+   "signins": 0
+  },
+  {
+   "date": "2026-12-20",
+   "signins": 0
+  },
+  {
+   "date": "2026-12-21",
+   "signins": 0
+  },
+  {
+   "date": "2026-12-22",
+   "signins": 0
+  },
+  {
+   "date": "2026-12-23",
+   "signins": null
+  },
+  {
+   "date": "2026-12-24",
+   "signins": 0
+  },
+  {
+   "date": "2026-12-25",
+   "signins": null
+  }
+ ],
+ "totals": {
+  "signins": null,
+  "days_unknown": 23,
+  "instrumented_from": "2026-12-17"
+ }
+}
