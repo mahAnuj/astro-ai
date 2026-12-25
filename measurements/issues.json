@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-24T23:57:00Z",
+  "generated_at": "2026-12-25T01:37:29Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 148,
+  "open": 149,
   "with_ask": 33,
   "by_area": {
     "UNCLASSIFIED": 57,
@@ -23,6 +23,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MEASURE": 1,
     "FUNNEL": 1,
     "ANALYTICS": 1,
     "UI": 1,
@@ -32,7 +33,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 47,
+    "untyped": 48,
     "bug": 37,
     "enhancement": 26,
     "chore": 24,
@@ -40,13 +41,28 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 72,
+    "unset": 73,
     "high": 28,
     "medium": 24,
     "low": 24
   },
   "blocked": 14,
   "rows": [
+    {
+      "number": 2179,
+      "title": "measure: ga4-page-locations has no date, so a privacy fix cannot be scored until a window starts after its deploy (#1771, #1912)",
+      "ask": "",
+      "area": "MEASURE",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-25T01:33:32Z",
+      "updated": "2026-12-25T01:33:32Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2176,
       "title": "seo: /learn/sade-sati/ answers none of the 'start and end date by Moon sign' queries (slice of #267)",
@@ -62,7 +78,7 @@
         "growth"
       ],
       "created": "2026-12-24T23:28:29Z",
-      "updated": "2026-12-24T23:56:42Z",
+      "updated": "2026-12-24T23:58:46Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1063,7 +1079,7 @@
         "chore"
       ],
       "created": "2026-11-21T16:27:59Z",
-      "updated": "2026-12-16T04:09:25Z",
+      "updated": "2026-12-24T23:57:06Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1424,7 +1440,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-24T21:00:50Z",
+      "updated": "2026-12-24T23:57:09Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1522,7 +1538,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-12-24T01:41:20Z",
+      "updated": "2026-12-24T23:57:04Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2518,25 +2534,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-24T23:57:00Z",
+    "generated_at": "2026-12-25T01:37:29Z",
     "window_days": 28,
-    "open_now": 148,
+    "open_now": 149,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-27",
-        "opened": 14,
-        "closed": 14,
-        "net": 0,
-        "open_end": 167,
-        "opened_by": {
-          "loop": 14
-        },
-        "closed_by": {
-          "close-on-evidence": 13,
-          "other": 1
-        }
-      },
       {
         "date": "2026-11-28",
         "opened": 6,
@@ -2913,6 +2915,17 @@
           "close-on-evidence": 23,
           "main-red-report": 2
         }
+      },
+      {
+        "date": "2026-12-25",
+        "opened": 1,
+        "closed": 0,
+        "net": 1,
+        "open_end": 149,
+        "opened_by": {
+          "loop": 1
+        },
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -3098,11 +3111,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1289,
-        "closed_at": "2026-11-27T14:46:06Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1290,
         "closed_at": "2026-12-02T04:58:38Z",
         "closer": "close-on-evidence"
@@ -3208,16 +3216,6 @@
         "closer": "owner"
       },
       {
-        "number": 1477,
-        "closed_at": "2026-11-27T05:26:07Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1478,
-        "closed_at": "2026-11-27T11:00:35Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1484,
         "closed_at": "2026-12-19T19:11:08Z",
         "closer": "close-on-evidence"
@@ -3243,43 +3241,8 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1492,
-        "closed_at": "2026-11-27T10:19:12Z",
-        "closer": "other"
-      },
-      {
-        "number": 1504,
-        "closed_at": "2026-11-27T19:52:50Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1506,
-        "closed_at": "2026-11-27T16:32:37Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1522,
         "closed_at": "2026-12-01T05:15:54Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1525,
-        "closed_at": "2026-11-27T01:12:19Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1528,
-        "closed_at": "2026-11-27T03:05:22Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1529,
-        "closed_at": "2026-11-27T09:00:19Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1530,
-        "closed_at": "2026-11-27T08:46:26Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3290,26 +3253,6 @@
       {
         "number": 1537,
         "closed_at": "2026-11-29T20:08:01Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1542,
-        "closed_at": "2026-11-27T13:01:52Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1546,
-        "closed_at": "2026-11-27T14:02:16Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1553,
-        "closed_at": "2026-11-27T20:53:27Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1554,
-        "closed_at": "2026-11-27T21:31:35Z",
         "closer": "close-on-evidence"
       },
       {
@@ -4069,7 +4012,7 @@
           ]
         },
         "28d": {
-          "merged": 232,
+          "merged": 231,
           "median_h": 0.8,
           "p90_h": 4.2,
           "max_h": 160.3,
@@ -4179,12 +4122,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-27",
-          "merged": 16,
-          "median_h": 0.3,
-          "max_h": 2.5
-        },
         {
           "date": "2026-11-28",
           "merged": 14,
@@ -4346,34 +4283,40 @@
           "merged": 19,
           "median_h": 1.0,
           "max_h": 23.2
+        },
+        {
+          "date": "2026-12-25",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 104.5,
+          "age_h": 106.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 40.2,
+          "age_h": 41.9,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 24.2,
+          "age_h": 25.9,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2177,
           "title": "Sade Sati dates by Moon sign on /learn/sade-sati/ (#2176)",
-          "age_h": 0.3,
+          "age_h": 1.9,
           "waiting_on": "merge",
           "why": null
         }
