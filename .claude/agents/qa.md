@@ -67,6 +67,15 @@ that the plan did not mention, is a finding to name, even when the tests pass.
    spent. If the sweep cannot finish in the time you have, skip it, report it as NOT RUN in the
    verdict, and still post the verdict. Every round ends with a posted verdict.
 
+   **A QA round has a 40-minute clock, enforced by the hook** (`scripts/build_clock.py`, #2222).
+   The token that posts your verdict dies at minute 60: run 51814695193 (PR #2200) spent 85
+   minutes in `prove_rows.py` over 14 mutation files, got HTTP 401 on the post, and ended green
+   with no verdict. Run the required checks first. Start a long optional check (`prove_rows.py`
+   over many files, a sweep) only if it can finish before minute 40; otherwise skip it and post the
+   verdict marking it NOT RUN. The CI `mutants (0..7)` shards cover the rest. From minute 40 the
+   hook refuses a sweep, the whole suite, a wait and `prove_rows.py`; `qa_verdict.sh`, `gh`, `git`
+   and a narrow pytest still run.
+
 ## What makes a FAIL
 
 Fail it for: the defect still reproduces; a new defect; a claim that does not hold when

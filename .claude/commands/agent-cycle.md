@@ -80,6 +80,12 @@ Any of those failing: say which, and stop. This is Step 0a's substitute in this 
   on one: in Actions nothing resumes you. #761's round (run 42443249923) ended with "I'll resume
   when the watcher reports it finished" and left no verdict. Run long commands in the foreground
   with a timeout; whatever does not finish is reported as NOT RUN in the verdict.
+- **This round has a 40-minute clock, enforced by the hook** (`scripts/build_clock.py`, #2222). The
+  App token that posts the verdict dies at minute 60; run 51814695193 (PR #2200) took 87 minutes,
+  got HTTP 401 and posted nothing. Required checks first. Start a long optional check
+  (`prove_rows.py` over many files, a sweep) only if it can finish before minute 40; otherwise skip
+  it and post the verdict marking it NOT RUN. The CI `mutants (0..7)` shards cover the rest. From
+  minute 40 the hook refuses a `qa` dispatch, a sweep, the whole suite, a wait and `prove_rows.py`.
 - **Pass `run_in_background: false` on the `qa` `Agent` call**, and on every other. `Agent` runs in
   the background by default, and your first message without a tool call ends the run and kills it.
   #2148's round (run 51561735852) launched `qa`, said "I'll wait for its report", and ended after
