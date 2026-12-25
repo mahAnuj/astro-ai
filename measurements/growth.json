@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-25T03:45:59Z",
+ "generated_at": "2026-12-25T11:07:47Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-25",
  "today": {
-  "growth": 3,
-  "other": 1,
+  "growth": 8,
+  "other": 2,
   "exempt": 0,
-  "share": 0.75
+  "share": 0.8
  },
  "this_week": {
-  "growth": 40,
-  "other": 11,
+  "growth": 45,
+  "other": 12,
   "exempt": 0,
-  "share": 0.784
+  "share": 0.789
  },
  "this_month": {
   "growth": 119,
-  "other": 130,
+  "other": 136,
   "exempt": 19,
-  "share": 0.478
+  "share": 0.467
  },
  "must_pick_growth": false,
  "days": [
@@ -116,27 +116,102 @@
   },
   {
    "date": "2026-12-25",
-   "growth": 3,
-   "other": 1,
+   "growth": 8,
+   "other": 2,
    "exempt": 0,
-   "share": 0.75
+   "share": 0.8
   }
  ],
  "cycles": [
+  {
+   "run": 51767108992,
+   "started": "2026-12-25T10:01:04Z",
+   "issue": 2102,
+   "title": "detect_stalls: no-qa-verdict (and steward-ineffective) fires on a NON-draft PR whose owning issue is already CLOSED, waking steward and chief on superseded work (#2032)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2187,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 51762820067,
+   "started": "2026-12-25T09:26:37Z",
+   "issue": 2069,
+   "title": "funnel: 75% of sessions land on /learn but 3.0% reach a tool (29 of 963, GA4 2026-11-22..12-19); add in-context CTA on top 4 learn pages",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2185,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 51758932740,
+   "started": "2026-12-25T08:56:36Z",
+   "issue": 2070,
+   "title": "seo: 6 pages with impressions are Crawled-not-indexed (venus-remedies 56 impr, ashwini-nakshatra, marriage-delayed ...) - internal links + indexing request",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2184,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 51756322645,
+   "started": "2026-12-25T08:35:56Z",
+   "issue": 2179,
+   "title": "measure: ga4-page-locations has no date, so a privacy fix cannot be scored until a window starts after its deploy (#1771, #1912)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2183,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 51749419827,
+   "started": "2026-12-25T07:42:54Z",
+   "issue": 2070,
+   "title": "seo: 6 pages with impressions are Crawled-not-indexed (venus-remedies 56 impr, ashwini-nakshatra, marriage-delayed ...) - internal links + indexing request",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2184,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 51737307156,
+   "started": "2026-12-25T06:10:11Z",
+   "issue": 2179,
+   "title": "measure: ga4-page-locations has no date, so a privacy fix cannot be scored until a window starts after its deploy (#1771, #1912)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2183,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 51712893862,
    "started": "2026-12-25T02:55:02Z",
    "issue": 2170,
    "title": "QA follow-up: outside_guard hides a heredoc fed to node, perl, source or eval (PR #2168)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2181,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51685425425,
@@ -507,70 +582,6 @@
    "class": "growth",
    "outcome": "shipped",
    "pr": 2072,
-   "agents": null
-  },
-  {
-   "run": 50942295100,
-   "started": "2026-12-22T01:11:54Z",
-   "issue": 1978,
-   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2072,
-   "agents": null
-  },
-  {
-   "run": 50930333414,
-   "started": "2026-12-21T23:58:12Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2067,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 50912502397,
-   "started": "2026-12-21T22:17:02Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2067,
-   "agents": null
-  },
-  {
-   "run": 50898996930,
-   "started": "2026-12-21T21:05:52Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2065,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 50887616267,
-   "started": "2026-12-21T20:05:38Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2065,
-   "agents": null
-  },
-  {
-   "run": 50847900180,
-   "started": "2026-12-21T16:36:26Z",
-   "issue": 1978,
-   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2061,
    "agents": null
   }
  ],
@@ -964,16 +975,16 @@
   "ga4_new_users_28d": 1141,
   "ga4_sessions_28d": 1337,
   "objective_top5": 0,
-  "growth_share_today": 0.75,
-  "growth_share_week": 0.784,
-  "growth_share_month": 0.478
+  "growth_share_today": 0.8,
+  "growth_share_week": 0.789,
+  "growth_share_month": 0.467
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-25",
    "progress": 1.0,
-   "detail": "3 of 4 cycles on growth, target 60%",
+   "detail": "8 of 10 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -990,7 +1001,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.784,
+     "current": 0.789,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1250,9 +1261,7 @@
   1979,
   2048,
   2069,
-  2070,
   2074,
-  2176,
-  2179
+  2176
  ]
 }

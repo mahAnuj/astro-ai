@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T03:52:55Z",
+ "generated_at": "2026-12-25T11:14:38Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -332,17 +332,17 @@
   ],
   "ops_findings": [
    {
-    "kind": "claude-quota",
+    "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "Claude weekly quota 95% used",
-    "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "title": "agent-prioritise.yml: last run failed",
+    "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    },
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: duplicate rate 1.9% -> 3.5%",
-    "detail": "1011 loop comments in the last 7d against 425 the window before; busiest threads #2048 (30), #2113 (27), #1978 (26). 28 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: duplicate rate 2.0% -> 3.3%",
+    "detail": "1056 loop comments in the last 7d against 396 the window before; busiest threads #2048 (30), #2113 (27), #1978 (26). 28 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
