@@ -2,6 +2,7 @@
 
 - **Date:** 2026-12-25
 - **PR / issue:** #2070
+- **corpus:** n/a -- the change wraps words already in eight learn articles in links and adds three signposting sentences that name a guide; it asserts no astrological rule, so nothing needs a `knowledge/*.md` source.
 
 ## Why, measured
 
