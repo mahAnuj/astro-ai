@@ -551,6 +551,7 @@ def test_gp_the_festivals_card_links_here_and_the_year_blind_shadow_is_pinned(cl
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2027, 7, 1))
     r = client.get("/festivals")
     assert r.status_code == 200 and f"/learn/{SLUG}/" in r.text
+    assert "18 July 2027" in r.text  # the printed date (#2142)
     # A SHADOW, recorded and pinned (docs/decisions/2026-12-15-1749-guru-purnima-2027.md): `learn_article_for`
     # matches by slug prefix only, so from 2028-01-01 the card carries the 2028 date and still links THIS page,
     # which carries 2027 only. A change to the shadow is a red test.
@@ -560,6 +561,7 @@ def test_gp_the_festivals_card_links_here_and_the_year_blind_shadow_is_pinned(cl
     # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
     # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
     assert r.status_code == 200 and f"/learn/{SLUG}/" not in r.text
+    assert "6 July 2028" in r.text  # #2142: the card prints the 2028 date; an empty page has no link either
 
 
 def test_gp_the_hero_is_abstract_fourteen_ticks_and_one_gold(client):

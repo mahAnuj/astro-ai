@@ -71,3 +71,30 @@ def test_a_span_slug_is_eligible_in_both_years(monkeypatch):
     assert fr.learn_article_for(fest, date(2026, 5, 1)).slug == "zz-fest-2026-2027"
     assert fr.learn_article_for(fest, date(2027, 5, 1)).slug == "zz-fest-2026-2027"
     assert fr.learn_article_for(fest, date(2028, 5, 1)) is None
+
+
+def _articles(monkeypatch, *slugs):
+    from types import SimpleNamespace
+
+    from astro_ai import learn_registry
+
+    monkeypatch.setattr(
+        learn_registry, "all_articles", lambda: [SimpleNamespace(slug=s) for s in slugs]
+    )
+    return SimpleNamespace(slug="zz-fest")
+
+
+def test_exact_year_beats_a_year_less_article_listed_first(monkeypatch):
+    """#2142: the year-less page is a fallback, never the winner over the printed year."""
+    fest = _articles(monkeypatch, "zz-fest", "zz-fest-2027")
+    assert fr.learn_article_for(fest, date(2027, 5, 1)).slug == "zz-fest-2027"
+
+
+def test_a_year_less_article_is_the_fallback_when_no_year_matches(monkeypatch):
+    fest = _articles(monkeypatch, "zz-fest", "zz-fest-2026")
+    assert fr.learn_article_for(fest, date(2028, 5, 1)).slug == "zz-fest"
+
+
+def test_without_a_date_the_first_listed_article_wins_even_if_year_less(monkeypatch):
+    fest = _articles(monkeypatch, "zz-fest-2026", "zz-fest")
+    assert fr.learn_article_for(fest, None).slug == "zz-fest-2026"
