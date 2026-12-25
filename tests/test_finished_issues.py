@@ -26,6 +26,15 @@ AT = "2026-12-24T01:23:00Z"
 LIVE = "b" * 40
 
 
+@pytest.fixture(autouse=True)
+def gh_output(monkeypatch, tmp_path):
+    """#2145: `list` appends count=/at= to $GITHUB_OUTPUT. On a runner that polluted the pytest
+    step's own file, and where it is read-only (the QA sandbox) the capped-list test failed."""
+    path = tmp_path / "gh_output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(path))
+    return path
+
+
 def issue(n=5, login="claude[bot]", labels=(), title="t", comments=1):
     return {"number": n, "state": "open", "title": title, "user": {"login": login}, "comments": comments,
             "labels": [{"name": x} for x in labels]}
@@ -129,6 +138,12 @@ def test_the_list_is_capped_and_starts_with_what_the_loop_found_done(tmp_path):
     assert len(json.loads(out.read_text())) == fi.MAX_ISSUES
 
 
+def test_the_list_job_hands_its_count_and_time_to_the_next_step(gh_output, tmp_path):
+    out = tmp_path / "c.json"
+    assert fi.main(["--repo", NAME, "list", "--out", str(out)], gh=Gh(), now=NOW) == 0
+    assert gh_output.read_text() == "count=1\nat=2026-12-24T01:30:00Z\n"
+
+
 # ------------------------------------------------------------------ the close
 
 def test_a_proven_close_posts_its_evidence_then_closes(tmp_path):
@@ -179,6 +194,25 @@ def test_a_keep_says_what_remains_and_closes_nothing(tmp_path):
     gh = Gh()
     assert run(gh, {"issue": 5, "verdict": "keep", "why": "waits on a Hindi reader"}, tmp_path=tmp_path) == 0
     assert gh.closed == [] and "waits on a Hindi reader" in gh.posted[0] and fi.MARK in gh.posted[0]
+
+
+@pytest.mark.parametrize("gh", [
+    Gh(issues=[issue(login="stranger")]),                                         # an outsider filed it
+    Gh(pulls=[pull(), pull(10, state="open", merged=None)]),                      # an open PR is working it
+], ids=["outsider", "open_pr"])
+def test_a_keep_for_an_issue_that_is_not_a_candidate_posts_nothing(gh, tmp_path):
+    assert run(gh, {"issue": 5, "verdict": "keep", "why": "waits on a Hindi reader"}, tmp_path=tmp_path) == 0
+    assert gh.posted == [] and gh.closed == []
+
+
+@pytest.mark.parametrize("why", ["", "   \n", None, "missing"])
+def test_a_keep_with_no_reason_posts_nothing(why, tmp_path):
+    gh = Gh()
+    v = {"issue": 5, "verdict": "keep"}
+    if why != "missing":
+        v["why"] = why
+    assert run(gh, v, tmp_path=tmp_path) == 0
+    assert gh.posted == [] and gh.closed == []
 
 
 def test_agent_text_cannot_ping_or_plant_a_marker(tmp_path):
