@@ -238,7 +238,8 @@ The order, every build (owner, 2026-11-19):
   find, commit, push, open the PR ready for review, say in it that QA has not run, and end the
   run. `qa-on-green` sends the QA round, which every PR needs anyway. Your GitHub token dies at 60
   minutes: 79 of 218 build runs from 2026-12-10 went past it, and 50 of their 78 PRs were opened
-  only by the rescue step. **This is about when to hand over, not what to deliver:** unfinished
+  only by the rescue step. The agents you dispatch are on the same clock, so say in each brief when
+  it ends; a hook stops a local mutation sweep, and past minute 45 any wait. **This is about when to hand over, not what to deliver:** unfinished
   work is pushed as a draft that names what is left, and the next cycle continues it (Step 2.5).
 
 ### Dispatch in the FOREGROUND and wait. This is not a style preference.

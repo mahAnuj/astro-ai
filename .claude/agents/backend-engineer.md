@@ -72,10 +72,14 @@ change so you can tell your breakage from the environment's.
 ## Gates
 
 If the brief says the change needs a verification gate, write it. Data, tables, dates and
-constants rot silently without one — that is the #141/#146 lesson. After adding a test, run
-`scripts/mutate_behaviour_suite.py`: it re-breaks each known defect and asserts the suite goes
-red. It has already caught two tests that reimplemented the logic inside the test body and
-would have passed forever.
+constants rot silently without one — that is the #141/#146 lesson. After adding a test,
+add its mutation row and run `uv run python scripts/prove_rows.py scripts/mutations/<area>.py`: it
+re-breaks the code in a copy and asserts the named test goes red. That check has already caught two
+tests that reimplemented the logic inside the test body and would have passed forever.
+
+**Do not run the full sweep (`mutate_behaviour_suite.py`) or wait on the whole suite in a build.**
+GitHub runs both on every PR. Run the tests your change touches. On #2179 (2026-12-25) the code was
+done in 24 minutes and the waiting took 67, past the life of the build's token (#821).
 
 **Never skip, disable, or quarantine a test to get green.**
 
