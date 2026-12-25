@@ -113,6 +113,19 @@ READS = [
     'gh pr comment 6 --body "$(gh issue view 5 --comments)"',
     "cat <<EOF && gh issue view 5 --comments\nnotes\nEOF",
     "bash <<'EOF'\ngh issue view 5 --comments\nEOF",
+    # #2170: a heredoc is hidden only for a known printer, so any other consumer of one is read
+    "node <<EOF\ngh pr view 5 --comments\nEOF",
+    "perl <<EOF\ngh pr view 5 --comments\nEOF",
+    "ruby <<EOF\ngh pr view 5 --comments\nEOF",
+    "source /dev/stdin <<EOF\ngh pr view 5 --comments\nEOF",
+    ". /dev/stdin <<EOF\ngh pr view 5 --comments\nEOF",
+    'eval "$(cat <<EOF\ngh pr view 5 --comments\nEOF\n)"',
+    "cat <<EOF | sh\ngh pr view 5 --comments\nEOF",
+    "cat <<EOF | node\ngh pr view 5 --comments\nEOF",
+    "bash <<EOF\ngh pr view 5 --comments\nEOF",
+    "uv run python - <<EOF\ngh pr view 5 --comments\nEOF",
+    "jq . <<EOF\ngh pr view 5 --comments\nEOF",
+    "awk '{print}' <<EOF\ngh pr view 5 --comments\nEOF",
     "gh api --method GET repos/own/repo/issues/5/comments -f per_page=100",
 ]
 
@@ -146,10 +159,16 @@ def test_a_prs_reviews_are_checked_in_the_short_form_too():
 
 @pytest.mark.parametrize("first", [
     "cat <<< word", "cat <<<word", "x=$((1<<3))", "x=$((a<<b))", "grep '<<<<<<< HEAD' f", 'echo "see <<EOF"',
+    "cat <<EOF",  # a printer, but nothing closes it: with the printer rule alone this row survived
 ])
 def test_text_that_only_looks_like_a_heredoc_hides_nothing(first):
     given = {"command": f"{first}\ngh api repos/own/repo/issues/5/comments\nword\n3"}
     assert og.targets("Bash", given)[0] == {5}
+
+
+def test_a_heredoc_fed_to_an_interpreter_the_list_does_not_know_is_read():
+    # the #2170 repro: `node` was not in the runner list, so its body was stripped as printed text
+    assert og.targets("Bash", {"command": "node <<EOF\ngh pr view 5 --comments\nEOF"})[0] == {5}
 
 
 def test_a_long_command_full_of_open_heredocs_is_read_in_a_moment():
@@ -173,6 +192,13 @@ def test_a_target_it_cannot_name_or_check_is_not_read_raw():
     'gh issue comment 5 --body "done"', "bash scripts/qa_verdict.sh --pr 5 --verdict PASS",
     'gh api -X POST "repos/$GH_REPO/issues/$N/comments" -f body=done',
     "cat > /tmp/v.md <<'EOF'\nran gh issue view 5 --comments\nEOF",
+    "cat > /tmp/v.md <<'EOF'\ngh pr view 5 --comments\nEOF",
+    "gh pr comment 5 --body-file - <<'EOF'\ngh pr view 5 --comments\nEOF",
+    "git commit -F - <<'EOF'\ngh pr view 5 --comments\nEOF",
+    "git commit -m \"$(cat <<'EOF'\ngh pr view 5 --comments\nEOF\n)\"",
+    "cat <<'EOF' > /tmp/v.md\ngh pr view 5 --comments\nEOF",
+    "cat <<EOF\ngh pr view 5 --comments\nEOF",
+    "tee f <<EOF\ngh pr view 5 --comments\nEOF",
     "git commit -m 'read gh pr view $N --comments first'",
     'echo "gh issue view 5 --comments"',
 ])
