@@ -3564,3 +3564,13 @@ against pp. 96-98 at 300 dpi) and `data/vedic_astro_textbook.pdf` §25.2 Tables
 53-56 and 58. No life-area mapping is made here, and nothing is paraphrased:
 which house speaks to work, money or family stays `houses.md`'s job at
 page-build time.*
+
+#### §29.14 addendum — re-measured against 10 of 10 books (2026-12-23, #1028, #1029; appended at the end so no existing line number moves)
+
+**Books present: 10 of 10** (`fetch_corpus.py`: `corpus completeness: 10/10 usable`, every file an exact line-count match): Raman *Muhurtha* 1948 (9,158), Rao textbook (20,669), Rao *Lessons* Vol. I (12,244), Vasudev (5,220), Raman *Astrology for Beginners* (15,409), Johari (5,952), Cheiro (14,183), Kumar (1,110), Goodwin (28,171), the Chaldean compilation (4,268). Plain `pdftotext`, no `-layout`; `grep -c -i -E` per file. *Muhurta Chintamani* is still not held (#914).
+
+The six books newly present change **no verdict in §29.14**. 0 hits in all ten files: `dagdh|dagdha`, `choghadi|chaughadi`, `sarvartha`, `amrit siddhi`, `abujh`, `akshaya|akshay`, `vasant panchami`, `kharmas|malamasa|dhanurmasa`, `chaturmas|chaturmasya|devshayani|prabodhini`, `vashya`. `vishti|bhadra` in Raman *AfB* match only Poorvabhadra/Uttarabhadra (L10465-10494), not the karana. `rahu kal` has one hit in ten files (Raman 1948 L7318). `eclipse`: 0 in Raman *AfB*; Johari only planetary-node prose (L2319, L4320, L5189); Rao *Lessons* only chart-reading (e.g. L444, L4988, L9052-9061). No book gives a ±1-day eclipse window: UNSOURCED across all ten.
+
+Two positive notes. Rao *Lessons* L1139-1150 describes Adhika masa (two Sun-Moon conjunctions in one rasi; Nija/Adhika), the same rule as Rao textbook L741-751. Raman 1948 L3020-3175 states Yoni Kuta (4 units; same-class yoni best, inimical pairs avoided), consistent with `matching.md` "vv.25-26 — Yoni"; it does not settle the 36-point weights.
+
+**Absent from every held book, for #1024's relabel ("almanac convention"):** Dagdha, Choghadiya, Sarvartha Siddhi table, Ravi Yoga (muhurta sense), Abujha days, Kharmas as a Sun-sign block, the ±1-day eclipse window, the Abhijit/Rahu/Bhadra precedence. A zero proves the term absent, not the concept.
