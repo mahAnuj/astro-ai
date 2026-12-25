@@ -221,14 +221,30 @@ def test_the_daily_run_checks_and_closes_and_never_ranks():
     daily = [s["cron"] for s in wf.get(True, wf.get("on"))["schedule"]][1]
     assert daily.endswith("* * *"), "every day"
     job, steps = wf["jobs"]["prioritise"], _steps()
-    assert f"(github.event.schedule == '{daily}' && 'close') || 'rank'" in job["env"]["MODE"]
-    assert f"github.event.schedule == '{daily}'" in wf["run-name"]
+    assert job["env"]["MODE"] == "${{ inputs.mode || 'rank' }}"
+    assert "inputs.mode == 'close' && 'Close finished issues'" in wf["run-name"]
     assert steps["Rank"]["if"] == "env.MODE == 'rank'"
     for name in ("Check each one against main", "Re-check every fact, then close or keep"):
         assert "env.MODE == 'close'" in steps[name]["if"]
     assert "env.MODE != 'close'" in steps["Publish the queue"]["if"], "no queue file is not a failure here"
-    persist = wf["jobs"]["persist"]["if"]
-    assert "inputs.mode != 'close'" in persist and f"github.event.schedule != '{daily}'" in persist
+    assert "inputs.mode != 'close'" in wf["jobs"]["persist"]["if"]
+
+
+def test_a_schedule_only_dispatches_the_run_that_does_the_work():
+    """2026-12-25: the first daily close died at the Claude action. A schedule runs as whoever last
+    changed the cron, here the bot that merged it, and the action takes that bot on a dispatch only."""
+    wf = _wf()
+    weekly, daily = [s["cron"] for s in wf.get(True, wf.get("on"))["schedule"]]
+    work, keep = wf["jobs"]["prioritise"], wf["jobs"]["persist"]
+    assert work["if"] == "vars.LOOP_PAUSED != 'true' && github.event_name != 'schedule'"
+    assert "vars.LOOP_PAUSED != 'true' && (github.event_name == 'schedule' ||" in keep["if"]
+    start, *rest = keep["steps"]
+    assert start["if"] == "github.event_name == 'schedule'"
+    assert start["env"]["MODE"] == f"${{{{ github.event.schedule == '{daily}' && 'close' || 'rank' }}}}" and weekly != daily
+    assert start["run"] == 'gh workflow run agent-prioritise.yml --repo "$GH_REPO" -f "mode=$MODE"'
+    assert all(s["if"] == "github.event_name != 'schedule'" for s in rest), "a timed start keeps nothing"
+    agents = [s for s in work["steps"] if "claude-code-action" in str(s.get("uses"))]
+    assert len(agents) == 3 and all(s["with"]["allowed_bots"] == "github-actions" for s in agents)
 
 
 def test_the_agent_never_holds_the_close():
