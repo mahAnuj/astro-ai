@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-25T11:07:47Z",
+ "generated_at": "2026-12-25T15:08:21Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-25",
  "today": {
-  "growth": 8,
-  "other": 2,
+  "growth": 11,
+  "other": 7,
   "exempt": 0,
-  "share": 0.8
+  "share": 0.611
  },
  "this_week": {
-  "growth": 45,
-  "other": 12,
+  "growth": 48,
+  "other": 17,
   "exempt": 0,
-  "share": 0.789
+  "share": 0.738
  },
  "this_month": {
-  "growth": 119,
-  "other": 136,
+  "growth": 122,
+  "other": 141,
   "exempt": 19,
-  "share": 0.467
+  "share": 0.464
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
   {
    "date": "2026-12-12",
@@ -116,26 +116,133 @@
   },
   {
    "date": "2026-12-25",
-   "growth": 8,
-   "other": 2,
+   "growth": 11,
+   "other": 7,
    "exempt": 0,
-   "share": 0.8
+   "share": 0.611
   }
  ],
  "cycles": [
+  {
+   "run": 51799889619,
+   "started": "2026-12-25T14:29:47Z",
+   "issue": 2142,
+   "title": "QA follow-up: minor items from PR #2140",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2201,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 2
+   }
+  },
+  {
+   "run": 51794737192,
+   "started": "2026-12-25T13:47:34Z",
+   "issue": 2133,
+   "title": "QA follow-up: minor items from PR #2129",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2200,
+   "agents": {
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 51791844757,
+   "started": "2026-12-25T13:23:43Z",
+   "issue": 2198,
+   "title": "Slice of #267: Saturn-in-10th page has no section on which houses Saturn aspects",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2199,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51786680834,
+   "started": "2026-12-25T12:41:18Z",
+   "issue": 2173,
+   "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2197,
+   "agents": {
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51784753851,
+   "started": "2026-12-25T12:25:36Z",
+   "issue": 2194,
+   "title": "Slice of #267: Rahu career page ranks for 'which mahadasha is best for career' and does not answer it",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2195,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 2
+   }
+  },
+  {
+   "run": 51782519218,
+   "started": "2026-12-25T12:07:18Z",
+   "issue": 2102,
+   "title": "detect_stalls: no-qa-verdict (and steward-ineffective) fires on a NON-draft PR whose owning issue is already CLOSED, waking steward and chief on superseded work (#2032)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2187,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 51776813505,
+   "started": "2026-12-25T11:19:29Z",
+   "issue": 2191,
+   "title": "Slice of #267: 7th lord page has no Ascendant-to-7th-lord lookup",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2192,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51774070727,
+   "started": "2026-12-25T10:57:35Z",
+   "issue": 2069,
+   "title": "funnel: 75% of sessions land on /learn but 3.0% reach a tool (29 of 963, GA4 2026-11-22..12-19); add in-context CTA on top 4 learn pages",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2185,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 51767108992,
    "started": "2026-12-25T10:01:04Z",
    "issue": 2102,
    "title": "detect_stalls: no-qa-verdict (and steward-ineffective) fires on a NON-draft PR whose owning issue is already CLOSED, waking steward and chief on superseded work (#2032)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2187,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 51762820067,
@@ -143,13 +250,9 @@
    "issue": 2069,
    "title": "funnel: 75% of sessions land on /learn but 3.0% reach a tool (29 of 963, GA4 2026-11-22..12-19); add in-context CTA on top 4 learn pages",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2185,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 51758932740,
@@ -219,7 +322,7 @@
    "issue": 2176,
    "title": "seo: /learn/sade-sati/ answers none of the 'start and end date by Moon sign' queries (slice of #267)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2177,
    "agents": null
   },
@@ -499,90 +602,6 @@
    "agents": {
     "qa": 1
    }
-  },
-  {
-   "run": 51128375624,
-   "started": "2026-12-22T17:52:02Z",
-   "issue": 2087,
-   "title": "QA follow-up: mahalaya-amavasya registry copy unsourced and 2027 festival day is a Chaturdashi sunrise (PR #2083)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2091,
-   "agents": null
-  },
-  {
-   "run": 51116073991,
-   "started": "2026-12-22T16:56:32Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2083,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51086539827,
-   "started": "2026-12-22T14:46:51Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2083,
-   "agents": null
-  },
-  {
-   "run": 51047170543,
-   "started": "2026-12-22T11:34:55Z",
-   "issue": 2073,
-   "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2080,
-   "agents": null
-  },
-  {
-   "run": 51027751587,
-   "started": "2026-12-22T09:56:00Z",
-   "issue": 2073,
-   "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2080,
-   "agents": null
-  },
-  {
-   "run": 50976868589,
-   "started": "2026-12-22T04:59:45Z",
-   "issue": 2073,
-   "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2077,
-   "agents": {
-    "qa": 2
-   }
-  },
-  {
-   "run": 50965536297,
-   "started": "2026-12-22T03:42:55Z",
-   "issue": 2073,
-   "title": "Rashifal 2027: readable predictions for every life area (replace \"nothing to report\")",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2077,
-   "agents": null
-  },
-  {
-   "run": 50957406424,
-   "started": "2026-12-22T02:48:59Z",
-   "issue": 1978,
-   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2072,
-   "agents": null
   }
  ],
  "goals": {
@@ -975,16 +994,16 @@
   "ga4_new_users_28d": 1141,
   "ga4_sessions_28d": 1337,
   "objective_top5": 0,
-  "growth_share_today": 0.8,
-  "growth_share_week": 0.789,
-  "growth_share_month": 0.467
+  "growth_share_today": 0.611,
+  "growth_share_week": 0.738,
+  "growth_share_month": 0.464
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-25",
    "progress": 1.0,
-   "detail": "8 of 10 cycles on growth, target 60%",
+   "detail": "11 of 18 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1001,7 +1020,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.789,
+     "current": 0.738,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1260,8 +1279,6 @@
   1978,
   1979,
   2048,
-  2069,
-  2074,
-  2176
+  2074
  ]
 }
