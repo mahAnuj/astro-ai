@@ -122,6 +122,7 @@ READS = [
     'eval "$(cat <<EOF\ngh pr view 5 --comments\nEOF\n)"',
     "cat <<EOF | sh\ngh pr view 5 --comments\nEOF",
     "cat <<EOF | node\ngh pr view 5 --comments\nEOF",
+    "tee /tmp/s <<EOF && bash /tmp/s\ngh pr view 5 --comments\nEOF",  # a runner after the marker, no pipe
     "bash <<EOF\ngh pr view 5 --comments\nEOF",
     "uv run python - <<EOF\ngh pr view 5 --comments\nEOF",
     "jq . <<EOF\ngh pr view 5 --comments\nEOF",
