@@ -60,7 +60,7 @@ ruling a SECOND time (`_T_*`) and compares the PAGE with it, not with the emitte
 4. **Source line.** Each Hindi occupation sentence resolves (planet, house) -> English clause -> Raman's verbatim result -> its line
    in `knowledge/vedic_reference.md` (section 2A-quater, re-read by heading; Jupiter L3193-3204, Saturn L3210-3221, nodes L3236-3247),
    and the Hindi Source frame carries the typed Hindi quote for the same cell. The aspect sentences resolve through the typed 12 x 12
-   table, and the rule line through Rao 25.3 (L1043).
+   table, and the rule line through Rao 25.3 (L1044).
 
 Eleven tests are added (6,639 -> 6,650 by `verify_test_floor.py`, 0 removed); the rewritten ones keep their names. Mutation rows:
 29 new in `scripts/mutations/2026_12_22_2073_hindi_readings.py`. Of the 31 rows in the two older Hindi files that no longer anchored, 27 were re-anchored on the new
@@ -99,7 +99,8 @@ the English template is unchanged by this slice). The full sweep was not re-run 
   `knowledge/grahas.md`, never against Raman's or Rao's book. The Hindi is the auditor's rendering of English clauses already ruled.
 - **The Hindi is NOT reviewed by a native reader.** **The owner's request ("owner reviews the Hindi before merge") is not satisfied
   by this slice.** Native review is tracked in #2079; the page goes live unread by a native reader unless the owner reads first. No
-  `needs-human-review` label: `chief` cannot supply a native read, so a hold on that label would be a hold in name only.
+  `needs-human-review` label was planned; PR #2080 carried it and `chief` cleared it, as that PR's body says (corrected in #2085,
+  the earlier wording said the opposite). `chief` still cannot supply a native read, so native review stays tracked in #2079.
 - **Words with no whole-word i18n precedent** (the ruling's section 4, plus words measured here), listed in
   `UNREVIEWED_FRAME_WORDS` and asserted to still have none: संताप, कठोरता, बेचैनी, उदासी, अप्रसन्नता, मनमुटाव, कहासुनी, निरुत्साह,
   कुंठा, सौम्य, प्रतीक, रिश्ते, "हाथ में लिए", सूचित, "के रूप में धन के बाहर जाने", "साथ ही", "बदलाव की तारीख़ें", काफ़ी, कार्यों,
@@ -115,9 +116,20 @@ the English template is unchanged by this slice). The full sweep was not re-run 
   rest sentence says "these houses" on the five one-house Marriage blocks, and the Hindi mirrors it (इन भावों). F3: the overlay
   softens Rao's "mental depression" to "low spirits"; the Hindi never says अवसाद. F5: `aspects.md` L126-130 (Saturn in the 12th)
   is wrong and is not used. F6: Rao's worked marriage-transit examples count from the Lagna, the page counts from the Moon sign.
-- **Not covered by the ruling, so left as it was:** the table intro paragraph still says "घटनाओं का पूर्वानुमान नहीं"
+- **Not covered by the ruling, so left as it was (resolved by #2082, below):** the table intro paragraph still says "घटनाओं का पूर्वानुमान नहीं"
   (the English table intro was reworded in #2077 to "not a statement about events"). It sits outside the life-area region, which
   is where the retired wording is pinned absent; a Hindi rewording needs a ruling.
+- **#2082 follow-ups, 2026-12-25.** The astro-auditor ruled the Hindi table intro: "अनुकूल और अनुकूल नहीं तालिका की भावों की गिनती हैं,
+  घटनाओं का पूर्वानुमान नहीं।" becomes "अनुकूल या अनुकूल नहीं का अर्थ केवल इतना है कि शास्त्रीय तालिका उस भाव को ऐसा गिनती है; यह
+  घटनाओं का पूर्वानुमान नहीं है।" It is the auditor's wording, not reviewed by a native reader (#2079). The issue's metric
+  (the substring "घटनाओं का पूर्वानुमान नहीं" going 1 to 0) was wrong: the new sentence ends "...नहीं है", so that substring stays at 1;
+  the true check is that the old sentence goes 1 to 0 and the new one is present once. The meta description now names the six life
+  areas. The `#1920` mutation row for the closing link to the 12-month outlook was caught by a different test because the "How to
+  read this page" callout carries the same link; the named test now pins the link in the closing section where the row removes it.
+- **Saturn as a karaka of the 6th ("service"), ruled correct, pages unchanged.** `knowledge/houses.md` L194 lists "Saturn (service,
+  chronic illness)" for the 6th; `knowledge/grahas.md` L85 gives Saturn "service" and L102 calls Saturn the servant (bhritya).
+  `vedic_reference.md` 5A.2 (L861-872) is the single-planet naisargika table and lists Mars (enemies) alone for the 6th; it is a
+  different table and states no rival for service, so the two do not conflict. The page follows `houses.md`.
 - **Not done:** no post-deploy GA4 read (the issue's metric is read 28 days after deploy), no `ARCHITECTURE.md` edit (no section-1
   count is typed here; `verify_architecture_counts.py` passes; section 10 is frozen), no English lastmod bump (the gate refuses a
   header newer than the merge base's when the English body is unchanged), the Hindi JSON-LD `dateModified` stays 2026-12-22.
