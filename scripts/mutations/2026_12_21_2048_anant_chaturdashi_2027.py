@@ -206,7 +206,7 @@ MUTATIONS = [
          "see the <a href=\"/festivals\">festivals page</a> and <a href=\"/learn/onam-2027/\">Onam</a>.</p>", _LNK),
     ("#2048 anant-chaturdashi-2027: the date-source stamp comment is removed", _T,
          "(geoname-id 1261481), IST, re-fetched 2026-12-21 by\n   backend-engineer", "IST, by\n   someone", _SENT),
-    ("#2048 anant-chaturdashi-2027: the lastmod header is stale", _T, "{# lastmod: 2026-12-21 #}", "{# lastmod: 2026-12-20 #}", _SENT),
+    ("#2048 anant-chaturdashi-2027: the lastmod header is stale", _T, "{# lastmod: 2026-12-25 #}", "{# lastmod: 2026-12-20 #}", _SENT),
     # --- the festival registry rows --------------------------------------------------------------------------------------------
     ("#2048 anant-chaturdashi-2027: the festival registry row's date moves to 15 September", _FR, _REG,
          _REG.replace("2027-09-14", "2027-09-15"), _ROW),
@@ -285,7 +285,7 @@ MUTATIONS = [
     ("#2048 anant-chaturdashi-2027: Rishi Panchami's template is given a body link to Anant Chaturdashi", _RPT,
          "see the <a href=\"/festivals\">festivals page</a>.</p>",
          "see the <a href=\"/festivals\">festivals page</a>. Read <a href=\"/learn/anant-chaturdashi-2027/\">Anant Chaturdashi 2027</a>.</p>", _INB),
-    ("#2048 anant-chaturdashi-2027: Rishi Panchami's template lastmod is bumped", _RPT, "{# lastmod: 2026-12-21 #}", "{# lastmod: 2026-12-22 #}", _INB),
+    ("#2048 anant-chaturdashi-2027: Rishi Panchami's template lastmod is bumped", _RPT, "{# lastmod: 2026-12-25 #}", "{# lastmod: 2026-12-26 #}", _INB),
     ("#2048 anant-chaturdashi-2027: Ganesh Chaturthi's page is given a link to this page", _GT, "{# lastmod:",
          "<a href=\"/learn/anant-chaturdashi-2027/\">Anant Chaturdashi</a>{# lastmod:", _INB),
     # --- the corpus and the reference lines the page rests on ---------------------------------------------------------------------

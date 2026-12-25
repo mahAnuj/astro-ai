@@ -208,7 +208,7 @@ MUTATIONS = [
          "see the <a href=\"/festivals\">festivals page</a> and <a href=\"/learn/hartalika-teej-2027/\">Hartalika</a>.</p>", _LNK),
     ("#2048 rishi-panchami-2027: the date-source stamp comment is removed", _T,
          "(geoname-id 1261481), IST, read 2026-12-21 by\n   astro-auditor", "IST, by\n   someone", _SENT),
-    ("#2048 rishi-panchami-2027: the lastmod header is stale", _T, "{# lastmod: 2026-12-21 #}", "{# lastmod: 2026-12-20 #}", _SENT),
+    ("#2048 rishi-panchami-2027: the lastmod header is stale", _T, "{# lastmod: 2026-12-25 #}", "{# lastmod: 2026-12-20 #}", _SENT),
     # --- the festival registry rows --------------------------------------------------------------------------------------------
     ("#2048 rishi-panchami-2027: the festival registry row's date moves to 5 September", _FR, _REG,
          _REG.replace("2027-09-04", "2027-09-05"), _ROW),

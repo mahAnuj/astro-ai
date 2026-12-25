@@ -478,7 +478,7 @@ MUTATIONS = [
     ("#2048 govardhan-puja-2027: the closing callout adds because", _T, *_add("This is because the page has no source.", _RULE)),
     ("#2048 govardhan-puja-2027: the closing callout says which reckoning to follow", _T, *_add("This page says which reckoning to follow.", _RULE)),
     # --- the template header -----------------------------------------------------------------------------------------------------------------
-    ("#2048 govardhan-puja-2027: the lastmod header is stale", _T, "{# lastmod: 2026-12-23 #}", "{# lastmod: 2026-12-20 #}", _SENT),
+    ("#2048 govardhan-puja-2027: the lastmod header is stale", _T, "{# lastmod: 2026-12-25 #}", "{# lastmod: 2026-12-20 #}", _SENT),
     ("#2048 govardhan-puja-2027: the audit comment drops the festival page's HTTP 200 record", _T, "returned HTTP 200 (unlike Narak Chaturdashi's, which was 404)",
          "was not read", _SENT),
     ("#2048 govardhan-puja-2027: the audit comment drops its FORBIDDEN list", _T, "   FORBIDDEN on this page:", "   Not on this page:", _SENT),
