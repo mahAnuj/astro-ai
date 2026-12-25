@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-24T21:07:32Z)
+# Lessons — last 30 days (generated 2026-12-25T00:06:02Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -31,10 +31,9 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 32
 - reverted commits on main: 0
 - failed verify-production runs: 7
-- ops findings now: 3
-  - [red] loop-broken: agent-design.yml is broken
-  - [amber] claude-quota: Claude weekly quota 93% used
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 2.0% -> 3.5%
+- ops findings now: 2
+  - [amber] claude-quota: Claude weekly quota 95% used
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.6% -> 3.5%
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
