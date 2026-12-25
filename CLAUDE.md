@@ -542,10 +542,10 @@ npm run build:css  # writes src/astro_ai/static/css/app.css — COMMIT IT
 `app.css` is committed and shipped as-is. **`npm ci`, never `npm install`** (the gate
 byte-compares). `scripts/verify_css_build.py` exiting **2** means "could not verify", not a pass.
 
-**`uv run pytest` is a small behaviour suite**, not broad coverage. Run
-`scripts/mutate_behaviour_suite.py` after adding a test. Still verify by exercising the change
-(dev server and the route, or at minimum `ast.parse` plus an import check). Never report a
-change as working on the strength of the diff alone.
+**`uv run pytest` is a small behaviour suite**, not broad coverage. After adding a
+test, prove its mutation row with `scripts/prove_rows.py`; the full sweep is `pr-gates`' job. Still
+verify by exercising the change (dev server and the route, or at minimum `ast.parse` plus an import
+check). Never report a change as working on the strength of the diff alone.
 
 Why and history: docs/claude-md-history.md#css-rebuild
 
