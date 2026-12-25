@@ -528,7 +528,7 @@ def test_ht_registry_entry_hygiene_and_the_registry_copy_is_not_reused():
     assert ARTICLES[-9].slug == "pitru-paksha-2027" and ARTICLES[-10].slug == "anant-chaturdashi-2027"
     assert ARTICLES[-11].slug == "rishi-panchami-2027" and ARTICLES[-12] is a
     assert ARTICLES[-13].slug == "onam-2027" and ARTICLES[-14].slug == "dussehra-2027"
-    assert len(ARTICLES) == 114
+    assert len(ARTICLES) == 115
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "hartalika-teej")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")

@@ -28,8 +28,7 @@ _NOTE = 'note_en="Listed by Drik Panchang (New Delhi): the Ekadashi (11th) tithi
 _OBS_END = (
     '        observance="We cite no source for how this day is observed, so this card does not say.",\n'
     '    ),\n'
-    '    Festival(\n'
-    '        slug="tulsi-vivah",'
+    '    # Re-read 2026-12-25 (#2048 slice 36), data only: Drik Panchang, New Delhi,'
 )
 
 MUTATIONS = [
@@ -63,7 +62,7 @@ MUTATIONS = [
      _RETIRED),
     ("#2048 s35: devuthani observance restores the fast and parana",
      _REG, _OBS_END,
-     '        observance="Keep the Ekadashi fast, with parana the next morning.",\n    ),\n    Festival(\n        slug="tulsi-vivah",',
+     '        observance="Keep the Ekadashi fast, with parana the next morning.",\n    ),\n    # Re-read 2026-12-25 (#2048 slice 36), data only: Drik Panchang, New Delhi,',
      _COPY),
     ("#2048 s35: devuthani rule gains Purnima (would enter verify_lunar_observances Gate B)",
      _REG, '        rule="Kartika Shukla Ekadashi",\n        observance_window="sunrise",\n        significance=(\n            "Ekadashi is the eleventh',
@@ -82,8 +81,8 @@ MUTATIONS = [
      'summary="Smarta Devuthani Ekadashi 2027 is on Wednesday, 10 November 2027 (Drik Panchang, New Delhi)',
      _HYG),
     ("#2048 s35: the Article drops its Chhath related card",
-     _LEARN, 'related=("devshayani-ekadashi-2027", "chhath-puja-2027", "vivah-muhurat-2027"),',
-     'related=("devshayani-ekadashi-2027", "vivah-muhurat-2027"),',
+     _LEARN, 'related=("devshayani-ekadashi-2027", "chhath-puja-2027", "vivah-muhurat-2027", "tulsi-vivah-2027"),',
+     'related=("devshayani-ekadashi-2027", "vivah-muhurat-2027", "tulsi-vivah-2027"),',
      _HYG),
     ("#2048 s35: the Article's first FAQ moves the day to Friday",
      _LEARN, '"a": "Devuthani Ekadashi 2027 is on Wednesday, 10 November 2027, as listed',

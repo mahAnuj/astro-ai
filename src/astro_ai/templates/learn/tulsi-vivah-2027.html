@@ -1,0 +1,68 @@
+{# lastmod: 2026-12-25 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Thursday 11 November 2027 -- Drik Panchang, New Delhi, IST, read by astro-auditor 2026-12-25 (WebFetch summaries, not raw HTML).
+   Drik URLs as read 2026-12-25 (geoname-id=1261481 is New Delhi):
+     month page: https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=11
+     day page, 11 Nov 2027: https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=11/11/2027
+   Drik readings, recorded here as DATA and never printed on the page: "Tulasi Vivah, November 11, 2027 (Thursday), Kartika, Shukla Dwadashi";
+   "sunrise 06:40" on 11 Nov 2027; "Dwadashi upto 10:07 AM" on 11 Nov 2027. festival_registry tulsi-vivah dates[2027] = 2027-11-11,
+   rule "Kartika Shukla Ekadashi/Dwadashi", observance_window sunrise; lunar_dates.shukla_tithi_date(2027, "Kartika", 12) == 2027-11-11.
+   Re-run, do not trust this line (chart._tithi_at, 0-based Shukla index: 10 Ekadashi, 11 Dwadashi, 12 Trayodashi), bisected, New Delhi:
+     index 10 -> 11 on Wednesday 2027-11-10 at 09:11:46 IST (start);
+     index 11 -> 12 on Thursday 2027-11-11 at 10:07:44 IST (end);
+     sunrises Wednesday / Thursday / Friday 06:39:14 / 06:40:00 / 06:40:46, tithi at those sunrises 10 / 11 / 12.
+   At Thursday's sunset the tithi is already Trayodashi, which is why the registry window is sunrise and not pradosh.
+   NO clock time is printed. The page says "Wednesday morning" and "Thursday morning", and the claims test pins those words with
+   inequalities (Wednesday sunrise < start < 12:00 IST; Thursday sunrise < end < 12:00 IST). Exactly one sunrise lands inside the
+   Dwadashi, so no second day competes for the date and no school or reckoning fork is named. The #2133 sentence about the month name
+   under both counts is deliberately absent: it is derived, not in the books.
+   No digit date for the Wednesday the Dwadashi begins on (strict article, scripts/verify_learn_article_dates.py). No year list.
+   Corpus lines in knowledge/vedic_reference.md: L2140 (the twelfth tithi by the Rao tithi table, Shukla index 11);
+   L2118-2121 (the 12 degree definition); L2104-2112 (look at the sunrise to determine a tithi); L2374-2389 and L2379-2384 (which day a
+   tithi belongs to; a tithi can span two civil days); L2983 and L3014 (Dwadashi as a wedding tithi is CONTESTED between the two lists,
+   so the page calls it neither good nor bad).
+   UNSOURCED, 0 hits in knowledge/*.md (11 files, word-bounded): Tulsi, Tulasi, shaligram, kanyadaan, sugarcane, mangalashtak, pradosh. A zero proves the term is absent, not the concept; data/ was ABSENT on this runner, so every absence is against the 11 knowledge/*.md files only.
+   FORBIDDEN on this page, the registry entry and the registry festival copy (the name Tulsi Vivah stays; no other tulsi word): Smarta,
+   Vaishnava, Padma, Hari Shayani, Prabodhini, Devutthana, yoganidra, Shesha, sleep or waking imagery, closes, forbidden, parana, fast,
+   vrat, abujha, Panchak, wedding season, first wedding, marriage season, shaligram, kanyadaan, mangalashtak, sugarcane, mandap, chunri,
+   amla, tamarind, pradosh, Chaturmas, Vishnu, Krishna, Bhishma, singhada, ber, Kartika Snan, Yogeshwara Dwadashi, Guru Pradosh,
+   benefit or merit words, auspicious, inauspicious, any clock time, 2026, 2028. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Tulsi Vivah 2027 is on <strong>Thursday, 11 November 2027 (Drik Panchang, New Delhi)</strong>, the Dwadashi of Kartika&rsquo;s bright fortnight. This page gives the date, how it is reckoned, and which day the Dwadashi belongs to.</p>
+  <p>It gives no clock time and no window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Tulsi Vivah is on <strong>Thursday, 11 November 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang prints the day against Kartika, Shukla Dwadashi.</p>
+
+<p>The sunrise rule explained below gives the same Thursday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Dwadashi is the twelfth tithi of the waxing, Shukla, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Wednesday&rsquo;s sunrise is Ekadashi, at Thursday&rsquo;s sunrise it is Dwadashi, and at Friday&rsquo;s sunrise it is Trayodashi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Dwadashi as beginning on Wednesday morning and ending on Thursday morning. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>So the Dwadashi began after Wednesday&rsquo;s sunrise, was running at Thursday&rsquo;s, and had ended before Friday&rsquo;s; Thursday is the only day on which it is running at sunrise.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It gives no clock time and no window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day, no custom, and no sourced statement of how the day is observed. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Dwadashi start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>. For the Ekadashi that comes the day before, read <a href="/learn/devuthani-ekadashi-2027/">Devuthani Ekadashi 2027</a>.</p>
+</div>
+
+{% endblock %}
