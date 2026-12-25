@@ -226,3 +226,13 @@ def test_manglik_check_result_guide_card_does_not_state_six_houses_flatly(client
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", client.post("/manglik-check", data=_BIRTH).text))
     assert "Depth: the six qualifying houses" not in t
     assert "Depth: which houses count (five in the sources we work from, the 1st optional)" in t
+
+
+def test_manglik_dosh_answers_the_age_28_question_before_the_definition(client):
+    """#2205: the age question is answered near the top, and says it is a folk claim."""
+    t = _text(client, "/learn/manglik-dosh/")
+    q = "Does Manglik Dosh end at 28 or 30?"
+    assert q in t
+    assert t.index(q) < t.index("What is Manglik Dosh?")
+    assert t.index("modern folk tradition") < t.index("What is Manglik Dosh?")
+    assert 'id="age-28-note"' in client.get("/learn/manglik-dosh/").text
