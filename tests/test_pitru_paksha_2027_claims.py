@@ -987,7 +987,7 @@ def test_pp_anant_chaturdashi_links_here_and_the_edge_reaches_the_sitemap_index_
     host = client.get("/learn/anant-chaturdashi-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
     ac_src = (_TEMPLATES / "anant-chaturdashi-2027.html").read_text(encoding="utf-8")
-    assert f'href="/learn/{SLUG}/"' not in ac_src and ac_src.startswith("{# lastmod: 2026-12-21 #}")
+    assert f'href="/learn/{SLUG}/"' not in ac_src and ac_src.startswith("{# lastmod: 2026-12-25 #}")
     assert "pitru" not in ac_src.lower()
     r = client.get("/sitemap.xml")
     assert r.status_code == 200 and r.text.count(f"/learn/{SLUG}/</loc>") == 1

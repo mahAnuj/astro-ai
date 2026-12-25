@@ -529,7 +529,7 @@ def test_ac_the_page_states_each_sentence_once_and_the_paragraphs_are_exactly_th
     claims, unclaimed, _n, _bare = gate.collect_claims()
     mine = [c for c in claims if c.path.name == f"{SLUG}.html"]
     assert len(mine) == 2 and not [u for u in unclaimed if u.path.name == f"{SLUG}.html"]
-    assert _template_source().startswith("{# lastmod: 2026-12-21 #}")
+    assert _template_source().startswith("{# lastmod: 2026-12-25 #}")
     # The source stamp sits next to the date, as a Jinja comment that never renders.
     src = _template_source()
     assert "geoname-id 1261481" in src and "re-fetched 2026-12-21" in src and "backend-engineer" in src
@@ -886,7 +886,7 @@ def test_ac_rishi_panchami_links_here_and_the_edge_reaches_the_sitemap_index_the
     host = client.get("/learn/rishi-panchami-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
     rp_src = (_TEMPLATES / "rishi-panchami-2027.html").read_text(encoding="utf-8")
-    assert f'href="/learn/{SLUG}/"' not in rp_src and rp_src.startswith("{# lastmod: 2026-12-21 #}")
+    assert f'href="/learn/{SLUG}/"' not in rp_src and rp_src.startswith("{# lastmod: 2026-12-25 #}")
     assert "anant" not in rp_src.lower()
     r = client.get("/sitemap.xml")
     assert r.status_code == 200 and r.text.count(f"/learn/{SLUG}/</loc>") == 1

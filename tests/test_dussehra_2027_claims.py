@@ -480,7 +480,7 @@ def test_ds_the_page_states_each_sentence_once_and_the_paragraphs_are_exactly_th
                                 'festivals page</a> carry.</p>')
     # The date gate reads the page as strict, and Drik's date is the registry's.
     assert _gate().is_strict(Path(f"{SLUG}.html"))
-    assert _template_source().startswith("{# lastmod: 2026-12-19 #}")
+    assert _template_source().startswith("{# lastmod: 2026-12-25 #}")
     # Control: the paragraph pin is the whole text, so a sentence inside a longer paragraph, or a dropped one, is red.
     assert (S5 + " More.") not in _paragraphs(client) and S5 in _paragraphs(client)
     assert _paragraphs(client).count(S2) == 1 and _paragraphs(client).count(S4) == 1
@@ -809,7 +809,7 @@ def test_ds_navratri_links_here_and_the_edge_reaches_the_sitemap_index_and_the_f
     host = client.get("/learn/navratri-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
     assert f'href="/learn/{SLUG}/"' not in (_TEMPLATES / "navratri-2027.html").read_text(encoding="utf-8")
-    assert (_TEMPLATES / "navratri-2027.html").read_text(encoding="utf-8").startswith("{# lastmod: 2026-12-18 #}")
+    assert (_TEMPLATES / "navratri-2027.html").read_text(encoding="utf-8").startswith("{# lastmod: 2026-12-25 #}")
     r = client.get("/sitemap.xml")
     assert r.status_code == 200 and r.text.count(f"/learn/{SLUG}/</loc>") == 1
     idx = client.get("/learn/")

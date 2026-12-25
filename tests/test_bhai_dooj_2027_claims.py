@@ -1526,7 +1526,7 @@ def test_bd_govardhan_links_here_once_the_edge_reaches_the_sitemap_the_index_and
     host = client.get("/learn/govardhan-puja-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
     gv_src = _source_of("govardhan-puja-2027")
-    assert f'href="/learn/{SLUG}/"' not in gv_src and SLUG not in gv_src and gv_src.startswith("{# lastmod: 2026-12-23 #}")
+    assert f'href="/learn/{SLUG}/"' not in gv_src and SLUG not in gv_src and gv_src.startswith("{# lastmod: 2026-12-25 #}")
     # Govardhan's page still names Bhai Dooj and the Dwitiya nowhere in its body (its own claims test pins the bans): the card renders
     # outside <article>, and its template names neither outside its audit comment.
     host_text = _html.unescape(_squash(_article_element(host.text))).lower()

@@ -530,7 +530,7 @@ def test_rp_the_page_states_each_sentence_once_and_the_paragraphs_are_exactly_th
     assert all(len(re.findall(r"\b\d{1,2} September\b", ln)) == 1 and "Drik Panchang" in ln for ln in lines)
     # The date gate reads the page as strict, and Drik's date is the registry's.
     assert _gate().is_strict(Path(f"{SLUG}.html"))
-    assert _template_source().startswith("{# lastmod: 2026-12-21 #}")
+    assert _template_source().startswith("{# lastmod: 2026-12-25 #}")
     # The source stamp sits next to the date, as a Jinja comment that never renders.
     src = _template_source()
     assert "geoname-id 1261481" in src and "read 2026-12-21" in src and "astro-auditor" in src
