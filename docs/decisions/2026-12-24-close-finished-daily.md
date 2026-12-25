@@ -43,6 +43,20 @@ closed none: `prioritise.md` said "the human closes them", which overrode the wo
   `verify_workflow_permissions.py`, and this job already holds `issues: write`. The agent and the
   close share a runner; the weekly run already lets that agent close by itself, so this is narrower.
 
+## Residual (QA of PR #2144, #2145)
+
+- **The close is a prompt-level fence plus the code re-check, not a hard boundary.** The
+  `--disallowedTools` list on the "Check each one against main" step denies `gh issue close`,
+  `gh issue edit`, `gh issue comment` and the rest, but not `gh api` or `curl`, and the job holds
+  `issues: write`, so `gh api -X PATCH repos/<repo>/issues/<n>` is an open door. Adding
+  `Bash(gh api:*)` to that list is a follow-up: it is a workflow edit, and it could deny the
+  script's own `gh api` use.
+- **`mentions()` accepts a bare `#<n>`**, so a PR saying "see #<n>" can satisfy the link check.
+  This is deliberate, because the loop's own PRs link with `refs #<n>`; it is necessary, not
+  sufficient. `refuse()` still wants a merged PR, a merge commit the live commit contains, the
+  command, output and SHA in the verdict, and a candidate per `why_not`. The agent's verdict is the
+  judge of whether that PR finished the issue.
+
 ## Not covered
 
 Duplicates, overtaken issues and ideas nobody wants stay with the weekly sweep: no merged PR stands
