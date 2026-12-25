@@ -33,4 +33,4 @@
 ## Tokens
 
 0 on the site. About 300 input tokens a design run and 150 a measurement run, on the Claude plan.
-Two more GA4 requests and about 30 bucket reads a day.
+Two more GA4 requests, and about 30 bucket reads a day (one blob per day of the 30-day event log, per run; the sign-in step runs only in the once-a-day full measurement job, never on the collectors-only runs).
