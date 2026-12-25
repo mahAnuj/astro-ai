@@ -3208,7 +3208,7 @@ ARTICLES: tuple[Article, ...] = (
         seo_title="Diwali Muhurat 2026 — Dhanteras, Lakshmi Puja, Bhai Dooj",
         seo_description="Diwali Muhurat 2026 — all 5 days: Dhanteras buying window, Lakshmi Puja pradosh kaal, Govardhan Puja, Bhai Dooj afternoon muhurat. Classical rules.",
         category="Life Questions", hero_image="/static/learn/diwali-muhurat-2026/hero.svg", read_time="6 min", last_updated="2026-07",
-        related=("griha-pravesh-muhurat-2026-2027", "vivah-muhurat-2027", "shani-saturn", "sade-sati"),
+        related=("griha-pravesh-muhurat-2026-2027", "vivah-muhurat-2027", "shani-saturn", "sade-sati", "karva-chauth-2026"),
         faqs=(
             {"q": "When is Lakshmi Puja on Diwali 2026?", "a": "Falls on the Amavasya of Kartik month (typically late Oct or early Nov 2026 — verify exact date with Panchang). Puja can be performed in Pradosh Kaal (~6-8 PM, most common), Nishita Kaal (midnight, traditional tantric), or Mahanishita Kaal (deep night, specialised)."},
             {"q": "What time is the Dhanteras buying muhurat?", "a": "Traditional Dhanteras buying window is Pradosh Kaal — roughly 6-8 PM local time on Dhanteras evening. Gold, silver, brass, utensils, and vehicle purchases are considered especially auspicious in this window. Verify exact times for your city via Panchang."},
