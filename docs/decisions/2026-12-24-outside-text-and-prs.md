@@ -34,3 +34,5 @@ loop's own Apps (last 7,227 comments), so nothing the loop does today changes.
 ## Tokens
 
 0 on the site and no model call. One or two REST reads the first time a run reads a thread.
+
+**Amended 2026-12-25 (#2170):** a heredoc body is hidden from the hook only when it is fed to a known printer (`cat`, `tee`, `--body-file -`, `-F -`) with no runner on the line and nothing piped on after it; the default is now to keep it, so an interpreter the list has never heard of (`node`, `perl`, `jq`) is read, not skipped. Not covered: a command that writes a script with a heredoc and runs it in a separate statement (`cat > s.sh <<EOF ... EOF; bash s.sh`) still hides the body.

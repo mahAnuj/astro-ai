@@ -847,7 +847,7 @@ def test_pp_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert ARTICLES[-7].slug == "sharad-purnima-2027" and ARTICLES[-8].slug == "mahalaya-amavasya-2027"
     assert ARTICLES[-9] is a and ARTICLES[-10].slug == "anant-chaturdashi-2027"
     assert ARTICLES[-11].slug == "rishi-panchami-2027" and ARTICLES[-12].slug == "hartalika-teej-2027"
-    assert len(ARTICLES) == 113
+    assert len(ARTICLES) == 114
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence.
     row = next(f for f in FESTIVALS if f.slug == "pitru-paksha")
     page = (_visible_template_text() + " " + _registry_text()).lower().replace("’", "'")

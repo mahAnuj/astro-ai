@@ -49,7 +49,7 @@ MUTATIONS = [
      "(?<!<)<<(?!<)-?", "<<<?-?",
      "test_text_that_only_looks_like_a_heredoc_hides_nothing"),
     ("outside guard: a heredoc nobody closes hides the rest", _OG,
-     "if opened and last.get(opened[1], -1) > i and not", "if opened and not",
+     "if opened and last.get(opened[1], -1) > i and _PRINTS", "if opened and _PRINTS",
      "test_text_that_only_looks_like_a_heredoc_hides_nothing"),
     ("outside guard: a branch without the script has every Bash call blocked", ".claude/settings.json",
      '[ ! -f \\"$f\\" ] || python3', "python3",

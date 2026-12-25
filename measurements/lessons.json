@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T21:07:32Z",
+ "generated_at": "2026-12-25T03:52:55Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -332,24 +332,17 @@
   ],
   "ops_findings": [
    {
-    "kind": "loop-broken",
-    "level": "red",
-    "title": "agent-design.yml is broken",
-    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
-    "where": "/admin/ops"
-   },
-   {
     "kind": "claude-quota",
     "level": "amber",
-    "title": "Claude weekly quota 93% used",
+    "title": "Claude weekly quota 95% used",
     "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: duplicate rate 2.0% -> 3.5%",
-    "detail": "986 loop comments in the last 7d against 447 the window before; busiest threads #2048 (28), #2113 (27), #1978 (26). 24 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: duplicate rate 1.9% -> 3.5%",
+    "detail": "1011 loop comments in the last 7d against 425 the window before; busiest threads #2048 (30), #2113 (27), #1978 (26). 28 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -829,13 +822,27 @@
    "headline": "MET",
    "at": "2026-12-22T03:02:32Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/2051#issuecomment-7935162421"
+  },
+  {
+   "number": 2099,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2026-12-25T01:33:18Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/2099#issuecomment-8052261978"
+  },
+  {
+   "number": 2163,
+   "verdict": "PENDING",
+   "headline": "pending \u2014 scoreable from 2027-01-24",
+   "at": "2026-12-25T01:33:04Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/2163#issuecomment-8052256763"
   }
  ],
  "outcome_counts": {
   "PARTIAL": 5,
-  "MET": 20,
+  "MET": 21,
   "MISS": 13,
-  "PENDING": 18,
+  "PENDING": 19,
   "OTHER": 4,
   "HIT": 2,
   "INCONCLUSIVE": 2,

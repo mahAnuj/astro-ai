@@ -3611,7 +3611,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/devshayani-ekadashi-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("ganga-dussehra-2027", "vivah-muhurat-2027", "griha-pravesh-muhurat-2026-2027"),
+        related=("ganga-dussehra-2027", "vivah-muhurat-2027", "griha-pravesh-muhurat-2026-2027", "devuthani-ekadashi-2027"),
         faqs=(
             {
                 "q": "When is Devshayani Ekadashi in 2027?",
@@ -3628,6 +3628,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It gives no clock time, no time window for any rite, no claim about what the day achieves and no story of it, because this site has none of these from a source. On Chaturmas it says only that this site has not found a rule in the books it holds, and follows the custom that the pause is lifted at Devuthani Ekadashi.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="devuthani-ekadashi-2027",
+        title="Devuthani Ekadashi 2027: Date and How the Day Is Reckoned",
+        summary="Devuthani Ekadashi 2027 is on Wednesday, 10 November 2027 (Drik Panchang, New Delhi), Kartika Shukla Ekadashi. This page states the date, how it is reckoned, which day the Ekadashi belongs to when it spans two, and what this site does and does not say about Chaturmas, with no clock time and no window for any rite.",
+        seo_title="Devuthani Ekadashi 2027: Date, 10 November",
+        seo_description="Devuthani Ekadashi 2027 is on Wednesday, 10 November (Drik Panchang, New Delhi), Kartika Shukla Ekadashi. How the date is reckoned, and Chaturmas.",
+        category="Life Questions",
+        hero_image="/static/learn/devuthani-ekadashi-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("devshayani-ekadashi-2027", "chhath-puja-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Devuthani Ekadashi in 2027?",
+                "a": "Devuthani Ekadashi 2027 is on Wednesday, 10 November 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Kartika, Shukla Ekadashi, and this site's own sunrise rule gives the same Wednesday.",
+            },
+            {
+                "q": "Which day is the Ekadashi day in 2027, Tuesday or Wednesday?",
+                "a": "Wednesday. By this site's ephemeris the Ekadashi begins on Tuesday morning and ends on Wednesday morning (computed here, not taken from Drik Panchang). It is running at Wednesday's sunrise, and at neither Tuesday's nor Thursday's.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "No clock time and no time window for any rite appear here, and nothing on what the day is good for or on any story of it, since this site holds no source for these. On Chaturmas it says only that this site has not found a rule in the books it holds, and follows the custom that the pause is lifted at Devuthani Ekadashi.",
             },
         ),
         llm_summary="",

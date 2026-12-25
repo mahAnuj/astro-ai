@@ -1,0 +1,79 @@
+{# lastmod: 2026-12-24 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Wednesday 10 November 2027 -- Drik Panchang, New Delhi, IST, read by astro-auditor 2026-12-24 (WebFetch summaries, not raw HTML).
+   Drik URLs as read 2026-12-24 (geoname-id=1261481 is New Delhi):
+     month page: https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=11
+     day pages, 9, 10 and 11 Nov 2027: https://www.drikpanchang.com/panchang/day-panchang.html?date=09/11/2027
+       https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=10/11/2027
+       https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=11/11/2027
+   Drik readings, recorded here as DATA and never printed on the page: "Ekadashi upto 09:11 AM" with "sunrise 06:39" on 10 Nov 2027;
+   "Dashami upto 07:34" on 9 Nov 2027; "Dwadashi upto 10:07" on 11 Nov 2027. Drik spells the name "Devutthana" and prints Tulsi Vivah, the
+   Dwadashi of the same bright fortnight, on Thursday 11 Nov 2027. festival_registry devuthani-ekadashi dates[2027] = 2027-11-10, rule
+   "Kartika Shukla Ekadashi"; lunar_dates.shukla_tithi_date(2027, "Kartika", 11) == 2027-11-10. The registry row's own old copy is NOT
+   reused (retired in this slice).
+   Re-run, do not trust this line (chart._tithi_at, 0-based Shukla index: 9 Dashami, 10 Ekadashi, 11 Dwadashi), bisected, New Delhi:
+     index 9 -> 10 on Tuesday 2027-11-09 at 07:35:05 IST (start);
+     index 10 -> 11 on Wednesday 2027-11-10 at 09:11:47 IST (end);
+     sunrises Tuesday / Wednesday / Thursday 06:38:28 / 06:39:14 / 06:40:00, tithi at those sunrises 9 / 10 / 11.
+   NO clock time is printed. The page says "Tuesday morning" and "Wednesday morning", and the claims test pins those words with
+   inequalities (Tuesday sunrise < start < 12:00 IST; Wednesday sunrise < end < 12:00 IST). Exactly one sunrise lands inside the
+   Ekadashi, so no second day competes for the date and no school or reckoning fork is named. The #2133 sentence about the month name
+   under both counts is deliberately absent: it is derived, not in the books.
+   No digit date for the Tuesday the Ekadashi begins on (strict article, scripts/verify_learn_article_dates.py). No year list.
+   Corpus lines in knowledge/vedic_reference.md: L2139 and L2140 (the eleventh tithi by the Rao tithi table, Shukla index 10);
+   L2118-2121 (the 12 degree definition); L2106-2112 (look at the sunrise to determine a tithi); L2374-2389 and L2379-2384 (which day a
+   tithi belongs to; a tithi can span two civil days); L2406-2419 (the month-count fork, cited, its sentence deliberately not used);
+   L2781 (Ekadashi-as-fasting is NOT in the books, so the page says nothing of one).
+   UNSOURCED, 0 hits in knowledge/*.md (11 files, word-bounded): Devuthani, Devutthana, Prabodhini, Tulsi, shaligram, yoganidra, Bhishma, singhada, Smarta, parana. A zero proves the term is absent, not the concept; data/ was absent on the audit runner, so every absence is against knowledge/*.md only.
+   FORBIDDEN on this page, the registry entry and the registry festival copy (the name Prabodhini stays in name_en as data only): Smarta,
+   Vaishnava, Padma, Hari Shayani, Prabodhini, Devutthana, yoganidra, Shesha, sleep or waking imagery, closes, forbidden, parana, fast,
+   vrat, Shayana, abujha, Panchak, wedding season, tulsi customs (the phrase Tulsi Vivah survives once, as a date), shaligram, Bhishma,
+   sugarcane, singhada, ber, amla, Kartika Snan, Yogeshwara Dwadashi, Guru Pradosh, benefit or merit words, auspicious, inauspicious,
+   any clock time, 2026, 2028. #}
+{# The Chaturmas section is ONE sentence, the auditor's, reusing the wording of vivah-muhurat-2027.html section 4. No story, reason,
+   origin, month count, season, region, school, benefit or prohibition is stated (auditor ruling 2026-12-24). #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Devuthani Ekadashi 2027 is on <strong>Wednesday, 10 November 2027 (Drik Panchang, New Delhi)</strong>, the Ekadashi of Kartika&rsquo;s bright fortnight. This page gives the date, how it is reckoned, which day the Ekadashi belongs to, and what this site does and does not say about Chaturmas.</p>
+  <p>It gives no clock time and no window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Devuthani Ekadashi is on <strong>Wednesday, 10 November 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang prints the day against Kartika, Shukla Ekadashi.</p>
+
+<p>Drik Panchang for New Delhi lists Tulsi Vivah, the Dwadashi of the same bright fortnight, on Thursday, 11 November 2027.</p>
+
+<p>The sunrise rule explained below gives the same Wednesday.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Ekadashi is the eleventh tithi of the waxing, Shukla, fortnight. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Tuesday&rsquo;s sunrise is Dashami, at Wednesday&rsquo;s sunrise it is Ekadashi, and at Thursday&rsquo;s sunrise it is Dwadashi.</p>
+
+<p>This site&rsquo;s ephemeris reads the Ekadashi as beginning on Tuesday morning and ending on Wednesday morning. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>So the Ekadashi began after Tuesday&rsquo;s sunrise, was running at Wednesday&rsquo;s, and had ended before Thursday&rsquo;s; Wednesday is the only day on which it is running at sunrise.</p>
+
+<h2>Chaturmas and the pause</h2>
+
+<p>We have not found a Chaturmas rule in the books this site holds; by the custom this site follows, the pause is lifted at Devuthani Ekadashi.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It gives no clock time and no window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Ekadashi start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>. For the Ekadashi of the Ashadha bright fortnight, read <a href="/learn/devshayani-ekadashi-2027/">Devshayani Ekadashi 2027</a>.</p>
+</div>
+
+{% endblock %}

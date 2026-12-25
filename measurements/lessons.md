@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-24T21:07:32Z)
+# Lessons — last 30 days (generated 2026-12-25T03:52:55Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -31,14 +31,13 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 32
 - reverted commits on main: 0
 - failed verify-production runs: 7
-- ops findings now: 3
-  - [red] loop-broken: agent-design.yml is broken
-  - [amber] claude-quota: Claude weekly quota 93% used
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 2.0% -> 3.5%
+- ops findings now: 2
+  - [amber] claude-quota: Claude weekly quota 95% used
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.9% -> 3.5%
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 2, MET 20, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIAL 5, PENDING 18
+counts: HIT 2, INCONCLUSIVE 2, MET 21, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIAL 5, PENDING 19
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -104,6 +103,8 @@ counts: HIT 2, INCONCLUSIVE 2, MET 20, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIA
 - #1969: PENDING — pending — scoreable from 2027-01-19; likely unscoreable at this traffic
 - #2050: MET — MET
 - #2051: MET — MET
+- #2099: MET — MET
+- #2163: PENDING — pending — scoreable from 2027-01-24
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 

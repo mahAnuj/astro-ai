@@ -3,31 +3,31 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-24",
-    "2026-12-21"
+    "2026-11-25",
+    "2026-12-22"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 452,
-  "total_events": 5810,
-  "query_share_pct": 7.8,
-  "rows_events": 452,
+  "events_with_query": 472,
+  "total_events": 5883,
+  "query_share_pct": 8.0,
+  "rows_events": 472,
   "coverage_pct": 100,
-  "row_count": 149,
+  "row_count": 155,
   "truncated": false,
   "other_row_data_loss": false,
-  "shape_count": 22,
-  "headline": "452 of 5810 events (7.8%) carry a query string in page_location; watched params city=31, email=1, token=0, q=137",
+  "shape_count": 23,
+  "headline": "472 of 5883 events (8.0%) carry a query string in page_location; watched params city=31, email=1, token=0, q=142",
   "watch": {
     "q": {
-      "events": 137,
+      "events": 142,
       "shapes": 1,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 137
+          "events": 142
         }
       ]
     },
@@ -69,12 +69,12 @@
   "by_param": [
     {
       "param": "c",
-      "events": 323,
+      "events": 326,
       "shapes": 2
     },
     {
       "param": "q",
-      "events": 137,
+      "events": 142,
       "shapes": 1
     },
     {
@@ -88,14 +88,29 @@
       "shapes": 3
     },
     {
+      "param": "push_animated",
+      "events": 24,
+      "shapes": 3
+    },
+    {
+      "param": "show_loading",
+      "events": 24,
+      "shapes": 3
+    },
+    {
+      "param": "theme",
+      "events": 24,
+      "shapes": 3
+    },
+    {
+      "param": "webview_progress_bar",
+      "events": 24,
+      "shapes": 3
+    },
+    {
       "param": "googsrc",
       "events": 20,
       "shapes": 5
-    },
-    {
-      "param": "hl",
-      "events": 15,
-      "shapes": 4
     },
     {
       "param": "utm_source",
@@ -103,32 +118,32 @@
       "shapes": 3
     },
     {
-      "param": "push_animated",
-      "events": 6,
-      "shapes": 2
-    },
-    {
-      "param": "show_loading",
-      "events": 6,
-      "shapes": 2
-    },
-    {
-      "param": "theme",
-      "events": 6,
-      "shapes": 2
-    },
-    {
-      "param": "webview_progress_bar",
-      "events": 6,
-      "shapes": 2
+      "param": "hl",
+      "events": 11,
+      "shapes": 3
     },
     {
       "param": "f_link_type",
+      "events": 9,
+      "shapes": 2
+    },
+    {
+      "param": "flow_extra",
+      "events": 9,
+      "shapes": 2
+    },
+    {
+      "param": "_x_tr_hl",
       "events": 3,
       "shapes": 1
     },
     {
-      "param": "flow_extra",
+      "param": "_x_tr_sl",
+      "events": 3,
+      "shapes": 1
+    },
+    {
+      "param": "_x_tr_tl",
       "events": 3,
       "shapes": 1
     },
@@ -174,7 +189,7 @@
       "params": [
         "c"
       ],
-      "events": 186,
+      "events": 184,
       "locations": 8
     },
     {
@@ -183,8 +198,8 @@
         "c",
         "q"
       ],
-      "events": 137,
-      "locations": 103
+      "events": 142,
+      "locations": 106
     },
     {
       "path": "/",
@@ -203,6 +218,17 @@
       "locations": 16
     },
     {
+      "path": "/learn/7th-lord-placement-marriage-guide",
+      "params": [
+        "push_animated",
+        "show_loading",
+        "theme",
+        "webview_progress_bar"
+      ],
+      "events": 15,
+      "locations": 3
+    },
+    {
       "path": "/learn/gochar-2027-planetary-transits",
       "params": [
         "utm_source"
@@ -216,6 +242,19 @@
         "googsrc"
       ],
       "events": 7,
+      "locations": 1
+    },
+    {
+      "path": "/learn/kundali-matching-ashtakoot-guna-milan",
+      "params": [
+        "f_link_type",
+        "flow_extra",
+        "push_animated",
+        "show_loading",
+        "theme",
+        "webview_progress_bar"
+      ],
+      "events": 6,
       "locations": 1
     },
     {
@@ -243,14 +282,6 @@
       "locations": 1
     },
     {
-      "path": "/learn/kundali-matching-ashtakoot-guna-milan",
-      "params": [
-        "hl"
-      ],
-      "events": 4,
-      "locations": 1
-    },
-    {
       "path": "/learn/manglik-dosh",
       "params": [
         "utm_source"
@@ -269,10 +300,9 @@
     {
       "path": "/learn/7th-lord-placement-marriage-guide",
       "params": [
-        "push_animated",
-        "show_loading",
-        "theme",
-        "webview_progress_bar"
+        "_x_tr_hl",
+        "_x_tr_sl",
+        "_x_tr_tl"
       ],
       "events": 3,
       "locations": 1

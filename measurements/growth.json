@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-24T21:01:19Z",
+ "generated_at": "2026-12-25T03:45:59Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-25",
  "today": {
-  "growth": 1,
-  "other": 0,
+  "growth": 3,
+  "other": 1,
   "exempt": 0,
-  "share": 1.0
+  "share": 0.75
  },
  "this_week": {
-  "growth": 38,
-  "other": 10,
+  "growth": 40,
+  "other": 11,
   "exempt": 0,
-  "share": 0.792
+  "share": 0.784
  },
  "this_month": {
-  "growth": 117,
-  "other": 129,
+  "growth": 119,
+  "other": 130,
   "exempt": 19,
-  "share": 0.476
+  "share": 0.478
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
   {
    "date": "2026-12-12",
@@ -116,28 +116,59 @@
   },
   {
    "date": "2026-12-25",
-   "growth": 1,
-   "other": 0,
+   "growth": 3,
+   "other": 1,
    "exempt": 0,
-   "share": 1.0
+   "share": 0.75
   }
  ],
  "cycles": [
+  {
+   "run": 51712893862,
+   "started": "2026-12-25T02:55:02Z",
+   "issue": 2170,
+   "title": "QA follow-up: outside_guard hides a heredoc fed to node, perl, source or eval (PR #2168)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2181,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51685425425,
+   "started": "2026-12-24T23:21:01Z",
+   "issue": 2176,
+   "title": "seo: /learn/sade-sati/ answers none of the 'start and end date by Moon sign' queries (slice of #267)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2177,
+   "agents": null
+  },
+  {
+   "run": 51669184515,
+   "started": "2026-12-24T21:21:39Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2174,
+   "agents": {
+    "qa": 1
+   }
+  },
   {
    "run": 51660641973,
    "started": "2026-12-24T20:21:23Z",
    "issue": 2048,
    "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2174,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 51635584151,
@@ -541,45 +572,6 @@
    "outcome": "shipped",
    "pr": 2061,
    "agents": null
-  },
-  {
-   "run": 50795202097,
-   "started": "2026-12-21T11:56:19Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2058,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 50778267219,
-   "started": "2026-12-21T10:15:25Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2058,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "dev-lead": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 50757718664,
-   "started": "2026-12-21T08:11:36Z",
-   "issue": 1978,
-   "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2054,
-   "agents": null
   }
  ],
  "goals": {
@@ -966,28 +958,28 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 610,
-  "gsc_impressions_28d": 49089,
-  "ga4_users_28d": 1173,
-  "ga4_new_users_28d": 1118,
-  "ga4_sessions_28d": 1317,
+  "gsc_clicks_28d": 612,
+  "gsc_impressions_28d": 49703,
+  "ga4_users_28d": 1196,
+  "ga4_new_users_28d": 1141,
+  "ga4_sessions_28d": 1337,
   "objective_top5": 0,
-  "growth_share_today": 1.0,
-  "growth_share_week": 0.792,
-  "growth_share_month": 0.476
+  "growth_share_today": 0.75,
+  "growth_share_week": 0.784,
+  "growth_share_month": 0.478
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-25",
    "progress": 1.0,
-   "detail": "1 of 1 cycles on growth, target 60%",
+   "detail": "3 of 4 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W52",
-   "progress": 0.606,
+   "progress": 0.619,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -998,7 +990,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.792,
+     "current": 0.784,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1013,8 +1005,8 @@
       1636,
       1978
      ],
-     "current": 610,
-     "progress": 0.032,
+     "current": 612,
+     "progress": 0.097,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -1029,7 +1021,7 @@
       1978,
       1979
      ],
-     "current": 49089,
+     "current": 49703,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -1044,7 +1036,7 @@
       1978,
       1979
      ],
-     "current": 1118,
+     "current": 1141,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     },
@@ -1082,7 +1074,7 @@
       1635,
       1600
      ],
-     "current": 610,
+     "current": 612,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -1098,7 +1090,7 @@
       1714,
       1065
      ],
-     "current": 49089,
+     "current": 49703,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -1113,7 +1105,7 @@
       1638,
       1107
      ],
-     "current": 1118,
+     "current": 1141,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     },
@@ -1167,7 +1159,7 @@
       1071,
       1072
      ],
-     "current": 610,
+     "current": 612,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -1179,7 +1171,7 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 1118,
+     "current": 1141,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     }
@@ -1193,53 +1185,53 @@
    "queries": [
     {
      "query": "rashifal",
-     "impressions": 1450,
-     "position": 25.7
+     "impressions": 1603,
+     "position": 25.5
     },
     {
      "query": "aaj ka rashifal",
-     "impressions": 553,
-     "position": 35.9
+     "impressions": 664,
+     "position": 36.0
     },
     {
      "query": "jupiter in 10th house",
-     "impressions": 314,
-     "position": 8.2
-    },
-    {
-     "query": "today rashifal",
-     "impressions": 260,
-     "position": 31.7
-    },
-    {
-     "query": "rashifal today",
-     "impressions": 218,
-     "position": 27.2
-    },
-    {
-     "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 176,
-     "position": 35.4
-    },
-    {
-     "query": "rahu mahadasha ketu antardasha",
-     "impressions": 159,
-     "position": 7.7
-    },
-    {
-     "query": "7th house lord saturn in 12th house spouse",
-     "impressions": 137,
-     "position": 8.5
-    },
-    {
-     "query": "guru in 10th house",
-     "impressions": 107,
+     "impressions": 286,
      "position": 8.1
     },
     {
+     "query": "today rashifal",
+     "impressions": 285,
+     "position": 31.5
+    },
+    {
+     "query": "rashifal today",
+     "impressions": 247,
+     "position": 27.0
+    },
+    {
+     "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
+     "impressions": 195,
+     "position": 34.9
+    },
+    {
+     "query": "rahu mahadasha ketu antardasha",
+     "impressions": 168,
+     "position": 7.5
+    },
+    {
+     "query": "7th house lord saturn in 12th house spouse",
+     "impressions": 148,
+     "position": 8.5
+    },
+    {
      "query": "\u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 102,
-     "position": 35.6
+     "impressions": 114,
+     "position": 34.6
+    },
+    {
+     "query": "7th lord",
+     "impressions": 105,
+     "position": 8.4
     }
    ],
    "goals": []
@@ -1259,6 +1251,8 @@
   2048,
   2069,
   2070,
-  2074
+  2074,
+  2176,
+  2179
  ]
 }

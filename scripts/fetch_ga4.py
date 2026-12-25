@@ -142,10 +142,10 @@ window says how much of Direct is automated; only two say whether its GROWTH is.
 #1066 (city) and #1093 (email, token) fixed leaks into GA4's `page_location` by stripping
 those parameters client-side (`static/analytics.js` PII_PARAMS), and each issue's check is
 "does a `page_location` carrying the parameter still arrive". Nothing here could answer
-that. `--page-locations` asks two requests: (A) `pageLocation` x `eventCount` filtered to
-locations CONTAINING "?", with the TOTAL aggregation, and (B) the unfiltered `eventCount`
-total as the denominator. Either failing fails the run, with no partial file: a silent zero
-would read as "no leak". These are EVENTS, not pageviews -- a page_view, a scroll and a
+that. `--page-locations` asks three requests: (A) `pageLocation` x `eventCount` filtered to
+locations CONTAINING "?", with the TOTAL aggregation, (B) the unfiltered `eventCount`
+total as the denominator, and (C) the same filter as (A) split by `date` (#2179). Any one
+failing fails the run, with no partial file: a silent zero would read as "no leak". These are EVENTS, not pageviews -- a page_view, a scroll and a
 cta_click on one URL are three.
 
 THE RAW LOCATION NEVER LEAVES `fold_location`. Output goes to /tmp and may be posted into
@@ -160,6 +160,17 @@ read ~1% and look like a failed fetch.
 
 A zero proves the fix only when the window starts after the fix's deploy date (this file
 does not know those dates), and GA4 can threshold low-volume rows, so a zero can understate.
+
+`by_day` (#2179) answers the same question for a fix deployed MID-window: one row per ISO date
+in [start, end], zero-filled, `{date, q, city, email, token}` = events that day whose location
+carried that parameter NAME (a `q&city` location counts for both), so #1771 and #1912 can be
+scored from their own deploy date instead of a 28-day window that mixes before and after. It
+is a third request on purpose, not a date added to (A): (A)'s `row_count`, `truncated`,
+`coverage_pct` and `locations` keep their meaning, and a date split cannot push (A) over the
+row cap. The raw location goes through `fold_location` here too. `by_day_complete` is False,
+and `by_day_note` says "lower bound", when (C) was truncated, hid rows in (other) or returned
+a date outside the window; a day may then be undercounted. When (A) and (C) are both
+complete, summing a parameter over `by_day` equals `watch[p]["events"]`.
 
 WIRED INTO CI: `agent-measure.yml` runs
 `--days 28 --page-locations > /tmp/ga4-page-locations.json` (wired in #1448; the export
@@ -1117,6 +1128,38 @@ def _by_param(shapes: list[dict]) -> list[dict]:
     return sorted(seen.values(), key=lambda t: (-t["events"], t["param"]))
 
 
+def _by_day(rows: list[dict], start: str, end: str) -> tuple[list[dict], bool]:
+    """Per day, the events whose location carried each watched parameter (#2179).
+
+    `rows` are the (date x pageLocation) rows. Each goes through `fold_location`, so the raw
+    location never leaves it. A row counts for EVERY watched name in its shape (`q&city` adds
+    to both), by tuple membership: a substring test would count `qq` for `q`. Every date in
+    [start, end] is present and zero-filled, so a day GA4 left out reads as 0, never as
+    missing. A date that is not a YYYYMMDD inside the window cannot be placed: the row is
+    skipped and the second value is False, because dropping it silently would understate.
+    """
+    d = datetime.strptime(start, "%Y-%m-%d").date()
+    last = datetime.strptime(end, "%Y-%m-%d").date()
+    days: dict[str, dict] = {}
+    while d <= last:
+        days[d.isoformat()] = {"date": d.isoformat(), **{p: 0 for p in PII_PARAMS}}
+        d += timedelta(days=1)
+    placed = True
+    for r in rows:
+        raw = r["dimensionValues"][0]["value"]
+        # GA4 sends YYYYMMDD; anything else (even an ISO date) is not the format asked for.
+        iso = f"{raw[0:4]}-{raw[4:6]}-{raw[6:8]}" if len(raw) == 8 else None
+        if iso not in days:
+            placed = False
+            continue
+        _, names = fold_location(r["dimensionValues"][1]["value"])
+        events = int(float(r["metricValues"][0]["value"]))
+        for p in PII_PARAMS:
+            if p in names:
+                days[iso][p] += events
+    return list(days.values()), placed
+
+
 def location_headline(total: int, with_query: int | None, rows_events: int,
                       share: float | None, watch: dict, has_rows: bool,
                       lower_bound: tuple[str, ...] = ()) -> str:
@@ -1171,6 +1214,19 @@ def page_locations(args, start: str, end: str, bearer: str) -> int:
     }, bearer)
     # No dimensions = the property's event total, the figure query_share_pct is against.
     all_events = post(url, {"dateRanges": ranges, "metrics": [{"name": "eventCount"}]}, bearer)
+    # (C) The same filter split by date, for `by_day` (#2179). A third request rather than a
+    # date on (A): (A)'s row_count, truncated and locations stay what they were, and a date
+    # split can never push (A) over the row cap.
+    daily_data = post(url, {
+        "dateRanges": ranges,
+        "dimensions": [{"name": "date"}, {"name": "pageLocation"}],
+        "metrics": [{"name": "eventCount"}],
+        "dimensionFilter": {"filter": {
+            "fieldName": "pageLocation",
+            "stringFilter": {"matchType": "CONTAINS", "value": "?"}}},
+        "orderBys": [{"metric": {"metricName": "eventCount"}, "desc": True}],
+        "limit": PAGE_LOCATION_LIMIT,
+    }, bearer)
 
     raw_rows = data.get("rows") or []
     row_count = data.get("rowCount", len(raw_rows))
@@ -1209,6 +1265,11 @@ def page_locations(args, start: str, end: str, bearer: str) -> int:
         lower_bound.append(f"fetched rows cover {coverage}% of the events with a query string")
 
     watch = _watch(shapes)
+    daily_rows = daily_data.get("rows") or []
+    daily_truncated = len(daily_rows) < daily_data.get("rowCount", len(daily_rows))
+    daily_loss = bool((daily_data.get("metadata") or {}).get("dataLossFromOtherRow", False))
+    by_day, all_placed = _by_day(daily_rows, start, end)
+    by_day_complete = not daily_truncated and not daily_loss and all_placed
     parts = ["these are EVENTS, not pageviews: a page_view, a scroll and a click on one URL "
              "count three times"]
     if coverage is not None and rows_events < with_query:
@@ -1237,6 +1298,11 @@ def page_locations(args, start: str, end: str, bearer: str) -> int:
                       "after that fix's deploy date, and GA4 can threshold low-volume rows, "
                       "so a zero can understate",
         "by_param": _by_param(shapes),
+        "by_day": by_day, "by_day_complete": by_day_complete,
+        "by_day_note": ("events per day whose location carried the parameter, so a fix can be "
+                        "scored from its own deploy date" if by_day_complete else
+                        "LOWER BOUND: the per-day request was truncated, hid rows in (other) "
+                        "or returned a date outside the window; a day may be undercounted"),
         "rows": shapes[:PAGE_LOCATION_ROWS_SHOWN],
         "rows_omitted": max(len(shapes) - PAGE_LOCATION_ROWS_SHOWN, 0),
         "coverage_note": "; ".join(parts),
