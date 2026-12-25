@@ -181,8 +181,8 @@ _SATURDAY = ("The Ekadashi also begins on Saturday, late in the evening, after s
 # The Shukla "same name under both counts" paragraph, Devshayani's wording with Margashirsha (true for a
 # waxing-fortnight day: both counts name the waxing fortnight with the same month).
 _CONVENTION = ("This site’s calendar follows the amanta month, which opens at the new moon. Some books count the "
-               "month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. The "
-               "waxing fortnight carries the same month name under both counts, so Margashirsha Shukla Ekadashi is "
+               "month the other way, purnimanta, in which a month ends with the end of the waxing fortnight. On this "
+               "site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Margashirsha Shukla Ekadashi is "
                "the same day under either; this page follows the amanta count.")
 _WINDOW_SENTENCE = ("reads the Ekadashi as beginning late in the evening on Saturday and ending in the evening on "
                     "Sunday, after sunset.")

@@ -162,7 +162,7 @@ MUTATIONS = [
      _SPLITT),
     ("#1749 akshaya-tritiya: the convention sentence claims the two counts name different months",
      _T,
-     "The waxing fortnight carries the same month name under both counts;",
+     "On this site&rsquo;s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts;",
      "The two counts name different months;",
      _PAGE),
     ("#1749 akshaya-tritiya: the gloss becomes a promise that nothing diminishes",

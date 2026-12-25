@@ -1365,9 +1365,10 @@ def test_kc_the_corpus_has_no_source_for_the_festival_so_the_page_cites_drik_for
     # "Kartika" is on exactly ONE line (L3111, three mentions in the Chaturmas row: a Raman marriage and house-building month
     # list), never for this day.
     assert len(re.findall(r"\bkartika\b", whole)) == 3 and len([ln for ln in whole.splitlines() if re.search(r"\bkartika\b", ln)]) == 1
-    # "Purnimanta" is in the corpus only in an editorial heading (L2406), never in a quoted source: the page attributes it to Drik.
+    # "Purnimanta" is in the corpus only in an editorial heading (L2406), an audit row (L2955) and the #2133 derived addendum (L3568+),
+    # never in a quoted source: the page attributes it to Drik.
     ref = (_KNOWLEDGE / "vedic_reference.md").read_text(encoding="utf-8")
-    assert len(re.findall(r"\bpurnimanta\b", whole)) == 2 and "**Purnimanta vs amanta is a real, sourced fork**" in ref
+    assert len(re.findall(r"\bpurnimanta\b", whole)) == 3 and "**Purnimanta vs amanta is a real, sourced fork**" in ref
     # Table 3 (the Tritiya and Chaturthi rows), the sunrise rule and the 12 degree definition are in the corpus.
     assert "| 3rd | 18th | Tritiya / Tadiya | Mars |" in ref
     assert "| 4th | 19th | Chaturthi / Chaviti / Chauth | Mercury |" in ref

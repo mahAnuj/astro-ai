@@ -86,7 +86,7 @@ S9B = "The Chaturdashi also runs on into the small hours of Wednesday, before su
 S11A = "This site’s calendar follows the amanta month, which opens at the new moon."
 S11B = ("Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing "
         "fortnight.")
-S11C = ("The waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla Chaturdashi is the same "
+S11C = ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla Chaturdashi is the same "
         "day under either; this page follows the amanta count.")
 C_A = ("It does not give a clock time or a time window for any rite, and it does not say what the day is good for or "
        "what keeping it achieves.")
@@ -791,7 +791,7 @@ def test_ac_faqs_state_the_date_the_sunrise_answer_and_what_the_page_does_not_gi
     # same-day-under-both-counts sentence.
     assert q1["a"].startswith(f"Anant Chaturdashi 2027 is on {_day(_ac())}, as listed by Drik Panchang for New Delhi, against "
                               "Bhadrapada Shukla Chaturdashi. Drik Panchang also lists Ganesh Visarjan on this day.")
-    assert ("This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the "
+    assert ("This site's calendar follows the amanta count; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the "
             "purnimanta count, so the day is the same under both.") in q1["a"]
     # 2: the rule, the window words, the sunrise tithis, exactly one sunrise, the same Tuesday, no rule claimed for Drik.
     start, end = _ac_bounds()

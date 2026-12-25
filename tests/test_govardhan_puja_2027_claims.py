@@ -47,7 +47,7 @@ hits in knowledge/*.md are 0 for Govardhan, Annakut, Bali, Gujarat, Braj and Kar
 line (L2129); "Kartika" is on ONE line (L3111, a Raman month list); "Indra" is on 12 lines (nakshatra and graha deities,
 grahas.md L121-122 and vedic_reference.md), none about this festival.
 
-[UNSOURCED-derived]: M1E ("The waxing fortnight carries the same month name under both counts, so Kartika Shukla Pratipada is the
+[UNSOURCED-derived]: M1E ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Kartika Shukla Pratipada is the
 same tithi under either.") is DERIVED from Drik's own two month listings for the 30th and 31st (Kartika in both) and from the
 corpus's two reckonings; no corpus line states the purnimanta naming rule, so the sentence is the site's own and the template's
 audit comment says so. The page NEVER prints Ashwina (Friday's amanta month) and never says which reckoning to follow (none is
@@ -113,7 +113,7 @@ M1B = ("In the amanta reckoning a month begins just after the New Moon; in the o
        "and Drik Panchang calls purnimanta, a month ends with the Shukla fortnight, at the Full Moon.")
 M1C = "Drik Panchang names the month of this day Kartika in both the purnimanta and the amanta reckoning."
 M1D = "These are Drik Panchang’s names, not a classical statement."
-M1E = ("The waxing fortnight carries the same month name under both counts, so Kartika Shukla Pratipada is the same tithi under "
+M1E = ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Kartika Shukla Pratipada is the same tithi under "
        "either.")
 N1 = "This page reads New Delhi only; for another city, use the Panchang."
 C1 = "It does not explain what the festival is, what is done on it, or how it relates to the days around it."
@@ -1162,7 +1162,7 @@ def test_gv_the_month_names_are_drik_s_and_the_derived_same_tithi_sentence_is_st
     # Drik's two Kartika listings for the day and the corpus's two reckonings. The template's audit comment says so; the page does
     # not claim it is classical, never prints Ashwina (Friday's amanta month, a different day) and never says which reckoning to
     # follow (no choice exists, so no sentence asks for one).
-    assert M1E == ("The waxing fortnight carries the same month name under both counts, so Kartika Shukla Pratipada is the same "
+    assert M1E == ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Kartika Shukla Pratipada is the same "
                    "tithi under either.")
     assert "classical" not in M1E and "Drik" not in M1E and "follow" not in text and "which reckoning" not in text
     src = " ".join(_template_source().split())
@@ -1553,8 +1553,9 @@ def test_gv_the_corpus_has_no_source_for_the_festival_so_the_page_cites_drik_for
                    for n, ln in enumerate(p.read_text(encoding="utf-8").splitlines(), 1) if re.search(r"\bindra\b", ln, re.I)]
     assert len(indra_lines) == 12 and [(a, b) for a, b, _c in indra_lines][:2] == [("grahas.md", 121), ("grahas.md", 122)]
     assert not [x for x in indra_lines if re.search(r"govardhan|rain|hill|braj|krishna|festival|puja", x[2])]
-    # "Purnimanta" is in the corpus only in an editorial heading (L2406) and an audit row (L2955), never in a quoted source.
-    assert len(re.findall(r"\bpurnimanta\b", whole)) == 2 and "**Purnimanta vs amanta is a real, sourced fork**" in ref
+    # "Purnimanta" is in the corpus only in an editorial heading (L2406), an audit row (L2955) and the #2133 derived addendum (L3568+,
+    # not a quoted source), never in a quoted source.
+    assert len(re.findall(r"\bpurnimanta\b", whole)) == 3 and "**Purnimanta vs amanta is a real, sourced fork**" in ref
     # Table 3 (the Pratipada and Amavasya rows), the sunrise rule, the 12 degree definition and the amanta naming.
     assert "| 1st | 16th | Pratipat / Pratipada / Padyami | Sun |" in ref and "| — | 30th | Amavasya (New Moon) | Rahu |" in ref
     assert "Look at the sunrise to determine a Tithi." in ref and "a Tithi may span 2 civil days" in ref

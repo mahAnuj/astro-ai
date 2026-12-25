@@ -84,7 +84,7 @@ S10 = "Drik Panchang also lists Ganesh Chaturthi on Saturday, 4 September 2027."
 S11A = "This site’s calendar follows the amanta month, which opens at the new moon."
 S11B = ("Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing "
         "fortnight.")
-S11C = ("The waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla Panchami is the same "
+S11C = ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla Panchami is the same "
         "day under either; this page follows the amanta count.")
 C_A = ("It does not give a clock time or a time window for any rite, and it does not say what the day is good for or "
        "what keeping it achieves.")
@@ -795,7 +795,7 @@ def test_rp_faqs_state_the_date_the_sunday_answer_and_what_the_page_does_not_giv
     assert q1["a"].startswith(f"Rishi Panchami 2027 is on {_day(_rp())}, as listed by Drik Panchang for New Delhi, against "
                               "Bhadrapada Shukla Panchami. Drik Panchang lists it on this day and does not list it on the "
                               "Sunday.")
-    assert ("This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the "
+    assert ("This site's calendar follows the amanta count; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the "
             "purnimanta count, so the day is the same under both.") in q1["a"]
     # 2: Drik's date, the window words, the sunrise tithis, exactly one sunrise, no rule claimed, Drik's rule not asserted.
     start, end = _rp_bounds()

@@ -60,7 +60,7 @@ _ROUNDING = "another almanac may differ by a few minutes."
 _STORY_S = "It tells no story of the day."
 _GJ_IN_SENT = ("For the Ekadashi of Margashirsha&rsquo;s bright fortnight, read "
                "<a href=\"/learn/gita-jayanti-2026/\">Gita Jayanti 2026</a>.")
-_CONVENTION_LAST = ("The waxing fortnight carries the same month name under both counts, so Margashirsha Shukla "
+_CONVENTION_LAST = ("On this site&rsquo;s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Margashirsha Shukla "
                     "Ekadashi is the same day under either; this page follows the amanta count.")
 _DRIK_MONTH = ("<p>Drik Panchang prints the day against Margashirsha, Shukla Ekadashi, under the names Gita Jayanti "
                "and Mokshada Ekadashi.</p>\n\n")
@@ -336,7 +336,7 @@ MUTATIONS = [
     ("#1749 gita-jayanti: the convention paragraph gains a second month name",
      _T,
      _CONVENTION_LAST,
-     "The waxing fortnight carries the same month name under both counts, so Margashirsha Shukla Ekadashi is the same day under either, though some call it Pausha; this page follows the amanta count.",
+     "On this site&rsquo;s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Margashirsha Shukla Ekadashi is the same day under either, though some call it Pausha; this page follows the amanta count.",
      _CONV),
     ("#1749 gita-jayanti: the convention paragraph prints Agrahayana",
      _T,
