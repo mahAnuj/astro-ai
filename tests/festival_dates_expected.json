@@ -294,8 +294,9 @@
     "tulsi-vivah": {
       "name_en": "Tulsi Vivah",
       "rule": "Kartika Shukla Ekadashi/Dwadashi",
-      "observance_window": "pradosh",
+      "observance_window": "sunrise",
       "tithi_based": true,
+      "note": "Re-read 2026-12-25 (#2048 slice 36), data only: the Drik Panchang New Delhi month page for November 2027 (geoname-id 1261481) prints 'Tulasi Vivah, November 11, 2027 (Thursday), Kartika, Shukla Dwadashi'; the 11 Nov 2027 day page gives sunrise 06:40 AM with Shukla Dwadashi ending 10:07 AM. This site's ephemeris (chart._tithi_at, IST) has Dwadashi from Wed 10 Nov 09:11 to Thu 11 Nov 10:07, running at Thursday's sunrise; at Thursday's sunset the tithi is already Trayodashi, so the old 'pradosh' window contradicted the date and is now 'sunrise'.",
       "dates": {"2026": "2026-11-21", "2027": "2027-11-11", "2028": "2028-10-29"}
     },
     "kartika-purnima": {

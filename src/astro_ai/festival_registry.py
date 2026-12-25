@@ -1207,30 +1207,40 @@ _DECLARED: tuple[Festival, ...] = (
         ),
         observance="We cite no source for how this day is observed, so this card does not say.",
     ),
+    # Re-read 2026-12-25 (#2048 slice 36), data only: Drik Panchang, New Delhi,
+    # month page `https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=11`
+    # prints "Tulasi Vivah, November 11, 2027 (Thursday), Kartika, Shukla Dwadashi";
+    # day page `https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=11/11/2027`
+    # gives sunrise 06:40 AM with Shukla Dwadashi ending 10:07 AM. This site's
+    # ephemeris (chart._tithi_at, New Delhi, IST): Dwadashi runs Wed 10 Nov 09:11 to
+    # Thu 11 Nov 10:07, so it is running at Thursday's sunrise and at neither
+    # Wednesday's (Ekadashi) nor Friday's (Trayodashi). The old observance_window
+    # was "pradosh", which contradicts the date: at Thursday's sunset (17:29) the
+    # tithi is already Trayodashi. It is now "sunrise", the rule that reproduces
+    # the Drik date. The shaligram, kanyadaan, sugarcane-mandap and "first wedding
+    # of the season" copy had 0 hits in the 11 knowledge/*.md files (data/ books
+    # absent on that runner), so the card gives no custom. See
+    # docs/decisions/2026-12-25-2048-tulsi-vivah-2027.md. 2028-10-29 has Dwadashi
+    # at two sunrises and 2026 has Ekadashi kshaya, so no copy here says how many
+    # sunrises fall inside the tithi.
     Festival(
         slug="tulsi-vivah",
         name_en="Tulsi Vivah",
         name_hi="तुलसी विवाह",
-        note_en="Ceremonial marriage of Tulsi to Vishnu — marks the start of the Hindu wedding season.",
-        note_hi="तुलसी का विष्णु से प्रतीकात्मक विवाह — हिन्दू विवाह ऋतु का शुभारम्भ।",
+        note_en="Listed by Drik Panchang (New Delhi): the Dwadashi (12th) tithi of the Shukla paksha.",
+        note_hi="दृक पंचांग (नई दिल्ली) में सूचीबद्ध — शुक्ल पक्ष की द्वादशी तिथि।",
         dates={2026: "2026-11-21", 2027: "2027-11-11", 2028: "2028-10-29"},
         rule="Kartika Shukla Ekadashi/Dwadashi",
-        observance_window="pradosh",
+        observance_window="sunrise",
         significance=(
-            "Tulsi Vivah is the ceremonial marriage of the tulsi plant to Vishnu in his shaligram "
-            "form, kept on the eleventh or twelfth tithi of Kartika's bright fortnight, just after "
-            "Devuthani Ekadashi when Vishnu is held to wake from the four months of Chaturmas. "
-            "Because auspicious ceremonies pause through those months, this wedding is the first of "
-            "the season and formally reopens the Hindu marriage calendar. Households without a "
-            "daughter traditionally take on the merit of kanyadaan by performing it."
+            "Dwadashi is the twelfth tithi of the waxing Shukla paksha, the 12th of the 30 tithis "
+            "when a lunar month is numbered from the waxing fortnight, and the tithi after Ekadashi. A tithi can begin "
+            "partway through one civil day and end partway through the next, so the day listed "
+            "here and the day on which the tithi is running at sunrise need not be the same. "
+            "We cite no source for the customs of this day, so "
+            "this card gives none."
         ),
-        observance=(
-            "The tulsi pot is cleaned, given a small mandap of sugarcane, draped in a red chunri "
-            "with bangles, and married to a shaligram or a Krishna murti at pradosh with the full "
-            "wedding sequence — mangalashtak, the thread, the seven steps. Amla, tamarind and the "
-            "season's fruit are offered. Many keep the Ekadashi fast the day before. Prasad is "
-            "distributed as at any wedding."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     # verified 2026-11-21 · Drik Panchang, New Delhi — year page and monthly page
     # agree on all three dates (Kartika Shukla Purnima); independent Swiss Ephemeris

@@ -3643,7 +3643,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/devuthani-ekadashi-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("devshayani-ekadashi-2027", "chhath-puja-2027", "vivah-muhurat-2027"),
+        related=("devshayani-ekadashi-2027", "chhath-puja-2027", "vivah-muhurat-2027", "tulsi-vivah-2027"),
         faqs=(
             {
                 "q": "When is Devuthani Ekadashi in 2027?",
@@ -3656,6 +3656,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "No clock time and no time window for any rite appear here, and nothing on what the day is good for or on any story of it, since this site holds no source for these. On Chaturmas it says only that this site has not found a rule in the books it holds, and follows the custom that the pause is lifted at Devuthani Ekadashi.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="tulsi-vivah-2027",
+        title="Tulsi Vivah 2027: Date and How the Day Is Reckoned",
+        summary="Tulsi Vivah 2027 is on Thursday, 11 November 2027 (Drik Panchang, New Delhi), Kartika Shukla Dwadashi. This page states the date, how it is reckoned, and which day the Dwadashi belongs to when it spans two, with no clock time and no window for any rite.",
+        seo_title="Tulsi Vivah 2027: Date, 11 November",
+        seo_description="Tulsi Vivah 2027 is on Thursday, 11 November (Drik Panchang, New Delhi), Kartika Shukla Dwadashi. How the date is reckoned, and which day it is.",
+        category="Life Questions",
+        hero_image="/static/learn/tulsi-vivah-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("devuthani-ekadashi-2027", "vivah-muhurat-2027", "devshayani-ekadashi-2027"),
+        faqs=(
+            {
+                "q": "When is Tulsi Vivah in 2027?",
+                "a": "Tulsi Vivah 2027 is on Thursday, 11 November 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Kartika, Shukla Dwadashi, and this site's own sunrise rule gives the same Thursday.",
+            },
+            {
+                "q": "Which day is the Dwadashi day in 2027, Wednesday or Thursday?",
+                "a": "Thursday. By this site's ephemeris the Dwadashi begins on Wednesday morning and ends on Thursday morning (computed here, not taken from Drik Panchang). It is running at Thursday's sunrise, and at neither Wednesday's nor Friday's.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "No clock time and no time window for any rite appear here, and nothing on what the day is good for, on how it is observed or on any story of it, since this site holds no source for these.",
             },
         ),
         llm_summary="",
