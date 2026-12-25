@@ -52,20 +52,33 @@ def _total(n):
     return {"rows": [{"metricValues": [{"value": str(n)}]}], "rowCount": 1}
 
 
-class Fake:
-    """Answers the filtered pageLocation request and the dimensionless total; records bodies."""
+def _day_rows(rows, row_count=None, loss=None):
+    """rows: (YYYYMMDD, page_location, events) -- the date x pageLocation request (#2179)."""
+    out = {"rows": [{"dimensionValues": [{"value": d}, {"value": loc}],
+                     "metricValues": [{"value": str(n)}]} for d, loc, n in rows],
+           "rowCount": len(rows) if row_count is None else row_count}
+    if loss is not None:
+        out["metadata"] = {"dataLossFromOtherRow": loss}
+    return out
 
-    def __init__(self, locations, total, fail_on=None):
+
+class Fake:
+    """Answers the filtered pageLocation request, the dimensionless total and the date x
+    pageLocation request; records bodies."""
+
+    def __init__(self, locations, total, fail_on=None, daily=None):
         self.locations, self.total = locations, total
+        self.daily = _day_rows([]) if daily is None else daily
         self.fail_on = fail_on
         self.bodies = []
 
     def __call__(self, url, body, bearer):
         self.bodies.append(body)
-        is_loc = "dimensions" in body
-        if self.fail_on == ("loc" if is_loc else "total"):
+        names = [d["name"] for d in body.get("dimensions", [])]
+        kind = "daily" if "date" in names else "loc" if names else "total"
+        if self.fail_on == kind:
             raise ga.ApiError(500, "boom")
-        return self.locations if is_loc else self.total
+        return {"daily": self.daily, "loc": self.locations, "total": self.total}[kind]
 
 
 def run(monkeypatch, capsys, fake, *flags):
@@ -78,16 +91,21 @@ def run(monkeypatch, capsys, fake, *flags):
     return rc, json.loads(raw), raw
 
 
-def _go(monkeypatch, capsys, rows, total=1000, totals=None, **kw):
+def _go(monkeypatch, capsys, rows, total=1000, totals=None, daily=None, **kw):
     t = sum(n for _, n in rows) if totals is None else totals
-    fake = Fake(_loc_rows(rows, totals=t, **kw), _total(total))
+    fake = Fake(_loc_rows(rows, totals=t, **kw), _total(total), daily=daily)
     return run(monkeypatch, capsys, fake, "--page-locations"), fake
 
 
-def test_two_requests_with_the_declared_dimension_metric_filter_and_window(monkeypatch, capsys):
+def test_three_requests_with_the_declared_dimension_metric_filter_and_window(monkeypatch, capsys):
     (rc, out, _), fake = _go(monkeypatch, capsys, [(f"{HOST}/panchang?city=Delhi", 5)])
-    assert rc == 0 and len(fake.bodies) == 2
-    loc, total = fake.bodies
+    assert rc == 0 and len(fake.bodies) == 3
+    loc, total, day = fake.bodies
+    # (C) is the same filter, metric, order and cap as (A) with the date added (#2179)
+    assert [d["name"] for d in day["dimensions"]] == ["date", "pageLocation"]
+    for k in ("metrics", "dimensionFilter", "orderBys", "limit"):
+        assert day[k] == loc[k]
+    assert "metricAggregations" not in day
     assert [d["name"] for d in loc["dimensions"]] == ["pageLocation"]
     assert [m["name"] for m in loc["metrics"]] == ["eventCount"]
     assert loc["dimensionFilter"] == {"filter": {
@@ -362,9 +380,10 @@ def test_the_notes_say_events_not_pageviews(monkeypatch, capsys):
     assert "deploy date" in out["watch_note"] and "understate" in out["watch_note"]
 
 
-@pytest.mark.parametrize("fail_on", ["loc", "total"])
-def test_either_request_failing_is_fatal_with_no_partial_file(monkeypatch, capsys, fail_on):
-    fake = Fake(_loc_rows([(f"{HOST}/p?city=X", 3)], totals=3), _total(10), fail_on=fail_on)
+@pytest.mark.parametrize("fail_on", ["loc", "total", "daily"])
+def test_any_request_failing_is_fatal_with_no_partial_file(monkeypatch, capsys, fail_on):
+    fake = Fake(_loc_rows([(f"{HOST}/p?city=X", 3)], totals=3), _total(10), fail_on=fail_on,
+                daily=_day_rows([("20261105", f"{HOST}/p?city=X", 3)]))
     with pytest.raises(ga.ApiError):
         run(monkeypatch, capsys, fake, "--page-locations")
     assert capsys.readouterr().out == ""
@@ -412,3 +431,122 @@ def test_page_locations_off_leaves_the_default_report_untouched(monkeypatch, cap
     _, out, _ = run(monkeypatch, capsys, fake)
     assert "mode" not in out and len(calls) == 2
     assert "pageLocation" not in [d["name"] for d in calls[0]["dimensions"]]
+
+
+# --- #2179: by_day, the same events split by date -----------------------------------------
+
+DAYS = [f"2026-11-{d:02d}" for d in range(1, 22)]      # WIN, both ends inclusive
+
+
+def _by_day(monkeypatch, capsys, daily, rows=None, **kw):
+    rows = rows if rows is not None else [(f"{HOST}/p?city=X", 1)]
+    (_, out, raw), fake = _go(monkeypatch, capsys, rows, daily=daily, **kw)
+    return out, raw, fake
+
+
+def test_by_day_has_every_date_in_the_window_in_order_with_all_four_params(monkeypatch, capsys):
+    out, _, _ = _by_day(monkeypatch, capsys, _day_rows([("20261105", f"{HOST}/p?city=X", 4)]))
+    assert [d["date"] for d in out["by_day"]] == DAYS and len(DAYS) == 21
+    for d in out["by_day"]:
+        assert set(d) == {"date", "q", "city", "email", "token"}
+    assert out["by_day"][4] == {"date": "2026-11-05", "q": 0, "city": 4, "email": 0, "token": 0}
+    # a day GA4 left out is a zero, not a gap
+    assert out["by_day"][0] == {"date": "2026-11-01", "q": 0, "city": 0, "email": 0, "token": 0}
+    assert out["by_day"][-1]["date"] == "2026-11-21"
+
+
+def test_a_param_present_on_only_some_days_lands_on_those_days(monkeypatch, capsys):
+    daily = _day_rows([("20261101", f"{HOST}/a?email=1", 2), ("20261110", f"{HOST}/a?email=2", 3),
+                       ("20261110", f"{HOST}/b?city=X", 7), ("20261121", f"{HOST}/a?q=hi", 1)])
+    out, _, _ = _by_day(monkeypatch, capsys, daily)
+    by = {d["date"]: d for d in out["by_day"]}
+    assert (by["2026-11-01"]["email"], by["2026-11-10"]["email"]) == (2, 3)
+    assert (by["2026-11-10"]["city"], by["2026-11-09"]["city"], by["2026-11-11"]["city"]) == (7, 0, 0)
+    assert by["2026-11-21"]["q"] == 1 and by["2026-11-20"]["q"] == 0
+    assert sum(d["email"] for d in out["by_day"]) == 5
+
+
+def test_a_date_outside_the_window_or_malformed_is_not_counted_and_marks_incomplete(
+        monkeypatch, capsys):
+    for bad in ("20261031", "20261122", "2026-11-05", "garbage"):
+        daily = _day_rows([("20261105", f"{HOST}/p?city=X", 4), (bad, f"{HOST}/p?city=X", 9)])
+        out, _, _ = _by_day(monkeypatch, capsys, daily)
+        assert sum(d["city"] for d in out["by_day"]) == 4, bad
+        assert out["by_day_complete"] is False and "lower bound" in out["by_day_note"].lower()
+        assert bad in ("2026-11-05",) or bad not in json.dumps(out), bad   # never echoed
+
+
+def test_ga4_dates_are_converted_to_iso(monkeypatch, capsys):
+    out, _, _ = _by_day(monkeypatch, capsys, _day_rows([("20261121", f"{HOST}/p?token=t", 2)]))
+    assert out["by_day"][-1] == {"date": "2026-11-21", "q": 0, "city": 0, "email": 0, "token": 2}
+    assert out["by_day_complete"] is True
+
+
+def test_by_day_counts_events_not_rows_and_every_watched_name_in_a_shape(monkeypatch, capsys):
+    daily = _day_rows([("20261105", f"{HOST}/p?q=a&city=b", 5),
+                       ("20261105", f"{HOST}/p?q=other&city=c", 2),
+                       ("20261105", f"{HOST}/p?utm=1", 9),          # not watched: adds nothing
+                       ("20261105", f"{HOST}/p?qq=1", 6),           # a name, not a substring
+                       ("20261105", f"{HOST}/p?e%6Dail=x", 3)])
+    out, _, _ = _by_day(monkeypatch, capsys, daily)
+    assert out["by_day"][4] == {"date": "2026-11-05", "q": 7, "city": 7, "email": 3, "token": 0}
+
+
+def test_by_day_reconciles_with_watch_when_both_requests_are_complete(monkeypatch, capsys):
+    pairs = [("20261102", f"{HOST}/a?city=X&email=a", 4), ("20261103", f"{HOST}/a?city=Y", 6),
+             ("20261103", f"{HOST}/k?token=t", 2), ("20261120", f"{HOST}/ask?q=hi", 1),
+             ("20261120", f"{HOST}/l?utm=1", 8)]
+    rows = {}
+    for _, loc, n in pairs:                      # (A) is the same events without the date
+        rows[loc] = rows.get(loc, 0) + n
+    out, _, _ = _by_day(monkeypatch, capsys, _day_rows(pairs), rows=list(rows.items()))
+    assert out["by_day_complete"] is True
+    for p in ga.PII_PARAMS:
+        assert sum(d[p] for d in out["by_day"]) == out["watch"][p]["events"], p
+    assert out["watch"]["city"]["events"] == 10
+
+
+def test_by_day_leaves_the_existing_fields_exactly_as_they_were(monkeypatch, capsys):
+    rows = [(f"{HOST}/panchang?city=X", 5), (f"{HOST}/panchang?city=Y", 3),
+            (f"{HOST}/panchang?city=Z&utm=1", 2)]
+    daily = _day_rows([("20261105", f"{HOST}/panchang?city=X", 5)], row_count=999, loss=True)
+    out, _, _ = _by_day(monkeypatch, capsys, daily, rows=rows)
+    assert out["rows"] == [{"path": "/panchang", "params": ["city"], "events": 8, "locations": 2},
+                           {"path": "/panchang", "params": ["city", "utm"], "events": 2,
+                            "locations": 1}]
+    assert out["shape_count"] == 2 and out["row_count"] == 3 and out["truncated"] is False
+    assert out["coverage_pct"] == 100 and out["other_row_data_loss"] is False
+    assert out["dimensions"] == ["pageLocation"] and out["rows_events"] == 10
+    assert "lower bound" not in out["headline"] and "TRUNCATED" not in out["coverage_note"]
+
+
+@pytest.mark.parametrize("kw", [{"row_count": 50}, {"loss": True}])
+def test_an_incomplete_daily_request_is_a_lower_bound_never_a_clean_zero(monkeypatch, capsys, kw):
+    daily = _day_rows([("20261105", f"{HOST}/p?city=X", 4)], **kw)
+    out, _, _ = _by_day(monkeypatch, capsys, daily)
+    assert out["by_day_complete"] is False and "lower bound" in out["by_day_note"].lower()
+    assert out["by_day"][4]["city"] == 4 and len(out["by_day"]) == 21
+
+
+def test_an_empty_daily_request_is_complete_and_all_zero(monkeypatch, capsys):
+    out, _, _ = _by_day(monkeypatch, capsys, _day_rows([]))
+    assert out["by_day_complete"] is True and "lower bound" not in out["by_day_note"].lower()
+    assert len(out["by_day"]) == 21
+    assert all(d[p] == 0 for d in out["by_day"] for p in ga.PII_PARAMS)
+
+
+def test_by_day_prints_no_location_value_and_only_counts(monkeypatch, capsys):
+    daily = _day_rows([("20261105", f"{HOST}/panchang?city=Ujjain-Canary&email=victim@example.com", 4),
+                       ("20261106", f"{HOST}/u/victim@example.com/c?token=tok3nSECRET", 3),
+                       ("20261107", f"{HOST}/ask?victim@example.com", 2),
+                       ("20261108", f"{HOST}/x?Ujjain#tok3nSECRETabcdefghijklmnop", 1),
+                       ("20261109", f"{HOST}/pre/victim%2540example.com?c=1", 1),
+                       ("20261110", f"{HOST}/r/SNAPSHOTIDCANARY?utm_source=x", 1)])
+    out, raw, _ = _by_day(monkeypatch, capsys, daily)
+    for c in CANARIES:
+        assert c not in raw
+    assert "example.com" not in raw and "shubhagya.com" not in raw
+    for d in out["by_day"]:
+        assert set(d) == {"date", "q", "city", "email", "token"}
+        assert all(type(d[p]) is int for p in ga.PII_PARAMS)
+    assert out["by_day"][4]["city"] == 4 and out["by_day"][4]["email"] == 4
