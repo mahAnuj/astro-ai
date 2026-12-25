@@ -135,3 +135,101 @@ def test_the_build_step_carries_the_rule():
     build = (ROOT / ".claude/commands/agent-cycle/build.md").read_text()
     step3 = build.split("## Step 3 ")[1].split("## Step 3.6")[0]
     assert "By minute 45, push, open the PR and stop" in step3
+
+
+# --- A QA round has a clock of its own (#2222) ---------------------------------------------------
+# Run 51814695193 (PR #2200): the `qa` agent ran prove_rows.py over 14 files for ~85 minutes, the
+# token died at minute 60, the verdict got HTTP 401 and the run ended green.
+
+def _qa_env(tmp_path):
+    return {bc.QA_LOG: str(tmp_path / "qa-verdicts.log")}
+
+
+def _bash(cmd):
+    return {"tool_name": "Bash", "tool_input": {"command": cmd}}
+
+
+def _qa_clock(tmp_path, minute):
+    """A QA round whose first hook call was at START, asked about at `minute`."""
+    env = _qa_env(tmp_path)
+    marker = tmp_path / "qa-verdicts.log.started"
+    if not marker.exists():
+        assert bc.hook(ENGINEER, env, START) == (0, "")        # the first call starts the clock
+    return env, START + minute * 60
+
+
+@pytest.mark.parametrize("minute,stopped", [(39, False), (40, True), (75, True)])
+def test_a_qa_round_may_not_dispatch_qa_from_minute_40(tmp_path, minute, stopped):
+    env, now = _qa_clock(tmp_path, minute)
+    rc, say = bc.hook(QA, env, now)
+    assert (rc == 2) is stopped
+    assert ("Post the verdict NOW" in say) is stopped and (not stopped or "NOT RUN" in say)
+
+
+@pytest.mark.parametrize("cmd", [
+    f"uv run {SWEEP}",
+    "uv run pytest -q",
+    'until grep -q "^EXIT" /tmp/m.out; do sleep 5; done',
+    "uv run python scripts/prove_rows.py scripts/mutations/a.py scripts/mutations/b.py",
+])
+def test_a_qa_round_runs_nothing_slow_from_minute_40(tmp_path, cmd):
+    env, early = _qa_clock(tmp_path, 39)
+    assert bc.hook(_bash(cmd), env, early) == (0, "")           # before the limit nothing is refused
+    rc, say = bc.hook(_bash(cmd), env, START + 40 * 60)
+    assert rc == 2 and "Post the verdict NOW" in say
+
+
+@pytest.mark.parametrize("cmd", [
+    "scripts/qa_verdict.sh --pr 2200 --sha abc --verdict PASS",
+    "gh pr comment 2200 --body 'QA: PASS'",
+    "git push origin HEAD",
+    "uv run pytest -q tests/test_build_clock.py",
+    "uv run python scripts/prove_rows.py --help",
+])
+def test_a_qa_round_can_still_post_its_verdict_at_minute_55(tmp_path, cmd):
+    env, late = _qa_clock(tmp_path, 55)
+    assert bc.hook(_bash(cmd), env, late) == (0, "")
+
+
+def test_the_qa_clock_starts_once(tmp_path):
+    env = _qa_env(tmp_path)
+    assert bc.qa_minutes(env, START) == (0, bc.QA_LOG)
+    assert bc.qa_minutes(env, START + 600) == (10, bc.QA_LOG)   # the second call reads the first's start
+    assert (tmp_path / "qa-verdicts.log.started").read_text() == str(START)
+
+
+def test_a_marker_a_parallel_hook_has_not_written_yet_is_minute_zero(tmp_path):
+    env = _qa_env(tmp_path)
+    (tmp_path / "qa-verdicts.log.started").write_text("")
+    assert bc.qa_minutes(env, START + 99 * 60) == (0, bc.QA_LOG)
+
+
+def test_a_marker_that_cannot_be_written_never_blocks_the_round(tmp_path):
+    env = {bc.QA_LOG: str(tmp_path / "no-such-dir" / "qa-verdicts.log")}
+    assert bc.qa_minutes(env, START) == (0, "")
+    assert bc.hook(_bash("uv run pytest -q"), env, START + 99 * 60) == (0, "")
+    assert bc.hook(QA, env, START + 99 * 60) == (0, "")
+
+
+def test_a_build_clock_wins_over_the_qa_clock(tmp_path):
+    env = {**_qa_env(tmp_path), bc.ENV: str(START)}
+    assert bc.qa_minutes(env, START) == (0, "")
+    assert "build clock" in bc.status(env, START + 20 * 60)
+    assert not (tmp_path / "qa-verdicts.log.started").exists()
+    assert bc.hook(_bash("uv run python scripts/prove_rows.py scripts/mutations/a.py"), env, START + 99 * 60) == (0, "")
+
+
+def test_the_qa_clock_is_on_the_status_line(tmp_path):
+    env = _qa_env(tmp_path)
+    assert "QA clock: 0 of 40 min" in bc.status(env, START)
+    assert "QA clock: 41 min, past the 40-minute limit" in bc.status(env, START + 41 * 60)
+    assert bc.status({}, START) == ""
+
+
+def test_the_qa_steps_carry_the_clock_rule():
+    qa = (ROOT / ".claude/agents/qa.md").read_text()
+    cycle = (ROOT / ".claude/commands/agent-cycle.md").read_text()
+    step0c = cycle.split("## Step 0c ")[1].split("## Step 0d ")[0]
+    for text in (qa.split("## What makes a FAIL")[0], step0c):
+        assert "40-minute clock, enforced by the hook" in text
+        assert "NOT RUN" in text and "mutants" in text
