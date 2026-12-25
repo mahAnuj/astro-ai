@@ -572,6 +572,24 @@ def find_stalls(hours: float) -> list[dict]:
         pushable = agent_pushable(n)
         if young_held and not green:
             continue
+        # Overtaken, not stalled, for a NON-draft PR too (#2102, #2110; the draft arm
+        # below is #1594). Measured 2026-12-20..23: PR #2032 was CONFLICTING and green,
+        # its issue #2030 CLOSED by merged #2033; it re-fired `no-qa-verdict` and
+        # `steward-ineffective` every run and woke chief on a PR only a human can close.
+        # A note and not a kind, for the reason given at the draft arm (exit 1 runs the
+        # steward). SCOPED to the three arms that name unlabelled work -- no `qa-pass`
+        # or `qa-fail`, so `mergeable-but-open`, `boundary-hold-clearable` and the
+        # `qa-fail-*` kinds are untouched -- and the lookup is made only for a PR that
+        # would otherwise report one of them (CONFLICTING, no checks, or all green), so
+        # a healthy PR costs no `gh` call. A CONFLICTING `qa-pass` PR on a closed issue
+        # therefore still reports. `issue_is_closed` fails toward reporting.
+        if (not pr["isDraft"] and issue is not None
+                and labels.isdisjoint({"qa-pass", "qa-fail"})
+                and (pr.get("mergeable") == "CONFLICTING" or not checks or green)
+                and issue_is_closed(issue)):
+            print(f"  (PR #{n}: owning issue #{issue} is CLOSED -- overtaken, "
+                  f"not stalled; close the PR)")
+            continue
 
         if pr["isDraft"] and "qa-fail" in labels:
             # A DRAFT HELD OPEN BY A VERDICT IS NOT A DRAFT NOBODY READIED, and
