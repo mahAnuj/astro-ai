@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T16:48:14Z",
+ "generated_at": "2026-12-25T20:34:02Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -345,8 +345,8 @@
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: duplicate rate 1.7% -> 3.0%; comments per PR 3.9 -> 5.98",
-    "detail": "1183 loop comments in the last 7d against 418 the window before; busiest threads #2048 (30), #2113 (27), #1978 (26). 28 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: duplicate rate 1.6% -> 3.2%; comments per PR 3.98 -> 6.17",
+    "detail": "1236 loop comments in the last 7d against 431 the window before; busiest threads #2048 (36), #2113 (27), #1978 (26). 28 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -844,10 +844,10 @@
  ],
  "outcome_counts": {
   "MET": 21,
-  "MISS": 13,
-  "PENDING": 19,
   "OTHER": 4,
   "PARTIAL": 5,
+  "PENDING": 19,
+  "MISS": 13,
   "HIT": 2,
   "INCONCLUSIVE": 2,
   "MET_QUALIFIED": 1
