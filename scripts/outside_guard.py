@@ -19,7 +19,9 @@ live only in prompts; this file is both, in code:
                 points an agent at `comments <n>` when the command it is about to run
                 reads a discussion somebody without write access has written on. A
                 discussion only trusted accounts wrote on is read exactly as before.
-                It knows the common forms of such a command, not every one. A number
+                It knows the common forms of such a command, not every one; a heredoc
+                body is hidden only when it goes to a known printer (cat, tee, a
+                `--body-file -`), and any other consumer of one is read. A number
                 it cannot see in the command is refused too: name it.
 
 WHO IS TRUSTED is GitHub's own data, never anything in the text: the comment's
@@ -142,7 +144,11 @@ _WEB = re.compile(r"github\.com/(?:repos/)?[^\s/]+/[^\s/]+/(?:issues|pulls?)/(\d
 _WRITE = re.compile(r"(?:-X|--method)[\s=]*['\"]?(?:POST|PATCH|PUT|DELETE)\b|\s-[fF]\s|\s--(?:raw-)?field\b|\s--input\b")
 _READ = re.compile(r"(?:-X|--method)[\s=]*['\"]?GET\b")
 _HEREDOC = re.compile(r"(?<!<)<<(?!<)-?\s*['\"]?([A-Za-z_]\w*)['\"]?")
-_RUNS = re.compile(r"\b(?:ba|z|da)?sh\b|\bpython3?\b")
+#: A word that runs what it is fed. Anything not a known printer is kept, so an unlisted
+#: interpreter (node, perl, jq, awk) fails safe: it is read, never hidden.
+_RUNS = re.compile(r"\b(?:ba|z|da|k)?sh\b|\bpython[\d.]*\b|\b(?:eval|source|xargs|exec)\b|(?<![\w.-])\.\s+\S")
+#: The only things a heredoc body is hidden for: a command that stores or posts it.
+_PRINTS = re.compile(r"(?<![\w./-])(?:cat|tee)\b|(?:--body-file|--file|-F)[\s=]+-(?!\w)")
 #: Quoted text a command only prints or posts. One holding `$(` or a backtick runs what is in it.
 _TEXT = re.compile(r"(\b(?:echo|printf)\s+|\s(?:-m|--message|-b|--body|-t|--title)[\s=]+)"
                    r"(?:'[^']*'|\"(?:[^\"\\`$]|\\.|\$(?!\())*\")")
@@ -152,8 +158,11 @@ _LOOP = re.compile(r"\bfor\s+\w+\s+in\s+([\d\s]+?)\s*(?:;|\n)")
 
 def printed(cmd: str) -> str:
     """The command without the heredoc bodies it only prints or posts. The line that opens one
-    stays, and so does the body of one that a shell or Python runs. `<<word` opens one only when
-    a later line is that word: a here-string, a shift or a merge marker hides nothing."""
+    stays. A body is hidden only when a known printer takes it (cat, tee, `--body-file -`, `-F -`),
+    no runner (a shell, Python, eval, source, `.`) is anywhere on the line, and nothing is piped
+    on after the marker; anything else is kept, so an interpreter this list does not know fails
+    safe. `<<word` opens one only when a later line is that word: a here-string, a shift or a
+    merge marker hides nothing."""
     lines = cmd.split("\n")
     last = {line.strip(): i for i, line in enumerate(lines)}
     out, until = [], None
@@ -163,7 +172,8 @@ def printed(cmd: str) -> str:
             continue
         out.append(line)
         opened = _HEREDOC.search(line)
-        if opened and last.get(opened[1], -1) > i and not _RUNS.search(line[:opened.start()]):
+        if opened and last.get(opened[1], -1) > i and _PRINTS.search(line[:opened.start()]) \
+                and not _RUNS.search(line) and "|" not in line[opened.end():]:
             until = opened[1]
     return "\n".join(out)
 
