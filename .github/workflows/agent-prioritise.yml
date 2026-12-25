@@ -12,14 +12,19 @@
 name: Agent prioritise
 # The title is how chain_cycle.py recognises a retrofit run (it cannot read
 # inputs from the runs API); tests/test_evidence_retrofit.py pins both copies.
-run-name: ${{ inputs.mode == 'evidence' && 'Evidence retrofit' || (inputs.mode == 'close' || github.event.schedule == '23 1 * * *') && 'Close finished issues' || 'Agent prioritise' }}
+run-name: ${{ inputs.mode == 'evidence' && 'Evidence retrofit' || inputs.mode == 'close' && 'Close finished issues' || github.event_name == 'schedule' && 'Timed start' || 'Agent prioritise' }}
 
 on:
   schedule:
     - cron: "0 17 * * 0"   # Sundays, 22:30 IST — ahead of the week's loops
     # DAILY, the closing half only (2026-12-24): finished work stayed open for a
     # week at a time because only the Sunday ranking could close it.
-    - cron: "23 1 * * *"   # 06:53 IST — MODE `close` below, nothing else
+    - cron: "23 1 * * *"   # 06:53 IST — `close` mode, nothing else
+    # A SCHEDULED RUN ONLY DISPATCHES THE REAL ONE (2026-12-25; the `persist` job's first
+    # step). GitHub runs a schedule as whoever last changed the cron line, and agent-merge
+    # merges as github-actions, so since #2144 both crons run as that bot. The Claude action
+    # refuses it on a schedule ("User does not have write access", run 51749740224) and
+    # accepts it on a dispatch, as every evidence retrofit shows.
   workflow_dispatch:
     inputs:
       # EVIDENCE MODE (2026-11-10). Measured that day: 63 of 112 open issues
@@ -43,12 +48,11 @@ jobs:
   prioritise:
     # LOOP PAUSE (#903): set the repository variable LOOP_PAUSED=true to skip
     # every Claude-spending loop job; delete it (or set anything else) to resume.
-    if: vars.LOOP_PAUSED != 'true'
+    if: vars.LOOP_PAUSED != 'true' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      # `inputs` is empty on a schedule, so the daily cron is what says `close`.
-      MODE: ${{ inputs.mode || (github.event.schedule == '23 1 * * *' && 'close') || 'rank' }}
+      MODE: ${{ inputs.mode || 'rank' }}
     permissions:
       contents: read      # project-manager is read-only, including on BACKLOG.md
       issues: write       # triage comments and proposed closures
@@ -207,6 +211,9 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: "true"
+          # Started by the `persist` job below as github-actions, which the action refuses
+          # unless it is named here (see the evidence step).
+          allowed_bots: "github-actions"
           prompt: |
             You are project-manager, in FINISHED-WORK MODE. Do not rank, do not
             dispatch sub-agents, do not edit any file in the checkout, and do not
@@ -292,6 +299,9 @@ jobs:
           # not across the other nine agent loops, because this is the loop
           # being diagnosed -- widen it only after reading what one run prints.
           show_full_output: "true"
+          # Started by the `persist` job below as github-actions, which the action refuses
+          # unless it is named here (see the evidence step).
+          allowed_bots: "github-actions"
           prompt: |
             /prioritise
 
@@ -438,7 +448,8 @@ jobs:
   persist:
     needs: prioritise
     # The retrofit and the daily close write issue comments, not a queue: nothing to commit.
-    if: always() && inputs.mode != 'evidence' && inputs.mode != 'close' && github.event.schedule != '23 1 * * *' && needs.prioritise.result != 'skipped'   # #903: nothing to keep when the loop is paused
+    # On a schedule it keeps nothing: it starts the real run, with the `actions` grant below.
+    if: always() && vars.LOOP_PAUSED != 'true' && (github.event_name == 'schedule' || (inputs.mode != 'evidence' && inputs.mode != 'close' && needs.prioritise.result != 'skipped'))   # #903: nothing to keep when the loop is paused
     runs-on: ubuntu-latest
     permissions:
       # contents       the branch push
@@ -451,10 +462,20 @@ jobs:
       pull-requests: write
       actions: write
     steps:
+      - name: Start the timed run
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MODE: ${{ github.event.schedule == '23 1 * * *' && 'close' || 'rank' }}
+        run: gh workflow run agent-prioritise.yml --repo "$GH_REPO" -f "mode=$MODE"
+
       - uses: actions/checkout@v4
+        if: github.event_name != 'schedule'
         with:
           persist-credentials: false   # no GITHUB_TOKEN left in .git/config for the agent to read
       - uses: actions/download-artifact@v4
+        if: github.event_name != 'schedule'
         with:
           name: prioritise-report
           path: /tmp/out
@@ -478,6 +499,7 @@ jobs:
       # dashboard that silently stops moving.
       - name: Mint a publisher token
         id: app-token
+        if: github.event_name != 'schedule'
         continue-on-error: true
         uses: actions/create-github-app-token@v2
         with:
@@ -485,6 +507,7 @@ jobs:
           private-key: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
 
       - name: Commit the queue
+        if: github.event_name != 'schedule'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           GH_REPO: ${{ github.repository }}
