@@ -191,6 +191,33 @@ def test_a_qa_round_can_still_post_its_verdict_at_minute_55(tmp_path, cmd):
     assert bc.hook(_bash(cmd), env, late) == (0, "")
 
 
+@pytest.mark.parametrize("cmd", [
+    "scripts/qa_verdict.sh --pr 1 --verdict PASS --sha abc --note 'Full suite (pytest) NOT RUN'",
+    "scripts/qa_verdict.sh --pr 1 --verdict PASS --sha abc --note 'NOT RUN: full `uv run pytest`, sweep'",
+    './scripts/qa_verdict.sh --pr 1 --verdict PASS --note "NOT RUN: uv run pytest"',
+    "bash scripts/qa_verdict.sh --pr 1 --verdict PASS --note 'prove_rows.py NOT RUN'",
+    'gh pr comment 1 --body "NOT RUN: uv run pytest (full suite), mutate_behaviour_suite.py"',
+    "gh pr comment 1 --body 'prove_rows.py NOT RUN: uv run python scripts/prove_rows.py a.py'",
+    "gh issue comment 2222 --body 'while waiting I did not sleep 300'",
+    "git commit -m 'uv run pytest -q was green'",
+    "cd /tmp && gh pr comment 1 --body 'uv run pytest -q NOT RUN'",
+])
+def test_a_verdict_post_that_names_a_slow_command_is_never_refused(tmp_path, cmd):
+    # QA FAIL on #2222: the verdict's own NOT RUN note was refused at minute 50.
+    env, late = _qa_clock(tmp_path, 50)
+    assert bc.hook(_bash(cmd), env, late) == (0, "")
+
+
+@pytest.mark.parametrize("cmd", [
+    "bash -c 'uv run python scripts/prove_rows.py a.py'",
+    "cd x && uv run python scripts/prove_rows.py a.py",
+    "uv run pytest -q",
+])
+def test_the_post_exemption_does_not_unblock_a_slow_command(tmp_path, cmd):
+    env, late = _qa_clock(tmp_path, 50)
+    assert bc.hook(_bash(cmd), env, late)[0] == 2
+
+
 def test_the_qa_clock_starts_once(tmp_path):
     env = _qa_env(tmp_path)
     assert bc.qa_minutes(env, START) == (0, bc.QA_LOG)

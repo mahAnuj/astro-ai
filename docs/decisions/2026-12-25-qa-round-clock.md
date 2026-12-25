@@ -21,6 +21,10 @@ dispatch, a sweep, the whole suite, a wait and `prove_rows.py`; `qa_verdict.sh`,
 narrow pytest still run. Before minute 40 nothing is refused. The round marks what did not finish
 NOT RUN; the CI `mutants (0..7)` shards cover it. Any marker trouble fails open.
 
+A command whose first word is `qa_verdict.sh`, `gh` or `git` (after an optional `cd <dir> &&`) is
+never refused for being slow: QA's first round found the hook refusing a verdict whose NOT RUN note
+named `uv run pytest`. Quotes are not stripped, so `bash -c '...prove_rows...'` is still refused.
+
 **Rejected:**
 - *Post the verdict first, run optional checks after.* A PASS can merge within about 30 minutes, so
   a MISSED row found afterwards would arrive after the merge.

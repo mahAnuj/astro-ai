@@ -64,6 +64,8 @@ _SWEEP = re.compile(r"python[\d.]*\s+(?:-\S+\s+)*\S*mutate_behaviour_suite\.py" 
 _PYTEST = re.compile(r"(?:^|[;&|(\n]\s*|\buv run (?:-\S+ )*|\btimeout \S+ |-m )pytest\b" + _ARGS)
 _PROVE = re.compile(r"python[\d.]*\s+(?:-\S+\s+)*\S*prove_rows\.py" + _ARGS)
 _NARROW = re.compile(r"(?:^|\s)(?:-k|-h|--help|--version|--co|--collect-only|--lf|\S*(?:\.py|tests/\w)\S*)")
+# A command that only posts or records: its first word, after an optional `cd <dir> &&`.
+_POSTS = re.compile(r"\s*(?:cd\s+\S+\s*&&\s*)?(?:(?:bash\s+)?(?:\S*/)?qa_verdict\.sh|gh|git)(?=\s|$)")
 _WAIT = re.compile(r"\b(?:until|while)\b[\s\S]*?\bdo\b[\s\S]*?\bsleep\b|\bsleep\s+(?:\d{3,}|[6-9]\d|\d+[mh])\b")
 
 SWEEP_SAY = ("A build does not run the mutation sweep: it takes an hour here, and GitHub runs it on every PR (#821). "
@@ -150,7 +152,13 @@ def _qa_hook(event: dict, given: dict, m: int) -> tuple[int, str]:
     if m < QA_LIMIT_MIN:
         return 0, ""
     if event.get("tool_name") == "Bash":
-        what = slow(str(given.get("command") or ""))
+        cmd = str(given.get("command") or "")
+        # QA finding on #2222: slow() scans quoted text, so a verdict note saying "full `uv run pytest`
+        # NOT RUN" was refused at minute 50 -- the very wording qa.md asks for. Judge the first word only,
+        # never the quotes: `bash -c '...prove_rows...'` still starts with `bash` and stays refused.
+        if _POSTS.match(printed(cmd)):
+            return 0, ""
+        what = slow(cmd)
     else:
         what = "qa" if given.get("subagent_type") == "qa" else None
     return (2, QA_SAY.format(m=m, limit=QA_LIMIT_MIN)) if what else (0, "")
