@@ -776,6 +776,12 @@ ARTICLES: tuple[Article, ...] = (
         # Pisces ~2027-10-20 and re-enters Aries ~2028-02-23 (FAQ #1), so it flips again.
         # Whoever touches this page on or after 2027-06-03 must revisit both strings, FAQ #1
         # and the template's "currently in Pisces" paragraph together.
+        # #2176: the template carries a "Sade Sati dates by Moon sign" table (12 signs x 4 dates,
+        # static markup) computed with swisseph, Lahiri, IST AS OF 2026-12-24. Its oracle and the
+        # AS_OF constant are in tests/test_learn_sade_sati_dates.py. Refresh together, on or
+        # after 2027-06-03 (next to the note above) and at the latest after 2028-02-23, when the
+        # Aquarius row ends: the table, the lead's "as of" date, AS_OF in the test, and the three
+        # "under way" rows. Until then nothing in it is false; it only goes stale.
         # Phase names are position words (setting/peak/rising), never Arambha/Madhya/Uttara:
         # SOURCES.md:530 records those as UNSOURCED. Pinned by tests/test_learn_sade_sati_seo.py.
         seo_title="Sade Sati Now: Aquarius, Pisces and Aries Moon Signs",
