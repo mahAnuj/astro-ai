@@ -41,19 +41,24 @@ def issue(n=5, login="claude[bot]", labels=(), title="t", comments=1):
 
 
 def pull(n=9, merged="2026-12-20T00:00:00Z", state="closed", body="refs #5"):
-    """A PR as the issues endpoint lists it: no branch, no base, no merge commit."""
+    """A PR as `/pulls` lists it."""
     return {"number": n, "state": state, "title": "p", "body": body, "user": {"login": "claude[bot]"},
-            "pull_request": {"merged_at": merged}}
+            "merged_at": merged, "merge_commit_sha": "a" * 40}
 
 
 def note(body, login="claude[bot]", at="2026-12-21T00:00:00Z"):
     return {"id": 1, "user": {"login": login}, "body": body, "created_at": at}
 
 
+#: A repo with no PR at all is a failed read, so every fake holds one that no issue is linked to.
+UNRELATED = pull(1, body="")
+
+
 class Gh:
     def __init__(self, issues=None, pulls=None, comments=(), events=(), compare="ahead", merge="a" * 40):
         self.issues = [issue()] if issues is None else issues
-        self.pulls = [pull()] if pulls is None else pulls
+        self.pulls = [{**p, "merge_commit_sha": merge}
+                      for p in [*([pull()] if pulls is None else pulls), UNRELATED]]
         self.comments, self.events, self.compare = list(comments), list(events), compare
         self.merge = merge
         self.posted, self.closed = [], []
@@ -68,16 +73,14 @@ class Gh:
             return "77"
         if "/comments?since=" in path:                     # the outbox's dedupe read
             return ""
-        assert "/pulls" not in path, "the job holds no pull-requests scope"
-        if "/issues?state=all" in path:
+        if "/issues?state=open" in path or "/pulls?state=all" in path:
             page = int(path.rsplit("page=", 1)[1])
-            return json.dumps((self.issues + self.pulls)[(page - 1) * 100: page * 100])
+            rows = self.issues if "/issues?" in path else self.pulls
+            return json.dumps(rows[(page - 1) * 100: page * 100])
         if "/comments?" in path:
             return json.dumps(self.comments)
         if "/events?" in path:
-            n = int(path.split("/issues/")[1].split("/")[0])
-            return json.dumps([{"event": "merged", "commit_id": self.merge}]
-                              if any(p["number"] == n for p in self.pulls) else self.events)
+            return json.dumps(self.events)
         assert path == f"repos/{NAME}/compare/{self.merge}...{LIVE}", path
         return json.dumps({"status": self.compare})
 
@@ -123,6 +126,15 @@ def test_the_loops_own_word_makes_a_candidate_without_any_linked_pr():
 ])
 def test_what_is_not_a_candidate(gh):
     assert listed(gh) == []
+
+
+def test_a_repo_whose_prs_cannot_be_read_fails_instead_of_judging(tmp_path, capsys):
+    """2026-12-26: the issues list held no PR for this job's token, so three right closes were
+    turned down as "not merged" and the run ended green."""
+    gh = Gh()
+    gh.pulls = []
+    assert run(gh, verdict(), tmp_path=tmp_path) == 1
+    assert gh.closed == [] and gh.posted == [] and "no pull request could be read" in capsys.readouterr().out
 
 
 def test_a_checked_issue_returns_when_another_pr_merges():

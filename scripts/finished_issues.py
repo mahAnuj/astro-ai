@@ -139,10 +139,14 @@ class Repo:
     def __init__(self, gh: Runner, name: str, now: datetime):
         self.gh, self.name, self.now = gh, name, now
         self.trusted = outbox.LOOP_IDENTITIES | {name.split("/")[0]}
-        items = _pages(gh, f"repos/{name}/issues?state=all")
-        self.issues = {i["number"]: i for i in items if "pull_request" not in i and i["state"] == "open"}
-        self.prs = {i["number"]: {**i, "merged_at": i["pull_request"].get("merged_at")}
-                    for i in items if "pull_request" in i}
+        items = _pages(gh, f"repos/{name}/issues?state=open")
+        self.issues = {i["number"]: i for i in items if "pull_request" not in i}
+        # From /pulls, never from the issues list: for a token without a pull-requests scope, like
+        # this job's, GitHub leaves every PR out of that list and says nothing. The first real run
+        # (2026-12-26) saw no PR at all and turned down its three closes as "not merged".
+        self.prs = {p["number"]: p for p in _pages(gh, f"repos/{name}/pulls?state=all")}
+        if not self.prs:
+            raise RuntimeError("no pull request could be read, so no merge can be proven")
         self.merged: dict[int, list[dict]] = {}
         self.busy: set[int] = set()
         for pr in self.prs.values():
@@ -219,11 +223,10 @@ def refuse(repo: Repo, v: dict, live: str, before: datetime) -> str | None:
                 and (t := _ts(c.get("created_at"))) and t < before for c in repo.comments(n))
     if not mentions(pr, n) and not cited:
         return f"nothing links PR #{m} to this issue"
-    merge = [e.get("commit_id") for e in _pages(repo.gh, f"repos/{repo.name}/issues/{m}/events")
-             if e.get("event") == "merged"]
-    if not merge or not _SHA.match(merge[-1] or ""):
+    merge = str(pr.get("merge_commit_sha") or "")
+    if not _SHA.match(merge):
         return f"PR #{m}'s merge commit could not be read"
-    status = json.loads(repo.gh(["api", f"repos/{repo.name}/compare/{merge[-1]}...{live}"]))["status"]
+    status = json.loads(repo.gh(["api", f"repos/{repo.name}/compare/{merge}...{live}"]))["status"]
     if status not in ("ahead", "identical"):
         return f"the live commit does not contain PR #{m}"
     for e in _pages(repo.gh, f"repos/{repo.name}/issues/{n}/events"):
