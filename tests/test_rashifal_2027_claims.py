@@ -48,6 +48,7 @@ from pathlib import Path
 import swisseph as swe
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from rashi_story_strip import strip_stories  # noqa: E402
 from test_gochar_2027_claims import (  # noqa: E402  helpers only, never test functions
     CAPRICORN, CANCER, IST, JUPITER_FAVOURABLE, PISCES, RAHU_FAVOURABLE, SATURN_FAVOURABLE, ZODIAC,
     _HARM_STEMS, _PROMISE_STEMS, _UNSOURCED_PHRASES, _article, _article_template, _house_from,
@@ -661,7 +662,7 @@ def _main() -> None:
 def _html(client) -> str:
     r = client.get(f"/learn/{SLUG}/")
     assert r.status_code == 200, r.status_code
-    return r.text
+    return strip_stories(r.text)
 
 
 def _plain(fragment: str) -> str:

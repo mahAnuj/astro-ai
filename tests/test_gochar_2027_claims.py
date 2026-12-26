@@ -64,6 +64,8 @@ from pathlib import Path
 
 import swisseph as swe
 
+from rashi_story_strip import strip_stories
+
 SLUG = "gochar-2027-planetary-transits"
 SLUG_2026 = "gochar-2026-planetary-transits"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -232,8 +234,9 @@ def _text(html: str) -> str:
 
 def _page(client, slug: str = SLUG) -> str:
     """The <article> element only: the surrounding chrome carries inline scripts and nav text that
-    are not claims (a bare 'guaranteed' lives in the analytics snippet)."""
-    html = _html(client, f"/learn/{slug}/")
+    are not claims (a bare 'guaranteed' lives in the analytics snippet). The 2027 hub's stories have their own checks
+    (test_rashi_story.py) and are taken out here."""
+    html = strip_stories(_html(client, f"/learn/{slug}/"))
     start = html.index("<article")
     return html[start: html.index("</article>", start)]
 

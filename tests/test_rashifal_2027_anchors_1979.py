@@ -16,6 +16,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from rashi_story_strip import strip_stories  # noqa: E402
 from test_rashifal_2027_claims import SANSKRIT, SLUG, ZODIAC, _article, _plain  # noqa: E402  helpers only
 
 SLUGS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn",
@@ -48,13 +49,13 @@ def _hindi(slug: str) -> str:
 def _en_hub(client) -> str:
     r = client.get(EN_HUB)
     assert r.status_code == 200
-    return r.text
+    return strip_stories(r.text)
 
 
 def _hi_hub(client) -> str:
     r = client.get(HI_HUB)
     assert r.status_code == 200
-    return r.text
+    return strip_stories(r.text)
 
 
 def _h3s(page: str) -> list[tuple[str, str]]:
