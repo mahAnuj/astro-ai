@@ -18,6 +18,9 @@ report that listed four parts. The answer: "Fix the smaller ones".
   below is `hi/_kundli_landing_body.html`. The address, its canonical and what a visitor without a cookie gets are unchanged:
   `/kundli` is not a published Hindi address (`hindi_pages.HINDI_PUBLISHED`), and this does not make it one.
 - **The sign-in and install boxes.** Words only. The Google button gets `data-locale="hi"`, the setting for the language of its text.
+  Its text is "Google के साथ जारी रखें" ("Continue with Google"): Google writes these words, and its Hindi for "Sign in with
+  Google" is "जिनमें Google से साइन इन किया गया है" ("in which Google was used to sign in"), seen on the live site after the first
+  version. Google's own preview (its "Generate HTML code" page) shows the same two texts.
 - **The home page's tab title**, for a reader whose language is Hindi. A search engine sends no cookie and still reads the
   English title.
 
