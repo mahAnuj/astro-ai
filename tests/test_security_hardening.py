@@ -25,6 +25,9 @@ def _docs_urls(env_extra: dict[str, str]) -> list[str]:
     """Import the app in a fresh interpreter and read its three docs URLs."""
     env = {k: v for k, v in os.environ.items() if k != "K_REVISION"}
     env.update(env_extra)
+    # The child must import THIS tree's astro_ai, not the editable install's, or a mutation sandbox's
+    # edited main.py is invisible to it (#2173: the #2050 row read green there).
+    env["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
     out = subprocess.run(
         [sys.executable, "-c",
          "import astro_ai.main as m; a = m.app;"

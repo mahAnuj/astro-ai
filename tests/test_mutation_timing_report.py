@@ -57,6 +57,7 @@ def test_a_row_that_fell_through_says_yes_and_one_that_did_not_says_no():
 def test_the_fall_through_total_is_the_sum_and_the_control_is_reported_on_its_own_line():
     lines = _report()(_timing(fall_s=lambda i: 2.5 if i % 2 else 0.0), 77.0)
     assert "fall-through full-suite seconds: 15.0 over 6 rows" in lines
+    assert "total row seconds: 78.0 over 12 rows" in lines, "rows 1..12, the control's 30.0 not counted"
     assert "CONTROL full-suite seconds: 28.0" in lines
     assert "shard wall: 77.0 s" in lines
     assert not any("CONTROL" in ln for ln in lines[1:11]), "the control may not take a top-10 slot"
@@ -66,6 +67,7 @@ def test_an_empty_sweep_gives_the_header_and_zeros_without_raising():
     lines = _report()({}, 0.0)
     assert lines[0] == "slowest 10 rows"
     assert "fall-through full-suite seconds: 0.0 over 0 rows" in lines
+    assert "total row seconds: 0.0 over 0 rows" in lines
     assert "CONTROL full-suite seconds: 0.0" in lines
 
 

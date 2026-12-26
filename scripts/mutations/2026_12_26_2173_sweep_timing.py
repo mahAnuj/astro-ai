@@ -12,4 +12,9 @@ MUTATIONS = [
      "'yes' if fall_s > 0 else 'no'",
      "'yes' if fall_s < 0 else 'no'",
      "test_a_row_that_fell_through_says_yes_and_one_that_did_not_says_no"),
+    ("sweep timing: the row-seconds total sums the fall-through column, so it reports the wrong figure",
+     "scripts/mutate_behaviour_suite.py",
+     "sum(r[1] for r in rows)",
+     "sum(r[3] for r in rows)",
+     "test_the_fall_through_total_is_the_sum_and_the_control_is_reported_on_its_own_line"),
 ]

@@ -17,9 +17,10 @@ MUTATIONS = [
     ("#1546: the footer's Monthly Horoscope link goes back to /monthly",
      _B, "<li><a href=\"{{ chart_href(request, '/monthly') }}\"", '<li><a href="/monthly"',
      "test_no_chart_page_links_no_redirecting_url"),
+    # The yearly link sits in base.html's public_yearly else-branch; from December the hub renders and that branch is skipped, so only a date-pinned test reaches it.
     ("#1546: the footer's yearly link goes back to /yearly",
      _B, "<li><a href=\"{{ chart_href(request, '/yearly') }}\"", '<li><a href="/yearly"',
-     "test_no_chart_page_links_no_redirecting_url"),
+     "test_a_year_with_no_hub_falls_back_to_the_gated_link"),
     ("#1546: the homepage feature_card macro stops gating its href",
      _I, '<a href="{{ chart_href(request, href) }}"', '<a href="{{ href }}"',
      "test_no_chart_page_links_no_redirecting_url"),
