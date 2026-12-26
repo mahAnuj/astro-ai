@@ -339,7 +339,9 @@ def test_the_menu_entries_can_be_read_on_a_phone(client):
 
     html = _get(client, EN)
     phone = re.search(r"@media \(max-width: 767px\) \{\s*\.nav-dropdown-menu\[data-collapsed.*?\n  \}", html, re.S).group(0)
-    night = re.search(r"\bnight'?:\s*'(#[0-9A-Fa-f]{6})'", (ROOT / "tailwind.config.js").read_text(encoding="utf-8")).group(1)
+    css = (ROOT / "src/astro_ai/static/css/app.css").read_text(encoding="utf-8")   # shipped with the site, unlike the config
+    rgb = re.search(r"\.bg-bhagya-night\{[^}]*rgb\((\d+) (\d+) (\d+)", css).groups()
+    night = "#" + "".join(f"{int(v):02X}" for v in rgb)
     # plain, the page the reader is on, and under a finger: each beats the utility class on the entry
     for selector in (".nav-dropdown-menu a", ".nav-dropdown-menu a.font-semibold", ".nav-dropdown-menu a:hover"):
         color = re.search(re.escape(selector) + r" \{ color: (#[0-9A-F]{6}); \}", phone)
