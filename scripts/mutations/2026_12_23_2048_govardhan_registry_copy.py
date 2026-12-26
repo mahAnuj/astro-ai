@@ -50,7 +50,12 @@ _SIG_PRE = (
     '            "partway through one civil day and end partway through the next, so the day listed "\n'
     '            '
 )
-_SIG_HERE = '"here and the day on which the tithi is running at sunrise need not be the same. "\n'
+_SIG_HERE = (
+    '"here and the day on which the tithi is running at sunrise need not be the same: "\n'
+    '            "Drik Panchang (New Delhi) lists this day on 18 October 2028, while this site\'s New "\n'
+    '            "Delhi sunrise count finds Amavasya running at sunrise on 18 October 2028 and Dwitiya "\n'
+    '            "on 19 October, with no sunrise inside the Pratipada between them. "\n'
+)
 _SIG_DIFF = _SIG_PRE + _SIG_HERE
 _SIG_NO_SOURCE = (
     _SIG_PRE + _SIG_HERE +

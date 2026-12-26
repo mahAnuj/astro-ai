@@ -11,8 +11,9 @@ data/ was absent, so every absence is against the 11 knowledge/*.md files only.
 
 The row now says what Drik Panchang (New Delhi) lists, one sentence about the tithi's place in the numbering of the lunar month and the sunrise
 convention, and says outright that no observance source is cited. The registry dates are unchanged (Drik's). This site's sunrise rule
-gives the same day in 2026 and 2027 and a DIFFERENT one in 2028 (Pratipada has no sunrise that year); which reckoning the site follows
-is a product call, not made here (docs/decisions/2026-12-23-2048-govardhan-puja-2027.md).
+gives the same day in 2026 and 2027 and a DIFFERENT one in 2028 (Pratipada has no sunrise that year); #2132: chief ruled 2026-12-26 to
+keep Drik's date and disclose the difference in the significance, computed facts only
+(docs/decisions/2026-12-26-2132-govardhan-2028-drik-date-disclosed.md, docs/decisions/2026-12-23-2048-govardhan-puja-2027.md).
 
 A phrase test: it catches only the wordings it names, not every possible rewording. The Hindi note is the auditor's plain-language
 draft and is UNREVIEWED by a Hindi speaker; no gate checks Hindi grammar, so only its script, closing danda and attribution words are
@@ -23,8 +24,9 @@ from __future__ import annotations
 import html
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -34,6 +36,9 @@ from astro_ai.festival_registry import FESTIVALS
 _SLUG = "govardhan-puja"
 _EXPECTED_JSON = Path(__file__).parent / "festival_dates_expected.json"
 _TEMPLATE = Path(__file__).parent.parent / "src" / "astro_ai" / "templates" / "panchang.html"
+
+_IST = ZoneInfo("Asia/Kolkata")
+_DELHI = (28.6139, 77.2090)
 
 _NEW = {
     "name_en": "Govardhan Puja",
@@ -45,7 +50,9 @@ _NEW = {
     "significance": (
         "Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis when a lunar month is numbered "
         "from the waxing fortnight, and the tithi after Amavasya. A tithi can begin partway through one civil day and end partway through the next, so the "
-        "day listed here and the day on which the tithi is running at sunrise need not be the same. We cite no source for the "
+        "day listed here and the day on which the tithi is running at sunrise need not be the same: Drik Panchang (New Delhi) lists "
+        "this day on 18 October 2028, while this site's New Delhi sunrise count finds Amavasya running at sunrise on 18 October 2028 "
+        "and Dwitiya on 19 October, with no sunrise inside the Pratipada between them. We cite no source for the "
         "customs of this day, so this card gives none."
     ),
     "observance": "We cite no source for how this day is observed, so this card does not say.",
@@ -71,8 +78,8 @@ _TEXT_FIELDS = ("note_en", "note_hi", "rule", "observance_window", "significance
 # are word-bounded; the rest are substrings.
 _BANNED_EN_SUBSTR = (
     "annakut", "govardhan", "krishna", "indra", "braj", "cattle", "parikrama", "shila", "abhishek", "gujarat", "new year",
-    "after diwali", "day after", "sustenance", "lesson", "miracle", "diwali", "dhanteras", "narak", "bhai dooj", "dwitiya",
-    "pradosh", "dusk", "pre-dawn", "before dawn", "before sunrise", "arunodaya", "muhurat", "auspicious", "lakshmi", "puja",
+    "after diwali", "day after", "sustenance", "lesson", "miracle", "diwali", "dhanteras", "narak", "bhai dooj",
+    "pradosh", "midday", "dusk", "pre-dawn", "before dawn", "before sunrise", "arunodaya", "muhurat", "auspicious", "lakshmi", "puja",
     "fifty-six", "cowdung", "dishes", "fixed by", "drik uses", "drik follows", "almanac working correctly", "texts rate",
     "bali", "vamana", "dyuta", "gambling", "samvat", "kshaya", "skipped", "every year", "classically", "prescribed",
 )
@@ -145,6 +152,59 @@ def test_the_ban_list_is_not_vacuous_it_catches_the_old_copy():
     assert _banned_en_hits("a hill of cattle") == ["cattle", "hill"]
 
 
+def test_dwitiya_is_named_once_and_only_in_the_significance():
+    """#2132 lets the significance name Dwitiya (the 19 October 2028 sunrise tithi) and nothing else may: the narrower pin that
+    replaces the blanket ban, so Bhai Dooj's tithi cannot drift into the note, rule, window or observance."""
+    f = _row()
+    for field in ("note_en", "rule", "observance_window", "observance"):
+        assert "dwitiya" not in getattr(f, field).lower(), field
+    assert f.significance.count("Dwitiya") == 1
+    assert len(re.findall("dwitiya", _en_fields(f).lower())) == 1
+
+
+def _idx(t):
+    from astro_ai import chart
+
+    return chart._tithi_at(chart.julian_day_utc(t))[0]
+
+
+def _sunrise_idx(d):
+    from astro_ai import chart
+
+    return _idx(chart._sunrise_sunset(d, *_DELHI, _IST)[0])
+
+
+def _clause_holds(d_listed):
+    """The 'Amavasya running at sunrise on <the listed day>' predicate, from the site's own count (index 29 is Amavasya)."""
+    return _sunrise_idx(d_listed) == 29
+
+
+def test_the_2028_clause_matches_the_sites_own_sunrise_count():
+    """#2132: the sentence the significance carries about 2028 is pinned against chart._tithi_at and chart._sunrise_sunset (the
+    issue's repro), not against prose. The date in the clause is built from the registry's own 2028 date, so moving it goes red."""
+    f = _row()
+    listed = date.fromisoformat(f.dates[2028])
+    nxt = date.fromordinal(listed.toordinal() + 1)
+    prev = date.fromordinal(listed.toordinal() - 1)
+    listed_txt = f"{listed.day} October {listed.year}"
+    clause = (
+        f"Drik Panchang (New Delhi) lists this day on {listed_txt}, while this site's New Delhi sunrise count finds Amavasya "
+        f"running at sunrise on {listed_txt} and Dwitiya on {nxt.day} October, with no sunrise inside the Pratipada between them."
+    )
+    assert clause in f.significance
+    # Amavasya (index 29) at sunrise on the listed day, Dwitiya (index 1) at the next sunrise.
+    assert _sunrise_idx(listed) == 29
+    assert _sunrise_idx(nxt) == 1
+    # Pratipada (index 0) is running at noon IST on the listed day, so it lies strictly between the two sunrises and holds none.
+    assert _idx(datetime(listed.year, listed.month, listed.day, 12, 0, tzinfo=_IST)) == 0
+    # The day before is not Pratipada at sunrise either, so no day in the run has Pratipada at sunrise.
+    assert _sunrise_idx(prev) != 0
+    # Controls: the predicate is not vacuous; it is false for the 17th and for the 19th.
+    assert _clause_holds(listed)
+    assert not _clause_holds(prev)
+    assert not _clause_holds(nxt)
+
+
 def test_the_rule_names_neither_purnima_nor_amavasya():
     """verify_lunar_observances Gate B reads only rows whose rule has either word (case-sensitive substrings). Drik's 2028 date is
     not the sunrise day, so the row must stay out of that gate; the window must not start 'sunrise' for the same reason (Gate B
@@ -179,6 +239,23 @@ def test_the_json_fixture_agrees_with_the_registry():
     # The table's own note is a verification record (not user-facing): it records the 2028 disagreement as data.
     assert "2028" in row["note"] and "kshaya" in row["note"] and "Drik" in row["note"]
     assert "the day after Diwali" not in row["note"]
+
+
+
+def test_the_expected_table_records_the_2132_ruling_as_a_closed_disagreement():
+    """The ruling is recorded where the disagreement is, so the note cannot go back to calling it a pending product call."""
+    note = json.loads(_EXPECTED_JSON.read_text(encoding="utf-8"))["festivals"][_SLUG]["note"]
+    assert "#2132" in note and "disagreement is closed" in note
+    assert "is a product call (" not in note
+
+
+def test_the_2028_clause_gives_no_account_of_drik_rule_or_a_custom():
+    """#2132 (chief): the clause says only what is computed. Drik's own rule is recorded as could-not-verify and knowledge/*.md has no
+    kshaya or pradosh, so none of those words, nor a verdict on which day is right, may enter the significance."""
+    low = _row().significance.lower()
+    for word in ("midday", "pradosh", "kshaya", "drik uses", "drik follows", "should", "correct", "skipped", "every year", "diwali"):
+        assert word not in low, word
+    assert low.count("we cite no source") == 1
 
 
 def test_the_prompt_and_email_table_carries_the_new_notes_on_all_three_dates():

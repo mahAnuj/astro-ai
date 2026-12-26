@@ -16,8 +16,8 @@ THE 2026 / 2028 DATA (pinned, never printed; the page is 2027-only and says "eve
 2026-11-10 is the sunrise-Pratipada day (agreement). In 2028 they DISAGREE: the registry (Drik) lists 2028-10-18, but the
 Pratipada runs 2028-10-18 08:26 to 2028-10-19 05:01 IST, BEFORE Wednesday's and Thursday's sunrises (06:23, 06:24): it contains no
 sunrise at all (kshaya), 2028-10-18's sunrise tithi is Amavasya and 2028-10-19's is Dwitiya, so the sunrise rule has no Pratipada
-day that year. Which reckoning the site follows is a product call, not made here (docs/decisions/2026-12-23-2048-govardhan-puja-
-2027.md); verify_lunar_observances Gate D prints 'shares 2028-10-18: amavasya-2028-10-18 + govardhan-puja' and stays green.
+day that year. #2132: chief ruled to keep Drik's date and disclose it in the registry row (docs/decisions/2026-12-26-2132-govardhan-2028-drik-date-disclosed.md,
+docs/decisions/2026-12-23-2048-govardhan-puja-2027.md); verify_lunar_observances Gate D prints 'shares 2028-10-18: amavasya-2028-10-18 + govardhan-puja' and stays green.
 
 Because the two sources agree in 2027 there is no second date: the page prints "30 October 2027" ONCE, on its own physical line,
 attributed to Drik Panchang, and the date gate reads it against the registry's `govardhan-puja` source. NO ComputedSource key is

@@ -1071,9 +1071,13 @@ _DECLARED: tuple[Festival, ...] = (
     # Pratipada", and the 30/10/2027 day page lists it. These are Drik's days; the copy attributes
     # the date to Drik and cites no custom (none is in knowledge/*.md; 0 hits for Govardhan,
     # Annakut, Bali, Gujarat). This site's sunrise reckoning (vedic_reference.md L2379-2384) agrees
-    # in 2026 and 2027; the 2028 date is Drik's alone (see
+    # in 2026 and 2027; the 2028 date is Drik's alone (there is no sunrise inside that year's
+    # Pratipada). #2132: chief ruled 2026-12-26 to keep Drik's 2028-10-18 and say so in the
+    # significance, computed facts only, no account of Drik's rule (unsourced), so the card is
+    # year-blind and the clause shows on every year's card; see
+    # docs/decisions/2026-12-26-2132-govardhan-2028-drik-date-disclosed.md,
     # docs/decisions/2026-12-23-2048-govardhan-puja-2027.md and
-    # docs/decisions/2026-12-23-2106-2122-dhanteras-narak-registry-copy-drik-convention.md).
+    # docs/decisions/2026-12-23-2106-2122-dhanteras-narak-registry-copy-drik-convention.md.
     # The rule carries neither "Purnima" nor "Amavasya" so verify_lunar_observances Gate B does
     # not read this row.
     Festival(
@@ -1089,7 +1093,10 @@ _DECLARED: tuple[Festival, ...] = (
             "Pratipada is the first tithi of the waxing Shukla paksha, the 1st of the 30 tithis "
             "when a lunar month is numbered from the waxing fortnight, and the tithi after Amavasya. A tithi can begin "
             "partway through one civil day and end partway through the next, so the day listed "
-            "here and the day on which the tithi is running at sunrise need not be the same. "
+            "here and the day on which the tithi is running at sunrise need not be the same: "
+            "Drik Panchang (New Delhi) lists this day on 18 October 2028, while this site's New "
+            "Delhi sunrise count finds Amavasya running at sunrise on 18 October 2028 and Dwitiya "
+            "on 19 October, with no sunrise inside the Pratipada between them. "
             "We cite no source for the customs of this day, so "
             "this card gives none."
         ),
