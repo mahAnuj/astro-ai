@@ -329,7 +329,7 @@ _ARTICLE_TITLE_BY_SLUG: dict[str, str] = {
 # dates. A plain int, not a lambda like `current_year`: ARTICLES is a tuple literal
 # built at import and cannot change within a process, so there is nothing to
 # re-evaluate. Cost is len() on an in-process tuple — no I/O, safe on the hot path.
-templates.env.globals["learn_article_count"] = len(_ARTICLES)
+templates.env.globals["learn_article_count"] = len(learn_registry.learn_articles())
 
 
 def _linkify_learn(text: str) -> str:
@@ -453,7 +453,7 @@ templates.env.globals["chart_href"] = _chart_href
 # For a visitor without a saved chart it now points at the public hub for the forecast
 # year. From December on that is next year, the season people search for it. A year with
 # no hub here falls back to the chart-gated link, unchanged.
-_PUBLIC_YEARLY_HUBS = {2027: "/learn/rashifal-2027/"}
+_PUBLIC_YEARLY_HUBS = {2027: "/rashifal/2027"}
 
 # Year semantics (#1993): `_public_yearly` reads the server's UTC `date.today()` and rolls to
 # next year in December. `current_year()` is the plain calendar year, used for the labels a
@@ -461,10 +461,13 @@ _PUBLIC_YEARLY_HUBS = {2027: "/learn/rashifal-2027/"}
 # a chart holder reads "Horoscope 2026" (their own current-year reading). That is intended.
 
 
-def _public_yearly(request: Request, lang: str = "en") -> dict | None:
-    """The public yearly hub to link for a no-chart visitor, or None."""
-    if _has_chart(request):
-        return None
+def _rashifal_year(lang: str = "en") -> dict | None:
+    """The Rashifal page of the forecast year, for the header's Rashifal menu, or None.
+
+    Unlike `_public_yearly` it ignores the saved chart: the page is a reading by Moon sign,
+    so it is there for everyone. A year with no page gives None and the header falls back to
+    a plain Rashifal link.
+    """
     today = date.today()
     year = today.year + 1 if today.month == 12 else today.year
     href = _PUBLIC_YEARLY_HUBS.get(year)
@@ -473,6 +476,12 @@ def _public_yearly(request: Request, lang: str = "en") -> dict | None:
     return {"year": year, "href": ("/hi" + href) if lang == "hi" else href}
 
 
+def _public_yearly(request: Request, lang: str = "en") -> dict | None:
+    """The public yearly hub to link for a no-chart visitor, or None."""
+    return None if _has_chart(request) else _rashifal_year(lang)
+
+
+templates.env.globals["rashifal_year"] = _rashifal_year
 templates.env.globals["public_yearly"] = _public_yearly
 
 

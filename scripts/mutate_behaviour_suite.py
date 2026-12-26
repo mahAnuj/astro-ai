@@ -5039,7 +5039,7 @@ MUTATIONS = [
      "test_a_tool_link_inside_site_chrome_does_not_count"),
     ("#570: the event fires from pages outside /learn/",
      "src/astro_ai/static/analytics.js",
-     "      if (location.pathname.indexOf('/learn/') !== 0) return;",
+     "      if (!marked && !CTA_PAGES.test(location.pathname)) return;",
      "      if (false) return;",
      "test_a_click_outside_learn_sends_nothing"),
     ("#570: the event is sent without a beacon transport (lost on navigation)",

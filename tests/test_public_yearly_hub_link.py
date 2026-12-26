@@ -20,8 +20,8 @@ from fastapi.testclient import TestClient
 from astro_ai.routes import deps
 from astro_ai.session import COOKIE_NAME, _serializer
 
-HUB_EN = "/learn/rashifal-2027/"
-HUB_HI = "/hi/learn/rashifal-2027/"
+HUB_EN = "/rashifal/2027"
+HUB_HI = "/hi/rashifal/2027"
 GATED = "/?needs_chart=yearly"
 
 
@@ -54,9 +54,9 @@ def _on(monkeypatch, y: int, m: int, d: int) -> None:
 def _home_clock(monkeypatch) -> None:
     """Pin the homepage's own IST clock (#2000).
 
-    `_on` patches only `deps.date`. The "upcoming" Rashifal-hub row in `routes/home.py`
-    (`reading_today().year <= 2027`) reads the real clock through a name imported into
-    `home`, so from 1 Jan 2028 it vanishes and the literal hub counts below drop by one.
+    `_on` patches only `deps.date`. The Rashifal 2027 campaign and the "upcoming" row in
+    `routes/home.py` read the real clock through a name imported into `home`, so the
+    literal hub counts below would change on the campaign's last day and again in 2028.
     Pinning it keeps those counts about the card, not about the calendar.
     """
     from astro_ai.routes import home
@@ -116,7 +116,8 @@ def test_a_visitor_with_a_chart_keeps_the_personal_yearly_link(monkeypatch):
     _on(monkeypatch, 2026, 12, 19)
     hrefs = _hrefs(_client(True).get("/panchang").text)
     assert hrefs["/yearly"] == 2
-    assert hrefs[HUB_EN] == 0 and hrefs[GATED] == 0
+    # the Rashifal menu lists the year for everyone; the yearly links stay the personal ones
+    assert hrefs[HUB_EN] == 1 and hrefs[GATED] == 0
 
 
 def test_no_chart_homepage_yearly_card_links_the_english_hub_in_december_2026(monkeypatch):
@@ -132,8 +133,8 @@ def test_no_chart_homepage_yearly_card_links_the_english_hub_in_december_2026(mo
     r = _client(False).get("/")
     assert r.status_code == 200
     hrefs = _hrefs(r.text)
-    # the card + nav + footer, plus the "upcoming" list entry (home.py), present because the
-    # homepage clock is pinned to 2026-12-19 by `_home_clock`
+    # the card + nav + footer, plus the campaign's own "see all" link, present because the homepage
+    # clock is pinned to 2026-12-19 by `_home_clock` (the "upcoming" row gives way to the campaign)
     assert hrefs[HUB_EN] == 4, hrefs[HUB_EN]
     assert hrefs[GATED] == 0, hrefs[GATED]
     assert "Horoscope 2027 &rarr;" in r.text  # the card's own title (the nav/footer text has no arrow)
@@ -146,7 +147,7 @@ def test_homepage_yearly_card_falls_back_to_the_gated_link_when_no_hub_exists(mo
     _home_clock(monkeypatch)  # the homepage clock stays at 2026-12-19; only `deps` follows `today`
     r = _client(False).get("/")
     hrefs = _hrefs(r.text)
-    assert hrefs[HUB_EN] == 1, hrefs[HUB_EN]  # only the "upcoming" list entry, pinned present
+    assert hrefs[HUB_EN] == 1, hrefs[HUB_EN]  # only the campaign's "see all" link, pinned present
     assert hrefs[GATED] == 3, hrefs[GATED]  # the card + nav + footer
     assert "Varshaphala" in r.text  # the original card copy
 
@@ -157,7 +158,7 @@ def test_chart_holder_homepage_keeps_the_personal_yearly_card(monkeypatch):
     r = _client(True).get("/")
     hrefs = _hrefs(r.text)
     assert hrefs["/yearly"] == 3, hrefs["/yearly"]  # the card + nav + footer
-    assert hrefs[HUB_EN] == 1  # only the "upcoming" list entry, pinned present
+    assert hrefs[HUB_EN] == 2  # the Rashifal menu and the campaign's "see all" link, pinned present
     assert hrefs[GATED] == 0
     assert "Horoscope 2026 &rarr;" in r.text  # the card's own title
     assert "Horoscope 2027" not in r.text

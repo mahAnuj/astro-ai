@@ -2,6 +2,7 @@
 
 Owns:
     GET /rashifal          the flip-card landing page (zero LLM traffic)
+    GET /rashifal/2027     the year by Moon sign: twelve stored stories (no LLM)
     GET /rashifal/{rashi}  one rashi's daily reading, served both as the HTMX
                            card fragment and as the standalone SEO page
 
@@ -22,7 +23,7 @@ import time as _time
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
-from astro_ai import daily_cache, festivals, hindi_pages
+from astro_ai import daily_cache, festivals, hindi_pages, learn_registry
 from astro_ai.i18n import translate as t
 from astro_ai import hot_cache, muhurat
 from astro_ai.chart import (compute_chart, compute_panchang,
@@ -283,6 +284,23 @@ def _chandra_bala_today(slug: str):
     except Exception:  # noqa: BLE001 - see docstring
         log.warning("chandra bala unavailable for /rashifal/%s", slug, exc_info=True)
         return None
+
+
+# Declared BEFORE /rashifal/{rashi}, which would otherwise read "2027" as an unknown rashi and
+# answer 404. The text is hand-written and generated ahead of time, so nothing here calls a model.
+@router.get("/rashifal/2027", response_class=HTMLResponse)
+async def rashifal_2027(request: Request) -> HTMLResponse:
+    """Rashifal 2027 by Moon sign (owner, 2026-12-26: its own page under Rashifal, not a Learn article).
+
+    Its metadata, FAQs and edit date stay in learn_registry, which also 301s the old
+    /learn/rashifal-2027/ here. The Hindi twin is routes/hindi.py.
+    """
+    slug = "rashifal-2027"
+    return templates.TemplateResponse(request, f"learn/{slug}.html", {
+        "lang": _lang(request),
+        "article": learn_registry.get_article(slug),
+        "related": learn_registry.related_articles(slug),
+    })
 
 
 @router.get("/rashifal/{rashi}", response_class=HTMLResponse)

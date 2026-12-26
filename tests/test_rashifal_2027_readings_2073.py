@@ -1,4 +1,4 @@
-"""#2073: the plain readings under each area on /learn/rashifal-2027/ are the astro-auditor's pre-approved sentences,
+"""#2073: the plain readings under each area on /rashifal/2027 are the astro-auditor's pre-approved sentences,
 filled only with houses and windows the ephemeris gives.
 
 INDEPENDENCE. tests/test_rashifal_2027_claims.py holds the emitter that printed the page, so a wrong clause in the emitter
@@ -549,8 +549,9 @@ def test_rahu_ketu_declaration_survives_and_the_page_data_is_untouched(client):
     assert text.count("nothing to report") == 0 and text.count("not a forecast") == 0
     # the twelve section anchors, the table and the two data paragraphs per sign are the ones the anchors test pins
     assert re.findall(r'<h3 id="([a-z]+)" class="scroll-mt-20">', page) == [z.lower() for z in ZODIAC]
+    whole = client.get("/rashifal/2027").text   # the sign grid sits above <article>, which is what _page returns
     for z in ZODIAC:
-        assert f'href="#{z.lower()}"' in page
+        assert f'href="#{z.lower()}"' in whole
     assert page.count("<table") == 1 and page.count("<tr") >= 13
     secs = _sections(client)
     for moon in ZODIAC:
@@ -559,7 +560,7 @@ def test_rahu_ketu_declaration_survives_and_the_page_data_is_untouched(client):
             "Marriage and relationships (7th from the Moon sign)", "Health (1st and 6th from the Moon sign)",
             "Family (2nd and 4th from the Moon sign)", "Luck (9th and 5th from the Moon sign)"], moon
     # the JSON-LD still parses: Article and FAQPage, and neither carries the retired phrases
-    html = client.get(f"/learn/{SLUG}/").text
+    html = client.get("/rashifal/2027").text
     ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
     assert {"Article", "FAQPage"} <= {d.get("@type") for d in ld}
     blob = json.dumps(ld)

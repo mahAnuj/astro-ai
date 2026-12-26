@@ -26,9 +26,9 @@ _FAQ_Q3 = "test_hindi_faq_q3_signs_are_the_ephemeris_signs_and_it_carries_no_dat
 _FAQ_DATES = "test_hindi_faq_dates_are_the_two_saturn_ingresses"
 _FAQ_SUBSET = "test_hindi_faq_is_a_subset_of_the_english_faq"
 
-_NAV = '<nav aria-label="Jump to a Moon sign\'s 2027 section">'
-_SIGN_LINK = ('href="{{ hindi_url(\'/learn/rashifal-2027\') if lang == \'hi\' else \'/learn/rashifal-2027/\' }}'
-              '#{{ rashi_slug }}"')
+_HEAD = "src/astro_ai/templates/_rashifal_year_head.html"
+_SIGN_LINK = ('href="{{ hindi_url(\'/rashifal/2027\') if lang == \'hi\' else \'/rashifal/2027\' }}'
+              '#{{ rashi_slug }}{{ \'-2027\' if lang == \'hi\' }}"')
 
 MUTATIONS = [
     ("#1979: Aries's section id is the Sanskrit name, not the canonical slug the daily page links to",
@@ -37,12 +37,12 @@ MUTATIONS = [
      _EN, '<h3 id="taurus"', '<h3 id="gemini"', _IDS),
     ("#1979: Aries's section loses the sticky-nav offset, so the jump lands under the nav",
      _EN, '<h3 id="aries" class="scroll-mt-20">', '<h3 id="aries">', _IDS),
-    ("#1979: the jump list drops the Pisces link",
-     _EN, ' · <a href="#pisces">Pisces</a>', "", _JUMP),
-    ("#1979: the Leo jump link points at an id that does not exist",
-     _EN, '<a href="#leo">', '<a href="#lion">', _JUMP),
-    ("#1979: the jump list sits after the first heading it is meant to precede",
-     _EN, _NAV, '<h2>The 12 Moon signs at a glance</h2>\n' + _NAV, _JUMP),
+    ("#1979: the sign grid drops the Pisces link",
+     _HEAD, "              'pisces': 'Meena'} %}", "              } %}", _JUMP),
+    ("#1979: a grid link points at an id that does not exist",
+     _HEAD, '<a href="#{{ slug }}{{ year_head.anchor }}"', '<a href="#{{ sa | lower }}{{ year_head.anchor }}"', _JUMP),
+    ("#1979: the sign grid is no longer a labelled jump list",
+     _EN, """'jump': "Jump to a Moon sign's 2027 section",""", "'jump': None,", _JUMP),
     ("#1979: an h2 is 'tidied' while anchors were added (the #1072-#1075 pattern)",
      _EN, "<h2>The 12 Moon signs at a glance</h2>", "<h2>Moon signs at a glance</h2>", _HEADINGS),
     ("#1979: Hindi row for Taurus takes the Sanskrit name as its id",
@@ -51,11 +51,11 @@ MUTATIONS = [
      _HI, '<tr id="aries" class="border-t border-bhagya-line align-top scroll-mt-20">',
      '<tr id="aries" class="border-t border-bhagya-line align-top">', _HI_ROWS),
     ("#1979: the daily sign page links the hub without its own sign's fragment",
-     _SINGLE, _SIGN_LINK, _SIGN_LINK.replace("#{{ rashi_slug }}", ""), _LINK),
+     _SINGLE, _SIGN_LINK, _SIGN_LINK.replace("#{{ rashi_slug }}{{ '-2027' if lang == 'hi' }}", ""), _LINK),
     ("#1979: every daily sign page links Aries's fragment",
      _SINGLE, _SIGN_LINK, _SIGN_LINK.replace("{{ rashi_slug }}", "aries"), _LINK),
     ("#1979: the Hindi daily page links the English hub",
-     _SINGLE, "hindi_url('/learn/rashifal-2027') if lang == 'hi' else", "'/learn/rashifal-2027/' if lang == 'hi' else", _LANGS),
+     _SINGLE, "hindi_url('/rashifal/2027') if lang == 'hi' else", "'/rashifal/2027' if lang == 'hi' else", _LANGS),
     ("#1979: the sign-page link is boosted again (htmx may not scroll to the fragment)",
      _SINGLE, 'hx-boost="false" class="text-bhagya-sindoor hover:underline">{{ t(lang, \'rashifal_single_year_link\'',
      'class="text-bhagya-sindoor hover:underline">{{ t(lang, \'rashifal_single_year_link\'', _LINK),

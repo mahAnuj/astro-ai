@@ -98,8 +98,8 @@ DESC_FLOOR = 50
 TITLE_ADVISORY = 60  # informational only -- see the docstring
 
 # /rashifal/<rashi> and its /hi/ twin need an LLM to render a 200 (Gate 4 covers
-# their meta through the i18n key instead).
-_LLM_PAGE = re.compile(r"^/(?:hi/)?rashifal/[^/]+/?$")
+# their meta through the i18n key instead). Letters only: /rashifal/2027 is stored text and is rendered.
+_LLM_PAGE = re.compile(r"^/(?:hi/)?rashifal/[a-z]+/?$")
 _DATED_PANCHANG = re.compile(r"^/panchang/(\d{4}-\d{2}-\d{2})$")
 _META = re.compile(r'<meta name="description" content="([^"]*)"')
 

@@ -61,6 +61,7 @@ LANGS = {"en", "hi"}
 EXPECTED_CONTROLS = sorted([
     ("learn_article_base.html", "whatsapp", "learn"),
     ("rashifal_single.html", "whatsapp", "rashifal"),
+    ("_rashifal_year_head.html", "whatsapp", "rashifal"),
     ("_rashifal_card_content.html", "whatsapp", "rashifal"),
     ("result.html", "whatsapp", "kundli"),     # header icon
     ("result.html", "whatsapp", "kundli"),     # return-triggers button
@@ -207,7 +208,7 @@ def test_every_wa_me_anchor_in_a_template_is_declared():
                 seen += 1
                 if 'data-share-method="whatsapp"' not in tag.group(0):
                     bad.append(path.name)
-    assert seen == 3, f"expected the 3 wa.me anchors, found {seen}"
+    assert seen == 4, f"expected the 4 wa.me anchors, found {seen}"
     assert not bad, bad
 
 

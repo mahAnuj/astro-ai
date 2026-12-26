@@ -35,7 +35,7 @@ def _has_strip(text: str) -> bool:
     return 'aria-labelledby="coming-up-heading"' in text
 
 
-HUB = "/learn/rashifal-2027/"
+HUB = "/rashifal/2027"
 
 
 def _festival_links(strip: str) -> list[str]:
@@ -57,8 +57,11 @@ def test_home_links_the_next_festival_pages_with_registry_dates(client):
     for fest_date, _fest, article in rows:
         assert f'href="/learn/{article.slug}/"' in strip
         assert f'datetime="{fest_date.isoformat()}"' in strip
-    # #1920: one non-festival row, the Rashifal 2027 hub, rides the strip through 2027.
-    assert len(re.findall(r"<li\b", strip)) == len(rows) + (1 if reading_today().year <= 2027 else 0)
+    # #1920: one non-festival row, the Rashifal 2027 page, rides the strip through 2027 except while the campaign runs.
+    from astro_ai.routes.home import RASHIFAL_2027_CAMPAIGN_LAST_DAY
+
+    hub_row = RASHIFAL_2027_CAMPAIGN_LAST_DAY < reading_today() and reading_today().year <= 2027
+    assert len(re.findall(r"<li\b", strip)) == len(rows) + (1 if hub_row else 0)
 
 
 def test_home_strip_hrefs_are_also_linked_from_festivals(client):
@@ -127,7 +130,18 @@ def test_home_strip_in_hindi_carries_the_registry_hindi_name(client):
 # --- the Rashifal 2027 hub row (#1920) ---------------------------------------
 
 
-def test_home_strip_carries_the_rashifal_2027_hub_row_with_its_date_and_name(client):
+def _after_the_campaign(monkeypatch):
+    """The row gives way to the home page campaign, which links the same page higher up, so look at a day after it."""
+    from astro_ai.routes import home as home_route
+
+    rows = _expected()
+    day = home_route.RASHIFAL_2027_CAMPAIGN_LAST_DAY + timedelta(days=1)
+    monkeypatch.setattr(home_route, "reading_today", lambda: day)
+    monkeypatch.setattr(festival_registry, "next_with_articles", lambda _d: rows)
+
+
+def test_home_strip_carries_the_rashifal_2027_hub_row_with_its_date_and_name(client, monkeypatch):
+    _after_the_campaign(monkeypatch)
     strip = _strip(client.get("/").text)
     assert f'<a href="{HUB}"' in strip
     assert 'datetime="2027-01-01"' in strip
@@ -142,8 +156,8 @@ def test_home_strip_dates_stay_in_order_until_the_hub_day(client):
     assert days == sorted(days), days
 
 
-@pytest.mark.parametrize("today,present", [(date(2026, 12, 16), True), (date(2027, 6, 1), True),
-                                           (date(2028, 1, 1), False)])
+@pytest.mark.parametrize("today,present", [(date(2027, 1, 31), False), (date(2027, 2, 1), True),
+                                           (date(2027, 6, 1), True), (date(2028, 1, 1), False)])
 def test_home_strip_hub_row_is_there_through_2027_and_gone_in_2028(client, monkeypatch, today, present):
     from astro_ai.routes import home as home_route
 

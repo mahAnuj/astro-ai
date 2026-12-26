@@ -21,20 +21,21 @@ from test_rashifal_2027_claims import SANSKRIT, SLUG, ZODIAC, _article, _plain  
 
 SLUGS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn",
          "aquarius", "pisces"]
-EN_HUB = f"/learn/{SLUG}/"
-HI_HUB = f"/hi/learn/{SLUG}/"
+EN_HUB = "/rashifal/2027"
+HI_HUB = "/hi/rashifal/2027"
 
 # typed copies of today's headings and registry strings: nothing here is read from the template
-H2_TEXTS = [
+H2_TEXTS = [   # the stories lead since 2026-12-26 (docs/decisions/2026-12-26-rashifal-2027-page.md)
+    "Rashifal 2027 for each Moon sign",
+    "The detail behind the stories",
     "The 12 Moon signs at a glance",
     "How to read the table",
     "Sade Sati in 2027 at a glance",
     "Six life areas, read from the Moon sign",
-    "Rashifal 2027 for each Moon sign",
     "A personal reading needs your full chart",
     "Where to go next",
 ]
-TITLE = "Rashifal 2027 by life area: which house rules it, and where the slow planets are"
+TITLE = "Rashifal 2027: the year ahead for each Moon sign"
 SEO_TITLE = "Rashifal 2027 by Moon Sign and Life Area: Sade Sati"
 SEO_DESCRIPTION = ("Rashifal 2027 by Moon sign on the Lahiri reckoning: the house each slow planet is in, six life areas "
                    "read from the Moon, Sade Sati and the Gochara verdict.")
@@ -99,7 +100,7 @@ def test_jump_list_links_each_sign_once_in_order_and_every_target_resolves(clien
     assert len(navs) == 1, len(navs)
     links = re.findall(r'<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)</a>', navs[0], re.S)
     assert [h for h, _ in links] == [f"#{s}" for s in SLUGS]
-    assert [_plain(t) for _, t in links] == ZODIAC
+    assert [_plain(t) for _, t in links] == [f"{z} {SANSKRIT[i]}" for i, z in enumerate(ZODIAC)]
     ids = re.findall(r'\bid="([^"]*)"', page)
     for href, _ in links:
         assert ids.count(href[1:]) == 1, f"{href} has no single target on the page"
@@ -130,7 +131,7 @@ def test_hindi_row_ids_are_the_twelve_slugs_each_on_its_own_row(client):
     ids = re.findall(r'\bid="([^"]*)"', page)
     for s in SLUGS:
         assert ids.count(s) == 1, s
-    # decision 4: the Hindi hub is a table that is already first on the page, so it has no jump list
+    # the Hindi sign grid links the stories (#aries-2027), whose ids are not the table rows' ids
     assert not re.search(r'<nav\b[^>]*aria-label="(?!Breadcrumb)', main)
     assert not re.search(r'<a\b[^>]*href="#[a-z]+"', main)
 
@@ -142,17 +143,19 @@ def test_sign_page_links_its_own_sign_in_its_own_language(client, stub_llm, rash
     prefix, hub = ("", EN_HUB) if lang == "en" else ("/hi", HI_HUB)
     r = client.get(f"{prefix}/rashifal/{slug}")
     assert r.status_code == 200
-    links = re.findall(r'<a\b([^>]*\bhref="[^"]*rashifal-2027/#[^"]*"[^>]*)>(.*?)</a>', r.text, re.S)
+    links = re.findall(r'<a\b([^>]*\bhref="[^"]*rashifal/2027#[^"]*"[^>]*)>(.*?)</a>', r.text, re.S)
     assert len(links) == 1, links
     attrs, text = links[0]
-    assert re.search(r'\bhref="([^"]*)"', attrs).group(1) == f"{hub}#{slug}"
+    # the story, not the table row: on the Hindi page the row keeps the bare slug as its id
+    target = slug if lang == "en" else f"{slug}-2027"
+    assert re.search(r'\bhref="([^"]*)"', attrs).group(1) == f"{hub}#{target}"
     assert 'hx-boost="false"' in attrs
     n = SLUGS.index(slug)
     assert (ZODIAC[n] if lang == "en" else _hindi(slug)) in _plain(text)
     hub_page = client.get(hub).text
-    assert re.findall(r'\bid="([^"]*)"', hub_page).count(slug) == 1, "the link's target exists, once"
-    tag = "h3" if lang == "en" else "tr"
-    assert re.search(rf'<{tag}\b[^>]*\bid="{slug}"', hub_page), tag
+    assert re.findall(r'\bid="([^"]*)"', hub_page).count(target) == 1, "the link's target exists, once"
+    tag = "h3" if lang == "en" else "div"
+    assert re.search(rf'<{tag}\b[^>]*\bid="{target}"', hub_page), tag
 
 
 def test_alias_url_links_the_canonical_fragment(client, stub_llm, rashi_body):

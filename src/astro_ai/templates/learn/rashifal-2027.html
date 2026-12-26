@@ -1,6 +1,29 @@
 {# lastmod: 2026-12-26 #}
 {% extends "learn_article_base.html" %}
 
+{# This is a Rashifal page at /rashifal/2027 (owner, 2026-12-26), not a Learn article: it lists the twelve stories first, under
+   a head that looks like /rashifal, and is left out of the Learn index. The file stays in this folder because the page still
+   uses the article base for its FAQ, structured data and styles, and because the edit-date gates read templates/learn/. #}
+{% block article_nav %}
+{% set active_page = "rashifal-2027" %}
+{% include "_nav.html" %}
+{% endblock %}
+
+{% block article_header %}
+{% set year_head = {
+  'lang': 'en', 'home': 'Home', 'rashifal': ('Rashifal', '/rashifal'), 'title': 'Rashifal 2027',
+  'h1': article.title,
+  'lead': 'How the year may open for you, when it turns, and what to do: one story for each of the 12 signs. Tap yours.',
+  'path': article.url, 'anchor': '', 'jump': "Jump to a Moon sign's 2027 section",
+} %}
+{% include "_rashifal_year_head.html" %}
+{% endblock %}
+
+{% block article_breadcrumb_schema %}
+{% set breadcrumbs = [('Home', '/'), ('Rashifal', '/rashifal'), ('Rashifal 2027', article.url)] %}
+{% include "_breadcrumb_schema.html" %}
+{% endblock %}
+
 {% block article_body %}
 
 {# #1920, #1978, #2073. The table rows, the twelve sections (each: the two data paragraphs, a "Your 2027" summary, then six life
@@ -14,159 +37,18 @@
    (wording approved by astro-auditor, 2026-12-21 and 2026-12-22) and pinned word for word by the same test files.
    The Moon-sign column header and the twelve row `th` also carry `sticky left-0 bg-bhagya-cream` (#1969), which the emitter does not
    print, so a re-paste of TABLE ROWS must re-apply them (and the mobile swipe cue above the table). Re-pasting SECTIONS and
-   AREA KEY needs no hand edit. The twelve `<h3 id="aries" ...>` ids (#1979) are emitter output; the jump-list <nav> above the
-   first h2 is hand-typed (the emitter does not print it) and pinned by tests/test_rashifal_2027_anchors_1979.py. #}
+   AREA KEY needs no hand edit. The twelve `<h3 id="aries" ...>` ids (#1979) are emitter output; the jump list to them is the
+   sign grid in _rashifal_year_head.html, pinned by tests/test_rashifal_2027_anchors_1979.py. #}
 
 {# The story of each sign (owner, 2026-12-26) is one included file per sign, written by `scripts/build_rashi_story.py 2027` from
    astro_ai/rashi_story.py: never edit those files by hand. The older per-sign text sits unchanged in the closed "Planet by planet"
    fold under it. Everything the story added is between `rashi-story` comments, and tests/rashi_story_strip.py takes exactly that
    out again, so the older checks still read the older text. Decision: docs/decisions/2026-12-26-joined-rashi-story.md. #}
 
-<div class="callout callout-insight">
-  <div class="callout-label">In short</div>
-  <p>Rashifal (राशिफल) is a reading by Moon sign, and this page is the 2027 sky counted for each of the twelve. The method is the classical one: each slow planet is placed as a house from your Janma Rashi, the sign your Moon was in at birth, and the classical Gochara table counts that house as favourable or unfavourable. Jupiter changes sign on 25 January, 26 June and 26 November, and Saturn on 3 June and 20 October, so the picture shifts on those five dates. Rahu and Ketu stay put all year. Dates are in Indian Standard Time on the Lahiri (sidereal) reckoning, computed with the Swiss Ephemeris, and Rahu is the true node. It is a first approximation, not a finished reading. The dates and the house-by-house detail are in our <a href="/learn/gochar-2027-planetary-transits/">Gochar 2027 guide</a>.</p>
-</div>
-
-<div class="callout callout-tip">
-  <div class="callout-label">Find your Moon sign first</div>
-  <p>Everything below is read from your <strong>Moon sign</strong>, which is not your Sun sign: the Moon changes sign about every two and a quarter days, so it depends on your birth date, time and place. <a href="/kundli">Generate your free Kundli</a> to see yours, then find its row.</p>
-</div>
-
-<div class="callout callout-tip">
-  <div class="callout-label">How to read this page</div>
-  <p>This is a general reading by Moon sign, not a personal one. It follows Saturn, Jupiter, Rahu and Ketu, counted as houses from your Moon sign; your birth chart and your dasha come first in a real reading, and the table is a first approximation. Each area below says what the classical texts link with the houses it reads, and the Source note under it gives the text's own words. Your own year, read against your saved chart, is in your <a href="{{ chart_href(request, '/yearly') }}">12-month outlook</a>.</p>
-</div>
-
-<nav aria-label="Jump to a Moon sign's 2027 section">
-<p><strong>Jump to your Moon sign:</strong> <a href="#aries">Aries</a> · <a href="#taurus">Taurus</a> · <a href="#gemini">Gemini</a> · <a href="#cancer">Cancer</a> · <a href="#leo">Leo</a> · <a href="#virgo">Virgo</a> · <a href="#libra">Libra</a> · <a href="#scorpio">Scorpio</a> · <a href="#sagittarius">Sagittarius</a> · <a href="#capricorn">Capricorn</a> · <a href="#aquarius">Aquarius</a> · <a href="#pisces">Pisces</a></p>
-</nav>
-
-<h2>The 12 Moon signs at a glance</h2>
-
-<p>Each row gives the house in which Saturn, Jupiter, Rahu and Ketu fall during 2027, counted from that Moon sign, and the verdict the classical Gochara table gives for that house. Where a planet changes sign during the year, each stretch is listed with the date it begins. Favourable and unfavourable are the table's count of a house, not a statement about events.</p>
-
-<p class="md:hidden text-xs text-bhagya-muted" style="margin-bottom: 0.5rem">Swipe the table sideways to see Jupiter, Rahu and Ketu. Your Moon sign stays in view.</p>
-
-<div class="overflow-x-auto">
-  <table class="w-full text-sm" style="min-width: 38rem">
-    <thead>
-      <tr class="border-b border-bhagya-line align-top">
-        <th scope="col" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink">Moon sign</th>
-        <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">Saturn (Shani)</th>
-        <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">Jupiter (Guru)</th>
-        <th scope="col" class="py-2 text-left font-semibold text-bhagya-ink">Rahu and Ketu, all year</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Aries<br><span class="text-xs font-normal text-bhagya-muted">Mesha · मेष</span></th>
-        <td class="py-2 pr-3">12th unfavourable, Sade Sati rising phase<br>1st unfavourable from 3 Jun, Sade Sati peak phase<br>12th unfavourable from 20 Oct, Sade Sati rising phase</td>
-        <td class="py-2 pr-3">5th favourable<br>4th unfavourable from 25 Jan<br>5th favourable from 26 Jun<br>6th unfavourable from 26 Nov</td>
-        <td class="py-2">Rahu 10th unfavourable<br>Ketu 4th unfavourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Taurus<br><span class="text-xs font-normal text-bhagya-muted">Vrishabha · वृषभ</span></th>
-        <td class="py-2 pr-3">11th favourable<br>12th unfavourable from 3 Jun, Sade Sati rising phase<br>11th favourable from 20 Oct</td>
-        <td class="py-2 pr-3">4th unfavourable<br>3rd unfavourable from 25 Jan<br>4th unfavourable from 26 Jun<br>5th favourable from 26 Nov</td>
-        <td class="py-2">Rahu 9th unfavourable<br>Ketu 3rd favourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Gemini<br><span class="text-xs font-normal text-bhagya-muted">Mithuna · मिथुन</span></th>
-        <td class="py-2 pr-3">10th unfavourable<br>11th favourable from 3 Jun<br>10th unfavourable from 20 Oct</td>
-        <td class="py-2 pr-3">3rd unfavourable<br>2nd favourable from 25 Jan<br>3rd unfavourable from 26 Jun<br>4th unfavourable from 26 Nov</td>
-        <td class="py-2">Rahu 8th unfavourable<br>Ketu 2nd unfavourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Cancer<br><span class="text-xs font-normal text-bhagya-muted">Karka · कर्क</span></th>
-        <td class="py-2 pr-3">9th unfavourable<br>10th unfavourable from 3 Jun<br>9th unfavourable from 20 Oct</td>
-        <td class="py-2 pr-3">2nd favourable<br>1st unfavourable from 25 Jan<br>2nd favourable from 26 Jun<br>3rd unfavourable from 26 Nov</td>
-        <td class="py-2">Rahu 7th unfavourable<br>Ketu 1st unfavourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Leo<br><span class="text-xs font-normal text-bhagya-muted">Simha · सिंह</span></th>
-        <td class="py-2 pr-3">8th unfavourable, modern usage: Ashtama Shani<br>9th unfavourable from 3 Jun<br>8th unfavourable from 20 Oct, modern usage: Ashtama Shani</td>
-        <td class="py-2 pr-3">1st unfavourable<br>12th unfavourable from 25 Jan<br>1st unfavourable from 26 Jun<br>2nd favourable from 26 Nov</td>
-        <td class="py-2">Rahu 6th favourable<br>Ketu 12th unfavourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Virgo<br><span class="text-xs font-normal text-bhagya-muted">Kanya · कन्या</span></th>
-        <td class="py-2 pr-3">7th unfavourable<br>8th unfavourable from 3 Jun, modern usage: Ashtama Shani<br>7th unfavourable from 20 Oct</td>
-        <td class="py-2 pr-3">12th unfavourable<br>11th favourable from 25 Jan<br>12th unfavourable from 26 Jun<br>1st unfavourable from 26 Nov</td>
-        <td class="py-2">Rahu 5th unfavourable<br>Ketu 11th favourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Libra<br><span class="text-xs font-normal text-bhagya-muted">Tula · तुला</span></th>
-        <td class="py-2 pr-3">6th favourable<br>7th unfavourable from 3 Jun<br>6th favourable from 20 Oct</td>
-        <td class="py-2 pr-3">11th favourable<br>10th unfavourable from 25 Jan<br>11th favourable from 26 Jun<br>12th unfavourable from 26 Nov</td>
-        <td class="py-2">Rahu 4th unfavourable<br>Ketu 10th unfavourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Scorpio<br><span class="text-xs font-normal text-bhagya-muted">Vrishchika · वृश्चिक</span></th>
-        <td class="py-2 pr-3">5th unfavourable<br>6th favourable from 3 Jun<br>5th unfavourable from 20 Oct</td>
-        <td class="py-2 pr-3">10th unfavourable<br>9th favourable from 25 Jan<br>10th unfavourable from 26 Jun<br>11th favourable from 26 Nov</td>
-        <td class="py-2">Rahu 3rd favourable<br>Ketu 9th unfavourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Sagittarius<br><span class="text-xs font-normal text-bhagya-muted">Dhanu · धनु</span></th>
-        <td class="py-2 pr-3">4th unfavourable, modern usage: Kantaka Shani<br>5th unfavourable from 3 Jun<br>4th unfavourable from 20 Oct, modern usage: Kantaka Shani</td>
-        <td class="py-2 pr-3">9th favourable<br>8th unfavourable from 25 Jan<br>9th favourable from 26 Jun<br>10th unfavourable from 26 Nov</td>
-        <td class="py-2">Rahu 2nd unfavourable<br>Ketu 8th unfavourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Capricorn<br><span class="text-xs font-normal text-bhagya-muted">Makara · मकर</span></th>
-        <td class="py-2 pr-3">3rd favourable<br>4th unfavourable from 3 Jun, modern usage: Kantaka Shani<br>3rd favourable from 20 Oct</td>
-        <td class="py-2 pr-3">8th unfavourable<br>7th favourable from 25 Jan<br>8th unfavourable from 26 Jun<br>9th favourable from 26 Nov</td>
-        <td class="py-2">Rahu 1st unfavourable<br>Ketu 7th unfavourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Aquarius<br><span class="text-xs font-normal text-bhagya-muted">Kumbha · कुम्भ</span></th>
-        <td class="py-2 pr-3">2nd unfavourable, Sade Sati setting phase<br>3rd favourable from 3 Jun<br>2nd unfavourable from 20 Oct, Sade Sati setting phase</td>
-        <td class="py-2 pr-3">7th favourable<br>6th unfavourable from 25 Jan<br>7th favourable from 26 Jun<br>8th unfavourable from 26 Nov</td>
-        <td class="py-2">Rahu 12th unfavourable<br>Ketu 6th favourable</td>
-      </tr>
-      <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Pisces<br><span class="text-xs font-normal text-bhagya-muted">Meena · मीन</span></th>
-        <td class="py-2 pr-3">1st unfavourable, Sade Sati peak phase<br>2nd unfavourable from 3 Jun, Sade Sati setting phase<br>1st unfavourable from 20 Oct, Sade Sati peak phase</td>
-        <td class="py-2 pr-3">6th unfavourable<br>5th favourable from 25 Jan<br>6th unfavourable from 26 Jun<br>7th favourable from 26 Nov</td>
-        <td class="py-2">Rahu 11th favourable<br>Ketu 5th unfavourable</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<h2>How to read the table</h2>
-
-<p>The year splits into six periods because Jupiter changes sign three times and Saturn twice: 25 January, 3 June, 26 June, 20 October and 26 November are the five dates on which a house count changes. A planet can sit in a favourable house for one period and an unfavourable one for the next, so read the dates and not just the sign.</p>
-
-<p>The classical Gochara table counts Jupiter as favourable in the 2nd, 5th, 7th, 9th and 11th houses from the Moon and unfavourable in the other seven. It counts Saturn, Rahu and Ketu as favourable in the 3rd, 6th and 11th and unfavourable in the other nine. A house verdict alone is a first approximation: the source notes exceptions, for instance through Ashtakavarga, and says Mars and the Sun act in the first 10° of a sign, Jupiter and Venus in the second 10° and Rahu throughout. Weigh it with your dasha and natal chart.</p>
-
-<h2>Sade Sati in 2027 at a glance</h2>
-
-<p>Four Moon signs are in Sade Sati at some point in 2027: Aries, Pisces and Aquarius, and Taurus Moons from 3 June to 20 October. Sade Sati is Saturn in the sign before your Moon sign, in it, and in the sign after it. The rising, peak and setting phases are those three positions in turn. Saturn's moves on 3 June and 20 October change who is in it, and Aquarius Moons are outside it from 3 June to 20 October. The <a href="/sade-sati-check">free Sade Sati check</a> applies this to your own birth details, and the <a href="/learn/sade-sati/">Sade Sati guide</a> explains each phase.</p>
-
-<h2>Six life areas, read from the Moon sign</h2>
-
-<p>Each area is read from the house or houses the classical texts assign to it, counted from your Moon sign, not from the Lagna in a kundli. Under each area, the sentences say which of Saturn, Jupiter, Rahu and Ketu is in or looks at those houses in 2027, and when that changes; the table above rates each position, and the two paragraphs under each sign's heading repeat those ratings. Open Source under an area to read the classical text's own words.</p>
-
-<p>This page uses the classical text's single list for Rahu and Ketu together. Another text reads Ketu like Mars; the Ketu wording here follows the first text only.</p>
-
-<p>The natal chart and the dasha come first, and this page uses only the Moon sign. Only Saturn, Jupiter, Rahu and Ketu are tracked: the classical table also rates the other five planets, which are not used here.</p>
-
-<p>The houses used, and what the classical texts say each one is about:</p>
-
-<ul>
-  <li>Career is read from the 10th house counted from the Moon sign (profession, career, karma) and the 6th (service).</li>
-  <li>Money is read from the 2nd house counted from the Moon sign (wealth) and the 11th (income, gains).</li>
-  <li>Marriage and relationships are read from the 7th house counted from the Moon sign (marriage).</li>
-  <li>Health is read from the 1st house counted from the Moon sign (body) and the 6th (health).</li>
-  <li>Family is read from the 2nd house counted from the Moon sign (family, speech) and the 4th (mother).</li>
-  <li>Luck is read from the 9th house counted from the Moon sign (fortune) and the 5th (purva punya).</li>
-</ul>
-
 <h2>Rashifal 2027 for each Moon sign</h2>
 
 <!-- rashi-story -->
-<p>Each sign opens with its story of the year: what Saturn, Jupiter, Rahu and Ketu may bring together, the dates to know and what to do. The story is our own reading, joined from the positions in the table above. For the detail behind it, open “Planet by planet” under the story.</p>
+<p>Each sign opens with its story of the year: what Saturn, Jupiter, Rahu and Ketu may bring together, the dates to know and what to do. The story is our own reading, joined from the positions in the table further down. For the detail behind it, open “Planet by planet” under the story.</p>
 <!-- /rashi-story -->
 
 <p>Inside that fold, each section gives Saturn's Sade Sati phase, if any, and then the table's verdicts in plain sentences. Headings give the sign in English, Sanskrit and Hindi. After those, each section gives a short summary of the year and six life areas, each with a closed Source note; tap a note to open it.</p>
@@ -824,6 +706,145 @@
 </details>
 </details><!-- /rashi-detail -->
 
+<h2>The detail behind the stories</h2>
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Rashifal (राशिफल) is a reading by Moon sign, and this page is the 2027 sky counted for each of the twelve. The method is the classical one: each slow planet is placed as a house from your Janma Rashi, the sign your Moon was in at birth, and the classical Gochara table counts that house as favourable or unfavourable. Jupiter changes sign on 25 January, 26 June and 26 November, and Saturn on 3 June and 20 October, so the picture shifts on those five dates. Rahu and Ketu stay put all year. Dates are in Indian Standard Time on the Lahiri (sidereal) reckoning, computed with the Swiss Ephemeris, and Rahu is the true node. It is a first approximation, not a finished reading. The dates and the house-by-house detail are in our <a href="/learn/gochar-2027-planetary-transits/">Gochar 2027 guide</a>.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Your Moon sign</div>
+  <p>Everything on this page is read from your <strong>Moon sign</strong>, which is not your Sun sign: the Moon changes sign about every two and a quarter days, so it depends on your birth date, time and place. <a href="/kundli">Generate your free Kundli</a> to see yours, then find its row.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">How to read this page</div>
+  <p>This is a general reading by Moon sign, not a personal one. It follows Saturn, Jupiter, Rahu and Ketu, counted as houses from your Moon sign; your birth chart and your dasha come first in a real reading, and the table is a first approximation. Each life area says what the classical texts link with the houses it reads, and the Source note under it gives the text's own words. Your own year, read against your saved chart, is in your <a href="{{ chart_href(request, '/yearly') }}">12-month outlook</a>.</p>
+</div>
+
+<h2>The 12 Moon signs at a glance</h2>
+
+<p>Each row gives the house in which Saturn, Jupiter, Rahu and Ketu fall during 2027, counted from that Moon sign, and the verdict the classical Gochara table gives for that house. Where a planet changes sign during the year, each stretch is listed with the date it begins. Favourable and unfavourable are the table's count of a house, not a statement about events.</p>
+
+<p class="md:hidden text-xs text-bhagya-muted" style="margin-bottom: 0.5rem">Swipe the table sideways to see Jupiter, Rahu and Ketu. Your Moon sign stays in view.</p>
+
+<div class="overflow-x-auto">
+  <table class="w-full text-sm" style="min-width: 38rem">
+    <thead>
+      <tr class="border-b border-bhagya-line align-top">
+        <th scope="col" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink">Moon sign</th>
+        <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">Saturn (Shani)</th>
+        <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">Jupiter (Guru)</th>
+        <th scope="col" class="py-2 text-left font-semibold text-bhagya-ink">Rahu and Ketu, all year</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Aries<br><span class="text-xs font-normal text-bhagya-muted">Mesha · मेष</span></th>
+        <td class="py-2 pr-3">12th unfavourable, Sade Sati rising phase<br>1st unfavourable from 3 Jun, Sade Sati peak phase<br>12th unfavourable from 20 Oct, Sade Sati rising phase</td>
+        <td class="py-2 pr-3">5th favourable<br>4th unfavourable from 25 Jan<br>5th favourable from 26 Jun<br>6th unfavourable from 26 Nov</td>
+        <td class="py-2">Rahu 10th unfavourable<br>Ketu 4th unfavourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Taurus<br><span class="text-xs font-normal text-bhagya-muted">Vrishabha · वृषभ</span></th>
+        <td class="py-2 pr-3">11th favourable<br>12th unfavourable from 3 Jun, Sade Sati rising phase<br>11th favourable from 20 Oct</td>
+        <td class="py-2 pr-3">4th unfavourable<br>3rd unfavourable from 25 Jan<br>4th unfavourable from 26 Jun<br>5th favourable from 26 Nov</td>
+        <td class="py-2">Rahu 9th unfavourable<br>Ketu 3rd favourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Gemini<br><span class="text-xs font-normal text-bhagya-muted">Mithuna · मिथुन</span></th>
+        <td class="py-2 pr-3">10th unfavourable<br>11th favourable from 3 Jun<br>10th unfavourable from 20 Oct</td>
+        <td class="py-2 pr-3">3rd unfavourable<br>2nd favourable from 25 Jan<br>3rd unfavourable from 26 Jun<br>4th unfavourable from 26 Nov</td>
+        <td class="py-2">Rahu 8th unfavourable<br>Ketu 2nd unfavourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Cancer<br><span class="text-xs font-normal text-bhagya-muted">Karka · कर्क</span></th>
+        <td class="py-2 pr-3">9th unfavourable<br>10th unfavourable from 3 Jun<br>9th unfavourable from 20 Oct</td>
+        <td class="py-2 pr-3">2nd favourable<br>1st unfavourable from 25 Jan<br>2nd favourable from 26 Jun<br>3rd unfavourable from 26 Nov</td>
+        <td class="py-2">Rahu 7th unfavourable<br>Ketu 1st unfavourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Leo<br><span class="text-xs font-normal text-bhagya-muted">Simha · सिंह</span></th>
+        <td class="py-2 pr-3">8th unfavourable, modern usage: Ashtama Shani<br>9th unfavourable from 3 Jun<br>8th unfavourable from 20 Oct, modern usage: Ashtama Shani</td>
+        <td class="py-2 pr-3">1st unfavourable<br>12th unfavourable from 25 Jan<br>1st unfavourable from 26 Jun<br>2nd favourable from 26 Nov</td>
+        <td class="py-2">Rahu 6th favourable<br>Ketu 12th unfavourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Virgo<br><span class="text-xs font-normal text-bhagya-muted">Kanya · कन्या</span></th>
+        <td class="py-2 pr-3">7th unfavourable<br>8th unfavourable from 3 Jun, modern usage: Ashtama Shani<br>7th unfavourable from 20 Oct</td>
+        <td class="py-2 pr-3">12th unfavourable<br>11th favourable from 25 Jan<br>12th unfavourable from 26 Jun<br>1st unfavourable from 26 Nov</td>
+        <td class="py-2">Rahu 5th unfavourable<br>Ketu 11th favourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Libra<br><span class="text-xs font-normal text-bhagya-muted">Tula · तुला</span></th>
+        <td class="py-2 pr-3">6th favourable<br>7th unfavourable from 3 Jun<br>6th favourable from 20 Oct</td>
+        <td class="py-2 pr-3">11th favourable<br>10th unfavourable from 25 Jan<br>11th favourable from 26 Jun<br>12th unfavourable from 26 Nov</td>
+        <td class="py-2">Rahu 4th unfavourable<br>Ketu 10th unfavourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Scorpio<br><span class="text-xs font-normal text-bhagya-muted">Vrishchika · वृश्चिक</span></th>
+        <td class="py-2 pr-3">5th unfavourable<br>6th favourable from 3 Jun<br>5th unfavourable from 20 Oct</td>
+        <td class="py-2 pr-3">10th unfavourable<br>9th favourable from 25 Jan<br>10th unfavourable from 26 Jun<br>11th favourable from 26 Nov</td>
+        <td class="py-2">Rahu 3rd favourable<br>Ketu 9th unfavourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Sagittarius<br><span class="text-xs font-normal text-bhagya-muted">Dhanu · धनु</span></th>
+        <td class="py-2 pr-3">4th unfavourable, modern usage: Kantaka Shani<br>5th unfavourable from 3 Jun<br>4th unfavourable from 20 Oct, modern usage: Kantaka Shani</td>
+        <td class="py-2 pr-3">9th favourable<br>8th unfavourable from 25 Jan<br>9th favourable from 26 Jun<br>10th unfavourable from 26 Nov</td>
+        <td class="py-2">Rahu 2nd unfavourable<br>Ketu 8th unfavourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Capricorn<br><span class="text-xs font-normal text-bhagya-muted">Makara · मकर</span></th>
+        <td class="py-2 pr-3">3rd favourable<br>4th unfavourable from 3 Jun, modern usage: Kantaka Shani<br>3rd favourable from 20 Oct</td>
+        <td class="py-2 pr-3">8th unfavourable<br>7th favourable from 25 Jan<br>8th unfavourable from 26 Jun<br>9th favourable from 26 Nov</td>
+        <td class="py-2">Rahu 1st unfavourable<br>Ketu 7th unfavourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Aquarius<br><span class="text-xs font-normal text-bhagya-muted">Kumbha · कुम्भ</span></th>
+        <td class="py-2 pr-3">2nd unfavourable, Sade Sati setting phase<br>3rd favourable from 3 Jun<br>2nd unfavourable from 20 Oct, Sade Sati setting phase</td>
+        <td class="py-2 pr-3">7th favourable<br>6th unfavourable from 25 Jan<br>7th favourable from 26 Jun<br>8th unfavourable from 26 Nov</td>
+        <td class="py-2">Rahu 12th unfavourable<br>Ketu 6th favourable</td>
+      </tr>
+      <tr class="border-t border-bhagya-line align-top">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Pisces<br><span class="text-xs font-normal text-bhagya-muted">Meena · मीन</span></th>
+        <td class="py-2 pr-3">1st unfavourable, Sade Sati peak phase<br>2nd unfavourable from 3 Jun, Sade Sati setting phase<br>1st unfavourable from 20 Oct, Sade Sati peak phase</td>
+        <td class="py-2 pr-3">6th unfavourable<br>5th favourable from 25 Jan<br>6th unfavourable from 26 Jun<br>7th favourable from 26 Nov</td>
+        <td class="py-2">Rahu 11th favourable<br>Ketu 5th unfavourable</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>How to read the table</h2>
+
+<p>The year splits into six periods because Jupiter changes sign three times and Saturn twice: 25 January, 3 June, 26 June, 20 October and 26 November are the five dates on which a house count changes. A planet can sit in a favourable house for one period and an unfavourable one for the next, so read the dates and not just the sign.</p>
+
+<p>The classical Gochara table counts Jupiter as favourable in the 2nd, 5th, 7th, 9th and 11th houses from the Moon and unfavourable in the other seven. It counts Saturn, Rahu and Ketu as favourable in the 3rd, 6th and 11th and unfavourable in the other nine. A house verdict alone is a first approximation: the source notes exceptions, for instance through Ashtakavarga, and says Mars and the Sun act in the first 10° of a sign, Jupiter and Venus in the second 10° and Rahu throughout. Weigh it with your dasha and natal chart.</p>
+
+<h2>Sade Sati in 2027 at a glance</h2>
+
+<p>Four Moon signs are in Sade Sati at some point in 2027: Aries, Pisces and Aquarius, and Taurus Moons from 3 June to 20 October. Sade Sati is Saturn in the sign before your Moon sign, in it, and in the sign after it. The rising, peak and setting phases are those three positions in turn. Saturn's moves on 3 June and 20 October change who is in it, and Aquarius Moons are outside it from 3 June to 20 October. The <a href="/sade-sati-check">free Sade Sati check</a> applies this to your own birth details, and the <a href="/learn/sade-sati/">Sade Sati guide</a> explains each phase.</p>
+
+<h2>Six life areas, read from the Moon sign</h2>
+
+<p>Each area is read from the house or houses the classical texts assign to it, counted from your Moon sign, not from the Lagna in a kundli. Under each area, the sentences say which of Saturn, Jupiter, Rahu and Ketu is in or looks at those houses in 2027, and when that changes; the table above rates each position, and the two paragraphs under each sign's heading repeat those ratings. Open Source under an area to read the classical text's own words.</p>
+
+<p>This page uses the classical text's single list for Rahu and Ketu together. Another text reads Ketu like Mars; the Ketu wording here follows the first text only.</p>
+
+<p>The natal chart and the dasha come first, and this page uses only the Moon sign. Only Saturn, Jupiter, Rahu and Ketu are tracked: the classical table also rates the other five planets, which are not used here.</p>
+
+<p>The houses used, and what the classical texts say each one is about:</p>
+
+<ul>
+  <li>Career is read from the 10th house counted from the Moon sign (profession, career, karma) and the 6th (service).</li>
+  <li>Money is read from the 2nd house counted from the Moon sign (wealth) and the 11th (income, gains).</li>
+  <li>Marriage and relationships are read from the 7th house counted from the Moon sign (marriage).</li>
+  <li>Health is read from the 1st house counted from the Moon sign (body) and the 6th (health).</li>
+  <li>Family is read from the 2nd house counted from the Moon sign (family, speech) and the 4th (mother).</li>
+  <li>Luck is read from the 9th house counted from the Moon sign (fortune) and the 5th (purva punya).</li>
+</ul>
+
 <h2>A personal reading needs your full chart</h2>
 
 <p>A Moon-sign page treats everyone born under the same Moon sign alike. Your own chart does not: your dasha, your Lagna and the placements the Moon sign leaves out all change how a transit lands. For the year read against your saved birth chart, see your <a href="{{ chart_href(request, '/yearly') }}">12-month outlook</a>, and <a href="/kundli">generate your Kundli</a> if you have not yet.</p>
@@ -834,7 +855,7 @@
   <li><strong><a href="/learn/gochar-2027-planetary-transits/">Gochar 2027: the year's major planetary transits</a></strong> — every ingress and station date, with the house-by-house reading for each Moon sign.</li>
   <li><strong><a href="/learn/sade-sati/">Sade Sati: The 7.5-Year Saturn Lesson</a></strong> — if you are an Aries, Taurus, Pisces or Aquarius Moon, this is your deep-dive.</li>
   <li><strong><a href="/sade-sati-check">Sade Sati check</a></strong> — whether it is active for your own birth details, and which phase.</li>
-  <li><strong><a href="/hi/learn/rashifal-2027/" hreflang="hi" lang="hi">हिन्दी में पढ़ें</a></strong> — the same table in Hindi.</li>
+  <li><strong><a href="/hi/rashifal/2027" hreflang="hi" lang="hi">हिन्दी में पढ़ें</a></strong> — the same stories and table in Hindi.</li>
 </ul>
 
 <div class="pullquote">

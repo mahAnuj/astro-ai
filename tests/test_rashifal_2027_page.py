@@ -1,0 +1,287 @@
+"""Rashifal 2027 is a Rashifal page with its own header menu and a home page campaign (owner, 2026-12-26).
+
+His words: "why not create a new page when hovering over rashifal in header as rashifal daily and rashifal 2027. I don't
+think it should be a learn page", and "we should also show a campaign on home page to see 2027 rashifal".
+docs/decisions/2026-12-26-rashifal-2027-page.md. What the page SAYS is checked by the test_rashifal_2027_* files and by
+test_rashi_story.py; the redirects and the language tags by test_hindi_urls.py. This file checks where the page lives, how a
+reader gets to it, and that the campaign goes away by itself.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+TEMPLATES = ROOT / "src" / "astro_ai" / "templates"
+EN, HI = "/rashifal/2027", "/hi/rashifal/2027"
+SIGNS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius",
+         "pisces"]
+
+
+def _get(client, path: str) -> str:
+    r = client.get(path, follow_redirects=False)
+    assert r.status_code == 200, (path, r.status_code, r.headers.get("location"))
+    return r.text
+
+
+def _main(html: str) -> str:
+    return re.search(r"<main\b.*?</main>", html, re.S).group(0)
+
+
+def _pin_deps(monkeypatch, y: int, m: int, d: int) -> None:
+    from astro_ai.routes import deps
+
+    class _Pinned(date):
+        @classmethod
+        def today(cls):
+            return cls(y, m, d)
+
+    monkeypatch.setattr(deps, "date", _Pinned)
+
+
+# ---------------------------------------------------------------------------------------------- the page and its address
+@pytest.mark.parametrize("path,anchor", [(EN, "{}"), (HI, "{}-2027")])
+def test_the_signs_come_first_then_the_stories_then_the_detail(client, path, anchor):
+    main = _main(_get(client, path))
+    grid = [main.index(f'href="#{anchor.format(s)}"') for s in SIGNS]
+    stories = [main.index(f'id="{s}-2027"') for s in SIGNS]
+    assert grid == sorted(grid) and stories == sorted(stories)
+    assert grid[-1] < stories[0] and stories[-1] < main.index("<table"), "grid, then stories, then the table"
+    for s in SIGNS:
+        assert main.count(f'id="{anchor.format(s)}"') == 1, s
+
+
+@pytest.mark.parametrize("path", [EN, HI])
+def test_every_sign_tile_has_its_own_small_picture_with_its_real_size(client, path):
+    import struct
+
+    main = _main(_get(client, path))
+    for s in SIGNS:
+        blob = (ROOT / "src/astro_ai/static/rashi/thumb" / f"{s}.webp").read_bytes()
+        assert blob[:4] == b"RIFF" and blob[8:12] == b"WEBP" and len(blob) < 8000, s
+        assert blob[12:16] == b"VP8X", s
+        w, h = (1 + struct.unpack("<I", blob[i:i + 3] + b"\0")[0] for i in (24, 27))
+        assert f'src="/static/rashi/thumb/{s}.webp" width="{w}" height="{h}" alt=""' in main, (s, w, h)
+
+
+def test_it_is_not_a_learn_page_any_more(client):
+    from astro_ai import learn_registry
+
+    index = _main(_get(client, "/learn/"))
+    assert "rashifal-2027" not in index and EN not in index
+    assert index.count('href="/learn/sade-sati/"') >= 1, "the index still lists the articles"
+    assert "rashifal-2027" not in {a.slug for a in learn_registry.learn_articles()}
+    assert [a.slug for a in learn_registry.all_articles() if a.path] == ["rashifal-2027"]
+    crumbs = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', _get(client, EN), re.S)]
+    trail = [c for c in crumbs if c.get("@type") == "BreadcrumbList"]
+    assert len(trail) == 1
+    assert [i["name"] for i in trail[0]["itemListElement"]] == ["Home", "Rashifal", "Rashifal 2027"]
+    assert trail[0]["itemListElement"][2]["item"].endswith(EN)
+
+
+def test_nothing_on_the_site_links_the_old_address(client):
+    """A link to a redirect costs the reader a hop and tells Google the old address still counts."""
+    bad = [f"{p.relative_to(TEMPLATES)}: {m}" for p in TEMPLATES.rglob("*.html")
+           for m in re.findall(r'(?:href|url)[^"\']*["\'][^"\']*/learn/rashifal-2027[^"\']*', p.read_text(encoding="utf-8"))]
+    assert not bad, bad
+    xml = _get(client, "/sitemap.xml")
+    assert "learn/rashifal-2027" not in xml
+    assert len(re.findall(r"<loc>[^<]*/rashifal/2027</loc>", xml)) == 2, "one entry per language"
+    for page in (EN, HI, "/", "/rashifal", "/hi/rashifal", "/learn/sade-sati/", "/learn/gochar-2026-planetary-transits/",
+                 "/learn/gochar-2027-planetary-transits/"):
+        html = _get(client, page)
+        assert not re.search(r"(?<!/static)/learn/rashifal-2027", html), page   # the hero image keeps its folder
+        assert f'href="{EN}"' in html or f'href="{HI}"' in html, page
+
+
+# ------------------------------------------------------------------------------------------------------ the header menu
+def _nav(html: str) -> str:
+    return html.split('aria-label="Main"', 1)[1].split("</nav>", 1)[0]
+
+
+def _menu(html: str) -> list[tuple[str, str]]:
+    """[(href, label)] of the panel under Rashifal."""
+    panel = _nav(html).split('id="nav-rashifal-menu"', 1)[1].split("</div>", 1)[0]
+    return [(h, " ".join(re.sub(r"<[^>]+>", " ", t).split())) for h, t in re.findall(r'<a href="([^"]*)"[^>]*>(.*?)</a>', panel, re.S)]
+
+
+@pytest.mark.parametrize("page,daily,entries", [
+    ("/panchang", "/rashifal", [("/rashifal", "Daily Rashifal"), (EN, "Rashifal 2027")]),
+    (EN, "/rashifal", [("/rashifal", "Daily Rashifal"), (EN, "Rashifal 2027")]),
+    (HI, "/hi/rashifal", [("/hi/rashifal", "आज का राशिफल"), (HI, "राशिफल 2027")]),
+])
+def test_rashifal_in_the_header_opens_to_daily_and_the_year(client, monkeypatch, page, daily, entries):
+    _pin_deps(monkeypatch, 2026, 12, 26)
+    html = _get(client, page)
+    assert _menu(html) == entries
+    group = _nav(html).split("data-nav-hover", 1)[1].split('id="nav-rashifal-menu"', 1)[0]
+    # the word itself is a plain link to the daily page, and a real button beside it opens the menu
+    assert re.search(rf'<a href="{daily}"[^>]*>(?:Rashifal|राशिफल)</a>', group), group
+    button = re.search(r"<button\b[^>]*>", group).group(0)
+    for want in ('type="button"', "nav-dropdown-trigger", 'aria-expanded="false"', 'aria-controls="nav-rashifal-menu"',
+                 'aria-label="'):
+        assert want in button, (want, button)
+
+
+def test_the_year_is_listed_once_in_the_header(client, monkeypatch):
+    _pin_deps(monkeypatch, 2026, 12, 26)
+    nav = _nav(_get(client, "/panchang"))
+    assert nav.count(f'href="{EN}"') == 1 and "Horoscope 2027" not in nav and "needs_chart=yearly" not in nav
+
+
+def test_a_year_without_a_page_leaves_a_plain_rashifal_link(client, monkeypatch):
+    _pin_deps(monkeypatch, 2030, 6, 15)
+    nav = _nav(_get(client, "/panchang"))
+    assert "nav-rashifal-menu" not in nav and nav.count('href="/rashifal"') == 1
+    assert 'href="/?needs_chart=yearly"' in nav, "the yearly link is back under More"
+
+
+_NAV_DRIVER = r"""
+const fs = require('fs'), vm = require('vm');
+const { script, desktop, hover, steps } = JSON.parse(fs.readFileSync(0, 'utf8'));
+let timers = [];
+function node(cls) {
+  const on = {}, attrs = {}, classes = new Set(cls || []);
+  return { on, attrs, style: {}, kids: [],
+    classList: { add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c),
+                 toggle: c => classes.has(c) ? classes.delete(c) : classes.add(c) },
+    addEventListener: (t, f) => (on[t] = on[t] || []).push(f),
+    setAttribute: (k, v) => { attrs[k] = v; }, getAttribute: k => (k in attrs ? attrs[k] : null), hasAttribute: k => k in attrs,
+    contains(n) { return n === this || this.kids.some(k => k.contains && k.contains(n)); } };
+}
+const word = node(), trigger = node(), chev = node(), entry = node(), panel = node(['md:hidden']), wrap = node(), outside = node();
+trigger.focus = () => { doc.activeElement = trigger; };
+panel.kids = [entry]; panel.attrs['data-collapsed'] = 'true'; trigger.attrs['aria-expanded'] = 'false';
+wrap.kids = [word, trigger, panel]; wrap.attrs['data-nav-hover'] = '';
+wrap.querySelector = s => ({ '.nav-dropdown-trigger': trigger, '.nav-dropdown-menu': panel, '.nav-dropdown-chev': chev })[s];
+const doc = node();
+doc.getElementById = () => null; doc.querySelectorAll = s => s === '[data-nav-dropdown]' ? [wrap] : []; doc.activeElement = outside;
+const ctx = { document: doc, window: { matchMedia: q => ({ matches: q.includes('hover') ? hover : desktop }) },
+  setTimeout: f => { timers.push(f); return timers.length; }, clearTimeout: i => { if (i) timers[i - 1] = null; } };
+vm.createContext(ctx); vm.runInContext(script, ctx);
+const fire = (n, t, e) => (n.on[t] || []).forEach(f => f(Object.assign({ stopPropagation() {} }, e)));
+const isOpen = () => desktop ? !panel.classList.contains('md:hidden') : panel.attrs['data-collapsed'] !== 'true';
+const act = {
+  enter: () => fire(wrap, 'mouseenter'), leave: () => fire(wrap, 'mouseleave'),
+  wait: () => { const t = timers; timers = []; t.forEach(f => f && f()); },
+  press: () => fire(trigger, 'click', { target: trigger }),
+  focusEntry: () => { doc.activeElement = entry; },
+  tabOut: () => fire(wrap, 'focusout', { relatedTarget: outside }),
+  tabWithin: () => fire(wrap, 'focusout', { relatedTarget: entry }),
+  escape: () => fire(doc, 'keydown', { key: 'Escape' }),
+};
+const seen = steps.map(s => { act[s](); return isOpen(); });
+process.stdout.write(JSON.stringify({ seen, expanded: trigger.attrs['aria-expanded'], focusOnTrigger: doc.activeElement === trigger }));
+"""
+
+
+def _drive(tmp_path, steps: list[str], desktop=True, hover=True) -> dict:
+    node = shutil.which("node")
+    if node is None:
+        if os.environ.get("CI"):
+            pytest.fail("node is missing under CI, so the menu's behaviour is not checked at all")
+        pytest.skip("no node on this box; CI installs it")
+    script = re.findall(r"<script>(.*?)</script>", (TEMPLATES / "_nav.html").read_text(encoding="utf-8"), re.S)
+    assert len(script) == 1
+    (tmp_path / "nav.js").write_text(_NAV_DRIVER)
+    r = subprocess.run([node, str(tmp_path / "nav.js")], text=True, capture_output=True, timeout=30,
+                       input=json.dumps({"script": script[0], "desktop": desktop, "hover": hover, "steps": steps}))
+    assert r.returncode == 0, r.stderr
+    return json.loads(r.stdout)
+
+
+@pytest.mark.parametrize("steps,seen", [
+    (["enter", "leave", "wait"], [True, True, False]),             # opens on hover, closes a moment after leaving
+    (["enter", "leave", "enter", "wait"], [True, True, True, True]),   # crossing the gap to the panel keeps it open
+    (["enter", "press", "leave", "wait", "press"], [True, True, True, True, False]),   # a click after hover pins it, never shuts it
+    (["press", "tabWithin", "tabOut"], [True, True, False]),       # the keyboard: open, move into the entries, leave
+])
+def test_the_menu_with_a_mouse_and_with_a_keyboard(tmp_path, steps, seen):
+    out = _drive(tmp_path, steps)
+    assert out["seen"] == seen
+    assert out["expanded"] == ("true" if seen[-1] else "false"), "a screen reader hears the same state"
+
+
+def test_escape_closes_the_menu_and_gives_the_focus_back(tmp_path):
+    out = _drive(tmp_path, ["press", "focusEntry", "escape"])
+    assert out == {"seen": [True, True, False], "expanded": "false", "focusOnTrigger": True}
+
+
+def test_on_a_phone_the_menu_opens_and_closes_by_tap_and_never_by_hover(tmp_path):
+    out = _drive(tmp_path, ["enter", "press", "press"], desktop=False, hover=False)
+    assert out["seen"] == [False, True, False] and out["expanded"] == "false"
+    # a wide touch screen fires mouseenter on a tap: that alone must not open it
+    assert _drive(tmp_path, ["enter", "press"], desktop=True, hover=False)["seen"] == [False, True]
+
+
+# --------------------------------------------------------------------------------------------- the home page campaign
+def _campaign(html: str) -> str | None:
+    m = re.search(r'<section class="campaign-2027.*?</section>', html, re.S)
+    return m.group(0) if m else None
+
+
+def _home_on(client, monkeypatch, day: date, query: str = "") -> str:
+    from astro_ai.routes import home
+
+    monkeypatch.setattr(home, "reading_today", lambda: day)
+    return _get(client, "/" + query)
+
+
+@pytest.mark.parametrize("query,page,suffix,heading", [
+    ("", EN, "", "Your 2027 Rashifal is here"), ("?lang=hi", HI, "-2027", "आपका राशिफल 2027 आ गया है")])
+def test_the_campaign_opens_each_sign_on_its_own_story(client, monkeypatch, query, page, suffix, heading):
+    html = _home_on(client, monkeypatch, date(2026, 12, 26), query)
+    box = _campaign(html)
+    assert box and heading in box
+    links = re.findall(r'<a href="([^"]*)"', box)
+    assert links == [f"{page}#{s}{suffix}" for s in SIGNS] + [page]
+    assert len(re.findall(r"<a\b[^>]*\bdata-cta=", box)) == 13, "every tap on it is counted"
+    target = _get(client, page)
+    for link in links[:-1]:
+        assert target.count(f'id="{link.split("#")[1]}"') == 1, link
+
+
+def test_the_campaign_sits_under_the_form_and_loads_nothing(client, monkeypatch):
+    """The form's button is the page's main action and ends 44px above a phone's fold (#195): nothing goes above it."""
+    html = _home_on(client, monkeypatch, date(2026, 12, 26))
+    box = _campaign(html)
+    assert html.index('id="kundli-form"') < html.index("Get my free Kundli instantly") < html.index(box) < html.index("<h1")
+    assert "<img" not in box and "<script" not in box and "url(" not in box
+    assert not re.search(r"\b(hurry|last chance|only \d+|days? left|ends|don't miss)\b", box, re.I)
+
+
+def test_the_campaign_stops_by_itself_after_its_last_day_in_india(client, monkeypatch):
+    from astro_ai.routes import home
+
+    assert home.RASHIFAL_2027_CAMPAIGN_LAST_DAY == date(2027, 1, 31)
+    assert _campaign(_home_on(client, monkeypatch, date(2027, 1, 31)))
+    assert _campaign(_home_on(client, monkeypatch, date(2027, 2, 1))) is None
+
+
+def test_the_last_day_is_counted_in_indian_time(client, monkeypatch):
+    from astro_ai import chart
+
+    def at(instant):
+        class _Frozen(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return instant.astimezone(tz) if tz else instant.replace(tzinfo=None)
+
+        monkeypatch.setattr(chart, "datetime", _Frozen)
+        return _campaign(_get(client, "/"))
+
+    midnight_ist = datetime(2027, 1, 31, 18, 30, tzinfo=timezone.utc)   # 1 February, 00:00 in India
+    assert at(midnight_ist - timedelta(minutes=1)) and at(midnight_ist) is None
+
+
+def test_the_home_page_says_it_once_while_the_campaign_runs(client, monkeypatch):
+    html = _home_on(client, monkeypatch, date(2026, 12, 26))
+    strip = re.search(r'aria-labelledby="coming-up-heading".*?</section>', html, re.S)
+    assert strip and "/rashifal/2027" not in strip.group(0), "the Coming up row gives way to the campaign"

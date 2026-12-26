@@ -1,4 +1,4 @@
-"""#1926: /hi/learn/rashifal-2027/ says in Hindi exactly what /learn/rashifal-2027/ says, and nothing else.
+"""#1926: /hi/rashifal/2027 says in Hindi exactly what /rashifal/2027 says, and nothing else.
 
 The Hindi hub is a translation of the English one, not a second analysis: the same 12 x (3 Saturn +
 4 Jupiter + 2 node) stretches, the same houses, verdicts and dates, the same Sade Sati sentence. It is
@@ -54,7 +54,7 @@ TEMPLATE CONTRACT these tests parse (the frontend-engineer writes templates/hi/r
     flag = `साढ़े साती {आरोही|मध्य|अवरोही} चरण`  or  `आधुनिक प्रचलन: {अष्टम|कण्टक} शनि`
     nodes:  `राहु भाव {n} {verdict}`  and  `केतु भाव {n} {verdict}`.
   * the Sade Sati sentence, verbatim from the emitter, as plain text in <main>.
-  * JSON-LD: an `Article` whose `url` and `mainEntityOfPage.@id` are `{site}/hi/learn/rashifal-2027/`
+  * JSON-LD: an `Article` whose `url` and `mainEntityOfPage.@id` are `{site}/hi/rashifal/2027`
     and whose `inLanguage` is `hi`; no JSON-LD string anywhere is the English article URL.
 """
 from __future__ import annotations
@@ -94,8 +94,8 @@ from test_rashifal_2027_readings_2073 import (  # noqa: E402,F401  #2073 (Hindi)
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-HI_PATH = f"/hi/learn/{SLUG}/"
-EN_PATH = f"/learn/{SLUG}/"
+HI_PATH = "/hi/rashifal/2027"
+EN_PATH = "/rashifal/2027"
 
 # One place for every Hindi word the table and the Sade Sati sentence use. The right-hand sides are typed
 # here, and `test_every_hindi_term_is_the_repos_own` pins each to the i18n key or table it was taken from.
@@ -253,6 +253,7 @@ _HI_GLOSS = {"profession": HI["profession"], "karma": "कर्म", "service":
              "speech": "वाणी", "mother": HI["mother"], "fortune": "भाग्य", "purva punya": HI["purva punya"]}
 _HI_GLOSS_DROPPED = ("career",)
 _HI_H2 = "जीवन के छह क्षेत्र, चंद्र राशि से पढ़े गए"
+_HI_SIGNS_H2 = "हर चंद्र राशि का राशिफल 2027"
 # The Rahu/Ketu declaration (astro-auditor ruling 2026-12-22). It names no author or book, as in English.
 _HI_RK_DECL = ("यह पृष्ठ राहु और केतु के लिए शास्त्रीय ग्रंथ की एक ही सूची को दोनों के लिए लेता है। एक अन्य ग्रंथ केतु को "
                "मंगल की तरह पढ़ता है; यहाँ केतु के लिए दिए शब्द केवल पहले ग्रंथ का अनुसरण करते हैं।")
@@ -1208,11 +1209,12 @@ def _hi_folds(html: str) -> dict[str, dict]:
 
 
 def _hi_area_segment(html: str) -> str:
-    """From the new h2 to the next h2 after the last fold: the h2, the intro, the key, the count and the 12 folds."""
+    """The life-area h2 with its intro and key, then the section of the 12 signs with its lead. The page shows the signs first
+    since 2026-12-26 (the stories lead); they are joined here in the order the text was written in."""
     article = _hi_article(html)
     start = article.index(f">{_HI_H2}</h2>")
-    end = article.index("<h2", article.rindex("</details>"))
-    return article[start:end]
+    signs = article.index(f">{_HI_SIGNS_H2}</h2>")
+    return article[start: article.index("<h2", start)] + article[signs: article.index("<h2", signs)]
 
 
 def _hi_date_parse(s: str) -> datetime:
@@ -1358,10 +1360,11 @@ def test_hindi_area_folds_are_twelve_in_order_each_after_its_own_sign_with_six_h
         # the row ids are the twelve slugs on the table rows: the new h3s carry NO id, so ids.count(slug) stays 1
         assert "id=" not in fold["attrs"], f"{moon}: an id on the new h3 would duplicate the table row id"
     assert not re.search(r'<(?:h3|h4|details|summary|p)\b[^>]*\bid="', _hi_area_segment(html))
-    # one table, and the signs sit after it and before the closing paragraphs
+    # one table, and the signs come before it: the stories lead the page, the table and the key are the detail behind them
     assert main.count("<table") == 1
-    assert main.index("</table>") < main.index(f">{_HI_H2}</h2>") < main.index(f">{_hindi_name('Aries')} {HI['rashi']}</h3>")
-    assert main.rindex("</details>", 0, main.index("</article>")) < main.index("व्यक्तिगत पठन")
+    assert (main.index(f">{_HI_SIGNS_H2}</h2>") < main.index(f">{_hindi_name('Aries')} {HI['rashi']}</h3>")
+            < main.rindex("</details>", 0, main.index("</article>")) < main.index("<table")
+            < main.index(f">{_HI_H2}</h2>") < main.index("व्यक्तिगत पठन"))
 
 
 # Where an aspected house's gloss is typed here a second time from the ruling (section 2.3): the English words with `career` dropped.

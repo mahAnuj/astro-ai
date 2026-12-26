@@ -1,0 +1,57 @@
+{# The top of a Rashifal YEAR page, shared by the English and the Hindi one: breadcrumb, title, one line, and the 12 signs as
+   the way in. It looks like /rashifal on purpose (centred title, hairline grid), because the year page is a Rashifal page
+   and not a Learn article (owner, 2026-12-26: "I don't think it should be a learn page").
+
+   The caller sets `year_head`:
+     lang      the PAGE's language, never the reader's saved one: the English page stays English for a reader whose menu is Hindi
+     home      label of the Home crumb;  rashifal: (label, href) of the daily page;  title: the short page name
+     h1, lead  the heading and the one line under it
+     path      this page's address, for the share link
+     anchor    what follows the sign's slug in the target id ("" on the English page, "-2027" on the Hindi one)
+     jump      aria-label of the English jump list, or None
+
+   NO NEW TAILWIND CLASS HERE: app.css is committed as built, so a class nobody else uses would need a rebuild. The six-column
+   step for wide screens is in the <style> below for that reason.
+   The thumbnails are 128px WebP copies of /static/rashi/*.png (about 4 KB each; the originals are about 44 KB each). `alt=""`: the
+   sign's name is the link text beside it. #}
+{% set _sa = {'aries': 'Mesha', 'taurus': 'Vrishabha', 'gemini': 'Mithuna', 'cancer': 'Karka', 'leo': 'Simha', 'virgo': 'Kanya',
+              'libra': 'Tula', 'scorpio': 'Vrishchika', 'sagittarius': 'Dhanu', 'capricorn': 'Makara', 'aquarius': 'Kumbha',
+              'pisces': 'Meena'} %}
+{% set _px = {'aquarius': (128, 127), 'aries': (128, 115), 'cancer': (105, 128), 'capricorn': (128, 120), 'gemini': (128, 84), 'leo': (128, 118), 'libra': (121, 128), 'pisces': (128, 103), 'sagittarius': (128, 118), 'scorpio': (124, 128), 'taurus': (128, 125), 'virgo': (96, 128)} %}
+<style>
+  @media (min-width: 1024px) { .rashi-year-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+</style>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-6">
+  {# A <div>, not a <header>: analytics counts tool links outside site chrome only, and the Kundli link here is a real one. #}
+  <div class="text-center space-y-2">
+    <nav class="text-sm text-bhagya-muted" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-bhagya-sindoor">{{ year_head.home }}</a>
+      <span class="mx-1" aria-hidden="true">/</span>
+      <a href="{{ year_head.rashifal[1] }}" class="hover:text-bhagya-sindoor">{{ year_head.rashifal[0] }}</a>
+      <span class="mx-1" aria-hidden="true">/</span>
+      <span>{{ year_head.title }}</span>
+    </nav>
+    <h1 class="font-marcellus text-3xl sm:text-4xl md:text-5xl text-bhagya-ink">{{ year_head.h1 }}</h1>
+    <p class="text-base sm:text-lg text-bhagya-muted max-w-2xl mx-auto">{{ year_head.lead }}</p>
+    <p class="text-sm text-bhagya-muted">
+      <a href="/kundli" class="text-bhagya-sindoor hover:text-bhagya-ink underline">{{ t(year_head.lang, 'rashifal_dont_know') }}</a>
+    </p>
+  </div>
+  {% if year_head.jump %}<nav aria-label="{{ year_head.jump }}">{% endif %}
+  <div class="rashi-year-grid grid grid-cols-3 sm:grid-cols-4 gap-px bg-bhagya-line border border-bhagya-line">
+    {%- for slug, sa in _sa.items() %}
+    <a href="#{{ slug }}{{ year_head.anchor }}" class="flex flex-col items-center justify-center gap-1 bg-bhagya-cream hover:bg-white p-3 text-center text-bhagya-ink hover:text-bhagya-sindoor transition-colors">
+      <img src="/static/rashi/thumb/{{ slug }}.webp" width="{{ _px[slug][0] }}" height="{{ _px[slug][1] }}" alt="" decoding="async" class="h-14 w-auto object-contain">
+      <span class="font-marcellus text-lg">{{ t(year_head.lang, 'rashi_name_' ~ slug) }}</span>
+      {%- if year_head.lang != 'hi' %} <span class="text-xs text-bhagya-muted italic">{{ sa }}</span>{% endif %}
+    </a>
+    {%- endfor %}
+  </div>
+  {% if year_head.jump %}</nav>{% endif %}
+  <p class="text-center text-sm no-print">
+    <a href="https://wa.me/?text={{ (year_head.h1 ~ ' ' ~ site_url ~ year_head.path) | urlencode }}"
+       target="_blank" rel="noopener"
+       data-share-method="whatsapp" data-share-content="rashifal"
+       class="inline-flex items-center gap-1.5 text-emerald-800 hover:underline">{{ t(year_head.lang, 'rashifal_share_whatsapp') }}</a>
+  </p>
+</div>

@@ -105,14 +105,14 @@ def test_no_chart_nav_has_no_gated_redirect_links(page, monkeypatch):
         assert h not in {"/today", "/monthly", "/yearly", "/ask"}, h
     # The yearly link goes to the public hub for the forecast year when one exists
     # (deps._PUBLIC_YEARLY_HUBS, rank audit 2026-12), and to the gated link otherwise.
-    wanted = {f"/?needs_chart={k}" for k in GATED - {"yearly"}} | {"/learn/rashifal-2027/"}
+    wanted = {f"/?needs_chart={k}" for k in GATED - {"yearly"}} | {"/rashifal/2027"}
     assert wanted <= {h for lbl, h in hrefs if lbl == "Main"}
     assert "/?needs_chart=ask" in {h for lbl, h in hrefs if lbl == "Quick navigation"}
 
 
 @pytest.mark.parametrize("page,hub", [
-    ("/panchang", "/learn/rashifal-2027/"),
-    ("/hi/rashifal", "/hi/learn/rashifal-2027/"),
+    ("/panchang", "/rashifal/2027"),
+    ("/hi/rashifal", "/hi/rashifal/2027"),
 ])
 def test_no_chart_nav_and_footer_reach_the_2027_hub_in_december_2026(page, hub, monkeypatch):
     """Rank audit 2026-12: the sitewide "Horoscope <year>" anchor pointed at
@@ -128,7 +128,7 @@ def test_no_chart_nav_and_footer_reach_the_2027_hub_in_december_2026(page, hub, 
         assert f'href="{hub}"' in part, where
         assert "/?needs_chart=yearly" not in part, where
     # the English hub is not offered on the Hindi page, nor the reverse
-    other = "/learn/rashifal-2027/" if page.startswith("/hi/") else "/hi/learn/rashifal-2027/"
+    other = "/rashifal/2027" if page.startswith("/hi/") else "/hi/rashifal/2027"
     assert f'href="{other}"' not in nav and f'href="{other}"' not in foot
 
 

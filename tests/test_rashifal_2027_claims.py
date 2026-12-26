@@ -1,4 +1,4 @@
-"""#1920: /learn/rashifal-2027/ states only houses, verdicts and dates that the ephemeris and the
+"""#1920: /rashifal/2027 states only houses, verdicts and dates that the ephemeris and the
 Gochara table give.
 
 The hub is outside every article-dates gate (`verify_learn_article_dates.py` gate 5 reads only
@@ -56,6 +56,7 @@ from test_gochar_2027_claims import (  # noqa: E402  helpers only, never test fu
 )
 
 SLUG = "rashifal-2027"
+PATH = "/rashifal/2027"   # its one address since 2026-12-26; /learn/rashifal-2027/ redirects here
 GOCHAR = "gochar-2027-planetary-transits"
 SRC = Path(__file__).resolve().parent.parent / "src" / "astro_ai"
 
@@ -660,7 +661,7 @@ def _main() -> None:
 # --------------------------------------------------------------------------- page parsing
 
 def _html(client) -> str:
-    r = client.get(f"/learn/{SLUG}/")
+    r = client.get(PATH)
     assert r.status_code == 200, r.status_code
     return strip_stories(r.text)
 
@@ -946,7 +947,7 @@ _SCOPE_PARA = (
 _TOP_NOTE = (
     "This is a general reading by Moon sign, not a personal one. It follows Saturn, Jupiter, Rahu and Ketu, counted "
     "as houses from your Moon sign; your birth chart and your dasha come first in a real reading, and the table is a "
-    "first approximation. Each area below says what the classical texts link with the houses it reads, and the "
+    "first approximation. Each life area says what the classical texts link with the houses it reads, and the "
     "Source note under it gives the text's own words. Your own year, read against your saved chart, is in your "
     "12-month outlook.")
 _AUDITOR_RULE_LINE = ("A second classical text's rule for transits: \"A planet occupying or aspecting a rasi in transit "
@@ -999,14 +1000,14 @@ def _legacy_en_folds() -> dict[str, dict]:
 def _area_segment(page: str) -> str:
     """The hand-typed intro plus emitted key: from the life-area h2 to the per-sign h2."""
     a = page.index("<h2>Six life areas, read from the Moon sign</h2>")
-    return page[a: page.index("<h2>Rashifal 2027 for each Moon sign</h2>")]
+    return page[a: page.index("<h2", a + 10)]
 
 
 def _life_area_region(page: str) -> str:
-    """Everything the life-area work wrote: the intro and key, then the twelve sections to the next h2."""
-    a = page.index("<h2>Six life areas, read from the Moon sign</h2>")
+    """Everything the life-area work wrote: the intro and key, then the twelve sections. The page shows the sections first
+    since 2026-12-26 (the stories lead); they are joined here in the order the text was written in."""
     b = page.index("<h2>Rashifal 2027 for each Moon sign</h2>")
-    return page[a: page.index("<h2", b + 10)]
+    return _area_segment(page) + page[b: page.index("<h2", b + 10)]
 
 
 def _windows_of(when: str) -> list[tuple]:
@@ -1600,7 +1601,7 @@ def test_convention_and_links_and_registry_wiring(client):
     assert page.count(f'href="/learn/{GOCHAR}/"') == 2, page.count(f'href="/learn/{GOCHAR}/"')
     assert len(re.findall(r'<h3 id="[a-z]+" class="scroll-mt-20">', page)) == 12 and "<h2>The 12 Moon signs at a glance</h2>" in page
     a = _article(SLUG)
-    assert a.title.startswith("Rashifal 2027") and a.category == "Concepts"
+    assert a.title.startswith("Rashifal 2027") and a.category == "Rashifal"
     assert len(a.seo_title) <= 60, len(a.seo_title)
     assert 100 <= len(a.seo_description) <= 160, len(a.seo_description)
     assert "Lahiri" in a.seo_description
@@ -1615,7 +1616,7 @@ def test_convention_and_links_and_registry_wiring(client):
     assert {"Article", "FAQPage"} <= types, types
     article = next(d for d in ld if d.get("@type") == "Article")
     assert f"/static/learn/{SLUG}/hero.svg" in json.dumps(article["image"])
-    assert re.search(r"<lastmod>", client.get("/sitemap.xml").text) and f"/learn/{SLUG}/" in client.get("/sitemap.xml").text
+    assert re.search(r"<lastmod>", client.get("/sitemap.xml").text) and f"{PATH}</loc>" in client.get("/sitemap.xml").text
 
 
 def test_the_hero_gradient_ids_are_not_shared_with_a_sibling_hero():
@@ -1632,13 +1633,13 @@ def test_the_hero_gradient_ids_are_not_shared_with_a_sibling_hero():
 def test_gochar_2027_page_and_registry_link_the_hub(client):
     assert SLUG in _article(GOCHAR).related
     body = _page(client, GOCHAR)
-    assert body.count(f'href="/learn/{SLUG}/"') == 1, "one contextual link from the gochar guide"
+    assert body.count(f'href="{PATH}"') == 1, "one contextual link from the gochar guide"
 
 
 def test_rashifal_grid_links_the_hub_in_english_only(client, monkeypatch):
     """Each grid links its OWN language's hub (#1926): the Hindi hub exists now, so the Hindi grid links it,
-    and never the English one. The name is kept: a mutation row names it. `/learn/rashifal-2027/` is a
-    substring of `/hi/learn/rashifal-2027/`, so every count here is on the whole quoted href."""
+    and never the English one. The name is kept: a mutation row names it. `/rashifal/2027` is a
+    substring of `/hi/rashifal/2027`, so every count here is on the whole quoted href."""
     # The nav and footer also link the forecast year's hub for a no-chart visitor (rank audit
     # 2026-12, deps._public_yearly): two more hrefs while that year is 2027. Date pinned to
     # December 2026 and the count a literal (1 grid + nav + footer), never read back from
@@ -1654,11 +1655,11 @@ def test_rashifal_grid_links_the_hub_in_english_only(client, monkeypatch):
     monkeypatch.setattr(deps, "date", _Dec2026)
     n = 3
     en = client.get("/rashifal")
-    assert en.status_code == 200 and en.text.count(f'href="/learn/{SLUG}/"') == n
-    assert f'href="/hi/learn/{SLUG}/"' not in en.text
+    assert en.status_code == 200 and en.text.count(f'href="{PATH}"') == n
+    assert f'href="/hi{PATH}"' not in en.text
     hi = client.get("/hi/rashifal")
-    assert hi.status_code == 200 and hi.text.count(f'href="/hi/learn/{SLUG}/"') == n
-    assert f'href="/learn/{SLUG}/"' not in hi.text
+    assert hi.status_code == 200 and hi.text.count(f'href="/hi{PATH}"') == n
+    assert f'href="{PATH}"' not in hi.text
 
 
 if __name__ == "__main__":

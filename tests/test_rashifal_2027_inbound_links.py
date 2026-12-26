@@ -1,4 +1,4 @@
-"""Internal links to /learn/rashifal-2027/ from the two pages that already rank -- #1979 item 2.
+"""Internal links to /rashifal/2027 from the two pages that already rank -- #1979 item 2.
 
 `gochar-2026-planetary-transits` is the site's top page by impressions and `sade-sati`
 answers the Sade Sati question the hub's table covers for 2027. The owner ruled on
@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import pytest
 
-HREF = 'href="/learn/rashifal-2027/"'
+HREF = 'href="/rashifal/2027"'
 
 
 @pytest.mark.parametrize("slug", ["gochar-2026-planetary-transits", "sade-sati"])

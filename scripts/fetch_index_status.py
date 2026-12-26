@@ -90,6 +90,7 @@ TPL = "src/astro_ai/templates/"
 FIXED_ROUTES = {
     "/": [TPL + "index.html"],
     "/rashifal": [TPL + "rashifal_grid.html"],
+    "/rashifal/2027": [TPL + "learn/rashifal-2027.html"],
     "/matching": [TPL + "matching.html"],
     "/learn/": [TPL + "learn_index.html"],
     "/muhurat": [TPL + "muhurat_finder.html"],

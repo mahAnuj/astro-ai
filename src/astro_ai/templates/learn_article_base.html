@@ -27,11 +27,16 @@
    done yet. The SVG is still used as the on-page hero. #}
 
 {% block content %}
+{# A page that sets `path` in the registry (Rashifal 2027) reuses the FAQ, the structured data and the styles below, and
+   overrides the three blocks that say "Learn": the nav, the header and the breadcrumb schema. #}
+{% block article_nav %}
 {% set active_page = "learn" %}
 {% include "_nav.html" %}
+{% endblock %}
 
 <main id="main-content" class="bg-bhagya-cream">
 
+  {% block article_header %}
   {# HERO — gradient backdrop + title + hero illustration #}
   <header class="border-b border-bhagya-gold/25 bg-bhagya-night">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
@@ -95,6 +100,7 @@
       </div>
     </div>
   </header>
+  {% endblock %}
 
   {# ARTICLE BODY — children override this with their prose. Wrapped in
      a max-w-2xl container so line length stays readable (60-75 chars).
@@ -155,9 +161,9 @@
     "@type": "Article",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "{{ site_url }}/learn/{{ article.slug }}/"
+      "@id": "{{ site_url }}{{ article.url }}"
     },
-    "url": "{{ site_url }}/learn/{{ article.slug }}/",
+    "url": "{{ site_url }}{{ article.url }}",
     "headline": {{ article.title | tojson }},
     "description": {{ article.summary | tojson }},
     "image": {
@@ -197,6 +203,7 @@
   {# JSON-LD BreadcrumbList — earns Google's breadcrumb rich-result
      ("Home > Learn > Doshas > Manglik Dosh" in SERP instead of the
      raw URL). Applies to every article regardless of FAQ presence. #}
+  {% block article_breadcrumb_schema %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -211,6 +218,7 @@
     ]
   }
   </script>
+  {% endblock %}
 
   {# CTA — compact two-action banner. Both buttons inline; total height
      is one info row + one button row. Funnels into Kundli first, then Ask. #}
@@ -251,7 +259,7 @@
        margin. Chevron animates on hover as a subtle "goes somewhere" cue. #}
     <div class="border-t border-bhagya-line">
       {% for r in related %}
-      <a href="/learn/{{ r.slug }}/"
+      <a href="{{ r.url }}"
          class="group flex items-center justify-between gap-4 border-b border-bhagya-line
                 py-4 -mx-4 sm:-mx-6 px-4 sm:px-6 hover:bg-bhagya-cream-2/40 transition-colors">
         <div class="min-w-0 flex-1">

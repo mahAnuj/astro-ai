@@ -27,7 +27,7 @@
 {% block meta_description %}चंद्र राशि से 2027 में शनि, गुरु, राहु और केतु किस भाव में रहेंगे, कौन साढ़े साती में है, और छह जीवन क्षेत्रों का पठन।{% endblock %}
 
 {% block content %}
-{% set active_page = "learn" %}
+{% set active_page = "rashifal-2027" %}
 {% set hi_faqs = [
   {"q": "2027 में कौन सी चंद्र राशियाँ साढ़े साती में हैं?",
    "a": "2027 में 4 चंद्र राशियाँ किसी न किसी समय साढ़े साती में हैं: मेष, कुम्भ और मीन, तथा वृषभ राशि 3 जून से 20 अक्टूबर तक। 3 जून से 20 अक्टूबर तक कुम्भ राशि साढ़े साती से बाहर है। यह चंद्र राशि से गिनी जाती है, सूर्य राशि से नहीं। 3 जून और 20 अक्टूबर को शनि के राशि बदलने से तय होता है कि साढ़े साती में कौन है।"},
@@ -39,184 +39,26 @@
 {% set hub_title = 'राशिफल 2027' %}
 {% set breadcrumbs = [(t(lang, 'nav_home'), '/'),
                       (t(lang, 'nav_rashifal_link'), '/hi/rashifal'),
-                      (hub_title, '/hi/learn/rashifal-2027/')] %}
+                      (hub_title, '/hi/rashifal/2027')] %}
 {% include "_breadcrumb_schema.html" %}
 {% include "_nav.html" %}
 
 <main id="main-content" class="bg-bhagya-cream">
 
-  <header class="border-b border-bhagya-gold/25 bg-bhagya-night">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
-      <nav class="text-sm text-bhagya-cream/[.66] mb-4" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-bhagya-gold">{{ t(lang, 'nav_home') }}</a>
-        <span class="mx-1 text-bhagya-border">/</span>
-        <a href="/hi/rashifal" class="hover:text-bhagya-gold">{{ t(lang, 'nav_rashifal_link') }}</a>
-        <span class="mx-1 text-bhagya-border">/</span>
-        <span class="text-bhagya-cream/[.66]">{{ hub_title }}</span>
-      </nav>
-      <div class="grid md:grid-cols-[1.6fr_1fr] gap-8 items-center">
-        <div>
-          <h1 class="font-marcellus text-3xl sm:text-4xl md:text-5xl text-bhagya-cream leading-tight mb-4">
-            राशिफल 2027: मेष से मीन तक चंद्र राशि के अनुसार गोचर
-          </h1>
-          <p class="text-base sm:text-lg text-bhagya-cream/[.66] leading-relaxed">
-            शनि, गुरु, राहु और केतु 2027 में आपकी चंद्र राशि से किस भाव में रहेंगे, और शास्त्रीय गोचर तालिका उस भाव को क्या गिनती है: एक तालिका, बारह राशियाँ।
-          </p>
-        </div>
-        <div class="hidden md:block">
-          <img src="/static/learn/rashifal-2027/hero.svg" alt="" class="w-full max-w-xs mx-auto" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </header>
+  {% set year_head = {
+    'lang': 'hi', 'home': t('hi', 'nav_home'), 'rashifal': (t('hi', 'nav_rashifal_link'), '/hi/rashifal'), 'title': hub_title,
+    'h1': 'राशिफल 2027: मेष से मीन तक चंद्र राशि के अनुसार',
+    'lead': 'साल कैसे शुरू हो सकता है, कब बदलता है और क्या करें: बारह राशियों की अलग-अलग कहानी। अपनी राशि चुनें।',
+    'path': '/hi/rashifal/2027', 'anchor': '-2027', 'jump': None,
+  } %}
+  {% include "_rashifal_year_head.html" %}
 
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 speakable-body text-[16px] leading-[1.75] text-bhagya-ink space-y-5">
 
-    <div class="bg-white border border-bhagya-line p-5">
-      <div class="text-xs font-semibold tracking-wider text-bhagya-sindoor mb-2">संक्षेप में</div>
-      <p>राशिफल चंद्र राशि के अनुसार पढ़ा जाता है, और यह पृष्ठ 2027 के आकाश को बारह राशियों में से हर एक के लिए गिनता है। विधि शास्त्रीय गोचर की है: हर धीमे ग्रह को आपकी जन्म राशि, यानी जन्म के समय चंद्रमा जिस राशि में था, से एक भाव के रूप में गिना जाता है, और शास्त्रीय गोचर तालिका उस भाव को अनुकूल या अनुकूल नहीं गिनती है। गुरु 25 जनवरी, 26 जून और 26 नवंबर को राशि बदलता है, और शनि 3 जून और 20 अक्टूबर को, इसलिए इन पाँच तारीख़ों पर तस्वीर बदलती है। राहु और केतु पूरे वर्ष एक ही राशि में रहते हैं। तारीख़ें भारतीय समय (IST) में हैं, Lahiri गणना पर, Swiss Ephemeris से निकाली गई हैं, और राहु के लिए true node लिया गया है। यह पहला अनुमान है, पूरा पठन नहीं। तारीख़ें और भाव-दर-भाव विवरण हमारे <a href="/learn/gochar-2027-planetary-transits/" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">गोचर 2027 पृष्ठ (अंग्रेज़ी में)</a> में हैं।</p>
-    </div>
-
-    <div class="bg-bhagya-cream-2 border border-bhagya-line p-5">
-      <div class="text-xs font-semibold tracking-wider text-bhagya-sindoor mb-2">पहले अपनी चंद्र राशि जानें</div>
-      <p>नीचे सब कुछ आपकी <strong>चंद्र राशि</strong> से पढ़ा जाता है, सूर्य राशि से नहीं: चंद्रमा लगभग हर सवा दो दिन में राशि बदलता है, इसलिए यह आपकी जन्म तारीख़, समय और स्थान पर निर्भर करती है। अपनी राशि देखने के लिए <a href="/kundli" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">अपनी मुफ्त कुंडली बनाएँ</a>, फिर उस राशि की पंक्ति खोजें।</p>
-    </div>
-
-    <div class="bg-bhagya-cream-2 border border-bhagya-line p-5">
-      <div class="text-xs font-semibold tracking-wider text-bhagya-sindoor mb-2">इस पृष्ठ को कैसे पढ़ें</div>
-      <p>यह चंद्र राशि के अनुसार एक सामान्य पठन है, व्यक्तिगत नहीं। यह शनि, गुरु, राहु और केतु को आपकी चंद्र राशि से भाव गिनकर देखता है; असली पठन में आपकी जन्म कुंडली और आपकी दशा पहले आती है, और तालिका केवल पहला अनुमान है। नीचे हर क्षेत्र बताता है कि शास्त्रीय ग्रंथ उसके भावों को किससे जोड़ते हैं, और उसके नीचे के स्रोत में ग्रंथ के शब्दों का हिंदी अनुवाद है। आपका अपना वर्ष, आपकी सहेजी हुई कुंडली के अनुसार, आपके <a href="{{ chart_href(request, '/yearly') }}" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">12 महीने के दृष्टिकोण</a> में है।</p>
-    </div>
+    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">हर चंद्र राशि का राशिफल 2027</h2>
 
     <!-- rashi-story -->
-    <p><strong>अपनी चंद्र राशि का 2027 पढ़ें:</strong> <a href="#aries-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">मेष</a> · <a href="#taurus-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">वृषभ</a> · <a href="#gemini-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">मिथुन</a> · <a href="#cancer-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">कर्क</a> · <a href="#leo-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">सिंह</a> · <a href="#virgo-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">कन्या</a> · <a href="#libra-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">तुला</a> · <a href="#scorpio-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">वृश्चिक</a> · <a href="#sagittarius-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">धनु</a> · <a href="#capricorn-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">मकर</a> · <a href="#aquarius-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">कुम्भ</a> · <a href="#pisces-2027" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">मीन</a></p>
-    <!-- /rashi-story -->
-
-    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">बारह चंद्र राशियाँ एक नज़र में</h2>
-
-    <p>हर पंक्ति में बताया गया है कि 2027 में शनि, गुरु, राहु और केतु उस चंद्र राशि से गिनने पर किस भाव में पड़ते हैं, और शास्त्रीय गोचर तालिका उस भाव को क्या गिनती है। जहाँ कोई ग्रह वर्ष के बीच राशि बदलता है, वहाँ हर अवधि उसके शुरू होने की तारीख़ के साथ दी गई है। अनुकूल या अनुकूल नहीं का अर्थ केवल इतना है कि शास्त्रीय तालिका उस भाव को ऐसा गिनती है; यह घटनाओं का पूर्वानुमान नहीं है। आधुनिक प्रचलन में चंद्र राशि से शनि के आठवें भाव को अष्टम शनि और चौथे भाव को कण्टक शनि कहा जाता है; ये शास्त्रीय शब्द नहीं हैं।</p>
-
-    <p class="md:hidden text-xs text-bhagya-muted" style="margin-bottom: 0.5rem">तालिका को बगल में खिसकाकर गुरु, राहु और केतु देखें। आपकी चंद्र राशि दिखती रहती है।</p>
-
-    <div class="overflow-x-auto" style="margin-top: 0.5rem">
-      <table class="w-full text-sm" style="min-width: 38rem">
-        <thead>
-          <tr class="border-b border-bhagya-line align-top">
-            <th scope="col" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink">चंद्र राशि</th>
-            <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">शनि</th>
-            <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">गुरु</th>
-            <th scope="col" class="py-2 text-left font-semibold text-bhagya-ink">राहु और केतु, पूरे वर्ष</th>
-          </tr>
-        </thead>
-        <tbody>
-      <tr id="aries" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">मेष<br><span class="text-xs font-normal text-bhagya-muted">Aries · Mesha</span></th>
-        <td class="py-2 pr-3">भाव 12 अनुकूल नहीं, साढ़े साती आरोही चरण<br>भाव 1 अनुकूल नहीं, 3 जून से, साढ़े साती मध्य चरण<br>भाव 12 अनुकूल नहीं, 20 अक्टूबर से, साढ़े साती आरोही चरण</td>
-        <td class="py-2 pr-3">भाव 5 अनुकूल<br>भाव 4 अनुकूल नहीं, 25 जनवरी से<br>भाव 5 अनुकूल, 26 जून से<br>भाव 6 अनुकूल नहीं, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 10 अनुकूल नहीं<br>केतु भाव 4 अनुकूल नहीं</td>
-      </tr>
-      <tr id="taurus" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">वृषभ<br><span class="text-xs font-normal text-bhagya-muted">Taurus · Vrishabha</span></th>
-        <td class="py-2 pr-3">भाव 11 अनुकूल<br>भाव 12 अनुकूल नहीं, 3 जून से, साढ़े साती आरोही चरण<br>भाव 11 अनुकूल, 20 अक्टूबर से</td>
-        <td class="py-2 pr-3">भाव 4 अनुकूल नहीं<br>भाव 3 अनुकूल नहीं, 25 जनवरी से<br>भाव 4 अनुकूल नहीं, 26 जून से<br>भाव 5 अनुकूल, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 9 अनुकूल नहीं<br>केतु भाव 3 अनुकूल</td>
-      </tr>
-      <tr id="gemini" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">मिथुन<br><span class="text-xs font-normal text-bhagya-muted">Gemini · Mithuna</span></th>
-        <td class="py-2 pr-3">भाव 10 अनुकूल नहीं<br>भाव 11 अनुकूल, 3 जून से<br>भाव 10 अनुकूल नहीं, 20 अक्टूबर से</td>
-        <td class="py-2 pr-3">भाव 3 अनुकूल नहीं<br>भाव 2 अनुकूल, 25 जनवरी से<br>भाव 3 अनुकूल नहीं, 26 जून से<br>भाव 4 अनुकूल नहीं, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 8 अनुकूल नहीं<br>केतु भाव 2 अनुकूल नहीं</td>
-      </tr>
-      <tr id="cancer" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">कर्क<br><span class="text-xs font-normal text-bhagya-muted">Cancer · Karka</span></th>
-        <td class="py-2 pr-3">भाव 9 अनुकूल नहीं<br>भाव 10 अनुकूल नहीं, 3 जून से<br>भाव 9 अनुकूल नहीं, 20 अक्टूबर से</td>
-        <td class="py-2 pr-3">भाव 2 अनुकूल<br>भाव 1 अनुकूल नहीं, 25 जनवरी से<br>भाव 2 अनुकूल, 26 जून से<br>भाव 3 अनुकूल नहीं, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 7 अनुकूल नहीं<br>केतु भाव 1 अनुकूल नहीं</td>
-      </tr>
-      <tr id="leo" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">सिंह<br><span class="text-xs font-normal text-bhagya-muted">Leo · Simha</span></th>
-        <td class="py-2 pr-3">भाव 8 अनुकूल नहीं, आधुनिक प्रचलन: अष्टम शनि<br>भाव 9 अनुकूल नहीं, 3 जून से<br>भाव 8 अनुकूल नहीं, 20 अक्टूबर से, आधुनिक प्रचलन: अष्टम शनि</td>
-        <td class="py-2 pr-3">भाव 1 अनुकूल नहीं<br>भाव 12 अनुकूल नहीं, 25 जनवरी से<br>भाव 1 अनुकूल नहीं, 26 जून से<br>भाव 2 अनुकूल, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 6 अनुकूल<br>केतु भाव 12 अनुकूल नहीं</td>
-      </tr>
-      <tr id="virgo" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">कन्या<br><span class="text-xs font-normal text-bhagya-muted">Virgo · Kanya</span></th>
-        <td class="py-2 pr-3">भाव 7 अनुकूल नहीं<br>भाव 8 अनुकूल नहीं, 3 जून से, आधुनिक प्रचलन: अष्टम शनि<br>भाव 7 अनुकूल नहीं, 20 अक्टूबर से</td>
-        <td class="py-2 pr-3">भाव 12 अनुकूल नहीं<br>भाव 11 अनुकूल, 25 जनवरी से<br>भाव 12 अनुकूल नहीं, 26 जून से<br>भाव 1 अनुकूल नहीं, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 5 अनुकूल नहीं<br>केतु भाव 11 अनुकूल</td>
-      </tr>
-      <tr id="libra" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">तुला<br><span class="text-xs font-normal text-bhagya-muted">Libra · Tula</span></th>
-        <td class="py-2 pr-3">भाव 6 अनुकूल<br>भाव 7 अनुकूल नहीं, 3 जून से<br>भाव 6 अनुकूल, 20 अक्टूबर से</td>
-        <td class="py-2 pr-3">भाव 11 अनुकूल<br>भाव 10 अनुकूल नहीं, 25 जनवरी से<br>भाव 11 अनुकूल, 26 जून से<br>भाव 12 अनुकूल नहीं, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 4 अनुकूल नहीं<br>केतु भाव 10 अनुकूल नहीं</td>
-      </tr>
-      <tr id="scorpio" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">वृश्चिक<br><span class="text-xs font-normal text-bhagya-muted">Scorpio · Vrishchika</span></th>
-        <td class="py-2 pr-3">भाव 5 अनुकूल नहीं<br>भाव 6 अनुकूल, 3 जून से<br>भाव 5 अनुकूल नहीं, 20 अक्टूबर से</td>
-        <td class="py-2 pr-3">भाव 10 अनुकूल नहीं<br>भाव 9 अनुकूल, 25 जनवरी से<br>भाव 10 अनुकूल नहीं, 26 जून से<br>भाव 11 अनुकूल, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 3 अनुकूल<br>केतु भाव 9 अनुकूल नहीं</td>
-      </tr>
-      <tr id="sagittarius" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">धनु<br><span class="text-xs font-normal text-bhagya-muted">Sagittarius · Dhanu</span></th>
-        <td class="py-2 pr-3">भाव 4 अनुकूल नहीं, आधुनिक प्रचलन: कण्टक शनि<br>भाव 5 अनुकूल नहीं, 3 जून से<br>भाव 4 अनुकूल नहीं, 20 अक्टूबर से, आधुनिक प्रचलन: कण्टक शनि</td>
-        <td class="py-2 pr-3">भाव 9 अनुकूल<br>भाव 8 अनुकूल नहीं, 25 जनवरी से<br>भाव 9 अनुकूल, 26 जून से<br>भाव 10 अनुकूल नहीं, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 2 अनुकूल नहीं<br>केतु भाव 8 अनुकूल नहीं</td>
-      </tr>
-      <tr id="capricorn" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">मकर<br><span class="text-xs font-normal text-bhagya-muted">Capricorn · Makara</span></th>
-        <td class="py-2 pr-3">भाव 3 अनुकूल<br>भाव 4 अनुकूल नहीं, 3 जून से, आधुनिक प्रचलन: कण्टक शनि<br>भाव 3 अनुकूल, 20 अक्टूबर से</td>
-        <td class="py-2 pr-3">भाव 8 अनुकूल नहीं<br>भाव 7 अनुकूल, 25 जनवरी से<br>भाव 8 अनुकूल नहीं, 26 जून से<br>भाव 9 अनुकूल, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 1 अनुकूल नहीं<br>केतु भाव 7 अनुकूल नहीं</td>
-      </tr>
-      <tr id="aquarius" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">कुम्भ<br><span class="text-xs font-normal text-bhagya-muted">Aquarius · Kumbha</span></th>
-        <td class="py-2 pr-3">भाव 2 अनुकूल नहीं, साढ़े साती अवरोही चरण<br>भाव 3 अनुकूल, 3 जून से<br>भाव 2 अनुकूल नहीं, 20 अक्टूबर से, साढ़े साती अवरोही चरण</td>
-        <td class="py-2 pr-3">भाव 7 अनुकूल<br>भाव 6 अनुकूल नहीं, 25 जनवरी से<br>भाव 7 अनुकूल, 26 जून से<br>भाव 8 अनुकूल नहीं, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 12 अनुकूल नहीं<br>केतु भाव 6 अनुकूल</td>
-      </tr>
-      <tr id="pisces" class="border-t border-bhagya-line align-top scroll-mt-20">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">मीन<br><span class="text-xs font-normal text-bhagya-muted">Pisces · Meena</span></th>
-        <td class="py-2 pr-3">भाव 1 अनुकूल नहीं, साढ़े साती मध्य चरण<br>भाव 2 अनुकूल नहीं, 3 जून से, साढ़े साती अवरोही चरण<br>भाव 1 अनुकूल नहीं, 20 अक्टूबर से, साढ़े साती मध्य चरण</td>
-        <td class="py-2 pr-3">भाव 6 अनुकूल नहीं<br>भाव 5 अनुकूल, 25 जनवरी से<br>भाव 6 अनुकूल नहीं, 26 जून से<br>भाव 7 अनुकूल, 26 नवंबर से</td>
-        <td class="py-2">राहु भाव 11 अनुकूल<br>केतु भाव 5 अनुकूल नहीं</td>
-      </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">तालिका कैसे पढ़ें</h2>
-
-    <p>वर्ष छह अवधियों में बँटता है, क्योंकि गुरु तीन बार और शनि दो बार राशि बदलता है: 25 जनवरी, 3 जून, 26 जून, 20 अक्टूबर और 26 नवंबर वे पाँच तारीख़ें हैं जिन पर भाव की गिनती बदलती है। कोई ग्रह एक अवधि में अनुकूल भाव में और अगली अवधि में ऐसे भाव में हो सकता है जो अनुकूल नहीं है, इसलिए केवल राशि नहीं, तारीख़ें भी पढ़ें।</p>
-
-    <p>शास्त्रीय गोचर तालिका गुरु को चंद्र राशि से भाव 2, 5, 7, 9 और 11 में अनुकूल गिनती है और शेष सात भावों में अनुकूल नहीं। शनि, राहु और केतु को वह भाव 3, 6 और 11 में अनुकूल गिनती है और शेष नौ भावों में अनुकूल नहीं। केवल भाव का निर्णय पहला अनुमान है: स्रोत अपवाद भी बताते हैं, जैसे अष्टकवर्ग से, और यह भी कि मंगल और सूर्य राशि के पहले 10° में फल देते हैं, गुरु और शुक्र दूसरे 10° में, और राहु पूरी राशि में। इसे अपनी दशा और जन्म कुंडली के साथ देखें।</p>
-
-    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">2027 में साढ़े साती एक नज़र में</h2>
-
-    <p>2027 में 4 चंद्र राशियाँ किसी न किसी समय साढ़े साती में हैं: मेष, कुम्भ और मीन, तथा वृषभ राशि 3 जून से 20 अक्टूबर तक। 3 जून से 20 अक्टूबर तक कुम्भ राशि साढ़े साती से बाहर है। साढ़े साती का अर्थ है शनि का आपकी चंद्र राशि से पहले की राशि में, उसी राशि में और उसके बाद की राशि में होना; आरोही, मध्य और अवरोही चरण क्रम से ये तीन स्थितियाँ हैं। 3 जून और 20 अक्टूबर को शनि के राशि बदलने से तय होता है कि साढ़े साती में कौन है। <a href="/sade-sati-check" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">मुफ्त साढ़े साती जाँच</a> इसे आपके अपने जन्म विवरण पर लागू करती है, और <a href="/learn/sade-sati/" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">साढ़े साती पर लेख (अंग्रेज़ी में)</a> हर चरण समझाता है।</p>
-
-    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">जीवन के छह क्षेत्र, चंद्र राशि से पढ़े गए</h2>
-
-    <p>हर क्षेत्र उस भाव या उन भावों से पढ़ा जाता है जो शास्त्रीय ग्रंथ उसे देते हैं, और भाव आपकी चंद्र राशि से गिने जाते हैं, कुंडली के लग्न से नहीं। हर क्षेत्र के नीचे के वाक्य बताते हैं कि 2027 में शनि, गुरु, राहु और केतु में से कौन उन भावों में है या उन पर दृष्टि डालता है, और यह कब बदलता है; ऊपर की तालिका हर स्थिति को आँकती है। हर क्षेत्र के नीचे "स्रोत" खोलकर शास्त्रीय ग्रंथ के फल पढ़े जा सकते हैं।</p>
-
-    <p>उद्धरण चिह्नों में दिए वाक्यांश शास्त्रीय ग्रंथ के अंग्रेज़ी पाठ का हमारा हिंदी अनुवाद हैं, ग्रंथ की अपनी हिंदी पंक्तियाँ नहीं।</p>
-
-    <p>यह पृष्ठ राहु और केतु के लिए शास्त्रीय ग्रंथ की एक ही सूची को दोनों के लिए लेता है। एक अन्य ग्रंथ केतु को मंगल की तरह पढ़ता है; यहाँ केतु के लिए दिए शब्द केवल पहले ग्रंथ का अनुसरण करते हैं।</p>
-
-    <p>जन्म कुंडली और दशा पहले आती हैं, और यह पृष्ठ केवल चंद्र राशि का उपयोग करता है। केवल शनि, गुरु, राहु और केतु गिने जाते हैं: शास्त्रीय तालिका शेष पाँच ग्रहों को भी आँकती है, जिनका यहाँ उपयोग नहीं किया गया है।</p>
-
-    <p>प्रयुक्त भाव, और शास्त्रीय ग्रंथ हर एक के बारे में क्या कहते हैं:</p>
-
-    <ul class="list-disc pl-6 space-y-2">
-      <li>व्यवसाय: चंद्र राशि से भाव 10 (व्यवसाय, कर्म) और भाव 6 (सेवा)।</li>
-      <li>धन: चंद्र राशि से भाव 2 (धन) और भाव 11 (आय, लाभ)।</li>
-      <li>विवाह और रिश्ते: चंद्र राशि से भाव 7 (विवाह)।</li>
-      <li>स्वास्थ्य: चंद्र राशि से भाव 1 (शरीर) और भाव 6 (स्वास्थ्य)।</li>
-      <li>परिवार: चंद्र राशि से भाव 2 (परिवार, वाणी) और भाव 4 (माता)।</li>
-      <li>भाग्य: चंद्र राशि से भाव 9 (भाग्य) और भाव 5 (पूर्वपुण्य)।</li>
-    </ul>
-
-    <!-- rashi-story -->
-    <p>हर चंद्र राशि में सबसे पहले पूरे साल की कहानी है: शनि, गुरु, राहु और केतु मिलकर क्या ला सकते हैं, कौन सी तारीख़ें ध्यान रखें और क्या करें। यह हमारी अपनी व्याख्या है, जो ऊपर की तालिका की स्थितियों को जोड़कर बनी है। इसके पीछे का विवरण कहानी के नीचे “ग्रह दर ग्रह” खोलकर पढ़ें।</p>
+    <p>हर चंद्र राशि में सबसे पहले पूरे साल की कहानी है: शनि, गुरु, राहु और केतु मिलकर क्या ला सकते हैं, कौन सी तारीख़ें ध्यान रखें और क्या करें। यह हमारी अपनी व्याख्या है, जो आगे दी गई तालिका की स्थितियों को जोड़कर बनी है। इसके पीछे का विवरण कहानी के नीचे “ग्रह दर ग्रह” खोलकर पढ़ें।</p>
     <!-- /rashi-story -->
 
     <p>“ग्रह दर ग्रह” के अंदर हर चंद्र राशि के लिए पहले उस वर्ष का संक्षेप है, फिर छह जीवन क्षेत्र, हर एक के साथ एक बंद स्रोत टिप्पणी; उसे खोलकर पढ़ें।</p>
@@ -850,6 +692,147 @@
     </details>
     </details><!-- /rashi-detail -->
 
+    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">कहानियों के पीछे का विवरण</h2>
+
+    <div class="bg-white border border-bhagya-line p-5">
+      <div class="text-xs font-semibold tracking-wider text-bhagya-sindoor mb-2">संक्षेप में</div>
+      <p>राशिफल चंद्र राशि के अनुसार पढ़ा जाता है, और यह पृष्ठ 2027 के आकाश को बारह राशियों में से हर एक के लिए गिनता है। विधि शास्त्रीय गोचर की है: हर धीमे ग्रह को आपकी जन्म राशि, यानी जन्म के समय चंद्रमा जिस राशि में था, से एक भाव के रूप में गिना जाता है, और शास्त्रीय गोचर तालिका उस भाव को अनुकूल या अनुकूल नहीं गिनती है। गुरु 25 जनवरी, 26 जून और 26 नवंबर को राशि बदलता है, और शनि 3 जून और 20 अक्टूबर को, इसलिए इन पाँच तारीख़ों पर तस्वीर बदलती है। राहु और केतु पूरे वर्ष एक ही राशि में रहते हैं। तारीख़ें भारतीय समय (IST) में हैं, Lahiri गणना पर, Swiss Ephemeris से निकाली गई हैं, और राहु के लिए true node लिया गया है। यह पहला अनुमान है, पूरा पठन नहीं। तारीख़ें और भाव-दर-भाव विवरण हमारे <a href="/learn/gochar-2027-planetary-transits/" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">गोचर 2027 पृष्ठ (अंग्रेज़ी में)</a> में हैं।</p>
+    </div>
+
+    <div class="bg-bhagya-cream-2 border border-bhagya-line p-5">
+      <div class="text-xs font-semibold tracking-wider text-bhagya-sindoor mb-2">आपकी चंद्र राशि</div>
+      <p>इस पृष्ठ पर सब कुछ आपकी <strong>चंद्र राशि</strong> से पढ़ा जाता है, सूर्य राशि से नहीं: चंद्रमा लगभग हर सवा दो दिन में राशि बदलता है, इसलिए यह आपकी जन्म तारीख़, समय और स्थान पर निर्भर करती है। अपनी राशि देखने के लिए <a href="/kundli" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">अपनी मुफ्त कुंडली बनाएँ</a>, फिर उस राशि की पंक्ति खोजें।</p>
+    </div>
+
+    <div class="bg-bhagya-cream-2 border border-bhagya-line p-5">
+      <div class="text-xs font-semibold tracking-wider text-bhagya-sindoor mb-2">इस पृष्ठ को कैसे पढ़ें</div>
+      <p>यह चंद्र राशि के अनुसार एक सामान्य पठन है, व्यक्तिगत नहीं। यह शनि, गुरु, राहु और केतु को आपकी चंद्र राशि से भाव गिनकर देखता है; असली पठन में आपकी जन्म कुंडली और आपकी दशा पहले आती है, और तालिका केवल पहला अनुमान है। हर जीवन क्षेत्र बताता है कि शास्त्रीय ग्रंथ उसके भावों को किससे जोड़ते हैं, और उसके नीचे के स्रोत में ग्रंथ के शब्दों का हिंदी अनुवाद है। आपका अपना वर्ष, आपकी सहेजी हुई कुंडली के अनुसार, आपके <a href="{{ chart_href(request, '/yearly') }}" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">12 महीने के दृष्टिकोण</a> में है।</p>
+    </div>
+
+    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">बारह चंद्र राशियाँ एक नज़र में</h2>
+
+    <p>हर पंक्ति में बताया गया है कि 2027 में शनि, गुरु, राहु और केतु उस चंद्र राशि से गिनने पर किस भाव में पड़ते हैं, और शास्त्रीय गोचर तालिका उस भाव को क्या गिनती है। जहाँ कोई ग्रह वर्ष के बीच राशि बदलता है, वहाँ हर अवधि उसके शुरू होने की तारीख़ के साथ दी गई है। अनुकूल या अनुकूल नहीं का अर्थ केवल इतना है कि शास्त्रीय तालिका उस भाव को ऐसा गिनती है; यह घटनाओं का पूर्वानुमान नहीं है। आधुनिक प्रचलन में चंद्र राशि से शनि के आठवें भाव को अष्टम शनि और चौथे भाव को कण्टक शनि कहा जाता है; ये शास्त्रीय शब्द नहीं हैं।</p>
+
+    <p class="md:hidden text-xs text-bhagya-muted" style="margin-bottom: 0.5rem">तालिका को बगल में खिसकाकर गुरु, राहु और केतु देखें। आपकी चंद्र राशि दिखती रहती है।</p>
+
+    <div class="overflow-x-auto" style="margin-top: 0.5rem">
+      <table class="w-full text-sm" style="min-width: 38rem">
+        <thead>
+          <tr class="border-b border-bhagya-line align-top">
+            <th scope="col" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink">चंद्र राशि</th>
+            <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">शनि</th>
+            <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">गुरु</th>
+            <th scope="col" class="py-2 text-left font-semibold text-bhagya-ink">राहु और केतु, पूरे वर्ष</th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr id="aries" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">मेष<br><span class="text-xs font-normal text-bhagya-muted">Aries · Mesha</span></th>
+        <td class="py-2 pr-3">भाव 12 अनुकूल नहीं, साढ़े साती आरोही चरण<br>भाव 1 अनुकूल नहीं, 3 जून से, साढ़े साती मध्य चरण<br>भाव 12 अनुकूल नहीं, 20 अक्टूबर से, साढ़े साती आरोही चरण</td>
+        <td class="py-2 pr-3">भाव 5 अनुकूल<br>भाव 4 अनुकूल नहीं, 25 जनवरी से<br>भाव 5 अनुकूल, 26 जून से<br>भाव 6 अनुकूल नहीं, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 10 अनुकूल नहीं<br>केतु भाव 4 अनुकूल नहीं</td>
+      </tr>
+      <tr id="taurus" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">वृषभ<br><span class="text-xs font-normal text-bhagya-muted">Taurus · Vrishabha</span></th>
+        <td class="py-2 pr-3">भाव 11 अनुकूल<br>भाव 12 अनुकूल नहीं, 3 जून से, साढ़े साती आरोही चरण<br>भाव 11 अनुकूल, 20 अक्टूबर से</td>
+        <td class="py-2 pr-3">भाव 4 अनुकूल नहीं<br>भाव 3 अनुकूल नहीं, 25 जनवरी से<br>भाव 4 अनुकूल नहीं, 26 जून से<br>भाव 5 अनुकूल, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 9 अनुकूल नहीं<br>केतु भाव 3 अनुकूल</td>
+      </tr>
+      <tr id="gemini" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">मिथुन<br><span class="text-xs font-normal text-bhagya-muted">Gemini · Mithuna</span></th>
+        <td class="py-2 pr-3">भाव 10 अनुकूल नहीं<br>भाव 11 अनुकूल, 3 जून से<br>भाव 10 अनुकूल नहीं, 20 अक्टूबर से</td>
+        <td class="py-2 pr-3">भाव 3 अनुकूल नहीं<br>भाव 2 अनुकूल, 25 जनवरी से<br>भाव 3 अनुकूल नहीं, 26 जून से<br>भाव 4 अनुकूल नहीं, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 8 अनुकूल नहीं<br>केतु भाव 2 अनुकूल नहीं</td>
+      </tr>
+      <tr id="cancer" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">कर्क<br><span class="text-xs font-normal text-bhagya-muted">Cancer · Karka</span></th>
+        <td class="py-2 pr-3">भाव 9 अनुकूल नहीं<br>भाव 10 अनुकूल नहीं, 3 जून से<br>भाव 9 अनुकूल नहीं, 20 अक्टूबर से</td>
+        <td class="py-2 pr-3">भाव 2 अनुकूल<br>भाव 1 अनुकूल नहीं, 25 जनवरी से<br>भाव 2 अनुकूल, 26 जून से<br>भाव 3 अनुकूल नहीं, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 7 अनुकूल नहीं<br>केतु भाव 1 अनुकूल नहीं</td>
+      </tr>
+      <tr id="leo" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">सिंह<br><span class="text-xs font-normal text-bhagya-muted">Leo · Simha</span></th>
+        <td class="py-2 pr-3">भाव 8 अनुकूल नहीं, आधुनिक प्रचलन: अष्टम शनि<br>भाव 9 अनुकूल नहीं, 3 जून से<br>भाव 8 अनुकूल नहीं, 20 अक्टूबर से, आधुनिक प्रचलन: अष्टम शनि</td>
+        <td class="py-2 pr-3">भाव 1 अनुकूल नहीं<br>भाव 12 अनुकूल नहीं, 25 जनवरी से<br>भाव 1 अनुकूल नहीं, 26 जून से<br>भाव 2 अनुकूल, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 6 अनुकूल<br>केतु भाव 12 अनुकूल नहीं</td>
+      </tr>
+      <tr id="virgo" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">कन्या<br><span class="text-xs font-normal text-bhagya-muted">Virgo · Kanya</span></th>
+        <td class="py-2 pr-3">भाव 7 अनुकूल नहीं<br>भाव 8 अनुकूल नहीं, 3 जून से, आधुनिक प्रचलन: अष्टम शनि<br>भाव 7 अनुकूल नहीं, 20 अक्टूबर से</td>
+        <td class="py-2 pr-3">भाव 12 अनुकूल नहीं<br>भाव 11 अनुकूल, 25 जनवरी से<br>भाव 12 अनुकूल नहीं, 26 जून से<br>भाव 1 अनुकूल नहीं, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 5 अनुकूल नहीं<br>केतु भाव 11 अनुकूल</td>
+      </tr>
+      <tr id="libra" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">तुला<br><span class="text-xs font-normal text-bhagya-muted">Libra · Tula</span></th>
+        <td class="py-2 pr-3">भाव 6 अनुकूल<br>भाव 7 अनुकूल नहीं, 3 जून से<br>भाव 6 अनुकूल, 20 अक्टूबर से</td>
+        <td class="py-2 pr-3">भाव 11 अनुकूल<br>भाव 10 अनुकूल नहीं, 25 जनवरी से<br>भाव 11 अनुकूल, 26 जून से<br>भाव 12 अनुकूल नहीं, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 4 अनुकूल नहीं<br>केतु भाव 10 अनुकूल नहीं</td>
+      </tr>
+      <tr id="scorpio" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">वृश्चिक<br><span class="text-xs font-normal text-bhagya-muted">Scorpio · Vrishchika</span></th>
+        <td class="py-2 pr-3">भाव 5 अनुकूल नहीं<br>भाव 6 अनुकूल, 3 जून से<br>भाव 5 अनुकूल नहीं, 20 अक्टूबर से</td>
+        <td class="py-2 pr-3">भाव 10 अनुकूल नहीं<br>भाव 9 अनुकूल, 25 जनवरी से<br>भाव 10 अनुकूल नहीं, 26 जून से<br>भाव 11 अनुकूल, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 3 अनुकूल<br>केतु भाव 9 अनुकूल नहीं</td>
+      </tr>
+      <tr id="sagittarius" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">धनु<br><span class="text-xs font-normal text-bhagya-muted">Sagittarius · Dhanu</span></th>
+        <td class="py-2 pr-3">भाव 4 अनुकूल नहीं, आधुनिक प्रचलन: कण्टक शनि<br>भाव 5 अनुकूल नहीं, 3 जून से<br>भाव 4 अनुकूल नहीं, 20 अक्टूबर से, आधुनिक प्रचलन: कण्टक शनि</td>
+        <td class="py-2 pr-3">भाव 9 अनुकूल<br>भाव 8 अनुकूल नहीं, 25 जनवरी से<br>भाव 9 अनुकूल, 26 जून से<br>भाव 10 अनुकूल नहीं, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 2 अनुकूल नहीं<br>केतु भाव 8 अनुकूल नहीं</td>
+      </tr>
+      <tr id="capricorn" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">मकर<br><span class="text-xs font-normal text-bhagya-muted">Capricorn · Makara</span></th>
+        <td class="py-2 pr-3">भाव 3 अनुकूल<br>भाव 4 अनुकूल नहीं, 3 जून से, आधुनिक प्रचलन: कण्टक शनि<br>भाव 3 अनुकूल, 20 अक्टूबर से</td>
+        <td class="py-2 pr-3">भाव 8 अनुकूल नहीं<br>भाव 7 अनुकूल, 25 जनवरी से<br>भाव 8 अनुकूल नहीं, 26 जून से<br>भाव 9 अनुकूल, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 1 अनुकूल नहीं<br>केतु भाव 7 अनुकूल नहीं</td>
+      </tr>
+      <tr id="aquarius" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">कुम्भ<br><span class="text-xs font-normal text-bhagya-muted">Aquarius · Kumbha</span></th>
+        <td class="py-2 pr-3">भाव 2 अनुकूल नहीं, साढ़े साती अवरोही चरण<br>भाव 3 अनुकूल, 3 जून से<br>भाव 2 अनुकूल नहीं, 20 अक्टूबर से, साढ़े साती अवरोही चरण</td>
+        <td class="py-2 pr-3">भाव 7 अनुकूल<br>भाव 6 अनुकूल नहीं, 25 जनवरी से<br>भाव 7 अनुकूल, 26 जून से<br>भाव 8 अनुकूल नहीं, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 12 अनुकूल नहीं<br>केतु भाव 6 अनुकूल</td>
+      </tr>
+      <tr id="pisces" class="border-t border-bhagya-line align-top scroll-mt-20">
+        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">मीन<br><span class="text-xs font-normal text-bhagya-muted">Pisces · Meena</span></th>
+        <td class="py-2 pr-3">भाव 1 अनुकूल नहीं, साढ़े साती मध्य चरण<br>भाव 2 अनुकूल नहीं, 3 जून से, साढ़े साती अवरोही चरण<br>भाव 1 अनुकूल नहीं, 20 अक्टूबर से, साढ़े साती मध्य चरण</td>
+        <td class="py-2 pr-3">भाव 6 अनुकूल नहीं<br>भाव 5 अनुकूल, 25 जनवरी से<br>भाव 6 अनुकूल नहीं, 26 जून से<br>भाव 7 अनुकूल, 26 नवंबर से</td>
+        <td class="py-2">राहु भाव 11 अनुकूल<br>केतु भाव 5 अनुकूल नहीं</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">तालिका कैसे पढ़ें</h2>
+
+    <p>वर्ष छह अवधियों में बँटता है, क्योंकि गुरु तीन बार और शनि दो बार राशि बदलता है: 25 जनवरी, 3 जून, 26 जून, 20 अक्टूबर और 26 नवंबर वे पाँच तारीख़ें हैं जिन पर भाव की गिनती बदलती है। कोई ग्रह एक अवधि में अनुकूल भाव में और अगली अवधि में ऐसे भाव में हो सकता है जो अनुकूल नहीं है, इसलिए केवल राशि नहीं, तारीख़ें भी पढ़ें।</p>
+
+    <p>शास्त्रीय गोचर तालिका गुरु को चंद्र राशि से भाव 2, 5, 7, 9 और 11 में अनुकूल गिनती है और शेष सात भावों में अनुकूल नहीं। शनि, राहु और केतु को वह भाव 3, 6 और 11 में अनुकूल गिनती है और शेष नौ भावों में अनुकूल नहीं। केवल भाव का निर्णय पहला अनुमान है: स्रोत अपवाद भी बताते हैं, जैसे अष्टकवर्ग से, और यह भी कि मंगल और सूर्य राशि के पहले 10° में फल देते हैं, गुरु और शुक्र दूसरे 10° में, और राहु पूरी राशि में। इसे अपनी दशा और जन्म कुंडली के साथ देखें।</p>
+
+    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">2027 में साढ़े साती एक नज़र में</h2>
+
+    <p>2027 में 4 चंद्र राशियाँ किसी न किसी समय साढ़े साती में हैं: मेष, कुम्भ और मीन, तथा वृषभ राशि 3 जून से 20 अक्टूबर तक। 3 जून से 20 अक्टूबर तक कुम्भ राशि साढ़े साती से बाहर है। साढ़े साती का अर्थ है शनि का आपकी चंद्र राशि से पहले की राशि में, उसी राशि में और उसके बाद की राशि में होना; आरोही, मध्य और अवरोही चरण क्रम से ये तीन स्थितियाँ हैं। 3 जून और 20 अक्टूबर को शनि के राशि बदलने से तय होता है कि साढ़े साती में कौन है। <a href="/sade-sati-check" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">मुफ्त साढ़े साती जाँच</a> इसे आपके अपने जन्म विवरण पर लागू करती है, और <a href="/learn/sade-sati/" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">साढ़े साती पर लेख (अंग्रेज़ी में)</a> हर चरण समझाता है।</p>
+
+    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">जीवन के छह क्षेत्र, चंद्र राशि से पढ़े गए</h2>
+
+    <p>हर क्षेत्र उस भाव या उन भावों से पढ़ा जाता है जो शास्त्रीय ग्रंथ उसे देते हैं, और भाव आपकी चंद्र राशि से गिने जाते हैं, कुंडली के लग्न से नहीं। हर क्षेत्र के नीचे के वाक्य बताते हैं कि 2027 में शनि, गुरु, राहु और केतु में से कौन उन भावों में है या उन पर दृष्टि डालता है, और यह कब बदलता है; ऊपर की तालिका हर स्थिति को आँकती है। हर क्षेत्र के नीचे "स्रोत" खोलकर शास्त्रीय ग्रंथ के फल पढ़े जा सकते हैं।</p>
+
+    <p>उद्धरण चिह्नों में दिए वाक्यांश शास्त्रीय ग्रंथ के अंग्रेज़ी पाठ का हमारा हिंदी अनुवाद हैं, ग्रंथ की अपनी हिंदी पंक्तियाँ नहीं।</p>
+
+    <p>यह पृष्ठ राहु और केतु के लिए शास्त्रीय ग्रंथ की एक ही सूची को दोनों के लिए लेता है। एक अन्य ग्रंथ केतु को मंगल की तरह पढ़ता है; यहाँ केतु के लिए दिए शब्द केवल पहले ग्रंथ का अनुसरण करते हैं।</p>
+
+    <p>जन्म कुंडली और दशा पहले आती हैं, और यह पृष्ठ केवल चंद्र राशि का उपयोग करता है। केवल शनि, गुरु, राहु और केतु गिने जाते हैं: शास्त्रीय तालिका शेष पाँच ग्रहों को भी आँकती है, जिनका यहाँ उपयोग नहीं किया गया है।</p>
+
+    <p>प्रयुक्त भाव, और शास्त्रीय ग्रंथ हर एक के बारे में क्या कहते हैं:</p>
+
+    <ul class="list-disc pl-6 space-y-2">
+      <li>व्यवसाय: चंद्र राशि से भाव 10 (व्यवसाय, कर्म) और भाव 6 (सेवा)।</li>
+      <li>धन: चंद्र राशि से भाव 2 (धन) और भाव 11 (आय, लाभ)।</li>
+      <li>विवाह और रिश्ते: चंद्र राशि से भाव 7 (विवाह)।</li>
+      <li>स्वास्थ्य: चंद्र राशि से भाव 1 (शरीर) और भाव 6 (स्वास्थ्य)।</li>
+      <li>परिवार: चंद्र राशि से भाव 2 (परिवार, वाणी) और भाव 4 (माता)।</li>
+      <li>भाग्य: चंद्र राशि से भाव 9 (भाग्य) और भाव 5 (पूर्वपुण्य)।</li>
+    </ul>
+
     <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">व्यक्तिगत पठन के लिए पूरी कुंडली चाहिए</h2>
 
     <p>चंद्र राशि का पृष्ठ एक ही राशि में जन्मे सभी लोगों को एक जैसा गिनता है। आपकी अपनी कुंडली ऐसा नहीं करती: आपकी दशा, आपका लग्न और वे स्थितियाँ जो चंद्र राशि में नहीं आतीं, सब तय करती हैं कि कोई गोचर आप पर कैसे पड़ता है। अपनी सहेजी हुई जन्म कुंडली के आधार पर वर्ष देखने के लिए <a href="{{ chart_href(request, '/yearly') }}" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">वार्षिक पठन</a> देखें, और यदि अभी तक कुंडली नहीं बनाई है तो <a href="/kundli" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">अपनी कुंडली बनाएँ</a>।</p>
@@ -860,7 +843,7 @@
       <li><a href="/hi/rashifal" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">आज का राशिफल</a> — अपनी राशि चुनकर आज का पठन देखें।</li>
       <li><a href="/learn/gochar-2027-planetary-transits/" hreflang="en" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">गोचर 2027: इस वर्ष के प्रमुख ग्रह गोचर (अंग्रेज़ी में)</a> — हर राशि के लिए भाव-दर-भाव विवरण।</li>
       <li><a href="/sade-sati-check" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">साढ़े साती जाँच</a> — आपके अपने जन्म विवरण पर साढ़े साती चल रही है या नहीं, और कौन सा चरण।</li>
-      <li><a href="/learn/rashifal-2027/" hreflang="en" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">यही तालिका अंग्रेज़ी में पढ़ें</a></li>
+      <li><a href="/rashifal/2027" hreflang="en" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">यही पृष्ठ अंग्रेज़ी में पढ़ें</a></li>
     </ul>
 
     <p class="font-marcellus text-xl text-bhagya-ink border-l-2 border-bhagya-sindoor pl-4 pt-2">आकाश सबके लिए एक ही है। उसका असर कहाँ पड़ता है, यह इस पर निर्भर है कि आपका चंद्रमा कहाँ है।</p>
@@ -907,9 +890,9 @@
     "@type": "Article",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "{{ site_url }}/hi/learn/rashifal-2027/"
+      "@id": "{{ site_url }}/hi/rashifal/2027"
     },
-    "url": "{{ site_url }}/hi/learn/rashifal-2027/",
+    "url": "{{ site_url }}/hi/rashifal/2027",
     "headline": "राशिफल 2027: मेष से मीन तक चंद्र राशि के अनुसार गोचर",
     "description": "चंद्र राशि के अनुसार 2027 में शनि, गुरु, राहु और केतु किस भाव में रहेंगे, कौन साढ़े साती में है, और शास्त्रीय गोचर तालिका क्या गिनती है।",
     "image": {

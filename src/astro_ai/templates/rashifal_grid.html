@@ -221,7 +221,7 @@
     {% endif %}
       {# #1926: each language links its OWN hub; the English page is not a Hindi reader's destination. #}
       <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
-        {{ t(lang, 'rashifal_grid_year_lead') }} <a href="{{ hindi_url('/learn/rashifal-2027') if lang == 'hi' else '/learn/rashifal-2027/' }}" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_year_link') }}</a> {{ t(lang, 'rashifal_grid_year_tail') }}
+        {{ t(lang, 'rashifal_grid_year_lead') }} <a href="{{ hindi_url('/rashifal/2027') if lang == 'hi' else '/rashifal/2027' }}" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_year_link') }}</a> {{ t(lang, 'rashifal_grid_year_tail') }}
       </p>
       <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
         {{ t(lang, 'rashifal_grid_cta') }} <a href="/kundli" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_cta_link') }}</a> {{ t(lang, 'rashifal_grid_cta_tail') }}

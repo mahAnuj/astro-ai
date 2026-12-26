@@ -1,9 +1,6 @@
-"""#1926: /hi/learn/rashifal-2027/ -- the published entry, the /learn/ trailing slash, and the route.
+"""#1926: /hi/rashifal/2027 (until 2026-12-26 /hi/learn/rashifal-2027/) -- the published entry and the route.
 
-A /learn/ page is canonical WITH its slash and every other published path WITHOUT it, and `_normalise`
-strips it, so the slash is put back by hand in `hindi_url` and in `hreflang_alternates`. Each row removes
-one of those (or the published entry, or the route) and names a test that does not need the Hindi
-template, so it is red-able before the template exists. The rows from "the Hindi grid" down break the
+Each row removes one of those and names a test that does not need the Hindi template. The rows from "the Hindi grid" down break the
 Hindi template and the grid link (added with the template, by the frontend step)."""
 
 _P = "src/astro_ai/hindi_pages.py"
@@ -15,65 +12,38 @@ _TPL = "src/astro_ai/templates/hi/rashifal-2027.html"
 _GRID = "src/astro_ai/templates/rashifal_grid.html"
 
 MUTATIONS = [
-    ("#1926: the Hindi rashifal-2027 hub is dropped from the published set",
+    # The page moved to /hi/rashifal/2027 on 2026-12-26 and with it went the /learn/ slash special case: the five rows that
+    # removed one half of that case (hindi_url, POST /lang, the two hreflang hrefs, the slash-less redirect, the canonical-form
+    # check) were retired with the code. The redirects that replaced it are in 2026_12_26_rashifal_2027_page.py.
+    ("#1926: the Hindi Rashifal 2027 page is dropped from the published set",
      _P,
-     '        + ["/learn/rashifal-2027"]\n',
+     '        + ["/rashifal/2027"]\n',
      "        + []\n",
      _PURE),
-    ("#1926: ?lang=hi on the hub no longer reaches the Hindi twin (the published entry is gone)",
+    ("#1926: ?lang=hi on the page no longer reaches the Hindi twin (the published entry is gone)",
      _P,
-     '        + ["/learn/rashifal-2027"]\n',
+     '        + ["/rashifal/2027"]\n',
      "        + []\n",
      "test_lang_param_redirects_to_the_hindi_url"),
-    ("#1926: hindi_url drops the /learn/ trailing slash, so every switch costs a second hop",
-     _P,
-     '        return _HI_PREFIX + english + "/"\n',
-     "        return _HI_PREFIX + english\n",
-     _PURE),
-    ("#1926: POST /lang sends a reader to the slash-less Hindi hub URL",
-     _P,
-     '        return _HI_PREFIX + english + "/"\n',
-     "        return _HI_PREFIX + english\n",
-     "test_post_lang_hi_from_the_learn_hub_lands_on_the_slashed_twin"),
-    ("#1926: the English hreflang href loses the hub's trailing slash",
-     _P,
-     '    en = f"{base}{english}{slash}"\n',
-     '    en = f"{base}{english}"\n',
-     _PURE),
-    ("#1926: the Hindi hreflang href loses the hub's trailing slash",
-     _P,
-     '    hi = f"{base}{_HI_PREFIX}{english}{slash}"\n',
-     '    hi = f"{base}{_HI_PREFIX}{english}"\n',
-     _PURE),
-    ("#1926: the slash-less hub URL, a redirect and not a page, gets hreflang",
-     _P,
-     '    if english.startswith("/learn/") and not slash:\n        return []\n',
-     "",
-     _PURE),
-    ("#1926: the hub's trailing slash is no longer taken off before the canonical-form check",
-     _P,
-     '        path, slash = path[:-1], "/"\n',
-     "        pass\n",
-     _PURE),
-    ("#1926: the Hindi hub route is not registered (a published path would 301 to itself)",
+    ("#1926: the Hindi route is not registered (the per-sign route would answer 404)",
      _H,
-     '@router.get("/hi/learn/rashifal-2027/", response_class=HTMLResponse)',
-     '@router.get("/hi/learn/rashifal-2027-removed/", response_class=HTMLResponse)',
+     '@router.get("/hi/rashifal/2027", response_class=HTMLResponse)',
+     '@router.get("/hi/rashifal/2027-removed", response_class=HTMLResponse)',
      _ROUTE),
-    ("#1926: the Hindi hub route stops forcing Hindi",
+    ("#1926: the Hindi route stops forcing Hindi",
      _H,
      '    _force_hindi(request)\n    return templates.TemplateResponse(request, "hi/rashifal-2027.html"',
      '    return templates.TemplateResponse(request, "hi/rashifal-2027.html"',
      _ROUTE),
-    ("#1926: the Hindi hub route renders the English article's template",
+    ("#1926: the Hindi route renders the English page's template",
      _H,
      'templates.TemplateResponse(request, "hi/rashifal-2027.html", {"lang": _lang(request)})',
      'templates.TemplateResponse(request, "learn/rashifal-2027.html", {"lang": _lang(request)})',
      _ROUTE),
     ("#1926: the Hindi /hi/rashifal grid links the English hub",
      _GRID,
-     "hindi_url('/learn/rashifal-2027') if lang == 'hi' else",
-     "'/learn/rashifal-2027/' if lang == 'hi' else",
+     "hindi_url('/rashifal/2027') if lang == 'hi' else",
+     "'/rashifal/2027' if lang == 'hi' else",
      "test_rashifal_grid_links_the_hub_in_english_only"),
     ("#1926: the Hindi hub's Aries Rahu cell says unfavourable-for-favourable (a pasted cell edited by hand)",
      _TPL,
@@ -92,8 +62,8 @@ MUTATIONS = [
      "test_the_hindi_page_pins_who_is_in_sade_sati_in_one_sentence"),
     ("#1926: the Hindi hub's Article JSON-LD claims the English URL",
      _TPL,
-     '    "url": "{{ site_url }}/hi/learn/rashifal-2027/",',
-     '    "url": "{{ site_url }}/learn/rashifal-2027/",',
+     '    "url": "{{ site_url }}/hi/rashifal/2027",',
+     '    "url": "{{ site_url }}/rashifal/2027",',
      "test_hindi_structured_data_claims_the_hindi_url_and_never_the_english_one"),
     ("#1926: the Hindi hub's Article JSON-LD says English",
      _TPL,

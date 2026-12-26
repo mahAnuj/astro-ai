@@ -263,6 +263,10 @@
   // the rule above already guarantees, hence no special case beyond listing it.
   var CHROME_SELECTOR = 'nav, header, footer';
 
+  // The pages whose in-text tool links count: /learn/, and since 2026-12-26 the
+  // Rashifal year page, which moved out of /learn/ and must not leave the count.
+  var CTA_PAGES = /^(\/learn\/|(\/hi)?\/rashifal\/20\d\d$)/;
+
   function isToolPath(path) {
     if (path === '/') return true;
     for (var i = 0; i < TOOL_ROOTS.length; i++) {
@@ -279,16 +283,20 @@
   // and is not counted. Never preventDefault/stopPropagation: this observes.
   function ctaClickHandler(e) {
     try {
-      if (location.pathname.indexOf('/learn/') !== 0) return;
       var el = e.target;
       if (el && !el.closest && el.parentElement) el = el.parentElement;  // text node
       if (!el || !el.closest) return;
       var a = el.closest('a[href]');
       if (!a) return;
+      // A template can mark ONE link as a call to action with `data-cta` (the home
+      // page's Rashifal 2027 campaign). It then counts from any page and to any of our
+      // pages; from_path "/" keeps it apart from the /learn clicks this event was for.
+      var marked = !!(a.getAttribute && a.getAttribute('data-cta'));
+      if (!marked && !CTA_PAGES.test(location.pathname)) return;
       if (a.closest(CHROME_SELECTOR)) return;
       var url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
-      if (!isToolPath(url.pathname)) return;
+      if (!marked && !isToolPath(url.pathname)) return;
       window.Analytics.ctaClick({ from_path: location.pathname, to_path: url.pathname });
     } catch (err) { /* analytics must never break a click */ }
   }

@@ -401,7 +401,7 @@ def test_the_included_files_are_what_the_code_writes_today():
     assert not stale, f"run `uv run python scripts/build_rashi_story.py 2027`: {stale}"
 
 
-_HUBS = {"en": "/learn/rashifal-2027/", "hi": "/hi/learn/rashifal-2027/"}
+_HUBS = {"en": "/rashifal/2027", "hi": "/hi/rashifal/2027"}
 
 
 @pytest.mark.parametrize("lang", ["en", "hi"])
@@ -422,9 +422,9 @@ def test_each_sign_on_the_page_opens_with_its_own_story(client, lang):
 
 def test_the_hindi_page_takes_a_reader_to_their_own_story(client):
     html = client.get(_HUBS["hi"]).text
-    jump = html.split("अपनी चंद्र राशि का 2027 पढ़ें:", 1)[1].split("</p>", 1)[0]
-    links = re.findall(r'<a href="#([a-z]+)-2027"', jump)
+    links = re.findall(r'<a href="#([a-z]+)-2027"', html)
     assert links == SIGNS
+    assert html.index('href="#pisces-2027"') < html.index('id="aries-2027"'), "the sign grid comes before the stories"
     for slug in SIGNS:
         assert html.count(f'id="{slug}-2027"') == 1, slug
 
