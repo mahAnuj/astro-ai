@@ -147,7 +147,7 @@ def test_home_strip_carries_the_rashifal_2027_hub_row_with_its_date_and_name(cli
     assert 'datetime="2027-01-01"' in strip
     assert "Rashifal 2027" in strip
     hi = _strip(client.get("/?lang=hi").text)
-    assert f'<a href="{HUB}"' in hi and "राशिफल 2027" in html.unescape(hi)
+    assert f'<a href="/hi{HUB}"' in hi and "राशिफल 2027" in html.unescape(hi)
 
 
 def test_home_strip_dates_stay_in_order_until_the_hub_day(client):

@@ -420,7 +420,16 @@ class Chart:
 
 
 class ChartError(ValueError):
-    """Raised when the chart can't be computed — bad place name, bad date, etc."""
+    """Raised when the chart can't be computed — bad place name, bad date, etc.
+
+    The text is English and goes to the logs and the operator alert as it always did. `kind` and `place` let a page say
+    the same thing in the reader's language (`error_chart_<kind>` in i18n.py): "place", "lookup", "timezone" or
+    "datetime", and "" where nobody set it."""
+
+    def __init__(self, message: str = "", *, kind: str = "", place: str = "") -> None:
+        super().__init__(message)
+        self.kind = kind
+        self.place = place
 
 
 # ---------------------------------------------------------------------------
@@ -442,18 +451,20 @@ def geocode_place(place: str) -> tuple[float, float, str]:
     try:
         location = _geocoder().geocode(place, timeout=10)
     except Exception as err:
-        raise ChartError(f"Geocoding failed for {place!r}: {err}") from err
+        raise ChartError(f"Geocoding failed for {place!r}: {err}", kind="lookup", place=place) from err
     if location is None:
         raise ChartError(
             f"Couldn't find the place {place!r}. Try a more specific form like "
-            "'Mumbai, India' or 'Brooklyn, New York, USA'."
+            "'Mumbai, India' or 'Brooklyn, New York, USA'.",
+            kind="place", place=place,
         )
     lat, lon = float(location.latitude), float(location.longitude)
     tz = _tf().timezone_at(lat=lat, lng=lon)
     if tz is None:
         raise ChartError(
             f"Found {place!r} at ({lat:.3f}, {lon:.3f}) but couldn't determine "
-            "its timezone. Pick a nearby major city instead."
+            "its timezone. Pick a nearby major city instead.",
+            kind="timezone", place=place,
         )
     return lat, lon, tz
 
@@ -4823,7 +4834,8 @@ def _parse_local_datetime(date_str: str, time_str: str, tz_name: str) -> datetim
         )
     except ValueError as err:
         raise ChartError(
-            f"Couldn't parse birth date/time {date_str!r} {time_str!r}: {err}"
+            f"Couldn't parse birth date/time {date_str!r} {time_str!r}: {err}",
+            kind="datetime",
         ) from err
 
 

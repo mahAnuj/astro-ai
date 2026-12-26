@@ -187,7 +187,6 @@ def test_no_translation_key_is_defined_but_unused():
         "badge_soon",
         "colour_caption",
         "computed_chart",
-        "error_chart",
         "error_key_missing",
         "error_reading",
         "ksy_caveat_heading",

@@ -142,7 +142,7 @@ def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
         # would say it a second time.
         if coming_up and not campaign_2027 and reading_today().year <= 2027:
             coming_up.append({
-                "href": "/rashifal/2027",
+                "href": "/hi/rashifal/2027" if lang == "hi" else "/rashifal/2027",
                 "name": translate(lang, "home_coming_up_rashifal"),
                 "pretty_date": _pretty_date("2027-01-01", lang),
                 "date_iso": "2027-01-01",

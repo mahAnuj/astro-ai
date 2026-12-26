@@ -607,6 +607,14 @@ _EN: Final[dict[str, str]] = {
     "rashifal_unknown_title": "Unknown rashi",
     "rashifal_unknown_msg":   "That is not one of the 12 rashis. Try /rashifal to pick your Moon sign.",
     "error_back_to_form": "Back to the form",
+    # The birth form's own error pages (routes/kundli.py). English readers keep the exception's text, so these are the
+    # same sentences, one per ChartError.kind.
+    "error_chart_place":     "Couldn't find the place '{place}'. Try a more specific form like 'Mumbai, India' or 'Brooklyn, New York, USA'.",
+    "error_chart_lookup":    "Couldn't look up the place '{place}' just now. Please try again in a moment.",
+    "error_chart_timezone":  "Found '{place}' but couldn't determine its timezone. Pick a nearby major city instead.",
+    "error_chart_datetime":  "Couldn't read the birth date or time. Please check both and try again.",
+    "error_chart_limit_title": "Chart limit reached",
+    "error_chart_limit":     "You've reached the {n}-chart limit. Delete one from the homepage before saving another.",
     # #1951: the page a native (no-script) form POST lands on, instead of bare JSON.
     # Static on purpose -- identical for a new and an existing address (#1159/#1163).
     "form_subscribed_title": "You're subscribed",
@@ -1154,6 +1162,12 @@ _HI: Final[dict[str, str]] = {
     "rashifal_unknown_title": "अज्ञात राशि",
     "rashifal_unknown_msg":   "यह 12 राशियों में से नहीं है। अपनी चंद्र राशि चुनने के लिए /hi/rashifal देखें।",
     "error_back_to_form": "फ़ॉर्म पर वापस जाएँ",
+    "error_chart_place":     "'{place}' नाम की जगह नहीं मिली। शहर के साथ राज्य या देश भी लिखें, जैसे 'मुंबई, भारत' या 'जयपुर, राजस्थान'।",
+    "error_chart_lookup":    "'{place}' की जगह अभी खोजी नहीं जा सकी। कृपया थोड़ी देर बाद फिर कोशिश करें।",
+    "error_chart_timezone":  "'{place}' मिल गया, पर वहाँ का समय क्षेत्र तय नहीं हो सका। पास का कोई बड़ा शहर चुनें।",
+    "error_chart_datetime":  "जन्म तिथि या जन्म समय समझ में नहीं आया। कृपया दोनों जाँचकर फिर कोशिश करें।",
+    "error_chart_limit_title": "कुंडलियों की सीमा पूरी हो गई",
+    "error_chart_limit":     "आप पूरी {n} कुंडलियाँ सहेज चुके हैं। नई सहेजने से पहले मुख्य पृष्ठ पर जाकर एक हटाएँ।",
     # COMPOSED, not harvested — for the native-reader list (#1951). Repo words: राशिफल, सदस्य, संदेश.
     "form_subscribed_title": "आप सदस्य बन गए हैं",
     "form_subscribed_body":  "धन्यवाद। आपका ईमेल दैनिक राशिफल की सूची में है। हर ईमेल में दिए गए लिंक से आप कभी भी सदस्यता छोड़ सकते हैं।",
@@ -1234,6 +1248,27 @@ _PLANET_NAMES_HI: Final[dict[str, str]] = {
     "Ketu":    "केतु",
 }
 
+# The names the panchang strip prints (chart.py `_WEEKDAY_LORDS`, `_TITHI_NAMES`, `NAKSHATRAS`, `RASHIS`): seven days, two
+# fortnights, sixteen tithis, twenty-seven nakshatras. The twelve signs are the `rashi_name_*` keys above. The default city
+# is here because the strip shows it to every visitor who has saved no chart; a reader's own city is shown as they typed it.
+_PANCHANG_NAMES_HI: Final[dict[str, str]] = {
+    "Monday": "सोमवार", "Tuesday": "मंगलवार", "Wednesday": "बुधवार", "Thursday": "गुरुवार",
+    "Friday": "शुक्रवार", "Saturday": "शनिवार", "Sunday": "रविवार",
+    "Shukla": "शुक्ल", "Krishna": "कृष्ण",
+    "Pratipada": "प्रतिपदा", "Dwitiya": "द्वितीया", "Tritiya": "तृतीया", "Chaturthi": "चतुर्थी",
+    "Panchami": "पंचमी", "Shashti": "षष्ठी", "Saptami": "सप्तमी", "Ashtami": "अष्टमी",
+    "Navami": "नवमी", "Dashami": "दशमी", "Ekadashi": "एकादशी", "Dwadashi": "द्वादशी",
+    "Trayodashi": "त्रयोदशी", "Chaturdashi": "चतुर्दशी", "Purnima": "पूर्णिमा", "Amavasya": "अमावस्या",
+    "Ashwini": "अश्विनी", "Bharani": "भरणी", "Krittika": "कृत्तिका", "Rohini": "रोहिणी",
+    "Mrigashira": "मृगशिरा", "Ardra": "आर्द्रा", "Punarvasu": "पुनर्वसु", "Pushya": "पुष्य",
+    "Ashlesha": "आश्लेषा", "Magha": "मघा", "Purva Phalguni": "पूर्वा फाल्गुनी", "Uttara Phalguni": "उत्तरा फाल्गुनी",
+    "Hasta": "हस्त", "Chitra": "चित्रा", "Swati": "स्वाति", "Vishakha": "विशाखा",
+    "Anuradha": "अनुराधा", "Jyeshtha": "ज्येष्ठा", "Mula": "मूल", "Purva Ashadha": "पूर्वाषाढ़ा",
+    "Uttara Ashadha": "उत्तराषाढ़ा", "Shravana": "श्रवण", "Dhanishta": "धनिष्ठा", "Shatabhisha": "शतभिषा",
+    "Purva Bhadrapada": "पूर्वा भाद्रपद", "Uttara Bhadrapada": "उत्तरा भाद्रपद", "Revati": "रेवती",
+    "Mumbai": "मुंबई",
+}
+
 # 12 Kaal Sarp Naga variant labels encoded in chart.py _KAAL_SARP_TYPES.
 # These are popular Naga labels; the site's reference gives no source for the
 # twelve names (see chart.py provenance comment). Roman-Sanskrit
@@ -1300,6 +1335,14 @@ def kaal_sarp_variant_name(name: str, lang: str) -> str:
     non-Hindi langs. Unknown label falls through unchanged."""
     if lang == "hi":
         return _KAAL_SARP_HI.get(name, name)
+    return name
+
+
+def panchang_name(name: str, lang: str) -> str:
+    """Localize a weekday, paksha, tithi, nakshatra or sign name for the panchang strip.
+    English pass-through for non-Hindi langs; an unknown name (a reader's own city) falls through unchanged."""
+    if lang == "hi":
+        return _PANCHANG_NAMES_HI.get(name) or _HI.get(f"rashi_name_{name.lower()}", name)
     return name
 
 

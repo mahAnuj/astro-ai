@@ -483,12 +483,11 @@ def test_hindi_labelled_links_stay_in_hindi(hindi_client):
     LABELS and pointed at the English hub, so "सभी 12 राशियाँ" landed a Hindi
     reader in English even though /hi/rashifal exists.
 
-    The footer is excluded: it is entirely English by design, and its
-    "Daily Rashifal" link is correct.
+    The whole page is read, the footer and the phone's bottom bar included:
+    both are in Hindi since 2026-12-26 and link the Hindi hub.
     """
     html = hindi_client.get("/hi/rashifal/aries").text
-    body = html.split("<footer")[0]
-    for m in re.finditer(r'<a href="(/rashifal[^"]*)"[^>]*>(.*?)</a>', body, re.S):
+    for m in re.finditer(r'<a href="(/rashifal[^"]*)"[^>]*>(.*?)</a>', html, re.S):
         label = re.sub(r"<[^>]+>", "", m.group(2)).strip()
         assert not any("ऀ" <= ch <= "ॿ" for ch in label), (
             f"Hindi label {label!r} points at the English URL {m.group(1)}"

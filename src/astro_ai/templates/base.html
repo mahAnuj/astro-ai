@@ -900,6 +900,10 @@
      bump the root by ~8% in Hindi so headings and body feel evenly weighted. */
   html[lang="hi"] { font-size: 108%; }
 
+  /* Devanagari hangs from one continuous line along the top of a word. The letter-spacing that suits small Latin capitals
+     cuts that line into pieces, so no Hindi page spaces its letters. The Sanskrit rule below sets its own. */
+  html[lang="hi"] [class*="tracking-"]:not([lang="sa"]) { letter-spacing: normal; }
+
   /* Hide the default disclosure triangle on <summary> elements; pages use
      their own chevron SVG that rotates via group-open:rotate-180. */
   summary { list-style: none; }
@@ -1210,7 +1214,7 @@
             font-size="24" font-weight="700" fill="#17131A"
             style="transform-origin: 100px 100px">ॐ</text>
     </svg>
-    <div class="caption" id="kundli-loader-caption">Casting your chart&hellip;</div>
+    <div class="caption" id="kundli-loader-caption">{% if lang == 'hi' %}आपकी कुंडली बन रही है&hellip;{% else %}Casting your chart&hellip;{% endif %}</div>
   </div>
   <script>
     (function () {
@@ -1223,10 +1227,10 @@
       // gets its own preparation caption so the wait reads as
       // intentional per-feature, not generic.
       var CAPTIONS = [
-        { prefix: '/reading',           caption: 'Casting your chart…' },
-        { prefix: '/matching',          caption: 'Reading both charts…' },
-        { prefix: '/ask',               caption: 'Consulting your chart…' },
-        { prefix: '/dasha/deep-dive',   caption: 'Reading this Dasha period…' },
+        { prefix: '/reading',           caption: '{% if lang == 'hi' %}आपकी कुंडली बन रही है…{% else %}Casting your chart…{% endif %}' },
+        { prefix: '/matching',          caption: '{% if lang == 'hi' %}दोनों कुंडलियाँ पढ़ी जा रही हैं…{% else %}Reading both charts…{% endif %}' },
+        { prefix: '/ask',               caption: '{% if lang == 'hi' %}आपकी कुंडली देखी जा रही है…{% else %}Consulting your chart…{% endif %}' },
+        { prefix: '/dasha/deep-dive',   caption: '{% if lang == 'hi' %}यह दशा पढ़ी जा रही है…{% else %}Reading this Dasha period…{% endif %}' },
       ];
 
       function captionFor(path) {
@@ -1289,10 +1293,12 @@
             <span class="font-marcellus text-lg">Shubh Bhagya</span>
           </div>
           <p class="text-sm text-bhagya-cream/[.62] leading-relaxed">
-            Free instant Vedic astrology online &mdash; your Janma Kundli,
+            {% if lang == 'hi' %}मुफ्त ऑनलाइन वैदिक ज्योतिष: आपकी जन्म कुंडली, सभी 12 राशियों का आज का
+            राशिफल, दशा काल, मंगल दोष और साढ़े साती की जाँच, और विवाह के लिए कुंडली
+            मिलान। सटीक गणना, सरल भाषा।{% else %}Free instant Vedic astrology online &mdash; your Janma Kundli,
             today's Rashifal for all 12 rashis, Dasha periods, Manglik &amp;
             Sade Sati analysis, and Kundali matching for marriage. Accurate
-            chart math, simple language.
+            chart math, simple language.{% endif %}
           </p>
         </div>
 
@@ -1302,26 +1308,26 @@
           <details open data-footer-group class="footer-group">
           <summary class="text-xs uppercase font-semibold text-bhagya-cream/[.62] tracking-wider mb-0 md:mb-3 flex items-center justify-between
                           cursor-pointer md:cursor-default select-none py-2.5 md:py-0">
-            <span>Readings</span>
+            <span>{% if lang == 'hi' %}कुंडली और राशिफल{% else %}Readings{% endif %}</span>
             <svg class="footer-group-chev md:hidden w-3 h-3 shrink-0 transition-transform"
                  fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
           <ul class="space-y-2 text-sm">
-            <li><a href="/"         class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Free Janma Kundli</a></li>
-            <li><a href="/rashifal" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Daily Rashifal</a></li>
-            <li><a href="{{ chart_href(request, '/today') }}"    class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Today's Horoscope</a></li>
-            <li><a href="{{ chart_href(request, '/monthly') }}"  class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Monthly Horoscope</a></li>
+            <li><a href="/"         class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}मुफ्त जन्म कुंडली{% else %}Free Janma Kundli{% endif %}</a></li>
+            <li><a href="{{ hindi_url('/rashifal') if lang == 'hi' else '/rashifal' }}" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}दैनिक राशिफल{% else %}Daily Rashifal{% endif %}</a></li>
+            <li><a href="{{ chart_href(request, '/today') }}"    class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}आज का राशिफल{% else %}Today's Horoscope{% endif %}</a></li>
+            <li><a href="{{ chart_href(request, '/monthly') }}"  class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}मासिक राशिफल{% else %}Monthly Horoscope{% endif %}</a></li>
             {%- set _py = public_yearly(request, lang) %}
             {% if _py -%}
             <li><a href="{{ _py.href }}"   class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{{ t(lang, 'nav_yearly_link', year=_py.year) }}</a></li>
             {%- else -%}
-            <li><a href="{{ chart_href(request, '/yearly') }}"   class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Horoscope {{ current_year() }}</a></li>
+            <li><a href="{{ chart_href(request, '/yearly') }}"   class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{{ t(lang, 'nav_yearly_link', year=current_year()) }}</a></li>
             {%- endif %}
-            <li><a href="/dasha"    class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Vimshottari Dasha</a></li>
-            <li><a href="/matching" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Kundli Matching</a></li>
-            <li class="pt-2 mt-2 border-t border-bhagya-gold/20"><a href="/learn/" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron font-semibold">Learning Hub &rarr;</a></li>
+            <li><a href="/dasha"    class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}विंशोत्तरी दशा{% else %}Vimshottari Dasha{% endif %}</a></li>
+            <li><a href="/matching" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}कुंडली मिलान{% else %}Kundli Matching{% endif %}</a></li>
+            <li class="pt-2 mt-2 border-t border-bhagya-gold/20"><a href="/learn/" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron font-semibold">{% if lang == 'hi' %}ज्योतिष सीखें{% else %}Learning Hub{% endif %} &rarr;</a></li>
           </ul>
         </details>
         </div>
@@ -1333,20 +1339,20 @@
           <details open data-footer-group class="footer-group">
           <summary class="text-xs uppercase font-semibold text-bhagya-cream/[.62] tracking-wider mb-0 md:mb-3 flex items-center justify-between
                           cursor-pointer md:cursor-default select-none py-2.5 md:py-0">
-            <span>Free Tools</span>
+            <span>{% if lang == 'hi' %}मुफ्त उपकरण{% else %}Free Tools{% endif %}</span>
             <svg class="footer-group-chev md:hidden w-3 h-3 shrink-0 transition-transform"
                  fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
           <ul class="space-y-2 text-sm">
-            <li><a href="/panchang"        class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Panchang Today</a></li>
-            <li><a href="/muhurat"         class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Muhurat Finder</a></li>
-            <li><a href="/festivals"       class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Festival Calendar</a></li>
-            <li><a href="/manglik-check"   class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Manglik Dosh Check</a></li>
-            <li><a href="/sade-sati-check" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Sade Sati Report</a></li>
-            <li><a href="/kaal-sarp-check" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Kaal Sarp Check</a></li>
-            <li><a href="/numerology"      class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Numerology</a></li>
+            <li><a href="/panchang"        class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}आज का पंचांग{% else %}Panchang Today{% endif %}</a></li>
+            <li><a href="/muhurat"         class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}मुहूर्त खोजें{% else %}Muhurat Finder{% endif %}</a></li>
+            <li><a href="/festivals"       class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}त्यौहार कैलेंडर{% else %}Festival Calendar{% endif %}</a></li>
+            <li><a href="/manglik-check"   class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}मंगल दोष जाँच{% else %}Manglik Dosh Check{% endif %}</a></li>
+            <li><a href="/sade-sati-check" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}साढ़े साती{% else %}Sade Sati Report{% endif %}</a></li>
+            <li><a href="/kaal-sarp-check" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}काल सर्प जाँच{% else %}Kaal Sarp Check{% endif %}</a></li>
+            <li><a href="/numerology"      class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}अंकशास्त्र{% else %}Numerology{% endif %}</a></li>
           </ul>
         </details>
         </div>
@@ -1357,24 +1363,24 @@
           <details open data-footer-group class="footer-group">
           <summary class="text-xs uppercase font-semibold text-bhagya-cream/[.62] tracking-wider mb-0 md:mb-3 flex items-center justify-between
                           cursor-pointer md:cursor-default select-none py-2.5 md:py-0">
-            <span>Connect</span>
+            <span>{% if lang == 'hi' %}संपर्क{% else %}Connect{% endif %}</span>
             <svg class="footer-group-chev md:hidden w-3 h-3 shrink-0 transition-transform"
                  fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
           <ul class="space-y-2 text-sm">
-            <li><a href="/about" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">About Bhagya</a></li>
+            <li><a href="/about" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}शुभ भाग्य के बारे में{% else %}About Bhagya{% endif %}</a></li>
             <li><a href="mailto:contact@shubhagya.com" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron break-all">contact@shubhagya.com</a></li>
             <li><button type="button" data-subscribe-trigger
                         class="text-bhagya-cream/[.78] hover:text-bhagya-saffron underline-offset-2 hover:underline text-left">
-                  Daily Rashifal email &rarr;
+                  {% if lang == 'hi' %}दैनिक राशिफल ईमेल{% else %}Daily Rashifal email{% endif %} &rarr;
                 </button></li>
             <li class="pt-2 mt-2 border-t border-bhagya-gold/20">
-              <a href="/privacy" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Privacy Policy</a>
+              <a href="/privacy" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}गोपनीयता नीति{% else %}Privacy Policy{% endif %}</a>
             </li>
-            <li><a href="/terms" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Terms of Service</a></li>
-            <li><a href="/sitemap.xml" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">Sitemap</a></li>
+            <li><a href="/terms" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}सेवा की शर्तें{% else %}Terms of Service{% endif %}</a></li>
+            <li><a href="/sitemap.xml" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}साइटमैप{% else %}Sitemap{% endif %}</a></li>
           </ul>
         </details>
         </div>
@@ -1385,17 +1391,17 @@
           <details open data-footer-group class="footer-group">
           <summary class="text-xs uppercase font-semibold text-bhagya-cream/[.62] tracking-wider mb-0 md:mb-3 flex items-center justify-between
                           cursor-pointer md:cursor-default select-none py-2.5 md:py-0">
-            <span>Why us</span>
+            <span>{% if lang == 'hi' %}हमें क्यों चुनें{% else %}Why us{% endif %}</span>
             <svg class="footer-group-chev md:hidden w-3 h-3 shrink-0 transition-transform"
                  fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
           <ul class="space-y-2 text-sm text-bhagya-cream/[.78]">
-            <li>&check; Free &amp; honest</li>
-            <li>&check; No signup needed</li>
-            <li>&check; No spam, ever</li>
-            <li>&check; Classical sources cited</li>
+            <li>&check; {% if lang == 'hi' %}मुफ्त और ईमानदार{% else %}Free &amp; honest{% endif %}</li>
+            <li>&check; {% if lang == 'hi' %}साइनअप की ज़रूरत नहीं{% else %}No signup needed{% endif %}</li>
+            <li>&check; {% if lang == 'hi' %}कभी कोई स्पैम नहीं{% else %}No spam, ever{% endif %}</li>
+            <li>&check; {% if lang == 'hi' %}शास्त्रीय स्रोतों का हवाला{% else %}Classical sources cited{% endif %}</li>
           </ul>
         </details>
         </div>
@@ -1403,11 +1409,12 @@
 
       <div class="border-t border-bhagya-gold/20 mt-8 pt-6 text-center text-xs text-bhagya-cream/[.62] leading-relaxed">
         <p class="mb-2">
-          Readings are interpretive and for personal reflection &mdash;
-          not medical, legal, or financial advice.
+          {% if lang == 'hi' %}यहाँ दिए गए फल व्याख्या हैं और आत्मचिंतन के लिए हैं। ये चिकित्सा, कानूनी या
+          वित्तीय सलाह नहीं हैं।{% else %}Readings are interpretive and for personal reflection &mdash;
+          not medical, legal, or financial advice.{% endif %}
         </p>
         <p class="text-bhagya-cream/[.62]">
-          &copy; {{ current_year() }} Shubh Bhagya &middot; Built with care in India.
+          &copy; {{ current_year() }} {% if lang == 'hi' %}शुभ भाग्य &middot; भारत में लगन से बनाया गया।{% else %}Shubh Bhagya &middot; Built with care in India.{% endif %}
         </p>
       </div>
     </div>

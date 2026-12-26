@@ -28,12 +28,17 @@
    rather than left underneath — a submit button you cannot reach is a worse
    defect than the one this bar fixes.
 
+   HINDI. Each tab carries its Hindi label too, and on a Hindi page the
+   Rashifal tab opens the Hindi daily page: it is the one tab whose page is
+   published at a /hi address (hindi_pages.py). The active tab is read from
+   the path WITHOUT /hi, or no tab would be current on the Hindi pages.
+
    `aria-current="page"` rather than colour alone: the active tab is saffron,
    and colour must never be the only signal (WCAG 1.4.1). #}
-{% set _path = request.url.path %}
+{% set _path = strip_hi_prefix(request.url.path) %}
 <nav id="mobile-tab-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-bhagya-night/[.96] backdrop-blur
             border-t border-bhagya-gold/25 grid grid-cols-5 pb-5 no-print"
-     aria-label="Quick navigation">
+     aria-label="{% if lang == 'hi' %}मुख्य पृष्ठों की पट्टी{% else %}Quick navigation{% endif %}">
   {# Glyphs are text-presentation characters, deliberately.
 
      The Aries glyph carries U+FE0E: U+2648-2653 are dual-presentation and a
@@ -60,17 +65,18 @@
     ('/matching', 'Match',    '⚚'),
     ('/ask',      'Ask',      '?'),
   ] %}
+  {% set _hindi = {'/kundli': 'कुंडली', '/rashifal': 'राशिफल', '/panchang': 'पंचांग', '/matching': 'मिलान', '/ask': 'पूछें'} %}
   {% for href, label, glyph in _tabs %}
   {% set _on = _path == href or _path.startswith(href ~ '/') %}
   {# #1177: no saved chart -> /ask would 303 to /?needs_chart=ask; link there
      directly. `_on` above is computed from the DIRECT href, never this one. #}
-  <a href="{{ '/?needs_chart=ask' if (href == '/ask' and not has_chart(request)) else href }}"
+  <a href="{{ '/?needs_chart=ask' if (href == '/ask' and not has_chart(request)) else ((lang == 'hi' and hindi_url(href)) or href) }}"
      class="flex flex-col items-center justify-center gap-1 min-h-[44px] py-2
             {% if _on %}text-bhagya-saffron{% else %}text-bhagya-cream/[.62] hover:text-bhagya-saffron{% endif %}
             transition-colors"
      {% if _on %}aria-current="page"{% endif %}>
     <span class="text-[19px] leading-none" aria-hidden="true">{{ glyph }}</span>
-    <span class="text-xs font-semibold tracking-[0.06em]">{{ label }}</span>
+    <span class="text-xs font-semibold tracking-[0.06em]">{{ _hindi[href] if lang == 'hi' else label }}</span>
   </a>
   {% endfor %}
 </nav>
