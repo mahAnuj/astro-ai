@@ -128,7 +128,9 @@ is 19% (#1364), so a cohort of 20 genuine readers is all-zero with probability
 `dead` test, which has no minimum and judges one day's top-10 tech rows as a hint (rates
 rounded to 2 places), where this is a window-wide count meant to be quoted. Cohorts under
 20 sessions are never counted, so the headline is a LOWER BOUND on the automated share
-(`small_cohort_sessions` says how many sessions that leaves unjudged). `engaged_rate` is
+(`small_cohort_sessions` says how many sessions that leaves unjudged, and
+`small_cohort_engaged_sessions` how many of those engaged, which gives the floor and the
+ceiling for the people share). `engaged_rate` is
 recomputed from sums, never averaged over cohorts.
 
 WIRED INTO CI: `agent-measure.yml` runs `--days 28 --cohorts > /tmp/ga4-cohorts.json`
@@ -941,6 +943,8 @@ def channel_summary(channel_totals: dict, rows: list[dict],
         zero = [r for r in mine if zero_engagement(r, min_sessions)]
         zero_sessions = sum(r["sessions"] for r in zero)
         small = sum(r["sessions"] for r in mine if r["sessions"] < min_sessions)
+        small_engaged = sum(r["engaged_sessions"] for r in mine
+                            if r["sessions"] < min_sessions)
         n, eng = t["sessions"], t["engaged_sessions"]
         if n:
             statement = (f"{zero_sessions} of {n} {ch} sessions fall in {len(zero)} cohorts "
@@ -952,7 +956,9 @@ def channel_summary(channel_totals: dict, rows: list[dict],
                     "engaged_rate": round(eng / n, 4) if n else None,
                     "zero_cohorts": len(zero), "zero_cohort_sessions": zero_sessions,
                     "zero_engagement_share": round(zero_sessions / n, 4) if n else None,
-                    "small_cohort_sessions": small, "statement": statement})
+                    "small_cohort_sessions": small,
+                    "small_cohort_engaged_sessions": small_engaged,
+                    "statement": statement})
     out.sort(key=lambda c: (-c["sessions"], c["channel"]))
     return out
 
@@ -1007,7 +1013,8 @@ def cohorts(args, start: str, end: str, bearer: str) -> int:
 
     parts = ["zero_engagement is a FLAG on a cohort, not a verdict: GA4 cannot prove "
              "automation, and the headline count is a lower bound because cohorts under "
-             f"{MIN_COHORT_SESSIONS} sessions are not counted (see small_cohort_sessions)"]
+             f"{MIN_COHORT_SESSIONS} sessions are not counted (see small_cohort_sessions "
+             "and small_cohort_engaged_sessions)"]
     if coverage is not None and rows_sessions < total_sessions:
         parts.append(f"cohort rows account for {coverage}% of the property's "
                      f"{total_sessions} sessions")
