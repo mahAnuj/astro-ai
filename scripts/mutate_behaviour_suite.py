@@ -4322,7 +4322,7 @@ MUTATIONS = [
      # Re-anchored 2026-11-26 (#1286): an unreadable count now exits keeping the hold AND the label.
      "keeping the hold and the label; the next run asks again\"\n                  exit 0 ;;",
      "keeping the hold and the label; the next run asks again\"\n                  ruled=1 ;;",
-     "test_a_NON_NUMERIC_comment_count_keeps_the_hold"),
+     "test_an_unreadable_ruling_keeps_the_hold_and_the_label"),
 
     ("#610: the label alone releases the hold, with no ruling comment",
      ".github/workflows/agent-merge.yml",
@@ -5385,6 +5385,8 @@ def _timing_report(timing: dict, wall_s: float) -> list[str]:
     `timing` maps a row's index to (label, seconds, verdict, fall_s); index 0 is the CONTROL row.
     The control is left out of the slowest list and reported on its own line, because its
     full-suite run is a fixed cost every shard pays and would otherwise top every list.
+    The row-seconds total leaves the control out too: shard wall minus it is the control, the
+    sandbox build and pytest start-up (#2262).
     """
     try:
         rows = [v for k, v in timing.items() if k != 0]
@@ -5395,6 +5397,7 @@ def _timing_report(timing: dict, wall_s: float) -> list[str]:
                          f"full suite: {'yes' if fall_s > 0 else 'no'}")
         fell = [r[3] for r in rows if r[3] > 0]
         lines.append(f"fall-through full-suite seconds: {sum(fell):.1f} over {len(fell)} rows")
+        lines.append(f"total row seconds: {sum(r[1] for r in rows):.1f} over {len(rows)} rows")
         control = timing.get(0)
         lines.append(f"CONTROL full-suite seconds: {(control[3] if control else 0.0):.1f}")
         lines.append(f"shard wall: {wall_s:.1f} s")

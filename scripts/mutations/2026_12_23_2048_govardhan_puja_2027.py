@@ -684,7 +684,7 @@ MUTATIONS = [
     ("#2048 govardhan-puja-2027: Karva Chauth's template is given a body link to this page", _KT, "{# lastmod:",
          '<a href="/learn/govardhan-puja-2027/">Govardhan Puja 2027</a>{# lastmod:', _INB),
     ("#2048 govardhan-puja-2027: Diwali's template is given a body link to this page", _DST, "{# lastmod:",
-         '<a href="/learn/govardhan-puja-2027/">Govardhan Puja 2027</a>{# lastmod:', _INB),
+         '<a href="/learn/govardhan-puja-2027/">Govardhan Puja 2027</a>{# lastmod:', "test_host_links_target_once_on_its_own_name"),
     # --- the cross-page chain: the Diwali page's Amavasya end is this page's start --------------------------------------------------------------------------
     ("#2048 govardhan-puja-2027: Diwali's end words move off the chain", _DST, "ending in the early evening on Friday, after sunset",
          "ending on Friday afternoon, before sunset", _CHAIN),
