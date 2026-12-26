@@ -4,7 +4,7 @@
 lifts `_timing_report` out of its source, like tests/test_mutation_test_nodeid.py does.
 
 Why it matters: one `mutants` shard was the slowest of eight in each of three consecutive main
-sweeps (37m31s, 29m55s and 28m18s; the next slowest shard took 31m, 24m and 26m, equal row counts)
+sweeps (37m31s, 29m55s and 28m18s; the next slowest shard took 31m, 23m and 26m, equal row counts)
 and no log line carried a per-row time, so the slow rows could not be named.
 """
 from __future__ import annotations
