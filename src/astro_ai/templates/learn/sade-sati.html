@@ -13,6 +13,13 @@
   <p><a href="/sade-sati-check">Run the free Sade Sati report</a> on your birth details — it tells you whether Sade Sati is active for your Moon sign and, if it is, which phase you are in (Rising, Peak or Setting), with the overall start, the end of the current phase and the overall end, each as a month and year. It also reports Ashtama Shani and Kantaka Shani.</p>
 </div>
 
+{# #2267. The signs and dates in this answer are pinned by tests/test_learn_sade_sati_dates.py (the same ephemeris oracle as the
+   table below). Refresh them together with that table, AS_OF in the test and the registry note. Signs are named by their position
+   from the Moon only: no Rising/Peak/Setting/Arambha/Madhya/Uttara here (SOURCES.md:530). #}
+<h2>Which signs have Sade Sati right now?</h2>
+
+<p>As of 24 December 2026, Saturn is in Pisces, where it has been since about 29 March 2025, so Sade Sati is active for three Moon signs: Aries (Saturn in the 12th from the Moon, since 29 March 2025), Pisces (Saturn on the Moon) and Aquarius (Saturn in the 2nd from the Moon, until 23 February 2028). The other nine signs are not in Sade Sati today. These are ephemeris computations (Swiss Ephemeris, Lahiri, IST), so confirm exact days in a Panchang. <a href="#sade-sati-dates-by-moon-sign">See the start and end dates for all twelve signs</a>, or <a href="/sade-sati-check">check your own Moon sign</a>.</p>
+
 <h2>What is Sade Sati?</h2>
 
 <p>Sade Sati (साढ़े साती — literally "seven and a half") is the period when Saturn (Shani) transits across three consecutive rashis relative to your Moon sign: the 12th, the 1st (your Moon sign itself), and the 2nd.</p>
@@ -34,7 +41,7 @@
    `sticky left-0 bg-bhagya-cream` and the cue is `md:hidden`, copied from the rashifal-2027 table (#1969). Refresh the table, the
    lead's "as of" date, AS_OF in the test and the registry note together. The three date cells after Starts add `whitespace-nowrap` (the emitter
    does not print it) so a date never wraps; Starts may, for "under way (began ...)". No Arambha/Madhya/Uttara (SOURCES.md:530). #}
-<h2>Sade Sati dates by Moon sign</h2>
+<h2 id="sade-sati-dates-by-moon-sign">Sade Sati dates by Moon sign</h2>
 
 <p>Sade Sati start and end date by Moon sign: for Aries Moon, it began 29 March 2025, Saturn enters Aries on 3 June 2027, it ends 31 May 2032, and the next Sade Sati starts 14 May 2054. All twelve signs are below; these are ephemeris computations (Swiss Ephemeris, Lahiri, IST) as of 24 December 2026, so confirm exact days in a Panchang.</p>
 
