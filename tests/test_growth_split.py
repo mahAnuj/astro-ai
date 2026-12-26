@@ -171,6 +171,11 @@ def _mdir(tmp_path, top_positions=(3, 4, 8, 9, 10, 11, 12, 13, 14, 15)):
     (d / "gsc-trend-query.json").write_text(json.dumps({"window": ["a", "b"], "rows": rows}))
     (d / "gsc-daily.json").write_text(json.dumps({"total_clicks": 350, "total_impressions": 9000}))
     (d / "ga4-daily.json").write_text(json.dumps({"rows": [{"active_users": 5, "new_users": 4, "sessions": 6}]}))
+    (d / "ga4-trend.json").write_text(json.dumps({
+        "totals": {"current": {"sessions": 100, "engaged_sessions": 40}},
+        # distinct numbers per row, so a swapped channel match reads the wrong one
+        "by_channel": [{"channel": "Direct", "current": {"sessions": 30, "engaged_sessions": 2}},
+                       {"channel": "Organic Search", "current": {"sessions": 55, "engaged_sessions": 35}}]}))
     return d
 
 
@@ -549,3 +554,53 @@ def test_every_copy_of_started_work_first_carries_the_daily_limit():
     assert "held_until_tomorrow" in order and "held_until_tomorrow" in rule
     assert "open PR is still finished" in order
     assert "slice a day" in (ROOT / "CLAUDE.md").read_text()
+
+
+# ------------------------------------------- bot-resistant GA4 keys (#2245)
+
+def test_engaged_and_organic_sessions_are_read_from_the_trend_file(tmp_path):
+    m = gs.metrics(_mdir(tmp_path), {})
+    assert m["ga4_engaged_sessions_28d"] == 40
+    assert m["ga4_organic_sessions_28d"] == 55, "Direct is 30; the Organic Search row is the one wanted"
+    assert m["ga4_sessions_28d"] == 6, "the daily-sum keys are unchanged"
+
+
+@pytest.mark.parametrize("trend", [None, {}, {"totals": {}, "by_channel": {}}, {"totals": [], "by_channel": "x"}, [1]])
+def test_the_new_keys_are_absent_not_raised_when_the_trend_file_cannot_give_them(tmp_path, trend):
+    d = _mdir(tmp_path)
+    if trend is None:
+        (d / "ga4-trend.json").unlink()
+    else:
+        (d / "ga4-trend.json").write_text(json.dumps(trend))
+    m = gs.metrics(d, {})
+    assert "ga4_engaged_sessions_28d" not in m and "ga4_organic_sessions_28d" not in m
+    assert m["ga4_sessions_28d"] == 6 and m["gsc_clicks_28d"] == 350
+
+
+def test_a_channel_list_with_no_organic_row_reports_zero_organic_sessions(tmp_path):
+    d = _mdir(tmp_path)
+    (d / "ga4-trend.json").write_text(json.dumps({
+        "totals": {"current": {"engaged_sessions": 7}},
+        "by_channel": [{"channel": "Direct", "current": {"sessions": 30}}]}))
+    m = gs.metrics(d, {})
+    assert m["ga4_organic_sessions_28d"] == 0 and m["ga4_engaged_sessions_28d"] == 7
+
+
+def test_a_goal_may_name_the_new_keys_and_the_meter_reads_them(tmp_path):
+    goal = {"id": "g1", "goal": "engaged", "metric_key": "ga4_engaged_sessions_28d",
+            "baseline": 30, "target": 50, "issues": []}
+    assert gs.classify_file(goals_comment(goals=[goal])["body"], NOW) is not None
+    m = gs.metrics(_mdir(tmp_path), {})
+    assert gs.progress(goal, m, {}) == {"current": 40, "progress": 0.5, "basis": "ga4_engaged_sessions_28d"}
+    organic = dict(goal, metric_key="ga4_organic_sessions_28d", baseline=50, target=60)
+    assert gs.classify_file(goals_comment(goals=[organic])["body"], NOW) is not None
+    assert gs.progress(organic, m, {})["current"] == 55
+
+
+def test_the_ranking_output_lists_the_new_keys_for_chief_to_name(tmp_path, capsys):
+    loop = tmp_path / "loop.json"
+    loop.write_text(json.dumps({"rows": []}))
+    gh = SliceGh([], issues=[])
+    assert gs.main(["--loop", str(loop), "--measurements", str(tmp_path), "--repo", REPO], gh=gh, now=NOW) == 0
+    keys = json.loads(capsys.readouterr().out)["metric_keys"]
+    assert {"ga4_engaged_sessions_28d", "ga4_organic_sessions_28d"} <= set(keys)
