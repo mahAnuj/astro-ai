@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T15:44:44Z",
+  "generated_at": "2026-12-26T17:08:51Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 133,
@@ -1552,7 +1552,7 @@
         "provenance:trusted"
       ],
       "created": "2026-10-23T19:06:26Z",
-      "updated": "2026-11-13T15:58:21Z",
+      "updated": "2026-12-26T16:55:50Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1578,9 +1578,13 @@
       "area": "UNCLASSIFIED",
       "type": "untyped",
       "priority": "unset",
-      "labels": [],
+      "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
+      ],
       "created": "2026-10-20T16:10:42Z",
-      "updated": "2026-11-10T08:53:44Z",
+      "updated": "2026-12-26T17:08:13Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2292,7 +2296,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-26T15:44:44Z",
+    "generated_at": "2026-12-26T17:08:51Z",
     "window_days": 28,
     "open_now": 133,
     "merged_open_hours": 24,
@@ -2688,7 +2692,15 @@
         }
       }
     ],
-    "merged_open": [],
+    "merged_open": [
+      {
+        "number": 2173,
+        "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
+        "pr": 2197,
+        "merged_at": "2026-12-25T16:08:57Z",
+        "hours": 24
+      }
+    ],
     "closed_rows": [
       {
         "number": 291,
@@ -3801,13 +3813,13 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 120,
-          "median_h": 0.8,
+          "merged": 118,
+          "median_h": 0.9,
           "p90_h": 3.0,
           "max_h": 23.2,
           "slowest": [
@@ -3920,7 +3932,7 @@
           ]
         },
         "28d": {
-          "merged": 258,
+          "merged": 257,
           "median_h": 0.8,
           "p90_h": 4.0,
           "max_h": 160.3,
@@ -4208,13 +4220,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 144.3,
+          "age_h": 145.7,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "144.3h waiting for gates to start",
+            "reason": "145.7h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 144.3
+              "no_gates": 145.7
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4223,22 +4235,29 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 80.0,
+          "age_h": 81.4,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 64.0,
+          "age_h": 65.4,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 26.7,
+          "age_h": 28.1,
           "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2272,
+          "title": "Report a needs-human-review hold that has no stated reason (#456, detector slice)",
+          "age_h": 0.1,
+          "waiting_on": "merge",
           "why": null
         }
       ]

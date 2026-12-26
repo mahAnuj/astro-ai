@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-26T15:45:16Z",
+ "generated_at": "2026-12-26T17:09:24Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-26",
  "today": {
   "growth": 8,
-  "other": 16,
+  "other": 17,
   "exempt": 0,
-  "share": 0.333
+  "share": 0.32
  },
  "this_week": {
   "growth": 61,
-  "other": 40,
+  "other": 41,
   "exempt": 0,
-  "share": 0.604
+  "share": 0.598
  },
  "this_month": {
   "growth": 135,
-  "other": 164,
+  "other": 165,
   "exempt": 19,
-  "share": 0.452
+  "share": 0.45
  },
  "must_pick_growth": true,
  "days": [
@@ -117,12 +117,27 @@
   {
    "date": "2026-12-26",
    "growth": 8,
-   "other": 16,
+   "other": 17,
    "exempt": 0,
-   "share": 0.333
+   "share": 0.32
   }
  ],
  "cycles": [
+  {
+   "run": 51977625972,
+   "started": "2026-12-26T16:46:54Z",
+   "issue": 456,
+   "title": "needs-human-review can be applied with no stated reason, which makes the merge block unactionable",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2272,
+   "agents": {
+    "architect": 2,
+    "backend-engineer": 2,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 51957586744,
    "started": "2026-12-26T13:56:47Z",
@@ -636,16 +651,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 51786680834,
-   "started": "2026-12-25T12:41:18Z",
-   "issue": 2173,
-   "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2197,
-   "agents": null
   }
  ],
  "goals": {
@@ -1040,22 +1045,22 @@
   "ga4_engaged_sessions_28d": 457,
   "ga4_organic_sessions_28d": 766,
   "objective_top5": 0,
-  "growth_share_today": 0.333,
-  "growth_share_week": 0.604,
-  "growth_share_month": 0.452
+  "growth_share_today": 0.32,
+  "growth_share_week": 0.598,
+  "growth_share_month": 0.45
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-26",
-   "progress": 0.555,
-   "detail": "8 of 24 cycles on growth, target 60%",
+   "progress": 0.533,
+   "detail": "8 of 25 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W52",
-   "progress": 0.723,
+   "progress": 0.719,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1066,8 +1071,8 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.604,
-     "progress": 1.0,
+     "current": 0.598,
+     "progress": 0.981,
      "basis": "growth_share_week"
     },
     {
