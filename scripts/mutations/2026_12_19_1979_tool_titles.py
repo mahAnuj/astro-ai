@@ -3,8 +3,8 @@
 MUTATIONS = [
     ("#1979: the home title grows back to the 89-char brand + feature list",
      "src/astro_ai/templates/index.html",
-     "Shubh Bhagya — Free Kundli, Rashifal, Panchang, Numerology{% endblock %}",
-     "Shubh Bhagya — Free Kundli, Rashifal, Panchang, Numerology, Muhurat, Ask 3 Free Questions{% endblock %}",
+     "Shubh Bhagya — Free Kundli, Rashifal, Panchang, Numerology{% endif %}{% endblock %}",
+     "Shubh Bhagya — Free Kundli, Rashifal, Panchang, Numerology, Muhurat, Ask 3 Free Questions{% endif %}{% endblock %}",
      "test_tool_title_fits_the_serp_window_and_leads_with_its_keyword"),
 
     ("#1979: the Manglik title regains 'With Classical' (suffix pushes it to 74 chars)",

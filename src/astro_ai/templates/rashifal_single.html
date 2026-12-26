@@ -104,7 +104,7 @@
       {%- if panchang_strip and panchang_strip.day_color %}
       <div>
         <span class="uppercase text-xs tracking-wider text-bhagya-muted">{% if lang == 'hi' %}आज का रंग{% else %}Today's colour{% endif %}</span>
-        <span class="text-bhagya-ink font-medium ml-1.5">{{ panchang_strip.day_color }}</span>
+        <span class="text-bhagya-ink font-medium ml-1.5">{{ day_colour_name(panchang_strip.day_color, lang) }}</span>
       </div>
       {%- endif %}
     </div>
@@ -144,7 +144,7 @@
       </div>
       <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs">
         {%- for e in gochara.entries %}
-        <span class="{{ 'text-emerald-800' if e.verdict == 'favourable' else 'text-bhagya-muted' }}">{{ e.planet }} <span class="tabular-nums">{{ e.house }}</span>{{ '↑' if e.verdict == 'favourable' else '↓' }}</span>
+        <span class="{{ 'text-emerald-800' if e.verdict == 'favourable' else 'text-bhagya-muted' }}">{{ planet_name(e.planet, lang) }} <span class="tabular-nums">{{ e.house }}</span>{{ '↑' if e.verdict == 'favourable' else '↓' }}</span>
         {%- endfor %}
       </div>
       <p class="mt-2 text-xs text-bhagya-muted leading-relaxed">

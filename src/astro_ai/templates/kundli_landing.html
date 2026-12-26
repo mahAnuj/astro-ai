@@ -1,15 +1,19 @@
 {% extends "base.html" %}
 
-{% block title %}Free Janma Kundli — Instant Vedic Birth Chart with Dasha, Manglik, Sade Sati{% endblock %}
-{% block meta_description %}Free Vedic Janma Kundli — sidereal Lahiri chart, all 12 houses, Vimshottari Mahadasha timeline, Manglik + Sade Sati checks, Nakshatra padas. No signup.{% endblock %}
+{% block title %}{% if lang == 'hi' %}मुफ्त जन्म कुंडली — दशा, मंगल दोष और साढ़े साती के साथ, तुरंत{% else %}Free Janma Kundli — Instant Vedic Birth Chart with Dasha, Manglik, Sade Sati{% endif %}{% endblock %}
+{% block meta_description %}{% if lang == 'hi' %}मुफ्त वैदिक जन्म कुंडली: निरयण लाहिरी गणना, सभी 12 भाव, विंशोत्तरी महादशा का क्रम, मंगल दोष और साढ़े साती की जाँच, नक्षत्र पाद। साइनअप की ज़रूरत नहीं।{% else %}Free Vedic Janma Kundli — sidereal Lahiri chart, all 12 houses, Vimshottari Mahadasha timeline, Manglik + Sade Sati checks, Nakshatra padas. No signup.{% endif %}{% endblock %}
 
 {% block content %}
 {% set active_page = "" %}
-{% set breadcrumbs = [('Home', '/'), ('Janma Kundli', '/kundli')] %}
+{% set breadcrumbs = [(t(lang, 'nav_home') if lang == 'hi' else 'Home', '/'), ('जन्म कुंडली' if lang == 'hi' else 'Janma Kundli', '/kundli')] %}
 {% include "_breadcrumb_schema.html" %}
 {% set tool_name = "Janma Kundli Calculator" %}
 {% set tool_desc = "Free Vedic sidereal Lagna chart with all 12 houses, planetary positions in nakshatra padas, Vimshottari Dasha timeline, Manglik + Sade Sati checks, and classical interpretation." %}
 {% set tool_url = "/kundli" %}
+{% if lang == 'hi' %}
+{% set tool_name = "जन्म कुंडली" %}
+{% set tool_desc = "मुफ्त वैदिक निरयण लग्न कुंडली: सभी 12 भाव, नक्षत्र पाद में ग्रहों की स्थिति, विंशोत्तरी दशा का क्रम, मंगल दोष और साढ़े साती की जाँच, और शास्त्रीय फल।" %}
+{% endif %}
 {% include "_tool_seo.html" %}
 {% include "_nav.html" %}
 
@@ -39,61 +43,74 @@
      ruling). It is not focusable, so tab order is unchanged, and it stays
      inside the form, in the DOM and visible. #}
 {# #1810: below sm the H1, card padding and heading, field spacing, input padding and button margin are trimmed; each is paired with the previous value at sm:, so delete a pair together. Also below sm: each label's text span is `block` (max-sm:block; sm: keeps the inline span, so >=640px is unchanged), the field gap is space-y-2.5 (sm:space-y-4), input padding is py-[9px] (sm:py-3, inputs stay >=44px), and the form is a flex column (max-sm:flex max-sm:flex-col) so the helper paragraph can take max-sm:order-1 and its margins mt-3/mb-0 (sm:mt-0 sm:mb-5), since flex margins do not collapse #}
+{% if lang == 'hi' %}
+{# The large headings are set for Latin. Devanagari has marks above and below the letters, and at that line height the marks of
+   two lines touch (the home page has the same rule). #}
+<style>#main-content .font-marcellus { line-height: 1.3; }</style>
+{% endif %}
 <main id="main-content" class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-8 sm:py-12 space-y-10 max-sm:flex max-sm:flex-col">
 
   {# HERO — H1 + intro + form #}
   <header class="text-center space-y-4 max-sm:contents">
     <h1 class="font-marcellus text-2xl sm:text-4xl md:text-5xl text-bhagya-ink max-sm:order-[-4]">
-      Free Vedic Janma Kundli — Instant, Honest, No Signup
+      {% if lang == 'hi' %}मुफ्त वैदिक जन्म कुंडली: तुरंत, ईमानदार, बिना साइनअप{% else %}Free Vedic Janma Kundli — Instant, Honest, No Signup{% endif %}
     </h1>
     <p class="text-lg text-bhagya-ink-soft max-w-2xl mx-auto leading-relaxed max-sm:order-[-2] max-sm:!mt-6">
+      {% if lang == 'hi' %}
+      शास्त्रीय निरयण पद्धति और लाहिरी अयनांश से बनी आपकी जन्म कुंडली: सभी 12 भाव, नक्षत्र पाद में ग्रहों की स्थिति,
+      चल रही महादशा, मंगल दोष और साढ़े साती की स्थिति, और सरल भाषा में ऐसा फल जो सच में काम आए।
+      {% else %}
       Your Janma Kundli (Vedic birth chart) computed on classical sidereal Lahiri ayanamsa —
       all 12 houses, planetary positions in nakshatra padas, ruling Mahadasha,
       Manglik &amp; Sade Sati status, and a plain-language reading you can actually use.
+      {% endif %}
     </p>
     <p class="text-sm text-bhagya-muted max-w-lg mx-auto max-sm:order-[-1]">
-      Bhagya reads the sky, not your wallet. Never fear-based, never sold to astrologer-chat rooms.
+      {% if lang == 'hi' %}हम आकाश पढ़ते हैं, आपकी जेब नहीं। न डराते हैं, न आपको ज्योतिषी से चैट वाली सेवाओं को बेचते हैं।{% else %}Bhagya reads the sky, not your wallet. Never fear-based, never sold to astrologer-chat rooms.{% endif %}
     </p>
   </header>
 
   {# FORM #}
   <form method="post" action="/reading" id="kundli-form" data-tool="kundli"
         class="bg-white border border-bhagya-line p-4 sm:p-8 scroll-mt-20 max-sm:flex max-sm:flex-col max-sm:order-[-3] max-sm:!mt-4">
-    <h2 class="font-marcellus text-xl sm:text-2xl text-bhagya-ink mb-2 sm:mb-1">Start with your birth details</h2>
-    <p class="text-sm text-bhagya-muted mb-0 mt-3 sm:mt-0 sm:mb-5 max-sm:order-1">All four fields take a few seconds. Your details are used to compute your chart and are kept in your browser cookie.</p>
+    <h2 class="font-marcellus text-xl sm:text-2xl text-bhagya-ink mb-2 sm:mb-1">{% if lang == 'hi' %}अपना जन्म विवरण भरें{% else %}Start with your birth details{% endif %}</h2>
+    <p class="text-sm text-bhagya-muted mb-0 mt-3 sm:mt-0 sm:mb-5 max-sm:order-1">{% if lang == 'hi' %}चारों जानकारियाँ भरने में कुछ ही सेकंड लगते हैं। आपका विवरण कुंडली की गणना में काम आता है और आपके ब्राउज़र की कुकी में रहता है।{% else %}All four fields take a few seconds. Your details are used to compute your chart and are kept in your browser cookie.{% endif %}</p>
 
     <div class="space-y-2.5 sm:space-y-4">
       <label class="block">
-        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">Name <span class="text-bhagya-muted-2 font-normal">(optional)</span></span>
-        <input type="text" name="name" maxlength="80" placeholder="e.g. Priya" autocomplete="name"
+        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
+        <input type="text" name="name" maxlength="80" placeholder="{% if lang == 'hi' %}जैसे प्रिया{% else %}e.g. Priya{% endif %}" autocomplete="name"
                class="mt-1 sm:mt-1.5 w-full px-3 py-[9px] sm:py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
       <label class="block">
-        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">Birth date</span>
+        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
         <input type="date" name="birth_date" required autocomplete="bday"
                class="mt-1 sm:mt-1.5 w-full px-3 py-[9px] sm:py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
       <label class="block">
-        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">Birth time <span class="text-bhagya-muted-2 font-normal">(24-hour, local at birthplace)</span></span>
+        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}24 घंटे वाला, जन्म स्थान का{% else %}24-hour, local at birthplace{% endif %})</span></span>
         <input type="time" name="birth_time" required
                class="mt-1 sm:mt-1.5 w-full px-3 py-[9px] sm:py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
       <label class="block">
-        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">Birth place <span class="text-bhagya-muted-2 font-normal">(city, country)</span></span>
-        <input type="text" name="birth_place" maxlength="120" placeholder="e.g. Mumbai, India" required autocomplete="address-level2"
+        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
+        <input type="text" name="birth_place" maxlength="120" placeholder="{% if lang == 'hi' %}जैसे मुंबई, भारत{% else %}e.g. Mumbai, India{% endif %}" required autocomplete="address-level2"
                class="mt-1 sm:mt-1.5 w-full px-3 py-[9px] sm:py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
     </div>
 
     <button type="submit"
             class="mt-4 sm:mt-6 w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors">
-      Get my free Kundli instantly →
+      {% if lang == 'hi' %}मेरी मुफ्त कुंडली तुरंत बनाएँ{% else %}Get my free Kundli instantly{% endif %} →
     </button>
     <p class="text-xs text-bhagya-muted mt-3 text-center">
-      Accurate birth time is critical — even 5 minutes changes the Lagna and moves planets across house cusps. If you're unsure, use the time on your birth certificate or ask family.
+      {% if lang == 'hi' %}जन्म का सही समय बहुत ज़रूरी है: 5 मिनट का अंतर भी लग्न की राशि बदल सकता है, और उसके साथ ग्रहों के भाव भी। पक्का न हो तो जन्म प्रमाणपत्र पर लिखा समय लें या परिवार से पूछें।{% else %}Accurate birth time is critical — even 5 minutes changes the Lagna and moves planets across house cusps. If you're unsure, use the time on your birth certificate or ask family.{% endif %}
     </p>
   </form>
 
+{% if lang == 'hi' %}
+  {% include "hi/_kundli_landing_body.html" %}
+{% else %}
   {# WHAT'S IN A JANMA KUNDLI — SEO content section, card-styled to
      match the site design (Tailwind Typography plugin is not loaded,
      so we don't use `prose`). #}
@@ -201,10 +218,11 @@
       </a>
     </div>
   </section>
+{% endif %}
 
   {# FAQ #}
   <section>
-    <h2 class="font-marcellus text-2xl text-bhagya-ink mb-4">Common questions</h2>
+    <h2 class="font-marcellus text-2xl text-bhagya-ink mb-4">{% if lang == 'hi' %}अक्सर पूछे जाने वाले प्रश्न{% else %}Common questions{% endif %}</h2>
     <div class="space-y-3">
       {% set faqs = [
         ('Is my birth data stored anywhere?', 'Your birth details are kept in a signed cookie in your browser. If you sign in with Google, your saved charts and reading history are stored in your account so you can reach them from any device. The reading we generate is cached against a one-way fingerprint of your birth details. If you use Share on WhatsApp, your birth details and reading are stored behind a public link that anyone with the link can open for 30 days. Full details are on our privacy page.'),
@@ -213,6 +231,15 @@
         ('What if I do not know my exact birth time?', 'The Ascendant (Lagna) will be unreliable and house-based interpretations may be wrong. If you have your birth certificate, use that. Failing that, ask a parent. A classical astrologer can rectify from known life events but that is beyond a free tool.'),
         ('Is this the same as AstroSage or ProKerala?', 'The underlying chart math (sidereal Lahiri via Swiss Ephemeris) is identical to what all serious tools use. The differences are editorial: Bhagya has no ads, no astrologer-chat funnel, no fear-based upsell, and every classical rule cited is sourced. You get the chart and a calm reading — nothing else.'),
       ] %}
+      {% if lang == 'hi' %}
+      {% set faqs = [
+        ('क्या मेरा जन्म विवरण कहीं रखा जाता है?', 'आपका जन्म विवरण आपके ब्राउज़र की एक कुकी में रहता है, जिस पर हमारा डिजिटल हस्ताक्षर होता है। Google से साइन इन करने पर आपकी सहेजी हुई कुंडलियाँ और पठन का इतिहास आपके खाते में रखा जाता है, ताकि आप उन्हें किसी भी डिवाइस पर देख सकें। हमारा लिखा फल आपके जन्म विवरण के एकतरफ़ा फ़िंगरप्रिंट के साथ सहेजा जाता है। WhatsApp पर साझा करने पर आपका जन्म विवरण और फल एक सार्वजनिक लिंक पर रखे जाते हैं, जिसे लिंक पाने वाला कोई भी व्यक्ति 30 दिन तक खोल सकता है। पूरी जानकारी हमारी गोपनीयता नीति में है।'),
+        ('आप कौन-सा अयनांश लेते हैं?', 'निरयण लाहिरी (चित्रपक्ष) अयनांश, जो शास्त्रीय वैदिक ज्योतिष का मानक है और जिस पर भारत के ज़्यादातर ज्योतिषियों का पंचांग बनता है। गणना स्विस एफ़ेमेरिस से होती है।'),
+        ('मेरी सूर्य राशि पश्चिमी राशिफल से अलग क्यों है?', 'क्योंकि वैदिक ज्योतिष निरयण राशिचक्र लेता है, जो तारों से जुड़ा है, और पश्चिमी ज्योतिष सायन, जो ऋतुओं से जुड़ा है। दोनों में लगभग 24° का अंतर आ चुका है, इसलिए पश्चिमी पद्धति में मेष वाले ज़्यादातर लोग निरयण में मीन के होते हैं, वृषभ वाले ज़्यादातर मेष के, और इसी तरह आगे। दोनों में से कोई गलत नहीं है; दोनों अलग चीज़ें मापते हैं।'),
+        ('मुझे अपना सही जन्म समय न पता हो तो?', 'तब लग्न पर भरोसा नहीं किया जा सकता और भावों पर आधारित फल गलत हो सकता है। जन्म प्रमाणपत्र हो तो उसका समय लें, नहीं तो माता-पिता से पूछें। ज्योतिषी जीवन की जानी हुई घटनाओं से जन्म समय का शोधन कर सकते हैं, पर यह एक मुफ्त उपकरण के बस का काम नहीं।'),
+        ('क्या यह AstroSage या ProKerala जैसा ही है?', 'कुंडली की मूल गणना (स्विस एफ़ेमेरिस से निरयण लाहिरी) वही है जो सभी गंभीर उपकरण इस्तेमाल करते हैं। फ़र्क हमारे तरीके में है: यहाँ न विज्ञापन हैं, न ज्योतिषी से चैट की ओर ले जाना, न डराकर कुछ बेचना। आपको कुंडली और एक शांत फल मिलता है, और कुछ नहीं।'),
+      ] %}
+      {% endif %}
       {% for q, a in faqs %}
       <details class="group bg-white border border-bhagya-line">
         <summary class="cursor-pointer p-4 font-semibold text-bhagya-sindoor text-sm hover:text-bhagya-sindoor flex items-center justify-between">
@@ -225,7 +252,7 @@
       </details>
       {% endfor %}
     </div>
-    <p class="text-sm text-bhagya-muted mt-4">How we handle your data: read the <a href="/privacy" class="text-bhagya-sindoor hover:underline">privacy policy</a>.</p>
+    <p class="text-sm text-bhagya-muted mt-4">{% if lang == 'hi' %}हम आपके डेटा का क्या करते हैं, यह हमारी <a href="/privacy" class="text-bhagya-sindoor hover:underline">गोपनीयता नीति</a> में पढ़ें।{% else %}How we handle your data: read the <a href="/privacy" class="text-bhagya-sindoor hover:underline">privacy policy</a>.{% endif %}</p>
 
     {# JSON-LD FAQPage for the above #}
     <script type="application/ld+json">

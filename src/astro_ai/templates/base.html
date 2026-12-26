@@ -1462,11 +1462,11 @@
     <div class="flex items-start gap-3">
       <img src="/static/icons/icon-192.png" width="192" height="192" alt="" loading="lazy" decoding="async" class="w-10 h-10 rounded shrink-0">
       <div class="flex-1 min-w-0">
-        <div class="font-semibold text-bhagya-ink">Install Shubh Bhagya</div>
+        <div class="font-semibold text-bhagya-ink">{% if lang == 'hi' %}शुभ भाग्य इंस्टॉल करें{% else %}Install Shubh Bhagya{% endif %}</div>
         <div id="pwa-install-msg" class="text-bhagya-muted text-xs mt-0.5"></div>
       </div>
       <button id="pwa-install-close" type="button" class="p-1 -m-1 text-bhagya-muted-2 hover:text-bhagya-ink"
-              aria-label="Dismiss install banner">
+              aria-label="{% if lang == 'hi' %}इंस्टॉल की यह सूचना बंद करें{% else %}Dismiss install banner{% endif %}">
         <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/>
         </svg>
@@ -1474,7 +1474,7 @@
     </div>
     <button id="pwa-install-action" type="button"
             class="hidden mt-2 w-full bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night text-sm font-medium py-1.5 rounded">
-      Install
+      {% if lang == 'hi' %}इंस्टॉल करें{% else %}Install{% endif %}
     </button>
   </div>
 
@@ -1546,7 +1546,7 @@
       window.addEventListener('beforeinstallprompt', function(e) {
         e.preventDefault();
         deferredPrompt = e;
-        msg.textContent = 'Add to your home screen — works offline, no ads.';
+        msg.textContent = '{% if lang == 'hi' %}होम स्क्रीन पर जोड़ें: देखे हुए पन्ने बिना इंटरनेट भी खुलते हैं, और विज्ञापन नहीं हैं।{% else %}Add to your home screen — works offline, no ads.{% endif %}';
         btn.classList.remove('hidden');
         want();
       });
@@ -1564,7 +1564,7 @@
       var isIos    = /iphone|ipad|ipod/.test(ua);
       var isSafari = /safari/.test(ua) && !/crios|fxios|edgios|chrome/.test(ua);
       if (isIos && isSafari) {
-        msg.innerHTML = 'Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.';
+        msg.innerHTML = '{% if lang == 'hi' %}<strong>शेयर (Share)</strong> दबाएँ, फिर <strong>होम स्क्रीन में जोड़ें (Add to Home Screen)</strong> चुनें।{% else %}Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.{% endif %}';
         btn.classList.add('hidden');
         want();
       }
@@ -1582,30 +1582,30 @@
        class="hidden fixed inset-0 z-50 bg-bhagya-night/60 flex items-center justify-center p-4 no-print"
        role="dialog" aria-modal="true" aria-labelledby="google-signin-title">
     <div class="bg-bhagya-cream border border-bhagya-border rounded-md max-w-sm w-full p-6 relative">
-      <button id="google-signin-close" type="button" aria-label="Close"
+      <button id="google-signin-close" type="button" aria-label="{% if lang == 'hi' %}बंद करें{% else %}Close{% endif %}"
               class="absolute top-3 right-3 text-bhagya-muted-2 hover:text-bhagya-ink p-1">
         <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/>
         </svg>
       </button>
-      <h2 id="google-signin-title" class="font-marcellus text-xl text-bhagya-ink mb-1.5">Sign in to Shubh Bhagya</h2>
-      <p class="text-sm text-bhagya-muted mb-3.5 leading-relaxed">Your account, on any device:</p>
+      <h2 id="google-signin-title" class="font-marcellus text-xl text-bhagya-ink mb-1.5">{% if lang == 'hi' %}शुभ भाग्य में साइन इन करें{% else %}Sign in to Shubh Bhagya{% endif %}</h2>
+      <p class="text-sm text-bhagya-muted mb-3.5 leading-relaxed">{% if lang == 'hi' %}आपका खाता, हर डिवाइस पर:{% else %}Your account, on any device:{% endif %}</p>
       <ul class="space-y-2 mb-4 text-sm text-bhagya-ink-soft">
         <li class="flex items-start gap-2">
           <svg class="w-4 h-4 text-bhagya-sindoor flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          <span>Keep your Kundli chart forever &mdash; on phone, laptop, wherever.</span>
+          <span>{% if lang == 'hi' %}अपनी कुंडली हमेशा सहेजकर रखें: फ़ोन, लैपटॉप, कहीं भी।{% else %}Keep your Kundli chart forever &mdash; on phone, laptop, wherever.{% endif %}</span>
         </li>
         <li class="flex items-start gap-2">
           <svg class="w-4 h-4 text-bhagya-sindoor flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          <span>Save unlimited charts (family, friends, clients).</span>
+          <span>{% if lang == 'hi' %}10 तक कुंडलियाँ सहेजें (परिवार, मित्र, ग्राहक)।{% else %}Save unlimited charts (family, friends, clients).{% endif %}</span>
         </li>
         <li class="flex items-start gap-2">
           <svg class="w-4 h-4 text-bhagya-sindoor flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          <span>Revisit past readings &amp; Ask answers anytime.</span>
+          <span>{% if lang == 'hi' %}पुराने फल और पूछे हुए प्रश्नों के उत्तर जब चाहें दोबारा देखें।{% else %}Revisit past readings &amp; Ask answers anytime.{% endif %}</span>
         </li>
         <li class="flex items-start gap-2">
           <svg class="w-4 h-4 text-bhagya-sindoor flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          <span>No password to remember. Free.</span>
+          <span>{% if lang == 'hi' %}कोई पासवर्ड याद नहीं रखना। मुफ्त।{% else %}No password to remember. Free.{% endif %}</span>
         </li>
       </ul>
       <div id="google-signin-controls">
@@ -1619,7 +1619,7 @@
              data-theme="outline"
              data-text="signin_with"
              data-size="large"
-             data-logo_alignment="left"></div>
+             data-logo_alignment="left"{% if lang == 'hi' %} data-locale="hi"{% endif %}></div>
       </div>
       {# Loading state — replaces the Google button the moment the user
          completes the OAuth popup, so they aren't staring at an
@@ -1630,11 +1630,11 @@
           <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
           <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
         </svg>
-        <p class="text-sm text-bhagya-muted">Signing you in&hellip;</p>
+        <p class="text-sm text-bhagya-muted">{% if lang == 'hi' %}साइन इन हो रहा है&hellip;{% else %}Signing you in&hellip;{% endif %}</p>
       </div>
       <p id="google-signin-error" class="hidden text-xs text-bhagya-sindoor mt-3"></p>
       <p class="text-xs text-bhagya-muted mt-4 leading-relaxed">
-        We only receive your email + name from Google. We never post on your behalf and never sell or rent your data.
+        {% if lang == 'hi' %}Google से हमें केवल आपका ईमेल और नाम मिलता है। हम आपकी ओर से कभी कुछ पोस्ट नहीं करते, और आपका डेटा कभी न बेचते हैं, न किराए पर देते हैं।{% else %}We only receive your email + name from Google. We never post on your behalf and never sell or rent your data.{% endif %}
       </p>
     </div>
   </div>
@@ -1728,13 +1728,13 @@
               location.reload();
             } else {
               hideSigningIn();
-              errBox.textContent = j.error || 'Sign-in failed. Please try again.';
+              errBox.textContent = {% if lang == 'hi' %}'साइन इन नहीं हो सका। फिर से कोशिश करें।'{% else %}j.error || 'Sign-in failed. Please try again.'{% endif %};
               errBox.classList.remove('hidden');
             }
           })
           .catch(function () {
             hideSigningIn();
-            errBox.textContent = 'Network error. Please try again.';
+            errBox.textContent = '{% if lang == 'hi' %}इंटरनेट से संपर्क नहीं हो सका। फिर से कोशिश करें।{% else %}Network error. Please try again.{% endif %}';
             errBox.classList.remove('hidden');
           });
       };
