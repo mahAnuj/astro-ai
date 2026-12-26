@@ -59,6 +59,14 @@ def test_the_signs_come_first_then_the_stories_then_the_detail(client, path, anc
 
 
 @pytest.mark.parametrize("path", [EN, HI])
+def test_a_story_opens_below_its_heading_and_its_paragraphs_do_not_run_together(client, path):
+    """Seen on the live Hindi page on a phone: the tile hid the sign's name under the header, and two paragraphs had no gap."""
+    main = _main(_get(client, path))
+    assert ".rashi-story { scroll-margin-top: 8rem; }" in main and ".rashi-story > p + p { margin-top: 1rem; }" in main
+    assert len(re.findall(r'<div class="rashi-story [^"]*"[^>]*>\s*<p[^>]*>.*?</p>\s*<p>', main, re.S)) == 12
+
+
+@pytest.mark.parametrize("path", [EN, HI])
 def test_every_sign_tile_has_its_own_small_picture_with_its_real_size(client, path):
     import struct
 

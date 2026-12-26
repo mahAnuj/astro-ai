@@ -20,6 +20,10 @@
 {% set _px = {'aquarius': (128, 127), 'aries': (128, 115), 'cancer': (105, 128), 'capricorn': (128, 120), 'gemini': (128, 84), 'leo': (128, 118), 'libra': (121, 128), 'pisces': (128, 103), 'sagittarius': (128, 118), 'scorpio': (124, 128), 'taurus': (128, 125), 'virgo': (96, 128)} %}
 <style>
   @media (min-width: 1024px) { .rashi-year-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  /* A tile lands on the story: leave room for the sign's heading above it, below the sticky header. */
+  .rashi-story { scroll-margin-top: 8rem; }
+  /* The Hindi article spaces its own children only, so a story's paragraphs ran together there. */
+  .rashi-story > p + p { margin-top: 1rem; }
 </style>
 <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-6">
   {# A <div>, not a <header>: analytics counts tool links outside site chrome only, and the Kundli link here is a real one. #}

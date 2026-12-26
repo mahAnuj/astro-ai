@@ -12,6 +12,7 @@ _DEPS = "src/astro_ai/routes/deps.py"
 _NAV = "src/astro_ai/templates/_nav.html"
 _CAMPAIGN = "src/astro_ai/templates/_campaign_rashifal_2027.html"
 _INDEX = "src/astro_ai/templates/index.html"
+_HEAD = "src/astro_ai/templates/_rashifal_year_head.html"
 _EN = "src/astro_ai/templates/learn/rashifal-2027.html"
 _JS = "src/astro_ai/static/analytics.js"
 
@@ -90,4 +91,9 @@ MUTATIONS = [
     ("campaign: the year page left the count of tool links when it left /learn/", _JS,
      r"var CTA_PAGES = /^(\/learn\/|(\/hi)?\/rashifal\/20\d\d$)/;", r"var CTA_PAGES = /^\/learn\//;",
      "test_the_rashifal_year_page_still_counts_after_it_left_learn"),
+    ("rashifal page: a tile lands with the sign's heading hidden under the header", _HEAD,
+     ".rashi-story { scroll-margin-top: 8rem; }", ".rashi-story { scroll-margin-top: 0; }",
+     "test_a_story_opens_below_its_heading_and_its_paragraphs_do_not_run_together"),
+    ("rashifal page: a Hindi story's paragraphs run together", _HEAD,
+     ".rashi-story > p + p { margin-top: 1rem; }", "", "test_a_story_opens_below_its_heading_and_its_paragraphs_do_not_run_together"),
 ]
