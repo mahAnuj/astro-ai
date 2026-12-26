@@ -93,9 +93,10 @@ def test_the_lead_works_the_leo_example(client):
 
 def test_the_h2_appears_once_between_the_definition_and_the_first_house(client):
     art = _article(client)
-    assert art.count(f"<h2>{SECTION_H2}</h2>") == 1
+    h2 = rf"<h2[^>]*>{re.escape(SECTION_H2)}</h2>"
+    assert len(re.findall(h2, art)) == 1
     a = art.index('<h2>What is the "7th lord"')
-    b = art.index(f"<h2>{SECTION_H2}</h2>")
+    b = re.search(h2, art).start()
     c_ = art.index("<h2>7th lord in the 1st house</h2>")
     assert a < b < c_
 
