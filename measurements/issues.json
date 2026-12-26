@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T14:11:25Z",
+  "generated_at": "2026-12-26T15:44:44Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 133,
@@ -8,7 +8,7 @@
     "UNCLASSIFIED": 45,
     "INFRA": 12,
     "OPS": 12,
-    "SEO": 11,
+    "SEO": 10,
     "REDESIGN": 10,
     "FEATURE": 7,
     "TOKENS": 5,
@@ -23,6 +23,7 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "DETECT_STALLS": 1,
     "ANALYTICS": 1,
     "UI": 1,
     "ASK": 1,
@@ -46,20 +47,17 @@
   "blocked": 13,
   "rows": [
     {
-      "number": 2267,
-      "title": "seo: answer 'which rashi has sade sati now' near the top of the Sade Sati page (slice of #267)",
+      "number": 2270,
+      "title": "detect_stalls: a DRAFT PR whose own comment says 'Superseded by #N' (merged) re-fires draft-never-readied and steward-ineffective forever",
       "ask": "",
-      "area": "SEO",
+      "area": "DETECT_STALLS",
       "type": "untyped",
       "priority": "unset",
       "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth"
+        "chief-guidance"
       ],
-      "created": "2026-12-26T14:03:20Z",
-      "updated": "2026-12-26T14:09:57Z",
+      "created": "2026-12-26T15:36:06Z",
+      "updated": "2026-12-26T15:36:06Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -263,10 +261,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-12-22T03:07:21Z",
-      "updated": "2026-12-22T03:07:21Z",
+      "updated": "2026-12-26T14:20:13Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -344,7 +343,7 @@
         "needs-evidence"
       ],
       "created": "2026-12-21T03:32:52Z",
-      "updated": "2026-12-25T06:34:15Z",
+      "updated": "2026-12-26T14:14:05Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -2293,7 +2292,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-26T14:11:25Z",
+    "generated_at": "2026-12-26T15:44:44Z",
     "window_days": 28,
     "open_now": 133,
     "merged_open_hours": 24,
@@ -2676,15 +2675,15 @@
       },
       {
         "date": "2026-12-26",
-        "opened": 15,
-        "closed": 20,
+        "opened": 16,
+        "closed": 21,
         "net": -5,
         "open_end": 133,
         "opened_by": {
-          "loop": 15
+          "loop": 16
         },
         "closed_by": {
-          "close-on-evidence": 19,
+          "close-on-evidence": 20,
           "prioritise": 1
         }
       }
@@ -3795,14 +3794,19 @@
         "number": 2255,
         "closed_at": "2026-12-26T10:57:36Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2267,
+        "closed_at": "2026-12-26T14:36:54Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 7,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 119,
+          "merged": 120,
           "median_h": 0.8,
           "p90_h": 3.0,
           "max_h": 23.2,
@@ -4195,7 +4199,7 @@
         },
         {
           "date": "2026-12-26",
-          "merged": 23,
+          "merged": 24,
           "median_h": 0.6,
           "max_h": 9.9
         }
@@ -4204,13 +4208,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 142.7,
+          "age_h": 144.3,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "142.7h waiting for gates to start",
+            "reason": "144.3h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 142.7
+              "no_gates": 144.3
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4219,29 +4223,22 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 78.5,
+          "age_h": 80.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 62.5,
+          "age_h": 64.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 25.1,
+          "age_h": 26.7,
           "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2268,
-          "title": "Answer 'which signs have Sade Sati right now' near the top of the Sade Sati page (#2267)",
-          "age_h": 0.0,
-          "waiting_on": "merge",
           "why": null
         }
       ]
