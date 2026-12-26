@@ -217,7 +217,12 @@ def _template_source() -> str:
 def _visible_template_text() -> str:
     """Template text with Jinja comments removed: the repro comment names sources, dates and the words the
     page itself must not print (`.*?` with re.S removes a multi-line comment)."""
-    return re.sub(r"\{#.*?#\}", "", _template_source(), flags=re.S)
+    commentless = re.sub(r"\{#.*?#\}", "", _template_source(), flags=re.S)
+    # #1636: the neighbours sentence carries four on-words links to the neighbours' own pages. Only those four anchors are
+    # unwrapped (words kept, nothing else touched), so the sentence is compared as the words it always was; the Ganesh and
+    # Navratri anchors stay, as the carve-outs above expect.
+    return re.sub(r'<a href="/learn/(?:dhanteras|narak-chaturdashi|govardhan-puja|bhai-dooj)-2027/">([^<]+)</a>',
+                  r"\1", commentless)
 
 
 def _page(client) -> str:
@@ -771,7 +776,10 @@ def test_dw_page_links_the_hub_the_panchang_and_ganesh_chaturthi_and_nothing_ele
     # Not an electional or a graha page: no finder, no remedies, no Saturn or Mars page, and no link to a
     # neighbouring festival or to the older Diwali muhurat page.
     assert set(re.findall(r'href="(/[^"]*)"', html)) == {
-        "/festivals", "/panchang", "/learn/ganesh-chaturthi-2027/", "/learn/navratri-2027/"}
+        "/festivals", "/panchang", "/learn/ganesh-chaturthi-2027/", "/learn/navratri-2027/",
+        # #1636: the four neighbours the sentence already names, linked on those words and nothing else.
+        "/learn/dhanteras-2027/", "/learn/narak-chaturdashi-2027/", "/learn/govardhan-puja-2027/",
+        "/learn/bhai-dooj-2027/"}
     lowered = html.lower()
     for word in ("vivah", "muhurat", "remed", "saturn", "mars", "manglik", "abujha", "griha", "diwali-muhurat"):
         assert word not in lowered, word

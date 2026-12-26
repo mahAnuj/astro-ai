@@ -60,7 +60,7 @@ _S9 = ("<p>So no sunrise falls within the Pratipada, and counting the tithi that
        "day. This page does not choose a day by a rule of its own.</p>")
 _S9B = "This page does not choose a day by a rule of its own."
 _S10C = "This page does not say what rule Drik Panchang applies."
-_S12_P = ("<p>Mahalaya Amavasya comes before this day, and Dussehra comes after it; this page gives no date for either."
+_S12_P = ("<p><a href=\"/learn/mahalaya-amavasya-2027/\">Mahalaya Amavasya</a> comes before this day, and Dussehra comes after it; this page gives no date for either."
           "</p>\n\n")
 _STORY = "It tells no story of the day."
 _CLOSE_END = "see the <a href=\"/festivals\">festivals page</a>.</p>"
@@ -220,9 +220,9 @@ MUTATIONS = [
     ("#1749 navratri-2027: S12 links Dussehra", _T, "and Dussehra comes after it", "and <a href=\"/learn/dussehra-2027/\">Dussehra</a> comes after it", _LINKS),
     ("#1749 navratri-2027: S12 names the Ganga", _T, "and Dussehra comes after it", "and Ganga Dussehra comes after it", _BAN),
     ("#1749 navratri-2027: S12 names Navami", _T, "and Dussehra comes after it", "and Maha Navami and Dussehra come after it", _BAN),
-    ("#1749 navratri-2027: S12 names Ashtami", _T, "Mahalaya Amavasya comes before this day,", "Mahalaya Amavasya and Ashtami come before this day,", _BAN),
-    ("#1749 navratri-2027: S12 names Mahalaya twice", _T, "<p>Mahalaya Amavasya comes before", "<p>Mahalaya Amavasya, the Mahalaya, comes before", _CNT),
-    ("#1749 navratri-2027: S12 puts Mahalaya at dawn", _T, "Mahalaya Amavasya comes before this day,", "Mahalaya Amavasya comes before this day, at dawn,", _BAN),
+    ("#1749 navratri-2027: S12 names Ashtami", _T, "<a href=\"/learn/mahalaya-amavasya-2027/\">Mahalaya Amavasya</a> comes before this day,", "<a href=\"/learn/mahalaya-amavasya-2027/\">Mahalaya Amavasya</a> and Ashtami come before this day,", _BAN),
+    ("#1749 navratri-2027: S12 names Mahalaya twice", _T, "<a href=\"/learn/mahalaya-amavasya-2027/\">Mahalaya Amavasya</a> comes before", "<a href=\"/learn/mahalaya-amavasya-2027/\">Mahalaya Amavasya</a>, the Mahalaya, comes before", _CNT),
+    ("#1749 navratri-2027: S12 puts Mahalaya at dawn", _T, "<a href=\"/learn/mahalaya-amavasya-2027/\">Mahalaya Amavasya</a> comes before this day,", "<a href=\"/learn/mahalaya-amavasya-2027/\">Mahalaya Amavasya</a> comes before this day, at dawn,", _BAN),
     ("#1749 navratri-2027: S12 says it gives the date of either", _T, "this page gives no date for either.", "this page gives the date of either.", _SENT),
     ("#1749 navratri-2027: S12 is removed", _T, _S12_P, "", _SENT),
     # --- banned content injected into the closing callout ---------------------------------------------------------

@@ -1536,8 +1536,9 @@ def test_bd_govardhan_links_here_once_the_edge_reaches_the_sitemap_the_index_and
     # page is): no other registry entry was edited to add a third.
     assert [x.slug for x in ARTICLES if SLUG in x.related] == ["govardhan-puja-2027", "chhath-puja-2027"]
     # Controls: no other learn template links here (the edge is the registry's `related` tuple only).
+    # #1636: diwali-2027 links here once on the words it already prints; every other template still must not.
     for p in sorted(_TEMPLATES.glob("*.html")):
-        if p.stem != SLUG:
+        if p.stem not in (SLUG, "diwali-2027"):
             assert f'href="/learn/{SLUG}/"' not in p.read_text(encoding="utf-8"), p.name
     # This page links to Govardhan Puja, Diwali, Narak Chaturdashi and (slice 34, a registry-only edge with no edit to this
     # template) Chhath Puja 2027 as related cards, once each, and not to the older pages.

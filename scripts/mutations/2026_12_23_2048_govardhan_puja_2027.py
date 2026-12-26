@@ -691,7 +691,7 @@ MUTATIONS = [
     ("#2048 govardhan-puja-2027: Diwali's sunrise-tithi sentence puts the Dwitiya at Saturday's sunrise", _DST,
          "at Saturday&rsquo;s sunrise it is Pratipada.", "at Saturday&rsquo;s sunrise it is Dwitiya.", _CHAIN),
     ("#2048 govardhan-puja-2027: Diwali's sentence about the days after it is dropped", _DST,
-         "and Govardhan Puja and Bhai Dooj come after it; this page gives no date for any of them.", "and the days after it have no date here.", _CHAIN),
+         "and <a href=\"/learn/govardhan-puja-2027/\">Govardhan Puja</a> and <a href=\"/learn/bhai-dooj-2027/\">Bhai Dooj</a> come after it; this page gives no date for any of them.", "and the days after it have no date here.", _CHAIN),
     # --- the corpus and the reference lines the page rests on ------------------------------------------------------------------------------------------------
     ("#2048 govardhan-puja-2027: the corpus gains a Govardhan line", _K, *_corpus("Govardhan Puja is the Kartika Shukla Pratipada."), _COR),
     ("#2048 govardhan-puja-2027: the corpus gains an Annakut line", _K, *_corpus("Annakut is offered on the Pratipada."), _COR),
