@@ -1,18 +1,14 @@
 {
- "generated_at": "2026-12-25T01:02:15Z",
+ "generated_at": "2026-12-26T04:10:15Z",
  "window": {
-  "from": "2026-11-26",
-  "to": "2026-12-25"
+  "from": "2026-11-27",
+  "to": "2026-12-26"
  },
  "retention_days": 30,
  "instrumented_from": "2026-12-17",
  "today_partial": true,
  "semantics": "Counts successful POST /auth/google sign-ins written as `signin` events, NOT unique users: a returning user on a new session counts again. The file is a rolling window of at most 30 days (events.EVENT_RETENTION_DAYS); older history exists only in the git history of this file. Days before `instrumented_from` are null, never 0 (the event did not exist yet), as are days with no events of any type and days at the per-day event cap. Compare to GA4 `login` only over non-null days. GA4's default window starts 30 days back, so it never fits wholly inside this window: sum only the dates both cover. Days are UTC.",
  "days": [
-  {
-   "date": "2026-11-26",
-   "signins": null
-  },
   {
    "date": "2026-11-27",
    "signins": null
@@ -127,6 +123,10 @@
   },
   {
    "date": "2026-12-25",
+   "signins": null
+  },
+  {
+   "date": "2026-12-26",
    "signins": null
   }
  ],

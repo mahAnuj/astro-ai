@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-26T03:21:21Z)
+# Lessons — last 30 days (generated 2026-12-26T04:51:18Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -21,7 +21,7 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-24 stand-down comments; reasons: already delivered 12, other 5, fails the evidence check 3, needs the owner 2, needs a workflow edit 2
+25 stand-down comments; reasons: already delivered 12, other 5, fails the evidence check 4, needs the owner 2, needs a workflow edit 2
 - #1979: 4 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
@@ -32,11 +32,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - reverted commits on main: 0
 - failed verify-production runs: 6
 - ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.9% -> 3.0%; comments per PR 3.71 -> 6.56
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.7% -> 3.0%; comments per PR 3.76 -> 6.5
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 3, MET 22, MET_QUALIFIED 1, MISS 15, OTHER 4, PARTIAL 6, PENDING 15
+counts: HIT 2, INCONCLUSIVE 3, MET 21, MET_QUALIFIED 1, MISS 15, OTHER 3, PARTIAL 6, PENDING 15
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -61,7 +61,6 @@ counts: HIT 2, INCONCLUSIVE 3, MET 22, MET_QUALIFIED 1, MISS 15, OTHER 4, PARTIA
 - #1074: MISS — MISS
 - #1075: MISS — MISS
 - #1093: MISS — MISS by 1 event — and the one event is not the `/unsubscribe` path
-- #1115: MET — MET
 - #1175: OTHER — NO MEASURABLE EFFECT on the readable proxy; structural half already closed on production evidence
 - #1208: MET — MET
 - #1217: MET — MET
@@ -70,7 +69,6 @@ counts: HIT 2, INCONCLUSIVE 3, MET 22, MET_QUALIFIED 1, MISS 15, OTHER 4, PARTIA
 - #1322: MISS — MISS on the stated bounce bar; cause not separable
 - #1325: MISS — MISS on all three stated bars
 - #1336: MISS — MISS
-- #1400: OTHER — delivered; re-crawl of the ten largest pages is 6 of 10 on the 2026-11-26 capture
 - #1408: MET — MET
 - #1409: MET — MET
 - #1411: PARTIAL — PARTIAL

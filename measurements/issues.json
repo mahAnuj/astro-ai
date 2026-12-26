@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-26T03:13:23Z",
+  "generated_at": "2026-12-26T04:44:07Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 140,
   "with_ask": 31,
   "by_area": {
-    "UNCLASSIFIED": 51,
+    "UNCLASSIFIED": 50,
     "INFRA": 12,
     "OPS": 12,
     "SEO": 11,
@@ -15,6 +15,7 @@
     "CORPUS": 4,
     "AGENT-MERGE": 3,
     "RETRIEVAL": 3,
+    "ANALYTICS": 2,
     "PRIVACY": 2,
     "SECURITY": 2,
     "MATCHING": 2,
@@ -24,43 +25,54 @@
     "DESIGN": 2,
     "BUG": 2,
     "MEASURE": 1,
-    "ANALYTICS": 1,
     "UI": 1,
     "ASK": 1,
     "TASK": 1,
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 40,
-    "bug": 36,
+    "untyped": 41,
+    "bug": 35,
     "enhancement": 26,
     "chore": 24,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 68,
+    "unset": 69,
     "high": 28,
     "low": 22,
-    "medium": 22
+    "medium": 21
   },
   "blocked": 13,
   "rows": [
     {
-      "number": 2238,
-      "title": "seo: answer 'which houses does Jupiter in the 10th aspect' near the top of the Jupiter-in-10th page (slice of #267)",
+      "number": 2245,
+      "title": "analytics: growth goals can name only raw GA4 sessions and users — 48% of Direct is zero-engagement cohorts (25% a window ago), so a goal can be met by bots",
+      "ask": "",
+      "area": "ANALYTICS",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-26T04:41:37Z",
+      "updated": "2026-12-26T04:41:37Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2243,
+      "title": "seo: name the 10th lord and its 6th-house sign for each rising sign near the top of the 10th-lord-in-6th page (slice of #267)",
       "ask": "",
       "area": "SEO",
       "type": "untyped",
       "priority": "unset",
       "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth"
+        "provenance:trusted"
       ],
-      "created": "2026-12-26T02:56:20Z",
-      "updated": "2026-12-26T03:12:09Z",
+      "created": "2026-12-26T03:45:14Z",
+      "updated": "2026-12-26T04:26:16Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -123,10 +135,11 @@
       "type": "bug",
       "priority": "unset",
       "labels": [
-        "bug"
+        "bug",
+        "provenance:trusted"
       ],
       "created": "2026-12-26T01:27:52Z",
-      "updated": "2026-12-26T01:27:52Z",
+      "updated": "2026-12-26T04:33:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -218,25 +231,6 @@
       ],
       "created": "2026-12-24T10:25:12Z",
       "updated": "2026-12-25T06:35:02Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2132,
-      "title": "QA follow-up: govardhan-puja 2028-10-18 is Amavasya at sunrise, the sunrise rule gives no Pratipada day (PR #2129)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa",
-        "qa-pass",
-        "qa:independent"
-      ],
-      "created": "2026-12-23T20:28:21Z",
-      "updated": "2026-12-26T02:49:47Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1880,7 +1874,7 @@
         "growth"
       ],
       "created": "2026-09-19T13:44:15Z",
-      "updated": "2026-12-26T02:55:29Z",
+      "updated": "2026-12-26T03:43:32Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2414,7 +2408,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-26T03:13:23Z",
+    "generated_at": "2026-12-26T04:44:07Z",
     "window_days": 28,
     "open_now": 140,
     "merged_open_hours": 24,
@@ -2797,15 +2791,15 @@
       },
       {
         "date": "2026-12-26",
-        "opened": 7,
-        "closed": 5,
+        "opened": 10,
+        "closed": 8,
         "net": 2,
         "open_end": 140,
         "opened_by": {
-          "loop": 7
+          "loop": 10
         },
         "closed_by": {
-          "close-on-evidence": 4,
+          "close-on-evidence": 7,
           "prioritise": 1
         }
       }
@@ -3718,6 +3712,11 @@
         "closer": "prioritise"
       },
       {
+        "number": 2132,
+        "closed_at": "2026-12-26T03:22:58Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 2133,
         "closed_at": "2026-12-26T00:34:08Z",
         "closer": "close-on-evidence"
@@ -3841,16 +3840,26 @@
         "number": 2227,
         "closed_at": "2026-12-26T02:00:20Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2238,
+        "closed_at": "2026-12-26T03:43:37Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2240,
+        "closed_at": "2026-12-26T03:56:10Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 3,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 110,
+          "merged": 113,
           "median_h": 0.9,
-          "p90_h": 3.8,
+          "p90_h": 3.6,
           "max_h": 23.2,
           "slowest": [
             {
@@ -3964,7 +3973,7 @@
           ]
         },
         "28d": {
-          "merged": 245,
+          "merged": 248,
           "median_h": 0.9,
           "p90_h": 4.3,
           "max_h": 160.3,
@@ -4238,8 +4247,8 @@
         },
         {
           "date": "2026-12-26",
-          "merged": 4,
-          "median_h": 0.9,
+          "merged": 7,
+          "median_h": 0.6,
           "max_h": 9.9
         }
       ],
@@ -4247,43 +4256,36 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 131.8,
+          "age_h": 133.3,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 67.5,
+          "age_h": 69.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 51.5,
+          "age_h": 53.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 14.2,
+          "age_h": 15.7,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2236,
-          "title": "Disclose that Drik's 2028 Govardhan Puja date has no sunrise in its Pratipada (#2132)",
-          "age_h": 0.5,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 2239,
-          "title": "Answer 'which houses does Jupiter in the 10th house aspect' near the top of the Jupiter-in",
-          "age_h": 0.1,
-          "waiting_on": "merge",
+          "number": 2244,
+          "title": "Name the 10th lord and its 6th-house sign for each rising sign near the top of the 10th-lo",
+          "age_h": 0.3,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]

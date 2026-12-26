@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-26T03:14:03Z",
+ "generated_at": "2026-12-26T04:44:43Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-26",
  "today": {
-  "growth": 4,
-  "other": 6,
+  "growth": 5,
+  "other": 7,
   "exempt": 0,
-  "share": 0.4
+  "share": 0.417
  },
  "this_week": {
-  "growth": 57,
-  "other": 30,
+  "growth": 58,
+  "other": 31,
   "exempt": 0,
-  "share": 0.655
+  "share": 0.652
  },
  "this_month": {
-  "growth": 131,
-  "other": 154,
+  "growth": 132,
+  "other": 155,
   "exempt": 19,
   "share": 0.46
  },
@@ -116,21 +116,35 @@
   },
   {
    "date": "2026-12-26",
-   "growth": 4,
-   "other": 6,
+   "growth": 5,
+   "other": 7,
    "exempt": 0,
-   "share": 0.4
+   "share": 0.417
   }
  ],
  "cycles": [
   {
-   "run": 51886099158,
-   "started": "2026-12-26T02:47:39Z",
-   "issue": 2238,
-   "title": "seo: answer 'which houses does Jupiter in the 10th aspect' near the top of the Jupiter-in-10th page (slice of #267)",
-   "class": "growth",
+   "run": 51890962290,
+   "started": "2026-12-26T03:33:00Z",
+   "issue": 2243,
+   "title": "seo: name the 10th lord and its 6th-house sign for each rising sign near the top of the 10th-lord-in-6th page (slice of #267)",
+   "class": "other",
    "outcome": "pr open",
-   "pr": 2239,
+   "pr": 2244,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 51888870729,
+   "started": "2026-12-26T03:13:44Z",
+   "issue": 2240,
+   "title": "seo: name the 7th lord for each rising sign near the top of the planets-in-7th page (slice of #267)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2242,
    "agents": {
     "architect": 1,
     "frontend-engineer": 1,
@@ -139,21 +153,24 @@
    }
   },
   {
+   "run": 51886099158,
+   "started": "2026-12-26T02:47:39Z",
+   "issue": 2238,
+   "title": "seo: answer 'which houses does Jupiter in the 10th aspect' near the top of the Jupiter-in-10th page (slice of #267)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2239,
+   "agents": null
+  },
+  {
    "run": 51883351908,
    "started": "2026-12-26T02:22:05Z",
    "issue": 2132,
    "title": "QA follow-up: govardhan-puja 2028-10-18 is Amavasya at sunrise, the sunrise rule gives no Pratipada day (PR #2129)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2236,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "chief": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51880766413,
@@ -613,28 +630,6 @@
    "outcome": "shipped",
    "pr": 2177,
    "agents": null
-  },
-  {
-   "run": 51669184515,
-   "started": "2026-12-24T21:21:39Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2174,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51660641973,
-   "started": "2026-12-24T20:21:23Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2174,
-   "agents": null
   }
  ],
  "goals": {
@@ -1027,16 +1022,16 @@
   "ga4_new_users_28d": 1141,
   "ga4_sessions_28d": 1337,
   "objective_top5": 0,
-  "growth_share_today": 0.4,
-  "growth_share_week": 0.655,
+  "growth_share_today": 0.417,
+  "growth_share_week": 0.652,
   "growth_share_month": 0.46
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-26",
-   "progress": 0.667,
-   "detail": "4 of 10 cycles on growth, target 60%",
+   "progress": 0.695,
+   "detail": "5 of 12 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1053,7 +1048,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.655,
+     "current": 0.652,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1313,6 +1308,6 @@
   1979,
   2048,
   2074,
-  2238
+  2245
  ]
 }
