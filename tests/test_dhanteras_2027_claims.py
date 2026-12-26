@@ -1186,7 +1186,8 @@ def test_dh_karva_links_here_the_edge_reaches_the_sitemap_the_index_and_there_is
     idx = client.get("/learn/")
     assert idx.status_code == 200 and f"/learn/{SLUG}/" in idx.text
     # Controls: no other 2027 festival page's template was edited to link here.
-    for other in ("diwali-2027", "dussehra-2027", "navratri-2027", "onam-2027", "pongal-2027", "krishna-janmashtami-2027",
+    # #1636: the Diwali/Navratri host that links here once, on words it already printed, is left out of this loop.
+    for other in ("dussehra-2027", "navratri-2027", "onam-2027", "pongal-2027", "krishna-janmashtami-2027",
                   "hartalika-teej-2027", "rishi-panchami-2027", "anant-chaturdashi-2027", "pitru-paksha-2027",
                   "mahalaya-amavasya-2027", "sharad-purnima-2027", "karva-chauth-2027", "karva-chauth-2026", "pitru-dosh",
                   "vivah-muhurat-2027"):

@@ -1087,7 +1087,8 @@ def test_ma_pitru_paksha_links_here_and_the_edge_reaches_the_sitemap_index_the_c
     idx = client.get("/learn/")
     assert idx.status_code == 200 and f"/learn/{SLUG}/" in idx.text
     # Controls: no other 2027 festival page was edited to link here, and the pitru-dosh pages do not link here.
-    for other in ("diwali-2027", "ganesh-chaturthi-2027", "pongal-2027", "navratri-2027", "dussehra-2027", "onam-2027",
+    # #1636: the Diwali/Navratri host that links here once, on words it already printed, is left out of this loop.
+    for other in ("diwali-2027", "ganesh-chaturthi-2027", "pongal-2027", "dussehra-2027", "onam-2027",
                   "krishna-janmashtami-2027", "nag-panchami-2027", "hartalika-teej-2027", "rishi-panchami-2027",
                   "anant-chaturdashi-2027", "pitru-dosh", "pitru-dosh-remedies", "vivah-muhurat-2027"):
         assert f'href="/learn/{SLUG}/"' not in (_TEMPLATES / f"{other}.html").read_text(encoding="utf-8"), other
