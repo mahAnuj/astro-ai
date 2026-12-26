@@ -139,6 +139,47 @@ def test_every_sign_tile_has_its_own_small_picture_with_its_real_size(client, pa
         assert f'src="/static/rashi/thumb/{s}.webp" width="{w}" height="{h}" alt=""' in main, (s, w, h)
 
 
+def _alpha(path: Path) -> list[bytes]:
+    """The alpha channel of an 8-bit RGBA PNG, row by row, with the standard library only."""
+    import struct
+    import zlib
+
+    blob, pos, idat = path.read_bytes(), 8, b""
+    while pos < len(blob):
+        size, kind = struct.unpack(">I4s", blob[pos:pos + 8])
+        data = blob[pos + 8:pos + 8 + size]
+        if kind == b"IHDR":
+            w, h, depth, color, _, _, interlace = struct.unpack(">IIBBBBB", data)
+            assert (depth, color, interlace) == (8, 6, 0), path
+        idat += data if kind == b"IDAT" else b""
+        pos += size + 12
+    raw, stride, prev, rows = zlib.decompress(idat), w * 4, bytearray(w * 4), []
+    for y in range(h):
+        f, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for i in range(stride):
+            a, b, c = (line[i - 4] if i > 3 else 0), prev[i], (prev[i - 4] if i > 3 else 0)
+            pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
+            line[i] = (line[i] + (0, a, b, (a + b) // 2, a if pa <= pb and pa <= pc else b if pb <= pc else c)[f]) & 255
+        rows.append(bytes(line[3::4]))
+        prev = line
+    return rows
+
+
+@pytest.mark.parametrize("sign,x0,x1,first", [("libra", 0, 687, 100), ("sagittarius", 380, 430, 60)])
+def test_two_signs_carry_no_scrap_of_the_picture_above_them(sign, x0, x1, first):
+    """Both pictures were cut from one sheet with a scrap of the row above left in, seen as a stray mark in the sign picker."""
+    import struct
+
+    static = ROOT / "src/astro_ai/static/rashi"
+    alpha = _alpha(static / f"{sign}.png")
+    assert not any(any(row[x0:x1]) for row in alpha[:first]), "nothing above the drawing"
+    ys = [y for y, row in enumerate(alpha) if max(row) > 8]
+    xs = [x for x in range(len(alpha[0])) if any(row[x] > 8 for row in alpha)]
+    blob = (static / "thumb" / f"{sign}.webp").read_bytes()
+    w, h = (1 + struct.unpack("<I", blob[i:i + 3] + b"\0")[0] for i in (24, 27))
+    assert abs(h - w * (ys[-1] - ys[0] + 1) / (xs[-1] - xs[0] + 1)) <= 1, "the small copy is cut to the drawing"
+
+
 def test_it_is_not_a_learn_page_any_more(client):
     from astro_ai import learn_registry
 
