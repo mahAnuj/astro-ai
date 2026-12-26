@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T14:19:39Z",
+ "generated_at": "2026-12-26T15:51:58Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -329,10 +329,17 @@
   ],
   "ops_findings": [
    {
+    "kind": "loop-starved",
+    "level": "amber",
+    "title": "2 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-26T12:16, 2026-12-26T14:12. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "where": "/admin/ops"
+   },
+   {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 3.6 -> 6.81",
-    "detail": "1379 loop comments in the last 7d against 492 the window before; busiest threads #2048 (36), #2113 (27), #1978 (24). 36 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: comments per PR 3.6 -> 6.86",
+    "detail": "1388 loop comments in the last 7d against 492 the window before; busiest threads #2048 (36), #2113 (27), #1978 (24). 36 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -886,9 +893,9 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 23,
+  "comments": 24,
   "reasons": {
-   "already delivered": 10,
+   "already delivered": 11,
    "other": 5,
    "fails the evidence check": 4,
    "needs the owner": 2,

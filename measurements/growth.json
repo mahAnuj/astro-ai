@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T14:12:06Z",
+ "generated_at": "2026-12-26T15:45:16Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-26",
@@ -129,14 +129,9 @@
    "issue": 2267,
    "title": "seo: answer 'which rashi has sade sati now' near the top of the Sade Sati page (slice of #267)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2268,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51938510966,
@@ -1329,7 +1324,6 @@
   1978,
   1979,
   2048,
-  2074,
-  2267
+  2074
  ]
 }
