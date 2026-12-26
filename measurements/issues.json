@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-26T17:08:51Z",
+  "generated_at": "2026-12-26T19:45:00Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 133,
+  "open": 134,
   "with_ask": 31,
   "by_area": {
-    "UNCLASSIFIED": 45,
+    "UNCLASSIFIED": 46,
     "INFRA": 12,
     "OPS": 12,
     "SEO": 10,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 40,
-    "bug": 29,
+    "bug": 30,
     "enhancement": 26,
     "chore": 24,
     "correctness": 9,
@@ -42,10 +42,27 @@
     "unset": 67,
     "high": 28,
     "medium": 21,
-    "low": 17
+    "low": 18
   },
   "blocked": 13,
   "rows": [
+    {
+      "number": 2277,
+      "title": "QA follow-up: minor items from PR #2276",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-26T19:43:43Z",
+      "updated": "2026-12-26T19:43:43Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2270,
       "title": "detect_stalls: a DRAFT PR whose own comment says 'Superseded by #N' (merged) re-fires draft-never-readied and steward-ineffective forever",
@@ -312,7 +329,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-25T19:44:23Z",
+      "updated": "2026-12-26T19:44:14Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1280,7 +1297,7 @@
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2026-12-09T23:33:30Z",
+      "updated": "2026-12-26T17:09:09Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1584,7 +1601,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-10-20T16:10:42Z",
-      "updated": "2026-12-26T17:08:13Z",
+      "updated": "2026-12-26T17:31:17Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2296,9 +2313,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-26T17:08:51Z",
+    "generated_at": "2026-12-26T19:45:00Z",
     "window_days": 28,
-    "open_now": 133,
+    "open_now": 134,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2679,12 +2696,12 @@
       },
       {
         "date": "2026-12-26",
-        "opened": 16,
+        "opened": 17,
         "closed": 21,
-        "net": -5,
-        "open_end": 133,
+        "net": -4,
+        "open_end": 134,
         "opened_by": {
-          "loop": 16
+          "loop": 17
         },
         "closed_by": {
           "close-on-evidence": 20,
@@ -2698,7 +2715,7 @@
         "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
         "pr": 2197,
         "merged_at": "2026-12-25T16:08:57Z",
-        "hours": 24
+        "hours": 27
       }
     ],
     "closed_rows": [
@@ -3818,7 +3835,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 118,
+          "merged": 117,
           "median_h": 0.9,
           "p90_h": 3.0,
           "max_h": 23.2,
@@ -3932,7 +3949,7 @@
           ]
         },
         "28d": {
-          "merged": 257,
+          "merged": 258,
           "median_h": 0.8,
           "p90_h": 4.0,
           "max_h": 160.3,
@@ -4211,7 +4228,7 @@
         },
         {
           "date": "2026-12-26",
-          "merged": 24,
+          "merged": 27,
           "median_h": 0.6,
           "max_h": 9.9
         }
@@ -4220,13 +4237,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 145.7,
+          "age_h": 148.3,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "145.7h waiting for gates to start",
+            "reason": "148.3h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 145.7
+              "no_gates": 148.3
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4235,27 +4252,27 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 81.4,
+          "age_h": 84.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 65.4,
+          "age_h": 68.0,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 28.1,
+          "age_h": 30.7,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2272,
-          "title": "Report a needs-human-review hold that has no stated reason (#456, detector slice)",
+          "number": 2276,
+          "title": "Kartika Purnima 2027 page: registry copy cites Drik, Article, claims tests (#2048 slice 37",
           "age_h": 0.1,
           "waiting_on": "merge",
           "why": null
