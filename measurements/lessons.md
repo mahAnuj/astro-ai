@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-25T23:50:26Z)
+# Lessons — last 30 days (generated 2026-12-26T01:35:33Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -21,7 +21,7 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-23 stand-down comments; reasons: already delivered 12, other 5, fails the evidence check 3, needs the owner 2, needs a workflow edit 1
+24 stand-down comments; reasons: already delivered 12, other 5, fails the evidence check 3, needs the owner 2, needs a workflow edit 2
 - #1979: 4 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
@@ -30,13 +30,13 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 - QA FAIL verdicts: 33
 - reverted commits on main: 0
-- failed verify-production runs: 7
+- failed verify-production runs: 6
 - ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.8% -> 3.1%; comments per PR 3.87 -> 6.38
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.7% -> 3.1%; comments per PR 3.72 -> 6.45
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 2, MET 21, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIAL 5, PENDING 19
+counts: HIT 2, INCONCLUSIVE 3, MET 22, MET_QUALIFIED 1, MISS 15, OTHER 4, PARTIAL 6, PENDING 15
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -48,13 +48,13 @@ counts: HIT 2, INCONCLUSIVE 2, MET 21, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIA
 - #782: MET — MET
 - #835: MISS — MISS on the clicks bar; position held
 - #953: MET — MET
-- #1017: PENDING — pending — scoreable from 2026-12-26
+- #1017: MISS — MISS on the primary page, MET on the secondary page
 - #1065: MISS — MISS on the primary metric
 - #1066: MISS — MISS on the stated metric; cause not separable
 - #1067: MET — MET on the GA4 half; the headless full-load half is not measurable
 - #1068: OTHER — ratio not computable this run
 - #1069: MET — MET on the stated metric's first half; the second half is not measurable from any export
-- #1070: PENDING — pending — scoreable from 2026-12-25; blocked on a file nothing writes
+- #1070: PARTIAL — PARTIAL
 - #1071: MET — MET
 - #1072: MISS — MISS
 - #1073: MISS — MISS on the stated metric
@@ -75,7 +75,7 @@ counts: HIT 2, INCONCLUSIVE 2, MET 21, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIA
 - #1409: MET — MET
 - #1411: PARTIAL — PARTIAL
 - #1416: PARTIAL — PARTIAL
-- #1430: PENDING — pending — scoreable from 2026-12-25
+- #1430: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule
 - #1432: MET — MET
 - #1436: MET — MET
 - #1437: MET — MET
@@ -93,7 +93,7 @@ counts: HIT 2, INCONCLUSIVE 2, MET 21, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIA
 - #1690: PENDING — pending — scoreable from 2027-01-31
 - #1692: MET — MET
 - #1748: PENDING — pending — scoreable from 2027-01-11
-- #1771: PENDING — pending — scoreable from 2027-01-09
+- #1771: MISS — MISS
 - #1861: PENDING — pending — scoreable from 2027-01-15
 - #1898: PENDING — pending — scoreable from 2027-01-15
 - #1905: PENDING — pending — scoreable from 2027-01-11
@@ -104,6 +104,7 @@ counts: HIT 2, INCONCLUSIVE 2, MET 21, MET_QUALIFIED 1, MISS 13, OTHER 4, PARTIA
 - #2051: MET — MET
 - #2099: MET — MET
 - #2163: PENDING — pending — scoreable from 2027-01-24
+- #2179: MET — MET
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-25T23:42:34Z",
+  "generated_at": "2026-12-26T01:28:28Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 138,
+  "open": 137,
   "with_ask": 31,
   "by_area": {
-    "UNCLASSIFIED": 52,
+    "UNCLASSIFIED": 49,
     "INFRA": 12,
     "OPS": 12,
     "SEO": 10,
@@ -15,6 +15,7 @@
     "CORPUS": 4,
     "AGENT-MERGE": 3,
     "RETRIEVAL": 3,
+    "PRIVACY": 2,
     "SECURITY": 2,
     "MATCHING": 2,
     "CHORE": 2,
@@ -22,15 +23,15 @@
     "RASHIFAL": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MEASURE": 1,
     "ANALYTICS": 1,
     "UI": 1,
-    "PRIVACY": 1,
     "ASK": 1,
     "TASK": 1,
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 40,
+    "untyped": 39,
     "bug": 34,
     "enhancement": 26,
     "chore": 24,
@@ -38,13 +39,62 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 66,
-    "high": 28,
-    "low": 22,
-    "medium": 22
+    "unset": 67,
+    "high": 29,
+    "medium": 22,
+    "low": 19
   },
   "blocked": 13,
   "rows": [
+    {
+      "number": 2230,
+      "title": "measure: ga4-cohorts leaves 203 of 564 Direct sessions unjudged — report the small cohorts' engaged sessions so Direct people can be bounded",
+      "ask": "",
+      "area": "MEASURE",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug"
+      ],
+      "created": "2026-12-26T01:27:52Z",
+      "updated": "2026-12-26T01:27:52Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2228,
+      "title": "privacy: /ask questions still reach GA4 page_location after #1773 (68 q= events 2026-12-10..12-23, 4.9 a day, unchanged from 5.1 before)",
+      "ask": "",
+      "area": "PRIVACY",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug",
+        "severity:high"
+      ],
+      "created": "2026-12-26T01:24:47Z",
+      "updated": "2026-12-26T01:24:47Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2227,
+      "title": "QA follow-up: Holi 2027 page states the derived amanta month-name claim unhedged (PR #2200)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "high",
+      "labels": [
+        "bug",
+        "priority:high",
+        "qa",
+        "provenance:trusted"
+      ],
+      "created": "2026-12-26T00:25:44Z",
+      "updated": "2026-12-26T01:27:32Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2193,
       "title": "QA follow-up: minor items from PR #2192",
@@ -112,26 +162,6 @@
       ],
       "created": "2026-12-24T10:25:12Z",
       "updated": "2026-12-25T06:35:02Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2133,
-      "title": "QA follow-up: minor items from PR #2129",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-23T20:28:31Z",
-      "updated": "2026-12-25T15:32:54Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -274,44 +304,6 @@
       "needs_evidence": false
     },
     {
-      "number": 2085,
-      "title": "QA follow-up: minor items from PR #2080 (independent round, eec74fa6)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-12-22T16:46:11Z",
-      "updated": "2026-12-25T23:41:26Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2082,
-      "title": "QA follow-up: minor items from PR #2080",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:independent"
-      ],
-      "created": "2026-12-22T12:27:29Z",
-      "updated": "2026-12-25T23:41:25Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 2079,
       "title": "Rashifal 2027 Hindi hub: native Hindi reader review of the life-area readings and quoted phrases",
       "ask": "",
@@ -369,22 +361,6 @@
       "updated": "2026-12-22T01:16:55Z",
       "blocked": false,
       "needs_evidence": false
-    },
-    {
-      "number": 2059,
-      "title": "Boundary PRs from the loop can never meet chief precondition 1: every loop-run QA round is qa:in-cycle by design (seen on #2054)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "needs-evidence",
-        "chief-guidance"
-      ],
-      "created": "2026-12-21T11:44:28Z",
-      "updated": "2026-12-25T06:35:55Z",
-      "blocked": false,
-      "needs_evidence": true
     },
     {
       "number": 2048,
@@ -1051,7 +1027,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-19T09:53:08Z",
-      "updated": "2026-12-25T19:04:24Z",
+      "updated": "2026-12-26T01:26:57Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -1286,7 +1262,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-25T23:42:21Z",
+      "updated": "2026-12-25T23:52:49Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2380,26 +2356,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-25T23:42:34Z",
+    "generated_at": "2026-12-26T01:28:28Z",
     "window_days": 28,
-    "open_now": 138,
+    "open_now": 137,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-28",
-        "opened": 6,
-        "closed": 13,
-        "net": -7,
-        "open_end": 160,
-        "opened_by": {
-          "loop": 6
-        },
-        "closed_by": {
-          "close-on-evidence": 7,
-          "main-red-report": 1,
-          "other": 5
-        }
-      },
       {
         "date": "2026-11-29",
         "opened": 8,
@@ -2775,6 +2736,20 @@
           "close-on-evidence": 20,
           "prioritise": 3
         }
+      },
+      {
+        "date": "2026-12-26",
+        "opened": 3,
+        "closed": 4,
+        "net": -1,
+        "open_end": 137,
+        "opened_by": {
+          "loop": 3
+        },
+        "closed_by": {
+          "close-on-evidence": 3,
+          "prioritise": 1
+        }
       }
     ],
     "merged_open": [],
@@ -2955,29 +2930,9 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1287,
-        "closed_at": "2026-11-28T15:53:37Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1290,
         "closed_at": "2026-12-02T04:58:38Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1296,
-        "closed_at": "2026-11-28T21:57:13Z",
-        "closer": "other"
-      },
-      {
-        "number": 1297,
-        "closed_at": "2026-11-28T18:18:42Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1298,
-        "closed_at": "2026-11-28T14:12:21Z",
-        "closer": "other"
       },
       {
         "number": 1299,
@@ -2987,21 +2942,6 @@
       {
         "number": 1303,
         "closed_at": "2026-12-02T04:58:46Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1324,
-        "closed_at": "2026-11-28T11:20:38Z",
-        "closer": "other"
-      },
-      {
-        "number": 1343,
-        "closed_at": "2026-11-28T13:17:42Z",
-        "closer": "other"
-      },
-      {
-        "number": 1346,
-        "closed_at": "2026-11-28T06:29:40Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3035,11 +2975,6 @@
         "closer": "other"
       },
       {
-        "number": 1427,
-        "closed_at": "2026-11-28T18:22:18Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1432,
         "closed_at": "2026-12-21T03:53:59Z",
         "closer": "owner"
@@ -3053,11 +2988,6 @@
         "number": 1448,
         "closed_at": "2026-12-21T03:54:01Z",
         "closer": "owner"
-      },
-      {
-        "number": 1464,
-        "closed_at": "2026-11-28T13:03:14Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 1469,
@@ -3105,19 +3035,9 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1559,
-        "closed_at": "2026-11-28T03:07:53Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1560,
         "closed_at": "2026-12-12T04:42:58Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1562,
-        "closed_at": "2026-11-28T03:10:22Z",
-        "closer": "other"
       },
       {
         "number": 1563,
@@ -3128,16 +3048,6 @@
         "number": 1570,
         "closed_at": "2026-12-02T19:26:06Z",
         "closer": "other"
-      },
-      {
-        "number": 1571,
-        "closed_at": "2026-11-28T06:36:26Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1572,
-        "closed_at": "2026-11-28T06:41:21Z",
-        "closer": "main-red-report"
       },
       {
         "number": 1575,
@@ -3655,6 +3565,11 @@
         "closer": "other"
       },
       {
+        "number": 2059,
+        "closed_at": "2026-12-26T01:26:33Z",
+        "closer": "prioritise"
+      },
+      {
         "number": 2069,
         "closed_at": "2026-12-25T12:29:40Z",
         "closer": "close-on-evidence"
@@ -3667,6 +3582,16 @@
       {
         "number": 2073,
         "closed_at": "2026-12-22T16:57:47Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2082,
+        "closed_at": "2026-12-26T00:05:00Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2085,
+        "closed_at": "2026-12-26T00:05:03Z",
         "closer": "close-on-evidence"
       },
       {
@@ -3733,6 +3658,11 @@
         "number": 2130,
         "closed_at": "2026-12-25T06:38:59Z",
         "closer": "prioritise"
+      },
+      {
+        "number": 2133,
+        "closed_at": "2026-12-26T00:34:08Z",
+        "closer": "close-on-evidence"
       },
       {
         "number": 2137,
@@ -3850,14 +3780,14 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 2,
+    "timelines_read": 4,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 109,
+          "merged": 110,
           "median_h": 0.9,
-          "p90_h": 3.6,
+          "p90_h": 3.8,
           "max_h": 23.2,
           "slowest": [
             {
@@ -3901,6 +3831,23 @@
               }
             },
             {
+              "number": 2200,
+              "title": "Hedge the unsourced month-name rule on 14 learn pages as this site's own reading (#2133)",
+              "author": "claude[bot]",
+              "merged_at": "2026-12-26T00:27:25Z",
+              "hours": 9.9,
+              "why": {
+                "reason": "9.4h waiting for gates to start; 4 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 9.4,
+                  "held": 0.6
+                },
+                "qa_fails": 0,
+                "pushes": 4
+              }
+            },
+            {
               "number": 2056,
               "title": "security: docs off in production, security headers, self-hosted htmx, name/place caps (#20",
               "author": "mahAnuj",
@@ -3936,31 +3883,12 @@
                 "qa_fails": 2,
                 "pushes": 6
               }
-            },
-            {
-              "number": 2060,
-              "title": "learn: link Rashifal 2027 from gochar-2026 and sade-sati now (owner ruling, refs #1979)",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-21T21:58:55Z",
-              "hours": 6.0,
-              "why": {
-                "reason": "4.8h waiting for a QA round; 1.0h QA passed, waiting for the merge",
-                "primary": "awaiting_qa",
-                "hours": {
-                  "no_gates": 0.0,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 4.8,
-                  "awaiting_merge": 1.0
-                },
-                "qa_fails": 0,
-                "pushes": 2
-              }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 2
+              "prs": 3
             },
             {
               "reason": "QA passed, waiting for the merge",
@@ -3969,17 +3897,13 @@
             {
               "reason": "gates red",
               "prs": 1
-            },
-            {
-              "reason": "waiting for a QA round",
-              "prs": 1
             }
           ]
         },
         "28d": {
-          "merged": 242,
+          "merged": 244,
           "median_h": 0.9,
-          "p90_h": 4.2,
+          "p90_h": 4.3,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4087,12 +4011,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-28",
-          "merged": 14,
-          "median_h": 0.7,
-          "max_h": 154.6
-        },
         {
           "date": "2026-11-29",
           "merged": 10,
@@ -4251,51 +4169,50 @@
         },
         {
           "date": "2026-12-25",
-          "merged": 26,
-          "median_h": 1.1,
+          "merged": 27,
+          "median_h": 0.9,
           "max_h": 12.1
+        },
+        {
+          "date": "2026-12-26",
+          "merged": 1,
+          "median_h": 9.9,
+          "max_h": 9.9
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 128.3,
+          "age_h": 130.0,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 64.0,
+          "age_h": 65.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 48.0,
+          "age_h": 49.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 10.6,
+          "age_h": 12.4,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2200,
-          "title": "Hedge the unsourced month-name rule on 14 learn pages as this site's own reading (#2133)",
-          "age_h": 9.2,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 2225,
-          "title": "Hindi hub: table-intro wording, meta names the six areas, re-point #1920 row, fix decision",
-          "age_h": 0.1,
+          "number": 2229,
+          "title": "Hedge the amanta month-name sentence on the Holi 2027 page (#2227)",
+          "age_h": 0.0,
           "waiting_on": "merge",
           "why": null
         }
