@@ -1,7 +1,7 @@
 # A green PR always has something that will ask for its round
 
 - **Date:** 2026-12-24
-- **PR / issue:** this PR; #657, #2127, #770
+- **PR / issue:** this PR; #657, #2127, #770, #2153
 
 ## Why, measured
 
@@ -22,6 +22,8 @@ Three ways a finished PR was left with nobody coming back for it:
   really a pull request: it aims at the PR.
 - The hourly `scripts/liveness.py` queues the missing independent round, one hour after the gates,
   once per head, under `qa-on-green`'s own marker. A held PR is left to chief.
+  The queue entry is written before the marker. If the marker POST fails, the next run finds the
+  entry for that (PR, head) in any state but `dropped` and posts only the marker (#2153).
 - The same hourly run re-runs the failed `PR gates` jobs once after a ruling. It uses
   `verify_test_floor.find_ruling`, so who may rule and how is decided in one place, and the gate
   still decides whether the drop passes.
