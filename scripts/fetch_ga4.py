@@ -142,9 +142,10 @@ window says how much of Direct is automated; only two say whether its GROWTH is.
 #1066 (city) and #1093 (email, token) fixed leaks into GA4's `page_location` by stripping
 those parameters client-side (`static/analytics.js` PII_PARAMS), and each issue's check is
 "does a `page_location` carrying the parameter still arrive". Nothing here could answer
-that. `--page-locations` asks three requests: (A) `pageLocation` x `eventCount` filtered to
+that. `--page-locations` asks four requests: (A) `pageLocation` x `eventCount` filtered to
 locations CONTAINING "?", with the TOTAL aggregation, (B) the unfiltered `eventCount`
-total as the denominator, and (C) the same filter as (A) split by `date` (#2179). Any one
+total as the denominator, (C) the same filter as (A) split by `date` (#2179), and (D) split by
+`eventName` (#2228). Any one
 failing fails the run, with no partial file: a silent zero would read as "no leak". These are EVENTS, not pageviews -- a page_view, a scroll and a
 cta_click on one URL are three.
 
@@ -171,6 +172,13 @@ row cap. The raw location goes through `fold_location` here too. `by_day_complet
 and `by_day_note` says "lower bound", when (C) was truncated, hid rows in (other) or returned
 a date outside the window; a day may then be undercounted. When (A) and (C) are both
 complete, summing a parameter over `by_day` equals `watch[p]["events"]`.
+
+`watch_events` (#2228) names WHICH GA4 EVENT carried each watched parameter: a fourth request,
+the (A) filter split by `eventName` x `pageLocation`, folded through `fold_location`, and per
+watched name the top 5 `{event, events}`. analytics.js sanitises what it sends, so a leak
+that survives it comes from an event GA4 sends itself (a history-change page_view, a scroll);
+the page_location alone cannot say which. Event names are GA4's own vocabulary, not a visitor's
+value. A failed request fails the run like the others.
 
 WIRED INTO CI: `agent-measure.yml` runs
 `--days 28 --page-locations > /tmp/ga4-page-locations.json` (wired in #1448; the export
@@ -1160,6 +1168,26 @@ def _by_day(rows: list[dict], start: str, end: str) -> tuple[list[dict], bool]:
     return list(days.values()), placed
 
 
+def _watch_events(rows: list[dict], top: int = 5) -> dict:
+    """Per watched parameter, the GA4 events whose location carried it (#2228).
+
+    `rows` are the (eventName x pageLocation) rows. The location goes through `fold_location`
+    and is counted by tuple membership, as in `_by_day`; only the event NAME and a count are
+    kept, so the raw location never leaves `fold_location`.
+    """
+    seen: dict[str, dict[str, int]] = {p: {} for p in PII_PARAMS}
+    for r in rows:
+        event = r["dimensionValues"][0]["value"]
+        _, names = fold_location(r["dimensionValues"][1]["value"])
+        events = int(float(r["metricValues"][0]["value"]))
+        for p in PII_PARAMS:
+            if p in names:
+                seen[p][event] = seen[p].get(event, 0) + events
+    return {p: [{"event": k, "events": v}
+                for k, v in sorted(by.items(), key=lambda kv: (-kv[1], kv[0]))[:top]]
+            for p, by in seen.items()}
+
+
 def location_headline(total: int, with_query: int | None, rows_events: int,
                       share: float | None, watch: dict, has_rows: bool,
                       lower_bound: tuple[str, ...] = ()) -> str:
@@ -1220,6 +1248,17 @@ def page_locations(args, start: str, end: str, bearer: str) -> int:
     daily_data = post(url, {
         "dateRanges": ranges,
         "dimensions": [{"name": "date"}, {"name": "pageLocation"}],
+        "metrics": [{"name": "eventCount"}],
+        "dimensionFilter": {"filter": {
+            "fieldName": "pageLocation",
+            "stringFilter": {"matchType": "CONTAINS", "value": "?"}}},
+        "orderBys": [{"metric": {"metricName": "eventCount"}, "desc": True}],
+        "limit": PAGE_LOCATION_LIMIT,
+    }, bearer)
+    # (D) The same filter split by event name (#2228): which GA4 event carried the parameter.
+    event_data = post(url, {
+        "dateRanges": ranges,
+        "dimensions": [{"name": "eventName"}, {"name": "pageLocation"}],
         "metrics": [{"name": "eventCount"}],
         "dimensionFilter": {"filter": {
             "fieldName": "pageLocation",
@@ -1303,6 +1342,7 @@ def page_locations(args, start: str, end: str, bearer: str) -> int:
                         "scored from its own deploy date" if by_day_complete else
                         "LOWER BOUND: the per-day request was truncated, hid rows in (other) "
                         "or returned a date outside the window; a day may be undercounted"),
+        "watch_events": _watch_events(event_data.get("rows") or []),
         "rows": shapes[:PAGE_LOCATION_ROWS_SHOWN],
         "rows_omitted": max(len(shapes) - PAGE_LOCATION_ROWS_SHOWN, 0),
         "coverage_note": "; ".join(parts),
