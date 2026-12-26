@@ -113,6 +113,7 @@
     {% block article_body %}{% endblock %}
   </article>
 
+  {% block article_extras %}
   {# FAQ section — accordion + JSON-LD FAQPage schema for Google rich
      results. Only renders if the registry includes FAQs. #}
   {% if article.faqs %}
@@ -277,6 +278,7 @@
     </div>
   </section>
   {% endif %}
+  {% endblock %}
 
 </main>
 

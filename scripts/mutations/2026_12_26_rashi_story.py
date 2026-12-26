@@ -2,8 +2,8 @@
 
 _ENGINE = "src/astro_ai/rashi_story.py"
 _WORDS = "src/astro_ai/rashi_story_text.py"
-_EN = "src/astro_ai/templates/learn/rashifal-2027.html"
-_HI = "src/astro_ai/templates/hi/rashifal-2027.html"
+_STORIES = "src/astro_ai/templates/_rashifal_year_stories.html"
+_GRID = "src/astro_ai/templates/_rashifal_year_head.html"
 
 MUTATIONS = [
     ("rashi story: a sentence may stand without a fact", _ENGINE,
@@ -45,14 +45,14 @@ MUTATIONS = [
     ("rashi story: the harshest classical line is printed", _WORDS,
      'SOFT = frozenset({("nodes", 8), ', "SOFT = frozenset({",
      "test_the_harshest_classical_lines_are_never_printed"),
-    ("rashi story: Taurus shows the story of Aries", _EN,
-     '{% include "rashi_story/2027/taurus.en.html" %}', '{% include "rashi_story/2027/aries.en.html" %}',
+    ("rashi story: every sign shows the story of Aries", _STORIES,
+     '"rashi_story/2027/" ~ slug ~ "."', '"rashi_story/2027/aries."',
      "test_each_sign_on_the_page_opens_with_its_own_story"),
-    ("rashi story: the Hindi page shows an English story", _HI,
-     '{% include "rashi_story/2027/leo.hi.html" %}', '{% include "rashi_story/2027/leo.en.html" %}',
+    ("rashi story: the Hindi page shows the English stories", _STORIES,
+     '~ "." ~ year_page.lang ~ ".html"', '~ ".en.html"',
      "test_each_sign_on_the_page_opens_with_its_own_story"),
-    ("rashi story: the Hindi sign grid leads to the table rows instead of the stories", _HI,
-     "'anchor': '-2027'", "'anchor': ''",
+    ("rashi story: the sign grid links ids that are not on the page", _GRID,
+     '<a href="#{{ slug }}"', '<a href="#{{ slug }}-story"',
      "test_the_hindi_page_takes_a_reader_to_their_own_story"),
     ("rashi story: an included file is edited by hand", "src/astro_ai/templates/rashi_story/2027/aries.en.html",
      "Expenses may rise", "Expenses may fall",
@@ -73,7 +73,7 @@ MUTATIONS = [
      'said.append(Sentence(_say("heart_good"', 'said.append(Sentence(_say("spends", {"span": ("3 June", "3 जून"), **_place(saturn_long)}), saturn_fact))\n'
      '            said.append(Sentence(_say("heart_good"',
      "test_the_topics_say_how_the_year_goes_and_leave_the_dates_to_the_list"),
-    ("rashi story: the older checks read a page that lost a story", "tests/rashi_story_strip.py",
-     "        assert n == 12, (n, rx.pattern)\n", "",
+    ("rashi story: a sign with no story file is shown without one", _STORIES,
+     '~ ".html" %}', '~ ".html" ignore missing %}',
      "test_the_strip_refuses_a_page_that_lost_a_story"),
 ]

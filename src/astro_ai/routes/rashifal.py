@@ -3,6 +3,7 @@
 Owns:
     GET /rashifal          the flip-card landing page (zero LLM traffic)
     GET /rashifal/2027     the year by Moon sign: twelve stored stories (no LLM)
+    GET /rashifal/2027/planets  its table and planet-by-planet readings (noindex)
     GET /rashifal/{rashi}  one rashi's daily reading, served both as the HTMX
                            card fragment and as the standalone SEO page
 
@@ -300,6 +301,16 @@ async def rashifal_2027(request: Request) -> HTMLResponse:
         "lang": _lang(request),
         "article": learn_registry.get_article(slug),
         "related": learn_registry.related_articles(slug),
+    })
+
+
+@router.get("/rashifal/2027/planets", response_class=HTMLResponse)
+async def rashifal_2027_planets(request: Request) -> HTMLResponse:
+    """The 2027 table and the planet-by-planet readings with their classical results: the long form behind the stories,
+    kept off the page people read (owner, 2026-12-26). noindex, and not in the sitemap."""
+    return templates.TemplateResponse(request, "rashifal_2027_planets.html", {
+        "lang": _lang(request),
+        "article": learn_registry.get_article("rashifal-2027"),
     })
 
 

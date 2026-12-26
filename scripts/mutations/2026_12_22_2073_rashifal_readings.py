@@ -7,7 +7,7 @@ are read by no article-dates gate, so these rows are the proof that tests/test_r
 rewritten tests/test_rashifal_2027_claims.py can fail on them. `data/` was absent when they were written: the clauses are
 checked against knowledge/vedic_reference.md section 2A-quater and the auditor's ruling, not against the book."""
 
-_T = "src/astro_ai/templates/learn/rashifal-2027.html"
+_T = "src/astro_ai/templates/rashifal_2027_planets.html"
 
 _OCCUPATION = "test_every_occupation_sentence_matches_the_oracle_and_the_typed_clause"
 _ASPECT = "test_every_aspect_sentence_targets_come_from_the_typed_table"
@@ -91,8 +91,8 @@ MUTATIONS = [
      _LINKS),
     ("#2073: the top note says there is nothing to report for some areas",
      _T,
-     "and the table is a first approximation. Each life area says",
-     "and the table is a first approximation, with nothing to report for some areas. Each life area says",
+     "and the table is a first approximation. Each area below says",
+     "and the table is a first approximation, with nothing to report for some areas. Each area below says",
      _EMPTY),
     ("#2073: Aries's Career Source note is left open",
      _T,

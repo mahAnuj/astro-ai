@@ -1,4 +1,4 @@
-"""#2073, Hindi slice: the plain readings under each area on /hi/rashifal/2027 render the SAME items as the English page,
+"""#2073, Hindi slice: the plain readings under each area on /hi/rashifal/2027/planets render the SAME items as the English page,
 in the astro-auditor's Hindi (ruling 2026-12-22), and say the same concepts.
 
 WHAT IS PROVED, AND BY WHAT. Four proofs, as the architect's plan names them.
@@ -75,7 +75,7 @@ _T_VERDICT = {"favourable": "अनुकूल", "unfavourable": "अनुक�
 _T_FIVE_DATES = ("25 जनवरी", "3 जून", "26 जून", "20 अक्टूबर", "26 नवंबर")
 _T_TOP_NOTE = (
     "यह चंद्र राशि के अनुसार एक सामान्य पठन है, व्यक्तिगत नहीं। यह शनि, गुरु, राहु और केतु को आपकी चंद्र राशि से भाव गिनकर "
-    "देखता है; असली पठन में आपकी जन्म कुंडली और आपकी दशा पहले आती है, और तालिका केवल पहला अनुमान है। हर जीवन क्षेत्र बताता है "
+    "देखता है; असली पठन में आपकी जन्म कुंडली और आपकी दशा पहले आती है, और तालिका केवल पहला अनुमान है। नीचे हर क्षेत्र बताता है "
     "कि शास्त्रीय ग्रंथ उसके भावों को किससे जोड़ते हैं, और उसके नीचे के स्रोत में ग्रंथ के शब्दों का हिंदी अनुवाद है। आपका अपना "
     "वर्ष, आपकी सहेजी हुई कुंडली के अनुसार, आपके 12 महीने के दृष्टिकोण में है।")
 _T_TOP_NOTE_LABEL = "इस पृष्ठ को कैसे पढ़ें"
@@ -435,7 +435,7 @@ def test_the_top_note_is_pinned_word_for_word_and_links_the_personal_year(client
     link = re.search(r'<a href="([^"]*)"[^>]*>12 महीने के दृष्टिकोण</a>', m.group(1))
     assert link and link.group(1) == "/?needs_chart=yearly", link
     # the note sits after the "find your Moon sign" box and before the table's h2
-    assert html.index(">आपकी चंद्र राशि</div>") < html.index(_T_TOP_NOTE_LABEL) < html.index("बारह चंद्र राशियाँ एक नज़र में")
+    assert html.index("पहले अपनी चंद्र राशि जानें") < html.index(_T_TOP_NOTE_LABEL) < html.index("बारह चंद्र राशियाँ एक नज़र में")
     assert "भविष्य" not in _T_TOP_NOTE and "होगा" not in _T_TOP_NOTE
 
 

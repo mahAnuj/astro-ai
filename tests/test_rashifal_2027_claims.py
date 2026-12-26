@@ -1,4 +1,4 @@
-"""#1920: /rashifal/2027 states only houses, verdicts and dates that the ephemeris and the
+"""#1920: /rashifal/2027/planets (the table and readings behind the stories on /rashifal/2027) states only houses, verdicts and dates that the ephemeris and the
 Gochara table give.
 
 The hub is outside every article-dates gate (`verify_learn_article_dates.py` gate 5 reads only
@@ -12,7 +12,7 @@ PROVENANCE. The table rows and the 12 sections in the template are the output of
     uv run python tests/test_rashifal_2027_claims.py
 
 run on 2026-12-16 (swisseph 2.10.03, `chart._sid_calc_ut`, Lahiri sidereal, IST), then pasted into
-`templates/learn/rashifal-2027.html`. Nothing was typed per cell. The tests below do not call the
+`templates/rashifal_2027_planets.html`. Nothing was typed per cell. The tests below do not call the
 emitter: each recomputes the house, the verdict and every change date from the ephemeris through
 `_ingresses`/`_house_from` and compares them with what the PAGE says after parsing it, so a defect
 in the emitter's wording or in a hand edit made later turns a test red. Three rows (Aries, Leo,
@@ -48,7 +48,6 @@ from pathlib import Path
 import swisseph as swe
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rashi_story_strip import strip_stories  # noqa: E402
 from test_gochar_2027_claims import (  # noqa: E402  helpers only, never test functions
     CAPRICORN, CANCER, IST, JUPITER_FAVOURABLE, PISCES, RAHU_FAVOURABLE, SATURN_FAVOURABLE, ZODIAC,
     _HARM_STEMS, _PROMISE_STEMS, _UNSOURCED_PHRASES, _article, _article_template, _house_from,
@@ -56,7 +55,8 @@ from test_gochar_2027_claims import (  # noqa: E402  helpers only, never test fu
 )
 
 SLUG = "rashifal-2027"
-PATH = "/rashifal/2027"   # its one address since 2026-12-26; /learn/rashifal-2027/ redirects here
+PATH = "/rashifal/2027"            # the stories; /learn/rashifal-2027/ redirects here since 2026-12-26
+DETAIL = "/rashifal/2027/planets"  # the table and the planet-by-planet readings this file checks
 GOCHAR = "gochar-2027-planetary-transits"
 SRC = Path(__file__).resolve().parent.parent / "src" / "astro_ai"
 
@@ -661,9 +661,9 @@ def _main() -> None:
 # --------------------------------------------------------------------------- page parsing
 
 def _html(client) -> str:
-    r = client.get(PATH)
+    r = client.get(DETAIL)
     assert r.status_code == 200, r.status_code
-    return strip_stories(r.text)
+    return r.text
 
 
 def _plain(fragment: str) -> str:
@@ -947,7 +947,7 @@ _SCOPE_PARA = (
 _TOP_NOTE = (
     "This is a general reading by Moon sign, not a personal one. It follows Saturn, Jupiter, Rahu and Ketu, counted "
     "as houses from your Moon sign; your birth chart and your dasha come first in a real reading, and the table is a "
-    "first approximation. Each life area says what the classical texts link with the houses it reads, and the "
+    "first approximation. Each area below says what the classical texts link with the houses it reads, and the "
     "Source note under it gives the text's own words. Your own year, read against your saved chart, is in your "
     "12-month outlook.")
 _AUDITOR_RULE_LINE = ("A second classical text's rule for transits: \"A planet occupying or aspecting a rasi in transit "
@@ -1000,14 +1000,14 @@ def _legacy_en_folds() -> dict[str, dict]:
 def _area_segment(page: str) -> str:
     """The hand-typed intro plus emitted key: from the life-area h2 to the per-sign h2."""
     a = page.index("<h2>Six life areas, read from the Moon sign</h2>")
-    return page[a: page.index("<h2", a + 10)]
+    return page[a: page.index("<h2>Rashifal 2027 for each Moon sign</h2>")]
 
 
 def _life_area_region(page: str) -> str:
-    """Everything the life-area work wrote: the intro and key, then the twelve sections. The page shows the sections first
-    since 2026-12-26 (the stories lead); they are joined here in the order the text was written in."""
+    """Everything the life-area work wrote: the intro and key, then the twelve sections to the next h2."""
+    a = page.index("<h2>Six life areas, read from the Moon sign</h2>")
     b = page.index("<h2>Rashifal 2027 for each Moon sign</h2>")
-    return _area_segment(page) + page[b: page.index("<h2", b + 10)]
+    return page[a: page.index("<h2", b + 10)]
 
 
 def _windows_of(when: str) -> list[tuple]:
@@ -1524,7 +1524,12 @@ _BANNED = (r"\blucky\b", r"\bluckiest\b", r"\bgems?\b", r"\bgemstones?\b", r"\br
 def test_wording_no_unsourced_phrase_superlative_or_harm_promise_stem(client):
     page = _page(client, SLUG)
     text = _text(page)
+    # The registry entry describes the stories page since 2026-12-26, and a story does have a money part (owner's ruling,
+    # docs/decisions/2026-12-26-joined-rashi-story.md), so that one phrase is taken out by its exact words, twice.
+    topics = "work, money, home and relationships"
     reg = _registry_text(SLUG)
+    assert reg.count(topics) == 2, reg.count(topics)
+    reg = reg.replace(topics, " ")
     for label, body in (("page", _strip_area_strings(text)), ("registry", reg)):
         for phrase in _UNSOURCED_PHRASES:
             assert phrase not in body, f"{label}: unsourced wording {phrase!r}"
@@ -1604,7 +1609,7 @@ def test_convention_and_links_and_registry_wiring(client):
     assert a.title.startswith("Rashifal 2027") and a.category == "Rashifal"
     assert len(a.seo_title) <= 60, len(a.seo_title)
     assert 100 <= len(a.seo_description) <= 160, len(a.seo_description)
-    assert "Lahiri" in a.seo_description
+    assert "Lahiri" in a.summary and "Moon sign" in a.seo_description
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg" and (SRC / "static" / "learn" / SLUG / "hero.svg").is_file()
     from astro_ai.learn_registry import ARTICLES
 
@@ -1612,6 +1617,9 @@ def test_convention_and_links_and_registry_wiring(client):
     assert GOCHAR in a.related and len(a.faqs) == 3
     assert a.llm_summary == "" and SLUG not in (SRC / "chart.py").read_text(encoding="utf-8")
     ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+    # the structured data belongs to the page people are sent to, not to this one, which is noindex
+    assert not {"Article", "FAQPage"} & {d.get("@type") for d in ld} and '<meta name="robots" content="noindex, follow">' in html
+    ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', client.get(PATH).text, re.S)]
     types = {d.get("@type") for d in ld}
     assert {"Article", "FAQPage"} <= types, types
     article = next(d for d in ld if d.get("@type") == "Article")

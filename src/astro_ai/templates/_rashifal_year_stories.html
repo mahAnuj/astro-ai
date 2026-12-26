@@ -1,0 +1,59 @@
+{# The 12 stories of a Rashifal YEAR page, one open at a time (owner, 2026-12-26: "we need better ux").
+
+   ALL TWELVE ARE IN THE HTML, for search engines and for a reader without scripts; there is no script here at all. The address
+   decides what shows: `/rashifal/2027#leo` opens Leo and puts the other eleven away, and the plain address lists the 12 signs with
+   the first line of each story. `:has()` does it, inside `@supports`, so a browser without it shows all twelve in full.
+   `:target` is only set by a real navigation: a link from another page to `#leo` needs hx-boost="false" (htmx swaps the page and
+   pushes the address, and the browser then has no target).
+
+   Each story is one included file, written by `scripts/build_rashi_story.py 2027` from astro_ai/rashi_story.py: never edit those
+   files by hand. Their own ids (`leo-2027`) still open the story too: the first Hindi links used them. #}
+<style>
+  article.speakable-body { padding-top: 1rem; }
+  .rashi-year-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); scroll-margin-top: 10rem; }
+  @media (min-width: 640px) { .rashi-year-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .rashi-sign { position: relative; scroll-margin-top: 4.5rem; border-bottom: 1px solid #DED4C2; padding: 0.9rem 0; }
+  .rashi-story { scroll-margin-top: 8rem; }
+  .rashi-sign h3 { margin: 0 0 0.25rem; }
+  .rashi-sign h3 a { color: inherit; text-decoration: none; }
+  .rashi-story > p { margin: 0 0 1rem; }
+  .rashi-story > details > summary::after, .rashi-year ~ details > summary::after { content: " +" / ""; color: #9E2B25; }
+  .rashi-story > details[open] > summary::after, .rashi-year ~ details[open] > summary::after { content: " \2212" / ""; }
+  @supports selector(:has(:target)) {
+    .rashi-sign:not(:target, :has(:target)) > .rashi-after,
+    .rashi-sign:not(:target, :has(:target)) > .rashi-story > :not(:first-child) { display: none; }
+    .rashi-sign:not(:target, :has(:target)) > .rashi-story > p { margin: 0; font-weight: 400; }
+    .rashi-sign:not(:target, :has(:target)) h3 a::after { content: ""; position: absolute; inset: 0; }
+    .rashi-sign:not(:target, :has(:target)) h3::after { content: "\203A" / ""; float: right; color: #9E2B25; }
+    .rashi-year:has(:target) > .rashi-sign:not(:target, :has(:target)) { display: none; }
+    {%- for slug in year_page.signs %}
+    body:has(#{{ slug }}:target, #{{ slug }}-2027:target) .rashi-year-grid a[href="#{{ slug }}"]{{ "," if not loop.last }}
+    {%- endfor %} { background: #FFFFFF; color: #9E2B25; }
+  }
+</style>
+<h2 class="sr-only">{{ year_page.stories }}</h2>
+<div class="rashi-year">
+{%- for slug, sa in year_page.signs.items() %}
+<section id="{{ slug }}" class="rashi-sign" aria-labelledby="{{ slug }}-name">
+<h3 id="{{ slug }}-name" class="font-marcellus text-2xl text-bhagya-ink"><a href="#{{ slug }}">{{ t(year_page.lang, 'rashi_name_' ~ slug) }}{% if sa %} <span class="text-sm text-bhagya-muted">{{ sa }} · <span lang="hi">{{ t('hi', 'rashi_name_' ~ slug) }}</span></span>{% endif %}</a></h3>
+{% include "rashi_story/2027/" ~ slug ~ "." ~ year_page.lang ~ ".html" %}
+<p class="rashi-after text-sm">
+  <a href="#signs" class="text-bhagya-sindoor underline underline-offset-2">{{ year_page.another }}</a> ·
+  <a href="{{ year_page.daily }}/{{ slug }}" class="text-bhagya-sindoor underline underline-offset-2">{{ year_page.today }}</a> ·
+  <a href="https://wa.me/?text={{ (year_page.h1 ~ ', ' ~ t(year_page.lang, 'rashi_name_' ~ slug) ~ ': ' ~ site_url ~ year_page.path ~ '#' ~ slug) | urlencode }}"
+     target="_blank" rel="noopener" data-share-method="whatsapp" data-share-content="rashifal"
+     class="text-emerald-800 underline underline-offset-2">{{ t(year_page.lang, 'rashifal_share_whatsapp') }}</a>
+</p>
+</section>
+{%- endfor %}
+</div>
+
+<details class="mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">{{ year_page.dates_title }}</summary>
+<ul class="list-disc pl-6 space-y-2">
+  {%- for line in year_page.dates %}
+  <li>{{ line }}</li>
+  {%- endfor %}
+</ul>
+<p>{{ year_page.reckoning }} <a href="{{ year_page.path }}/planets" class="text-bhagya-sindoor underline underline-offset-2">{{ year_page.planets }}</a></p>
+</details>

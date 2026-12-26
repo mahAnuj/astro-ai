@@ -13,6 +13,7 @@ _NAV = "src/astro_ai/templates/_nav.html"
 _CAMPAIGN = "src/astro_ai/templates/_campaign_rashifal_2027.html"
 _INDEX = "src/astro_ai/templates/index.html"
 _HEAD = "src/astro_ai/templates/_rashifal_year_head.html"
+_STORIES = "src/astro_ai/templates/_rashifal_year_stories.html"
 _EN = "src/astro_ai/templates/learn/rashifal-2027.html"
 _JS = "src/astro_ai/static/analytics.js"
 
@@ -80,8 +81,8 @@ MUTATIONS = [
      '    <div class="md:order-2">\n',
      '    {% if campaign_2027 %}{% include "_campaign_rashifal_2027.html" %}{% endif %}<div class="md:order-2">\n',
      "test_the_campaign_sits_under_the_form_and_loads_nothing"),
-    ("campaign: the Hindi signs open the table rows, not the stories", _CAMPAIGN,
-     """#{{ slug }}{{ '-2027' if lang == 'hi' }}\"""", '#{{ slug }}"', "test_the_campaign_opens_each_sign_on_its_own_story"),
+    ("campaign: a sign opens the page but not its story", _CAMPAIGN,
+     '{{ _year }}#{{ slug }}"', '{{ _year }}"', "test_the_campaign_opens_each_sign_on_its_own_story"),
     ("campaign: the Coming up row repeats it", _HOME,
      "if coming_up and not campaign_2027 and reading_today().year <= 2027:", "if coming_up and reading_today().year <= 2027:",
      "test_the_home_page_says_it_once_while_the_campaign_runs"),
@@ -91,9 +92,32 @@ MUTATIONS = [
     ("campaign: the year page left the count of tool links when it left /learn/", _JS,
      r"var CTA_PAGES = /^(\/learn\/|(\/hi)?\/rashifal\/20\d\d$)/;", r"var CTA_PAGES = /^\/learn\//;",
      "test_the_rashifal_year_page_still_counts_after_it_left_learn"),
-    ("rashifal page: a tile lands with the sign's heading hidden under the header", _HEAD,
-     ".rashi-story { scroll-margin-top: 8rem; }", ".rashi-story { scroll-margin-top: 0; }",
+    # ---- the stories first, one at a time --------------------------------------------------------
+    ("rashifal page: a tile lands with the sign's heading hidden under the header", _STORIES,
+     "scroll-margin-top: 4.5rem;", "scroll-margin-top: 0;",
      "test_a_story_opens_below_its_heading_and_its_paragraphs_do_not_run_together"),
-    ("rashifal page: a Hindi story's paragraphs run together", _HEAD,
-     ".rashi-story > p + p { margin-top: 1rem; }", "", "test_a_story_opens_below_its_heading_and_its_paragraphs_do_not_run_together"),
+    ("rashifal page: a story's paragraphs run together", _STORIES,
+     ".rashi-story > p { margin: 0 0 1rem; }", "",
+     "test_a_story_opens_below_its_heading_and_its_paragraphs_do_not_run_together"),
+    ("rashifal page: an introduction comes back above the signs", _HEAD,
+     "<h1 class", "<p>Rashifal is a reading by Moon sign, and this page is the 2027 sky counted for each of the twelve.</p><h1 class",
+     "test_the_signs_come_first_then_the_stories_then_the_detail"),
+    ("rashifal page: the other eleven stories stay open", _STORIES,
+     ".rashi-year:has(:target) > .rashi-sign:not(:target, :has(:target)) { display: none; }", "",
+     "test_one_story_shows_at_a_time_and_all_twelve_are_in_the_html"),
+    ("rashifal page: a browser without :has() hides the stories", _STORIES,
+     "  .rashi-sign h3 { margin: 0 0 0.25rem; }", "  .rashi-sign h3 { margin: 0 0 0.25rem; }\n  .rashi-after { display: none; }",
+     "test_one_story_shows_at_a_time_and_all_twelve_are_in_the_html"),
+    ("rashifal page: Saturn enters Aries a month late in the dates", _EN,
+     "'3 June: Saturn enters Aries.'", "'3 July: Saturn enters Aries.'",
+     "test_the_dates_in_the_fold_are_the_ephemeris_moves"),
+    ("rashifal page: the Hindi dates send Jupiter to Virgo in June", "src/astro_ai/templates/hi/rashifal-2027.html",
+     "'26 जून: गुरु फिर सिंह राशि में आता है।'", "'26 जून: गुरु कन्या राशि में आता है।'",
+     "test_the_dates_in_the_fold_are_the_ephemeris_moves"),
+    ("rashifal page: the positions page asks to be indexed beside the stories", "src/astro_ai/templates/rashifal_2027_planets.html",
+     "{% block meta_robots %}noindex, follow{% endblock %}", "",
+     "test_the_positions_and_sources_have_their_own_page_that_search_engines_skip"),
+    ("rashifal page: the Hindi positions page is not registered", _HINDI,
+     '@router.get("/hi/rashifal/2027/planets", response_class=HTMLResponse)', '@router.get("/hi/rashifal/2027/planets-x", response_class=HTMLResponse)',
+     "test_the_positions_and_sources_have_their_own_page_that_search_engines_skip"),
 ]

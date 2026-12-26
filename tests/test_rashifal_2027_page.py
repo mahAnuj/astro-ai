@@ -1,6 +1,6 @@
 """Rashifal 2027 is a Rashifal page with its own header menu and a home page campaign (owner, 2026-12-26).
 
-His words: "why not create a new page when hovering over rashifal in header as rashifal daily and rashifal 2027. I don't
+The owner's words: "why not create a new page when hovering over rashifal in header as rashifal daily and rashifal 2027. I don't
 think it should be a learn page", and "we should also show a campaign on home page to see 2027 rashifal".
 docs/decisions/2026-12-26-rashifal-2027-page.md. What the page SAYS is checked by the test_rashifal_2027_* files and by
 test_rashi_story.py; the redirects and the language tags by test_hindi_urls.py. This file checks where the page lives, how a
@@ -47,23 +47,83 @@ def _pin_deps(monkeypatch, y: int, m: int, d: int) -> None:
 
 
 # ---------------------------------------------------------------------------------------------- the page and its address
-@pytest.mark.parametrize("path,anchor", [(EN, "{}"), (HI, "{}-2027")])
-def test_the_signs_come_first_then_the_stories_then_the_detail(client, path, anchor):
+@pytest.mark.parametrize("path", [EN, HI])
+def test_the_signs_come_first_then_the_stories_then_the_detail(client, path):
+    """The owner, 2026-12-26: "the actual content is burried too low in the page"."""
     main = _main(_get(client, path))
-    grid = [main.index(f'href="#{anchor.format(s)}"') for s in SIGNS]
-    stories = [main.index(f'id="{s}-2027"') for s in SIGNS]
-    assert grid == sorted(grid) and stories == sorted(stories)
-    assert grid[-1] < stories[0] and stories[-1] < main.index("<table"), "grid, then stories, then the table"
-    for s in SIGNS:
-        assert main.count(f'id="{anchor.format(s)}"') == 1, s
+    grid = [main.index(f'href="#{s}"') for s in SIGNS]
+    stories = [main.index(f'<section id="{s}"') for s in SIGNS]
+    assert grid == sorted(grid) and stories == sorted(stories) and grid[-1] < stories[0] < stories[-1] < main.index("/planets")
+    # before the signs: the title, one line and nothing else
+    before = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", main[:grid[0]])).strip()
+    assert len(before) <= 80, before
+    # and nothing between them and the first story but the heading a screen reader needs
+    between = re.sub(r"<style>.*?</style>", "", main[main.index("</nav>"):stories[0]], flags=re.S)
+    assert len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", between)).strip()) <= 45, between
+    for gone in ("<table", "callout", "rashi-detail"):
+        assert gone not in main, gone
+
+
+@pytest.mark.parametrize("path", [EN, HI])
+def test_one_story_shows_at_a_time_and_all_twelve_are_in_the_html(client, path):
+    main = _main(_get(client, path))
+    assert "<script" not in main.split("</article>")[0], "the page chooses a story by its address, without a script"
+    css = re.search(r"@supports selector\(:has\(:target\)\) \{(.*?)\n  \}\n</style>", main, re.S).group(1)
+    closed = ".rashi-sign:not(:target, :has(:target))"
+    assert f".rashi-year:has(:target) > {closed} {{ display: none; }}" in css, "the other eleven step aside"
+    assert f"{closed} > .rashi-story > :not(:first-child) {{ display: none; }}" in css, "unpicked, a sign shows its first line"
+    outside = main.split("@supports")[0] + main.split("</style>", 1)[1]
+    assert "display: none" not in outside and not re.search(r"<(?:section|div|p|ul)\b[^>]*\shidden\b", outside), "without :has() every story is in full"
+    assert main.count('<div class="rashi-story ') == 12
+    for s in SIGNS:   # the picked sign is marked in the grid, also through the ids the first Hindi links used
+        assert f'body:has(#{s}:target, #{s}-2027:target) .rashi-year-grid a[href="#{s}"]' in css, s
 
 
 @pytest.mark.parametrize("path", [EN, HI])
 def test_a_story_opens_below_its_heading_and_its_paragraphs_do_not_run_together(client, path):
     """Seen on the live Hindi page on a phone: the tile hid the sign's name under the header, and two paragraphs had no gap."""
     main = _main(_get(client, path))
-    assert ".rashi-story { scroll-margin-top: 8rem; }" in main and ".rashi-story > p + p { margin-top: 1rem; }" in main
+    assert re.search(r"\.rashi-sign \{[^}]*scroll-margin-top: 4\.5rem;", main) and ".rashi-story { scroll-margin-top: 8rem; }" in main
+    assert ".rashi-story > p { margin: 0 0 1rem; }" in main
     assert len(re.findall(r'<div class="rashi-story [^"]*"[^>]*>\s*<p[^>]*>.*?</p>\s*<p>', main, re.S)) == 12
+
+
+@pytest.mark.parametrize("path,en", [(EN, True), (HI, False)])
+def test_the_dates_in_the_fold_are_the_ephemeris_moves(client, path, en):
+    from test_rashifal_2027_claims import ZODIAC, _oracle
+
+    from astro_ai.i18n import translate
+
+    months = {1: "जनवरी", 6: "जून", 10: "अक्टूबर", 11: "नवंबर"}
+    aries = _oracle("Aries")   # counted from Aries, house n is sign n
+    moves = sorted((when, planet, ZODIAC[house - 1]) for planet in ("Saturn", "Jupiter")
+                   for when, house in aries[planet] if when)
+    fold = re.search(r'<details class="mb-2">\s*<summary[^>]*>[^<]*2027[^<]*</summary>\s*<ul[^>]*>(.*?)</ul>',
+                     _main(_get(client, path)).split('id="pisces-2027"')[1], re.S)
+    lines = [re.sub(r"\s+", " ", x).strip() for x in re.findall(r"<li>(.*?)</li>", fold.group(1), re.S)]
+    assert len(moves) == 5 and len(lines) == 6
+    for (when, planet, sign), line in zip(moves, lines):
+        if en:
+            assert line.startswith(f"{when.day} {when:%B}: {planet} ") and re.search(rf"\b{sign}\b", line), (when, planet, sign, line)
+        else:
+            name = {"Saturn": "शनि", "Jupiter": "गुरु"}[planet]
+            assert line.startswith(f"{when.day} {months[when.month]}: ") and name in line, (when, planet, line)
+            assert translate("hi", f"rashi_name_{sign.lower()}") in line, (sign, line)
+    rahu, ketu = (ZODIAC[h - 1] for h in aries["nodes"])
+    want = (f"Rahu is in {rahu} and Ketu in {ketu}" if en else
+            f"राहु {translate('hi', 'rashi_name_' + rahu.lower())} राशि में और केतु {translate('hi', 'rashi_name_' + ketu.lower())} राशि में")
+    assert want in lines[-1], lines[-1]
+
+
+@pytest.mark.parametrize("path,other", [(EN, HI), (HI, EN)])
+def test_the_positions_and_sources_have_their_own_page_that_search_engines_skip(client, path, other):
+    assert f'href="{path}/planets"' in _main(_get(client, path))
+    html = _get(client, f"{path}/planets")
+    assert '<meta name="robots" content="noindex, follow">' in html
+    main = _main(html)
+    assert main.count("<table") == 1 and f'href="{path}"' in main and f'href="{other}/planets"' in main
+    assert 'class="rashi-story' not in main, "the stories stay on one page"
+    assert "/planets<" not in client.get("/sitemap.xml").text
 
 
 @pytest.mark.parametrize("path", [EN, HI])
@@ -242,14 +302,14 @@ def _home_on(client, monkeypatch, day: date, query: str = "") -> str:
     return _get(client, "/" + query)
 
 
-@pytest.mark.parametrize("query,page,suffix,heading", [
-    ("", EN, "", "Your 2027 Rashifal is here"), ("?lang=hi", HI, "-2027", "आपका राशिफल 2027 आ गया है")])
-def test_the_campaign_opens_each_sign_on_its_own_story(client, monkeypatch, query, page, suffix, heading):
+@pytest.mark.parametrize("query,page,heading", [
+    ("", EN, "Your 2027 Rashifal is here"), ("?lang=hi", HI, "आपका राशिफल 2027 आ गया है")])
+def test_the_campaign_opens_each_sign_on_its_own_story(client, monkeypatch, query, page, heading):
     html = _home_on(client, monkeypatch, date(2026, 12, 26), query)
     box = _campaign(html)
     assert box and heading in box
     links = re.findall(r'<a href="([^"]*)"', box)
-    assert links == [f"{page}#{s}{suffix}" for s in SIGNS] + [page]
+    assert links == [f"{page}#{s}" for s in SIGNS] + [page]
     assert len(re.findall(r"<a\b[^>]*\bdata-cta=", box)) == 13, "every tap on it is counted"
     target = _get(client, page)
     for link in links[:-1]:

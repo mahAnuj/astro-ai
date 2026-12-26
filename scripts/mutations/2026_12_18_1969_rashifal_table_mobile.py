@@ -5,8 +5,8 @@ the swipe cue, the sticky first column, its opaque background, the sticky Moon-s
 the 40rem min-width that overflowed the desktop article column. The z-10 and border-r rows insert
 after `bg-bhagya-cream`, so the sticky-and-opaque substring still matches and only the z-index/border test can catch them."""
 
-_EN = "src/astro_ai/templates/learn/rashifal-2027.html"
-_HI = "src/astro_ai/templates/hi/rashifal-2027.html"
+_EN = "src/astro_ai/templates/rashifal_2027_planets.html"
+_HI = "src/astro_ai/templates/hi/rashifal-2027-planets.html"
 
 _CUE = "test_the_swipe_cue_sits_directly_above_the_scroller_and_is_phone_only"
 _STICKY = "test_the_moon_sign_header_and_all_twelve_row_headers_are_sticky_and_opaque"

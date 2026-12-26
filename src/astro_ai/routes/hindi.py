@@ -86,6 +86,12 @@ async def hindi_rashifal_2027(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "hi/rashifal-2027.html", {"lang": _lang(request)})
 
 
+@router.get("/hi/rashifal/2027/planets", response_class=HTMLResponse)
+async def hindi_rashifal_2027_planets(request: Request) -> HTMLResponse:
+    _force_hindi(request)
+    return templates.TemplateResponse(request, "hi/rashifal-2027-planets.html", {"lang": _lang(request)})
+
+
 @router.get("/hi/rashifal/{rashi}", response_class=HTMLResponse)
 async def hindi_rashifal_single(request: Request, rashi: str) -> HTMLResponse:
     """Serves the 12 rashi pages. An unknown slug is NOT handled here —

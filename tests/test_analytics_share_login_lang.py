@@ -61,7 +61,7 @@ LANGS = {"en", "hi"}
 EXPECTED_CONTROLS = sorted([
     ("learn_article_base.html", "whatsapp", "learn"),
     ("rashifal_single.html", "whatsapp", "rashifal"),
-    ("_rashifal_year_head.html", "whatsapp", "rashifal"),
+    ("_rashifal_year_stories.html", "whatsapp", "rashifal"),
     ("_rashifal_card_content.html", "whatsapp", "rashifal"),
     ("result.html", "whatsapp", "kundli"),     # header icon
     ("result.html", "whatsapp", "kundli"),     # return-triggers button

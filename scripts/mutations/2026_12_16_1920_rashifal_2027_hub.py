@@ -5,7 +5,7 @@ verdict changed, a Sade Sati phase renamed to an unsourced name, a promise word 
 and names the test that must go red. The hub is read by no article-dates gate, so these rows are the
 proof that tests/test_rashifal_2027_claims.py can fail, not an assumption that it can."""
 
-_T = "src/astro_ai/templates/learn/rashifal-2027.html"
+_T = "src/astro_ai/templates/rashifal_2027_planets.html"
 _G = "src/astro_ai/templates/learn/gochar-2027-planetary-transits.html"
 _GRID = "src/astro_ai/templates/rashifal_grid.html"
 _R = "src/astro_ai/learn_registry.py"

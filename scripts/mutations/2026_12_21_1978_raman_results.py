@@ -7,7 +7,7 @@ source row itself) and names the test that must go red. The frames are read by n
 are the proof that tests/test_rashifal_2027_claims.py can fail on them. `data/` was absent when they were written:
 the quotes are checked against knowledge/vedic_reference.md section 2A-quater, not against the book."""
 
-_T = "src/astro_ai/templates/learn/rashifal-2027.html"
+_T = "src/astro_ai/templates/rashifal_2027_planets.html"
 _M = "src/astro_ai/knowledge/vedic_reference.md"
 
 _END = "It gives one result for the whole house, not one per area."
