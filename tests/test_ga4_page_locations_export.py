@@ -63,22 +63,25 @@ def _day_rows(rows, row_count=None, loss=None):
 
 
 class Fake:
-    """Answers the filtered pageLocation request, the dimensionless total and the date x
-    pageLocation request; records bodies."""
+    """Answers the filtered pageLocation request, the dimensionless total, the date x
+    pageLocation request and the eventName x pageLocation request; records bodies."""
 
-    def __init__(self, locations, total, fail_on=None, daily=None):
+    def __init__(self, locations, total, fail_on=None, daily=None, events=None):
         self.locations, self.total = locations, total
         self.daily = _day_rows([]) if daily is None else daily
+        self.events = _day_rows([]) if events is None else events
         self.fail_on = fail_on
         self.bodies = []
 
     def __call__(self, url, body, bearer):
         self.bodies.append(body)
         names = [d["name"] for d in body.get("dimensions", [])]
-        kind = "daily" if "date" in names else "loc" if names else "total"
+        kind = ("daily" if "date" in names else "event" if "eventName" in names
+                else "loc" if names else "total")
         if self.fail_on == kind:
             raise ga.ApiError(500, "boom")
-        return {"daily": self.daily, "loc": self.locations, "total": self.total}[kind]
+        return {"daily": self.daily, "event": self.events, "loc": self.locations,
+                "total": self.total}[kind]
 
 
 def run(monkeypatch, capsys, fake, *flags):
@@ -91,18 +94,19 @@ def run(monkeypatch, capsys, fake, *flags):
     return rc, json.loads(raw), raw
 
 
-def _go(monkeypatch, capsys, rows, total=1000, totals=None, daily=None, **kw):
+def _go(monkeypatch, capsys, rows, total=1000, totals=None, daily=None, events=None, **kw):
     t = sum(n for _, n in rows) if totals is None else totals
-    fake = Fake(_loc_rows(rows, totals=t, **kw), _total(total), daily=daily)
+    fake = Fake(_loc_rows(rows, totals=t, **kw), _total(total), daily=daily, events=events)
     return run(monkeypatch, capsys, fake, "--page-locations"), fake
 
 
 def test_two_requests_with_the_declared_dimension_metric_filter_and_window(monkeypatch, capsys):
-    """Requests (A) and (B) are unchanged by #2179; (C), the by_day request, is the next test.
-    The name stays so the test-floor gate sees no deletion."""
+    """Requests (A) and (B) are unchanged by #2179; (C), the by_day request, and (D), the
+    eventName request (#2228), have their own tests. The name stays so the test-floor gate
+    sees no deletion."""
     (rc, out, _), fake = _go(monkeypatch, capsys, [(f"{HOST}/panchang?city=Delhi", 5)])
-    assert rc == 0 and len(fake.bodies) == 3
-    loc, total, day = fake.bodies
+    assert rc == 0 and len(fake.bodies) == 4
+    loc, total, day, event = fake.bodies
     assert [d["name"] for d in loc["dimensions"]] == ["pageLocation"]
     assert [m["name"] for m in loc["metrics"]] == ["eventCount"]
     assert loc["dimensionFilter"] == {"filter": {
@@ -117,11 +121,12 @@ def test_two_requests_with_the_declared_dimension_metric_filter_and_window(monke
         assert b["dateRanges"] == [{"startDate": WIN[0], "endDate": WIN[1]}]
     assert out["mode"] == "page-locations" and out["window"] == list(WIN)
     assert out["dimensions"] == ["pageLocation"]
+    assert [d["name"] for d in event["dimensions"]] == ["eventName", "pageLocation"]
 
 
 def test_the_by_day_request_is_the_same_filter_with_the_date_added(monkeypatch, capsys):
     (_, _, _), fake = _go(monkeypatch, capsys, [(f"{HOST}/panchang?city=Delhi", 5)])
-    loc, _, day = fake.bodies
+    loc, _, day, _ = fake.bodies
     assert [d["name"] for d in day["dimensions"]] == ["date", "pageLocation"]
     for k in ("metrics", "dimensionFilter", "orderBys", "limit", "dateRanges"):
         assert day[k] == loc[k]
@@ -564,3 +569,46 @@ def test_by_day_prints_no_location_value_and_only_counts(monkeypatch, capsys):
         assert set(d) == {"date", "q", "city", "email", "token"}
         assert all(type(d[p]) is int for p in ga.PII_PARAMS)
     assert out["by_day"][4]["city"] == 4 and out["by_day"][4]["email"] == 4
+
+
+# --- #2228: watch_events, which GA4 event carried the parameter ---------------------------
+
+SENTINEL = "SENTINELQVALUE2228"
+
+
+def _event_rows(rows, **kw):
+    """rows: (eventName, page_location, events) -- the eventName x pageLocation request."""
+    out = {"rows": [{"dimensionValues": [{"value": e}, {"value": loc}],
+                     "metricValues": [{"value": str(n)}]} for e, loc, n in rows]}
+    out["rowCount"] = kw.get("row_count", len(rows))
+    return out
+
+
+def test_watch_events_name_the_event_per_watched_param(monkeypatch, capsys):
+    events = _event_rows([
+        ("page_view", f"{HOST}/ask?q={SENTINEL}", 2),
+        ("page_view", f"{HOST}/ask?q={SENTINEL}2&c=love", 1),
+        ("scroll", f"{HOST}/ask?q={SENTINEL}", 1),
+        ("page_view", f"{HOST}/ask?qq={SENTINEL}", 9),         # a name, not a substring
+        ("page_view", f"{HOST}/panchang?city={SENTINEL}", 4),
+        ("click", f"{HOST}/learn?utm=1", 7)])                  # nothing watched
+    (_, out, raw), fake = _go(monkeypatch, capsys, [(f"{HOST}/ask?q=x", 1)], events=events)
+    assert out["watch_events"]["q"] == [{"event": "page_view", "events": 3},
+                                        {"event": "scroll", "events": 1}]
+    assert out["watch_events"]["city"] == [{"event": "page_view", "events": 4}]
+    assert out["watch_events"]["email"] == [] and out["watch_events"]["token"] == []
+    assert SENTINEL not in raw and "shubhagya.com" not in raw
+
+
+def test_watch_events_keep_only_the_top_five_events_per_param(monkeypatch, capsys):
+    events = _event_rows([(f"ev{i}", f"{HOST}/ask?q=x", 10 - i) for i in range(7)])
+    (_, out, _), _ = _go(monkeypatch, capsys, [(f"{HOST}/ask?q=x", 1)], events=events)
+    assert [e["event"] for e in out["watch_events"]["q"]] == [f"ev{i}" for i in range(5)]
+
+
+def test_the_event_request_failing_is_fatal_with_no_partial_file(monkeypatch, capsys):
+    fake = Fake(_loc_rows([(f"{HOST}/p?city=X", 3)], totals=3), _total(10), fail_on="event",
+                events=_event_rows([("page_view", f"{HOST}/p?city=X", 3)]))
+    with pytest.raises(ga.ApiError):
+        run(monkeypatch, capsys, fake, "--page-locations")
+    assert capsys.readouterr().out == ""
