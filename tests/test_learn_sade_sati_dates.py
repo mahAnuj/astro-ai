@@ -244,3 +244,59 @@ def test_the_note_points_at_the_retrograde_paragraph_and_names_no_unsourced_phas
     art = _article(client)
     for d in ("3 June 2027", "20 October 2027", "23 February 2028"):
         assert d in art, d
+
+
+# ----------------------------------------------------------------------------- #2267 "which signs right now"
+
+NOW_H2 = "Which signs have Sade Sati right now?"
+DATES_ANCHOR = "sade-sati-dates-by-moon-sign"
+
+
+def _now_block(client) -> str:
+    """The #2267 answer: from its h2 to the next h2 (the body's first one, 'What is Sade Sati?')."""
+    art = _article(client)
+    i = art.index(f"<h2>{NOW_H2}</h2>")
+    return art[i: art.index("<h2", i + 4)]
+
+
+def test_the_now_h2_appears_once_after_the_tip_and_before_what_is_sade_sati(client):
+    art = _article(client)
+    assert art.count(f"<h2>{NOW_H2}</h2>") == 1
+    tip = art.index("Is Sade Sati active for YOU?")
+    now = art.index(f"<h2>{NOW_H2}</h2>")
+    what = art.index("<h2>What is Sade Sati?</h2>")
+    assert tip < now < what
+
+
+def test_the_now_block_names_exactly_the_signs_the_oracle_says_are_in_sade_sati(client, oracle):
+    block = _now_block(client)
+    want = [n for n in SIGNS if oracle[n][0] <= AS_OF]
+    assert want == ["Aries", "Aquarius", "Pisces"], want
+    named = [n for n in SIGNS if re.search(rf"\b{n}\b", block)]
+    # Saturn's own sign (Pisces) is also a Moon sign here, so the set equals the three under way.
+    assert sorted(named) == sorted(want), (named, want)
+
+
+def test_the_now_block_carries_the_oracle_dates_and_the_method(client, oracle):
+    block = _now_block(client)
+    for want in (fmt_long(oracle["Aries"][0]), fmt_long(oracle["Aquarius"][2]), fmt_long(AS_OF)):
+        assert want in block, want
+    for word in ("Swiss Ephemeris", "Lahiri", "IST", "Panchang", "12th", "2nd", "Saturn on"):
+        assert word in block, word
+
+
+def test_the_now_block_names_no_unsourced_phase(client):
+    block = _now_block(client)
+    assert not re.search(r"Rising|Peak|Setting|Arambha|Madhya|Uttara", block)
+
+
+def test_the_now_block_links_to_the_dates_table_and_the_checker(client):
+    block = _now_block(client)
+    assert f'href="#{DATES_ANCHOR}"' in block
+    assert 'href="/sade-sati-check"' in block
+    assert _article(client).count(f'id="{DATES_ANCHOR}"') == 1
+
+
+def test_the_now_block_promises_nothing(client):
+    block = _now_block(client)
+    assert not re.search(r"guarantee|always|wealth|health|death|money", block, re.I)

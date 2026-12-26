@@ -573,8 +573,13 @@ def _without_sade_sati_dates_table(html: str) -> str:
     cell, and the lead's Aries sentence, is recomputed from the ephemeris by
     tests/test_learn_sade_sati_dates.py, which is the stronger check. Everything else on the page,
     including the FAQs and the paragraphs around the section, is still scanned here.
+
+    #2267: the "Which signs have Sade Sati right now?" block near the top is stripped too. Its two
+    dates (29 March 2025, 23 February 2028) and its as-of date are recomputed from the ephemeris by
+    tests/test_learn_sade_sati_dates.py, the same oracle as the table.
     """
-    return re.sub(r"<h2>Sade Sati dates by Moon sign</h2>.*?(?=<h2>)", "", html, flags=re.S)
+    html = re.sub(r"<h2[^>]*>Sade Sati dates by Moon sign</h2>.*?(?=<h2>)", "", html, flags=re.S)
+    return re.sub(r"<h2>Which signs have Sade Sati right now\?</h2>.*?(?=<h2>)", "", html, flags=re.S)
 
 
 def test_every_dated_claim_on_the_page_and_registry_is_an_ephemeris_event(client):
