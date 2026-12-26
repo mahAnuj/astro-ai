@@ -189,7 +189,7 @@ MUTATIONS = [
      _FRAMES),
     ("#1978 hi: the Hindi JSON-LD dateModified lags the shared sitemap lastmod",
      _H,
-     '"dateModified": "2026-12-22"',
+     '"dateModified": "2026-12-26"',
      '"dateModified": "2026-12-20"',
      _DATE),
 ]
