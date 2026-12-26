@@ -1,0 +1,72 @@
+{# lastmod: 2026-12-26 #}
+{% extends "learn_article_base.html" %}
+
+{% block article_body %}
+
+{# dates: Sunday 14 November 2027 -- Drik Panchang, New Delhi, IST, read by astro-auditor 2026-12-26 (WebFetch summaries, not raw HTML).
+   Drik URLs as read 2026-12-26 (geoname-id=1261481 is New Delhi):
+     month page: https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027&geoname-id=1261481&month=11
+     day page, 14 Nov 2027: https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1261481&date=14/11/2027
+   Drik readings, recorded here as DATA and never printed on the page: "Kartika Purnima" and "Kartika, Shukla Purnima" on 14 Nov 2027
+   (Sunday); "sunrise 06:43" on 14 Nov 2027; "Purnima upto 08:55 AM" on 14 Nov 2027. Drik also carries its own labels "Dev Diwali" on the
+   Saturday and "Guru Nanak Jayanti" on the Sunday; the page repeats them once as Drik's labels and attaches nothing to either.
+   festival_registry kartika-purnima dates[2027] = 2027-11-14, rule "Kartika Shukla Purnima", observance_window "sunrise, Purnima
+   prevailing"; lunar_dates.shukla_tithi_date(2027, "Kartika", 15) == 2027-11-14.
+   Re-run, do not trust this line (chart._tithi_at, 0-based Shukla index: 13 Chaturdashi, 14 Purnima, 15 Pratipada), bisected, New Delhi:
+     index 13 -> 14 on Saturday 2027-11-13 at 09:55:47 IST (start);
+     index 14 -> 15 on Sunday 2027-11-14 at 08:55:55 IST (end);
+     sunrises Saturday / Sunday / Monday 06:41:33 / 06:42:20 / 06:43:07, tithi at those sunrises 13 / 14 / 15.
+   At Sunday's sunset the tithi is already Pratipada, which is why the registry window is sunrise and not pradosh.
+   NO clock time is printed. The page says "Saturday morning" and "Sunday morning", and the claims test pins those words with
+   inequalities (Saturday sunrise < start < 12:00 IST; Sunday sunrise < end < 12:00 IST). Exactly one sunrise lands inside the
+   Purnima in 2027, so no second day competes for the date and no school or reckoning fork is named. The #2133 sentence about the month
+   name under both counts is deliberately absent: it is derived, not in the books.
+   No digit date for the Saturday the Purnima begins on (strict article, scripts/verify_learn_article_dates.py). No year list.
+   Corpus lines in knowledge/vedic_reference.md: L2104-2112 (look at the sunrise to determine a tithi); L2143 (the fifteenth tithi, Purnima,
+   Shukla index 14); L2374-2389 (which day a tithi belongs to; a tithi can span two civil days). Purnima as a wedding tithi is CONTESTED
+   in the corpus, so the page says nothing about muhurat.
+   UNSOURCED, 0 hits in knowledge/*.md (11 files, word-bounded): Kartika Purnima, Dev Diwali, Dev Deepawali, Guru Nanak, deepdaan, snan, river, Pushkar, Varanasi, ghat. A zero proves the term is absent, not the concept; data/ was ABSENT on this runner, so every absence is against the 11 knowledge/*.md files only.
+   FORBIDDEN on this page, the registry entry and the registry festival copy (the name Tulsi Vivah stays once, as a link; no other tulsi word): Smarta,
+   Vaishnava, Padma, Hari Shayani, Prabodhini, Devutthana, yoganidra, Shesha, sleep or waking imagery, closes, forbidden, parana, fast,
+   vrat, abujha, Panchak, wedding season, first wedding, marriage season, shaligram, kanyadaan, mangalashtak, sugarcane, mandap, chunri,
+   amla, tamarind, pradosh, Chaturmas, Vishnu, Krishna, Bhishma, singhada, ber, Kartika Snan, Yogeshwara, Guru Pradosh, river, bath,
+   lamp, deepdaan, Varanasi, Pushkar, ghat, Sikh, vow, charity, Ganga, muhurat,
+   benefit or merit words, auspicious, inauspicious, any clock time, 2026, 2028. #}
+
+<div class="callout callout-insight">
+  <div class="callout-label">In short</div>
+  <p>Kartika Purnima 2027 is on <strong>Sunday, 14 November 2027 (Drik Panchang, New Delhi)</strong>, the Purnima (full moon) of Kartika&rsquo;s bright fortnight. This page gives the date, how it is reckoned, and which day the Purnima belongs to.</p>
+  <p>It gives no clock time and no window for any rite, because this site has no sourced window to give.</p>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-label">Sunrise in YOUR city</div>
+  <p>A tithi starts and ends at a clock time, and sunrise moves a little from city to city. <a href="/panchang">Open the Panchang</a> and use its <em>Change city</em> box to see sunrise and sunset for your city and any date you choose.</p>
+</div>
+
+<h2>The date, and where it comes from</h2>
+
+<p>Kartika Purnima is on <strong>Sunday, 14 November 2027 (Drik Panchang, New Delhi)</strong>, in IST. That is the date this site&rsquo;s festival calendar and its <a href="/festivals">festivals page</a> carry.</p>
+
+<p>Drik Panchang prints the day against Kartika, Shukla Purnima.</p>
+
+<p>The sunrise rule explained below gives the same Sunday.</p>
+
+<p>Drik Panchang also lists Dev Diwali on the Saturday and Guru Nanak Jayanti on the Sunday, under its own labels; this page says nothing of either beyond that.</p>
+
+<h2>How the date is reckoned</h2>
+
+<p>Purnima is the fifteenth tithi of the waxing, Shukla, fortnight, the day the Moon is opposite the Sun. A tithi is a period in which the difference between the longitudes of the Moon and the Sun changes by exactly 12 degrees.</p>
+
+<p>A tithi belongs to the day on which it is running at sunrise, and a tithi can span two civil days. By that rule the tithi at Saturday&rsquo;s sunrise is Chaturdashi, at Sunday&rsquo;s sunrise it is Purnima, and at Monday&rsquo;s sunrise it is Pratipada.</p>
+
+<p>This site&rsquo;s ephemeris reads the Purnima as beginning on Saturday morning and ending on Sunday morning. These times are computed here, not taken from Drik Panchang; another almanac may differ by a few minutes.</p>
+
+<p>So the Purnima began after Saturday&rsquo;s sunrise, was running at Sunday&rsquo;s, and had ended before Monday&rsquo;s; Sunday is the only day on which it is running at sunrise.</p>
+
+<div class="callout callout-classic">
+  <div class="callout-label">What this page does not give</div>
+  <p>It gives no clock time and no window for any rite, and it does not say what the day is good for or what keeping it achieves. It tells no story of the day, no custom, and no sourced statement of how the day is observed. This site has no sourced statement of any of these, and a time that differs by city is better read from a local panchang than from a general page. The date is Drik Panchang&rsquo;s for New Delhi. The Purnima start and end are this site&rsquo;s own computation, given in words, and the page carries 2027 only. For the other dates this site tracks, see the <a href="/festivals">festivals page</a>. For the Tulsi Vivah that falls earlier in the same fortnight, read <a href="/learn/tulsi-vivah-2027/">Tulsi Vivah 2027</a>.</p>
+</div>
+
+{% endblock %}

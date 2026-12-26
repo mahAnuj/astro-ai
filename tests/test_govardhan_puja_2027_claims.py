@@ -1217,7 +1217,7 @@ def test_gv_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert ARTICLES[-2].slug == "bhai-dooj-2027"  # slice 33; every pin below shifted by one again
     assert ARTICLES[-3] is a and ARTICLES[-4].slug == "narak-chaturdashi-2027" and ARTICLES[-5].slug == "dhanteras-2027"
     assert ARTICLES[-6].slug == "karva-chauth-2027" and ARTICLES[-7].slug == "sharad-purnima-2027"
-    assert len(ARTICLES) == 115
+    assert len(ARTICLES) == 116
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence (the page never repeats the card's
     # Drik-attributed note, its tithi sentence or its no-source lines, and none of the OLD copy survives anywhere).
     row = next(f for f in FESTIVALS if f.slug == "govardhan-puja")
