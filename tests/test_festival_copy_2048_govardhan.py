@@ -241,7 +241,6 @@ def test_the_json_fixture_agrees_with_the_registry():
     assert "the day after Diwali" not in row["note"]
 
 
-
 def test_the_expected_table_records_the_2132_ruling_as_a_closed_disagreement():
     """The ruling is recorded where the disagreement is, so the note cannot go back to calling it a pending product call."""
     note = json.loads(_EXPECTED_JSON.read_text(encoding="utf-8"))["festivals"][_SLUG]["note"]
