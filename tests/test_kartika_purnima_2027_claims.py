@@ -16,7 +16,7 @@ article_body. Order:
  2. callout-tip "Sunrise in YOUR city" (the Tulsi Vivah callout verbatim; links /panchang).
  3. H2 "The date, and where it comes from": "Kartika Purnima is on Sunday, 14 November 2027 (Drik Panchang, New Delhi)" (links
     /festivals); "Drik Panchang prints the day against Kartika, Shukla Purnima."; "The sunrise rule explained below gives the
-    same Sunday."; "Drik Panchang also lists Dev Diwali on Saturday 13 November and Guru Nanak Jayanti on Sunday 14 November,
+    same Sunday."; "Drik Panchang also lists Dev Diwali on the Saturday and Guru Nanak Jayanti on the Sunday,
     under its own labels; this page says nothing of either beyond that." (no year on those two, so the year counts below hold).
  4. H2 "How the date is reckoned": the Purnima is the fifteenth tithi of the waxing Shukla fortnight, the day the Moon is
     opposite the Sun, a tithi is the Moon-Sun longitude difference changing by exactly 12 degrees; "the tithi at Saturday's
@@ -249,7 +249,7 @@ def test_kp_the_registry_entry_hygiene():
     assert _day(_kp()) in a.summary and "Drik Panchang, New Delhi" in a.summary
     reg = _registry_text()
     assert not BANNED.search(reg), BANNED.search(reg).group(0)
-    assert set(re.findall(r"\b(\d{1,2}) November\b", reg)) <= {"13", "14"}  # Drik labels name the Saturday 13 November; only the Sunday carries a year
+    assert set(re.findall(r"\b(\d{1,2}) November\b", reg)) <= {"14"}  # the Saturday never gets a digit date (Gate 4 cannot corroborate a bare 13 November)
     assert not re.search(r"\d{1,2}:\d{2}", reg)
     assert set(re.findall(r"\b20\d\d\b", reg)) == {"2027"}
     # Distinct from every other article's FAQ answers.
@@ -364,8 +364,8 @@ def test_kp_only_this_date_and_only_2027_are_printed(client):
     template = _html.unescape(_visible_template())
     for body in (text, template, _registry_text()):
         assert not re.search(r"\b\d{1,2}(st|nd|rd|th)\b", body)
-        assert set(re.findall(r"\b(\d{1,2}) November\b", body)) <= {"13", "14"}  # the Saturday never gets a digit date
-    assert set(re.findall(r"\b(\d{1,2}) November\b", text)) == {"13", "14"}
+        assert set(re.findall(r"\b(\d{1,2}) November\b", body)) <= {"14"}  # the Saturday never gets a digit date
+    assert set(re.findall(r"\b(\d{1,2}) November\b", text)) == {"14"}
     assert text.count("14 November 2027") == 2
     assert set(re.findall(r"\b20\d\d\b", text)) == {"2027"}
 
