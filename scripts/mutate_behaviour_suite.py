@@ -32,6 +32,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 
 # #1555: -h/--help used to be ignored, so asking for usage started the ~55-minute sweep. This
 # module has no __main__ guard (importing it runs the sweep), so argv is the only way in and the
@@ -5372,6 +5373,35 @@ _TRIPWIRE_TESTS = ("tests/test_mutation_preflight.py", "tests/test_mutation_tabl
 # `_probe` used to discard it. Written by one worker thread (one control row), read after join.
 _CONTROL_RUN: dict = {}
 
+# Seconds the CURRENT row spent in the fall-through full-suite run (#2173), per worker thread:
+# `_probe` writes it, `_timed_row` reads it back on the same thread. Zero when the named test
+# caught the mutation on the fast path.
+_ROW = threading.local()
+
+
+def _timing_report(timing: dict, wall_s: float) -> list[str]:
+    """Lines for the end-of-sweep timing block (#2173). Pure and builtins-only so a test can lift it.
+
+    `timing` maps a row's index to (label, seconds, verdict, fall_s); index 0 is the CONTROL row.
+    The control is left out of the slowest list and reported on its own line, because its
+    full-suite run is a fixed cost every shard pays and would otherwise top every list.
+    """
+    try:
+        rows = [v for k, v in timing.items() if k != 0]
+        slowest = sorted(rows, key=lambda r: (-r[1], r[0]))[:10]
+        lines = ["slowest 10 rows"]
+        for label, secs, verdict, fall_s in slowest:
+            lines.append(f"{secs:7.1f}s  {label[:56]:<56}  {verdict}  "
+                         f"full suite: {'yes' if fall_s > 0 else 'no'}")
+        fell = [r[3] for r in rows if r[3] > 0]
+        lines.append(f"fall-through full-suite seconds: {sum(fell):.1f} over {len(fell)} rows")
+        control = timing.get(0)
+        lines.append(f"CONTROL full-suite seconds: {(control[3] if control else 0.0):.1f}")
+        lines.append(f"shard wall: {wall_s:.1f} s")
+        return lines
+    except Exception as exc:  # noqa: BLE001 -- a report must never change the sweep's exit code
+        return [f"timing report unavailable ({type(exc).__name__}: {exc})"]
+
 
 def _probe(sandbox, rel: str, target, test: str) -> tuple[bool, str]:
     """Run the suite against an already-mutated sandbox."""
@@ -5434,12 +5464,14 @@ def _probe(sandbox, rel: str, target, test: str) -> tuple[bool, str]:
     # excluded 10 of them were caught by NOTHING -- reported as "CAUGHT BY ANOTHER TEST" for
     # defects no behaviour test guarded. Those tests were fixed; this keeps it from recurring.
     # A row whose own named test lives in one of these files still runs it on the fast path.
+    _t_full = time.perf_counter()
     if test and test != "_control":
         result = _pytest(*[a for f in _TRIPWIRE_TESTS for a in ("--ignore", str(sandbox / f))])
     else:
         result = _pytest()
         if test == "_control":
             _CONTROL_RUN.update(stdout=result.stdout, stderr=result.stderr, rc=result.returncode)
+    _ROW.fall_s = time.perf_counter() - _t_full
     if result.returncode == 0:
         return False, "*** MISSED ***"
     if not _red(result):
@@ -5703,22 +5735,41 @@ if _shard:
 
 _work = [_CONTROL] + _rows
 _verdicts: dict[int, tuple[str, str]] = {}
+_timing: dict[int, tuple[str, float, str, float]] = {}
 
+
+def _timed_row(rel: str, old: str, new: str, test: str):
+    """`_run_in_sandbox` plus its wall seconds and the seconds of its full-suite run (#2173).
+
+    The wall time includes the sandbox build, so each worker's first row carries that cost too.
+    """
+    _ROW.fall_s = 0.0
+    t0 = time.perf_counter()
+    try:
+        result = _run_in_sandbox(rel, old, new, test)
+    finally:
+        elapsed = time.perf_counter() - t0
+    return result, elapsed, _ROW.fall_s
+
+
+_t_sweep = time.perf_counter()
 with concurrent.futures.ThreadPoolExecutor(max_workers=_WORKERS) as _pool:
     _futures = {
-        _pool.submit(_run_in_sandbox, rel, old, new, test): (i, label, test)
+        _pool.submit(_timed_row, rel, old, new, test): (i, label, test)
         for i, (label, rel, old, new, test) in enumerate(_work)
     }
     for _f in concurrent.futures.as_completed(_futures):
         i, label, test = _futures[_f]
         try:
-            _ok, verdict = _f.result()
+            (_ok, verdict), secs, fall_s = _f.result()
         except Exception as exc:  # noqa: BLE001
             # A worker that raised is NOT a caught mutation. Saying so keeps a
             # crashed sandbox from counting as coverage — the same reason the
             # control row exists.
             verdict = f"HARNESS ERROR ({type(exc).__name__}: {exc})"
+            secs = fall_s = 0.0
         _verdicts[i] = (label, verdict)
+        _timing[i] = (label, secs, verdict, fall_s)
 
 # Results come back out of order; report in table order so runs stay diffable.
 rows = []
@@ -5775,4 +5826,9 @@ if not control_ok:
     print("CONTROL FAILED — the sandbox reports CAUGHT for an edit that changes")
     print("nothing, so every verdict above is worthless. Fix the sandbox before")
     print("believing any number this printed.")
+# #2173: where the shard's minutes went. Every line is prefixed `  ~ ` because a verdict in it
+# reads "CAUGHT" or "MISSED", and nothing scanning the table above may mistake one for a row.
+print()
+for _line in _timing_report(_timing, time.perf_counter() - _t_sweep):
+    print(f"  ~ {_line}")
 sys.exit(0 if control_ok and caught == real else 1)
