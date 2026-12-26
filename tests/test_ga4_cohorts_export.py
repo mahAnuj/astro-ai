@@ -107,6 +107,7 @@ def test_headline_counts_only_cohorts_at_the_boundary_with_zero_engaged(monkeypa
     d = _ch(out)["Direct"]
     assert (d["zero_cohorts"], d["zero_cohort_sessions"]) == (2, 45)
     assert d["small_cohort_sessions"] == 31          # 19 + 12
+    assert d["small_cohort_engaged_sessions"] == 6   # 0 + 6; the 25/1 cohort is not small
     assert d["zero_engagement_share"] == round(45 / 101, 4)
     flags = {(r["browser"], r["country"]): r["zero_engagement"] for r in out["rows"]}
     assert flags == {("(not set)", "United States"): True, ("Chrome", "China"): True,
@@ -137,6 +138,7 @@ def test_every_channel_cohorts_add_up_to_its_sessions(monkeypatch, capsys):
     for name, c in _ch(out).items():
         assert (c["zero_cohort_sessions"] + big_other[name] + c["small_cohort_sessions"]
                 == c["sessions"])
+        assert c["small_cohort_engaged_sessions"] == 0   # both small cohorts are 0 engaged
     # Rates are recomputed from sums, never averaged over cohorts.
     assert _ch(out)["Direct"]["engaged_rate"] == round(20 / 88, 4)
     assert out["coverage_pct"] == 100 and out["total_sessions"] == 193
