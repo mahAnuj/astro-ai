@@ -67,7 +67,8 @@ def test_the_line_tells_the_model_to_lead_with_it_and_not_to_quote_it():
     it would read as a fortune-cookie and would name a planet, which the system
     prompt forbids."""
     block = llm._gochara_block(0, _tr(date(2026, 12, 20)))
-    assert "Make this the day's lead unless WHAT CHANGED says otherwise" in block
+    assert ("Lead with the day's quality, drawn from this, unless WHAT CHANGED "
+            "says otherwise") in block
     assert "never quote it and never name the planet or the house" in block
 
 

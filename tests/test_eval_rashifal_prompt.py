@@ -65,7 +65,7 @@ def test_every_check_has_a_self_test_case():
     """
     clean = erp._GOOD.replace("{body}", erp._BODY)
     names, _ = erp.check(clean, "Aries", "")
-    covered = {c for _label, _edits, expected, _moon in erp._SELF_TEST_CASES
+    covered = {c for _label, _edits, expected, *_ in erp._SELF_TEST_CASES
                for c in expected}
     missing = set(names) - covered
     assert not missing, f"checks with no self-test case: {sorted(missing)}"
@@ -118,7 +118,51 @@ def test_each_default_cases_rashi_actually_resolves(case):
 
 @pytest.mark.parametrize("case", erp.CORE_CASES, ids=lambda c: f"{c[0]}-{c[1]}")
 def test_each_default_case_names_why_it_is_in_the_default_run(case):
-    """The default run is three rashi-days and costs tokens, so each must earn
+    """The default run is four rashi-days and costs tokens, so each must earn
     its place with a stated reason rather than being a spread for its own sake."""
     _rashi, _day, _house, why = case
     assert why and len(why) > 10, case
+
+
+@pytest.mark.parametrize("case", erp.CORE_CASES, ids=lambda c: f"{c[0]}-{c[1]}")
+def test_each_default_cases_declared_moon_house_is_the_computed_one(case):
+    """A cell declared as 'Moon 11th' that is really a Moon-9th day tests
+    nothing, and nothing else in the file would notice. Offline: the transit is
+    computed, not generated."""
+    rashi, day, house, _why = case
+    idx, transit, _natal, _phrase = erp._context(rashi, day)
+    moon = next(e for e in erp.gochara_for_rashi(idx, transit) if e["planet"] == "Moon")
+    assert moon["house"] == house, case
+
+
+def test_the_no_money_cell_really_lands_on_the_no_money_shape():
+    """#2116: the cell exists to put the SHAPE against a gain day. If the
+    rotation moves, the cell would silently become one more ordinary day."""
+    rashi, day, house, _why = next(c for c in erp.CORE_CASES if c[0] == "Leo")
+    assert house in (3, 11)
+    assert "Do not mention money" in erp._shape_for(rashi, day)
+
+
+def test_money_in_the_english_body_is_flagged_only_on_a_no_money_shape():
+    """The shape text, not an index, arms the check; and the Hindi पैसा: line,
+    which every reading must carry, is never read by it."""
+    shape = erp.llm._RASHIFAL_SHAPES[1]
+    text = erp._GOOD.replace("{body}", erp._BODY)
+    assert erp.check(text, "Aries", "", shape)[0]["money mention"]
+    assert erp.check(text, "Aries", "", erp.llm._RASHIFAL_SHAPES[0])[0]["money mention"] == ""
+    neutral = erp._GOOD.replace("{body}", erp._BODY.replace(
+        "Money asks for a careful eye today, so hold the purchase you have been "
+        "circling", "Patience asks for a careful eye today, so hold the decision "
+        "you have been circling"))
+    assert "पैसा:" in neutral
+    assert erp.check(neutral, "Aries", "", shape)[0]["money mention"] == ""
+
+
+def test_a_harm_forecast_is_flagged_and_ordinary_words_are_not():
+    clean = erp._GOOD.replace("{body}", erp._BODY)
+    assert erp.check(clean, "Aries", "")[0]["harm warning"] == ""
+    for bad in ("Small slips can turn into bigger troubles", "An accident is possible"):
+        text = erp._GOOD.replace("{body}", erp._BODY + " " + bad)
+        assert erp.check(text, "Aries", "")[0]["harm warning"], bad
+    ok = erp._GOOD.replace("{body}", erp._BODY + " It does no harm to slip into old habits")
+    assert erp.check(ok, "Aries", "")[0]["harm warning"] == ""

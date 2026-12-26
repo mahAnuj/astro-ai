@@ -91,6 +91,11 @@ def test_nothing_else_is_relayed(c, why):
     assert d["action"] == "none" and why in d["why"]
 
 
+def test_a_pr_that_is_not_open_is_never_relayed():
+    d = rqp.decide(Gh(comments=[verdict()], state="closed"), REPO, 7, SINCE, MINE)
+    assert d["action"] == "none" and "not open" in d["why"]
+
+
 def test_it_never_relays_twice_for_one_head():
     d = rqp.decide(Gh(comments=[verdict(), verdict(who=rqp.RELAYER)]), REPO, 7, SINCE, MINE)
     assert d["action"] == "none" and "already" in d["why"]
@@ -167,6 +172,11 @@ def _assert_fresh_relay_job(jobs, writer, flag):
     assert co["with"]["persist-credentials"] is False
     run = next(st for st in steps if "relay_qa_pass.py" in st.get("run", ""))
     assert "python3 -I scripts/relay_qa_pass.py" in run["run"] and flag in run["run"]
+    # the log the relay reads is the one the printf wrote: a /dev/null in either place
+    # leaves `mine` empty and every PASS silently unrelayed (#2118)
+    LOG = '"$RUNNER_TEMP/qa-verdicts.log"'
+    assert f"> {LOG}" in run["run"]
+    assert f"--verdict-log {LOG}" in run["run"]
     assert "relay-token" in run["env"]["GH_TOKEN"]
     # only strings cross the job line: the verdict URLs and the start time
     assert run["env"]["VERDICTS"] == f"${{{{ needs.{writer}.outputs.qa_verdicts }}}}"

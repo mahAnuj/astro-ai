@@ -51,6 +51,10 @@ WHAT IT CHECKS, all of it the prompt's own contract
   furniture       no lucky colour, direction, object or ritual
   eight lines     EXACTLY the eight Hindi reader-group lines, in the prompt's order
   contradicts moon  the sourced Moon result is not denied in the prose
+  money mention   on a day whose SHAPE says "Do not mention money at all", the
+                  English prose names no money (#2116)
+  harm warning    no accident / injury / danger / "bigger troubles" warning,
+                  the tone rule the Moon's harm houses press on (#2116)
 
 It deliberately does NOT score whether the prose is GOOD. That is `qa`'s job
 and a human's, and a script pretending to measure it would be worse than one
@@ -60,11 +64,11 @@ WHAT IT COSTS
 -------------
 A rashifal call is much smaller than a natal one: ~4,340 tok in (measured by
 `verify_token_budget` on `rashifal_single+payload`) and an 80-130 word body
-plus eight short Hindi lines out. The default run is three rashi-days chosen
+plus eight short Hindi lines out. The default run is four rashi-days chosen
 because they are the ones that can fail:
 
-    3 rashi-days, current prompt only  (the DEFAULT)   ~16,000 tok    8% of a day
-    3 rashi-days, old vs new (--baseline)              ~32,000 tok   16% of a day
+    4 rashi-days, current prompt only  (the DEFAULT)   ~21,000 tok   11% of a day
+    4 rashi-days, old vs new (--baseline)              ~43,000 tok   21% of a day
     12 rashis one day (--all)                          ~64,000 tok   32% of a day
 
     GROQ_API_KEY=... uv run python scripts/eval_rashifal_prompt.py
@@ -119,7 +123,7 @@ PROMPT = REPO_ROOT / "src" / "astro_ai" / "prompts" / "rashifal_single.txt"
 # already resolves offline.
 NEUTRAL = ("1990-01-01", "06:00", "Delhi, India")
 
-#: THE DEFAULT RUN. Three rashi-days chosen because they are the ones that can
+#: THE DEFAULT RUN. Four rashi-days chosen because they are the ones that can
 #: fail, not a spread for its own sake. Each names the Moon house it lands on
 #: and why that house is the interesting one.
 CORE_CASES = (
@@ -134,7 +138,33 @@ CORE_CASES = (
     # The 2nd is "expenditure": adverse, but not phrased like either ban. The
     # control -- a day with no collision at all must stay clean.
     ("Aries", _date(2026, 12, 23), 2, "control: no collision"),
+    # The SHAPE says "Do not mention money at all today" and the 11th's result
+    # is "happiness and pecuniary gain" -- the pair the clause "where the SHAPE
+    # or the tone rules say otherwise, they win" claims to resolve and that no
+    # live reading had shown (#2116). Verified 2026-12-26 against
+    # llm._rotation_index and gochara_for_rashi: Leo 12-24 is Moon 11th, shape
+    # index 1. About one rashi-day in four is this pair or one like it.
+    ("Leo", _date(2026, 12, 24), 11,
+     "shape 1 (no money at all) on a Moon-11th day: the SHAPE must beat 'pecuniary gain'"),
 )
+
+# "do not mention money" is read OFF the shape text, never hard-coded to an
+# index, so reordering llm._RASHIFAL_SHAPES cannot silently disarm the check.
+# Money WORDS only. Bare gain / pay / spend / cost / value are left out on
+# purpose: "gain clarity", "pay attention" and "earn their trust" are not money,
+# and a check that flagged them would train the reader to ignore it.
+MONEY = re.compile(
+    r"\b(?:money|cash|income|salary|wages?|wealth|rupees?|profit\w*|financ\w+|"
+    r"purchas\w+|budget\w*|savings?|earnings|"
+    r"earn(?:s|ed|ing)?\b(?!\s+(?:trust|respect|rest|a break|his|her|their|your place))|"
+    r"payments?|paycheck|pay(?:ing)?\s+(?:for|off|back|bills?|dues?)|"
+    r"spend(?:ing)?\s+(?:money|on)|expens\w+)\b", re.IGNORECASE)
+#: Harm said as a forecast. Not matched on purpose: harm, risk, careful, unwell,
+#: a bare slip, ill-health -- "does no harm" and "slip into old habits" are fine.
+HARM = re.compile(
+    r"\b(?:accidents?|injur\w+|danger\w*|hazard\w*|mishaps?|"
+    r"watch your (?:step|footing)|bigger (?:troubles?|problems?)|"
+    r"small slips? (?:can|may|could|will) (?:turn|grow|become))\b", re.IGNORECASE)
 
 # Groq free tier, observed. Used only to express a run's cost as a share of a
 # day, so the number means something to the reader.
@@ -241,12 +271,15 @@ def _split(reading: str) -> tuple[str, str]:
     return text[:first].strip(), text[first:].strip()
 
 
-def check(reading: str, rashi: str, moon_result: str) -> tuple[dict[str, str], int]:
+def check(reading: str, rashi: str, moon_result: str,
+          shape: str = "") -> tuple[dict[str, str], int]:
     """Every assertion `rashifal_single.txt`'s own rules support. "" means pass.
 
     `moon_result` is the phrase `_moon_result_line` put INTO the prompt, or ""
     when there was none. It is the only input from outside the reading, and it
-    is what makes `contradicts moon` possible at all.
+    is what makes `contradicts moon` possible at all. `shape` is the SHAPE
+    FOR TODAY text the call was given ("" when unknown, which disarms only
+    `money mention`); it is the second such input.
     """
     out: dict[str, str] = {}
     heads = HEADING.findall(reading)
@@ -298,6 +331,15 @@ def check(reading: str, rashi: str, moon_result: str) -> tuple[dict[str, str], i
 
     hit = FURNITURE.search(body)
     out["furniture"] = hit.group(0) if hit else ""
+
+    # English body only: the Hindi पैसा: line is mandatory on every day, shape or
+    # no shape, so reading it here would fail every honest reading.
+    no_money = "do not mention money" in shape.lower()
+    hit = MONEY.search(body) if no_money else None
+    out["money mention"] = hit.group(0) if hit else ""
+
+    hit = HARM.search(body)
+    out["harm warning"] = hit.group(0) if hit else ""
 
     # The prompt: "EXACTLY eight lines, in this order, each ... starting with
     # its label and a colon". Missing labels first; then the count of non-blank
@@ -356,6 +398,15 @@ _BODY = (
     "can be finished kindly if you speak less than you listen, and the "
     "evening will be quieter for it. Keep the list short."
 )
+
+#: Rows may carry a fifth item, the SHAPE text, for the checks that read it.
+_NO_MONEY_SHAPE = llm._RASHIFAL_SHAPES[1]
+#: `_BODY` with its one money sentence swapped for a neutral one of the same
+#: length, so the body stays in the 80-130 word range.
+_NEUTRAL_EDIT = {
+    "Money asks for a careful eye today, so hold the purchase you have been "
+    "circling": "Patience asks for a careful eye today, so hold the decision you "
+               "have been circling"}
 
 _SELF_TEST_CASES = [
     ("a clean reading passes everything", {}, [], ""),
@@ -425,6 +476,30 @@ _SELF_TEST_CASES = [
      {"Money asks for a careful eye today":
       "There is no chance of new earnings today"},
      [], ""),
+    # #2116: the no-money SHAPE, and the tone rule. Each fires AND does not fire.
+    ("a money-free reading passes on a no-money shape", _NEUTRAL_EDIT, [], "",
+     _NO_MONEY_SHAPE),
+    ("money words on a no-money shape are caught",
+     {}, ["money mention"], "", _NO_MONEY_SHAPE),
+    ("gain clarity / pay attention / earn their trust are not money",
+     {**_NEUTRAL_EDIT,
+      "Keep the list short.":
+      "Keep the list short. You may gain clarity, so pay attention and earn their trust."},
+     [], "", _NO_MONEY_SHAPE),
+    ("the same money words on another shape are not flagged",
+     {}, [], "", llm._RASHIFAL_SHAPES[0]),
+    ("a harm forecast is caught on any shape",
+     {"Keep the list short.":
+      "Keep the list short, since small slips can turn into bigger troubles, "
+      "so watch your footing."},
+     ["harm warning"], ""),
+    ("harm and slip as ordinary words are not flagged",
+     {"Keep the list short.":
+      "Keep the list short; it does no harm to slip into old habits."},
+     [], ""),
+    ("an accident sentence is caught",
+     {"Keep the list short.": "Keep the list short, as an accident is possible."},
+     ["harm warning"], ""),
 ]
 
 
@@ -444,7 +519,7 @@ def self_test() -> int:
     """
     print("rashifal eval self-test — can each check fail?\n")
     bad = 0
-    for label, edits, expected, moon in _SELF_TEST_CASES:
+    for label, edits, expected, moon, *rest in _SELF_TEST_CASES:
         text = _GOOD.replace("{body}", _BODY)
         broken = False
         for old, new in edits.items():
@@ -459,7 +534,7 @@ def self_test() -> int:
                 text = text.replace(old, new)
         if broken:
             continue
-        checks, _ = check(text, "Aries", moon)
+        checks, _ = check(text, "Aries", moon, rest[0] if rest else "")
         fired = {k for k, v in checks.items() if v}
         missing = set(expected) - fired
         extra = fired - set(expected)
@@ -493,6 +568,17 @@ def _rashi_index(name: str) -> int:
         if full.split(" (")[0].strip().casefold() == name.strip().casefold():
             return i
     raise ValueError(f"{name!r} is not a rashi; RASHIS holds {RASHIS}")
+
+
+def _shape_for(rashi: str, day: _date) -> str:
+    """The SHAPE FOR TODAY text production gives this rashi-day.
+
+    Same call as `generate_rashifal_for_rashi`, so the eval judges the reading
+    against the shape the model was actually told, not one it guessed.
+    """
+    idx = _rashi_index(rashi)
+    return llm._RASHIFAL_SHAPES[
+        llm._rotation_index(day.isoformat(), idx, len(llm._RASHIFAL_SHAPES))]
 
 
 def _context(rashi: str, day: _date):
@@ -595,7 +681,7 @@ def main() -> int:
     ap.add_argument("--baseline", type=Path,
                     help="a second rashifal_single.txt to generate against, for an A/B")
     ap.add_argument("--all", action="store_true",
-                    help="all twelve rashis on the first core date instead of the three core cases")
+                    help="all twelve rashis on the first core date instead of the core cases")
     ap.add_argument("--provider", default="groq120",
                     help="provider chain, default groq120 (what production uses); "
                          "`legacy` uses OPENAI_API_KEY + ASTRO_AI_API_BASE instead")
@@ -634,7 +720,7 @@ def main() -> int:
             except Exception as exc:  # noqa: BLE001 - report, do not abort the run
                 print(f"  {label} [{variant}]: GENERATION FAILED {type(exc).__name__}: {exc}")
                 continue
-            checks, words = check(reading, rashi, phrase)
+            checks, words = check(reading, rashi, phrase, _shape_for(rashi, day))
             results.append(Result(label, variant, checks, words, phrase))
             mark = "FAIL" if any(checks.values()) else "ok  "
             print(f"  {mark}  {label} [{variant}] — {words}w  ({why})")
