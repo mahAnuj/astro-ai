@@ -256,12 +256,23 @@ def _holds(cond: str, ctx: dict[str, str]) -> bool:
     return eval(expr.replace("&&", " and ").replace("||", " or "), {"__builtins__": {}}, {})
 
 
-def _bash(script: str, cwd: Path, env: dict[str, str]) -> dict[str, str]:
+def _bash(script: str, cwd: Path, env: dict[str, str],
+          step_env: dict[str, str] | None = None) -> dict[str, str]:
+    """Run a step body under `bash -e`, as GitHub does.
+
+    `step_env` is the step's OWN `env:` block. It was not passed until
+    2026-12-23 and nothing noticed, because no step driven here had one; the
+    moment `Prompts changed?` grew a `PROMPT_SOURCES` list the helper ran it
+    with the variable unset and the step died on `set -u`. Taking it from the
+    YAML rather than restating it here keeps the test honest about what the
+    workflow actually sets.
+    """
     out = cwd / "gh_output"
     out.write_text("")
     script = re.sub(r"\$\{\{[^}]*\}\}", "", script)  # a dispatch has no pull_request payload
     subprocess.run(["bash", "-e", "-c", script], cwd=cwd, check=True, capture_output=True, text=True,
-                   env={"PATH": "/usr/bin:/bin", "GITHUB_OUTPUT": str(out), **env})
+                   env={"PATH": "/usr/bin:/bin", "GITHUB_OUTPUT": str(out),
+                        **(step_env or {}), **env})
     return dict(line.split("=", 1) for line in out.read_text().splitlines() if "=" in line)
 
 
@@ -300,7 +311,12 @@ def test_a_dispatched_run_evaluates_a_changed_prompt(tmp_path):
     assert _holds(prompts["if"], ctx), (
         f"`Prompts changed?` does not run on workflow_dispatch (if: {prompts['if']}), so a "
         "#322 rescue-net run of pr-gates skips the eval and reports green")
-    assert _bash(prompts["run"], repo, env).get("changed") == "true"
+    # The step's own `env:` AND the workflow-level one. PROMPT_SOURCES moved to
+    # workflow level on 2026-12-23 so `scope` and this step read one copy;
+    # taking both here means a future step with its own block still works.
+    wf_env = yaml.safe_load(WF.read_text())
+    step_env = {**(wf_env.get("env") or {}), **(prompts.get("env") or {})}
+    assert _bash(prompts["run"], repo, env, step_env).get("changed") == "true"
     for name in ("Install Claude Code and prompteval", "Capture the eval datasets at this commit",
                  "Evaluate the changed prompts"):
         assert _holds(_step(name)["if"], {"steps.prompts.outputs.changed": "true"}), name

@@ -64,8 +64,19 @@ def test_prioritise_does_its_own_work_and_cannot_background_a_sub_agent():
 
 
 def test_the_prompts_diff_lists_both_sides_of_a_rename():
-    """#1518: the last rename-blind diff in a workflow (pr-gates.yml's prompts check)."""
-    assert "git diff --name-only --no-renames origin/main...HEAD -- src/astro_ai/prompts/" in (WF / "pr-gates.yml").read_text()
+    """#1518: the last rename-blind diff in a workflow (pr-gates.yml's prompts check).
+
+    Asserts on `--no-renames`, which is what #1518 is about, and NOT on the
+    paths that follow it. It used to pin the whole command including
+    `-- src/astro_ai/prompts/`, so widening that check to the message builders
+    (2026-12-23) failed this test for a reason that has nothing to do with
+    renames. A test that breaks when something it does not test changes is
+    reporting the wrong thing.
+    """
+    text = (WF / "pr-gates.yml").read_text()
+    assert "git diff --name-only --no-renames origin/main...HEAD" in text, (
+        "the prompts diff follows renames again; #1518 is the last one that did"
+    )
 
 
 def _woke_snippet() -> str:
