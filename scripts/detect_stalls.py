@@ -397,6 +397,95 @@ def qa_fail_age(pr: int) -> float | None:
     return age_hours(sorted(events)[-1])
 
 
+#: Who applies `needs-human-review` for the loop. `agent-merge` labels with
+#: `github.token`, so the timeline names `github-actions[bot]`. A label an OWNER or
+#: any other account applied was a person's decision and carries its own reason.
+_HOLD_APPLIERS = frozenset({"claude[bot]", "claude", "github-actions[bot]", "github-actions"})
+
+#: A reason is written BEFORE the label (`agent-merge` comments, then `gh pr edit`),
+#: so it can predate the event by a few seconds; ten minutes is slack, not a window
+#: anyone relies on. Anything older belongs to an earlier application of the label.
+_REASON_SLACK = timedelta(minutes=10)
+
+
+def _label_application(pr: int) -> tuple[str, str] | None:
+    """`(actor, created_at)` of the NEWEST `labeled needs-human-review` event, or None.
+
+    RAISES RuntimeError when the timeline cannot be read, so "could not ask" is
+    never mistaken for "no event" (the asymmetry `_newest_verdict` keeps). The
+    newest, not the first: a label removed and re-applied is a new hold and needs
+    its own reason.
+    """
+    out = gh("api", f"repos/{REPO}/issues/{pr}/timeline", "--paginate", "--jq",
+             '.[] | select(.event=="labeled") | select(.label.name=="needs-human-review")'
+             ' | {a: .actor.login, t: .created_at}')
+    found: list[tuple[datetime, str, str]] = []
+    for line in out.splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        when = _utc(e.get("t")) if isinstance(e, dict) else None
+        if when is not None:
+            found.append((when, str(e.get("a") or ""), e["t"]))
+    if not found:
+        return None
+    _, actor, t = max(found)
+    return actor, t
+
+
+def _hold_reason_exists(pr: int, label_t: str) -> bool:
+    """Did a trusted account write a comment naming `needs-human-review` at or
+    just before the label was applied? RAISES RuntimeError on a failed read."""
+    applied = _utc(label_t)
+    if applied is None:
+        raise RuntimeError(f"unreadable label time {label_t!r}")
+    out = gh("api", f"repos/{REPO}/issues/{pr}/comments", "--paginate", "--jq",
+             '.[] | {u: .user.login, t: .created_at,'
+             ' m: (.body | contains("needs-human-review"))}')
+    owner = REPO.split("/")[0]
+    for line in out.splitlines():
+        try:
+            c = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(c, dict) or not c.get("m"):
+            continue
+        if c.get("u") not in _VERDICT_AUTHORS and c.get("u") != owner:
+            continue
+        when = _utc(c.get("t"))
+        if when is not None and when >= applied - _REASON_SLACK:
+            return True
+    return False
+
+
+def unexplained_hold(pr: int, hours: float) -> dict | None:
+    """A stall dict when the loop put `needs-human-review` on PR `pr` and no
+    comment says why, else None (#456). RAISES RuntimeError when either read fails.
+
+    A hold with no stated reason is a hold nobody can rule on: chief and the owner
+    see a label, not a cause. `agent-merge` always writes the reason first, so a
+    missing one means some other path applied the label. Only a LOOP-applied
+    label is judged; a person's is theirs to explain.
+    """
+    event = _label_application(pr)
+    if event is None or event[0] not in _HOLD_APPLIERS:
+        return None
+    held = age_hours(event[1])
+    if held < hours:
+        return None
+    if _hold_reason_exists(pr, event[1]):
+        return None
+    bpaths = boundary_paths(pr)
+    return dict(
+        kind="hold-without-reason", pr=pr, age_h=round(held, 1),
+        detail=(f"needs-human-review applied by {event[0]} {held:.0f}h ago with no "
+                f"comment saying why; the diff touches "
+                f"{', '.join(sorted(bpaths)) or 'paths that could not be read'}. "
+                f"Say which hold it is, or remove the label."),
+        boundary_paths=sorted(bpaths), checks={})
+
+
 def head_pushed_hours_ago(pr: int) -> float | None:
     """Hours since this PR's head commit. None if it cannot be read."""
     try:
@@ -559,6 +648,21 @@ def find_stalls(hours: float) -> list[dict]:
         m = re.match(r"^(?:issue|partial|fix)/(\d+)", pr["headRefName"] or "")
         issue = int(m.group(1)) if m else None
         labels = {l["name"] for l in pr["labels"]}
+        # A HOLD NOBODY EXPLAINED (#456). Additive, not an `elif` arm: the PR is also
+        # judged by the arms below and a hold-without-reason is a second finding about
+        # it, not instead of one. Could-not-ask is NEVER no-reason: a failed read says
+        # so and asserts nothing, or an API blip would report a missing reason on every
+        # held PR. Deliberately in neither OBLIGED_* set; the steward routes it.
+        if "needs-human-review" in labels:
+            try:
+                held = unexplained_hold(n, hours)
+            except RuntimeError as exc:
+                print(f"  (PR #{n}: could not read the hold's timeline or comments "
+                      f"({exc}) — not asserting a missing reason)")
+                held = None
+            if held:
+                held.update(issue=issue, labels=sorted(labels))
+                stalls.append(held)
         # Overtaken, not stalled (#1675). Before every arm so both `pr-conflicting`
         # arms are covered at one site; a note and not a kind for the reason given at
         # the closed-owner draft arm below (exit 1 runs the steward).
@@ -1145,7 +1249,7 @@ def main(argv: list[str]) -> int:
         # nothing is indistinguishable from one that did not run.
         print("PASS — no stall detected. Checked: drafts never readied, "
               "mergeable-but-open, PRs with no checks, missing QA verdicts, "
-              "dead trigger legs, and stalls no agent can clear.")
+              "dead trigger legs, holds with no stated reason, and stalls no agent can clear.")
         return 0
 
     for s in stalls:
