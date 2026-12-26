@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T19:45:00Z",
+  "generated_at": "2026-12-26T23:00:12Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 134,
@@ -59,7 +59,7 @@
         "qa"
       ],
       "created": "2026-12-26T19:43:43Z",
-      "updated": "2026-12-26T19:43:43Z",
+      "updated": "2026-12-26T22:45:14Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -74,7 +74,7 @@
         "chief-guidance"
       ],
       "created": "2026-12-26T15:36:06Z",
-      "updated": "2026-12-26T15:36:06Z",
+      "updated": "2026-12-26T22:45:22Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -105,10 +105,11 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "provenance:trusted"
       ],
       "created": "2026-12-26T11:00:03Z",
-      "updated": "2026-12-26T11:02:42Z",
+      "updated": "2026-12-26T22:59:05Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -162,7 +163,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-12-24T19:42:22Z",
-      "updated": "2026-12-26T03:03:25Z",
+      "updated": "2026-12-26T22:59:04Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -329,7 +330,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-26T19:44:14Z",
+      "updated": "2026-12-26T21:42:26Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -644,7 +645,7 @@
         "growth"
       ],
       "created": "2026-12-01T09:15:22Z",
-      "updated": "2026-12-26T07:50:43Z",
+      "updated": "2026-12-26T21:32:58Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2313,7 +2314,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-26T19:45:00Z",
+    "generated_at": "2026-12-26T23:00:12Z",
     "window_days": 28,
     "open_now": 134,
     "merged_open_hours": 24,
@@ -2715,7 +2716,7 @@
         "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
         "pr": 2197,
         "merged_at": "2026-12-25T16:08:57Z",
-        "hours": 27
+        "hours": 30
       }
     ],
     "closed_rows": [
@@ -3835,7 +3836,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 117,
+          "merged": 119,
           "median_h": 0.9,
           "p90_h": 3.0,
           "max_h": 23.2,
@@ -3949,7 +3950,7 @@
           ]
         },
         "28d": {
-          "merged": 258,
+          "merged": 260,
           "median_h": 0.8,
           "p90_h": 4.0,
           "max_h": 160.3,
@@ -4228,7 +4229,7 @@
         },
         {
           "date": "2026-12-26",
-          "merged": 27,
+          "merged": 31,
           "median_h": 0.6,
           "max_h": 9.9
         }
@@ -4237,13 +4238,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 148.3,
+          "age_h": 151.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "148.3h waiting for gates to start",
+            "reason": "151.6h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 148.3
+              "no_gates": 151.6
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4252,27 +4253,34 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 84.0,
+          "age_h": 87.3,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 68.0,
+          "age_h": 71.3,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 30.7,
+          "age_h": 33.9,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2276,
-          "title": "Kartika Purnima 2027 page: registry copy cites Drik, Article, claims tests (#2048 slice 37",
+          "number": 2282,
+          "title": "Give the Hindi Google sign-in button words that read properly",
+          "age_h": 0.3,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2283,
+          "title": "Repoint four fall-through mutation rows and print a row-seconds total (#2173, #2262)",
           "age_h": 0.1,
           "waiting_on": "merge",
           "why": null
