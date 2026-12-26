@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-26T19:45:42Z",
+ "generated_at": "2026-12-26T23:00:50Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-27",
  "today": {
-  "growth": 1,
-  "other": 0,
+  "growth": 5,
+  "other": 1,
   "exempt": 0,
-  "share": 1.0
+  "share": 0.833
  },
  "this_week": {
-  "growth": 62,
-  "other": 41,
+  "growth": 66,
+  "other": 42,
   "exempt": 0,
-  "share": 0.602
+  "share": 0.611
  },
  "this_month": {
-  "growth": 136,
-  "other": 165,
+  "growth": 138,
+  "other": 168,
   "exempt": 19,
-  "share": 0.452
+  "share": 0.451
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
   {
    "date": "2026-12-14",
@@ -116,30 +116,86 @@
   },
   {
    "date": "2026-12-27",
-   "growth": 1,
-   "other": 0,
+   "growth": 5,
+   "other": 1,
    "exempt": 0,
-   "share": 1.0
+   "share": 0.833
   }
  ],
  "cycles": [
+  {
+   "run": 52019297604,
+   "started": "2026-12-26T22:38:09Z",
+   "issue": 2173,
+   "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2283,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 52006247417,
+   "started": "2026-12-26T20:45:32Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2276,
+   "agents": {}
+  },
+  {
+   "run": 52003581783,
+   "started": "2026-12-26T20:22:47Z",
+   "issue": 1636,
+   "title": "seo: indexing \u2014 vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2279,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 52001530461,
+   "started": "2026-12-26T20:05:44Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2276,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 51999144509,
+   "started": "2026-12-26T19:45:17Z",
+   "issue": 1636,
+   "title": "seo: indexing \u2014 vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2279,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 51995114944,
    "started": "2026-12-26T19:11:31Z",
    "issue": 2048,
    "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2276,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51977625972,
@@ -592,63 +648,6 @@
    "outcome": "shipped",
    "pr": 2206,
    "agents": null
-  },
-  {
-   "run": 51807883252,
-   "started": "2026-12-25T15:34:10Z",
-   "issue": 2203,
-   "title": "Slice of #267: gochar-2026 page ranks for 'moon gochar 2026' and does not answer it",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2204,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 51805233356,
-   "started": "2026-12-25T15:12:58Z",
-   "issue": 2133,
-   "title": "QA follow-up: minor items from PR #2129",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2200,
-   "agents": null
-  },
-  {
-   "run": 51804505498,
-   "started": "2026-12-25T15:07:13Z",
-   "issue": 2173,
-   "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2197,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51799889619,
-   "started": "2026-12-25T14:29:47Z",
-   "issue": 2142,
-   "title": "QA follow-up: minor items from PR #2140",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2201,
-   "agents": null
-  },
-  {
-   "run": 51794737192,
-   "started": "2026-12-25T13:47:34Z",
-   "issue": 2133,
-   "title": "QA follow-up: minor items from PR #2129",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2200,
-   "agents": null
   }
  ],
  "goals": {
@@ -1043,16 +1042,16 @@
   "ga4_engaged_sessions_28d": 457,
   "ga4_organic_sessions_28d": 766,
   "objective_top5": 0,
-  "growth_share_today": 1.0,
-  "growth_share_week": 0.602,
-  "growth_share_month": 0.452
+  "growth_share_today": 0.833,
+  "growth_share_week": 0.611,
+  "growth_share_month": 0.451
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-27",
    "progress": 1.0,
-   "detail": "1 of 1 cycles on growth, target 60%",
+   "detail": "5 of 6 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1069,7 +1068,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.602,
+     "current": 0.611,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
