@@ -619,7 +619,7 @@ def test_nv_counted_words_are_printed_exactly_as_often_as_the_sentences_print_th
         assert template.count(word) == n, word
     # The two names of the neighbours are on S12 only and carry no date, link or detail.
     assert text.count("Dussehra") == 1 == S12.count("Dussehra") and text.count("Mahalaya") == 1 == S12.count("Mahalaya")
-    assert not re.search(r"\d", S12) and "<a" not in _template_nocomment().split("The days around it")[1].split("</p>")[0]
+    assert not re.search(r"\d", S12) and _template_nocomment().split("The days around it")[1].split("</p>")[0].count("<a ") == 1
     for name in ("Dussehra", "Mahalaya", "Ghatasthapana", "Durga", "Sharad"):
         assert name not in registry, name
     # The festival calendar Pratipada: "Pratipada at sunrise" is never written, with or without a Drik Panchang attached.
@@ -811,18 +811,20 @@ def test_nv_rendering_the_page_makes_no_llm_or_storage_call(client, monkeypatch)
 
 def test_nv_the_page_links_exactly_the_hub_and_the_panchang_and_nothing_electional(client):
     html = _article_element(_page(client))
-    assert set(re.findall(r'href="(/[^"]*)"', html)) == {"/festivals", "/panchang"}
+    assert set(re.findall(r'href="(/[^"]*)"', html)) == {"/festivals", "/panchang", "/learn/mahalaya-amavasya-2027/"}
     assert not [h for h in re.findall(r'href="([^"]*)"', html) if h.startswith("http")]
-    assert len(re.findall(r'href="/learn/', html)) == 0
+    assert re.findall(r'href="/learn/[^"]*"', html) == ['href="/learn/mahalaya-amavasya-2027/"']  # #1636
     # The links are the festivals page twice (S3, the closing callout) and the Panchang once (the tip).
     assert html.count('href="/festivals"') == 2 and html.count('href="/panchang"') == 1
-    assert 'href="/learn/' not in _template_nocomment()
-    low = html.lower()
+    assert re.findall(r'href="/learn/[^"]*"', _template_nocomment()) == ['href="/learn/mahalaya-amavasya-2027/"']
+    # #1636: the one link is Mahalaya Amavasya's own page, on its own name; the path is taken out before the scan.
+    low = html.lower().replace("/learn/mahalaya-amavasya-2027/", "")
     for word in ("vivah", "muhurat", "remed", "saturn", "jupiter", "manglik", "abujha", "griha", "wedding", "ganesh",
                  "diwali", "gochar", "dussehra-2027", "mahalaya-"):
         assert word not in low.replace("dussehra comes after it", ""), word
-    # Dussehra and Mahalaya are plain words: neither is a link, an anchor id or a path.
-    assert "<a" not in re.search(r"<p>Mahalaya.*?</p>", html, flags=re.S).group(0)
+    # Dussehra is a plain word (neither a link, an anchor id nor a path); Mahalaya Amavasya is linked once, on its name.
+    s12 = re.search(r"<p><a href=\"/learn/mahalaya-amavasya-2027/\">Mahalaya Amavasya</a> comes.*?</p>", html, flags=re.S).group(0)
+    assert s12.count("<a ") == 1 and "Dussehra</a>" not in s12
 
 
 def test_nv_the_diwali_page_links_here_once_on_dateless_words_and_the_edge_reaches_the_sitemap_and_index(client):
@@ -833,7 +835,7 @@ def test_nv_the_diwali_page_links_here_once_on_dateless_words_and_the_edge_reach
     assert not re.search(r"\d", _DW_HOST.replace("2027", "").replace("-", ""))
     low = _DW_HOST.lower()
     assert "because" not in low and "same" not in low and "month" not in low and "opens" not in low
-    assert src.startswith("{# lastmod: 2026-12-18 #}")
+    assert src.startswith("{# lastmod: 2026-12-26 #}")
     host = client.get("/learn/diwali-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
     r = client.get("/sitemap.xml")

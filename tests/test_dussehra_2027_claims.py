@@ -809,7 +809,7 @@ def test_ds_navratri_links_here_and_the_edge_reaches_the_sitemap_index_and_the_f
     host = client.get("/learn/navratri-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
     assert f'href="/learn/{SLUG}/"' not in (_TEMPLATES / "navratri-2027.html").read_text(encoding="utf-8")
-    assert (_TEMPLATES / "navratri-2027.html").read_text(encoding="utf-8").startswith("{# lastmod: 2026-12-25 #}")
+    assert (_TEMPLATES / "navratri-2027.html").read_text(encoding="utf-8").startswith("{# lastmod: 2026-12-26 #}")
     r = client.get("/sitemap.xml")
     assert r.status_code == 200 and r.text.count(f"/learn/{SLUG}/</loc>") == 1
     idx = client.get("/learn/")
