@@ -214,6 +214,16 @@ def test_both_spellings_of_the_two_qa_identities_are_accepted(monkeypatch, user)
     assert round(detect_stalls.qa_fail_age(675)) == 2
 
 
+@pytest.mark.parametrize("user, expected", [
+    ("shubhagya-publisher[bot]", HEAD_SHA),     # REST spelling of the relayed PASS
+    ("shubhagya-publisher", HEAD_SHA),          # `gh pr view --json` spelling
+    ("shubhagya-publisher-x", None),            # a look-alike is not the App
+])
+def test_the_relayed_publisher_pass_is_read_as_a_verdict(monkeypatch, user, expected):
+    World(comments=[_comment(2, "PASS", HEAD_SHA, user=user)]).install(monkeypatch)
+    assert detect_stalls.verdict_sha(675) == expected
+
+
 def test_only_the_first_line_of_a_comment_counts(monkeypatch):
     """A verdict QUOTED in the body of another comment is not a verdict."""
     body = f"re-running.\nQA: FAIL — verified at `{HEAD_SHA}`"
