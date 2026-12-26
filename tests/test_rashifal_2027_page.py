@@ -377,6 +377,22 @@ def test_the_campaign_opens_each_sign_on_its_own_story(client, monkeypatch, quer
         assert target.count(f'id="{link.split("#")[1]}"') == 1, link
 
 
+@pytest.mark.parametrize("query,page,words", [
+    ("", EN, "Your 2027 Rashifal is here"), ("?lang=hi", HI, "आपका राशिफल 2027 आ गया है")])
+def test_a_laptop_gets_one_line_at_the_top_that_moves_nothing(client, monkeypatch, query, page, words):
+    html = _home_on(client, monkeypatch, date(2027, 1, 31), query)
+    line = re.search(r'<p class="campaign-line .*?</p>', html, re.S).group(0)
+    assert words in line and re.findall(r'<a href="([^"]*)" data-cta="rashifal-2027"', line) == [page]
+    # it lies over the hero's empty top padding (80px from 1024px): out of the flow, so the form does not move
+    css = re.search(r"\.campaign-line \{ display: none; \}\s*@media \(min-width: 1024px\) \{ (.*?) \}\n", html).group(1)
+    assert css == ".campaign-line { display: block; position: absolute; top: 0; left: 0; right: 0; }"
+    hero = html[html.index("<!-- HERO"):html.index(line)]
+    assert re.search(r'<section class="relative [^"]*overflow-hidden', hero) and "<form" not in hero
+    grid = re.search(r'<div class="([^"]*lg:grid-cols-\[1fr_430px\][^"]*)"', html[html.index(line):]).group(1)
+    assert "lg:py-20" in grid.split(), "the padding the line lies in"
+    assert "campaign-line" not in _home_on(client, monkeypatch, date(2027, 2, 1), query), "it ends with the campaign"
+
+
 def test_the_campaign_sits_under_the_form_and_loads_nothing(client, monkeypatch):
     """The form's button is the page's main action and ends 44px above a phone's fold (#195): nothing goes above it."""
     html = _home_on(client, monkeypatch, date(2026, 12, 26))

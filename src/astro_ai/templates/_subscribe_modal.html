@@ -4,6 +4,8 @@
      - Show on the 3rd visit (per localStorage counter)
      - Show again on the 6th visit if dismissed once
      - Never show after 2 dismissals (or after a successful subscribe)
+     - On a page of stories (the Rashifal year pages) visits do not count: it waits
+       until the reader has reached the end of an open story, and asks there once
 
    Posts to /subscribe with email + current lang. On success, swaps to a
    thank-you state for ~3 seconds before closing.
@@ -292,6 +294,17 @@
       if (e.target === backdrop) dismiss();
     });
 
+    // Escape closes it, like "Close" and "Maybe later" do. One listener at a time: this
+    // script runs again on every htmx-boosted navigation, and a listener left behind would
+    // count a second dismissal for a box that is no longer on the page.
+    function onEscape(e) {
+      if (e.key !== 'Escape' || e.defaultPrevented || backdrop.classList.contains('hidden')) return;
+      dismiss();
+    }
+    if (window.bhagyaSubscribeEscape) document.removeEventListener('keydown', window.bhagyaSubscribeEscape);
+    window.bhagyaSubscribeEscape = onEscape;
+    document.addEventListener('keydown', onEscape);
+
     // When the signed-in user opens the modal (e.g. via "Edit preferences"),
     // prefill their email + trigger the lookup so their existing rashi /
     // lang / city load immediately without them having to retype.
@@ -348,6 +361,27 @@
         });
     });
 
+    // The page's address says which story is open (/rashifal/2027#leo). Once a second, look
+    // whether its last line has come onto the screen, and whether it has been open long enough
+    // to have been read and not only scrolled past. Then ask, once. A visitor who has ever
+    // closed the box is not asked here at all.
+    var STORY_READ_MS = 20000;
+    function askAfterStory(stories) {
+      if (parseInt(localStorage.getItem(DISMISSED_KEY) || '0', 10) > 0) return;
+      var open = null, since = 0;
+      var timer = setInterval(function() {
+        if (!document.contains(stories) || !backdrop.classList.contains('hidden')) { clearInterval(timer); return; }
+        var target = document.getElementById(window.location.hash.slice(1));
+        var story = target && stories.contains(target) ? target.closest('.rashi-sign') : null;
+        if (story !== open) { open = story; since = Date.now(); }
+        if (!story || Date.now() - since < STORY_READ_MS) return;
+        var end = story.querySelector('.rashi-after');
+        if (!end || end.getBoundingClientRect().top > window.innerHeight) return;
+        clearInterval(timer);
+        show();
+      }, 1000);
+    }
+
     // Auto-show gate — fires only for users who have shown intent (visited
     // /rashifal, generated a Kundli, used a tool). First-time visitors who
     // only land on the homepage / learn hub don't see the pop-up, which
@@ -362,6 +396,11 @@
     if (_alreadySubscribedServerSide) return;
     try {
       if (localStorage.getItem(DONE_KEY) === '1') return;
+      // A page of stories (owner, 2026-12-26): the box used to cover the sign picker there.
+      // It waits for the end of a story instead, and the load is not counted as a visit, so
+      // the timing on every other page stays as it is.
+      var stories = document.querySelector('[data-subscribe-after-story]');
+      if (stories) { askAfterStory(stories); return; }
       if (localStorage.getItem(INTENT_KEY) !== '1') return;   // intent gate
       // #309: a load of a calculator page with its form still empty must not be
       // covered either. The visitor has not been served yet and the form is the
