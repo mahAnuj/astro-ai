@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T23:50:26Z",
+ "generated_at": "2026-12-26T01:35:33Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -334,19 +334,14 @@
     "run": 46356903707,
     "at": "2026-11-30T05:01:48Z",
     "sha": "eef63b5"
-   },
-   {
-    "run": 45635418554,
-    "at": "2026-11-25T14:33:49Z",
-    "sha": "dc393ae"
    }
   ],
   "ops_findings": [
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: duplicate rate 1.8% -> 3.1%; comments per PR 3.87 -> 6.38",
-    "detail": "1223 loop comments in the last 7d against 455 the window before; busiest threads #2048 (36), #2113 (27), #1978 (26). 26 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: duplicate rate 1.7% -> 3.1%; comments per PR 3.72 -> 6.45",
+    "detail": "1242 loop comments in the last 7d against 469 the window before; busiest threads #2048 (36), #2113 (27), #1978 (26). 26 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -451,10 +446,10 @@
   },
   {
    "number": 1017,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-26",
-   "at": "2026-12-09T05:52:56Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1017#issuecomment-7541854798"
+   "verdict": "MISS",
+   "headline": "MISS on the primary page, MET on the secondary page",
+   "at": "2026-12-26T01:24:51Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1017#issuecomment-8081249606"
   },
   {
    "number": 1065,
@@ -493,10 +488,10 @@
   },
   {
    "number": 1070,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-25; blocked on a file nothing writes",
-   "at": "2026-11-27T03:54:26Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1070#issuecomment-7209365056"
+   "verdict": "PARTIAL",
+   "headline": "PARTIAL",
+   "at": "2026-12-26T01:26:01Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1070#issuecomment-8081273853"
   },
   {
    "number": 1071,
@@ -640,10 +635,10 @@
   },
   {
    "number": 1430,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2026-12-25",
-   "at": "2026-12-09T05:52:55Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1430#issuecomment-7541854449"
+   "verdict": "INCONCLUSIVE",
+   "headline": "INCONCLUSIVE by the issue's own rule",
+   "at": "2026-12-26T01:26:00Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1430#issuecomment-8081273567"
   },
   {
    "number": 1432,
@@ -766,10 +761,10 @@
   },
   {
    "number": 1771,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2027-01-09",
-   "at": "2026-12-10T04:39:31Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1771#issuecomment-7575236657"
+   "verdict": "MISS",
+   "headline": "MISS",
+   "at": "2026-12-26T01:24:52Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1771#issuecomment-8081249904"
   },
   {
    "number": 1861,
@@ -840,16 +835,23 @@
    "headline": "pending \u2014 scoreable from 2027-01-24",
    "at": "2026-12-25T01:33:04Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/2163#issuecomment-8052256763"
+  },
+  {
+   "number": 2179,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2026-12-26T01:24:53Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/2179#issuecomment-8081250202"
   }
  ],
  "outcome_counts": {
-  "MET": 21,
+  "MET": 22,
   "OTHER": 4,
-  "PARTIAL": 5,
-  "PENDING": 19,
-  "MISS": 13,
+  "PARTIAL": 6,
+  "PENDING": 15,
+  "MISS": 15,
   "HIT": 2,
-  "INCONCLUSIVE": 2,
+  "INCONCLUSIVE": 3,
   "MET_QUALIFIED": 1
  },
  "competitor_patterns": [
@@ -907,13 +909,13 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 23,
+  "comments": 24,
   "reasons": {
    "already delivered": 12,
    "other": 5,
    "fails the evidence check": 3,
    "needs the owner": 2,
-   "needs a workflow edit": 1
+   "needs a workflow edit": 2
   },
   "by_issue": [
    {

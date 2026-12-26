@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T23:43:14Z",
+ "generated_at": "2026-12-26T01:29:03Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-26",
@@ -129,15 +129,9 @@
    "issue": 2082,
    "title": "QA follow-up: minor items from PR #2080",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2225,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51845298950,
@@ -336,7 +330,7 @@
    "issue": 2133,
    "title": "QA follow-up: minor items from PR #2129",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2200,
    "agents": null
   },
@@ -368,7 +362,7 @@
    "issue": 2133,
    "title": "QA follow-up: minor items from PR #2129",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2200,
    "agents": null
   },
