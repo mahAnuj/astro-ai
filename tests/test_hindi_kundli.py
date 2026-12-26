@@ -98,7 +98,9 @@ def test_the_english_result_keeps_its_words(client, saved_chart, stub_llm):
     for said in ("Yogas in your chart", "Come back tomorrow", "North Indian", "Leo (Simha)", "guide → <a href=\"/learn/manglik-dosh/\"",
                  "D-9 Navamsha chart", "Source: Rao, " + BOOK):
         assert said in main, said
-    assert not re.search(r"[ऀ-ॿ]", re.sub(r"<[^>]+>", " ", main))
+    # The share script carries both languages and picks one when it runs, so only what is shown counts.
+    shown = re.sub(r"<(script|style)\b.*?</\1>", " ", main, flags=re.S)
+    assert not re.search(r"[ऀ-ॿ]", re.sub(r"<[^>]+>", " ", shown))
 
 
 def test_the_rashifal_button_opens_the_page_in_the_readers_language(client, saved_chart, stub_llm):
