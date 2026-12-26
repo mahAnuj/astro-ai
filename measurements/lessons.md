@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-26T10:01:14Z)
+# Lessons — last 30 days (generated 2026-12-26T14:19:39Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -12,7 +12,7 @@ deterministic, no LLM.
 
 - **copy** — 2 QA FAIL(s): #1590, #2111
 - **grounding** — 5 QA FAIL(s): #1590, #2023, #2103, #2124, #2136
-- **i18n** — 10 QA FAIL(s): #1511, #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148
+- **i18n** — 9 QA FAIL(s): #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148
 - **performance** — 3 QA FAIL(s): #1590, #2023, #2109
 - **regression** — 13 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161
 - **security** — 2 QA FAIL(s): #2113, #2114
@@ -21,18 +21,18 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-26 stand-down comments; reasons: already delivered 13, other 5, fails the evidence check 4, needs the owner 2, needs a workflow edit 2
-- #1979: 4 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
+23 stand-down comments; reasons: already delivered 10, other 5, fails the evidence check 4, needs the owner 2, needs a workflow edit 2
+- #1979: 3 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 33
+- QA FAIL verdicts: 32
 - reverted commits on main: 0
 - failed verify-production runs: 6
 - ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.68 -> 6.65
+  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.6 -> 6.81
 
 ## Our outcomes (analyst verdicts, latest per issue)
 

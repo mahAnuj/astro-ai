@@ -1,17 +1,8 @@
 {
- "generated_at": "2026-12-26T10:01:14Z",
+ "generated_at": "2026-12-26T14:19:39Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1511,
-    "at": "2026-11-26T13:59:50Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1511#issuecomment-7194127856",
-    "summary": "QA: FAIL \u2014 verified at `b64ae933bd4184b0fb70f35be6d1a34d632cb192` D1 career-during-sade-sati.html still carries outcome claims (L157 'lots of people... better careers', L58/L66 'almost always', L43 'rarely'); test _BANNED lacks those phrases. D2 planets-in-7th-house-marriage.html L74 says sources na",
-    "themes": [
-     "i18n"
-    ]
-   },
    {
     "number": 1515,
     "at": "2026-11-26T17:30:20Z",
@@ -340,15 +331,15 @@
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 3.68 -> 6.65",
-    "detail": "1335 loop comments in the last 7d against 481 the window before; busiest threads #2048 (36), #2113 (27), #1978 (24). 36 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: comments per PR 3.6 -> 6.81",
+    "detail": "1379 loop comments in the last 7d against 492 the window before; busiest threads #2048 (36), #2113 (27), #1978 (24). 36 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
   "regression": 13,
-  "i18n": 10,
+  "i18n": 9,
   "grounding": 5,
   "tests": 5,
   "performance": 3,
@@ -895,9 +886,9 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 26,
+  "comments": 23,
   "reasons": {
-   "already delivered": 13,
+   "already delivered": 10,
    "other": 5,
    "fails the evidence check": 4,
    "needs the owner": 2,
@@ -906,7 +897,7 @@
   "by_issue": [
    {
     "number": 1979,
-    "count": 4,
+    "count": 3,
     "reason": "already delivered"
    }
   ]
