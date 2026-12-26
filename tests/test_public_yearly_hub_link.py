@@ -134,8 +134,9 @@ def test_no_chart_homepage_yearly_card_links_the_english_hub_in_december_2026(mo
     assert r.status_code == 200
     hrefs = _hrefs(r.text)
     # the card + nav + footer, plus the campaign's own "see all" link, present because the homepage
-    # clock is pinned to 2026-12-19 by `_home_clock` (the "upcoming" row gives way to the campaign)
-    assert hrefs[HUB_EN] == 4, hrefs[HUB_EN]
+    # clock is pinned to 2026-12-19 by `_home_clock` (the "upcoming" row gives way to the campaign),
+    # plus the campaign line across the top of the page on laptops
+    assert hrefs[HUB_EN] == 5, hrefs[HUB_EN]
     assert hrefs[GATED] == 0, hrefs[GATED]
     assert "Horoscope 2027 &rarr;" in r.text  # the card's own title (the nav/footer text has no arrow)
     assert "through 2027 for each of the 12 Moon signs" in r.text
@@ -147,7 +148,8 @@ def test_homepage_yearly_card_falls_back_to_the_gated_link_when_no_hub_exists(mo
     _home_clock(monkeypatch)  # the homepage clock stays at 2026-12-19; only `deps` follows `today`
     r = _client(False).get("/")
     hrefs = _hrefs(r.text)
-    assert hrefs[HUB_EN] == 1, hrefs[HUB_EN]  # only the campaign's "see all" link, pinned present
+    # the campaign's "see all" link and its line across the top, both pinned present
+    assert hrefs[HUB_EN] == 2, hrefs[HUB_EN]
     assert hrefs[GATED] == 3, hrefs[GATED]  # the card + nav + footer
     assert "Varshaphala" in r.text  # the original card copy
 
@@ -158,7 +160,8 @@ def test_chart_holder_homepage_keeps_the_personal_yearly_card(monkeypatch):
     r = _client(True).get("/")
     hrefs = _hrefs(r.text)
     assert hrefs["/yearly"] == 3, hrefs["/yearly"]  # the card + nav + footer
-    assert hrefs[HUB_EN] == 2  # the Rashifal menu and the campaign's "see all" link, pinned present
+    # the Rashifal menu, the campaign's "see all" link and its line across the top, pinned present
+    assert hrefs[HUB_EN] == 3
     assert hrefs[GATED] == 0
     assert "Horoscope 2026 &rarr;" in r.text  # the card's own title
     assert "Horoscope 2027" not in r.text

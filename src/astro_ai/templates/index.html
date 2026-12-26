@@ -71,6 +71,8 @@
               bg-[radial-gradient(rgba(250,246,239,0.14)_1px,transparent_1px)]
               [background-size:44px_44px]"></div>
 
+  {% if campaign_2027 %}{% include "_campaign_rashifal_2027_line.html" %}{% endif %}
+
   {# md:grid-cols-2 before the design's `1fr 430px` kicks in at lg. At md the
      viewport is 768px and a fixed 430px form column would leave the prose
      ~290px — narrower than it gets on a phone. #}

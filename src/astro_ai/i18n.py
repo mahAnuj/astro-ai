@@ -640,6 +640,7 @@ _EN: Final[dict[str, str]] = {
     "home_campaign_heading": "Your 2027 Rashifal is here",
     "home_campaign_line":    "Work, money, home and the dates to know, told as one story for each Moon sign. Tap yours.",
     "home_campaign_all":     "See all 12 signs",
+    "home_campaign_read":    "Read your Moon sign's year →",
     # #1926: the grid's pointer to the year hub, one sentence in two halves around the link. The English
     # is the paragraph that was hardcoded in rashifal_grid.html, byte for byte.
     "rashifal_grid_year_lead": "Looking for the year rather than today?",
@@ -1178,6 +1179,7 @@ _HI: Final[dict[str, str]] = {
     "home_campaign_heading": "आपका राशिफल 2027 आ गया है",
     "home_campaign_line":    "काम, धन, घर और ध्यान रखने की तारीख़ें: हर चंद्र राशि की अपनी कहानी। अपनी राशि चुनें।",
     "home_campaign_all":     "सभी 12 राशियाँ देखें",
+    "home_campaign_read":    "अपनी राशि का साल पढ़ें →",
     # COMPOSED, not harvested — for the native-reader list (#1926). Repo words only: राशिफल, गोचर, चंद्र राशि,
     # शास्त्रीय, भाव, शनि, गुरु, राहु, केतु, वर्ष.
     "rashifal_grid_year_lead": "आज के बजाय पूरे वर्ष का गोचर देखना है?",

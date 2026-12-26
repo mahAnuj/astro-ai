@@ -1,0 +1,15 @@
+{# THE CAMPAIGN'S LINE ACROSS THE TOP OF THE HOME PAGE, laptops only (owner, 2026-12-26: "Yes, make both"). On a laptop the
+   campaign itself sits below the birth form's row, so nobody saw it without scrolling.
+
+   IT ADDS NO HEIGHT. It lies in the hero's own empty top padding (80px from 1024px up), so the birth form does not move by a
+   pixel. Below 1024px that padding is smaller or gone, and on a phone the campaign is already on the first screen, so the line
+   is not shown there. Same switch as the campaign (`campaign_2027`), same counting (`data-cta`). #}
+<style>
+  .campaign-line { display: none; }
+  @media (min-width: 1024px) { .campaign-line { display: block; position: absolute; top: 0; left: 0; right: 0; } }
+</style>
+<p class="campaign-line border-b border-bhagya-gold/30 bg-bhagya-cream/[.04] px-4 py-2.5 text-center text-sm text-bhagya-cream">
+  {{ t(lang, 'home_campaign_heading') }}
+  <a href="{{ '/hi/rashifal/2027' if lang == 'hi' else '/rashifal/2027' }}" data-cta="rashifal-2027"
+     class="text-bhagya-gold hover:text-bhagya-saffron underline underline-offset-2">{{ t(lang, 'home_campaign_read') }}</a>
+</p>

@@ -32,7 +32,7 @@
   }
 </style>
 <h2 class="sr-only">{{ year_page.stories }}</h2>
-<div class="rashi-year">
+<div class="rashi-year" data-subscribe-after-story>
 {%- for slug, sa in year_page.signs.items() %}
 <section id="{{ slug }}" class="rashi-sign" aria-labelledby="{{ slug }}-name">
 <h3 id="{{ slug }}-name" class="font-marcellus text-2xl text-bhagya-ink"><a href="#{{ slug }}">{{ t(year_page.lang, 'rashi_name_' ~ slug) }}{% if sa %} <span class="text-sm text-bhagya-muted">{{ sa }} · <span lang="hi">{{ t('hi', 'rashi_name_' ~ slug) }}</span></span>{% endif %}</a></h3>
