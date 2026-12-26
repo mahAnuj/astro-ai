@@ -72,7 +72,7 @@ _HERO_TICK = "    <path d=\"M160 70L160 250\"/>\n"
 _HERO_BAR = "  <rect x=\"100\" y=\"150\" width=\"120\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#140F1C\"/>"
 _REG_DATES = ("dates={2026: \"2026-08-26\", 2027: \"2027-09-12\", 2028: \"2028-09-01\"},\n"
               "        rule=\"Thiruvonam nakshatra with the Sun in Simha (Chingam, Malayalam solar month)\",")
-_DS_REL = "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\"),"
+_DS_REL = "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\","
 _ON_REL = ("related=(\"dussehra-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", "
            "\"hartalika-teej-2027\"),")
 _FAQ1_RULE = "which prints the rule as \\u201cSun in Simha & Shravana Nakshatra\\u201d. This page follows that rule"
@@ -304,9 +304,9 @@ MUTATIONS = [
          "    from astro_ai import storage\n    storage.get(\"x\")\n    return templates.TemplateResponse(\n        request,\n        f\"learn/{slug}.html\",", _LLM),
     # --- the inbound edge on Dussehra's page, the sitemap, the index and the festivals card -------------------------
     ("#1749 onam-2027: Dussehra's related slugs lose onam-2027", _R, _DS_REL,
-         "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\"),", _INB),
+         "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\",", _INB),
     ("#1749 onam-2027: Dussehra's related slugs gain onam-2027 twice", _R, _DS_REL,
-         "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\", \"onam-2027\"),", _INB),
+         "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\", \"onam-2027\",", _INB),
     ("#1749 onam-2027: Dussehra's template is given a body link to Onam", _DT, "the date Drik Panchang lists.",
          "the date Drik Panchang lists. Read <a href=\"/learn/onam-2027/\">Onam 2027</a>.", _INB),
     ("#1749 onam-2027: Dussehra's template lastmod is bumped", _DT, "{# lastmod: 2026-12-25 #}", "{# lastmod: 2026-12-26 #}", _INB),

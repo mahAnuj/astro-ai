@@ -71,7 +71,7 @@ _HERO_TICK = "    <path d=\"M230 70L230 250\"/>\n"
 _HERO_BAR = "  <rect x=\"150\" y=\"150\" width=\"110\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#140F1C\"/>"
 _REG_DATES = "dates={2026: \"2026-10-20\", 2027: \"2027-10-09\", 2028: \"2028-09-27\"},\n        rule=\"Ashwina Shukla Dashami\","
 _NAV_REL = ("related=(\"diwali-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"dussehra-2027\"),")
-_DS_REL = "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\"),"
+_DS_REL = "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\","
 
 
 def _add(story_tail: str, test: str) -> tuple[str, str, str]:
@@ -296,9 +296,9 @@ MUTATIONS = [
     ("#1749 dussehra-2027: the registry entry's summary gains a rite time", _R, "bright fortnight. This page states the date, how it is reckoned, and why the sunrise rule points to the day after it, with no clock time and no window for any rite.",
          "bright fortnight. This page states the date, how it is reckoned, and why the sunrise rule points to the day after it, with the rite at 14:05 IST.", _HYG),
     ("#1749 dussehra-2027: the registry entry's related slugs lose Navratri", _R, _DS_REL,
-         "related=(\"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\"),", _HYG),
+         "related=(\"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\",", _HYG),
     ("#1749 dussehra-2027: the registry entry's related slugs gain Ganga Dussehra", _R, _DS_REL,
-         "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\", \"ganga-dussehra-2027\"),", _LINKS),
+         "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\", \"ganga-dussehra-2027\",", _LINKS),
     ("#1749 dussehra-2027: the registry entry's hero path changes", _R, "hero_image=\"/static/learn/dussehra-2027/hero.svg\",",
          "hero_image=\"/static/learn/navratri-2027/hero.svg\",", _HYG),
     ("#1749 dussehra-2027: the registry entry opens the LLM path with a summary", _R,
