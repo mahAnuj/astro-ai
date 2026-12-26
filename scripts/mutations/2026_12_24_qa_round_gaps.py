@@ -1,4 +1,4 @@
-"""#657, #2127, #770 (2026-12-24): a green PR whose round nobody would start. Each row puts one gap
+"""#657, #2127, #770, #2153 (2026-12-24): a green PR whose round nobody would start. Each row puts one gap
 back: an aim at a closed issue, a head nobody independent judged, a ruling the gate never re-reads,
 and the guards that keep each of those to once per head. tests/test_qa_on_green.py, tests/test_liveness.py."""
 
@@ -49,4 +49,29 @@ MUTATIONS = [
      "        rerun_ruled_gates(gh, repo, ruled)",
      "        pass",
      "test_a_ruling_after_the_red_gates_reruns_them_once"),
+    ("liveness: a marker-less drained entry is not seen, so a second round is queued (#2153)",
+     "scripts/liveness.py",
+     "            if ran:",
+     "            if False:",
+     "test_a_drained_round_with_no_marker_gets_only_its_marker"),
+    ("liveness: a dropped entry counts as the round, so the head is never judged (#2153)",
+     "scripts/liveness.py",
+     'and e.state != "dropped"]',
+     "and True]",
+     "test_a_dropped_round_is_queued_again_for_the_same_head"),
+    ("liveness: an unreadable queue stops the round instead of falling through (#2153)",
+     "scripts/liveness.py",
+     "        queued = []",
+     "        return",
+     "test_an_unreadable_queue_falls_through_to_the_enqueue"),
+    ("liveness: an entry for an older head stands in for this one (#2153)",
+     "scripts/liveness.py",
+     "and e.head == head",
+     "and True",
+     "test_a_round_for_an_older_head_does_not_stand_in_for_this_one"),
+    ("liveness: a failed marker POST after a drained entry queues a second round (#2153)",
+     "scripts/liveness.py",
+     "            if ran:",
+     "            if False:",
+     "test_a_failed_marker_then_a_drained_entry_still_makes_one_round"),
 ]

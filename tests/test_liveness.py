@@ -657,6 +657,66 @@ def test_a_round_that_could_not_be_queued_leaves_no_marker(monkeypatch, tmp_path
     assert "could not queue the independent round for PR #2113" in capsys.readouterr().out
 
 
+def _round_entries(api):
+    return [c for c in api.queue if "kind=pr target=2113" in c["body"]]
+
+
+@pytest.mark.parametrize("state", ["", "claimed", "taken", "folded"], ids=["pending", "claimed", "taken", "folded"])
+def test_a_drained_round_with_no_marker_gets_only_its_marker(monkeypatch, tmp_path, state):
+    """#2153: the marker POST failed, the entry was drained, and the queue's duplicate check
+    sees only pending entries, so a second round used to be queued for the same head."""
+    api = _unjudged()
+    api.entry("pr", 2113, state=state, on=2113, head=H, age=2)
+    code, _ = _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert code == 0 and _rounds(api) == []
+    assert [b.split("\n")[0] for n, b in api.posts] == [ROUND]
+
+
+def test_a_dropped_round_is_queued_again_for_the_same_head(monkeypatch, tmp_path):
+    api = _unjudged()
+    api.entry("pr", 2113, state="dropped", on=2113, head=H, age=2)
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert _rounds(api) == [2113]
+    assert [b.split("\n")[0] for n, b in api.posts][1:] == [ROUND]
+
+
+def test_a_round_for_an_older_head_does_not_stand_in_for_this_one(monkeypatch, tmp_path):
+    api = _unjudged()
+    api.entry("pr", 2113, state="taken", on=2113, head=OLD, age=2)
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert _rounds(api) == [2113]
+
+
+def test_an_unreadable_queue_falls_through_to_the_enqueue(monkeypatch, capsys):
+    api = _unjudged()
+    real, calls = cq.entries, []
+
+    def flaky(*a, **k):
+        calls.append(1)
+        if len(calls) == 1:
+            raise RuntimeError("comments feed down")
+        return real(*a, **k)
+
+    monkeypatch.setattr(cq, "entries", flaky)
+    lv.queue_independent_rounds(api, REPO, [(2113, H)])
+    assert "could not read the queue" in capsys.readouterr().out
+    assert _rounds(api) == [2113]
+    assert [b.split("\n")[0] for n, b in api.posts][1:] == [ROUND]
+
+
+def test_a_failed_marker_then_a_drained_entry_still_makes_one_round(monkeypatch, tmp_path):
+    api = _unjudged()
+    api.post_error = "qa-on-green: independent round"
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert _rounds(api) == [2113] and [c for c in api.queue if ROUND in c["body"]] == []
+    entry = _round_entries(api)[-1]
+    entry["body"] = entry["body"].replace(f"{cq.MARK}: ", f"{cq.MARK}-taken: ")
+    api.post_error = ""
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert len(_round_entries(api)) == 1
+    assert [c for c in api.queue if c["body"].startswith(ROUND)]
+
+
 # ------------------------------------- a ruled test-count drop re-runs the gate (#770)
 
 def _ruled(*, ruling_age=1.0, red_age=5.0, login="claude[bot]", body=f"test-count-drop-ruled at {H}"):

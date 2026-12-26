@@ -358,12 +358,26 @@ def queue_independent_rounds(gh: Runner, repo: str, prs: list[tuple[int, str]]) 
     judged (#2127), under qa-on-green's own marker so the two cannot both do it.
 
     The queue entry goes first: it is the event, and the marker only stops a repeat. A
-    marker with no entry behind it would strand the PR for good. This run's own drain is
-    already past, so the next one (an hour at most) starts the round. It writes no
-    verdict and no label; the round it queues is judge-only."""
+    marker with no entry behind it would strand the PR for good. If the marker POST fails
+    after the enqueue, the entry may be drained before the next run, and the queue's own
+    duplicate check sees only PENDING entries; so the next run finds the entry for this
+    (PR, head) here, in any state but `dropped`, and posts only the marker (#2153): one head
+    gets one round. This run's own drain is already past, so the next one (an hour at most)
+    starts the round. It writes no verdict and no label; the round it queues is judge-only."""
+    try:
+        queued = cycle_queue.entries(gh, repo)
+    except _GH_ERRORS as exc:
+        # Fall through to the enqueue, which reads the queue again and fails on its own.
+        print(f"::warning::could not read the queue before queueing independent rounds: {exc}")
+        queued = []
     for num, head in prs:
         try:
-            if cycle_queue.enqueue(gh, repo, "pr", num, "liveness", num, head=head) != 0:
+            ran = [e for e in queued if e.kind == "pr" and e.target == num and e.head == head
+                   and e.state != "dropped"]
+            if ran:
+                print(f"round for PR #{num} at {head[:7]} already queued ({ran[-1].state}); "
+                      f"posting only its marker")
+            elif cycle_queue.enqueue(gh, repo, "pr", num, "liveness", num, head=head) != 0:
                 print(f"::warning::could not queue the independent round for PR #{num}")
                 continue
             gh(["api", "-X", "POST", f"repos/{repo}/issues/{num}/comments", "-f",
