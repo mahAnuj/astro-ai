@@ -20,7 +20,7 @@ MUTATIONS = [
      "test_no_chart_homepage_yearly_card_links_the_english_hub_in_december_2026"),
     ("#1993: the homepage card hard-wires the hub instead of asking public_yearly (no fallback)",
      "src/astro_ai/templates/index.html",
-     "{%- set _py = public_yearly(request) %}",
+     "{%- set _py = public_yearly(request, lang) %}",
      '{%- set _py = {"year": 2027, "href": "/rashifal/2027"} %}',
      "test_homepage_yearly_card_falls_back_to_the_gated_link_when_no_hub_exists"),
 ]

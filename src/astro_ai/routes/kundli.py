@@ -65,6 +65,7 @@ from astro_ai.routes.deps import (
 )
 from astro_ai.routes.llm_support import _cached, _fire_error_alert
 from astro_ai.session import (
+    MAX_CHARTS,
     SUPPORTED_LANGS,
     clear_event_flag,
     event_flag_present,
@@ -181,6 +182,27 @@ def erase_natal_blobs(charts) -> bool:
     return all(results)
 
 
+# ChartError.kind -> the Hindi sentence for it (i18n.py). Written out, not assembled, so tests/test_i18n_symmetry.py sees each.
+_CHART_ERROR_KEYS = {
+    "place": "error_chart_place",
+    "lookup": "error_chart_lookup",
+    "timezone": "error_chart_timezone",
+    "datetime": "error_chart_datetime",
+}
+
+
+def _chart_error_context(err: ChartError, lang: str) -> dict:
+    """error.html's context for a birth form that could not be computed, in the reader's language.
+
+    English keeps the exception's own text. A Hindi reader gets the same thing in Hindi by `err.kind`; an error with no kind
+    keeps the English text, which says more than a general Hindi sentence would.
+    """
+    message = str(err)
+    if lang == "hi" and err.kind in _CHART_ERROR_KEYS:
+        message = t(lang, _CHART_ERROR_KEYS[err.kind], place=err.place)
+    return {"lang": lang, "title": t(lang, "error_chart"), "message": message}
+
+
 @router.post("/reading")
 async def reading(
     request: Request,
@@ -217,17 +239,19 @@ async def reading(
         return templates.TemplateResponse(
             request,
             "error.html",
-            {"title": "Couldn't compute the chart", "message": str(err)},
+            _chart_error_context(err, _lang(request)),
             status_code=400,
         )
     # Cap check before saving so we don't accept a chart we can't store.
     try:
         collection = load_collection(request).add(details)
     except ValueError as err:
+        lang = _lang(request)
         return templates.TemplateResponse(
             request,
             "error.html",
-            {"title": "Chart limit reached", "message": str(err)},
+            {"lang": lang, "title": t(lang, "error_chart_limit_title"),
+             "message": t(lang, "error_chart_limit", n=MAX_CHARTS) if lang == "hi" else str(err)},
             status_code=400,
         )
     response = RedirectResponse("/kundli", status_code=303)
@@ -304,7 +328,7 @@ async def _render_natal_for(request: Request, details: BirthDetails,
         return templates.TemplateResponse(
             request,
             "error.html",
-            {"title": "Couldn't compute the chart", "message": str(err)},
+            _chart_error_context(err, _lang(request)),
             status_code=400,
         )
     if not os.environ.get("OPENAI_API_KEY"):

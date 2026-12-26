@@ -22,6 +22,18 @@
    above put it, and is site-header chrome rather than page content — and it
    closes after the last section, before the footer block in base.html. #}
 <main id="main-content">
+{% if lang == 'hi' %}
+{# The display headings are set for Latin, at 1.02 to 1.15 line height. Devanagari has marks above and below the letters,
+   and at that height the marks of one line touch the next. The Sanskrit keeps its own line height (base.html), and the form
+   card keeps the height it has, because its button must stay on the first screen (#195).
+   On a short laptop screen the Hindi form, 8% larger than the English one, ended below the first screen with its button cut.
+   There the space above it is smaller, and still taller than the campaign line that lies in it. #}
+<style>
+  #main-content .font-marcellus:not([lang="sa"]):not(#kundli-form *) { line-height: 1.3; }
+  #main-content .italic { font-style: normal; }  /* Devanagari has no italic: a browser fakes one by slanting it (#189) */
+  @media (min-width: 1024px) and (max-height: 700px) { #main-content .hero-grid { padding-top: 3rem; } }
+</style>
+{% endif %}
 
 {# If the seeker arrived here because they clicked a feature without a saved chart, name what they were trying to reach. #}
 {% if needs_chart_for %}
@@ -34,12 +46,23 @@
   'dasha':    "Dasha Periods",
   'ask':      "Ask Shubh Bhagya",
 }.get(needs_chart_for, "that feature") %}
+{% if lang == 'hi' %}
+{% set feature_label = {
+  'kundli':   "कुंडली",
+  'natal':    "कुंडली",
+  'today':    "आज का राशिफल",
+  'monthly':  "मासिक राशिफल",
+  'yearly':   "राशिफल " ~ current_year(),
+  'dasha':    "दशा काल",
+  'ask':      "प्रश्न पूछने",
+}.get(needs_chart_for, "इस सुविधा") %}
+{% endif %}
 <div class="bg-bhagya-cream-2 border-b border-bhagya-line">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 text-sm text-bhagya-sindoor flex items-start gap-2">
     <svg aria-hidden="true" class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
     </svg>
-    <span><strong>{{ feature_label }}</strong> needs your birth details first. Fill the form below &mdash; takes a few seconds, no signup.</span>
+    <span>{% if lang == 'hi' %}<strong>{{ feature_label }}</strong> के लिए पहले आपका जन्म विवरण चाहिए। नीचे का फ़ॉर्म भरें, कुछ ही सेकंड लगेंगे और साइनअप की ज़रूरत नहीं है।{% else %}<strong>{{ feature_label }}</strong> needs your birth details first. Fill the form below &mdash; takes a few seconds, no signup.{% endif %}</span>
   </div>
 </div>
 {% endif %}
@@ -76,7 +99,7 @@
   {# md:grid-cols-2 before the design's `1fr 430px` kicks in at lg. At md the
      viewport is 768px and a fixed 430px form column would leave the prose
      ~290px — narrower than it gets on a phone. #}
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-16 lg:py-20 grid md:grid-cols-2 lg:grid-cols-[1fr_430px] gap-4 sm:gap-6 md:gap-10 lg:gap-[72px] items-start">
+  <div class="hero-grid max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-16 lg:py-20 grid md:grid-cols-2 lg:grid-cols-[1fr_430px] gap-4 sm:gap-6 md:gap-10 lg:gap-[72px] items-start">
     <!-- RIGHT — chart list if cookie present, else form -->
     {# md:order-2 — see the note on the left column (#195). #}
     <div class="md:order-2">
@@ -113,11 +136,11 @@
     {% if collection and collection.charts %}
       <div class="bg-bhagya-cream rounded-md p-6 sm:p-8 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]">
         <span class="inline-block text-xs font-semibold tracking-wider text-bhagya-sindoor uppercase bg-bhagya-cream-2 px-3 py-1 rounded-full mb-3">
-          {{ collection.charts | length }} saved chart{{ "s" if collection.charts | length != 1 else "" }}
+          {% if lang == 'hi' %}{{ collection.charts | length }} सहेजी हुई {{ "कुंडलियाँ" if collection.charts | length != 1 else "कुंडली" }}{% else %}{{ collection.charts | length }} saved chart{{ "s" if collection.charts | length != 1 else "" }}{% endif %}
         </span>
-        <h2 class="font-marcellus text-2xl text-bhagya-ink mb-1">Your charts</h2>
+        <h2 class="font-marcellus text-2xl text-bhagya-ink mb-1">{% if lang == 'hi' %}आपकी कुंडलियाँ{% else %}Your charts{% endif %}</h2>
         <p class="text-sm text-bhagya-muted mb-5">
-          The active chart powers today&rsquo;s reading. Switch any time.
+          {% if lang == 'hi' %}आज का राशिफल चुनी हुई कुंडली से बनता है। इसे कभी भी बदल सकते हैं।{% else %}The active chart powers today&rsquo;s reading. Switch any time.{% endif %}
         </p>
 
         {% set active = collection.active %}
@@ -126,8 +149,8 @@
           <div class="flex items-start justify-between gap-2 mb-1">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-semibold text-bhagya-ink text-base truncate">{{ active.name if active.name else 'Saved chart' }}</span>
-                <span class="text-xs font-semibold tracking-wider text-bhagya-sindoor bg-bhagya-cream border border-bhagya-saffron px-1.5 py-0.5 rounded uppercase">Active</span>
+                <span class="font-semibold text-bhagya-ink text-base truncate">{{ active.name if active.name else ('सहेजी हुई कुंडली' if lang == 'hi' else 'Saved chart') }}</span>
+                <span class="text-xs font-semibold tracking-wider text-bhagya-sindoor bg-bhagya-cream border border-bhagya-saffron px-1.5 py-0.5 rounded uppercase">{% if lang == 'hi' %}चुनी हुई{% else %}Active{% endif %}</span>
               </div>
               <div class="text-sm text-bhagya-muted mt-0.5 truncate">
                 {{ active.birth_date }} &middot; {{ active.birth_time }} &middot; {{ active.birth_place }}
@@ -135,9 +158,9 @@
             </div>
             {% if collection.charts | length > 1 %}
             <form method="post" action="/delete-chart"
-                  onsubmit="return confirm('Delete this saved chart?');">
+                  onsubmit="return confirm('{% if lang == 'hi' %}यह सहेजी हुई कुंडली हटाएँ?{% else %}Delete this saved chart?{% endif %}');">
               <input type="hidden" name="chart_id" value="{{ active.id }}">
-              <button type="submit" class="text-bhagya-muted-2 hover:text-bhagya-sindoor text-lg leading-none px-1" aria-label="Delete">
+              <button type="submit" class="text-bhagya-muted-2 hover:text-bhagya-sindoor text-lg leading-none px-1" aria-label="{% if lang == 'hi' %}हटाएँ{% else %}Delete{% endif %}">
                 &times;
               </button>
             </form>
@@ -145,10 +168,10 @@
           </div>
           <div class="flex flex-wrap gap-2 mt-3">
             <a href="/today" class="flex-1 text-center px-3 py-1.5 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night text-sm font-semibold rounded-lg">
-              Today's Horoscope &rarr;
+              {% if lang == 'hi' %}आज का राशिफल{% else %}Today's Horoscope{% endif %} &rarr;
             </a>
             <a href="/kundli" class="flex-1 text-center px-3 py-1.5 border border-bhagya-border text-bhagya-sindoor hover:bg-bhagya-cream-2 text-sm font-semibold rounded-lg">
-              Kundli
+              {% if lang == 'hi' %}कुंडली{% else %}Kundli{% endif %}
             </a>
           </div>
         </div>
@@ -157,7 +180,7 @@
         {% set inactive = collection.charts | rejectattr('id', 'equalto', active.id) | list %}
         {% if inactive %}
         <div class="text-xs uppercase tracking-wider font-semibold text-bhagya-muted mb-1.5 mt-4">
-          Switch to
+          {% if lang == 'hi' %}दूसरी कुंडली चुनें{% else %}Switch to{% endif %}
         </div>
         <div class="max-h-48 overflow-y-auto -mx-1 px-1 space-y-1">
           {% for c in inactive %}
@@ -168,16 +191,16 @@
               <button type="submit"
                       class="w-full text-left px-3 py-2 rounded-md hover:bg-bhagya-cream-2 border border-transparent hover:border-bhagya-line flex items-center gap-2 text-sm min-w-0">
                 <span class="text-bhagya-border group-hover:text-bhagya-saffron transition-colors flex-shrink-0">○</span>
-                <span class="font-semibold text-bhagya-ink truncate">{{ c.name if c.name else 'Saved chart' }}</span>
+                <span class="font-semibold text-bhagya-ink truncate">{{ c.name if c.name else ('सहेजी हुई कुंडली' if lang == 'hi' else 'Saved chart') }}</span>
                 <span class="text-sm text-bhagya-muted truncate ml-auto">{{ c.birth_date }} &middot; {{ c.birth_place.split(',')[0] }}</span>
               </button>
             </form>
             <form method="post" action="/delete-chart"
-                  onsubmit="return confirm('Delete this saved chart?');">
+                  onsubmit="return confirm('{% if lang == 'hi' %}यह सहेजी हुई कुंडली हटाएँ?{% else %}Delete this saved chart?{% endif %}');">
               <input type="hidden" name="chart_id" value="{{ c.id }}">
               <button type="submit"
                       class="text-bhagya-border hover:text-bhagya-sindoor text-base leading-none px-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
-                      aria-label="Delete {{ c.name }}">&times;</button>
+                      aria-label="{% if lang == 'hi' %}{{ c.name }} हटाएँ{% else %}Delete {{ c.name }}{% endif %}">&times;</button>
             </form>
           </div>
           {% endfor %}
@@ -186,32 +209,32 @@
 
         {% if collection.charts | length < 10 %}
         <div class="mt-6 pt-5 border-t border-bhagya-line-2">
-          <h3 class="font-marcellus text-lg text-bhagya-ink mb-1">+ Save another chart</h3>
-          <p class="text-sm text-bhagya-muted mb-3">Add a family member, partner, or friend &mdash; up to 10 total.</p>
+          <h3 class="font-marcellus text-lg text-bhagya-ink mb-1">{% if lang == 'hi' %}+ एक और कुंडली सहेजें{% else %}+ Save another chart{% endif %}</h3>
+          <p class="text-sm text-bhagya-muted mb-3">{% if lang == 'hi' %}परिवार के सदस्य, साथी या मित्र की कुंडली जोड़ें। कुल 10 तक सहेज सकते हैं।{% else %}Add a family member, partner, or friend &mdash; up to 10 total.{% endif %}</p>
           <form method="post" action="/reading" data-tool="kundli" class="space-y-2.5">
-            <input type="text" name="name" maxlength="80" placeholder="Name (optional)"
+            <input type="text" name="name" maxlength="80" placeholder="{% if lang == 'hi' %}नाम (वैकल्पिक){% else %}Name (optional){% endif %}"
                    class="w-full px-3 py-2 border border-bhagya-border rounded-lg text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
             <input type="date" name="birth_date" required
                    class="w-full px-3 py-2 border border-bhagya-border rounded-lg text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
             <input type="time" name="birth_time" required
                    class="w-full px-3 py-2 border border-bhagya-border rounded-lg text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <input type="text" name="birth_place" maxlength="120" required placeholder="Birth place (city, country)"
+            <input type="text" name="birth_place" maxlength="120" required placeholder="{% if lang == 'hi' %}जन्म स्थान (शहर, देश){% else %}Birth place (city, country){% endif %}"
                    class="w-full px-3 py-2 border border-bhagya-border rounded-lg text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
             <button type="submit"
                     class="w-full py-2.5 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night text-sm font-semibold rounded-lg">
-              Get this Kundli &rarr;
+              {% if lang == 'hi' %}यह कुंडली बनाएँ{% else %}Get this Kundli{% endif %} &rarr;
             </button>
           </form>
         </div>
         {% else %}
         <p class="text-sm text-bhagya-muted mt-5 pt-5 border-t border-bhagya-line-2">
-          You&rsquo;ve saved the max of 10 charts. Delete one above to add another.
+          {% if lang == 'hi' %}आप पूरी 10 कुंडलियाँ सहेज चुके हैं। नई जोड़ने के लिए ऊपर से एक हटाएँ।{% else %}You&rsquo;ve saved the max of 10 charts. Delete one above to add another.{% endif %}
         </p>
         {% endif %}
 
         <form method="post" action="/reset" class="text-center mt-4 pt-4 border-t border-bhagya-line-2">
           <button type="submit" class="text-xs text-bhagya-muted hover:text-bhagya-sindoor underline">
-            Forget all charts
+            {% if lang == 'hi' %}सभी कुंडलियाँ हटाएँ{% else %}Forget all charts{% endif %}
           </button>
         </form>
       </div>
@@ -223,7 +246,7 @@
       <form method="post" action="/reading" id="kundli-form" data-tool="kundli"
             class="bg-bhagya-cream rounded-md p-5 sm:p-8 scroll-mt-20
                    shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]">
-        <h2 class="font-marcellus text-xl sm:text-[26px] text-bhagya-ink mb-1">Start with your birth details</h2>
+        <h2 class="font-marcellus text-xl sm:text-[26px] text-bhagya-ink mb-1">{% if lang == 'hi' %}अपना जन्म विवरण भरें{% else %}Start with your birth details{% endif %}</h2>
         {# `sr-only` below sm, not `hidden` (#195). Both free the same ~40px of
            vertical space, but `hidden` computes to display:none, which drops the
            node out of the accessibility tree — independent QA confirmed a mobile
@@ -232,7 +255,7 @@
            `sr-only` positions it out of view without removing it from the tree, so
            it costs no layout height and AT keeps it. Verified: CTA bottom still 623
            at 375x667. #}
-        <p class="sr-only sm:not-sr-only text-sm text-bhagya-muted sm:mb-5">All four fields take a few seconds.</p>
+        <p class="sr-only sm:not-sr-only text-sm text-bhagya-muted sm:mb-5">{% if lang == 'hi' %}चारों जानकारियाँ भरने में कुछ ही सेकंड लगते हैं।{% else %}All four fields take a few seconds.{% endif %}</p>
 
         {# Birth date and birth time share a row (#242, from the handoff). That
            is not decoration: it removes a whole field row on mobile, which is
@@ -241,25 +264,25 @@
            changing it back to four stacked rows. #}
         <div class="space-y-3 sm:space-y-4">
           <label class="block">
-            <span class="block leading-5 sm:leading-6 text-xs font-bold uppercase tracking-[0.14em] text-bhagya-muted-2">Name <span class="font-medium tracking-normal normal-case text-bhagya-muted">(optional)</span></span>
-            <input type="text" name="name" maxlength="80" placeholder="e.g. Priya" autofocus autocomplete="name"
+            <span class="block leading-5 sm:leading-6 text-xs font-bold uppercase tracking-[0.14em] text-bhagya-muted-2">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="font-medium tracking-normal normal-case text-bhagya-muted">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
+            <input type="text" name="name" maxlength="80" placeholder="{% if lang == 'hi' %}जैसे प्रिया{% else %}e.g. Priya{% endif %}" autofocus autocomplete="name"
                    class="mt-1 sm:mt-1.5 w-full px-3 py-2.5 sm:py-3 border border-bhagya-border bg-white rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
           </label>
           <div class="grid grid-cols-2 gap-3">
             <label class="block">
-              <span class="block leading-5 sm:leading-6 text-xs font-bold uppercase tracking-[0.14em] text-bhagya-muted-2">Birth date</span>
+              <span class="block leading-5 sm:leading-6 text-xs font-bold uppercase tracking-[0.14em] text-bhagya-muted-2">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
               <input type="date" name="birth_date" required autocomplete="bday"
                      class="mt-1 sm:mt-1.5 w-full px-3 py-2.5 sm:py-3 border border-bhagya-border bg-white rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
             </label>
             <label class="block">
-              <span class="block leading-5 sm:leading-6 text-xs font-bold uppercase tracking-[0.14em] text-bhagya-muted-2">Birth time <span class="font-medium tracking-normal normal-case text-bhagya-muted">(local)</span></span>
+              <span class="block leading-5 sm:leading-6 text-xs font-bold uppercase tracking-[0.14em] text-bhagya-muted-2">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="font-medium tracking-normal normal-case text-bhagya-muted">({% if lang == 'hi' %}स्थानीय{% else %}local{% endif %})</span></span>
               <input type="time" name="birth_time" required
                      class="mt-1 sm:mt-1.5 w-full px-3 py-2.5 sm:py-3 border border-bhagya-border bg-white rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
             </label>
           </div>
           <label class="block">
-            <span class="block leading-5 sm:leading-6 text-xs font-bold uppercase tracking-[0.14em] text-bhagya-muted-2">Birth place <span class="font-medium tracking-normal normal-case text-bhagya-muted">(city, country)</span></span>
-            <input type="text" name="birth_place" maxlength="120" placeholder="e.g. Mumbai, India" required autocomplete="address-level2"
+            <span class="block leading-5 sm:leading-6 text-xs font-bold uppercase tracking-[0.14em] text-bhagya-muted-2">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="font-medium tracking-normal normal-case text-bhagya-muted">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
+            <input type="text" name="birth_place" maxlength="120" placeholder="{% if lang == 'hi' %}जैसे मुंबई, भारत{% else %}e.g. Mumbai, India{% endif %}" required autocomplete="address-level2"
                    class="mt-1 sm:mt-1.5 w-full px-3 py-2.5 sm:py-3 border border-bhagya-border bg-white rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
           </label>
         </div>
@@ -270,13 +293,13 @@
            play without two saffron blocks fighting above the fold. #}
         <button type="submit"
                 class="mt-4 sm:mt-6 w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:text-bhagya-cream disabled:cursor-wait">
-          <span class="htmx-default">Get my free Kundli instantly &rarr;</span>
+          <span class="htmx-default">{% if lang == 'hi' %}मेरी मुफ्त कुंडली तुरंत बनाएँ{% else %}Get my free Kundli instantly{% endif %} &rarr;</span>
           <span class="htmx-indicator">
             <svg aria-hidden="true" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" class="opacity-25"></circle>
               <path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
             </svg>
-            Consulting the chart...
+            {% if lang == 'hi' %}कुंडली की गणना हो रही है...{% else %}Consulting the chart...{% endif %}
           </span>
         </button>
       </form>
@@ -356,19 +379,20 @@
       <div class="flex items-center gap-2.5 mb-3 sm:mb-5">
         <span class="w-[26px] h-px bg-bhagya-gold flex-none" aria-hidden="true"></span>
         <span class="text-xs font-bold tracking-[0.2em] text-bhagya-gold uppercase">
-          Free &middot; Instant &middot; No signup needed
+          {% if lang == 'hi' %}मुफ्त &middot; तुरंत &middot; साइनअप की ज़रूरत नहीं{% else %}Free &middot; Instant &middot; No signup needed{% endif %}
         </span>
       </div>
-      <h1 class="font-marcellus text-[40px] sm:text-5xl lg:text-[74px] text-bhagya-cream leading-[1.05] lg:leading-[1.02] lg:tracking-[-0.015em] mb-2 sm:mb-4">Your Janma Kundali,<br><span class="text-bhagya-saffron italic">simply</span> explained.</h1>
+      <h1 class="font-marcellus text-[40px] sm:text-5xl lg:text-[74px] text-bhagya-cream leading-[1.05] lg:leading-[1.02] lg:tracking-[-0.015em] mb-2 sm:mb-4">{% if lang == 'hi' %}आपकी जन्म कुंडली,<br><span class="text-bhagya-saffron">सरल</span> भाषा में।{% else %}Your Janma Kundali,<br><span class="text-bhagya-saffron italic">simply</span> explained.{% endif %}</h1>
 
       {# The lede sits ABOVE the trust row (handoff order: H1, lede, chips).
          Copy is unchanged. `cream/[.66]` composites to 7.93:1 on night — the
          handoff's own body-on-night value; anything at or below .45 fails AA
          (4.29:1), which is the correction recorded in tailwind.config.js. #}
       <p class="text-base sm:text-lg text-bhagya-cream/[.66] leading-relaxed max-w-[520px] mb-3 sm:mb-6">
-        Free Janma Kundali, daily horoscope, monthly &amp; yearly readings, Dasha periods,
+        {% if lang == 'hi' %}मुफ्त जन्म कुंडली, दैनिक, मासिक और वार्षिक राशिफल, दशा काल और विवाह के लिए
+        कुंडली मिलान। गणना का तरीका वही, जो पेशेवर ज्योतिषी अपनाते हैं।{% else %}Free Janma Kundali, daily horoscope, monthly &amp; yearly readings, Dasha periods,
         and Kundli matching for marriage &mdash; with the same chart math professional
-        astrologers use.
+        astrologers use.{% endif %}
       </p>
 
       {# Trust bar — real counts only. Each pill has a min-count threshold
@@ -389,25 +413,25 @@
         {% if trust_kundlis and trust_kundlis >= trust_kundlis_min %}
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_kundlis) }}</strong> Kundlis generated
+          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_kundlis) }}</strong> {% if lang == 'hi' %}कुंडलियाँ बनीं{% else %}Kundlis generated{% endif %}
         </span>
         {% endif %}
         {% if trust_asks and trust_asks >= trust_asks_min %}
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_asks) }}</strong> questions answered
+          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_asks) }}</strong> {% if lang == 'hi' %}प्रश्नों के उत्तर दिए{% else %}questions answered{% endif %}
         </span>
         {% endif %}
         {% if trust_users and trust_users >= trust_users_min %}
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-5.13a4 4 0 11-8 0 4 4 0 018 0zm6 3a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_users) }}</strong> registered readers
+          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_users) }}</strong> {% if lang == 'hi' %}पंजीकृत पाठक{% else %}registered readers{% endif %}
         </span>
         {% endif %}
         {% if trust_subscribers and trust_subscribers >= trust_subscribers_min %}
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_subscribers) }}</strong> daily Rashifal subscribers
+          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_subscribers) }}</strong> {% if lang == 'hi' %}दैनिक राशिफल सदस्य{% else %}daily Rashifal subscribers{% endif %}
         </span>
         {% endif %}
         {# Provenance chips (#188). They fill the slot that renders when the four gated
@@ -428,11 +452,11 @@
            ships and nothing breaks to tell you. #}
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-          Swiss Ephemeris chart math
+          {% if lang == 'hi' %}स्विस एफ़ेमेरिस से गणना{% else %}Swiss Ephemeris chart math{% endif %}
         </span>
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          <a href="/learn/" class="hover:text-bhagya-saffron"><strong class="text-bhagya-cream font-semibold">{{ learn_article_count }}</strong> explainers</a>
+          <a href="/learn/" class="hover:text-bhagya-saffron"><strong class="text-bhagya-cream font-semibold">{{ learn_article_count }}</strong> {% if lang == 'hi' %}लेख{% else %}explainers{% endif %}</a>
         </span>
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
@@ -440,7 +464,7 @@
              (`Since 2026 · classical-source cited`) carried the hero's only link to
              /about, and dropping it was an internal-link change nobody asked for.
              Wording is unchanged and must stay unchanged — see the note above. #}
-          <a href="/about" class="hover:text-bhagya-saffron">Cited to classical sources</a>
+          <a href="/about" class="hover:text-bhagya-saffron">{% if lang == 'hi' %}शास्त्रीय स्रोतों के हवाले के साथ{% else %}Cited to classical sources{% endif %}</a>
         </span>
       </div>
 
@@ -479,7 +503,7 @@
              which is why this file is now listed in MIGRATED in
              scripts/verify_redesign_tokens.py — that gate reads every hex here and
              fails if one stops matching a bhagya token in tailwind.config.js. #}
-          <svg viewBox="0 0 400 400" class="w-full block" xmlns="http://www.w3.org/2000/svg" aria-label="Sample Janma Kundali preview">
+          <svg viewBox="0 0 400 400" class="w-full block" xmlns="http://www.w3.org/2000/svg" aria-label="{% if lang == 'hi' %}जन्म कुंडली का नमूना{% else %}Sample Janma Kundali preview{% endif %}">
             {# Outer border #}
             <rect x="2" y="2" width="396" height="396" fill="#140F1C" stroke="#C8A44D" stroke-width="2"
                   class="chart-draw" style="--dash: 1584; animation-delay: 200ms"/>
@@ -521,7 +545,7 @@
           </svg>
         </div>
         <p class="text-center text-xs text-bhagya-cream/[.5] italic mt-2.5">
-          Sample chart &mdash; yours will use your actual birth data
+          {% if lang == 'hi' %}यह नमूना है। आपकी कुंडली आपके जन्म विवरण से बनेगी।{% else %}Sample chart &mdash; yours will use your actual birth data{% endif %}
         </p>
       </div>
 
@@ -540,7 +564,7 @@
           नमः सूर्याय चन्द्राय मङ्गलाय बुधाय च।<br>
           गुरु शुक्र शनिभ्यश्च राहवे केतवे नमः॥
         </p>
-        <p class="text-xs text-bhagya-cream/[.62] mt-1.5 italic">Salutations to all nine grahas &mdash; Navagraha Stotra</p>
+        <p class="text-xs text-bhagya-cream/[.62] mt-1.5 italic">{% if lang == 'hi' %}सभी नौ ग्रहों को नमस्कार। नवग्रह स्तोत्र{% else %}Salutations to all nine grahas &mdash; Navagraha Stotra{% endif %}</p>
       </div>
     </div>
   </div>
@@ -550,7 +574,7 @@
      classical anchor stays visible without eating a whole section. #}
   <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10 text-center">
     <p class="font-marcellus text-lg sm:text-xl text-bhagya-cream" lang="sa">ज्योतिषं नयनम् वेदस्य</p>
-    <p class="text-xs text-bhagya-cream/[.62] mt-1 italic">Jyotisham Nayanam Vedasya &mdash; Astrology is the eye of the Vedas.</p>
+    <p class="text-xs text-bhagya-cream/[.62] mt-1 italic">{% if lang == 'hi' %}ज्योतिष वेदों का नेत्र है।{% else %}Jyotisham Nayanam Vedasya &mdash; Astrology is the eye of the Vedas.{% endif %}</p>
   </div>
 </section>
 
@@ -564,7 +588,7 @@
 {% if coming_up %}
 <section class="bg-bhagya-cream border-b border-bhagya-line" aria-labelledby="coming-up-heading">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
-    <h2 id="coming-up-heading" class="text-xs font-bold uppercase tracking-[0.2em] text-bhagya-sindoor shrink-0">Coming up</h2>
+    <h2 id="coming-up-heading" class="text-xs font-bold uppercase tracking-[0.2em] text-bhagya-sindoor shrink-0">{% if lang == 'hi' %}आगे आ रहा है{% else %}Coming up{% endif %}</h2>
     <ul class="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-2">
       {% for f in coming_up %}
       <li class="text-sm">
@@ -599,7 +623,7 @@
       <div class="text-xs uppercase tracking-[0.1em] text-bhagya-muted-2 mt-1">{{ label }}</div>
     </div>
     {% endmacro %}
-    {{ trust_cell(learn_article_count, "Explainers written") }}
+    {{ trust_cell(learn_article_count, "लिखे गए लेख" if lang == 'hi' else "Explainers written") }}
     {#- NOT "Swiss Ephemeris". #234's standing constraint: the phrase may stay
         in body copy (12 places, the user's decision) but must NOT be promoted
         into a headline trust cell or the Kundli identity band — a badge is a
@@ -610,9 +634,9 @@
         badge; caught on the pre-close production check.
         "Sidereal Lahiri" is what the code actually sets, at chart.py:199
         (`swe.set_sid_mode(swe.SIDM_LAHIRI, 0, 0)`), and it is checkable. -#}
-    {{ trust_cell("Sidereal Lahiri", "Ayanamsha") }}
-    {{ trust_cell(ask_daily_limit ~ " free", "Questions every day") }}
-    {{ trust_cell("₹0", "No signup, no spam") }}
+    {{ trust_cell("निरयण लाहिरी" if lang == 'hi' else "Sidereal Lahiri", "अयनांश" if lang == 'hi' else "Ayanamsha") }}
+    {{ trust_cell(ask_daily_limit ~ (" मुफ्त" if lang == 'hi' else " free"), "प्रश्न, हर दिन" if lang == 'hi' else "Questions every day") }}
+    {{ trust_cell("₹0", "न साइनअप, न स्पैम" if lang == 'hi' else "No signup, no spam") }}
   </div>
 </section>
 
@@ -645,11 +669,11 @@
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
     <div class="sm:flex sm:items-end sm:justify-between sm:gap-10 mb-8 sm:mb-9">
       <div class="max-w-[560px]">
-        <div class="text-xs font-bold uppercase tracking-[0.2em] text-bhagya-saffron mb-3">For those who hesitate</div>
-        <h2 class="font-marcellus text-[29px] sm:text-4xl lg:text-[44px] leading-[1.08] text-bhagya-cream">Don&rsquo;t fear your Kundali.</h2>
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-bhagya-saffron mb-3">{% if lang == 'hi' %}जो कुंडली देखने से झिझकते हैं{% else %}For those who hesitate{% endif %}</div>
+        <h2 class="font-marcellus text-[29px] sm:text-4xl lg:text-[44px] leading-[1.08] text-bhagya-cream">{% if lang == 'hi' %}अपनी कुंडली से डरें नहीं।{% else %}Don&rsquo;t fear your Kundali.{% endif %}</h2>
       </div>
       <p class="text-bhagya-cream/[.55] max-w-[330px] mt-3 sm:mt-0 leading-relaxed">
-        The three things people are most afraid to look up &mdash; and what the books we hold actually say about them.
+        {% if lang == 'hi' %}तीन बातें, जिन्हें देखने से लोग सबसे ज़्यादा डरते हैं, और उनके बारे में हमारे पास मौजूद ग्रंथ असल में क्या कहते हैं।{% else %}The three things people are most afraid to look up &mdash; and what the books we hold actually say about them.{% endif %}
       </p>
     </div>
 
@@ -661,22 +685,22 @@
       <span class="font-marcellus text-xl sm:text-[26px] text-bhagya-cream">{{ title }}</span>
       <span class="text-sm italic text-bhagya-cream/[.48]">{{ myth | safe }}</span>
       <span class="text-[15px] leading-[1.62] text-bhagya-cream/[.72]">{{ truth | safe }}</span>
-      <span class="mt-auto pt-2 text-[13px] font-bold uppercase tracking-[0.12em] text-bhagya-gold">Read the explainer &rarr;</span>
+      <span class="mt-auto pt-2 text-[13px] font-bold uppercase tracking-[0.12em] text-bhagya-gold">{% if lang == 'hi' %}पूरा लेख पढ़ें{% else %}Read the explainer{% endif %} &rarr;</span>
     </a>
     {% endmacro %}
 
     <div class="grid sm:grid-cols-3 gap-4 sm:gap-6">
-      {{ worry_card("/learn/sade-sati/", "&#9796;", "Sade Sati",
-         "&ldquo;Seven and a half bad years.&rdquo;",
-         "It&rsquo;s a transit, not a curse &mdash; we read it as a course in maturity, and how hard it feels depends on your chart.") }}
+      {{ worry_card("/learn/sade-sati/", "&#9796;", "साढ़े साती" if lang == 'hi' else "Sade Sati",
+         "&ldquo;साढ़े सात साल बुरे ही बीतेंगे।&rdquo;" if lang == 'hi' else "&ldquo;Seven and a half bad years.&rdquo;",
+         "यह एक गोचर है, कोई श्राप नहीं। हम इसे परिपक्वता का पाठ मानते हैं, और यह कितना कठिन लगेगा, यह आपकी कुंडली पर निर्भर है।" if lang == 'hi' else "It&rsquo;s a transit, not a curse &mdash; we read it as a course in maturity, and how hard it feels depends on your chart.") }}
 
-      {{ worry_card("/learn/manglik-dosh/", "&#9794;", "Manglik dosha",
-         "&ldquo;It will ruin the marriage.&rdquo;",
-         "Sources disagree &mdash; one lists cancellation rules, one rejects them &mdash; but both say don&rsquo;t over-weight the dosha.") }}
+      {{ worry_card("/learn/manglik-dosh/", "&#9794;", "मंगल दोष" if lang == 'hi' else "Manglik dosha",
+         "&ldquo;यह विवाह बिगाड़ देगा।&rdquo;" if lang == 'hi' else "&ldquo;It will ruin the marriage.&rdquo;",
+         "स्रोत एकमत नहीं हैं: एक इसके परिहार के नियम गिनाता है, दूसरा उन्हें नहीं मानता। पर दोनों कहते हैं कि इस दोष को ज़रूरत से ज़्यादा महत्व न दें।" if lang == 'hi' else "Sources disagree &mdash; one lists cancellation rules, one rejects them &mdash; but both say don&rsquo;t over-weight the dosha.") }}
 
-      {{ worry_card("/learn/kaal-sarp-dosh/", "&#9738;", "Kaal Sarp",
-         "&ldquo;Every planet trapped.&rdquo;",
-         "Online checkers over-flag it, in our view &mdash; a pattern to understand, not a sentence to fear.") }}
+      {{ worry_card("/learn/kaal-sarp-dosh/", "&#9738;", "काल सर्प" if lang == 'hi' else "Kaal Sarp",
+         "&ldquo;सारे ग्रह फँसे हुए हैं।&rdquo;" if lang == 'hi' else "&ldquo;Every planet trapped.&rdquo;",
+         "हमारी राय में ऑनलाइन जाँचें इसे ज़रूरत से ज़्यादा बताती हैं। यह समझने की एक आकृति है, डरने का फ़ैसला नहीं।" if lang == 'hi' else "Online checkers over-flag it, in our view &mdash; a pattern to understand, not a sentence to fear.") }}
     </div>
   </div>
 </section>
@@ -691,20 +715,22 @@
         सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।<br>
         अहं त्वा सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥
       </p>
-      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-bhagya-sindoor mt-4">Bhagavad Gita 18.66 &mdash; Krishna&rsquo;s final teaching</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-bhagya-sindoor mt-4">{% if lang == 'hi' %}भगवद्गीता 18.66 &middot; श्रीकृष्ण का अंतिम उपदेश{% else %}Bhagavad Gita 18.66 &mdash; Krishna&rsquo;s final teaching{% endif %}</p>
     </div>
     <div>
       <p class="font-marcellus text-xl sm:text-[30px] leading-[1.4] text-bhagya-ink">
-        &ldquo;Take refuge in the Divine. I will free you from all that weighs you down &mdash;
-        <span class="text-bhagya-sindoor">do not fear, do not grieve</span>.&rdquo;
+        {% if lang == 'hi' %}&ldquo;सब धर्मों को छोड़कर केवल मेरी शरण में आओ। मैं तुम्हें सारे पापों से मुक्त कर दूँगा,
+        <span class="text-bhagya-sindoor">शोक मत करो</span>।&rdquo;{% else %}&ldquo;Take refuge in the Divine. I will free you from all that weighs you down &mdash;
+        <span class="text-bhagya-sindoor">do not fear, do not grieve</span>.&rdquo;{% endif %}
       </p>
       <p class="text-bhagya-muted leading-[1.7] max-w-[460px] mt-5">
-        No chart, no dosha, no transit is above devotion. Recite the name of your chosen deity
-        with sincerity and even Saturn lightens his hand.
+        {% if lang == 'hi' %}कोई कुंडली, कोई दोष, कोई गोचर भक्ति से बड़ा नहीं है। सच्चे मन से अपने इष्ट देव का नाम लें,
+        तो शनि भी अपना हाथ हल्का कर लेते हैं।{% else %}No chart, no dosha, no transit is above devotion. Recite the name of your chosen deity
+        with sincerity and even Saturn lightens his hand.{% endif %}
       </p>
       <a href="#kundli-form"
          class="inline-block mt-6 font-semibold text-bhagya-ink border-b-2 border-bhagya-saffron pb-1 hover:text-bhagya-sindoor transition-colors">
-        See your free Kundli &rarr;
+        {% if lang == 'hi' %}अपनी मुफ्त कुंडली देखें{% else %}See your free Kundli{% endif %} &rarr;
       </a>
     </div>
   </div>
@@ -727,10 +753,10 @@
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
     <div class="sm:flex sm:items-end sm:justify-between sm:gap-10 mb-8 sm:mb-10">
       <div class="max-w-[620px]">
-        <div class="text-xs font-bold uppercase tracking-[0.2em] text-bhagya-sindoor mb-3">One chart, every reading</div>
-        <h2 class="font-marcellus text-[29px] sm:text-4xl lg:text-[44px] leading-[1.08] text-bhagya-ink mb-3">Every reading, one chart</h2>
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-bhagya-sindoor mb-3">{% if lang == 'hi' %}एक कुंडली, सारी जानकारी{% else %}One chart, every reading{% endif %}</div>
+        <h2 class="font-marcellus text-[29px] sm:text-4xl lg:text-[44px] leading-[1.08] text-bhagya-ink mb-3">{% if lang == 'hi' %}सब कुछ एक ही कुंडली से{% else %}Every reading, one chart{% endif %}</h2>
         <p class="text-bhagya-muted leading-[1.65]">
-          Enter your birth details once &mdash; they all work off the same chart. No signup needed.
+          {% if lang == 'hi' %}जन्म विवरण बस एक बार भरें, बाकी सब उसी कुंडली से बनता है। साइनअप की ज़रूरत नहीं।{% else %}Enter your birth details once &mdash; they all work off the same chart. No signup needed.{% endif %}
         </p>
       </div>
       {# Decorative strip of all 12 rashi glyphs. Every glyph carries U+FE0E
@@ -761,27 +787,27 @@
 
       {{ feature_card("/kundli",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
-        "Kundli",
-        "Birth chart",
-        "Your full Janma Kundali plus a 7-section reading covering personality, career, money, relationships, health, travel, and life stages. North Indian diamond chart included.") }}
+        "कुंडली" if lang == 'hi' else "Kundli",
+        "जन्म कुंडली" if lang == 'hi' else "Birth chart",
+        "आपकी पूरी जन्म कुंडली और सात भागों में उसका अर्थ: स्वभाव, करियर, धन, रिश्ते, स्वास्थ्य, यात्रा और जीवन के पड़ाव। उत्तर भारतीय शैली का चार्ट भी साथ में।" if lang == 'hi' else "Your full Janma Kundali plus a 7-section reading covering personality, career, money, relationships, health, travel, and life stages. North Indian diamond chart included.") }}
 
       {{ feature_card("/today",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>',
-        "Today's Horoscope",
-        "Daily",
-        "Today's transits read against your natal chart, plus the full Panchang — Rahu Kaal window to avoid, the midday Abhijit Muhurta, and the day's favourable colour.") }}
+        "आज का राशिफल" if lang == 'hi' else "Today's Horoscope",
+        "दैनिक" if lang == 'hi' else "Daily",
+        "आज के गोचर आपकी जन्म कुंडली के हिसाब से, और पूरा पंचांग: राहु काल, जिससे बचना है, मध्याह्न का अभिजित मुहूर्त और दिन का अनुकूल रंग।" if lang == 'hi' else "Today's transits read against your natal chart, plus the full Panchang — Rahu Kaal window to avoid, the midday Abhijit Muhurta, and the day's favourable colour.") }}
 
-      {{ feature_card("/rashifal",
+      {{ feature_card(hindi_url("/rashifal") if lang == 'hi' else "/rashifal",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
-        "Rashifal",
-        "All 12 signs",
-        "Daily horoscope for all 12 Moon signs — the classical newspaper-style format. No birth details needed; just scroll to your Janma Rashi.") }}
+        "राशिफल" if lang == 'hi' else "Rashifal",
+        "सभी 12 राशियाँ" if lang == 'hi' else "All 12 signs",
+        "सभी 12 चंद्र राशियों का दैनिक राशिफल, जैसा अख़बार में आता है। जन्म विवरण की ज़रूरत नहीं, बस अपनी जन्म राशि तक जाएँ।" if lang == 'hi' else "Daily horoscope for all 12 Moon signs — the classical newspaper-style format. No birth details needed; just scroll to your Janma Rashi.") }}
 
       {{ feature_card("/monthly",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>',
-        "Monthly Horoscope",
-        "Monthly",
-        "Fortnight-by-fortnight outlook with five life-area cards — career, money, love, health, emotional wellbeing.") }}
+        "मासिक राशिफल" if lang == 'hi' else "Monthly Horoscope",
+        "मासिक" if lang == 'hi' else "Monthly",
+        "हर पखवाड़े का हाल, जीवन के पाँच क्षेत्रों में: करियर, धन, प्रेम, स्वास्थ्य और मन की स्थिति।" if lang == 'hi' else "Fortnight-by-fortnight outlook with five life-area cards — career, money, love, health, emotional wellbeing.") }}
 
       {# #1993: for a visitor with no saved chart (and every crawler) this card
          links the public Rashifal hub for the forecast year, the same target
@@ -790,39 +816,39 @@
          for a year with no hub, so those keep `/yearly` and the original copy.
          One feature_card call, so the SVG is not duplicated. The hub body must
          not promise Varshaphala or quarters: the hub is a Moon-sign table. #}
-      {%- set _py = public_yearly(request) %}
+      {%- set _py = public_yearly(request, lang) %}
       {{ feature_card(_py.href if _py else "/yearly",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg>',
-        "Horoscope " ~ (_py.year if _py else current_year()),
-        "Yearly",
-        ("Saturn, Jupiter, Rahu and Ketu through " ~ _py.year ~ " for each of the 12 Moon signs, with the dates Saturn and Jupiter change sign and where Rahu and Ketu sit. Add your birth details for your own reading.") if _py else "Quarter-by-quarter narrative plus Varshaphala (your annual chart cast at solar return). Same five life areas, year-long horizon.") }}
+        ("राशिफल " if lang == 'hi' else "Horoscope ") ~ (_py.year if _py else current_year()),
+        "वार्षिक" if lang == 'hi' else "Yearly",
+        ((_py.year ~ " में सभी 12 चंद्र राशियों के लिए शनि, गुरु, राहु और केतु। शनि और गुरु कब राशि बदलते हैं और राहु-केतु कहाँ हैं, यह भी। अपना अलग राशिफल पाने के लिए जन्म विवरण भरें।") if _py else "हर तिमाही का हाल, और वर्षफल (सूर्य के अपनी जन्म स्थिति पर लौटने के समय की वार्षिक कुंडली)। वही पाँच क्षेत्र, पूरे साल के लिए।") if lang == 'hi' else ("Saturn, Jupiter, Rahu and Ketu through " ~ _py.year ~ " for each of the 12 Moon signs, with the dates Saturn and Jupiter change sign and where Rahu and Ketu sit. Add your birth details for your own reading.") if _py else "Quarter-by-quarter narrative plus Varshaphala (your annual chart cast at solar return). Same five life areas, year-long horizon.") }}
 
       {{ feature_card("/matching",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 016.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/></svg>',
-        "Kundli Matching",
-        "Marriage",
-        "Full 8-koota Ashtakoot Guna Milan with verdict, Mangal Dosh check, and a compatibility reading covering emotional bond, daily life, and marriage foundation.") }}
+        "कुंडली मिलान" if lang == 'hi' else "Kundli Matching",
+        "विवाह" if lang == 'hi' else "Marriage",
+        "आठों कूटों का पूरा अष्टकूट गुण मिलान और उसका नतीजा, मंगल दोष की जाँच, और भावनात्मक जुड़ाव, रोज़ के जीवन और विवाह की नींव के बारे में विस्तार से।" if lang == 'hi' else "Full 8-koota Ashtakoot Guna Milan with verdict, Mangal Dosh check, and a compatibility reading covering emotional bond, daily life, and marriage foundation.") }}
 
       {# Second row added cycle 10 — cards user asked to elevate on the
          homepage: Numerology (deep Life Path + remedies), Muhurat (Vivah
          wedding dates + 4 other events), Ask (3 free personal Q&A). #}
       {{ feature_card("/numerology",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h4M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>',
-        "Numerology",
-        "Numbers",
-        "Vedic (Johari) + Chaldean numerology from your name + DOB — Life Path character profile, best partners, career, Vedic remedies (rudraksha, yantra, mantra, plants) per your ruling planet.") }}
+        "अंकशास्त्र" if lang == 'hi' else "Numerology",
+        "अंक" if lang == 'hi' else "Numbers",
+        "नाम और जन्म तिथि से वैदिक (जौहरी) और कैल्डियन अंकशास्त्र: आपका स्वभाव, अनुकूल साथी, करियर और आपके स्वामी ग्रह के वैदिक उपाय (रुद्राक्ष, यंत्र, मंत्र, पौधे)।" if lang == 'hi' else "Vedic (Johari) + Chaldean numerology from your name + DOB — Life Path character profile, best partners, career, Vedic remedies (rudraksha, yantra, mantra, plants) per your ruling planet.") }}
 
       {{ feature_card("/muhurat/vivah",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>',
-        "Vivah Muhurat",
-        "Dates",
-        "Wedding-date finder applying tithi, nakshatra, Panchak and Nitya Yoga rules plus labelled conventions (Chaturmas, Kharmas, Dagdha) + optional bride+groom two-chart Tara/Chandra Bala matching. Also Griha Pravesh, Namkaran, Vidyarambh, Business.") }}
+        "विवाह मुहूर्त" if lang == 'hi' else "Vivah Muhurat",
+        "तारीख़ें" if lang == 'hi' else "Dates",
+        "तिथि, नक्षत्र, पंचक और नित्य योग के नियमों से विवाह की तारीख़ें। चातुर्मास, खरमास और दग्धा जैसी मान्यताएँ अलग से लिखी रहती हैं। चाहें तो वर और वधू दोनों की कुंडली से तारा बल और चंद्र बल भी देखें। गृह प्रवेश, नामकरण, विद्यारंभ और व्यापार के मुहूर्त भी।" if lang == 'hi' else "Wedding-date finder applying tithi, nakshatra, Panchak and Nitya Yoga rules plus labelled conventions (Chaturmas, Kharmas, Dagdha) + optional bride+groom two-chart Tara/Chandra Bala matching. Also Griha Pravesh, Namkaran, Vidyarambh, Business.") }}
 
       {{ feature_card("/ask",
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093M12 17h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
-        "Ask",
-        "Q&A",
-        "3 free personal questions per day about your chart — marriage timing, career direction, when a specific transit lands. Real answers from your actual Kundli, not generic horoscope advice.") }}
+        "पूछें" if lang == 'hi' else "Ask",
+        "सवाल-जवाब" if lang == 'hi' else "Q&A",
+        "अपनी कुंडली के बारे में हर दिन 3 प्रश्न मुफ्त पूछें: विवाह का समय, करियर की दिशा, या कोई गोचर कब आएगा। उत्तर आपकी अपनी कुंडली से मिलते हैं, सबके लिए लिखे राशिफल से नहीं।" if lang == 'hi' else "3 free personal questions per day about your chart — marriage timing, career direction, when a specific transit lands. Real answers from your actual Kundli, not generic horoscope advice.") }}
 
     </div>
   </div>
@@ -844,7 +870,7 @@
 <section class="bg-bhagya-cream border-t border-bhagya-line">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid md:grid-cols-[1fr_auto] gap-6 md:gap-14 items-center">
     <div>
-      <div class="text-xs font-bold uppercase tracking-[0.2em] text-bhagya-sindoor mb-3">Every morning at sunrise</div>
+      <div class="text-xs font-bold uppercase tracking-[0.2em] text-bhagya-sindoor mb-3">{% if lang == 'hi' %}हर सुबह सूर्योदय पर{% else %}Every morning at sunrise{% endif %}</div>
       <div class="flex items-center gap-2.5 mb-2">
         <svg viewBox="0 0 100 100" class="w-7 h-7 flex-none text-bhagya-sindoor" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="6">
@@ -855,18 +881,18 @@
           </g>
           <circle cx="50" cy="50" r="7" fill="#E4913C"/>
         </svg>
-        <h2 class="font-marcellus text-2xl sm:text-[34px] leading-tight text-bhagya-ink">Today&rsquo;s Rashifal, every morning</h2>
+        <h2 class="font-marcellus text-2xl sm:text-[34px] leading-tight text-bhagya-ink">{% if lang == 'hi' %}आज का राशिफल, हर सुबह{% else %}Today&rsquo;s Rashifal, every morning{% endif %}</h2>
       </div>
       {% if _cta_subscribed %}
       <p class="text-bhagya-muted">
-        Your Rashifal arrives every morning at sunrise. Delivered to <strong class="text-bhagya-ink font-semibold">{{ _cta_user.email }}</strong>.
+        {% if lang == 'hi' %}आपका राशिफल हर सुबह सूर्योदय पर आता है। ईमेल:{% else %}Your Rashifal arrives every morning at sunrise. Delivered to{% endif %} <strong class="text-bhagya-ink font-semibold">{{ _cta_user.email }}</strong>{% if lang != 'hi' %}.{% endif %}
       </p>
       <p class="text-sm text-bhagya-muted-2 mt-2">
-        Change your rashi, language, city, or unsubscribe anytime.
+        {% if lang == 'hi' %}राशि, भाषा या शहर कभी भी बदलें, या ईमेल बंद करें।{% else %}Change your rashi, language, city, or unsubscribe anytime.{% endif %}
       </p>
       {% else %}
       <p class="text-bhagya-muted">
-        One short email at sunrise &mdash; all 12 rashis, today&rsquo;s reading. Free, unsubscribe in one click.
+        {% if lang == 'hi' %}सूर्योदय पर एक छोटा ईमेल, सभी 12 राशियों के आज के राशिफल के साथ। मुफ्त, और एक क्लिक में बंद।{% else %}One short email at sunrise &mdash; all 12 rashis, today&rsquo;s reading. Free, unsubscribe in one click.{% endif %}
       </p>
       {% endif %}
     </div>
@@ -877,16 +903,16 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
         </svg>
-        You're subscribed
+        {% if lang == 'hi' %}आप सदस्य हैं{% else %}You're subscribed{% endif %}
       </span>
       <button type="button" data-subscribe-trigger
               class="text-bhagya-sindoor hover:text-bhagya-ink font-medium underline underline-offset-2">
-        Edit preferences
+        {% if lang == 'hi' %}पसंद बदलें{% else %}Edit preferences{% endif %}
       </button>
       {% else %}
       <button type="button" data-subscribe-trigger
               class="border border-bhagya-ink bg-bhagya-saffron text-bhagya-night font-bold px-7 py-4 hover:bg-bhagya-night hover:text-bhagya-cream transition-colors">
-        Subscribe &mdash; it&rsquo;s free
+        {% if lang == 'hi' %}मुफ्त सदस्यता लें{% else %}Subscribe &mdash; it&rsquo;s free{% endif %}
       </button>
       {% endif %}
     </div>

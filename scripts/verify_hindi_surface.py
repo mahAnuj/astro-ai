@@ -36,7 +36,9 @@ WHAT IT ENFORCES, per published Hindi URL
 
 ALLOWED English, deliberately: "Shubh Bhagya", the sign names in parentheses
 (`मेष (Aries)` is the intended bilingual form), "WhatsApp", "Lahiri", the
-footer and nav (English site-wide by design), and anything inside <script>.
+sign-in and install pop-ups (not read here: they are outside <main>), and anything
+inside <script>. The footer and the bottom tab bar have been Hindi since
+2026-12-26; tests/test_hindi_shared_parts.py reads them.
 
 LOCAL BLINDNESS, stated because it is the same trap verify_english_surface.py
 fell into: the 12 rashi URLs 503 on a dev box, because the .env default model
@@ -182,7 +184,7 @@ DEGRADED_FLOOR = 0.60
 # not render, so it produced a false positive on all 12 rashi URLs.
 NAV_KEYS = ("nav_rashifal_link",)
 # English labels that must NOT appear inside <nav aria-label="Main"> on a
-# Hindi page. The top nav is localised; the footer and bottom tab bar are not.
+# Hindi page.
 NAV_ENGLISH = ("Rashifal", "Panchang", "Matching", "Kundli", "Muhurat")
 
 SENTINELS = [
@@ -362,7 +364,7 @@ def main() -> int:
         #
         # A negative sweep over <nav> was tried and was wrong twice: the regex
         # matched a <style> block containing `nav.sticky {`, and the only real
-        # <nav> element is the bottom tab bar, which IS deliberately English
+        # <nav> element is the bottom tab bar, which WAS deliberately English then
         # along with the footer. The top nav is not inside a <nav> at all.
         #
         # So instead: the Hindi forms of the nav labels must appear in the
@@ -375,7 +377,7 @@ def main() -> int:
         # Three wrong versions before this one, each caught by a bite test:
         #   1. sweep <nav> — the regex matched a <style> block containing
         #      `nav.sticky {`, and the first real <nav> is the bottom tab bar,
-        #      which IS deliberately English along with the footer.
+        #      which was deliberately English then, along with the footer.
         #   2. assert the Hindi label is present in the document — passes,
         #      because राशिफल appears in the <title> and the breadcrumbs of
         #      every rashifal page, so it cannot isolate the nav.

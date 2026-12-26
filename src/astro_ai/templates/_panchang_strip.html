@@ -89,10 +89,10 @@
    labels in rule (5) remain the non-colour cue either way.
 #}
 {% if panchang_strip %}
-<section class="border-b border-bhagya-line bg-bhagya-cream-2 no-print" aria-label="Today's Panchang">
+<section class="border-b border-bhagya-line bg-bhagya-cream-2 no-print" aria-label="{% if lang == 'hi' %}आज का पंचांग{% else %}Today's Panchang{% endif %}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm"
-         role="group" aria-label="Today's Panchang summary">
+         role="group" aria-label="{% if lang == 'hi' %}आज के पंचांग का सार{% else %}Today's Panchang summary{% endif %}">
       {#- Rahu Kaal and Abhijit are fixed fractions of the sunrise-to-sunset
          period, so a date holding no such period has nothing to divide.
          `panchang_strip.daylight_ordinary` is False for exactly those dates
@@ -124,9 +124,9 @@
 
       <div class="flex items-center gap-1 min-w-0">
         <span class="text-bhagya-sindoor whitespace-nowrap" aria-hidden="true">🌅</span>
-        <span class="font-semibold text-bhagya-ink whitespace-nowrap">{{ panchang_strip.weekday }}</span>
+        <span class="font-semibold text-bhagya-ink whitespace-nowrap">{{ panchang_name(panchang_strip.weekday, lang) }}</span>
         <span class="sr-only">{{ t(lang, 'strip_weekday_in') }}</span>
-        <span class="text-bhagya-muted">{{ panchang_city or 'Mumbai' }}</span>
+        <span class="text-bhagya-muted">{{ panchang_name(panchang_city or 'Mumbai', lang) }}</span>
       </div>
       {%- if panchang_strip.daylight_ordinary %}
 
@@ -138,13 +138,13 @@
 
       <div class="flex items-center gap-1 min-w-0">
         <span class="text-bhagya-muted-2 uppercase text-xs tracking-wider whitespace-nowrap">{{ t(lang, 'strip_tithi') }}</span>
-        <span class="text-bhagya-ink font-medium whitespace-nowrap">{{ panchang_strip.tithi_paksha }} {{ panchang_strip.tithi_name }}</span>
+        <span class="text-bhagya-ink font-medium whitespace-nowrap">{{ panchang_name(panchang_strip.tithi_paksha, lang) }} {{ panchang_name(panchang_strip.tithi_name, lang) }}</span>
       </div>
 
       {% if panchang_moon %}
       <div class="flex items-center gap-1 min-w-0">
         <span class="text-bhagya-muted-2 uppercase text-xs tracking-wider whitespace-nowrap">{{ t(lang, 'strip_moon') }}</span>
-        <span class="text-bhagya-ink font-medium whitespace-nowrap">{{ panchang_moon.nakshatra }} &middot; {{ panchang_moon.rashi.split(' ')[0] }}</span>
+        <span class="text-bhagya-ink font-medium whitespace-nowrap">{{ panchang_name(panchang_moon.nakshatra, lang) }} &middot; {{ panchang_name(panchang_moon.rashi.split(' ')[0], lang) }}</span>
       </div>
       {% endif %}
 
