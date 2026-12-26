@@ -38,8 +38,9 @@ WHAT IT RELAYS, AND WHAT IT REFUSES
 
 After posting, it re-applies `qa-pass` (remove, then add) with the publisher
 token: agent-merge starts on a `labeled` edge, and an edge made with
-github.token starts no workflow. If the add fails, the label is restored with
-the fallback token so the PR never loses it; agent-merge's sweep and
+github.token starts no workflow. If the add fails and FALLBACK_GH_TOKEN is set,
+the label is restored with it so the PR never loses it; when it is unset (the
+relay jobs) no second token is tried. Either way agent-merge's sweep and
 detect_stalls.py's `mergeable-but-open` arm then pick the PR up later.
 
 Usage:
