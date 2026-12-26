@@ -1141,9 +1141,9 @@ def _moon_result_line(entries: list[dict]) -> str:
         return ""
     return (
         f"- THE MOON TODAY, in the {ordinal} from this rashi "
-        f"({moon.get('verdict', 'unknown')}), classically: \"{result}\". Make "
-        f"this the day's lead unless WHAT CHANGED says otherwise; describe it in "
-        f"plain words, never quote it and never name the planet or the house. It "
+        f"({moon.get('verdict', 'unknown')}), classically: \"{result}\". "
+        f"Lead with the day's quality, drawn from this, unless WHAT CHANGED says otherwise; "
+        f"never quote it and never name the planet or the house. It "
         f"is a tendency, never a promise or a warning: forecast no accident, "
         f"illness, payment or gain, and where the SHAPE or the tone rules say "
         f"otherwise, they win.\n"
