@@ -317,7 +317,7 @@ MUTATIONS = [
          "<a href=\"/learn/ganesh-chaturthi-2027/\">", _HOST),
     ("#1749 navratri-2027: the inbound sentence is no longer the last of the closing paragraph", _DT, "<a href=\"/learn/navratri-2027/\">Navratri 2027</a>.</p>",
          "<a href=\"/learn/navratri-2027/\">Navratri 2027</a>. See the festivals page.</p>", _HOST),
-    ("#1749 navratri-2027: the Diwali page's lastmod is not bumped", _DT, "{# lastmod: 2026-12-18 #}", "{# lastmod: 2026-12-14 #}", _HOST),
+    ("#1749 navratri-2027: the Diwali page's lastmod is not bumped", _DT, "{# lastmod: 2026-12-26 #}", "{# lastmod: 2026-12-14 #}", _HOST),
     # --- the corpus and the reference lines the page rests on -------------------------------------------------------
     ("#1749 navratri-2027: the corpus gains a source for the festival", _K, "> \"Look at the sunrise to determine a Tithi.",
          "> Navratri begins on Ashwina Shukla Pratipada.\n> \"Look at the sunrise to determine a Tithi.", _CORP),
