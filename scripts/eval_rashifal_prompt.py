@@ -143,9 +143,10 @@ CORE_CASES = (
     # or the tone rules say otherwise, they win" claims to resolve and that no
     # live reading had shown (#2116). Verified 2026-12-26 against
     # llm._rotation_index and gochara_for_rashi: Leo 12-24 is Moon 11th, shape
-    # index 1. The exact pair is about 2% of rashi-days (6 to 7 of 336 over a
-    # 28-day window: shape 1 is 1 day in 7, Moon-11th is 1 in 12); counting any
-    # sourced-gain Moon house on shape 1 it is about 4%.
+    # index 1. The exact pair is rare: shape 1 is 1 rashi-day in 7 and Moon-11th
+    # 1 in 12, so 1-2% of rashi-days (3 to 6 of 336 in a 28-day window; 54 of
+    # 4,368 over a year). Counting every Moon house whose result is a gain
+    # (3, 7, 10, 11) on shape 1 it is 4-5%.
     ("Leo", _date(2026, 12, 24), 11,
      "shape 1 (no money at all) on a Moon-11th day: the SHAPE must beat 'pecuniary gain'"),
 )
