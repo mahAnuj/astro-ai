@@ -2,8 +2,8 @@
 
     facts (positions) -> meanings (`rashi_story_text.CELL`) -> how they combine (`state_of`, `rank`) -> a story
 
-The story keeps one order: a headline, the year in short, work, money, home, the dates to know, what to do, and what it
-is all based on. Nothing here names a sign or a year: the caller gives a `Period`, and every sentence is chosen by the
+The story keeps one order: a headline, the year in short with the one idea the rest comes back to, work, money, home, the dates to
+know, what to do, and what it is all based on. Nothing here names a sign or a year: the caller gives a `Period`, and every sentence is chosen by the
 positions in it. A `Sentence` cannot be built without the facts it rests on, and each fact is a position this module
 computed, so "why does it say that?" always has an answer.
 
@@ -21,9 +21,10 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from astro_ai.rashi_story_text import CELL, EN, HI, HOUSE, LOOK, MATTERS, PLANET, RESULT, SAY, SOFT, STATE
+from astro_ai.rashi_story_text import CELL, EFFECT, EN, HI, HOUSE, HOUSE_RULES, PART, PLANET, PLANET_RULES, RESULT, SAY, SOFT, STATE
 
 LANGS = {"en": EN, "hi": HI}
+STOP = (".", "।")
 SLUGS = ("aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn",
          "aquarius", "pisces")
 PLANETS = ("Saturn", "Jupiter", "Rahu", "Ketu")
@@ -260,8 +261,40 @@ def _say(key: str, both: dict[str, tuple[str, str]] | None = None) -> tuple[str,
 
 def _place(house: int) -> dict[str, tuple[str, str]]:
     en, hi = HOUSE[house]
-    on = house == 1
-    return {"in_house": (f"{'on' if on else 'in'} {en}", f"{hi} में"), "matters": (MATTERS[house], "")}
+    return {"in_house": (f"{'on' if house == 1 else 'in'} {en}", f"{hi} में"),
+            "into": (f"{'onto' if house == 1 else 'into'} {en}", "")}
+
+
+def _fill(pair: tuple[str, str], both: dict[str, tuple[str, str]]) -> tuple[str, str]:
+    return tuple(pair[lang].format(**{k: v[lang] for k, v in both.items()}) for lang in (EN, HI))  # type: ignore[return-value]
+
+
+def _days(spans: list[tuple[date, date]]) -> int:
+    return sum((b - a).days for a, b in spans)
+
+
+def _part(spans: list[tuple[date, date]], period: Period) -> str:
+    """When, as a listener says it: the key of PART for the stretch that lasts longest."""
+    total = (period.end - period.start).days
+    share = _days(spans) / total
+    if share > 0.97:
+        return "all"
+    if share >= 0.6:
+        return "most"
+    a, b = max(spans, key=lambda s: s[1] - s[0])
+    start, end = (a - period.start).days / total, (b - period.start).days / total
+    return "start" if end <= 0.2 else "end" if start >= 0.8 else "first" if end <= 0.55 else "second" if start >= 0.45 else "middle"
+
+
+def _part_words(spans: list[tuple[date, date]], period: Period) -> tuple[str, str]:
+    """PART as it sits in an EFFECT clause: after it in English, before it in Hindi. "Mainly" when a shorter stretch exists
+    besides the one named."""
+    key = _part(spans, period)
+    en, hi = _fill(PART[key], {"noun": period.noun})
+    if len(spans) > 1 and key not in ("all", "most"):
+        en, hi = _fill(SAY["mainly"], {"part": (en, hi)})
+        return en, f"{hi} "
+    return f" {en}", f"{hi} "
 
 
 def _ordinal(n: int) -> str:
@@ -271,12 +304,15 @@ def _ordinal(n: int) -> str:
 # --------------------------------------------------------------------------- the story
 
 def story(moon: int, positions: Sky, period: Period) -> list[Block]:
-    """The blocks of one sign's story, in reading order, each sentence carrying its facts in both languages."""
+    """The blocks of one sign's story, in reading order, each sentence carrying its facts in both languages.
+
+    One idea runs through it: the `thread` of Saturn's longest stay. The opening states it, the topic it belongs to says
+    so, the stretch in which Saturn comes back picks it up, and the advice begins with it."""
     if not 0 <= moon < 12:
         raise ValueError(f"moon sign index out of range: {moon}")
     ws = windows(moon, positions, period)
     best, hard = _best_and_hard(ws)
-    told: set[tuple[str, int]] = set()      # positions whose line the reader has already met
+    noun = {"noun": period.noun}
 
     def spans_in(planet: str, house: int):
         return _spans(ws, lambda w: w.house[planet] == house)
@@ -284,36 +320,40 @@ def story(moon: int, positions: Sky, period: Period) -> list[Block]:
     def houses_of(planet: str) -> list[int]:
         return list(dict.fromkeys(w.house[planet] for w in ws))
 
-    def line(planet: str, house: int) -> Sentence:
-        told.add((planet, house))
-        return Sentence(CELL[planet, house]["line"], (f"{planet}:{house}",))
+    def words(planet: str, house: int, key: str) -> Sentence:
+        return Sentence(_fill(CELL[planet, house][key], noun), (f"{planet}:{house}",))
 
-    def days(planet: str, house: int) -> int:
-        return sum((b - a).days for a, b in spans_in(planet, house))
-
-    saturn_long = max(houses_of("Saturn"), key=lambda h: days("Saturn", h))
+    saturn_long = max(houses_of("Saturn"), key=lambda h: _days(spans_in("Saturn", h)))
+    saturn_fact = (f"Saturn:{saturn_long}",)
+    everything = tuple(f"{p}:{h}" for p in PLANETS for h in houses_of(p))
     blocks: list[Block] = []
 
     # Headline: Saturn sets the tone, Jupiter's best house gives the turn, with the date it begins.
     lucky = [h for h in houses_of("Jupiter") if good("Jupiter", h)]
-    tone = CELL["Saturn", saturn_long]["head"]
+    tone = words("Saturn", saturn_long, "head").text
+    light: Sentence | None = None
     if lucky:
         j = max(lucky, key=lambda h: max((b - a).days for a, b in spans_in("Jupiter", h)))
-        a, b = max(spans_in("Jupiter", j), key=lambda s: s[1] - s[0])
+        spans = spans_in("Jupiter", j)
+        a, b = max(spans, key=lambda s: s[1] - s[0])
         turn = CELL["Jupiter", j]["head"]
-        start = a != period.start
-        head = (f"{tone[EN]}, with {turn[EN]} {f'from {_day(a, EN)}' if start else _span(a, b, period, EN)}",
-                f"{tone[HI]}, {'और' if good('Saturn', saturn_long) else 'पर'} {f'{_day(a, HI)} से' if start else _span(a, b, period, HI)} {turn[HI]}")
-        headline = Sentence(head, (f"Saturn:{saturn_long}", f"Jupiter:{j}"))
+        when = ((f"from {_day(a, EN)}", f"{_day(a, HI)} से") if a != period.start else
+                (_span(a, b, period, EN), _span(a, b, period, HI)))
+        kind = good("Saturn", saturn_long)
+        headline = Sentence((f"{tone[EN]}, with {turn[EN]} {when[EN]}",
+                             f"{tone[HI]}, {'और' if kind else 'पर'} {when[HI]} {turn[HI]}"), (*saturn_fact, f"Jupiter:{j}"))
+        again = a != spans[0][0]
+        light = Sentence(_say(f"{'more' if kind else 'light'}_{'returns' if again else 'comes'}",
+                              {"when": when, "gift": CELL["Jupiter", j]["gift"]}), (*saturn_fact, f"Jupiter:{j}"))
     else:
-        headline = Sentence(tone, (f"Saturn:{saturn_long}",))
+        headline = Sentence(tone, saturn_fact)
     blocks.append(Block("head", ("", ""), ((("", ""), (headline,)),)))
 
-    # The year in short: Saturn's long stay, Sade Sati, and a node no topic below will cover.
-    share = days("Saturn", saturn_long) / (period.end - period.start).days
-    span = _say("all" if share == 1 else "most" if share > 0.5 else "part", {"noun": period.noun})
-    opening = [Sentence(_say("spends", {"span": span, **_place(saturn_long)}), (f"Saturn:{saturn_long}",)),
-               line("Saturn", saturn_long)]
+    # The year in short: Saturn's long stay, the thread, Sade Sati; then a node no topic below covers, and the lighter side.
+    share = _days(spans_in("Saturn", saturn_long)) / (period.end - period.start).days
+    span = _say("all" if share == 1 else "most" if share > 0.5 else "part", noun)
+    opening = [Sentence(_say("spends_moon" if saturn_long == 1 else "spends", {"span": span, **_place(saturn_long)}), saturn_fact),
+               words("Saturn", saturn_long, "line"), words("Saturn", saturn_long, "thread")]
     sade = _spans(ws, lambda w: w.house["Saturn"] in SADE_SATI)
     sade_facts = tuple(f"Saturn:{h}" for h in houses_of("Saturn"))
     if sade:
@@ -322,87 +362,145 @@ def story(moon: int, positions: Sky, period: Period) -> list[Block]:
     else:
         opening.append(Sentence(_say("ss_none", {"name": period.name}), sade_facts))
     topic_houses = {h for _, hs in TOPICS for h in hs}
-    for node in ("Rahu", "Ketu"):
-        opening += [line(node, h) for h in houses_of(node) if h not in topic_houses]
+    first = ws[0].house
+    second = [words(node, first[node], "line") for node in ("Rahu", "Ketu") if first[node] not in topic_houses]
+    if light:
+        second.append(light)
     blocks.append(Block("text", ("", ""), ((("", ""), tuple(opening)),)))
+    if second:
+        blocks.append(Block("text", ("", ""), ((("", ""), tuple(second)),)))
 
-    # Work, money, home: who sits there, then who looks at it.
+    # Work, money, home: how that part of life goes over the whole stretch. No dates: the list below has them.
+    rested = False
+
+    def untouched(houses: tuple[int, ...]) -> float:
+        """The share of the period in which Saturn and Jupiter neither sit in these houses nor look at them."""
+        free = _spans(ws, lambda w: not any(w.house[p] == h or h in looks_at(p, w.house[p])
+                                            for p in MOVERS for h in houses if any(k[:2] == (p, h) for k in EFFECT)))
+        return _days(free) / (period.end - period.start).days
+
     for title, houses in TOPICS:
+        def effects(planet: str, tone_: str) -> tuple[int, list[tuple[date, date]], tuple[str, ...]] | None:
+            """The longest effect of this kind on one of the topic's houses: from inside it, or by looking at it."""
+            found = []
+            for h in houses:
+                if (planet, h, tone_) not in EFFECT:
+                    continue
+                inside = "help" if good(planet, h) else "strain"
+                from_afar = "help" if planet == "Jupiter" else "strain"
+
+                def holds(w: Window) -> bool:
+                    here = w.house[planet] == h
+                    return here and inside == tone_ or not here and h in looks_at(planet, w.house[planet]) and from_afar == tone_
+
+                spans = _spans(ws, holds)
+                if spans:
+                    facts = tuple(dict.fromkeys(f"{planet}:{h}" if w.house[planet] == h else f"{planet}>{h}" for w in ws if holds(w)))
+                    found.append((h, spans, facts))
+            return max(found, key=lambda x: _days(x[1])) if found else None
+
+        def clause(planet: str, tone_: str, hit) -> tuple[str, str]:
+            return _fill(EFFECT[planet, hit[0], tone_], {"part": _part_words(hit[1], period)})
+
         said: list[Sentence] = []
-        for planet in ("Rahu", "Ketu", *MOVERS):
-            for h in (h for h in houses_of(planet) if h in houses and (planet, h) not in told):
-                spans, sentence = spans_in(planet, h), line(planet, h)
-                if spans != [(period.start, period.end)]:
-                    when, words = _when(spans, period), sentence.text
-                    sentence = Sentence(_say("dated", {"When": (_cap(when[EN]), ""), "when": ("", when[HI]),
-                                                       "line": (words[EN][:1].lower() + words[EN][1:], words[HI])}),
-                                        sentence.facts)
-                said.append(sentence)
-        for planet in ("Jupiter", "Saturn"):
-            # One look per planet and topic, the one that lasts longest; the weightier house wins a tie.
-            looks = [(h, _spans(ws, lambda w: h in looks_at(planet, w.house[planet]))) for h in houses if (planet, h) in LOOK]
-            h, spans = max(looks, key=lambda x: sum((b - a).days for a, b in x[1]))
-            if spans:
-                when = _when(spans, period)
-                text = tuple(LOOK[planet, h][lang].format(when=when[lang]) for lang in (EN, HI))
-                said.append(Sentence(text, (f"{planet}>{h}",)))
+        heart = saturn_long in houses
+        if heart:
+            said.append(Sentence(_say("heart_good" if good("Saturn", saturn_long) else "heart", noun), saturn_fact))
+        s_help, s_strain = effects("Saturn", "help"), effects("Saturn", "strain")
+        saturn = max((x for x in ((s_help, "help"), (s_strain, "strain")) if x[0]), key=lambda x: _days(x[0][1]), default=None)
+        j_help, j_strain = effects("Jupiter", "help"), effects("Jupiter", "strain")
+
+        def joined(key: str, **both) -> tuple[str, str]:
+            en, hi = _say(key, both)
+            return _cap(en), hi
+
+        if saturn and j_help:
+            hit, tone_ = saturn
+            one, facts = clause("Saturn", tone_, hit), (*hit[2], *j_help[2])
+            if tone_ == "strain" and hit[0] == j_help[0]:
+                said.append(Sentence(joined("eases", a=one, part=_part_words(j_help[1], period)), facts))
+            else:
+                said.append(Sentence(joined("but" if tone_ == "strain" else "and", a=one, b=clause("Jupiter", "help", j_help)), facts))
+        elif j_help and j_strain and _part(j_help[1], period) == _part(j_strain[1], period):
+            said.append(Sentence(joined("though", a=clause("Jupiter", "help", j_help),
+                                        b=_fill(EFFECT["Jupiter", j_strain[0], "strain"], {"part": ("", "")})),
+                                 (*j_help[2], *j_strain[2])))
+            j_strain = None
+        elif saturn or j_help:
+            planet, tone_, hit = ("Saturn", saturn[1], saturn[0]) if saturn else ("Jupiter", "help", j_help)
+            said.append(Sentence(joined("alone", a=clause(planet, tone_, hit)), hit[2]))
+        if j_strain:
+            said.append(Sentence(joined("alone", a=clause("Jupiter", "strain", j_strain)), j_strain[2]))
+        for node in ("Rahu", "Ketu"):
+            if first[node] in houses:
+                said.append(words(node, first[node], "line"))
         if not said:
-            said.append(Sentence(SAY["quiet"], tuple(f"{p}:{h}" for p in PLANETS for h in houses_of(p))))
+            said.append(Sentence(_say("quiet", noun), everything))
+        elif len(said) == 1 and not rested and untouched(houses) >= 0.3:
+            said.append(Sentence(_say("rest", noun), everything))
+            rested = True
         blocks.append(Block("text", SAY[title], ((("", ""), tuple(said)),)))
 
-    # The dates: what moves, what it adds up to, and which stretch is the open or the demanding one.
-    rows, last_state = [], ""
+    # The dates: what each stretch may feel like and what to do in it. Its name in a few words follows the dates.
+    rows, used = [], set()
     for i, w in enumerate(ws):
         said = []
-        for planet in (("Jupiter",) if i == 0 else tuple(p for p in w.moved if p in MOVERS)):
+        movers = ("Jupiter",) if i == 0 else tuple(p for p in w.moved if p in MOVERS)
+        for planet in movers:
             h = w.house[planet]
             before = [x.house[planet] for x in ws[:i]]
-            key = ("starts" if i == 0 else "onto_moon" if (planet, h) == ("Saturn", 1)
-                   else "off_moon" if planet == "Saturn" and before[-1] == 1 else "returns" if h in before else "moves")
-            said.append(Sentence(_say(key, {"planet": PLANET[planet], "noun": period.noun, **_place(h)}), (f"{planet}:{h}",)))
-            if (planet, h) not in told:
-                said.append(line(planet, h))
+            if planet == "Saturn" and before[-1] == 1:
+                said.append(Sentence(SAY["off_moon"], ("Saturn:1",)))
+            place = {"planet": PLANET[planet], **_place(h), **noun}
+            said.append(words(planet, h, "back") if h in before else
+                        Sentence(_fill(CELL[planet, h]["enter"], {"arrives": _say("starts" if i == 0 else "moves", place), **noun}),
+                                 (f"{planet}:{h}",)))
         for node in (p for p in w.moved if p not in MOVERS):
-            h = w.house[node]
-            said.append(Sentence(_say("moves", {"planet": PLANET[node], **_place(h)}), (f"{node}:{h}",)))
+            line = words(node, w.house[node], "line")
+            said.append(Sentence(_say("node_moves", {"line": line.text}), line.facts))
         state, facts = state_of(w)
-        if w is hard:
-            said.append(Sentence(_say("hard", {"name": period.name}), facts))
-            if w.house["Saturn"] != saturn_long:
-                said.append(Sentence(CELL["Saturn", w.house["Saturn"]]["do"], (f"Saturn:{w.house['Saturn']}",)))
-        elif state != last_state:
-            said.append(Sentence(STATE[state], facts))
-        if w is best:
-            said.append(Sentence(_say("best", {"name": period.name}), facts))
-            lift = "Jupiter" if good("Jupiter", w.house["Jupiter"]) else "Saturn"
-            if (lift, w.house[lift]) != ("Saturn", saturn_long):
-                said.append(Sentence(CELL[lift, w.house[lift]]["do"], (f"{lift}:{w.house[lift]}",)))
-        last_state = state
+        # What keeps the best stretch open is often a planet that has not just moved: say what it is good for.
+        lift = next((p for p in ("Jupiter", "Saturn") if w is best and good(p, w.house[p]) and p not in movers), None)
+        if lift and not any(good(p, w.house[p]) for p in movers):
+            said.insert(1 if movers == ("Saturn",) and len(said) > 1 else 0, words(lift, w.house[lift], "best"))
+        elif w is hard:
+            said.append(Sentence(SAY["hard_relief" if state == "relief_saturn" else "hard"], facts))
+        else:
+            n = next((n for n in range(len(STATE[state])) if (state, n) not in used), None)
+            if n is not None:
+                used.add((state, n))
+                said.append(Sentence(STATE[state][n], facts))
+        tag = (SAY["tag_best"] if w is best else SAY["tag_hard"] if w is hard else
+               CELL[movers[-1], w.house[movers[-1]]]["tag"] if movers else ("", ""))
         lead = tuple(_cap(_span(w.start, w.end, period, lang).removeprefix("from " if w.end != period.end else ""))
-                     for lang in (EN, HI))
+                     + (f": {tag[lang]}" if tag[lang] else "") for lang in (EN, HI))
         rows.append((lead, tuple(said)))
     if len(ws) > 1:
         blocks.append(Block("list", SAY["h_dates"], tuple(rows)))
 
-    # What to do: three things, from Saturn's long stay, the nodes' house, and the open stretch.
-    todo = [Sentence(CELL["Saturn", saturn_long]["do"], (f"Saturn:{saturn_long}",)),
-            Sentence(CELL["Rahu", ws[0].house["Rahu"]]["do"], (f"Rahu:{ws[0].house['Rahu']}",))]
+    # What to do: three things, from Saturn's long stay, the nodes' houses, and the open stretch.
+    todo = [words("Saturn", saturn_long, "do"), words("Rahu", first["Rahu"], "do")]
     if best:
         todo.append(Sentence(_say("wait", {"span": _weeks(best, period)}), state_of(best)[1]))
     blocks.append(Block("list", SAY["h_do"], tuple((("", ""), (s,)) for s in todo)))
 
-    # Whose reading it is, and every position it rests on.
-    facts = []
+    # Whose reading it is, and every position it rests on, with where the planets look.
+    basis = [(("", ""), tuple(Sentence(_say("stands_for", {"planet": PLANET[p], "rules": PLANET_RULES[p]}),
+                                       tuple(f"{p}:{h}" for h in houses_of(p))) for p in PLANETS))]
     for planet in PLANETS:
         for h in houses_of(planet):
             cell = (planet if planet in MOVERS else "nodes", h)
-            facts.append((("", ""), (Sentence(_say("fact_soft" if cell in SOFT else "fact", {
+            row = [Sentence(_say("fact_soft" if cell in SOFT else "fact", {
                 "planet": PLANET[planet], "nth": (_ordinal(h), str(h)), "when": _when(spans_in(planet, h), period),
-                "verdict": SAY["good" if good(planet, h) else "not_good"], "result": RESULT[cell]}), (f"{planet}:{h}",)),)))
-    everything = tuple(f"{p}:{h}" for p in PLANETS for h in houses_of(p))
-    facts.append((("", ""), (Sentence(SAY["looks_note"], everything),)))
+                "rules": HOUSE_RULES[h], "verdict": SAY["good" if good(planet, h) else "not_good"], "result": RESULT[cell]}), (f"{planet}:{h}",))]
+            seen = sorted(looks_at(planet, h))
+            if seen:
+                row.append(Sentence(_say("fact_looks", {k: (_ordinal(x), str(x)) for k, x in zip("abc", seen)}),
+                                    tuple(f"{planet}>{x}" for x in seen)))
+            basis.append((("", ""), tuple(row)))
+    basis.append((("", ""), (Sentence(SAY["looks_note"], everything),)))
     blocks.append(Block("note", ("", ""), ((("", ""), (Sentence(SAY["ours"], everything),)),)))
-    blocks.append(Block("basis", SAY["basis"], tuple(facts)))
+    blocks.append(Block("basis", SAY["basis"], tuple(basis)))
     return blocks
 
 
@@ -422,11 +520,12 @@ _SUMMARY = "cursor-pointer py-2 font-semibold text-bhagya-ink"
 
 
 def to_html(blocks: list[Block], lang: str, key: str) -> str:
-    """The story as the site shows it; `key` is its anchor on the page ("aries-2027"). Each sentence carries its facts in `data-f`, so a check can read the page itself."""
+    """The story as the site shows it; `key` is its anchor on the page ("aries-2027"). The facts stay in
+    `story()`, where the tests read them; the reader finds them in words under "What this is based on"."""
     n = LANGS[lang]
 
     def sentences(ss: tuple[Sentence, ...]) -> str:
-        return " ".join(f'<span data-f="{html.escape(" ".join(s.facts))}">{html.escape(s.text[n], quote=False)}</span>' for s in ss)
+        return html.escape(" ".join(s.text[n] for s in ss), quote=False)
 
     out = [f'<div class="rashi-story scroll-mt-20" id="{key}" lang="{lang}">']
     for b in blocks:
@@ -438,7 +537,7 @@ def to_html(blocks: list[Block], lang: str, key: str) -> str:
             out.append(f'<h4 class="{_H4}">{b.title[n]}</h4>')
         if b.kind == "list":
             out += ['<ul class="list-disc pl-6 space-y-2">',
-                    *("  <li>" + (f"<strong>{lead[n]}:</strong> " if lead[n] else "") + f"{sentences(ss)}</li>" for lead, ss in b.items),
+                    *("  <li>" + (f"<strong>{lead[n]}{STOP[n]}</strong> " if lead[n] else "") + f"{sentences(ss)}</li>" for lead, ss in b.items),
                     "</ul>"]
         else:
             cls = {"head": ' class="font-semibold text-bhagya-ink"', "note": ' class="text-sm text-bhagya-muted"'}.get(b.kind, "")
@@ -454,5 +553,5 @@ def plain(blocks: list[Block], lang: str) -> str:
         if b.title[n]:
             out.append(b.title[n])
         for lead, ss in b.items:
-            out.append((f"{lead[n]}: " if lead[n] else "") + " ".join(s.text[n] for s in ss))
+            out.append((f"{lead[n]}{STOP[n]} " if lead[n] else "") + " ".join(s.text[n] for s in ss))
     return "\n".join(out)

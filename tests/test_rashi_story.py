@@ -120,7 +120,7 @@ def test_a_dated_sentence_gives_that_planets_own_dates():
                 got = _dates(s.text[0], MONTHS_EN)
                 assert got <= own[planets.pop()], (SIGNS[i], s.text[0])
                 seen += bool(got)
-    assert seen > 100, seen
+    assert seen > 50, seen
 
 
 # --------------------------------------------------------------------------- the rules
@@ -159,7 +159,7 @@ def test_sade_sati_is_told_to_the_signs_that_have_it():
     for slug, blocks in zip(SIGNS, _stories()):
         said = [s.text for s in _sentences(blocks) if "Sade Sati" in s.text[0]]
         assert len(said) == 1 and "साढ़े साती" in said[0][1], slug
-        want = "runs all year" if slug in whole else "applies to you" if slug in part else "does not touch you"
+        want = "runs all year" if slug in whole else "touches you" if slug in part else "does not touch you"
         assert want in said[0][0], (slug, said[0][0])
 
 
@@ -189,14 +189,34 @@ def test_every_planet_has_words_for_every_house():
     from astro_ai import rashi_story_text as t
 
     for planet in ("Saturn", "Jupiter", "Rahu", "Ketu"):
-        want = {"line"} | ({"do"} if planet != "Ketu" else set()) | ({"head"} if planet in ("Saturn", "Jupiter") else set())
         for house in range(1, 13):
-            cell = t.CELL[planet, house]
-            assert set(cell) == want, (planet, house, set(cell))
+            cell, kind = t.CELL[planet, house], house in {"Saturn": (3, 6, 11), "Jupiter": (2, 5, 7, 9, 11)}.get(planet, ())
+            want = {"Saturn": {"head", "line", "thread", "enter", "back", "tag", "do"} | ({"best"} if kind else set()),
+                    "Jupiter": {"enter", "back", "tag"} | ({"head", "gift", "best"} if kind else set()),
+                    "Rahu": {"line", "do"}, "Ketu": {"line"}}[planet]
+            assert set(cell) == want, (planet, house, set(cell) ^ want)
             for en, hi in cell.values():
-                assert re.search(r"[a-z]", en) and not re.search(r"[ऀ-ॿ]", en), (planet, house, en)
-                assert re.search(r"[ऀ-ॿ]", hi) and not re.search(r"[A-Za-z]", hi), (planet, house, hi)
-    assert set(t.HOUSE) == set(t.MATTERS) == set(range(1, 13))
+                en, hi = (re.sub(r"\{(?:noun|arrives)\}", "", x) for x in (en, hi))
+                assert re.search(r"[a-z]", en) and not re.search(r"[ऀ-ॿ{]", en), (planet, house, en)
+                assert re.search(r"[ऀ-ॿ]", hi) and not re.search(r"[A-Za-z{]", hi), (planet, house, hi)
+    assert set(t.HOUSE) == set(t.HOUSE_RULES) == set(range(1, 13))
+
+
+def test_what_a_house_and_a_planet_stand_for_is_in_the_knowledge_files():
+    """The words a line is read from, printed under "What this is based on", are Rao's row and the graha's own section."""
+    from astro_ai.rashi_story_text import HOUSE_RULES, PLANET_RULES
+
+    houses = (SRC / "knowledge" / "houses.md").read_text(encoding="utf-8")
+    rao = houses[houses.index("Rao's twelve houses, verbatim"):]
+    for house, (en, _) in HOUSE_RULES.items():
+        row = re.search(rf"^\|\s*\**{house}(?:st|nd|rd|th)?\**\s*\|(.*)$", rao, re.M).group(1).lower()
+        for word in en.split(", "):
+            assert word.lower() in row, (house, word, row)
+    grahas = (SRC / "knowledge" / "grahas.md").read_text(encoding="utf-8")
+    for planet, (en, _) in PLANET_RULES.items():
+        rows = " ".join(re.findall(rf"^.*\b{planet}\b.*$", grahas, re.M)).lower()
+        for word in en.split(", "):
+            assert word.lower() in rows, (planet, word)
 
 
 # A story may say what can happen, never that it will, and never a health, money or death outcome.
@@ -212,7 +232,8 @@ def test_nothing_is_promised_and_nobody_is_frightened():
     from astro_ai import rashi_story_text as t
 
     # RESULT is the one table left out: it quotes the classical text, under "What this is based on", with the source named.
-    ours = " | ".join(x for table in (t.CELL, t.LOOK, t.STATE, t.SAY, t.HOUSE, t.MATTERS) for x in _strings(table))
+    ours = " | ".join(x for table in (t.CELL, t.EFFECT, t.PART, t.STATE, t.SAY, t.HOUSE, t.HOUSE_RULES,
+                                              t.PLANET_RULES) for x in _strings(table))
     assert len(ours) > 20_000, len(ours)
     for rx in _BANNED_EN:
         hit = re.search(rx, ours, re.I)
@@ -268,9 +289,9 @@ def test_the_twelve_stories_differ_where_the_sky_differs(lang):
     for a, b in combinations(range(12), 2):
         x, y = runs(stories[a]), runs(stories[b])
         shared = len(x & y) / len(x | y)
-        assert shared < 0.45, (SIGNS[a], SIGNS[b], round(shared, 2))
+        assert shared < 0.3, (SIGNS[a], SIGNS[b], round(shared, 2))
         same = {s.text[lang] for s in _reading(stories[a])} & {s.text[lang] for s in _reading(stories[b])}
-        assert len(same) <= 0.45 * min(len(_reading(stories[a])), len(_reading(stories[b]))), (SIGNS[a], SIGNS[b], len(same))
+        assert len(same) <= 0.34 * min(len(_reading(stories[a])), len(_reading(stories[b]))), (SIGNS[a], SIGNS[b], len(same))
 
 
 def test_a_planet_line_is_shared_only_by_signs_with_that_planet_in_that_house():
@@ -280,11 +301,54 @@ def test_a_planet_line_is_shared_only_by_signs_with_that_planet_in_that_house():
 
     period, positions = _year()
     known = [known_facts(i, positions, period) for i in range(12)]
+    said = [" ".join(s.text[0] for s in _reading(blocks)) for blocks in _stories()]
     for (planet, house), cell in CELL.items():
-        for i, blocks in enumerate(_stories()):
-            said = " ".join(s.text[0] for s in _reading(blocks))
-            here = cell["line"][0] in said or cell["line"][0][1:] in said
-            assert here == (f"{planet}:{house}" in known[i]), (SIGNS[i], planet, house)
+        lines = [cell[k][0].removeprefix("{arrives}, ") for k in ("line", "enter", "back") if k in cell]
+        for i, text in enumerate(said):
+            told = any(line.replace("{noun}", "year") in text for line in lines)
+            assert told == (f"{planet}:{house}" in known[i]), (SIGNS[i], planet, house)
+
+
+# --------------------------------------------------------------------------- told, not listed (owner's own test, 2026-12-26)
+
+@pytest.mark.parametrize("y", [2027, 2028])
+@pytest.mark.parametrize("lang", [0, 1])
+def test_no_sentence_comes_twice_in_one_story(lang, y):
+    for slug, blocks in zip(SIGNS, _stories(y)):
+        said = [x for s in _reading(blocks) for x in re.split(r"(?<=[.।]) ", s.text[lang])]
+        assert len(said) > 25, slug
+        assert len(set(said)) == len(said), (slug, sorted({x for x in said if said.count(x) > 1}))
+
+
+def test_a_story_names_the_place_and_keeps_the_planets_looks_for_the_fold():
+    for slug, blocks in zip(SIGNS, _stories()):
+        en, hi = (" ".join(s.text[n] for s in _reading(blocks)) for n in (0, 1))
+        assert not re.search(r"\b(?:Rahu|Ketu|Saturn|Jupiter) here\b|\blooks? at (?:it|them|the \d)|\baspect", en), slug
+        assert "यहाँ" not in hi and "दृष्टि" not in hi, slug
+        fold = " ".join(s.text[0] for s in _sentences(blocks[-1:]))
+        assert "From there it looks at" in fold and "stands for" in fold, slug
+
+
+def test_the_topics_say_how_the_year_goes_and_leave_the_dates_to_the_list():
+    for slug, blocks in zip(SIGNS, _stories()):
+        topics = [b for b in blocks if b.title[0] in ("Work and name", "Money", "Home and relationships")]
+        assert len(topics) == 3, slug
+        for b in topics:
+            said = _sentences([b])
+            assert 1 <= len(said) <= 4, (slug, b.title[0], len(said))
+            assert not any(_dates(s.text[0], MONTHS_EN) or _dates(s.text[1], MONTHS_HI) for s in said), (slug, b.title[0])
+
+
+def test_the_part_of_the_year_is_said_as_the_calendar_has_it():
+    from astro_ai.rashi_story import _part
+
+    period, _ = _year()
+    d = functools.partial(date, 2027)
+    end = date(2028, 1, 1)
+    for spans, want in (([(d(1, 1), end)], "all"), ([(d(1, 1), d(6, 3)), (d(10, 20), end)], "most"), ([(d(1, 1), d(1, 25))], "start"),
+                        ([(d(1, 25), d(6, 26))], "first"), ([(d(6, 3), d(10, 20))], "middle"), ([(d(6, 26), d(11, 26))], "second"),
+                        ([(d(11, 26), end)], "end"), ([(d(1, 1), d(1, 25)), (d(6, 26), d(11, 26))], "second")):
+        assert _part(spans, period) == want, (spans, want)
 
 
 # --------------------------------------------------------------------------- any stretch of time

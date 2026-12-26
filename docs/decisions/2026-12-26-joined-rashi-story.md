@@ -38,9 +38,15 @@ The older per-area text is unchanged and keeps its own rules and tests. It now s
 ## How it is built
 
 `src/astro_ai/rashi_story.py`: positions for a `Period` -> the house of each slow planet from the Moon sign -> words for that planet
-in that house (`rashi_story_text.py`, 48 cells in English and Hindi) -> what Saturn and Jupiter add up to (`state_of`) and how a
+in that house (`rashi_story_text.py`, 48 cells in English and Hindi: what it may feel like and what to do) -> what Saturn and Jupiter add up to (`state_of`) and how a
 sign's stretches rank against each other (`rank`) -> headline, year in short, work, money, home, dates, what to do, basis. Neither
 file names a sign or a year; a month works too (`test_a_month_works_as_well_as_a_year`).
+
+**Told, not listed.** A first version was correct and still read as a list, so these are now tests: one thread for the year,
+stated in the opening and picked up by the topic it belongs to; topics say how that part of life goes and leave the dates to the
+list; each stretch says what it may feel like and what to do; no sentence comes twice in one story; no "Rahu here" without the
+place; how planets look at each other stays in the closed "What this is based on". Two signs share at most 23% of their
+four-word runs in 2027 (limit in the test: 30%).
 
 What rests on which source:
 
@@ -48,7 +54,7 @@ What rests on which source:
 |---|---|
 | favourable or not | `vedic_reference.md` 2A (the table `chart.py` already carries) |
 | the quoted result per house, in "What this is based on" | `vedic_reference.md` 2A-quater, compared word for word by a test |
-| what a house and a planet stand for | `houses.md`, `grahas.md` section 4 |
+| what a house and a planet stand for | `houses.md` (Rao's twelve houses), `grahas.md`; printed in the fold, each word looked up by a test |
 | where Jupiter and Saturn look, and that Jupiter's look protects | `aspects.md` |
 | Sade Sati | `vedic_reference.md` 2.7 |
 | **the joined conclusion, the ranking of stretches and the advice** | **ours**, and the page says so |
@@ -61,12 +67,28 @@ demanding" needs neither, so the words cannot be earned by ranking alone.
 Three classical lines are not quoted because they would only frighten a reader with nothing to do about it (Saturn in the 2nd and
 7th, the nodes in the 8th). The story says that the text is harsh there and is not repeated.
 
+## The classical results against two older texts (2026-12-26)
+
+The per-house results come from Raman. They were compared with *Brihat Samhita* chapter 104 (Varahamihira, Iyer's 1884 translation:
+Jupiter and Saturn; it has no Rahu or Ketu) and *Phaladeepika* chapter 26, slokas 18 to 24 (Mantreswara: Jupiter, Saturn, Rahu),
+both read online as extracts and not on the printed page.
+
+- **Favourable or not: every one of the 24 Jupiter and Saturn houses agrees with both texts**, and *Phaladeepika* 23.7 to 23.10 gives
+  the same lists of favourable houses.
+- **Same direction, another matter.** Jupiter in the 4th: trouble through relatives (ours: money and expenses). Jupiter in the 1st
+  and 9th: neither text has our "rewards" or our "risk of losing position". Saturn in the 4th: separation from family and loss
+  (ours: expenses, sickness, worry).
+- **Rahu: 11 of 12 houses agree. The 10th differs**: *Phaladeepika* gives gain, Raman gives enmity. The story names both sides
+  ("openings ... and some rivalry").
+- **Not checked: Ketu.** Neither text gives Ketu its own list. Raman's gives one list for both nodes, and the story follows it.
+
 ## Cost and weight
 
 No model call and no storage read. The 24 files under `templates/rashi_story/2027/` are written by
-`scripts/build_rashi_story.py 2027` and included by the two pages, so a visit computes nothing. **Tokens: 0.** Template text, gzip -9:
-English 10,238 to 19,051 bytes, Hindi 13,675 to 24,934. The Hindi article is about 404 KB raw, above the 400,000 bytes the
-2026-12-22 design aimed at; gzip stays small because the frames repeat.
+`scripts/build_rashi_story.py 2027` and included by the two pages, so a visit computes nothing. **Tokens: 0.** Page text, gzip -9:
+English 10,956 to 21,656 bytes, Hindi 14,914 to 29,702. The Hindi article is about 416 KB raw, above the 400,000 bytes the
+2026-12-22 design aimed at; gzip stays small because the frames repeat. The facts are not written into the page as attributes:
+that alone cost the Hindi page 10 KB compressed, because one sign then no longer fits gzip's window.
 
 ## Rejected
 
