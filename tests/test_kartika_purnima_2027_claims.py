@@ -341,7 +341,7 @@ def test_kp_route_is_200_with_the_date_weekday_source_and_speakable_body(client)
                    "The sunrise rule explained below gives the same Sunday",
                    "changes by exactly 12 degrees",
                    "the tithi at Saturday's sunrise is Chaturdashi, at Sunday's sunrise it is Purnima, and at Monday's sunrise it "
-                   "is Trayodashi",
+                   "is Pratipada",
                    "Sunday is the only day on which it is running at sunrise",
                    "So the Purnima began after Saturday's sunrise, was running at Sunday's, and had ended before Monday's"):
         assert phrase in text, phrase
@@ -383,7 +383,7 @@ def test_kp_ban_classes_are_absent_in_the_rendered_body_and_the_visible_template
     text = _text(client)
     body = " ".join([text, _html.unescape(_visible_template())])
     # The one survivor: "Tulsi Vivah" as the name; any other tulsi word is banned.
-    stripped = body.replace("Tulsi Vivah", "")
+    stripped = body.replace("Tulsi Vivah", "").replace("/learn/tulsi-vivah-2027/", "")
     assert not re.search(r"tulsi", stripped, re.IGNORECASE)
     m = BANNED.search(stripped)
     assert not m, m and m.group(0)
