@@ -12,8 +12,14 @@ _LEARN = _SRC / "templates" / "learn"
 _HEDGE_HTML = "this site&rsquo;s reading of the two month-end conventions"
 _HEDGE_REG = "this site's reading of the two month-end conventions"
 # The sentence's shape on a page: the Shukla (waxing) claim. The Krishna paragraph ("does not carry") and the
-# pages that deliberately omit it ("is deliberately omitted") are not this claim.
-_CLAIM = re.compile(r"the\s+waxing\s+fortnight\s+carries\s+the\s+same\s+month\s+name", re.I)
+# pages that deliberately omit it ("is deliberately omitted") are not this claim. The second branch is the Holi
+# page's phrasing (#2227), which must start at "counted" so the hedge check below reads the text just before it.
+_CLAIM = re.compile(
+    r"the\s+waxing\s+fortnight\s+carries\s+the\s+same\s+month\s+name"
+    r"|counted\s+amanta,\s+it\s+is\s+the\s+same\s+full\s+moon\s+and\s+carries\s+the\s+same\s+name", re.I)
+# Any wording of the claim, to catch a paraphrase _CLAIM does not match. "carries", not "carr(y|ies)": the Krishna
+# paragraph says "does not carry the same month name" and is not the claim.
+_ANY_WORDING = re.compile(r"carries\s+the\s+same\s+(?:month\s+)?name", re.I)
 
 
 def _flat(text):
@@ -26,12 +32,16 @@ def test_every_learn_page_that_states_the_waxing_fortnight_month_name_rule_hedge
         text = p.read_text(encoding="utf-8")
         # Template comments ({# ... #}) discuss the sentence; only the rendered body is the claim.
         body = re.sub(r"\{#.*?#\}", "", text, flags=re.S)
-        for m in _CLAIM.finditer(_flat(body)):
+        flat = _flat(body)
+        # A paraphrase that _CLAIM misses would pass unhedged, so every wording on the page must be a _CLAIM hit.
+        assert len(_ANY_WORDING.findall(flat)) == len(_CLAIM.findall(flat)), p.name
+        for m in _CLAIM.finditer(flat):
             stating.append(p.name)
             lead = _flat(body)[max(0, m.start() - len(_HEDGE_HTML) - 4):m.start()].lower()
             assert lead.rstrip(", ").endswith(_HEDGE_HTML), (p.name, lead)
-    # The 14 pages that state it as of #2133; a page may drop the sentence, but the count must not silently fall to 0.
-    assert len(stating) >= 14, stating
+    # The 14 pages that state it as of #2133, plus Holi (#2227); a page may drop the sentence, but the count must not
+    # silently fall to 0.
+    assert len(stating) >= 15, stating
 
 
 def test_every_registry_faq_answer_that_states_the_rule_hedges_it():
