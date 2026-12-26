@@ -796,7 +796,8 @@ def test_on_dussehra_links_here_and_the_edge_reaches_the_sitemap_index_and_the_f
     from astro_ai.routes import festivals as festivals_route
 
     ds = get_article("dussehra-2027")
-    assert SLUG in ds.related and ds.related[-1] == SLUG
+    # Onam was the last card when it shipped; #1636 slice 2 appended sharad-purnima-2027 and karva-chauth-2027 after it.
+    assert SLUG in ds.related and ds.related[3] == SLUG and ds.related[:4] == ("navratri-2027", "diwali-2027", "vivah-muhurat-2027", SLUG)
     # The inbound edge is a related card on Dussehra's page: a crawlable link, once, with no edit to Dussehra's template.
     host = client.get("/learn/dussehra-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
