@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-26T01:29:03Z",
+ "generated_at": "2026-12-26T03:14:03Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-26",
  "today": {
-  "growth": 3,
-  "other": 2,
+  "growth": 4,
+  "other": 6,
   "exempt": 0,
-  "share": 0.6
+  "share": 0.4
  },
  "this_week": {
-  "growth": 56,
-  "other": 26,
+  "growth": 57,
+  "other": 30,
   "exempt": 0,
-  "share": 0.683
+  "share": 0.655
  },
  "this_month": {
-  "growth": 130,
-  "other": 150,
+  "growth": 131,
+  "other": 154,
   "exempt": 19,
-  "share": 0.464
+  "share": 0.46
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,90 @@
   },
   {
    "date": "2026-12-26",
-   "growth": 3,
-   "other": 2,
+   "growth": 4,
+   "other": 6,
    "exempt": 0,
-   "share": 0.6
+   "share": 0.4
   }
  ],
  "cycles": [
+  {
+   "run": 51886099158,
+   "started": "2026-12-26T02:47:39Z",
+   "issue": 2238,
+   "title": "seo: answer 'which houses does Jupiter in the 10th aspect' near the top of the Jupiter-in-10th page (slice of #267)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2239,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51883351908,
+   "started": "2026-12-26T02:22:05Z",
+   "issue": 2132,
+   "title": "QA follow-up: govardhan-puja 2028-10-18 is Amavasya at sunrise, the sunrise rule gives no Pratipada day (PR #2129)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2236,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "chief": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51880766413,
+   "started": "2026-12-26T01:58:26Z",
+   "issue": 2173,
+   "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2234,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51877716752,
+   "started": "2026-12-26T01:29:49Z",
+   "issue": 2228,
+   "title": "privacy: /ask questions still reach GA4 page_location after #1773 (68 q= events 2026-12-10..12-23, 4.9 a day, unchanged from 5.1 before)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2232,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 51874681553,
+   "started": "2026-12-26T01:02:17Z",
+   "issue": 2227,
+   "title": "QA follow-up: Holi 2027 page states the derived amanta month-name claim unhedged (PR #2200)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2229,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 51863312370,
    "started": "2026-12-25T23:19:46Z",
@@ -558,63 +635,6 @@
    "outcome": "shipped",
    "pr": 2174,
    "agents": null
-  },
-  {
-   "run": 51635584151,
-   "started": "2026-12-24T17:34:52Z",
-   "issue": 2163,
-   "title": "seo: /hi/rashifal has none of the day's 12 readings in the page (3,753 impressions, position 30.6)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2165,
-   "agents": null
-  },
-  {
-   "run": 51606313584,
-   "started": "2026-12-24T14:37:36Z",
-   "issue": 2163,
-   "title": "seo: /hi/rashifal has none of the day's 12 readings in the page (3,753 impressions, position 30.6)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2165,
-   "agents": null
-  },
-  {
-   "run": 51560564456,
-   "started": "2026-12-24T09:57:40Z",
-   "issue": 2133,
-   "title": "QA follow-up: minor items from PR #2129",
-   "class": "other",
-   "outcome": "failed",
-   "pr": null,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1
-   }
-  },
-  {
-   "run": 51513221180,
-   "started": "2026-12-24T04:55:53Z",
-   "issue": 2123,
-   "title": "QA follow-up: minor items from PR #2119",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2140,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51496792592,
-   "started": "2026-12-24T03:02:38Z",
-   "issue": 2123,
-   "title": "QA follow-up: minor items from PR #2119",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2140,
-   "agents": null
   }
  ],
  "goals": {
@@ -1007,16 +1027,16 @@
   "ga4_new_users_28d": 1141,
   "ga4_sessions_28d": 1337,
   "objective_top5": 0,
-  "growth_share_today": 0.6,
-  "growth_share_week": 0.683,
-  "growth_share_month": 0.464
+  "growth_share_today": 0.4,
+  "growth_share_week": 0.655,
+  "growth_share_month": 0.46
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-26",
-   "progress": 1.0,
-   "detail": "3 of 5 cycles on growth, target 60%",
+   "progress": 0.667,
+   "detail": "4 of 10 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1033,7 +1053,7 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.683,
+     "current": 0.655,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -1292,6 +1312,7 @@
   1978,
   1979,
   2048,
-  2074
+  2074,
+  2238
  ]
 }
