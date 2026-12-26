@@ -19,7 +19,7 @@ MUTATIONS = [
      "{% if lang == 'hi' %}अपना जन्म विवरण भरें{% else %}Start with your birth details{% endif %}", "Start with your birth details", _HOME),
     ("Hindi home: a placeholder goes back to English, where no visible text shows it", _INDEX,
      "{% if lang == 'hi' %}जैसे मुंबई, भारत{% else %}e.g. Mumbai, India{% endif %}", "e.g. Mumbai, India", _HOME),
-    ("Hindi home: an unnamed saved chart is called "Saved chart" again", _INDEX,
+    ("Hindi home: an unnamed saved chart goes back to its English name", _INDEX,
      """{{ active.name if active.name else ('सहेजी हुई कुंडली' if lang == 'hi' else 'Saved chart') }}""",
      """{{ active.name if active.name else 'Saved chart' }}""",
      "test_a_hindi_reader_with_saved_charts_gets_the_chart_list_in_hindi"),
