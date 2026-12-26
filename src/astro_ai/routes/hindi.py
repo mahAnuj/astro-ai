@@ -40,11 +40,12 @@ not in Hindi".
 from __future__ import annotations
 
 from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from .. import hindi_pages
 from . import rashifal as _rashifal
-from .deps import _lang, templates
+from ..session import has_lang, save_lang
+from .deps import _lang, _no_cdn_cache, templates
 
 router = APIRouter()
 
@@ -57,6 +58,27 @@ def _force_hindi(request: Request) -> None:
     language that has no strings.
     """
     request.state.forced_lang = "hi"
+
+
+def _keep_hindi(request: Request, response: Response) -> Response:
+    """Remember Hindi for a reader who opened a Hindi page and has no language stored yet (owner, 2026-12-26).
+
+    Search sends people straight to a /hi address. Until this existed only the menu's picker wrote the language, so the
+    next page they opened, the home page included, was in English.
+
+    A stored language is never touched: a reader who picked English and opens a Hindi link gets that page in Hindi and the
+    next one in English. Only a page that was really served counts, so not a 404, not an error page, and not the card
+    fragment a page fetches for itself. A crawler sends no cookie back, so it reads every address in that address's own
+    language, as before.
+
+    The answer that writes the cookie is stamped no-store. No shared cache keeps our pages today (deps._lang says why that
+    matters); this one must not become the first, because it would hand one reader's cookie to the next.
+    """
+    if (response.status_code == 200 and not has_lang(request)
+            and request.headers.get("hx-rashifal-fragment") != "1"):
+        save_lang(response, "hi", request)
+        _no_cdn_cache(response)
+    return response
 
 
 # Declared BEFORE the catch-all, and the order is load-bearing WITHIN this
@@ -75,7 +97,7 @@ def _force_hindi(request: Request) -> None:
 @router.get("/hi/rashifal", response_class=HTMLResponse)
 async def hindi_rashifal(request: Request) -> HTMLResponse:
     _force_hindi(request)
-    return await _rashifal.rashifal(request)
+    return _keep_hindi(request, await _rashifal.rashifal(request))
 
 
 # The one static Hindi page (#1926). It renders its own template, not the English page's: the Hindi
@@ -83,13 +105,13 @@ async def hindi_rashifal(request: Request) -> HTMLResponse:
 @router.get("/hi/rashifal/2027", response_class=HTMLResponse)
 async def hindi_rashifal_2027(request: Request) -> HTMLResponse:
     _force_hindi(request)
-    return templates.TemplateResponse(request, "hi/rashifal-2027.html", {"lang": _lang(request)})
+    return _keep_hindi(request, templates.TemplateResponse(request, "hi/rashifal-2027.html", {"lang": _lang(request)}))
 
 
 @router.get("/hi/rashifal/2027/planets", response_class=HTMLResponse)
 async def hindi_rashifal_2027_planets(request: Request) -> HTMLResponse:
     _force_hindi(request)
-    return templates.TemplateResponse(request, "hi/rashifal-2027-planets.html", {"lang": _lang(request)})
+    return _keep_hindi(request, templates.TemplateResponse(request, "hi/rashifal-2027-planets.html", {"lang": _lang(request)}))
 
 
 @router.get("/hi/rashifal/{rashi}", response_class=HTMLResponse)
@@ -98,7 +120,7 @@ async def hindi_rashifal_single(request: Request, rashi: str) -> HTMLResponse:
     it falls through to the English handler's own 404, so `/hi/rashifal/foo`
     and `/rashifal/foo` fail identically rather than diverging."""
     _force_hindi(request)
-    return await _rashifal.rashifal_single(request, rashi)
+    return _keep_hindi(request, await _rashifal.rashifal_single(request, rashi))
 
 
 # The page above lived at /hi/learn/rashifal-2027/ until 2026-12-26. Both forms of the old address

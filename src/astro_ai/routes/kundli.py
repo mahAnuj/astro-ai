@@ -48,7 +48,7 @@ from astro_ai.chart import (
     compute_yogas,
     symbol_for_rashi_label,
 )
-from astro_ai.llm import BirthDetails, generate_reading, parse_sectioned_reading
+from astro_ai.llm import BirthDetails, generate_reading, parse_natal_reading, parse_sectioned_reading
 from astro_ai.i18n import translate as t
 from astro_ai.providers import AllProvidersExhausted, RequestTooLarge
 from astro_ai.reading_quality import banned_by_kind, check_natal_reading
@@ -397,7 +397,7 @@ async def _render_natal_for(request: Request, details: BirthDetails,
     # fire the owner alert or the `form_kundli` event, and there is no text to
     # check or to save to the seeker's history.
     was_cached = not _generated["fired"] or reading_unavailable is not None
-    sections = parse_sectioned_reading(reading_text) if reading_text else []
+    sections = parse_natal_reading(reading_text) if reading_text else []
     sade_sati = compute_sade_sati_details(chart)
     # One DashaState for both template variables — the strip and the
     # active-pair detail line must agree, and passing the same object is how
@@ -609,7 +609,7 @@ async def email_kundli_reading(request: Request) -> JSONResponse:
         return JSONResponse({"ok": False, "error": "no_reading"}, status_code=404)
 
     lang = _lang(request)
-    sections = parse_sectioned_reading(kundli_reading.body)
+    sections = parse_natal_reading(kundli_reading.body)
 
     saved_chart = load_collection(request).active
     chart_ctx = None
@@ -851,7 +851,7 @@ async def view_kundli_snapshot(request: Request, short_id: str) -> HTMLResponse:
             status_code=400,
         )
 
-    sections = parse_sectioned_reading(snap.reading_text)
+    sections = parse_natal_reading(snap.reading_text)
     sade_sati = compute_sade_sati_details(chart)
     # One DashaState for both template variables — the strip and the
     # active-pair detail line must agree, and passing the same object is how

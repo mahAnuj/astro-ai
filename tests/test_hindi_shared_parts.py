@@ -93,6 +93,7 @@ def test_the_rashifal_links_open_the_daily_page_in_the_readers_language(client, 
 
 def test_the_rashifal_tab_is_the_current_one_on_the_hindi_daily_page(client):
     for path, current in (("/hi/rashifal", ["/hi/rashifal"]), ("/rashifal", ["/rashifal"]), ("/?lang=hi", [])):
+        client.cookies.clear()   # each address as a new visitor: a Hindi page keeps its reader in Hindi (test_hindi_stays_on.py)
         tabs = re.findall(r'<a href="([^"]*)"([^>]*)>', _bar(_get(client, path)))
         assert len(tabs) == 5
         assert [href for href, rest in tabs if 'aria-current="page"' in rest] == current, path
