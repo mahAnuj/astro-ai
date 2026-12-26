@@ -411,6 +411,12 @@ def load_lang(request: Request) -> str:
     return candidate if candidate in SUPPORTED_LANGS else DEFAULT_LANG
 
 
+def has_lang(request: Request) -> bool:
+    """True when the cookie holds a language, picked in the menu or kept from a first Hindi page. `load_lang` cannot say
+    this: it answers "en" for "chose English" and for "never said" alike."""
+    return _load_session(request).get("lang") in SUPPORTED_LANGS
+
+
 def save_lang(response: Response, lang: str, request: Request) -> None:
     """Write the lang preference without clobbering chart data."""
     if lang not in SUPPORTED_LANGS:

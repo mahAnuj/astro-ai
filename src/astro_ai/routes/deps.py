@@ -592,8 +592,11 @@ def _lang(request: Request) -> str:
     accrues to crawlers, which carry no cookie and so never hit the case.
 
     Deliberately request-scoped: it does NOT write the cookie. `POST /lang` is
-    still the only thing that changes a stored preference, so a shared link
-    can't silently flip the recipient's saved language. An unsupported value —
+    still the only thing that CHANGES a stored language, so a shared link
+    can't silently flip the recipient's saved one. A reader with NO language
+    stored who opens a published /hi page gets Hindi stored for the pages they
+    open next (`routes/hindi.py::_keep_hindi`, 2026-12-26); `?lang=` never
+    stores anything. An unsupported value —
     in `forced_lang` or in `?lang=` — falls through to the next source rather
     than forcing English.
     """
