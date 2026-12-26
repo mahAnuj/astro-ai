@@ -1133,10 +1133,11 @@ Dated, with the evidence. **Check here before proposing a change.**
   field is a POST form. The test client goes through neither log, and the sweep scans only `astro_ai*`
   loggers (httpx's own client log names the URL too). `privacy.html` says since #908 that the request
   log records the page address, naming the question and the Panchang city. **#2228 (a `q=` still reached GA4
-  after #528 and #1771): real gtag.js in headless Chromium showed the full-load `page_view` and the
+  after #528 and #1771):** real gtag.js in headless Chromium showed the full-load `page_view` and the
   `user_engagement` hit both clean, but GA4's own history-change `page_view` is unverified (it may read
   `document.location` and ignore `set`), so the issue stays open. `--page-locations` `watch_events`
-  names the event that carries each parameter; the guaranteed fix is the GA4 console's URL query
+  names the event that carries each parameter; `watch_events_complete` is False (and `coverage_note`
+  says so) when that request was truncated or hid rows in (other), so its counts are a lower bound; the guaranteed fix is the GA4 console's URL query
   parameter redaction (`q`, `city`, `email`, `token`), which no code here can apply.
 - **The panchang strip no longer logs the saved birth place (#908).** When the geocoder failed for it,
   `panchang_strip_for_city` logged `%r` of the place, and when the fallback city failed too

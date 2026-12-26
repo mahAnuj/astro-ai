@@ -581,6 +581,8 @@ def _event_rows(rows, **kw):
     out = {"rows": [{"dimensionValues": [{"value": e}, {"value": loc}],
                      "metricValues": [{"value": str(n)}]} for e, loc, n in rows]}
     out["rowCount"] = kw.get("row_count", len(rows))
+    if kw.get("loss") is not None:
+        out["metadata"] = {"dataLossFromOtherRow": kw["loss"]}
     return out
 
 
@@ -604,6 +606,25 @@ def test_watch_events_keep_only_the_top_five_events_per_param(monkeypatch, capsy
     events = _event_rows([(f"ev{i}", f"{HOST}/ask?q=x", 10 - i) for i in range(7)])
     (_, out, _), _ = _go(monkeypatch, capsys, [(f"{HOST}/ask?q=x", 1)], events=events)
     assert [e["event"] for e in out["watch_events"]["q"]] == [f"ev{i}" for i in range(5)]
+
+
+@pytest.mark.parametrize("kw", [{"row_count": 50}, {"loss": True}])
+def test_an_incomplete_event_request_is_a_lower_bound_never_a_clean_zero(monkeypatch, capsys, kw):
+    events = _event_rows([("page_view", f"{HOST}/ask?q=x", 3)], **kw)
+    (_, out, _), _ = _go(monkeypatch, capsys, [(f"{HOST}/ask?q=x", 1)], events=events)
+    assert out["watch_events_complete"] is False
+    assert "watch_events is a LOWER BOUND" in out["coverage_note"]
+    assert out["watch_events"]["q"] == [{"event": "page_view", "events": 3}]
+
+
+def test_a_complete_event_request_says_so_and_adds_no_note(monkeypatch, capsys):
+    (_, empty, _), _ = _go(monkeypatch, capsys, [(f"{HOST}/ask?q=x", 1)])
+    assert empty["watch_events_complete"] is True
+    assert "LOWER BOUND" not in empty["coverage_note"]
+    events = _event_rows([("page_view", f"{HOST}/ask?q=x", 3)])
+    (_, out, _), _ = _go(monkeypatch, capsys, [(f"{HOST}/ask?q=x", 1)], events=events)
+    assert out["watch_events_complete"] is True
+    assert "LOWER BOUND" not in out["coverage_note"]
 
 
 def test_the_event_request_failing_is_fatal_with_no_partial_file(monkeypatch, capsys):
