@@ -25,8 +25,8 @@ MUTATIONS = [
     # The model is no longer told to lead with it, so the daily ingredient is
     # present and ignored.
     ("rashifal moon: the lead instruction is dropped",
-     _L, 'f"this the day\'s lead unless WHAT CHANGED says otherwise; describe it in "',
-     'f"this one input among many; describe it in "',
+     _L, 'f"Lead with the day\'s quality, drawn from this, unless WHAT CHANGED says otherwise; "',
+     'f"with this one input among many; "',
      "test_the_line_tells_the_model_to_lead_with_it_and_not_to_quote_it"),
 
     # The softening clause is dropped, so the lead instruction again orders a
