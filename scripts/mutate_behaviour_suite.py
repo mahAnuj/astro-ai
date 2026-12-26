@@ -5012,7 +5012,7 @@ MUTATIONS = [
     # --- #570: cta_click on a /learn -> tool link; the listener runs under Node ---
     ("#570: the listener fires for every internal link, not only tool paths",
      "src/astro_ai/static/analytics.js",
-     "      if (!isToolPath(url.pathname)) return;",
+     "      if (!marked && !isToolPath(url.pathname)) return;",
      "      if (false) return;",
      "test_navigation_and_lookalike_paths_send_nothing"),
     ("#570: the link's query string and hash ride along in to_path (privacy)",
