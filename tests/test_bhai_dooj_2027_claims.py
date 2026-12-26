@@ -1381,7 +1381,7 @@ def test_bd_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
     assert ARTICLES[-1].slug == "chhath-puja-2027"  # slice 34
     assert ARTICLES[-2] is a and ARTICLES[-3].slug == "govardhan-puja-2027" and ARTICLES[-4].slug == "narak-chaturdashi-2027"
     assert ARTICLES[-5].slug == "dhanteras-2027" and ARTICLES[-6].slug == "karva-chauth-2027"
-    assert len(ARTICLES) == 115
+    assert len(ARTICLES) == 116
     # The registry row's own copy is not reused, in ALL FOUR fields, sentence by sentence (the page never repeats the card's
     # Drik-attributed note, its tithi sentence or its no-source lines, and none of the OLD copy survives anywhere).
     row = next(f for f in FESTIVALS if f.slug == "bhai-dooj")
