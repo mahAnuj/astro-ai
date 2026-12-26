@@ -33,7 +33,7 @@ def _html(client) -> str:
 
 
 def _headings(html: str) -> list[tuple[str, str]]:
-    return [(m.group(1), _plain(m.group(2))) for m in re.finditer(r"<(h[23])>(.*?)</\1>", html, re.S)]
+    return [(m.group(1), _plain(m.group(2))) for m in re.finditer(r"<(h[23])(?:\s[^>]*)?>(.*?)</\1>", html, re.S)]
 
 
 def _section(html: str, heading: str) -> str:
