@@ -1,4 +1,4 @@
-"""#1969: the 12-sign table on /learn/rashifal-2027/ and /hi/learn/rashifal-2027/ fits a phone.
+"""#1969: the 12-sign table on /rashifal/2027/planets and /hi/rashifal/2027/planets fits a phone.
 
 At 375px the table is wider than its scroller, with Jupiter off-screen and nothing saying it scrolls.
 The fix is markup only: a `md:hidden` swipe cue above the scroller, a sticky OPAQUE first column
@@ -17,7 +17,7 @@ import re
 
 import pytest
 
-PAGES = ("/learn/rashifal-2027/", "/hi/learn/rashifal-2027/")
+PAGES = ("/rashifal/2027/planets", "/hi/rashifal/2027/planets")
 STICKY = "sticky left-0 bg-bhagya-cream"
 
 

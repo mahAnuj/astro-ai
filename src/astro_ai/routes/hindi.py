@@ -19,7 +19,7 @@ WHY ONLY FOURTEEN PATHS.
 
 `hindi_pages.HINDI_PUBLISHED` holds the pages whose PRIMARY CONTENT is really
 Hindi — `/rashifal` and the 12 rashi pages, whose readings are generated in
-Hindi, and (#1926) the static `/learn/rashifal-2027/` hub, which has its own
+Hindi, and (#1926) the static `/rashifal/2027` page, which has its own
 Hindi template rather than a translated chrome around English prose. Measured on production, `/rashifal/aries?lang=hi` is 74.3% Devanagari
 at 0.240 text similarity to its English twin.
 
@@ -63,8 +63,9 @@ def _force_hindi(request: Request) -> None:
 # module only: FastAPI matches in registration order, but that order is
 # per-router, so where main.py includes this router relative to the others
 # does not matter (verified — no /hi path collides with an English route).
-# What matters is that these (and the learn route further down) come before
-# /hi/{path:path}.
+# What matters is that these (and the old Learn addresses further down) come
+# before /hi/{path:path}, and that /hi/rashifal/2027 comes before
+# /hi/rashifal/{rashi}, which would answer it with the unknown-rashi 404.
 #
 # Measured consequence of getting it wrong: the catch-all matches
 # /hi/rashifal, hindi_url() returns /hi/rashifal because it IS published, and
@@ -77,6 +78,20 @@ async def hindi_rashifal(request: Request) -> HTMLResponse:
     return await _rashifal.rashifal(request)
 
 
+# The one static Hindi page (#1926). It renders its own template, not the English page's: the Hindi
+# table and prose are pinned to the same ephemeris by tests/test_rashifal_2027_hi_claims.py.
+@router.get("/hi/rashifal/2027", response_class=HTMLResponse)
+async def hindi_rashifal_2027(request: Request) -> HTMLResponse:
+    _force_hindi(request)
+    return templates.TemplateResponse(request, "hi/rashifal-2027.html", {"lang": _lang(request)})
+
+
+@router.get("/hi/rashifal/2027/planets", response_class=HTMLResponse)
+async def hindi_rashifal_2027_planets(request: Request) -> HTMLResponse:
+    _force_hindi(request)
+    return templates.TemplateResponse(request, "hi/rashifal-2027-planets.html", {"lang": _lang(request)})
+
+
 @router.get("/hi/rashifal/{rashi}", response_class=HTMLResponse)
 async def hindi_rashifal_single(request: Request, rashi: str) -> HTMLResponse:
     """Serves the 12 rashi pages. An unknown slug is NOT handled here —
@@ -86,16 +101,14 @@ async def hindi_rashifal_single(request: Request, rashi: str) -> HTMLResponse:
     return await _rashifal.rashifal_single(request, rashi)
 
 
-# The one static Hindi page (#1926). A /learn/ page is canonical WITH its slash,
-# so this is registered with it; /hi/learn/rashifal-2027 without the slash falls
-# to the catch-all below, whose hindi_url() sends it here in one hop. It renders
-# its own template, not the English article's: the Hindi table and prose are
-# pinned to the same ephemeris by tests/test_rashifal_2027_hi_claims.py.
-# Declared before the catch-all for the same reason as the two routes above.
-@router.get("/hi/learn/rashifal-2027/", response_class=HTMLResponse)
-async def hindi_learn_rashifal_2027(request: Request) -> HTMLResponse:
-    _force_hindi(request)
-    return templates.TemplateResponse(request, "hi/rashifal-2027.html", {"lang": _lang(request)})
+# The page above lived at /hi/learn/rashifal-2027/ until 2026-12-26. Both forms of the old address
+# are registered, because without them the catch-all below would send a Hindi reader to the ENGLISH
+# old address (it is not a published path any more) and from there to the English page.
+@router.get("/hi/learn/rashifal-2027")
+@router.get("/hi/learn/rashifal-2027/")
+async def hindi_rashifal_2027_moved(request: Request) -> RedirectResponse:
+    query = request.url.query
+    return RedirectResponse("/hi/rashifal/2027" + (f"?{query}" if query else ""), status_code=301)
 
 
 @router.get("/hi/{path:path}")

@@ -18,8 +18,8 @@ block, rebuilt the intro (five paragraphs, the disclosure in the second) and cha
 retired. The two rows whose old claim is gone in form (a frame 'merged INTO the first paragraph', 'intro sentence 5 is dropped')
 now break the nearest surviving claim: a frame sentence inside the reading, and the fourth intro paragraph dropped."""
 
-_H = "src/astro_ai/templates/hi/rashifal-2027.html"
-_E = "src/astro_ai/templates/learn/rashifal-2027.html"
+_H = "src/astro_ai/templates/hi/rashifal-2027-planets.html"
+_E = "src/astro_ai/templates/rashifal_2027_planets.html"
 
 _FRAMES = "test_hindi_frames_are_the_english_frames_block_for_block_through_the_typed_map"
 _RECOMPUTE = "test_every_hindi_area_placement_and_verdict_is_recomputed_from_the_ephemeris"
@@ -188,7 +188,7 @@ MUTATIONS = [
      '<p>The classical text\'s result for Saturn in the 10th house (profession, career, karma) is "loss of money".',
      _FRAMES),
     ("#1978 hi: the Hindi JSON-LD dateModified lags the shared sitemap lastmod",
-     _H,
+     "src/astro_ai/templates/hi/rashifal-2027.html",
      '"dateModified": "2026-12-26"',
      '"dateModified": "2026-12-20"',
      _DATE),

@@ -60,6 +60,8 @@ def serves(path: str) -> str:
     head, _, rest = path.lstrip("/").partition("/")
     if head == "learn" and rest:
         return f"templates/learn/{rest}.html"
+    if path == "/rashifal/2027":
+        return "templates/learn/rashifal-2027.html"
     known = {"muhurat": "routes/muhurat.py, muhurat.py", "kundli": "routes/kundli.py, chart.py",
              "reading": "routes/kundli.py, chart.py", "matching": "routes/matching.py, matching.py",
              "numerology": "routes/numerology.py, numerology.py", "ask": "routes/ask.py, intents.py, llm.py",

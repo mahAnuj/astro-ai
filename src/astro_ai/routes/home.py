@@ -62,6 +62,10 @@ log = logging.getLogger(__name__)
 
 router = APIRouter()
 
+# The home page's Rashifal 2027 campaign (_campaign_rashifal_2027.html) shows through this day, in Indian time, and then
+# stops by itself: the ONE place its end is set.
+RASHIFAL_2027_CAMPAIGN_LAST_DAY = date(2027, 1, 31)
+
 
 @router.get("/", response_class=HTMLResponse)
 def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
@@ -119,6 +123,7 @@ def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
     # article, so the homepage Google crawls daily links the festival pages it
     # had not discovered. IST civil day, never date.today() (#798). A registry
     # failure costs the strip, never the homepage.
+    campaign_2027 = reading_today() <= RASHIFAL_2027_CAMPAIGN_LAST_DAY
     coming_up: list[dict] = []
     try:
         for fest_date, fest, article in festival_registry.next_with_articles(reading_today()):
@@ -133,9 +138,11 @@ def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
         # the registry. Only when the strip exists: festivals gone means the registry is, and a lone
         # hub row would hide that. Dated 1 January 2027 and kept in date order until that day; after
         # it the row is appended, never sorted ahead of an upcoming festival.
-        if coming_up and reading_today().year <= 2027:
+        # Not while the campaign runs: it links the same page from the top of this one, and the strip
+        # would say it a second time.
+        if coming_up and not campaign_2027 and reading_today().year <= 2027:
             coming_up.append({
-                "href": "/learn/rashifal-2027/",
+                "href": "/rashifal/2027",
                 "name": translate(lang, "home_coming_up_rashifal"),
                 "pretty_date": _pretty_date("2027-01-01", lang),
                 "date_iso": "2027-01-01",
@@ -153,6 +160,7 @@ def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
             "saved": collection.active,
             "lang": lang,
             "coming_up": coming_up,
+            "campaign_2027": campaign_2027,
             "needs_chart_for": needs_chart,
             # Trust bar counts — templates ALSO check the *_min companions
             # so a pill only renders when count >= min. Simpler than passing

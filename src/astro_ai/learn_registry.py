@@ -1,4 +1,4 @@
-"""Registry of Vedic-astrology learning articles served at /learn/<slug>/.
+"""Registry of Vedic-astrology learning articles served at /learn/<slug>/ (or at `path`, where an entry sets one).
 
 Each article is a hand-written Jinja template at templates/learn/<slug>.html,
 extending learn_article_base.html. The registry below holds the metadata
@@ -100,6 +100,17 @@ class Article:
     # See Issue #117 for the deferred formal-audit cycle.
     qa_status: str = "unaudited"
     qa_date: str = ""            # YYYY-MM-DD of last audit (empty if unaudited)
+    # ─── A page that lives outside /learn/ (optional) ────────────────────
+    # Empty for every ordinary article. When set, it is the page's one address
+    # (no trailing slash): another router serves it, /learn/<slug>/ 301s to it,
+    # the Learn index leaves it out, and every link, the sitemap and the
+    # structured data use `url`. First user: Rashifal 2027 (owner, 2026-12-26).
+    path: str = ""
+
+    @property
+    def url(self) -> str:
+        """The page's address, site-relative and in its canonical form."""
+        return self.path or f"/learn/{self.slug}/"
 
     @property
     def modified(self) -> str | None:
@@ -648,17 +659,17 @@ ARTICLES: tuple[Article, ...] = (
     Article(
         # #1920: the sign-first, glanceable sibling of gochar-2027 for the "rashifal 2027" query. Static
         # HTML like its sibling; every cell is pinned to the ephemeris by tests/test_rashifal_2027_claims.py,
-        # because no article-dates gate reads this file. #1978: each sign also carries six life-area blocks
-        # (houses and slow-planet positions only, no per-area forecast). The six area names stay out of this
-        # entry on purpose: the test scans the registry text with the banned-word list and strips the exact
-        # area strings from the page only. llm_summary stays empty: 0 tokens, out of the
+        # because no article-dates gate reads this file. The page is the twelve stories; the table and the
+        # planet-by-planet readings (#1978) are on /rashifal/2027/planets since 2026-12-26. llm_summary stays empty: 0 tokens, out of the
         # natal prompt. Linked from sade-sati and gochar-2026 by the owner's 2026-12-21 ruling (#1979 item 2).
+        # 2026-12-26 (owner): it is a Rashifal page, not a Learn article, so `path` puts it at /rashifal/2027.
         slug="rashifal-2027",
-        title="Rashifal 2027 by life area: which house rules it, and where the slow planets are",
-        summary="The 2027 sky read for each of the twelve Moon signs: where Saturn, Jupiter, Rahu and Ketu fall counted from your Moon, what the classical Gochara table counts those houses as, who is in Sade Sati, and six life areas each read from the house the classical texts assign to it. Lahiri sidereal reckoning.",
-        seo_title="Rashifal 2027 by Moon Sign and Life Area: Sade Sati",
-        seo_description="Rashifal 2027 by Moon sign on the Lahiri reckoning: the house each slow planet is in, six life areas read from the Moon, Sade Sati and the Gochara verdict.",
-        category="Concepts",
+        path="/rashifal/2027",
+        title="Rashifal 2027: the year ahead for each Moon sign",
+        summary="What 2027 may bring for each of the twelve Moon signs: work, money, home and relationships, the dates when the year turns, and what to do. Read from where Saturn, Jupiter, Rahu and Ketu fall counted from your Moon, on the Lahiri sidereal reckoning.",
+        seo_title="Rashifal 2027: Yearly Horoscope for All 12 Moon Signs",
+        seo_description="Rashifal 2027 for all 12 rashis by Moon sign: work, money, home and relationships, the dates when your year turns, Sade Sati and what to do. Free to read.",
+        category="Rashifal",
         hero_image="/static/learn/rashifal-2027/hero.svg",
         read_time="6 min",
         related=("gochar-2027-planetary-transits", "sade-sati", "guru-jupiter-in-vedic-astrology", "shani-saturn"),
@@ -670,7 +681,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Which Moon sign am I?",
-                "a": "Your Moon sign (Janma Rashi) is the sign the Moon occupied at your birth on the Lahiri sidereal reckoning. It is not your Sun sign: the Moon changes sign about every two and a quarter days, so it needs your birth date, time and place. Generate your free Kundli on Shubh Bhagya to see it, then read that row of the table.",
+                "a": "Your Moon sign (Janma Rashi) is the sign the Moon occupied at your birth on the Lahiri sidereal reckoning. It is not your Sun sign: the Moon changes sign about every two and a quarter days, so it needs your birth date, time and place. Generate your free Kundli on Shubh Bhagya to see it, then pick that sign above.",
             },
             {
                 "q": "Where are Rahu and Ketu in 2027?",
@@ -4383,6 +4394,11 @@ ARTICLES: tuple[Article, ...] = (
 def all_articles() -> tuple[Article, ...]:
     """Every published article, in display order (most recent / important first)."""
     return ARTICLES
+
+
+def learn_articles() -> tuple[Article, ...]:
+    """The articles that live under /learn/: what the Learn index lists."""
+    return tuple(a for a in ARTICLES if not a.path)
 
 
 def get_article(slug: str) -> Article | None:

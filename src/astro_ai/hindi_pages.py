@@ -32,9 +32,9 @@ the ``<main>`` block, and text similarity to the same page in English):
 
 Publishing ``/hi/`` for all of them ships ~198 near-duplicate, mostly-English
 pages under a Hindi locale — a plausible way to *harm* rankings rather than
-help them. So the published set was 13 URLs (14 since #1926 added
-``/learn/rashifal-2027``, a page written in Hindi on purpose), and this module
-is the single switch that decides that.
+help them. So the published set was 13 URLs (14 since #1926 added the Rashifal
+2027 page, written in Hindi on purpose; ``/rashifal/2027`` since 2026-12-26),
+and this module is the single switch that decides that.
 
 ─── The rule for adding a page ───────────────────────────────────────────
 
@@ -127,9 +127,10 @@ def _published() -> frozenset[str]:
         # 2026-12-16: Devanagari <title>, meta description and <h1>; every
         # heading, table label and sentence in <main> is Hindi apart from the
         # sign names' Latin gloss, Lahiri, IST and Swiss Ephemeris, which the
-        # gate in scripts/verify_hindi_surface.py allows. NOTE the slash: a
-        # /learn/ page is canonical WITH it (see hindi_url).
-        + ["/learn/rashifal-2027"]
+        # gate in scripts/verify_hindi_surface.py allows. It moved from
+        # /learn/rashifal-2027/ to the Rashifal section on 2026-12-26; the old
+        # addresses redirect (routes/learn.py, routes/hindi.py).
+        + ["/rashifal/2027"]
     )
 
 
@@ -205,17 +206,14 @@ def hindi_url(path: str) -> str | None:
     offering Hindi on a page that has no Hindi version just bounces the
     reader back to English prose under a Hindi URL.
 
-    A /learn/ page is canonical WITH its trailing slash (``/learn`` 308s to
-    ``/learn/``), unlike every other published path. ``english_url`` has
-    already stripped it, so it is put back here: without it the toggle, the
-    ``?lang=hi`` redirect and ``POST /lang`` would each send the reader to
-    ``/hi/learn/<slug>``, one extra hop from the route that serves the page.
+    Every published path is canonical WITHOUT a trailing slash. A /learn/ page
+    is not (``/learn/<slug>/``), so publishing one again needs the slash put
+    back here and in ``hreflang_alternates``; the code that did it went with the
+    last such page (2026-12-26, git history of this file).
     """
     english = english_url(path)
     if english not in _published():
         return None
-    if english.startswith("/learn/"):
-        return _HI_PREFIX + english + "/"
     return _HI_PREFIX if english == "/" else _HI_PREFIX + english
 
 
@@ -226,8 +224,6 @@ def hreflang_alternates(path: str, base_url: str | None = None) -> list[tuple[st
     BYTE-IDENTICAL for the English URL and its ``/hi/`` twin: reciprocity is
     the whole point of hreflang, and Google validates it by comparing the two
     pages' annotation sets. Both sides therefore render the same three tags.
-    For a /learn/ page the hrefs carry the trailing slash that is its
-    canonical form, and the slash-less URL gets nothing (it is a redirect).
 
     An unpublished path returns ``[]`` — deliberately NOT a lone en-IN +
     x-default pair. An ``hi-IN`` annotation pointing at a page that does not
@@ -250,27 +246,18 @@ def hreflang_alternates(path: str, base_url: str | None = None) -> list[tuple[st
     # SITE-WIDE. Emitting nothing is right: the page still carries its own
     # canonical, and the lowercase pair keeps its honest annotations.
     # Found by QA 2026-10-04; `main` emits nothing there, so #124 introduced it.
-    #
-    # A /learn/ path is canonical WITH its slash, which `_normalise` strips, so
-    # one slash is taken off here before the check and put back on the hrefs.
-    # A /learn/ path WITHOUT it (a redirect, not a page) falls through to [].
-    slash = ""
-    if path.endswith("/") and english_url(path).startswith("/learn/"):
-        path, slash = path[:-1], "/"
     if path != _normalise(path):
         return []
     english = english_url(path)
     if english not in _published():
-        return []
-    if english.startswith("/learn/") and not slash:
         return []
     if base_url is None:
         from astro_ai.routes.deps import _site_url
 
         base_url = _site_url()
     base = base_url.rstrip("/")
-    en = f"{base}{english}{slash}"
-    hi = f"{base}{_HI_PREFIX}{english}{slash}"
+    en = f"{base}{english}"
+    hi = f"{base}{_HI_PREFIX}{english}"
     return [
         (_EN_TAG, en),
         (_HI_TAG, hi),

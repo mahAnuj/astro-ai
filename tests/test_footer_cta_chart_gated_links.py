@@ -98,7 +98,7 @@ def test_no_chart_footer_carries_the_destination_for_the_readings_links(monkeypa
     monkeypatch.setattr(deps, "date", _Dec2026)
     hrefs = set(_hrefs(_client(False).get("/panchang").text))
     assert {f"/?needs_chart={k}" for k in ("today", "monthly")} <= hrefs
-    assert "/learn/rashifal-2027/" in hrefs
+    assert "/rashifal/2027" in hrefs
     assert "/?needs_chart=yearly" not in hrefs
 
 
@@ -110,11 +110,11 @@ def test_no_chart_homepage_cards_and_learn_cta_carry_the_destination():
 def test_no_chart_every_learn_article_links_no_redirecting_url():
     # The twelve article bodies that name /ask are not on the sampled page, so walk the registry.
     c = _client(False)
-    slugs = [a.slug for a in learn_registry.all_articles()]
-    assert len(slugs) > 12
+    pages = [(a.slug, a.url) for a in learn_registry.all_articles()]
+    assert len(pages) > 12
     bad = {}
-    for slug in slugs:
-        r = c.get(f"/learn/{slug}/")
+    for slug, url in pages:
+        r = c.get(url)
         assert r.status_code == 200 and r.text, slug
         hit = DIRECT & set(_hrefs(r.text))
         if hit:

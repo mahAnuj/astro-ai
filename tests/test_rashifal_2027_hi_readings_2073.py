@@ -1,4 +1,4 @@
-"""#2073, Hindi slice: the plain readings under each area on /hi/learn/rashifal-2027/ render the SAME items as the English page,
+"""#2073, Hindi slice: the plain readings under each area on /hi/rashifal/2027/planets render the SAME items as the English page,
 in the astro-auditor's Hindi (ruling 2026-12-22), and say the same concepts.
 
 WHAT IS PROVED, AND BY WHAT. Four proofs, as the architect's plan names them.

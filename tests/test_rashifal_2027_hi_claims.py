@@ -1,4 +1,4 @@
-"""#1926: /hi/learn/rashifal-2027/ says in Hindi exactly what /learn/rashifal-2027/ says, and nothing else.
+"""#1926: /hi/rashifal/2027 says in Hindi exactly what /rashifal/2027 says, and nothing else.
 
 The Hindi hub is a translation of the English one, not a second analysis: the same 12 x (3 Saturn +
 4 Jupiter + 2 node) stretches, the same houses, verdicts and dates, the same Sade Sati sentence. It is
@@ -12,7 +12,7 @@ PROVENANCE. The table rows and the Sade Sati sentence on the Hindi page are the 
     uv run python tests/test_rashifal_2027_hi_claims.py
 
 run on 2026-12-16 (same ephemeris as the English emitter: swisseph 2.10.03, `chart._sid_calc_ut`, Lahiri
-sidereal, IST), then pasted into `templates/hi/rashifal-2027.html`. Nothing was typed per cell. As in the
+sidereal, IST), then pasted into `templates/hi/rashifal-2027-planets.html`. Nothing was typed per cell. As in the
 English file, no test below calls the emitter: each parses the PAGE and compares it with the sky.
 
 VOCABULARY. Every Hindi word the table and the Sade Sati sentence use comes from the repo's own strings
@@ -44,7 +44,7 @@ UNREVIEWED_FRAME_WORDS list every word with no whole-word precedent in i18n.
 The Hindi numerals are the Latin digits the repo's own Hindi uses ("7.5 वर्ष", "भाव 12"). Lahiri, IST and
 Swiss Ephemeris stay Latin, as `scripts/verify_hindi_surface.py` allows.
 
-TEMPLATE CONTRACT these tests parse (the frontend-engineer writes templates/hi/rashifal-2027.html):
+TEMPLATE CONTRACT these tests parse (the frontend-engineer writes templates/hi/rashifal-2027-planets.html):
   * extends base.html; blocks `title`, `meta_description`, `content`; ONE `<main id="main-content">`
     and ONE `<h1>`; `<html lang="hi">` comes from the forced language.
   * the table: the first `<tbody>` inside <main>; 12 `<tr>` in zodiac order, each
@@ -54,7 +54,7 @@ TEMPLATE CONTRACT these tests parse (the frontend-engineer writes templates/hi/r
     flag = `साढ़े साती {आरोही|मध्य|अवरोही} चरण`  or  `आधुनिक प्रचलन: {अष्टम|कण्टक} शनि`
     nodes:  `राहु भाव {n} {verdict}`  and  `केतु भाव {n} {verdict}`.
   * the Sade Sati sentence, verbatim from the emitter, as plain text in <main>.
-  * JSON-LD: an `Article` whose `url` and `mainEntityOfPage.@id` are `{site}/hi/learn/rashifal-2027/`
+  * JSON-LD: an `Article` whose `url` and `mainEntityOfPage.@id` are `{site}/hi/rashifal/2027`
     and whose `inLanguage` is `hi`; no JSON-LD string anywhere is the English article URL.
 """
 from __future__ import annotations
@@ -70,7 +70,6 @@ from pathlib import Path
 import swisseph as swe
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rashi_story_strip import strip_stories  # noqa: E402
 from test_rashifal_2027_claims import (  # noqa: E402  helpers only, never test functions
     IST, SANSKRIT, ZODIAC, _BANNED, _PHASE_BY_HOUSE, _MODERN, _article, _dt, _ingresses, _oracle, _page,
     _parse_line, _plain, _sade_sati_signs, _table, _verdict, _windows, _within_a_day,
@@ -94,8 +93,9 @@ from test_rashifal_2027_readings_2073 import (  # noqa: E402,F401  #2073 (Hindi)
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-HI_PATH = f"/hi/learn/{SLUG}/"
-EN_PATH = f"/learn/{SLUG}/"
+HI_PATH = "/hi/rashifal/2027"
+EN_PATH = "/rashifal/2027"
+HI_DETAIL = "/hi/rashifal/2027/planets"   # the table and readings; the head, FAQ and structured data are on HI_PATH
 
 # One place for every Hindi word the table and the Sade Sati sentence use. The right-hand sides are typed
 # here, and `test_every_hindi_term_is_the_repos_own` pins each to the i18n key or table it was taken from.
@@ -272,7 +272,7 @@ _HI_INTRO = (
     "शास्त्रीय तालिका शेष पाँच ग्रहों को भी आँकती है, जिनका यहाँ उपयोग नहीं किया गया है।",
     "प्रयुक्त भाव, और शास्त्रीय ग्रंथ हर एक के बारे में क्या कहते हैं:",
 )
-_HI_SECTION_LEAD = ("“ग्रह दर ग्रह” के अंदर हर चंद्र राशि के लिए पहले उस वर्ष का संक्षेप है, फिर छह जीवन क्षेत्र, हर एक के साथ एक बंद स्रोत टिप्पणी; "
+_HI_SECTION_LEAD = ("हर चंद्र राशि के नीचे पहले उस वर्ष का संक्षेप है, फिर छह जीवन क्षेत्र, हर एक के साथ एक बंद स्रोत टिप्पणी; "
                     "उसे खोलकर पढ़ें।")
 # The Source <summary> carries the disclosure too: a visitor who opens a fold from a deep link never saw the intro.
 _HI_SOURCE_SUMMARY = "स्रोत (हिंदी अनुवाद)"
@@ -543,9 +543,15 @@ def _gate():
 
 
 def _hi_html(client) -> str:
+    r = client.get(HI_DETAIL, follow_redirects=False)
+    assert r.status_code == 200, (r.status_code, r.headers.get("location"))
+    return r.text
+
+
+def _hi_main(client) -> str:
     r = client.get(HI_PATH, follow_redirects=False)
     assert r.status_code == 200, (r.status_code, r.headers.get("location"))
-    return strip_stories(r.text)        # the stories have their own checks (test_rashi_story.py)
+    return r.text
 
 
 def _main_region(html: str) -> str:
@@ -852,15 +858,15 @@ def _alternates(html: str) -> list[tuple[str, str]]:
 
 
 def test_hindi_page_head_is_hindi_and_self_canonical(client):
-    html = _hi_html(client)
+    html = _hi_main(client)
     gate = _gate()
     title = re.search(r"<title>([^<]*)", html).group(1)
     assert sum(1 for c in title if "ऀ" <= c <= "ॿ") >= 10, title
     meta = _htmllib.unescape(re.search(r'<meta name="description" content="([^"]*)"', html).group(1))
     assert 50 <= len(meta) <= 160, (len(meta), meta)
     assert gate._devanagari_share(meta) >= 0.5, meta
-    # #2082: the description names the six life areas (the English description is the model), not only the table
-    assert "छह जीवन क्षेत्रों" in meta and "साढ़े साती" in meta, meta
+    # #2082: the description names what the page answers, as the English one does: the stories' parts since 2026-12-26
+    assert "काम, पैसा, घर और रिश्ते" in meta and "साढ़े साती" in meta, meta
     h1s = re.findall(r"<h1\b[^>]*>(.*?)</h1>", html, re.S)
     assert len(h1s) == 1, len(h1s)
     assert any("ऀ" <= c <= "ॿ" for c in _plain(h1s[0])), h1s[0]
@@ -871,7 +877,7 @@ def test_hindi_page_head_is_hindi_and_self_canonical(client):
 
 def test_hindi_and_english_hub_carry_identical_hreflang_with_slash_hrefs(client):
     en = _alternates(client.get(EN_PATH).text)
-    hi = _alternates(_hi_html(client))
+    hi = _alternates(_hi_main(client))
     assert en == hi, f"annotation sets differ:\n  en={en}\n  hi={hi}"
     got = dict(en)
     assert got.keys() == {"en-IN", "hi-IN", "x-default"}
@@ -881,7 +887,7 @@ def test_hindi_and_english_hub_carry_identical_hreflang_with_slash_hrefs(client)
 
 
 def test_hindi_structured_data_claims_the_hindi_url_and_never_the_english_one(client):
-    html = _hi_html(client)
+    html = _hi_main(client)
     site = _canonical(html)[: -len(HI_PATH)]
     blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
     article = next((d for d in blocks if d.get("@type") == "Article"), None)
@@ -906,13 +912,13 @@ def test_hindi_structured_data_claims_the_hindi_url_and_never_the_english_one(cl
 
 def test_hindi_main_has_no_english_prose_and_is_mostly_devanagari(client):
     gate = _gate()
-    html = _hi_html(client)
-    main = _main_region(html)
-    visible = gate._visible(main)
-    assert gate._english_prose(visible) == [], gate._english_prose(visible)[:2]
-    assert not [s for s in gate.SENTINELS if s in visible]
-    assert gate._devanagari_share(visible) >= 0.60, gate._devanagari_share(visible)
-    assert len(re.findall(r"<h1\b", main)) == 1
+    for html in (_hi_main(client), client.get(HI_DETAIL).text):   # the stories, and the table and readings behind them
+        main = _main_region(html)
+        visible = gate._visible(main)
+        assert gate._english_prose(visible) == [], gate._english_prose(visible)[:2]
+        assert not [s for s in gate.SENTINELS if s in visible]
+        assert gate._devanagari_share(visible) >= 0.60, gate._devanagari_share(visible)
+        assert len(re.findall(r"<h1\b", main)) == 1
 
 
 # --------------------------------------------------------------------------- the FAQ (#1979)
@@ -941,7 +947,7 @@ def _sign_names_in(text: str) -> list[str]:
 
 
 def test_hindi_faq_is_three_entries_and_the_json_ld_says_exactly_the_visible_text(client):
-    html = _hi_html(client)
+    html = _hi_main(client)
     visible, after = _hi_faq(html)
     assert len(visible) == 3, visible
     assert f">{HI['faq heading']}</h2>" in after
@@ -959,7 +965,7 @@ def test_hindi_faq_is_three_entries_and_the_json_ld_says_exactly_the_visible_tex
 
 
 def test_hindi_faq_q1_says_the_computed_sade_sati_signs(client):
-    visible, _ = _hi_faq(_hi_html(client))
+    visible, _ = _hi_faq(_hi_main(client))
     answer = visible[0][1]
     assert _hi_glance() in answer, "the answer carries the ephemeris-computed glance sentence verbatim"
     assert _sign_names_in(answer) == [z for z in ZODIAC if z in _sade_sati_signs()]
@@ -968,7 +974,7 @@ def test_hindi_faq_q1_says_the_computed_sade_sati_signs(client):
 
 
 def test_hindi_faq_q3_signs_are_the_ephemeris_signs_and_it_carries_no_date(client):
-    visible, _ = _hi_faq(_hi_html(client))
+    visible, _ = _hi_faq(_hi_main(client))
     answer = visible[2][1]
     rahu_signs, ketu_signs = set(), set()
     for i, moon in enumerate(ZODIAC):
@@ -984,7 +990,7 @@ def test_hindi_faq_q3_signs_are_the_ephemeris_signs_and_it_carries_no_date(clien
 
 
 def test_hindi_faq_dates_are_the_two_saturn_ingresses(client):
-    _, after = _hi_faq(_hi_html(client))
+    _, after = _hi_faq(_hi_main(client))
     days = [w for w, _ in _ingresses(swe.SATURN, 2027, 2028)]
     allowed = {f"{d.day} {_hindi_months()[d.month]}" for d in (days[0].date(), days[1].date())}
     assert allowed == {"3 जून", "20 अक्टूबर"}
@@ -993,7 +999,7 @@ def test_hindi_faq_dates_are_the_two_saturn_ingresses(client):
 
 
 def test_hindi_faq_is_a_subset_of_the_english_faq(client):
-    visible, _ = _hi_faq(_hi_html(client))
+    visible, _ = _hi_faq(_hi_main(client))
     en = [(f["q"], f["a"]) for f in _article(SLUG).faqs]
     assert len(en) == len(visible) == 3
     # question for question, in order: the same sign sets, never a sign the English answer does not name
@@ -1011,7 +1017,7 @@ def test_hindi_faq_is_a_subset_of_the_english_faq(client):
 
 
 def test_hindi_faq_q2_mirrors_the_english_needles(client):
-    visible, _ = _hi_faq(_hi_html(client))
+    visible, _ = _hi_faq(_hi_main(client))
     answer = visible[1][1]
     en = {f["q"]: f["a"] for f in _article(SLUG).faqs}["Which Moon sign am I?"]
     assert "Janma Rashi" in en and "Sun sign" in en and "about every two and a quarter days" in en
@@ -1121,7 +1127,7 @@ _T_HI_INTRO = (
     "शास्त्रीय तालिका शेष पाँच ग्रहों को भी आँकती है, जिनका यहाँ उपयोग नहीं किया गया है।",
     "प्रयुक्त भाव, और शास्त्रीय ग्रंथ हर एक के बारे में क्या कहते हैं:",
 )
-_T_HI_SECTION_LEAD = ("“ग्रह दर ग्रह” के अंदर हर चंद्र राशि के लिए पहले उस वर्ष का संक्षेप है, फिर छह जीवन क्षेत्र, हर एक के साथ एक बंद स्रोत टिप्पणी; "
+_T_HI_SECTION_LEAD = ("हर चंद्र राशि के नीचे पहले उस वर्ष का संक्षेप है, फिर छह जीवन क्षेत्र, हर एक के साथ एक बंद स्रोत टिप्पणी; "
                       "उसे खोलकर पढ़ें।")
 _T_HI_SOURCE_SUMMARY = "स्रोत (हिंदी अनुवाद)"
 # The sentences the parser must recognise that are not a clause of the 27 / aspect tables, typed from the ruling (2.1, 2.5, 2.6, 2.7).
@@ -1344,9 +1350,9 @@ def test_hindi_area_folds_are_twelve_in_order_each_after_its_own_sign_with_six_h
     html = _hi_html(client)
     main = _main_region(html)
     folds = _hi_folds(html)
-    # #2073: 72 closed Source folds in the article and the three FAQ <details> after it, and nothing else that folds
-    assert main.count("<details") == 75 and main.count('<details class="mb-2">') == 72, main.count("<details")
-    assert _hi_article(html).count("<details") == 72 and main.split("</article>")[1].count("<details") == 3
+    # #2073: 72 closed Source folds in the article and nothing else that folds; the FAQ is on /hi/rashifal/2027 since 2026-12-26
+    assert main.count("<details") == 72 and main.count('<details class="mb-2">') == 72, main.count("<details")
+    assert _hi_article(html).count("<details") == 72 and main.split("</article>")[1].count("<details") == 0
     assert not re.search(r"<details\b[^>]*\bopen\b", main), "a Source fold is open on load"
     # each sign is the h3, then its own summary and six blocks (the strict parser needs them adjacent)
     assert [f["h3"] for f in folds.values()] == [f"{_hindi_name(z)} {HI['rashi']}" for z in ZODIAC]
@@ -1793,7 +1799,7 @@ def test_hindi_frame_words_are_whole_word_unreviewed_or_the_repos_own(client):
 
 
 def test_hindi_json_ld_date_modified_is_not_older_than_the_sitemap_lastmod(client):
-    html = _hi_html(client)
+    html = _hi_main(client)
     article = _hi_ld(html, "Article")[0]
     xml = client.get("/sitemap.xml").text
     lastmods = {re.search(r"<loc>([^<]*)</loc>", b).group(1): re.search(r"<lastmod>([^<]*)</lastmod>", b).group(1)

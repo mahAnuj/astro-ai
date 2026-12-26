@@ -5,7 +5,7 @@ cut, a gloss word that is in only one of the two sources, a word the ruling bars
 article-dates gate, so these rows are the proof that tests/test_rashifal_2027_claims.py can fail on
 them, not an assumption that it can."""
 
-_T = "src/astro_ai/templates/learn/rashifal-2027.html"
+_T = "src/astro_ai/templates/rashifal_2027_planets.html"
 _R = "src/astro_ai/learn_registry.py"
 
 _SECTION = "test_each_section_states_the_houses_verdicts_and_windows_the_ephemeris_gives"
@@ -96,9 +96,9 @@ MUTATIONS = [
      "the natural benefic; its influence on these houses is classically read as favourable for these houses, and Jupiter "
      "also stands for wealth and family (the 2nd house) and gains (the 11th house).",
      _WORDING),
-    ("#1978: the registry summary names an area ('career'), which the registry is barred from doing",
+    ("#1978: the registry summary promises an area ('career') beyond the approved phrase, which the registry is barred from doing",
      _R,
-     "and six life areas each read from the house the classical texts assign to it",
-     "and your career read from the house the classical texts assign to it",
+     "the dates when the year turns, and what to do. Read from",
+     "the dates when the year turns, and your career. Read from",
      _WORDING),
 ]

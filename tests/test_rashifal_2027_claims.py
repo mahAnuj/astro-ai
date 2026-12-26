@@ -1,4 +1,4 @@
-"""#1920: /learn/rashifal-2027/ states only houses, verdicts and dates that the ephemeris and the
+"""#1920: /rashifal/2027/planets (the table and readings behind the stories on /rashifal/2027) states only houses, verdicts and dates that the ephemeris and the
 Gochara table give.
 
 The hub is outside every article-dates gate (`verify_learn_article_dates.py` gate 5 reads only
@@ -12,7 +12,7 @@ PROVENANCE. The table rows and the 12 sections in the template are the output of
     uv run python tests/test_rashifal_2027_claims.py
 
 run on 2026-12-16 (swisseph 2.10.03, `chart._sid_calc_ut`, Lahiri sidereal, IST), then pasted into
-`templates/learn/rashifal-2027.html`. Nothing was typed per cell. The tests below do not call the
+`templates/rashifal_2027_planets.html`. Nothing was typed per cell. The tests below do not call the
 emitter: each recomputes the house, the verdict and every change date from the ephemeris through
 `_ingresses`/`_house_from` and compares them with what the PAGE says after parsing it, so a defect
 in the emitter's wording or in a hand edit made later turns a test red. Three rows (Aries, Leo,
@@ -48,7 +48,6 @@ from pathlib import Path
 import swisseph as swe
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rashi_story_strip import strip_stories  # noqa: E402
 from test_gochar_2027_claims import (  # noqa: E402  helpers only, never test functions
     CAPRICORN, CANCER, IST, JUPITER_FAVOURABLE, PISCES, RAHU_FAVOURABLE, SATURN_FAVOURABLE, ZODIAC,
     _HARM_STEMS, _PROMISE_STEMS, _UNSOURCED_PHRASES, _article, _article_template, _house_from,
@@ -56,6 +55,8 @@ from test_gochar_2027_claims import (  # noqa: E402  helpers only, never test fu
 )
 
 SLUG = "rashifal-2027"
+PATH = "/rashifal/2027"            # the stories; /learn/rashifal-2027/ redirects here since 2026-12-26
+DETAIL = "/rashifal/2027/planets"  # the table and the planet-by-planet readings this file checks
 GOCHAR = "gochar-2027-planetary-transits"
 SRC = Path(__file__).resolve().parent.parent / "src" / "astro_ai"
 
@@ -660,9 +661,9 @@ def _main() -> None:
 # --------------------------------------------------------------------------- page parsing
 
 def _html(client) -> str:
-    r = client.get(f"/learn/{SLUG}/")
+    r = client.get(DETAIL)
     assert r.status_code == 200, r.status_code
-    return strip_stories(r.text)
+    return r.text
 
 
 def _plain(fragment: str) -> str:
@@ -1523,7 +1524,12 @@ _BANNED = (r"\blucky\b", r"\bluckiest\b", r"\bgems?\b", r"\bgemstones?\b", r"\br
 def test_wording_no_unsourced_phrase_superlative_or_harm_promise_stem(client):
     page = _page(client, SLUG)
     text = _text(page)
+    # The registry entry describes the stories page since 2026-12-26, and a story does have a money part (owner's ruling,
+    # docs/decisions/2026-12-26-joined-rashi-story.md), so that one phrase is taken out by its exact words, twice.
+    topics = "work, money, home and relationships"
     reg = _registry_text(SLUG)
+    assert reg.count(topics) == 2, reg.count(topics)
+    reg = reg.replace(topics, " ")
     for label, body in (("page", _strip_area_strings(text)), ("registry", reg)):
         for phrase in _UNSOURCED_PHRASES:
             assert phrase not in body, f"{label}: unsourced wording {phrase!r}"
@@ -1600,10 +1606,10 @@ def test_convention_and_links_and_registry_wiring(client):
     assert page.count(f'href="/learn/{GOCHAR}/"') == 2, page.count(f'href="/learn/{GOCHAR}/"')
     assert len(re.findall(r'<h3 id="[a-z]+" class="scroll-mt-20">', page)) == 12 and "<h2>The 12 Moon signs at a glance</h2>" in page
     a = _article(SLUG)
-    assert a.title.startswith("Rashifal 2027") and a.category == "Concepts"
+    assert a.title.startswith("Rashifal 2027") and a.category == "Rashifal"
     assert len(a.seo_title) <= 60, len(a.seo_title)
     assert 100 <= len(a.seo_description) <= 160, len(a.seo_description)
-    assert "Lahiri" in a.seo_description
+    assert "Lahiri" in a.summary and "Moon sign" in a.seo_description
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg" and (SRC / "static" / "learn" / SLUG / "hero.svg").is_file()
     from astro_ai.learn_registry import ARTICLES
 
@@ -1611,11 +1617,14 @@ def test_convention_and_links_and_registry_wiring(client):
     assert GOCHAR in a.related and len(a.faqs) == 3
     assert a.llm_summary == "" and SLUG not in (SRC / "chart.py").read_text(encoding="utf-8")
     ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+    # the structured data belongs to the page people are sent to, not to this one, which is noindex
+    assert not {"Article", "FAQPage"} & {d.get("@type") for d in ld} and '<meta name="robots" content="noindex, follow">' in html
+    ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', client.get(PATH).text, re.S)]
     types = {d.get("@type") for d in ld}
     assert {"Article", "FAQPage"} <= types, types
     article = next(d for d in ld if d.get("@type") == "Article")
     assert f"/static/learn/{SLUG}/hero.svg" in json.dumps(article["image"])
-    assert re.search(r"<lastmod>", client.get("/sitemap.xml").text) and f"/learn/{SLUG}/" in client.get("/sitemap.xml").text
+    assert re.search(r"<lastmod>", client.get("/sitemap.xml").text) and f"{PATH}</loc>" in client.get("/sitemap.xml").text
 
 
 def test_the_hero_gradient_ids_are_not_shared_with_a_sibling_hero():
@@ -1632,13 +1641,13 @@ def test_the_hero_gradient_ids_are_not_shared_with_a_sibling_hero():
 def test_gochar_2027_page_and_registry_link_the_hub(client):
     assert SLUG in _article(GOCHAR).related
     body = _page(client, GOCHAR)
-    assert body.count(f'href="/learn/{SLUG}/"') == 1, "one contextual link from the gochar guide"
+    assert body.count(f'href="{PATH}"') == 1, "one contextual link from the gochar guide"
 
 
 def test_rashifal_grid_links_the_hub_in_english_only(client, monkeypatch):
     """Each grid links its OWN language's hub (#1926): the Hindi hub exists now, so the Hindi grid links it,
-    and never the English one. The name is kept: a mutation row names it. `/learn/rashifal-2027/` is a
-    substring of `/hi/learn/rashifal-2027/`, so every count here is on the whole quoted href."""
+    and never the English one. The name is kept: a mutation row names it. `/rashifal/2027` is a
+    substring of `/hi/rashifal/2027`, so every count here is on the whole quoted href."""
     # The nav and footer also link the forecast year's hub for a no-chart visitor (rank audit
     # 2026-12, deps._public_yearly): two more hrefs while that year is 2027. Date pinned to
     # December 2026 and the count a literal (1 grid + nav + footer), never read back from
@@ -1654,11 +1663,11 @@ def test_rashifal_grid_links_the_hub_in_english_only(client, monkeypatch):
     monkeypatch.setattr(deps, "date", _Dec2026)
     n = 3
     en = client.get("/rashifal")
-    assert en.status_code == 200 and en.text.count(f'href="/learn/{SLUG}/"') == n
-    assert f'href="/hi/learn/{SLUG}/"' not in en.text
+    assert en.status_code == 200 and en.text.count(f'href="{PATH}"') == n
+    assert f'href="/hi{PATH}"' not in en.text
     hi = client.get("/hi/rashifal")
-    assert hi.status_code == 200 and hi.text.count(f'href="/hi/learn/{SLUG}/"') == n
-    assert f'href="/learn/{SLUG}/"' not in hi.text
+    assert hi.status_code == 200 and hi.text.count(f'href="/hi{PATH}"') == n
+    assert f'href="{PATH}"' not in hi.text
 
 
 if __name__ == "__main__":

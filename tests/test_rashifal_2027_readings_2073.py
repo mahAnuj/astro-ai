@@ -1,4 +1,4 @@
-"""#2073: the plain readings under each area on /learn/rashifal-2027/ are the astro-auditor's pre-approved sentences,
+"""#2073: the plain readings under each area on /rashifal/2027/planets are the astro-auditor's pre-approved sentences,
 filled only with houses and windows the ephemeris gives.
 
 INDEPENDENCE. tests/test_rashifal_2027_claims.py holds the emitter that printed the page, so a wrong clause in the emitter
@@ -559,7 +559,7 @@ def test_rahu_ketu_declaration_survives_and_the_page_data_is_untouched(client):
             "Marriage and relationships (7th from the Moon sign)", "Health (1st and 6th from the Moon sign)",
             "Family (2nd and 4th from the Moon sign)", "Luck (9th and 5th from the Moon sign)"], moon
     # the JSON-LD still parses: Article and FAQPage, and neither carries the retired phrases
-    html = client.get(f"/learn/{SLUG}/").text
+    html = client.get("/rashifal/2027").text
     ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
     assert {"Article", "FAQPage"} <= {d.get("@type") for d in ld}
     blob = json.dumps(ld)

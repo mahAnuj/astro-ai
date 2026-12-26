@@ -21,7 +21,7 @@ with its reason, never deleted to pass the pre-flight:
   * the two 'drops the caveat' rows: the caveat is gone; the same two tests are now broken by dropping the disclosure from one
     Source summary."""
 
-_H = "src/astro_ai/templates/hi/rashifal-2027.html"
+_H = "src/astro_ai/templates/hi/rashifal-2027-planets.html"
 
 _STRUCTURE = "test_hindi_area_folds_are_twelve_in_order_each_after_its_own_sign_with_six_headings"
 _RECOMPUTE = "test_every_hindi_area_placement_and_verdict_is_recomputed_from_the_ephemeris"

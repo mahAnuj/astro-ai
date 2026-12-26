@@ -5012,7 +5012,7 @@ MUTATIONS = [
     # --- #570: cta_click on a /learn -> tool link; the listener runs under Node ---
     ("#570: the listener fires for every internal link, not only tool paths",
      "src/astro_ai/static/analytics.js",
-     "      if (!isToolPath(url.pathname)) return;",
+     "      if (!marked && !isToolPath(url.pathname)) return;",
      "      if (false) return;",
      "test_navigation_and_lookalike_paths_send_nothing"),
     ("#570: the link's query string and hash ride along in to_path (privacy)",
@@ -5039,7 +5039,7 @@ MUTATIONS = [
      "test_a_tool_link_inside_site_chrome_does_not_count"),
     ("#570: the event fires from pages outside /learn/",
      "src/astro_ai/static/analytics.js",
-     "      if (location.pathname.indexOf('/learn/') !== 0) return;",
+     "      if (!marked && !CTA_PAGES.test(location.pathname)) return;",
      "      if (false) return;",
      "test_a_click_outside_learn_sends_nothing"),
     ("#570: the event is sent without a beacon transport (lost on navigation)",

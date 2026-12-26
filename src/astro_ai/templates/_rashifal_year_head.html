@@ -1,0 +1,28 @@
+{# The first screen of a Rashifal YEAR page, shared by the English and the Hindi one: a short title, one line, and the 12 signs.
+   Nothing else goes here (owner, 2026-12-26: "the actual content is burried too low in the page"). On a 375x667 phone the grid's
+   last row must end above the bottom tab bar, and on a laptop the first story line must show under it.
+
+   The caller sets `year_page` (see learn/rashifal-2027.html). `lang` is the PAGE's language, never the reader's saved one: the
+   English page stays English for a reader whose menu is Hindi.
+
+   NO NEW TAILWIND CLASS HERE: app.css is committed as built, so a class nobody else uses would need a rebuild. The column counts
+   are in the <style> of _rashifal_year_stories.html for that reason.
+   The thumbnails are 128px WebP copies of /static/rashi/*.png (about 4 KB each; the originals are about 44 KB each). `alt=""`: the
+   sign's name is the link text beside it. #}
+{% set _px = {'aquarius': (128, 127), 'aries': (128, 115), 'cancer': (105, 128), 'capricorn': (128, 120), 'gemini': (128, 84), 'leo': (128, 118), 'libra': (121, 128), 'pisces': (128, 103), 'sagittarius': (128, 118), 'scorpio': (124, 128), 'taurus': (128, 125), 'virgo': (96, 128)} %}
+<div class="max-w-2xl mx-auto px-4 sm:px-6 pt-4 space-y-3">
+  {# A <div>, not a <header>: analytics counts tool links outside site chrome only, and the Kundli link here is a real one. #}
+  <div class="text-center">
+    <h1 class="font-marcellus text-3xl text-bhagya-ink">{{ year_page.h1 }}</h1>
+    <p class="text-sm text-bhagya-muted">{{ year_page.tap }} {{ year_page.unsure }}</p>
+  </div>
+  <nav id="signs" class="rashi-year-grid grid gap-px bg-bhagya-line border border-bhagya-line" aria-label="{{ year_page.jump }}">
+    {%- for slug, sa in year_page.signs.items() %}
+    <a href="#{{ slug }}" class="flex flex-col items-center justify-center bg-bhagya-cream hover:bg-white px-1 py-2 text-center text-bhagya-ink hover:text-bhagya-sindoor transition-colors">
+      <img src="/static/rashi/thumb/{{ slug }}.webp" width="{{ _px[slug][0] }}" height="{{ _px[slug][1] }}" alt="" decoding="async" class="h-10 w-auto object-contain">
+      <span class="font-marcellus text-sm">{{ t(year_page.lang, 'rashi_name_' ~ slug) }}</span>
+      {%- if sa %} <span class="text-xs text-bhagya-muted">{{ sa }}</span>{% endif %}
+    </a>
+    {%- endfor %}
+  </nav>
+</div>

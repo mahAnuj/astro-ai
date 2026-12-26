@@ -12,8 +12,8 @@ emitter's Hindi tables, which the independent typed copies must catch; the last 
 must go red against English drift, which the sky-recomputing tests would not show on their own."""
 
 
-_H = "src/astro_ai/templates/hi/rashifal-2027.html"
-_E = "src/astro_ai/templates/learn/rashifal-2027.html"
+_H = "src/astro_ai/templates/hi/rashifal-2027-planets.html"
+_E = "src/astro_ai/templates/rashifal_2027_planets.html"
 _HC = "tests/test_rashifal_2027_hi_claims.py"
 _RT = "tests/test_rashifal_2027_hi_readings_2073.py"
 

@@ -1,0 +1,37 @@
+{# HOME PAGE CAMPAIGN: the 2027 stories (owner, 2026-12-26: "we should also show a campaign on home page to see 2027 rashifal").
+   Shown while routes/home.py says `campaign_2027`; its last day is one constant there, in Indian time, and after it nothing
+   of this is rendered.
+
+   IT SITS UNDER THE BIRTH-DETAILS FORM, NOT ABOVE IT. On a phone the form's button ends 44px above the fold (#195), so
+   anything above the form pushes the page's main action off the first screen. Here it is the first thing below the button on
+   a phone, and a full-width band under both columns from 768px up (`order: 3`; one more place where the desktop focus order
+   differs from the paint order, the trade the hero already makes).
+
+   Nothing here can shift the layout or slow the page: no image, no script, server-rendered. The signs are text glyphs with
+   U+FE0E, so no phone paints them as colour emoji. No countdown and no urgency line, on purpose.
+   Every link carries `data-cta`, which is what makes static/analytics.js count its taps (`cta_click`, paths only).
+   The column counts are in the <style> because app.css is committed as built and has no class for them. #}
+{% set _year = '/hi/rashifal/2027' if lang == 'hi' else '/rashifal/2027' %}
+<style>
+  .campaign-signs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (min-width: 640px)  { .campaign-signs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (min-width: 768px)  { .campaign-2027 { order: 3; grid-column: 1 / -1; } }
+  @media (min-width: 1024px) { .campaign-signs { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+</style>
+<section class="campaign-2027 border border-bhagya-gold/30 bg-bhagya-cream/[.04] p-4 sm:p-6 space-y-3" aria-labelledby="campaign-2027-heading">
+  <div>
+    <h2 id="campaign-2027-heading" class="font-marcellus text-2xl text-bhagya-cream leading-tight">{{ t(lang, 'home_campaign_heading') }}</h2>
+    <p class="mt-1 text-sm sm:text-base text-bhagya-cream/[.72] leading-relaxed">{{ t(lang, 'home_campaign_line') }}</p>
+  </div>
+  <div class="campaign-signs gap-px bg-bhagya-gold/25 border border-bhagya-gold/30">
+    {%- for slug, glyph in [('aries', '♈︎'), ('taurus', '♉︎'), ('gemini', '♊︎'), ('cancer', '♋︎'), ('leo', '♌︎'), ('virgo', '♍︎'),
+                            ('libra', '♎︎'), ('scorpio', '♏︎'), ('sagittarius', '♐︎'), ('capricorn', '♑︎'), ('aquarius', '♒︎'), ('pisces', '♓︎')] %}
+    <a href="{{ _year }}#{{ slug }}" hx-boost="false" data-cta="rashifal-2027"
+       class="flex flex-col items-center justify-center gap-1 bg-bhagya-night px-1 py-2.5 text-center text-xs text-bhagya-cream hover:text-bhagya-saffron transition-colors">
+      <span class="text-xl leading-none text-bhagya-saffron" aria-hidden="true">{{ glyph }}</span>
+      <span>{{ t(lang, 'rashi_name_' ~ slug) }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+  <p class="text-sm"><a href="{{ _year }}" data-cta="rashifal-2027" class="text-bhagya-gold hover:text-bhagya-saffron underline underline-offset-2">{{ t(lang, 'home_campaign_all') }}</a></p>
+</section>

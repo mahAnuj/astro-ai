@@ -16,13 +16,15 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rashi_story_strip import strip_stories  # noqa: E402
 from test_rashifal_2027_claims import SANSKRIT, SLUG, ZODIAC, _article, _plain  # noqa: E402  helpers only
 
 SLUGS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn",
          "aquarius", "pisces"]
-EN_HUB = f"/learn/{SLUG}/"
-HI_HUB = f"/hi/learn/{SLUG}/"
+EN_HUB = "/rashifal/2027"
+HI_HUB = "/hi/rashifal/2027"
+# the table and the planet-by-planet readings, which are what the heading and id tests below pin, since 2026-12-26
+EN_DETAIL = f"{EN_HUB}/planets"
+HI_DETAIL = f"{HI_HUB}/planets"
 
 # typed copies of today's headings and registry strings: nothing here is read from the template
 H2_TEXTS = [
@@ -34,10 +36,10 @@ H2_TEXTS = [
     "A personal reading needs your full chart",
     "Where to go next",
 ]
-TITLE = "Rashifal 2027 by life area: which house rules it, and where the slow planets are"
-SEO_TITLE = "Rashifal 2027 by Moon Sign and Life Area: Sade Sati"
-SEO_DESCRIPTION = ("Rashifal 2027 by Moon sign on the Lahiri reckoning: the house each slow planet is in, six life areas "
-                   "read from the Moon, Sade Sati and the Gochara verdict.")
+TITLE = "Rashifal 2027: the year ahead for each Moon sign"
+SEO_TITLE = "Rashifal 2027: Yearly Horoscope for All 12 Moon Signs"
+SEO_DESCRIPTION = ("Rashifal 2027 for all 12 rashis by Moon sign: work, money, home and relationships, the dates when your "
+                   "year turns, Sade Sati and what to do. Free to read.")
 
 
 def _hindi(slug: str) -> str:
@@ -47,15 +49,15 @@ def _hindi(slug: str) -> str:
 
 
 def _en_hub(client) -> str:
-    r = client.get(EN_HUB)
+    r = client.get(EN_DETAIL)
     assert r.status_code == 200
-    return strip_stories(r.text)
+    return r.text
 
 
 def _hi_hub(client) -> str:
-    r = client.get(HI_HUB)
+    r = client.get(HI_DETAIL)
     assert r.status_code == 200
-    return strip_stories(r.text)
+    return r.text
 
 
 def _h3s(page: str) -> list[tuple[str, str]]:
@@ -130,7 +132,7 @@ def test_hindi_row_ids_are_the_twelve_slugs_each_on_its_own_row(client):
     ids = re.findall(r'\bid="([^"]*)"', page)
     for s in SLUGS:
         assert ids.count(s) == 1, s
-    # decision 4: the Hindi hub is a table that is already first on the page, so it has no jump list
+    # decision 4: the Hindi table is already first on its page, so it has no jump list
     assert not re.search(r'<nav\b[^>]*aria-label="(?!Breadcrumb)', main)
     assert not re.search(r'<a\b[^>]*href="#[a-z]+"', main)
 
@@ -142,7 +144,7 @@ def test_sign_page_links_its_own_sign_in_its_own_language(client, stub_llm, rash
     prefix, hub = ("", EN_HUB) if lang == "en" else ("/hi", HI_HUB)
     r = client.get(f"{prefix}/rashifal/{slug}")
     assert r.status_code == 200
-    links = re.findall(r'<a\b([^>]*\bhref="[^"]*rashifal-2027/#[^"]*"[^>]*)>(.*?)</a>', r.text, re.S)
+    links = re.findall(r'<a\b([^>]*\bhref="[^"]*rashifal/2027#[^"]*"[^>]*)>(.*?)</a>', r.text, re.S)
     assert len(links) == 1, links
     attrs, text = links[0]
     assert re.search(r'\bhref="([^"]*)"', attrs).group(1) == f"{hub}#{slug}"
@@ -151,8 +153,7 @@ def test_sign_page_links_its_own_sign_in_its_own_language(client, stub_llm, rash
     assert (ZODIAC[n] if lang == "en" else _hindi(slug)) in _plain(text)
     hub_page = client.get(hub).text
     assert re.findall(r'\bid="([^"]*)"', hub_page).count(slug) == 1, "the link's target exists, once"
-    tag = "h3" if lang == "en" else "tr"
-    assert re.search(rf'<{tag}\b[^>]*\bid="{slug}"', hub_page), tag
+    assert f'<section id="{slug}" class="rashi-sign' in hub_page, "and it is the sign's story"
 
 
 def test_alias_url_links_the_canonical_fragment(client, stub_llm, rashi_body):

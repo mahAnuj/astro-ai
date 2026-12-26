@@ -110,7 +110,7 @@ async def sitemap() -> Response:
         # (#1898). Not `last_updated`: that is month-granular, and rendering it
         # as day 1 put 2026-06-01 on pages edited in November. None (no valid
         # header) omits <lastmod> through _url_entry: absent beats false.
-        pages.append((f"/learn/{a.slug}/", "monthly", "0.7", a.modified))
+        pages.append((a.url, "monthly", "0.7", a.modified))
 
     def _url_entry(loc: str, freq: str, prio: str, lastmod: str | None,
                    alternates: list[tuple[str, str]]) -> str:

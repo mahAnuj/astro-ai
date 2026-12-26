@@ -151,8 +151,9 @@ def test_every_learn_page_starts_with_a_single_newline_then_the_doctype(client):
 
 
 def test_every_learn_page_visible_updated_month_follows_the_time_datetime(client):
+    # The Learn pages only: /rashifal/2027 has its own head, with no byline and no "Updated" month to keep in step.
     bad = []
-    for a in learn_registry.all_articles():
+    for a in learn_registry.learn_articles():
         html = client.get(f"/learn/{a.slug}/").text
         m = re.search(r'<time datetime="([^"]*)"[^>]*>([^<]*)</time>', html)
         if not m or m.group(2).strip() != m.group(1)[:7] or m.group(1) != a.modified:

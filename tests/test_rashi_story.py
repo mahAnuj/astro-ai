@@ -16,7 +16,6 @@ from pathlib import Path
 
 import pytest
 
-from rashi_story_strip import strip_stories
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "astro_ai"
@@ -401,7 +400,7 @@ def test_the_included_files_are_what_the_code_writes_today():
     assert not stale, f"run `uv run python scripts/build_rashi_story.py 2027`: {stale}"
 
 
-_HUBS = {"en": "/learn/rashifal-2027/", "hi": "/hi/learn/rashifal-2027/"}
+_HUBS = {"en": "/rashifal/2027", "hi": "/hi/rashifal/2027"}
 
 
 @pytest.mark.parametrize("lang", ["en", "hi"])
@@ -409,33 +408,31 @@ def test_each_sign_on_the_page_opens_with_its_own_story(client, lang):
     from astro_ai.i18n import translate
 
     html = client.get(_HUBS[lang]).text
-    rows = re.findall(r'<h3\b[^>]*>([^<]*)</h3>\s*<!-- rashi-story -->\s*<div class="rashi-story scroll-mt-20" id="([a-z]+)-2027" '
-                      r'lang="(\w+)">.*?</div>\s*<!-- /rashi-story -->\s*<details class="rashi-detail mb-2">', html, re.S)
-    assert [slug for _, slug, _ in rows] == SIGNS and {x for *_, x in rows} == {lang}
-    for heading, slug, _ in rows:
-        assert (slug.capitalize() if lang == "en" else translate("hi", f"rashi_name_{slug}")) in heading, (heading, slug)
+    rows = re.findall(r'<section id="([a-z]+)" class="rashi-sign"[^>]*>\s*<h3\b[^>]*><a href="#([a-z]+)">(.*?)</a></h3>\s*'
+                      r'<div class="rashi-story scroll-mt-20" id="([a-z]+)-2027" lang="(\w+)">', html, re.S)
+    assert [r[0] for r in rows] == [r[1] for r in rows] == [r[3] for r in rows] == SIGNS and {r[4] for r in rows} == {lang}
+    for slug, _, heading, *_ in rows:
+        assert heading.strip().startswith(slug.capitalize() if lang == "en" else translate("hi", f"rashi_name_{slug}")), (heading, slug)
     assert "{%" not in html and "{{" not in html.split("<article")[1].split("</article>")[0]
-    # what a reader without the story used to get is all still there, under it
-    kept = strip_stories(html)
-    assert kept.count('<h4 class="font-semibold text-bhagya-ink mt-4 mb-1">') >= 84 and "rashi-story" not in kept
 
 
 def test_the_hindi_page_takes_a_reader_to_their_own_story(client):
     html = client.get(_HUBS["hi"]).text
-    jump = html.split("अपनी चंद्र राशि का 2027 पढ़ें:", 1)[1].split("</p>", 1)[0]
-    links = re.findall(r'<a href="#([a-z]+)-2027"', jump)
-    assert links == SIGNS
+    grid = re.search(r'<nav id="signs".*?</nav>', html, re.S).group(0)
+    assert re.findall(r'<a href="#([a-z]+)"', grid) == SIGNS
+    assert html.index(grid) < html.index('<section id="aries"'), "the sign grid comes before the stories"
     for slug in SIGNS:
-        assert html.count(f'id="{slug}-2027"') == 1, slug
+        assert html.count(f'id="{slug}"') == html.count(f'id="{slug}-2027"') == 1, slug
 
 
 def test_the_strip_refuses_a_page_that_lost_a_story():
-    page = "".join(f'<!-- rashi-story -->\n<div class="rashi-story x">{i}</div>\n<!-- /rashi-story -->\n'
-                   f'<details class="rashi-detail mb-2">\n<summary class="s">d</summary>\n<p>{i}</p>\n</details><!-- /rashi-detail -->\n'
-                   for i in range(12))
-    assert strip_stories(page) == "".join(f"<p>{i}</p>\n" for i in range(12))
-    assert strip_stories("<p>no story here</p>") == "<p>no story here</p>"
-    with pytest.raises(AssertionError):
-        strip_stories(page.split("<!-- rashi-story -->", 2)[2])
-    with pytest.raises(AssertionError):
-        strip_stories(page.replace("</details><!-- /rashi-detail -->", "</details>", 1))
+    """The twelve stories come from twelve files. A missing one is an error on the first render, never a sign with no story."""
+    from jinja2 import TemplateNotFound
+
+    from astro_ai.routes.deps import templates
+
+    page = {"lang": "en", "h1": "", "path": "", "daily": "", "dates": (), "signs": {"aries": "Mesha"}}
+    stories = templates.env.get_template("_rashifal_year_stories.html")
+    assert 'id="aries-2027"' in stories.render(year_page=page, site_url="")
+    with pytest.raises(TemplateNotFound):
+        stories.render(year_page={**page, "signs": {"ophiuchus": ""}}, site_url="")

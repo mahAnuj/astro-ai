@@ -1,8 +1,8 @@
 {# Shared sticky nav. Single source of truth for site navigation.
 
    Caller passes:
-     active_page  — one of: 'home' | 'natal' | 'today' | 'rashifal' | 'dasha' |
-                            'monthly' | 'yearly' | 'matching' | 'ask' | 'learn'
+     active_page  — one of: 'home' | 'natal' | 'today' | 'rashifal' |
+                            'rashifal-2027' | 'dasha' | 'monthly' | 'yearly' | 'matching' | 'ask' | 'learn'
                     (used to bold the current page link)
 
    Layout — three zones on md+ (desktop):
@@ -14,6 +14,10 @@
    Ask is the killer chart-based Q&A). The "More" dropdown holds the
    time-based readings (Today, Monthly, Yearly, Dasha) which are
    secondary/supporting rather than front-door destinations.
+
+   Rashifal is a link AND a menu (owner, 2026-12-26): the word goes to the
+   daily page, and Daily / the year's page open under it on hover, from the
+   keyboard and by tap. A year with no page leaves a plain link.
 
    On < md (mobile), all three zones stack vertically inside the hamburger
    panel and the dropdown auto-expands as a labeled section. No nested
@@ -94,7 +98,45 @@
       <div class="grid grid-cols-2 gap-x-4 md:contents">
       {{ link("/kundli",   t(lang, 'nav_natal_link'),    'natal') }}
       {{ link("/matching", t(lang, 'nav_matching_link'), 'matching') }}
+      {# RASHIFAL. The word stays an ordinary link to the daily page, so a click,
+         a crawler and a visitor without JavaScript get what they always got. The
+         chevron beside it is the control for the keyboard and for a finger: a
+         menu that opens on hover alone does not exist for either. `data-nav-hover`
+         adds hover, and only where the device has a pointer that can hover.
+         On a Hindi page both entries stay in Hindi. #}
+      {%- set _daily = lang_prefix_for(lang, request.url.path) ~ '/rashifal' %}
+      {%- set _ry = rashifal_year(lang) %}
+      {% if _ry %}
+      <div class="nav-dropdown md:relative" data-nav-dropdown data-nav-hover>
+        <div class="flex items-center gap-1">
+          {% if active_page == 'rashifal-' ~ _ry.year %}
+          <a href="{{ _daily }}" class="text-bhagya-cream font-semibold border-l-2 md:border-l-0 md:border-b-2
+                       border-bhagya-saffron pl-2 md:pl-0 md:pb-0.5 py-2.5 md:py-0">{{ t(lang, 'nav_rashifal_link') }}</a>
+          {% else %}
+          {{ link(_daily, t(lang, 'nav_rashifal_link'), 'rashifal') }}
+          {% endif %}
+          <button type="button"
+                  class="nav-dropdown-trigger nav-rashifal-toggle inline-flex items-center justify-center text-bhagya-cream/[.78] hover:text-bhagya-saffron"
+                  aria-haspopup="true" aria-expanded="false" aria-controls="nav-rashifal-menu"
+                  aria-label="{{ t(lang, 'nav_rashifal_toggle', year=_ry.year) }}">
+            <svg class="nav-dropdown-chev w-3 h-3 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+        <div id="nav-rashifal-menu" data-collapsed="true"
+             class="nav-dropdown-menu flex flex-col gap-y-1 md:gap-y-0
+                    md:hidden md:absolute md:top-full md:left-1/2 md:-translate-x-1/2 md:mt-2
+                    md:w-52 md:bg-bhagya-cream md:rounded-md md:shadow-lg md:border md:border-bhagya-border
+                    md:py-1 md:z-20
+                    pl-4 md:pl-0">
+          {{ dlink(_daily,    t(lang, 'nav_rashifal_daily'), 'rashifal') }}
+          {{ dlink(_ry.href,  t(lang, 'nav_rashifal_year', year=_ry.year), 'rashifal-' ~ _ry.year) }}
+        </div>
+      </div>
+      {% else %}
       {{ link("/rashifal", t(lang, 'nav_rashifal_link'), 'rashifal') }}
+      {% endif %}
       {{ link("/festivals", t(lang, 'nav_tool_festivals'), 'festivals') }}
       {{ link("/numerology", t(lang, 'nav_numerology_link'), 'numerology') }}
       {{ link("/ask",        t(lang, 'nav_ask_link'),        'ask') }}
@@ -158,10 +200,9 @@
                     pl-4 md:pl-0">
           {{ dlink("/today",    t(lang, 'nav_today_link'),    'today') }}
           {{ dlink("/monthly",  t(lang, 'nav_monthly_link'),  'monthly') }}
-          {%- set _py = public_yearly(request, lang) %}
-          {% if _py -%}
-          {{ dlink(_py.href, t(lang, 'nav_yearly_link', year=_py.year), 'yearly') }}
-          {%- else -%}
+          {# A visitor with a saved chart keeps their personal year here. Without one, the year's page is
+             under Rashifal above, so it is not listed twice; with no page for the year, the old gated link. #}
+          {% if not public_yearly(request, lang) -%}
           {{ dlink("/yearly",   t(lang, 'nav_yearly_link', year=current_year()), 'yearly') }}
           {%- endif %}
           {{ dlink("/dasha",    t(lang, 'nav_dasha_link'),    'dasha') }}
@@ -277,10 +318,36 @@
         if (chev) chev.style.transform = openIt ? 'rotate(180deg)' : '';
       }
 
+      // Hover (Rashifal only, `data-nav-hover`). The panel is a child of `wrap`,
+      // so moving onto it does not leave; the short delay covers the 8px gap
+      // between the two. `hovered` remembers that the pointer opened it, so a
+      // click on the chevron straight after keeps the menu open instead of
+      // closing what the visitor just reached for.
+      var hovered = false, leaving = null;
+      if (wrap.hasAttribute('data-nav-hover')) {
+        var canHover = function () { return isDesktop() && window.matchMedia('(hover: hover)').matches; };
+        wrap.addEventListener('mouseenter', function () {
+          clearTimeout(leaving);
+          if (canHover() && !isOpen()) { hovered = true; open(); }
+        });
+        wrap.addEventListener('mouseleave', function () {
+          clearTimeout(leaving);
+          if (!canHover() || !hovered) return;
+          leaving = setTimeout(function () { hovered = false; close(); }, 180);
+        });
+      }
+
       trigger.addEventListener('click', function (e) {
         e.stopPropagation();
         if (!isDesktop()) { mobileSet(!mobileOpen()); return; }
+        if (hovered) { hovered = false; return; }
         if (isOpen()) close(); else open();
+      });
+
+      // Tabbing out of an open menu closes it, so it never covers what has focus.
+      wrap.addEventListener('focusout', function (e) {
+        if (!isDesktop() || !isOpen() || hovered) return;
+        if (e.relatedTarget && !wrap.contains(e.relatedTarget)) close();
       });
 
       // Click outside → close
@@ -291,7 +358,10 @@
 
       // Escape → close
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && isDesktop() && isOpen()) close();
+        if (e.key !== 'Escape' || !isDesktop() || !isOpen()) return;
+        hovered = false;
+        if (panel.contains(document.activeElement)) trigger.focus();
+        close();
       });
     });
   })();

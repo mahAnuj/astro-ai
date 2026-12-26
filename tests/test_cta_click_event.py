@@ -83,7 +83,8 @@ const out = { listeners: listeners.map(l => l[0]), thrown: [], prevented: 0, sto
 for (const c of spec.clicks) {
   let parent = el('body');
   for (const tag of c.ancestors || []) parent = el(tag, parent);
-  const a = el('a', parent, { href: c.href });
+  const a = el('a', parent, { href: c.href, ...(c.attrs || {}) });
+  a.getAttribute = (n) => (n in a.attrs ? a.attrs[n] : null);
   // `a.href` is the property browsers expose: the attribute, unresolved here, and
   // the listener resolves it with `new URL(a.href, location.href)`.
   a.href = c.href;
@@ -196,6 +197,26 @@ def test_an_external_origin_link_sends_nothing(tmp_path):
 def test_a_click_outside_learn_sends_nothing(tmp_path, pathname):
     out = _run(tmp_path, pathname=pathname, clicks=[{"href": "/kundli", "ancestors": ["article"]}])
     assert _events(out) == []
+
+
+def test_the_rashifal_year_page_still_counts_after_it_left_learn(tmp_path):
+    """It moved to /rashifal/2027 on 2026-12-26; its tool links were in this count and must stay in it."""
+    for pathname in ("/rashifal/2027", "/hi/rashifal/2027"):
+        out = _run(tmp_path, pathname=pathname, clicks=[{"href": "/kundli", "ancestors": ["article"]}])
+        assert [e[3]["from_path"] for e in _events(out)] == [pathname]
+
+
+def test_a_link_marked_data_cta_counts_from_the_home_page_with_paths_only(tmp_path):
+    """The home page's Rashifal 2027 campaign: marked links count from any page, the unmarked ones beside them do not."""
+    out = _run(tmp_path, pathname="/", clicks=[
+        {"href": "/rashifal/2027#leo", "ancestors": ["section"], "attrs": {"data-cta": "rashifal-2027"}},
+        {"href": "/rashifal/2027", "ancestors": ["section"]},
+        {"href": "https://evil.example/x", "ancestors": ["section"], "attrs": {"data-cta": "rashifal-2027"}},
+        {"href": "/rashifal/2027", "ancestors": ["footer"], "attrs": {"data-cta": "rashifal-2027"}},
+    ])
+    ev = _events(out)
+    assert [(e[2], e[3]["from_path"], e[3]["to_path"]) for e in ev] == [("cta_click", "/", "/rashifal/2027")]
+    assert "leo" not in json.dumps(ev), "the reader's own sign never leaves the page"
 
 
 def test_query_string_and_hash_never_reach_ga4(tmp_path):
@@ -415,7 +436,7 @@ class _Hrefs(HTMLParser):
 
 # Internal links that are navigation, not tools. "/" is handled by position (see the
 # chrome test above), so it is listed here as classified, not as a tool root.
-NOT_A_TOOL = {"/", "/about", "/festivals", "/hi/learn/rashifal-2027/"}  # /festivals: the date list the festival articles (#1639) point back to; the hub's Hindi twin (#1926), a /learn/ page under /hi/
+NOT_A_TOOL = {"/", "/about", "/festivals", "/rashifal/2027", "/hi/rashifal/2027"}  # /festivals: the date list the festival articles (#1639) point back to; the Rashifal year page and its Hindi twin (#1926), a reading to open, not a tool
 
 
 def test_every_learn_internal_href_is_classified():

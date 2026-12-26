@@ -30,7 +30,7 @@ trust the number.
 |---|---|---|
 | Python | measured | `find src -name '*.py' \| xargs cat \| wc -l` |
 | top-level modules | measured | `ls src/astro_ai/*.py \| wc -l` |
-| route handlers | 74 | `grep -rhoE '^@router\.(get\|post\|put\|delete\|patch\|head\|options)\(' src/astro_ai/routes/*.py \| wc -l` |
+| route handlers | 79 | `grep -rhoE '^@router\.(get\|post\|put\|delete\|patch\|head\|options)\(' src/astro_ai/routes/*.py \| wc -l` |
 | modules declaring a router | 25 | `grep -ln '^router = APIRouter' src/astro_ai/routes/*.py \| wc -l` |
 | top-level templates | measured | `ls src/astro_ai/templates/*.html \| wc -l` |
 | `/learn` articles | measured | `ls src/astro_ai/templates/learn/*.html \| wc -l` |
@@ -159,7 +159,10 @@ src/astro_ai/
                         block; the first runtime read of knowledge/ (#399)
   rashifal_derive.py 180  /rashifal/{rashi} reading cut from the cached combined text (#268); the grid
                         `/rashifal` and `/hi/rashifal` read the same text once via `derive_all_readings` (tier 0, then GCS
-                        with the 30s miss memo) and put the 12 readings in the HTML, never calling the LLM (#2163)
+                        with the 30s miss memo) and put the 12 readings in the HTML, never calling the LLM (#2163).
+                        `/rashifal/2027` and `/hi/rashifal/2027` are stored pages, 0 tokens: a learn_registry entry whose
+                        `path` puts it outside /learn/ (docs/decisions/2026-12-26-rashifal-2027-page.md);
+                        `…/2027/planets` holds the table and the sourced readings, noindex
   reading_quality.py 148  deterministic verdict on a fresh natal reading vs natal.txt's own bans; log-only, recorded
                         as q_* on the form_kundli event, or on a `natal_snapshot_verdict` event for a
                         snapshot-route generation (#967), and as one QUALITY line on the `kundli_generated`
