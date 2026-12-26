@@ -651,7 +651,9 @@ def test_ds_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
                          "Ashwina's bright fortnight. This page states the date, how it is reckoned, and why the sunrise "
                          "rule points to the day after it, with no clock time and no window for any rite.")
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
-    assert a.related == ("navratri-2027", "diwali-2027", "vivah-muhurat-2027", "onam-2027")
+    # The last two are inbound edges to pages Google has not indexed (#1636), appended as related cards only.
+    assert a.related == ("navratri-2027", "diwali-2027", "vivah-muhurat-2027", "onam-2027",
+                         "sharad-purnima-2027", "karva-chauth-2027")
     assert all(get_article(s) is not None for s in a.related)
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
     # Appended after Navratri 2027 (the registry order the festivals card depends on); Sarva Pitru Amavasya 2027 is now the

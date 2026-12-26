@@ -3774,7 +3774,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/diwali-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("ganesh-chaturthi-2027", "raksha-bandhan-2027", "vivah-muhurat-2027"),
+        related=("ganesh-chaturthi-2027", "raksha-bandhan-2027", "vivah-muhurat-2027", "sharad-purnima-2027", "karva-chauth-2027", "chhath-puja-2027"),
         faqs=(
             {
                 "q": "When is Diwali in 2027?",
@@ -4006,7 +4006,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/dussehra-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("navratri-2027", "diwali-2027", "vivah-muhurat-2027", "onam-2027"),
+        related=("navratri-2027", "diwali-2027", "vivah-muhurat-2027", "onam-2027", "sharad-purnima-2027", "karva-chauth-2027"),
         faqs=(
             {
                 "q": "When is Dussehra in 2027?",

@@ -1597,7 +1597,8 @@ def test_ch_bhai_dooj_links_here_once_the_edge_reaches_the_sitemap_the_index_and
     assert "chhath" not in _nocomment(bd_src).lower() and "shashthi" not in _nocomment(bd_src).lower()
     # Bhai Dooj's entry is the one that was EDITED to carry this page; devuthani-ekadashi-2027 (#2048 slice 35) lists it in its own
     # related tuple at birth, so it is the only other article that does.
-    assert sorted(x.slug for x in ARTICLES if SLUG in x.related) == ["bhai-dooj-2027", "devuthani-ekadashi-2027"]
+    # diwali-2027 carries it as a third inbound card since #1636 slice 2 (an indexed host; template not edited).
+    assert sorted(x.slug for x in ARTICLES if SLUG in x.related) == ["bhai-dooj-2027", "devuthani-ekadashi-2027", "diwali-2027"]
     # Controls: no other learn template links here (the edge is the registry's `related` tuple only).
     for p in sorted(_TEMPLATES.glob("*.html")):
         if p.stem != SLUG:

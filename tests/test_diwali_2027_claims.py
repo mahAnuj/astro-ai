@@ -716,7 +716,9 @@ def test_dw_seo_copy_is_inside_the_hard_gate():
     from astro_ai.learn_registry import get_article
 
     assert all(get_article(s) is not None for s in a.related)
-    assert a.related == ("ganesh-chaturthi-2027", "raksha-bandhan-2027", "vivah-muhurat-2027")
+    # The last three are inbound edges to pages Google has not indexed (#1636), appended as related cards only.
+    assert a.related == ("ganesh-chaturthi-2027", "raksha-bandhan-2027", "vivah-muhurat-2027",
+                         "sharad-purnima-2027", "karva-chauth-2027", "chhath-puja-2027")
     assert "29 October" in a.seo_title and "29 October" in a.seo_description
     assert a.last_updated == "2026-12"
     assert a.category == "Life Questions" and a.read_time == "3 min"
