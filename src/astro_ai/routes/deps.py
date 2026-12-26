@@ -26,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import os
+import re
 import secrets
 import time as _time
 from datetime import date
@@ -316,6 +317,10 @@ templates.env.globals["planet_name"] = _p_name
 templates.env.globals["yoga_name"] = _y_name
 templates.env.globals["kaal_sarp_variant_name"] = _ks_name
 templates.env.globals["panchang_name"] = _pan_name
+# The kundli result page's computed words: planet, sign and nakshatra names, yoga cards, Manglik rules.
+from astro_ai import kundli_hi
+for _fn in (kundli_hi.chart_name, kundli_hi.chart_short, kundli_hi.in_house_hi, kundli_hi.rule_text):
+    templates.env.globals[_fn.__name__] = _fn
 
 
 # slug → title lookup for the linkify filter (renders anchors with the
@@ -334,7 +339,11 @@ _ARTICLE_TITLE_BY_SLUG: dict[str, str] = {
 templates.env.globals["learn_article_count"] = len(learn_registry.learn_articles())
 
 
-def _linkify_learn(text: str) -> str:
+# The one English sentence natal.txt has the model close a section with, which it copies into Hindi readings too.
+_FOR_MORE = re.compile(r"For more, see [^\n]{0,120}?(?=/learn/[a-z0-9])")
+
+
+def _linkify_learn(text: str, lang: str = "en") -> str:
     """Convert plain "/learn/<slug>/" occurrences in LLM output into <a href> tags.
 
     The natal / matching / ask LLM prompts instruct the model to emit cross-links
@@ -346,6 +355,9 @@ def _linkify_learn(text: str) -> str:
     than the raw URL. Unknown slugs fall back to the URL as label so nothing
     silently disappears.
 
+    For a Hindi reader the sentence before the link and the link's label are in
+    Hindi. The articles are in English, and the label says so.
+
     Escapes HTML first (defence-in-depth against LLM injecting tags), then
     substitutes the /learn/<slug>/ pattern with an anchor. Returns Markup so
     Jinja does not re-escape the anchor.
@@ -354,13 +366,15 @@ def _linkify_learn(text: str) -> str:
     import re as _re
     from markupsafe import Markup
 
+    if lang == "hi":
+        text = _FOR_MORE.sub("विस्तार से पढ़ें: ", text or "")
     escaped = _html.escape(text or "")
     # Only match well-formed slugs (lowercase letters, digits, hyphens).
     pattern = _re.compile(r"/learn/([a-z0-9][a-z0-9-]*[a-z0-9])/")
 
     def _replace(match):
         slug = match.group(1)
-        title = _ARTICLE_TITLE_BY_SLUG.get(slug, f"/learn/{slug}/")
+        title = "हमारा लेख (अंग्रेज़ी में)" if lang == "hi" else _ARTICLE_TITLE_BY_SLUG.get(slug, f"/learn/{slug}/")
         return (
             f'<a href="/learn/{slug}/" '
             # Built in Python, so Tailwind's scanner never sees it — these
@@ -592,8 +606,11 @@ def _lang(request: Request) -> str:
     accrues to crawlers, which carry no cookie and so never hit the case.
 
     Deliberately request-scoped: it does NOT write the cookie. `POST /lang` is
-    still the only thing that changes a stored preference, so a shared link
-    can't silently flip the recipient's saved language. An unsupported value —
+    still the only thing that CHANGES a stored language, so a shared link
+    can't silently flip the recipient's saved one. A reader with NO language
+    stored who opens a published /hi page gets Hindi stored for the pages they
+    open next (`routes/hindi.py::_keep_hindi`, 2026-12-26); `?lang=` never
+    stores anything. An unsupported value —
     in `forced_lang` or in `?lang=` — falls through to the next source rather
     than forcing English.
     """
@@ -772,6 +789,14 @@ def _pretty_date(iso_date: str, lang: str = "en") -> str:
     if lang == "hi":
         return f"{d.day} {_HINDI_MONTHS[d.month]} {d.year}"
     return d.strftime("%-d %B %Y")
+
+
+def _month_year(d: date, lang: str = "en") -> str:
+    """"Jan 2027", or "जनवरी 2027" for a Hindi reader (the Sade Sati dates on the kundli result)."""
+    return f"{_HINDI_MONTHS[d.month]} {d.year}" if lang == "hi" else d.strftime("%b %Y")
+
+
+templates.env.globals["month_year"] = _month_year
 
 
 def _safe_redirect_target(candidate: str) -> str:

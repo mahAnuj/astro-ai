@@ -155,7 +155,7 @@
   ],
 } %}
 
-{% macro diamond_labels(ch, num_fill, txt_fill, r_fill, abbr_only=false) -%}
+{% macro diamond_labels(ch, num_fill, txt_fill, r_fill, abbr_only=false, lang='en') -%}
   {% for c in ch.diamond_chart() %}
   {% set n = c.planets|length %}
   <text x="{{ _numpos[c.house][0] }}" y="{{ _numpos[c.house][1] }}" text-anchor="middle"
@@ -167,7 +167,7 @@
   {% set pt = slot[1][loop.index0] %}
   <text x="{{ pt[0] }}" y="{{ pt[1] }}" text-anchor="middle"
         font-size="16" font-weight="600" fill="{{ txt_fill }}"
-        style="font-family: Manrope, sans-serif">{{ p[0] }}{% if not abbr_only %}{% if slot[0] == 0 %}&nbsp;{{ p[1] }}&deg;{% endif %}{% if p[2] and slot[0] < 2 %}<tspan font-size="16" fill="{{ r_fill }}">&nbsp;R</tspan>{% endif %}{% endif %}</text>
+        style="font-family: Manrope, sans-serif">{{ chart_short(p[0], lang) }}{% if not abbr_only %}{% if slot[0] == 0 %}&nbsp;{{ p[1] }}&deg;{% endif %}{% if p[2] and slot[0] < 2 %}<tspan font-size="16" fill="{{ r_fill }}">&nbsp;{{ 'व' if lang == 'hi' else 'R' }}</tspan>{% endif %}{% endif %}</text>
   {% endfor %}
   {% endif %}
   {% endfor %}

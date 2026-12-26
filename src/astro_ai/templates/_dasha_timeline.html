@@ -60,14 +60,14 @@
            style="flex-grow: {{ (p.years / _total * 1000) | round | int }}; flex-basis: 0;
                   animation-delay: {{ 50 * (dasha_strip | length if _st == 'now' else loop.index0) }}ms"
            {% if _st == 'now' %}aria-current="true"{% endif %}>
-        <div class="font-marcellus text-lg leading-none {{ 'text-bhagya-ink' if _st != 'past' else 'text-bhagya-muted' }}">{{ p.lord }}</div>
+        <div class="font-marcellus text-lg leading-none {{ 'text-bhagya-ink' if _st != 'past' else 'text-bhagya-muted' }}">{{ planet_name(p.lord, lang) }}</div>
         <div class="text-xs tabular-nums mt-1 {{ 'text-bhagya-muted' if _st == 'past' else 'text-bhagya-ink-soft' }}">
           {{ p.start.year }}–{{ p.end.year }}
         </div>
         {% if _st == 'now' %}
         <div class="text-xs font-bold uppercase tracking-[0.16em] text-bhagya-sindoor mt-1">{{ t(lang, 'dasha_now') }}</div>
         {% else %}
-        <div class="text-xs text-bhagya-muted-2 mt-1 tabular-nums">{{ p.years | round(1) }}y</div>
+        <div class="text-xs text-bhagya-muted-2 mt-1 tabular-nums">{{ p.years | round(1) }}{% if lang == 'hi' %} वर्ष{% else %}y{% endif %}</div>
         {% endif %}
       </div>
       {% endfor %}
@@ -82,12 +82,12 @@
       {% for p in dasha_strip %}
       {% set _st = seg_state(p) | trim %}
       <div class="flex items-center gap-3" {% if _st == 'now' %}aria-current="true"{% endif %}>
-        <div class="w-16 shrink-0 font-marcellus text-sm {{ 'text-bhagya-muted' if _st == 'past' else 'text-bhagya-ink' }}">{{ p.lord }}</div>
+        <div class="w-16 shrink-0 font-marcellus text-sm {{ 'text-bhagya-muted' if _st == 'past' else 'text-bhagya-ink' }}">{{ planet_name(p.lord, lang) }}</div>
         <div class="flex-1 min-w-0">
           <div class="dasha-seg dasha-seg--{{ _st }} h-6 flex items-center px-2"
-               style="width: {{ (p.years / _total * 100) | round(1) }}%; min-width: 3.5rem;
+               style="width: {{ (p.years / _total * 100) | round(1) }}%; min-width: {% if lang == 'hi' %}4.75rem{% else %}3.5rem{% endif %};
                       animation-delay: {{ 50 * (dasha_strip | length if _st == 'now' else loop.index0) }}ms">
-            <span class="text-xs tabular-nums {{ 'text-bhagya-muted' if _st == 'past' else 'text-bhagya-ink-soft' }}">{{ p.years | round(1) }}y</span>
+            <span class="text-xs tabular-nums {{ 'text-bhagya-muted' if _st == 'past' else 'text-bhagya-ink-soft' }}">{{ p.years | round(1) }}{% if lang == 'hi' %} वर्ष{% else %}y{% endif %}</span>
           </div>
         </div>
         <div class="w-24 shrink-0 text-right text-xs tabular-nums {{ 'text-bhagya-sindoor font-bold' if _st == 'now' else 'text-bhagya-muted' }}">
@@ -114,14 +114,14 @@
     <div class="mt-5 pt-4 border-t border-bhagya-line grid sm:grid-cols-2 gap-4">
       <div>
         <div class="text-xs font-bold uppercase tracking-[0.16em] text-bhagya-sindoor mb-1">{{ t(lang, 'dasha_active_maha') }}</div>
-        <div class="font-marcellus text-xl text-bhagya-ink">{{ dasha.mahadasha.lord }}</div>
+        <div class="font-marcellus text-xl text-bhagya-ink">{{ planet_name(dasha.mahadasha.lord, lang) }}</div>
         <div class="text-sm text-bhagya-muted mt-0.5 tabular-nums">
           {{ dasha.mahadasha.start.isoformat() }} <span class="text-bhagya-border">→</span> {{ dasha.mahadasha.end.isoformat() }}
         </div>
       </div>
       <div>
         <div class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800 mb-1">{{ t(lang, 'dasha_active_antar') }}</div>
-        <div class="font-marcellus text-xl text-bhagya-ink">{{ dasha.antardasha.lord }}</div>
+        <div class="font-marcellus text-xl text-bhagya-ink">{{ planet_name(dasha.antardasha.lord, lang) }}</div>
         <div class="text-sm text-bhagya-muted mt-0.5 tabular-nums">
           {{ dasha.antardasha.start.isoformat() }} <span class="text-bhagya-border">→</span> {{ dasha.antardasha.end.isoformat() }}
         </div>
