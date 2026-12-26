@@ -750,6 +750,11 @@
     /* The chevron beside "Rashifal": the word next to it is a link of its own,
        so the button needs a finger-sized target instead of the 12px glyph. */
     .nav-rashifal-toggle { min-width: 44px; min-height: 40px; }
+    /* On a phone the entries under Rashifal, Tools and More sit on the dark header itself, not on the
+       cream panel they get from 768px, so the panel's dark text could not be read (2026-12-26). */
+    .nav-dropdown-menu a { color: #C7C1BE; }
+    .nav-dropdown-menu a.font-semibold { color: #FAF6EF; }
+    .nav-dropdown-menu a:hover { color: #E4913C; }
   }
 
   @media (min-width: 768px) {

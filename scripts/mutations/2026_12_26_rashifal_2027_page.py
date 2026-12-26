@@ -54,6 +54,9 @@ MUTATIONS = [
     ("rashifal menu: a reader with a saved chart does not get it", _DEPS,
      'templates.env.globals["rashifal_year"] = _rashifal_year', 'templates.env.globals["rashifal_year"] = lambda lang="en": None',
      "test_a_visitor_with_a_chart_keeps_the_personal_yearly_link"),
+    ("rashifal menu: the entries are dark on the phone's dark header again", "src/astro_ai/templates/base.html",
+     ".nav-dropdown-menu a { color: #C7C1BE; }", ".nav-dropdown-menu a { color: #4A4238; }",
+     "test_the_menu_entries_can_be_read_on_a_phone"),
     ("rashifal menu: hover does not open it", _NAV,
      "if (canHover() && !isOpen()) { hovered = true; open(); }", "", _MOUSE),
     ("rashifal menu: it shuts at once when the pointer crosses the gap to the entries", _NAV,
@@ -92,6 +95,8 @@ MUTATIONS = [
     ("campaign: the year page left the count of tool links when it left /learn/", _JS,
      r"var CTA_PAGES = /^(\/learn\/|(\/hi)?\/rashifal\/20\d\d$)/;", r"var CTA_PAGES = /^\/learn\//;",
      "test_the_rashifal_year_page_still_counts_after_it_left_learn"),
+    ("rashifal page: Libra keeps the size of the picture with the stray mark", _HEAD,
+     "'libra': (128, 109)", "'libra': (121, 128)", "test_every_sign_tile_has_its_own_small_picture_with_its_real_size"),
     # ---- the stories first, one at a time --------------------------------------------------------
     ("rashifal page: a tile lands with the sign's heading hidden under the header", _STORIES,
      "scroll-margin-top: 4.5rem;", "scroll-margin-top: 0;",
