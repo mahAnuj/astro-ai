@@ -3,6 +3,11 @@ jobs in agent-prioritise.yml, and the quiet-alarm close in file_ops_findings.py.
 tests/test_finished_issues.py and tests/test_file_ops_findings.py."""
 
 MUTATIONS = [
+    ("finished: a run that can read no PR judges anyway",
+     "scripts/finished_issues.py",
+     "        if not self.prs:",
+     "        if False:",
+     "test_a_repo_whose_prs_cannot_be_read_fails_instead_of_judging"),
     ("finished: a close needs no merged PR",
      "scripts/finished_issues.py",
      '    if pr is None or not pr["merged_at"]:',
