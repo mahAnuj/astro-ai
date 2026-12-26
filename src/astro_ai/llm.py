@@ -1623,6 +1623,37 @@ def parse_sectioned_reading(text: str) -> list[tuple[str, str]]:
     return [("Reading", intro)] if intro else [("Reading", text.strip())]
 
 
+# Marks the model copies into a reading although the page shows plain text. The tags are the prompt's own
+# (chart.format_life_chapters_for_prompt puts them on each life chapter so that the model picks the right tense), sometimes
+# translated or spaced; the rest is markdown. Seen live 2026-12-26 in both languages: "**[PAST] Age 0 to 10:**", "[ LATER ]".
+_CHAPTER_TAG = r"\[\s*(?:PAST|NOW|LATER|CURRENT|UPCOMING|अतीत|भूतकाल|भूत|वर्तमान|अभी|भविष्य|आगे|बाद में)\s*\]"
+_READING_MARKS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"^[ \t]*(?:[-*_][ \t]*){3,}$", re.M), ""),                       # a rule drawn across the page
+    (re.compile(r"^[ \t]*#{1,6}[ \t]+", re.M), ""),                                # a sub-heading's marks
+    (re.compile(r"\*\*|__|`"), ""),                                               # bold, code
+    (re.compile(r"^([ \t]*)" + _CHAPTER_TAG + r"[ \t]*[:–—-]?[ \t]*", re.M | re.I), r"\1"),
+    (re.compile(r"[ \t]*" + _CHAPTER_TAG, re.I), ""),
+    (re.compile(r"^([ \t]*)\*[ \t]+", re.M), r"\1• "),                              # a list item
+    (re.compile(r"(?<![\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])"), r"\1"),           # *emphasis*
+)
+
+
+def clean_reading_text(text: str) -> str:
+    """A natal reading's title or body without the prompt's tags and markdown marks. The words are not touched.
+
+    Done when a reading is SHOWN and not when it is generated: a natal reading is cached for good, so the ones already
+    written carry the marks. Changing natal.txt instead would orphan every one of them and would still be only a request.
+    """
+    for pattern, put in _READING_MARKS:
+        text = pattern.sub(put, text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def parse_natal_reading(text: str) -> list[tuple[str, str]]:
+    """`parse_sectioned_reading` for a natal reading that a person will see: the page, a shared copy, the e-mail."""
+    return [(clean_reading_text(title), clean_reading_text(body)) for title, body in parse_sectioned_reading(text)]
+
+
 _BARE_HEADING_RE = re.compile(r"^#+\s*$")
 
 
