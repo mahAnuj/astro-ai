@@ -45,8 +45,11 @@ detect_stalls.py's `mergeable-but-open` arm then pick the PR up later.
 Usage:
   relay_qa_pass.py --since <ISO-8601 UTC> --verdict-log <file> (--pr <n> | --all-open)
 
-Env: GH_REPO; GH_TOKEN (the publisher App token, required); FALLBACK_GH_TOKEN
-(github.token, used only to restore a label); RUN_URL (optional, cited).
+Env: GH_REPO; GH_TOKEN (the publisher App token, required); RUN_URL (optional,
+cited); FALLBACK_GH_TOKEN (optional, and unset in the relay jobs: they hold
+`permissions: {}` and no github.token, so a failed label add is not retried with
+a second token -- agent-merge's sweep and detect_stalls.py's `mergeable-but-open`
+arm pick the PR up instead).
 
 Exit 0 whenever the run itself is sound, relayed or not; 2 on bad usage. The
 calling steps are continue-on-error: a failed relay leaves the PR exactly as
