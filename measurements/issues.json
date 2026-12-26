@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-26T01:28:28Z",
+  "generated_at": "2026-12-26T03:13:23Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 137,
+  "open": 140,
   "with_ask": 31,
   "by_area": {
-    "UNCLASSIFIED": 49,
+    "UNCLASSIFIED": 51,
     "INFRA": 12,
     "OPS": 12,
-    "SEO": 10,
+    "SEO": 11,
     "REDESIGN": 10,
     "FEATURE": 7,
     "TOKENS": 5,
@@ -31,21 +31,90 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 39,
-    "bug": 34,
+    "untyped": 40,
+    "bug": 36,
     "enhancement": 26,
     "chore": 24,
     "correctness": 9,
     "design": 5
   },
   "by_priority": {
-    "unset": 67,
-    "high": 29,
-    "medium": 22,
-    "low": 19
+    "unset": 68,
+    "high": 28,
+    "low": 22,
+    "medium": 22
   },
   "blocked": 13,
   "rows": [
+    {
+      "number": 2238,
+      "title": "seo: answer 'which houses does Jupiter in the 10th aspect' near the top of the Jupiter-in-10th page (slice of #267)",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
+      ],
+      "created": "2026-12-26T02:56:20Z",
+      "updated": "2026-12-26T03:12:09Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2237,
+      "title": "QA follow-up: minor items from PR #2236",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-26T02:49:01Z",
+      "updated": "2026-12-26T02:49:22Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2235,
+      "title": "QA follow-up: minor items from PR #2234",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-26T02:20:05Z",
+      "updated": "2026-12-26T02:20:05Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2233,
+      "title": "QA follow-up: minor items from PR #2232",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-26T01:48:58Z",
+      "updated": "2026-12-26T01:48:58Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2230,
       "title": "measure: ga4-cohorts leaves 203 of 564 Direct sessions unjudged — report the small cohorts' engaged sessions so Direct people can be bounded",
@@ -70,28 +139,13 @@
       "priority": "unset",
       "labels": [
         "bug",
-        "severity:high"
+        "severity:high",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-26T01:24:47Z",
-      "updated": "2026-12-26T01:24:47Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2227,
-      "title": "QA follow-up: Holi 2027 page states the derived amanta month-name claim unhedged (PR #2200)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "high",
-      "labels": [
-        "bug",
-        "priority:high",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-12-26T00:25:44Z",
-      "updated": "2026-12-26T01:27:32Z",
+      "updated": "2026-12-26T02:41:06Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -108,7 +162,7 @@
         "qa"
       ],
       "created": "2026-12-25T12:05:34Z",
-      "updated": "2026-12-25T12:05:57Z",
+      "updated": "2026-12-26T02:49:48Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -121,10 +175,12 @@
       "priority": "medium",
       "labels": [
         "priority:medium",
-        "provenance:trusted"
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-24T19:42:22Z",
-      "updated": "2026-12-25T16:09:00Z",
+      "updated": "2026-12-26T03:03:25Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -144,7 +200,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-12-24T10:33:00Z",
-      "updated": "2026-12-25T18:12:44Z",
+      "updated": "2026-12-26T02:49:49Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -175,10 +231,12 @@
       "labels": [
         "bug",
         "priority:medium",
-        "qa"
+        "qa",
+        "qa-pass",
+        "qa:independent"
       ],
       "created": "2026-12-23T20:28:21Z",
-      "updated": "2026-12-23T20:28:21Z",
+      "updated": "2026-12-26T02:49:47Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1262,7 +1320,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-25T23:52:49Z",
+      "updated": "2026-12-26T03:13:13Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1822,7 +1880,7 @@
         "growth"
       ],
       "created": "2026-09-19T13:44:15Z",
-      "updated": "2026-12-25T17:54:15Z",
+      "updated": "2026-12-26T02:55:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2356,9 +2414,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-26T01:28:28Z",
+    "generated_at": "2026-12-26T03:13:23Z",
     "window_days": 28,
-    "open_now": 137,
+    "open_now": 140,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2739,15 +2797,15 @@
       },
       {
         "date": "2026-12-26",
-        "opened": 3,
-        "closed": 4,
-        "net": -1,
-        "open_end": 137,
+        "opened": 7,
+        "closed": 5,
+        "net": 2,
+        "open_end": 140,
         "opened_by": {
-          "loop": 3
+          "loop": 7
         },
         "closed_by": {
-          "close-on-evidence": 3,
+          "close-on-evidence": 4,
           "prioritise": 1
         }
       }
@@ -3778,9 +3836,14 @@
         "number": 2222,
         "closed_at": "2026-12-25T21:06:48Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2227,
+        "closed_at": "2026-12-26T02:00:20Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 4,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -3901,7 +3964,7 @@
           ]
         },
         "28d": {
-          "merged": 244,
+          "merged": 245,
           "median_h": 0.9,
           "p90_h": 4.3,
           "max_h": 160.3,
@@ -4175,8 +4238,8 @@
         },
         {
           "date": "2026-12-26",
-          "merged": 1,
-          "median_h": 9.9,
+          "merged": 4,
+          "median_h": 0.9,
           "max_h": 9.9
         }
       ],
@@ -4184,35 +4247,42 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 130.0,
+          "age_h": 131.8,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 65.7,
+          "age_h": 67.5,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 49.7,
+          "age_h": 51.5,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 12.4,
+          "age_h": 14.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2229,
-          "title": "Hedge the amanta month-name sentence on the Holi 2027 page (#2227)",
-          "age_h": 0.0,
+          "number": 2236,
+          "title": "Disclose that Drik's 2028 Govardhan Puja date has no sunrise in its Pratipada (#2132)",
+          "age_h": 0.5,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2239,
+          "title": "Answer 'which houses does Jupiter in the 10th house aspect' near the top of the Jupiter-in",
+          "age_h": 0.1,
           "waiting_on": "merge",
           "why": null
         }
