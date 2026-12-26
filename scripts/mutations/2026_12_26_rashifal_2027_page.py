@@ -111,7 +111,7 @@ MUTATIONS = [
      ".rashi-year:has(:target) > .rashi-sign:not(:target, :has(:target)) { display: none; }", "",
      "test_one_story_shows_at_a_time_and_all_twelve_are_in_the_html"),
     ("rashifal page: a browser without :has() hides the stories", _STORIES,
-     "  .rashi-sign h3 { margin: 0 0 0.25rem; }", "  .rashi-sign h3 { margin: 0 0 0.25rem; }\n  .rashi-after { display: none; }",
+     "  .rashi-year .rashi-sign h3 { margin: 0 0 0.25rem; }", "  .rashi-year .rashi-sign h3 { margin: 0 0 0.25rem; }\n  .rashi-after { display: none; }",
      "test_one_story_shows_at_a_time_and_all_twelve_are_in_the_html"),
     ("rashifal page: Saturn enters Aries a month late in the dates", _EN,
      "'3 June: Saturn enters Aries.'", "'3 July: Saturn enters Aries.'",
@@ -125,4 +125,13 @@ MUTATIONS = [
     ("rashifal page: the Hindi positions page is not registered", _HINDI,
      '@router.get("/hi/rashifal/2027/planets", response_class=HTMLResponse)', '@router.get("/hi/rashifal/2027/planets-x", response_class=HTMLResponse)',
      "test_the_positions_and_sources_have_their_own_page_that_search_engines_skip"),
+    # ---- why the dates are the same ------------------------------------------------------------
+    ("rashifal page: no word on why all 12 signs show the same dates", _STORIES,
+     '<p class="mb-4 text-sm text-bhagya-muted">{{ year_page.same_dates }}</p>\n', "",
+     "test_the_page_says_why_every_sign_has_the_same_dates_and_it_is_true"),
+    ("rashifal page: the line stands above the signs and pushes them down", _HEAD,
+     '{{ year_page.tap }} {{ year_page.unsure }}</p>', '{{ year_page.tap }} {{ year_page.unsure }}</p><p>{{ year_page.same_dates }}</p>',
+     "test_the_signs_come_first_then_the_stories_then_the_detail"),
+    ("rashifal page: one sign's story carries another date than the line promises", "src/astro_ai/templates/rashi_story/2027/leo.en.html",
+     "<strong>3 June to 26 June", "<strong>4 June to 26 June", "test_the_page_says_why_every_sign_has_the_same_dates_and_it_is_true"),
 ]

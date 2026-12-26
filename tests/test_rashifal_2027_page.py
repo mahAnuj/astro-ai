@@ -57,8 +57,11 @@ def test_the_signs_come_first_then_the_stories_then_the_detail(client, path):
     # before the signs: the title, one line and nothing else
     before = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", main[:grid[0]])).strip()
     assert len(before) <= 80, before
-    # and nothing between them and the first story but the heading a screen reader needs
+    # and nothing between them and the first story but the heading a screen reader needs and the line on why the dates are shared
     between = re.sub(r"<style>.*?</style>", "", main[main.index("</nav>"):stories[0]], flags=re.S)
+    line = re.search(r'<p class="mb-4 text-sm text-bhagya-muted">(.*?)</p>', between, re.S)
+    assert line and len(line.group(1)) <= 180, between
+    between = between.replace(line.group(0), "")
     assert len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", between)).strip()) <= 45, between
     for gone in ("<table", "callout", "rashi-detail"):
         assert gone not in main, gone
@@ -86,6 +89,23 @@ def test_a_story_opens_below_its_heading_and_its_paragraphs_do_not_run_together(
     assert re.search(r"\.rashi-sign \{[^}]*scroll-margin-top: 4\.5rem;", main) and ".rashi-story { scroll-margin-top: 8rem; }" in main
     assert ".rashi-story > p { margin: 0 0 1rem; }" in main
     assert len(re.findall(r'<div class="rashi-story [^"]*"[^>]*>\s*<p[^>]*>.*?</p>\s*<p>', main, re.S)) == 12
+
+
+@pytest.mark.parametrize("path,words", [
+    (EN, ("All 12 signs share the same dates", "Jupiter and Saturn", "same day for everyone", "house", "counted from your Moon sign")),
+    (HI, ("तारीख़ें एक जैसी हैं", "गुरु और शनि", "सबके लिए एक ही दिन", "भाव", "चंद्र राशि से गिनकर")),
+])
+def test_the_page_says_why_every_sign_has_the_same_dates_and_it_is_true(client, path, words):
+    """The owner, 2026-12-26: "the dates mentioned are same in all rashis. I hope that is grounded in rules and not copy paste error"."""
+    main = _main(_get(client, path))
+    line = main[main.index("</nav>"):main.index('<section id="aries"')].split("</h2>")[1]
+    assert all(w in line for w in words), line
+    dates, houses = {}, {}
+    for s, body in zip(SIGNS, re.split(r'<section id="[a-z]+" class="rashi-sign"', main)[1:]):
+        dates[s] = tuple(re.findall(r"\d+ [^\s:,<]+", " ".join(re.findall(r"<li><strong>(.*?)</strong>", body))))
+        houses[s] = tuple(re.findall(r"(\d+)[a-z]{2} house from your Moon sign" if path == EN else r"भाव (\d+) में", body))
+    assert len(set(dates.values())) == 1 and len(set(dates["aries"])) == 5, "the line promises one set of dates"
+    assert len(set(houses.values())) == 12 and all(houses.values()), "and a different set of houses for each sign"
 
 
 @pytest.mark.parametrize("path,en", [(EN, True), (HI, False)])

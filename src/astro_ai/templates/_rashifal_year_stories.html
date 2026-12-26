@@ -14,7 +14,7 @@
   @media (min-width: 640px) { .rashi-year-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   .rashi-sign { position: relative; scroll-margin-top: 4.5rem; border-bottom: 1px solid #DED4C2; padding: 0.9rem 0; }
   .rashi-story { scroll-margin-top: 8rem; }
-  .rashi-sign h3 { margin: 0 0 0.25rem; }
+  .rashi-year .rashi-sign h3 { margin: 0 0 0.25rem; }
   .rashi-sign h3 a { color: inherit; text-decoration: none; }
   .rashi-story > p { margin: 0 0 1rem; }
   .rashi-story > details > summary::after, .rashi-year ~ details > summary::after { content: " +" / ""; color: #9E2B25; }
@@ -32,6 +32,9 @@
   }
 </style>
 <h2 class="sr-only">{{ year_page.stories }}</h2>
+{# The owner read the same dates under every sign and asked whether it was a copy-paste error (2026-12-26). It is under the signs, so
+   the first screen of a phone keeps all 12. #}
+<p class="mb-4 text-sm text-bhagya-muted">{{ year_page.same_dates }}</p>
 <div class="rashi-year" data-subscribe-after-story>
 {%- for slug, sa in year_page.signs.items() %}
 <section id="{{ slug }}" class="rashi-sign" aria-labelledby="{{ slug }}-name">
