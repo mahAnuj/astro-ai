@@ -687,6 +687,27 @@ def test_a_round_for_an_older_head_does_not_stand_in_for_this_one(monkeypatch, t
     assert _rounds(api) == [2113]
 
 
+@pytest.mark.parametrize("kind,target", [("fix_pr", 2113), ("issue", 2113), ("pr", 2114)])
+def test_only_a_pr_round_for_this_pr_stands_in_for_its_round(monkeypatch, tmp_path, kind, target):
+    """Same head, but another kind of entry or another PR: this PR's round has not been queued."""
+    api = _unjudged()
+    api.entry(kind, target, state="taken", on=2113, head=H, age=2)
+    _run(api, tmp_path, monkeypatch, dispatch_merge=True)
+    assert _rounds(api) == [2113]
+
+
+def test_nothing_unjudged_reads_no_queue(capsys):
+    api = _unjudged()
+    reads = []
+    real = cq.entries
+    cq.entries = lambda *a, **k: reads.append(1) or real(*a, **k)
+    try:
+        lv.queue_independent_rounds(api, REPO, [])
+    finally:
+        cq.entries = real
+    assert reads == [] and api.posts == []
+
+
 def test_an_unreadable_queue_falls_through_to_the_enqueue(monkeypatch, capsys):
     api = _unjudged()
     real, calls = cq.entries, []

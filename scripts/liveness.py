@@ -364,6 +364,8 @@ def queue_independent_rounds(gh: Runner, repo: str, prs: list[tuple[int, str]]) 
     (PR, head) here, in any state but `dropped`, and posts only the marker (#2153): one head
     gets one round. This run's own drain is already past, so the next one (an hour at most)
     starts the round. It writes no verdict and no label; the round it queues is judge-only."""
+    if not prs:
+        return
     try:
         queued = cycle_queue.entries(gh, repo)
     except _GH_ERRORS as exc:
