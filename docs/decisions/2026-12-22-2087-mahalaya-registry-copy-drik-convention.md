@@ -1,6 +1,7 @@
 # The mahalaya-amavasya registry row says what Drik prints and cites no rite, no ancestor and no fortnight
 
 - **Date:** 2026-12-22
+- **Amended 2026-12-26 (#2093):** `note_en` and `note_hi` gained one sentence each saying the day Drik Panchang lists and the day the tithi is running at sunrise can differ by one day, because the `/panchang/<date>` box printed the Drik date beside a sunrise tithi with no explanation. The `significance` sentence on `/festivals` already said it; the box did not. The date itself is still not moved.
 - **PR / issue:** #2087 (flags 1 and 2 of docs/decisions/2026-12-22-2048-mahalaya-amavasya-2027.md; follows #1764 and #1879; #2088 item 1 pointers)
 
 ## Why, measured
@@ -30,8 +31,8 @@ observance), so there is no new pattern.
 
 | field | old | new |
 | --- | --- | --- |
-| `note_en` | Last day of Pitru Paksha — shraddha for every ancestor, including those whose tithi is not known. | Listed by Drik Panchang (New Delhi): the Amavasya (New Moon) tithi of the Krishna paksha. |
-| `note_hi` | पितृ पक्ष का अन्तिम दिन — सभी पितरों का श्राद्ध, उनका भी जिनकी तिथि ज्ञात नहीं। | दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की अमावस्या तिथि। |
+| `note_en` | Last day of Pitru Paksha — shraddha for every ancestor, including those whose tithi is not known. | Listed by Drik Panchang (New Delhi): the Amavasya (New Moon) tithi of the Krishna paksha. A tithi can begin partway through one civil day and end partway through the next; the day Drik Panchang lists and the day the tithi is running at sunrise can differ by one day. |
+| `note_hi` | पितृ पक्ष का अन्तिम दिन — सभी पितरों का श्राद्ध, उनका भी जिनकी तिथि ज्ञात नहीं। | दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की अमावस्या तिथि। एक तिथि किसी नागरिक दिन के बीच में आरम्भ होकर अगले दिन के बीच में समाप्त हो सकती है; दृक पंचांग जिस दिन को सूचीबद्ध करता है और जिस दिन सूर्योदय के समय तिथि चल रही होती है, उनमें एक दिन का अन्तर हो सकता है। |
 | `rule` | Ashwina Krishna Amavasya (purnimanta), closing Pitru Paksha | Ashwina Krishna Amavasya (purnimanta), as listed by Drik Panchang (New Delhi) |
 | `observance_window` | aparahna, Amavasya prevailing | Amavasya tithi, as listed by Drik Panchang (New Delhi) |
 | `significance` | the Sarva Pitru / Bengal Mahalaya / Devi paragraph | what Amavasya is, that a tithi can span two civil days so the listed day and the sunrise day can differ by one, and that we cite no source for the ancestral rites |
@@ -58,7 +59,7 @@ observance), so there is no new pattern.
 
 ## Evidence Block
 - **corpus:** knowledge/vedic_reference.md L2782 (Amavasya-as-ancestral-rites "widely held but not in these books"); L2142 and L2144 (Table 3, Amavasya the 30th tithi); L2118-2121 (Krishna 16-30, waning); L2379-2388 (a tithi may span two civil days). Shraddha, tarpan, sesame, kusha, aparahna, Mahalaya, Sarva Pitru: 0 hits in knowledge/*.md. `data/` absent: no source books were present, so every absence is against `knowledge/*.md` only. Drik Panchang (New Delhi) year and month pages, read 2026-08-07 (the registry comment's own date).
-- **tokens:** 0 LLM tokens added. `note_en` is read by `llm.py` on 3 dates a year: 97 -> 89 characters, 17 -> 15 words. 0 GCS, 0 new services.
+- **tokens:** 0 LLM tokens added. `note_en` is read by `llm.py` on 3 dates a year: 97 -> 266 characters, 17 -> 49 words (89 / 15 as first shipped in #2087; 266 / 49 after #2093 added the listed-day / sunrise-day sentence, about +40 tokens on each of those 3 dates a year). 0 GCS, 0 new services.
 - **repro:** `uv run pytest tests/test_festival_copy_2087.py tests/test_festival_copy_1779.py tests/test_festival_copy_1807.py tests/test_mahalaya_amavasya_2027_claims.py -q`; `uv run python scripts/verify_festivals.py`; `uv run python scripts/verify_lunar_observances.py`; `uv run python scripts/mutate_behaviour_suite.py --preflight-only`; `TestClient(app).get("/panchang/2027-09-29")` and grep for "Pitru Paksha".
 - **thesis:** a visitor on 2026-10-10, 2027-09-29 or 2028-09-18 sees a festival box that says what Drik Panchang prints and nothing the corpus cannot back, and the owner can still decide which day the site follows.
 - **metric:** 0 occurrences of shraddha / Pitru Paksha / ancestor on the three /panchang date pages (the old note carried all three phrases); the row's six text fields cut from 1,346 to 722 characters; 12 new mutation rows.
