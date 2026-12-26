@@ -218,8 +218,9 @@ def test_the_hindi_sign_in_box_promises_only_the_charts_an_account_holds(client,
 
 
 def test_sign_in_works_the_same_in_both_languages(client, with_sign_in):
-    """Words only: the same Google button with the same settings, the same address, the same ids. Hindi adds the button's
-    display language, a setting Google documents for its text."""
+    """Words only: the same Google button with the same settings, the same address, the same ids. Two settings differ, both
+    for the button's own text: its language, and "Continue with Google", because Google's Hindi for "Sign in with Google"
+    means "in which Google was used to sign in"."""
     def parts(page):
         box = _box(page, "google-signin-backdrop")
         script = page.split("window.handleGoogleSignIn", 1)[1].split("</script>", 1)[0]
@@ -227,7 +228,9 @@ def test_sign_in_works_the_same_in_both_languages(client, with_sign_in):
 
     (en, en_script), (hi, hi_script) = parts(_get(client, "/")), parts(_get(client, "/?lang=hi"))
     assert ("data-callback", "handleGoogleSignIn") in en and ("data-client_id", "test-client") in en
-    assert [x for x in hi if x != ("data-locale", "hi")] == en and ("data-locale", "hi") in hi
+    assert ("data-text", "signin_with") in en
+    words = {("data-text", "signin_with"): ("data-text", "continue_with")}
+    assert [x for x in hi if x != ("data-locale", "hi")] == [words.get(x, x) for x in en] and ("data-locale", "hi") in hi
     assert en_script == hi_script and "fetch('/auth/google', { method: 'POST', body: body })" in en_script
 
 
