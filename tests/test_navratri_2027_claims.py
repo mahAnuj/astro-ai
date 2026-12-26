@@ -835,7 +835,7 @@ def test_nv_the_diwali_page_links_here_once_on_dateless_words_and_the_edge_reach
     assert not re.search(r"\d", _DW_HOST.replace("2027", "").replace("-", ""))
     low = _DW_HOST.lower()
     assert "because" not in low and "same" not in low and "month" not in low and "opens" not in low
-    assert src.startswith("{# lastmod: 2026-12-18 #}")
+    assert src.startswith("{# lastmod: 2026-12-26 #}")
     host = client.get("/learn/diwali-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
     r = client.get("/sitemap.xml")
