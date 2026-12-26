@@ -940,9 +940,10 @@ def test_ma_registry_entry_hygiene_and_all_four_registry_fields_are_pinned_absen
             s = " ".join(sentence.lower().split()).strip()
             n_sentences += 1
             assert not s or s not in page, sentence
-    # The row shrank by design in #2087 (four fields down to eight sentences: note_en 1, note_hi 2, significance 4,
-    # observance 1), so the floor is eight; it is a floor, not a pin, so an added sentence does not break it and a lost one does.
-    assert n_sentences >= 8
+    # The row shrank by design in #2087 (four fields down to eight sentences), then #2093 added the listed-day /
+    # sunrise-day sentence to both notes: note_en 3, note_hi 4 (split at the dash, the danda and the semicolon),
+    # significance 4, observance 1 = 12. It is a floor, not a pin, so an added sentence does not break it and a lost one does.
+    assert n_sentences >= 12
     for word in ("shraddha", "tarpan", "sesame", "kusha", "crow", "pind", "brahmin", "gaya", "anvadhan", "obligation",
                  "remembrance", "mourning", "aparahna", "bengal", "durga", "devi", "goddess", "pitru paksha", "ancestor"):
         assert not re.search(rf"\b{word}", page), word

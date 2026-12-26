@@ -14,10 +14,12 @@ _BANNED = "test_no_banned_phrase_survives_in_any_text_field"
 _FROZEN = "test_the_name_dates_and_priority_are_unchanged"
 _JSON_T = "test_the_json_fixture_agrees_with_the_registry"
 _WINDOW = "test_the_window_is_not_a_date_selector_and_not_a_worship_time"
+_GAP_PAGE = "test_2093_the_panchang_box_says_the_listed_day_and_the_sunrise_day_can_differ_by_one"
+_GAP_HI = "test_2093_the_hindi_note_carries_the_same_sentence"
 _PAGE = "test_acceptance_the_panchang_date_page_shows_the_new_note_and_none_of_the_old"
 
-_NOTE_EN = "note_en=\"Listed by Drik Panchang (New Delhi): the Amavasya (New Moon) tithi of the Krishna paksha.\","
-_NOTE_HI = "note_hi=\"दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की अमावस्या तिथि।\","
+_NOTE_EN = "note_en=\"Listed by Drik Panchang (New Delhi): the Amavasya (New Moon) tithi of the Krishna paksha. A tithi can begin partway through one civil day and end partway through the next; the day Drik Panchang lists and the day the tithi is running at sunrise can differ by one day.\","
+_NOTE_HI = "note_hi=\"दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की अमावस्या तिथि। एक तिथि किसी नागरिक दिन के बीच में आरम्भ होकर अगले दिन के बीच में समाप्त हो सकती है; दृक पंचांग जिस दिन को सूचीबद्ध करता है और जिस दिन सूर्योदय के समय तिथि चल रही होती है, उनमें एक दिन का अन्तर हो सकता है।\","
 _RULE = "rule=\"Ashwina Krishna Amavasya (purnimanta), as listed by Drik Panchang (New Delhi)\","
 _WIN = "observance_window=\"Amavasya tithi, as listed by Drik Panchang (New Delhi)\","
 # Anchored on the mahalaya significance's closing line: since #2122 two more rows carry the same observance sentence.
@@ -99,4 +101,19 @@ MUTATIONS = [
      _NOTE_P,
      "<p class=\"text-sm sm:text-base text-bhagya-ink leading-relaxed\">{{ festival.name_en }}</p>",
      _PAGE),
+    ("#2093: mahalaya-amavasya note_en drops the listed-day / sunrise-day sentence (back to the one-sentence note)",
+     _REG,
+     _NOTE_EN,
+     "note_en=\"Listed by Drik Panchang (New Delhi): the Amavasya (New Moon) tithi of the Krishna paksha.\",",
+     _GAP_PAGE),
+    ("#2093: mahalaya-amavasya note_hi drops the listed-day / sunrise-day clause (back to the one-sentence note)",
+     _REG,
+     _NOTE_HI,
+     "note_hi=\"दृक पंचांग (नई दिल्ली) में सूचीबद्ध — कृष्ण पक्ष की अमावस्या तिथि।\",",
+     _GAP_HI),
+    ("#2093: mahalaya-amavasya note_en says the days 'can differ by two days' (the claim is one)",
+     _REG,
+     "can differ by one day.\",\n        note_hi",
+     "can differ by two days.\",\n        note_hi",
+     _GAP_PAGE),
 ]

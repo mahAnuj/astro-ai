@@ -32,7 +32,14 @@ _SLUG = "mahalaya-amavasya"
 _EXPECTED_JSON = Path(__file__).parent / "festival_dates_expected.json"
 _TEMPLATE = Path(__file__).parent.parent / "src" / "astro_ai" / "templates" / "panchang.html"
 
-_NOTE_EN = "Listed by Drik Panchang (New Delhi): the Amavasya (New Moon) tithi of the Krishna paksha."
+# #2093: the note also says the listed day and the sunrise-tithi day can differ by one, because /panchang/<date> prints
+# this note in the box beside the date and the registry date is Drik's (Wednesday), not the sunrise tithi's (Thursday).
+_NOTE_EN = (
+    "Listed by Drik Panchang (New Delhi): the Amavasya (New Moon) tithi of the Krishna paksha. A tithi can begin "
+    "partway through one civil day and end partway through the next; the day Drik Panchang lists and the day the "
+    "tithi is running at sunrise can differ by one day."
+)
+_NOTE_HI_GAP = "एक दिन का अन्तर हो सकता है"
 _RULE = "Ashwina Krishna Amavasya (purnimanta), as listed by Drik Panchang (New Delhi)"
 _WINDOW = "Amavasya tithi, as listed by Drik Panchang (New Delhi)"
 _SIGNIFICANCE = (
@@ -79,6 +86,7 @@ def test_the_hindi_note_is_devanagari_attributed_and_ends_in_a_danda():
     assert hi.endswith("।"), hi
     assert not re.search(r"[A-Za-z]", hi), hi
     assert "दृक पंचांग" in hi, hi
+    assert _NOTE_HI_GAP in hi and hi.count("।") == 2, hi
     assert hi == hi.strip() and "  " not in hi
 
 
@@ -178,3 +186,22 @@ def test_the_hindi_festivals_card_renders_the_new_note_and_not_the_old(client, m
     page = html.unescape(r.text)
     assert _row().note_hi in page
     assert _OLD_NOTE_HI not in page
+
+
+@pytest.mark.parametrize("iso", ["2026-10-10", "2027-09-29", "2028-09-18"])
+def test_2093_the_panchang_box_says_the_listed_day_and_the_sunrise_day_can_differ_by_one(client, iso):
+    """#2093: the box must carry the convention sentence on every one of the row's dates, not only 2027."""
+    r = client.get(f"/panchang/{iso}")
+    assert r.status_code == 200
+    page = html.unescape(r.text)
+    assert "can differ by one day" in page, iso
+    assert "the day Drik Panchang lists and the day the tithi is running at sunrise" in page, iso
+    # Control: the old one-sentence note lacks the phrase, so the assertion is not vacuous.
+    assert "can differ by one day" not in "Listed by Drik Panchang (New Delhi): the Amavasya (New Moon) tithi of the Krishna paksha."
+
+
+def test_2093_the_hindi_note_carries_the_same_sentence():
+    hi = _row().note_hi
+    assert _NOTE_HI_GAP in hi
+    assert "सूर्योदय" in hi and "दृक पंचांग जिस दिन को सूचीबद्ध करता है" in hi
+    assert not re.search(r"[A-Za-z]", hi), hi
