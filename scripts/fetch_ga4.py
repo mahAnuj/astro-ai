@@ -180,7 +180,9 @@ the (A) filter split by `eventName` x `pageLocation`, folded through `fold_locat
 watched name the top 5 `{event, events}`. analytics.js sanitises what it sends, so a leak
 that survives it comes from an event GA4 sends itself (a history-change page_view, a scroll);
 the page_location alone cannot say which. Event names are GA4's own vocabulary, not a visitor's
-value. A failed request fails the run like the others.
+value. A failed request fails the run like the others. `watch_events_complete` is False when
+request (D) was truncated or hid rows in (other); the counts are then a lower bound, said in
+`coverage_note`.
 
 WIRED INTO CI: `agent-measure.yml` runs
 `--days 28 --page-locations > /tmp/ga4-page-locations.json` (wired in #1448; the export
@@ -1316,6 +1318,10 @@ def page_locations(args, start: str, end: str, bearer: str) -> int:
     daily_loss = bool((daily_data.get("metadata") or {}).get("dataLossFromOtherRow", False))
     by_day, all_placed = _by_day(daily_rows, start, end)
     by_day_complete = not daily_truncated and not daily_loss and all_placed
+    event_rows = event_data.get("rows") or []
+    event_truncated = len(event_rows) < event_data.get("rowCount", len(event_rows))
+    event_loss = bool((event_data.get("metadata") or {}).get("dataLossFromOtherRow", False))
+    watch_events_complete = not event_truncated and not event_loss
     parts = ["these are EVENTS, not pageviews: a page_view, a scroll and a click on one URL "
              "count three times"]
     if coverage is not None and rows_events < with_query:
@@ -1325,6 +1331,9 @@ def page_locations(args, start: str, end: str, bearer: str) -> int:
         parts.append(f"TRUNCATED: {len(raw_rows)} of {row_count} page_location rows returned")
     if data_loss:
         parts.append("GA4 reports dataLossFromOtherRow: some rows are hidden in (other)")
+    if not watch_events_complete:
+        parts.append("watch_events is a LOWER BOUND: the event request was truncated or hid "
+                     "rows in (other); an event may be undercounted")
     if len(shapes) > PAGE_LOCATION_ROWS_SHOWN:
         parts.append(f"rows lists the top {PAGE_LOCATION_ROWS_SHOWN} shapes of {len(shapes)}; "
                      "watch and by_param use all of them")
@@ -1349,7 +1358,8 @@ def page_locations(args, start: str, end: str, bearer: str) -> int:
                         "scored from its own deploy date" if by_day_complete else
                         "LOWER BOUND: the per-day request was truncated, hid rows in (other) "
                         "or returned a date outside the window; a day may be undercounted"),
-        "watch_events": _watch_events(event_data.get("rows") or []),
+        "watch_events": _watch_events(event_rows),
+        "watch_events_complete": watch_events_complete,
         "rows": shapes[:PAGE_LOCATION_ROWS_SHOWN],
         "rows_omitted": max(len(shapes) - PAGE_LOCATION_ROWS_SHOWN, 0),
         "coverage_note": "; ".join(parts),
