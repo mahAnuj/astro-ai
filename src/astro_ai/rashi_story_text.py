@@ -92,7 +92,7 @@ CELL = {
     ("Saturn", 8): dict(
         head=("A time to move carefully", "सँभलकर चलने का समय"),
         line=("Pending matters may cause delay and worry, so a quiet, careful pace suits you better.",
-              "रुके हुए मामले देर और चिंता दे सकते हैं, इसलिए शांत और सँभली हुई चाल बेहतर रहेगी।"),
+              "रुके हुए मामले देर और चिंता दे सकते हैं, इसलिए शांत और सँभली हुई चाल बेहतर है।"),
         do=("Keep your papers and dues in order, and avoid needless risks.",
             "काग़ज़ और भुगतान समय पर रखें, और बेवजह का जोखिम न लें।")),
     ("Saturn", 9): dict(
@@ -215,7 +215,7 @@ CELL = {
     ("Rahu", 6): dict(
         line=("Rahu here can help you handle rivals and work that others find difficult.",
               "यहाँ राहु विरोधियों और मुश्किल कामों को सँभालने में मदद कर सकता है।"),
-        do=("Take on a difficult task that others avoid.", "वह मुश्किल काम हाथ में लें जिससे दूसरे बचते हैं।")),
+        do=("Handle one difficult task at a time, calmly.", "मुश्किल काम एक-एक करके, शांत मन से निपटाएँ।")),
     ("Rahu", 7): dict(
         line=("Rahu here can bring people from a different background into your life, and also doubts in a partnership.",
               "यहाँ राहु अलग पृष्ठभूमि के लोगों से जोड़ सकता है, और साझेदारी में शक भी पैदा कर सकता है।"),

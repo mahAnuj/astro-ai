@@ -220,6 +220,9 @@ def test_nothing_is_promised_and_nobody_is_frightened():
     for word in _BANNED_HI:
         hit = re.search(rf"(?<![ऀ-ॿ]){word}(?![ऀ-ॿ])", ours)
         assert not hit, f"{word} near {ours[max(0, hit.start() - 50):hit.end() + 50]!r}"
+    # Hindi carries "will" in the verb's ending
+    future = re.findall(r"[ऀ-ॿ]*(?:ेगा|ेगी|ेंगे|ेंगी|ोगा|ोगी|ोंगे|एगा|एगी|एँगे)(?![ऀ-ॿ])", ours)
+    assert not future, future
 
 
 def test_the_harshest_classical_lines_are_never_printed():
