@@ -2,28 +2,21 @@
   "source": "gsc",
   "site": "sc-domain:shubhagya.com",
   "window": [
-    "2026-11-25",
-    "2026-12-22"
+    "2026-11-26",
+    "2026-12-23"
   ],
   "dimension": "date",
   "note": "window excludes the last 3 days \u2014 GSC data is not final before that",
-  "total_impressions": 49703,
-  "total_clicks": 612,
-  "rows_impressions": 49703,
+  "total_impressions": 50847,
+  "total_clicks": 628,
+  "rows_impressions": 50847,
   "coverage_pct": 100,
   "emitted_rows": 28,
-  "emitted_impressions": 49703,
+  "emitted_impressions": 50847,
   "emitted_coverage_pct": 100,
   "truncated": false,
-  "coverage_note": "rows account for 100% of the property's 49703 impressions",
+  "coverage_note": "rows account for 100% of the property's 50847 impressions",
   "rows": [
-    {
-      "date": "2026-11-25",
-      "impressions": 1720,
-      "clicks": 16,
-      "ctr": 0.0093,
-      "position": 6.5
-    },
     {
       "date": "2026-11-26",
       "impressions": 1592,
@@ -212,6 +205,13 @@
       "clicks": 24,
       "ctr": 0.0109,
       "position": 11.5
+    },
+    {
+      "date": "2026-12-23",
+      "impressions": 2864,
+      "clicks": 32,
+      "ctr": 0.0112,
+      "position": 11.3
     }
   ]
 }

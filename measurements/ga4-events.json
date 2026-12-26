@@ -2,8 +2,8 @@
   "source": "ga4",
   "property": "543505751",
   "window": [
-    "2026-11-25",
-    "2026-12-22"
+    "2026-11-26",
+    "2026-12-23"
   ],
   "dimensions": [
     "eventName"
@@ -14,47 +14,47 @@
   "rows": [
     {
       "event": "page_view",
-      "count": 2153
+      "count": 2142
     },
     {
       "event": "session_start",
-      "count": 1341
+      "count": 1349
     },
     {
       "event": "first_visit",
-      "count": 1141
+      "count": 1150
     },
     {
       "event": "user_engagement",
-      "count": 455
+      "count": 462
     },
     {
       "event": "scroll",
-      "count": 242
+      "count": 237
     },
     {
       "event": "tool_submitted",
-      "count": 240
+      "count": 229
     },
     {
       "event": "ask_answered",
-      "count": 106
+      "count": 101
     },
     {
       "event": "kundli_generated",
-      "count": 64
+      "count": 62
     },
     {
       "event": "muhurat_searched",
-      "count": 48
+      "count": 45
     },
     {
       "event": "cta_click",
-      "count": 32
+      "count": 33
     },
     {
       "event": "share",
-      "count": 27
+      "count": 26
     },
     {
       "event": "numerology_completed",
@@ -65,24 +65,24 @@
       "count": 6
     },
     {
-      "event": "view_search_results",
-      "count": 6
-    },
-    {
-      "event": "dosha_check_completed",
-      "count": 4
-    },
-    {
       "event": "matching_completed",
       "count": 4
     },
     {
-      "event": "language_switched",
-      "count": 3
+      "event": "view_search_results",
+      "count": 4
     },
     {
       "event": "click",
-      "count": 2
+      "count": 3
+    },
+    {
+      "event": "dosha_check_completed",
+      "count": 3
+    },
+    {
+      "event": "language_switched",
+      "count": 3
     },
     {
       "event": "subscribe_completed",
@@ -93,10 +93,10 @@
       "count": 1
     }
   ],
-  "events_total": 5883,
-  "coverage_note": "cta_click: 32 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
+  "events_total": 5868,
+  "coverage_note": "cta_click: 33 events recorded in the window; cta_click exists only from 2026-11-03 04:42Z (PR #688), so a window starting before 2026-12-01 holds partial history; journey_events: a count of 0 is a measurement over the window; partial_history true means the event began after the window start",
   "cta_click": {
-    "count": 32,
+    "count": 33,
     "split_available": true,
     "rows": [
       {
@@ -130,13 +130,13 @@
         "count": 2
       },
       {
-        "from_path": "/learn/career-during-sade-sati/",
+        "from_path": "/learn/vimshottari-dasha-explained/",
         "to_path": "/",
-        "count": 1
+        "count": 2
       },
       {
         "from_path": "/learn/career-during-sade-sati/",
-        "to_path": "/sade-sati-check",
+        "to_path": "/",
         "count": 1
       },
       {
@@ -203,12 +203,12 @@
   },
   "journey_events": {
     "tool_submitted": {
-      "count": 240,
+      "count": 229,
       "since": null,
       "partial_history": null
     },
     "kundli_generated": {
-      "count": 64,
+      "count": 62,
       "since": null,
       "partial_history": null
     },
@@ -223,17 +223,17 @@
       "partial_history": false
     },
     "muhurat_searched": {
-      "count": 48,
+      "count": 45,
       "since": "2026-11-18",
       "partial_history": false
     },
     "dosha_check_completed": {
-      "count": 4,
+      "count": 3,
       "since": "2026-11-18",
       "partial_history": false
     },
     "ask_answered": {
-      "count": 106,
+      "count": 101,
       "since": null,
       "partial_history": null
     },
@@ -243,12 +243,12 @@
       "partial_history": null
     },
     "cta_click": {
-      "count": 32,
+      "count": 33,
       "since": "2026-11-03",
       "partial_history": false
     },
     "scroll": {
-      "count": 242,
+      "count": 237,
       "since": null,
       "partial_history": null
     }
