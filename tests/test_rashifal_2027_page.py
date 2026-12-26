@@ -289,6 +289,24 @@ def test_on_a_phone_the_menu_opens_and_closes_by_tap_and_never_by_hover(tmp_path
     assert _drive(tmp_path, ["enter", "press"], desktop=True, hover=False)["seen"] == [False, True]
 
 
+def test_the_menu_entries_can_be_read_on_a_phone(client):
+    """Seen on the live site: the entries kept the desktop panel's dark text on the phone's dark header."""
+    def lum(hexed):
+        c = [int(hexed[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+    html = _get(client, EN)
+    phone = re.search(r"@media \(max-width: 767px\) \{\s*\.nav-dropdown-menu\[data-collapsed.*?\n  \}", html, re.S).group(0)
+    night = re.search(r"\bnight'?:\s*'(#[0-9A-Fa-f]{6})'", (ROOT / "tailwind.config.js").read_text(encoding="utf-8")).group(1)
+    # plain, the page the reader is on, and under a finger: each beats the utility class on the entry
+    for selector in (".nav-dropdown-menu a", ".nav-dropdown-menu a.font-semibold", ".nav-dropdown-menu a:hover"):
+        color = re.search(re.escape(selector) + r" \{ color: (#[0-9A-F]{6}); \}", phone)
+        assert color, selector
+        assert (lum(color.group(1)) + 0.05) / (lum(night) + 0.05) >= 4.5, (selector, color.group(1))
+    assert html.count('class="nav-dropdown-menu ') == 3, "Rashifal, Tools and More"
+
+
 # --------------------------------------------------------------------------------------------- the home page campaign
 def _campaign(html: str) -> str | None:
     m = re.search(r'<section class="campaign-2027.*?</section>', html, re.S)
