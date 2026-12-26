@@ -339,13 +339,13 @@ def story(moon: int, positions: Sky, period: Period) -> list[Block]:
                                         sentence.facts)
                 said.append(sentence)
         for planet in ("Jupiter", "Saturn"):
-            for h in houses:
-                spans = _spans(ws, lambda w: h in looks_at(planet, w.house[planet]))
-                if spans and (planet, h) in LOOK:
-                    when = _when(spans, period)
-                    text = tuple(LOOK[planet, h][lang].format(when=when[lang]) for lang in (EN, HI))
-                    said.append(Sentence(text, (f"{planet}>{h}",)))
-                    break       # one look per planet and topic: the weightier house speaks
+            # One look per planet and topic, the one that lasts longest; the weightier house wins a tie.
+            looks = [(h, _spans(ws, lambda w: h in looks_at(planet, w.house[planet]))) for h in houses if (planet, h) in LOOK]
+            h, spans = max(looks, key=lambda x: sum((b - a).days for a, b in x[1]))
+            if spans:
+                when = _when(spans, period)
+                text = tuple(LOOK[planet, h][lang].format(when=when[lang]) for lang in (EN, HI))
+                said.append(Sentence(text, (f"{planet}>{h}",)))
         if not said:
             said.append(Sentence(SAY["quiet"], tuple(f"{p}:{h}" for p in PLANETS for h in houses_of(p))))
         blocks.append(Block("text", SAY[title], ((("", ""), tuple(said)),)))
