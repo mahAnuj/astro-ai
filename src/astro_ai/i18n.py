@@ -1269,6 +1269,13 @@ _PANCHANG_NAMES_HI: Final[dict[str, str]] = {
     "Mumbai": "मुंबई",
 }
 
+# The day's colour as chart.py `_WEEKDAY_LORDS` writes it, one phrase per weekday. A table of its own and not rows in the one
+# above: `panchang_name` also prints a reader's own city, and a town can be called Green.
+_DAY_COLOURS_HI: Final[dict[str, str]] = {
+    "White or Cream": "सफ़ेद या क्रीम", "Red": "लाल", "Green": "हरा", "Yellow or Gold": "पीला या सुनहरा",
+    "White or Light Pink": "सफ़ेद या हल्का गुलाबी", "Blue or Black": "नीला या काला", "Red or Orange": "लाल या नारंगी",
+}
+
 # 12 Kaal Sarp Naga variant labels encoded in chart.py _KAAL_SARP_TYPES.
 # These are popular Naga labels; the site's reference gives no source for the
 # twelve names (see chart.py provenance comment). Roman-Sanskrit
@@ -1346,6 +1353,13 @@ def panchang_name(name: str, lang: str) -> str:
     if lang == "hi":
         return _PANCHANG_NAMES_HI.get(name) or _HI.get(f"rashi_name_{name.lower()}", name)
     return name
+
+
+def day_colour_name(colour: str, lang: str) -> str:
+    """Localize the day's colour. English pass-through for non-Hindi langs; an unknown phrase falls through unchanged."""
+    if lang == "hi":
+        return _DAY_COLOURS_HI.get(colour, colour)
+    return colour
 
 
 def planet_names_joined(names, lang: str, sep: str = ", ") -> str:

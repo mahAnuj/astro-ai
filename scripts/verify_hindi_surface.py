@@ -35,10 +35,10 @@ WHAT IT ENFORCES, per published Hindi URL
      A 503 is held to DEGRADED_FLOOR instead (#433).
 
 ALLOWED English, deliberately: "Shubh Bhagya", the sign names in parentheses
-(`मेष (Aries)` is the intended bilingual form), "WhatsApp", "Lahiri", the
-sign-in and install pop-ups (not read here: they are outside <main>), and anything
-inside <script>. The footer and the bottom tab bar have been Hindi since
-2026-12-26; tests/test_hindi_shared_parts.py reads them.
+(`मेष (Aries)` is the intended bilingual form), "WhatsApp", "Lahiri", and anything
+inside <script>. What sits outside <main> is not read here: the footer and the bottom
+tab bar (tests/test_hindi_shared_parts.py) and the sign-in and install pop-ups
+(tests/test_last_english_parts_in_hindi.py), all Hindi since 2026-12-26.
 
 LOCAL BLINDNESS, stated because it is the same trap verify_english_surface.py
 fell into: the 12 rashi URLs 503 on a dev box, because the .env default model
