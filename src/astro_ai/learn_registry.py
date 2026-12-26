@@ -3682,7 +3682,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/tulsi-vivah-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("devuthani-ekadashi-2027", "vivah-muhurat-2027", "devshayani-ekadashi-2027"),
+        related=("devuthani-ekadashi-2027", "vivah-muhurat-2027", "devshayani-ekadashi-2027", "kartika-purnima-2027"),
         faqs=(
             {
                 "q": "When is Tulsi Vivah in 2027?",
@@ -3695,6 +3695,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "No clock time and no time window for any rite appear here, and nothing on what the day is good for, on how it is observed or on any story of it, since this site holds no source for these.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="kartika-purnima-2027",
+        title="Kartika Purnima 2027: Date and How the Day Is Reckoned",
+        summary="Kartika Purnima 2027 is on Sunday, 14 November 2027 (Drik Panchang, New Delhi), Kartika Shukla Purnima. This page states the date, how it is reckoned, and which day the Purnima belongs to when it spans two, with no clock time and no window for any rite.",
+        seo_title="Kartika Purnima 2027: Date, 14 November",
+        seo_description="Kartika Purnima 2027 is on Sunday, 14 November (Drik Panchang, New Delhi), Kartika Shukla Purnima. How the date is reckoned, and which day it is.",
+        category="Life Questions",
+        hero_image="/static/learn/kartika-purnima-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("tulsi-vivah-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Kartika Purnima in 2027?",
+                "a": "Kartika Purnima 2027 is on Sunday, 14 November 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Kartika, Shukla Purnima, and this site's own sunrise rule gives the same Sunday.",
+            },
+            {
+                "q": "Which day is the Purnima day in 2027, Saturday or Sunday?",
+                "a": "Sunday. By this site's ephemeris the Purnima begins on Saturday morning and ends on Sunday morning (computed here, not taken from Drik Panchang). It is running at Sunday's sunrise, and at neither Saturday's (Chaturdashi) nor Monday's (Pratipada).",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "No clock time and no time window for any rite appear here, and nothing on what the day is good for, on how it is observed, on its customs or on any story of it, since this site holds no source for these.",
             },
         ),
         llm_summary="",

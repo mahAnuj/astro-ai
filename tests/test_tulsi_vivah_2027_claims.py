@@ -243,7 +243,7 @@ def test_tv_the_registry_entry_hygiene():
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     assert a.llm_summary == "" and a.qa_status == "unaudited"
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    assert a.related == ("devuthani-ekadashi-2027", "vivah-muhurat-2027", "devshayani-ekadashi-2027")
+    assert a.related == ("devuthani-ekadashi-2027", "vivah-muhurat-2027", "devshayani-ekadashi-2027", "kartika-purnima-2027")
     assert 50 <= len(_html.unescape(a.seo_description)) <= 160 and len(_html.unescape(a.seo_title)) <= 60
     assert "11 November" in a.seo_title and "11 November" in a.seo_description
     assert 3 <= len(a.faqs) <= 4
