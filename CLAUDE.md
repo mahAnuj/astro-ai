@@ -555,6 +555,12 @@ Why and history: docs/claude-md-history.md#css-rebuild
 
 - Astrological claims must trace to `knowledge/*.md`, citing the classical tradition rather
   than book-and-chapter references in user-facing prose.
+- **A reading may join positions into a story** (owner, 2026-12-26: *"Can't we enhance our template
+  that builds story in manner done by the astrologer. This would help in every Rashi prediction via
+  website"*). This replaces the older ban on "any net verdict across planets" for generated stories.
+  It holds only inside `src/astro_ai/rashi_story.py`: every sentence carries the computed position it
+  rests on, the page says the joined part is our own reading, nothing is promised, and health,
+  money and death outcomes are never stated. `docs/decisions/2026-12-26-joined-rashi-story.md`.
 - Match the established voice of existing `/learn` articles — read two before drafting one.
 - Regional variation in festival dates and reckoning (purnimanta vs amanta, sunrise-spanning
   rules) is legitimate. State which convention a page uses rather than implying a single

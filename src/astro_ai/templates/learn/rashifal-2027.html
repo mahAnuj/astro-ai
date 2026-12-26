@@ -1,4 +1,4 @@
-{# lastmod: 2026-12-22 #}
+{# lastmod: 2026-12-26 #}
 {% extends "learn_article_base.html" %}
 
 {% block article_body %}
@@ -16,6 +16,11 @@
    print, so a re-paste of TABLE ROWS must re-apply them (and the mobile swipe cue above the table). Re-pasting SECTIONS and
    AREA KEY needs no hand edit. The twelve `<h3 id="aries" ...>` ids (#1979) are emitter output; the jump-list <nav> above the
    first h2 is hand-typed (the emitter does not print it) and pinned by tests/test_rashifal_2027_anchors_1979.py. #}
+
+{# The story of each sign (owner, 2026-12-26) is one included file per sign, written by `scripts/build_rashi_story.py 2027` from
+   astro_ai/rashi_story.py: never edit those files by hand. The older per-sign text sits unchanged in the closed "Planet by planet"
+   fold under it. Everything the story added is between `rashi-story` comments, and tests/rashi_story_strip.py takes exactly that
+   out again, so the older checks still read the older text. Decision: docs/decisions/2026-12-26-joined-rashi-story.md. #}
 
 <div class="callout callout-insight">
   <div class="callout-label">In short</div>
@@ -160,9 +165,18 @@
 
 <h2>Rashifal 2027 for each Moon sign</h2>
 
-<p>Each section gives Saturn's Sade Sati phase, if any, and then the table's verdicts in plain sentences. Headings give the sign in English, Sanskrit and Hindi. After those, each section gives a short summary of the year and six life areas, each with a closed Source note; tap a note to open it.</p>
+<!-- rashi-story -->
+<p>Each sign opens with its story of the year: what Saturn, Jupiter, Rahu and Ketu may bring together, the dates to know and what to do. The story is our own reading, joined from the positions in the table above. For the detail behind it, open “Planet by planet” under the story.</p>
+<!-- /rashi-story -->
+
+<p>Inside that fold, each section gives Saturn's Sade Sati phase, if any, and then the table's verdicts in plain sentences. Headings give the sign in English, Sanskrit and Hindi. After those, each section gives a short summary of the year and six life areas, each with a closed Source note; tap a note to open it.</p>
 
 <h3 id="aries" class="scroll-mt-20">Aries / Mesha / मेष</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/aries.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Aries, with the classical source for each area</summary>
 <p>For Aries Moons, Saturn is in the rising phase of Sade Sati until 3 June, in the peak phase of Sade Sati from 3 June to 20 October, and in the rising phase of Sade Sati from 20 October.</p>
 <p>The classical Gochara table counts Saturn as unfavourable in the 12th house (until 3 June and from 20 October) and unfavourable in the 1st house (from 3 June to 20 October). The same table counts Jupiter as favourable in the 5th house (until 25 January and from 26 June to 26 November), unfavourable in the 4th house (from 25 January to 26 June), and unfavourable in the 6th house (from 26 November). Rahu sits in Capricorn, the 10th house from the Moon sign, and Ketu in Cancer, the 4th, all year (true node); the same table counts Rahu as unfavourable and Ketu as unfavourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as an Aries Moon</h4>
@@ -210,8 +224,14 @@
 <p>The classical text's result for Jupiter in the 5th house (purva punya) is "happiness, birth of children and pleasure". It gives one result for the whole house, not one per area.</p>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="taurus" class="scroll-mt-20">Taurus / Vrishabha / वृषभ</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/taurus.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Taurus, with the classical source for each area</summary>
 <p>For Taurus Moons, Saturn is outside Sade Sati until 3 June, in the rising phase of Sade Sati from 3 June to 20 October, and outside Sade Sati from 20 October.</p>
 <p>The classical Gochara table counts Saturn as favourable in the 11th house (until 3 June and from 20 October) and unfavourable in the 12th house (from 3 June to 20 October). The same table counts Jupiter as unfavourable in the 4th house (until 25 January and from 26 June to 26 November), unfavourable in the 3rd house (from 25 January to 26 June), and favourable in the 5th house (from 26 November). Rahu sits in Capricorn, the 9th house from the Moon sign, and Ketu in Cancer, the 3rd, all year (true node); the same table counts Rahu as unfavourable and Ketu as favourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as a Taurus Moon</h4>
@@ -256,8 +276,14 @@
 <p>The classical text's single list for Rahu and Ketu gives, for the 9th house (fortune), "quarrelling, mental worry and loss". It gives one result for the whole house, not one per area.</p>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="gemini" class="scroll-mt-20">Gemini / Mithuna / मिथुन</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/gemini.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Gemini, with the classical source for each area</summary>
 <p>Sade Sati does not apply to Gemini Moons in 2027: Saturn is never in the 12th, 1st or 2nd house from the Moon sign.</p>
 <p>The classical Gochara table counts Saturn as unfavourable in the 10th house (until 3 June and from 20 October) and favourable in the 11th house (from 3 June to 20 October). The same table counts Jupiter as unfavourable in the 3rd house (until 25 January and from 26 June to 26 November), favourable in the 2nd house (from 25 January to 26 June), and unfavourable in the 4th house (from 26 November). Rahu sits in Capricorn, the 8th house from the Moon sign, and Ketu in Cancer, the 2nd, all year (true node); the same table counts Rahu as unfavourable and Ketu as unfavourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as a Gemini Moon</h4>
@@ -305,8 +331,14 @@
 <summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source</summary>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="cancer" class="scroll-mt-20">Cancer / Karka / कर्क</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/cancer.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Cancer, with the classical source for each area</summary>
 <p>Sade Sati does not apply to Cancer Moons in 2027: Saturn is never in the 12th, 1st or 2nd house from the Moon sign.</p>
 <p>The classical Gochara table counts Saturn as unfavourable in the 9th house (until 3 June and from 20 October) and unfavourable in the 10th house (from 3 June to 20 October). The same table counts Jupiter as favourable in the 2nd house (until 25 January and from 26 June to 26 November), unfavourable in the 1st house (from 25 January to 26 June), and unfavourable in the 3rd house (from 26 November). Rahu sits in Capricorn, the 7th house from the Moon sign, and Ketu in Cancer, the 1st, all year (true node); the same table counts Rahu as unfavourable and Ketu as unfavourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as a Cancer Moon</h4>
@@ -354,8 +386,14 @@
 <p>The classical text's result for Saturn in the 9th house (fortune) is "loss of money, ill-health and misfortune". It gives one result for the whole house, not one per area.</p>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="leo" class="scroll-mt-20">Leo / Simha / सिंह</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/leo.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Leo, with the classical source for each area</summary>
 <p>Sade Sati does not apply to Leo Moons in 2027: Saturn is never in the 12th, 1st or 2nd house from the Moon sign. Saturn is 8th from the Moon sign until 3 June and from 20 October; modern usage calls that Ashtama Shani, which is not a classical term.</p>
 <p>The classical Gochara table counts Saturn as unfavourable in the 8th house (until 3 June and from 20 October) and unfavourable in the 9th house (from 3 June to 20 October). The same table counts Jupiter as unfavourable in the 1st house (until 25 January and from 26 June to 26 November), unfavourable in the 12th house (from 25 January to 26 June), and favourable in the 2nd house (from 26 November). Rahu sits in Capricorn, the 6th house from the Moon sign, and Ketu in Cancer, the 12th, all year (true node); the same table counts Rahu as favourable and Ketu as unfavourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as a Leo Moon</h4>
@@ -402,8 +440,14 @@
 <p>The classical text's result for Saturn in the 9th house (fortune) is "loss of money, ill-health and misfortune". It gives one result for the whole house, not one per area.</p>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="virgo" class="scroll-mt-20">Virgo / Kanya / कन्या</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/virgo.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Virgo, with the classical source for each area</summary>
 <p>Sade Sati does not apply to Virgo Moons in 2027: Saturn is never in the 12th, 1st or 2nd house from the Moon sign. Saturn is 8th from the Moon sign from 3 June to 20 October; modern usage calls that Ashtama Shani, which is not a classical term.</p>
 <p>The classical Gochara table counts Saturn as unfavourable in the 7th house (until 3 June and from 20 October) and unfavourable in the 8th house (from 3 June to 20 October). The same table counts Jupiter as unfavourable in the 12th house (until 25 January and from 26 June to 26 November), favourable in the 11th house (from 25 January to 26 June), and unfavourable in the 1st house (from 26 November). Rahu sits in Capricorn, the 5th house from the Moon sign, and Ketu in Cancer, the 11th, all year (true node); the same table counts Rahu as unfavourable and Ketu as favourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as a Virgo Moon</h4>
@@ -449,8 +493,14 @@
 <p>The classical text's single list for Rahu and Ketu gives, for the 5th house (purva punya), "financial loss and worry". It gives one result for the whole house, not one per area.</p>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="libra" class="scroll-mt-20">Libra / Tula / तुला</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/libra.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Libra, with the classical source for each area</summary>
 <p>Sade Sati does not apply to Libra Moons in 2027: Saturn is never in the 12th, 1st or 2nd house from the Moon sign.</p>
 <p>The classical Gochara table counts Saturn as favourable in the 6th house (until 3 June and from 20 October) and unfavourable in the 7th house (from 3 June to 20 October). The same table counts Jupiter as favourable in the 11th house (until 25 January and from 26 June to 26 November), unfavourable in the 10th house (from 25 January to 26 June), and unfavourable in the 12th house (from 26 November). Rahu sits in Capricorn, the 4th house from the Moon sign, and Ketu in Cancer, the 10th, all year (true node); the same table counts Rahu as unfavourable and Ketu as unfavourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as a Libra Moon</h4>
@@ -498,8 +548,14 @@
 <summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source</summary>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="scorpio" class="scroll-mt-20">Scorpio / Vrishchika / वृश्चिक</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/scorpio.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Scorpio, with the classical source for each area</summary>
 <p>Sade Sati does not apply to Scorpio Moons in 2027: Saturn is never in the 12th, 1st or 2nd house from the Moon sign.</p>
 <p>The classical Gochara table counts Saturn as unfavourable in the 5th house (until 3 June and from 20 October) and favourable in the 6th house (from 3 June to 20 October). The same table counts Jupiter as unfavourable in the 10th house (until 25 January and from 26 June to 26 November), favourable in the 9th house (from 25 January to 26 June), and favourable in the 11th house (from 26 November). Rahu sits in Capricorn, the 3rd house from the Moon sign, and Ketu in Cancer, the 9th, all year (true node); the same table counts Rahu as favourable and Ketu as unfavourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as a Scorpio Moon</h4>
@@ -547,8 +603,14 @@
 <p>The classical text's single list for Rahu and Ketu gives, for the 9th house (fortune), "quarrelling, mental worry and loss". It gives one result for the whole house, not one per area.</p>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="sagittarius" class="scroll-mt-20">Sagittarius / Dhanu / धनु</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/sagittarius.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Sagittarius, with the classical source for each area</summary>
 <p>Sade Sati does not apply to Sagittarius Moons in 2027: Saturn is never in the 12th, 1st or 2nd house from the Moon sign. Saturn is 4th from the Moon sign until 3 June and from 20 October; modern usage calls that Kantaka Shani, which is not a classical term.</p>
 <p>The classical Gochara table counts Saturn as unfavourable in the 4th house (until 3 June and from 20 October) and unfavourable in the 5th house (from 3 June to 20 October). The same table counts Jupiter as favourable in the 9th house (until 25 January and from 26 June to 26 November), unfavourable in the 8th house (from 25 January to 26 June), and unfavourable in the 10th house (from 26 November). Rahu sits in Capricorn, the 2nd house from the Moon sign, and Ketu in Cancer, the 8th, all year (true node); the same table counts Rahu as unfavourable and Ketu as unfavourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as a Sagittarius Moon</h4>
@@ -595,8 +657,14 @@
 <p>The classical text's result for Jupiter in the 9th house (fortune) is "access to wealth and risk of losing position and reputation". It gives one result for the whole house, not one per area. The classical Gochara table counts this position as favourable, but the result the same text prints for it points both ways; this page does not reconcile the two.</p>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="capricorn" class="scroll-mt-20">Capricorn / Makara / मकर</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/capricorn.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Capricorn, with the classical source for each area</summary>
 <p>Sade Sati does not apply to Capricorn Moons in 2027: Saturn is never in the 12th, 1st or 2nd house from the Moon sign. Saturn is 4th from the Moon sign from 3 June to 20 October; modern usage calls that Kantaka Shani, which is not a classical term.</p>
 <p>The classical Gochara table counts Saturn as favourable in the 3rd house (until 3 June and from 20 October) and unfavourable in the 4th house (from 3 June to 20 October). The same table counts Jupiter as unfavourable in the 8th house (until 25 January and from 26 June to 26 November), favourable in the 7th house (from 25 January to 26 June), and favourable in the 9th house (from 26 November). Rahu sits in Capricorn, the 1st house from the Moon sign, and Ketu in Cancer, the 7th, all year (true node); the same table counts Rahu as unfavourable and Ketu as unfavourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as a Capricorn Moon</h4>
@@ -642,8 +710,14 @@
 <p>The classical text's result for Jupiter in the 9th house (fortune) is "access to wealth and risk of losing position and reputation". It gives one result for the whole house, not one per area. The classical Gochara table counts this position as favourable, but the result the same text prints for it points both ways; this page does not reconcile the two.</p>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="aquarius" class="scroll-mt-20">Aquarius / Kumbha / कुम्भ</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/aquarius.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Aquarius, with the classical source for each area</summary>
 <p>For Aquarius Moons, Saturn is in the setting phase of Sade Sati until 3 June, outside Sade Sati from 3 June to 20 October, and in the setting phase of Sade Sati from 20 October.</p>
 <p>The classical Gochara table counts Saturn as unfavourable in the 2nd house (until 3 June and from 20 October) and favourable in the 3rd house (from 3 June to 20 October). The same table counts Jupiter as favourable in the 7th house (until 25 January and from 26 June to 26 November), unfavourable in the 6th house (from 25 January to 26 June), and unfavourable in the 8th house (from 26 November). Rahu sits in Capricorn, the 12th house from the Moon sign, and Ketu in Cancer, the 6th, all year (true node); the same table counts Rahu as unfavourable and Ketu as favourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as an Aquarius Moon</h4>
@@ -691,8 +765,14 @@
 <summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Source</summary>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h3 id="pisces" class="scroll-mt-20">Pisces / Meena / मीन</h3>
+<!-- rashi-story -->
+{% include "rashi_story/2027/pisces.en.html" %}
+<!-- /rashi-story -->
+<details class="rashi-detail mb-2">
+<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">Planet by planet: the detail for Pisces, with the classical source for each area</summary>
 <p>For Pisces Moons, Saturn is in the peak phase of Sade Sati until 3 June, in the setting phase of Sade Sati from 3 June to 20 October, and in the peak phase of Sade Sati from 20 October.</p>
 <p>The classical Gochara table counts Saturn as unfavourable in the 1st house (until 3 June and from 20 October) and unfavourable in the 2nd house (from 3 June to 20 October). The same table counts Jupiter as unfavourable in the 6th house (until 25 January and from 26 June to 26 November), favourable in the 5th house (from 25 January to 26 June), and favourable in the 7th house (from 26 November). Rahu sits in Capricorn, the 11th house from the Moon sign, and Ketu in Cancer, the 5th, all year (true node); the same table counts Rahu as favourable and Ketu as unfavourable.</p>
 <h4 class="font-semibold text-bhagya-ink mt-4 mb-1">Your 2027 as a Pisces Moon</h4>
@@ -742,6 +822,7 @@
 <p>The classical text's single list for Rahu and Ketu gives, for the 5th house (purva punya), "financial loss and worry". It gives one result for the whole house, not one per area.</p>
 <p>A second classical text's rule for transits: "A planet occupying or aspecting a rasi in transit influences the matters signified by the houses and planets stationed in that rasi in the natal chart."</p>
 </details>
+</details><!-- /rashi-detail -->
 
 <h2>A personal reading needs your full chart</h2>
 

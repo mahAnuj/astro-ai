@@ -70,6 +70,7 @@ from pathlib import Path
 import swisseph as swe
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from rashi_story_strip import strip_stories  # noqa: E402
 from test_rashifal_2027_claims import (  # noqa: E402  helpers only, never test functions
     IST, SANSKRIT, ZODIAC, _BANNED, _PHASE_BY_HOUSE, _MODERN, _article, _dt, _ingresses, _oracle, _page,
     _parse_line, _plain, _sade_sati_signs, _table, _verdict, _windows, _within_a_day,
@@ -271,7 +272,7 @@ _HI_INTRO = (
     "शास्त्रीय तालिका शेष पाँच ग्रहों को भी आँकती है, जिनका यहाँ उपयोग नहीं किया गया है।",
     "प्रयुक्त भाव, और शास्त्रीय ग्रंथ हर एक के बारे में क्या कहते हैं:",
 )
-_HI_SECTION_LEAD = ("हर चंद्र राशि के नीचे पहले उस वर्ष का संक्षेप है, फिर छह जीवन क्षेत्र, हर एक के साथ एक बंद स्रोत टिप्पणी; "
+_HI_SECTION_LEAD = ("“ग्रह दर ग्रह” के अंदर हर चंद्र राशि के लिए पहले उस वर्ष का संक्षेप है, फिर छह जीवन क्षेत्र, हर एक के साथ एक बंद स्रोत टिप्पणी; "
                     "उसे खोलकर पढ़ें।")
 # The Source <summary> carries the disclosure too: a visitor who opens a fold from a deep link never saw the intro.
 _HI_SOURCE_SUMMARY = "स्रोत (हिंदी अनुवाद)"
@@ -544,7 +545,7 @@ def _gate():
 def _hi_html(client) -> str:
     r = client.get(HI_PATH, follow_redirects=False)
     assert r.status_code == 200, (r.status_code, r.headers.get("location"))
-    return r.text
+    return strip_stories(r.text)        # the stories have their own checks (test_rashi_story.py)
 
 
 def _main_region(html: str) -> str:
@@ -1120,7 +1121,7 @@ _T_HI_INTRO = (
     "शास्त्रीय तालिका शेष पाँच ग्रहों को भी आँकती है, जिनका यहाँ उपयोग नहीं किया गया है।",
     "प्रयुक्त भाव, और शास्त्रीय ग्रंथ हर एक के बारे में क्या कहते हैं:",
 )
-_T_HI_SECTION_LEAD = ("हर चंद्र राशि के नीचे पहले उस वर्ष का संक्षेप है, फिर छह जीवन क्षेत्र, हर एक के साथ एक बंद स्रोत टिप्पणी; "
+_T_HI_SECTION_LEAD = ("“ग्रह दर ग्रह” के अंदर हर चंद्र राशि के लिए पहले उस वर्ष का संक्षेप है, फिर छह जीवन क्षेत्र, हर एक के साथ एक बंद स्रोत टिप्पणी; "
                       "उसे खोलकर पढ़ें।")
 _T_HI_SOURCE_SUMMARY = "स्रोत (हिंदी अनुवाद)"
 # The sentences the parser must recognise that are not a clause of the 27 / aspect tables, typed from the ruling (2.1, 2.5, 2.6, 2.7).
