@@ -365,7 +365,8 @@ def objective_top5(mdir: Path) -> dict | None:
 
 
 METRIC_KEYS = ("gsc_clicks_28d", "gsc_impressions_28d", "ga4_users_28d", "ga4_new_users_28d",
-               "ga4_sessions_28d", "objective_top5", "growth_share_today", "growth_share_week",
+               "ga4_sessions_28d", "ga4_engaged_sessions_28d", "ga4_organic_sessions_28d",
+               "objective_top5", "growth_share_today", "growth_share_week",
                "growth_share_month")
 
 
@@ -382,6 +383,27 @@ def metrics(mdir: Path, split: dict) -> dict[str, float]:
         out["ga4_users_28d"] = sum(r.get("active_users") or 0 for r in rows)
         out["ga4_new_users_28d"] = sum(r.get("new_users") or 0 for r in rows)
         out["ga4_sessions_28d"] = sum(r.get("sessions") or 0 for r in rows)
+    # The bot-resistant keys (#2245): the three sums above count every session, so an automated
+    # Direct cohort can meet a goal on them (48% of Direct sessions sat in 0%-engagement cohorts).
+    # Engaged sessions and Organic Search sessions cannot be inflated that way. They read
+    # ga4-trend.json's own 28 days, which can lag ga4-daily by a day or two. ga4_users_28d is a
+    # daily sum, so a returning person counts once per day; the trend file's active users do not.
+    trend = _load(mdir, "ga4-trend.json")
+    trend = trend if isinstance(trend, dict) else {}
+
+    def _now(row) -> dict:
+        cur = row.get("current") if isinstance(row, dict) else None
+        return cur if isinstance(cur, dict) else {}
+    engaged = _now(trend.get("totals")).get("engaged_sessions")
+    if _num(engaged):
+        out["ga4_engaged_sessions_28d"] = engaged
+    channels = trend.get("by_channel")
+    if isinstance(channels, list):
+        organic = next((r for r in channels
+                        if isinstance(r, dict) and r.get("channel") == "Organic Search"), None)
+        sessions = _now(organic).get("sessions") if organic else 0
+        if _num(sessions):
+            out["ga4_organic_sessions_28d"] = sessions
     top = objective_top5(mdir)
     if top:
         out["objective_top5"] = top["value"]
