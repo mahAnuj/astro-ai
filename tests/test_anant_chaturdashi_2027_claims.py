@@ -86,7 +86,7 @@ S9B = "The Chaturdashi also runs on into the small hours of Wednesday, before su
 S11A = "This site’s calendar follows the amanta month, which opens at the new moon."
 S11B = ("Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing "
         "fortnight.")
-S11C = ("The waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla Chaturdashi is the same "
+S11C = ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla Chaturdashi is the same "
         "day under either; this page follows the amanta count.")
 C_A = ("It does not give a clock time or a time window for any rite, and it does not say what the day is good for or "
        "what keeping it achieves.")
@@ -529,7 +529,7 @@ def test_ac_the_page_states_each_sentence_once_and_the_paragraphs_are_exactly_th
     claims, unclaimed, _n, _bare = gate.collect_claims()
     mine = [c for c in claims if c.path.name == f"{SLUG}.html"]
     assert len(mine) == 2 and not [u for u in unclaimed if u.path.name == f"{SLUG}.html"]
-    assert _template_source().startswith("{# lastmod: 2026-12-21 #}")
+    assert _template_source().startswith("{# lastmod: 2026-12-25 #}")
     # The source stamp sits next to the date, as a Jinja comment that never renders.
     src = _template_source()
     assert "geoname-id 1261481" in src and "re-fetched 2026-12-21" in src and "backend-engineer" in src
@@ -791,7 +791,7 @@ def test_ac_faqs_state_the_date_the_sunrise_answer_and_what_the_page_does_not_gi
     # same-day-under-both-counts sentence.
     assert q1["a"].startswith(f"Anant Chaturdashi 2027 is on {_day(_ac())}, as listed by Drik Panchang for New Delhi, against "
                               "Bhadrapada Shukla Chaturdashi. Drik Panchang also lists Ganesh Visarjan on this day.")
-    assert ("This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the "
+    assert ("This site's calendar follows the amanta count; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the "
             "purnimanta count, so the day is the same under both.") in q1["a"]
     # 2: the rule, the window words, the sunrise tithis, exactly one sunrise, the same Tuesday, no rule claimed for Drik.
     start, end = _ac_bounds()
@@ -886,7 +886,7 @@ def test_ac_rishi_panchami_links_here_and_the_edge_reaches_the_sitemap_index_the
     host = client.get("/learn/rishi-panchami-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
     rp_src = (_TEMPLATES / "rishi-panchami-2027.html").read_text(encoding="utf-8")
-    assert f'href="/learn/{SLUG}/"' not in rp_src and rp_src.startswith("{# lastmod: 2026-12-21 #}")
+    assert f'href="/learn/{SLUG}/"' not in rp_src and rp_src.startswith("{# lastmod: 2026-12-25 #}")
     assert "anant" not in rp_src.lower()
     r = client.get("/sitemap.xml")
     assert r.status_code == 200 and r.text.count(f"/learn/{SLUG}/</loc>") == 1

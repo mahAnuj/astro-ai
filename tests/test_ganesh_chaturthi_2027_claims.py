@@ -157,7 +157,7 @@ _DW_INBOUND = ('For the new moon of the following month, read '
 _JM_SENTENCE = ('For an earlier festival of the same year, read '
                 '<a href="/learn/krishna-janmashtami-2027/">Krishna Janmashtami 2027</a>.')
 _FRIDAY = "The Chaturthi also begins on Friday afternoon, after sunrise; this page uses the sunrise rule and no other."
-_CONVENTION = ("The waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla "
+_CONVENTION = ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla "
                "Chaturthi is the same day under either; this page follows the amanta count.")
 # Pinned count of the exact festival name in the body: the callout and the first paragraph under the first
 # heading. The registry title and FAQ render outside the <article>, into the JSON-LD.

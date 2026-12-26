@@ -3583,7 +3583,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "When is Ganga Dussehra in 2027?",
-                "a": "Ganga Dussehra 2027 is on Sunday, 13 June 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Jyeshtha, Shukla Dashami; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+                "a": "Ganga Dussehra 2027 is on Sunday, 13 June 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Jyeshtha, Shukla Dashami; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
             },
             {
                 "q": "Which day is the Dashami day in 2027?",
@@ -3615,7 +3615,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "When is Devshayani Ekadashi in 2027?",
-                "a": "Devshayani Ekadashi 2027 is on Wednesday, 14 July 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Ashadha, Shukla Ekadashi; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+                "a": "Devshayani Ekadashi 2027 is on Wednesday, 14 July 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Ashadha, Shukla Ekadashi; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
             },
             {
                 "q": "Which day is the Ekadashi day in 2027, Tuesday or Wednesday?",
@@ -3703,7 +3703,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "When is Raksha Bandhan in 2027?",
-                "a": "Raksha Bandhan 2027 is on Tuesday, 17 August 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Shravana, Shukla Purnima; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+                "a": "Raksha Bandhan 2027 is on Tuesday, 17 August 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Shravana, Shukla Purnima; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
             },
             {
                 "q": "Which day is the Purnima day in 2027, Monday or Tuesday?",
@@ -3735,7 +3735,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "When is Ganesh Chaturthi in 2027?",
-                "a": "Ganesh Chaturthi 2027 is on Saturday, 4 September 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Bhadrapada, Shukla Chaturthi; the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
+                "a": "Ganesh Chaturthi 2027 is on Saturday, 4 September 2027, as listed by Drik Panchang for New Delhi. Drik Panchang prints the day against Bhadrapada, Shukla Chaturthi; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the amanta and purnimanta counts, so the day is the same under both.",
             },
             {
                 "q": "Which day is the Chaturthi day in 2027, Friday or Saturday?",
@@ -3971,7 +3971,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "When is Navratri in 2027?",
-                "a": "Navratri 2027 begins on Thursday, 30 September 2027, as listed by Drik Panchang for New Delhi, which prints the Pratipada as running into early Friday morning. As this page defines it, Navratri begins on the Pratipada of the waxing fortnight of Ashwina. This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
+                "a": "Navratri 2027 begins on Thursday, 30 September 2027, as listed by Drik Panchang for New Delhi, which prints the Pratipada as running into early Friday morning. As this page defines it, Navratri begins on the Pratipada of the waxing fortnight of Ashwina. This site's calendar follows the amanta count; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
             },
             {
                 "q": "Which day is the Pratipada day in 2027, given that no sunrise falls in it?",
@@ -3999,7 +3999,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "When is Dussehra in 2027?",
-                "a": "Dussehra 2027 is on Saturday, 9 October 2027, as listed by Drik Panchang for New Delhi, which prints the Dashami as running into Sunday morning. As this page defines it, Dussehra is on the Dashami of the waxing fortnight of Ashwina. This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
+                "a": "Dussehra 2027 is on Saturday, 9 October 2027, as listed by Drik Panchang for New Delhi, which prints the Dashami as running into Sunday morning. As this page defines it, Dussehra is on the Dashami of the waxing fortnight of Ashwina. This site's calendar follows the amanta count; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
             },
             {
                 "q": "Which day is Dussehra in 2027, Saturday or Sunday?",
@@ -4083,7 +4083,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "When is Rishi Panchami in 2027?",
-                "a": "Rishi Panchami 2027 is on Saturday, 4 September 2027, as listed by Drik Panchang for New Delhi, against Bhadrapada Shukla Panchami. Drik Panchang lists it on this day and does not list it on the Sunday. This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
+                "a": "Rishi Panchami 2027 is on Saturday, 4 September 2027, as listed by Drik Panchang for New Delhi, against Bhadrapada Shukla Panchami. Drik Panchang lists it on this day and does not list it on the Sunday. This site's calendar follows the amanta count; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
             },
             {
                 "q": "Which day is Rishi Panchami in 2027, Saturday or Sunday?",
@@ -4111,7 +4111,7 @@ ARTICLES: tuple[Article, ...] = (
         faqs=(
             {
                 "q": "When is Anant Chaturdashi in 2027?",
-                "a": "Anant Chaturdashi 2027 is on Tuesday, 14 September 2027, as listed by Drik Panchang for New Delhi, against Bhadrapada Shukla Chaturdashi. Drik Panchang also lists Ganesh Visarjan on this day. This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
+                "a": "Anant Chaturdashi 2027 is on Tuesday, 14 September 2027, as listed by Drik Panchang for New Delhi, against Bhadrapada Shukla Chaturdashi. Drik Panchang also lists Ganesh Visarjan on this day. This site's calendar follows the amanta count; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the purnimanta count, so the day is the same under both.",
             },
             {
                 "q": "Why does the sunrise rule give the same day for Anant Chaturdashi 2027?",

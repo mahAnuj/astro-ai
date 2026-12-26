@@ -61,7 +61,7 @@ S5 = ("A tithi begins and ends at the same instant everywhere, but the sunrise t
       "the sun rises early enough on Thursday to fall inside this Purnima, the sunrise rule itself gives Thursday; "
       "this page is for New Delhi.")
 S6 = ("This site’s calendar follows the amanta month, which opens at the new moon. Some books count the month the "
-      "other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries "
+      "other way, purnimanta, in which a month ends with the end of the waxing fortnight. On this site’s reading of the two month-end conventions, the waxing fortnight carries "
       "the same month name under both counts, so Margashirsha Purnima is the same tithi under either; this page "
       "follows the amanta count.")
 _CLOSING = ("It does not give a clock time, a time window or a way of keeping the day, and it tells no story of it. "

@@ -1526,7 +1526,7 @@ def test_bd_govardhan_links_here_once_the_edge_reaches_the_sitemap_the_index_and
     host = client.get("/learn/govardhan-puja-2027/")
     assert host.status_code == 200 and host.text.count(f'href="/learn/{SLUG}/"') == 1
     gv_src = _source_of("govardhan-puja-2027")
-    assert f'href="/learn/{SLUG}/"' not in gv_src and SLUG not in gv_src and gv_src.startswith("{# lastmod: 2026-12-23 #}")
+    assert f'href="/learn/{SLUG}/"' not in gv_src and SLUG not in gv_src and gv_src.startswith("{# lastmod: 2026-12-25 #}")
     # Govardhan's page still names Bhai Dooj and the Dwitiya nowhere in its body (its own claims test pins the bans): the card renders
     # outside <article>, and its template names neither outside its audit comment.
     host_text = _html.unescape(_squash(_article_element(host.text))).lower()
@@ -1753,8 +1753,9 @@ def test_bd_the_corpus_has_no_source_for_the_festival_so_the_page_cites_drik_for
     assert "paksha first, then tithi name" in ref and "tithis 1–15 are Shukla and\n16–30 Krishna" in ref
     assert "A tithi can exceed 24 hours" in ref and "changes by exactly 12°" in ref
     assert "AMANTA and SUKLANTA" in ref and "In\n> AMANTA, new months starts just after AMAVASYA" in ref
-    # "Purnimanta" is in the corpus only in an editorial heading (L2406) and an audit row (L2955), never in a quoted source.
-    assert len(re.findall(r"\bpurnimanta\b", whole)) == 2 and "**Purnimanta vs amanta is a real, sourced fork**" in ref
+    # "Purnimanta" is in the corpus only in an editorial heading (L2406), an audit row (L2955) and the #2133 derived addendum (L3568+,
+    # not a quoted source), never in a quoted source.
+    assert len(re.findall(r"\bpurnimanta\b", whole)) == 3 and "**Purnimanta vs amanta is a real, sourced fork**" in ref
     # Controls: the scan does find terms that ARE there.
     assert any("tithi" in t for t in texts) and any("amanta" in t for t in texts) and any("pratipada" in t for t in texts)
     assert re.search(r"\bpitru dosh\b", whole) and re.search(r"\bpitris\b", whole) and re.search(r"\bsuklanta\b", whole)

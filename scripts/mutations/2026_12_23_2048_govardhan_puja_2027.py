@@ -78,7 +78,7 @@ _M1B = ('In the amanta reckoning a month begins just after the New Moon; in the 
         'and Drik Panchang calls purnimanta, a month ends with the Shukla fortnight, at the Full Moon.')
 _M1C = 'Drik Panchang names the month of this day Kartika in both the purnimanta and the amanta reckoning.'
 _M1D = 'These are Drik Panchang&rsquo;s names, not a classical statement.'
-_M1E = ('The waxing fortnight carries the same month name under both counts, so Kartika Shukla Pratipada is the same tithi '
+_M1E = ('On this site&rsquo;s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Kartika Shukla Pratipada is the same tithi '
         'under either.')
 _N1_P = '<p>This page reads New Delhi only; for another city, use the <a href="/panchang">Panchang</a>.</p>\n\n'
 _CLOSING_ANCHOR = "It does not say which hours of any day suit any rite."
@@ -327,7 +327,7 @@ MUTATIONS = [
     ("#2048 govardhan-puja-2027: M1D names the names as the classical text's own", _T, "These are Drik Panchang&rsquo;s names,", "These are the classical text&rsquo;s names,", _MON),
     ("#2048 govardhan-puja-2027: M1E says the same DAY, not the same tithi", _T, "so Kartika Shukla Pratipada is the same tithi under either.", "so Kartika Shukla Pratipada is the same day under either.", _MON),
     ("#2048 govardhan-puja-2027: M1E drops its 'same tithi' conclusion", _T, ", so Kartika Shukla Pratipada is the same tithi under either.", ".", _MON),
-    ("#2048 govardhan-puja-2027: M1E gives the derived sentence a classical voice", _T, "statement. The waxing fortnight carries the same month name", "statement. The classical text says the waxing fortnight carries the same month name", _MON),
+    ("#2048 govardhan-puja-2027: M1E gives the derived sentence a classical voice", _T, "statement. On this site&rsquo;s reading of the two month-end conventions, the waxing fortnight carries the same month name", "statement. The classical text says the waxing fortnight carries the same month name", _MON),
     ("#2048 govardhan-puja-2027: M1E names Ashwina (the waning fortnight's other name)", _T, "under both counts, so Kartika Shukla Pratipada", "under both counts, unlike the waning fortnight's Ashwina, so Kartika Shukla Pratipada", _BAN),
     ("#2048 govardhan-puja-2027: M1E says the waning fortnight carries a different name", _T, "under both counts, so Kartika Shukla Pratipada", "under both counts, while the waning fortnight does not, so Kartika Shukla Pratipada", _MON),
     ("#2048 govardhan-puja-2027: M1E is removed", _T, " " + _M1E, "", _MON),
@@ -478,7 +478,7 @@ MUTATIONS = [
     ("#2048 govardhan-puja-2027: the closing callout adds because", _T, *_add("This is because the page has no source.", _RULE)),
     ("#2048 govardhan-puja-2027: the closing callout says which reckoning to follow", _T, *_add("This page says which reckoning to follow.", _RULE)),
     # --- the template header -----------------------------------------------------------------------------------------------------------------
-    ("#2048 govardhan-puja-2027: the lastmod header is stale", _T, "{# lastmod: 2026-12-23 #}", "{# lastmod: 2026-12-20 #}", _SENT),
+    ("#2048 govardhan-puja-2027: the lastmod header is stale", _T, "{# lastmod: 2026-12-25 #}", "{# lastmod: 2026-12-20 #}", _SENT),
     ("#2048 govardhan-puja-2027: the audit comment drops the festival page's HTTP 200 record", _T, "returned HTTP 200 (unlike Narak Chaturdashi's, which was 404)",
          "was not read", _SENT),
     ("#2048 govardhan-puja-2027: the audit comment drops its FORBIDDEN list", _T, "   FORBIDDEN on this page:", "   Not on this page:", _SENT),

@@ -309,7 +309,7 @@ MUTATIONS = [
          "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\", \"onam-2027\"),", _INB),
     ("#1749 onam-2027: Dussehra's template is given a body link to Onam", _DT, "the date Drik Panchang lists.",
          "the date Drik Panchang lists. Read <a href=\"/learn/onam-2027/\">Onam 2027</a>.", _INB),
-    ("#1749 onam-2027: Dussehra's template lastmod is bumped", _DT, "{# lastmod: 2026-12-19 #}", "{# lastmod: 2026-12-20 #}", _INB),
+    ("#1749 onam-2027: Dussehra's template lastmod is bumped", _DT, "{# lastmod: 2026-12-25 #}", "{# lastmod: 2026-12-26 #}", _INB),
     ("#1749 onam-2027: Navratri's page is given a link to this page", _NT, "and Dussehra comes after it",
          "and Dussehra comes after it, then <a href=\"/learn/onam-2027/\">Onam</a>", _INB),
     # --- the corpus and the reference lines the page rests on -------------------------------------------------------

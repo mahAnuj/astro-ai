@@ -3564,3 +3564,7 @@ against pp. 96-98 at 300 dpi) and `data/vedic_astro_textbook.pdf` §25.2 Tables
 53-56 and 58. No life-area mapping is made here, and nothing is paraphrased:
 which house speaks to work, money or family stays `houses.md`'s job at
 page-build time.*
+
+### Addendum to section 29.6 — the month name in the waxing fortnight (derived, not quoted; #2133)
+
+*Derived by this site from the two definitions at L2406-2419. It is not a quoted classical rule, and no held book states it.* Rao's Lesson #5 defines amanta (a month begins just after Amavasya) and suklanta (a month ends with the end of Shukla paksha), and his Table 4 names a month by the rasi of the Sun-Moon conjunction. It does not say what a month under the second count is called. Taking one premise that is this site's and not the book's, that a month ending at the Full Moon takes the name of the amanta month whose Shukla fortnight it contains, two things follow. In the Shukla fortnight, including Shukla Purnima, the two counts give the same month name. In the Krishna fortnight the suklanta (purnimanta) name is the next month's amanta name, so one month ahead. Drik Panchang prints both names for the same day, which is how the site's pages observe the Krishna case, but that is an almanac, not a corpus line. A page that states this should say it is the site's own reading of the two conventions.

@@ -350,7 +350,7 @@ MUTATIONS = [
     ("#2048 pitru-paksha-2027: Anant Chaturdashi's template is given a body link to Pitru Paksha", _ACT,
          "see the <a href=\"/festivals\">festivals page</a>.</p>",
          "see the <a href=\"/festivals\">festivals page</a>. Read <a href=\"/learn/pitru-paksha-2027/\">Pitru Paksha 2027</a>.</p>", _INB),
-    ("#2048 pitru-paksha-2027: Anant Chaturdashi's template lastmod is bumped", _ACT, "{# lastmod: 2026-12-21 #}", "{# lastmod: 2026-12-22 #}", _INB),
+    ("#2048 pitru-paksha-2027: Anant Chaturdashi's template lastmod is bumped", _ACT, "{# lastmod: 2026-12-25 #}", "{# lastmod: 2026-12-26 #}", _INB),
     ("#2048 pitru-paksha-2027: the pitru-dosh page is given a link to this page", _PDT, "{# lastmod:",
          "<a href=\"/learn/pitru-paksha-2027/\">Pitru Paksha 2027</a>{# lastmod:", _INB),
     # --- the corpus and the reference lines the page rests on ---------------------------------------------------------------------

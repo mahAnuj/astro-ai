@@ -92,7 +92,7 @@ S10C = "This page does not say what rule Drik Panchang applies."
 S11A = "This site’s calendar follows the amanta month, which opens at the new moon."
 S11B = ("Some books count the month the other way, purnimanta, in which a month ends with the end of the waxing "
         "fortnight.")
-S11C = ("The waxing fortnight carries the same month name under both counts, so Ashwina Shukla Pratipada is the same "
+S11C = ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Ashwina Shukla Pratipada is the same "
         "day under either; this page follows the amanta count.")
 S12 = "Mahalaya Amavasya comes before this day, and Dussehra comes after it; this page gives no date for either."
 C_A = ("It does not give a clock time or a time window for any rite, and it does not say what the day is good for or "
@@ -751,7 +751,7 @@ def test_nv_faqs_state_the_date_the_no_sunrise_answer_and_what_the_page_does_not
     assert ("as listed by Drik Panchang for New Delhi, which prints the Pratipada as running into early Friday morning. "
             "As this page defines it, Navratri begins on the Pratipada of the waxing fortnight of Ashwina.") in q1["a"]
     assert row.rule == "Ashwina Shukla Pratipada" and _OLD_FAQ1 not in q1["a"] and "Shukla" not in q1["a"]
-    assert ("This site's calendar follows the amanta count; the waxing fortnight carries the same month name under the "
+    assert ("This site's calendar follows the amanta count; on this site's reading of the two month-end conventions, the waxing fortnight carries the same month name under the "
             "purnimanta count, so the day is the same under both.") in q1["a"]
     # 2: no sunrise falls in it; the window words; the sunrise tithis; no rule claimed; Drik's rule not asserted.
     start, end = _nv_bounds()

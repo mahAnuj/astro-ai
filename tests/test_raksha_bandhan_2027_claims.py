@@ -141,7 +141,7 @@ _GC_SENTENCE = ('For the Chaturthi of the following month, read '
 _NP_SENTENCE = ('For the Panchami of the same bright fortnight, read '
                 '<a href="/learn/nag-panchami-2027/">Nag Panchami 2027</a>.')
 _MONDAY = "The Purnima also runs through part of Monday after sunrise; this page uses the sunrise rule and no other."
-_CONVENTION = ("The waxing fortnight carries the same month name under both counts, so Shravana "
+_CONVENTION = ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Shravana "
                "Purnima is the same day under either; this page follows the amanta count.")
 # Pinned count of the exact festival name in the body: the callout and the first paragraph under the first
 # heading. The registry title and FAQ render outside the <article>, into the JSON-LD.

@@ -72,7 +72,7 @@ S6 = ("So the Purnima began after Saturday’s sunrise, was running at Sunday’
       "is the only day on which it is running at sunrise.")
 S7 = "The Purnima also begins on Saturday, in the evening; this page uses the sunrise rule and no other."
 S8 = ("This site’s calendar follows the amanta month, which opens at the new moon. Some books count the month the "
-      "other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight "
+      "other way, purnimanta, in which a month ends with the end of the waxing fortnight. On this site’s reading of the two month-end conventions, the waxing fortnight "
       "carries the same month name under both counts, so Ashadha Purnima is the same day under either; this page "
       "follows the amanta count.")
 S9_HEAD = ("It does not give a clock time or a time window for any rite, and it does not say what the day is good "

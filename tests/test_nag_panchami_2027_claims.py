@@ -71,7 +71,7 @@ S8 = ("Drik Panchang also prints Sunday, 22 August 2027 as the date for Gujarat,
       "New Delhi date.")
 S9A = ("This site’s calendar follows the amanta month, which opens at the new moon. Some books count the month the "
        "other way, purnimanta, in which a month ends with the end of the waxing fortnight.")
-S9B = ("The waxing fortnight carries the same month name under both counts, so Shravana Shukla Panchami is the same "
+S9B = ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Shravana Shukla Panchami is the same "
        "day under either; this page follows the amanta count.")
 S3 = S3A + " " + S3B
 S9 = S9A + " " + S9B

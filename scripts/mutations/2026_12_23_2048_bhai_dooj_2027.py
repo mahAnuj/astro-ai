@@ -872,7 +872,7 @@ MUTATIONS = [
          "and the page carries 2027 only. Bhai Dooj follows.", _INB),
     ("#2048 bhai-dooj-2027: Govardhan's template names the Dwitiya in its body", _GVT, "and the page carries 2027 only.",
          "and the page carries 2027 only. The Dwitiya follows.", _INB),
-    ("#2048 bhai-dooj-2027: Govardhan's template lastmod is bumped", _GVT, "{# lastmod: 2026-12-23 #}", "{# lastmod: 2026-12-24 #}", _INB),
+    ("#2048 bhai-dooj-2027: Govardhan's template lastmod is bumped", _GVT, "{# lastmod: 2026-12-25 #}", "{# lastmod: 2026-12-26 #}", _INB),
     ("#2048 bhai-dooj-2027: Narak's template is given a body link to this page", _NT, "{# lastmod:",
          '<a href="/learn/bhai-dooj-2027/">Bhai Dooj 2027</a>{# lastmod:', _INB),
     ("#2048 bhai-dooj-2027: Diwali's template is given a body link to this page", _DST, "{# lastmod:",

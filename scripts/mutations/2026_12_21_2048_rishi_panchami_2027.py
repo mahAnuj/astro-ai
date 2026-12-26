@@ -67,8 +67,8 @@ _S9B = ("This page does not choose between the two days by a rule of its own, an
         "applies.</p>")
 _S10_P = "<p>Drik Panchang also lists Ganesh Chaturthi on Saturday, 4 September 2027.</p>\n\n"
 _S11 = ("<p>This site&rsquo;s calendar follows the amanta month, which opens at the new moon. Some books count the month the "
-        "other way, purnimanta, in which a month ends with the end of the waxing fortnight. The waxing fortnight carries "
-        "the same month name under both counts, so Bhadrapada Shukla Panchami is the same day under either; this page "
+        "other way, purnimanta, in which a month ends with the end of the waxing fortnight. On this site&rsquo;s reading of the two "
+        "month-end conventions, the waxing fortnight carries the same month name under both counts, so Bhadrapada Shukla Panchami is the same day under either; this page "
         "follows the amanta count.</p>\n\n")
 _STORY = "It tells no story of the day."
 _CLOSE_END = "see the <a href=\"/festivals\">festivals page</a>.</p>"
@@ -208,7 +208,7 @@ MUTATIONS = [
          "see the <a href=\"/festivals\">festivals page</a> and <a href=\"/learn/hartalika-teej-2027/\">Hartalika</a>.</p>", _LNK),
     ("#2048 rishi-panchami-2027: the date-source stamp comment is removed", _T,
          "(geoname-id 1261481), IST, read 2026-12-21 by\n   astro-auditor", "IST, by\n   someone", _SENT),
-    ("#2048 rishi-panchami-2027: the lastmod header is stale", _T, "{# lastmod: 2026-12-21 #}", "{# lastmod: 2026-12-20 #}", _SENT),
+    ("#2048 rishi-panchami-2027: the lastmod header is stale", _T, "{# lastmod: 2026-12-25 #}", "{# lastmod: 2026-12-20 #}", _SENT),
     # --- the festival registry rows --------------------------------------------------------------------------------------------
     ("#2048 rishi-panchami-2027: the festival registry row's date moves to 5 September", _FR, _REG,
          _REG.replace("2027-09-04", "2027-09-05"), _ROW),

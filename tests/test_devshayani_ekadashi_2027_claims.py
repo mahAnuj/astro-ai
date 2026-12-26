@@ -140,7 +140,7 @@ _RB_SENTENCE = ('For the Purnima of the following month, read '
 # the ban scans by count like the other two.
 _GP_SENTENCE = ('For the Purnima of the same bright fortnight, read '
                 '<a href="/learn/guru-purnima-2027/">Guru Purnima 2027</a>.')
-_CONVENTION = ("The waxing fortnight carries the same month name under both counts, so Ashadha Shukla "
+_CONVENTION = ("On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Ashadha Shukla "
                "Ekadashi is the same day under either; this page follows the amanta count.")
 # Pinned count of the exact festival name in the body: the callout and the first paragraph under the first
 # heading. The registry title and FAQ render outside the <article>, into the JSON-LD.

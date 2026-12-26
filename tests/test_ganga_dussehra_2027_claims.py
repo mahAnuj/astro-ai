@@ -386,7 +386,7 @@ def test_gd_the_convention_sentence_is_the_shukla_one_and_not_the_vat_one(client
     text = _text(client)
     for phrase in ("This site’s calendar follows the amanta month, which opens at the new moon.",
                    "in which a month ends with the end of the waxing fortnight",
-                   "The waxing fortnight carries the same month name under both counts, so Jyeshtha Shukla "
+                   "On this site’s reading of the two month-end conventions, the waxing fortnight carries the same month name under both counts, so Jyeshtha Shukla "
                    "Dashami is the same day under either; this page follows the amanta count."):
         assert phrase in text, phrase
     # The Vat sentence is for a Krishna fortnight and is FALSE here; none of its forms may appear.
