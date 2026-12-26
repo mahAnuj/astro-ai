@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-26T17:09:24Z",
+ "generated_at": "2026-12-26T19:45:42Z",
  "target": 0.6,
  "week": "2026-W52",
- "today_date": "2026-12-26",
+ "today_date": "2026-12-27",
  "today": {
-  "growth": 8,
-  "other": 17,
+  "growth": 1,
+  "other": 0,
   "exempt": 0,
-  "share": 0.32
+  "share": 1.0
  },
  "this_week": {
-  "growth": 61,
+  "growth": 62,
   "other": 41,
   "exempt": 0,
-  "share": 0.598
+  "share": 0.602
  },
  "this_month": {
-  "growth": 135,
+  "growth": 136,
   "other": 165,
   "exempt": 19,
-  "share": 0.45
+  "share": 0.452
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-13",
-   "growth": 7,
-   "other": 2,
-   "exempt": 0,
-   "share": 0.778
-  },
   {
    "date": "2026-12-14",
    "growth": 3,
@@ -120,23 +113,43 @@
    "other": 17,
    "exempt": 0,
    "share": 0.32
+  },
+  {
+   "date": "2026-12-27",
+   "growth": 1,
+   "other": 0,
+   "exempt": 0,
+   "share": 1.0
   }
  ],
  "cycles": [
+  {
+   "run": 51995114944,
+   "started": "2026-12-26T19:11:31Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2276,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 51977625972,
    "started": "2026-12-26T16:46:54Z",
    "issue": 456,
    "title": "needs-human-review can be applied with no stated reason, which makes the merge block unactionable",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2272,
-   "agents": {
-    "architect": 2,
-    "backend-engineer": 2,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 51957586744,
@@ -636,21 +649,6 @@
    "outcome": "shipped",
    "pr": 2200,
    "agents": null
-  },
-  {
-   "run": 51791844757,
-   "started": "2026-12-25T13:23:43Z",
-   "issue": 2198,
-   "title": "Slice of #267: Saturn-in-10th page has no section on which houses Saturn aspects",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2199,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -1045,22 +1043,22 @@
   "ga4_engaged_sessions_28d": 457,
   "ga4_organic_sessions_28d": 766,
   "objective_top5": 0,
-  "growth_share_today": 0.32,
-  "growth_share_week": 0.598,
-  "growth_share_month": 0.45
+  "growth_share_today": 1.0,
+  "growth_share_week": 0.602,
+  "growth_share_month": 0.452
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-26",
-   "progress": 0.533,
-   "detail": "8 of 25 cycles on growth, target 60%",
+   "period": "2026-12-27",
+   "progress": 1.0,
+   "detail": "1 of 1 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W52",
-   "progress": 0.719,
+   "progress": 0.723,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1071,8 +1069,8 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.598,
-     "progress": 0.981,
+     "current": 0.602,
+     "progress": 1.0,
      "basis": "growth_share_week"
     },
     {
