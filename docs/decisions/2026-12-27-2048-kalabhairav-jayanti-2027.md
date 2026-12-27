@@ -36,6 +36,8 @@ frontend dispatch, so the claims tests that render the page are RED until then (
 
 ## Corpus
 
+corpus: knowledge/vedic_reference.md (§ on the Ashtami tithi, tithi = 12 degrees of Moon-Sun separation); the page asserts no rite, no custom and no window.
+
 0 word-bounded hits in the 11 `knowledge/*.md` files for Kalabhairav, Kal Bhairav, Bhairava, Ujjain, Varanasi, Ashtakam (a term
 absent, not the concept). **`data/` was absent on this runner, so every absence is against the 11 knowledge/*.md files only.**
 

@@ -211,7 +211,7 @@ def test_home_strip_starts_on_the_ist_day_not_the_utc_date(client, monkeypatch):
     # festival on D; the IST day is D+1, so the strip must start after it.
     anchor = next(
         d for d, f in festival_registry.upcoming(date(2026, 12, 1))
-        if festival_registry.learn_article_for(f) is not None
+        if festival_registry.learn_article_for(f, d) is not None  # date-aware (#2123): a 2027-only page is no anchor for a 2026 date
     )
     _freeze(monkeypatch, datetime(anchor.year, anchor.month, anchor.day, 23, 0, tzinfo=timezone.utc))
     ist_day = anchor + timedelta(days=1)
