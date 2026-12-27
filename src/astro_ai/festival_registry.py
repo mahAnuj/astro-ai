@@ -1308,32 +1308,37 @@ _DECLARED: tuple[Festival, ...] = (
     # 2028-11-09 15:39 -> next day 14:02). Which Ashtami a temple counts (pradosh,
     # nishita or midnight) is NOT sourced in knowledge/*.md and is not asserted here.
     # Dates typed from that reading.
+    # re-read 2026-12-27 (#2048 slice 38): the 2027 date is confirmed by this site's own Swiss
+    # Ephemeris (chart._tithi_at, Lahiri, IST): Saptami ends and Ashtami begins about 19:18 on
+    # 2027-11-20, Ashtami ends about 17:21 on 2027-11-21 (the 19:16/17:19 above are the earlier
+    # read; same night). At sunrise on the 21st Ashtami is running but ends before sunset, so a
+    # sunrise-tithi reckoning would pick the 21st; Drik's date (the 20th) is the Ashtami running
+    # after sunset and this row does not say which a temple follows. Drik was NOT re-fetched on
+    # 2026-12-27 (404); the Drik reading is the one recorded 2026-11-21. Customs (temples at
+    # Ujjain or Varanasi, a fast, a vigil, a lamp, flowers, the Bhairava Ashtakam, night worship)
+    # were stripped: 0 word-bounded hits in knowledge/*.md, so the row now says what the day is
+    # for in one sentence, gives the reckoning, and cites no custom. Date, rule, window and
+    # priority are unchanged.
     Festival(
         slug="kalabhairav-jayanti",
         name_en="Kalabhairav Jayanti",
         name_hi="कालभैरव जयन्ती",
-        note_en="Bhairava's appearance day — the deity is worshipped at night, with a lamp and a vigil.",
-        note_hi="भैरव प्राकट्य दिवस — रात्रि में भैरव की पूजा, दीप और जागरण के साथ।",
+        note_en="Observed as the day of Bhairava, a fierce form of Shiva; the date is the Krishna Ashtami (eighth tithi) running after sunset, listed by Drik Panchang (New Delhi).",
+        note_hi="भैरव का दिन माना जाता है, शिव का एक उग्र रूप — दृक पंचांग (नई दिल्ली) के अनुसार सूर्यास्त के बाद चल रही कृष्ण पक्ष की अष्टमी तिथि।",
         dates={2026: "2026-12-01", 2027: "2027-11-20", 2028: "2028-11-09"},
         rule="Margashirsha Krishna Ashtami (purnimanta) = Kartika Krishna Ashtami (amanta)",
         observance_window="evening, Ashtami running after sunset",
         significance=(
-            "Kalabhairav Jayanti marks the day Bhairava, the fierce form of Shiva, is held "
-            "to have appeared. It falls on the eighth tithi of the waning fortnight that "
+            "Kalabhairav Jayanti is observed as the day of Bhairava, a fierce form of Shiva. "
+            "It falls on the eighth tithi (Ashtami) of the waning fortnight that "
             "North Indian (purnimanta) almanacs call Margashirsha and amanta almanacs call "
             "Kartika: the same night under two month names. The date given here is the day "
             "on which Ashtami is running in the evening, after sunset, as the Drik Panchang "
-            "for New Delhi prints it. That is not always the day Ashtami is current at "
-            "sunrise, and in some years Ashtami ends before midnight, so a locality or "
-            "temple that keeps the midnight tithi may observe a day either side."
+            "for New Delhi lists it. That is not always the day Ashtami is current at "
+            "sunrise, so an almanac that reckons the day by the sunrise tithi may list the "
+            "next day. We cite no source for the customs of this day, so this card gives none."
         ),
-        observance=(
-            "Bhairava temples, among them the Kal Bhairav temple at Ujjain and the "
-            "Kal Bhairav shrine at Varanasi, hold a night-time puja. Devotees keep a fast "
-            "through the day and stay awake for the evening and night worship, "
-            "offering a lamp and flowers. Reciting the Bhairava Ashtakam is a common "
-            "practice."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     # verified 2026-11-21 · Drik Panchang, New Delhi — year page and monthly page
     # agree on all three dates (Margashirsha Shukla Panchami); independent Swiss

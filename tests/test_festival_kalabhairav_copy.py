@@ -59,10 +59,18 @@ def test_no_window_shaped_phrase_ties_the_date_to_midnight_or_nishita():
 
 
 def test_the_copy_says_ashtami_runs_after_sunset_and_a_midnight_temple_may_differ():
+    # Name kept so no test disappears (verify_test_floor). #2048 slice 38 removed the "midnight tithi may observe a day either
+    # side" sentence, which asserted which tithi a temple counts and has no source; what this test pins is now the after-sunset
+    # rule and that the unsourced midnight-temple claim stays gone. The replacement sentence is pinned just below.
     f = _festival()
     assert f.observance_window == "evening, Ashtami running after sunset"
     assert "after sunset" in f.significance
-    assert "midnight tithi may observe a day either side" in f.significance
+    assert "midnight tithi" not in f.significance
+
+
+def test_the_copy_says_a_sunrise_almanac_may_list_the_next_day():
+    f = _festival()
+    assert "reckons the day by the sunrise tithi may list the next day" in f.significance
 
 
 @pytest.mark.parametrize("f", FESTIVALS, ids=lambda f: f.slug)
