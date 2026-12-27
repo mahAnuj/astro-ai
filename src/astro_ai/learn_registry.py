@@ -3766,7 +3766,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/vivah-panchami-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "vivah-muhurat-2027"),
+        related=("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "vivah-muhurat-2027", "gita-jayanti-2027"),
         faqs=(
             {
                 "q": "When is Vivah Panchami in 2027?",
@@ -3779,6 +3779,38 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It gives no clock time, no time window for any rite and no custom of the day, because this site holds no source for how Vivah Panchami is kept. The date is Drik Panchang's for New Delhi, and the Panchami start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="gita-jayanti-2027",
+        title="Gita Jayanti 2027 (Mokshada Ekadashi): Date and Which Day It Is",
+        summary="Gita Jayanti 2027 is on Thursday, 9 December 2027 (Drik Panchang, New Delhi), Margashirsha Shukla Ekadashi. This page states the date, how it is reckoned and which day the Ekadashi belongs to, with no clock time, no window for any rite and no custom.",
+        seo_title="Gita Jayanti 2027: Date, 9 December",
+        seo_description="Gita Jayanti 2027 (Mokshada Ekadashi) is on Thursday, 9 December (Drik Panchang, New Delhi), Shukla Ekadashi. How the date is reckoned, and which day it is.",
+        category="Life Questions",
+        hero_image="/static/learn/gita-jayanti-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("vivah-panchami-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Gita Jayanti in 2027?",
+                "a": "Gita Jayanti 2027 is on Thursday, 9 December 2027, as listed by Drik Panchang for New Delhi (recorded 2026-11-21). Drik Panchang prints the day against Margashirsha, Shukla Ekadashi, under the two names Gita Jayanti and Mokshada Ekadashi.",
+            },
+            {
+                "q": "Is the day Wednesday or Thursday?",
+                "a": "Thursday. Wednesday's sunrise falls in Dashami, the tithi before the Ekadashi. By this site's ephemeris the Ekadashi begins in the early hours of Thursday, before sunrise, and ends in the early hours of Friday, before Friday's sunrise (computed here with the Swiss Ephemeris, not taken from Drik Panchang). It is running at Thursday's sunrise; this page does not say which reckoning a given almanac follows.",
+            },
+            {
+                "q": "What is the tithi at Friday's sunrise?",
+                "a": "Dwadashi. By this site's ephemeris the Ekadashi is over before that sunrise; this page states the tithi and passes no judgement on it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite and no custom of the day, because this site holds no source for how Gita Jayanti is kept. The date is Drik Panchang's for New Delhi, and the Ekadashi start and end are this site's own computation, given in words.",
             },
         ),
         llm_summary="",

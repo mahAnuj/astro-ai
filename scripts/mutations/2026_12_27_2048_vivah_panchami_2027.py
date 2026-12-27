@@ -26,7 +26,7 @@ _OBS = 'observance="We cite no source for how this day is observed, so this card
 _NAME_HI = 'name_en="Vivah Panchami",\n        name_hi="विवाह पञ्चमी",'
 _DATES = 'dates={2026: "2026-12-14", 2027: "2027-12-03", 2028: "2028-11-21"},\n        rule="Margashirsha Shukla Panchami",'
 _KB_REL = 'related=("kartika-purnima-2027", "tulsi-vivah-2027", "vivah-muhurat-2027", "vivah-panchami-2027"),'
-_RELATED = 'related=("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "vivah-muhurat-2027"),'
+_RELATED = 'related=("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "vivah-muhurat-2027", "gita-jayanti-2027"),'
 _SUMMARY = "Vivah Panchami 2027 is on Friday, 3 December 2027 (Drik Panchang, New Delhi), Margashirsha Shukla Panchami."
 _FAQ2 = "on Thursday it begins only after midday; this page does not say which reckoning a given almanac follows."
 
@@ -60,7 +60,7 @@ MUTATIONS = [
     ("#2048 s39: kalabhairav-jayanti-2027 drops the inbound edge to vivah-panchami-2027",
      _LEARN, _KB_REL, 'related=("kartika-purnima-2027", "tulsi-vivah-2027", "vivah-muhurat-2027"),', _EDGE),
     ("#2048 s39: vivah-panchami-2027 Article swaps a related card",
-     _LEARN, _RELATED, 'related=("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "gita-jayanti-2026"),', _HYG),
+     _LEARN, _RELATED, 'related=("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "gita-jayanti-2026", "gita-jayanti-2027"),', _HYG),
     ("#2048 s39: vivah-panchami-2027 summary names Thursday",
      _LEARN, _SUMMARY,
      "Vivah Panchami 2027 is on Thursday, 2 December 2027 (Drik Panchang, New Delhi), Margashirsha Shukla Panchami.", _HYG),
