@@ -89,7 +89,7 @@ def test_five_nine_page_discloses_the_zero_is_bhagyas_convention(
     html = _post(client, stub_llm, bride, lang)
     assert mark in html, f"{lang}: the 5/9 convention disclosure is not rendered"
     # It sits inside the Bhakoot strip, after the dosha name, not elsewhere.
-    assert html.index("Nava-panchama (5/9)") < html.index(mark)
+    assert html.index({"en": "Nava-panchama (5/9)", "hi": "नव-पंचम (5/9)"}[lang]) < html.index(mark)
 
 
 @pytest.mark.parametrize("bride", [SIX_EIGHT, TWO_TWELVE])
@@ -219,8 +219,12 @@ def test_totals_footnote_does_not_call_a_five_nine_cancellation_classical(
         client, stub_llm, lang):
     assert _guna(FIVE_NINE).bhakoot_dosha.cancelled is True   # the footnote renders
     page = _flat(_post(client, stub_llm, FIVE_NINE, lang))
-    assert "cancelled by the classical conditions" not in page
-    assert "cancelled by the conditions Bhagya applies to it" in page
+    classical, ours = {
+        "en": ("cancelled by the classical conditions", "cancelled by the conditions Bhagya applies to it"),
+        "hi": ("परिहार शास्त्रीय शर्तों से हुआ है", "परिहार उन शर्तों से हुआ है जो शुभ भाग्य इस पर लागू करता है"),
+    }[lang]
+    assert classical not in page
+    assert ours in page
 
 
 def test_totals_footnote_keeps_its_wording_for_a_sourced_distance(client, stub_llm):

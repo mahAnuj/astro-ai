@@ -47,12 +47,13 @@ def _post(client, stub_llm, lang="en"):
 
 # --- the page names its school -----------------------------------------------------
 
-@pytest.mark.parametrize("lang,mark", [("en", _EN_SCHOOL), ("hi", _HI_SCHOOL)])
-def test_result_page_names_the_school(client, stub_llm, lang, mark):
+@pytest.mark.parametrize("lang,mark,legend", [
+    ("en", _EN_SCHOOL, "Madhyam</span>"), ("hi", _HI_SCHOOL, "मध्यम</span>")])
+def test_result_page_names_the_school(client, stub_llm, lang, mark, legend):
     html = _post(client, stub_llm, lang)
     assert mark in html, f"{lang}: the school sentence is not rendered"
     # It sits with the scale legend and the band disclosure, not somewhere else.
-    assert 0 < html.index(mark) - html.index("Madhyam</span>") < 1500
+    assert 0 < html.index(mark) - html.index(legend) < 1500
 
 
 def test_school_sentence_has_both_languages_and_no_latin_prose_in_hindi():

@@ -21,8 +21,8 @@ MUTATIONS = [
 
     ("#150: the Gulika card is gone from /panchang",
      "src/astro_ai/templates/panchang.html",
-     "tracking-wider mb-1\">Gulika Kaal (avoid)</div>",
-     "tracking-wider mb-1\">Gulikai (avoid)</div>",
+     "{% else %}Gulika Kaal (avoid){% endif %}</div>",
+     "{% else %}Gulikai (avoid){% endif %}</div>",
      "test_the_page_shows_the_gulika_card_on_an_ordinary_day"),
 
     ("#150: the Gulika card prints Rahu Kaal's end instead of its own",
@@ -51,8 +51,8 @@ MUTATIONS = [
 
     ("#150: a second Gulika card is rendered OUTSIDE the daylight_ordinary guard (Tromso prints an inverted window)",
      "src/astro_ai/templates/panchang.html",
-     "    {%- else %}\n    <div class=\"sm:col-span-2 lg:col-span-3 bg-amber-50 border border-amber-200 p-4\">\n      <div class=\"text-xs uppercase font-semibold text-amber-800 tracking-wider mb-1\">No ordinary sunrise-to-sunset day</div>",
-     "    {%- else %}\n    <div class=\"p-4\"><div>Gulika Kaal (avoid)</div><div>{{ p.gulika_start.strftime('%H:%M') }} — {{ p.gulika_end.strftime('%H:%M') }}</div></div>\n    <div class=\"sm:col-span-2 lg:col-span-3 bg-amber-50 border border-amber-200 p-4\">\n      <div class=\"text-xs uppercase font-semibold text-amber-800 tracking-wider mb-1\">No ordinary sunrise-to-sunset day</div>",
+     "    {%- else %}\n    <div class=\"sm:col-span-2 lg:col-span-3 bg-amber-50 border border-amber-200 p-4\">\n      <div class=\"text-xs uppercase font-semibold text-amber-800 tracking-wider mb-1\">{% if lang == 'hi' %}",
+     "    {%- else %}\n    <div class=\"p-4\"><div>Gulika Kaal (avoid)</div><div>{{ p.gulika_start.strftime('%H:%M') }} — {{ p.gulika_end.strftime('%H:%M') }}</div></div>\n    <div class=\"sm:col-span-2 lg:col-span-3 bg-amber-50 border border-amber-200 p-4\">\n      <div class=\"text-xs uppercase font-semibold text-amber-800 tracking-wider mb-1\">{% if lang == 'hi' %}",
      "test_a_polar_day_has_no_gulika_card_and_no_inverted_window"),
 
     ("#150: Gate 8's almanac row for Friday is shifted an hour",

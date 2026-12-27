@@ -191,16 +191,20 @@ _CHART_ERROR_KEYS = {
 }
 
 
-def _chart_error_context(err: ChartError, lang: str) -> dict:
-    """error.html's context for a birth form that could not be computed, in the reader's language.
+def chart_error_message(err: ChartError, lang: str) -> str:
+    """Why a birth form could not be computed, in the reader's language. Also used by /matching.
 
     English keeps the exception's own text. A Hindi reader gets the same thing in Hindi by `err.kind`; an error with no kind
     keeps the English text, which says more than a general Hindi sentence would.
     """
-    message = str(err)
     if lang == "hi" and err.kind in _CHART_ERROR_KEYS:
-        message = t(lang, _CHART_ERROR_KEYS[err.kind], place=err.place)
-    return {"lang": lang, "title": t(lang, "error_chart"), "message": message}
+        return t(lang, _CHART_ERROR_KEYS[err.kind], place=err.place)
+    return str(err)
+
+
+def _chart_error_context(err: ChartError, lang: str) -> dict:
+    """error.html's context for a birth form that could not be computed, in the reader's language."""
+    return {"lang": lang, "title": t(lang, "error_chart"), "message": chart_error_message(err, lang)}
 
 
 @router.post("/reading")

@@ -320,7 +320,10 @@ templates.env.globals["panchang_name"] = _pan_name
 templates.env.globals["day_colour_name"] = _colour_name
 # The kundli result page's computed words: planet, sign and nakshatra names, yoga cards, Manglik rules.
 from astro_ai import kundli_hi
-for _fn in (kundli_hi.chart_name, kundli_hi.chart_short, kundli_hi.in_house_hi, kundli_hi.rule_text):
+# The same for the matching result (its notes) and the panchang page (yoga, karana and Choghadiya names, and their notes).
+from astro_ai import matching_hi, panchang_hi
+for _fn in (kundli_hi.chart_name, kundli_hi.chart_short, kundli_hi.in_house_hi, kundli_hi.rule_text,
+            matching_hi.match_text, panchang_hi.panchang_text, panchang_hi.place_name):
     templates.env.globals[_fn.__name__] = _fn
 
 
@@ -340,8 +343,8 @@ _ARTICLE_TITLE_BY_SLUG: dict[str, str] = {
 templates.env.globals["learn_article_count"] = len(learn_registry.learn_articles())
 
 
-# The one English sentence natal.txt has the model close a section with, which it copies into Hindi readings too.
-_FOR_MORE = re.compile(r"For more, see [^\n]{0,120}?(?=/learn/[a-z0-9])")
+# The English sentences natal.txt and matching.txt have the model close a section with, which it copies into Hindi readings too.
+_FOR_MORE = re.compile(r"(?:For more, see|Learn more about|Read our full) [^\n]{0,120}?(?=/learn/[a-z0-9])")
 
 
 def _linkify_learn(text: str, lang: str = "en") -> str:
@@ -798,6 +801,14 @@ def _month_year(d: date, lang: str = "en") -> str:
 
 
 templates.env.globals["month_year"] = _month_year
+
+
+def _day_month(d: date, lang: str = "en") -> str:
+    """"17 May", or "17 मई" for a Hindi reader (the panchang page, beside a clock time that falls on another date)."""
+    return f"{d.day} {_HINDI_MONTHS[d.month]}" if lang == "hi" else d.strftime("%d %b")
+
+
+templates.env.globals["day_month"] = _day_month
 
 
 def _safe_redirect_target(candidate: str) -> str:

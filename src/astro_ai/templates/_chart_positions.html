@@ -10,19 +10,20 @@
 
    Built from `ch.diamond_chart()` (the same data the diamond reads), flattened
    house by house in the order the chart gives. The abbreviations are the ones
-   the chart prints (English 2-letter, `PLANET_SHORT`). `label` is passed in
-   because an imported macro has no `t()`.
+   the chart prints (`chart_short`: English 2-letter `PLANET_SHORT`, or the Hindi
+   first letters). `label` and `lang` are passed in because an imported macro does
+   not see the page's own variables.
 
    `text-xs` (12px) is the floor, `text-bhagya-muted` is the colour the caption
    above the chart already uses on this white section. #}
-{% macro chart_positions(ch, label) -%}
+{% macro chart_positions(ch, label, lang='en') -%}
   {% set ns = namespace(first=true) %}
   <p class="mt-2 text-xs text-bhagya-muted leading-relaxed" data-chart-positions>
     <span class="text-bhagya-ink">{{ label }}:</span>
     {%- for cell in ch.diamond_chart() %}{% for p in cell.planets %}
     {%- if not ns.first %} &middot; {% else %} {% endif %}
     {%- set ns.first = false -%}
-    <span class="whitespace-nowrap">{{ p[0] }}&nbsp;{{ p[1] }}&deg;{% if p[2] %}&nbsp;R{% endif %}</span>
+    <span class="whitespace-nowrap">{{ chart_short(p[0], lang) }}&nbsp;{{ p[1] }}&deg;{% if p[2] %}&nbsp;{{ 'व' if lang == 'hi' else 'R' }}{% endif %}</span>
     {%- endfor %}{% endfor %}
   </p>
 {%- endmacro %}

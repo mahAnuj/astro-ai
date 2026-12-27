@@ -1,13 +1,18 @@
 {% extends "base.html" %}
 
-{% block title %}Free Kundli Matching — Ashtakoot Guna Milan Score out of 36{% endblock %}
-{% block meta_description %}Free Kundli Matching for marriage: Ashtakoot Guna Milan across all 8 kootas, scored out of 36, with Manglik and Nadi cancellation checks. No signup.{% endblock %}
+{% block title %}{% if lang == 'hi' %}मुफ्त कुंडली मिलान: अष्टकूट गुण मिलान, 36 में से अंक{% else %}Free Kundli Matching — Ashtakoot Guna Milan Score out of 36{% endif %}{% endblock %}
+{% block meta_description %}{% if lang == 'hi' %}विवाह के लिए मुफ्त कुंडली मिलान: सभी 8 कूटों का अष्टकूट गुण मिलान, 36 में से अंक, मंगल दोष और भकूट के परिहार और नाड़ी दोष की जाँच। साइनअप की ज़रूरत नहीं।{% else %}Free Kundli Matching for marriage: Ashtakoot Guna Milan across all 8 kootas, scored out of 36, with Manglik and Nadi cancellation checks. No signup.{% endif %}{% endblock %}
 
 {% block content %}
 {% set active_page = "matching" %}
-{% set breadcrumbs = [('Home', '/'), ('Kundli Matching', '/matching')] %}
+{% set breadcrumbs = [(t(lang, 'nav_home') if lang == 'hi' else 'Home', '/'), (t(lang, 'matching_title') if lang == 'hi' else 'Kundli Matching', '/matching')] %}
 {% include "_breadcrumb_schema.html" %}
 {% include "_nav.html" %}
+{% if lang == 'hi' %}
+{# The large headings are set for Latin. Devanagari has marks above and below the letters, and at that line height the marks of
+   two lines touch (/kundli has the same rule). #}
+<style>#main-content .font-marcellus { line-height: 1.3; }</style>
+{% endif %}
 
 <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
@@ -26,41 +31,41 @@
 
     {% if collection and collection.charts %}
     <label class="block">
-      <span class="text-sm font-semibold text-bhagya-ink-soft">Pick from saved charts</span>
+      <span class="text-sm font-semibold text-bhagya-ink-soft">{% if lang == 'hi' %}सहेजी हुई कुंडली चुनें{% else %}Pick from saved charts{% endif %}</span>
       <select onchange="autoFillFromSaved(this, '{{ prefix }}')"
               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded bg-white text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none cursor-pointer">
-        <option value="">— Enter manually below —</option>
+        <option value="">{% if lang == 'hi' %}नीचे खुद भरें{% else %}— Enter manually below —{% endif %}</option>
         {% for c in collection.charts %}
         <option value="{{ c.id }}"
                 data-name="{{ c.name }}"
                 data-date="{{ c.birth_date }}"
                 data-time="{{ c.birth_time }}"
                 data-place="{{ c.birth_place }}">
-          {{ c.name if c.name else 'Saved chart' }} &middot; {{ c.birth_date }}{% if c.birth_place %} &middot; {{ c.birth_place.split(',')[0] }}{% endif %}
+          {{ c.name if c.name else ('सहेजी हुई कुंडली' if lang == 'hi' else 'Saved chart') }} &middot; {{ c.birth_date }}{% if c.birth_place %} &middot; {{ c.birth_place.split(',')[0] }}{% endif %}
         </option>
         {% endfor %}
       </select>
     </label>
-    <div class="text-xs text-bhagya-muted -mt-2">or fill in manually:</div>
+    <div class="text-xs text-bhagya-muted -mt-2">{% if lang == 'hi' %}या खुद भरें:{% else %}or fill in manually:{% endif %}</div>
     {% endif %}
 
     <label class="block">
-      <span class="text-sm font-semibold text-bhagya-ink-soft">Name <span class="text-bhagya-muted-2 font-normal">(optional)</span></span>
+      <span class="text-sm font-semibold text-bhagya-ink-soft">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
       <input type="text" name="{{ prefix }}name" maxlength="80" id="{{ prefix }}name" autofocus autocomplete="{{ section }} name"
              class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
     </label>
     <label class="block">
-      <span class="text-sm font-semibold text-bhagya-ink-soft">Birth date</span>
+      <span class="text-sm font-semibold text-bhagya-ink-soft">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
       <input type="date" name="{{ prefix }}birth_date" id="{{ prefix }}birth_date" required autocomplete="{{ section }} bday"
              class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
     </label>
     <label class="block">
-      <span class="text-sm font-semibold text-bhagya-ink-soft">Birth time <span class="text-bhagya-muted-2 font-normal">(24h local)</span></span>
+      <span class="text-sm font-semibold text-bhagya-ink-soft">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}24 घंटे वाला, जन्म स्थान का{% else %}24h local{% endif %})</span></span>
       <input type="time" name="{{ prefix }}birth_time" id="{{ prefix }}birth_time" required
              class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
     </label>
     <label class="block">
-      <span class="text-sm font-semibold text-bhagya-ink-soft">Birth place <span class="text-bhagya-muted-2 font-normal">(city, country)</span></span>
+      <span class="text-sm font-semibold text-bhagya-ink-soft">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
       <input type="text" name="{{ prefix }}birth_place" maxlength="120" id="{{ prefix }}birth_place" required placeholder="{{ placeholder_place }}" autocomplete="{{ section }} address-level2"
              class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
     </label>
@@ -79,7 +84,7 @@
        divider carry the Person A / Person B grouping. #}
     <div class="relative grid md:grid-cols-2 gap-6 md:gap-10">
       <div class="sm:border-2 sm:border-bhagya-line sm:bg-bhagya-cream-2/30 sm:p-5">
-        {{ person_form("g_", "matching_groom", "e.g. Mumbai, India", collection) }}
+        {{ person_form("g_", "matching_groom", "जैसे मुंबई, भारत" if lang == 'hi' else "e.g. Mumbai, India", collection) }}
       </div>
 
       {# Mobile heart divider — visible ONLY on mobile where the cards
@@ -99,7 +104,7 @@
       </div>
 
       <div class="sm:border-2 sm:border-rose-200 sm:bg-rose-50/30 sm:p-5">
-        {{ person_form("b_", "matching_bride", "e.g. Delhi, India",  collection) }}
+        {{ person_form("b_", "matching_bride", "जैसे दिल्ली, भारत" if lang == 'hi' else "e.g. Delhi, India",  collection) }}
       </div>
 
       {# Central heart connector — desktop only. Positioned absolutely at
@@ -119,7 +124,7 @@
     <button type="submit"
             class="hidden md:block mt-6 w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
       <span class="htmx-default">{{ t(lang, 'matching_submit') }} &rarr;</span>
-      <span class="htmx-indicator">Computing&hellip;</span>
+      <span class="htmx-indicator">{% if lang == 'hi' %}गणना हो रही है&hellip;{% else %}Computing&hellip;{% endif %}</span>
     </button>
 
     {# Mobile-sticky submit (Issue #72) — matches form is long (8 fields
@@ -130,7 +135,7 @@
       <button type="submit"
               class="w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
         <span class="htmx-default">{{ t(lang, 'matching_submit') }} &rarr;</span>
-        <span class="htmx-indicator">Computing&hellip;</span>
+        <span class="htmx-indicator">{% if lang == 'hi' %}गणना हो रही है&hellip;{% else %}Computing&hellip;{% endif %}</span>
       </button>
     </div>
   </form>
@@ -159,6 +164,9 @@
     })();
   </script>
 
+  {% if lang == 'hi' %}
+  {% include "hi/_matching_body.html" %}
+  {% else %}
   {# SEO content — indexable explainer for Googlebot + users who scroll
      past the form. Card-styled to match the site design (Tailwind
      Typography plugin is not loaded, so we don't use `prose`). #}
@@ -243,6 +251,7 @@
       </div>
     </div>
   </section>
+  {% endif %}
 
 </main>
 

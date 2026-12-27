@@ -32,6 +32,8 @@ from astro_ai.chart import (
     compute_transit_snapshot,
     local_today,
 )
+from astro_ai.i18n import panchang_name
+from astro_ai.panchang_hi import place_name
 from astro_ai.routes.deps import _lang, _no_cdn_cache, _pretty_date, templates
 from astro_ai.session import load_collection
 
@@ -39,9 +41,10 @@ router = APIRouter()
 
 # Appended to a dated description only when it still fits a ~160-char snippet.
 _DESCRIPTION_TAIL = " Classical Vedic sidereal Lahiri."
+_DESCRIPTION_TAIL_HI = " शास्त्रीय वैदिक निरयण गणना, लाहिरी अयनांश।"
 
 
-def _answer_snippet(p, moon_info, city_display: str, pretty: str) -> dict:
+def _answer_snippet(p, moon_info, city_display: str, pretty: str, lang: str = "en") -> dict:
     """The one-sentence answer under the H1 and the dated page's meta
     description, built ONCE from the values the page renders (#1074).
 
@@ -57,7 +60,11 @@ def _answer_snippet(p, moon_info, city_display: str, pretty: str) -> dict:
     geocodes failed) yields no sentence and a values-free description that
     still names the date. The tithi is the sunrise one -- the page's stated
     convention -- and the Moon is the page's own "Moon Today" value.
+
+    A Hindi reader gets the same values in a Hindi sentence.
     """
+    if lang == "hi":
+        return _answer_snippet_hi(p, moon_info, city_display, pretty)
     if not p:
         return {
             "sentence": None,
@@ -75,6 +82,30 @@ def _answer_snippet(p, moon_info, city_display: str, pretty: str) -> dict:
     description = sentence
     if len(sentence) + len(_DESCRIPTION_TAIL) <= 160:
         description += _DESCRIPTION_TAIL
+    return {"sentence": sentence, "description": description}
+
+
+def _answer_snippet_hi(p, moon_info, city_display: str, pretty: str) -> dict:
+    """`_answer_snippet` in Hindi: the same values, left out in the same cases."""
+    if not p:
+        return {
+            "sentence": None,
+            "description": (
+                f"{city_display} के लिए {pretty} का पंचांग: तिथि, नक्षत्र, राहु काल और चौघड़िया।" + _DESCRIPTION_TAIL_HI),
+        }
+
+    def name(word: str) -> str:
+        return panchang_name(word, "hi")
+
+    parts = [f"सूर्योदय पर {name(p.tithi_paksha)} {name(p.tithi_name)}"]
+    if moon_info and moon_info.get("nakshatra"):
+        parts.append(f"चंद्र {name(moon_info['nakshatra'])} नक्षत्र में")
+    if p.daylight_ordinary:
+        parts += [f"राहु काल {p.rahu_kaal_start:%H:%M}–{p.rahu_kaal_end:%H:%M}"]
+    sentence = f"{city_display} में {name(p.weekday)}, {pretty}: {', '.join(parts)}।"
+    description = sentence
+    if len(sentence) + len(_DESCRIPTION_TAIL_HI) <= 160:
+        description += _DESCRIPTION_TAIL_HI
     return {"sentence": sentence, "description": description}
 
 
@@ -204,7 +235,8 @@ def _render_panchang(request: Request, target_date, city: str = "") -> HTMLRespo
     prev_day = (target_date - timedelta(days=1)).isoformat()
     next_day = (target_date + timedelta(days=1)).isoformat()
     today_pretty = _pretty_date(target_iso, lang)
-    snippet = _answer_snippet(p, moon_info, resolved_city, today_pretty)
+    city_display = place_name(resolved_city, lang)
+    snippet = _answer_snippet(p, moon_info, city_display, today_pretty, lang)
     return templates.TemplateResponse(
         request, "panchang.html",
         {
@@ -212,9 +244,9 @@ def _render_panchang(request: Request, target_date, city: str = "") -> HTMLRespo
             "answer_sentence": snippet["sentence"],
             "dated_description": snippet["description"],
             # "Mumbai" from "Mumbai, India": keeps a dated <title> near 65 chars.
-            "city_short": resolved_city.split(",")[0].strip(),
-            "city": city or resolved_city,
-            "city_display": resolved_city,
+            "city_short": city_display.split(",")[0].strip(),
+            "city": city or city_display,
+            "city_display": city_display,
             "today_date": target_iso,       # the rendered day (used by <time> element)
             "today_pretty": today_pretty,
             "is_today": is_today,
@@ -252,11 +284,14 @@ async def panchang_archive(request: Request, date_str: str, city: str = "") -> H
     window sitemap ensures Google discovers a fresh 3-month archive. Older
     dates still work by direct link — they just don't sit in the sitemap.
     """
+    lang = _lang(request)
     try:
         target = date.fromisoformat(date_str)
     except ValueError:
         return templates.TemplateResponse(
             request, "error.html",
+            {"lang": lang, "title": "तारीख़ सही नहीं है",
+             "message": f"'{date_str}' सही तारीख़ नहीं है। तारीख़ ऐसे लिखें: 2027-01-15। आज का पंचांग /panchang पर है।"} if lang == "hi" else
             {"title": "Bad date", "message": f"'{date_str}' is not a valid YYYY-MM-DD date. Try /panchang for today."},
             status_code=404,
         )
@@ -265,6 +300,8 @@ async def panchang_archive(request: Request, date_str: str, city: str = "") -> H
     if target.year < 1900 or target.year > 2100:
         return _no_cdn_cache(templates.TemplateResponse(
             request, "error.html",
+            {"lang": lang, "title": "इस तारीख़ का पंचांग नहीं है",
+             "message": "पंचांग 1900 से 2100 तक की तारीख़ों के लिए मिलता है।"} if lang == "hi" else
             {"title": "Out-of-range date", "message": "Panchang is available for dates between 1900 and 2100."},
             status_code=400,
         ))

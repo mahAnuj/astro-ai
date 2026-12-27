@@ -2318,7 +2318,7 @@ MUTATIONS = [
 
     ("#397 r2: the scoped sentence never reaches the rendered panel",
      "src/astro_ai/templates/matching_result.html",
-     "{{ _nd.note }}", "{{ '' }}",
+     "{{ match_text(_nd.note, lang) }}", "{{ '' }}",
      "test_the_scoped_sentence_actually_reaches_the_rendered_panel"),
 
     ("#397 r2: the exemption disclosure is suppressed, so \"(shown below)\" points at nothing",

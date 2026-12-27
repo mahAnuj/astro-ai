@@ -107,8 +107,8 @@ def test_the_line_is_labelled_in_both_languages(stellium_page):
     assert "Positions:</span>" in get("en")
     hi = get("hi")
     assert "ग्रह स्थिति:</span>" in hi
-    # Abbreviations stay as the chart prints them -- no invented Hindi codes.
-    assert "data-chart-positions" in hi and "Su&nbsp;21&deg;" in hi
+    # The same first letters the Hindi chart drawing prints (kundli_hi.chart_short), and the same mark for retrograde.
+    assert "data-chart-positions" in hi and "सू&nbsp;21&deg;" in hi and "मं&nbsp;14&deg;&nbsp;व" in hi
 
 
 def test_the_line_is_never_below_the_12px_floor():
