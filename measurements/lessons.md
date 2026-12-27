@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-27T20:32:33Z)
+# Lessons — last 30 days (generated 2026-12-27T23:37:14Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -32,7 +32,7 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - reverted commits on main: 0
 - failed verify-production runs: 7
 - ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 2.1% -> 3.2%; comments per PR 3.61 -> 7.39
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 2.1% -> 3.2%; comments per PR 3.59 -> 7.33
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
@@ -109,7 +109,7 @@ A MISS is the most useful line here: before proposing work of the same kind, say
 
 ## Competitor patterns
 
-- #1920 [open] seo: no public Rashifal / Horoscope 2027 — AstroSage has 'Horoscope 2027' live; per-Moon-sign yearly
 - #1921 [closed] discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 week
+- #1920 [closed] seo: no public Rashifal / Horoscope 2027 — AstroSage has 'Horoscope 2027' live; per-Moon-sign yearly
 - #1639 [closed] seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c
 - #835 [closed] SEO debilitated-sun-career: 480 impressions on 'which sign' questions, 0 clicks — answer-first FAQ +

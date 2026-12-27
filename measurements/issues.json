@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-27T20:24:19Z",
+  "generated_at": "2026-12-27T23:28:26Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 127,
-  "with_ask": 30,
+  "open": 118,
+  "with_ask": 31,
   "by_area": {
-    "UNCLASSIFIED": 41,
-    "OPS": 12,
+    "UNCLASSIFIED": 37,
     "INFRA": 11,
-    "SEO": 10,
     "REDESIGN": 10,
+    "SEO": 9,
+    "OPS": 8,
     "FEATURE": 7,
     "TOKENS": 5,
     "CORPUS": 4,
@@ -31,21 +31,36 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 39,
+    "untyped": 37,
     "enhancement": 26,
-    "bug": 25,
-    "chore": 24,
+    "bug": 22,
+    "chore": 20,
     "correctness": 8,
     "design": 5
   },
   "by_priority": {
-    "unset": 68,
-    "high": 28,
-    "medium": 18,
-    "low": 13
+    "unset": 67,
+    "high": 24,
+    "medium": 16,
+    "low": 11
   },
-  "blocked": 13,
+  "blocked": 10,
   "rows": [
+    {
+      "number": 2302,
+      "title": "detect_stalls: a PR chief ruled on at the same head still counts in OBLIGED_ACTIONS, and a blocked-on-owner ruling is not recognised (#2136, #2109)",
+      "ask": "In obliged_actions() (or where ruled_at_head is computed), drop an obliged PR stall whose PR chief ruled on at the current head, keyed on the same chief_ruled_at_head lookup.",
+      "area": "DETECT_STALLS",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "chief-guidance"
+      ],
+      "created": "2026-12-27T20:28:20Z",
+      "updated": "2026-12-27T20:28:20Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2294,
       "title": "QA follow-up: kalabhairav-jayanti 'fierce form of Shiva' has no knowledge/*.md source (PR #2293)",
@@ -73,21 +88,6 @@
       "labels": [],
       "created": "2026-12-27T02:47:36Z",
       "updated": "2026-12-27T02:47:36Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2270,
-      "title": "detect_stalls: a DRAFT PR whose own comment says 'Superseded by #N' (merged) re-fires draft-never-readied and steward-ineffective forever",
-      "ask": "",
-      "area": "DETECT_STALLS",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "chief-guidance"
-      ],
-      "created": "2026-12-26T15:36:06Z",
-      "updated": "2026-12-26T22:45:22Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -124,23 +124,6 @@
       ],
       "created": "2026-12-26T01:24:47Z",
       "updated": "2026-12-27T03:17:30Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2193,
-      "title": "QA follow-up: minor items from PR #2192",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-12-25T12:05:34Z",
-      "updated": "2026-12-26T02:49:48Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -289,7 +272,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-27T18:11:40Z",
+      "updated": "2026-12-27T23:27:41Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -377,26 +360,6 @@
       "needs_evidence": false
     },
     {
-      "number": 1978,
-      "title": "Rashifal 2027: add per-sign life-area forecasts (career, money, marriage, health, family, luck)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "skill:knowledge-integrator",
-        "qa-pass",
-        "provenance:trusted",
-        "needs-evidence",
-        "qa:in-cycle",
-        "growth"
-      ],
-      "created": "2026-12-19T03:46:20Z",
-      "updated": "2026-12-23T23:43:10Z",
-      "blocked": false,
-      "needs_evidence": true
-    },
-    {
       "number": 1922,
       "title": "seo: gochar-2026 CTR 0.61% -> 0.26% at unchanged position since the #1602 title change (early read, not the #1600 score)",
       "ask": "",
@@ -409,26 +372,6 @@
       ],
       "created": "2026-12-16T09:55:43Z",
       "updated": "2026-12-16T23:07:59Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1920,
-      "title": "seo: no public Rashifal / Horoscope 2027 — AstroSage has 'Horoscope 2027' live; per-Moon-sign yearly forecast from §2A Gochara",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "high",
-      "labels": [
-        "seo",
-        "priority:high",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth"
-      ],
-      "created": "2026-12-16T09:43:07Z",
-      "updated": "2026-12-22T01:59:09Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -482,43 +425,6 @@
       "created": "2026-12-10T09:41:10Z",
       "updated": "2026-12-11T09:09:04Z",
       "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1783,
-      "title": "QA follow-up: minor items from PR #1780",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-09T23:54:11Z",
-      "updated": "2026-12-11T20:23:34Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1781,
-      "title": "[OPS] Claude tokens per merged PR rose 61% in 7d",
-      "ask": "",
-      "area": "OPS",
-      "type": "chore",
-      "priority": "high",
-      "labels": [
-        "priority:high",
-        "needs-human-review",
-        "chore"
-      ],
-      "created": "2026-12-09T23:33:27Z",
-      "updated": "2026-12-12T18:14:59Z",
-      "blocked": true,
       "needs_evidence": false
     },
     {
@@ -627,23 +533,6 @@
       ],
       "created": "2026-11-26T17:29:51Z",
       "updated": "2026-12-26T07:27:54Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 1517,
-      "title": "QA follow-up: qa-on-green per-branch group lets a verify-build event cancel a pending PR-gates dispatch",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa"
-      ],
-      "created": "2026-11-26T17:29:43Z",
-      "updated": "2026-11-26T17:29:58Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -760,7 +649,7 @@
         "chore"
       ],
       "created": "2026-11-21T16:27:59Z",
-      "updated": "2026-12-27T02:48:27Z",
+      "updated": "2026-12-27T20:24:26Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -905,22 +794,6 @@
       "updated": "2026-12-20T19:27:36Z",
       "blocked": false,
       "needs_evidence": true
-    },
-    {
-      "number": 1219,
-      "title": "[OPS] 8 issues still open after a merged PR claimed them",
-      "ask": "",
-      "area": "OPS",
-      "type": "chore",
-      "priority": "medium",
-      "labels": [
-        "priority:medium",
-        "chore"
-      ],
-      "created": "2026-11-18T12:29:33Z",
-      "updated": "2026-11-18T18:04:34Z",
-      "blocked": false,
-      "needs_evidence": false
     },
     {
       "number": 1207,
@@ -1126,26 +999,6 @@
       "needs_evidence": false
     },
     {
-      "number": 925,
-      "title": "[OPS] Peak day used 83% of the Groq daily budget",
-      "ask": "",
-      "area": "OPS",
-      "type": "chore",
-      "priority": "high",
-      "labels": [
-        "priority:high",
-        "needs-human-review",
-        "chore",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-11-12T03:59:29Z",
-      "updated": "2026-12-19T02:18:38Z",
-      "blocked": true,
-      "needs_evidence": false
-    },
-    {
       "number": 918,
       "title": "qa-on-green loses a PR's only QA edge when gates complete in a burst: 3 PRs (#892, #899, #900) cancelled in the pending slot, no marker written, nothing retries",
       "ask": "",
@@ -1339,23 +1192,6 @@
       "created": "2026-11-04T00:07:00Z",
       "updated": "2026-11-10T08:54:26Z",
       "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 697,
-      "title": "[OPS] Build lane idle 89% of the last 7d",
-      "ask": "",
-      "area": "OPS",
-      "type": "chore",
-      "priority": "high",
-      "labels": [
-        "priority:high",
-        "needs-human-review",
-        "chore"
-      ],
-      "created": "2026-11-03T20:55:15Z",
-      "updated": "2026-12-11T02:22:40Z",
-      "blocked": true,
       "needs_evidence": false
     },
     {
@@ -2186,9 +2022,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-27T20:24:19Z",
+    "generated_at": "2026-12-27T23:28:26Z",
     "window_days": 28,
-    "open_now": 127,
+    "open_now": 118,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2568,16 +2404,16 @@
       },
       {
         "date": "2026-12-27",
-        "opened": 3,
-        "closed": 8,
-        "net": -5,
-        "open_end": 127,
+        "opened": 4,
+        "closed": 18,
+        "net": -14,
+        "open_end": 118,
         "opened_by": {
-          "loop": 3
+          "loop": 4
         },
         "closed_by": {
           "close-on-evidence": 2,
-          "prioritise": 6
+          "prioritise": 16
         }
       }
     ],
@@ -2679,6 +2515,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 697,
+        "closed_at": "2026-12-27T21:23:05Z",
+        "closer": "prioritise"
+      },
+      {
         "number": 698,
         "closed_at": "2026-12-24T10:35:15Z",
         "closer": "close-on-evidence"
@@ -2697,6 +2538,11 @@
         "number": 821,
         "closed_at": "2026-12-24T17:41:06Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 925,
+        "closed_at": "2026-12-27T21:23:06Z",
+        "closer": "prioritise"
       },
       {
         "number": 931,
@@ -2742,6 +2588,11 @@
         "number": 1163,
         "closed_at": "2026-12-08T15:45:21Z",
         "closer": "owner"
+      },
+      {
+        "number": 1219,
+        "closed_at": "2026-12-27T21:23:09Z",
+        "closer": "prioritise"
       },
       {
         "number": 1237,
@@ -2856,6 +2707,11 @@
       {
         "number": 1490,
         "closed_at": "2026-12-27T07:29:02Z",
+        "closer": "prioritise"
+      },
+      {
+        "number": 1517,
+        "closed_at": "2026-12-27T21:23:00Z",
         "closer": "prioritise"
       },
       {
@@ -3089,6 +2945,16 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1781,
+        "closed_at": "2026-12-27T21:23:08Z",
+        "closer": "prioritise"
+      },
+      {
+        "number": 1783,
+        "closed_at": "2026-12-27T21:22:58Z",
+        "closer": "prioritise"
+      },
+      {
         "number": 1790,
         "closed_at": "2026-12-10T22:30:13Z",
         "closer": "other"
@@ -3239,6 +3105,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 1920,
+        "closed_at": "2026-12-27T21:23:02Z",
+        "closer": "prioritise"
+      },
+      {
         "number": 1921,
         "closed_at": "2026-12-18T12:46:21Z",
         "closer": "close-on-evidence"
@@ -3282,6 +3153,11 @@
         "number": 1974,
         "closed_at": "2026-12-19T06:39:09Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 1978,
+        "closed_at": "2026-12-27T21:23:03Z",
+        "closer": "prioritise"
       },
       {
         "number": 1983,
@@ -3569,6 +3445,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2193,
+        "closed_at": "2026-12-27T21:22:56Z",
+        "closer": "prioritise"
+      },
+      {
         "number": 2194,
         "closed_at": "2026-12-25T13:52:24Z",
         "closer": "close-on-evidence"
@@ -3684,6 +3565,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2270,
+        "closed_at": "2026-12-27T21:23:14Z",
+        "closer": "prioritise"
+      },
+      {
         "number": 2277,
         "closed_at": "2026-12-27T10:45:31Z",
         "closer": "close-on-evidence"
@@ -3694,12 +3580,12 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 10,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 116,
+          "merged": 117,
           "median_h": 0.8,
           "p90_h": 2.9,
           "max_h": 23.2,
@@ -3813,7 +3699,7 @@
           ]
         },
         "28d": {
-          "merged": 259,
+          "merged": 260,
           "median_h": 0.8,
           "p90_h": 4.0,
           "max_h": 160.3,
@@ -4092,22 +3978,22 @@
         },
         {
           "date": "2026-12-27",
-          "merged": 7,
-          "median_h": 0.4,
-          "max_h": 0.8
+          "merged": 8,
+          "median_h": 0.5,
+          "max_h": 1.0
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 173.0,
+          "age_h": 176.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "173.0h waiting for gates to start",
+            "reason": "176.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 173.0
+              "no_gates": 176.0
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4116,29 +4002,29 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 108.7,
+          "age_h": 111.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 92.7,
+          "age_h": 95.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 55.3,
+          "age_h": 58.4,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2301,
-          "title": "partial/2048 gita jayanti",
-          "age_h": 0.0,
-          "waiting_on": "gates / QA",
+          "number": 2305,
+          "title": "Dattatreya Jayanti 2027: /learn page, final slice (#2048)",
+          "age_h": 0.2,
+          "waiting_on": "merge",
           "why": null
         }
       ]
