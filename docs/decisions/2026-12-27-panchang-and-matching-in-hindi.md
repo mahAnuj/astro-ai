@@ -21,6 +21,10 @@ sign-in box promises unlimited saved charts. The answer: "Do all three".
   tokens, and no cached reading is lost.
 - **A matching reading** is shown without markdown marks in both languages (`parse_natal_reading`, as `/kundli` does since #2280).
 
+- **The written reading's terms** (a second PR the same day): on the live page the model had left "Bhakoot dosha", "Nadi dosha" and
+  "Manglik" in English letters inside a Hindi reading. `matching_hi.reading_text` puts a fixed list of terms into Hindi when the
+  reading is shown, so cached readings are covered too. Words that are also people's names (Guna, Tara) are not on the list.
+
 A matching note is built from sentences. `matching_hi.match_text` replaces it sentence by sentence, and if one is not known the whole
 note stays in English: half a note would hide what the other half says. A test runs every note the rules can write.
 

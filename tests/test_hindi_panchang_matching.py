@@ -235,6 +235,19 @@ def test_a_hindi_reading_shows_no_marks_and_links_the_article_in_hindi(client, s
     assert ">मिलान का फल</h2>" in plain and ">Reading</h2>" not in plain
 
 
+def test_the_terms_the_model_leaves_in_english_are_shown_in_hindi(client, stub_llm):
+    """The line is the one the live page showed on 2026-12-27. The names typed and the article's address stay as they are."""
+    reading = ("## वैवाहिक आधार\n" + "Tara और Guna का रिश्ता धैर्य से बढ़ता है। " * 30
+               + "यहाँ पर Bhakoot dosha का ध्यान रखें। Nadi dosha है। Manglik के कारण कोई समस्या नहीं है।"
+               + "\nLearn more about Mangal Dosha → /learn/manglik-dosh/")
+    main = _main(_match(client, stub_llm, "1990-01-07", "hi", reading))
+    for said in ("यहाँ पर भकूट दोष का ध्यान रखें। नाड़ी दोष है। मांगलिक के कारण", "Tara और Guna का रिश्ता", 'href="/learn/manglik-dosh/"',
+                 "विस्तार से पढ़ें: <a"):
+        assert said in main, said
+    english = _main(_match(client, stub_llm, "1990-01-07", "en", "## Foundation\n" + "Bhakoot dosha is present here. " * 30))
+    assert "Bhakoot dosha is present here." in english and "भकूट दोष is" not in english
+
+
 def test_a_place_that_is_not_found_is_said_in_hindi(client, monkeypatch):
     from astro_ai.routes import matching as route
 
@@ -299,6 +312,14 @@ def test_a_hindi_note_keeps_what_the_page_says_about_its_own_rules():
                 seen.add(en)
                 assert hi in matching_hi.match_text(note, "hi"), (en, note)
     assert seen == set(kept)
+
+
+def test_a_reading_keeps_every_word_that_is_not_a_term():
+    show = matching_hi.reading_text
+    assert show("Nadia, Koota-like, /learn/kundali-matching-ashtakoot/ और /learn/manglik-dosh/", "hi") == (
+        "Nadia, Koota-like, /learn/kundali-matching-ashtakoot/ और /learn/manglik-dosh/")
+    assert show("Bhakoot Dosh, sade sati, Mangal Dosha, Kundli, Manglikता", "hi") == "भकूट दोष, साढ़े साती, मंगल दोष, कुंडली, मांगलिकता"
+    assert show("Bhakoot dosha", "en") == "Bhakoot dosha"
 
 
 def test_a_note_with_one_unknown_sentence_stays_whole_in_english():

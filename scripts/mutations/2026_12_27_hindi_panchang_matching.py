@@ -63,4 +63,9 @@ MUTATIONS = [
      "test_the_english_kundli_example_has_the_sun_where_it_says"),
     ("English sign-in box: unlimited charts again", _T + "base.html", "Save up to 10 charts", "Save unlimited charts",
      "test_the_english_sign_in_box_promises_only_the_charts_an_account_holds"),
+    ("Hindi matching: the reading's terms stay in English letters", "src/astro_ai/routes/matching.py",
+     "reading_text(title, lang), reading_text(body, lang))", "title, body)",
+     "test_the_terms_the_model_leaves_in_english_are_shown_in_hindi"),
+    ("Hindi matching: a term is replaced inside a longer word or an address", "src/astro_ai/matching_hi.py",
+     'r"(?![A-Za-z0-9/-])", re.I)', 'r"", re.I)', "test_a_reading_keeps_every_word_that_is_not_a_term"),
 ]
