@@ -1429,6 +1429,17 @@ _DECLARED: tuple[Festival, ...] = (
     # the two names. The 2026 Purnima is a kshaya tithi (2026-12-23 10:47 to
     # 2026-12-24 06:58 IST, so no sunrise falls inside it): sunrise cannot place it,
     # the day is fixed by pradosh on 2026-12-23. Dates typed from that reading.
+    # re-read 2026-12-27 (#2048 slice 41): the 2027 date is confirmed by this site's own Swiss Ephemeris
+    # (chart._tithi_at, Lahiri, IST, New Delhi): Chaturdashi ends and Purnima begins about 23:55 on Sun
+    # 2027-12-12, Purnima ends about 21:39 on Mon 2027-12-13. Sunrises on the 12th / 13th / 14th
+    # (07:03:44 / 07:04:24 / 07:05:02) give Chaturdashi / Purnima / Pratipada, so Purnima is running at
+    # sunrise on the 13th only; it is also running at that day's midday and sunset (17:25), and at neither
+    # on the 12th or the 14th, so a sunrise, midday or sunset test each picks the 13th. Unlike 2026 it is
+    # NOT a kshaya tithi, so the pradosh reasoning above is 2026-only. No Adhika month in 2027
+    # (tests/festival_dates_expected.json adhik_maas 2027 is []). Drik was NOT re-read as a primary page on
+    # 2026-12-27 (a fetch returned 404); the reading is the one recorded 2026-11-21. The row is UNCHANGED:
+    # its `significance` is 2026-specific prose and its `pradosh` window label has 0 hits in knowledge/*.md; both are
+    # recorded as deferred options, not edited.
     Festival(
         slug="dattatreya-jayanti",
         name_en="Dattatreya Jayanti (Margashirsha Purnima)",

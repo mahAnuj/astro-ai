@@ -3794,7 +3794,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/gita-jayanti-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("vivah-panchami-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027"),
+        related=("vivah-panchami-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027", "dattatreya-jayanti-2027"),
         faqs=(
             {
                 "q": "When is Gita Jayanti in 2027?",
@@ -3811,6 +3811,38 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It gives no clock time, no time window for any rite and no custom of the day, because this site holds no source for how Gita Jayanti is kept. The date is Drik Panchang's for New Delhi, and the Ekadashi start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="dattatreya-jayanti-2027",
+        title="Dattatreya Jayanti 2027: Date and Which Day It Is",
+        summary="Dattatreya Jayanti 2027 is on Monday, 13 December 2027 (Drik Panchang, New Delhi), Margashirsha Purnima. This page states the date, how it is reckoned and which day the Purnima belongs to, with no clock time, no window for any rite and no custom.",
+        seo_title="Dattatreya Jayanti 2027: Date, 13 December",
+        seo_description="Dattatreya Jayanti 2027 is on Monday, 13 December (Drik Panchang, New Delhi), Margashirsha Purnima. How the date is reckoned, and which day it is.",
+        category="Life Questions",
+        hero_image="/static/learn/dattatreya-jayanti-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("gita-jayanti-2027", "kartika-purnima-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Dattatreya Jayanti in 2027?",
+                "a": "Dattatreya Jayanti 2027 is on Monday, 13 December 2027, as listed by Drik Panchang for New Delhi (recorded 2026-11-21). Drik Panchang prints the day against Margashirsha Purnima, the full moon.",
+            },
+            {
+                "q": "Is the day Sunday or Monday?",
+                "a": "Monday. Sunday's sunrise falls in Chaturdashi, the tithi before the Purnima. By this site's ephemeris the Purnima begins late on Sunday night, before Monday's sunrise, and ends on Monday evening, after sunset (computed here with the Swiss Ephemeris, not taken from Drik Panchang). It is running at Monday's sunrise; this page does not say which reckoning a given almanac follows.",
+            },
+            {
+                "q": "What is the tithi at Tuesday's sunrise?",
+                "a": "Pratipada of the waning fortnight. By this site's ephemeris the Purnima is over before that sunrise; this page states the tithi and passes no judgement on it.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite and no custom of the day, because this site holds no source for how Dattatreya Jayanti is kept, so for its customs ask your family or your priest. The date is Drik Panchang's for New Delhi, and the Purnima start and end are this site's own computation, given in words.",
             },
         ),
         llm_summary="",

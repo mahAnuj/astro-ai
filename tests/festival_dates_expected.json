@@ -336,7 +336,7 @@
       "rule": "Margashirsha Purnima",
       "observance_window": "pradosh, Purnima prevailing",
       "tithi_based": true,
-      "note": "One row for two names. 2026 Purnima is a kshaya tithi (2026-12-23 10:47 to 2026-12-24 06:58 IST, no sunrise inside), so the day is fixed by pradosh on 12-23.",
+      "note": "One row for two names. 2026 Purnima is a kshaya tithi (2026-12-23 10:47 to 2026-12-24 06:58 IST, no sunrise inside), so the day is fixed by pradosh on 12-23. Re-read 2026-12-27 (#2048 slice 41): by this site's Swiss Ephemeris (Lahiri, IST, New Delhi) the 2027 Purnima runs from about 23:55 on 2027-12-12 to about 21:39 on 2027-12-13; sunrises on the 12th / 13th / 14th give Chaturdashi / Purnima / Pratipada, so Purnima is running at sunrise on the 13th only (and at that day's midday and sunset); it is not a kshaya tithi in 2027. No Adhika month in 2027. Drik was not re-read as a primary page on 2026-12-27 (a fetch returned 404); the recorded reading is 2026-11-21.",
       "dates": {"2026": "2026-12-23", "2027": "2027-12-13", "2028": "2028-12-01"}
     }
   },

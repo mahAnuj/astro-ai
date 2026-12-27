@@ -18,12 +18,12 @@ _REUSE = "test_gj27_the_registry_article_reuses_no_sentence_of_the_festival_row"
 
 _DATES = 'dates={2026: "2026-12-20", 2027: "2027-12-09", 2028: "2028-11-27"},\n        rule="Margashirsha Shukla Ekadashi",\n        observance_window="sunrise",'
 _VP_REL = 'related=("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "vivah-muhurat-2027", "gita-jayanti-2027"),'
-_RELATED = 'related=("vivah-panchami-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027"),'
+_RELATED = 'related=("vivah-panchami-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027", "dattatreya-jayanti-2027"),'
 _SUMMARY = "Gita Jayanti 2027 is on Thursday, 9 December 2027 (Drik Panchang, New Delhi), Margashirsha Shukla Ekadashi."
 _FAQ2 = "It is running at Thursday's sunrise; this page does not say which reckoning a given almanac follows."
 _WINDOW = "Dashami, the tithi before the Ekadashi. By this site's ephemeris the Ekadashi begins in the early hours of Thursday, before sunrise, and ends"
 _WED = "Wednesday's sunrise falls in Dashami, the tithi before the Ekadashi."
-_FAQ3 = "this page states the tithi and passes no judgement on it."
+_FAQ3 = "the Ekadashi is over before that sunrise; this page states the tithi and passes no judgement on it."
 _TPL = "src/astro_ai/templates/learn/gita-jayanti-2027.html"
 _HERO = "src/astro_ai/static/learn/gita-jayanti-2027/hero.svg"
 _WIN = "test_gj27_the_window_words_are_the_ephemeris"
@@ -49,7 +49,7 @@ MUTATIONS = [
     ("#2048 s40: vivah-panchami-2027 drops the inbound edge to gita-jayanti-2027",
      _LEARN, _VP_REL, 'related=("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "vivah-muhurat-2027"),', _EDGE),
     ("#2048 s40: gita-jayanti-2027 Article swaps a related card",
-     _LEARN, _RELATED, 'related=("vivah-panchami-2027", "devuthani-ekadashi-2027", "diwali-muhurat-2026"),', _HYG),
+     _LEARN, _RELATED, 'related=("vivah-panchami-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027", "diwali-muhurat-2026"),', _HYG),
     ("#2048 s40: gita-jayanti-2027 summary names Wednesday",
      _LEARN, _SUMMARY,
      "Gita Jayanti 2027 is on Wednesday, 8 December 2027 (Drik Panchang, New Delhi), Margashirsha Shukla Ekadashi.", _HYG),
@@ -64,7 +64,7 @@ MUTATIONS = [
     ("#2048 s40: gita-jayanti-2027 FAQ puts Dwadashi at Wednesday's sunrise",
      _LEARN, _WED, "Wednesday's sunrise falls in Dwadashi, the tithi after the Ekadashi.", _FAQS),
     ("#2048 s40: gita-jayanti-2027 FAQ judges the Friday sunrise tithi",
-     _LEARN, _FAQ3, "this page states the tithi and calls it the day to break the fast.", _FAQS),
+     _LEARN, _FAQ3, "the Ekadashi is over before that sunrise; this page states the tithi and calls it the day to break the fast.", _FAQS),
     ("#2048 s40: gita-jayanti-2027 FAQ reuses the festival row's note sentence",
      _LEARN, _FAQ4, _FAQ4 + " The 11th tithi of the waxing fortnight, as Drik Panchang (New Delhi) prints the day.", _REUSE),
     ("#2048 s40: gita-jayanti-2027 page prints a clock time for the Ekadashi start",

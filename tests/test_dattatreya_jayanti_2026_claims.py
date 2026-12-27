@@ -383,7 +383,8 @@ def test_dj_registry_entry_hygiene_and_the_registry_copy_is_not_reused():
     assert 'getattr(art, "llm_summary", "")' in Path(chart.__file__).read_text(encoding="utf-8")
     from astro_ai.learn_registry import ARTICLES
 
-    assert [x.slug for x in ARTICLES if x.slug.startswith("dattatreya-jayanti")] == [SLUG]
+    # Exactly the 2027 page (slice 41) and this one: no other spelling of the slug.
+    assert [x.slug for x in ARTICLES if x.slug.startswith("dattatreya-jayanti")] == ["dattatreya-jayanti-2027", SLUG]
 
 
 def test_dj_rendering_the_page_makes_no_llm_or_storage_call(client, monkeypatch):
@@ -425,7 +426,10 @@ def test_dj_the_festivals_card_links_here_even_after_the_date_and_the_hero_is_fi
     from astro_ai.routes import festivals as festivals_route
 
     row = next(f for f in FESTIVALS if f.slug == "dattatreya-jayanti")
-    assert learn_article_for(row).slug == SLUG
+    # #2048 slice 41 added dattatreya-jayanti-2027: `learn_article_for(row)` with no date returns the FIRST prefix match, now
+    # the 2027 page, so this page is the one the helper returns for the date the card prints, 2026-12-23.
+    assert learn_article_for(row, date(2026, 12, 23)).slug == SLUG
+    assert learn_article_for(row, date(2027, 12, 13)).slug == "dattatreya-jayanti-2027"
     for other in ("gita-jayanti", "vivah-panchami", "kalabhairav-jayanti", "kartika-purnima"):
         fest = next(f for f in FESTIVALS if f.slug == other)
         found = learn_article_for(fest)
@@ -434,14 +438,13 @@ def test_dj_the_festivals_card_links_here_even_after_the_date_and_the_hero_is_fi
     r = client.get("/festivals")
     assert r.status_code == 200 and f"/learn/{SLUG}/" in r.text
     assert "23 December 2026" in r.text  # the printed date (#2142)
-    # A SHADOW, recorded and pinned (docs/decisions/2026-12-14-1749-dattatreya-jayanti-2026.md): `learn_article_for`
-    # matches by slug prefix only, so once 2026-12-23 has passed the card carries the 2027 date (a year-blind
-    # shadow) and still links THIS page, which carries 2026 only. A change to the shadow is a red test.
+    # The old year-blind shadow (docs/decisions/2026-12-14-1749-dattatreya-jayanti-2026.md) was fixed by #2123 (pinned below).
     assert row.dates[2027] == "2027-12-13"
     monkeypatch.setattr(festivals_route, "reading_today", lambda: date(2027, 12, 1))
     r = client.get("/festivals")
     # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
-    # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    # link to this one-year page (it used to link it: a year-blind prefix shadow, once pinned here). Nothing else on the card changed.
+    # #2048 slice 41: the card now links dattatreya-jayanti-2027, pinned in tests/test_dattatreya_jayanti_2027_claims.py.
     assert r.status_code == 200 and f"/learn/{SLUG}/" not in r.text
     assert "13 December 2027" in r.text  # #2142: the card prints the 2027 date; an empty page has no link either
     # The hero: abstract only, fourteen plain dots and a fifteenth, larger.
