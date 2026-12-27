@@ -37,26 +37,29 @@ def load(path: Path) -> list[tuple]:
     return list(module.MUTATIONS)
 
 
-def test_id(root: Path, test: str) -> str | None:
-    """`tests/test_x.py::test_name` for a row's test. None: no such test, or more than one."""
+def test_ids(root: Path, test: str) -> list[str]:
+    """`tests/test_x.py::test_name` for every file that defines a row's test; empty: none does.
+
+    A name defined in several files (the per-festival `test_the_row_carries_the_exact_new_english_copy`
+    family: 6 files) selects all of them, as `mutate_behaviour_suite.py` does (#2173). It used to be
+    refused as NOT RUN, so 8 of 16 rows of one festival file could never be proved here (#2277)."""
     name = test.split("[", 1)[0]
-    files = [p for p in sorted((root / "tests").rglob("test_*.py"))
-             if re.search(rf"^\s*(?:async )?def {re.escape(name)}\(", p.read_text(errors="replace"), re.M)]
-    return f"{files[0].relative_to(root)}::{name}" if len(files) == 1 else None
+    return [f"{p.relative_to(root)}::{name}" for p in sorted((root / "tests").rglob("test_*.py"))
+            if re.search(rf"^\s*(?:async )?def {re.escape(name)}\(", p.read_text(errors="replace"), re.M)]
 
 
-def passes(root: Path, node: str) -> bool | None:
+def passes(root: Path, nodes: list[str]) -> bool | None:
     """True or False, or None when pytest did not run the test at all."""
-    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", node],
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *nodes],
                        cwd=root, capture_output=True, text=True, timeout=TIMEOUT_S)
     return {0: True, 1: False}.get(r.returncode)
 
 
 def prove(root: Path, row: tuple) -> str:
     _label, rel, old, new, test = row
-    node = test_id(root, test)
-    if node is None:
-        return f"NOT RUN: {test} is not one test in tests/"
+    node = test_ids(root, test)
+    if not node:
+        return f"NOT RUN: {test} is not a test in tests/"
     if passes(root, node) is not True:
         return f"NOT RUN: {test} does not pass on the code as it is"
     with tempfile.TemporaryDirectory(prefix="prove-rows-") as tmp:
