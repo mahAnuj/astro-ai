@@ -20,9 +20,9 @@ _NOTE_HI = 'note_hi="भैरव का दिन माना जाता ह
 _SIG_HEAD = '"Kalabhairav Jayanti is observed as the day of Bhairava, a fierce form of Shiva. "'
 _OBS = 'observance="We cite no source for how this day is observed, so this card does not say.",\n    ),\n    # verified 2026-11-21 · Drik Panchang, New Delhi — year page and monthly page\n    # agree on all three dates (Margashirsha Shukla Panchami)'
 _NAME_HI = 'name_en="Kalabhairav Jayanti",\n        name_hi="कालभैरव जयन्ती",'
-_RELATED = 'related=("kartika-purnima-2027", "tulsi-vivah-2027", "vivah-muhurat-2027"),'
+_RELATED = 'related=("kartika-purnima-2027", "tulsi-vivah-2027", "vivah-muhurat-2027", "vivah-panchami-2027"),'
 _SUMMARY = "Kalabhairav Jayanti 2027 is on Saturday, 20 November 2027 (Drik Panchang, New Delhi), Margashirsha Krishna Ashtami."
-_FAQ2 = "this page does not say which reckoning a given almanac follows."
+_FAQ2 = "may list Sunday; this page does not say which reckoning a given almanac follows."
 
 MUTATIONS = [
     ("#2048 s38: kalabhairav-jayanti note_en restores the pre-fix night-worship copy",
@@ -47,10 +47,10 @@ MUTATIONS = [
      _REG, _NAME_HI,
      'name_en="Kalabhairav Jayanti",\n        name_hi="भैरव जयन्ती",', _FROZEN),
     ("#2048 s38: kalabhairav-jayanti-2027 Article drops the kartika-purnima related card",
-     _LEARN, _RELATED, 'related=("tulsi-vivah-2027", "vivah-muhurat-2027"),', _HYG),
+     _LEARN, _RELATED, 'related=("tulsi-vivah-2027", "vivah-muhurat-2027", "vivah-panchami-2027"),', _HYG),
     ("#2048 s38: kalabhairav-jayanti-2027 summary names Sunday",
      _LEARN, _SUMMARY,
      "Kalabhairav Jayanti 2027 is on Sunday, 21 November 2027 (Drik Panchang, New Delhi), Margashirsha Krishna Ashtami.", _HYG),
     ("#2048 s38: kalabhairav-jayanti-2027 FAQ claims which reckoning a temple follows",
-     _LEARN, _FAQ2, "this page says a temple at Ujjain follows the sunrise tithi.", _FAQS),
+     _LEARN, _FAQ2, "may list Sunday; this page says a temple at Ujjain follows the sunrise tithi.", _FAQS),
 ]

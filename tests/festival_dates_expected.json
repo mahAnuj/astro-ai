@@ -320,6 +320,7 @@
       "rule": "Margashirsha Shukla Panchami",
       "observance_window": "madhyahna",
       "tithi_based": true,
+      "note": "Drik prints the date on which Panchami is running at midday (recorded 2026-11-21). Re-read 2026-12-27 (#2048 slice 39): this site's Swiss Ephemeris (Lahiri, IST) gives Panchami from about 13:45 on 2027-12-02 to about 16:14 on 2027-12-03, so Panchami is running at sunrise and at midday on the 3rd only; on the 2nd it begins after midday. No Adhika month in 2027. Drik was not re-read as a primary page on 2026-12-27.",
       "dates": {"2026": "2026-12-14", "2027": "2027-12-03", "2028": "2028-11-21"}
     },
     "gita-jayanti": {
