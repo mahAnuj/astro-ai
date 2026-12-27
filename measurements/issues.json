@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-27T16:19:49Z",
+  "generated_at": "2026-12-27T17:48:58Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 128,
+  "open": 127,
   "with_ask": 30,
   "by_area": {
     "UNCLASSIFIED": 41,
@@ -15,7 +15,6 @@
     "CORPUS": 4,
     "AGENT-MERGE": 3,
     "RETRIEVAL": 3,
-    "DETECT_STALLS": 2,
     "PRIVACY": 2,
     "SECURITY": 2,
     "MATCHING": 2,
@@ -23,6 +22,7 @@
     "NUMEROLOGY": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "DETECT_STALLS": 1,
     "ANALYTICS": 1,
     "UI": 1,
     "ASK": 1,
@@ -31,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 40,
+    "untyped": 39,
     "enhancement": 26,
     "bug": 25,
     "chore": 24,
@@ -39,30 +39,13 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 69,
+    "unset": 68,
     "high": 28,
     "medium": 18,
     "low": 13
   },
   "blocked": 13,
   "rows": [
-    {
-      "number": 2296,
-      "title": "detect_stalls: steward-ineffective re-wakes chief on a PR chief already ruled on at the same head",
-      "ask": "",
-      "area": "DETECT_STALLS",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:independent"
-      ],
-      "created": "2026-12-27T15:57:09Z",
-      "updated": "2026-12-27T16:07:30Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
     {
       "number": 2294,
       "title": "QA follow-up: kalabhairav-jayanti 'fierce form of Shiva' has no knowledge/*.md source (PR #2293)",
@@ -306,7 +289,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-27T15:05:44Z",
+      "updated": "2026-12-27T17:48:17Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2203,9 +2186,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-27T16:19:49Z",
+    "generated_at": "2026-12-27T17:48:58Z",
     "window_days": 28,
-    "open_now": 128,
+    "open_now": 127,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2586,14 +2569,14 @@
       {
         "date": "2026-12-27",
         "opened": 3,
-        "closed": 7,
-        "net": -4,
-        "open_end": 128,
+        "closed": 8,
+        "net": -5,
+        "open_end": 127,
         "opened_by": {
           "loop": 3
         },
         "closed_by": {
-          "close-on-evidence": 1,
+          "close-on-evidence": 2,
           "prioritise": 6
         }
       }
@@ -3704,9 +3687,14 @@
         "number": 2277,
         "closed_at": "2026-12-27T10:45:31Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2296,
+        "closed_at": "2026-12-27T16:35:08Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -3825,7 +3813,7 @@
           ]
         },
         "28d": {
-          "merged": 259,
+          "merged": 260,
           "median_h": 0.8,
           "p90_h": 4.0,
           "max_h": 160.3,
@@ -4104,7 +4092,7 @@
         },
         {
           "date": "2026-12-27",
-          "merged": 5,
+          "merged": 6,
           "median_h": 0.4,
           "max_h": 0.8
         }
@@ -4113,13 +4101,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 168.9,
+          "age_h": 170.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "168.9h waiting for gates to start",
+            "reason": "170.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 168.9
+              "no_gates": 170.4
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4128,28 +4116,28 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 104.6,
+          "age_h": 106.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 88.6,
+          "age_h": 90.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 51.3,
+          "age_h": 52.8,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2297,
-          "title": "detect_stalls: a chief ruling at the PR's current head stops re-waking chief (#2296)",
-          "age_h": 0.2,
+          "number": 2299,
+          "title": "Vivah Panchami 2027: /learn page, slice 39 (#2048)",
+          "age_h": 0.1,
           "waiting_on": "merge",
           "why": null
         }

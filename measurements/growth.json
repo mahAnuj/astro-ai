@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-27T16:20:29Z",
+ "generated_at": "2026-12-27T17:49:38Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-27",
  "today": {
-  "growth": 6,
+  "growth": 7,
   "other": 5,
   "exempt": 0,
-  "share": 0.545
+  "share": 0.583
  },
  "this_week": {
-  "growth": 67,
+  "growth": 68,
   "other": 46,
   "exempt": 0,
-  "share": 0.593
+  "share": 0.596
  },
  "this_month": {
-  "growth": 139,
+  "growth": 140,
   "other": 172,
   "exempt": 19,
-  "share": 0.447
+  "share": 0.449
  },
  "must_pick_growth": true,
  "days": [
@@ -116,24 +116,40 @@
   },
   {
    "date": "2026-12-27",
-   "growth": 6,
+   "growth": 7,
    "other": 5,
    "exempt": 0,
-   "share": 0.545
+   "share": 0.583
   }
  ],
  "cycles": [
+  {
+   "run": 52143679975,
+   "started": "2026-12-27T17:16:43Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2299,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 2,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 52133895988,
    "started": "2026-12-27T15:58:05Z",
    "issue": 2296,
    "title": "detect_stalls: steward-ineffective re-wakes chief on a PR chief already ruled on at the same head",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2297,
-   "agents": {
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 52120907684,
@@ -617,21 +633,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 51821335767,
-   "started": "2026-12-25T17:23:13Z",
-   "issue": 2214,
-   "title": "Slice of #267: marriage-mahadasha-timing ranks for 'which mahadasha is best for marriage' with no answer-first block",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2215,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -1026,22 +1027,22 @@
   "ga4_engaged_sessions_28d": 477,
   "ga4_organic_sessions_28d": 778,
   "objective_top5": 0,
-  "growth_share_today": 0.545,
-  "growth_share_week": 0.593,
-  "growth_share_month": 0.447
+  "growth_share_today": 0.583,
+  "growth_share_week": 0.596,
+  "growth_share_month": 0.449
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-27",
-   "progress": 0.908,
-   "detail": "6 of 11 cycles on growth, target 60%",
+   "progress": 0.972,
+   "detail": "7 of 12 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W52",
-   "progress": 0.787,
+   "progress": 0.792,
    "detail": "5 goals, 5 measurable",
    "goals": [
     {
@@ -1052,8 +1053,8 @@
      "baseline": 0.495,
      "target": 0.6,
      "issues": [],
-     "current": 0.593,
-     "progress": 0.933,
+     "current": 0.596,
+     "progress": 0.962,
      "basis": "growth_share_week"
     },
     {
