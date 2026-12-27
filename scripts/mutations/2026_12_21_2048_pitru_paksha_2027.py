@@ -295,7 +295,7 @@ MUTATIONS = [
     ("#2048 pitru-paksha-2027: the registry entry's FAQ 1 pastes the registry's tarpan copy", _R, _FAQ1_A,
          _FAQ1_A + " Tarpan with water, black sesame and kusha grass is offered facing south.", _FAQ),
     ("#2048 pitru-paksha-2027: the registry entry's FAQ 2 moves the start to Thursday morning", _R,
-         "begins in the early hours of Thursday, before sunrise, and ends", "begins on Thursday morning, after sunrise, and ends", _WIN),
+         "Pratipada begins in the early hours of Thursday, before sunrise, and ends", "Pratipada begins on Thursday morning, after sunrise, and ends", _WIN),
     ("#2048 pitru-paksha-2027: the registry entry's FAQ 2 moves the end to Friday afternoon", _R,
          "ends early on Friday morning, about a quarter of an hour before Friday's sunrise in New Delhi, after a little over 25 hours",
          "ends on Friday afternoon, after a little over 25 hours", _WIN),

@@ -328,7 +328,7 @@
       "rule": "Margashirsha Shukla Ekadashi",
       "observance_window": "sunrise",
       "tithi_based": true,
-      "note": "One row for two names: Gita Jayanti is kept on Mokshada Ekadashi. The dates are Drik's primary Ekadashi dates.",
+      "note": "One row for two names: Gita Jayanti is kept on Mokshada Ekadashi. The dates are Drik's primary Ekadashi dates. Re-read 2026-12-27 (#2048 slice 40): this site's Swiss Ephemeris (Lahiri, IST, New Delhi) gives the 2027 Ekadashi from about 02:59 on 2027-12-09 to about 03:20 on 2027-12-10; sunrises on the 8th / 9th / 10th give Dashami / Ekadashi / Dwadashi, so Ekadashi is running at sunrise on the 9th only (and at that day's midday and sunset). No Adhika month in 2027. Drik was not re-read as a primary page on 2026-12-27; the recorded reading is 2026-11-21.",
       "dates": {"2026": "2026-12-20", "2027": "2027-12-09", "2028": "2028-11-27"}
     },
     "dattatreya-jayanti": {

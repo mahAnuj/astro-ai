@@ -1387,6 +1387,18 @@ _DECLARED: tuple[Festival, ...] = (
     # (Ekadashi row). ONE row for the two names: Gita Jayanti is kept on Mokshada
     # Ekadashi, one tithi. Dates typed from that reading; they are Drik's primary
     # Ekadashi dates, not its Gauna ones.
+    # re-read 2026-12-27 (#2048 slice 40): the 2027 date is confirmed by this site's own Swiss
+    # Ephemeris (chart._tithi_at, Lahiri, IST, New Delhi): Dashami ends and Ekadashi begins about
+    # 02:59 on Thu 2027-12-09, Ekadashi ends about 03:20 on Fri 2027-12-10. Sunrises on the 8th / 9th /
+    # 10th (07:00:59 / 07:01:41 / 07:02:23) give Dashami / Ekadashi / Dwadashi, so Ekadashi is running
+    # at sunrise on the 9th only; it is also running at that day's midday and sunset (17:24), and at
+    # neither on the 8th or the 10th, so a sunrise, midday or sunset test each picks the 9th. There is no
+    # Adhika month in 2027 (tests/festival_dates_expected.json adhik_maas 2027 is []).
+    # Drik was NOT re-read as a primary page on 2026-12-27 (a fetch returned only a model summary,
+    # which agreed to about a minute); the Drik reading is the one recorded 2026-11-21. 0 hits in the
+    # 11 knowledge/*.md files for Gita, Jayanti, Mokshada, Smarta, Margashirsha, Arjuna, Kurukshetra,
+    # Parana (data/ was absent). The row is UNCHANGED: its clause "the same tithi can land on different
+    # civil dates in different places" is unsourced and is recorded as a deferred option, not edited.
     Festival(
         slug="gita-jayanti",
         name_en="Gita Jayanti (Mokshada Ekadashi)",

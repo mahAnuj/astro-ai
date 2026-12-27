@@ -574,7 +574,8 @@ def test_gj_the_exact_names_are_used_and_no_other_form_is(client):
     assert SLUG.startswith("gita-jayanti-")
     from astro_ai.learn_registry import ARTICLES
 
-    assert [a.slug for a in ARTICLES if a.slug.startswith("gita-jayanti-")] == [SLUG]
+    # Exactly the 2027 page (slice 40) and this one: no other spelling of the slug.
+    assert [a.slug for a in ARTICLES if a.slug.startswith("gita-jayanti-")] == ["gita-jayanti-2027", SLUG]
 
 
 def test_gj_no_school_region_story_or_benefit_is_on_the_page_or_in_the_registry_entry(client):
@@ -825,12 +826,14 @@ def test_gj_the_festivals_card_links_here(client, monkeypatch):
     from astro_ai.routes import festivals as festivals_route
 
     row = next(f for f in FESTIVALS if f.slug == "gita-jayanti")
-    assert learn_article_for(row).slug == SLUG
-    # Only this slug matches `gita-jayanti` (the prefix match returns the FIRST such article, so a second one
-    # would shadow this page).
+    # #2048 slice 40 added gita-jayanti-2027: `learn_article_for(row)` with no date returns the FIRST prefix match,
+    # which is now the 2027 page, so this page is the one the helper returns for the date the card prints, 2026-12-20.
+    assert learn_article_for(row, date(2026, 12, 20)).slug == SLUG
+    # Exactly two slugs match `gita-jayanti` (2027 first), one per year; the helper picks by the date's year.
     from astro_ai.learn_registry import all_articles
 
-    assert [a.slug for a in all_articles() if a.slug == row.slug or a.slug.startswith(row.slug + "-")] == [SLUG]
+    assert [a.slug for a in all_articles() if a.slug == row.slug or a.slug.startswith(row.slug + "-")] == ["gita-jayanti-2027", SLUG]
+    assert learn_article_for(row, date(2027, 12, 9)).slug == "gita-jayanti-2027"
     # The other Margashirsha festivals must not be linked to this page.
     for other in ("vivah-panchami", "dattatreya-jayanti", "kalabhairav-jayanti"):
         fest = next(f for f in FESTIVALS if f.slug == other)
@@ -859,6 +862,7 @@ def test_gj_the_festivals_card_after_the_date_still_links_this_2026_page(client,
     assert r.status_code == 200
     # #2123 changed this: `learn_article_for` is now year-aware, so the card printing the other year's date carries NO
     # link to this one-year page (it used to link it, the shadow described above). Nothing else on the card changed.
+    # #2048 slice 40: that card now links the gita-jayanti-2027 page instead (pinned in tests/test_gita_jayanti_2027_claims.py).
     assert f"/learn/{SLUG}/" not in r.text
     # #2142: the card is still on the page, printing the 2027 date; an empty page also has no link.
     assert "9 December 2027" in r.text

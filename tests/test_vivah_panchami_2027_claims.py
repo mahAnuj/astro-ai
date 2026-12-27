@@ -206,7 +206,7 @@ def test_vp_the_registry_entry_hygiene():
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     assert a.llm_summary == "" and a.qa_status == "unaudited"
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    assert a.related == ("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "vivah-muhurat-2027")
+    assert a.related == ("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "vivah-muhurat-2027", "gita-jayanti-2027")  # 4th card: slice 40's inbound edge
     assert 50 <= len(_html.unescape(a.seo_description)) <= 160 and len(_html.unescape(a.seo_title)) <= 60
     assert "3 December" in a.seo_title and "3 December" in a.seo_description
     assert 3 <= len(a.faqs) <= 4
