@@ -1,9 +1,10 @@
 """#2048 slice 40: the gita-jayanti-2027 Article entry and its edges.
 
 Each row moves a date, a rule, a window word or a related card, or adds a word the ruling bans, and names the test that must go red.
-Article rows name tests in tests/test_gita_jayanti_2027_claims.py; the dates[2026] row names the 2026 page's own date test. No row
-targets the page template or the hero: neither existed when this file landed (the frontend dispatch adds them); page rows belong in
-a follow-up file. The festival_registry.py row is unchanged by this slice apart from a comment, so every festival row here moves a
+Article rows name tests in tests/test_gita_jayanti_2027_claims.py; the dates[2026] row names the 2026 page's own date test. The
+page rows (frontend half) edit templates/learn/gita-jayanti-2027.html and static/learn/gita-jayanti-2027/hero.svg, one row per
+concern: a clock time, the word midnight, a Wednesday/Thursday tithi swap, a Gita narrative sentence, an outbound link, the hero bar,
+the hero title id and a deity-identification sentence. The festival_registry.py row is unchanged by this slice apart from a comment, so every festival row here moves a
 field the new tests pin. The vivah-panchami related-tuple row is in this file because the edge to this page is this slice's."""
 
 _REG = "src/astro_ai/festival_registry.py"
@@ -23,6 +24,13 @@ _FAQ2 = "It is running at Thursday's sunrise; this page does not say which recko
 _WINDOW = "Dashami, the tithi before the Ekadashi. By this site's ephemeris the Ekadashi begins in the early hours of Thursday, before sunrise, and ends"
 _WED = "Wednesday's sunrise falls in Dashami, the tithi before the Ekadashi."
 _FAQ3 = "this page states the tithi and passes no judgement on it."
+_TPL = "src/astro_ai/templates/learn/gita-jayanti-2027.html"
+_HERO = "src/astro_ai/static/learn/gita-jayanti-2027/hero.svg"
+_WIN = "test_gj27_the_window_words_are_the_ephemeris"
+_BAN = "test_gj27_ban_classes_are_absent_in_the_rendered_body_and_the_visible_template"
+_ROUTE = "test_gj27_route_is_200_with_the_date_weekday_source_and_speakable_body"
+_LINKS = "test_gj27_links_are_the_hub_the_panchang_and_the_vivah_muhurat_page_only"
+_HEROT = "test_gj27_the_hero_is_three_gold_ticks_and_one_dark_bar_to_scale_across_only_the_middle_one"
 _FAQ4 = "how Gita Jayanti is kept. The date is Drik Panchang's for New Delhi, and the Ekadashi start and end are this site's own computation, given in words."
 
 MUTATIONS = [
@@ -59,4 +67,22 @@ MUTATIONS = [
      _LEARN, _FAQ3, "this page states the tithi and calls it the day to break the fast.", _FAQS),
     ("#2048 s40: gita-jayanti-2027 FAQ reuses the festival row's note sentence",
      _LEARN, _FAQ4, _FAQ4 + " The 11th tithi of the waxing fortnight, as Drik Panchang (New Delhi) prints the day.", _REUSE),
+    ("#2048 s40: gita-jayanti-2027 page prints a clock time for the Ekadashi start",
+     _TPL, "beginning in the early hours of Thursday, before sunrise,", "beginning at 2:59 on Thursday, before sunrise,", _WIN),
+    ("#2048 s40: gita-jayanti-2027 page prints the word midnight",
+     _TPL, "A tithi can span two civil days.", "A tithi can span two civil days, midnight to midnight.", _BAN),
+    ("#2048 s40: gita-jayanti-2027 page swaps the tithi at Wednesday's sunrise to Ekadashi",
+     _TPL, "the tithi at Wednesday&rsquo;s sunrise is Dashami", "the tithi at Wednesday&rsquo;s sunrise is Ekadashi", _ROUTE),
+    ("#2048 s40: gita-jayanti-2027 page adds a Kurukshetra narrative sentence",
+     _TPL, "We cite no source for the customs of this day, so this page gives none.",
+     "We cite no source for the customs of this day, so this page gives none. The day recalls the teaching at Kurukshetra.", _BAN),
+    ("#2048 s40: gita-jayanti-2027 page adds an outbound link",
+     _TPL, '<a href="/festivals">festivals page</a> carry.', '<a href="https://www.drikpanchang.com/">festivals page</a> carry.', _LINKS),
+    ("#2048 s40: gita-jayanti-2027 hero moves the bar to the first day",
+     _HERO, '<rect x="153.2" y="150" width="101.5"', '<rect x="98.3" y="150" width="101.5"', _HEROT),
+    ("#2048 s40: gita-jayanti-2027 hero renames the title id",
+     _HERO, 'id="title-gj27"', 'id="title-gj"', _HEROT),
+    ("#2048 s40: gita-jayanti-2027 page identifies the deity the day honours",
+     _TPL, "We cite no source for the customs of this day, so this page gives none.",
+     "We cite no source for the customs of this day, so this page gives none. The day honours Vishnu.", _BAN),
 ]
