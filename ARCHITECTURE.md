@@ -1135,13 +1135,25 @@ Dated, with the evidence. **Check here before proposing a change.**
   `method="get"` forms that carry personal data (the other is an admin day picker); every other place
   field is a POST form. The test client goes through neither log, and the sweep scans only `astro_ai*`
   loggers (httpx's own client log names the URL too). `privacy.html` says since #908 that the request
-  log records the page address, naming the question and the Panchang city. **#2228 (a `q=` still reached GA4
-  after #528 and #1771):** real gtag.js in headless Chromium showed the full-load `page_view` and the
-  `user_engagement` hit both clean, but GA4's own history-change `page_view` is unverified (it may read
-  `document.location` and ignore `set`), so the issue stays open. `--page-locations` `watch_events`
-  names the event that carries each parameter; `watch_events_complete` is False (and `coverage_note`
-  says so) when that request was truncated or hid rows in (other), so its counts are a lower bound; the guaranteed fix is the GA4 console's URL query
-  parameter redaction (`q`, `city`, `email`, `token`), which no code here can apply.
+  log records the page address, naming the question and the Panchang city. **#2228 (a `q=` still reached GA4 after #528 and #1771):** real gtag.js in headless
+  Chromium showed the full-load `page_view` and the `user_engagement` hit clean, but GA4's own
+  history-change `page_view` reads `document.location` itself and **ignores
+  `gtag('set', {page_location})`**: a boosted `POST /ask` to `/ask?q=<question>` and a boosted click to
+  `/panchang?city=<place>` each sent `dl=` the raw URL (production held 141 `page_view` events with `q`
+  on `/ask`). **Fix (slice 2):** `analytics.js` configures GA4 with `send_page_view: false` and sends
+  `page_view` itself, once on load, on `htmx:pushedIntoHistory` and on `popstate`, with `page_location`
+  and `page_referrer` passed as parameters through the one sanitiser (`gaLocation`/`stripQ`);
+  `Analytics.pageView` shares that path (`emitPageView`). `scripts/repro_ga4_history_pageview.py`
+  (manual, needs network and Playwright, every collect request aborted) prints `SENT=False` for both
+  boosted scenarios. No `page_title` is sent: `document.title` still names the previous page when those
+  events fire, and GA4's own `dt` for our hit lags the same way. **RESIDUAL leak, not closed:** GA4's
+  native `popstate` (back/forward) `page_view` still fires despite `send_page_view: false`, carries the
+  real URL (`dl` and `dr`), and is sent in addition to ours (back/forward is counted twice). No code
+  lever exists. **The guaranteed fix is an owner step in the GA4 console:** Admin -> web data stream ->
+  Configure tag settings -> Redact data -> URL query parameter keys: `q`, `city`, `email`, `token`.
+  `--page-locations` `watch_events` names the event that carries each parameter;
+  `watch_events_complete` is False (and `coverage_note` says so) when that request was truncated or hid
+  rows in (other), so its counts are a lower bound.
 - **The panchang strip no longer logs the saved birth place (#908).** When the geocoder failed for it,
   `panchang_strip_for_city` logged `%r` of the place, and when the fallback city failed too
   `log.exception` printed the first failure through `__context__`. It logs the length now and the context

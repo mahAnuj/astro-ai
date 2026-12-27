@@ -290,8 +290,10 @@ ctx.document = {
 for (const d of spec.initial || []) page.push(node(d));
 vm.createContext(ctx);
 vm.runInContext(src, ctx);
+// page_view is the bootstrap's own navigation hit (#2228), not a declared event: these
+// tests are about what a template DECLARES, so it is left out of the comparison.
 const events = () => (ctx.dataLayer || []).map(a => Array.prototype.slice.call(a))
-  .filter(c => c[0] === 'event');
+  .filter(c => c[0] === 'event' && c[1] !== 'page_view');
 const fire = t => { for (const [n, f] of listeners) if (n === t) f({}); };
 const out = { thrown: [], listeners: listeners.map(l => l[0]), steps: [] };
 try {

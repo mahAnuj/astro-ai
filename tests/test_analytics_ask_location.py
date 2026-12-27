@@ -244,7 +244,9 @@ def test_navigation_on_a_page_never_overridden_sends_no_set(tmp_path):
 
 def test_manual_page_view_carries_the_sanitised_location(tmp_path):
     out = _run(tmp_path, f"/ask?q={QUESTION}&c=general", pageView=True)
-    ev = [c for c in out["afterPageView"] if c[0] == "event" and c[1] == "page_view"]
+    # Since #2228 the load itself sends a page_view; this is the one the call adds.
+    ev = [c for c in out["afterPageView"][len(out["initial"]):]
+          if c[0] == "event" and c[1] == "page_view"]
     assert len(ev) == 1
     assert ev[0][2]["page_location"] == f"{ORIGIN}/ask?c=general"
     assert "relstionship" not in json.dumps(ev)
@@ -340,7 +342,8 @@ def test_a_boosted_panchang_update_keeps_the_city_out_of_the_event(tmp_path):
 
 def test_manual_page_view_carries_no_city(tmp_path):
     out = _run(tmp_path, f"/panchang?city={CITY}", pageView=True)
-    ev = [c for c in out["afterPageView"] if c[0] == "event" and c[1] == "page_view"]
+    ev = [c for c in out["afterPageView"][len(out["initial"]):]
+          if c[0] == "event" and c[1] == "page_view"]
     assert len(ev) == 1 and ev[0][2]["page_location"] == f"{ORIGIN}/panchang"
     assert "Varanasi" not in json.dumps(ev)
 
@@ -512,3 +515,59 @@ def test_a_gtag_that_throws_never_breaks_navigation(tmp_path):
     assert [h["name"] for h in out["histCalls"]] == ["pushState", "replaceState"]
     assert out["finalHref"] == f"{ORIGIN}/kundli"
     assert out["ret"] == "ret-replaceState"
+
+
+# ─── #2228: GA4's history-change page_view ignores `set page_location` ────────
+# Reproduced in the real gtag.js: a boosted POST /ask -> /ask?q=<question> and a boosted
+# click to /panchang?city=<place> each sent a page_view whose `dl` was the raw URL, so the
+# `set` the wrappers do is no defence for THAT hit. We now disable the automatic
+# page_view (`send_page_view: false`) and send our own, with the location as a parameter.
+# Node cannot show GA4's own behaviour: scripts/repro_ga4_history_pageview.py does.
+
+
+def _page_views(calls):
+    return [c for c in calls if c[0] == "event" and c[1] == "page_view"]
+
+
+def test_history_page_view_is_sent_with_clean_location_and_native_is_disabled(tmp_path):
+    out = _run(tmp_path, "/ask", navs=[{"via": "push", "to": ASK_DIRTY},
+                                       {"via": "push", "to": f"/panchang?city={CITY}"}])
+    assert _config(out["initial"])["send_page_view"] is False
+    loads = _page_views(out["initial"])
+    assert [e[2]["page_location"] for e in loads] == [f"{ORIGIN}/ask"]
+    first, second = (_page_views(out["afterNavs"][i]) for i in (0, 1))
+    # exactly one page_view per boosted navigation, location and referrer both clean
+    assert [e[2]["page_location"] for e in first] == [f"{ORIGIN}/ask", f"{ORIGIN}/ask?c=love"]
+    assert first[1][2]["page_referrer"] == f"{ORIGIN}/ask"
+    assert len(second) == 3                              # cumulative: load + two pushes
+    assert second[2][2]["page_location"] == f"{ORIGIN}/panchang"
+    assert second[2][2]["page_referrer"] == f"{ORIGIN}/ask?c=love"
+    _clean_blob(out)
+    views = json.dumps(_page_views(out["final"]))
+    assert "q=" not in views and "city=" not in views
+
+
+def test_a_dirty_page_referrer_on_first_load_is_cleaned(tmp_path):
+    out = _run(tmp_path, "/kundli", referrer=f"{ORIGIN}/ask?q={QUESTION}&c=love")
+    (ev,) = _page_views(out["initial"])
+    assert ev[2]["page_referrer"] == f"{ORIGIN}/ask?c=love"
+    assert "relstionship" not in json.dumps(ev)
+
+
+def test_popstate_sends_one_clean_page_view(tmp_path):
+    out = _run(tmp_path, "/kundli", navs=[{"via": "popstate", "to": ASK_DIRTY}])
+    views = _page_views(out["final"])
+    assert len(views) == 2                                  # the load, then the restore
+    assert views[1][2]["page_location"] == f"{ORIGIN}/ask?c=love"
+    assert views[1][2]["page_referrer"] == f"{ORIGIN}/kundli"
+    assert "relstionship" not in json.dumps(views)
+
+
+def test_a_push_sends_exactly_one_page_view(tmp_path):
+    out = _run(tmp_path, "/kundli", navs=[{"via": "push", "to": "/learn/sade-sati/"}])
+    assert len(_page_views(out["final"])) == 2              # the load + the push, no more
+
+
+def test_analytics_off_sends_no_page_view(tmp_path):
+    out = _run(tmp_path, "/ask", ga4="", navs=[{"via": "push", "to": ASK_DIRTY}])
+    assert _page_views(out["final"]) == []
