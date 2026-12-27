@@ -20,7 +20,7 @@ _ROW = "test_kp_registry_row_is_14_november_2027_and_the_ephemeris_agrees"
 _NOTE = 'note_en="Listed by Drik Panchang (New Delhi): the Purnima (full-moon, 15th) tithi of the Shukla paksha of Kartika.",'
 _DATES = 'dates={2026: "2026-11-24", 2027: "2027-11-14", 2028: "2028-11-02"},'
 _WIN = _DATES + '\n        rule="Kartika Shukla Purnima",\n        observance_window="sunrise, Purnima prevailing",'
-_RELATED = 'related=("tulsi-vivah-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027"),'
+_RELATED = 'related=("tulsi-vivah-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027", "kalabhairav-jayanti-2027"),'
 _FAQ2 = "It is running at Sunday's sunrise, and at neither Saturday's (Chaturdashi) nor Monday's (Pratipada)."
 
 MUTATIONS = [

@@ -312,6 +312,7 @@
       "rule": "Margashirsha Krishna Ashtami (purnimanta) = Kartika Krishna Ashtami (amanta)",
       "observance_window": "evening, Ashtami running after sunset",
       "tithi_based": true,
+      "note": "Drik prints the date on which Ashtami is running after sunset (recorded 2026-11-21). Re-read 2026-12-27 (#2048 slice 38): this site's Swiss Ephemeris (Lahiri, IST) gives Ashtami from about 19:18 on 2027-11-20 to about 17:21 on 2027-11-21, so the 20th is the Ashtami-after-sunset day; Ashtami is also running at sunrise on the 21st, so a sunrise-tithi reckoning would pick the 21st and this site does not say which a temple follows. Drik was not re-fetched on 2026-12-27.",
       "dates": {"2026": "2026-12-01", "2027": "2027-11-20", "2028": "2028-11-09"}
     },
     "vivah-panchami": {

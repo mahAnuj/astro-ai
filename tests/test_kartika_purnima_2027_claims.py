@@ -242,7 +242,7 @@ def test_kp_the_registry_entry_hygiene():
     assert a.category == "Life Questions" and a.read_time == "3 min" and a.last_updated == "2026-12"
     assert a.llm_summary == "" and a.qa_status == "unaudited"
     assert a.hero_image == f"/static/learn/{SLUG}/hero.svg"
-    assert a.related == ("tulsi-vivah-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027")
+    assert a.related == ("tulsi-vivah-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027", "kalabhairav-jayanti-2027")
     assert 50 <= len(_html.unescape(a.seo_description)) <= 160 and len(_html.unescape(a.seo_title)) <= 60
     assert "14 November" in a.seo_title and "14 November" in a.seo_description
     assert 3 <= len(a.faqs) <= 4

@@ -5,8 +5,8 @@ Each row re-breaks one property and names the test that must go red."""
 MUTATIONS = [
     ("#1331: the significance gets its 'dusk to midnight' tithi claim back (2026-12-01 Ashtami ends 23:13)",
      "src/astro_ai/festival_registry.py",
-     "The date given here is the day \"\n            \"on which Ashtami is running in the evening, after sunset, as the Drik Panchang \"\n            \"for New Delhi prints it. That is not always the day Ashtami is current at \"\n            \"sunrise, and in some years Ashtami ends before midnight, so a locality or \"\n            \"temple that keeps the midnight tithi may observe a day either side.\"",
-     "Because Bhairava is a deity of \"\n            \"the night, the tithi that counts is the one running from dusk to midnight, \"\n            \"not the one at sunrise.\"",
+     "That is not always the day Ashtami is current at \"\n            \"sunrise, so an almanac that reckons the day by the sunrise tithi may list the \"\n            \"next day. We cite no source for the customs of this day, so this card gives none.\"",
+     "Because Bhairava is a deity of the night, the tithi that counts is the one running from dusk to midnight, not the one at sunrise.\"",
      "test_the_copy_names_no_dusk_to_midnight_or_nishita_window"),
     ("#1331: the registry window is 'pradosh to nishita' again",
      "src/astro_ai/festival_registry.py",

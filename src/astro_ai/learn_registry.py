@@ -3710,7 +3710,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/kartika-purnima-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("tulsi-vivah-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027"),
+        related=("tulsi-vivah-2027", "devuthani-ekadashi-2027", "vivah-muhurat-2027", "kalabhairav-jayanti-2027"),
         faqs=(
             {
                 "q": "When is Kartika Purnima in 2027?",
@@ -3723,6 +3723,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "No clock time and no time window for any rite appear here, and nothing on what the day is good for, on how it is observed, on its customs or on any story of it, since this site holds no source for these.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="kalabhairav-jayanti-2027",
+        title="Kalabhairav Jayanti 2027: Date and Which Day It Is",
+        summary="Kalabhairav Jayanti 2027 is on Saturday, 20 November 2027 (Drik Panchang, New Delhi), Margashirsha Krishna Ashtami. This page states the date, how it is reckoned and which day the Ashtami belongs to, with no clock time, no window for any rite and no custom.",
+        seo_title="Kalabhairav Jayanti 2027: Date, 20 November",
+        seo_description="Kalabhairav Jayanti 2027 is on Saturday, 20 November (Drik Panchang, New Delhi), Krishna Ashtami. How the date is reckoned, and which day it is.",
+        category="Life Questions",
+        hero_image="/static/learn/kalabhairav-jayanti-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("kartika-purnima-2027", "tulsi-vivah-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Kalabhairav Jayanti in 2027?",
+                "a": "Kalabhairav Jayanti 2027 is on Saturday, 20 November 2027, as listed by Drik Panchang for New Delhi (recorded 2026-11-21). It is the Krishna Ashtami, called Margashirsha Krishna Ashtami by purnimanta almanacs and Kartika Krishna Ashtami by amanta ones: the same night under two month names.",
+            },
+            {
+                "q": "Is the day Saturday or Sunday?",
+                "a": "Saturday, on the reckoning used here: the day on which the Ashtami is running after sunset. By this site's ephemeris the Ashtami begins on Saturday evening and ends on Sunday, just before sunset (computed here with the Swiss Ephemeris, not taken from Drik Panchang). It is running at Sunday's sunrise too, so an almanac that reckons by the sunrise tithi may list Sunday; this page does not say which a temple follows.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite and no custom of the day, because this site holds no source for how Kalabhairav Jayanti is kept. The date is Drik Panchang's for New Delhi, and the Ashtami start and end are this site's own computation, given in words.",
             },
         ),
         llm_summary="",
