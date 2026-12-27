@@ -10,7 +10,7 @@ PAGE CONTRACT (the frontend implements this; one sentence per physical line; a c
 Path templates/learn/vivah-panchami-2027.html, first line `{# lastmod: 2026-12-27 #}`, extends learn_article_base.html, block
 article_body. Order:
  1. callout-insight "In short": "Vivah Panchami 2027 is on Friday, 3 December 2027 (Drik Panchang, New Delhi)", the Shukla Panchami
-    (fifth tithi of the bright fortnight); says the page gives the date, how it is reckoned and why it is the 3rd and not the 2nd;
+    (fifth tithi of the bright fortnight); says the page gives the date, how it is reckoned and why it is Friday and not Thursday (no ordinal digits);
     a second sentence says it gives no clock time, no window for any rite and no custom.
  2. callout-tip "Sunrise in YOUR city" (the Kalabhairav Jayanti callout verbatim; links /panchang).
  3. H2 "The date, and where it comes from": "Vivah Panchami is on Friday, 3 December 2027 (Drik Panchang, New Delhi)" (links
@@ -312,8 +312,10 @@ def test_vp_the_window_words_are_the_ephemeris(client):
     assert "computed here with the Swiss Ephemeris, not taken from Drik Panchang" in text and "another almanac may differ by a few minutes" in text
     assert not re.findall(r"\b\d{1,2}[:.]\d{2}\b", text)
     assert not re.search(r"\b\d{1,2}\s*(?:am|pm)\b", text, re.IGNORECASE)
-    for word in ("noon", "sunrise at", "sunset", "tonight", "pradosh", "midnight", "nishita"):
-        assert word not in text.lower(), word
+    # "noon" is word-bounded: "afternoon" is the pinned wording and contains it.
+    for word in (r"\bnoon\b", r"sunrise at", r"sunset", r"tonight", r"pradosh", r"midnight", r"nishita"):
+        assert not re.search(word, text.lower()), word
+    assert re.search(r"\bnoon\b", "at noon") and not re.search(r"\bnoon\b", "Thursday afternoon")  # control
 
 
 def test_vp_only_this_date_and_only_2027_are_printed(client):

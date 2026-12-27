@@ -3759,7 +3759,7 @@ ARTICLES: tuple[Article, ...] = (
     Article(
         slug="vivah-panchami-2027",
         title="Vivah Panchami 2027: Date and Which Day It Is",
-        summary="Vivah Panchami 2027 is on Friday, 3 December 2027 (Drik Panchang, New Delhi), Margashirsha Shukla Panchami. This page states the date, how it is reckoned and why it is the 3rd and not the 2nd, with no clock time, no window for any rite and no custom.",
+        summary="Vivah Panchami 2027 is on Friday, 3 December 2027 (Drik Panchang, New Delhi), Margashirsha Shukla Panchami. This page states the date, how it is reckoned and why it is Friday and not Thursday, with no clock time, no window for any rite and no custom.",
         seo_title="Vivah Panchami 2027: Date, 3 December",
         seo_description="Vivah Panchami 2027 is on Friday, 3 December (Drik Panchang, New Delhi), Shukla Panchami. How the date is reckoned, and which day it is.",
         category="Life Questions",
