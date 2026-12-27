@@ -50,7 +50,8 @@
  * bootstrap from window.BHAGYA_USER_PROPS (base.html), never as an event.
  * We send page_view OURSELVES (#2228): the bootstrap configures GA4 with
  * `send_page_view: false` and emits one page_view per navigation, on first load,
- * on htmx:pushedIntoHistory and on popstate, each carrying page_location /
+ * on htmx:pushedIntoHistory and on popstate (those two deferred to the htmx settle
+ * so page_title is the new page's), each carrying page_location /
  * page_referrer through the one sanitiser (gaLocation / stripQ). GA4's own
  * history-change page_view reads document.location itself and IGNORES
  * `gtag('set', {page_location})`: reproduced in the real gtag.js, a boosted POST
@@ -134,13 +135,15 @@
   // The single way a page_view leaves this file (#2228): sync the clean
   // page_location, then send it explicitly as a parameter too, so the hit carries
   // it whatever GA4 would otherwise read. `extra` adds page_path / page_title /
-  // page_referrer; it cannot override page_location.
-  function emitPageView(extra) {
+  // page_referrer; it cannot override page_location. `loc` is a location already
+  // passed through gaLocation (a deferred page_view captured it at the navigation
+  // moment); without one, the current location is sanitised now.
+  function emitPageView(extra, loc) {
     if (!window.gtag) return;
     try { syncLocation(); } catch (err) { /* the event below still carries the clean value */ }
     var p = {};
     Object.keys(extra || {}).forEach(function (k) { p[k] = extra[k]; });
-    p.page_location = gaLocation();
+    p.page_location = typeof loc === 'string' ? loc : gaLocation();
     window.gtag('event', 'page_view', p);
   }
 
@@ -188,28 +191,60 @@
     window.gtag('config', cfg.ga4, gaCfg);
     // #2228: the one page_view per navigation (see the header). `lastPv` is the clean
     // location we last reported, i.e. the next page's referrer; before the first
-    // report it is the cleaned document.referrer. A boosted navigation never changes
-    // document.referrer, so it cannot be used after the first load. No page_title:
-    // measured in the real gtag.js, document.title still names the PREVIOUS page when
-    // htmx:pushedIntoHistory and popstate fire, so passing it mislabelled every
-    // boosted page_view. Left out, GA4's own `dt` for this hit lagged the same way
-    // (measured); a title that waits for htmx's settle is a follow-up, not this slice.
+    // report it is the cleaned document.referrer (a boosted navigation never changes
+    // document.referrer).
+    //
+    // A boosted navigation's page_view is DEFERRED: location and referrer are captured
+    // at the navigation moment, but document.title still names the PREVIOUS page then
+    // (measured in the real gtag.js: dl=/panchang with dt=/ask), so the event is sent
+    // from the next htmx:afterSettle (a push) or htmx:historyRestore (back/forward),
+    // with page_title read at SEND time. One pending hit at a time: it is sent exactly
+    // once, by whichever comes first of the settle event, a fallback timer (so a
+    // navigation htmx never settles, e.g. a hash change, still counts), pagehide, or
+    // the next navigation, which flushes it with its own captured location.
+    var PV_FALLBACK_MS = 1500;
     var lastPv = document.referrer ? stripQ(document.referrer) : null;
-    var sendPageView = function () {
+    var pendingPv = null;
+    var flushPageView = function () {
+      var pv = pendingPv;
+      if (!pv) return;
+      pendingPv = null;
       try {
-        var extra = {};
-        if (lastPv) extra.page_referrer = lastPv;
-        emitPageView(extra);
-        lastPv = gaLocation();
+        if (pv.timer && typeof clearTimeout === 'function') clearTimeout(pv.timer);
+        if (document.title) pv.extra.page_title = document.title;
+        emitPageView(pv.extra, pv.loc);
       } catch (err) { /* analytics must never break the page */ }
     };
-    sendPageView();
+    var capturePageView = function () {
+      try {
+        flushPageView();
+        syncLocation();
+        var pv = { loc: gaLocation(), extra: {}, timer: null };
+        if (lastPv) pv.extra.page_referrer = lastPv;
+        lastPv = pv.loc;
+        pendingPv = pv;
+        return pv;
+      } catch (err) { /* analytics must never break the page */ }
+    };
+    var deferPageView = function () {
+      var pv = capturePageView();
+      if (!pv) return;
+      try {
+        if (typeof setTimeout !== 'function') { flushPageView(); return; }
+        pv.timer = setTimeout(function () { if (pendingPv === pv) flushPageView(); }, PV_FALLBACK_MS);
+      } catch (err) { flushPageView(); }
+    };
+    // First load: document.title is already this page's, send now.
+    capturePageView();
+    flushPageView();
     // hx-boost swaps pages without reloading this script. htmx raises
     // pushedIntoHistory after a boosted push; back/forward raises popstate and NOT
     // pushedIntoHistory (htmx restores history without it), so the two are exclusive
-    // and each navigation sends exactly one page_view. sendPageView runs
-    // syncLocation first, so this replaces the bare syncLocation listener.
-    document.addEventListener('htmx:pushedIntoHistory', sendPageView);
+    // and each navigation sends exactly one page_view.
+    document.addEventListener('htmx:pushedIntoHistory', deferPageView);
+    document.addEventListener('htmx:afterSettle', flushPageView);
+    document.addEventListener('htmx:historyRestore', flushPageView);
+    try { window.addEventListener('pagehide', flushPageView); } catch (err) { /* ignore */ }
     // #1771: that listener runs AFTER history.pushState, and GA4's own history-
     // change page_view is hooked on pushState, so on its own it left a window in
     // which GA4 could read /ask?q=<question> or /panchang?city=<place>. Set
@@ -241,7 +276,7 @@
     // (location is already the restored URL when popstate fires). Registered by this
     // file, before gtag.js has loaded, so it runs ahead of GA4's own listener.
     try {
-      window.addEventListener('popstate', sendPageView);
+      window.addEventListener('popstate', deferPageView);
     } catch (err) { /* analytics must never break the page */ }
   }
 

@@ -1145,8 +1145,12 @@ Dated, with the evidence. **Check here before proposing a change.**
   and `page_referrer` passed as parameters through the one sanitiser (`gaLocation`/`stripQ`);
   `Analytics.pageView` shares that path (`emitPageView`). `scripts/repro_ga4_history_pageview.py`
   (manual, needs network and Playwright, every collect request aborted) prints `SENT=False` for both
-  boosted scenarios. No `page_title` is sent: `document.title` still names the previous page when those
-  events fire, and GA4's own `dt` for our hit lags the same way. **RESIDUAL leak, not closed:** GA4's
+  boosted scenarios. A boosted navigation's `page_view` is
+  deferred: location and referrer are captured at the navigation moment, but `document.title` still
+  names the previous page then (measured: `dl=/panchang` with `dt=/ask`), so it is sent from the next
+  `htmx:afterSettle` (push) or `htmx:historyRestore` (back/forward) with `page_title` read at send
+  time, once, with a 1500 ms fallback timer, a `pagehide` flush, and a flush by the next navigation
+  (the harness now prints `dt=/panchang` for the boosted click). **RESIDUAL leak, not closed:** GA4's
   native `popstate` (back/forward) `page_view` still fires despite `send_page_view: false`, carries the
   real URL (`dl` and `dr`), and is sent in addition to ours (back/forward is counted twice). No code
   lever exists. **The guaranteed fix is an owner step in the GA4 console:** Admin -> web data stream ->
