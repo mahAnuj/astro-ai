@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T23:00:50Z",
+ "generated_at": "2026-12-27T00:53:24Z",
  "target": 0.6,
  "week": "2026-W52",
  "today_date": "2026-12-27",
@@ -129,14 +129,9 @@
    "issue": 2173,
    "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2283,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 52006247417,

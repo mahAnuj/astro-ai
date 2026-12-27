@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-26T23:00:12Z",
+  "generated_at": "2026-12-27T00:52:44Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 134,
+  "open": 132,
   "with_ask": 31,
   "by_area": {
-    "UNCLASSIFIED": 46,
+    "UNCLASSIFIED": 44,
     "INFRA": 12,
     "OPS": 12,
     "SEO": 10,
@@ -31,8 +31,8 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 40,
-    "bug": 30,
+    "untyped": 39,
+    "bug": 29,
     "enhancement": 26,
     "chore": 24,
     "correctness": 9,
@@ -41,8 +41,8 @@
   "by_priority": {
     "unset": 67,
     "high": 28,
-    "medium": 21,
-    "low": 18
+    "medium": 20,
+    "low": 17
   },
   "blocked": 13,
   "rows": [
@@ -96,24 +96,6 @@
       "needs_evidence": false
     },
     {
-      "number": 2262,
-      "title": "QA carry-over from #2235: print a total-of-row-seconds line in the mutation timing block",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "provenance:trusted"
-      ],
-      "created": "2026-12-26T11:00:03Z",
-      "updated": "2026-12-26T22:59:05Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 2228,
       "title": "privacy: /ask questions still reach GA4 page_location after #1773 (68 q= events 2026-12-10..12-23, 4.9 a day, unchanged from 5.1 before)",
       "ask": "",
@@ -146,24 +128,6 @@
       ],
       "created": "2026-12-25T12:05:34Z",
       "updated": "2026-12-26T02:49:48Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2173,
-      "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "untyped",
-      "priority": "medium",
-      "labels": [
-        "priority:medium",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-24T19:42:22Z",
-      "updated": "2026-12-26T22:59:04Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -299,7 +263,7 @@
         "growth"
       ],
       "created": "2026-12-22T03:03:42Z",
-      "updated": "2026-12-22T03:03:49Z",
+      "updated": "2026-12-27T00:50:26Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2314,26 +2278,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-26T23:00:12Z",
+    "generated_at": "2026-12-27T00:52:44Z",
     "window_days": 28,
-    "open_now": 134,
+    "open_now": 132,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-29",
-        "opened": 8,
-        "closed": 10,
-        "net": -2,
-        "open_end": 158,
-        "opened_by": {
-          "loop": 8
-        },
-        "closed_by": {
-          "close-on-evidence": 7,
-          "main-red-report": 2,
-          "other": 1
-        }
-      },
       {
         "date": "2026-11-30",
         "opened": 1,
@@ -2698,27 +2647,28 @@
       {
         "date": "2026-12-26",
         "opened": 17,
-        "closed": 21,
-        "net": -4,
-        "open_end": 134,
+        "closed": 23,
+        "net": -6,
+        "open_end": 132,
         "opened_by": {
           "loop": 17
         },
         "closed_by": {
-          "close-on-evidence": 20,
+          "close-on-evidence": 22,
           "prioritise": 1
         }
-      }
-    ],
-    "merged_open": [
+      },
       {
-        "number": 2173,
-        "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
-        "pr": 2197,
-        "merged_at": "2026-12-25T16:08:57Z",
-        "hours": 30
+        "date": "2026-12-27",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 132,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
+    "merged_open": [],
     "closed_rows": [
       {
         "number": 291,
@@ -2936,11 +2886,6 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1423,
-        "closed_at": "2026-11-29T01:39:44Z",
-        "closer": "other"
-      },
-      {
         "number": 1432,
         "closed_at": "2026-12-21T03:53:59Z",
         "closer": "owner"
@@ -2996,11 +2941,6 @@
         "closer": "owner"
       },
       {
-        "number": 1537,
-        "closed_at": "2026-11-29T20:08:01Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1560,
         "closed_at": "2026-12-12T04:42:58Z",
         "closer": "close-on-evidence"
@@ -3021,49 +2961,9 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1593,
-        "closed_at": "2026-11-29T02:29:41Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1594,
-        "closed_at": "2026-11-29T13:51:33Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1595,
-        "closed_at": "2026-11-29T01:58:31Z",
-        "closer": "main-red-report"
-      },
-      {
-        "number": 1599,
-        "closed_at": "2026-11-29T05:58:41Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1600,
         "closed_at": "2026-12-08T15:45:08Z",
         "closer": "owner"
-      },
-      {
-        "number": 1605,
-        "closed_at": "2026-11-29T12:50:34Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1606,
-        "closed_at": "2026-11-29T12:50:30Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1610,
-        "closed_at": "2026-11-29T18:32:49Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1614,
-        "closed_at": "2026-11-29T20:19:04Z",
-        "closer": "main-red-report"
       },
       {
         "number": 1622,
@@ -3706,6 +3606,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2173,
+        "closed_at": "2026-12-26T23:48:00Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 2176,
         "closed_at": "2026-12-25T11:54:22Z",
         "closer": "close-on-evidence"
@@ -3826,19 +3731,24 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2262,
+        "closed_at": "2026-12-26T23:48:03Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 2267,
         "closed_at": "2026-12-26T14:36:54Z",
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 119,
+          "merged": 121,
           "median_h": 0.9,
-          "p90_h": 3.0,
+          "p90_h": 2.9,
           "max_h": 23.2,
           "slowest": [
             {
@@ -3950,9 +3860,9 @@
           ]
         },
         "28d": {
-          "merged": 260,
+          "merged": 261,
           "median_h": 0.8,
-          "p90_h": 4.0,
+          "p90_h": 3.9,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4065,12 +3975,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-29",
-          "merged": 10,
-          "median_h": 0.6,
-          "max_h": 2.4
-        },
         {
           "date": "2026-11-30",
           "merged": 1,
@@ -4229,22 +4133,28 @@
         },
         {
           "date": "2026-12-26",
-          "merged": 31,
+          "merged": 33,
           "median_h": 0.6,
           "max_h": 9.9
+        },
+        {
+          "date": "2026-12-27",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 151.6,
+          "age_h": 153.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "151.6h waiting for gates to start",
+            "reason": "153.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 151.6
+              "no_gates": 153.4
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4253,36 +4163,22 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 87.3,
+          "age_h": 89.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 71.3,
+          "age_h": 73.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 33.9,
+          "age_h": 35.8,
           "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2282,
-          "title": "Give the Hindi Google sign-in button words that read properly",
-          "age_h": 0.3,
-          "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2283,
-          "title": "Repoint four fall-through mutation rows and print a row-seconds total (#2173, #2262)",
-          "age_h": 0.1,
-          "waiting_on": "merge",
           "why": null
         }
       ]

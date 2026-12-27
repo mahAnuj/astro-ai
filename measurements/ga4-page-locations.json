@@ -3,31 +3,31 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-26",
-    "2026-12-23"
+    "2026-11-27",
+    "2026-12-24"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 449,
-  "total_events": 5868,
-  "query_share_pct": 7.7,
-  "rows_events": 449,
+  "events_with_query": 467,
+  "total_events": 5999,
+  "query_share_pct": 7.8,
+  "rows_events": 467,
   "coverage_pct": 100,
-  "row_count": 149,
+  "row_count": 153,
   "truncated": false,
   "other_row_data_loss": false,
   "shape_count": 22,
-  "headline": "449 of 5868 events (7.7%) carry a query string in page_location; watched params city=31, email=1, token=0, q=134",
+  "headline": "467 of 5999 events (7.8%) carry a query string in page_location; watched params city=31, email=1, token=0, q=141",
   "watch": {
     "q": {
-      "events": 134,
+      "events": 141,
       "shapes": 1,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 134
+          "events": 141
         }
       ]
     },
@@ -69,12 +69,12 @@
   "by_param": [
     {
       "param": "c",
-      "events": 305,
+      "events": 319,
       "shapes": 2
     },
     {
       "param": "q",
-      "events": 134,
+      "events": 141,
       "shapes": 1
     },
     {
@@ -114,7 +114,7 @@
     },
     {
       "param": "utm_source",
-      "events": 15,
+      "events": 19,
       "shapes": 3
     },
     {
@@ -179,13 +179,6 @@
     }
   ],
   "by_day": [
-    {
-      "date": "2026-11-26",
-      "q": 3,
-      "city": 0,
-      "email": 0,
-      "token": 0
-    },
     {
       "date": "2026-11-27",
       "q": 6,
@@ -374,6 +367,13 @@
       "city": 0,
       "email": 0,
       "token": 0
+    },
+    {
+      "date": "2026-12-24",
+      "q": 10,
+      "city": 0,
+      "email": 0,
+      "token": 0
     }
   ],
   "by_day_complete": true,
@@ -382,7 +382,7 @@
     "q": [
       {
         "event": "page_view",
-        "events": 134
+        "events": 141
       }
     ],
     "city": [
@@ -403,13 +403,14 @@
     ],
     "token": []
   },
+  "watch_events_complete": true,
   "rows": [
     {
       "path": "/ask",
       "params": [
         "c"
       ],
-      "events": 171,
+      "events": 178,
       "locations": 8
     },
     {
@@ -418,8 +419,8 @@
         "c",
         "q"
       ],
-      "events": 134,
-      "locations": 101
+      "events": 141,
+      "locations": 105
     },
     {
       "path": "/",
@@ -449,6 +450,14 @@
       "locations": 3
     },
     {
+      "path": "/",
+      "params": [
+        "utm_source"
+      ],
+      "events": 8,
+      "locations": 1
+    },
+    {
       "path": "/learn/gochar-2027-planetary-transits",
       "params": [
         "utm_source"
@@ -475,14 +484,6 @@
         "webview_progress_bar"
       ],
       "events": 6,
-      "locations": 1
-    },
-    {
-      "path": "/",
-      "params": [
-        "utm_source"
-      ],
-      "events": 4,
       "locations": 1
     },
     {
