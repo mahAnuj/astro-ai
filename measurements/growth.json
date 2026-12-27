@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-27T20:24:58Z",
+ "generated_at": "2026-12-27T23:29:10Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-28",
  "today": {
-  "growth": 1,
+  "growth": 3,
   "other": 0,
   "exempt": 0,
   "share": 1.0
  },
  "this_week": {
-  "growth": 1,
+  "growth": 3,
   "other": 0,
   "exempt": 0,
   "share": 1.0
  },
  "this_month": {
-  "growth": 141,
+  "growth": 143,
   "other": 172,
   "exempt": 19,
-  "share": 0.45
+  "share": 0.454
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
   {
    "date": "2026-12-15",
@@ -116,7 +116,7 @@
   },
   {
    "date": "2026-12-28",
-   "growth": 1,
+   "growth": 3,
    "other": 0,
    "exempt": 0,
    "share": 1.0
@@ -124,21 +124,42 @@
  ],
  "cycles": [
   {
+   "run": 52183342898,
+   "started": "2026-12-27T22:46:26Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2305,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 52167814546,
+   "started": "2026-12-27T20:35:27Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2301,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
    "run": 52158307181,
    "started": "2026-12-27T19:16:03Z",
    "issue": 2048,
    "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2301,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 52143679975,
@@ -594,39 +615,6 @@
    "agents": {
     "project-manager": 1
    }
-  },
-  {
-   "run": 51829165704,
-   "started": "2026-12-25T18:27:30Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2219,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 51825257699,
-   "started": "2026-12-25T17:55:36Z",
-   "issue": 2217,
-   "title": "Slice of #267: panch-mahapurush-yoga names no yoga in its first screen; add a planet-to-yoga lookup",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2218,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -895,14 +883,14 @@
   "objective_top5": 0,
   "growth_share_today": 1.0,
   "growth_share_week": 1.0,
-  "growth_share_month": 0.45
+  "growth_share_month": 0.454
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-28",
    "progress": 1.0,
-   "detail": "1 of 1 cycles on growth, target 60%",
+   "detail": "3 of 3 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -1098,9 +1086,7 @@
   267,
   1636,
   1834,
-  1920,
   1922,
-  1978,
   1979,
   2048,
   2074
