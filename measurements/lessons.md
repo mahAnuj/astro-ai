@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-26T23:08:25Z)
+# Lessons — last 30 days (generated 2026-12-27T01:01:20Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -34,11 +34,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - failed verify-production runs: 6
 - ops findings now: 2
   - [amber] loop-starved: 2 of the last 4 build cycles built nothing
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.5% -> 3.4%; comments per PR 3.49 -> 7.12
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.3% -> 3.4%; comments per PR 3.51 -> 7.2
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 3, MET 21, MET_QUALIFIED 1, MISS 15, OTHER 3, PARTIAL 6, PENDING 15
+counts: HIT 2, INCONCLUSIVE 3, MET 22, MET_QUALIFIED 1, MISS 15, OTHER 3, PARTIAL 6, PENDING 15
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -105,6 +105,7 @@ counts: HIT 2, INCONCLUSIVE 3, MET 21, MET_QUALIFIED 1, MISS 15, OTHER 3, PARTIA
 - #2099: MET — MET
 - #2163: PENDING — pending — scoreable from 2027-01-24
 - #2179: MET — MET
+- #2230: MET — MET
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 
