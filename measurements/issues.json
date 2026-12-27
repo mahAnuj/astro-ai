@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:48:58Z",
+  "generated_at": "2026-12-27T20:24:19Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 127,
@@ -289,7 +289,7 @@
         "growth"
       ],
       "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-27T17:48:17Z",
+      "updated": "2026-12-27T18:11:40Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2186,7 +2186,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-27T17:48:58Z",
+    "generated_at": "2026-12-27T20:24:19Z",
     "window_days": 28,
     "open_now": 127,
     "merged_open_hours": 24,
@@ -3694,12 +3694,12 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 118,
+          "merged": 116,
           "median_h": 0.8,
           "p90_h": 2.9,
           "max_h": 23.2,
@@ -3813,7 +3813,7 @@
           ]
         },
         "28d": {
-          "merged": 260,
+          "merged": 259,
           "median_h": 0.8,
           "p90_h": 4.0,
           "max_h": 160.3,
@@ -4092,7 +4092,7 @@
         },
         {
           "date": "2026-12-27",
-          "merged": 6,
+          "merged": 7,
           "median_h": 0.4,
           "max_h": 0.8
         }
@@ -4101,13 +4101,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 170.4,
+          "age_h": 173.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "170.4h waiting for gates to start",
+            "reason": "173.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 170.4
+              "no_gates": 173.0
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4116,29 +4116,29 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 106.1,
+          "age_h": 108.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 90.1,
+          "age_h": 92.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 52.8,
+          "age_h": 55.3,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2299,
-          "title": "Vivah Panchami 2027: /learn page, slice 39 (#2048)",
-          "age_h": 0.1,
-          "waiting_on": "merge",
+          "number": 2301,
+          "title": "partial/2048 gita jayanti",
+          "age_h": 0.0,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]
