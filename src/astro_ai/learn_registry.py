@@ -3738,7 +3738,7 @@ ARTICLES: tuple[Article, ...] = (
         hero_image="/static/learn/kalabhairav-jayanti-2027/hero.svg",
         read_time="3 min",
         last_updated="2026-12",
-        related=("kartika-purnima-2027", "tulsi-vivah-2027", "vivah-muhurat-2027"),
+        related=("kartika-purnima-2027", "tulsi-vivah-2027", "vivah-muhurat-2027", "vivah-panchami-2027"),
         faqs=(
             {
                 "q": "When is Kalabhairav Jayanti in 2027?",
@@ -3751,6 +3751,34 @@ ARTICLES: tuple[Article, ...] = (
             {
                 "q": "What does this page not give?",
                 "a": "It gives no clock time, no time window for any rite and no custom of the day, because this site holds no source for how Kalabhairav Jayanti is kept. The date is Drik Panchang's for New Delhi, and the Ashtami start and end are this site's own computation, given in words.",
+            },
+        ),
+        llm_summary="",
+        qa_status="unaudited",
+    ),
+    Article(
+        slug="vivah-panchami-2027",
+        title="Vivah Panchami 2027: Date and Which Day It Is",
+        summary="Vivah Panchami 2027 is on Friday, 3 December 2027 (Drik Panchang, New Delhi), Margashirsha Shukla Panchami. This page states the date, how it is reckoned and why it is Friday and not Thursday, with no clock time, no window for any rite and no custom.",
+        seo_title="Vivah Panchami 2027: Date, 3 December",
+        seo_description="Vivah Panchami 2027 is on Friday, 3 December (Drik Panchang, New Delhi), Shukla Panchami. How the date is reckoned, and which day it is.",
+        category="Life Questions",
+        hero_image="/static/learn/vivah-panchami-2027/hero.svg",
+        read_time="3 min",
+        last_updated="2026-12",
+        related=("kalabhairav-jayanti-2027", "tulsi-vivah-2027", "vivah-muhurat-2027"),
+        faqs=(
+            {
+                "q": "When is Vivah Panchami in 2027?",
+                "a": "Vivah Panchami 2027 is on Friday, 3 December 2027, as listed by Drik Panchang for New Delhi (recorded 2026-11-21). It is the Shukla Panchami, the fifth tithi of the bright fortnight of Margashirsha, the day on which Panchami is running at midday.",
+            },
+            {
+                "q": "Is the day Thursday or Friday?",
+                "a": "Friday, on the reckoning used here: the day on which the Panchami is running at midday. By this site's ephemeris the Panchami begins on Thursday afternoon and ends on Friday afternoon (computed here with the Swiss Ephemeris, not taken from Drik Panchang). It is running at Friday's sunrise and at midday, while on Thursday it begins only after midday; this page does not say which reckoning a given almanac follows.",
+            },
+            {
+                "q": "What does this page not give?",
+                "a": "It gives no clock time, no time window for any rite and no custom of the day, because this site holds no source for how Vivah Panchami is kept. The date is Drik Panchang's for New Delhi, and the Panchami start and end are this site's own computation, given in words.",
             },
         ),
         llm_summary="",

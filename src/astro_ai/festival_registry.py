@@ -1345,27 +1345,40 @@ _DECLARED: tuple[Festival, ...] = (
     # Ephemeris tithi computation (Lahiri, Delhi) agrees on all three years, checked
     # at madhyahna. Dates typed from that reading. No muhurat claim is made: this
     # is a commemoration, and nothing in knowledge/*.md rules on it.
+    # re-read 2026-12-27 (#2048 slice 39): the 2027 date is confirmed by this site's own Swiss
+    # Ephemeris (chart._tithi_at, Lahiri, IST, New Delhi): Chaturthi ends and Panchami begins about
+    # 13:45 on Thu 2027-12-02, Panchami ends about 16:14 on Fri 2027-12-03. Sunrise on the 3rd
+    # (06:57:18) is Panchami, so Panchami is running at sunrise and at midday on the 3rd only; on
+    # the 2nd it begins after midday (sunrise 06:56:32 is Chaturthi) though it is running at that
+    # day's sunset (17:24:04), so no rule beyond "Panchami running at midday" is asserted. There is
+    # no Adhika month in 2027 (tests/festival_dates_expected.json adhik_maas 2027 is []).
+    # Drik was NOT re-read as a primary page on 2026-12-27 (a WebFetch returned only a model
+    # summary); the Drik reading is the one recorded 2026-11-21. Customs (Janakpur, Ayodhya, a
+    # Ramcharitmanas recital, a staged wedding, dressed images, a procession, bhajan and kirtan,
+    # prasad) were stripped: 0 hits in the 11 knowledge/*.md files for Sita, Janakpur, Ayodhya,
+    # Ramcharitmanas, Ramayana, Margashirsha, Tulsidas (data/ was absent). The row keeps only the
+    # name-level "observed as the day of the wedding of Rama and Sita". Date, rule, window and
+    # priority are unchanged.
     Festival(
         slug="vivah-panchami",
         name_en="Vivah Panchami",
         name_hi="विवाह पञ्चमी",
-        note_en="Commemorates the marriage of Rama and Sita — observed with Ramcharitmanas recital, especially at Janakpur and Ayodhya.",
-        note_hi="राम-सीता विवाह की स्मृति — रामचरितमानस पाठ के साथ, विशेषकर जनकपुर और अयोध्या में।",
+        note_en="Observed as the day of the wedding of Rama and Sita; the date is the Margashirsha Shukla Panchami (fifth tithi) running at midday, listed by Drik Panchang (New Delhi).",
+        note_hi="राम और सीता के विवाह का दिन माना जाता है — दृक पंचांग (नई दिल्ली) के अनुसार मध्याह्न में चल रही मार्गशीर्ष शुक्ल पक्ष की पञ्चमी तिथि।",
         dates={2026: "2026-12-14", 2027: "2027-12-03", 2028: "2028-11-21"},
         rule="Margashirsha Shukla Panchami",
         observance_window="madhyahna",
         significance=(
-            "Vivah Panchami commemorates the wedding of Rama and Sita, which tradition "
-            "places on the fifth tithi of Margashirsha's bright fortnight. It is kept most "
-            "fully at Janakpur in Nepal, Sita's city, where the wedding is re-enacted, and "
-            "at Ayodhya."
+            "Vivah Panchami is observed as the day of the wedding of Rama and Sita, on the "
+            "fifth tithi (Panchami) of the bright fortnight of Margashirsha. The date given "
+            "here is the day on which Panchami is running at midday, as the Drik Panchang for "
+            "New Delhi lists it. Panchami begins on the afternoon of 2 December (about 13:45 "
+            "IST) and ends on the afternoon of 3 December (about 16:14 IST), so it is current "
+            "at sunrise and at midday on the 3rd; on the 2nd it begins only after midday. "
+            "North Indian (purnimanta) and amanta almanacs name this bright fortnight the "
+            "same way. We cite no source for the customs of this day, so this card gives none."
         ),
-        observance=(
-            "Temples of Rama and Sita stage the wedding ritual, with the images dressed as "
-            "bride and groom and a procession in the day. Households read the wedding "
-            "episode of the Ramcharitmanas, and Rama-Sita bhajans and kirtan fill the "
-            "evening. Prasad is shared at the temple."
-        ),
+        observance="We cite no source for how this day is observed, so this card does not say.",
     ),
     # verified 2026-11-21 · Drik Panchang, New Delhi — year page and monthly page
     # agree on all three dates ("Mokshada Ekadashi" / "Gita Jayanti", Margashirsha
