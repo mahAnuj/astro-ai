@@ -25,9 +25,9 @@ MUTATIONS = [
      "test_boot_with_malformed_user_props_sends_no_set"),
     ("#1069: user properties are re-sent on every boosted swap (a set per navigation)",
      "src/astro_ai/static/analytics.js",
-     "    document.addEventListener('htmx:pushedIntoHistory', syncLocation);\n",
+     "    document.addEventListener('htmx:pushedIntoHistory', deferPageView);\n",
      "    document.addEventListener('htmx:pushedIntoHistory', function () {\n"
-     "      syncLocation();\n"
+     "      deferPageView();\n"
      "      if (window.BHAGYA_USER_PROPS) window.gtag('set', 'user_properties', window.BHAGYA_USER_PROPS);\n"
      "    });\n",
      "test_page_load_and_boosted_navigation_send_no_feature_view_or_user_identified"),

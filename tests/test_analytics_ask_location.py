@@ -49,7 +49,7 @@ const loc = { origin: spec.origin, href: spec.origin + spec.path };
 Object.defineProperty(loc, 'pathname', { get: () => new URL(loc.href).pathname });
 ctx.location = loc;
 ctx.document = {
-  referrer: spec.referrer || '',
+  referrer: spec.referrer || '', title: spec.title || '',
   addEventListener: (t, f) => listeners.push([t, f]),
   createElement: () => ({}), head: { appendChild() {} },
   getElementsByTagName: () => [], getElementById: () => null,
@@ -70,6 +70,10 @@ for (const name of ['pushState', 'replaceState']) {
     return 'ret-' + name;
   };
 }
+// #2228: fake timers, so the deferred page_view's fallback can be run (or not) by a test.
+const timers = [];
+if (!spec.noTimers) ctx.setTimeout = (fn, ms) => { timers.push({ fn, ms, live: true }); return timers.length; };
+if (!spec.noTimers) ctx.clearTimeout = (id) => { if (timers[id - 1]) timers[id - 1].live = false; };
 ctx.addEventListener = (t, f) => winListeners.push([t, f]);
 ctx.removeEventListener = (t, f) => {
   const i = winListeners.findIndex(l => l[0] === t && l[1] === f);
@@ -138,9 +142,16 @@ try {
   out.afterNavs = [];
   for (const nav of (spec.navs || [])) {
     const to = nav.to;
+    // #2228: the page_view is sent when htmx settles; document.title changes only
+    // AFTER the history event, like the real one. settle: 'none' leaves it to a timer.
+    const settle = (type) => {
+      if (nav.title !== undefined) ctx.document.title = nav.title;
+      if (nav.settle !== 'none') fire(listeners, type);
+    };
     if (nav.via === 'popstate') {
       loc.href = new URL(to, loc.href).href;
       fire(winListeners, 'popstate');
+      settle('htmx:historyRestore');
     } else {
       const name = nav.via === 'replace' ? 'replaceState' : 'pushState';
       let arg = to;
@@ -152,9 +163,13 @@ try {
       const args = nav.urlKind === 'omit' ? [{}, ''] : [{}, '', arg];
       out.ret = ctx.history[name].apply(ctx.history, args);
       if (nav.via === 'push') fire(listeners, 'htmx:pushedIntoHistory');
+      settle('htmx:afterSettle');
     }
     out.afterNavs.push(seen());
   }
+  out.timersLive = timers.filter(t => t.live).map(t => t.ms);
+  if (spec.runTimers) timers.forEach(t => { if (t.live) { t.live = false; t.fn(); } });
+  if (spec.lateSettle) fire(listeners, 'htmx:afterSettle');
   out.autoHits = autoHits;
   out.histCalls = histCalls;
   out.finalHref = loc.href;
@@ -244,7 +259,9 @@ def test_navigation_on_a_page_never_overridden_sends_no_set(tmp_path):
 
 def test_manual_page_view_carries_the_sanitised_location(tmp_path):
     out = _run(tmp_path, f"/ask?q={QUESTION}&c=general", pageView=True)
-    ev = [c for c in out["afterPageView"] if c[0] == "event" and c[1] == "page_view"]
+    # Since #2228 the load itself sends a page_view; this is the one the call adds.
+    ev = [c for c in out["afterPageView"][len(out["initial"]):]
+          if c[0] == "event" and c[1] == "page_view"]
     assert len(ev) == 1
     assert ev[0][2]["page_location"] == f"{ORIGIN}/ask?c=general"
     assert "relstionship" not in json.dumps(ev)
@@ -340,7 +357,8 @@ def test_a_boosted_panchang_update_keeps_the_city_out_of_the_event(tmp_path):
 
 def test_manual_page_view_carries_no_city(tmp_path):
     out = _run(tmp_path, f"/panchang?city={CITY}", pageView=True)
-    ev = [c for c in out["afterPageView"] if c[0] == "event" and c[1] == "page_view"]
+    ev = [c for c in out["afterPageView"][len(out["initial"]):]
+          if c[0] == "event" and c[1] == "page_view"]
     assert len(ev) == 1 and ev[0][2]["page_location"] == f"{ORIGIN}/panchang"
     assert "Varanasi" not in json.dumps(ev)
 
@@ -512,3 +530,123 @@ def test_a_gtag_that_throws_never_breaks_navigation(tmp_path):
     assert [h["name"] for h in out["histCalls"]] == ["pushState", "replaceState"]
     assert out["finalHref"] == f"{ORIGIN}/kundli"
     assert out["ret"] == "ret-replaceState"
+
+
+# ─── #2228: GA4's history-change page_view ignores `set page_location` ────────
+# Reproduced in the real gtag.js: a boosted POST /ask -> /ask?q=<question> and a boosted
+# click to /panchang?city=<place> each sent a page_view whose `dl` was the raw URL, so the
+# `set` the wrappers do is no defence for THAT hit. We now disable the automatic
+# page_view (`send_page_view: false`) and send our own, with the location as a parameter.
+# Node cannot show GA4's own behaviour: scripts/repro_ga4_history_pageview.py does.
+
+
+def _page_views(calls):
+    return [c for c in calls if c[0] == "event" and c[1] == "page_view"]
+
+
+def test_history_page_view_is_sent_with_clean_location_and_native_is_disabled(tmp_path):
+    out = _run(tmp_path, "/ask", navs=[{"via": "push", "to": ASK_DIRTY},
+                                       {"via": "push", "to": f"/panchang?city={CITY}"}])
+    assert _config(out["initial"])["send_page_view"] is False
+    loads = _page_views(out["initial"])
+    assert [e[2]["page_location"] for e in loads] == [f"{ORIGIN}/ask"]
+    first, second = (_page_views(out["afterNavs"][i]) for i in (0, 1))
+    # exactly one page_view per boosted navigation, location and referrer both clean
+    assert [e[2]["page_location"] for e in first] == [f"{ORIGIN}/ask", f"{ORIGIN}/ask?c=love"]
+    assert first[1][2]["page_referrer"] == f"{ORIGIN}/ask"
+    assert len(second) == 3                              # cumulative: load + two pushes
+    assert second[2][2]["page_location"] == f"{ORIGIN}/panchang"
+    assert second[2][2]["page_referrer"] == f"{ORIGIN}/ask?c=love"
+    _clean_blob(out)
+    views = json.dumps(_page_views(out["final"]))
+    assert "q=" not in views and "city=" not in views
+
+
+def test_a_dirty_page_referrer_on_first_load_is_cleaned(tmp_path):
+    out = _run(tmp_path, "/kundli", referrer=f"{ORIGIN}/ask?q={QUESTION}&c=love")
+    (ev,) = _page_views(out["initial"])
+    assert ev[2]["page_referrer"] == f"{ORIGIN}/ask?c=love"
+    assert "relstionship" not in json.dumps(ev)
+
+
+def test_popstate_sends_one_clean_page_view(tmp_path):
+    out = _run(tmp_path, "/kundli", navs=[{"via": "popstate", "to": ASK_DIRTY}])
+    views = _page_views(out["final"])
+    assert len(views) == 2                                  # the load, then the restore
+    assert views[1][2]["page_location"] == f"{ORIGIN}/ask?c=love"
+    assert views[1][2]["page_referrer"] == f"{ORIGIN}/kundli"
+    assert "relstionship" not in json.dumps(views)
+
+
+def test_a_push_sends_exactly_one_page_view(tmp_path):
+    out = _run(tmp_path, "/kundli", navs=[{"via": "push", "to": "/learn/sade-sati/"}])
+    assert len(_page_views(out["final"])) == 2              # the load + the push, no more
+
+
+def test_analytics_off_sends_no_page_view(tmp_path):
+    out = _run(tmp_path, "/ask", ga4="", navs=[{"via": "push", "to": ASK_DIRTY}])
+    assert _page_views(out["final"]) == []
+
+
+# ─── #2228: the title must be the one read at SEND time ───────────────────────
+# document.title still names the PREVIOUS page when htmx:pushedIntoHistory and popstate
+# fire (measured in the real gtag.js), so a boosted page_view is captured then but sent
+# from htmx:afterSettle / htmx:historyRestore, or a fallback timer.
+
+
+def test_the_title_sent_is_the_one_read_at_send_time_not_at_the_event(tmp_path):
+    out = _run(tmp_path, "/ask", title="Ask",
+               navs=[{"via": "push", "to": f"/panchang?city={CITY}", "title": "Panchang"}])
+    views = _page_views(out["final"])
+    assert len(views) == 2
+    assert views[1][2]["page_title"] == "Panchang"          # not "Ask", the title at the event
+    assert views[1][2]["page_location"] == f"{ORIGIN}/panchang"
+    assert views[0][2]["page_title"] == "Ask"                # the load: current at once
+    assert "Varanasi" not in json.dumps(views)
+
+
+def test_popstate_title_is_read_at_historyrestore(tmp_path):
+    out = _run(tmp_path, "/panchang", title="Panchang",
+               navs=[{"via": "popstate", "to": ASK_DIRTY, "title": "Ask"}])
+    views = _page_views(out["final"])
+    assert [v[2]["page_title"] for v in views] == ["Panchang", "Ask"]
+    assert views[1][2]["page_location"] == f"{ORIGIN}/ask?c=love"
+
+
+def test_nothing_is_sent_for_a_boosted_navigation_until_it_settles(tmp_path):
+    out = _run(tmp_path, "/ask", navs=[{"via": "push", "to": "/kundli", "settle": "none"}])
+    assert len(_page_views(out["final"])) == 1               # the load only
+    assert out["timersLive"] == [1500]                       # a fallback is armed
+
+
+def test_the_fallback_timer_sends_exactly_once_even_if_settle_comes_late(tmp_path):
+    out = _run(tmp_path, "/ask", title="Ask", runTimers=True, lateSettle=True,
+               navs=[{"via": "push", "to": "/kundli", "settle": "none"}])
+    views = _page_views(out["final"])
+    assert len(views) == 2
+    assert views[1][2]["page_location"] == f"{ORIGIN}/kundli"
+
+
+def test_a_settle_cancels_the_fallback_so_it_never_sends_twice(tmp_path):
+    out = _run(tmp_path, "/ask", runTimers=True,
+               navs=[{"via": "push", "to": "/kundli"}])
+    assert len(_page_views(out["final"])) == 2
+
+
+def test_a_second_navigation_flushes_the_first_with_its_own_location(tmp_path):
+    out = _run(tmp_path, "/kundli",
+               navs=[{"via": "push", "to": ASK_DIRTY, "settle": "none"},
+                     {"via": "push", "to": f"/panchang?city={CITY}", "settle": "none"}],
+               runTimers=True)
+    views = _page_views(out["final"])
+    assert [v[2]["page_location"] for v in views] == [
+        f"{ORIGIN}/kundli", f"{ORIGIN}/ask?c=love", f"{ORIGIN}/panchang"]
+    assert views[2][2]["page_referrer"] == f"{ORIGIN}/ask?c=love"
+    blob = json.dumps(views)
+    assert "relstionship" not in blob and "Varanasi" not in blob and "q=" not in blob
+
+
+def test_without_timers_a_boosted_page_view_is_still_sent_once(tmp_path):
+    """A page that has no setTimeout must not lose the hit (nor throw)."""
+    out = _run(tmp_path, "/ask", noTimers=True, navs=[{"via": "push", "to": "/kundli", "settle": "none"}])
+    assert len(_page_views(out["final"])) == 2

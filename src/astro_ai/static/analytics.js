@@ -46,13 +46,21 @@
  * (#1069). body is hx-boost, so a call made on page load runs
  * once per FULL load and never on a boosted navigation: `feature_view` counted
  * full loads, not feature views, and `user_identified` was ~700 events/28d that
- * carried no behaviour. GA4's own page_view (history-change enhanced measurement)
- * already covers every page; user properties are set once, below, by the
+ * carried no behaviour. page_view (below) covers every page; user properties are set once, below, by the
  * bootstrap from window.BHAGYA_USER_PROPS (base.html), never as an event.
- * That history-change page_view is hooked on history.pushState, which htmx calls
- * BEFORE it raises htmx:pushedIntoHistory, so the GA4 page_location is made
- * q/city-free for the TARGET url before pushState runs, not after (#1771; see the
- * history wrappers in the GA4 bootstrap).
+ * We send page_view OURSELVES (#2228): the bootstrap configures GA4 with
+ * `send_page_view: false` and emits one page_view per navigation, on first load,
+ * on htmx:pushedIntoHistory and on popstate (those two deferred to the htmx settle
+ * so page_title is the new page's), each carrying page_location /
+ * page_referrer through the one sanitiser (gaLocation / stripQ). GA4's own
+ * history-change page_view reads document.location itself and IGNORES
+ * `gtag('set', {page_location})`: reproduced in the real gtag.js, a boosted POST
+ * /ask -> /ask?q=<question> and a boosted click to /panchang?city=<place> each
+ * sent the raw URL (production held 141 such `q` page_views). The pushState/
+ * replaceState wrappers below still `set` the clean location for every OTHER event.
+ * RESIDUAL: GA4's native popstate (back/forward) page_view still fires despite
+ * `send_page_view: false` and carries the real URL; no code lever exists, so the
+ * guaranteed fix is GA4's Redact data -> URL query parameter keys (ARCHITECTURE.md).
  *
  * Add a new event by adding a method here — keep templates dumb.
  *
@@ -124,6 +132,21 @@
     }
   }
 
+  // The single way a page_view leaves this file (#2228): sync the clean
+  // page_location, then send it explicitly as a parameter too, so the hit carries
+  // it whatever GA4 would otherwise read. `extra` adds page_path / page_title /
+  // page_referrer; it cannot override page_location. `loc` is a location already
+  // passed through gaLocation (a deferred page_view captured it at the navigation
+  // moment); without one, the current location is sanitised now.
+  function emitPageView(extra, loc) {
+    if (!window.gtag) return;
+    try { syncLocation(); } catch (err) { /* the event below still carries the clean value */ }
+    var p = {};
+    Object.keys(extra || {}).forEach(function (k) { p[k] = extra[k]; });
+    p.page_location = typeof loc === 'string' ? loc : gaLocation();
+    window.gtag('event', 'page_view', p);
+  }
+
   // ── GA4 bootstrap ────────────────────────────────────────────────────
   if (cfg.ga4) {
     var s = document.createElement('script');
@@ -134,7 +157,8 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     // anonymize_ip — required for GDPR/DPDP compliance in IN/EU markets.
-    var gaCfg = { anonymize_ip: true };
+    // send_page_view:false -- we send page_view ourselves, below (#2228).
+    var gaCfg = { anonymize_ip: true, send_page_view: false };
     // #528: POST /ask answers with a 303 to /ask?q=<the visitor's whole question>
     // (a deliberate, shareable URL -- routes/ask.py), and GA4 records the full
     // URL as the page. `anonymize_ip` covers the address, not the page, so a
@@ -165,9 +189,62 @@
       }
     } catch (err) { /* analytics must never break the page */ }
     window.gtag('config', cfg.ga4, gaCfg);
-    // hx-boost swaps pages without reloading this script.
-    // (The listener is handed an Event; syncLocation reads only a string url.)
-    document.addEventListener('htmx:pushedIntoHistory', syncLocation);
+    // #2228: the one page_view per navigation (see the header). `lastPv` is the clean
+    // location we last reported, i.e. the next page's referrer; before the first
+    // report it is the cleaned document.referrer (a boosted navigation never changes
+    // document.referrer).
+    //
+    // A boosted navigation's page_view is DEFERRED: location and referrer are captured
+    // at the navigation moment, but document.title still names the PREVIOUS page then
+    // (measured in the real gtag.js: dl=/panchang with dt=/ask), so the event is sent
+    // from the next htmx:afterSettle (a push) or htmx:historyRestore (back/forward),
+    // with page_title read at SEND time. One pending hit at a time: it is sent exactly
+    // once, by whichever comes first of the settle event, a fallback timer (so a
+    // navigation htmx never settles, e.g. a hash change, still counts), pagehide, or
+    // the next navigation, which flushes it with its own captured location.
+    var PV_FALLBACK_MS = 1500;
+    var lastPv = document.referrer ? stripQ(document.referrer) : null;
+    var pendingPv = null;
+    var flushPageView = function () {
+      var pv = pendingPv;
+      if (!pv) return;
+      pendingPv = null;
+      try {
+        if (pv.timer && typeof clearTimeout === 'function') clearTimeout(pv.timer);
+        if (document.title) pv.extra.page_title = document.title;
+        emitPageView(pv.extra, pv.loc);
+      } catch (err) { /* analytics must never break the page */ }
+    };
+    var capturePageView = function () {
+      try {
+        flushPageView();
+        syncLocation();
+        var pv = { loc: gaLocation(), extra: {}, timer: null };
+        if (lastPv) pv.extra.page_referrer = lastPv;
+        lastPv = pv.loc;
+        pendingPv = pv;
+        return pv;
+      } catch (err) { /* analytics must never break the page */ }
+    };
+    var deferPageView = function () {
+      var pv = capturePageView();
+      if (!pv) return;
+      try {
+        if (typeof setTimeout !== 'function') { flushPageView(); return; }
+        pv.timer = setTimeout(function () { if (pendingPv === pv) flushPageView(); }, PV_FALLBACK_MS);
+      } catch (err) { flushPageView(); }
+    };
+    // First load: document.title is already this page's, send now.
+    capturePageView();
+    flushPageView();
+    // hx-boost swaps pages without reloading this script. htmx raises
+    // pushedIntoHistory after a boosted push; back/forward raises popstate and NOT
+    // pushedIntoHistory (htmx restores history without it), so the two are exclusive
+    // and each navigation sends exactly one page_view.
+    document.addEventListener('htmx:pushedIntoHistory', deferPageView);
+    document.addEventListener('htmx:afterSettle', flushPageView);
+    document.addEventListener('htmx:historyRestore', flushPageView);
+    try { window.addEventListener('pagehide', flushPageView); } catch (err) { /* ignore */ }
     // #1771: that listener runs AFTER history.pushState, and GA4's own history-
     // change page_view is hooked on pushState, so on its own it left a window in
     // which GA4 could read /ask?q=<question> or /panchang?city=<place>. Set
@@ -199,9 +276,7 @@
     // (location is already the restored URL when popstate fires). Registered by this
     // file, before gtag.js has loaded, so it runs ahead of GA4's own listener.
     try {
-      window.addEventListener('popstate', function () {
-        try { syncLocation(); } catch (err) { /* analytics must never break the page */ }
-      });
+      window.addEventListener('popstate', deferPageView);
     } catch (err) { /* analytics must never break the page */ }
   }
 
@@ -510,18 +585,12 @@
       track('share', { method: method, content_type: content });
     },
 
-    // Manual pageview helper. GA4's auto-config sends the initial pageview;
-    // call this on SPA-style nav (hx-boost swap) so subsequent pages also
-    // register. Path defaults to the current URL. No caller in src/ today, but
-    // tests/test_analytics_ask_location.py pins that its page_location is
-    // sanitised (no `q`, no `city`), so a future caller cannot leak either.
+    // Manual pageview helper, the same emitPageView the bootstrap uses for each
+    // navigation (#2228). Path defaults to the current URL. No caller in src/
+    // today, but tests/test_analytics_ask_location.py pins that its page_location
+    // is sanitised (no `q`, no `city`), so a future caller cannot leak either.
     pageView: function (path) {
-      if (window.gtag) {
-        window.gtag('event', 'page_view', {
-          page_path: path || location.pathname,
-          page_location: gaLocation()
-        });
-      }
+      emitPageView({ page_path: path || location.pathname });
     },
   };
 })();

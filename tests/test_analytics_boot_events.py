@@ -159,7 +159,9 @@ def _run(tmp_path, *, ga4="G-TEST", props=PROPS, path="/kundli", fire=()):
 
 
 def _events(calls):
-    return [c for c in calls if c[0] == "event"]
+    # page_view is the bootstrap's own navigation hit (#2228, test_analytics_ask_location
+    # pins it); this file is about every OTHER event, which boot must not send.
+    return [c for c in calls if c[0] == "event" and c[1] != "page_view"]
 
 
 def _sets(calls):
