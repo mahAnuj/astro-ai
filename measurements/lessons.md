@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-27T02:56:49Z)
+# Lessons — last 30 days (generated 2026-12-27T10:26:05Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -21,7 +21,7 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-25 stand-down comments; reasons: already delivered 12, other 5, fails the evidence check 4, needs the owner 2, needs a workflow edit 2
+26 stand-down comments; reasons: already delivered 12, other 5, fails the evidence check 4, needs a workflow edit 3, needs the owner 2
 - #1979: 3 cycles stood down on it (already delivered) — close it with evidence (`/prioritise`, or a session); never pick it again
 - #2173: 3 cycles stood down on it (other) — chief rules on it
 
@@ -31,9 +31,9 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 - QA FAIL verdicts: 31
 - reverted commits on main: 0
-- failed verify-production runs: 6
+- failed verify-production runs: 7
 - ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.3% -> 3.3%; comments per PR 3.51 -> 7.17
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 1.1% -> 3.5%; comments per PR 3.46 -> 7.24
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
