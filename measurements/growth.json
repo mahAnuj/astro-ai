@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-27T17:49:38Z",
+ "generated_at": "2026-12-27T20:24:58Z",
  "target": 0.6,
- "week": "2026-W52",
- "today_date": "2026-12-27",
+ "week": "2026-W53",
+ "today_date": "2026-12-28",
  "today": {
-  "growth": 7,
-  "other": 5,
+  "growth": 1,
+  "other": 0,
   "exempt": 0,
-  "share": 0.583
+  "share": 1.0
  },
  "this_week": {
-  "growth": 68,
-  "other": 46,
+  "growth": 1,
+  "other": 0,
   "exempt": 0,
-  "share": 0.596
+  "share": 1.0
  },
  "this_month": {
-  "growth": 140,
+  "growth": 141,
   "other": 172,
   "exempt": 19,
-  "share": 0.449
+  "share": 0.45
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-14",
-   "growth": 3,
-   "other": 5,
-   "exempt": 0,
-   "share": 0.375
-  },
   {
    "date": "2026-12-15",
    "growth": 10,
@@ -120,26 +113,42 @@
    "other": 5,
    "exempt": 0,
    "share": 0.583
+  },
+  {
+   "date": "2026-12-28",
+   "growth": 1,
+   "other": 0,
+   "exempt": 0,
+   "share": 1.0
   }
  ],
  "cycles": [
+  {
+   "run": 52158307181,
+   "started": "2026-12-27T19:16:03Z",
+   "issue": 2048,
+   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2301,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "dev-lead": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
   {
    "run": 52143679975,
    "started": "2026-12-27T17:16:43Z",
    "issue": 2048,
    "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2299,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 2,
-    "dev-lead": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 52133895988,
@@ -618,93 +627,14 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 51822165849,
-   "started": "2026-12-25T17:30:12Z",
-   "issue": 2093,
-   "title": "QA follow-up: minor items from PR #2091",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2216,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
   "issue": 1246,
   "levels": {
    "weekly": {
-    "period": "2026-W52",
-    "current": {
-     "week": "2026-W52",
-     "goals": [
-      {
-       "id": "g1",
-       "goal": "Reach the growth floor",
-       "metric": "growth share this week",
-       "metric_key": "growth_share_week",
-       "baseline": 0.495,
-       "target": 0.6,
-       "issues": []
-      },
-      {
-       "id": "g2",
-       "goal": "Grow search clicks",
-       "metric": "GSC clicks, 28 days",
-       "metric_key": "gsc_clicks_28d",
-       "baseline": 609,
-       "target": 640,
-       "issues": [
-        1636,
-        1978
-       ]
-      },
-      {
-       "id": "g3",
-       "goal": "Grow impressions",
-       "metric": "GSC impressions, 28 days",
-       "metric_key": "gsc_impressions_28d",
-       "baseline": 46626,
-       "target": 49000,
-       "issues": [
-        1636,
-        1978,
-        1979
-       ]
-      },
-      {
-       "id": "g4",
-       "goal": "Grow new visitors",
-       "metric": "GA4 new users, 28 days",
-       "metric_key": "ga4_new_users_28d",
-       "baseline": 1041,
-       "target": 1100,
-       "issues": [
-        1978,
-        1979
-       ]
-      },
-      {
-       "id": "g5",
-       "goal": "Finish the Rashifal 2027 follow-ups",
-       "metric": "share of #1978, #1979 closed",
-       "baseline": 0,
-       "target": 0.5,
-       "issues": [
-        1978,
-        1979
-       ]
-      }
-     ],
-     "direction": "W51 reached 0.495 against 0.50 and the outcome metrics all beat their targets; the miss is pick order on 12-18 and 12-19. Growth first: #1978 and #1979 slices, #1636 indexing links to the 15 Jan pages, and on 12-21 the #1749 Onam 2027 slice if the analyst's index read allows. If no eligible growth issue exists, the best other item is built, never a stand-down. seo-growth files 6-20 band page issues from gsc-band.json and a CTR title test for gochar-2026 so supply is not one issue. No goal requires an astrological claim.",
-     "at": "2026-12-20T19:27:36Z",
-     "by": "github-actions[bot]"
-    },
+    "period": "2026-W53",
+    "current": null,
     "previous_score": {
      "week": "2026-W51",
      "results": [
@@ -913,71 +843,7 @@
     ]
    }
   },
-  "current": {
-   "week": "2026-W52",
-   "goals": [
-    {
-     "id": "g1",
-     "goal": "Reach the growth floor",
-     "metric": "growth share this week",
-     "metric_key": "growth_share_week",
-     "baseline": 0.495,
-     "target": 0.6,
-     "issues": []
-    },
-    {
-     "id": "g2",
-     "goal": "Grow search clicks",
-     "metric": "GSC clicks, 28 days",
-     "metric_key": "gsc_clicks_28d",
-     "baseline": 609,
-     "target": 640,
-     "issues": [
-      1636,
-      1978
-     ]
-    },
-    {
-     "id": "g3",
-     "goal": "Grow impressions",
-     "metric": "GSC impressions, 28 days",
-     "metric_key": "gsc_impressions_28d",
-     "baseline": 46626,
-     "target": 49000,
-     "issues": [
-      1636,
-      1978,
-      1979
-     ]
-    },
-    {
-     "id": "g4",
-     "goal": "Grow new visitors",
-     "metric": "GA4 new users, 28 days",
-     "metric_key": "ga4_new_users_28d",
-     "baseline": 1041,
-     "target": 1100,
-     "issues": [
-      1978,
-      1979
-     ]
-    },
-    {
-     "id": "g5",
-     "goal": "Finish the Rashifal 2027 follow-ups",
-     "metric": "share of #1978, #1979 closed",
-     "baseline": 0,
-     "target": 0.5,
-     "issues": [
-      1978,
-      1979
-     ]
-    }
-   ],
-   "direction": "W51 reached 0.495 against 0.50 and the outcome metrics all beat their targets; the miss is pick order on 12-18 and 12-19. Growth first: #1978 and #1979 slices, #1636 indexing links to the 15 Jan pages, and on 12-21 the #1749 Onam 2027 slice if the analyst's index read allows. If no eligible growth issue exists, the best other item is built, never a stand-down. seo-growth files 6-20 band page issues from gsc-band.json and a CTR title test for gochar-2026 so supply is not one issue. No goal requires an astrological claim.",
-   "at": "2026-12-20T19:27:36Z",
-   "by": "github-actions[bot]"
-  },
+  "current": null,
   "previous_score": {
    "week": "2026-W51",
    "results": [
@@ -1027,98 +893,24 @@
   "ga4_engaged_sessions_28d": 477,
   "ga4_organic_sessions_28d": 778,
   "objective_top5": 0,
-  "growth_share_today": 0.583,
-  "growth_share_week": 0.596,
-  "growth_share_month": 0.449
+  "growth_share_today": 1.0,
+  "growth_share_week": 1.0,
+  "growth_share_month": 0.45
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-27",
-   "progress": 0.972,
-   "detail": "7 of 12 cycles on growth, target 60%",
+   "period": "2026-12-28",
+   "progress": 1.0,
+   "detail": "1 of 1 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
-   "period": "2026-W52",
-   "progress": 0.792,
-   "detail": "5 goals, 5 measurable",
-   "goals": [
-    {
-     "id": "g1",
-     "goal": "Reach the growth floor",
-     "metric": "growth share this week",
-     "metric_key": "growth_share_week",
-     "baseline": 0.495,
-     "target": 0.6,
-     "issues": [],
-     "current": 0.596,
-     "progress": 0.962,
-     "basis": "growth_share_week"
-    },
-    {
-     "id": "g2",
-     "goal": "Grow search clicks",
-     "metric": "GSC clicks, 28 days",
-     "metric_key": "gsc_clicks_28d",
-     "baseline": 609,
-     "target": 640,
-     "issues": [
-      1636,
-      1978
-     ],
-     "current": 647,
-     "progress": 1.0,
-     "basis": "gsc_clicks_28d"
-    },
-    {
-     "id": "g3",
-     "goal": "Grow impressions",
-     "metric": "GSC impressions, 28 days",
-     "metric_key": "gsc_impressions_28d",
-     "baseline": 46626,
-     "target": 49000,
-     "issues": [
-      1636,
-      1978,
-      1979
-     ],
-     "current": 53917,
-     "progress": 1.0,
-     "basis": "gsc_impressions_28d"
-    },
-    {
-     "id": "g4",
-     "goal": "Grow new visitors",
-     "metric": "GA4 new users, 28 days",
-     "metric_key": "ga4_new_users_28d",
-     "baseline": 1041,
-     "target": 1100,
-     "issues": [
-      1978,
-      1979
-     ],
-     "current": 1181,
-     "progress": 1.0,
-     "basis": "ga4_new_users_28d"
-    },
-    {
-     "id": "g5",
-     "goal": "Finish the Rashifal 2027 follow-ups",
-     "metric": "share of #1978, #1979 closed",
-     "metric_key": null,
-     "baseline": 0,
-     "target": 0.5,
-     "issues": [
-      1978,
-      1979
-     ],
-     "current": "0/2 issues closed",
-     "progress": 0.0,
-     "basis": "issues"
-    }
-   ]
+   "period": "2026-W53",
+   "progress": null,
+   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
+   "goals": []
   },
   "monthly": {
    "label": "Monthly goals",
