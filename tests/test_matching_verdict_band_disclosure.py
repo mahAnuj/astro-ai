@@ -65,13 +65,14 @@ def _post(client, stub_llm, monkeypatch, total, lang="en"):
     return r.text
 
 
-@pytest.mark.parametrize("lang,mark", [("en", _EN_MARK), ("hi", _HI_MARK)])
+@pytest.mark.parametrize("lang,mark,label", [
+    ("en", _EN_MARK, "Madhyam</span>"), ("hi", _HI_MARK, "मध्यम</span>")])
 def test_result_page_discloses_the_bands_are_not_classical(
-        client, stub_llm, monkeypatch, lang, mark):
+        client, stub_llm, monkeypatch, lang, mark, label):
     html = _post(client, stub_llm, monkeypatch, 26.0, lang)
     assert mark in html, f"{lang}: the band disclosure is not rendered"
     # It sits with the legend, not somewhere else on the page.
-    legend = html.index("Madhyam</span>")
+    legend = html.index(label)
     assert 0 < html.index(mark) - legend < 600, "disclosure is not beside the scale legend"
 
 
