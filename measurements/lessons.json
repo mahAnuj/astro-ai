@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T10:26:05Z",
+ "generated_at": "2026-12-27T14:49:50Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -329,8 +329,8 @@
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: duplicate rate 1.1% -> 3.5%; comments per PR 3.46 -> 7.24",
-    "detail": "1432 loop comments in the last 7d against 558 the window before; busiest threads #2048 (46), #2113 (27), #1978 (18). 53 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: duplicate rate 2.0% -> 3.1%; comments per PR 3.55 -> 7.27",
+    "detail": "1399 loop comments in the last 7d against 594 the window before; busiest threads #2048 (47), #2113 (27), #2108 (17). 53 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -891,20 +891,15 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 26,
+  "comments": 22,
   "reasons": {
-   "already delivered": 12,
+   "already delivered": 9,
    "other": 5,
-   "fails the evidence check": 4,
+   "fails the evidence check": 3,
    "needs a workflow edit": 3,
    "needs the owner": 2
   },
   "by_issue": [
-   {
-    "number": 1979,
-    "count": 3,
-    "reason": "already delivered"
-   },
    {
     "number": 2173,
     "count": 3,
