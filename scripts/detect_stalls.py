@@ -367,6 +367,40 @@ def verdict_sha(pr: int) -> str | None:
     return v[2] if v else None
 
 
+def chief_ruled_at_head(pr: int, head: str) -> bool:
+    """Has `chief` already ruled on this PR at exactly this head? (#2296)
+
+    True when a trusted account's comment whose FIRST LINE starts with `**chief`
+    names the PR's current head: the full sha, or its 8-character prefix right
+    after the word `head`. A ruling cannot change without a new head, so waking
+    chief or the steward again is a Claude invocation with no possible act
+    (PR #2136 at ad062c1a, ruled 2026-12-24, still woke them 88h later; PR #2109
+    the same). A push changes the head, which re-arms the wake.
+
+    Reads only. A failed read answers False, so "could not ask" keeps the old
+    behaviour (wake) rather than silencing a stall on a guess.
+    """
+    if not head or len(head) < 8:
+        return False
+    short = head[:8]
+    named = re.compile(rf"{re.escape(head)}|\bhead\s+`?{re.escape(short)}")
+    try:
+        out = gh("api", f"repos/{REPO}/issues/{pr}/comments", "--paginate", "--jq",
+                 '.[] | {u: .user.login, f: (.body | split("\\n")[0]), b: .body}')
+    except RuntimeError:
+        return False
+    for line in out.splitlines():
+        try:
+            c = json.loads(line)
+        except ValueError:
+            continue
+        if (isinstance(c, dict) and c.get("u") in _VERDICT_AUTHORS
+                and str(c.get("f") or "").startswith("**chief")
+                and named.search(str(c.get("b") or ""))):
+            return True
+    return False
+
+
 def qa_fail_age(pr: int) -> float | None:
     """Hours since the newest QA verdict, or None if it cannot be dated.
 
@@ -1096,9 +1130,25 @@ def find_stalls(hours: float) -> list[dict]:
     STEWARD_CLEARABLE = {"draft-never-readied", "no-qa-verdict",
                          "qa-fail-unaddressed", "qa-fail-refixed",
                          "draft-held-by-qa-fail", "pr-conflicting"}
+    # A ruling by chief at the PR's CURRENT head is the end of the matter until
+    # a push changes it (#2296): `steward-ineffective` and `human-owned-stall`
+    # exist to wake chief, and chief has answered. The underlying stall stays
+    # listed, so the hold remains visible. One lazy lookup per PR, memoised.
+    heads = {p["number"]: p.get("headRefOid") or "" for p in prs}
+    ruled: dict[int, bool] = {}
+
+    def ruled_at_head(pr_n: int) -> bool:
+        if pr_n not in ruled:
+            ruled[pr_n] = chief_ruled_at_head(pr_n, heads.get(pr_n, ""))
+        return ruled[pr_n]
+
     for st in list(stalls):
         if st["kind"] in STEWARD_CLEARABLE and (st["age_h"] or 0) > 18 \
                 and st.get("agent_pushable", True):
+            if ruled_at_head(st["pr"]):
+                print(f"  (PR #{st['pr']}: chief already ruled at this head -- not "
+                      "waking chief or the steward again until a push)")
+                continue
             stalls.append(dict(
                 kind="steward-ineffective", pr=st["pr"], issue=st["issue"],
                 age_h=st["age_h"],
@@ -1135,6 +1185,10 @@ def find_stalls(hours: float) -> list[dict]:
     for st in list(stalls):
         if st["kind"] in STEWARD_CLEARABLE and (st["age_h"] or 0) > 18 \
                 and not st.get("agent_pushable", True):
+            if ruled_at_head(st["pr"]):
+                print(f"  (PR #{st['pr']}: chief already ruled at this head -- not "
+                      "re-routing to chief until a push)")
+                continue
             stalls.append(dict(
                 kind="human-owned-stall", pr=st["pr"], issue=st["issue"],
                 age_h=st["age_h"],
