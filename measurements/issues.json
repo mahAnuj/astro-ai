@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-27T00:52:44Z",
+  "generated_at": "2026-12-27T02:48:35Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 132,
+  "open": 133,
   "with_ask": 31,
   "by_area": {
-    "UNCLASSIFIED": 44,
+    "UNCLASSIFIED": 45,
     "INFRA": 12,
     "OPS": 12,
     "SEO": 10,
@@ -31,7 +31,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 39,
+    "untyped": 40,
     "bug": 29,
     "enhancement": 26,
     "chore": 24,
@@ -39,13 +39,26 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 67,
+    "unset": 68,
     "high": 28,
     "medium": 20,
     "low": 17
   },
   "blocked": 13,
   "rows": [
+    {
+      "number": 2287,
+      "title": "owner act: GA4 console — redact q, city, email, token from page_location (sub-issue of #2228)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2026-12-27T02:47:36Z",
+      "updated": "2026-12-27T02:47:36Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2277,
       "title": "QA follow-up: minor items from PR #2276",
@@ -110,7 +123,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-12-26T01:24:47Z",
-      "updated": "2026-12-26T02:41:06Z",
+      "updated": "2026-12-27T02:47:43Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -819,7 +832,7 @@
         "chore"
       ],
       "created": "2026-11-21T16:27:59Z",
-      "updated": "2026-12-26T14:10:49Z",
+      "updated": "2026-12-27T02:48:27Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2278,9 +2291,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-27T00:52:44Z",
+    "generated_at": "2026-12-27T02:48:35Z",
     "window_days": 28,
-    "open_now": 132,
+    "open_now": 133,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2660,11 +2673,13 @@
       },
       {
         "date": "2026-12-27",
-        "opened": 0,
+        "opened": 1,
         "closed": 0,
-        "net": 0,
-        "open_end": 132,
-        "opened_by": {},
+        "net": 1,
+        "open_end": 133,
+        "opened_by": {
+          "loop": 1
+        },
         "closed_by": {}
       }
     ],
@@ -3741,14 +3756,14 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 2,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 121,
+          "merged": 120,
           "median_h": 0.9,
-          "p90_h": 2.9,
+          "p90_h": 3.0,
           "max_h": 23.2,
           "slowest": [
             {
@@ -3860,9 +3875,9 @@
           ]
         },
         "28d": {
-          "merged": 261,
+          "merged": 259,
           "median_h": 0.8,
-          "p90_h": 3.9,
+          "p90_h": 4.0,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4148,13 +4163,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 153.4,
+          "age_h": 155.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "153.4h waiting for gates to start",
+            "reason": "155.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 153.4
+              "no_gates": 155.4
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4163,22 +4178,29 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 89.1,
+          "age_h": 91.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 73.1,
+          "age_h": 75.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 35.8,
+          "age_h": 37.7,
           "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2286,
+          "title": "Send GA4 page_view ourselves so a boosted /ask?q= or /panchang?city= never reaches it (#22",
+          "age_h": 0.1,
+          "waiting_on": "merge",
           "why": null
         }
       ]
