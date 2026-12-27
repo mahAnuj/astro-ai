@@ -75,7 +75,11 @@ def test_prove_rows_tells_caught_from_missed_from_not_run(tmp_path, capsys):
     assert verdict("m.py", "UNUSED = 1", "UNUSED = 2", "test_limit") == "MISSED"
     assert "does not pass on the code as it is" in verdict("m.py", "LIMIT = 45", "LIMIT = 46", "test_red")
     assert "anchor is in m.py 0 times" in verdict("m.py", "gone", "x", "test_limit")
-    assert "not one test" in verdict("m.py", "LIMIT = 45", "LIMIT = 46", "test_nowhere")
+    assert "not a test" in verdict("m.py", "LIMIT = 45", "LIMIT = 46", "test_nowhere")
+    # A name defined in two files is proved against both (#2277): caught when either goes red.
+    (tmp_path / "tests/test_m2.py").write_text("def test_limit():\n    assert True\n")
+    assert verdict("m.py", "LIMIT = 45", "LIMIT = 46", "test_limit") == "CAUGHT"
+    (tmp_path / "tests/test_m2.py").unlink()
     assert (tmp_path / "m.py").read_text().startswith("LIMIT = 45")
     (tmp_path / "rows.py").write_text(
         'MUTATIONS = [("a", "m.py", "LIMIT = 45", "LIMIT = 46", "test_limit"),\n'
