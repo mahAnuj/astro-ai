@@ -30,7 +30,7 @@ MUTATIONS = [
      "test_every_house_number_sits_inside_its_own_cell_and_clear_of_the_lines"),
     ("#380: the /matching mini chart carries its own 11-unit labels again",
      "src/astro_ai/templates/matching_result.html",
-     "{{ diamond_labels(ch, '#a16207', '#1c1917', '#b45309') }}",
+     "{{ diamond_labels(ch, '#a16207', '#1c1917', '#b45309', lang=lang) }}",
      '<text x="200" y="200" font-size="11" font-weight="700">{{ ch.lagna_rashi }}</text>',
      "test_the_templates_use_the_shared_macro_not_their_own_loops"),
     ("#380: the stack pitch shrinks back below the text height (13 at size 11)",

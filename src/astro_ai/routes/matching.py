@@ -26,7 +26,8 @@ from astro_ai import cache, events, notify
 from astro_ai import providers as llm_providers
 from astro_ai.identity import identity_key, short_key
 from astro_ai.chart import ChartError, compute_chart
-from astro_ai.llm import generate_matching_narrative, parse_sectioned_reading
+from astro_ai.i18n import translate as t
+from astro_ai.llm import generate_matching_narrative, parse_natal_reading
 from astro_ai.matching import compute_guna_milan
 from astro_ai.routes.deps import (
     clip_name,
@@ -37,6 +38,7 @@ from astro_ai.routes.deps import (
     _lang,
     templates,
 )
+from astro_ai.routes.kundli import chart_error_message
 from astro_ai.routes.llm_support import _cached, _fire_error_alert
 from astro_ai.session import (
     SavedMatching,
@@ -92,7 +94,9 @@ async def matching_result(
             request,
             "error.html",
             {
-                "title": "Couldn't compute the charts", "message": str(err),
+                "lang": lang,
+                "title": t(lang, "error_chart") if lang == "hi" else "Couldn't compute the charts",
+                "message": chart_error_message(err, lang),
                 # #1416: opt-in for error.html's tool_error marker (the template is
                 # shared by a dozen routes). Fixed words, never str(err) -- it echoes
                 # the typed place. Every ChartError here is a refused input, so the
@@ -169,7 +173,10 @@ async def matching_result(
                 call_fn=_generate,
             )
             was_cached = not llm_invoked[0]
-            narrative_sections = parse_sectioned_reading(narrative_text)
+            narrative_sections = parse_natal_reading(narrative_text)
+            if lang == "hi":
+                # The parser's own title for a reading that came without headings.
+                narrative_sections = [("मिलान का फल" if title == "Reading" else title, body) for title, body in narrative_sections]
         except Exception as err:
             # Best-effort soft-fail: user still sees scores + table. But we
             # DO want to know — silent swallow was hiding LLM issues.

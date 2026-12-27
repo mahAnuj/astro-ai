@@ -12,20 +12,20 @@ _SOUTH_TEST = "test_every_label_stays_inside_its_cell_and_nothing_overlaps"
 MUTATIONS = [
     ("#889: /matching no longer prints the positions line under its charts",
      _MATCHING,
-     "    {{ chart_positions(ch, t(lang, 'matching_positions_label')) }}\n",
+     "    {{ chart_positions(ch, t(lang, 'matching_positions_label'), lang) }}\n",
      "",
      _LINE_TEST),
 
     ("#889: the positions line drops the retrograde flag",
      _POS,
-     "&deg;{% if p[2] %}&nbsp;R{% endif %}</span>",
+     "&deg;{% if p[2] %}&nbsp;{{ 'व' if lang == 'hi' else 'R' }}{% endif %}</span>",
      "&deg;</span>",
      _LINE_TEST),
 
     ("#889: the positions line drops the degree (the thing the diamond dropped)",
      _POS,
-     "{{ p[0] }}&nbsp;{{ p[1] }}&deg;{% if p[2] %}",
-     "{{ p[0] }}{% if p[2] %}",
+     "{{ chart_short(p[0], lang) }}&nbsp;{{ p[1] }}&deg;{% if p[2] %}",
+     "{{ chart_short(p[0], lang) }}{% if p[2] %}",
      _LINE_TEST),
 
     ("#889: the positions line drops to 10px (below the 12px floor)",
