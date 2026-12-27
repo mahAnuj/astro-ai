@@ -3746,7 +3746,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "Is the day Saturday or Sunday?",
-                "a": "Saturday, on the reckoning used here: the day on which the Ashtami is running after sunset. By this site's ephemeris the Ashtami begins on Saturday evening and ends on Sunday, just before sunset (computed here with the Swiss Ephemeris, not taken from Drik Panchang). It is running at Sunday's sunrise too, so an almanac that reckons by the sunrise tithi may list Sunday; this page does not say which a temple follows.",
+                "a": "Saturday, on the reckoning used here: the day on which the Ashtami is running after sunset. By this site's ephemeris the Ashtami begins on Saturday evening and ends on Sunday, just before sunset (computed here with the Swiss Ephemeris, not taken from Drik Panchang). It is running at Sunday's sunrise too, so an almanac that reckons by the sunrise tithi may list Sunday; this page does not say which reckoning a given almanac follows.",
             },
             {
                 "q": "What does this page not give?",
