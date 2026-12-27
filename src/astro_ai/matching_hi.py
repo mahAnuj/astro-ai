@@ -202,3 +202,31 @@ def match_text(text: str, lang: str) -> str:
         while at < len(text) and text[at].isspace():
             at += 1
     return " ".join(out)
+
+
+# Terms the reading's prompt names in English letters, which the model often copies into a Hindi reading as they stand. Seen live
+# 2026-12-27: "Bhakoot dosha", "Nadi dosha", "Manglik". Longer terms come first. Words that are also people's names (Guna, Tara,
+# Gana, Varna, Uttam) are left out on purpose: the reading addresses the couple by the names they typed.
+_READING_TERMS: Final[tuple[tuple[str, str], ...]] = (
+    (r"Bhakoot Dosha?", "भकूट दोष"), (r"Nadi Dosha?", "नाड़ी दोष"), (r"(?:Mangal|Manglik) Dosha?", "मंगल दोष"),
+    (r"Graha Maitri", "ग्रह मैत्री"), (r"Sade Sati", "साढ़े साती"), (r"Guna Milan", "गुण मिलान"),
+    (r"Ashtakoota?", "अष्टकूट"), (r"Bhakoot", "भकूट"), (r"Manglik", "मांगलिक"), (r"Nadi", "नाड़ी"),
+    (r"Kunda?li", "कुंडली"), (r"Nakshatra", "नक्षत्र"), (r"Lagna", "लग्न"), (r"Koota", "कूट"), (r"Dosha?", "दोष"),
+)
+# Not inside a longer word, and not inside a /learn/ address, whose parts are joined by "-" and "/".
+_READING_PATTERNS: Final = tuple(
+    (re.compile(r"(?<![A-Za-z0-9/-])" + term.replace(" ", r"[ \u00a0-]") + r"(?![A-Za-z0-9/-])", re.I), hindi)
+    for term, hindi in _READING_TERMS
+)
+
+
+def reading_text(text: str, lang: str) -> str:
+    """The written match reading with its astrology terms in the reader's script. It changes no other word, and no address.
+
+    Done when a reading is SHOWN: readings are cached for good, so the ones already written carry the English terms.
+    """
+    if lang != "hi":
+        return text
+    for pattern, hindi in _READING_PATTERNS:
+        text = pattern.sub(hindi, text)
+    return text

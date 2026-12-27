@@ -29,6 +29,7 @@ from astro_ai.chart import ChartError, compute_chart
 from astro_ai.i18n import translate as t
 from astro_ai.llm import generate_matching_narrative, parse_natal_reading
 from astro_ai.matching import compute_guna_milan
+from astro_ai.matching_hi import reading_text
 from astro_ai.routes.deps import (
     clip_name,
     clip_place,
@@ -175,8 +176,11 @@ async def matching_result(
             was_cached = not llm_invoked[0]
             narrative_sections = parse_natal_reading(narrative_text)
             if lang == "hi":
-                # The parser's own title for a reading that came without headings.
-                narrative_sections = [("मिलान का फल" if title == "Reading" else title, body) for title, body in narrative_sections]
+                # "Reading" is the parser's own title for a reading that came without headings.
+                narrative_sections = [
+                    ("मिलान का फल" if title == "Reading" else reading_text(title, lang), reading_text(body, lang))
+                    for title, body in narrative_sections
+                ]
         except Exception as err:
             # Best-effort soft-fail: user still sees scores + table. But we
             # DO want to know — silent swallow was hiding LLM issues.
