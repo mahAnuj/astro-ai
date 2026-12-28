@@ -266,7 +266,8 @@ def test_the_goals_review_is_on_sunday_before_sundays_ranking():
     assert prio == "0 17 * * 0", "the goals must land before Sunday's ranking"
 
 
-def test_goals_are_posted_only_by_a_run_that_sets_them_and_the_sync_skips_sunday():
+def test_goals_are_posted_only_on_sunday_or_by_hand_and_the_sync_skips_sunday():
+    """Since 2026-12-28 also by a midweek run when the week has none: the test below."""
     steps = {s.get("name"): s for s in _wf("agent-sync.yml")["jobs"]["sync"]["steps"]}
     post = steps["Post the weekly growth goals"]
     assert '["current", "next"]' in post["if"] and "steps.goals.outputs.goals_for" in post["if"]
