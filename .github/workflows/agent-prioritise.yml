@@ -182,10 +182,12 @@ jobs:
             Write /tmp/report.md: one line per issue you handled
             (`#n | closed <kind> | block posted, checker exit 0 | needs-evidence`)
             and the count left on the list.
+          # #1172: strict tool list. claude-code-action made auto mode the default
+          # on 2026-11-12 (its #2004); there a safety review can pass a call no
+          # --allowedTools rule covers. `default` restores the boundary.
+          # Above the block, not in it: a comment on its first line cost five workflows every
+          # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
           claude_args: |
-            # #1172: strict tool list. claude-code-action made auto mode the default
-            # on 2026-11-12 (its #2004); there a safety review can pass a call no
-            # --allowedTools rule covers. `default` restores the boundary.
             --permission-mode default
             --max-turns 80
             --effort high
@@ -252,8 +254,10 @@ jobs:
 
             `command` and `output` must be from this run. Never write an output you
             did not see. End by printing the file.
+          # #1172: `default` keeps the tool list the boundary.
+          # Above the block, not in it: a comment on its first line cost five workflows every
+          # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
           claude_args: |
-            # #1172: `default` keeps the tool list the boundary.
             --permission-mode default
             --max-turns 80
             --allowedTools "Read,Write,Glob,Grep,TodoWrite,Bash"
@@ -397,10 +401,12 @@ jobs:
             this permission exists and the push one does not.
 
             You never push.
+          # #1172: strict tool list. claude-code-action made auto mode the default
+          # on 2026-11-12 (its #2004); there a safety review can pass a call no
+          # --allowedTools rule covers. `default` restores the boundary.
+          # Above the block, not in it: a comment on its first line cost five workflows every
+          # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
           claude_args: |
-            # #1172: strict tool list. claude-code-action made auto mode the default
-            # on 2026-11-12 (its #2004); there a safety review can pass a call no
-            # --allowedTools rule covers. `default` restores the boundary.
             --permission-mode default
             --max-turns 80
             --effort high

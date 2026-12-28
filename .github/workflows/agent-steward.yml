@@ -352,10 +352,12 @@ jobs:
 
             If every finding turns out to be normal operation, say so and
             produce nothing. A quiet run is a correct run.
+          # #1172: strict tool list. claude-code-action made auto mode the default
+          # on 2026-11-12 (its #2004); there a safety review can pass a call no
+          # --allowedTools rule covers. `default` restores the boundary.
+          # Above the block, not in it: a comment on its first line cost five workflows every
+          # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
           claude_args: |
-            # #1172: strict tool list. claude-code-action made auto mode the default
-            # on 2026-11-12 (its #2004); there a safety review can pass a call no
-            # --allowedTools rule covers. `default` restores the boundary.
             --permission-mode default
             --max-turns 60
             --effort high
@@ -629,10 +631,12 @@ jobs:
             the Actions API. If one is running, your ruling is QUEUED and
             started when that cycle completes (scripts/cycle_queue.py), so a
             busy loop is no reason to hold back a dispatch.
+          # #1172: strict tool list. claude-code-action made auto mode the default
+          # on 2026-11-12 (its #2004); there a safety review can pass a call no
+          # --allowedTools rule covers. `default` restores the boundary.
+          # Above the block, not in it: a comment on its first line cost five workflows every
+          # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
           claude_args: |
-            # #1172: strict tool list. claude-code-action made auto mode the default
-            # on 2026-11-12 (its #2004); there a safety review can pass a call no
-            # --allowedTools rule covers. `default` restores the boundary.
             --permission-mode default
             --max-turns 50
             --effort high

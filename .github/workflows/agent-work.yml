@@ -438,10 +438,12 @@ jobs:
           # refused by the pattern itself, so CLAUDE.md's rule is enforced by the
           # runner rather than by an agent remembering it — which is the failure
           # this repo has twice.
+          # #1172: strict tool list. claude-code-action made auto mode the default
+          # on 2026-11-12 (its #2004); there a safety review can pass a call no
+          # --allowedTools rule covers. `default` restores the boundary.
+          # Above the block, not in it: a comment on its first line cost five workflows every
+          # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
           claude_args: |
-            # #1172: strict tool list. claude-code-action made auto mode the default
-            # on 2026-11-12 (its #2004); there a safety review can pass a call no
-            # --allowedTools rule covers. `default` restores the boundary.
             --permission-mode default
             --max-turns 150
             --effort high
