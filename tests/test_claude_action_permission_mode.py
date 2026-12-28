@@ -49,6 +49,16 @@ def test_every_claude_step_sets_a_strict_permission_mode():
     assert not bad, "auto/bypass/missing permission mode: " + "; ".join(bad)
 
 
+def test_every_claude_steps_arguments_open_with_a_flag():
+    """2026-12-28: agent-design, -discover, -infra, -research and -sync opened `claude_args` with a
+    comment, and their runs' own "SDK options" show no maxTurns, allowedTools or disallowedTools. The
+    steps with `allowed_bots`, or with no comment, had them, and so did the same comment before the
+    action made auto mode its default on 2026-11-12."""
+    bad = [f"{wf}:{job}" for wf, job, step in _claude_steps()
+           if not ((step.get("with") or {}).get("claude_args") or "").startswith("--")]
+    assert not bad, "a comment on the first line swallows every flag: " + "; ".join(bad)
+
+
 def test_every_claude_step_pins_the_action_to_a_commit():
     bad = [f"{wf}:{job} uses {step['uses']}" for wf, job, step in _claude_steps()
            if not PINNED.match(step["uses"].split()[0])]

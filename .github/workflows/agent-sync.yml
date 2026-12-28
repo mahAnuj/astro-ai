@@ -108,7 +108,21 @@ jobs:
         continue-on-error: true
         run: bash scripts/enable_subprocess_scrub.sh
 
+      # A Sunday review that failed left the week of 2026-12-28 with no goals, and the next
+      # run to set any was seven days off. So a Tuesday or Friday run sets this week's when
+      # the week has none.
+      - name: Decide which goals this run sets
+        id: goals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ASKED: ${{ github.event.schedule == '23 15 * * 0' && 'next' || inputs.goals_for }}
+        run: |
+          goals_for=${ASKED:-$(python3 scripts/growth_split.py --repo "$GH_REPO" --goals-due || echo none)}
+          echo "goals_for=$goals_for" | tee -a "$GITHUB_OUTPUT"
+
       - name: Sync
+        id: sync
         if: github.event.schedule != '41 17 * * 2' && github.event.schedule != '23 15 * * 0' && (github.event_name != 'workflow_dispatch' || inputs.goals_for == 'none')
         uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         with:
@@ -176,15 +190,25 @@ jobs:
 
             End in decisions, escalations or proposed closures. You do not close
             issues yourself — /prioritise does that. Nobody pushes.
+          # #1172: strict tool list. claude-code-action made auto mode the default
+          # on 2026-11-12 (its #2004); there a safety review can pass a call no
+          # --allowedTools rule covers. `default` restores the boundary.
+          # Above the block, not in it: a comment on its first line cost five workflows every
+          # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
           claude_args: |
-            # #1172: strict tool list. claude-code-action made auto mode the default
-            # on 2026-11-12 (its #2004); there a safety review can pass a call no
-            # --allowedTools rule covers. `default` restores the boundary.
             --permission-mode default
             --max-turns 60
             --effort high
             --allowedTools "Read,Write,Glob,Grep,TodoWrite,Bash"
             --disallowedTools "Bash(rm:*),Bash(sudo:*),Bash(gcloud:*),Bash(gh secret:*),Bash(gh repo:*),Bash(gh issue close:*)"
+
+      # Red when the sync wrote nothing, with the tools it was refused (2026-12-28). Before the
+      # review, which runs whatever happened here and replaces the log this reads.
+      - name: Check the sync record was written
+        if: always() && steps.sync.outcome != 'skipped'
+        env:
+          LOG: ${{ steps.sync.outputs.execution_file }}
+        run: python3 scripts/agent_left_nothing.py --log "$LOG" /tmp/report.md
 
       # THE CHIEF REVIEW (owner, 2026-11-06): "since I am now giving fully
       # autonomy to the agents, I want chief to monitor what each agent is doing
@@ -213,6 +237,7 @@ jobs:
       # (verify_workflow_permissions refuses a new job that grants any).
       - name: Chief review
         if: always()
+        id: chief
         uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -256,17 +281,15 @@ jobs:
             weekly goals are met, what is lacking and direct the loop
             accordingly for next week"; "Week is 7 days ... Sunday review and
             Monday next week start"). chief.md, "Growth goals", has the format.
-            WHICH GOALS THIS RUN SETS: schedule "${{ github.event.schedule }}",
-            manual input goals_for "${{ inputs.goals_for }}".
-            - Sunday schedule "23 15 * * 0", or goals_for "next": the files
-              below, for NEXT week.
-            - goals_for "current" (a mid-week manual run): /tmp/weekly-goals.md
+            WHICH GOALS THIS RUN SETS: "${{ steps.goals.outputs.goals_for }}".
+            - "next" (Sunday's run): the files below, for NEXT week.
+            - "current" (a run by hand, or this week has no goals yet): /tmp/weekly-goals.md
               for THIS ISO week (it started last Monday), sized to the days left
               until Sunday; /tmp/monthly-goals.md and /tmp/quarterly-goals.md for
               this month and quarter only if none exist yet. No score files: no
               period has ended.
-            - any other run: no goals files.
-            For a Sunday run, write:
+            - "none": no goals files.
+            For "next", write:
               /tmp/weekly-score.md   score THIS week (Mon-Sun): met / partial /
                                      missed per goal, the measured actual, why,
                                      what was lacking, and your direction
@@ -280,8 +303,8 @@ jobs:
             "metric_keys", a baseline and a target read from measurements/ this
             run, and the issues that serve it. A workflow step validates and
             posts them on the `weekly-goals` issue; you do not.
-            On Tuesday and Friday, judge progress against the current goals and
-            their meters in your guidance; write no goals files.
+            For "none", judge progress against the current goals and their
+            meters in your guidance.
 
             WRITE /tmp/chief-guidance.md: a dated heading, a table
             `| agent | verdict | evidence | guidance |`, then "Stop", "Start"
@@ -304,23 +327,35 @@ jobs:
             standing ruling or knowledge/*.md, and must not direct work that
             asserts an astrological claim without a source. You do not label,
             close, merge, dispatch or push in this review.
+          # #1172: strict tool list. claude-code-action made auto mode the default
+          # on 2026-11-12 (its #2004); there a safety review can pass a call no
+          # --allowedTools rule covers. `default` restores the boundary.
+          # Above the block, not in it: a comment on its first line cost five workflows every
+          # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
           claude_args: |
-            # #1172: strict tool list. claude-code-action made auto mode the default
-            # on 2026-11-12 (its #2004); there a safety review can pass a call no
-            # --allowedTools rule covers. `default` restores the boundary.
             --permission-mode default
             --max-turns 40
             --effort high
             --allowedTools "Read,Write,Glob,Grep,TodoWrite,Agent,Bash"
             --disallowedTools "Bash(rm:*),Bash(sudo:*),Bash(gcloud:*),Bash(gh secret:*),Bash(gh repo:*),Bash(gh issue close:*),Bash(gh issue edit:*),Bash(gh pr edit:*),Bash(gh pr merge:*),Bash(gh pr close:*),Bash(gh pr review:*),Bash(gh label:*),Bash(gh api:*),Bash(gh workflow:*),Bash(git push:*),Bash(bash scripts/qa_verdict.sh:*),Bash(scripts/qa_verdict.sh:*),Bash(./scripts/qa_verdict.sh:*),Bash(python3 scripts/chief_clear.py:*)"
 
+      - name: Check the review wrote what this run is for
+        if: always()
+        env:
+          LOG: ${{ steps.chief.outputs.execution_file }}
+          GOALS_FOR: ${{ steps.goals.outputs.goals_for }}
+        run: |
+          files=(/tmp/chief-guidance.md)
+          [ "$GOALS_FOR" = none ] || files+=(/tmp/weekly-goals.md)
+          python3 scripts/agent_left_nothing.py --log "$LOG" "${files[@]}"
+
       # Chief's goals and score, posted by this step with github.token (so
       # by github-actions[bot], a trusted author growth_split.py reads), not
       # by chief: the review is denied `gh api` and `gh issue edit`, and a
-      # file it writes is validated here before anything is posted. Sundays
-      # and manual runs only. In this job, so it gains no scope.
+      # file it writes is validated here before anything is posted. Only on
+      # a run that sets goals. In this job, so it gains no scope.
       - name: Post the weekly growth goals
-        if: always() && (github.event.schedule == '23 15 * * 0' || github.event_name == 'workflow_dispatch')
+        if: always() && contains(fromJSON('["current", "next"]'), steps.goals.outputs.goals_for)
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

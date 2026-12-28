@@ -677,8 +677,19 @@ def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | Non
     ap.add_argument("--post", nargs="+", metavar="FILE",
                     help="chief's goals/score files to post on the weekly-goals issue (agent-sync); "
                          "missing files are skipped, an invalid one is refused")
+    ap.add_argument("--goals-due", action="store_true",
+                    help="print `current` when this week has no goals posted, else `none` (agent-sync)")
     a = ap.parse_args(argv)
     now = now or datetime.now(timezone.utc)
+    if a.goals_due:
+        try:
+            due = not read_goals(gh, a.repo, now)["current"]
+        except (RuntimeError, ValueError, TypeError) as e:
+            # Unread is not unset: setting them again would replace the week's own goals.
+            print(f"::warning::the goals could not be read, so this run sets none: {e}", file=sys.stderr)
+            due = False
+        print("current" if due else "none")
+        return 0
     if a.post:
         codes = []
         try:

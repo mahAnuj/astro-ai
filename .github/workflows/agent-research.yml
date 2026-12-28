@@ -125,7 +125,8 @@ jobs:
           } | tee /tmp/corpus.txt
           cat /tmp/corpus.txt >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
+      - id: agent
+        uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
@@ -188,10 +189,12 @@ jobs:
             corpus work and it is in scope. You may NOT touch chart.py,
             muhurat.py, numerology.py or matching.py. File issues; Engineering
             implements.
+          # #1172: strict tool list. claude-code-action made auto mode the default
+          # on 2026-11-12 (its #2004); there a safety review can pass a call no
+          # --allowedTools rule covers. `default` restores the boundary.
+          # Above the block, not in it: a comment on its first line cost five workflows every
+          # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
           claude_args: |
-            # #1172: strict tool list. claude-code-action made auto mode the default
-            # on 2026-11-12 (its #2004); there a safety review can pass a call no
-            # --allowedTools rule covers. `default` restores the boundary.
             --permission-mode default
             # 150, not 80 (#605-adjacent, 2026-10-31). The 2026-10-28 run
             # died with "Reached maximum number of turns (80)" and its
@@ -205,6 +208,13 @@ jobs:
             --effort high
             --allowedTools "Read,Write,Glob,Grep,TodoWrite,Skill,WebFetch,Bash"
             --disallowedTools "Bash(rm:*),Bash(sudo:*),Bash(gcloud:*),Bash(gh secret:*),Bash(gh repo:*),Edit(src/astro_ai/chart.py),Edit(src/astro_ai/muhurat.py),Edit(src/astro_ai/numerology.py),Edit(src/astro_ai/matching.py)"
+
+      # Red when the agent wrote nothing, with the tools it was refused (2026-12-28).
+      - name: Check the report was written
+        if: always()
+        env:
+          LOG: ${{ steps.agent.outputs.execution_file }}
+        run: python3 scripts/agent_left_nothing.py --log "$LOG" /tmp/report.md
 
       - name: Publish the report
         if: always()

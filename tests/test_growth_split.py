@@ -7,8 +7,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -265,10 +266,10 @@ def test_the_goals_review_is_on_sunday_before_sundays_ranking():
     assert prio == "0 17 * * 0", "the goals must land before Sunday's ranking"
 
 
-def test_goals_are_posted_only_on_sunday_or_by_hand_and_the_sync_skips_sunday():
+def test_goals_are_posted_only_by_a_run_that_sets_them_and_the_sync_skips_sunday():
     steps = {s.get("name"): s for s in _wf("agent-sync.yml")["jobs"]["sync"]["steps"]}
     post = steps["Post the weekly growth goals"]
-    assert "'23 15 * * 0'" in post["if"] and "workflow_dispatch" in post["if"]
+    assert '["current", "next"]' in post["if"] and "steps.goals.outputs.goals_for" in post["if"]
     assert "growth_split.py" in post["run"] and "--post" in post["run"]
     assert post["env"]["GH_TOKEN"] == "${{ github.token }}"
     assert "'23 15 * * 0'" in steps["Sync"]["if"]
@@ -327,7 +328,40 @@ def test_a_manual_run_can_set_this_weeks_goals_without_running_the_sync():
     steps = {s.get("name"): s for s in doc["jobs"]["sync"]["steps"]}
     assert "inputs.goals_for == 'none'" in steps["Sync"]["if"]
     review = steps["Chief review"]["with"]["prompt"]
-    assert '${{ inputs.goals_for }}' in review and "for THIS ISO week" in review
+    assert '${{ steps.goals.outputs.goals_for }}' in review and "for THIS ISO week" in review
+    assert "inputs.goals_for" in steps["Decide which goals this run sets"]["env"]["ASKED"]
+
+
+@pytest.mark.parametrize("asked, says, want", [
+    ("next", "current", "next"),        # Sunday, or by hand
+    ("none", "current", "none"),        # a plain review by hand
+    ("", "current", "current"),         # Tuesday or Friday, and this week has no goals
+    ("", "none", "none"),
+    ("", "", "none"),                   # the script failed
+])
+def test_a_midweek_run_sets_this_weeks_goals_only_when_it_has_none(asked, says, want, tmp_path):
+    """The Sunday review of 2026-12-27 set nothing, and the next run to set any was a week away."""
+    step = {s.get("name"): s for s in _wf("agent-sync.yml")["jobs"]["sync"]["steps"]}["Decide which goals this run sets"]
+    assert "github.event.schedule == '23 15 * * 0' && 'next'" in step["env"]["ASKED"]
+    fake = tmp_path / "python3"
+    fake.write_text(f"#!/bin/sh\ncase \"$*\" in *--goals-due*) {f'echo {says}' if says else 'exit 1'};; esac\n")
+    fake.chmod(0o755)
+    out = tmp_path / "out"
+    subprocess.run(["bash", "-eo", "pipefail", "-c", step["run"]], check=True, capture_output=True,
+                   env={"PATH": f"{tmp_path}:/usr/bin:/bin", "ASKED": asked, "GH_REPO": REPO, "GITHUB_OUTPUT": str(out)})
+    assert out.read_text() == f"goals_for={want}\n"
+
+
+def test_goals_are_due_only_when_the_week_has_none(capsys):
+    assert gs.main(["--repo", REPO, "--goals-due"], gh=Gh([goals_comment()]), now=NOW) == 0
+    assert capsys.readouterr().out == "none\n"
+    assert gs.main(["--repo", REPO, "--goals-due"], gh=Gh([goals_comment()]), now=NOW + timedelta(days=7)) == 0
+    assert capsys.readouterr().out == "current\n"
+
+    def down(args):
+        raise RuntimeError("HTTP 502")
+    assert gs.main(["--repo", REPO, "--goals-due"], gh=down, now=NOW) == 0
+    assert capsys.readouterr().out == "none\n", "goals that could not be read are not goals that are missing"
 
 
 # --------------------------------------------------------------- QA FAIL on #1241 (81b3d63, 810e85e)
