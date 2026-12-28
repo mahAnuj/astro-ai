@@ -221,6 +221,10 @@ jobs:
           # this 28-day one is what the analyst scores its fixes on.
           uv run python scripts/fetch_ga4.py --days 28 --leaving > /tmp/ga4-leaving.json \
             || { echo "::warning::GA4 second-page export failed; absent this run"; rm -f /tmp/ga4-leaving.json; }
+          # Sessions a day up to TODAY, for the `traffic-drop` alarm only (owner, 2026-12-28).
+          # The analyst is not told of it: those days are not finished, and it scores.
+          uv run python scripts/fetch_ga4.py --provisional > /tmp/ga4-provisional.json \
+            || { echo "::warning::GA4 provisional export failed; absent this run"; rm -f /tmp/ga4-provisional.json; }
           {
             echo "### Window"
             jq -r '.window | "\(.[0]) to \(.[1])"' /tmp/ga4.json
@@ -456,7 +460,7 @@ jobs:
           cp -f /tmp/ga4-trend.json /tmp/measure/ 2>/dev/null || true
           cp -f /tmp/gsc-query-page.json /tmp/gsc-page-daily.json /tmp/ga4-page-locations.json \
                 /tmp/ga4-journeys.json /tmp/ga4-cohorts.json /tmp/ga4-cohorts-prev.json \
-                /tmp/ga4-leaving.json /tmp/measure/ 2>/dev/null || true
+                /tmp/ga4-leaving.json /tmp/ga4-provisional.json /tmp/measure/ 2>/dev/null || true
           date -u +%Y-%m-%dT%H:%M:%SZ > /tmp/measure/generated-at.txt
 
       # ---- The weekly /ask answer audit (#1167) -------------------------------

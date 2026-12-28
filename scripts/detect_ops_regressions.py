@@ -79,6 +79,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import statistics
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -165,6 +166,15 @@ OUTBOX_MIN_COMMENTS = 30
 OUTBOX_MIN_PRS = 5
 #: A duplicate rate rising from 0 has no ratio, so it fires only once it reaches this.
 OUTBOX_DUP_FLOOR_PCT = 3.0
+
+#: `traffic-drop` (2026-12-28): the day before yesterday against the middle one of the 14 days
+#: before it, from measurements/ga4-provisional.json. Not yesterday: GA4 can take 48 hours to
+#: finish a day. Sessions ran from 31 to 101 a day over the 28 settled days to 12-25, and on the
+#: 14 of those with a full base the lowest was 0.75 of its usual, so half is unlike any of them.
+DROP_DAYS_AGO = 2
+DROP_BELOW = 0.5
+DROP_BASE_DAYS = 14
+DROP_MIN_USUAL = 20            # sessions; under this, half of usual is a handful of people
 
 #: What this script cannot see, named so silence is never read as health. Each
 #: entry is (concern, where it is computed, why a checkout cannot reach it).
@@ -478,6 +488,36 @@ def find(now: datetime | None = None) -> tuple[list[dict], list[str]]:
                     f"#797's IST fixture against a UTC-keyed cache) and re-run it with the "
                     f"date skewed. Fix once, on one branch; the PRs go green on their next "
                     f"gates run.", "measurements/gate_failures.json")
+
+    # --- a sudden drop in visits (2026-12-28) --------------------------------
+    # verify-production sees the site go down. Nothing saw visits stop while it was up: a lost
+    # analytics tag, or search sending nobody. ga4-daily.json is three days behind by design.
+    try:
+        pv = _read("ga4-provisional.json")
+    except FileNotFoundError:
+        pv = None                         # not collected yet: judge nothing
+    except (OSError, json.JSONDecodeError) as exc:
+        pv = None
+        unreadable.append(f"ga4-provisional.json ({exc.__class__.__name__})")
+    if pv:
+        gen = _instant(pv.get("generated_at", ""))
+        n = {r.get("days_ago"): r.get("sessions") for r in pv.get("rows") or []}
+        base = [n.get(DROP_DAYS_AGO + k) for k in range(1, DROP_BASE_DAYS + 1)]
+        day = next((r for r in pv.get("rows") or [] if r.get("days_ago") == DROP_DAYS_AGO), None)
+        if gen is None or (now - gen) > timedelta(hours=STALE_HOURS):
+            unreadable.append("ga4-provisional.json (stale or no generated_at)")
+        elif day is None or not all(isinstance(x, int) for x in [*base, day["sessions"]]):
+            unreadable.append("ga4-provisional.json (a day is missing)")
+        else:
+            usual = statistics.median(base)
+            if usual >= DROP_MIN_USUAL and day["sessions"] < usual * DROP_BELOW:
+                add("traffic-drop", "amber",
+                    f"Visits on {day['date']} fell to {day['sessions']}, against a usual {usual:g}",
+                    f"Provisional: GA4 may still add to that day, so read it again before acting. Check in this "
+                    f"order: the site and its analytics tag (`/health`, and whether a page still loads "
+                    f"static/analytics.js), what merged on {day['date']} or the day before, then gsc-daily.json "
+                    f"for search. If all three are fine, say so on this issue; do not change a page for one low "
+                    f"day, and never score a change from this file.", "measurements/ga4-provisional.json")
 
     # --- the loop's own noise (2026-11-17, #1188) ----------------------------
     # #311, #276 and #329 each collected 20+ near-identical comments and nothing
