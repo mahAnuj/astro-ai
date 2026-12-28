@@ -8,7 +8,7 @@ commit). The registry-only tests are green on their own. Cloned from tests/test_
 prefix test_kb_.
 
 PAGE CONTRACT (the frontend implements this; one sentence per physical line; a curly or straight apostrophe both pass).
-Path templates/learn/kalabhairav-jayanti-2027.html, first line `{# lastmod: 2026-12-27 #}`, extends learn_article_base.html, block
+Path templates/learn/kalabhairav-jayanti-2027.html, first line `{# lastmod: 2026-12-28 #}`, extends learn_article_base.html, block
 article_body. Order:
  1. callout-insight "In short": "Kalabhairav Jayanti 2027 is on Saturday, 20 November 2027 (Drik Panchang, New Delhi)", the Krishna
     Ashtami (eighth tithi of the waning fortnight); says the page gives the date, how it is reckoned and which day the Ashtami
@@ -365,7 +365,7 @@ def test_kb_links_are_the_hub_the_panchang_and_the_kartika_purnima_page_only(cli
 def test_kb_the_audit_comment_records_the_sources_the_absences_and_the_forbidden_words():
     raw = _template_source()
     src = " ".join(raw.split())
-    assert src.startswith("{# lastmod: 2026-12-27 #}") and "2026-11-21" in src and "data/ was ABSENT" in src
+    assert src.startswith("{# lastmod: 2026-12-28 #}") and "2026-11-21" in src and "data/ was ABSENT" in src
     assert "not re-fetched" in src
     m = re.search(r"UNSOURCED, 0 hits in knowledge/\*\.md \(11 files, word-bounded\): ([^.]*)\.", src)
     assert m, "the 'UNSOURCED, 0 hits' line"
