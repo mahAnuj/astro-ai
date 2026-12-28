@@ -478,7 +478,9 @@ The rules:
   source.
 
 On Tuesday and Friday, judge progress against the current goals and their meters in your
-guidance; write no goals files.
+guidance. Your prompt names what the run sets: `none` writes no goals file; `current` means this
+week has no goals, so write `/tmp/weekly-goals.md` for it (#2324: one failed Sunday left the week
+of 28 Dec with none).
 
 #### Check a pick before you name it, and score delivered work as delivered (2026-12-08)
 

@@ -31,7 +31,8 @@ guidance of Dec 22.
    (measure, prioritise, steward, work) and the ones with no comment (rashifal-generate, the /ask audit) had them.
    For six weeks nothing visible broke, because auto mode lets most calls through. It also means those five ran
    without their deny lists.
-2. *Since 2026-12-23 the secret scrub (#2114) is on in agent-sync and agent-design.* With it on, auto mode does
+2. *Since 2026-12-23 the secret scrub (#2114) is on in agent-sync and agent-design* (and in four
+   workflows that kept their flags: measure, prioritise, steward, rashifal-generate). With it on, auto mode does
    not apply, so a call that no rule allows is refused, and there were no rules. The same scrub in the workflows
    that kept their flags refuses nothing it should not.
 
@@ -40,7 +41,7 @@ guidance of Dec 22.
   a step whose arguments do not open with a flag.
 - `scripts/agent_left_nothing.py` runs right after the agent in agent-design, -infra, -research and -sync. It
   fails the run when the file it was asked for is missing, and names the tools that were refused, never the
-  command. agent-discover and agent-prioritise already failed on a missing report.
+  command (for Bash, the program when it is a known one). agent-discover and agent-prioritise already failed on a missing report.
 - A Tuesday or Friday review sets this week's goals when the week has none, so one bad Sunday no longer costs a week.
 
 **Nothing is loosened.** The scrub stays as it is, and the five workflows get their own deny lists back.
