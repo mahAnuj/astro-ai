@@ -8,8 +8,9 @@ needed refused, wrote nothing, and ended `success`. No alert fired, the planners
 chief's guidance of Dec 22, and the week of Dec 28 began with no growth goals. The workflows only
 printed "treat this run as having produced nothing".
 
-It also says WHAT was refused: the tool's name and, for Bash, the first word of the command, with
-counts. Nothing else is printed. The logs are public, and a command can carry text from anywhere.
+It also says WHAT was refused: the tool's name and, for Bash, the program, when it is one of
+PROGRAMS, with counts. Nothing else is printed. The logs are public, and a command can carry text
+from anywhere, a secret as its first word included (#2325).
 
 Exit 0 every FILE is there and not empty, 1 one is missing.
 """
@@ -22,18 +23,24 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+PROGRAMS = frozenset("awk bash cat cd cp curl date echo export find for gcloud gh git grep head jq ls mkdir "
+                     "mv node npm printf python python3 rg sed sh sort tail tee test uv wc".split())
+
 
 def refused(log: str) -> str:
     """`Bash (gh) x3, Write x1` from claude-code-action's execution file, or why it cannot say."""
     try:
         turns = json.loads(Path(log).read_text(encoding="utf-8"))
-        calls = [d for t in turns if t.get("type") == "result" for d in t.get("permission_denials") or []]
+        # A result with no list is a log whose shape changed, not a run that was refused nothing.
+        calls = [d for t in turns if t.get("type") == "result" for d in t["permission_denials"] or []]
         names = Counter()
         for d in calls:
+            d = d if isinstance(d, dict) else {}
             name = re.sub(r"[^\w-]", "", str(d.get("tool_name") or "?"))[:40]
-            word = re.match(r"\s*([a-z][a-z0-9_.-]{0,20})(?=\s|$)", str((d.get("tool_input") or {}).get("command") or ""))
-            names[f"{name} ({word[1]})" if word else name] += 1
-    except (OSError, ValueError, AttributeError, TypeError):
+            given = d.get("tool_input")
+            words = str(given.get("command") or "").split() if isinstance(given, dict) else []
+            names[f"{name} ({words[0]})" if words and words[0] in PROGRAMS else name] += 1
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
         return "the run's own log could not be read, so what was refused is unknown"
     if not names:
         return "no tool call was refused"

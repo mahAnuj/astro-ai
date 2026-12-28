@@ -35,15 +35,16 @@ def test_a_written_file_passes_and_an_empty_or_missing_one_fails(tmp_path, capsy
 def test_it_names_what_was_refused_and_never_prints_the_command(tmp_path, capsys):
     log = _log(tmp_path, ("Bash", {"command": "gh issue view 7 --json body  # visitor@example.com"}),
                ("Bash", {"command": "gh api x"}), ("Bash", {"command": "TOKEN=abc123 curl y"}),
+               ("Bash", {"command": "ghp_lowercase1 --x"}), ("Bash", "not a dict"),
                ("Write", {"file_path": "/tmp/report.md", "content": "private words"}))
     assert aln.main(["x", "--log", log, str(tmp_path / "no.md")]) == 1
     out = capsys.readouterr().out
-    assert "Bash (gh) x2" in out and "Bash x1" in out and "Write x1" in out
-    for secret in ("visitor", "abc123", "private", "issue view"):
+    assert "Bash (gh) x2" in out and "Bash x3" in out and "Write x1" in out
+    for secret in ("visitor", "abc123", "private", "issue view", "ghp_", "not a dict"):
         assert secret not in out
 
 
-@pytest.mark.parametrize("text", [None, "not json", '{"type": "result"}'])
+@pytest.mark.parametrize("text", [None, "not json", '{"type": "result"}', '[{"type": "result"}]'])
 def test_a_log_it_cannot_read_still_fails_the_run(text, tmp_path, capsys):
     log = tmp_path / "log.json"
     if text:
@@ -72,6 +73,13 @@ def test_each_run_checks_its_own_agents_file(wf, job, agent, name, written):
     assert "agent_left_nothing.py" in check["run"] and written in check["run"]
     # What was written is still kept when the check is red.
     assert all("always()" in str(s.get("if")) for s in steps[at + 2:])
+
+
+def test_chiefs_own_rules_agree_with_the_run_on_a_week_with_no_goals():
+    """#2324: its definition said "write no goals files" on the Tuesday run asked to write them."""
+    rules = " ".join((ROOT / ".claude" / "agents" / "chief.md").read_text().split())
+    assert "write no goals files" not in rules
+    assert "`current` means this week has no goals, so write `/tmp/weekly-goals.md`" in rules
 
 
 @pytest.mark.parametrize("goals_for, wants_goals", [("none", False), ("current", True), ("next", True)])
