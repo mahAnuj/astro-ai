@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T01:15:22Z",
+  "generated_at": "2026-12-28T03:05:05Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 123,
+  "open": 124,
   "with_ask": 30,
   "by_area": {
-    "UNCLASSIFIED": 42,
+    "UNCLASSIFIED": 43,
     "INFRA": 11,
     "REDESIGN": 10,
     "SEO": 9,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 37,
-    "bug": 27,
+    "bug": 28,
     "enhancement": 26,
     "chore": 20,
     "correctness": 8,
@@ -42,10 +42,27 @@
     "unset": 72,
     "high": 24,
     "medium": 16,
-    "low": 11
+    "low": 12
   },
   "blocked": 10,
   "rows": [
+    {
+      "number": 2315,
+      "title": "QA follow-up: minor items from PR #2314",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-28T03:03:46Z",
+      "updated": "2026-12-28T03:03:46Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2312,
       "title": "ask answers assert period outcomes the corpus does not give or contradicts",
@@ -144,10 +161,13 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
-        "seo"
+        "seo",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:independent"
       ],
       "created": "2026-12-28T01:04:29Z",
-      "updated": "2026-12-28T01:05:11Z",
+      "updated": "2026-12-28T03:04:07Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2109,9 +2129,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-28T01:15:22Z",
+    "generated_at": "2026-12-28T03:05:05Z",
     "window_days": 28,
-    "open_now": 123,
+    "open_now": 124,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2494,12 +2514,12 @@
       },
       {
         "date": "2026-12-28",
-        "opened": 6,
+        "opened": 7,
         "closed": 1,
-        "net": 5,
-        "open_end": 123,
+        "net": 6,
+        "open_end": 124,
         "opened_by": {
-          "loop": 6
+          "loop": 7
         },
         "closed_by": {
           "close-on-evidence": 1
@@ -3674,7 +3694,7 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -4081,13 +4101,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 177.8,
+          "age_h": 179.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "177.8h waiting for gates to start",
+            "reason": "179.6h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 177.8
+              "no_gates": 179.6
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4096,22 +4116,29 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 113.5,
+          "age_h": 115.4,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 97.5,
+          "age_h": 99.4,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 60.2,
+          "age_h": 62.0,
           "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2314,
+          "title": "Index request list: name the yearly Rashifal hubs (#2307)",
+          "age_h": 0.1,
+          "waiting_on": "merge",
           "why": null
         }
       ]
