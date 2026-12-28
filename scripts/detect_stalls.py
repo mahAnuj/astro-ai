@@ -367,11 +367,20 @@ def verdict_sha(pr: int) -> str | None:
     return v[2] if v else None
 
 
+#: What a ruling comment's first line may start with. `chief.md` tells chief to
+#: open a routed hold with `blocked-on-owner:`, and the comment is posted by the
+#: trusted `claude` account, so `**chief` alone missed it (PR #2109, head
+#: `53008bee`, first line `blocked-on-owner: ...`, body `head 53008bee`; #2302).
+#: The author gate and the head match still apply to both openers.
+_RULING_OPENERS = ("**chief", "blocked-on-owner:")
+
+
 def chief_ruled_at_head(pr: int, head: str) -> bool:
     """Has `chief` already ruled on this PR at exactly this head? (#2296)
 
-    True when a trusted account's comment whose FIRST LINE starts with `**chief`
-    names the PR's current head: the full sha, or its 8-character prefix right
+    True when a trusted account's comment whose FIRST LINE starts with
+    `**chief` or `blocked-on-owner:` (`_RULING_OPENERS`, #2302) names the PR's
+    current head: the full sha, or its 8-character prefix right
     after the word `head`. A ruling cannot change without a new head, so waking
     chief or the steward again is a Claude invocation with no possible act
     (PR #2136 at ad062c1a, ruled 2026-12-24, still woke them 88h later; PR #2109
@@ -395,7 +404,7 @@ def chief_ruled_at_head(pr: int, head: str) -> bool:
         except ValueError:
             continue
         if (isinstance(c, dict) and c.get("u") in _VERDICT_AUTHORS
-                and str(c.get("f") or "").startswith("**chief")
+                and str(c.get("f") or "").startswith(_RULING_OPENERS)
                 and named.search(str(c.get("b") or ""))):
             return True
     return False
@@ -1133,7 +1142,9 @@ def find_stalls(hours: float) -> list[dict]:
     # A ruling by chief at the PR's CURRENT head is the end of the matter until
     # a push changes it (#2296): `steward-ineffective` and `human-owned-stall`
     # exist to wake chief, and chief has answered. The underlying stall stays
-    # listed, so the hold remains visible. One lazy lookup per PR, memoised.
+    # listed, so the hold remains visible, but it is marked `chief_ruled` and so
+    # leaves the obliged set too (#2302): `obliged_actions` is what the steward's
+    # accountability step reads to wake chief. One lazy lookup per PR, memoised.
     heads = {p["number"]: p.get("headRefOid") or "" for p in prs}
     ruled: dict[int, bool] = {}
 
@@ -1148,6 +1159,7 @@ def find_stalls(hours: float) -> list[dict]:
             if ruled_at_head(st["pr"]):
                 print(f"  (PR #{st['pr']}: chief already ruled at this head -- not "
                       "waking chief or the steward again until a push)")
+                st["chief_ruled"] = True
                 continue
             stalls.append(dict(
                 kind="steward-ineffective", pr=st["pr"], issue=st["issue"],
@@ -1188,6 +1200,7 @@ def find_stalls(hours: float) -> list[dict]:
             if ruled_at_head(st["pr"]):
                 print(f"  (PR #{st['pr']}: chief already ruled at this head -- not "
                       "re-routing to chief until a push)")
+                st["chief_ruled"] = True
                 continue
             stalls.append(dict(
                 kind="human-owned-stall", pr=st["pr"], issue=st["issue"],
@@ -1251,10 +1264,16 @@ def obliged_actions(stalls: list[dict]) -> list[dict]:
 
     `agent-steward.yml` reads `OBLIGED_ACTIONS=<len>` of this and wakes `chief`
     when it is non-zero and the steward acted on none of it.
+
+    A push-kind stall marked `chief_ruled` (chief ruled at the PR's current head,
+    #2302) is listed but not obliged: waking chief again has no possible act until
+    a push changes the head. A ruling kind is never dropped here -- a hold needs a
+    new ruling only when the head moves, which `chief_ruled_at_head` already keys on.
     """
     return [x for x in stalls
             if x["kind"] in OBLIGED_RULING_KINDS
-            or (x["kind"] in OBLIGED_PUSH_KINDS and x.get("agent_pushable", True))]
+            or (x["kind"] in OBLIGED_PUSH_KINDS and x.get("agent_pushable", True)
+                and not x.get("chief_ruled"))]
 
 
 def main(argv: list[str]) -> int:
