@@ -8,7 +8,7 @@ red were dropped rather than kept green."""
 _EN = "src/astro_ai/templates/rashifal_2027_planets.html"
 _HI_TABLE = "src/astro_ai/templates/hi/rashifal-2027-planets.html"
 _HI = "src/astro_ai/templates/hi/rashifal-2027.html"
-_SINGLE = "src/astro_ai/templates/rashifal_single.html"
+_STEP = "src/astro_ai/templates/_rashifal_year_step.html"   # the sign page's two links, since 2026-12-28
 
 _A = "tests/test_rashifal_2027_anchors_1979.py"
 _H = "tests/test_rashifal_2027_hi_claims.py"
@@ -27,8 +27,7 @@ _FAQ_Q3 = "test_hindi_faq_q3_signs_are_the_ephemeris_signs_and_it_carries_no_dat
 _FAQ_DATES = "test_hindi_faq_dates_are_the_two_saturn_ingresses"
 _FAQ_SUBSET = "test_hindi_faq_is_a_subset_of_the_english_faq"
 
-_SIGN_LINK = ('href="{{ hindi_url(\'/rashifal/2027\') if lang == \'hi\' else \'/rashifal/2027\' }}'
-              '#{{ rashi_slug }}"')
+_SIGN_LINK = "'/rashifal/2027') ~ '#' ~ rashi_slug %}"
 
 MUTATIONS = [
     ("#1979: Aries's section id is the Sanskrit name, not the canonical slug the daily page links to",
@@ -51,16 +50,16 @@ MUTATIONS = [
      _HI_TABLE, '<tr id="aries" class="border-t border-bhagya-line align-top scroll-mt-20">',
      '<tr id="aries" class="border-t border-bhagya-line align-top">', _HI_ROWS),
     ("#1979: the daily sign page links the hub without its own sign's fragment",
-     _SINGLE, _SIGN_LINK, _SIGN_LINK.replace("#{{ rashi_slug }}", ""), _LINK),
+     _STEP, _SIGN_LINK, "'/rashifal/2027') %}", _LINK),
     ("#1979: every daily sign page links Aries's fragment",
-     _SINGLE, _SIGN_LINK, _SIGN_LINK.replace("{{ rashi_slug }}", "aries"), _LINK),
+     _STEP, _SIGN_LINK, "'/rashifal/2027') ~ '#aries' %}", _LINK),
     ("#1979: the Hindi daily page links the English hub",
-     _SINGLE, "hindi_url('/rashifal/2027') if lang == 'hi' else", "'/rashifal/2027' if lang == 'hi' else", _LANGS),
+     _STEP, "hindi_url('/rashifal/2027') if lang == 'hi' else", "'/rashifal/2027' if lang == 'hi' else", _LANGS),
     ("#1979: the sign-page link is boosted again (htmx may not scroll to the fragment)",
-     _SINGLE, 'hx-boost="false" class="text-bhagya-sindoor hover:underline">{{ t(lang, \'rashifal_single_year_link\'',
-     'class="text-bhagya-sindoor hover:underline">{{ t(lang, \'rashifal_single_year_link\'', _LINK),
+     _STEP, '<a href="{{ _year_url }}" hx-boost="false" data-cta="rashifal-2027"\n   class="block',
+     '<a href="{{ _year_url }}" data-cta="rashifal-2027"\n   class="block', _LINK),
     ("#1979: the alias URL links the alias's own name instead of the canonical slug",
-     _SINGLE, "#{{ rashi_slug }}", "#{{ rashi_sa|lower }}", _ALIAS),
+     _STEP, _SIGN_LINK, "'/rashifal/2027') ~ '#' ~ rashi_sa|lower %}", _ALIAS),
     ("#1979: Hindi FAQ Q1 drops Pisces from the Sade Sati list",
      _HI, '"a": "2027 में 4 चंद्र राशियाँ किसी न किसी समय साढ़े साती में हैं: मेष, कुम्भ और मीन, तथा',
      '"a": "2027 में 4 चंद्र राशियाँ किसी न किसी समय साढ़े साती में हैं: मेष और कुम्भ, तथा', _FAQ_Q1),

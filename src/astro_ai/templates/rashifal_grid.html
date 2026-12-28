@@ -66,7 +66,7 @@
     </p>
   </header>
 
-  {# CARD GRID — 12 flip cards, 4-col desktop / 3-col tablet / 2-col mobile #}
+  {# CARD GRID — 12 signs, 4-col desktop / 3-col tablet / 2-col mobile #}
   {# HAIRLINE GRID (#244). `gap-px` over a bhagya-line ground; every cell
      supplies its own bhagya-cream fill and its own padding. PADDING MUST NOT
      MOVE TO THE GRID — the gutters are this element's background showing
@@ -78,28 +78,15 @@
   <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-px bg-bhagya-line border border-bhagya-line">
     {% for slug, en, sa, glyph, element, hi_element, hi_quality in _rashis %}
     <div class="rashi-card" data-rashi="{{ slug }}">
-      <button type="button"
-              class="rashi-card-inner block w-full aspect-[4/5] relative text-left focus:outline-none focus:ring-4 focus:ring-bhagya-saffron/40"
-              data-flip-trigger
-              aria-label="{{ t(lang, 'rashifal_grid_reveal', rashi=(t(lang, 'rashi_name_' ~ slug) if lang == 'hi' else en ~ ' / ' ~ sa)) }}"
-              hx-get="{{ lang_prefix }}/rashifal/{{ slug }}"
-              {# lang_prefix is "/hi" on a Hindi page. Without it every tile on
-                 /hi/rashifal fetched the ENGLISH fragment: /hi/* deliberately
-                 writes no cookie, so the fragment request carried no language
-                 signal at all and generation defaulted to en. A Hindi searcher
-                 landed on a fully Hindi page, tapped मेष, and got an English
-                 reading — on the flagship URL this issue exists to publish.
-                 Measured by QA 2026-10-04. #}
-              hx-trigger="click once"
-              hx-swap="innerHTML"
-              hx-target="find [data-card-front]"
-              hx-headers='{"HX-Rashifal-Fragment": "1"}'>
-
-        {# BACK FACE — visible on landing. Silhouette + name.
-           Silhouette source: /static/rashi/{slug}.png (transparent-BG,
-           black ink) sliced from a free-download composite. Pops nicely
-           against the pastel element-gradient. #}
-        <div class="rashi-card-face rashi-card-back bg-bhagya-cream p-4 sm:p-5 flex flex-col items-center justify-center text-center">
+      {# A LINK TO THE SIGN'S OWN PAGE (2026-12-28). A tap used to turn the card over and show two or three lines of the reading at
+         a time, in a box that scrolled by itself, with nothing to go on to. `lang_prefix` is "/hi" on a Hindi page: without it
+         a Hindi reader who taps मेष gets the English page (QA 2026-10-04). #}
+      <a href="{{ lang_prefix }}/rashifal/{{ slug }}"
+         class="block w-full aspect-[4/5] relative text-left focus:outline-none focus:ring-4 focus:ring-bhagya-saffron/40"
+         aria-label="{{ t(lang, 'rashifal_grid_reveal', rashi=(t(lang, 'rashi_name_' ~ slug) if lang == 'hi' else en ~ ' / ' ~ sa)) }}">
+        {# Silhouette + name. Silhouette source: /static/rashi/{slug}.png (transparent-BG, black ink) sliced from a
+           free-download composite. #}
+        <div class="absolute inset-0 bg-bhagya-cream p-4 sm:p-5 flex flex-col items-center justify-center text-center">
           <div class="flex-1 flex items-center justify-center w-full min-h-0 mb-2">
             {# #1979: width/height are each PNG's REAL intrinsic size (read
                from the IHDR; tests/test_img_dimensions_1979.py re-reads
@@ -138,23 +125,7 @@
             {% if lang == 'hi' %}क्लिक करें →{% else %}Tap to reveal →{% endif %}
           </div>
         </div>
-
-        {# FRONT FACE — hidden on landing, revealed by flip after HTMX fetch.
-           HTMX swaps its innerHTML with the fragment returned from
-           /rashifal/{slug}. Includes a spinner as the initial state so
-           the card looks alive between click and fetch-complete. #}
-        <div class="rashi-card-face rashi-card-front bg-white p-4 sm:p-5 overflow-y-auto">
-          <div data-card-front class="h-full flex items-center justify-center">
-            <div class="flex flex-col items-center gap-2 text-bhagya-muted-2">
-              <svg aria-hidden="true" class="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" class="opacity-25"></circle>
-                <path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
-              </svg>
-              <span class="text-xs">{{ t(lang, 'rashifal_card_busy') }}</span>
-            </div>
-          </div>
-        </div>
-      </button>
+      </a>
     </div>
     {% endfor %}
   </section>
@@ -230,49 +201,4 @@
   </section>
 
 </main>
-
-{# Flip-card CSS — 3D transform for the flip, backface-visibility hides
-   the reverse face. Respects prefers-reduced-motion (users who opt out
-   get instant swap, no rotation). #}
-<style>
-  .rashi-card-inner {
-    perspective: 1200px;
-    transform-style: preserve-3d;
-  }
-  .rashi-card-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    transition: transform 600ms cubic-bezier(0.4, 0.0, 0.2, 1);
-    transform-style: preserve-3d;
-  }
-  .rashi-card-front {
-    transform: rotateY(180deg);
-  }
-  /* When card is flipped, back rotates away and front rotates in. */
-  .rashi-card[data-flipped="true"] .rashi-card-back {
-    transform: rotateY(-180deg);
-  }
-  .rashi-card[data-flipped="true"] .rashi-card-front {
-    transform: rotateY(0deg);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .rashi-card-face { transition: none; }
-  }
-</style>
-
-<script>
-  // Flip on click — set data-flipped=true so CSS swaps the visible face.
-  // HTMX handles the reading fetch via hx-get on the same button; we
-  // just need to trigger the visual flip in parallel.
-  (function () {
-    document.querySelectorAll('[data-flip-trigger]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var card = btn.closest('.rashi-card');
-        if (card) card.setAttribute('data-flipped', 'true');
-      });
-    });
-  })();
-</script>
 {% endblock %}

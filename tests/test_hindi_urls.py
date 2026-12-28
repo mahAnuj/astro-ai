@@ -291,9 +291,11 @@ def test_hindi_hub_tiles_fetch_hindi_readings(hindi_client):
     carries no language signal and generation defaults to en. A Hindi
     searcher landed on a fully Hindi page, tapped मेष, and got an English
     reading — on the flagship URL this issue exists to publish.
+    Since 2026-12-28 a tile is a link to the sign's page; the language must still hold.
     """
-    hi = re.findall(r'hx-get="([^"]*rashifal/[a-z]+)"', hindi_client.get("/hi/rashifal").text)
-    en = re.findall(r'hx-get="([^"]*rashifal/[a-z]+)"', hindi_client.get("/rashifal").text)
+    tile = r'<div class="rashi-card"[^>]*>\s*<a href="([^"]*rashifal/[a-z]+)"'
+    hi = re.findall(tile, hindi_client.get("/hi/rashifal").text)
+    en = re.findall(tile, hindi_client.get("/rashifal").text)
     assert len(hi) == len(en) == 12, (len(hi), len(en))
     assert all(h.startswith("/hi/") for h in hi), f"Hindi hub tiles target English URLs: {hi[:2]}"
     assert not any(e.startswith("/hi/") for e in en), f"English hub tiles target Hindi URLs: {en[:2]}"
