@@ -58,7 +58,7 @@ MUTATIONS = [
     ("#2163: the Hindi card face shows the English name again",
      _T, "          {% if lang == 'hi' %}\n          <div class=\"font-marcellus text-lg sm:text-xl text-bhagya-ink\">{{ t(lang, 'rashi_name_' ~ slug) }}</div>\n          {% else %}",
      "          {% if false %}\n          <div class=\"font-marcellus text-lg sm:text-xl text-bhagya-ink\">{{ t(lang, 'rashi_name_' ~ slug) }}</div>\n          {% else %}",
-     "test_hi_card_faces_have_no_english"),
+     "test_hi_card_faces_and_placeholder_have_no_english"),
     ("#2163: the Hindi meta description claims 12 readings on a page with none",
      _T, "{% if readings %}आज का राशिफल — {{ today_pretty }}। सभी 12", "{% if true %}आज का राशिफल — {{ today_pretty }}। सभी 12",
      "test_hi_meta_and_intro_never_say_padhai_dekhen"),

@@ -394,7 +394,8 @@ def test_hi_meta_and_intro_never_say_padhai_dekhen(client, exhausted, seed, with
     assert ("आज का भविष्यफल एक ही पन्ने पर" in meta) is with_day, meta
 
 
-def test_hi_card_faces_have_no_english(client, exhausted, gcs):
+def test_hi_card_faces_and_placeholder_have_no_english(client, exhausted, gcs):
+    """The placeholder went on 2026-12-28, when a card became a link; the test keeps its name."""
     html = client.get("/hi/rashifal").text
 
     text = _visible_text(_main(html))
