@@ -155,9 +155,13 @@ def comment_history(gh: Runner, repo: str, number: int) -> tuple[str | None, boo
 #: ESCALATE_RETURNS-th time after clearing, turns RED and joins chief's queue
 #: (`needs-human-review`), whose review must rule on it: fix, assign, or route to
 #: the owner (chief.md, "Open ops findings").
+#: The 48 hours run from when the finding last STARTED firing (2026-12-28). Counted from the
+#: day its issue was filed, any single firing on an old issue was red at once: on 12-25 #1363
+#: said "open 33d 3h and still firing" five days after it had cleared, over one PR.
 ESCALATE_AFTER = timedelta(hours=48)
 ESCALATE_RETURNS = 2
 HOLD = "needs-human-review"
+ESCALATED = "**Escalated to RED: "
 
 
 def quiet_since(gh: Runner, repo: str, number: int) -> datetime | None:
@@ -178,16 +182,34 @@ def quiet_since(gh: Runner, repo: str, number: int) -> datetime | None:
     return since
 
 
-def escalation(f: dict, cur: dict, returns: int, now: datetime) -> str | None:
-    """Why this still-firing finding escalates, or None."""
+def firing_since(gh: Runner, repo: str, cur: dict) -> tuple[str, bool]:
+    """(when the finding last started firing, "" when it is starting now; whether the newest
+    word on it was an escalation)."""
+    raw = gh(["api", "--paginate", f"repos/{repo}/issues/{cur['number']}/comments?per_page=100",
+              "--jq", f'.[] | select(.user.login == "{WRITER}") | {{created_at, body}}'])
+    since, escalated = cur.get("created_at") or "", False
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        c = json.loads(line)
+        body = c.get("body") or ""
+        if CLEARED in body:
+            since = ""
+        elif _STATE.search(body):
+            since, escalated = since or c["created_at"], ESCALATED in body
+    return since, escalated
+
+
+def escalation(f: dict, since: str, returns: int, now: datetime) -> str | None:
+    """Why this still-firing finding escalates, or None. `since`: when it last started."""
     if f.get("level") == "red":
         return None
     try:
-        age = now - datetime.strptime(cur.get("created_at") or "", "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        age = now - datetime.strptime(since, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     except ValueError:
         age = timedelta(0)
     if age >= ESCALATE_AFTER:
-        return f"open {age.days}d {age.seconds // 3600}h and still firing"
+        return f"firing for {age.days}d {age.seconds // 3600}h without a break"
     if returns >= ESCALATE_RETURNS:
         return f"back {returns} times after clearing"
     return None
@@ -286,10 +308,11 @@ def carry(gh: Runner, repo: str, findings: list[dict], now: str,
             continue
         last, cleared, returns = comment_history(gh, repo, cur["number"])
         # Firing now after a cleared marker is itself a return.
-        why = escalation(f, cur, returns + (1 if cleared else 0), now_dt or datetime.now(timezone.utc))
+        why = escalation(f, firing_since(gh, repo, cur)[0], returns + (1 if cleared else 0),
+                         now_dt or datetime.now(timezone.utc))
         if why:
             f = {**f, "level": "red", "detail": (
-                f"**Escalated to RED: {why}.** Nothing the loop does has cleared it, so it is in "
+                f"{ESCALATED}{why}.** Nothing the loop does has cleared it, so it is in "
                 f"`chief`'s queue now (`{HOLD}`): chief rules on it at its next review -- fix it, "
                 f"assign it, or name the owner's act.\n\n{f['detail']}")}
         prev = last or cur["state"]
@@ -328,10 +351,19 @@ def carry(gh: Runner, repo: str, findings: list[dict], now: str,
                 gh(["api", "-X", "PATCH", f"repos/{repo}/issues/{cur['number']}",
                     "-f", "state=closed", "-f", "state_reason=completed"])
             continue
+        escalated = firing_since(gh, repo, cur)[1]      # read before "cleared" is said
         _send(box.post(cur["number"], KIND_COMMENT,
                        f"{CLEARED}\nThe `{kind}` finding did not fire at {now}. Left open: one "
                        f"clean reading is not a fix. It closes if it stays quiet for {CLOSE_AFTER.days} "
                        f"days, and is commented on again if the finding returns."), stats, "cleared")
+        # The escalation put it in chief's queue; an alarm that stopped has nothing to rule on
+        # (2026-12-28: five quiet alarms still carried the hold). A hold set for any other reason
+        # is somebody else's, and stays.
+        if escalated and HOLD in (cur.get("labels") or []):
+            try:
+                gh(["api", "-X", "DELETE", f"repos/{repo}/issues/{cur['number']}/labels/{HOLD}"])
+            except RuntimeError:
+                pass
     return stats
 
 

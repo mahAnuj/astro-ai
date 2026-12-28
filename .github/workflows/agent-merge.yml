@@ -1212,6 +1212,13 @@ jobs:
           # reporting on the issue as a red gate on a full fix.
           issue=$(printf '%s' "$PR_BRANCH" | grep -oE '^(issue|partial|fix)/[0-9]+' | grep -oE '[0-9]+' || true)
           [ -z "$issue" ] && exit 0
+          # Once per commit: re-running the gates on the same head said it again, 13 of the 45
+          # duplicate comments of 21-28 Dec 2026. A list that cannot be read says it anyway.
+          said=$(gh api --paginate "repos/$GH_REPO/issues/$issue/comments?per_page=100" \
+            --jq '.[] | select(.user.login == "github-actions[bot]") | .body | split("\n")[0]' || true)
+          if grep -qF "failed on PR #$PR_NUMBER (\`$PR_SHA\`)" <<<"$said"; then
+            echo "already said for this commit"; exit 0
+          fi
           gh issue comment "$issue" --repo "$GH_REPO" --body \
             "\`pr-gates\` failed on PR #$PR_NUMBER (\`$PR_SHA\`), conclusion: $RUN_CONCLUSION.
 

@@ -394,8 +394,12 @@ def test_file_ops_findings_files_and_comments_through_the_outbox():
                 return "\n".join(json.dumps({"number": 100 + k, "body": i["body"]})
                                  for k, i in enumerate(self.issues))
             if args[:2] == ["api", "--paginate"] and "/comments" in args[2] and "since=" not in args[2]:
-                # file_ops' own change rule reads raw bodies; the outbox's read has `since=`.
-                return "\n".join(c["body"] for c in self.comments.get(int(args[2].split("/issues/")[1].split("/")[0]), []))
+                # file_ops' own change rule reads raw bodies, its age rule one JSON object a
+                # line; the outbox's read has `since=`.
+                said = self.comments.get(int(args[2].split("/issues/")[1].split("/")[0]), [])
+                if "created_at" in args[-1]:
+                    return "\n".join(json.dumps({"created_at": "2026-11-17T00:00:00Z", "body": c["body"]}) for c in said)
+                return "\n".join(c["body"] for c in said)
             if args[:3] == ["api", "-X", "POST"] and "/labels" in args[3] or args[:3] == ["api", "-X", "DELETE"]:
                 return "{}"
             return super().__call__(args)

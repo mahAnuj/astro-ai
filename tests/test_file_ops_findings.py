@@ -234,7 +234,7 @@ def test_an_amber_finding_still_firing_after_48h_turns_red_and_joins_chiefs_queu
     gh.issues[n]["created_at"] = "2026-12-06T11:00:00Z"            # 49h before NOW
     s = fo.carry(gh, REPO, [F()], "t2", now_dt=NOW)
     i = gh.issues[n]
-    assert s["updated"] == 1 and "Escalated to RED: open 2d 1h" in i["comments"][-1]
+    assert s["updated"] == 1 and "Escalated to RED: firing for 2d 1h without a break" in i["comments"][-1]
     assert "needs-human-review" in i["labels"] and "priority:high" in i["labels"]
     assert "priority:medium" not in i["labels"]
 
@@ -259,6 +259,50 @@ def test_a_young_finding_that_returned_once_stays_amber():
     fo.carry(gh, REPO, [F()], "t2", now_dt=NOW)
     assert "Escalated" not in gh.issues[n]["comments"][-1]
     assert "needs-human-review" not in gh.issues[n]["labels"]
+
+
+def _old_issue(*comments, labels=()):
+    """An issue filed on 11-21 with these (created_at, body) comments, as #1363 was on 12-25."""
+    gh = FakeGh()
+    fo.carry(gh, REPO, [F()], "t1", now_dt=NOW)
+    (n,) = gh.issues
+    gh.issues[n]["created_at"] = "2026-11-21T22:43:25Z"
+    gh.issues[n]["labels"] += labels
+    for k, (at, body) in enumerate(comments):
+        gh.issues[n]["comments"].append(body)
+        gh.at[(n, k)] = at
+    return gh, n
+
+
+AMBER = "<!-- ops-state: amber|Claude weekly quota 90% used -->\nNow AMBER"
+
+
+def test_an_old_issue_that_starts_firing_again_is_not_red_at_once():
+    """#1363, 2026-12-25: "open 33d 3h and still firing", five days after it had cleared."""
+    gh, n = _old_issue(("2026-12-01T00:00:00Z", fo.CLEARED))
+    fo.carry(gh, REPO, [F()], "t2", now_dt=NOW)
+    assert "Now AMBER" in gh.issues[n]["comments"][-1] and fo.HOLD not in gh.issues[n]["labels"]
+
+
+def test_the_48_hours_run_from_the_last_start_and_do_not_restart_on_a_change():
+    back = [("2026-12-01T00:00:00Z", fo.CLEARED), ("2026-12-06T11:00:00Z", AMBER), ("2026-12-08T09:00:00Z", AMBER)]
+    gh, n = _old_issue(*back)
+    fo.carry(gh, REPO, [F()], "t2", now_dt=NOW)
+    assert "firing for 2d 1h without a break" in gh.issues[n]["comments"][-1]
+    assert fo.HOLD in gh.issues[n]["labels"]
+
+
+def test_an_escalated_alarm_leaves_chiefs_queue_when_it_stops():
+    red = ("2026-12-07T00:00:00Z", f"<!-- ops-state: red|x -->\nNow RED\n\n{fo.ESCALATED}firing for 3d**")
+    gh, n = _old_issue(red, labels=[fo.HOLD])
+    assert fo.carry(gh, REPO, [], "t2", now_dt=NOW)["cleared"] == 1
+    assert fo.HOLD not in gh.issues[n]["labels"]
+
+
+def test_a_hold_somebody_else_set_stays_when_the_alarm_stops():
+    gh, n = _old_issue(("2026-12-07T00:00:00Z", AMBER), labels=[fo.HOLD])
+    fo.carry(gh, REPO, [], "t2", now_dt=NOW)
+    assert fo.HOLD in gh.issues[n]["labels"]
 
 
 # --------------------------------------------------- a quiet alarm closes (2026-12-24)
