@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-28T11:30:07Z",
+ "generated_at": "2026-12-28T17:43:12Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-28",
  "today": {
   "growth": 4,
-  "other": 1,
+  "other": 4,
   "exempt": 0,
-  "share": 0.8
+  "share": 0.5
  },
  "this_week": {
   "growth": 4,
-  "other": 1,
+  "other": 4,
   "exempt": 0,
-  "share": 0.8
+  "share": 0.5
  },
  "this_month": {
   "growth": 144,
-  "other": 173,
+  "other": 176,
   "exempt": 19,
-  "share": 0.454
+  "share": 0.45
  },
- "must_pick_growth": false,
+ "must_pick_growth": true,
  "days": [
   {
    "date": "2026-12-15",
@@ -117,26 +117,61 @@
   {
    "date": "2026-12-28",
    "growth": 4,
-   "other": 1,
+   "other": 4,
    "exempt": 0,
-   "share": 0.8
+   "share": 0.5
   }
  ],
  "cycles": [
   {
-   "run": 52280784797,
-   "started": "2026-12-28T10:59:31Z",
-   "issue": 2328,
-   "title": "QA follow-up: PR #2327 removes the hold only when an alarm clears, so the four quiet alarms already holding it stay in chief's queue",
+   "run": 52347740737,
+   "started": "2026-12-28T17:28:39Z",
+   "issue": 2335,
+   "title": "agents: give the planner a searchable list of past decisions (two-week trial, refs #1256)",
    "class": "other",
    "outcome": "pr open",
-   "pr": 2332,
+   "pr": 2336,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 52289787187,
+   "started": "2026-12-28T11:56:07Z",
+   "issue": 2302,
+   "title": "detect_stalls: a PR chief ruled on at the same head still counts in OBLIGED_ACTIONS, and a blocked-on-owner ruling is not recognised (#2136, #2109)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2334,
+   "agents": {}
+  },
+  {
+   "run": 52285878490,
+   "started": "2026-12-28T11:30:49Z",
+   "issue": 2302,
+   "title": "detect_stalls: a PR chief ruled on at the same head still counts in OBLIGED_ACTIONS, and a blocked-on-owner ruling is not recognised (#2136, #2109)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2334,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 52280784797,
+   "started": "2026-12-28T10:59:31Z",
+   "issue": 2328,
+   "title": "QA follow-up: PR #2327 removes the hold only when an alarm clears, so the four quiet alarms already holding it stay in chief's queue",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2332,
+   "agents": null
   },
   {
    "run": 52211466232,
@@ -576,42 +611,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 51863312370,
-   "started": "2026-12-25T23:19:46Z",
-   "issue": 2082,
-   "title": "QA follow-up: minor items from PR #2080",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2225,
-   "agents": null
-  },
-  {
-   "run": 51845298950,
-   "started": "2026-12-25T20:43:00Z",
-   "issue": 2220,
-   "title": "Slice of #267: 7th-lord guide never says Saturn is the 7th lord for Cancer and Leo rising; answer 'saturn in 12th' under the table",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2221,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51843712018,
-   "started": "2026-12-25T20:29:37Z",
-   "issue": 2222,
-   "title": "QA round past 60 minutes loses its token, posts no verdict, and ends green (PR #2200)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2224,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 2,
-    "qa": 2
-   }
   }
  ],
  "goals": {
@@ -878,16 +877,16 @@
   "ga4_engaged_sessions_28d": 492,
   "ga4_organic_sessions_28d": 811,
   "objective_top5": 0,
-  "growth_share_today": 0.8,
-  "growth_share_week": 0.8,
-  "growth_share_month": 0.454
+  "growth_share_today": 0.5,
+  "growth_share_week": 0.5,
+  "growth_share_month": 0.45
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-28",
-   "progress": 1.0,
-   "detail": "4 of 5 cycles on growth, target 60%",
+   "progress": 0.833,
+   "detail": "4 of 8 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
