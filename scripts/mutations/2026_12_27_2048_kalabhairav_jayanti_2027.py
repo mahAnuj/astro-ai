@@ -15,9 +15,9 @@ _FROZEN = "test_the_name_dates_and_priority_are_unchanged_kalabhairav_jayanti"
 _HYG = "test_kb_the_registry_entry_hygiene"
 _FAQS = "test_kb_faqs_state_the_date_the_which_day_answer_and_what_the_page_does_not_give"
 
-_NOTE = 'note_en="Observed as the day of Bhairava, a fierce form of Shiva; the date is the Krishna Ashtami (eighth tithi) running after sunset, listed by Drik Panchang (New Delhi).",'
-_NOTE_HI = 'note_hi="भैरव का दिन माना जाता है, शिव का एक उग्र रूप — दृक पंचांग (नई दिल्ली) के अनुसार सूर्यास्त के बाद चल रही कृष्ण पक्ष की अष्टमी तिथि।",'
-_SIG_HEAD = '"Kalabhairav Jayanti is observed as the day of Bhairava, a fierce form of Shiva. "'
+_NOTE = 'note_en="The date is the Krishna Ashtami (eighth tithi) running after sunset, listed by Drik Panchang (New Delhi).",'
+_NOTE_HI = 'note_hi="दृक पंचांग (नई दिल्ली) के अनुसार सूर्यास्त के बाद चल रही कृष्ण पक्ष की अष्टमी तिथि।",'
+_SIG_HEAD = '"Kalabhairav Jayanti falls on the eighth tithi (Ashtami) of the waning fortnight that "'
 _OBS = 'observance="We cite no source for how this day is observed, so this card does not say.",\n    ),\n    # verified 2026-11-21 · Drik Panchang, New Delhi — year page and monthly page\n    # agree on all three dates (Margashirsha Shukla Panchami)'
 _NAME_HI = 'name_en="Kalabhairav Jayanti",\n        name_hi="कालभैरव जयन्ती",'
 _RELATED = 'related=("kartika-purnima-2027", "tulsi-vivah-2027", "vivah-muhurat-2027", "vivah-panchami-2027"),'

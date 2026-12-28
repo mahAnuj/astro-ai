@@ -8,7 +8,7 @@ commit). The registry-only tests are green on their own. Cloned from tests/test_
 prefix test_kb_.
 
 PAGE CONTRACT (the frontend implements this; one sentence per physical line; a curly or straight apostrophe both pass).
-Path templates/learn/kalabhairav-jayanti-2027.html, first line `{# lastmod: 2026-12-27 #}`, extends learn_article_base.html, block
+Path templates/learn/kalabhairav-jayanti-2027.html, first line `{# lastmod: 2026-12-28 #}`, extends learn_article_base.html, block
 article_body. Order:
  1. callout-insight "In short": "Kalabhairav Jayanti 2027 is on Saturday, 20 November 2027 (Drik Panchang, New Delhi)", the Krishna
     Ashtami (eighth tithi of the waning fortnight); says the page gives the date, how it is reckoned and which day the Ashtami
@@ -17,8 +17,8 @@ article_body. Order:
  3. H2 "The date, and where it comes from": "Kalabhairav Jayanti is on Saturday, 20 November 2027 (Drik Panchang, New Delhi)" (links
     /festivals); "Drik Panchang prints the day against Margashirsha Krishna Ashtami, which almanacs that end the month at the new
     moon call Kartika Krishna Ashtami: the same night under two month names."; "The Drik Panchang reading was recorded 2026-11-21;
-    the tithi times below are computed here." The observed-as sentence: "The day is observed as the day of Bhairava, a fierce form of
-    Shiva." and "We cite no source for the customs of this day, so this page gives none."
+    the tithi times below are computed here." Then "We cite no source for the customs of this day, so this page gives none." (#2294
+    removed the sentence naming Bhairava as a fierce form of Shiva: 0 hits in knowledge/*.md, so no held source says who the day is for.)
  4. H2 "How the date is reckoned": the Ashtami is the eighth tithi of the waning fortnight, a tithi is the Moon-Sun longitude
     difference changing by exactly 12 degrees; "the tithi at Saturday's sunrise is Saptami, at Sunday's sunrise it is Ashtami, and at
     Monday's sunrise it is Navami"; "This site's ephemeris reads the Ashtami as beginning on Saturday evening and ending on Sunday,
@@ -289,7 +289,6 @@ def test_kb_route_is_200_with_the_date_weekday_source_and_speakable_body(client)
     for phrase in ("In short", "Sunrise in YOUR city", "The date, and where it comes from", "How the date is reckoned",
                    "What this page does not give",
                    "Margashirsha Krishna Ashtami", "Kartika Krishna Ashtami",
-                   "observed as the day of Bhairava, a fierce form of Shiva",
                    "We cite no source for the customs of this day, so this page gives none",
                    "changes by exactly 12 degrees",
                    "the tithi at Saturday's sunrise is Saptami, at Sunday's sunrise it is Ashtami, and at Monday's sunrise it is Navami",
@@ -335,6 +334,20 @@ def test_kb_ban_classes_are_absent_in_the_rendered_body_and_the_visible_template
         assert word not in text.lower(), word
 
 
+_DEITY_EN = re.compile(r"\bbhairava\b|\bshiva\b|\bdeity\b|\bfierce\b|\bgod\b", re.I)
+
+
+def test_kb_the_page_names_no_deity(client):
+    """#2294: 0 hits for Bhairava in knowledge/*.md, so neither the rendered page, the visible template nor the registry entry says
+    who the day is for. The title's "Kalabhairav" is not word-bounded to "bhairava" and passes. Control: the removed sentence trips
+    the same pattern, so the test is not vacuous."""
+    for where, body in (("page", _text(client)), ("template", _html.unescape(_visible_template())), ("registry", _registry_text())):
+        assert _DEITY_EN.findall(body) == [], where
+    assert {m.lower() for m in _DEITY_EN.findall("The day is observed as the day of Bhairava, a fierce form of Shiva.")} == {
+        "bhairava", "fierce", "shiva"}
+    assert _DEITY_EN.findall("Kalabhairav Jayanti 2027: Date and Which Day It Is") == []
+
+
 def test_kb_the_page_does_not_give_section(client):
     text = _text(client).lower()
     assert "no clock time" in text and "no window for any rite" in text and "no custom" in text
@@ -352,7 +365,7 @@ def test_kb_links_are_the_hub_the_panchang_and_the_kartika_purnima_page_only(cli
 def test_kb_the_audit_comment_records_the_sources_the_absences_and_the_forbidden_words():
     raw = _template_source()
     src = " ".join(raw.split())
-    assert src.startswith("{# lastmod: 2026-12-27 #}") and "2026-11-21" in src and "data/ was ABSENT" in src
+    assert src.startswith("{# lastmod: 2026-12-28 #}") and "2026-11-21" in src and "data/ was ABSENT" in src
     assert "not re-fetched" in src
     m = re.search(r"UNSOURCED, 0 hits in knowledge/\*\.md \(11 files, word-bounded\): ([^.]*)\.", src)
     assert m, "the 'UNSOURCED, 0 hits' line"

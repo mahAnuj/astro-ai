@@ -30,12 +30,12 @@ _EXPECTED_JSON = Path(__file__).parent / "festival_dates_expected.json"
 _NEW = {
     "name_en": "Kalabhairav Jayanti",
     "name_hi": "कालभैरव जयन्ती",
-    "note_en": "Observed as the day of Bhairava, a fierce form of Shiva; the date is the Krishna Ashtami (eighth tithi) running after sunset, listed by Drik Panchang (New Delhi).",
-    "note_hi": "भैरव का दिन माना जाता है, शिव का एक उग्र रूप — दृक पंचांग (नई दिल्ली) के अनुसार सूर्यास्त के बाद चल रही कृष्ण पक्ष की अष्टमी तिथि।",
+    "note_en": "The date is the Krishna Ashtami (eighth tithi) running after sunset, listed by Drik Panchang (New Delhi).",
+    "note_hi": "दृक पंचांग (नई दिल्ली) के अनुसार सूर्यास्त के बाद चल रही कृष्ण पक्ष की अष्टमी तिथि।",
     "rule": "Margashirsha Krishna Ashtami (purnimanta) = Kartika Krishna Ashtami (amanta)",
     "observance_window": "evening, Ashtami running after sunset",
     "significance": (
-        "Kalabhairav Jayanti is observed as the day of Bhairava, a fierce form of Shiva. It falls on the eighth tithi (Ashtami) of "
+        "Kalabhairav Jayanti falls on the eighth tithi (Ashtami) of "
         "the waning fortnight that North Indian (purnimanta) almanacs call Margashirsha and amanta almanacs call Kartika: the same "
         "night under two month names. The date given here is the day on which Ashtami is running in the evening, after sunset, as "
         "the Drik Panchang for New Delhi lists it. That is not always the day Ashtami is current at sunrise, so an almanac that "
@@ -53,6 +53,14 @@ _OLD = {
     "observance_head": "Bhairava temples, among them the Kal Bhairav temple at Ujjain and the Kal Bhairav shrine at Varanasi, hold a night-time puja",
     "page_banned": ("Ujjain", "Varanasi", "vigil", "Ashtakam", "with a lamp"),
 }
+# #2294: the wording this slice's own first version shipped; it names a deity no held source names. Used only as a control.
+_PRE_2294 = {
+    "note_en": "Observed as the day of Bhairava, a fierce form of Shiva; the date is the Krishna Ashtami (eighth tithi) running after sunset, listed by Drik Panchang (New Delhi).",
+    "note_hi": "भैरव का दिन माना जाता है, शिव का एक उग्र रूप — दृक पंचांग (नई दिल्ली) के अनुसार सूर्यास्त के बाद चल रही कृष्ण पक्ष की अष्टमी तिथि।",
+    "significance": "Kalabhairav Jayanti is observed as the day of Bhairava, a fierce form of Shiva. It falls on the eighth tithi (Ashtami)",
+}
+_DEITY_EN = re.compile(r"\bbhairava\b|\bshiva\b|\bdeity\b|\bfierce\b|\bgod\b", re.I)
+_DEITY_HI = ("भैरव", "शिव", "उग्र", "देवता")
 _TEXT_FIELDS = ("note_en", "note_hi", "rule", "observance_window", "significance", "observance")
 
 # Lowercase English. name_en is exempt. Short tokens are word-bounded. "midnight" and "nishita" are banned: the old copy tied the
@@ -215,3 +223,19 @@ def test_the_hindi_festivals_card_renders_the_new_note_and_not_the_old_kalabhair
     page = html.unescape(r.text)
     assert _row().note_hi in page
     assert _OLD["note_hi"] not in page
+
+
+def test_no_deity_identification_in_the_row_kalabhairav_jayanti():
+    """#2294: knowledge/*.md has 0 hits for Bhairava, so no field says who the day is for. name_en and name_hi are exempt: the name
+    is the festival's name, not a claim. Controls: the pre-#2294 strings trip the same predicates, so the test is not vacuous."""
+    f = _row()
+    for field in ("note_en", "significance", "observance", "rule", "observance_window"):
+        assert _DEITY_EN.findall(getattr(f, field)) == [], field
+    for needle in _DEITY_HI:
+        assert needle not in f.note_hi, needle
+    assert {m.lower() for m in _DEITY_EN.findall(_PRE_2294["note_en"])} == {"bhairava", "shiva", "fierce"}
+    assert {m.lower() for m in _DEITY_EN.findall(_PRE_2294["significance"])} == {"bhairava", "shiva", "fierce"}
+    assert {n for n in _DEITY_HI if n in _PRE_2294["note_hi"]} == {"भैरव", "शिव", "उग्र"}
+    assert {m.lower() for m in _DEITY_EN.findall(_OLD["note_en"])} == {"bhairava", "deity"}
+    # The festival's own name carries "Kalabhairav" and must not trip the word-bounded pattern.
+    assert _DEITY_EN.findall(_NEW["name_en"]) == []
