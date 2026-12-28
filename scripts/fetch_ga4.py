@@ -215,7 +215,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import unquote, unquote_plus, urlsplit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -393,6 +393,49 @@ def daily(args, start: str, end: str, bearer: str) -> int:
                       "on is internal traffic leaking into the property.",
         "rows": rows,
     }, indent=2))
+    return 0
+
+
+PROVISIONAL_DAYS = 17        # today, yesterday, the day judged and the 14 before it
+
+
+def provisional(args, bearer: str) -> int:
+    """Sessions a day up to TODAY, for one alarm: `traffic-drop` in detect_ops_regressions.py.
+
+    Every other report stops three days ago, because GA4 can take 24-48h to finish a day. So a
+    lost tag or a collapse in search is seen three days late. This file trades that certainty for
+    two days, and says so: it is never a score, a trend or a growth number.
+
+    `first_seen` keeps each day's first reading from the file before (--earlier), so how much a
+    day still moves after it is first read can be measured instead of assumed.
+    """
+    today = datetime.now(timezone.utc).date()
+    days = [(today - timedelta(days=n)).isoformat() for n in range(PROVISIONAL_DAYS - 1, -1, -1)]
+    data = post(API.format(pid=args.property), {
+        "dateRanges": [{"startDate": days[0], "endDate": days[-1]}],
+        "dimensions": [{"name": "date"}],
+        "metrics": [{"name": "sessions"}],
+        "limit": 100,
+    }, bearer)
+    got = {r["dimensionValues"][0]["value"]: int(r["metricValues"][0]["value"]) for r in data.get("rows", [])}
+    try:
+        with open(args.earlier, encoding="utf-8") as f:
+            seen = {r["date"]: r["first_seen"] for r in json.load(f)["rows"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        seen = {}                    # the first run, or a file nobody can read: start again
+    rows = []
+    for d in days:
+        n = got.get(d.replace("-", ""), 0)
+        rows.append({"date": d, "sessions": n, "days_ago": (today - date.fromisoformat(d)).days,
+                     "first_seen": seen.get(d, n)})
+    print(json.dumps({
+        "source": "ga4", "provisional": True, "property": args.property,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "note": "PROVISIONAL. GA4 may still be adding to the last two days. For the traffic-drop "
+                "alarm only: never score a change, report a trend or set a goal from it. The "
+                "settled series is ga4-daily.json. A day GA4 returned nothing for is 0 sessions.",
+        "rows": rows,
+    }, indent=1))
     return 0
 
 
@@ -1514,6 +1557,11 @@ def main() -> int:
     ap.add_argument("--leaving", action="store_true",
                     help="for each of the busiest landings, how many sessions reached a "
                          "second page (mutually exclusive with the other reports)")
+    ap.add_argument("--provisional", action="store_true",
+                    help="sessions a day up to today, for the traffic-drop alarm and nothing "
+                         "else (ignores --days; mutually exclusive with the other reports)")
+    ap.add_argument("--earlier", default="measurements/ga4-provisional.json",
+                    help="with --provisional: the file before, whose first readings are kept")
     ap.add_argument("--previous", action="store_true",
                     help="with --cohorts: the same-length window just before this one (#2099)")
     args = ap.parse_args()
@@ -1539,6 +1587,9 @@ def main() -> int:
     if args.leaving and (args.daily or args.events or args.anomalies or args.trend
                          or args.journeys or args.cohorts or args.page_locations):
         sys.exit("--leaving is a separate report from the others; run them one at a time")
+    if args.provisional and (args.daily or args.events or args.anomalies or args.trend
+                             or args.journeys or args.cohorts or args.page_locations or args.leaving):
+        sys.exit("--provisional is a separate report from the others; run them one at a time")
     if not args.property.isdigit():
         sys.exit("GA4_PROPERTY_ID must be the numeric property id "
                  "(GA4 > Admin > Property Settings), not the G- measurement id")
@@ -1548,6 +1599,8 @@ def main() -> int:
         start, end = previous_window(start, end)
     bearer = token()
 
+    if args.provisional:
+        return provisional(args, bearer)
     if args.daily:
         return daily(args, start, end, bearer)
     if args.events:
