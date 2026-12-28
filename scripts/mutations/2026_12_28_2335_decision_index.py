@@ -48,7 +48,7 @@ MUTATIONS = [
      "test_a_missing_decisions_folder_exits_2"),
     ("#2335: the architect file keeps the 'Every time' whole-read rule",
      ".claude/agents/architect.md",
-     "## Search the decisions, then read the sections you touch.",
-     "## Read `ARCHITECTURE.md` first. Every time.",
+     "1. Run `uv run python scripts/decision_index.py <words of the change>`. It lists the decisions in",
+     "1. Read `ARCHITECTURE.md` first. Every time. It lists the decisions in",
      "test_both_planner_files_point_at_the_index_and_the_whole_read_rule_is_gone"),
 ]
