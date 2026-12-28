@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T23:29:10Z",
+ "generated_at": "2026-12-28T01:15:55Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-28",
@@ -129,15 +129,9 @@
    "issue": 2048,
    "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2305,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 52167814546,
@@ -1088,7 +1082,7 @@
   1834,
   1922,
   1979,
-  2048,
-  2074
+  2074,
+  2307
  ]
 }
