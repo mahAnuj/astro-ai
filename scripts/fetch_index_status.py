@@ -82,6 +82,10 @@ SITEMAP_URL = "https://shubhagya.com/sitemap.xml"
 DAILY_LIMIT = 2000
 LOST_MAX = 4  # lost-demand pages lifted into the list (#1692); stale pages keep the rest
 SITEMAP_TIMEOUT = 30
+# Year-bound hubs outside /learn whose URL is /<hub>/<year> (#2307, #1920): /rashifal/2027 got no
+# ask-first lift because _names_year only read /learn. One allowlist, not every path segment:
+# /panchang/2027-01-04 names the year too and many such date pages are unindexed.
+YEAR_HUBS = ("rashifal",)
 
 TPL = "src/astro_ai/templates/"
 # Fixed routes -> the file that renders them. Names were read off the live app
@@ -363,7 +367,16 @@ def _names_year(url: str, year: int) -> bool:
     parts = [p for p in urllib.parse.urlsplit(url).path.split("/") if p]
     if parts[:1] == ["hi"]:
         parts = parts[1:]
-    return len(parts) == 2 and parts[0] == "learn" and re.search(rf"(?<!\d){year}(?!\d)", parts[1]) is not None
+    return (len(parts) == 2 and parts[0] == "learn" and re.search(rf"(?<!\d){year}(?!\d)", parts[1]) is not None
+            or len(parts) == 2 and parts[0] in YEAR_HUBS and re.search(rf"(?<!\d){year}(?!\d)", parts[1]) is not None)
+
+
+def _is_hub(url: str) -> bool:
+    """A page outside /learn (a yearly hub): on a demand tie it is asked for before a dated article."""
+    parts = [p for p in urllib.parse.urlsplit(url).path.split("/") if p]
+    if parts[:1] == ["hi"]:
+        parts = parts[1:]
+    return parts[:1] != ["learn"]
 
 
 def _demand(r: dict) -> int:
@@ -399,7 +412,9 @@ def rank_requests(rows: list[dict], limit: int = 10, today=None) -> list[dict]:
                 reasons.append(f"lost its impressions: {r['impressions_prev']} in the previous window, 0 now")
         if reasons:
             picked.append((r, reasons, ask_first))
-    picked.sort(key=lambda p: (-_demand(p[0]),
+    # On a demand tie an ask-first hub goes before an ask-first /learn page (#2307): 19 dated /learn
+    # pages sort ahead of /rashifal/2027 by URL, and the half-list cap would have cut the hubs.
+    picked.sort(key=lambda p: (-_demand(p[0]), 0 if (p[2] and _is_hub(p[0]["url"])) else 1,
                                -(p[0].get("sitemap_priority") or 0), p[0]["url"]))
     # Capped at half the list so a year-end batch of new pages cannot hide every stale page.
     first = [p for p in picked if p[2]][:limit // 2]
