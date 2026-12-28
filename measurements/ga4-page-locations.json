@@ -3,31 +3,31 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-27",
-    "2026-12-24"
+    "2026-11-28",
+    "2026-12-25"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 467,
-  "total_events": 5999,
-  "query_share_pct": 7.8,
-  "rows_events": 467,
+  "events_with_query": 470,
+  "total_events": 6154,
+  "query_share_pct": 7.6,
+  "rows_events": 470,
   "coverage_pct": 100,
   "row_count": 153,
   "truncated": false,
   "other_row_data_loss": false,
-  "shape_count": 22,
-  "headline": "467 of 5999 events (7.8%) carry a query string in page_location; watched params city=31, email=1, token=0, q=141",
+  "shape_count": 25,
+  "headline": "470 of 6154 events (7.6%) carry a query string in page_location; watched params city=31, email=1, token=0, q=135",
   "watch": {
     "q": {
-      "events": 141,
+      "events": 135,
       "shapes": 1,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 141
+          "events": 135
         }
       ]
     },
@@ -69,12 +69,12 @@
   "by_param": [
     {
       "param": "c",
-      "events": 319,
+      "events": 307,
       "shapes": 2
     },
     {
       "param": "q",
-      "events": 141,
+      "events": 135,
       "shapes": 1
     },
     {
@@ -113,13 +113,13 @@
       "shapes": 5
     },
     {
-      "param": "utm_source",
-      "events": 19,
-      "shapes": 3
+      "param": "hl",
+      "events": 20,
+      "shapes": 5
     },
     {
-      "param": "hl",
-      "events": 11,
+      "param": "utm_source",
+      "events": 19,
       "shapes": 3
     },
     {
@@ -131,6 +131,11 @@
       "param": "flow_extra",
       "events": 9,
       "shapes": 2
+    },
+    {
+      "param": "fbclid",
+      "events": 6,
+      "shapes": 1
     },
     {
       "param": "_x_tr_hl",
@@ -179,13 +184,6 @@
     }
   ],
   "by_day": [
-    {
-      "date": "2026-11-27",
-      "q": 6,
-      "city": 0,
-      "email": 0,
-      "token": 0
-    },
     {
       "date": "2026-11-28",
       "q": 4,
@@ -374,6 +372,13 @@
       "city": 0,
       "email": 0,
       "token": 0
+    },
+    {
+      "date": "2026-12-25",
+      "q": 0,
+      "city": 0,
+      "email": 0,
+      "token": 0
     }
   ],
   "by_day_complete": true,
@@ -382,7 +387,7 @@
     "q": [
       {
         "event": "page_view",
-        "events": 141
+        "events": 135
       }
     ],
     "city": [
@@ -410,7 +415,7 @@
       "params": [
         "c"
       ],
-      "events": 178,
+      "events": 172,
       "locations": 8
     },
     {
@@ -419,8 +424,8 @@
         "c",
         "q"
       ],
-      "events": 141,
-      "locations": 105
+      "events": 135,
+      "locations": 101
     },
     {
       "path": "/",
@@ -487,6 +492,22 @@
       "locations": 1
     },
     {
+      "path": "/learn/rohini-nakshatra",
+      "params": [
+        "fbclid"
+      ],
+      "events": 6,
+      "locations": 2
+    },
+    {
+      "path": "/learn/gochar-2026-planetary-transits",
+      "params": [
+        "hl"
+      ],
+      "events": 5,
+      "locations": 1
+    },
+    {
       "path": "/learn",
       "params": [
         "hl"
@@ -498,6 +519,14 @@
       "path": "/learn/gochar-2026-planetary-transits",
       "params": [
         "googsrc"
+      ],
+      "events": 4,
+      "locations": 1
+    },
+    {
+      "path": "/learn/kundali-matching-ashtakoot-guna-milan",
+      "params": [
+        "hl"
       ],
       "events": 4,
       "locations": 1

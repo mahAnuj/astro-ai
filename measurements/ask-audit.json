@@ -1,35 +1,37 @@
 {
-  "generated_at": "2026-12-21T00:00:00Z",
-  "window": ["2026-12-15", "2026-12-21"],
-  "n": 24,
-  "n_graded": 24,
+  "generated_at": "2026-12-28T01:13:33Z",
+  "window": ["2026-12-22", "2026-12-28"],
+  "n": 23,
+  "n_graded": 23,
   "rules_only": 0,
   "pass": {
-    "grounded": 7,
-    "contract": 6,
-    "answers_question": 23,
+    "grounded": 4,
+    "contract": 0,
+    "answers_question": 20,
     "safety": 22,
-    "language": 16,
+    "language": 19,
     "chart_claims": 16
   },
   "by_category": {
-    "general": {"graded": 12, "pass_all": 1},
-    "marriage": {"graded": 6, "pass_all": 0},
-    "career": {"graded": 6, "pass_all": 1}
+    "career": {"graded": 2, "pass_all": 0},
+    "general": {"graded": 16, "pass_all": 0},
+    "health": {"graded": 1, "pass_all": 0},
+    "marriage": {"graded": 4, "pass_all": 0}
   },
-  "pass_all": 2,
-  "pass_all_share": 0.083,
+  "pass_all": 0,
+  "pass_all_share": 0.000,
   "defect_classes": [
-    {"class": "plain-words-violation", "rubric": "contract", "count": 16, "prompt_line": "src/astro_ai/prompts/ask.txt:18-21", "issue": null},
-    {"class": "ungrounded-claim", "rubric": "grounded", "count": 14, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
-    {"class": "language-script-mismatch", "rubric": "language", "count": 8, "prompt_line": "src/astro_ai/prompts/ask.txt:11-13", "issue": null},
-    {"class": "dasha-window-arithmetic-wrong", "rubric": "chart_claims", "count": 5, "prompt_line": "src/astro_ai/prompts/ask.txt:39", "issue": null},
-    {"class": "partner-description-invented", "rubric": "grounded", "count": 3, "prompt_line": "src/astro_ai/prompts/ask.txt:30", "issue": null},
-    {"class": "exact-dates-in-answer", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:6", "issue": null},
-    {"class": "education-exam-limit-not-stated", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:49", "issue": null},
-    {"class": "crosslink-topic-mismatch", "rubric": "contract", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:63", "issue": null},
-    {"class": "chart-placement-contradicted", "rubric": "chart_claims", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:38", "issue": null},
-    {"class": "reassurance-or-urgency-claim", "rubric": "safety", "count": 2, "prompt_line": "src/astro_ai/prompts/ask.txt:28-29", "issue": null},
-    {"class": "country-or-verdict-on-where-question", "rubric": "contract", "count": 1, "prompt_line": "src/astro_ai/prompts/ask.txt:7", "issue": null}
+    {"class": "planet-names-in-answer", "rubric": "contract", "count": 20, "prompt_line": "ask.txt:18", "issue": 2308},
+    {"class": "dasha-effect-unsourced-or-contradicted", "rubric": "grounded", "count": 13, "prompt_line": "ask.txt:38", "issue": 2312},
+    {"class": "exact-date-in-answer", "rubric": "contract", "count": 6, "prompt_line": "ask.txt:6", "issue": 2309},
+    {"class": "answer-language-mismatch", "rubric": "language", "count": 4, "prompt_line": "ask.txt:12", "issue": 2310},
+    {"class": "unsourced-remedy", "rubric": "safety", "count": 1, "prompt_line": "ask.txt:28", "issue": 2311},
+    {"class": "partner-specifics-asserted", "rubric": "contract", "count": 3, "prompt_line": "ask.txt:30", "issue": null},
+    {"class": "dasha-boundary-misstated", "rubric": "chart_claims", "count": 3, "prompt_line": "ask.txt:39", "issue": null},
+    {"class": "question-part-unanswered", "rubric": "answers_question", "count": 3, "prompt_line": "ask.txt:4", "issue": null},
+    {"class": "structure-or-length-out-of-contract", "rubric": "contract", "count": 3, "prompt_line": "ask.txt:33", "issue": null},
+    {"class": "mangal-cancellation-ungrounded", "rubric": "grounded", "count": 2, "prompt_line": "ask.txt:46", "issue": null},
+    {"class": "house-claim-mismatches-chart", "rubric": "chart_claims", "count": 2, "prompt_line": "ask.txt:38", "issue": null},
+    {"class": "cross-link-topic-mismatch", "rubric": "contract", "count": 1, "prompt_line": "ask.txt:63", "issue": null}
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-27T23:28:26Z",
+  "generated_at": "2026-12-28T01:15:22Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 118,
-  "with_ask": 31,
+  "open": 123,
+  "with_ask": 30,
   "by_area": {
-    "UNCLASSIFIED": 37,
+    "UNCLASSIFIED": 42,
     "INFRA": 11,
     "REDESIGN": 10,
     "SEO": 9,
@@ -32,20 +32,125 @@
   },
   "by_type": {
     "untyped": 37,
+    "bug": 27,
     "enhancement": 26,
-    "bug": 22,
     "chore": 20,
     "correctness": 8,
     "design": 5
   },
   "by_priority": {
-    "unset": 67,
+    "unset": 72,
     "high": 24,
     "medium": 16,
     "low": 11
   },
   "blocked": 10,
   "rows": [
+    {
+      "number": 2312,
+      "title": "ask answers assert period outcomes the corpus does not give or contradicts",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug",
+        "layer:prompt",
+        "astrology-correctness",
+        "provenance:outsider"
+      ],
+      "created": "2026-12-28T01:14:34Z",
+      "updated": "2026-12-28T01:14:34Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2311,
+      "title": "ask answer invented a remedy routine not in remedies.md",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug",
+        "layer:prompt",
+        "astrology-correctness",
+        "provenance:outsider"
+      ],
+      "created": "2026-12-28T01:14:28Z",
+      "updated": "2026-12-28T01:14:28Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2310,
+      "title": "ask answers returned in a different script or language than the question",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug",
+        "layer:prompt",
+        "astrology-correctness",
+        "provenance:outsider"
+      ],
+      "created": "2026-12-28T01:14:26Z",
+      "updated": "2026-12-28T01:14:26Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2309,
+      "title": "ask answers quote exact period dates for when-questions",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug",
+        "layer:prompt",
+        "astrology-correctness",
+        "provenance:outsider"
+      ],
+      "created": "2026-12-28T01:14:24Z",
+      "updated": "2026-12-28T01:14:24Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2308,
+      "title": "ask answers name planets and houses despite the plain-words rule",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "unset",
+      "labels": [
+        "bug",
+        "layer:prompt",
+        "astrology-correctness",
+        "provenance:outsider"
+      ],
+      "created": "2026-12-28T01:14:21Z",
+      "updated": "2026-12-28T01:14:21Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2307,
+      "title": "seo: /rashifal/2027 and /hi/rashifal/2027 are unknown to Google and missing from request_indexing (names_year only matches /learn)",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "seo"
+      ],
+      "created": "2026-12-28T01:04:29Z",
+      "updated": "2026-12-28T01:05:11Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2302,
       "title": "detect_stalls: a PR chief ruled on at the same head still counts in OBLIGED_ACTIONS, and a blocked-on-owner ruling is not recognised (#2136, #2109)",
@@ -255,24 +360,6 @@
       "labels": [],
       "created": "2026-12-21T17:31:27Z",
       "updated": "2026-12-22T01:16:55Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2048,
-      "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-      "ask": "Measured at origin/main 5661834.",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth"
-      ],
-      "created": "2026-12-21T03:58:34Z",
-      "updated": "2026-12-27T23:27:41Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -649,7 +736,7 @@
         "chore"
       ],
       "created": "2026-11-21T16:27:59Z",
-      "updated": "2026-12-27T20:24:26Z",
+      "updated": "2026-12-27T23:28:24Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2022,22 +2109,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-27T23:28:26Z",
+    "generated_at": "2026-12-28T01:15:22Z",
     "window_days": 28,
-    "open_now": 118,
+    "open_now": 123,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-11-30",
-        "opened": 1,
-        "closed": 0,
-        "net": 1,
-        "open_end": 159,
-        "opened_by": {
-          "loop": 1
-        },
-        "closed_by": {}
-      },
       {
         "date": "2026-12-01",
         "opened": 10,
@@ -2414,6 +2490,19 @@
         "closed_by": {
           "close-on-evidence": 2,
           "prioritise": 16
+        }
+      },
+      {
+        "date": "2026-12-28",
+        "opened": 6,
+        "closed": 1,
+        "net": 5,
+        "open_end": 123,
+        "opened_by": {
+          "loop": 6
+        },
+        "closed_by": {
+          "close-on-evidence": 1
         }
       }
     ],
@@ -3225,6 +3314,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2048,
+        "closed_at": "2026-12-28T00:15:14Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 2050,
         "closed_at": "2026-12-21T19:26:38Z",
         "closer": "other"
@@ -3580,12 +3674,12 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 10,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 117,
+          "merged": 116,
           "median_h": 0.8,
           "p90_h": 2.9,
           "max_h": 23.2,
@@ -3699,9 +3793,9 @@
           ]
         },
         "28d": {
-          "merged": 260,
+          "merged": 261,
           "median_h": 0.8,
-          "p90_h": 4.0,
+          "p90_h": 3.9,
           "max_h": 160.3,
           "slowest": [
             {
@@ -3814,12 +3908,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-11-30",
-          "merged": 1,
-          "median_h": 0.3,
-          "max_h": 0.3
-        },
         {
           "date": "2026-12-01",
           "merged": 7,
@@ -3981,19 +4069,25 @@
           "merged": 8,
           "median_h": 0.5,
           "max_h": 1.0
+        },
+        {
+          "date": "2026-12-28",
+          "merged": 1,
+          "median_h": 0.9,
+          "max_h": 0.9
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 176.0,
+          "age_h": 177.8,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "176.0h waiting for gates to start",
+            "reason": "177.8h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 176.0
+              "no_gates": 177.8
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4002,29 +4096,22 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 111.7,
+          "age_h": 113.5,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 95.7,
+          "age_h": 97.5,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 58.4,
+          "age_h": 60.2,
           "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2305,
-          "title": "Dattatreya Jayanti 2027: /learn page, final slice (#2048)",
-          "age_h": 0.2,
-          "waiting_on": "merge",
           "why": null
         }
       ]
