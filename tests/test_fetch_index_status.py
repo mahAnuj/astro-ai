@@ -393,6 +393,42 @@ def test_request_indexing_asks_for_a_not_indexed_next_year_learn_page_before_sta
     assert fis.rank_requests([_row(g27, 0, not_indexed=True, stale=None)], today=today)[0]["url"] == g27
 
 
+def test_request_indexing_lists_the_year_hubs_beside_19_learn_pages():
+    # #2307: /rashifal/2027 is not a /learn page, so it got no ask-first lift and sat below 19 dated
+    # /learn pages (and below the half-list cap) on a 0-impression tie
+    hubs = {f"{BASE}/rashifal/2027", f"{BASE}/hi/rashifal/2027"}
+    learn = [_row(f"{BASE}/learn/{c}-2027/", 0, not_indexed=True) for c in "abcdefghijklmnopqrs"]
+    stale = [_row(f"{BASE}/learn/stale-{i:02d}/", 50 + i, stale=True) for i in range(12)]
+    hub_rows = [_row(u, 0, not_indexed=True) for u in sorted(hubs)]
+    today = date(2026, 12, 28)
+    got = fis.rank_requests(learn + stale + hub_rows, today=today)
+    urls = [g["url"] for g in got]
+    assert hubs <= set(urls) and len(got) == 10
+    assert set(urls[:2]) == hubs
+    # the cap still holds: exactly five rows ask first, the other five are stale pages
+    assert sum(any(r.startswith("names 2027") for r in g["reasons"]) for g in got) == 5
+    assert all(any(r.startswith("names 2027") for r in g["reasons"]) for g in got[:2])
+    # a two-slot list lifts one ask-first row (#1696) and it is a hub, not a dated /learn page
+    small = [g["url"] for g in fis.rank_requests(learn + stale + hub_rows, limit=2, today=today)]
+    assert len(small) == 2 and small[0] in hubs
+    # only the hub allowlist and /learn count, never any segment that merely holds the year
+    for decoy in ("/rashifal/2026", "/rashifal/aries", "/rashifal/12027",
+                  "/panchang/2027-01-04", "/hi/panchang/2027-01-04"):
+        assert not fis._names_year(f"{BASE}{decoy}", 2027), decoy
+    assert fis._names_year(f"{BASE}/rashifal/2027", 2027) and fis._names_year(f"{BASE}/hi/rashifal/2027", 2027)
+    # an indexed hub and a blocked hub are not listed
+    others = [_row(f"{BASE}/rashifal/2027", 0, not_indexed=False),
+              _row(f"{BASE}/hi/rashifal/2027", 0, not_indexed=True, blocked=True)]
+    assert fis.rank_requests(others, today=today) == []
+    # the year follows the date: in 2027 the hub is an ordinary 0-demand row, below the stale pages
+    in_2027 = fis.rank_requests(stale + hub_rows, today=date(2027, 3, 1))
+    assert not any(hub in [g["url"] for g in in_2027] for hub in hubs)
+    # demand still wins: 200 impressions on an ask-first /learn row beats a 0-demand hub
+    busy = _row(f"{BASE}/learn/zzz-2027/", 200, not_indexed=True)
+    top = [g["url"] for g in fis.rank_requests([busy] + hub_rows, today=today)]
+    assert top[0] == busy["url"] and set(top[1:]) == hubs
+
+
 def test_request_indexing_ranks_by_the_larger_of_this_and_the_previous_window():
     # 500 last window and 0 now outranks 100 now and 0 before: demand is the max of the two (#1692)
     rows = [_row("gone", 0, stale=True, prev=500), _row("small", 100, stale=True, prev=0)]
