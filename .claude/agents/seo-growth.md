@@ -76,9 +76,11 @@ The owner asked whether the loop finds where readers drop out and wins them back
 
 1. **Read `/tmp/leave-check.json`.** `pick` null: file nothing, quote `why_none`. Do not pick another
    page by eye; "too little data" is an answer.
-2. **Is the page already being changed for this?** Search open issues and PRs, and issues closed in the
-   last 35 days, for the path. If one gives its readers a next step and is not scored yet, take the
-   first page in `next` that is free, and name what you skipped and why. If none is free, file nothing.
+2. **Is the page already being changed for this?** The file knows only this check's own issues. Search
+   issues AND pull requests for the path, open ones and those closed or merged in the last 35 days: a
+   session's PR often has no issue. Look at both of the page's addresses, English and `/hi`. If one
+   gives its readers a next step and is not scored yet, take the first page in `next` that is free, and
+   name what you skipped and why. If none is free, file nothing.
 3. **Open the page as a phone reader would** and find where they stop. `left_after_reading` high: they
    read it and nothing offered them more. `left_quickly` high: the first screen did not give what they
    came for. On an `answer_page` a reader who got the answer has not been lost, so offer them something

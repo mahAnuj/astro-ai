@@ -55,8 +55,8 @@ block of your reply, verbatim and not summarised. If no rival page could be fetc
 `Rival step: NOT RUN` and the reason.
 
 The leave check is REQUIRED this run. Read `/tmp/leave-check.json`: `pick` is the busiest page where
-readers leave, chosen by rule. Follow "The leave check" in .claude/agents/seo-growth.md: open that
-page, find the one thing that would give those readers a next step, and file exactly ONE issue for it,
+readers leave, chosen by rule. Follow "The leave check" in .claude/agents/seo-growth.md: check that no issue or PR,
+open or merged in the last 35 days, already gives that page's readers a next step, open that page, find the one thing that would give those readers a next step, and file exactly ONE issue for it,
 its body starting with `<!-- leave-check: <the pick's path> -->` and carrying the file's `ga4_line`
 and `metric_line` as they stand. If `pick` is null, file nothing and say `why_none`. If the file is
 missing, say `Leave check: NOT RUN`. Return a `## Where readers leave` block: the page, its numbers,

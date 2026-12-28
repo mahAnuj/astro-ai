@@ -254,6 +254,14 @@ def test_the_dispatched_prompt_asks_for_the_one_issue_with_the_mark_the_script_r
         assert lc.MARK.search(text.replace("<the pick's path>", "/a").replace("<path>", "/a"))
 
 
+def test_a_fix_already_merged_without_an_issue_is_looked_for():
+    """On the first real figures (2026-12-12 to 12-25) both pages with enough visits already had a fix: one under a
+    closed issue (#2069), one in a session's PR with no issue at all (#2318), which a search of issues misses."""
+    assert "issues AND pull requests" in _norm(".claude/agents/seo-growth.md")
+    assert "closed or merged in the last 35 days" in _norm(".claude/agents/seo-growth.md")
+    assert "no issue or PR, open or merged in the last 35 days" in _norm(".claude/commands/discover.md")
+
+
 def test_the_fix_waits_on_nobody_and_is_not_another_title_edit():
     assert "It waits on nobody." in _norm(".claude/commands/discover.md")
     assert "Not a title, a description or a rewrite" in _norm(".claude/agents/seo-growth.md")
