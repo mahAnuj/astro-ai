@@ -188,6 +188,24 @@ WIRED INTO CI: `agent-measure.yml` runs
 `--days 28 --page-locations > /tmp/ga4-page-locations.json` (wired in #1448; the export
 itself is #1237), non-fatally. An absent file is "not measured". Because a failed fetch
 writes no partial file, an absent file is never read as "no leak".
+
+--leaving SAYS HOW MANY READERS SAW A SECOND PAGE (2026-12-28)
+--------------------------------------------------------------
+`bounce_rate` is "not engaged", and `pages_per_session` is a mean one long visit can carry,
+so neither says how many of the people who arrived on a page went to another one. For each
+of the LEAVING_PAGES busiest landings this asks GA4 for the sessions that landed there AND
+recorded an event on a different path (`went_on`): one request per page, because a filter
+cannot compare two dimensions and sessions are not additive over paths. `left` is the rest,
+split into `left_after_reading` (GA4 called the session engaged) and `left_quickly`.
+
+Direct and Unassigned are left out of every figure and `direct_sessions` is shown beside it:
+half of Direct sits in zero-engagement cohorts (#1364), and a bot always "leaves". For the
+/rashifal hub a sign's own page is not a second page: it holds the reading the visitor came for.
+Until 2026-12-28 that reading opened in place, so counting it would read a change of layout as
+readers won.
+
+Read by `scripts/leave_check.py` (weekly, agent-discover) and by the analyst, who scores the
+fix that check asked for. Any failing request fails the run: an absent file is "not measured".
 """
 
 from __future__ import annotations
@@ -1367,6 +1385,98 @@ def page_locations(args, start: str, end: str, bearer: str) -> int:
     return 0
 
 
+LEAVING_PAGES = 15
+LEAVING_SKIP_CHANNELS = ("Direct", "Unassigned")
+
+
+# landing -> the pages that hold the very thing people open it for, so not a second page.
+SIGN_PAGE = r"(/hi)?/rashifal/[a-z]+/?"
+SAME_STEP = {"/rashifal": SIGN_PAGE, "/hi/rashifal": SIGN_PAGE}
+
+
+def _not(expr: dict) -> dict:
+    return {"notExpression": expr}
+
+
+def _one_of(field: str, values) -> dict:
+    return {"filter": {"fieldName": field, "inListFilter": {"values": sorted(values)}}}
+
+
+def leaving(args, start: str, end: str, bearer: str) -> int:
+    """Sessions that landed on a page, and how many of them reached another (2026-12-28)."""
+    url = API.format(pid=args.property)
+    ranges = [{"startDate": start, "endDate": end}]
+    data = post(url, {
+        "dateRanges": ranges,
+        "dimensions": [{"name": "landingPage"}, {"name": "sessionDefaultChannelGroup"}],
+        "metrics": [{"name": "sessions"}, {"name": "engagedSessions"},
+                    {"name": "userEngagementDuration"}],
+        "orderBys": [{"metric": {"metricName": "sessions"}, "desc": True}],
+        "limit": LIMIT,
+    }, bearer)
+    raw_rows = data.get("rows") or []
+    pages: dict[str, dict] = {}
+    for r in raw_rows:
+        raw, channel = (d["value"] for d in r["dimensionValues"])
+        path = fold_landing(raw)
+        # A saved chart's address (/r/<id>) opens it, so it is never written to a file.
+        if not path.startswith("/") or path.startswith(("/r/", "/admin")):
+            continue
+        p = pages.setdefault(path, {"raw": set(), "sessions": 0, "engaged": 0, "seconds": 0,
+                                    "direct": 0})
+        n, engaged, seconds = (int(float(m["value"])) for m in r["metricValues"])
+        p["raw"].add(raw)
+        if channel == "Direct":
+            p["direct"] += n
+        if channel not in LEAVING_SKIP_CHANNELS:
+            p["sessions"] += n
+            p["engaged"] += engaged
+            p["seconds"] += seconds
+
+    busiest = sorted(((k, v) for k, v in pages.items() if v["sessions"]),
+                     key=lambda kv: (-kv[1]["sessions"], kv[0]))
+    rows = []
+    for path, p in busiest[:LEAVING_PAGES]:
+        same = p["raw"] | {path, path.rstrip("/") + "/"}
+        where = [_one_of("landingPage", same),
+                 _not(_one_of("pagePath", same | {NOT_SET, ""})),
+                 _not(_one_of("sessionDefaultChannelGroup", LEAVING_SKIP_CHANNELS))]
+        if path in SAME_STEP:
+            where.append(_not({"filter": {"fieldName": "pagePath", "stringFilter": {
+                "matchType": "FULL_REGEXP", "value": SAME_STEP[path]}}}))
+        got = post(url, {
+            "dateRanges": ranges,
+            "metrics": [{"name": "sessions"}],
+            "dimensionFilter": {"andGroup": {"expressions": where}},
+        }, bearer)
+        g = got.get("rows") or []
+        n = p["sessions"]
+        went_on = min(int(g[0]["metricValues"][0]["value"]) if g else 0, n)
+        left = n - went_on
+        after_reading = min(max(p["engaged"] - went_on, 0), left)
+        rows.append({
+            "path": path, "sessions": n, "went_on": went_on,
+            "went_on_rate": round(went_on / n, 4),
+            "left": left, "left_after_reading": after_reading,
+            "left_quickly": left - after_reading,
+            "avg_engagement_seconds": round(p["seconds"] / n),
+            "direct_sessions": p["direct"]})
+    row_count = data.get("rowCount", len(raw_rows))
+    print(json.dumps({
+        "source": "ga4", "property": args.property, "mode": "leaving",
+        "window": [start, end], "days": args.days,
+        "note": "window excludes the last 3 days — GA4 standard reports lag 24-48h",
+        "channels_left_out": list(LEAVING_SKIP_CHANNELS),
+        "landing_count": len(busiest), "truncated": row_count > len(raw_rows),
+        "rows": rows,
+        "coverage_note": f"the {len(rows)} busiest of {len(busiest)} landings; went_on is "
+                         "sessions that recorded an event on another path (for the rashifal "
+                         "hub, one that is not a sign's page); a page missing "
+                         "here is not measured, never zero",
+    }, indent=2))
+    return 0
+
+
 def _engagement(mv: list) -> dict:
     """engaged_sessions and engagement_seconds (total userEngagementDuration),
     or nothing if the response carried only the first four metrics."""
@@ -1401,6 +1511,9 @@ def main() -> int:
                     help="page_location values that still carry a query string, folded to "
                          "path + parameter names, with the watched PII params counted "
                          "(mutually exclusive with the other reports)")
+    ap.add_argument("--leaving", action="store_true",
+                    help="for each of the busiest landings, how many sessions reached a "
+                         "second page (mutually exclusive with the other reports)")
     ap.add_argument("--previous", action="store_true",
                     help="with --cohorts: the same-length window just before this one (#2099)")
     args = ap.parse_args()
@@ -1423,6 +1536,9 @@ def main() -> int:
                                 or args.journeys or args.cohorts):
         sys.exit("--page-locations is a separate report from --daily, --events, --anomalies, "
                  "--trend, --journeys and --cohorts; run them one at a time")
+    if args.leaving and (args.daily or args.events or args.anomalies or args.trend
+                         or args.journeys or args.cohorts or args.page_locations):
+        sys.exit("--leaving is a separate report from the others; run them one at a time")
     if not args.property.isdigit():
         sys.exit("GA4_PROPERTY_ID must be the numeric property id "
                  "(GA4 > Admin > Property Settings), not the G- measurement id")
@@ -1446,6 +1562,8 @@ def main() -> int:
         return cohorts(args, start, end, bearer)
     if args.page_locations:
         return page_locations(args, start, end, bearer)
+    if args.leaving:
+        return leaving(args, start, end, bearer)
 
     body = {
         "dateRanges": [{"startDate": start, "endDate": end}],

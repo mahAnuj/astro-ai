@@ -216,6 +216,11 @@ jobs:
           # be split into people and automated traffic.
           uv run python scripts/fetch_ga4.py --days 28 --cohorts --previous > /tmp/ga4-cohorts-prev.json \
             || { echo "::warning::GA4 previous-window cohort export failed; absent this run (#2099)"; rm -f /tmp/ga4-cohorts-prev.json; }
+          # How many of a page's readers reached a second page (owner, 2026-12-28). The
+          # weekly leave check in agent-discover picks from the same export over 14 days;
+          # this 28-day one is what the analyst scores its fixes on.
+          uv run python scripts/fetch_ga4.py --days 28 --leaving > /tmp/ga4-leaving.json \
+            || { echo "::warning::GA4 second-page export failed; absent this run"; rm -f /tmp/ga4-leaving.json; }
           {
             echo "### Window"
             jq -r '.window | "\(.[0]) to \(.[1])"' /tmp/ga4.json
@@ -300,6 +305,8 @@ jobs:
               /tmp/ga4-cohorts-prev.json the same for the 28 days before (#2099): state the automated
                                          share of Direct in BOTH windows and the change in points,
                                          before calling any rise in Direct growth; may be absent
+              /tmp/ga4-leaving.json      the busiest landings: how many sessions reached a second page,
+                                         Direct left out; scores a `leave-check` issue; may be absent
               /tmp/measure/signins.json  successful sign-ins the server counted per day (#1861);
                                          null is unknown, never 0; may be absent
               /tmp/ga4-anomalies.json    spike days, each broken down by source, landing,
@@ -446,7 +453,8 @@ jobs:
           cp -f /tmp/ga4-anomalies.json /tmp/gsc-discover.json /tmp/measure/ 2>/dev/null || true
           cp -f /tmp/ga4-trend.json /tmp/measure/ 2>/dev/null || true
           cp -f /tmp/gsc-query-page.json /tmp/gsc-page-daily.json /tmp/ga4-page-locations.json \
-                /tmp/ga4-journeys.json /tmp/ga4-cohorts.json /tmp/ga4-cohorts-prev.json /tmp/measure/ 2>/dev/null || true
+                /tmp/ga4-journeys.json /tmp/ga4-cohorts.json /tmp/ga4-cohorts-prev.json \
+                /tmp/ga4-leaving.json /tmp/measure/ 2>/dev/null || true
           date -u +%Y-%m-%dT%H:%M:%SZ > /tmp/measure/generated-at.txt
 
       # ---- The weekly /ask answer audit (#1167) -------------------------------

@@ -69,6 +69,20 @@ jobs:
           uv run python scripts/fetch_gsc.py --days 28 --band > /tmp/gsc-band.json
           uv run python scripts/fetch_ga4.py --days 28 > /tmp/ga4.json
 
+      # THE LEAVE CHECK (owner, 2026-12-28): the one busiest page where readers leave,
+      # picked by rule, so it does not depend on an agent noticing. Two weeks, not four,
+      # so a page that has just got busy is seen. Non-fatal: with no file, seo-growth
+      # says the check did not run. docs/decisions/2026-12-28-weekly-leave-check.md.
+      - name: Pick the page where readers leave
+        continue-on-error: true
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          uv run python scripts/fetch_ga4.py --days 14 --leaving > /tmp/ga4-leaving.json
+          python3 scripts/leave_check.py pick --leaving /tmp/ga4-leaving.json --out /tmp/leave-check.json \
+            | tee -a "$GITHUB_STEP_SUMMARY"
 
       # Plan from the analyst's latest run rather than re-deriving it. Falls
       # through quietly when no measurement exists yet — a first run must not be
@@ -111,6 +125,8 @@ jobs:
                                    searches behind a page, measurements/gsc-query-page.json)
               /tmp/ga4.json        one row per landing x channel: sessions, bounce,
                                    pages/session (`landing_count` = number of landings)
+              /tmp/leave-check.json  this week's pick: the busiest page where readers leave,
+                                   with its target; `pick` is null when `why_none` says why
 
             /tmp/measure/report.md, if present, is the analyst's most recent
             analysis — what moved, what did not, and which theses were scored.
@@ -178,6 +194,14 @@ jobs:
             --effort high
             --allowedTools "Agent,Read,Write,Glob,Grep,TodoWrite,Skill,WebFetch,WebSearch,Bash"
             --disallowedTools "Bash(rm:*),Bash(sudo:*),Bash(gcloud:*),Bash(gh secret:*),Bash(gh repo:*)"
+
+      # The pick is on the record even when the run says nothing about it.
+      - name: Keep the leave check in the report
+        if: always()
+        continue-on-error: true
+        run: |
+          [ -s /tmp/leave-check.json ] || { echo "::warning::the leave check did not run"; exit 0; }
+          python3 scripts/leave_check.py report --pick /tmp/leave-check.json --report /tmp/report.md
 
       - name: Publish the report
         if: always()
