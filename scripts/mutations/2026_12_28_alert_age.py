@@ -1,0 +1,26 @@
+"""An ops alarm is as old as its last start, and a gate failure is said once per commit (2026-12-28).
+
+docs/decisions/2026-12-28-alert-age.md. tests/test_file_ops_findings.py, tests/test_gate_failure_said_once.py."""
+
+_F = "scripts/file_ops_findings.py"
+
+MUTATIONS = [
+    ("alert age: an old issue is red the moment it fires again", _F,
+     '            since = ""\n', "            pass\n",
+     "test_an_old_issue_that_starts_firing_again_is_not_red_at_once"),
+    ("alert age: every change restarts the 48 hours", _F,
+     'since or c["created_at"], ESCALATED in body', 'c["created_at"], ESCALATED in body',
+     "test_the_48_hours_run_from_the_last_start_and_do_not_restart_on_a_change"),
+    ("alert age: a stopped alarm stays in chief's queue", _F,
+     '                gh(["api", "-X", "DELETE", f"repos/{repo}/issues/{cur[\'number\']}/labels/{HOLD}"])\n',
+     "                pass\n", "test_an_escalated_alarm_leaves_chiefs_queue_when_it_stops"),
+    ("alert age: a hold set for another reason is taken off", _F,
+     '        if escalated and HOLD in', "        if HOLD in",
+     "test_a_hold_somebody_else_set_stays_when_the_alarm_stops"),
+    ("gate failure: every re-run says it again", ".github/workflows/agent-merge.yml",
+     '            echo "already said for this commit"; exit 0\n', '            echo "already said for this commit"\n',
+     "test_a_failure_is_said_once_per_commit"),
+    ("gate failure: an unreadable list stops the report", ".github/workflows/agent-merge.yml",
+     """split("\\n")[0]' || true)""", """split("\\n")[0]')""",
+     "test_a_failure_is_said_once_per_commit"),
+]
