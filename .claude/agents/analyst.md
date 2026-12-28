@@ -34,6 +34,9 @@ uv run python scripts/fetch_ga4.py --days 28
 writes it each run as `/tmp/ga4-events.json`. The step is non-fatal, so never quote an events number
 from a run that lacks the file; say it is not in this run. Its `cta_click.count` of 0 is a measurement, and
 `split_available: false` means the total stands but the split is unread (read `coverage_note`).
+From 2026-12-28 the event also counts a click on a `/rashifal*` or `/hi/rashifal*` page to any other page
+of ours, not only to a tool. Split by `from_path`: `/learn/` rows are the tool clicks scored before that
+date, rashifal rows say where those readers go next, and the bare total mixes the two.
 
 Both exports state their own coverage: read `coverage_pct` and `coverage_note` **before** any
 number. `fetch_gsc.py` defaults to `--by page` (~101% of impressions); `--by query` is a partial view

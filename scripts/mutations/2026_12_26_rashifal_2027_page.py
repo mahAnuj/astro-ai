@@ -93,7 +93,7 @@ MUTATIONS = [
      "var marked = !!(a.getAttribute && a.getAttribute('data-cta'));", "var marked = false;",
      "test_a_link_marked_data_cta_counts_from_the_home_page_with_paths_only"),
     ("campaign: the year page left the count of tool links when it left /learn/", _JS,
-     r"var CTA_PAGES = /^(\/learn\/|(\/hi)?\/rashifal\/20\d\d$)/;", r"var CTA_PAGES = /^\/learn\//;",
+     r"var RASHIFAL_PAGES = /^(\/hi)?\/rashifal(\/|$)/;", r"var RASHIFAL_PAGES = /^(\/hi)?\/rashifal$/;",
      "test_the_rashifal_year_page_still_counts_after_it_left_learn"),
     ("rashifal page: Libra keeps the size of the picture with the stray mark", _HEAD,
      "'libra': (128, 109)", "'libra': (121, 128)", "test_every_sign_tile_has_its_own_small_picture_with_its_real_size"),

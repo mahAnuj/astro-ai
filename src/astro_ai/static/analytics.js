@@ -27,9 +27,11 @@
  *   .feedbackSent({type})          — submitted the feedback form
  *   .pageView(path)                — manual pageview (use for SPA nav)
  *   .ctaClick({from_path,to_path}) — a /learn reader followed an in-article link
- *                                    to a tool; links in nav/header/footer never
- *                                    count (fired by the delegated listener
- *                                    below, not by templates — see TOOL_ROOTS)
+ *                                    to a tool, or a rashifal reader followed any
+ *                                    link to another of our pages; the site menu
+ *                                    and footer never count (fired by the delegated
+ *                                    listener below, not by templates — see
+ *                                    TOOL_ROOTS and RASHIFAL_PAGES)
  *   .toolSubmitted({tool})         — a visitor submitted a tool form (#1226); fired
  *                                    by the delegated submit listener below from
  *                                    `form[data-tool]`, never by a template
@@ -301,7 +303,7 @@
     if (window.clarity) window.clarity('event', name);
   }
 
-  // ── cta_click: a /learn reader follows an in-article link to a tool (#570) ──
+  // ── cta_click: a reader follows a link in the page (#570; rashifal 2026-12-28) ──
   // #276/#329/#521/#518 each claim these links get used; the only proxy was
   // pages/session, which cannot resolve at ~500 sessions/28d. One delegated
   // listener on `document` rather than an attribute per link: templates stay
@@ -338,9 +340,25 @@
   // the rule above already guarantees, hence no special case beyond listing it.
   var CHROME_SELECTOR = 'nav, header, footer';
 
-  // The pages whose in-text tool links count: /learn/, and since 2026-12-26 the
-  // Rashifal year page, which moved out of /learn/ and must not leave the count.
-  var CTA_PAGES = /^(\/learn\/|(\/hi)?\/rashifal\/20\d\d$)/;
+  // The pages whose in-text tool links count.
+  var CTA_PAGES = /^\/learn\//;
+  // Every rashifal page, English and Hindi: the daily hub, a sign's page, the year
+  // page. Here a link to ANY other page of ours counts, not only one to a tool
+  // (2026-12-28): what we need to know is where a rashifal reader goes next, and
+  // that is as often a sign's page or the year's reading as it is the Kundli. The
+  // two kinds stay apart by from_path, so a count of tool clicks reads /learn/ only.
+  // docs/decisions/2026-12-28-rashifal-onward-clicks.md.
+  var RASHIFAL_PAGES = /^(\/hi)?\/rashifal(\/|$)/;
+  // A saved chart lives at /r/<id>, and the id opens it: never sent as a path.
+  var PRIVATE_PATH = /^\/r(\/|$)/;
+
+  // The rashifal pages put their own title in a <header> inside <main>, with real
+  // links in it ("find your sign"). That is content, not the site's chrome.
+  function inPageTitle(a) {
+    var h = a.closest('header');
+    return !!(h && h.closest('main') && !a.closest('nav') && !a.closest('footer'));
+  }
+  function samePath(a, b) { return a.replace(/\/+$/, '') === b.replace(/\/+$/, ''); }
 
   function isToolPath(path) {
     if (path === '/') return true;
@@ -367,11 +385,14 @@
       // page's Rashifal 2027 campaign). It then counts from any page and to any of our
       // pages; from_path "/" keeps it apart from the /learn clicks this event was for.
       var marked = !!(a.getAttribute && a.getAttribute('data-cta'));
-      if (!marked && !CTA_PAGES.test(location.pathname)) return;
-      if (a.closest(CHROME_SELECTOR)) return;
+      var rashifal = RASHIFAL_PAGES.test(location.pathname);
+      if (!marked && !rashifal && !CTA_PAGES.test(location.pathname)) return;
+      if (a.closest(CHROME_SELECTOR) && !(rashifal && inPageTitle(a))) return;
       var url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
-      if (!marked && !isToolPath(url.pathname)) return;
+      if (PRIVATE_PATH.test(url.pathname)) return;
+      if (rashifal && samePath(url.pathname, location.pathname)) return;  // a jump within the page
+      if (!marked && !rashifal && !isToolPath(url.pathname)) return;
       window.Analytics.ctaClick({ from_path: location.pathname, to_path: url.pathname });
     } catch (err) { /* analytics must never break a click */ }
   }
