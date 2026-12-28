@@ -28,6 +28,8 @@ THE RULES THAT KEEP IT FROM BECOMING NOISE
   open alarms were not firing, seven of them for over three days, and #697 had
   been clean since 12-11. A run with an unreadable source closes nothing, and an
   alarm somebody reopened is left to them. If it fires again, a new issue is filed.
+* A stopped alarm that escalated leaves chief's queue (`needs-human-review`) whether it
+  clears now or already had (2026-12-28, #2328); a hold set for another reason stays.
 * `unreadable` sources are not filed: the detector already counts them, and an
   issue saying "could not read a file" is the stale-measurement finding's job.
 * Every issue and comment goes through `scripts/outbox.py` (#1188), which adds a
@@ -200,6 +202,23 @@ def firing_since(gh: Runner, repo: str, cur: dict) -> tuple[str, bool]:
     return since, escalated
 
 
+def _leave_chiefs_queue(gh: Runner, repo: str, cur: dict) -> None:
+    """Drop `needs-human-review` from an alarm that has stopped, when its escalation put it there.
+
+    The escalation put it in chief's queue; an alarm that stopped has nothing to rule on (2026-12-28:
+    five quiet alarms still carried the hold, and #2327 fixed only the ones that cleared after it
+    deployed). A hold set for another reason -- the newest state comment is not an escalation -- is
+    somebody else's, and stays. Once the label is gone the next run returns at the first line."""
+    if HOLD not in (cur.get("labels") or []):
+        return
+    if not firing_since(gh, repo, cur)[1]:
+        return
+    try:
+        gh(["api", "-X", "DELETE", f"repos/{repo}/issues/{cur['number']}/labels/{HOLD}"])
+    except RuntimeError:
+        pass
+
+
 def escalation(f: dict, since: str, returns: int, now: datetime) -> str | None:
     """Why this still-firing finding escalates, or None. `since`: when it last started."""
     if f.get("level") == "red":
@@ -336,6 +355,7 @@ def carry(gh: Runner, repo: str, findings: list[dict], now: str,
             continue
         _, cleared = last_comment_state(gh, repo, cur["number"])
         if cleared:
+            _leave_chiefs_queue(gh, repo, cur)       # also for an alarm that cleared before #2327 (#2328)
             when = now_dt or datetime.now(timezone.utc)
             since = None if unreadable else quiet_since(gh, repo, cur["number"])
             if since and when - since >= CLOSE_AFTER:
@@ -351,19 +371,11 @@ def carry(gh: Runner, repo: str, findings: list[dict], now: str,
                 gh(["api", "-X", "PATCH", f"repos/{repo}/issues/{cur['number']}",
                     "-f", "state=closed", "-f", "state_reason=completed"])
             continue
-        escalated = firing_since(gh, repo, cur)[1]      # read before "cleared" is said
         _send(box.post(cur["number"], KIND_COMMENT,
                        f"{CLEARED}\nThe `{kind}` finding did not fire at {now}. Left open: one "
                        f"clean reading is not a fix. It closes if it stays quiet for {CLOSE_AFTER.days} "
                        f"days, and is commented on again if the finding returns."), stats, "cleared")
-        # The escalation put it in chief's queue; an alarm that stopped has nothing to rule on
-        # (2026-12-28: five quiet alarms still carried the hold). A hold set for any other reason
-        # is somebody else's, and stays.
-        if escalated and HOLD in (cur.get("labels") or []):
-            try:
-                gh(["api", "-X", "DELETE", f"repos/{repo}/issues/{cur['number']}/labels/{HOLD}"])
-            except RuntimeError:
-                pass
+        _leave_chiefs_queue(gh, repo, cur)
     return stats
 
 
