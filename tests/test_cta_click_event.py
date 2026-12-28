@@ -1,4 +1,5 @@
-"""`cta_click` — a /learn reader follows an in-article link to a tool (#570).
+"""`cta_click` — a /learn reader follows an in-article link to a tool (#570), or a rashifal
+reader follows a link to any other page of ours (2026-12-28).
 
 #276, #329, #521 and #518 each claim that in-article tool links get used, and the
 only proxy was pages/session, which cannot resolve at ~500 sessions/28d. The event
@@ -193,7 +194,7 @@ def test_an_external_origin_link_sends_nothing(tmp_path):
     assert _events(out) == []
 
 
-@pytest.mark.parametrize("pathname", ["/", "/kundli", "/panchang", "/rashifal/aries", "/learnx/y/", "/hi/learn/x/"])
+@pytest.mark.parametrize("pathname", ["/", "/kundli", "/panchang", "/rashifalx/aries", "/learnx/y/", "/hi/learn/x/"])
 def test_a_click_outside_learn_sends_nothing(tmp_path, pathname):
     out = _run(tmp_path, pathname=pathname, clicks=[{"href": "/kundli", "ancestors": ["article"]}])
     assert _events(out) == []
@@ -204,6 +205,71 @@ def test_the_rashifal_year_page_still_counts_after_it_left_learn(tmp_path):
     for pathname in ("/rashifal/2027", "/hi/rashifal/2027"):
         out = _run(tmp_path, pathname=pathname, clicks=[{"href": "/kundli", "ancestors": ["article"]}])
         assert [e[3]["from_path"] for e in _events(out)] == [pathname]
+
+
+_RASHIFAL_PAGES = ["/rashifal", "/hi/rashifal", "/rashifal/leo", "/hi/rashifal/leo",
+                   "/rashifal/2027", "/hi/rashifal/2027", "/rashifal/2027/planets"]
+
+
+@pytest.mark.parametrize("pathname", _RASHIFAL_PAGES)
+def test_on_a_rashifal_page_a_link_to_any_other_page_of_ours_counts(tmp_path, pathname):
+    """2026-12-28: where a rashifal reader goes next was invisible on every page but the year's, and there only a tool
+    counted. A sign's page, a Learn article and the Panchang are all a second page."""
+    to = ["/kundli", "/", "/panchang", "/learn/sade-sati/", "/hi/rashifal/virgo", "/festivals"]
+    out = _run(tmp_path, pathname=pathname, clicks=[{"href": h, "ancestors": ["main", "section"]} for h in to])
+    assert [(e[2], e[3]["from_path"], e[3]["to_path"]) for e in _events(out)] == [("cta_click", pathname, h) for h in to]
+
+
+def test_a_jump_within_a_rashifal_page_is_not_a_move(tmp_path):
+    out = _run(tmp_path, pathname="/hi/rashifal/2027", clicks=[
+        {"href": h, "ancestors": ["main"]} for h in ("#leo", "/hi/rashifal/2027#virgo", "/hi/rashifal/2027/", "?x=1")])
+    assert _events(out) == []
+
+
+@pytest.mark.parametrize("ancestors,counts", [
+    (["main", "header", "p"], True),   # "Don't know your sign?" under the page's own title
+    (["section"], True),               # the Panchang strip above <main>
+    (["header"], False), (["nav"], False), (["footer"], False),
+    (["main", "header", "nav"], False), (["nav", "main", "header"], False), (["footer", "main", "header"], False),
+])
+def test_on_a_rashifal_page_the_title_block_is_content_and_the_menu_is_not(tmp_path, ancestors, counts):
+    out = _run(tmp_path, pathname="/hi/rashifal", clicks=[{"href": "/kundli", "ancestors": ancestors}])
+    assert len(_events(out)) == int(counts)
+
+
+def test_a_learn_page_title_block_still_does_not_count(tmp_path):
+    out = _run(tmp_path, clicks=[{"href": "/kundli", "ancestors": ["main", "header", "div"]}])
+    assert _events(out) == []
+
+
+def test_nothing_private_leaves_a_rashifal_page(tmp_path):
+    """A saved chart's address opens it; a question or a place rides in the query string; WhatsApp is not our page."""
+    out = _run(tmp_path, pathname="/hi/rashifal", search="?q=private", clicks=[
+        {"href": "/r/Ab12Cd", "ancestors": ["main"]},
+        {"href": "/r/Ab12Cd", "ancestors": ["main"], "attrs": {"data-cta": "x"}},
+        {"href": "https://wa.me/?text=secret", "ancestors": ["main"]},
+        {"href": "/panchang?city=Ujjain#now", "ancestors": ["section"]},
+    ])
+    ev = _events(out)
+    assert [e[3]["to_path"] for e in ev] == ["/panchang"]
+    assert all(leak not in json.dumps(ev) for leak in ("Ab12Cd", "Ujjain", "secret", "private", "now"))
+
+
+@pytest.mark.parametrize("pathname", ["/rashifal", "/hi/rashifal"])
+def test_on_the_real_daily_page_only_its_own_links_fire(client, tmp_path, pathname):
+    p = _Anchors()
+    p.feed(client.get(pathname).text)
+    internal = [a for a in p.anchors if a["href"].startswith("/")]
+    out = _run(tmp_path, pathname=pathname,
+               clicks=[{"href": a["href"], "ancestors": a["ancestors"]} for a in internal])
+    assert out["thrown"] == [] and set(out["perClick"]) <= {0, 1}
+    fired = [a for a, n in zip(internal, out["perClick"]) if n]
+    chrome = [a for a, n in zip(internal, out["perClick"]) if not n and _CHROME & set(a["ancestors"])]
+    assert len(chrome) >= 10, "the menu and footer links vanished: is this the real page?"
+    assert not [a for a in fired if {"nav", "footer"} & set(a["ancestors"])]
+    # The year's reading, the Kundli line under the cards, and "Don't know your sign?" in the title block.
+    assert {"/kundli", "/"} <= {a["href"] for a in fired}
+    assert any(a["href"].endswith("/rashifal/2027") for a in fired), [a["href"] for a in fired]
 
 
 def test_a_link_marked_data_cta_counts_from_the_home_page_with_paths_only(tmp_path):
