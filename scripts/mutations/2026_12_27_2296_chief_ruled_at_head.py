@@ -26,7 +26,7 @@ MUTATIONS = [
      "test_a_chief_look_alike_from_an_untrusted_author_does_not_silence_it"),
     ("detect_stalls: any comment naming the head silences the wake (**chief prefix dropped)",
      "scripts/detect_stalls.py",
-     '                and str(c.get("f") or "").startswith("**chief")\n',
+     '                and str(c.get("f") or "").startswith(_RULING_OPENERS)\n',
      '',
      "test_a_comment_not_starting_with_chief_does_not_silence_it"),
 ]

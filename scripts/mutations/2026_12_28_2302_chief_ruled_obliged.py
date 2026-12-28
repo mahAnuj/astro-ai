@@ -1,0 +1,36 @@
+"""#2302: a PR chief ruled on at its current head leaves OBLIGED_ACTIONS (it was only skipping the
+derived row), and a routed `blocked-on-owner:` ruling counts as a ruling. Exercised by
+tests/test_stall_chief_ruled_at_head.py. One area file, a literal list."""
+
+MUTATIONS = [
+    ("chief_ruled: the steward-clearable loop forgets to mark a ruled stall",
+     "scripts/detect_stalls.py",
+     '                      "waking chief or the steward again until a push)")\n                st["chief_ruled"] = True\n',
+     '                      "waking chief or the steward again until a push)")\n',
+     "test_a_ruled_pr_is_listed_but_not_obliged"),
+    ("chief_ruled: the human-owned loop forgets to mark a ruled stall",
+     "scripts/detect_stalls.py",
+     '                      "re-routing to chief until a push)")\n                st["chief_ruled"] = True\n',
+     '                      "re-routing to chief until a push)")\n',
+     "test_a_blocked_on_owner_first_line_from_a_trusted_author_counts"),
+    ("chief_ruled: obliged_actions ignores the mark",
+     "scripts/detect_stalls.py",
+     '                and not x.get("chief_ruled"))]',
+     ')]',
+     "test_a_ruled_pr_is_listed_but_not_obliged"),
+    ("chief_ruled: a routed blocked-on-owner ruling is not recognised",
+     "scripts/detect_stalls.py",
+     '_RULING_OPENERS = ("**chief", "blocked-on-owner:")',
+     '_RULING_OPENERS = ("**chief",)',
+     "test_a_blocked_on_owner_first_line_from_a_trusted_author_counts"),
+    ("chief_ruled: any author's ruling-shaped comment counts",
+     "scripts/detect_stalls.py",
+     '        if (isinstance(c, dict) and c.get("u") in _VERDICT_AUTHORS\n                and str(c.get("f")',
+     '        if (isinstance(c, dict)\n                and str(c.get("f")',
+     "test_a_blocked_on_owner_ruling_from_an_untrusted_author_does_not_count"),
+    ("chief_ruled: a ruling need not name the current head",
+     "scripts/detect_stalls.py",
+     'and named.search(str(c.get("b") or ""))):',
+     'and True):',
+     "test_a_blocked_on_owner_ruling_naming_another_head_does_not_count"),
+]

@@ -39,7 +39,7 @@ def _fail(sha: str = HEAD_SHA) -> dict:
     return _c(30, f"QA: FAIL — verified at `{sha}`\n\nnotes")
 
 
-def _run(monkeypatch, comments, *, pushable=True, fail_comments=False):
+def _stalls(monkeypatch, comments, *, pushable=True, fail_comments=False):
     pr = {"number": PR, "title": "t", "isDraft": False,
           "labels": [{"name": "qa-fail"}], "headRefName": "feat/x",
           "headRefOid": HEAD_SHA, "createdAt": _iso(100), "updatedAt": _iso(100),
@@ -65,7 +65,15 @@ def _run(monkeypatch, comments, *, pushable=True, fail_comments=False):
     monkeypatch.setattr(detect_stalls, "gh", gh)
     monkeypatch.setattr(detect_stalls, "latest_checks", lambda sha: {"gates": "success"})
     monkeypatch.setattr(detect_stalls, "agent_pushable", lambda n: pushable)
-    return {s["kind"] for s in detect_stalls.find_stalls(4)}
+    return detect_stalls.find_stalls(4)
+
+
+def _run(monkeypatch, comments, **kw):
+    return {s["kind"] for s in _stalls(monkeypatch, comments, **kw)}
+
+
+def _obliged(stalls):
+    return {s["kind"] for s in detect_stalls.obliged_actions(stalls)}
 
 
 def test_a_chief_ruling_at_the_current_head_stops_steward_ineffective(monkeypatch):
@@ -105,3 +113,59 @@ def test_a_ruling_also_stops_human_owned_stall(monkeypatch):
 def test_an_unreadable_comment_list_keeps_the_wake(monkeypatch):
     ruling = _c(20, f"**chief ruling** at head `{HEAD_SHA}`")
     assert "steward-ineffective" in _run(monkeypatch, [_fail(), ruling], fail_comments=True)
+    stalls = _stalls(monkeypatch, [_fail(), ruling], fail_comments=True)
+    assert "qa-fail-unaddressed" in _obliged(stalls)
+
+
+# --- #2302: the printed list said "chief already ruled" while OBLIGED_ACTIONS=1 ---
+
+def test_a_ruled_pr_is_listed_but_not_obliged(monkeypatch):
+    ruling = _c(20, f"**chief ruling — insufficient-evidence** at head `{HEAD_SHA}`")
+    stalls = _stalls(monkeypatch, [_fail(), ruling])
+    held = [s for s in stalls if s["kind"] == "qa-fail-unaddressed"]
+    assert held and held[0].get("chief_ruled") is True      # still listed
+    assert _obliged(stalls) == set(), _obliged(stalls)
+
+
+def test_an_unruled_pr_is_still_obliged(monkeypatch):
+    stalls = _stalls(monkeypatch, [_fail()])
+    assert "qa-fail-unaddressed" in _obliged(stalls)
+
+
+def test_a_ruling_at_an_older_head_leaves_it_obliged(monkeypatch):
+    ruling = _c(20, f"**chief ruling — insufficient-evidence** at head `{OLD_SHA}`")
+    assert "qa-fail-unaddressed" in _obliged(_stalls(monkeypatch, [_fail(), ruling]))
+
+
+def test_a_chief_ruled_mark_never_drops_a_boundary_hold():
+    hold = {"kind": "boundary-hold-clearable", "pr": PR, "chief_ruled": True}
+    assert detect_stalls.obliged_actions([hold]) == [hold]
+
+
+# --- #2302: a routed ruling opens `blocked-on-owner:` (PR #2109's shape) ---
+
+def _routed(first="blocked-on-owner: needs the owner to merge", head=HEAD_SHA[:8],
+            user="claude", lead=""):
+    return _c(20, f"{lead}{first}\n\nchief ruling (Shape B), head {head}.", user=user)
+
+
+def test_a_blocked_on_owner_first_line_from_a_trusted_author_counts(monkeypatch):
+    stalls = _stalls(monkeypatch, [_fail(), _routed()], pushable=False)
+    assert "human-owned-stall" not in {s["kind"] for s in stalls}
+    held = [s for s in stalls if s["kind"] == "qa-fail-unaddressed"]
+    assert held and held[0].get("chief_ruled") is True      # marked on this loop too
+
+
+def test_a_blocked_on_owner_ruling_naming_another_head_does_not_count(monkeypatch):
+    assert "human-owned-stall" in _run(
+        monkeypatch, [_fail(), _routed(head=OLD_SHA[:8])], pushable=False)
+
+
+def test_a_blocked_on_owner_ruling_from_an_untrusted_author_does_not_count(monkeypatch):
+    assert "human-owned-stall" in _run(
+        monkeypatch, [_fail(), _routed(user="stranger")], pushable=False)
+
+
+def test_blocked_on_owner_off_the_first_line_does_not_count(monkeypatch):
+    assert "human-owned-stall" in _run(
+        monkeypatch, [_fail(), _routed(lead="Note.\n")], pushable=False)
