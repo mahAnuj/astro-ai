@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:08:13Z",
+  "generated_at": "2026-12-28T22:01:04Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 127,
@@ -251,10 +251,13 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-27T14:41:27Z",
-      "updated": "2026-12-28T11:04:24Z",
+      "updated": "2026-12-28T22:00:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2180,7 +2183,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-28T20:08:13Z",
+    "generated_at": "2026-12-28T22:01:04Z",
     "window_days": 28,
     "open_now": 127,
     "merged_open_hours": 24,
@@ -3776,7 +3779,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 121,
+          "merged": 119,
           "median_h": 0.8,
           "p90_h": 2.4,
           "max_h": 23.2,
@@ -3839,25 +3842,6 @@
               }
             },
             {
-              "number": 2060,
-              "title": "learn: link Rashifal 2027 from gochar-2026 and sade-sati now (owner ruling, refs #1979)",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-21T21:58:55Z",
-              "hours": 6.0,
-              "why": {
-                "reason": "4.8h waiting for a QA round; 1.0h QA passed, waiting for the merge",
-                "primary": "awaiting_qa",
-                "hours": {
-                  "no_gates": 0.0,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 4.8,
-                  "awaiting_merge": 1.0
-                },
-                "qa_fails": 0,
-                "pushes": 2
-              }
-            },
-            {
               "number": 2080,
               "title": "issue/2073 hindi readings",
               "author": "shubhagya-publisher[bot]",
@@ -3876,6 +3860,26 @@
                 "qa_fails": 1,
                 "pushes": 8
               }
+            },
+            {
+              "number": 2165,
+              "title": "Put the day's 12 readings in the /hi/rashifal HTML (#2163)",
+              "author": "claude[bot]",
+              "merged_at": "2026-12-24T19:33:30Z",
+              "hours": 4.3,
+              "why": {
+                "reason": "2.4h gates red; 1.4h waiting for a QA round",
+                "primary": "gates_red",
+                "hours": {
+                  "no_gates": 0.3,
+                  "gates_running": 0.3,
+                  "awaiting_qa": 1.4,
+                  "gates_red": 2.4,
+                  "awaiting_merge": 0.0
+                },
+                "qa_fails": 0,
+                "pushes": 3
+              }
             }
           ],
           "top_reasons": [
@@ -3888,11 +3892,11 @@
               "prs": 1
             },
             {
-              "reason": "waiting for a QA round",
+              "reason": "held for chief (trust boundary)",
               "prs": 1
             },
             {
-              "reason": "held for chief (trust boundary)",
+              "reason": "gates red",
               "prs": 1
             }
           ]
@@ -4186,13 +4190,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 196.7,
+          "age_h": 198.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "196.7h waiting for gates to start",
+            "reason": "198.6h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 196.7
+              "no_gates": 198.6
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4201,22 +4205,29 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 132.4,
+          "age_h": 134.3,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 116.4,
+          "age_h": 118.3,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 79.1,
+          "age_h": 81.0,
           "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2339,
+          "title": "Kalabhairav Jayanti page and row stop naming who the day is for (#2294)",
+          "age_h": 0.0,
+          "waiting_on": "merge",
           "why": null
         }
       ]
