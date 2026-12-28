@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-28T03:05:05Z",
+  "generated_at": "2026-12-28T11:29:26Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 124,
+  "open": 128,
   "with_ask": 30,
   "by_area": {
-    "UNCLASSIFIED": 43,
+    "UNCLASSIFIED": 48,
     "INFRA": 11,
     "REDESIGN": 10,
-    "SEO": 9,
+    "SEO": 8,
     "OPS": 8,
     "FEATURE": 7,
     "TOKENS": 5,
@@ -31,21 +31,109 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 37,
-    "bug": 28,
+    "untyped": 36,
+    "bug": 33,
     "enhancement": 26,
     "chore": 20,
     "correctness": 8,
     "design": 5
   },
   "by_priority": {
-    "unset": 72,
+    "unset": 71,
     "high": 24,
-    "medium": 16,
-    "low": 12
+    "medium": 17,
+    "low": 16
   },
   "blocked": 10,
   "rows": [
+    {
+      "number": 2331,
+      "title": "QA follow-up: minor items from PR #2330",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-28T09:57:27Z",
+      "updated": "2026-12-28T09:57:27Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2329,
+      "title": "QA follow-up: minor items from PR #2327",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-28T09:26:07Z",
+      "updated": "2026-12-28T09:26:07Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2328,
+      "title": "QA follow-up: PR #2327 removes the hold only when an alarm clears, so the four quiet alarms already holding it stay in chief's queue",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "medium",
+      "labels": [
+        "bug",
+        "priority:medium",
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
+      ],
+      "created": "2026-12-28T09:25:59Z",
+      "updated": "2026-12-28T11:28:26Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2321,
+      "title": "QA follow-up: minor items from PR #2319",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-28T07:03:24Z",
+      "updated": "2026-12-28T07:03:24Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2320,
+      "title": "QA follow-up: minor items from PR #2319",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-28T06:55:54Z",
+      "updated": "2026-12-28T06:55:54Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2315,
       "title": "QA follow-up: minor items from PR #2314",
@@ -154,24 +242,6 @@
       "needs_evidence": false
     },
     {
-      "number": 2307,
-      "title": "seo: /rashifal/2027 and /hi/rashifal/2027 are unknown to Google and missing from request_indexing (names_year only matches /learn)",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "seo",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:independent"
-      ],
-      "created": "2026-12-28T01:04:29Z",
-      "updated": "2026-12-28T03:04:07Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 2302,
       "title": "detect_stalls: a PR chief ruled on at the same head still counts in OBLIGED_ACTIONS, and a blocked-on-owner ruling is not recognised (#2136, #2109)",
       "ask": "In obliged_actions() (or where ruled_at_head is computed), drop an obliged PR stall whose PR chief ruled on at the current head, keyed on the same chief_ruled_at_head lookup.",
@@ -182,7 +252,7 @@
         "chief-guidance"
       ],
       "created": "2026-12-27T20:28:20Z",
-      "updated": "2026-12-27T20:28:20Z",
+      "updated": "2026-12-28T11:04:14Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -199,7 +269,7 @@
         "qa"
       ],
       "created": "2026-12-27T14:41:27Z",
-      "updated": "2026-12-27T14:41:27Z",
+      "updated": "2026-12-28T11:04:24Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -619,7 +689,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-27T20:01:01Z",
-      "updated": "2026-12-19T02:07:35Z",
+      "updated": "2026-12-28T08:25:09Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -739,7 +809,7 @@
         "needs-evidence"
       ],
       "created": "2026-11-21T16:30:36Z",
-      "updated": "2026-11-22T17:26:07Z",
+      "updated": "2026-12-28T08:25:07Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -756,7 +826,7 @@
         "chore"
       ],
       "created": "2026-11-21T16:27:59Z",
-      "updated": "2026-12-27T23:28:24Z",
+      "updated": "2026-12-28T03:05:10Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -844,7 +914,7 @@
         "provenance:trusted"
       ],
       "created": "2026-11-19T09:54:32Z",
-      "updated": "2026-11-25T03:23:23Z",
+      "updated": "2026-12-28T08:25:05Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -916,7 +986,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-18T02:05:15Z",
-      "updated": "2026-12-01T16:52:41Z",
+      "updated": "2026-12-28T08:25:03Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1012,7 +1082,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-15T20:41:18Z",
-      "updated": "2026-11-18T06:51:47Z",
+      "updated": "2026-12-28T08:25:01Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1114,7 +1184,7 @@
       "priority": "unset",
       "labels": [],
       "created": "2026-11-12T02:05:41Z",
-      "updated": "2026-11-15T16:09:03Z",
+      "updated": "2026-12-28T08:25:00Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1133,7 +1203,7 @@
         "qa:independent"
       ],
       "created": "2026-11-12T01:26:53Z",
-      "updated": "2026-12-23T23:43:09Z",
+      "updated": "2026-12-28T08:24:58Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1146,7 +1216,7 @@
       "priority": "unset",
       "labels": [],
       "created": "2026-11-11T21:59:55Z",
-      "updated": "2026-11-21T16:30:46Z",
+      "updated": "2026-12-28T08:24:56Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1197,7 +1267,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-07T20:12:37Z",
-      "updated": "2026-11-14T01:25:00Z",
+      "updated": "2026-12-28T08:24:55Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1214,7 +1284,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-07T16:59:47Z",
-      "updated": "2026-11-12T02:25:31Z",
+      "updated": "2026-12-28T08:24:53Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1342,7 +1412,7 @@
         "category:technical"
       ],
       "created": "2026-11-01T03:07:58Z",
-      "updated": "2026-11-10T08:54:16Z",
+      "updated": "2026-12-28T08:24:51Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1375,7 +1445,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-10-28T23:11:01Z",
-      "updated": "2026-11-10T11:16:50Z",
+      "updated": "2026-12-28T08:24:49Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1403,7 +1473,7 @@
       "priority": "unset",
       "labels": [],
       "created": "2026-10-27T23:00:16Z",
-      "updated": "2026-11-10T08:53:58Z",
+      "updated": "2026-12-28T08:24:48Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1450,7 +1520,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-10-20T16:10:42Z",
-      "updated": "2026-12-26T17:31:17Z",
+      "updated": "2026-12-28T08:24:46Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1611,7 +1681,7 @@
         "growth"
       ],
       "created": "2026-09-19T13:44:15Z",
-      "updated": "2026-12-26T05:20:10Z",
+      "updated": "2026-12-28T08:24:44Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2129,9 +2199,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-28T03:05:05Z",
+    "generated_at": "2026-12-28T11:29:26Z",
     "window_days": 28,
-    "open_now": 124,
+    "open_now": 128,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2514,15 +2584,15 @@
       },
       {
         "date": "2026-12-28",
-        "opened": 7,
-        "closed": 1,
-        "net": 6,
-        "open_end": 124,
+        "opened": 14,
+        "closed": 4,
+        "net": 10,
+        "open_end": 128,
         "opened_by": {
-          "loop": 7
+          "loop": 14
         },
         "closed_by": {
-          "close-on-evidence": 1
+          "close-on-evidence": 4
         }
       }
     ],
@@ -3692,16 +3762,31 @@
         "number": 2296,
         "closed_at": "2026-12-27T16:35:08Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2307,
+        "closed_at": "2026-12-28T03:30:44Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2324,
+        "closed_at": "2026-12-28T09:07:48Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2325,
+        "closed_at": "2026-12-28T09:07:50Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 3,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 116,
+          "merged": 123,
           "median_h": 0.8,
-          "p90_h": 2.9,
+          "p90_h": 2.6,
           "max_h": 23.2,
           "slowest": [
             {
@@ -3813,7 +3898,7 @@
           ]
         },
         "28d": {
-          "merged": 261,
+          "merged": 269,
           "median_h": 0.8,
           "p90_h": 3.9,
           "max_h": 160.3,
@@ -4092,22 +4177,22 @@
         },
         {
           "date": "2026-12-28",
-          "merged": 1,
-          "median_h": 0.9,
-          "max_h": 0.9
+          "merged": 10,
+          "median_h": 0.5,
+          "max_h": 1.4
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 179.6,
+          "age_h": 188.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "179.6h waiting for gates to start",
+            "reason": "188.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 179.6
+              "no_gates": 188.0
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4116,28 +4201,28 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 115.4,
+          "age_h": 123.8,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 99.4,
+          "age_h": 107.8,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 62.0,
+          "age_h": 70.4,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2314,
-          "title": "Index request list: name the yearly Rashifal hubs (#2307)",
-          "age_h": 0.1,
+          "number": 2332,
+          "title": "A cleared alarm that still holds needs-human-review leaves chief's queue (#2328)",
+          "age_h": 0.0,
           "waiting_on": "merge",
           "why": null
         }
