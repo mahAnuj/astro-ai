@@ -260,7 +260,7 @@ def test_missing_day_serves_the_cards_200_and_calls_no_llm(client, exhausted, gc
 
     assert r.status_code == 200
     assert not ctx[-1]["readings"]
-    assert r.text.count("hx-get=") >= 12, "the cards must still be served"
+    assert r.text.count('class="rashi-card"') == 12, "the cards must still be served"
     assert exhausted["n"] == 0, "a page view must never reach the LLM"
 
 
@@ -344,7 +344,7 @@ def test_a_one_paragraph_reading_renders_no_details(client, exhausted, seed):
 def test_missing_day_renders_cards_and_no_readings_block(client, exhausted, gcs, path):
     html = client.get(path).text
 
-    assert html.count("hx-get=") >= 12
+    assert html.count('class="rashi-card"') == 12
     assert "<article" not in _main(html)
     assert "rashifal-readings-heading" not in html
     assert "Reading today" not in html
@@ -395,11 +395,11 @@ def test_hi_meta_and_intro_never_say_padhai_dekhen(client, exhausted, seed, with
 
 
 def test_hi_card_faces_and_placeholder_have_no_english(client, exhausted, gcs):
+    """The placeholder went on 2026-12-28, when a card became a link; the test keeps its name."""
     html = client.get("/hi/rashifal").text
 
     text = _visible_text(_main(html))
     assert "Reading today" not in text and "Mesha" not in text and "Aries" not in text
-    assert "आज का आकाश पढ़ा जा रहा है" in text
     assert "मेष" in text
     assert not re.findall(r"[A-Za-z]{3,}", text), re.findall(r"[A-Za-z]{3,}", text)[:5]
 

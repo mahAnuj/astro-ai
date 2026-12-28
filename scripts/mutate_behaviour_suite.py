@@ -191,10 +191,10 @@ MUTATIONS = [
      "",
      "test_hi_catchall_cannot_redirect_off_site"),
 
-    ("#124: Hindi hub tiles fetch English readings",
+    ("#124: Hindi hub tiles open English readings",
      "src/astro_ai/templates/rashifal_grid.html",
-     'hx-get="{{ lang_prefix }}/rashifal/{{ slug }}"',
-     'hx-get="/rashifal/{{ slug }}"',
+     '<a href="{{ lang_prefix }}/rashifal/{{ slug }}"',
+     '<a href="/rashifal/{{ slug }}"',
      "test_hindi_hub_tiles_fetch_hindi_readings"),
 
     ("#124: hreflang x-default points at the Hindi URL",

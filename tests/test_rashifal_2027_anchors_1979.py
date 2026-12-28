@@ -145,12 +145,12 @@ def test_sign_page_links_its_own_sign_in_its_own_language(client, stub_llm, rash
     r = client.get(f"{prefix}/rashifal/{slug}")
     assert r.status_code == 200
     links = re.findall(r'<a\b([^>]*\bhref="[^"]*rashifal/2027#[^"]*"[^>]*)>(.*?)</a>', r.text, re.S)
-    assert len(links) == 1, links
-    attrs, text = links[0]
-    assert re.search(r'\bhref="([^"]*)"', attrs).group(1) == f"{hub}#{slug}"
-    assert 'hx-boost="false"' in attrs
+    assert len(links) == 2, links                 # above the reading and after it (_rashifal_year_step.html)
+    for attrs, _text in links:
+        assert re.search(r'\bhref="([^"]*)"', attrs).group(1) == f"{hub}#{slug}"
+        assert 'hx-boost="false"' in attrs
     n = SLUGS.index(slug)
-    assert (ZODIAC[n] if lang == "en" else _hindi(slug)) in _plain(text)
+    assert (ZODIAC[n] if lang == "en" else _hindi(slug)) in _plain(links[1][1])
     hub_page = client.get(hub).text
     assert re.findall(r'\bid="([^"]*)"', hub_page).count(slug) == 1, "the link's target exists, once"
     assert f'<section id="{slug}" class="rashi-sign' in hub_page, "and it is the sign's story"
