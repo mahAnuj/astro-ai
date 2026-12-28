@@ -1323,14 +1323,13 @@ _DECLARED: tuple[Festival, ...] = (
         slug="kalabhairav-jayanti",
         name_en="Kalabhairav Jayanti",
         name_hi="कालभैरव जयन्ती",
-        note_en="Observed as the day of Bhairava, a fierce form of Shiva; the date is the Krishna Ashtami (eighth tithi) running after sunset, listed by Drik Panchang (New Delhi).",
-        note_hi="भैरव का दिन माना जाता है, शिव का एक उग्र रूप — दृक पंचांग (नई दिल्ली) के अनुसार सूर्यास्त के बाद चल रही कृष्ण पक्ष की अष्टमी तिथि।",
+        note_en="The date is the Krishna Ashtami (eighth tithi) running after sunset, listed by Drik Panchang (New Delhi).",
+        note_hi="दृक पंचांग (नई दिल्ली) के अनुसार सूर्यास्त के बाद चल रही कृष्ण पक्ष की अष्टमी तिथि।",
         dates={2026: "2026-12-01", 2027: "2027-11-20", 2028: "2028-11-09"},
         rule="Margashirsha Krishna Ashtami (purnimanta) = Kartika Krishna Ashtami (amanta)",
         observance_window="evening, Ashtami running after sunset",
         significance=(
-            "Kalabhairav Jayanti is observed as the day of Bhairava, a fierce form of Shiva. "
-            "It falls on the eighth tithi (Ashtami) of the waning fortnight that "
+            "Kalabhairav Jayanti falls on the eighth tithi (Ashtami) of the waning fortnight that "
             "North Indian (purnimanta) almanacs call Margashirsha and amanta almanacs call "
             "Kartika: the same night under two month names. The date given here is the day "
             "on which Ashtami is running in the evening, after sunset, as the Drik Panchang "
