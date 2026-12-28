@@ -305,6 +305,60 @@ def test_a_hold_somebody_else_set_stays_when_the_alarm_stops():
     assert fo.HOLD in gh.issues[n]["labels"]
 
 
+# --- an alarm already cleared still leaves chief's queue (#2328) ------------------------------
+
+RED = f"<!-- ops-state: red|x -->\nNow RED\n\n{fo.ESCALATED}firing for 3d**"
+
+
+def test_an_alarm_already_cleared_leaves_chiefs_queue():
+    """#949, #936, #847 and #1363 on 2026-12-28: newest marker CLEARED, hold still on."""
+    gh, n = _old_issue(("2026-12-05T00:00:00Z", RED), ("2026-12-06T00:00:00Z", fo.CLEARED), labels=[fo.HOLD])
+    before = len(gh.issues[n]["comments"])
+    s = fo.carry(gh, REPO, [], "t2", now_dt=NOW)
+    assert fo.HOLD not in gh.issues[n]["labels"]
+    assert len(gh.issues[n]["comments"]) == before and s["cleared"] == 0
+
+
+def test_a_cleared_alarm_whose_hold_is_not_an_escalation_keeps_it():
+    gh, n = _old_issue(("2026-12-05T00:00:00Z", AMBER), ("2026-12-06T00:00:00Z", fo.CLEARED), labels=[fo.HOLD])
+    fo.carry(gh, REPO, [], "t2", now_dt=NOW)
+    assert fo.HOLD in gh.issues[n]["labels"]
+
+
+def test_the_hold_is_dropped_even_when_the_alarm_cannot_close():
+    gh, n = _old_issue(("2026-12-05T00:00:00Z", RED), ("2026-12-06T00:00:00Z", fo.CLEARED), labels=[fo.HOLD])
+    late = NOW + timedelta(days=30)
+    s = fo.carry(gh, REPO, [], "t2", now_dt=late, unreadable=True)
+    assert fo.HOLD not in gh.issues[n]["labels"] and s["closed"] == 0 and not gh.closed
+
+
+def test_an_alarm_closing_after_a_quiet_week_also_loses_the_hold():
+    gh, n = _old_issue(("2026-12-05T00:00:00Z", RED), ("2026-12-06T00:00:00Z", fo.CLEARED), labels=[fo.HOLD])
+    s = fo.carry(gh, REPO, [], "t2", now_dt=datetime(2026, 12, 20, tzinfo=timezone.utc))
+    assert s["closed"] == 1 and fo.HOLD not in gh.issues[n]["labels"]
+
+
+def test_a_second_run_does_not_touch_the_label_again():
+    gh, n = _old_issue(("2026-12-05T00:00:00Z", RED), ("2026-12-06T00:00:00Z", fo.CLEARED), labels=[fo.HOLD])
+    deletes = []
+
+    def recording(args):
+        if args[:3] == ["api", "-X", "DELETE"]:
+            deletes.append(args)
+        return gh(args)
+
+    fo.carry(recording, REPO, [], "t2", now_dt=NOW)
+    fo.carry(recording, REPO, [], "t3", now_dt=NOW)
+    assert len(deletes) == 1
+
+
+def test_a_red_alarm_still_firing_keeps_its_hold():
+    """#1351's shape: red, escalated, still firing. Its hold is the point of it."""
+    gh, n = _old_issue(("2026-12-07T00:00:00Z", RED), labels=[fo.HOLD])
+    fo.carry(gh, REPO, [F(level="red")], "t2", now_dt=NOW)
+    assert fo.HOLD in gh.issues[n]["labels"]
+
+
 # --------------------------------------------------- a quiet alarm closes (2026-12-24)
 
 def _quiet(days, findings=(), comments_after=(), **kw):
