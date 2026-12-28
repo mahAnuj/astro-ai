@@ -54,6 +54,14 @@ most 3 `competitor-pattern` issues, each body starting with `<!-- competitor-pat
 block of your reply, verbatim and not summarised. If no rival page could be fetched, say
 `Rival step: NOT RUN` and the reason.
 
+The leave check is REQUIRED this run. Read `/tmp/leave-check.json`: `pick` is the busiest page where
+readers leave, chosen by rule. Follow "The leave check" in .claude/agents/seo-growth.md: open that
+page, find the one thing that would give those readers a next step, and file exactly ONE issue for it,
+its body starting with `<!-- leave-check: <the pick's path> -->` and carrying the file's `ga4_line`
+and `metric_line` as they stand. If `pick` is null, file nothing and say `why_none`. If the file is
+missing, say `Leave check: NOT RUN`. Return a `## Where readers leave` block: the page, its numbers,
+the issue or the reason.
+
 Return your findings in priority order, one line each. Read-only on code. You never push.""")
 ```
 
@@ -81,6 +89,15 @@ TPM budget is unbuildable as specified — say so and propose the cheaper shape.
 
 Read-only on code. You never push.""")
 ```
+
+## The leave check — required every week (owner, 2026-12-28)
+
+`scripts/leave_check.py` has already picked the page: the busiest one where readers leave, with
+enough visits for a fix to be scored. `seo-growth` decides the fix and files the one issue; the
+coordinator copies its `## Where readers leave` block into `/tmp/report.md`. When the report lacks that
+heading, the workflow adds the script's own table and says the run did not deal with it.
+
+The issue is worked, judged and merged like any other `growth` issue. It waits on nobody.
 
 ## The rival step — required every week (since 2026-12-18, #1921)
 

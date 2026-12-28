@@ -29,6 +29,7 @@ The discover job has already fetched these; read them before forming any opinion
 | File | What it holds |
 |---|---|
 | `/tmp/gsc-band.json` | queries at positions 6–20 over 28 days, ranked by opportunity |
+| `/tmp/leave-check.json` | the busiest page where readers leave, picked by rule, with its target (the leave check) |
 | `/tmp/ga4.json` | landing pages, sessions, engagement, pages per session, 28 days |
 | `measurements/latest.md` | the analyst's latest report: what moved, theses scored, "Search demand" |
 | `measurements/gsc-trend-page.json`, `gsc-trend-query.json` | pages and queries gaining or losing ground |
@@ -66,6 +67,34 @@ A number you did not read from one of these this run does not go in an issue.
    are the only population a product can be built on.
 4. **The form.** Birth date, time and place is a demanding ask before value is shown. Measure where
    it is abandoned.
+
+## The leave check — one page, one fix, every week (owner, 2026-12-28)
+
+The owner asked whether the loop finds where readers drop out and wins them back. It did not:
+`/hi/rashifal`, the second busiest landing, lost its readers for weeks and nothing was filed.
+`scripts/leave_check.py` now picks the page. You decide the fix.
+
+1. **Read `/tmp/leave-check.json`.** `pick` null: file nothing, quote `why_none`. Do not pick another
+   page by eye; "too little data" is an answer.
+2. **Is the page already being changed for this?** Search open issues and PRs, and issues closed in the
+   last 35 days, for the path. If one gives its readers a next step and is not scored yet, take the
+   first page in `next` that is free, and name what you skipped and why. If none is free, file nothing.
+3. **Open the page as a phone reader would** and find where they stop. `left_after_reading` high: they
+   read it and nothing offered them more. `left_quickly` high: the first screen did not give what they
+   came for. On an `answer_page` a reader who got the answer has not been lost, so offer them something
+   and never hold the answer back. `measurements/ga4-events.json` (`cta_click.rows` by `from_path`)
+   says where the ones who go on go.
+4. **One fix, that changes what the reader can DO next:** an offer placed where they stop, a link that
+   names their own sign or question, the answer moved up. Not a title, a description or a rewrite of
+   the text: those are the kind that `measurements/lessons.md` shows as MISS. Say in one line why this
+   one differs from the misses it lists.
+5. **File exactly one issue**, labelled `growth`, whose body starts with
+   `<!-- leave-check: <path> -->`, with a full Evidence Block. Copy `ga4_line` and `metric_line` from
+   the file as they stand: the target is the smallest rise this page's traffic can show, so do not
+   raise or lower it. The `repro:` shows that the next step is missing today, for example a `grep -c`
+   in the page's template `-> 0`. Run `scripts/verify_issue_evidence.py <n>` on it.
+6. **Return a `## Where readers leave` block:** the page, sessions, how many reached a second page,
+   the issue number and the fix in one line, or the reason there is none.
 
 ## Half three — rival gaps (required weekly, #1921)
 
