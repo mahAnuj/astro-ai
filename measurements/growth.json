@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-28T01:15:55Z",
+ "generated_at": "2026-12-28T03:05:59Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-28",
  "today": {
-  "growth": 3,
+  "growth": 4,
   "other": 0,
   "exempt": 0,
   "share": 1.0
  },
  "this_week": {
-  "growth": 3,
+  "growth": 4,
   "other": 0,
   "exempt": 0,
   "share": 1.0
  },
  "this_month": {
-  "growth": 143,
+  "growth": 144,
   "other": 172,
   "exempt": 19,
-  "share": 0.454
+  "share": 0.456
  },
  "must_pick_growth": false,
  "days": [
@@ -116,13 +116,28 @@
   },
   {
    "date": "2026-12-28",
-   "growth": 3,
+   "growth": 4,
    "other": 0,
    "exempt": 0,
    "share": 1.0
   }
  ],
  "cycles": [
+  {
+   "run": 52211466232,
+   "started": "2026-12-28T02:42:36Z",
+   "issue": 2307,
+   "title": "seo: /rashifal/2027 and /hi/rashifal/2027 are unknown to Google and missing from request_indexing (names_year only matches /learn)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2314,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 52183342898,
    "started": "2026-12-27T22:46:26Z",
@@ -597,18 +612,6 @@
    "outcome": "shipped",
    "pr": 2221,
    "agents": null
-  },
-  {
-   "run": 51833952366,
-   "started": "2026-12-25T19:07:10Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2219,
-   "agents": {
-    "project-manager": 1
-   }
   }
  ],
  "goals": {
@@ -867,24 +870,24 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 647,
-  "gsc_impressions_28d": 53917,
-  "ga4_users_28d": 1237,
-  "ga4_new_users_28d": 1181,
-  "ga4_sessions_28d": 1373,
-  "ga4_engaged_sessions_28d": 477,
-  "ga4_organic_sessions_28d": 778,
+  "gsc_clicks_28d": 706,
+  "gsc_impressions_28d": 57787,
+  "ga4_users_28d": 1292,
+  "ga4_new_users_28d": 1234,
+  "ga4_sessions_28d": 1433,
+  "ga4_engaged_sessions_28d": 492,
+  "ga4_organic_sessions_28d": 811,
   "objective_top5": 0,
   "growth_share_today": 1.0,
   "growth_share_week": 1.0,
-  "growth_share_month": 0.454
+  "growth_share_month": 0.456
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-28",
    "progress": 1.0,
-   "detail": "3 of 3 cycles on growth, target 60%",
+   "detail": "4 of 4 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -911,7 +914,7 @@
       1635,
       1600
      ],
-     "current": 647,
+     "current": 706,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -927,7 +930,7 @@
       1714,
       1065
      ],
-     "current": 53917,
+     "current": 57787,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -942,7 +945,7 @@
       1638,
       1107
      ],
-     "current": 1181,
+     "current": 1234,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     },
@@ -996,7 +999,7 @@
       1071,
       1072
      ],
-     "current": 647,
+     "current": 706,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -1008,7 +1011,7 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 1181,
+     "current": 1234,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     }
@@ -1022,53 +1025,53 @@
    "queries": [
     {
      "query": "rashifal",
-     "impressions": 2172,
-     "position": 23.0
+     "impressions": 2553,
+     "position": 21.5
     },
     {
      "query": "aaj ka rashifal",
-     "impressions": 1104,
-     "position": 30.8
+     "impressions": 1447,
+     "position": 28.1
     },
     {
      "query": "rashifal today",
-     "impressions": 440,
-     "position": 21.2
+     "impressions": 588,
+     "position": 18.7
     },
     {
      "query": "today rashifal",
-     "impressions": 420,
-     "position": 25.9
+     "impressions": 512,
+     "position": 23.6
     },
     {
      "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 261,
-     "position": 30.5
+     "impressions": 314,
+     "position": 27.7
     },
     {
      "query": "jupiter in 10th house",
-     "impressions": 244,
+     "impressions": 229,
      "position": 8.0
     },
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 181,
-     "position": 7.3
-    },
-    {
-     "query": "7th house lord saturn in 12th house spouse",
-     "impressions": 152,
-     "position": 8.5
-    },
-    {
-     "query": "7th lord",
-     "impressions": 142,
-     "position": 8.9
+     "impressions": 186,
+     "position": 7
     },
     {
      "query": "\u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 141,
-     "position": 29.2
+     "impressions": 176,
+     "position": 25.7
+    },
+    {
+     "query": "today's rashi bhavishya",
+     "impressions": 170,
+     "position": 10
+    },
+    {
+     "query": "7th lord",
+     "impressions": 158,
+     "position": 9.0
     }
    ],
    "goals": []
