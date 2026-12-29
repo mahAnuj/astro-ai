@@ -161,6 +161,27 @@ def create(
     return None
 
 
+def delete(short_id: str) -> bool:
+    """Expire one shared snapshot so its /r/{id} page stops working. True when it
+    is gone afterwards (an absent blob counts), False only when a delete could not
+    be confirmed. Called by account deletion (#shared-reading); the public view
+    has no delete path of its own.
+    """
+    if not short_id or len(short_id) > 32 or not all(
+        c.isalnum() or c in "-_" for c in short_id
+    ):
+        return False
+    ok = storage.delete(_blob_key(short_id))
+    # Clear the dev/preview local fallback copy too, if there is one.
+    try:
+        path = _LOCAL_FALLBACK_DIR / f"{short_id}.json"
+        if path.exists():
+            path.unlink()
+    except OSError:
+        pass
+    return ok
+
+
 def load(short_id: str) -> Optional[Snapshot]:
     """Fetch a snapshot by id. Returns None if missing OR expired.
 

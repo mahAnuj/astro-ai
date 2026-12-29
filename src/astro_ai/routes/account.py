@@ -33,8 +33,10 @@ from astro_ai.session import (
     SessionUser,
     clear_collection,
     clear_user,
+    clear_user_and_charts,
     load_collection,
     load_user,
+    peek_user_sub,
     save_lang,
     save_session_atomic,
 )
@@ -159,7 +161,18 @@ async def auth_google(
     response = JSONResponse({"ok": True, "email": user.email, "name": user.name})
     merged: ChartCollection | None = None
     try:
-        cookie_collection = load_collection(request)
+        # A shared computer may still hold a PREVIOUS signed-in user's charts in
+        # the cookie (they closed the tab without signing out). Folding those into
+        # whoever signs in next would copy one person's birth details into
+        # another's account (#shared-device). So merge the cookie's charts only
+        # when they are not a different user's: an anonymous visitor's charts
+        # (no user in the cookie) still carry into the account they sign in to,
+        # and the same user re-signing in keeps theirs.
+        _prev_sub = peek_user_sub(request)
+        if _prev_sub and _prev_sub != user.sub:
+            cookie_collection = ChartCollection(charts=(), active_id=None)
+        else:
+            cookie_collection = load_collection(request)
         user_collection = users.load_charts(user.sub)
         merged = users.merge_collections(cookie=cookie_collection, user=user_collection)
         users.save_charts(user.sub, merged)  # silent no-op if storage unavailable
@@ -199,7 +212,7 @@ async def auth_logout(request: Request) -> JSONResponse:
             await run_in_threadpool(revocation.revoke, user.sub)
         except Exception:  # noqa: BLE001 - the device's own cookie must still clear
             log.exception("revocation failed for %s", user.email)
-    clear_user(response, request)
+    clear_user_and_charts(response, request)
     return response
 
 
@@ -268,6 +281,15 @@ async def account_delete(
     # for a retry that may never come.
     charts = [*load_collection(request).charts, *users.load_charts(user.sub).charts]
     removed_blobs = await run_in_threadpool(erase_natal_blobs, charts)
+    # Shared-reading links this user made must stop working the moment the account
+    # is deleted, not linger for the snapshot's 30-day TTL with their name and
+    # birth details on a public page. Read the id list off the record BEFORE it is
+    # removed; the blobs are deleted after. Only snapshots recorded since this
+    # index landed can be found this way -- `storage.py` cannot list a bucket, so
+    # a link made earlier (or by a signed-out visitor) has no owner on file and is
+    # left to expire on its own. Best-effort: a snapshot that will not delete must
+    # not turn a finished account deletion into a 503.
+    _snap_ids = users.snapshot_ids(user.sub)
     removed_user = removed_blobs and users.delete_user(user.sub)  # False => 503 below
     removed_sub, _msg = subscribers.unsubscribe(user.email)
     if not (removed_user and removed_sub):
@@ -281,6 +303,13 @@ async def account_delete(
         await run_in_threadpool(revocation.revoke, user.sub)
     except Exception:  # noqa: BLE001 - the erasure is finished; never turn it into a 503
         log.exception("revocation failed after account deletion")
+    try:
+        from astro_ai import snapshots
+        for _sid in _snap_ids:
+            await run_in_threadpool(snapshots.delete, _sid)
+    except Exception:  # noqa: BLE001 - the account is already gone; a share that
+        # could not be expired is logged, never a 503.
+        log.exception("could not expire shared links after account deletion")
     response = RedirectResponse("/", status_code=303)
     clear_collection(response)  # drops the whole __session: user, charts, lang
     return response
