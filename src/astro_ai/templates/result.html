@@ -52,6 +52,9 @@
    the return-triggers strip. Snapshot recipients get a banner + a big
    "Get your own free reading" CTA instead. #}
 {% set is_snapshot = is_snapshot | default(false) %}
+{# The visitor's own kundli counts as interest in the daily email, so the sign-up box may open on a
+   LATER page (never here: /kundli is in its TOOL_FORM_PATHS). A shared reading is someone else's. #}
+{% if not is_snapshot %}<span data-subscribe-interest hidden></span>{% endif %}
 
 {# #243: <main> is a bare wrapper now so the identity band below can run
    full-bleed on night. Everything after the header sits in the inner
