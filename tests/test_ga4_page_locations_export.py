@@ -633,3 +633,17 @@ def test_the_event_request_failing_is_fatal_with_no_partial_file(monkeypatch, ca
     with pytest.raises(ga.ApiError):
         run(monkeypatch, capsys, fake, "--page-locations")
     assert capsys.readouterr().out == ""
+
+
+# -- 2026-12-29: GA4's own redaction (#2287) -------------------------------------------------
+def test_a_value_ga4_hid_is_not_counted_as_a_leak():
+    for shown in ("(redacted)", "%28redacted%29"):
+        assert ga.fold_location(f"{HOST}/ask?q={shown}&c=career") == ("/ask", ("c", "q (hidden by GA4)"))
+
+
+def test_only_the_whole_marker_on_a_watched_parameter_counts_as_hidden():
+    assert ga.fold_location(f"{HOST}/ask?q=(redacted)+and+more")[1] == ("q",)
+    assert ga.fold_location(f"{HOST}/ask?q=redacted")[1] == ("q",)
+    assert ga.fold_location(f"{HOST}/ask?c=(redacted)")[1] == ("c",)
+    # One hidden value does not excuse a second one that got through.
+    assert ga.fold_location(f"{HOST}/ask?q=(redacted)&q=marriage")[1] == ("q", "q (hidden by GA4)")
