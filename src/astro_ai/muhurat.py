@@ -632,7 +632,7 @@ EVENT_LANDING: dict[str, dict[str, Any]] = {
     "griha_pravesh": {
         "slug": "griha-pravesh",
         "hero_title": "Griha Pravesh Muhurat — Auspicious House-Warming Dates",
-        "hero_subtitle": "Seven criteria + your chart, not developer-handover convenience.",
+        "hero_subtitle": "Nine criteria + your chart, not developer-handover convenience.",
         "seo_title": "Griha Pravesh Muhurat Finder — Housewarming Date Calculator",
         "seo_desc": "Free Griha Pravesh Muhurat finder: Jupiter visibility, tithi, nakshatra, Panchak, Chaturmas, Kharmas, Bhadra Karana. Apoorva / Sapoorva / Dwandwa entry types.",
         "intro_paragraphs": [
