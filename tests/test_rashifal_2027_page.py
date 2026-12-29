@@ -161,12 +161,13 @@ def test_every_sign_tile_has_its_own_small_picture_with_its_real_size(client, pa
         assert f"/static/coins/{s}-184.webp 2x" in tag.group(0) and (ROOT / f"src/astro_ai/static/coins/{s}-184.webp").exists()
 
 
-def test_two_signs_carry_no_scrap_of_the_picture_above_them(client):
-    """The old silhouettes were cut from one sheet, and two carried a scrap of the row above. Every tile is a coin of its own
-    now, drawn one at a time, and no page points at the old pictures."""
+@pytest.mark.parametrize("sign", ["libra", "sagittarius"])
+def test_two_signs_carry_no_scrap_of_the_picture_above_them(client, sign):
+    """The old silhouettes were cut from one sheet, and these two carried a scrap of the row above. Every tile is a coin of its
+    own now, drawn one at a time, and no page points at the old pictures."""
     for path in (EN, HI):
         main = _main(_get(client, path))
-        assert "/static/rashi/" not in main and main.count("/static/coins/") >= 24
+        assert "/static/rashi/" not in main and f'src="/static/coins/{sign}-72.webp"' in main, path
 
 
 def test_it_is_not_a_learn_page_any_more(client):
