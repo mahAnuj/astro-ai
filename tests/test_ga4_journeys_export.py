@@ -180,7 +180,7 @@ def test_a_400_on_one_split_voids_only_that_split(monkeypatch, capsys):
     assert "customEvent:event_type" in out["coverage_note"]
 
 
-def test_every_split_unregistered_still_returns_the_landing_rows(monkeypatch, capsys):
+def test_all_three_splits_unregistered_still_returns_the_landing_rows(monkeypatch, capsys):
     exc = {d: ga.ApiError("HTTP 400", 400) for d in SPLIT_DIMS}
     rc, out = run(monkeypatch, capsys, Fake(A_ROWS, split_exc=exc), "--journeys")
     assert rc == 0
