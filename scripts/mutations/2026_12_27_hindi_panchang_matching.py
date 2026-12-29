@@ -11,10 +11,10 @@ _RES = "test_the_hindi_matching_result_has_no_english_left_in_it"
 _MARKS = "test_a_hindi_reading_shows_no_marks_and_links_the_article_in_hindi"
 
 MUTATIONS = [
-    ("Hindi panchang: the yoga is named in English", _P, "{{ panchang_text(p.yoga_name, lang) }}", "{{ p.yoga_name }}", _PAN),
+    ("Hindi panchang: the yoga is named in English", _P, "panchang_text(p.yoga_name, lang)", "p.yoga_name", _PAN),
     ("Hindi panchang: the day's colour is in English", _P, "{{ day_colour_name(p.day_color, lang) }}", "{{ p.day_color }}", _PAN),
     ("Hindi panchang: a festival's note is in English", _P, "{{ festival.note_hi }}", "{{ festival.note_en }}", _PAN),
-    ("Hindi panchang: the Choghadiya names are in English", _P, "{{ panchang_text(w.name, lang) }}", "{{ w.name }}", _PAN),
+    ("Hindi panchang: the Choghadiya names are in English", _P, "font-semibold\">{{ panchang_text(w.name, lang) }}</td>", "font-semibold\">{{ w.name }}</td>", _PAN),
     ("Hindi panchang: the text below the cards is the English one", _P,
      "{% if lang == 'hi' %}\n  {% include \"hi/_panchang_body.html\" %}", "{% if false %}", _PAN),
     ("Hindi panchang: the default city is in English", "src/astro_ai/panchang_hi.py", '{"Mumbai, India": "मुंबई, भारत"}', "{}", _PAN),
