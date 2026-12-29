@@ -19,8 +19,18 @@
  * Public API (window.Analytics):
  *   .track(name, params)           — raw event, drops to all configured providers
  *   .kundliGenerated({lang})       — core conversion: someone read their chart
- *   .subscribeCompleted({lang,from_path}) — subscribed to daily Rashifal; from_path
- *                                    is the page's path only (#1229), never a query
+ *   .subscribeCompleted({lang,from_path,trigger}) — subscribed to daily Rashifal;
+ *                                    from_path is the page's path only (#1229), never a query
+ *   .subscribeShown({trigger,from_path})      — the email sign-up box opened, and what
+ *                                    opened it (SUBSCRIBE_TRIGGERS)
+ *   .subscribeDismissed({trigger,from_path})  — closed without signing up. Shown minus
+ *                                    completed minus dismissed = left with the box open
+ *   .subscribeFailed({trigger,from_path,kind}) — a sign-up refused, or lost on the
+ *                                    network (FAIL_KINDS)
+ *   .signinShown({from_path})      — the Google sign-in box opened
+ *   .signinFailed({kind})          — a sign-in refused or lost on the network
+ *   .toolStarted({tool})           — first edit of a tool's form, once per form on the
+ *                                    page; fired by the delegated `input` listener below
  *   .languageSwitched({to_lang})   — picked English/Hindi in the nav (#1229); fired
  *                                    by the delegated change listener below, only
  *                                    for en|hi, beacon transport
@@ -95,13 +105,19 @@
   // name here when a new GET form or shareable URL carries free text.
   var PII_PARAMS = ['q', 'city', 'email', 'token'];
 
-  // `url` with every PII_PARAMS parameter removed. Everything else -- path, `c`,
-  // utm_* -- is kept, so reports still split by them. Returns `url` unchanged
-  // when none is present.
+  // A chart page at /r/<id>: whoever holds the id can open it, so the id is personal
+  // the way a query value is. Every path or URL that leaves this file says /r/ only.
+  var CHART_PATH = /^\/r\/.+$/;
+  function maskPath(path) { return CHART_PATH.test(path) ? '/r/' : path; }
+
+  // `url` with every PII_PARAMS parameter removed and a chart id masked. Everything
+  // else -- path, `c`, utm_* -- is kept, so reports still split by them. Returns
+  // `url` unchanged when there is nothing to clean.
   function stripQ(url) {
     try {
       var u = new URL(url, location.href);
       var found = false;
+      if (maskPath(u.pathname) !== u.pathname) { u.pathname = maskPath(u.pathname); found = true; }
       PII_PARAMS.forEach(function (k) {
         if (u.searchParams.has(k)) { u.searchParams.delete(k); found = true; }
       });
@@ -431,6 +447,28 @@
     } catch (err) { /* analytics must never break a submit */ }
   });
 
+  // ── tool_started: the first edit of a tool's form (2026-12-29) ─────────────
+  // tool_submitted says how many finished the form; this says how many began it, so
+  // "opened the form and gave up" is a number. `input` bubbles to `document` from text
+  // boxes, date and time pickers and selects alike, which is what makes it hx-boost safe.
+  // Once per form element: the mark is a property of the element, so a form the page
+  // renders afresh (after an error, or on the way back) counts again. Only the form's
+  // own data-tool is read, never the field or its value. A form submitted exactly as it
+  // was served sends no start.
+  // isTrusted === false is a script filling a field, not a visitor.
+  document.addEventListener('input', function (e) {
+    try {
+      if (e.isTrusted === false) return;
+      var el = e.target;
+      if (el && !el.closest && el.parentElement) el = el.parentElement;  // text node
+      if (!el || !el.closest) return;
+      var begun = el.closest('form[data-tool]');
+      if (!begun || begun.bhagyaToolStarted) return;
+      begun.bhagyaToolStarted = true;
+      window.Analytics.toolStarted({ tool: begun.getAttribute('data-tool') });
+    } catch (err) { /* analytics must never break typing */ }
+  });
+
   // ── language_switched: the nav language <select> (#1229, #1070 row 10) ──────
   // _lang_picker.html's <select name="lang"> carries `onchange="this.form.submit()"`.
   // HTMLFormElement.submit() does NOT raise a `submit` event (only a click on a
@@ -540,20 +578,65 @@
   document.addEventListener('htmx:afterSettle', scanDeclared);
   if (document.readyState !== 'loading') scanDeclared();
 
+  // ── The email sign-up box and the sign-in box (2026-12-29) ────────────
+  // Both are run by scripts in their own templates, which announce each step as a DOM
+  // event on `document` (`bhagya:subscribe`, `bhagya:signin`) instead of calling this
+  // deferred file (#1067). Every value is checked against a fixed list here and the
+  // params are rebuilt, so no address, message or id can reach a provider.
+  var SUBSCRIBE_TRIGGERS = ['auto', 'story', 'button'];
+  var FAIL_KINDS = ['refused', 'network'];
+
+  // A PATH: anything from the first `?` or `#` on is cut, so a caller that hands over
+  // location.href or a search string still cannot put a query on the wire, and a chart
+  // id is masked. Undefined for anything that is not a string.
+  function cleanPath(p) {
+    return typeof p === 'string' ? maskPath(p.split('?')[0].split('#')[0]) : undefined;
+  }
+  // The params every subscribe event shares; a missing or unlisted value is left out.
+  function subscribeParams(p) {
+    p = p || {};
+    var out = {}, path = cleanPath(p.from_path);
+    if (LANG_CODES.indexOf(p.lang) !== -1) out.lang = p.lang;
+    if (path !== undefined) out.from_path = path;
+    if (SUBSCRIBE_TRIGGERS.indexOf(p.trigger) !== -1) out.trigger = p.trigger;
+    return out;
+  }
+  // Signing up and signing in are not here: their scripts already call
+  // subscribeCompleted and login, from the handler that sees the answer.
+  function onStep(name, steps) {
+    document.addEventListener(name, function (e) {
+      try {
+        var d = e.detail || {};
+        if (Object.prototype.hasOwnProperty.call(steps, d.step)) window.Analytics[steps[d.step]](d);
+      } catch (err) { /* analytics must never break the box */ }
+    });
+  }
+  onStep('bhagya:subscribe', { shown: 'subscribeShown', dismissed: 'subscribeDismissed', failed: 'subscribeFailed' });
+  onStep('bhagya:signin', { shown: 'signinShown', failed: 'signinFailed' });
+
   // ── Public surface ───────────────────────────────────────────────────
   window.Analytics = {
     track: track,
     kundliGenerated:    function (p) { track('kundli_generated',     p); },
-    // #1229: params rebuilt from the two named fields. from_path is a PATH:
-    // anything from the first `?` or `#` on is cut, so a caller that hands over
-    // location.href or a search string still cannot put a query on the wire.
-    subscribeCompleted: function (p) {
-      p = p || {};
-      var params = { lang: p.lang };
-      if (typeof p.from_path === 'string') {
-        params.from_path = p.from_path.split('?')[0].split('#')[0];
-      }
-      track('subscribe_completed', params);
+    // #1229: params rebuilt from the named fields; see subscribeParams / cleanPath.
+    subscribeCompleted: function (p) { track('subscribe_completed',  subscribeParams(p)); },
+    subscribeShown:     function (p) { track('subscribe_shown',      subscribeParams(p)); },
+    subscribeDismissed: function (p) { track('subscribe_dismissed',  subscribeParams(p)); },
+    subscribeFailed: function (p) {
+      var kind = p && p.kind;
+      if (FAIL_KINDS.indexOf(kind) === -1) return;
+      var params = subscribeParams(p);
+      params.kind = kind;
+      track('subscribe_failed', params);
+    },
+    signinShown: function (p) {
+      var path = cleanPath(p && p.from_path);
+      track('signin_shown', path === undefined ? {} : { from_path: path });
+    },
+    signinFailed: function (p) {
+      var kind = p && p.kind;
+      if (FAIL_KINDS.indexOf(kind) === -1) return;
+      track('signin_failed', { kind: kind });
     },
     feedbackSent:       function (p) { track('feedback_sent',        p); },
 
@@ -564,6 +647,7 @@
     // passes can reach GA4.
     ctaClick: function (p) {
       p = p || {};
+      p = { from_path: maskPath(p.from_path), to_path: maskPath(p.to_path) };
       track('cta_click', {
         from_path: p.from_path,
         to_path: p.to_path,
@@ -578,6 +662,11 @@
       var tool = p && p.tool;
       if (TOOL_NAMES.indexOf(tool) === -1) return;
       track('tool_submitted', { tool: tool });
+    },
+
+    toolStarted: function (p) {
+      var name = p && p.tool;
+      if (TOOL_NAMES.indexOf(name) !== -1) track('tool_started', { tool: name });
     },
 
     // #1229. transport_type 'beacon' as ctaClick: the submit that follows is a
@@ -611,7 +700,7 @@
     // today, but tests/test_analytics_ask_location.py pins that its page_location
     // is sanitised (no `q`, no `city`), so a future caller cannot leak either.
     pageView: function (path) {
-      emitPageView({ page_path: path || location.pathname });
+      emitPageView({ page_path: maskPath(path || location.pathname) });
     },
   };
 })();

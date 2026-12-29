@@ -10,8 +10,8 @@ _GA = "scripts/fetch_ga4.py"
 MUTATIONS = [
     ("#1638: scroll is dropped from JOURNEY_SINCE (the journeys report stops asking for it)",
      _GA,
-     '    "cta_click": CTA_SINCE,\n    "scroll": None,\n}',
-     '    "cta_click": CTA_SINCE,\n}',
+     '    "cta_click": CTA_SINCE,\n    "scroll": None,\n',
+     '    "cta_click": CTA_SINCE,\n',
      "test_scroll_is_a_declared_journey_event_with_an_unknown_since"),
     ("#1638: scroll is given an invented since-date instead of null",
      _GA,

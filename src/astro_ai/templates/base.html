@@ -1660,10 +1660,20 @@
         document.head.appendChild(s);
       }
 
+      // analytics.js counts these steps; the box works without it.
+      function announce(step, kind) {
+        try {
+          document.dispatchEvent(new CustomEvent('bhagya:signin', {
+            detail: { step: step, from_path: location.pathname, kind: kind }
+          }));
+        } catch (e) {}
+      }
+
       function showModal() {
         loadGIS();
         backdrop.classList.remove('hidden');
         backdrop.classList.add('flex');
+        announce('shown');
       }
       function hideModal() {
         backdrop.classList.add('hidden');
@@ -1728,12 +1738,14 @@
               location.reload();
             } else {
               hideSigningIn();
+              announce('failed', 'refused');
               errBox.textContent = {% if lang == 'hi' %}'साइन इन नहीं हो सका। फिर से कोशिश करें।'{% else %}j.error || 'Sign-in failed. Please try again.'{% endif %};
               errBox.classList.remove('hidden');
             }
           })
           .catch(function () {
             hideSigningIn();
+            announce('failed', 'network');
             errBox.textContent = '{% if lang == 'hi' %}इंटरनेट से संपर्क नहीं हो सका। फिर से कोशिश करें।{% else %}Network error. Please try again.{% endif %}';
             errBox.classList.remove('hidden');
           });
