@@ -24,7 +24,7 @@ GSC = json.loads((M / "gsc-daily.json").read_text())
 PREFIX = f"https://github.com/{ops_data.GH_REPO}/issues/"
 LINKS = [{"key": "analytics", "label": "Analytics", "href": "?tab=analytics&window=7",
           "current": True}]
-KEYS = ["sub", "sub_links", "organic", "impact"]
+KEYS = ["sub", "sub_links", "organic", "impact", "cost"]
 CAUSAL = ("caused", "because of", "due to", "drove", "boosted", "lifted", "result of")
 
 
@@ -114,7 +114,8 @@ def test_top_level_keys_and_only_the_selected_sub_is_computed():
         assert list(d) == KEYS
     assert o["organic"] is not None and o["impact"] is None
     assert i["impact"] is not None and i["organic"] is None
-    assert c["organic"] is None and c["impact"] is None
+    assert c["organic"] is None and c["impact"] is None and c["cost"] is not None
+    assert o["cost"] is None and i["cost"] is None
 
 
 def test_the_overview_does_not_read_the_lessons_doc():
