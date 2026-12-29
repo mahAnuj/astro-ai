@@ -531,6 +531,40 @@ def clear_user(response: Response, request: Request) -> None:
     _write_session(response, data)
 
 
+def peek_user_sub(request: Request) -> str | None:
+    """The Google `sub` in the cookie's user record, WITHOUT the age/revocation
+    checks `load_user` applies.
+
+    For the sign-in merge guard only: a previous signed-in user's charts must not
+    be folded into a DIFFERENT account on a shared browser, and that has to hold
+    even when the previous session has aged past SIGNIN_MAX_AGE, where `load_user`
+    would return None and hide whose charts these are. Not a sign-in: never grant
+    access from this.
+    """
+    data = _load_session(request).get("user")
+    if isinstance(data, dict) and data.get("sub"):
+        return str(data["sub"])
+    return None
+
+
+def clear_user_and_charts(response: Response, request: Request) -> None:
+    """Sign out AND drop this browser's saved charts, keeping only the language.
+
+    Plain `clear_user` left the chart list (name, birth date, time, place) in the
+    cookie, so on a shared or family computer the next visitor saw the last
+    person's charts on the home page, and signing in folded them into their own
+    account. Sign-out now clears them. A signed-in person's charts live in their
+    account (`users.load_charts`) and come back at the next sign-in, so nothing
+    of their own is lost; only this browser is wiped.
+    """
+    data = _load_session(request)
+    kept: dict = {}
+    lang = data.get("lang")
+    if lang in SUPPORTED_LANGS:
+        kept["lang"] = lang
+    _write_session(response, kept)
+
+
 def save_session_atomic(
     response: Response,
     request: Request,
