@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T16:20:55Z",
+ "generated_at": "2026-12-29T17:32:45Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -327,8 +327,8 @@
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 3.84 -> 7.51",
-    "detail": "1542 loop comments in the last 7d against 669 the window before; busiest threads #2048 (52), #2113 (27), #2108 (17). 71 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: comments per PR 3.87 -> 7.51",
+    "detail": "1549 loop comments in the last 7d against 677 the window before; busiest threads #2048 (52), #2113 (27), #2108 (17). 71 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
