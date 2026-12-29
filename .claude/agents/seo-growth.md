@@ -30,6 +30,7 @@ The discover job has already fetched these; read them before forming any opinion
 |---|---|
 | `/tmp/gsc-band.json` | queries at positions 6–20 over 28 days, ranked by opportunity |
 | `/tmp/leave-check.json` | the busiest page where readers leave, picked by rule, with its target (the leave check) |
+| `/tmp/growth-path.json` | the four stages from a search to a regular reader: value, target, and who owns each |
 | `/tmp/ga4.json` | landing pages, sessions, engagement, pages per session, 28 days |
 | `measurements/latest.md` | the analyst's latest report: what moved, theses scored, "Search demand" |
 | `measurements/gsc-trend-page.json`, `gsc-trend-query.json` | pages and queries gaining or losing ground |
@@ -97,6 +98,29 @@ The owner asked whether the loop finds where readers drop out and wins them back
    in the page's template `-> 0`. Run `scripts/verify_issue_evidence.py <n>` on it.
 6. **Return a `## Where readers leave` block:** the page, sessions, how many reached a second page,
    the issue number and the fix in one line, or the reason there is none.
+
+## The path to a regular reader — no stage without an owner (owner, 2026-12-29)
+
+The owner asked why the loop had not acted on what he could see: 1 email sign-up in four weeks and
+almost nobody coming back. Every report had both numbers, and no run had to answer for them. You do.
+
+1. **Read `/tmp/growth-path.json`.** Answer every stage whose `owner` is null. `why_unowned` says what
+   was wrong with the last answer. Leave a stage that has an owner alone, so its change can be scored.
+2. **Search first**, issues AND pull requests, open and closed in the last 35 days. If an open `growth`
+   issue that is not parked would move the stage, that issue is the answer. So is the leave check's.
+3. **Otherwise file ONE issue** for the stage, labelled `growth`, with a full Evidence Block. Copy the
+   stage's `ga4_line` and `metric_line` as they stand. Pick the one change that reaches the most readers
+   at the moment they would take the step, and look at the page first: the busiest page may never offer
+   it. It changes what a reader can DO, and nothing blocks the reading they came for.
+4. **Or put it off, with a date and the reason**, at most 35 days ahead: another change to the same
+   stage is still being scored, or its value is null because an export is broken (name the export and
+   file that as a bug). "Nothing came to mind" is not a reason, and a stage put off twice running for
+   the same reason gets an issue instead.
+5. **Return a `## The path to a regular reader` block:** a line of text for each stage you answered, then
+   its answer line, in the exact form `.claude/commands/discover.md` gives.
+
+`return` counts readers who had been here before, so its fix is a reason to come back (tomorrow's
+reading, the daily email, the saved chart), not more pages in one visit.
 
 ## Half three — rival gaps (required weekly, #1921)
 

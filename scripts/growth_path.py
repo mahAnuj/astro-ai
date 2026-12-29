@@ -26,14 +26,38 @@ one, one-sided 5%, 80% power), so meeting it means something. An event can fire 
 so `kundli` and `signup` are rates, close to a share and not exactly one.
 
 A stage whose files are missing, or whose windows disagree, has `value: null`. Never guessed.
-No model, no network. `growth_split.py` calls it; run alone it prints the table.
+
+EVERY STAGE HAS SOMEBODY'S NAME ON IT
+-------------------------------------
+Measuring was never the gap: the numbers were in the report and nobody had to answer for them. So
+the discovery run (agent-discover.yml) answers each stage in its report, in a line this file reads:
+
+    <!-- growth-path: return #2400 -->                  an issue that would move it
+    <!-- growth-path: found not-now 2027-01-25 -->      why is in the report; asked again on that day
+
+An issue owns its stage while it is open, and for SCORING_DAYS after it closed as completed, so two
+changes are never scored as one. It has to be a `growth` issue by a loop author and not `parked`:
+pointing at something nobody will build is not an answer. A not-now holds for MAX_DAYS at most. The
+newest valid line for a stage wins. A stage nobody owns is asked about in every run (`ask`), and the
+run is red when it does not answer (`check`). `measurements/growth.json` carries `unowned_since`, and
+detect_ops_regressions.py raises `growth-gap` when that is more than a week and a day old.
+
+    growth_path.py ask --out /tmp/growth-path.json
+    growth_path.py check --path /tmp/growth-path.json --report /tmp/report.md [--add]
+
+No model. EXIT CODES: 0 done; 1 `check` found a stage without an answer; 2 a file it cannot read.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
+import os
+import re
 import sys
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -45,6 +69,12 @@ STAGES = {"found": "of the 10 most-seen searches, how many rank in the top 5",
 KEYS = {"found": "objective_top5", "kundli": "kundlis_28d", "signup": "email_signups_28d",
         "return": "returning_share_28d"}
 Z = 1.645 + 0.842            # one-sided 5%, 80% power, as leave_check.py
+SCORING_DAYS = 35            # 28 days after the deploy, the 3 GA4 lags, and slack, as leave_check.py
+MAX_DAYS = 35                # the longest a stage may be put off
+HEADING = "## The path to a regular reader"
+LINE = re.compile(r"<!--\s*growth-path:\s*(\w+)\s+(?:#(\d+)|not-now\s+(\d{4}-\d{2}-\d{2}))\s*-->")
+GONE = re.compile(r"HTTP 4(?:04|10)\b")
+REPORT_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _num(x) -> bool:
@@ -124,6 +154,92 @@ def metrics(mdir: Path) -> dict[str, float]:
             if r["stage"] != "found" and r["value"] is not None}
 
 
+# ------------------------------------------------------------ whose stage it is
+
+def answers(text: str, on: date) -> dict[str, dict]:
+    """{stage: {"issue": n} or {"until": date}} from one report written `on` that day."""
+    out = {}
+    for stage, issue, until in LINE.findall(text):
+        if stage not in STAGES:
+            continue
+        if issue:
+            out[stage] = {"issue": int(issue), "said": on.isoformat()}
+            continue
+        try:
+            day = date.fromisoformat(until)
+        except ValueError:
+            continue
+        if on < day <= on + timedelta(days=MAX_DAYS):
+            out[stage] = {"until": until, "said": on.isoformat()}
+    return out
+
+
+def said_so_far(reports: Path) -> dict[str, list[dict]]:
+    """{stage: answers, newest first} over the dated discover reports."""
+    out: dict[str, list[dict]] = {s: [] for s in STAGES}
+    for p in sorted((q for q in Path(reports).glob("*.md") if REPORT_NAME.match(q.stem)), reverse=True):
+        for stage, a in answers(p.read_text(encoding="utf-8", errors="replace"), date.fromisoformat(p.stem)).items():
+            out[stage].append(a)
+    return out
+
+
+def why_not(answer: dict, now: datetime, issue: Callable[[int], dict]) -> str | None:
+    """None when the answer still holds, else what is wrong with it. A number GitHub does not know is a
+    wrong answer. Any other failed read says nothing about the answer, so it is taken at its word:
+    raising here once left every figure in growth.json unwritten over one mistyped number."""
+    from growth_split import TRUSTED, classify  # noqa: PLC0415
+    if "until" in answer:
+        return None if now.date() < date.fromisoformat(answer["until"]) else f"put off until {answer['until']}, which is past"
+    n = answer["issue"]
+    try:
+        i = issue(n)
+    except (RuntimeError, OSError, ValueError) as exc:
+        if GONE.search(str(exc)):
+            return f"#{n} does not exist"
+        print(f"::warning::growth_path.py could not check #{n}, so its answer stands for now: {exc}", file=sys.stderr)
+        return None
+    labels = {(l.get("name") if isinstance(l, dict) else l) for l in i.get("labels") or []}
+    if "pull_request" in i or (i.get("user") or {}).get("login") not in TRUSTED or classify(i, set()) != "growth":
+        return f"#{n} is not a growth issue filed by the loop or the owner"
+    if i.get("state") == "open":
+        return f"#{n} is parked, so nobody will build it" if "parked" in labels else None
+    closed = i.get("closed_at") and datetime.fromisoformat(i["closed_at"].replace("Z", "+00:00"))
+    if i.get("state_reason") == "completed" and closed and now - closed < timedelta(days=SCORING_DAYS):
+        return None
+    return f"#{n} closed and its result is in, or it was closed without being built"
+
+
+def owned(mdir: Path, issue: Callable[[int], dict], now: datetime, previous: list[dict] = ()) -> list[dict]:
+    """`stages`, each with `owner` (the newest answer that holds, or None) and `unowned_since`.
+    Only the newest answer counts: an older one that still held was replaced on purpose."""
+    since = {r.get("stage"): r.get("unowned_since") for r in previous or [] if isinstance(r, dict)}
+    said = said_so_far(Path(mdir) / "discover")
+    rows = stages(mdir)
+    for r in rows:
+        last = said[r["stage"]][0] if said[r["stage"]] else None
+        wrong = why_not(last, now, issue) if last else "never answered"
+        r["owner"] = None if wrong else last
+        r["why_unowned"] = wrong
+        r["unowned_since"] = (since.get(r["stage"]) or now.date().isoformat()) if wrong else None
+    return rows
+
+
+def reader(gh, repo: str) -> Callable[[int], dict]:
+    return lambda n: json.loads(gh(["api", f"repos/{repo}/issues/{n}"]))
+
+
+def lines_for(r: dict) -> dict[str, str]:
+    """The two Evidence Block lines an issue on this stage copies as they stand. None when the stage
+    was not measured: the broken export is the finding then, not the stage."""
+    if r["value"] is None:
+        return {"ga4_line": None, "metric_line": None}
+    window = " to ".join(r["window"] or ["?", "?"])
+    return {"ga4_line": f"ga4: stage `{r['stage']}` ({r['what']}) reads {r['value']}, {r['count']} of {r['of']}, "
+                        f"{window} (`scripts/growth_path.py`)",
+            "metric_line": f"metric: stage `{r['stage']}` under `path` in `measurements/growth.json` has `value` at "
+                           f"least {r['target']} (from {r['value']}) in the 28 days after deploy"}
+
+
 def table(rows: list[dict]) -> str:
     lines = ["| stage | what | now | before | target | counted |", "|---|---|---:|---:|---:|---|"]
     for r in rows:
@@ -134,5 +250,65 @@ def table(rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def whose(r: dict) -> str:
+    o = r.get("owner")
+    if not o:
+        return f"**nobody** ({r.get('why_unowned')})"
+    return f"#{o['issue']}" if "issue" in o else f"not now, asked again {o['until']}"
+
+
+def markdown(rows: list[dict]) -> str:
+    return "\n".join([HEADING, "", table(rows), "", *(f"- `{r['stage']}`: {whose(r)}" for r in rows)]) + "\n"
+
+
+def unanswered(rows: list[dict], report: str, now: datetime, issue: Callable[[int], dict]) -> list[str]:
+    """What is still wrong, one line a stage."""
+    said, out = answers(report, now.date()), []
+    for r in rows:
+        if r.get("owner"):
+            continue
+        a = said.get(r["stage"])
+        wrong = why_not(a, now, issue) if a else "no answer in the report"
+        if wrong:
+            out.append(f"{r['stage']}: {wrong}")
+    return out
+
+
+def main(argv: list[str] | None = None, gh=None, now: datetime | None = None) -> int:
+    from growth_split import run_gh  # noqa: PLC0415
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("ask")
+    p.add_argument("--measurements", default="measurements")
+    p.add_argument("--out", required=True)
+    c = sub.add_parser("check")
+    c.add_argument("--path", required=True)
+    c.add_argument("--report", required=True)
+    c.add_argument("--add", action="store_true", help="also add the table to a report that lacks it")
+    a = ap.parse_args(argv)
+    now = now or datetime.now(timezone.utc)
+    issue = reader(gh or run_gh, os.environ.get("GH_REPO", "mahAnuj/astro-ai"))
+    try:
+        if a.cmd == "ask":
+            rows = owned(Path(a.measurements), issue, now)
+            Path(a.out).write_text(json.dumps([r | lines_for(r) for r in rows], indent=1) + "\n", encoding="utf-8")
+            print(markdown(rows))
+            return 0
+        rows = json.loads(Path(a.path).read_text(encoding="utf-8"))
+        report = Path(a.report).read_text(encoding="utf-8")
+        left = unanswered(rows, report, now, issue)
+    except (RuntimeError, OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"::warning::growth_path.py {a.cmd} could not run: {exc!r}")
+        return 2
+    if a.add and HEADING not in report:
+        Path(a.report).write_text(report.rstrip() + "\n\n" + markdown(rows) + "\nAdded by the workflow: the run did "
+                                  "not say who owns each stage.\n", encoding="utf-8")
+    if left:
+        print("::error::nobody owns " + "; ".join(left))
+        return 1
+    print("every stage of the path has an owner or a date")
+    return 0
+
+
 if __name__ == "__main__":
-    print(table(stages(Path(sys.argv[1] if len(sys.argv) > 1 else "measurements"))))
+    sys.exit(main())

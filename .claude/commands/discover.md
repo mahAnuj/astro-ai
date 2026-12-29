@@ -62,6 +62,11 @@ and `metric_line` as they stand. If `pick` is null, file nothing and say `why_no
 missing, say `Leave check: NOT RUN`. Return a `## Where readers leave` block: the page, its numbers,
 the issue or the reason.
 
+The path to a regular reader is REQUIRED this run. Read `/tmp/growth-path.json`: each stage whose
+`owner` is null needs an answer, following "The path to a regular reader" in
+.claude/agents/seo-growth.md. Return the block it describes, one answer line for each such stage.
+If the file is missing, say `Path: NOT RUN`.
+
 Return your findings in priority order, one line each. Read-only on code. You never push.""")
 ```
 
@@ -98,6 +103,22 @@ coordinator copies its `## Where readers leave` block into `/tmp/report.md`. Whe
 heading, the workflow adds the script's own table and says the run did not deal with it.
 
 The issue is worked, judged and merged like any other `growth` issue. It waits on nobody.
+
+## The path to a regular reader — required every run (owner, 2026-12-29)
+
+`scripts/growth_path.py` measures four stages: being found, making a kundli, joining the daily email,
+coming back. A stage in `/tmp/growth-path.json` whose `owner` is null is nobody's job today. `seo-growth`
+answers each such stage; the coordinator copies its `## The path to a regular reader` block, with the
+answer lines as they stand, into `/tmp/report.md`. One line a stage, in exactly one of these forms:
+
+    <!-- growth-path: return #<issue> -->
+    <!-- growth-path: found not-now <YYYY-MM-DD> -->
+
+The first names an open `growth` issue that is not parked, or one closed as completed in the last 35
+days and still being scored. The second is a date at most 35 days ahead, with the reason in the text
+beside it. A stage that already has an owner needs no line. Then run
+`python3 scripts/growth_path.py check --path /tmp/growth-path.json --report /tmp/report.md` and fix what
+it names. The workflow runs it again at the end, and a stage without an answer turns the run red.
 
 ## The rival step — required every week (since 2026-12-18, #1921)
 

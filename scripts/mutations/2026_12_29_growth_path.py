@@ -22,6 +22,6 @@ MUTATIONS = [
      "    out |= growth_path.metrics(mdir)\n", "",
      "test_a_goal_on_what_happens_after_the_visit_has_a_meter"),
     ("growth path: chief is not shown it", "scripts/growth_split.py",
-     '        "path": growth_path.stages(Path(a.measurements)),\n', "",
+     '        "path": doc["path"],\n', "",
      "test_chief_reads_the_path_and_sets_one_goal_on_it"),
 ]

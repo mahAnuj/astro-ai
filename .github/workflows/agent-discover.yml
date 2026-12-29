@@ -84,6 +84,17 @@ jobs:
           python3 scripts/leave_check.py pick --leaving /tmp/ga4-leaving.json --out /tmp/leave-check.json \
             | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # THE PATH TO A REGULAR READER (owner, 2026-12-29): which stages nobody owns. Every one
+      # needs an issue or a date by the end of this run, or the last step is red.
+      # docs/decisions/2026-12-29-every-gap-has-an-owner.md.
+      - name: See which growth stages nobody owns
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 scripts/growth_path.py ask --out /tmp/growth-path.json | tee -a "$GITHUB_STEP_SUMMARY"
+
       # Plan from the analyst's latest run rather than re-deriving it. Falls
       # through quietly when no measurement exists yet — a first run must not be
       # blocked by the absence of a prior one.
@@ -117,6 +128,9 @@ jobs:
       - uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452  # v1.0.278
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # scripts/chain_cycle.py starts this run when growth work is short, as github-actions,
+          # which the action refuses unless it is named. The grant agent-prioritise.yml carries.
+          allowed_bots: "github-actions"
           prompt: |
             /discover ${{ github.event.inputs.focus }}
 
@@ -127,6 +141,10 @@ jobs:
                                    pages/session (`landing_count` = number of landings)
               /tmp/leave-check.json  this week's pick: the busiest page where readers leave,
                                    with its target; `pick` is null when `why_none` says why
+              /tmp/growth-path.json  the four stages from a search to a regular reader, with
+                                   today's value, a target and the `owner`. Each stage whose
+                                   `owner` is null must be answered this run ("The path to a
+                                   regular reader" in .claude/commands/discover.md)
 
             /tmp/measure/report.md, if present, is the analyst's most recent
             analysis — what moved, what did not, and which theses were scored.
@@ -205,6 +223,16 @@ jobs:
           [ -s /tmp/leave-check.json ] || { echo "::warning::the leave check did not run"; exit 0; }
           python3 scripts/leave_check.py report --pick /tmp/leave-check.json --report /tmp/report.md
 
+      - name: Keep the path in the report
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -s /tmp/growth-path.json ] || { echo "::warning::the path was not read"; exit 0; }
+          python3 scripts/growth_path.py check --add --path /tmp/growth-path.json --report /tmp/report.md
+
       - name: Publish the report
         if: always()
         run: |
@@ -238,6 +266,16 @@ jobs:
           name: discover-report
           path: /tmp/out
           if-no-files-found: ignore
+
+      # Last, so the report is published and kept either way. A gap left without an owner is
+      # the one thing this run may not do quietly.
+      - name: Every growth stage has an owner or a date
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -s /tmp/growth-path.json ] || { echo "::error::the path was not read, so nobody was asked"; exit 1; }
+          python3 scripts/growth_path.py check --path /tmp/growth-path.json --report /tmp/report.md
 
   # Separate job, no agent in it — the discover job stays contents:read so the
   # agent has no write credential at all. measurements/** is on the Cloud Build

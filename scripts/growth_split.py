@@ -115,6 +115,8 @@ COUNTED_KINDS = ("issue", "ranked")
 DAYS = 14
 #: Counted cycles before the week's share can say "met": Monday's first growth pick is 100%.
 MIN_WEEK_CYCLES = 5
+#: See supply(). The loop starts about 20 growth cycles a week, so three is about a day's work.
+SUPPLY_DAYS, SUPPLY_FLOOR = 4, 3
 #: The branch a slice ships from (.claude/commands/agent-cycle/build.md, Step 4).
 SLICE_BRANCH = re.compile(r"^partial/(\d+)-")
 TRUSTED = frozenset({"claude[bot]", "github-actions[bot]", "mahAnuj"})
@@ -235,6 +237,23 @@ def held(slices: dict[int, list[int]], issues: dict[int, dict], goal_issues: set
          met: bool) -> list[int]:
     """The issues that start no new slice until tomorrow. See the header."""
     return sorted(n for n in slices if met and classify(issues.get(n), goal_issues) != "exempt")
+
+
+def supply(issues: dict[int, dict], rows: list[dict], goal_issues: set[int], now: datetime) -> dict:
+    """The growth work a cycle could still pick up, and whether it is running out (2026-12-29).
+
+    Open growth issues are not that: that day nine were open and none could be built (waiting on an
+    owner step, delivered, or ruled out), which the ranker had said on 12-27 to nobody who could act.
+    Growth is picked first, so one left alone for SUPPLY_DAYS is not supply. READY is the rest: open,
+    not parked, filed in the last SUPPLY_DAYS and never started. Under SUPPLY_FLOOR, chain_cycle.py
+    starts a discovery run."""
+    started = {r.get("issue") for r in rows}
+    growth = {n: i for n, i in issues.items()
+              if classify(i, goal_issues) == "growth" and _ts(i.get("created_at"))}
+    ready = sorted(n for n, i in growth.items()
+                   if i.get("state") == "open" and n not in started and "parked" not in (i.get("labels") or [])
+                   and now - _ts(i["created_at"]) < timedelta(days=SUPPLY_DAYS))
+    return {"ready": ready, "floor": SUPPLY_FLOOR, "short": len(ready) < SUPPLY_FLOOR}
 
 
 def _share(g: int, o: int) -> float | None:
@@ -470,7 +489,7 @@ def recent_issues(gh: Runner, repo: str, now: datetime) -> dict[int, dict]:
     """Every issue updated in the window, with labels, state and title -- one paginated listing."""
     since = (now - timedelta(days=DAYS + 1)).strftime("%Y-%m-%dT%H:%M:%SZ")
     raw = gh(["api", "--paginate", f"repos/{repo}/issues?state=all&since={since}&per_page=100",
-              "--jq", '.[] | select(.pull_request == null) | {number, title, state, labels: [.labels[].name]}'])
+              "--jq", '.[] | select(.pull_request == null) | {number, title, state, created_at, labels: [.labels[].name]}'])
     out = {}
     for line in raw.splitlines():
         try:
@@ -494,7 +513,7 @@ def fill_missing(gh: Runner, repo: str, rows: list[dict], issues: dict[int, dict
                    | set(extra)) - set(issues))
     for n in want[:MAX_SINGLE_READS]:
         i = json.loads(gh(["api", f"repos/{repo}/issues/{n}"]))
-        issues[n] = {"number": n, "title": i.get("title"), "state": i.get("state"),
+        issues[n] = {"number": n, "title": i.get("title"), "state": i.get("state"), "created_at": i.get("created_at"),
                      "labels": [l.get("name") for l in i.get("labels") or []]}
 
 
@@ -548,6 +567,7 @@ def build(rows: list[dict], issues: dict[int, dict], goals: dict, now: datetime,
         "cycles": cycles[:40],
         "goals": goals,
         "metrics": measured,
+        "supply": supply(issues, rows, goal_issues, now),
         "meters": meters(goals, measured, issues, split, top5),
         "open_growth": sorted(n for n, i in issues.items()
                              if i.get("state") == "open" and classify(i, goal_issues) == "growth"),
@@ -714,11 +734,14 @@ def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | Non
         goals = read_goals(gh, a.repo, now)
         issues = recent_issues(gh, a.repo, now)
         fill_missing(gh, a.repo, rows, issues, now, goal_issue_numbers(goals))
+        before = (_load(Path(a.out).parent, Path(a.out).name) or {}).get("path") if a.out else None
+        path = growth_path.owned(Path(a.measurements), growth_path.reader(gh, a.repo), now, before)
     except (RuntimeError, ValueError, TypeError) as e:
         print(f"::error::GitHub read failed, nothing written: {e}")
         return 1
     try:
         doc = build(rows, issues, goals, now, Path(a.measurements))
+        doc["path"] = path
     except (TypeError, ValueError, KeyError) as e:
         print(f"::error::could not build the document, nothing written: {e}")
         return 1
@@ -754,7 +777,8 @@ def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | Non
                      or ((lv.get("weekly") or {}).get("previous_score") or {}).get("direction"),
         "goals_issue": doc["goals"].get("issue"),
         "metric_keys": list(METRIC_KEYS),
-        "path": growth_path.stages(Path(a.measurements)),
+        "path": doc["path"],
+        "supply": doc["supply"],
         "open_growth_issues": [n for n in doc["open_growth"] if n not in parked][:30],
         "owner_first": [n for n in first if n not in parked],
         "parked": sorted(parked),

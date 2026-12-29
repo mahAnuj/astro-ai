@@ -176,6 +176,11 @@ DROP_BELOW = 0.5
 DROP_BASE_DAYS = 14
 DROP_MIN_USUAL = 20            # sessions; under this, half of usual is a handful of people
 
+#: `growth-gap` (2026-12-29): a stage of the path from a search to a regular reader that no issue
+#: and no date owns. The Monday discovery run must answer each one, so a week and a day means a run
+#: came and went and the gap is still nobody's.
+GAP_DAYS = 8
+
 #: What this script cannot see, named so silence is never read as health. Each
 #: entry is (concern, where it is computed, why a checkout cannot reach it).
 NOT_COVERED = (
@@ -518,6 +523,25 @@ def find(now: datetime | None = None) -> tuple[list[dict], list[str]]:
                     f"static/analytics.js), what merged on {day['date']} or the day before, then gsc-daily.json "
                     f"for search. If all three are fine, say so on this issue; do not change a page for one low "
                     f"day, and never score a change from this file.", "measurements/ga4-provisional.json")
+
+    # --- a growth gap nobody owns (2026-12-29) --------------------------------
+    try:
+        gr = _read("growth.json")
+    except FileNotFoundError:
+        gr = {}                           # not collected yet: judge nothing
+    except (OSError, json.JSONDecodeError) as exc:
+        gr = {}
+        unreadable.append(f"growth.json ({exc.__class__.__name__})")
+    old = [(r, s) for r in gr.get("path") or []
+           if (s := _instant(f"{r.get('unowned_since')}T00:00:00Z")) and now - s > timedelta(days=GAP_DAYS)]
+    if old:
+        names = ", ".join(f"`{r['stage']}` ({r['what']}: {r['value']})" for r, _ in old)
+        add("growth-gap", "amber",
+            f"{len(old)} part(s) of the path to a regular reader have had no owner for over {GAP_DAYS} days",
+            f"{names}. The Monday discovery run must give each one an issue or a date "
+            f"(`python3 scripts/growth_path.py ask --out /tmp/p.json` says what is wrong with the last answer). "
+            f"Fix why it did not: a red agent-discover run, an answer in the wrong form, or an issue that was "
+            f"parked or closed unbuilt.", "measurements/growth.json")
 
     # --- the loop's own noise (2026-11-17, #1188) ----------------------------
     # #311, #276 and #329 each collected 20+ near-identical comments and nothing
