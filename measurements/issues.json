@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T22:01:04Z",
+  "generated_at": "2026-12-29T00:12:09Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 127,
+  "open": 126,
   "with_ask": 30,
   "by_area": {
-    "UNCLASSIFIED": 47,
+    "UNCLASSIFIED": 46,
     "INFRA": 11,
     "REDESIGN": 10,
     "SEO": 8,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 35,
-    "bug": 32,
+    "bug": 31,
     "enhancement": 26,
     "chore": 21,
     "correctness": 8,
@@ -42,7 +42,7 @@
     "unset": 70,
     "high": 24,
     "medium": 17,
-    "low": 16
+    "low": 15
   },
   "blocked": 6,
   "rows": [
@@ -238,26 +238,6 @@
       ],
       "created": "2026-12-28T01:14:21Z",
       "updated": "2026-12-28T01:14:21Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2294,
-      "title": "QA follow-up: kalabhairav-jayanti 'fierce form of Shiva' has no knowledge/*.md source (PR #2293)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-27T14:41:27Z",
-      "updated": "2026-12-28T22:00:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -813,7 +793,7 @@
         "chore"
       ],
       "created": "2026-11-21T16:27:59Z",
-      "updated": "2026-12-28T19:49:06Z",
+      "updated": "2026-12-28T22:01:10Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1378,10 +1358,13 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
-        "category:technical"
+        "category:technical",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-11-01T06:22:14Z",
-      "updated": "2026-11-10T08:54:18Z",
+      "updated": "2026-12-29T00:11:27Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1504,7 +1487,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-10-20T16:10:42Z",
-      "updated": "2026-12-28T08:24:46Z",
+      "updated": "2026-12-29T00:11:28Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2183,24 +2166,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-28T22:01:04Z",
+    "generated_at": "2026-12-29T00:12:09Z",
     "window_days": 28,
-    "open_now": 127,
+    "open_now": 126,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-12-01",
-        "opened": 10,
-        "closed": 8,
-        "net": 2,
-        "open_end": 161,
-        "opened_by": {
-          "loop": 10
-        },
-        "closed_by": {
-          "close-on-evidence": 8
-        }
-      },
       {
         "date": "2026-12-02",
         "opened": 4,
@@ -2569,16 +2539,25 @@
       {
         "date": "2026-12-28",
         "opened": 15,
-        "closed": 6,
-        "net": 9,
-        "open_end": 127,
+        "closed": 7,
+        "net": 8,
+        "open_end": 126,
         "opened_by": {
           "audit": 1,
           "loop": 14
         },
         "closed_by": {
-          "close-on-evidence": 6
+          "close-on-evidence": 7
         }
+      },
+      {
+        "date": "2026-12-29",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 126,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -2879,11 +2858,6 @@
         "closer": "prioritise"
       },
       {
-        "number": 1522,
-        "closed_at": "2026-12-01T05:15:54Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1534,
         "closed_at": "2026-12-21T03:54:02Z",
         "closer": "owner"
@@ -2904,11 +2878,6 @@
         "closer": "other"
       },
       {
-        "number": 1575,
-        "closed_at": "2026-12-01T05:15:58Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1600,
         "closed_at": "2026-12-08T15:45:08Z",
         "closer": "owner"
@@ -2919,44 +2888,14 @@
         "closer": "close-on-evidence"
       },
       {
-        "number": 1630,
-        "closed_at": "2026-12-01T06:11:26Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1634,
-        "closed_at": "2026-12-01T13:15:53Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1635,
         "closed_at": "2026-12-08T15:45:18Z",
         "closer": "owner"
       },
       {
-        "number": 1637,
-        "closed_at": "2026-12-01T14:44:38Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1638,
         "closed_at": "2026-12-13T04:48:20Z",
         "closer": "other"
-      },
-      {
-        "number": 1639,
-        "closed_at": "2026-12-01T14:14:00Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1641,
-        "closed_at": "2026-12-01T16:51:27Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1646,
-        "closed_at": "2026-12-01T16:56:25Z",
-        "closer": "close-on-evidence"
       },
       {
         "number": 1652,
@@ -3744,6 +3683,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2294,
+        "closed_at": "2026-12-28T22:40:21Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 2296,
         "closed_at": "2026-12-27T16:35:08Z",
         "closer": "close-on-evidence"
@@ -3774,12 +3718,12 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 119,
+          "merged": 120,
           "median_h": 0.8,
           "p90_h": 2.4,
           "max_h": 23.2,
@@ -3902,7 +3846,7 @@
           ]
         },
         "28d": {
-          "merged": 272,
+          "merged": 273,
           "median_h": 0.8,
           "p90_h": 3.8,
           "max_h": 160.3,
@@ -4017,12 +3961,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-12-01",
-          "merged": 7,
-          "median_h": 0.5,
-          "max_h": 1.0
-        },
         {
           "date": "2026-12-02",
           "merged": 8,
@@ -4181,22 +4119,28 @@
         },
         {
           "date": "2026-12-28",
-          "merged": 13,
-          "median_h": 0.5,
+          "merged": 14,
+          "median_h": 0.6,
           "max_h": 1.4
+        },
+        {
+          "date": "2026-12-29",
+          "merged": 0,
+          "median_h": null,
+          "max_h": null
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 198.6,
+          "age_h": 200.8,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "198.6h waiting for gates to start",
+            "reason": "200.8h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 198.6
+              "no_gates": 200.8
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4205,27 +4149,27 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 134.3,
+          "age_h": 136.5,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 118.3,
+          "age_h": 120.5,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 81.0,
+          "age_h": 83.1,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2339,
-          "title": "Kalabhairav Jayanti page and row stop naming who the day is for (#2294)",
+          "number": 2341,
+          "title": "Pin that a CONFLICTING qa-fail PR is reported as pr-conflicting (#648 item 4)",
           "age_h": 0.0,
           "waiting_on": "merge",
           "why": null

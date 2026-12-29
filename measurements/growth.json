@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-28T22:01:43Z",
+ "generated_at": "2026-12-29T00:12:51Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-29",
  "today": {
   "growth": 0,
-  "other": 1,
+  "other": 2,
   "exempt": 0,
   "share": 0.0
  },
  "this_week": {
   "growth": 4,
-  "other": 6,
+  "other": 7,
   "exempt": 0,
-  "share": 0.4
+  "share": 0.364
  },
  "this_month": {
   "growth": 144,
-  "other": 178,
+  "other": 179,
   "exempt": 19,
-  "share": 0.447
+  "share": 0.446
  },
  "must_pick_growth": true,
  "days": [
@@ -117,26 +117,36 @@
   {
    "date": "2026-12-29",
    "growth": 0,
-   "other": 1,
+   "other": 2,
    "exempt": 0,
    "share": 0.0
   }
  ],
  "cycles": [
   {
-   "run": 52388532646,
-   "started": "2026-12-28T21:23:33Z",
-   "issue": 2294,
-   "title": "QA follow-up: kalabhairav-jayanti 'fierce form of Shiva' has no knowledge/*.md source (PR #2293)",
+   "run": 52412934811,
+   "started": "2026-12-28T23:59:11Z",
+   "issue": 648,
+   "title": "Four accuracy defects left by #642's conflict reclassification \u2014 including a dead arm whose replacement detail is wrong for the case it inherited",
    "class": "other",
    "outcome": "pr open",
-   "pr": 2339,
+   "pr": 2341,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 52388532646,
+   "started": "2026-12-28T21:23:33Z",
+   "issue": 2294,
+   "title": "QA follow-up: kalabhairav-jayanti 'fierce form of Shiva' has no knowledge/*.md source (PR #2293)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2339,
+   "agents": null
   },
   {
    "run": 52352249939,
@@ -586,21 +596,6 @@
    "outcome": "shipped",
    "pr": 2236,
    "agents": null
-  },
-  {
-   "run": 51880766413,
-   "started": "2026-12-26T01:58:26Z",
-   "issue": 2173,
-   "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2234,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -868,15 +863,15 @@
   "ga4_organic_sessions_28d": 811,
   "objective_top5": 0,
   "growth_share_today": 0.0,
-  "growth_share_week": 0.4,
-  "growth_share_month": 0.447
+  "growth_share_week": 0.364,
+  "growth_share_month": 0.446
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-29",
    "progress": 0.0,
-   "detail": "0 of 1 cycles on growth, target 60%",
+   "detail": "0 of 2 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
