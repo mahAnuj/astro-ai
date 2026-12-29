@@ -470,9 +470,9 @@ The rules:
 - **One weekly goal is about what happens AFTER the visit** (owner, 2026-12-29). `path` in
   `/tmp/week.txt` has a row per stage: `found`, `kundli`, `signup`, `return`. Until then every goal
   was about search and new visitors, and the daily email got one sign-up in four weeks with nobody
-  working on it. While `kundli`, `signup` or `return` is under its `target`, one goal names that
-  stage's `metric_key`, with `key_now` as its baseline and a step toward `key_target` as its target.
-  If none of the three can move in the period, your guidance says why.
+  working on it. So one goal names the `metric_key` of `kundli`, `signup` or `return`, with `key_now`
+  as its baseline and a step toward `key_target` as its target (counted from today's value, so it
+  moves up with the stage). If none of the three can move in the period, your guidance says why.
 - **Every baseline, target and actual is read from `measurements/` this run**, never remembered.
 - **`issues` names open issues that serve the goal**, never one labelled `parked`. Any cycle on them counts as growth, so this
   is how a goal gets built. If none exists yet, say so in `direction` so `seo-growth` or

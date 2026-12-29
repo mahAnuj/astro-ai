@@ -19,7 +19,8 @@ or new visitors.
   now, and a target: the smallest rise this much traffic can tell from chance.
 - Three new metric keys, `kundlis_28d`, `email_signups_28d` and `returning_share_28d`, so such a goal has a meter.
 - `growth_split.py` prints the stages. Chief already reads that output in `/tmp/week.txt`.
-- One weekly goal is on `kundli`, `signup` or `return` while one of them is under its target.
+- One weekly goal is on `kundli`, `signup` or `return`. The target is counted from today's value, so it moves up
+  with the stage: there is always a next step, and never a point where these stop being anyone's job.
 
 **The returning share leaves out automated visits.** Raw it reads 10.5% to 8.9% between the two windows. Without the
 sessions `ga4-cohorts*.json` flags, 11.8% to 11.4%: most of the fall was bots arriving, not readers leaving.
