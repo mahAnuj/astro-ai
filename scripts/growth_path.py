@@ -305,10 +305,13 @@ def reader(gh, repo: str) -> Callable[[int], dict]:
 
 def lines_for(r: dict) -> dict[str, str]:
     """The two Evidence Block lines an issue on this stage copies as they stand. None when the stage
-    was not measured: the broken export is the finding then, not the stage."""
-    if r["value"] is None:
+    was not measured: the broken export is the finding then, not the stage. A row missing any figure or
+    its window is the same: "reads None" and "? to ?" would be copied into an issue as they stand."""
+    window = r.get("window")
+    if (any(r.get(k) is None for k in ("value", "count", "of", "target"))
+            or not (isinstance(window, (list, tuple)) and len(window) == 2 and all(isinstance(d, str) for d in window))):
         return {"ga4_line": None, "metric_line": None}
-    window = " to ".join(r["window"] or ["?", "?"])
+    window = " to ".join(window)
     return {"ga4_line": f"ga4: stage `{r['stage']}` ({r['what']}) reads {r['value']}, {r['count']} of {r['of']}, "
                         f"{window} (`scripts/growth_path.py`)",
             "metric_line": f"metric: stage `{r['stage']}` under `{'funnels' if '/' in r['stage'] else 'path'}` in `measurements/growth.json` has `value` at "
@@ -339,11 +342,18 @@ def markdown(rows: list[dict]) -> str:
 def unanswered(rows: list[dict], report: str, now: datetime, issue: Callable[[int], dict]) -> list[str]:
     """What is still wrong, one line a stage."""
     said, out = answers(report, now.date()), []
+    # The persist job stamps the report with `date -u` after this runs; a run crossing 00:00 UTC is stamped
+    # the next day, and an answer dated that day then fails the re-read in said_so_far() with the stage
+    # unowned after a green check. So a date must also hold for a report written tomorrow.
+    later = answers(report, now.date() + timedelta(days=1))
     for r in rows:
         if r.get("owner"):
             continue
         a = said.get(r["stage"])
         wrong = why_not(a, now, issue) if a else "no answer in the report"
+        if a and "until" in a and r["stage"] not in later:
+            wrong = (f"put off until {a['until']}, which a report written after midnight UTC would drop; "
+                     "give a later date")
         if wrong:
             out.append(f"{r['stage']}: {wrong}")
     return out
