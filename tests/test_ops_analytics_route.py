@@ -157,3 +157,33 @@ def test_an_unreadable_lessons_file_is_a_200_and_unavailable_not_zero(seen, tmp_
     assert _get("/admin/ops?tab=analytics&sub=impact").status_code == 200
     imp = seen["ctx"][0][1]["impact"]
     assert imp["state"] == "unavailable" and imp["n"] is None and imp["counts"] == []
+
+
+def test_the_cost_files_are_fetched_only_on_the_cost_sub_and_lessons_only_on_impact(seen):
+    """#1133 slice 7b: `llm-usage.json` is read on `sub=cost` and nowhere else. `claude_usage.json`
+    is also read by `snapshot()` on every tab (the Overview strip), so what is pinned is that the
+    Cost sub-tab makes ONE extra `_fetch` of it for its readings and no other sub does."""
+    n: dict[str, dict[str, int]] = {}
+    for sub in ("overview", "impact", "cost", "zzz"):
+        before = len(seen["fetched"])
+        for name in ("llm-usage.json", "claude_usage.json", "lessons.json"):
+            ops_data._cache.pop(name, None)
+        assert _get(f"/admin/ops?tab=analytics&sub={sub}").status_code == 200
+        got = seen["fetched"][before:]
+        n[sub] = {f: got.count(f) for f in ("llm-usage.json", "claude_usage.json", "lessons.json")}
+    assert n["cost"]["llm-usage.json"] == 1
+    assert all(n[s]["llm-usage.json"] == 0 for s in ("overview", "impact", "zzz")), n
+    assert n["cost"]["claude_usage.json"] == n["overview"]["claude_usage.json"] + 1, n
+    assert n["impact"]["lessons.json"] == 1 and n["cost"]["lessons.json"] == 0, n
+    for t in OTHER:
+        before = len(seen["fetched"])
+        assert _get(f"/admin/ops?tab={t}").status_code == 200
+        assert "llm-usage.json" not in seen["fetched"][before:], t
+
+
+def test_cost_builds_both_views_from_the_committed_files(seen):
+    _get("/admin/ops?tab=analytics&sub=cost")
+    d = seen["ctx"][0][1]
+    llm = json.loads((ROOT / "measurements" / "llm-usage.json").read_text())
+    assert d["cost"]["llm"]["state"] == "ok" and d["cost"]["llm"]["calls_text"] == f"{llm['total_calls']:,}"
+    assert d["cost"]["quota"]["state"] == "ok" and d["organic"] is None and d["impact"] is None

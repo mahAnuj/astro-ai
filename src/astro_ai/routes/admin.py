@@ -380,14 +380,20 @@ async def admin_ops(request: Request, window: str = "", day: str = "", tab: str 
     # The Analytics tab's sub-tabs (#1133 slice 7a). `sub` is a string for the `tab` reason and is
     # membership-tested, never echoed. `lessons.json` is read ONLY on the Impact sub-tab, through
     # `_fetch` (300 s cache) and off the event loop, never in `snapshot()`, which runs for all seven
-    # tabs; the Overview and Cost sub-tabs are built from `ops` alone. 0 GitHub API calls, 0 LLM tokens.
+    # tabs; the Overview sub-tab is built from `ops` alone. Slice 7b: the Cost & Usage sub-tab
+    # reads `claude_usage.json` (its readings list; the headline is `ops["claude"]`) and
+    # `llm-usage.json` the same way, on that sub-tab only. 0 GitHub API calls, 0 LLM tokens.
     a_sub = ops_analytics.pick_sub(sub)
     analytics = None
     if tab == "analytics":
-        impact_doc = None
+        impact_doc = claude_doc = llm_doc = None
         if a_sub == "impact":
             impact_doc = await asyncio.to_thread(ops_data._fetch, "lessons.json")
-        analytics = ops_analytics.build(ops, tab_links, a_sub, impact_doc)
+        elif a_sub == "cost":
+            claude_doc = await asyncio.to_thread(ops_data._fetch, "claude_usage.json")
+            llm_doc = await asyncio.to_thread(ops_data._fetch, "llm-usage.json")
+        analytics = ops_analytics.build(ops, tab_links, a_sub, impact_doc,
+                                        claude_doc=claude_doc, llm_doc=llm_doc)
     # Each tab ships only what its own drill-downs read (#1133): the whole blob
     # was 438,553 B on every tab. ops_tabs.BLOB_KEYS is the table.
     client = ops_tabs.blob_for(tab, full)
