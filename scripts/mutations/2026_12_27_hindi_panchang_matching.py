@@ -38,7 +38,7 @@ MUTATIONS = [
     ("Hindi matching: the koota notes are in English", _R, "{{ match_text(k.note, lang) }}", "{{ k.note }}", _RES),
     ("Hindi matching: the Mangal Dosh note is in English", _R, "{{ match_text(guna.mangal_dosh_note, lang) }}",
      "{{ guna.mangal_dosh_note }}", _RES),
-    ("Hindi matching: the chart drawings print English letters", _R, "'#b45309', lang=lang) }}", "'#b45309') }}", _RES),
+    ("Hindi matching: the chart drawings print English letters", _R, "'#92400e', lang=lang) }}", "'#92400e') }}", _RES),
     ("Hindi matching: the positions line prints English letters", _T + "_chart_positions.html",
      "{{ chart_short(p[0], lang) }}", "{{ p[0] }}", _RES),
     ("Hindi matching: the total's footnote calls a 5/9 cancellation classical", _R,

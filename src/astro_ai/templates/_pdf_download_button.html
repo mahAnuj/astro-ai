@@ -36,7 +36,7 @@
 <div class="no-print flex items-center gap-2 flex-wrap">
   <button type="button"{% if _share %} data-share-method="pdf" data-share-content="{{ _share }}"{% endif %}
           onclick="(function(){var t=document.title;document.title='Bhagya - {{ _hint | escape }}';window.print();setTimeout(function(){document.title=t;},1000);})()"
-          class="inline-flex items-center gap-2 font-semibold text-sm px-4 py-2 rounded border transition-colors
+          class="inline-flex items-center gap-2 font-semibold text-base min-h-[44px] px-4 py-2 rounded border transition-colors
                  {% if _night %}bg-transparent border-bhagya-gold/40 text-bhagya-cream hover:border-bhagya-saffron hover:text-bhagya-saffron
                  {% else %}bg-white border-bhagya-border text-bhagya-ink-soft hover:border-bhagya-saffron hover:text-bhagya-sindoor{% endif %}">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">

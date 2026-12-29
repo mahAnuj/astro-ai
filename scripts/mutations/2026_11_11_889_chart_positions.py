@@ -30,8 +30,8 @@ MUTATIONS = [
 
     ("#889: the positions line drops to 10px (below the 12px floor)",
      _POS,
-     'class="mt-2 text-xs text-bhagya-muted leading-relaxed" data-chart-positions',
-     'class="mt-2 text-[10px] text-bhagya-muted leading-relaxed" data-chart-positions',
+     'class="mt-3 text-base text-bhagya-muted leading-relaxed" data-chart-positions',
+     'class="mt-3 text-[10px] text-bhagya-muted leading-relaxed" data-chart-positions',
      "test_the_line_is_never_below_the_12px_floor"),
 
     ("#889: the Hindi label for the positions line is gone",
