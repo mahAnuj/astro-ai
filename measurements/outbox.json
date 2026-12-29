@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-29T17:32:28Z",
+ "generated_at": "2026-12-29T19:21:49Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-22T17:32:28Z",
-  "end": "2026-12-29T17:32:28Z",
-  "loop_comments": 1549,
-  "on_prs": 1014,
-  "prs": 135,
-  "on_issues": 535,
-  "issues": 175,
-  "comments_per_pr": 7.51,
-  "comments_per_issue": 3.06,
-  "duplicates": 44,
+  "start": "2026-12-22T19:21:49Z",
+  "end": "2026-12-29T19:21:49Z",
+  "loop_comments": 1561,
+  "on_prs": 1028,
+  "prs": 136,
+  "on_issues": 533,
+  "issues": 176,
+  "comments_per_pr": 7.56,
+  "comments_per_issue": 3.03,
+  "duplicates": 43,
   "duplicate_rate_pct": 2.8,
   "sent_by_kind": {
    "finished-check": 47,
@@ -23,7 +23,7 @@
    {
     "on": "issue",
     "number": 2048,
-    "comments": 52
+    "comments": 50
    },
    {
     "on": "pr",
@@ -47,7 +47,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 135,
+   "prs": 136,
    "owner_commented": 2,
    "pct": 1
   },
@@ -58,17 +58,17 @@
   }
  },
  "previous": {
-  "start": "2026-12-15T17:32:28Z",
-  "end": "2026-12-22T17:32:28Z",
-  "loop_comments": 677,
-  "on_prs": 302,
-  "prs": 78,
-  "on_issues": 375,
-  "issues": 101,
-  "comments_per_pr": 3.87,
-  "comments_per_issue": 3.71,
-  "duplicates": 15,
-  "duplicate_rate_pct": 2.2,
+  "start": "2026-12-15T19:21:49Z",
+  "end": "2026-12-22T19:21:49Z",
+  "loop_comments": 675,
+  "on_prs": 304,
+  "prs": 79,
+  "on_issues": 371,
+  "issues": 102,
+  "comments_per_pr": 3.85,
+  "comments_per_issue": 3.64,
+  "duplicates": 13,
+  "duplicate_rate_pct": 1.9,
   "sent_by_kind": {
    "growth-goals": 2,
    "ops-finding": 22
@@ -86,14 +86,14 @@
     "comments": 21
    },
    {
-    "on": "issue",
-    "number": 1749,
-    "comments": 15
-   },
-   {
     "on": "pr",
     "number": 2054,
     "comments": 15
+   },
+   {
+    "on": "issue",
+    "number": 1749,
+    "comments": 14
    },
    {
     "on": "issue",
@@ -102,7 +102,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 78,
+   "prs": 79,
    "owner_commented": 1,
    "pct": 1
   }

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-29T17:25:09Z",
+  "generated_at": "2026-12-29T19:13:41Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 124,
+  "open": 125,
   "with_ask": 30,
   "by_area": {
-    "UNCLASSIFIED": 44,
+    "UNCLASSIFIED": 45,
     "INFRA": 11,
     "REDESIGN": 10,
     "SEO": 8,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 35,
-    "bug": 29,
+    "bug": 30,
     "enhancement": 26,
     "chore": 21,
     "correctness": 8,
@@ -42,10 +42,27 @@
     "unset": 70,
     "high": 24,
     "medium": 16,
-    "low": 14
+    "low": 15
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 2366,
+      "title": "QA follow-up: minor items from PR #2363",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-29T18:47:28Z",
+      "updated": "2026-12-29T18:47:58Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2335,
       "title": "agents: give the planner a searchable list of past decisions (two-week trial, refs #1256)",
@@ -994,7 +1011,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-20T05:14:43Z",
+      "updated": "2026-12-29T19:12:57Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2132,9 +2149,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-29T17:25:09Z",
+    "generated_at": "2026-12-29T19:13:41Z",
     "window_days": 28,
-    "open_now": 124,
+    "open_now": 125,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2518,12 +2535,12 @@
       },
       {
         "date": "2026-12-29",
-        "opened": 2,
+        "opened": 3,
         "closed": 4,
-        "net": -2,
-        "open_end": 124,
+        "net": -1,
+        "open_end": 125,
         "opened_by": {
-          "loop": 2
+          "loop": 3
         },
         "closed_by": {
           "close-on-evidence": 3,
@@ -3709,7 +3726,7 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -3837,9 +3854,9 @@
           ]
         },
         "28d": {
-          "merged": 279,
+          "merged": 281,
           "median_h": 0.8,
-          "p90_h": 3.8,
+          "p90_h": 3.6,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4116,7 +4133,7 @@
         },
         {
           "date": "2026-12-29",
-          "merged": 13,
+          "merged": 15,
           "median_h": 0.5,
           "max_h": 1.8
         }
@@ -4125,13 +4142,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 218.0,
+          "age_h": 219.8,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "218.0h waiting for gates to start",
+            "reason": "219.8h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 218.0
+              "no_gates": 219.8
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4140,36 +4157,36 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 153.7,
+          "age_h": 155.5,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 137.7,
+          "age_h": 139.5,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 100.4,
-          "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2362,
-          "title": "Correct the Hindi line in the daily email box",
-          "age_h": 0.7,
+          "age_h": 102.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2363,
           "title": "New look, step 1 of 8: letters, colours, buttons and menu on every page",
+          "age_h": 2.0,
+          "waiting_on": "a fix after QA failed",
+          "why": null
+        },
+        {
+          "number": 2367,
+          "title": "Ops Analytics: Claude plan quota and App LLM usage panels on Cost & Usage (#1133 slice 7b)",
           "age_h": 0.2,
-          "waiting_on": "gates / QA",
+          "waiting_on": "merge",
           "why": null
         }
       ]
