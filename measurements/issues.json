@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:12:09Z",
+  "generated_at": "2026-12-29T02:22:53Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 126,
@@ -127,10 +127,13 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-28T06:55:54Z",
-      "updated": "2026-12-28T06:55:54Z",
+      "updated": "2026-12-29T02:22:16Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1364,7 +1367,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-01T06:22:14Z",
-      "updated": "2026-12-29T00:11:27Z",
+      "updated": "2026-12-29T00:30:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2166,7 +2169,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-29T00:12:09Z",
+    "generated_at": "2026-12-29T02:22:53Z",
     "window_days": 28,
     "open_now": 126,
     "merged_open_hours": 24,
@@ -3718,7 +3721,7 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 1,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
@@ -3846,7 +3849,7 @@
           ]
         },
         "28d": {
-          "merged": 273,
+          "merged": 274,
           "median_h": 0.8,
           "p90_h": 3.8,
           "max_h": 160.3,
@@ -4125,22 +4128,22 @@
         },
         {
           "date": "2026-12-29",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 1,
+          "median_h": 0.3,
+          "max_h": 0.3
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 200.8,
+          "age_h": 202.9,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "200.8h waiting for gates to start",
+            "reason": "202.9h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 200.8
+              "no_gates": 202.9
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4149,27 +4152,27 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 136.5,
+          "age_h": 138.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 120.5,
+          "age_h": 122.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 83.1,
+          "age_h": 85.3,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2341,
-          "title": "Pin that a CONFLICTING qa-fail PR is reported as pr-conflicting (#648 item 4)",
+          "number": 2343,
+          "title": "Leave check: a zero in the export ends with its own warning and exit 2 (#2320)",
           "age_h": 0.0,
           "waiting_on": "merge",
           "why": null
