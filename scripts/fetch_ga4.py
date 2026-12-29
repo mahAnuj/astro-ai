@@ -160,6 +160,10 @@ EVERY shape; only `rows` is capped. `coverage_pct` is events in the fetched rows
 events carrying a query string, 100 unless truncated -- not over all events, which would
 read ~1% and look like a failed fetch.
 
+A watched parameter whose value GA4 itself replaced with `(redacted)` (its "Redact data" setting,
+on since 2026-12-29, #2287) is listed as `q (hidden by GA4)` and is NOT counted by `watch`,
+`by_day` or `watch_events`: only the name arrived.
+
 A zero proves the fix only when the window starts after the fix's deploy date (this file
 does not know those dates), and GA4 can threshold low-volume rows, so a zero can understate.
 
@@ -1288,6 +1292,11 @@ PAGE_LOCATION_ROWS_SHOWN = 50
 PII_PARAMS = ("q", "city", "email", "token")
 REDACTED_SEGMENT = "<redacted>"
 REDACTED_NAME = "(redacted-name)"
+# What GA4's own "Redact data" setting (on for the watched parameters since 2026-12-29, #2287) leaves
+# in place of a value. The parameter's name still arrives, so it is kept under a name of its own:
+# nothing was leaked, and counting it as `q` would read as the leak going on.
+GA4_REDACTED = "(redacted)"
+HIDDEN_BY_GA4 = " (hidden by GA4)"
 UNPARSEABLE = "(unparseable)"
 # A parameter NAME is attacker-controlled (`?a@b.com` is a bare name), so it is emitted only
 # when it is a plain identifier. #1450: a plain-looking identifier is still a leak when it IS a
@@ -1355,6 +1364,9 @@ def fold_location(raw: str) -> tuple[str, tuple[str, ...]]:
             continue
         if not _plain_name(part, name):
             names.add(REDACTED_NAME)
+            continue
+        if name in PII_PARAMS and unquote_plus(part.split("=", 1)[-1]) == GA4_REDACTED:
+            names.add(name + HIDDEN_BY_GA4)
             continue
         names.add(name if _SAFE_NAME.fullmatch(name) else REDACTED_NAME)
     return path, tuple(sorted(names))
