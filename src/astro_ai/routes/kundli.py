@@ -733,9 +733,15 @@ async def create_kundli_snapshot(request: Request) -> JSONResponse:
 
     reading_text = None
     if user and user.sub:
+        # The share must carry the ACTIVE chart's own reading: name, birth details
+        # and text all describe one person. Matching on kind alone took the most
+        # recent natal reading in history, so switching charts before "Share"
+        # published one person's reading under another's name and birth details
+        # (#shared-reading). Match on the active chart's id; if there is no saved
+        # reading for it, fall through and generate one from the active chart.
         readings = users.list_readings(user.sub, limit=10)
         for r in readings:
-            if r.kind == "natal":
+            if r.kind == "natal" and r.chart_id == saved.id:
                 reading_text = r.body
                 break
 
@@ -815,6 +821,15 @@ async def create_kundli_snapshot(request: Request) -> JSONResponse:
              "message": "Sharing is temporarily unavailable. Please try again later."},
             status_code=503,
         )
+    if user and user.sub:
+        # Record the id against the owner so `POST /account/delete` can expire this
+        # link at once instead of leaving it live for its 30-day TTL (#shared-reading
+        # deletion). Best-effort: a missed record only means the link falls back to
+        # expiring on its TTL, never a failed share.
+        try:
+            users.add_snapshot(user.sub, snap.id)
+        except Exception:  # noqa: BLE001 - the share already succeeded
+            log.warning("could not record snapshot id for later deletion")
     return JSONResponse({
         "ok": True,
         "id": snap.id,

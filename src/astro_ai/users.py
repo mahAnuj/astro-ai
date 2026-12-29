@@ -52,6 +52,10 @@ USERS_KEY = "users.json"
 # low enough that users.json stays a reasonable size in GCS.
 MAX_READINGS_PER_USER = 50
 
+# Shared-reading snapshot ids kept per user, so account deletion can expire
+# links the user made. A ceiling keeps the record bounded (#shared-reading).
+MAX_SNAPSHOTS_PER_USER = 200
+
 
 def _now_iso() -> str:
     return datetime.now(tz=timezone.utc).isoformat(timespec="seconds")
@@ -418,6 +422,42 @@ def find_reading(sub: str, reading_id: str) -> Optional[Reading]:
 # record removes all three. Both helpers return False ONLY when storage could
 # not be updated: a user that is already absent is a success, so a retry after
 # a partial failure is safe.
+
+
+def add_snapshot(sub: str, snapshot_id: str) -> bool:
+    """Record a shared-reading snapshot id on the user's record, so account
+    deletion can expire it (#shared-reading deletion). Capped so a prolific
+    sharer cannot grow the record without bound; the cap only limits how many
+    the delete step can reach, and old entries age out of the bucket on their
+    own 30-day TTL. Best-effort, like the rest of this module.
+    """
+    if not sub or not snapshot_id:
+        return False
+
+    def _add(current):
+        data = current or {"users": []}
+        for existing in data["users"]:
+            if existing.get("sub") == sub:
+                ids = [i for i in existing.get("snapshots", []) if i != snapshot_id]
+                ids.append(snapshot_id)
+                existing["snapshots"] = ids[-MAX_SNAPSHOTS_PER_USER:]
+                return data
+        return data
+
+    result = storage.update_json(USERS_KEY, _add, default={"users": []})
+    return result is not None
+
+
+def snapshot_ids(sub: str) -> list[str]:
+    """The shared-reading snapshot ids recorded for a user. Empty if none or
+    storage is down -- the caller (account deletion) treats an empty list as
+    "nothing recorded to expire", never as an error."""
+    if not sub:
+        return []
+    for row in list_users():
+        if row.get("sub") == sub:
+            return [str(i) for i in row.get("snapshots", []) if i]
+    return []
 
 
 def delete_user(sub: str) -> bool:
