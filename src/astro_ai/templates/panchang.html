@@ -78,7 +78,8 @@
       {# The Moon in its true phase: the Sun-Moon angle now, or at sunrise on a dated page. The slider walks through the thirty tithis. The words say the same. #}
       <div class="grid grid-cols-[116px_minmax(0,1fr)] gap-4 items-center lg:grid-cols-1 lg:text-center" data-moon='{{ {"angle": moon_angle | round(1), "names": tithi_names} | tojson }}'>
         <svg viewBox="0 0 200 200" class="w-full max-w-[250px] lg:mx-auto" role="img" aria-label="{% if lang == 'hi' %}{{ today_pretty }} को चंद्र की कला{% else %}The Moon as it is lit on {{ today_pretty }}{% endif %}">
-          <image href="/static/planets/moon.webp" x="-13.2" y="-13.2" width="226.4" height="226.4"/>
+          {# The picture is lit from the left. A waxing Moon is lit on the right, so the picture is turned over for it. #}
+          <image data-moon-face href="/static/planets/moon.webp" x="-13.2" y="-13.2" width="226.4" height="226.4"{% if moon_angle < 180 %} transform="matrix(-1 0 0 1 200 0)"{% endif %}/>
           <path data-moon-dark d="{{ moon_dark(moon_angle, 100, 100, 97) }}" class="fill-bhagya-night" fill-opacity=".86"/>
         </svg>
         <div>

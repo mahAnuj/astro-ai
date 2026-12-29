@@ -24,12 +24,15 @@
       'A' + Math.abs(c * r).toFixed(2) + ' ' + r + ' 0 0 ' + (waxing === (c > 0) ? 0 : 1) + ' ' + x + ' ' + (y - r) + 'z';
   }
   function moon(box) {
-    var set = JSON.parse(box.getAttribute('data-moon')), bar = box.querySelector('input'), path = box.querySelector('[data-moon-dark]');
+    var set = JSON.parse(box.getAttribute('data-moon')), bar = box.querySelector('input'), path = box.querySelector('[data-moon-dark]'), face = box.querySelector('[data-moon-face]');
     var name = box.querySelector('[data-moon-line] strong'), number = box.querySelector('[data-moon-line] span'), first = bar.value;
     bar.disabled = false;
     bar.addEventListener('input', function () {
       var i = Number(bar.value);
-      path.setAttribute('d', dark(bar.value === first ? set.angle : i * 12 + 6, 100, 100, 97));
+      var angle = bar.value === first ? set.angle : i * 12 + 6;
+      path.setAttribute('d', dark(angle, 100, 100, 97));
+      /* The picture is lit from the left; a waxing Moon is lit on the right. */
+      if (angle < 180) face.setAttribute('transform', 'matrix(-1 0 0 1 200 0)'); else face.removeAttribute('transform');
       name.textContent = set.names[i];
       number.textContent = i + 1;
       bar.setAttribute('aria-valuetext', set.names[i]);
