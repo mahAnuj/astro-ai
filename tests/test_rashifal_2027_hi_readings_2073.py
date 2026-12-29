@@ -428,7 +428,7 @@ def test_every_hindi_occupation_sentence_resolves_to_a_line_in_vedic_reference_t
 # ---------------------------------------------------------------------------- the top note, the disclosure, wording
 def test_the_top_note_is_pinned_word_for_word_and_links_the_personal_year(client):
     html = H._hi_html(client)
-    m = re.search(r'<div class="text-xs font-semibold tracking-wider text-bhagya-indigo mb-2">'
+    m = re.search(r'<div class="text-base font-semibold text-bhagya-indigo mb-2">'
                   + re.escape(_T_TOP_NOTE_LABEL) + r"</div>\s*<p>(.*?)</p>", html, re.S)
     assert m and html.count(_T_TOP_NOTE_LABEL) == 1
     assert _plain(m.group(1)) == _T_TOP_NOTE

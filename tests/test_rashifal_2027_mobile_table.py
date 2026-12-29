@@ -44,7 +44,7 @@ def _header_classes(article: str) -> list[tuple[str, str]]:
 @pytest.mark.parametrize("path", PAGES)
 def test_the_swipe_cue_sits_directly_above_the_scroller_and_is_phone_only(client, path):
     article = _article(client, path)
-    cue = re.search(r'<p class="md:hidden text-xs text-bhagya-muted"[^>]*>[^<]+</p>\s*<div class="overflow-x-auto"', article)
+    cue = re.search(r'<p class="md:hidden text-\[15px\] text-bhagya-muted"[^>]*>[^<]+</p>\s*<div class="overflow-x-auto"', article)
     assert cue, "the md:hidden swipe cue is not immediately above the overflow-x-auto wrapper"
     assert article.count('<div class="overflow-x-auto"') == 1, "the hub has one table scroller"
     assert article.count("md:hidden") == 1, "exactly one phone-only cue, and it is the one above the table"
