@@ -1,19 +1,8 @@
 {
- "generated_at": "2026-12-28T22:10:13Z",
+ "generated_at": "2026-12-29T00:20:40Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
-   {
-    "number": 1590,
-    "at": "2026-11-28T23:16:57Z",
-    "url": "https://github.com/mahAnuj/astro-ai/pull/1590#issuecomment-7247324713",
-    "summary": "QA: FAIL \u2014 verified at `e5f8e969e3dec88e797c45646f43812413b29a2b` Items 2-7 of #1522 verified (repro 216 on main -> 160 on head; 9/9 mutation rows killed by hand; 408 tests pass; verify_seo_copy 0 failures/101 pages). DEFECT: item 1 is neither fixed nor justified for two asks: (a) ksy_caveat_body_2 ",
-    "themes": [
-     "grounding",
-     "copy",
-     "performance"
-    ]
-   },
    {
     "number": 1650,
     "at": "2026-12-01T23:17:24Z",
@@ -329,8 +318,8 @@
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 3.79 -> 7.56",
-    "detail": "1484 loop comments in the last 7d against 655 the window before; busiest threads #2048 (55), #2113 (27), #2108 (17). 65 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: comments per PR 3.77 -> 7.54",
+    "detail": "1492 loop comments in the last 7d against 658 the window before; busiest threads #2048 (54), #2113 (27), #2108 (17). 65 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -338,15 +327,14 @@
  "error_themes": {
   "regression": 13,
   "i18n": 9,
-  "grounding": 5,
   "tests": 5,
-  "performance": 3,
+  "grounding": 4,
   "tokens": 3,
-  "copy": 2,
-  "security": 2
+  "performance": 2,
+  "security": 2,
+  "copy": 1
  },
  "repeated_themes": [
-  "copy",
   "grounding",
   "i18n",
   "performance",
@@ -898,10 +886,10 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 17,
+  "comments": 18,
   "reasons": {
    "already delivered": 7,
-   "other": 4,
+   "other": 5,
    "fails the evidence check": 3,
    "needs a workflow edit": 3
   },
