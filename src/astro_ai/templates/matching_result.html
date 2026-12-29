@@ -7,25 +7,14 @@
 {# #382: tells _subscribe_modal.html this load IS the result, so the auto-show
    waits for the visitor's next load instead of covering the Guna Milan score. #}
 <span data-subscribe-defer hidden></span>
-{# Pick a colour scheme based on verdict tier.
-   #239 left the `hex` values here at their old purple/amber ramp on purpose.
-   Each one is the literal twin of the utility classes in the SAME dict entry —
-   Tailwind reaches those and cannot reach the hex — so changing one without the
-   other makes a single badge disagree with its own dot. They move together, with
-   the screen that owns this file. #}
-{% set verdict_palette = {
-  "Uttam":           {"border": "border-emerald-300",  "bg": "bg-bhagya-cream-2", "text": "text-emerald-800",    "dot": "bg-emerald-700",    "hex": "#065f46"},
-  "Madhyam":         {"border": "border-bhagya-gold",  "bg": "bg-bhagya-cream-2", "text": "text-bhagya-sindoor", "dot": "bg-bhagya-saffron", "hex": "#2A3BB0"},
-  "Avara":           {"border": "border-amber-300",    "bg": "bg-bhagya-cream-2", "text": "text-amber-800",      "dot": "bg-amber-600",      "hex": "#92400e"},
-  "Not recommended": {"border": "border-rose-300",     "bg": "bg-bhagya-cream-2", "text": "text-rose-800",       "dot": "bg-rose-600",       "hex": "#9f1239"},
-} %}
-{% set palette = verdict_palette[guna.overall_verdict] %}
-{# Circumference of dial circle (2 * pi * r=80) = 502.65. Target offset =
-   full circumference * (1 - percent/100). Precomputed here so the CSS
-   var can drive the reveal animation without JS math. #}
-{% set _circumference = 502.65 %}
-{% set _target_offset = _circumference * (1 - guna.percent / 100) %}
-
+{# One bead: a point given is filled, half a point is half filled, a point not given is an empty ring. The number is always
+   written beside the beads, so nothing rests on the colour. #}
+{% macro bead(x, y, r, state, night=false) -%}
+{% if state == 'full' %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" fill="#F6BE2C" stroke="#151A3B" stroke-width="1.4"/>
+{%- else %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" fill="{{ '#0E1440' if night else '#FFFFFF' }}" stroke="{{ '#AEB7DA' if night else '#4B5378' }}" stroke-width="1.4"/>
+{%- if state == 'half' %}<path d="M{{ x }} {{ (y - r) | round(1) }}A{{ r }} {{ r }} 0 0 0 {{ x }} {{ (y + r) | round(1) }}z" fill="#F6BE2C" stroke="#151A3B" stroke-width="1.4"/>{% endif %}
+{%- endif %}
+{%- endmacro %}
 {% set active_page = "matching" %}
 {% include "_nav.html" %}
 {% if lang == 'hi' %}
@@ -34,305 +23,84 @@
 <style>#main-content .font-marcellus { line-height: 1.3; }</style>
 {% endif %}
 
-<main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
-  <!-- HEADER ------------------------------------------------------ -->
-  <header>
-    <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-2">{{ t(lang, 'matching_results') }}</h1>
-    <p class="text-sm text-bhagya-muted mb-3">
-      {{ groom.name or t(lang, 'matching_groom') }}
-      <span class="text-bhagya-muted-2">&times;</span>
-      {{ bride.name or t(lang, 'matching_bride') }}
-    </p>
-    {% with pdf_filename_hint = ((groom.name or ('वर' if lang == 'hi' else 'Groom')) + ' & ' + (bride.name or ('वधू' if lang == 'hi' else 'Bride')) + (' मिलान' if lang == 'hi' else ' Match')) %}
-      {% include "_pdf_download_button.html" %}
-    {% endwith %}
+{# <header> stays a direct child of <main>: base.html's print stylesheet turns `main > header` into the report's title block. #}
+<main id="main-content" class="pb-8 sm:pb-12">
+
+  <!-- WHO, WHAT IT COMES TO, AND THE 36 BEADS -------------------- -->
+  <header class="bg-bhagya-night py-7 sm:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16 lg:items-center">
+      <div class="min-w-0">
+        <p class="text-[17px] text-bhagya-gold">{{ t(lang, 'matching_results') }}</p>
+        <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-cream mt-1">{{ t(lang, verdict_key) }}</h1>
+        {# Which checks gave everything and which gave nothing. Read straight from the points; no judgement is added. #}
+        <p class="text-[18px] leading-relaxed text-bhagya-cream mt-3">
+          {%- if view.full %}{% if lang == 'hi' %}पूरे अंक: {% else %}Full points: {% endif %}{% for k in view.full %}{{ k.sanskrit if lang == 'hi' else k.name }}{% if not loop.last %}, {% endif %}{% endfor %}{{ '। ' if lang == 'hi' else '. ' }}{% endif %}
+          {%- if view.none %}{% if lang == 'hi' %}कोई अंक नहीं: {% else %}No points: {% endif %}{% for k in view.none %}{{ k.sanskrit if lang == 'hi' else k.name }}{% if not loop.last %}, {% endif %}{% endfor %}{{ '।' if lang == 'hi' else '.' }}{% endif -%}
+        </p>
+        <div class="grid md:grid-cols-2 gap-4 mt-6">
+          {% for who, label in [(groom, 'matching_groom'), (bride, 'matching_bride')] %}
+          {% set _m = view.moons[loop.index0] %}
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="/static/coins/{{ _m.coin }}-184.webp" width="64" height="64" alt="" class="w-16 h-16 flex-none">
+            <div class="min-w-0">
+              <p class="font-marcellus text-[22px] leading-tight text-bhagya-cream break-words">{{ who.name or t(lang, label) }}</p>
+              <p class="text-base leading-snug text-bhagya-cream/[.8]">{% if lang == 'hi' %}चंद्र {{ chart_name(_m.rashi, lang) }} में, {{ panchang_name(_m.nakshatra, lang) }}{% else %}Moon in {{ _m.rashi }}, {{ _m.nakshatra }}{% endif %}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="mt-6">
+        {% with pdf_on_night = true, pdf_filename_hint = ((groom.name or ('वर' if lang == 'hi' else 'Groom')) + ' & ' + (bride.name or ('वधू' if lang == 'hi' else 'Bride')) + (' मिलान' if lang == 'hi' else ' Match')) %}
+          {% include "_pdf_download_button.html" %}
+        {% endwith %}
+        </div>
+      </div>
+      <div class="relative w-full max-w-[340px] lg:max-w-[400px] mx-auto mt-7 lg:mt-0">
+        <svg viewBox="0 0 400 400" class="w-full block" role="img"
+             aria-label="{{ t(lang, 'matching_total') }}: {% if lang == 'hi' %}{{ guna.total_max }} में से {{ guna.total_awarded }}{% else %}{{ guna.total_awarded }} of {{ guna.total_max }}{% endif %}">
+          <circle cx="200" cy="200" r="168" fill="none" stroke="#AEB7DA" stroke-width="1.5"/>
+          {% for b in view.string %}{{ bead(b.x, b.y, 11.6, b.state, true) }}{% endfor %}
+          <path d="M200 18l11 14-11 14-11-14z" fill="#F6BE2C" stroke="#151A3B" stroke-width="1.4"/>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center" aria-hidden="true">
+          <span class="text-[17px] text-bhagya-gold">{{ t(lang, 'matching_total') }}</span>
+          <span class="font-marcellus text-[72px] sm:text-[84px] leading-none text-bhagya-cream tabular-nums">{{ guna.total_awarded | string | replace('.0', '') }}</span>
+          <span class="text-[18px] text-bhagya-cream/[.8]">{% if lang == 'hi' %}{{ guna.total_max }} में से{% else %}of {{ guna.total_max }}{% endif %}</span>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <!-- SCORE HERO — animated dial (Issue #83) ---------------------- -->
-  <section class="bg-white border {{ palette.border }} overflow-hidden">
-    <div class="{{ palette.bg }} px-6 sm:px-8 py-10 flex flex-col items-center">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 space-y-12 sm:space-y-16">
 
-      {# Radial dial — 200x200 SVG rotated -90° so 0% is at top.
-         Foreground stroke reveals via CSS keyframe (score-driven target). #}
-      <div class="relative w-56 h-56 sm:w-64 sm:h-64">
-        <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90"
-             aria-label="{{ t(lang, 'matching_total') }}: {% if lang == 'hi' %}{{ guna.total_max }} में से {{ guna.total_awarded }}{% else %}{{ guna.total_awarded }} of {{ guna.total_max }}{% endif %}">
-          {# Background arc — full circle. #E6EAF8 is the handoff's "past /
-             unfilled" tone (it names it for the spent dasha segments); it was
-             stone-200 #e7e5e4, a cool grey that read as a different page
-             against cream. #}
-          <circle cx="100" cy="100" r="80" fill="none"
-                  stroke="#E6EAF8" stroke-width="14"/>
-          {# Foreground arc — palette-driven, animates from empty to score #}
-          <circle cx="100" cy="100" r="80" fill="none"
-                  stroke="{{ palette.hex }}" stroke-width="14" stroke-linecap="round"
-                  class="score-dial-fg"
-                  style="stroke-dasharray: {{ _circumference }};
-                         stroke-dashoffset: {{ _circumference }};
-                         --target-offset: {{ _target_offset }};"/>
-        </svg>
-        {# Center content overlay — count-up number driven by JS #}
-        <div class="absolute inset-0 flex flex-col items-center justify-center">
-          <div class="text-xs font-semibold uppercase tracking-wider {{ palette.text }} opacity-70 mb-0.5">
-            {{ t(lang, 'matching_total') }}
+  <!-- THE EIGHT CHECKS -------------------------------------------- -->
+  <section>
+    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{% if lang == 'hi' %}आठ जाँचें, 36 मनके{% else %}Eight checks, 36 beads{% endif %}</h2>
+    <p class="text-[17px] leading-relaxed text-bhagya-ink mt-2">{% if lang == 'hi' %}हर अंक एक मनका है। भरा मनका यानी मिला हुआ अंक।{% else %}Each point is one bead. A filled bead is a point this match has.{% endif %}</p>
+    <h3 class="sr-only">{{ t(lang, 'matching_breakdown') }}</h3>
+    <ul class="mt-6 border-b border-bhagya-line">
+      {% for k in guna.kootas %}
+      <li class="border-t border-bhagya-line py-5 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] gap-x-10 gap-y-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink sm:w-[230px]">{{ k.sanskrit if lang == 'hi' else k.name }}{% if lang != 'hi' %} <span class="text-[17px] text-bhagya-muted" lang="hi">{{ k.sanskrit }}</span>{% endif %}</h3>
+            {# On a phone the beads take the line under the name, so eight beads and the points never meet. #}
+            <div class="order-last basis-full sm:order-none sm:basis-auto"><svg viewBox="0 0 {{ k.max_points * 26 }} 26" width="{{ k.max_points * 26 }}" height="26" class="block" aria-hidden="true">
+              {%- for state in view.beads[k.name] %}{{ bead(13 + 26 * loop.index0, 13, 10.4, state) }}{% endfor -%}
+            </svg></div>
+            <p class="ml-auto text-[18px] text-bhagya-muted whitespace-nowrap tabular-nums"><span class="font-marcellus text-[26px] leading-none text-bhagya-ink">{{ "%.1f"|format(k.awarded) }}</span> {% if lang == 'hi' %}/ {{ k.max_points }}{% else %}of {{ k.max_points }}{% endif %}</p>
           </div>
-          <div class="font-marcellus text-5xl sm:text-6xl {{ palette.text }} tabular-nums leading-none">{{ guna.total_awarded }}</div>
-          <div class="text-xs text-bhagya-muted mt-1">{% if lang == 'hi' %}{{ guna.total_max }} में से{% else %}of {{ guna.total_max }}{% endif %} &middot; {{ guna.percent }}%</div>
+          <p class="text-[17px] leading-relaxed text-bhagya-ink mt-2">{{ match_text(k.note, lang) }}</p>
         </div>
-      </div>
-
-      {# Verdict pill below dial #}
-      <div class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 {{ palette.border }} bg-white {{ palette.text }} font-semibold text-base">
-        <span class="w-2.5 h-2.5 rounded-full {{ palette.dot }}"></span>
-        {{ t(lang, verdict_key) }}
-      </div>
-
-      {# Scale legend #}
-      <div class="mt-4 text-xs text-bhagya-muted tracking-wide">
-        0 &middot; 18 <span class="opacity-60">{% if lang == 'hi' %}अवर{% else %}Avara{% endif %}</span> &middot;
-        24 <span class="opacity-60">{% if lang == 'hi' %}मध्यम{% else %}Madhyam{% endif %}</span> &middot;
-        30 <span class="opacity-60">{% if lang == 'hi' %}उत्तम{% else %}Uttam{% endif %}</span> &middot; 36
-      </div>
-      {# The 18/24/30 bands and their labels are our own reading, not drawn from the texts we hold (#177):
-         the 36-point engine is sourced, the four verdict grades are not — no book
-         we hold states a minimum-guna rule or uses these labels. Disclosure only;
-         the thresholds live in matching.py:_overall_verdict and are not moved here.
-         Do not name a source for the bands. #}
-      <p class="mt-2 max-w-md text-xs text-bhagya-muted leading-relaxed text-center">{{ t(lang, 'matching_bands_note') }}</p>
-      {# The school this page scores by (#177): the North Indian 36-guna Ashtakoota, the
-         choice knowledge/matching.md records ("Do not blend traditions"). Name the system,
-         not a book. #}
-      <p class="mt-2 max-w-md text-xs text-bhagya-muted leading-relaxed text-center">{{ t(lang, 'matching_school_note') }}</p>
-
-    </div>
-
-    <!-- Mangal Dosh strip -->
-    <div class="px-6 sm:px-8 py-4 border-t {{ palette.border }} flex items-start gap-3
-                {% if guna.mangal_dosh_compatible %}bg-emerald-50/30{% else %}bg-rose-50/40{% endif %}">
-      <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0
-                  {% if guna.mangal_dosh_compatible %}bg-emerald-500{% else %}bg-rose-500{% endif %}"></div>
-      <div>
-        <div class="text-xs font-semibold uppercase tracking-wider mb-0.5
-                    {% if guna.mangal_dosh_compatible %}text-emerald-800{% else %}text-bhagya-sindoor{% endif %}">
-          {{ t(lang, 'matching_mangal') }} &middot;
-          {% if guna.mangal_dosh_compatible %}{{ t(lang, 'matching_mangal_compat') }}{% else %}{{ t(lang, 'matching_mangal_incompat') }}{% endif %}
-        </div>
-        <p class="text-sm text-bhagya-ink-soft leading-relaxed">{{ match_text(guna.mangal_dosh_note, lang) }}</p>
-      </div>
-    </div>
-
-    <!-- Bhakoot Dosh strip (#170). Shown only when a dosha is actually present.
-         The parihāras are disclosed here, next to an explicit statement that a
-         cancellation does NOT move the score — the conflation of those two was
-         the defect. Amber, not emerald, even when cancelled: the dosha existed. -->
-    {% if guna.bhakoot_dosha.present %}
-    {% set _bd = guna.bhakoot_dosha %}
-    <div class="px-6 sm:px-8 py-4 border-t {{ palette.border }} flex items-start gap-3
-                {% if _bd.cancelled %}bg-amber-50/40{% else %}bg-rose-50/40{% endif %}">
-      <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0
-                  {% if _bd.cancelled %}bg-amber-500{% else %}bg-rose-500{% endif %}"></div>
-      <div class="min-w-0">
-        <div class="text-xs font-semibold uppercase tracking-wider mb-0.5
-                    {% if _bd.cancelled %}text-amber-800{% else %}text-bhagya-sindoor{% endif %}">
-          {{ t(lang, 'matching_bhakoot') }} &middot; {{ match_text(_bd.name, lang) }} &middot;
-          {% if _bd.cancelled %}{{ t(lang, 'matching_bhakoot_cancelled') }}
-          {% else %}{{ t(lang, 'matching_bhakoot_uncancelled') }}{% endif %}
-        </div>
-        <p class="text-sm text-bhagya-ink-soft leading-relaxed">{{ match_text(_bd.note, lang) }}</p>
-
-        {% if _bd.pariharas %}
-        <div class="mt-2">
-          <div class="text-xs font-medium text-bhagya-muted-2 mb-1">{{ t(lang, 'matching_bhakoot_applies') }}</div>
-          <ul class="text-sm text-bhagya-ink-soft space-y-0.5">
-            {% for p in _bd.pariharas %}
-            <li class="flex gap-2"><span class="text-amber-600 flex-shrink-0">&check;</span><span>{{ match_text(p, lang) }}</span></li>
-            {% endfor %}
-          </ul>
-        </div>
-        {% endif %}
-
-        {% if _bd.unevaluated %}
-        <div class="mt-2">
-          <div class="text-xs font-medium text-bhagya-muted-2 mb-1">{{ t(lang, 'matching_bhakoot_uneval') }}</div>
-          <ul class="text-xs text-bhagya-muted-2 space-y-0.5">
-            {% for u in _bd.unevaluated %}
-            <li class="flex gap-2"><span class="flex-shrink-0">&ndash;</span><span>{{ match_text(u, lang) }}</span></li>
-            {% endfor %}
-          </ul>
-        </div>
-        {% endif %}
-
-        <p class="mt-2 text-xs text-bhagya-muted-2 italic">{{ t(lang, 'matching_bhakoot_nopoints') }}</p>
-        {% if _bd.convention_only %}
-        <p class="mt-1 text-xs text-bhagya-muted-2 italic">{{ t(lang, 'matching_bhakoot_convention') }}</p>
-        {% endif %}
-      </div>
-    </div>
-    {% endif %}
-
-    <!-- Nadi Dosh strip (#170). Nadi is a precondition, not among the Bhakoot
-         parihāras; the tradition also records regional/community exemptions
-         (rendered below as `unevaluated`, never applied). So this reports
-         GRADATION (grave / slight / plain) rather than cancellation, and says
-         outright that nothing here adds points (#397). -->
-    {% if guna.nadi_dosha.present %}
-    {% set _nd = guna.nadi_dosha %}
-    <div class="px-6 sm:px-8 py-4 border-t {{ palette.border }} flex items-start gap-3
-                {% if _nd.grave %}bg-rose-50/50{% else %}bg-amber-50/40{% endif %}">
-      <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0
-                  {% if _nd.grave %}bg-rose-500{% else %}bg-amber-500{% endif %}"></div>
-      <div class="min-w-0">
-        <div class="text-xs font-semibold uppercase tracking-wider mb-0.5
-                    {% if _nd.grave %}text-bhagya-sindoor{% else %}text-amber-800{% endif %}">
-          {{ t(lang, 'matching_nadi') }} &middot; {{ match_text(_nd.nadi, lang) }} &middot;
-          {% if _nd.grave %}{{ t(lang, 'matching_nadi_grave') }}
-          {% elif _nd.alpa %}{{ t(lang, 'matching_nadi_alpa') }}
-          {% else %}{{ t(lang, 'matching_nadi_plain') }}{% endif %}
-        </div>
-        <p class="text-sm text-bhagya-ink-soft leading-relaxed">{{ match_text(_nd.note, lang) }}</p>
-
-        {% if _nd.mitigations %}
-        <div class="mt-2">
-          <div class="text-xs font-medium text-bhagya-muted-2 mb-1">{{ t(lang, 'matching_nadi_mitig') }}</div>
-          <ul class="text-sm text-bhagya-ink-soft space-y-0.5">
-            {% for m in _nd.mitigations %}
-            <li class="flex gap-2"><span class="text-amber-600 flex-shrink-0">&check;</span><span>{{ match_text(m, lang) }}</span></li>
-            {% endfor %}
-          </ul>
-        </div>
-        {% endif %}
-
-        {% if _nd.unevaluated %}
-        <ul class="mt-2 text-xs text-bhagya-muted-2 space-y-0.5">
-          {% for u in _nd.unevaluated %}
-          <li class="flex gap-2"><span class="flex-shrink-0">&ndash;</span><span>{{ match_text(u, lang) }}</span></li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-
-        <p class="mt-2 text-xs text-bhagya-muted-2 italic">{{ t(lang, 'matching_nadi_nocancel') }}</p>
-      </div>
-    </div>
-    {% endif %}
-  </section>
-
-  <!-- CHART PAIR — mini kundlis side by side (Issue #84) ---------- -->
-  {% if groom_chart and bride_chart %}
-  {# Reusable mini-chart macro. Same North Indian diamond layout as the
-     hero /kundli chart, sized down. Border tint distinguishes groom
-     (astro-purple) from bride (rose) — matches the union-visual on the
-     matching form. #}
-  {% macro mini_chart(ch, tint_bg, tint_border, stroke, chart_label='') -%}
-    <div class="{{ tint_bg }} border {{ tint_border }} p-4">
-      <svg viewBox="0 0 400 400" class="w-full block" xmlns="http://www.w3.org/2000/svg"
-           role="img" aria-label="{% if lang == 'hi' %}{{ chart_label or 'जन्म कुंडली' }}: उत्तर भारतीय शैली, लग्न {{ chart_name(ch.lagna_rashi, lang) }}{% else %}{{ chart_label or 'Birth chart' }} — North Indian diamond format, Lagna in {{ ch.lagna_rashi }}{% endif %}">
-        <rect x="2" y="2" width="396" height="396" fill="transparent" stroke="{{ stroke }}" stroke-width="2"/>
-        <line x1="200" y1="2"   x2="398" y2="200" stroke="{{ stroke }}" stroke-width="2"/>
-        <line x1="398" y1="200" x2="200" y2="398" stroke="{{ stroke }}" stroke-width="2"/>
-        <line x1="200" y1="398" x2="2"   y2="200" stroke="{{ stroke }}" stroke-width="2"/>
-        <line x1="2"   y1="200" x2="200" y2="2"   stroke="{{ stroke }}" stroke-width="2"/>
-        <line x1="2"   y1="2"   x2="398" y2="398" stroke="{{ stroke }}" stroke-width="2"/>
-        <line x1="398" y1="2"   x2="2"   y2="398" stroke="{{ stroke }}" stroke-width="2"/>
-        {% from "_diamond_labels.html" import diamond_labels %}
-        {{ diamond_labels(ch, '#a16207', '#1c1917', '#b45309', lang=lang) }}
-      </svg>
-    </div>
-    {# #889: the diamond drops a degree / R in a crowded cell and /matching has no
-       positions table to recover it from, so every planet is listed here in full. #}
-    {% from "_chart_positions.html" import chart_positions %}
-    {{ chart_positions(ch, t(lang, 'matching_positions_label'), lang) }}
-  {%- endmacro %}
-  <section class="bg-white border border-bhagya-line p-6 sm:p-8">
-    {# The old form here was `t(...) if t(...) else 'Both charts'`, which could
-       never reach the fallback: translate() returns the KEY on a miss, and a
-       non-empty key is truthy. The key was in fact missing, so this heading
-       rendered the literal text "matching_charts_heading" to every visitor in
-       both languages. Do not reintroduce that guard anywhere — a missing key
-       is caught by the i18n completeness check, not by a fallback that cannot
-       fire. #}
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-4">{{ t(lang, 'matching_charts_heading') }}</h2>
-    <div class="grid md:grid-cols-2 gap-5">
-      <div>
-        <div class="flex items-baseline justify-between mb-2">
-          <div class="font-marcellus text-bhagya-sindoor">{{ groom.name or t(lang, 'matching_groom') }}</div>
-          <div class="text-xs text-bhagya-muted">{{ chart_name(groom_chart.lagna_rashi, lang) }} {{ t(lang, 'lagna') | lower }}</div>
-        </div>
-        {{ mini_chart(groom_chart, 'bg-bhagya-cream-2', 'border-bhagya-line', '#6b21a8', chart_label=(groom.name or t(lang, 'matching_groom')) + (' की जन्म कुंडली' if lang == 'hi' else ' birth chart')) }}
-      </div>
-      <div>
-        <div class="flex items-baseline justify-between mb-2">
-          <div class="font-marcellus text-rose-800">{{ bride.name or t(lang, 'matching_bride') }}</div>
-          <div class="text-xs text-bhagya-muted">{{ chart_name(bride_chart.lagna_rashi, lang) }} {{ t(lang, 'lagna') | lower }}</div>
-        </div>
-        {{ mini_chart(bride_chart, 'bg-rose-50/30', 'border-rose-100', '#be123c', chart_label=(bride.name or t(lang, 'matching_bride')) + (' की जन्म कुंडली' if lang == 'hi' else ' birth chart')) }}
-      </div>
-    </div>
-  </section>
-  {% endif %}
-
-  <!-- NARRATIVE (LLM-generated compatibility reading) ------------- -->
-  {% if sections %}
-  {% for title, body in sections %}
-  <article class="bg-white border border-bhagya-line p-6 sm:p-8">
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-3">{{ title }}</h2>
-    <p class="leading-relaxed text-bhagya-ink whitespace-pre-wrap text-base">{{ body | linkify_learn(lang) }}</p>
-  </article>
-  {% endfor %}
-  {% endif %}
-
-  <!-- KOOTA BREAKDOWN TABLE --------------------------------------- -->
-  <section class="bg-white border border-bhagya-line p-5 sm:p-6">
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-4">{{ t(lang, 'matching_breakdown') }}</h2>
-    <table class="w-full text-sm">
-      <thead>
-        <tr class="border-b border-bhagya-line text-xs font-semibold uppercase tracking-wider text-bhagya-muted">
-          <th class="text-left py-2">{{ t(lang, 'matching_col_koota') }}</th>
-          <th class="text-right py-2 w-16">{{ t(lang, 'matching_col_max') }}</th>
-          <th class="text-right py-2 w-20">{{ t(lang, 'matching_col_score') }}</th>
-          <th class="text-left py-2 pl-4">{{ t(lang, 'matching_col_note') }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for k in guna.kootas %}
-        {% set pct = (k.awarded / k.max_points * 100) | round(0, "floor") | int %}
-        <tr class="border-b border-bhagya-line-2 last:border-0">
-          <td class="py-3">
-            <div class="font-semibold text-bhagya-ink">{{ k.sanskrit if lang == 'hi' else k.name }}</div>
-            {% if lang != 'hi' %}<div class="text-xs text-bhagya-muted-2">{{ k.sanskrit }}</div>{% endif %}
-            {# 8px proportional bar (#246). GOLD normally, SINDOOR at zero.
-               That colour change is the one detail this screen's issue asks
-               to protect, and it only works paired with the honest-note card
-               below — Bhakoot scoring zero is the single most misread number
-               in Ashtakoota, and a red bar with no explanation beside it is
-               the misreading, not the fix.
-
-               aria-hidden because the score is already in the next cell as
-               text; a screen reader gets the number, not a bar it cannot
-               measure. #}
-            <div class="mt-2 h-2 bg-bhagya-line overflow-hidden" aria-hidden="true">
-              <div class="h-full {% if k.awarded == 0 %}bg-bhagya-sindoor{% else %}bg-bhagya-gold{% endif %}"
-                   style="width: {{ pct }}%"></div>
-            </div>
-          </td>
-          <td class="py-3 text-right text-bhagya-muted tabular-nums">{{ k.max_points }}</td>
-          <td class="py-3 text-right tabular-nums">
-            <span class="font-marcellus text-lg
-                         {% if pct >= 75 %}text-emerald-800{% elif pct >= 33 %}text-bhagya-ink{% else %}text-bhagya-sindoor{% endif %}">
-              {{ "%.1f"|format(k.awarded) }}
-            </span>
-          </td>
-          <td class="py-3 pl-4 text-bhagya-ink-soft leading-relaxed">{{ match_text(k.note, lang) }}</td>
-        </tr>
-        {% endfor %}
-        <tr class="border-t-2 border-bhagya-border font-semibold">
-          <td class="py-3 text-bhagya-ink">{{ t(lang, 'matching_total') }}</td>
-          <td class="py-3 text-right text-bhagya-muted tabular-nums">{{ guna.total_max }}</td>
-          <td class="py-3 text-right">
-            <span class="font-marcellus text-xl {{ palette.text }} tabular-nums">{{ "%.1f"|format(guna.total_awarded) }}</span>
-          </td>
-          <td class="py-3 pl-4 text-bhagya-muted">{{ t(lang, verdict_key) }}</td>
-        </tr>
+        <p class="border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] leading-relaxed text-bhagya-muted self-start">{{ view.checks[k.name][lang if lang == 'hi' else 'en'] }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="mt-4 flex items-baseline justify-between gap-4 text-[18px] font-semibold text-bhagya-ink">
+      <span>{{ t(lang, 'matching_total') }}</span>
+      <span class="tabular-nums"><span class="font-marcellus text-[28px]">{{ "%.1f"|format(guna.total_awarded) }}</span> {% if lang == 'hi' %}/ {{ guna.total_max }}{% else %}of {{ guna.total_max }}{% endif %}</span>
+    </p>
         {# #170. This used to announce that a dosha cancellation had ADDED points
            to the total. It no longer can: cancelling a dosha and awarding a koota
            its points are two different operations, and we now perform only the
@@ -340,8 +108,7 @@
            calculator that restores points will see a lower number here, and that
            difference is a choice about method, not a disagreement about the chart. #}
         {% if guna.bhakoot_dosha.present or guna.nadi_dosha.present %}
-        <tr>
-          <td colspan="4" class="pt-3 text-xs text-bhagya-muted leading-relaxed">
+    <p class="mt-3 max-w-4xl text-[17px] text-bhagya-muted leading-relaxed">
             {% if lang == 'hi' %}
             <strong>यह योग कैसे बना:</strong> ऊपर का {{ "%.1f"|format(guna.total_awarded) }} केवल अंकों की तालिका का जोड़ है।
             {% if guna.bhakoot_dosha.cancelled and guna.bhakoot_dosha.convention_only %}
@@ -368,40 +135,196 @@
             will show a higher figure than this; the difference is a choice about method,
             not a disagreement about the charts.
             {% endif %}
-          </td>
-        </tr>
+    </p>
         {% endif %}
-      </tbody>
-    </table>
   </section>
 
-  {# Kuta caveat — Ashtakoot alone can score max compatibility while
-     missing individual chart afflictions. Practicing astrologers flag
-     this as the #1 misuse of guna milan by algorithmic tools. Panel
-     placed AFTER the score (so the score is seen first) but BEFORE
-     the Ask CTA (so a user with concerns has an immediate follow-up
-     path). Amber-toned to signal "read this" without being alarming. #}
-  <aside class="border-2 border-amber-300 bg-amber-50/60 p-5 sm:p-6">
-    <div class="flex items-start gap-3">
-      <div class="shrink-0 w-10 h-10 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center">
-        <svg class="w-5 h-5 text-amber-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.732 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
-        </svg>
+  <!-- WHAT THE TOTAL MEANS --------------------------------------- -->
+  <section>
+    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{% if lang == 'hi' %}36 में से {{ "%.1f"|format(guna.total_awarded) }} का मतलब{% else %}What {{ "%.1f"|format(guna.total_awarded) }} of 36 means{% endif %}</h2>
+    {# Turmeric marks the band this total falls in, and the words under it say so as well. #}
+    <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center text-[17px] text-bhagya-ink">
+      {% for verdict, points, english, hindi in [
+        ('Not recommended', ('18 से कम' if lang == 'hi' else 'Below 18'), 'Below our line', 'हमारी सीमा से कम'),
+        ('Avara', ('18 से 23.5' if lang == 'hi' else '18 to 23.5'), 'Avara', 'अवर'),
+        ('Madhyam', ('24 से 29.5' if lang == 'hi' else '24 to 29.5'), 'Madhyam', 'मध्यम'),
+        ('Uttam', ('30 से ऊपर' if lang == 'hi' else '30 and over'), 'Uttam', 'उत्तम')] %}
+      {%- set _on = guna.overall_verdict == verdict %}
+      <div class="border px-3 py-4 {% if _on %}bg-bhagya-saffron border-bhagya-saffron font-semibold" data-band-on{% else %}bg-white border-bhagya-border"{% endif %}>
+        <span class="block font-marcellus text-[21px] leading-tight">{{ points }}</span>
+        <span class="block">{{ hindi if lang == 'hi' else english }}</span>
+        {%- if _on %}
+        <span class="block font-normal">{% if lang == 'hi' %}यह मेल यहाँ है{% else %}This match is here{% endif %}</span>
+        {%- endif %}
       </div>
-      <div class="flex-1">
-        <h3 class="font-marcellus text-lg sm:text-xl text-amber-900 mb-2">
-          {{ t(lang, 'matching_caveat_heading') }}
-        </h3>
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed mb-2">
-          {{ t(lang, 'matching_caveat_body_1') }}
-        </p>
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed mb-2">
-          {{ t(lang, 'matching_caveat_body_2') }}
-        </p>
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
-          {{ t(lang, 'matching_caveat_body_3') }}
-        </p>
+      {%- endfor %}
+    </div>
+    {#- The 18/24/30 bands and their labels are our own reading, not drawn from the texts we hold (#177): the 36-point engine is
+       sourced, the four verdict grades are not. Disclosure only; the thresholds live in matching.py:_overall_verdict. Do not name
+       a source for the bands. -#}
+    <div class="mt-5 border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] leading-relaxed text-bhagya-muted max-w-4xl space-y-2"><p>{{ t(lang, 'matching_bands_note') }}</p>
+      {# The school this page scores by (#177): the North Indian 36-guna Ashtakoota, the choice knowledge/matching.md records
+         ("Do not blend traditions"). Name the system, not a book. #}
+      <p>{{ t(lang, 'matching_school_note') }}</p>
+    </div>
+  </section>
+
+  <!-- THE DOSHAS -------------------------------------------------- -->
+  <section>
+    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{% if lang == 'hi' %}दोष, एक-एक करके{% else %}The doshas, one by one{% endif %}</h2>
+    {% macro dosha_head(title, word, good) %}
+      <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ title }}</h3>
+        <span class="inline-block px-3 py-1 rounded text-base font-semibold {% if good %}bg-emerald-100 text-emerald-800{% else %}bg-amber-50 text-amber-800{% endif %}">{{ word }}</span>
       </div>
+    {% endmacro %}
+    <div class="mt-5 border-b border-bhagya-line">
+
+    <div class="border-t border-bhagya-line py-5">
+      {{ dosha_head(t(lang, 'matching_mangal'), t(lang, 'matching_mangal_compat') if guna.mangal_dosh_compatible else t(lang, 'matching_mangal_incompat'), guna.mangal_dosh_compatible) }}
+      <p class="text-[17px] leading-relaxed text-bhagya-ink mt-2 max-w-4xl">{{ match_text(guna.mangal_dosh_note, lang) }}</p>
+    </div>
+
+    {# Bhakoot (#170): shown only when present. The cancellations stand next to a plain statement that they do NOT move the
+       score. Amber, not emerald, even when cancelled: the dosha existed. #}
+    {% if guna.bhakoot_dosha.present %}
+    {% set _bd = guna.bhakoot_dosha %}
+    <div class="border-t border-bhagya-line py-5">
+      {{ dosha_head(t(lang, 'matching_bhakoot') ~ ' · ' ~ match_text(_bd.name, lang), t(lang, 'matching_bhakoot_cancelled') if _bd.cancelled else t(lang, 'matching_bhakoot_uncancelled'), false) }}
+      <div class="max-w-4xl text-[17px] leading-relaxed text-bhagya-ink mt-2 space-y-3">
+        <p>{{ match_text(_bd.note, lang) }}</p>
+        {% if _bd.pariharas %}
+        <div>
+          <p class="font-semibold">{{ t(lang, 'matching_bhakoot_applies') }}</p>
+          <ul>
+            {% for p in _bd.pariharas %}
+            <li class="flex gap-2"><span class="flex-shrink-0" aria-hidden="true">&check;</span><span>{{ match_text(p, lang) }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        {% if _bd.unevaluated %}
+        <div class="text-bhagya-muted">
+          <p class="font-semibold">{{ t(lang, 'matching_bhakoot_uneval') }}</p>
+          <ul>
+            {% for u in _bd.unevaluated %}
+            <li class="flex gap-2"><span class="flex-shrink-0" aria-hidden="true">&ndash;</span><span>{{ match_text(u, lang) }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        <p class="text-bhagya-muted">{{ t(lang, 'matching_bhakoot_nopoints') }}</p>
+        {% if _bd.convention_only %}
+        <p class="text-bhagya-muted">{{ t(lang, 'matching_bhakoot_convention') }}</p>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# Nadi (#170, #397): a precondition, not among the Bhakoot cancellations. The tradition also records regional and community
+       exemptions, printed as `unevaluated` and never applied. So this reports how heavy it is and says outright that nothing
+       here adds points. #}
+    {% if guna.nadi_dosha.present %}
+    {% set _nd = guna.nadi_dosha %}
+    <div class="border-t border-bhagya-line py-5">
+      {{ dosha_head(t(lang, 'matching_nadi') ~ ' · ' ~ match_text(_nd.nadi, lang), t(lang, 'matching_nadi_grave') if _nd.grave else t(lang, 'matching_nadi_alpa') if _nd.alpa else t(lang, 'matching_nadi_plain'), false) }}
+      <div class="max-w-4xl text-[17px] leading-relaxed text-bhagya-ink mt-2 space-y-3">
+        <p>{{ match_text(_nd.note, lang) }}</p>
+        {% if _nd.mitigations %}
+        <div>
+          <p class="font-semibold">{{ t(lang, 'matching_nadi_mitig') }}</p>
+          <ul>
+            {% for m in _nd.mitigations %}
+            <li class="flex gap-2"><span class="flex-shrink-0" aria-hidden="true">&check;</span><span>{{ match_text(m, lang) }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        {% if _nd.unevaluated %}
+        <ul class="text-bhagya-muted">
+          {% for u in _nd.unevaluated %}
+          <li class="flex gap-2"><span class="flex-shrink-0" aria-hidden="true">&ndash;</span><span>{{ match_text(u, lang) }}</span></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <p class="text-bhagya-muted">{{ t(lang, 'matching_nadi_nocancel') }}</p>
+      </div>
+    </div>
+    {% endif %}
+    </div>
+  </section>
+
+  <!-- NARRATIVE (LLM-generated compatibility reading) ------------- -->
+  {% if sections %}
+  <div class="space-y-8 max-w-4xl">
+  {% for title, body in sections %}
+  <article>
+    <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-3">{{ title }}</h2>
+    <p class="text-[18px] leading-[1.75] text-bhagya-ink whitespace-pre-wrap">{{ body | linkify_learn(lang) }}</p>
+  </article>
+  {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- CHART PAIR — mini kundlis side by side (Issue #84) ---------- -->
+  {% if groom_chart and bride_chart %}
+  {# One chart, the drawing /kundli uses, with every planet's place written under it. #}
+  {% macro mini_chart(ch, chart_label='') -%}
+    <div class="bg-white">
+      <svg viewBox="0 0 400 400" class="w-full block" xmlns="http://www.w3.org/2000/svg"
+           role="img" aria-label="{% if lang == 'hi' %}{{ chart_label or 'जन्म कुंडली' }}: उत्तर भारतीय शैली, लग्न {{ chart_name(ch.lagna_rashi, lang) }}{% else %}{{ chart_label or 'Birth chart' }} — North Indian diamond format, Lagna in {{ ch.lagna_rashi }}{% endif %}">
+        <rect x="2" y="2" width="396" height="396" fill="transparent" stroke="#2A3BB0" stroke-width="1.6"/>
+        <line x1="200" y1="2"   x2="398" y2="200" stroke="#2A3BB0" stroke-width="1.6"/>
+        <line x1="398" y1="200" x2="200" y2="398" stroke="#2A3BB0" stroke-width="1.6"/>
+        <line x1="200" y1="398" x2="2"   y2="200" stroke="#2A3BB0" stroke-width="1.6"/>
+        <line x1="2"   y1="200" x2="200" y2="2"   stroke="#2A3BB0" stroke-width="1.6"/>
+        <line x1="2"   y1="2"   x2="398" y2="398" stroke="#2A3BB0" stroke-width="1.6"/>
+        <line x1="398" y1="2"   x2="2"   y2="398" stroke="#2A3BB0" stroke-width="1.6"/>
+        {% from "_diamond_labels.html" import diamond_labels %}
+        {{ diamond_labels(ch, '#525A80', '#151A3B', '#92400e', lang=lang) }}
+      </svg>
+    </div>
+    {# #889: the diamond drops a degree / R in a crowded cell and /matching has no
+       positions table to recover it from, so every planet is listed here in full. #}
+    {% from "_chart_positions.html" import chart_positions %}
+    {{ chart_positions(ch, t(lang, 'matching_positions_label'), lang) }}
+  {%- endmacro %}
+  <section>
+    {# The old form here was `t(...) if t(...) else 'Both charts'`, which could
+       never reach the fallback: translate() returns the KEY on a miss, and a
+       non-empty key is truthy. The key was in fact missing, so this heading
+       rendered the literal text "matching_charts_heading" to every visitor in
+       both languages. Do not reintroduce that guard anywhere — a missing key
+       is caught by the i18n completeness check, not by a fallback that cannot
+       fire. #}
+    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-5">{{ t(lang, 'matching_charts_heading') }}</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div>
+        <div class="flex items-baseline justify-between mb-2">
+          <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ groom.name or t(lang, 'matching_groom') }}</div>
+          <div class="text-base text-bhagya-muted">{{ chart_name(groom_chart.lagna_rashi, lang) }} {{ t(lang, 'lagna') | lower }}</div>
+        </div>
+        {{ mini_chart(groom_chart, chart_label=(groom.name or t(lang, 'matching_groom')) + (' की जन्म कुंडली' if lang == 'hi' else ' birth chart')) }}
+      </div>
+      <div>
+        <div class="flex items-baseline justify-between mb-2">
+          <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ bride.name or t(lang, 'matching_bride') }}</div>
+          <div class="text-base text-bhagya-muted">{{ chart_name(bride_chart.lagna_rashi, lang) }} {{ t(lang, 'lagna') | lower }}</div>
+        </div>
+        {{ mini_chart(bride_chart, chart_label=(bride.name or t(lang, 'matching_bride')) + (' की जन्म कुंडली' if lang == 'hi' else ' birth chart')) }}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {# Kuta caveat: Ashtakoot alone can score the maximum while missing what is in each chart. Practising astrologers name this as the
+     first misuse of guna milan by calculators. After the score, so the score is seen first, and before the Ask card. #}
+  <aside class="border-t border-bhagya-line pt-8 max-w-4xl">
+    <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink">{{ t(lang, 'matching_caveat_heading') }}</h2>
+    <div class="mt-3 space-y-3 text-[17px] leading-relaxed text-bhagya-ink">
+      <p>{{ t(lang, 'matching_caveat_body_1') }}</p>
+      <p>{{ t(lang, 'matching_caveat_body_2') }}</p>
+      <p>{{ t(lang, 'matching_caveat_body_3') }}</p>
     </div>
   </aside>
 
@@ -415,36 +338,13 @@
   {% endwith %}
 
   <div class="text-center no-print">
-    <a href="/matching" class="inline-flex items-center gap-1 text-bhagya-sindoor hover:text-bhagya-sindoor font-semibold text-sm">
+    <a href="/matching" class="inline-flex items-center gap-1 min-h-[44px] text-bhagya-sindoor hover:text-bhagya-sindoor font-semibold text-[17px]">
       <span aria-hidden="true">&larr;</span> {{ t(lang, 'matching_back') }}
     </a>
   </div>
 
+</div>
 </main>
-
-{# ─── Score-dial animation (Issue #83) ────────────────────────────
-   Dial arc reveal via CSS keyframe (uses inline --target-offset CSS var
-   set by the Jinja template above), honouring prefers-reduced-motion.
-   The number COUNT-UP that used to sit here is gone — the redesign
-   handoff's motion section names "number count-ups" in its explicitly-avoided
-   list. Do not reinstate it. #}
-<style>
-  @keyframes scoreDialFill {
-    to { stroke-dashoffset: var(--target-offset); }
-  }
-  .score-dial-fg {
-    animation: scoreDialFill 1.4s ease-out forwards;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .score-dial-fg { animation: none; stroke-dashoffset: var(--target-offset); }
-  }
-</style>
-{# The guna total used to count up from 0.0 over 1.4s in JS. Removed: the
-   handoff's motion section lists what it "explicitly avoided", and "number
-   count-ups" is on that list by name, beside parallax and rotating zodiac
-   wheels. The dial arc still fills (that IS specified) — only the numeral is
-   static now, which is also the honest presentation: a compatibility score is
-   a computed result, not a slot machine coming to rest on one. #}
 
 {# #1217: declared, fired once by analytics.js. This template renders a result only from the POST that computed it -- no GET shows a stored one -- so a render with a result is a completion. #}
 {% from "_analytics_event.html" import analytics_event %}

@@ -14,7 +14,7 @@
 <style>#main-content .font-marcellus { line-height: 1.3; }</style>
 {% endif %}
 
-<main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 pt-2 pb-8 sm:py-8 space-y-2 sm:space-y-6">
+<main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 pt-2 pb-8 sm:py-8 space-y-2 sm:space-y-6">
 
   <header>
     <h1 class="font-marcellus text-[24px] sm:text-4xl leading-tight text-bhagya-ink sm:mb-2">{{ t(lang, 'matching_title') }}</h1>
@@ -104,10 +104,10 @@
          the midpoint of the two-column grid. `animate-breathe` reuses the
          Tailwind keyframe already defined in base.html for the Om logo. #}
       <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-                  w-12 h-12 rounded-full bg-white border-2 border-amber-400
+                  w-12 h-12 rounded-full bg-white border-2 border-bhagya-saffron
                   items-center justify-center pointer-events-none z-10"
            style="animation: breathe 3s ease-in-out infinite">
-        <svg class="w-6 h-6 text-rose-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-6 h-6 text-bhagya-sindoor" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
       </div>
@@ -163,20 +163,20 @@
   {# SEO content — indexable explainer for Googlebot + users who scroll
      past the form. Card-styled to match the site design (Tailwind
      Typography plugin is not loaded, so we don't use `prose`). #}
-  <section class="mt-10 space-y-8">
+  <section class="pt-10 sm:pt-14 space-y-10">
     <div>
-      <h2 class="font-marcellus text-2xl text-bhagya-ink mb-3">What is Ashtakoot Guna Milan?</h2>
-      <div class="bg-white border border-bhagya-line p-5 sm:p-6">
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+      <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-4">What is Ashtakoot Guna Milan?</h2>
+      <div class="max-w-3xl">
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">
           <strong>Ashtakoot Guna Milan</strong> ("eight-fold merit matching") is the classical Vedic system for scoring the compatibility of two natal charts for marriage. Total possible: <strong>36 points</strong>, distributed across eight <em>kootas</em> (compatibility axes). A score of around <strong>18/36</strong> is the commonly used "acceptable" floor; 24+/36 is widely read as strong; 30+/36 is rare and excellent. Those cut-offs are a rule of thumb &mdash; Bhagya's own reading of the total, not drawn from the classical texts we hold. But the raw score alone is only half the picture &mdash; Bhakoot dosha, Nadi dosha, and Manglik status can override or be cancelled by other placements, and a good astrologer weighs the felt-life implications of each koota separately rather than just checking the total.
         </p>
       </div>
     </div>
 
     <div>
-      <h3 class="font-marcellus text-xl text-bhagya-ink mb-3">The 8 kootas</h3>
-      <div class="bg-white border border-bhagya-line p-5 sm:p-6">
-        <p class="mb-4 text-sm text-bhagya-ink-soft leading-relaxed bg-amber-50/60 border border-amber-200 rounded px-4 py-3">
+      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">The 8 kootas</h3>
+      <div class="max-w-3xl">
+        <p class="mb-5 border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] text-bhagya-muted leading-relaxed">
           <strong>Which chart goes in which side matters.</strong> Two of the eight kootas
           &mdash; Varna and Gana &mdash; are scored <em>directionally</em> in the classical
           tradition: the same two charts can score differently depending on which partner
@@ -185,7 +185,7 @@
           them changes the result, because the tradition gives the two directions
           different verdicts.
         </p>
-        <ul class="space-y-2.5 text-sm sm:text-base text-bhagya-ink leading-relaxed">
+        <ul class="space-y-2.5 text-[17px] text-bhagya-ink leading-relaxed">
           <li>&bull; <strong>Varna (1 point)</strong> &mdash; spiritual temperament comparison based on Moon-sign class (Brahmin/Kshatriya/Vaishya/Shudra). Bride's Varna should not exceed groom's.</li>
           <li>&bull; <strong>Vashya (2 points)</strong> &mdash; mutual attraction based on Moon-sign category (human/quadruped/aquatic/etc). Certain pairings hold natural sway over others.</li>
           <li>&bull; <strong>Tara (3 points)</strong> &mdash; nakshatra-star compatibility. Bhagya's tool credits position 8 (Ati-Mitra) as favourable per BPHS &mdash; most free tools mark it neutral, dropping a real classical positive.</li>
@@ -199,47 +199,47 @@
     </div>
 
     <div>
-      <h3 class="font-marcellus text-xl text-bhagya-ink mb-3">Manglik matching &mdash; beyond the checkbox</h3>
-      <div class="bg-white border border-bhagya-line p-5 sm:p-6">
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Manglik matching &mdash; beyond the checkbox</h3>
+      <div class="max-w-3xl">
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">
           Manglik (Mangal) Dosh is the classical concern about Mars-placement causing marital friction. Bhagya's matching goes beyond "Mars in the 2nd/4th/7th/8th/12th house from Lagna" (the sources we work from list those five and treat the 1st as an optional addition, which Bhagya counts). We also check Mars from the Moon and Mars from Venus (the three-axis rule), and apply the cancellations it implements &mdash; Mars in own or exalted sign; Jupiter aspecting Mars or the 7th house; and a few others. Where both partners are Manglik, the antidote list we work from says the dosha is cancelled and names no severity condition; Bhagya cancels it only when the two are of comparable severity, which is Bhagya's own condition, not a classical one. Read the full <a href="/learn/manglik-dosh/" class="text-bhagya-sindoor hover:underline">Manglik Dosh explainer</a> for the classical logic.
         </p>
       </div>
     </div>
 
     <div>
-      <h3 class="font-marcellus text-xl text-bhagya-ink mb-3">Beyond Ashtakoot &mdash; what matching does NOT check</h3>
-      <div class="bg-white border border-bhagya-line p-5 sm:p-6 space-y-3">
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Beyond Ashtakoot &mdash; what matching does NOT check</h3>
+      <div class="space-y-4 max-w-3xl">
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">
           A good astrologer doesn't stop at Guna Milan. A fuller reading also considers:
         </p>
-        <ul class="space-y-2 text-sm sm:text-base text-bhagya-ink leading-relaxed">
+        <ul class="space-y-2 text-[17px] text-bhagya-ink leading-relaxed">
           <li>&bull; 7th house of each chart (marriage house), its lord, and any planets there.</li>
           <li>&bull; Venus (Shukra) in both charts &mdash; natural karaka of love and marriage.</li>
           <li>&bull; Dashas active around any proposed marriage date &mdash; Venus/Jupiter Dashas favour marriage; Rahu/Ketu can bring unusual partnerships.</li>
           <li>&bull; Sade Sati and Ashtama Shani transits &mdash; Saturn's 7.5-year phases can strain any relationship.</li>
           <li>&bull; Bhava Bala (house strength) via Ashtakvarga &mdash; quantifies which houses can carry their significations.</li>
         </ul>
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">
           This is why we cross-link to <a href="/manglik-check" class="text-bhagya-sindoor hover:underline">Manglik Check</a> and <a href="/sade-sati-check" class="text-bhagya-sindoor hover:underline">Sade Sati Check</a> from the results page. Ashtakoot is the fast screening tool; a full compatibility review requires all these layers.
         </p>
       </div>
     </div>
 
     <div>
-      <h3 class="font-marcellus text-xl text-bhagya-ink mb-3">Related reading</h3>
-      <div class="grid sm:grid-cols-2 gap-3">
-      <a href="/learn/kundali-matching-ashtakoot-guna-milan/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Full Ashtakoot Guna Milan article</div>
+      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Related reading</h3>
+      <div class="grid sm:grid-cols-2 gap-x-8 max-w-3xl border-b border-bhagya-line">
+      <a href="/learn/kundali-matching-ashtakoot-guna-milan/" class="flex items-center min-h-[52px] py-3 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Full Ashtakoot Guna Milan article</div>
       </a>
-      <a href="/learn/manglik-dosh/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Manglik Dosh explainer</div>
+      <a href="/learn/manglik-dosh/" class="flex items-center min-h-[52px] py-3 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Manglik Dosh explainer</div>
       </a>
-      <a href="/learn/marriage-timing-kundli/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Marriage timing in your Kundli</div>
+      <a href="/learn/marriage-timing-kundli/" class="flex items-center min-h-[52px] py-3 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Marriage timing in your Kundli</div>
       </a>
-      <a href="/learn/marriage-delayed/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Delayed marriage &mdash; classical yogas</div>
+      <a href="/learn/marriage-delayed/" class="flex items-center min-h-[52px] py-3 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Delayed marriage &mdash; classical yogas</div>
       </a>
       </div>
     </div>

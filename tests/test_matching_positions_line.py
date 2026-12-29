@@ -116,7 +116,7 @@ def test_the_line_is_never_below_the_12px_floor():
     m = re.search(r'<p class="([^"]*)" data-chart-positions>', src)
     assert m, "the positions line lost its marker"
     classes = m.group(1).split()
-    assert "text-xs" in classes and not {"text-[10px]", "text-[11px]", "text-2xs"} & set(classes)
+    assert {"text-xs", "text-sm", "text-base"} & set(classes) and not {"text-[10px]", "text-[11px]", "text-2xs"} & set(classes)
     assert "text-bhagya-muted" in classes, "the colour the caption above the chart already uses on white"
 
 

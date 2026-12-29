@@ -33,11 +33,11 @@
     </div>
     <div class="flex-1 min-w-0">
       <div class="flex items-center gap-2 mb-1 flex-wrap">
-        <span class="text-xs uppercase tracking-[0.14em] font-bold text-bhagya-sindoor bg-bhagya-cream border border-bhagya-border px-2 py-0.5 rounded-full">
+        <span class="text-base font-semibold text-bhagya-sindoor">
           {{ t(lang, 'ask_cta_free') }}
         </span>
         {% if _remaining and _remaining < 3 %}
-        <span class="text-xs text-bhagya-muted">
+        <span class="text-base text-bhagya-muted">
           {{ t(lang, 'ask_cta_remaining_one') if _remaining == 1 else t(lang, 'ask_cta_remaining', n=_remaining) }}
         </span>
         {% endif %}
@@ -49,20 +49,20 @@
          also let the body promise answers "from your actual chart" on a page
          about a pair. Both are wrong in the one context where the difference
          matters most, so that context gets its own strings. #}
-      <h3 class="font-marcellus text-lg sm:text-xl text-bhagya-ink mb-1">
+      <h3 class="font-marcellus text-[23px] sm:text-[27px] leading-tight text-bhagya-ink mb-2">
         {% if not has_saved_chart %}{{ t(lang, 'ask_cta_head_no_chart') }}
         {% elif _ctx == 'matching' and seeker_role == 'other' %}{{ t(lang, 'ask_cta_head_matching_third') }}
         {% elif _ctx == 'matching' %}{{ t(lang, 'ask_cta_head_matching') }}
         {% else %}{{ t(lang, 'ask_cta_head_saved', hint=_hint) }}{% endif %}
       </h3>
-      <p class="text-sm text-bhagya-ink-soft leading-relaxed mb-3">
+      <p class="text-[17px] text-bhagya-ink leading-relaxed mb-4 max-w-3xl">
         {% if not has_saved_chart %}{{ t(lang, 'ask_cta_body_no_chart') }}
         {% elif _ctx == 'matching' and seeker_role == 'other' %}{{ t(lang, 'ask_cta_body_matching_third') }}
         {% elif _ctx == 'matching' %}{{ t(lang, 'ask_cta_body_matching') }}
         {% else %}{{ t(lang, 'ask_cta_body_saved') }}{% endif %}
       </p>
       <a href="{% if has_saved_chart %}/ask{% if _ctx %}?ctx={{ _ctx }}{% endif %}{% else %}/{% endif %}"
-         class="inline-flex items-center gap-1.5 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-semibold px-4 py-2 rounded transition-colors">
+         class="inline-flex items-center gap-1.5 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-[17px] font-semibold min-h-[48px] px-6 py-2 rounded transition-colors">
         {{ t(lang, 'ask_cta_button_saved') if has_saved_chart else t(lang, 'ask_cta_button_no_chart') }}
       </a>
     </div>

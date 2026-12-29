@@ -14,11 +14,10 @@
    first letters). `label` and `lang` are passed in because an imported macro does
    not see the page's own variables.
 
-   `text-xs` (12px) is the floor, `text-bhagya-muted` is the colour the caption
-   above the chart already uses on this white section. #}
+   `text-bhagya-muted` is the colour the caption above the chart already uses. #}
 {% macro chart_positions(ch, label, lang='en') -%}
   {% set ns = namespace(first=true) %}
-  <p class="mt-2 text-xs text-bhagya-muted leading-relaxed" data-chart-positions>
+  <p class="mt-3 text-base text-bhagya-muted leading-relaxed" data-chart-positions>
     <span class="text-bhagya-ink">{{ label }}:</span>
     {%- for cell in ch.diamond_chart() %}{% for p in cell.planets %}
     {%- if not ns.first %} &middot; {% else %} {% endif %}

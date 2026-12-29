@@ -426,7 +426,8 @@ async def ask_submit(
                 "current_question": question,
                 "current_category": category,
                 "answer": None,
-                "error": "Please write a question of at least a few words.",
+                "error": ("कम से कम कुछ शब्दों का प्रश्न लिखिए।" if lang == "hi"
+                          else "Please write a question of at least a few words."),
                 "error_kind": "validation",
                 "remaining_today": _ask_quota_remaining(request),
                 **_err_extra,
@@ -440,7 +441,8 @@ async def ask_submit(
                 "lang": lang, "active_chart": saved,
                 "current_question": question[:600], "current_category": category,
                 "answer": None,
-                "error": "Question is too long (max 600 characters).",
+                "error": ("प्रश्न बहुत लंबा है (अधिकतम 600 अक्षर)।" if lang == "hi"
+                          else "Question is too long (max 600 characters)."),
                 "error_kind": "validation",
                 "remaining_today": _ask_quota_remaining(request),
                 **_err_extra,
@@ -456,7 +458,8 @@ async def ask_submit(
                 "lang": lang, "active_chart": saved,
                 "current_question": question, "current_category": category,
                 "answer": None,
-                "error": "You've used today's question quota. Come back tomorrow.",
+                "error": ("आज के मुफ्त प्रश्न पूरे हो गए। कल फिर आइए।" if lang == "hi"
+                          else "You've used today's question quota. Come back tomorrow."),
                 "error_kind": "quota",
                 "remaining_today": 0,
                 **_err_extra,

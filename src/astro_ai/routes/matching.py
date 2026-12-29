@@ -22,7 +22,7 @@ import time
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse
 
-from astro_ai import cache, events, notify
+from astro_ai import cache, events, match_view, notify
 from astro_ai import providers as llm_providers
 from astro_ai.identity import identity_key, short_key
 from astro_ai.chart import ChartError, compute_chart
@@ -248,6 +248,7 @@ async def matching_result(
             },
             "groom_chart": groom_chart,
             "bride_chart": bride_chart,
+            "view": match_view.page(guna, groom_chart, bride_chart),
             # The CTA card must know whether the person running this match is
             # IN it. A parent matching two children was told "Ask 3 free
             # questions about YOUR match today … using both birth charts" —
