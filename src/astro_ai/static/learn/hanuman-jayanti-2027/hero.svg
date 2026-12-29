@@ -5,28 +5,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Hanuman Jayanti 2027 — a full moon over a doorway">
   <defs>
     <radialGradient id="aura-hj27" cx="0.5" cy="0.5" r="0.7">
-      <stop offset="0%" stop-color="#FAF6EF" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="#F1E7D8" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#FAF6EF" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#F3F5FC" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#D8DDEE" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#F3F5FC" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="night-hj27" cx="0.5" cy="0.6" r="0.65">
-      <stop offset="0%" stop-color="#2a2038"/>
-      <stop offset="100%" stop-color="#140F1C"/>
+      <stop offset="0%" stop-color="#151A3B"/>
+      <stop offset="100%" stop-color="#151A3B"/>
     </radialGradient>
     <radialGradient id="moonglow-hj27" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#F1E7D8" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#F1E7D8" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#D8DDEE" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#D8DDEE" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="moon-hj27" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FAF6EF"/>
-      <stop offset="100%" stop-color="#E7D7B8"/>
+      <stop offset="0%" stop-color="#F3F5FC"/>
+      <stop offset="100%" stop-color="#AEB7DA"/>
     </linearGradient>
   </defs>
 
   <circle cx="160" cy="160" r="150" fill="url(#aura-hj27)"/>
 
   <!-- Outer dots -->
-  <g fill="#9E2B25" opacity="0.4">
+  <g fill="#2A3BB0" opacity="0.4">
     <circle cx="45"  cy="55"  r="1.5"/>
     <circle cx="275" cy="70"  r="2"/>
     <circle cx="55"  cy="260" r="1.5"/>
@@ -36,25 +36,25 @@
   </g>
 
   <!-- Dashed ring -->
-  <circle cx="160" cy="160" r="118" fill="none" stroke="#9E2B25" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
+  <circle cx="160" cy="160" r="118" fill="none" stroke="#2A3BB0" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
 
   <!-- Night disc -->
   <circle cx="160" cy="160" r="104" fill="url(#night-hj27)"/>
-  <circle cx="160" cy="160" r="104" fill="none" stroke="#C8A44D" stroke-width="2" opacity="0.8"/>
+  <circle cx="160" cy="160" r="104" fill="none" stroke="#C99A3E" stroke-width="2" opacity="0.8"/>
 
   <!-- Full moon with a soft halo, seen through the arch -->
   <circle cx="160" cy="132" r="56" fill="url(#moonglow-hj27)"/>
   <circle cx="160" cy="132" r="32" fill="url(#moon-hj27)"/>
 
   <!-- Doorway: two posts and a round arch -->
-  <g stroke="#F1E7D8" stroke-width="5" stroke-linecap="round" opacity="0.9" fill="none">
+  <g stroke="#D8DDEE" stroke-width="5" stroke-linecap="round" opacity="0.9" fill="none">
     <line x1="112" y1="234" x2="112" y2="140"/>
     <line x1="208" y1="234" x2="208" y2="140"/>
     <path d="M112 140 A48 48 0 0 1 208 140"/>
   </g>
-  <line x1="98" y1="234" x2="222" y2="234" stroke="#C8A44D" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  <line x1="98" y1="234" x2="222" y2="234" stroke="#C99A3E" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
 
   <!-- A small lamp on the threshold -->
-  <path d="M150 234 C 150 228 155 225 160 225 C 165 225 170 228 170 234 Z" fill="#C8A44D"/>
-  <path d="M160 224 C 157 220 158 216 160 213 C 162 216 163 220 160 224 Z" fill="#E4913C"/>
+  <path d="M150 234 C 150 228 155 225 160 225 C 165 225 170 228 170 234 Z" fill="#C99A3E"/>
+  <path d="M160 224 C 157 220 158 216 160 213 C 162 216 163 220 160 224 Z" fill="#F6BE2C"/>
 </svg>

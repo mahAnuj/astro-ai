@@ -1309,7 +1309,7 @@ def test_kc_the_hero_is_two_gold_ticks_and_one_short_dark_bar_lying_across_only_
         assert not re.search(rf"\b{word}\b", visible), word
     # Palette: only the three brand colours.
     colours = {c.upper() for c in re.findall(r"#[0-9a-fA-F]{6}\b", visible)}
-    assert colours == {"#C8A44D", "#140F1C", "#FAF6EF"}, colours
+    assert colours == {"#C99A3E", "#151A3B", "#F3F5FC"}, colours
     # Geometry, derived rather than typed: TWO gold vertical ticks (two sunrises) and one dark bar that begins BETWEEN them and
     # ends after the second (a span that holds exactly one sunrise, Tuesday's, with margin on both sides).
     ticks = [tuple(map(float, m)) for m in re.findall(r'<path d="M(-?\d+\.?\d*) (-?\d+\.?\d*)L(-?\d+\.?\d*) (-?\d+\.?\d*)"', svg)]
@@ -1319,11 +1319,11 @@ def test_kc_the_hero_is_two_gold_ticks_and_one_short_dark_bar_lying_across_only_
     ticks.sort()
     (t1, ya1, _t1b, yb1), (t2, ya2, _t2b, yb2) = ticks
     assert t1 < t2 and (ya1, yb1) == (ya2, yb2)  # the same span, side by side
-    gold = re.search(r'<g fill="none" stroke="#C8A44D" stroke-width="(\d+\.?\d*)"', svg)
-    assert gold and svg.count('stroke="#C8A44D"') == 1
+    gold = re.search(r'<g fill="none" stroke="#C99A3E" stroke-width="(\d+\.?\d*)"', svg)
+    assert gold and svg.count('stroke="#C99A3E"') == 1
     half = float(gold.group(1)) / 2
     assert float(gold.group(1)) <= 6  # thin
-    bars = re.findall(r'<rect x="(\d+\.?\d*)" y="(\d+\.?\d*)" width="(\d+\.?\d*)" height="(\d+\.?\d*)"[^>]*fill="#140F1C"', svg)
+    bars = re.findall(r'<rect x="(\d+\.?\d*)" y="(\d+\.?\d*)" width="(\d+\.?\d*)" height="(\d+\.?\d*)"[^>]*fill="#151A3B"', svg)
     assert len(bars) == 1
     bx, by, bw, bh = map(float, bars[0])
     assert bx > t1 + half + 20  # begins well right of the FIRST tick, clear of its stroke (so only the second is inside)
@@ -1335,7 +1335,7 @@ def test_kc_the_hero_is_two_gold_ticks_and_one_short_dark_bar_lying_across_only_
     assert f'rx="{bh / 2:g}"' in svg  # fully rounded ends
     # "visibly shorter than the Sharad Purnima one" (22 h 50 m against 24 h 27 m): the bar is narrower than Sharad's.
     sp_svg = (_STATIC / "learn/sharad-purnima-2027/hero.svg").read_text(encoding="utf-8")
-    sp_w = float(re.search(r'<rect x="\d+\.?\d*" y="\d+\.?\d*" width="(\d+\.?\d*)" height="\d+\.?\d*"[^>]*fill="#140F1C"', sp_svg).group(1))
+    sp_w = float(re.search(r'<rect x="\d+\.?\d*" y="\d+\.?\d*" width="(\d+\.?\d*)" height="\d+\.?\d*"[^>]*fill="#151A3B"', sp_svg).group(1))
     assert bw < sp_w
     # Controls: a bar that starts at a tick, or ends before the second tick, would fail the checks above.
     def begins_ok(x):

@@ -6,13 +6,13 @@
   <title id="title-pp27">Pitru Paksha 2027</title>
   <desc id="desc-pp27">One thin gold vertical tick, and one short dark rounded bar that begins before it and ends after it.</desc>
 
-  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#FAF6EF"/>
+  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#F3F5FC"/>
 
   <!-- The tick -->
-  <g fill="none" stroke="#C8A44D" stroke-width="4" stroke-linecap="round">
+  <g fill="none" stroke="#C99A3E" stroke-width="4" stroke-linecap="round">
     <path d="M160 70L160 250"/>
   </g>
 
   <!-- The bar: begins left of the tick and ends right of it -->
-  <rect x="70" y="150" width="180" height="20" rx="10" ry="10" fill="#140F1C"/>
+  <rect x="70" y="150" width="180" height="20" rx="10" ry="10" fill="#151A3B"/>
 </svg>

@@ -113,12 +113,12 @@ None of those strings may reach the rendered page (`geoname-id`, `HTTP`, `FORBID
 
 HERO (static/learn/bhai-dooj-2027/hero.svg), copy of the Govardhan hero with new ids and bar: header comment containing "states no
 date, time or verdict"; `<svg ... viewBox="0 0 320 320" role="img" aria-labelledby="title-bd27 desc-bd27" ...>`; `<title
-id="title-bd27">Bhai Dooj 2027</title>`; `<desc id="desc-bd27">`; a `<rect ... fill="#FAF6EF"/>` background; ONE
-`<g fill="none" stroke="#C8A44D" stroke-width="4" stroke-linecap="round">` holding three `<path d="M70 70L70 250"/>`,
+id="title-bd27">Bhai Dooj 2027</title>`; `<desc id="desc-bd27">`; a `<rect ... fill="#F3F5FC"/>` background; ONE
+`<g fill="none" stroke="#C99A3E" stroke-width="4" stroke-linecap="round">` holding three `<path d="M70 70L70 250"/>`,
 `M170 70L170 250`, `M270 70L270 250` (the Saturday, Sunday and Monday sunrises, one day = 100 px); ONE
-`<rect x=".." y="150" width=".." height="20" rx="10" ry="10" fill="#140F1C"/>` lying across ONLY the middle tick, TO SCALE: it
+`<rect x=".." y="150" width=".." height="20" rx="10" ry="10" fill="#151A3B"/>` lying across ONLY the middle tick, TO SCALE: it
 begins 11.35 h after the first tick (x about 117.3) and ends 34.71 h after it (x about 214.6), tolerance 6 px; no text, circle,
-ellipse or image; colours only #C8A44D, #140F1C, #FAF6EF.
+ellipse or image; colours only #C99A3E, #151A3B, #F3F5FC.
 """
 from __future__ import annotations
 
@@ -1642,7 +1642,7 @@ def test_bd_the_hero_is_three_gold_ticks_and_one_dark_bar_to_scale_lying_across_
         assert not re.search(rf"\b{word}\b", visible), word
     # Palette: only the three brand colours.
     colours = {c.upper() for c in re.findall(r"#[0-9a-fA-F]{6}\b", visible)}
-    assert colours == {"#C8A44D", "#140F1C", "#FAF6EF"}, colours
+    assert colours == {"#C99A3E", "#151A3B", "#F3F5FC"}, colours
     # Geometry, derived rather than typed: THREE gold vertical ticks (three sunrises: Saturday, Sunday, Monday) and one dark bar that
     # begins BETWEEN the first two and ends BETWEEN the last two (a span that holds exactly one sunrise, Sunday's, with margin on
     # both sides), TO SCALE: the tick spacing is one day, so the bar's left edge is the start's distance after Saturday's sunrise and
@@ -1655,11 +1655,11 @@ def test_bd_the_hero_is_three_gold_ticks_and_one_dark_bar_to_scale_lying_across_
     (t1, ya1, _a, yb1), (t2, ya2, _b, yb2), (t3, ya3, _c, yb3) = ticks
     assert t1 < t2 < t3 and (ya1, yb1) == (ya2, yb2) == (ya3, yb3)  # the same span, side by side
     assert abs((t2 - t1) - (t3 - t2)) < 0.5  # one day apart, evenly
-    gold = re.search(r'<g fill="none" stroke="#C8A44D" stroke-width="(\d+\.?\d*)"', svg)
-    assert gold and svg.count('stroke="#C8A44D"') == 1
+    gold = re.search(r'<g fill="none" stroke="#C99A3E" stroke-width="(\d+\.?\d*)"', svg)
+    assert gold and svg.count('stroke="#C99A3E"') == 1
     half = float(gold.group(1)) / 2
     assert float(gold.group(1)) <= 6  # thin
-    bars = re.findall(r'<rect x="(\d+\.?\d*)" y="(\d+\.?\d*)" width="(\d+\.?\d*)" height="(\d+\.?\d*)"[^>]*fill="#140F1C"', svg)
+    bars = re.findall(r'<rect x="(\d+\.?\d*)" y="(\d+\.?\d*)" width="(\d+\.?\d*)" height="(\d+\.?\d*)"[^>]*fill="#151A3B"', svg)
     assert len(bars) == 1
     bx, by, bw, bh = map(float, bars[0])
     assert bx > t1 + half + 20  # begins well right of the FIRST tick, clear of its stroke

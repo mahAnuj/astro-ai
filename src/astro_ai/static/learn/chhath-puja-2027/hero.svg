@@ -7,15 +7,15 @@
   <title id="title-ch27">Chhath Puja 2027</title>
   <desc id="desc-ch27">Three thin gold vertical ticks, and one dark rounded bar lying across only the middle one.</desc>
 
-  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#FAF6EF"/>
+  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#F3F5FC"/>
 
   <!-- The ticks -->
-  <g fill="none" stroke="#C8A44D" stroke-width="4" stroke-linecap="round">
+  <g fill="none" stroke="#C99A3E" stroke-width="4" stroke-linecap="round">
     <path d="M70 70L70 250"/>
     <path d="M170 70L170 250"/>
     <path d="M270 70L270 250"/>
   </g>
 
   <!-- The bar: begins between the first two ticks (x 124.0) and ends between the last two (x 232.7) -->
-  <rect x="124" y="150" width="109" height="20" rx="10" ry="10" fill="#140F1C"/>
+  <rect x="124" y="150" width="109" height="20" rx="10" ry="10" fill="#151A3B"/>
 </svg>

@@ -943,18 +943,18 @@ def test_ac_the_hero_is_one_gold_tick_and_one_dark_bar_lying_wholly_across_it(cl
         assert not re.search(rf"\b{word}\b", visible), word
     # Palette: only the three brand colours.
     colours = {c.upper() for c in re.findall(r"#[0-9a-fA-F]{6}\b", visible)}
-    assert colours == {"#C8A44D", "#140F1C", "#FAF6EF"}, colours
+    assert colours == {"#C99A3E", "#151A3B", "#F3F5FC"}, colours
     # Geometry, derived rather than typed: ONE gold vertical tick (the single sunrise) and one dark bar that begins before
     # it and ends after it (a span that holds exactly one sunrise, with margin on both sides).
     ticks = [tuple(map(float, m)) for m in re.findall(r'<path d="M(-?\d+\.?\d*) (-?\d+\.?\d*)L(-?\d+\.?\d*) (-?\d+\.?\d*)"', svg)]
     assert len(ticks) == 1 and len(re.findall(r"<path ", svg)) == 1
     x1, y1, x2, y2 = ticks[0]
     assert x1 == x2 and y1 != y2  # vertical
-    gold = re.search(r'<g fill="none" stroke="#C8A44D" stroke-width="(\d+\.?\d*)"', svg)
-    assert gold and svg.count('stroke="#C8A44D"') == 1
+    gold = re.search(r'<g fill="none" stroke="#C99A3E" stroke-width="(\d+\.?\d*)"', svg)
+    assert gold and svg.count('stroke="#C99A3E"') == 1
     half = float(gold.group(1)) / 2
     assert float(gold.group(1)) <= 6  # thin
-    bars = re.findall(r'<rect x="(\d+\.?\d*)" y="(\d+\.?\d*)" width="(\d+\.?\d*)" height="(\d+\.?\d*)"[^>]*fill="#140F1C"', svg)
+    bars = re.findall(r'<rect x="(\d+\.?\d*)" y="(\d+\.?\d*)" width="(\d+\.?\d*)" height="(\d+\.?\d*)"[^>]*fill="#151A3B"', svg)
     assert len(bars) == 1
     bx, by, bw, bh = map(float, bars[0])
     assert bx < x1 - half - 20  # begins well left of the tick, clear of its stroke

@@ -5,20 +5,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Vasant Panchami 2027 — a ring of yellow blossoms around an open book">
   <defs>
     <radialGradient id="aura-vp27" cx="0.5" cy="0.5" r="0.7">
-      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="#F1E7D8" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFF3CF" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#D8DDEE" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FFF3CF" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="bloom-vp27" cx="0.5" cy="0.5" r="0.7">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="100%" stop-color="#a16207"/>
+      <stop offset="0%" stop-color="#FFE79A"/>
+      <stop offset="100%" stop-color="#C99A3E"/>
     </radialGradient>
   </defs>
 
   <circle cx="160" cy="160" r="150" fill="url(#aura-vp27)"/>
 
   <!-- Stars -->
-  <g fill="#9E2B25" opacity="0.4">
+  <g fill="#2A3BB0" opacity="0.4">
     <circle cx="45"  cy="55"  r="1.5"/>
     <circle cx="275" cy="70"  r="2"/>
     <circle cx="55"  cy="260" r="1.5"/>
@@ -28,7 +28,7 @@
   </g>
 
   <!-- Dashed ring -->
-  <circle cx="160" cy="160" r="118" fill="none" stroke="#9E2B25" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
+  <circle cx="160" cy="160" r="118" fill="none" stroke="#2A3BB0" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
 
   <!-- Blossom ring: eight blossoms, each five petals around a centre -->
   <g fill="url(#bloom-vp27)" opacity="0.85">
@@ -57,15 +57,15 @@
       <ellipse cx="0" cy="-7" rx="4" ry="7"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4" ry="7" transform="rotate(288)"/>
     </g>
   </g>
-  <g fill="#78350f">
+  <g fill="#151A3B">
     <circle cx="160" cy="50" r="2"/><circle cx="238" cy="82" r="2"/><circle cx="270" cy="160" r="2"/><circle cx="238" cy="238" r="2"/>
     <circle cx="160" cy="270" r="2"/><circle cx="82" cy="238" r="2"/><circle cx="50" cy="160" r="2"/><circle cx="82" cy="82" r="2"/>
   </g>
 
   <!-- Open book -->
-  <path d="M160 130 C142 118 112 118 94 126 L94 202 C112 194 142 194 160 206 Z" fill="#fef3c7" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M160 130 C178 118 208 118 226 126 L226 202 C208 194 178 194 160 206 Z" fill="#F1E7D8" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
-  <g stroke="#a16207" stroke-width="2" stroke-linecap="round" opacity="0.7">
+  <path d="M160 130 C142 118 112 118 94 126 L94 202 C112 194 142 194 160 206 Z" fill="#FFF3CF" stroke="#151A3B" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M160 130 C178 118 208 118 226 126 L226 202 C208 194 178 194 160 206 Z" fill="#D8DDEE" stroke="#151A3B" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke="#C99A3E" stroke-width="2" stroke-linecap="round" opacity="0.7">
     <line x1="109" y1="144" x2="144" y2="148"/>
     <line x1="109" y1="160" x2="144" y2="164"/>
     <line x1="109" y1="176" x2="144" y2="180"/>
@@ -75,5 +75,5 @@
   </g>
 
   <!-- Label -->
-  <text x="160" y="296" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#78716c" letter-spacing="2">VASANT PANCHAMI</text>
+  <text x="160" y="296" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#4B5378" letter-spacing="2">VASANT PANCHAMI</text>
 </svg>

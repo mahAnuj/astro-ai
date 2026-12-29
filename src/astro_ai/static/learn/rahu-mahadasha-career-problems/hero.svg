@@ -8,21 +8,21 @@
      aria-label="Rahu Mahadasha career — serpentine spiral through 18 year-markers over a forked path">
   <defs>
     <radialGradient id="rmc_aura" cx="0.5" cy="0.5" r="0.7">
-      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.8"/>
-      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFF3CF" stop-opacity="0.8"/>
+      <stop offset="55%" stop-color="#F6BE2C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F6BE2C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="rmc_serp" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#CB5A2E"/>
-      <stop offset="100%" stop-color="#140F1C"/>
+      <stop offset="0%" stop-color="#DE6222"/>
+      <stop offset="100%" stop-color="#151A3B"/>
     </linearGradient>
     <linearGradient id="rmc_path" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#B03A22" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#140F1C" stop-opacity="0.35"/>
+      <stop offset="0%" stop-color="#2A3BB0" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#151A3B" stop-opacity="0.35"/>
     </linearGradient>
   </defs>
 
-  <rect x="0" y="0" width="320" height="320" fill="#fefbf3" rx="24"/>
+  <rect x="0" y="0" width="320" height="320" fill="#F3F5FC" rx="24"/>
   <ellipse cx="160" cy="160" rx="150" ry="140" fill="url(#rmc_aura)"/>
 
   <!-- Forked path at the base (career choice) -->
@@ -46,16 +46,16 @@
   <g transform="translate(160, 52)">
     <ellipse rx="14" ry="10" fill="url(#rmc_serp)"/>
     <!-- Eyes -->
-    <circle cx="-5" cy="-2" r="1.8" fill="#fbbf24"/>
-    <circle cx="5" cy="-2" r="1.8" fill="#fbbf24"/>
+    <circle cx="-5" cy="-2" r="1.8" fill="#F6BE2C"/>
+    <circle cx="5" cy="-2" r="1.8" fill="#F6BE2C"/>
     <!-- Forked tongue -->
-    <path d="M 0 8 L -3 15 M 0 8 L 3 15" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <path d="M 0 8 L -3 15 M 0 8 L 3 15" stroke="#F6BE2C" stroke-width="1.5" stroke-linecap="round" fill="none"/>
     <!-- Hood suggestion -->
     <path d="M -14 -2 Q -20 -12, -14 -18 M 14 -2 Q 20 -12, 14 -18" stroke="url(#rmc_serp)" stroke-width="2" fill="none"/>
   </g>
 
   <!-- 18 golden year-markers along the spiral -->
-  <g fill="#fbbf24">
+  <g fill="#F6BE2C">
     <!-- Cluster along the coils -->
     <circle cx="120" cy="230" r="2.5"/>
     <circle cx="110" cy="215" r="2.5"/>
@@ -78,7 +78,7 @@
   </g>
 
   <!-- Ambient sparks (Rahu — the shadow amplifier) -->
-  <g fill="#fbbf24" opacity="0.55">
+  <g fill="#F6BE2C" opacity="0.55">
     <circle cx="60" cy="90" r="1.5"/>
     <circle cx="260" cy="95" r="1.6"/>
     <circle cx="55" cy="180" r="1.4"/>

@@ -78,7 +78,7 @@ _CLOSING_ANCHOR = "and it does not say which of the two days to keep."
 _CLOSE_END = 'see the <a href="/festivals">festivals page</a>.</p>'
 _HERO_T1 = '    <path d="M110 70L110 250"/>\n'
 _HERO_T2 = '    <path d="M210 70L210 250"/>\n'
-_HERO_BAR = '  <rect x="145" y="150" width="80" height="20" rx="10" ry="10" fill="#140F1C"/>'
+_HERO_BAR = '  <rect x="145" y="150" width="80" height="20" rx="10" ry="10" fill="#151A3B"/>'
 _REG_D = 'dates={2026: "2026-10-29", 2027: "2027-10-18", 2028: "2028-10-07"},'
 _REG_RULE = 'rule="Kartika Krishna Chaturthi (purnimanta)",'
 _REG_OBS = 'observance_window="moonrise",'
@@ -530,7 +530,7 @@ MUTATIONS = [
     ("#2048 karva-chauth-2027: the corpus gains a second Kartika line (the month-name test)", _K, '> "Look at the sunrise to determine a Tithi.',
          '> Kartika Krishna Chaturthi is Karwa Chauth.\n> "Look at the sunrise to determine a Tithi.', _MON),
     # --- the hero ----------------------------------------------------------------------------------------------------------------------------------------
-    ("#2048 karva-chauth-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + '\n  <circle cx="160" cy="160" r="20" fill="#C8A44D"/>', _HERO),
+    ("#2048 karva-chauth-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + '\n  <circle cx="160" cy="160" r="20" fill="#C99A3E"/>', _HERO),
     ("#2048 karva-chauth-2027: the hero gains a text element", _H, _HERO_BAR, _HERO_BAR + '\n  <text x="160" y="300">Karwa</text>', _HERO),
     ("#2048 karva-chauth-2027: the hero loses its first tick", _H, _HERO_T1, "", _HERO),
     ("#2048 karva-chauth-2027: the hero loses its second tick", _H, _HERO_T2, "", _HERO),
@@ -543,8 +543,8 @@ MUTATIONS = [
     ("#2048 karva-chauth-2027: the hero's bar ends on the second tick", _H, 'width="80" height="20"', 'width="62" height="20"', _HERO),
     ("#2048 karva-chauth-2027: the hero's bar is as long as Sharad Purnima's (not visibly shorter)", _H, 'width="80" height="20"', 'width="110" height="20"', _HERO),
     ("#2048 karva-chauth-2027: the hero's bar is a square", _H, 'width="80" height="20"', 'width="20" height="20"', _HERO),
-    ("#2048 karva-chauth-2027: the hero's ticks are no longer gold", _H, 'stroke="#C8A44D" stroke-width="4"', 'stroke="#9E2B25" stroke-width="4"', _HERO),
-    ("#2048 karva-chauth-2027: the hero's bar is gold, not dark", _H, 'fill="#140F1C"/>', 'fill="#C8A44D"/>', _HERO),
+    ("#2048 karva-chauth-2027: the hero's ticks are no longer gold", _H, 'stroke="#C99A3E" stroke-width="4"', 'stroke="#9E2B25" stroke-width="4"', _HERO),
+    ("#2048 karva-chauth-2027: the hero's bar is gold, not dark", _H, 'fill="#151A3B"/>', 'fill="#C99A3E"/>', _HERO),
     ("#2048 karva-chauth-2027: the hero's ticks are thick", _H, 'stroke-width="4" stroke-linecap', 'stroke-width="14" stroke-linecap', _HERO),
     ("#2048 karva-chauth-2027: the hero's bar pokes out of the ticks' span", _H, '<rect x="145" y="150"', '<rect x="145" y="60"', _HERO),
     ("#2048 karva-chauth-2027: the hero's header no longer says it states no date, time or verdict", _H,
@@ -554,6 +554,6 @@ MUTATIONS = [
          '<title id="title-kc27">Karwa Chauth 2027</title>', _HERO),
     ("#2048 karva-chauth-2027: the hero's title names Sharad Purnima", _H, '<title id="title-kc27">Karva Chauth 2027</title>',
          '<title id="title-kc27">Sharad Purnima 2027</title>', _HERO),
-    ("#2048 karva-chauth-2027: the hero's palette gains a red", _H, '<rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#FAF6EF"/>',
+    ("#2048 karva-chauth-2027: the hero's palette gains a red", _H, '<rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#F3F5FC"/>',
          '<rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#9E2B25"/>', _HERO),
 ]

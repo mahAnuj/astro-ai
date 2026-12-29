@@ -7,23 +7,23 @@
      aria-label="Ardra nakshatra symbol — teardrop with a lightning bolt in a storm sky">
   <defs>
     <radialGradient id="ardrasky" cx="0.5" cy="0.4" r="0.75">
-      <stop offset="0%" stop-color="#D98A45" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#9E2B25" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#312e81" stop-opacity="0.15"/>
+      <stop offset="0%" stop-color="#DE6222" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#2A3BB0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2A3BB0" stop-opacity="0.15"/>
     </radialGradient>
     <linearGradient id="ardradrop" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0%" stop-color="#fef3c7"/>
-      <stop offset="55%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#d97706"/>
+      <stop offset="0%" stop-color="#FFF3CF"/>
+      <stop offset="55%" stop-color="#F6BE2C"/>
+      <stop offset="100%" stop-color="#C99A3E"/>
     </linearGradient>
     <linearGradient id="ardrabolt" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fef9c3"/>
-      <stop offset="60%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#d97706"/>
+      <stop offset="0%" stop-color="#FFF3CF"/>
+      <stop offset="60%" stop-color="#F6BE2C"/>
+      <stop offset="100%" stop-color="#C99A3E"/>
     </linearGradient>
   </defs>
 
-  <rect x="0" y="0" width="320" height="320" fill="#fefbf3" rx="24"/>
+  <rect x="0" y="0" width="320" height="320" fill="#F3F5FC" rx="24"/>
 
   <!-- Storm-sky backdrop -->
   <ellipse cx="160" cy="140" rx="150" ry="130" fill="url(#ardrasky)"/>
@@ -37,7 +37,7 @@
         stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
 
   <!-- Faint cloud streaks -->
-  <g stroke="#B03A22" stroke-width="2" opacity="0.3" fill="none" stroke-linecap="round">
+  <g stroke="#2A3BB0" stroke-width="2" opacity="0.3" fill="none" stroke-linecap="round">
     <path d="M 60 75 Q 90 68, 130 75"/>
     <path d="M 190 60 Q 220 55, 260 62"/>
     <path d="M 40 105 Q 80 100, 115 108"/>
@@ -52,9 +52,9 @@
         fill="url(#ardradrop)"/>
 
   <!-- Teardrop highlight -->
-  <ellipse cx="150" cy="200" rx="6" ry="18" fill="#fef9c3" opacity="0.65"/>
+  <ellipse cx="150" cy="200" rx="6" ry="18" fill="#FFF3CF" opacity="0.65"/>
 
   <!-- Small "6" -->
   <text x="30" y="46" font-family="Crimson Pro, serif" font-size="26"
-        font-weight="700" fill="#9E2B25" opacity="0.35">6</text>
+        font-weight="700" fill="#2A3BB0" opacity="0.35">6</text>
 </svg>

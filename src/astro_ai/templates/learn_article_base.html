@@ -37,44 +37,28 @@
 <main id="main-content" class="bg-bhagya-cream">
 
   {% block article_header %}
-  {# HERO — gradient backdrop + title + hero illustration #}
-  <header class="border-b border-bhagya-gold/25 bg-bhagya-night">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+  {# TITLE on the light wash, closed by the double indigo rule that marks a text and its margin (redesign, step 3). #}
+  <header class="article-head bg-bhagya-cream-2">
+    <div class="max-w-[62rem] mx-auto px-4 sm:px-6 py-6 sm:py-12">
 
       {# Breadcrumb #}
-      <nav class="text-sm text-bhagya-cream/[.66] mb-4" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-bhagya-gold">Home</a>
+      <nav class="text-base text-bhagya-muted mb-3" aria-label="Breadcrumb">
+        <a href="/" class="text-bhagya-sindoor hover:underline">Home</a>
         <span class="mx-1 text-bhagya-border">/</span>
-        <a href="/learn/" class="hover:text-bhagya-gold">Learn</a>
+        <a href="/learn/" class="text-bhagya-sindoor hover:underline">Learn</a>
         <span class="mx-1 text-bhagya-border">/</span>
-        <span class="text-bhagya-cream/[.66]">{{ article.category }}</span>
+        <span>{{ article.category }}</span>
       </nav>
 
       <div class="grid md:grid-cols-[1.6fr_1fr] gap-8 items-center">
-        <div>
-          <div class="inline-flex items-center gap-2 mb-3 flex-wrap">
-            <span class="text-xs font-semibold uppercase tracking-wider text-bhagya-gold bg-bhagya-night border border-bhagya-gold/30 px-2.5 py-1 rounded-full">
-              {{ article.category }}
-            </span>
-            <span class="text-sm text-bhagya-cream/[.66]">{{ article.read_time }} read</span>
-            {# Visible "Last updated" date — E-E-A-T freshness signal.
-               Uses <time> element with a machine-readable datetime that
-               matches the JSON-LD Article schema. Google's helpful-content
-               update rewards visible dates for evergreen content. #}
-            <span class="text-xs text-bhagya-cream/[.62]" aria-hidden="true">·</span>
-            <span class="text-sm text-bhagya-cream/[.66]">
-              By <a href="/about" rel="author" class="text-bhagya-gold hover:underline">Bhagya Editorial</a>
-            </span>
-            <span class="text-xs text-bhagya-cream/[.62]" aria-hidden="true">·</span>
-            <span class="text-sm text-bhagya-cream/[.66]">
-              Updated
-              <time datetime="{{ article.modified or (article.last_updated ~ '-01') }}">{{ (article.modified or article.last_updated)[:7] }}</time>
-            </span>
-          </div>
-          {# #1606: an article may put a first-screen pointer above the title; empty by default. #}{% block hero_extra %}{% endblock %}<h1 class="font-marcellus text-3xl sm:text-4xl md:text-5xl text-bhagya-cream leading-tight mb-4">
+        <div class="min-w-0">
+          {# "Last updated" is a freshness signal readers and search engines both use; the <time> matches the JSON-LD below. #}
+          <p class="text-base text-bhagya-muted mb-2">{{ article.read_time }} read · by <a href="/about" rel="author" class="text-bhagya-sindoor hover:underline">Bhagya Editorial</a> · updated
+            <time datetime="{{ article.modified or (article.last_updated ~ '-01') }}">{{ (article.modified or article.last_updated)[:7] }}</time></p>
+          {# #1606: an article may put a first-screen pointer above the title; empty by default. #}{% block hero_extra %}{% endblock %}<h1 class="font-marcellus text-[32px] sm:text-[44px] leading-[1.15] text-bhagya-ink mb-3">
             {{ article.title }}
           </h1>
-          <p class="text-base sm:text-lg text-bhagya-cream/[.66] leading-relaxed">
+          <p class="text-lg sm:text-xl text-bhagya-ink leading-relaxed">
             {{ article.summary }}
           </p>
           {# WhatsApp share — big engagement lever in Indian audience.
@@ -86,7 +70,7 @@
                target="_blank" rel="noopener"
                data-share-method="whatsapp" data-share-content="learn"
                aria-label="Share this article on WhatsApp"
-               class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 hover:border-emerald-500 hover:bg-emerald-100 text-emerald-800 text-sm font-medium px-3.5 py-2 rounded-full transition-colors">
+               class="inline-flex items-center gap-2 min-h-[44px] border border-emerald-800 hover:bg-emerald-50 text-emerald-800 text-base font-semibold px-4 rounded transition-colors">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
               </svg>
@@ -95,7 +79,12 @@
           </div>
         </div>
         <div class="hidden md:block">
-          <img src="{{ article.hero_image }}" width="320" height="320" alt="" class="w-full max-w-xs mx-auto" loading="lazy">
+          {# An article about one planet shows our own drawing of it; every other one its picture. #}
+          {% set _planet = {'surya-sun-in-vedic-astrology': 'sun', 'chandra-moon-in-vedic-astrology': 'moon', 'mangal-mars-in-vedic-astrology': 'mars',
+                            'budha-mercury-in-vedic-astrology': 'mercury', 'guru-jupiter-in-vedic-astrology': 'jupiter', 'shukra-venus-in-vedic-astrology': 'venus',
+                            'shani-saturn': 'saturn', 'rahu-in-vedic-astrology': 'rahu', 'ketu-in-vedic-astrology': 'ketu'}.get(article.slug) %}
+          {% if _planet %}<img src="/static/planets/{{ _planet }}.webp" width="280" height="280" alt="" class="w-full max-w-[280px] mx-auto">
+          {% else %}<img src="{{ article.hero_image }}" width="320" height="320" alt="" class="w-full max-w-xs mx-auto" loading="lazy">{% endif %}
         </div>
       </div>
     </div>
@@ -107,30 +96,48 @@
      .speakable-body is the CSS selector referenced by the article's
      SpeakableSpecification JSON-LD — voice assistants (Google
      Assistant, Alexa) target this class when reading the article aloud. #}
-  <article class="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14
+  {# MEANINGS BESIDE THE TEXT (redesign, step 3; meanings.py). The body is rendered first and `beside` then adds up to seven short
+     notes, each after the block that first uses a word like karaka or tithi. The article's own words are never touched. From 1024px
+     the notes stand in the margin on the right; on a phone each one follows its paragraph. A page with its own address (Rashifal
+     2027) sets its own layout and gets none, and a dated festival page (its slug ends in the year) keeps its text to exactly its
+     own sentences: its words are explained in a short list after it. #}
+  {% set _own_words = article.path or article.slug[-4:].isdigit() %}
+  {% set _body %}{% block article_body %}{% endblock %}{% endset %}
+  <article class="learn-text px-4 sm:px-6 py-8 sm:py-12
                   article-prose speakable-body
-                  text-[16px] leading-[1.75] text-bhagya-ink">
-    {% block article_body %}{% endblock %}
+                  text-[18px] leading-[1.7] text-bhagya-ink">
+    {{ _body if _own_words else beside(_body, article.slug ~ ' ' ~ article.title) }}
   </article>
 
-  {% block article_extras %}
+  {% block article_extras scoped %}
+  {% set _words = words_in(_body, article.slug) if _own_words and not article.path else [] %}
+  {% if _words %}
+  <section class="learn-col px-4 sm:px-6 pb-10" aria-labelledby="page-words">
+    <h2 id="page-words" class="font-marcellus text-[28px] leading-tight text-bhagya-ink mb-4">Words on this page</h2>
+    <dl class="border-l-[5px] border-double border-bhagya-sindoor pl-4 space-y-3 text-[17px] leading-relaxed">
+      {% for w in _words %}
+      <div><dt class="inline font-semibold text-bhagya-ink">{{ w.word }} <span lang="hi" class="font-normal text-bhagya-muted">{{ w.hi }}</span>:</dt> <dd class="inline text-bhagya-muted">{{ w.en }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
   {# FAQ section — accordion + JSON-LD FAQPage schema for Google rich
      results. Only renders if the registry includes FAQs. #}
   {% if article.faqs %}
-  <section class="max-w-2xl mx-auto px-4 sm:px-6 pb-10">
-    <h2 class="font-marcellus text-2xl text-bhagya-ink mb-5">Frequently asked</h2>
+  <section class="learn-col px-4 sm:px-6 pb-10">
+    <h2 class="font-marcellus text-[28px] leading-tight text-bhagya-ink mb-4">Frequently asked</h2>
     <div class="space-y-2">
       {% for faq in article.faqs %}
       <details class="group bg-white border border-bhagya-line overflow-hidden">
         <summary class="cursor-pointer p-4 sm:p-5 list-none flex items-center justify-between gap-4
-                        text-bhagya-ink font-semibold text-base hover:bg-bhagya-cream-2">
+                        text-bhagya-ink font-semibold text-lg leading-snug hover:bg-bhagya-cream-2">
           <span>{{ faq.q }}</span>
           <svg aria-hidden="true" class="w-5 h-5 flex-shrink-0 text-bhagya-sindoor transition-transform group-open:rotate-180"
                fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
           </svg>
         </summary>
-        <div class="px-4 sm:px-5 pb-5 pt-1 text-bhagya-ink-soft leading-relaxed">{{ faq.a }}</div>
+        <div class="px-4 sm:px-5 pb-5 pt-1 text-[17px] text-bhagya-ink-soft leading-relaxed">{{ faq.a }}</div>
       </details>
       {% endfor %}
     </div>
@@ -223,7 +230,7 @@
 
   {# CTA — compact two-action banner. Both buttons inline; total height
      is one info row + one button row. Funnels into Kundli first, then Ask. #}
-  <section class="max-w-2xl mx-auto px-4 sm:px-6 pb-10">
+  <section class="learn-col px-4 sm:px-6 pb-10">
     <div class="bg-bhagya-night border border-bhagya-gold/30 text-bhagya-cream p-4 sm:p-5">
       <div class="flex items-center gap-3 mb-3">
         <svg viewBox="0 0 100 100" class="w-7 h-7 shrink-0 text-bhagya-cream/90" aria-hidden="true">
@@ -233,15 +240,15 @@
           <circle cx="50" cy="50" r="12" fill="#F6BE2C"/>
         </svg>
         <div class="min-w-0">
-          <div class="font-marcellus text-base sm:text-lg leading-tight">See it in YOUR chart</div>
-          <div class="text-xs text-bhagya-cream/[.62]">Free Kundli &middot; then ask anything &middot; both instant</div>
+          <div class="font-marcellus text-xl sm:text-2xl leading-tight">See it in YOUR chart</div>
+          <div class="text-base text-bhagya-cream/[.8]">Free Kundli &middot; then ask anything &middot; both instant</div>
         </div>
       </div>
       <div class="flex flex-col sm:flex-row gap-2">
-        <a href="/" class="flex-1 text-center bg-white text-bhagya-sindoor font-semibold text-sm px-3 py-2 rounded hover:bg-bhagya-cream-2 transition-colors">
+        <a href="/" class="flex-1 text-center bg-white text-bhagya-sindoor font-semibold text-base px-3 py-3 rounded hover:bg-bhagya-cream-2 transition-colors">
           Get your free Kundli &rarr;
         </a>
-        <a href="{{ chart_href(request, '/ask') }}" class="flex-1 text-center bg-bhagya-saffron hover:bg-bhagya-cream text-bhagya-night font-semibold text-sm px-3 py-2 rounded transition-colors">
+        <a href="{{ chart_href(request, '/ask') }}" class="flex-1 text-center bg-bhagya-saffron hover:bg-bhagya-cream text-bhagya-night font-semibold text-base px-3 py-3 rounded transition-colors">
           Ask Shubh Bhagya &rarr;
         </a>
       </div>
@@ -250,8 +257,8 @@
 
   {# RELATED articles — internal linking boosts both SEO and engagement. #}
   {% if related %}
-  <section class="max-w-2xl mx-auto px-4 sm:px-6 pb-14">
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-4">Related reading</h2>
+  <section class="learn-col px-4 sm:px-6 pb-14">
+    <h2 class="font-marcellus text-[28px] leading-tight text-bhagya-ink mb-4">Related reading</h2>
     {# Bordered-rows list — footer-nav treatment, not card grid. Full-row
        click target extends into the section's horizontal padding via negative
        margin. Chevron animates on hover as a subtle "goes somewhere" cue. #}
@@ -261,8 +268,8 @@
          class="group flex items-center justify-between gap-4 border-b border-bhagya-line
                 py-4 -mx-4 sm:-mx-6 px-4 sm:px-6 hover:bg-bhagya-cream-2/40 transition-colors">
         <div class="min-w-0 flex-1">
-          <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-sindoor mb-1">{{ r.category }}</div>
-          <h3 class="font-marcellus text-base sm:text-lg text-bhagya-ink leading-snug
+          <div class="text-base text-bhagya-muted">{{ r.category }}</div>
+          <h3 class="font-marcellus text-xl text-bhagya-ink leading-snug
                      group-hover:text-bhagya-ink transition-colors">{{ r.title }}</h3>
         </div>
         <svg class="w-5 h-5 text-bhagya-border group-hover:text-bhagya-saffron
@@ -283,20 +290,44 @@
    ships with the template, no external stylesheet to maintain. Its hexes are
    tokens, held to tailwind.config.js by scripts/verify_redesign_tokens.py. #}
 <style>
+  .article-head { border-bottom: 5px double #2A3BB0; }
+  /* One left edge for the title, the text and everything after it. */
+  .learn-text, .learn-col { max-width: 42rem; margin-left: auto; margin-right: auto; }
+  /* A meaning. On a phone: right under the block that used the word. */
+  .article-prose .tika {
+    margin: 0.25rem 0 1.4rem;
+    padding-left: 14px;
+    border-left: 5px double #2A3BB0;
+    font-size: 16.5px;
+    line-height: 1.5;
+    color: #4B5378;
+  }
+  .article-prose .tika p { margin: 0; }
+  .article-prose .tika b { color: #151A3B; font-weight: 600; }
+  /* From 1024px the article is a grid of two columns: the text, and a margin. Every block keeps to the first column; a meaning goes
+     to the second. A note comes right after its block in the page, so the browser puts it on that block's own row, and it may run
+     down beside the next block (span 2) instead of pushing it away. */
+  @media (min-width: 1024px) {
+    .learn-text { max-width: 62rem; display: grid; grid-template-columns: minmax(0, 1fr) 16.5rem; column-gap: 3rem; align-items: start; }
+    .learn-text > * { grid-column: 1; min-width: 0; }
+    .learn-text > .tika { grid-column: 2; grid-row-end: span 2; margin: 0.2rem 0 1rem; padding-left: 18px; }
+    .learn-col { margin-left: max(0px, calc(50% - 31rem)); }
+  }
   .article-prose h2 {
     font-family: Eczar, serif;
     font-weight: 600;
-    font-size: 1.6rem;
+    font-size: 1.85rem;
     color: #151A3B;
-    margin-top: 2.2rem;
-    margin-bottom: 0.8rem;
-    line-height: 1.25;
+    margin-top: 2.4rem;
+    margin-bottom: 0.7rem;
+    line-height: 1.2;
   }
   .article-prose h2:first-child { margin-top: 0; }
   .article-prose h3 {
     font-family: Eczar, serif;
     font-weight: 600;
-    font-size: 1.25rem;
+    font-size: 1.4rem;
+    line-height: 1.25;
     color: #151A3B;
     margin-top: 1.6rem;
     margin-bottom: 0.5rem;
@@ -321,8 +352,7 @@
   .article-prose .callout {
     margin: 1.5rem 0;
     padding: 1rem 1.25rem;
-    border-radius: 0.75rem;
-    border-left: 3px solid;
+    border-left: 5px double;
   }
   .article-prose .callout p:last-child { margin-bottom: 0; }
   .article-prose .callout-tip      { background: #fef3c7; border-color: #d97706; }
@@ -330,12 +360,11 @@
   .article-prose .callout-insight  { background: #F3F5FC; border-color: #2A3BB0; }
   .article-prose .callout-classic  { background: #FFFFFF; border-color: #AEB7DA; }
   .article-prose .callout-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-family: Eczar, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
     margin-bottom: 0.35rem;
-    opacity: 0.85;
   }
   /* Pull quote — the double indigo rule. NOT italic: Eczar has no italic, so
      font-style would synthesise an oblique. */
@@ -345,20 +374,18 @@
     border-left: 5px double #2A3BB0;
     font-family: Eczar, serif;
     font-weight: 600;
-    font-size: 1.25rem;
+    font-size: 1.45rem;
     color: #37406B;
     line-height: 1.55;
   }
-  /* Shlok card — cream background with Devanagari. The Sanskrit line
+  /* Shlok card — light turmeric ground with Devanagari. The Sanskrit line
      fades in with a slow upward rise on scroll into view; the meaning
      line follows shortly after. Feels like the verse is being written
      onto the page, without the complexity of per-glyph SVG stroking. */
   .article-prose .shlok {
     margin: 1.75rem 0;
     padding: 1.25rem 1.5rem;
-    background: #fef3c7;
-    border: 1px solid #fde68a;
-    border-radius: 0.75rem;
+    background: rgb(246 190 44 / 0.2);
     text-align: center;
   }
   @keyframes shlokReveal {
@@ -372,7 +399,7 @@
      silently.
      Only size, colour, spacing and the reveal belong in this rule. */
   .article-prose .shlok .sanskrit {
-    font-size: 1.2rem;
+    font-size: 1.45rem;
     color: #151A3B;
     margin-bottom: 0.5rem;
     animation: shlokReveal 900ms ease-out both;
@@ -381,9 +408,8 @@
     animation: shlokReveal 900ms ease-out 350ms both;
   }
   .article-prose .shlok .meaning {
-    font-size: 0.9rem;
-    color: #4B5378;
-    font-style: italic;
+    font-size: 1rem;
+    color: #37406B;
   }
 </style>
 

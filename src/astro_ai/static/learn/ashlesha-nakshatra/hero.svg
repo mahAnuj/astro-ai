@@ -7,23 +7,23 @@
      aria-label="Ashlesha nakshatra symbol — coiled serpent with hypnotic eye">
   <defs>
     <radialGradient id="alaura" cx="0.5" cy="0.5" r="0.6">
-      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.4"/>
-      <stop offset="55%" stop-color="#9E2B25" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#312e81" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#8CC7B0" stop-opacity="0.4"/>
+      <stop offset="55%" stop-color="#2A3BB0" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#2A3BB0" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="alsnake" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="55%" stop-color="#9E2B25"/>
-      <stop offset="100%" stop-color="#312e81"/>
+      <stop offset="0%" stop-color="#14805C"/>
+      <stop offset="55%" stop-color="#2A3BB0"/>
+      <stop offset="100%" stop-color="#2A3BB0"/>
     </linearGradient>
     <radialGradient id="aleye" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#fbbf24"/>
-      <stop offset="60%" stop-color="#d97706"/>
-      <stop offset="100%" stop-color="#78350f"/>
+      <stop offset="0%" stop-color="#F6BE2C"/>
+      <stop offset="60%" stop-color="#C99A3E"/>
+      <stop offset="100%" stop-color="#151A3B"/>
     </radialGradient>
   </defs>
 
-  <rect x="0" y="0" width="320" height="320" fill="#fefbf3" rx="24"/>
+  <rect x="0" y="0" width="320" height="320" fill="#F3F5FC" rx="24"/>
   <circle cx="160" cy="160" r="140" fill="url(#alaura)"/>
 
   <!-- Outer coil -->
@@ -43,14 +43,14 @@
 
   <!-- Fangs (subtle) -->
   <path d="M 191 176 L 189 182 M 209 176 L 211 182"
-        stroke="#fef3c7" stroke-width="1.5" stroke-linecap="round"/>
+        stroke="#FFF3CF" stroke-width="1.5" stroke-linecap="round"/>
 
   <!-- Hypnotic eye — the signature Ashlesha element -->
   <circle cx="200" cy="166" r="5" fill="url(#aleye)"/>
-  <circle cx="200" cy="166" r="2" fill="#312e81"/>
+  <circle cx="200" cy="166" r="2" fill="#2A3BB0"/>
 
   <!-- Scale texture hints on coil (small dots) -->
-  <g fill="#fef9c3" opacity="0.35">
+  <g fill="#FFF3CF" opacity="0.35">
     <circle cx="90" cy="200" r="1.5"/>
     <circle cx="120" cy="215" r="1.5"/>
     <circle cx="150" cy="220" r="1.5"/>
@@ -64,5 +64,5 @@
 
   <!-- Small "9" -->
   <text x="30" y="46" font-family="Crimson Pro, serif" font-size="26"
-        font-weight="700" fill="#9E2B25" opacity="0.35">9</text>
+        font-weight="700" fill="#2A3BB0" opacity="0.35">9</text>
 </svg>

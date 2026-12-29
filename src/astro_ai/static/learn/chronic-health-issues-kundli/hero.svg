@@ -7,30 +7,30 @@
      aria-label="Chronic health — human silhouette with zodiac body-region markers and healing lotus">
   <defs>
     <radialGradient id="ch_aura" cx="0.5" cy="0.5" r="0.7">
-      <stop offset="0%" stop-color="#ccfbf1" stop-opacity="0.85"/>
-      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#DCEFE7" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#1890AA" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1890AA" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ch_body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#6ee7b7"/>
-      <stop offset="100%" stop-color="#065f46"/>
+      <stop offset="0%" stop-color="#8CC7B0"/>
+      <stop offset="100%" stop-color="#14805C"/>
     </linearGradient>
     <linearGradient id="ch_lotus" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef3c7"/>
-      <stop offset="100%" stop-color="#d97706"/>
+      <stop offset="0%" stop-color="#FFF3CF"/>
+      <stop offset="100%" stop-color="#C99A3E"/>
     </linearGradient>
   </defs>
 
-  <rect x="0" y="0" width="320" height="320" fill="#fefbf3" rx="24"/>
+  <rect x="0" y="0" width="320" height="320" fill="#F3F5FC" rx="24"/>
   <ellipse cx="160" cy="170" rx="150" ry="140" fill="url(#ch_aura)"/>
 
   <!-- Small kundali in top-right with 6th house highlighted -->
   <g transform="translate(240, 55)">
-    <rect x="-25" y="-22" width="50" height="42" fill="none" stroke="#B03A22" stroke-width="1.2" opacity="0.55"/>
-    <polygon points="0,-22 25,0 0,22 -25,0" fill="none" stroke="#B03A22" stroke-width="1" opacity="0.55"/>
+    <rect x="-25" y="-22" width="50" height="42" fill="none" stroke="#2A3BB0" stroke-width="1.2" opacity="0.55"/>
+    <polygon points="0,-22 25,0 0,22 -25,0" fill="none" stroke="#2A3BB0" stroke-width="1" opacity="0.55"/>
     <!-- 6th house at lower-left -->
-    <circle cx="-16" cy="-4" r="6" fill="#14b8a6" opacity="0.75"/>
-    <text x="-16" y="-1" text-anchor="middle" font-family="serif" font-size="7" fill="#134e4a" font-weight="700">6</text>
+    <circle cx="-16" cy="-4" r="6" fill="#1890AA" opacity="0.75"/>
+    <text x="-16" y="-1" text-anchor="middle" font-family="serif" font-size="7" fill="#1890AA" font-weight="700">6</text>
   </g>
 
   <!-- Human silhouette centered -->
@@ -49,7 +49,7 @@
   </g>
 
   <!-- Body-region markers (Kalapurusha zodiac points) -->
-  <g fill="#f59e0b" opacity="0.85">
+  <g fill="#F6BE2C" opacity="0.85">
     <!-- Head (Aries) -->
     <circle cx="160" cy="90" r="3"/>
     <!-- Heart / chest (Cancer) -->
@@ -62,7 +62,7 @@
   </g>
 
   <!-- Subtle body-region labels -->
-  <g font-family="serif" font-size="8" fill="#78350f" opacity="0.75">
+  <g font-family="serif" font-size="8" fill="#151A3B" opacity="0.75">
     <text x="200" y="93" text-anchor="start">Aries — head</text>
     <text x="200" y="148" text-anchor="start">Cancer — heart</text>
     <text x="200" y="238" text-anchor="start">Capricorn — knees</text>
@@ -75,9 +75,9 @@
     <ellipse cx="14" cy="-2" rx="10" ry="5" fill="url(#ch_lotus)" opacity="0.85" transform="rotate(25 14 -2)"/>
     <ellipse cx="0" cy="-6" rx="10" ry="5" fill="url(#ch_lotus)" opacity="0.95"/>
     <!-- Center -->
-    <circle cx="0" cy="-3" r="3" fill="#b45309"/>
+    <circle cx="0" cy="-3" r="3" fill="#DE6222"/>
   </g>
 
   <!-- Base line -->
-  <line x1="30" y1="295" x2="290" y2="295" stroke="#14b8a6" stroke-width="1" opacity="0.4"/>
+  <line x1="30" y1="295" x2="290" y2="295" stroke="#1890AA" stroke-width="1" opacity="0.4"/>
 </svg>

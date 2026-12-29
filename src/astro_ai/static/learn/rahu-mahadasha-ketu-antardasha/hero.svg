@@ -5,17 +5,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Rahu and Ketu nodal axis">
   <defs>
     <radialGradient id="cosmos" cx="0.5" cy="0.5" r="0.7">
-      <stop offset="0%" stop-color="#F1E7D8" stop-opacity="1"/>
-      <stop offset="60%" stop-color="#F1E7D8" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#D8DDEE" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#D8DDEE" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FFF3CF" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="rahu" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#17131A"/>
-      <stop offset="100%" stop-color="#1c1917"/>
+      <stop offset="0%" stop-color="#151A3B"/>
+      <stop offset="100%" stop-color="#151A3B"/>
     </linearGradient>
     <linearGradient id="ketu" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#D98A45"/>
-      <stop offset="100%" stop-color="#9E2B25"/>
+      <stop offset="0%" stop-color="#DE6222"/>
+      <stop offset="100%" stop-color="#2A3BB0"/>
     </linearGradient>
   </defs>
 
@@ -23,7 +23,7 @@
   <circle cx="160" cy="160" r="150" fill="url(#cosmos)"/>
 
   <!-- Stars / nakshatra dots -->
-  <g fill="#d97706" opacity="0.7">
+  <g fill="#C99A3E" opacity="0.7">
     <circle cx="56"  cy="78"  r="1.5"/>
     <circle cx="240" cy="68"  r="2"/>
     <circle cx="280" cy="155" r="1.5"/>
@@ -36,31 +36,31 @@
   </g>
 
   <!-- The nodal axis: a thin diagonal line connecting Rahu and Ketu -->
-  <line x1="90" y1="220" x2="230" y2="100" stroke="#9E2B25" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.5"/>
+  <line x1="90" y1="220" x2="230" y2="100" stroke="#2A3BB0" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.5"/>
 
   <!-- Rahu — dark, dense, eclipse-like circle (north node, "head") -->
   <circle cx="90" cy="220" r="42" fill="url(#rahu)"/>
   <!-- Rahu glyph: ☊ stylised -->
-  <g transform="translate(70 200)" stroke="#ffd764" stroke-width="3" fill="none" stroke-linecap="round">
+  <g transform="translate(70 200)" stroke="#F6BE2C" stroke-width="3" fill="none" stroke-linecap="round">
     <path d="M5 30 Q5 5 20 5 Q35 5 35 30"/>
-    <circle cx="9" cy="36" r="3" fill="#ffd764"/>
-    <circle cx="31" cy="36" r="3" fill="#ffd764"/>
+    <circle cx="9" cy="36" r="3" fill="#F6BE2C"/>
+    <circle cx="31" cy="36" r="3" fill="#F6BE2C"/>
   </g>
 
   <!-- Ketu — light, ethereal circle (south node, "tail") -->
   <circle cx="230" cy="100" r="36" fill="url(#ketu)" opacity="0.9"/>
   <!-- Ketu glyph: ☋ stylised (inverted) -->
-  <g transform="translate(212 82)" stroke="#fef3c7" stroke-width="3" fill="none" stroke-linecap="round">
+  <g transform="translate(212 82)" stroke="#FFF3CF" stroke-width="3" fill="none" stroke-linecap="round">
     <path d="M5 6 Q5 31 20 31 Q35 31 35 6"/>
-    <circle cx="9"  cy="0"  r="3" fill="#fef3c7"/>
-    <circle cx="31" cy="0"  r="3" fill="#fef3c7"/>
+    <circle cx="9"  cy="0"  r="3" fill="#FFF3CF"/>
+    <circle cx="31" cy="0"  r="3" fill="#FFF3CF"/>
   </g>
 
   <!-- Devanagari labels -->
   <text x="90"  y="285" text-anchor="middle"
-        font-family="'Noto Sans Devanagari', serif"
-        font-size="20" fill="#9E2B25" font-weight="600">राहु</text>
+        font-family="'Eczar, Noto Sans Devanagari', serif"
+        font-size="20" fill="#2A3BB0" font-weight="600">राहु</text>
   <text x="230" y="60" text-anchor="middle"
-        font-family="'Noto Sans Devanagari', serif"
-        font-size="20" fill="#9E2B25" font-weight="600">केतु</text>
+        font-family="'Eczar, Noto Sans Devanagari', serif"
+        font-size="20" fill="#2A3BB0" font-weight="600">केतु</text>
 </svg>

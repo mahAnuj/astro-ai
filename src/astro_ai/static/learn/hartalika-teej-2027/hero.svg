@@ -6,13 +6,13 @@
   <title id="title-ht27">Hartalika Teej 2027</title>
   <desc id="desc-ht27">One thin gold vertical tick, and one short dark rounded bar that begins before it and ends past it.</desc>
 
-  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#FAF6EF"/>
+  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#F3F5FC"/>
 
   <!-- The tick -->
-  <g fill="none" stroke="#C8A44D" stroke-width="4" stroke-linecap="round">
+  <g fill="none" stroke="#C99A3E" stroke-width="4" stroke-linecap="round">
     <path d="M170 70L170 250"/>
   </g>
 
   <!-- The bar: starts strictly left of the tick, ends past it -->
-  <rect x="90" y="150" width="130" height="20" rx="10" ry="10" fill="#140F1C"/>
+  <rect x="90" y="150" width="130" height="20" rx="10" ry="10" fill="#151A3B"/>
 </svg>

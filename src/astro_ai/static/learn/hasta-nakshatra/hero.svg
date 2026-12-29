@@ -6,22 +6,22 @@
      aria-label="Hasta nakshatra symbol — an open palm with inspiration rays">
   <defs>
     <radialGradient id="hastaglow" cx="0.5" cy="0.5" r="0.6">
-      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFF3CF" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F6BE2C" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#F6BE2C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="hastapalm" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E4A96A"/>
-      <stop offset="60%" stop-color="#B03A22"/>
-      <stop offset="100%" stop-color="#140F1C"/>
+      <stop offset="0%" stop-color="#E2C078"/>
+      <stop offset="60%" stop-color="#2A3BB0"/>
+      <stop offset="100%" stop-color="#151A3B"/>
     </linearGradient>
     <linearGradient id="hastalight" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#F6BE2C" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F6BE2C" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
-  <rect x="0" y="0" width="320" height="320" fill="#fefbf3" rx="24"/>
+  <rect x="0" y="0" width="320" height="320" fill="#F3F5FC" rx="24"/>
   <circle cx="160" cy="170" r="140" fill="url(#hastaglow)"/>
 
   <!-- Rays of light streaming down from top (Savitar) -->
@@ -64,7 +64,7 @@
   </g>
 
   <!-- Palm lines (subtle) -->
-  <g stroke="#fef9c3" stroke-width="1.5" fill="none" opacity="0.45" stroke-linecap="round">
+  <g stroke="#FFF3CF" stroke-width="1.5" fill="none" opacity="0.45" stroke-linecap="round">
     <path d="M 125 180 Q 155 195, 195 178"/>
     <path d="M 128 205 Q 160 220, 200 205"/>
     <path d="M 145 195 Q 148 225, 152 250"/>
@@ -72,5 +72,5 @@
 
   <!-- Small "13" -->
   <text x="30" y="46" font-family="Crimson Pro, serif" font-size="26"
-        font-weight="700" fill="#9E2B25" opacity="0.35">13</text>
+        font-weight="700" fill="#2A3BB0" opacity="0.35">13</text>
 </svg>

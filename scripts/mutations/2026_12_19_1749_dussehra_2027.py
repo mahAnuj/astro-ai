@@ -68,7 +68,7 @@ _CLOSE_END = "see the <a href=\"/festivals\">festivals page</a>.</p>"
 _R_FAQ2 = ("Counting the tithi that is running at sunrise gives the Dashami to Sunday, and this page does not choose "
            "between the two days by a rule of its own.")
 _HERO_TICK = "    <path d=\"M230 70L230 250\"/>\n"
-_HERO_BAR = "  <rect x=\"150\" y=\"150\" width=\"110\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#140F1C\"/>"
+_HERO_BAR = "  <rect x=\"150\" y=\"150\" width=\"110\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#151A3B\"/>"
 _REG_DATES = "dates={2026: \"2026-10-20\", 2027: \"2027-10-09\", 2028: \"2028-09-27\"},\n        rule=\"Ashwina Shukla Dashami\","
 _NAV_REL = ("related=(\"diwali-2027\", \"ganesh-chaturthi-2027\", \"vivah-muhurat-2027\", \"dussehra-2027\"),")
 _DS_REL = "related=(\"navratri-2027\", \"diwali-2027\", \"vivah-muhurat-2027\", \"onam-2027\","
@@ -324,15 +324,15 @@ MUTATIONS = [
          "> \"Look at the moonrise to determine a Tithi.", _RECK),
     ("#1749 dussehra-2027: the corpus Dasami row changes", _K, "| 10th | 25th | Dasami | Moon |", "| 10th | 25th | Dasami | Sun |", _RECK),
     # --- the hero ----------------------------------------------------------------------------------------------------
-    ("#1749 dussehra-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + "\n  <circle cx=\"160\" cy=\"160\" r=\"20\" fill=\"#C8A44D\"/>", _HERO),
+    ("#1749 dussehra-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + "\n  <circle cx=\"160\" cy=\"160\" r=\"20\" fill=\"#C99A3E\"/>", _HERO),
     ("#1749 dussehra-2027: the hero gains a text element", _H, _HERO_BAR, _HERO_BAR + "\n  <text x=\"160\" y=\"300\">Dussehra</text>", _HERO),
     ("#1749 dussehra-2027: the hero loses a tick", _H, _HERO_TICK, "", _HERO),
     ("#1749 dussehra-2027: the hero's second tick is not vertical", _H, "M230 70L230 250", "M230 70L240 250", _HERO),
     ("#1749 dussehra-2027: the hero's bar touches the left tick", _H, "<rect x=\"150\" y=\"150\"", "<rect x=\"86\" y=\"150\"", _HERO),
     ("#1749 dussehra-2027: the hero's bar ends before the right tick", _H, "width=\"110\" height=\"20\"", "width=\"60\" height=\"20\"", _HERO),
     ("#1749 dussehra-2027: the hero's bar is a square", _H, "width=\"110\" height=\"20\"", "width=\"20\" height=\"20\"", _HERO),
-    ("#1749 dussehra-2027: the hero's ticks are no longer gold", _H, "stroke=\"#C8A44D\" stroke-width=\"4\"", "stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
-    ("#1749 dussehra-2027: the hero's bar is gold, not dark", _H, "fill=\"#140F1C\"/>", "fill=\"#C8A44D\"/>", _HERO),
+    ("#1749 dussehra-2027: the hero's ticks are no longer gold", _H, "stroke=\"#C99A3E\" stroke-width=\"4\"", "stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
+    ("#1749 dussehra-2027: the hero's bar is gold, not dark", _H, "fill=\"#151A3B\"/>", "fill=\"#C99A3E\"/>", _HERO),
     ("#1749 dussehra-2027: the hero's ticks are thick", _H, "stroke-width=\"4\" stroke-linecap", "stroke-width=\"14\" stroke-linecap", _HERO),
     ("#1749 dussehra-2027: the hero's header no longer says it states no date, time or verdict", _H, "Purely illustrative: it states no date, time or verdict.",
          "Purely illustrative.", _HERO),
