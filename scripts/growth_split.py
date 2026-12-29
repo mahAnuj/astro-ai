@@ -101,6 +101,7 @@ Runner = Callable[[list[str]], str]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import outbox  # noqa: E402  -- the one posting path (#1188)
 import parked_issues  # noqa: E402  -- what the owner set aside
+import growth_path  # noqa: E402  -- kundlis, sign-ups and return visits
 
 IST = timezone(timedelta(hours=5, minutes=30))
 TARGET = 0.6
@@ -366,6 +367,7 @@ def objective_top5(mdir: Path) -> dict | None:
 
 METRIC_KEYS = ("gsc_clicks_28d", "gsc_impressions_28d", "ga4_users_28d", "ga4_new_users_28d",
                "ga4_sessions_28d", "ga4_engaged_sessions_28d", "ga4_organic_sessions_28d",
+               "kundlis_28d", "email_signups_28d", "returning_share_28d",
                "objective_top5", "growth_share_today", "growth_share_week",
                "growth_share_month")
 
@@ -404,6 +406,8 @@ def metrics(mdir: Path, split: dict) -> dict[str, float]:
         sessions = _now(organic).get("sessions") if organic else 0
         if _num(sessions):
             out["ga4_organic_sessions_28d"] = sessions
+    # After the visit (2026-12-29): until these, a goal could only be about search and new visitors.
+    out |= growth_path.metrics(mdir)
     top = objective_top5(mdir)
     if top:
         out["objective_top5"] = top["value"]
@@ -750,6 +754,7 @@ def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | Non
                      or ((lv.get("weekly") or {}).get("previous_score") or {}).get("direction"),
         "goals_issue": doc["goals"].get("issue"),
         "metric_keys": list(METRIC_KEYS),
+        "path": growth_path.stages(Path(a.measurements)),
         "open_growth_issues": [n for n in doc["open_growth"] if n not in parked][:30],
         "owner_first": [n for n in first if n not in parked],
         "parked": sorted(parked),
