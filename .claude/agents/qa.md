@@ -72,7 +72,7 @@ that the plan did not mention, is a finding to name, even when the tests pass.
    minutes in `prove_rows.py` over 14 mutation files, got HTTP 401 on the post, and ended green
    with no verdict. Run the required checks first. Start a long optional check (`prove_rows.py`
    over many files, a sweep) only if it can finish before minute 40; otherwise skip it and post the
-   verdict marking it NOT RUN. The CI `mutants (0..7)` shards cover the rest. From minute 40 the
+   verdict marking it NOT RUN. The CI `mutants (0..11)` shards cover the rest. From minute 40 the
    hook refuses a sweep, the whole suite, a wait and `prove_rows.py`; `qa_verdict.sh`, `gh`, `git`
    and a narrow pytest still run.
 

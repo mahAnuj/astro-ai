@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-29T16:20:55Z)
+# Lessons — last 30 days (generated 2026-12-29T19:22:08Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -11,27 +11,27 @@ deterministic, no LLM.
 ## Repeated error themes: act on these
 
 - **grounding** — 4 QA FAIL(s): #2023, #2103, #2124, #2136
-- **i18n** — 9 QA FAIL(s): #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148
+- **i18n** — 10 QA FAIL(s): #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148, #2363
 - **performance** — 2 QA FAIL(s): #2023, #2109
-- **regression** — 14 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161, #2354
+- **regression** — 15 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161, #2354, #2363
 - **security** — 2 QA FAIL(s): #2113, #2114
 - **tests** — 5 QA FAIL(s): #1836, #1838, #1977, #1979, #2201
 - **tokens** — 3 QA FAIL(s): #2103, #2108, #2206
 
 ## Why cycles stood down (last 7 days): act on these
 
-17 stand-down comments; reasons: already delivered 7, other 5, needs a workflow edit 3, fails the evidence check 2
+19 stand-down comments; reasons: already delivered 8, other 6, needs a workflow edit 3, fails the evidence check 2
 - #2173: 3 cycles stood down on it (other) — chief rules on it
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 31
+- QA FAIL verdicts: 32
 - reverted commits on main: 0
 - failed verify-production runs: 7
 - ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.84 -> 7.51
+  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.85 -> 7.56
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
