@@ -20,7 +20,7 @@
     <div class="text-[17px] text-bhagya-muted mb-1">
       {{ t(lang, 'today_label') }} &middot; <time datetime="{{ today_date }}">{{ today_pretty }}</time>
     </div>
-    <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-2">
+    <h1 class="font-title text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-2">
       {% if details.name %}{{ t(lang, 'outlook_named', name=details.name) }}{% else %}{{ t(lang, 'outlook_anonymous') }}{% endif %}
     </h1>
     <p class="text-[17px] text-bhagya-muted">
@@ -32,14 +32,14 @@
   <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
     <div class="border-t border-bhagya-line pt-5 relative pl-20"><img src="/static/planets/moon.webp" width="64" height="64" alt="" class="absolute left-0 top-5 w-16 h-16">
       <div class="text-[17px] text-bhagya-muted">{{ t(lang, 'moon_transits') }}</div>
-      <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ chart_name(transit_moon.rashi, lang) }}</div>
+      <div class="font-title text-[23px] leading-tight text-bhagya-ink">{{ chart_name(transit_moon.rashi, lang) }}</div>
       <div class="text-[17px] text-bhagya-muted mt-0.5">
         {{ t(lang, 'house_from_lagna', n=transit_moon.house) }} &middot; {{ transit_moon.nakshatra }} {{ t(lang, 'nakshatra_suffix') }}
       </div>
     </div>
     <div class="border-t border-bhagya-line pt-5 relative pl-20"><img src="/static/planets/sun.webp" width="64" height="64" alt="" class="absolute left-0 top-5 w-16 h-16">
       <div class="text-[17px] text-bhagya-muted">{{ t(lang, 'sun_transits') }}</div>
-      <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ chart_name(transit_sun.rashi, lang) }}</div>
+      <div class="font-title text-[23px] leading-tight text-bhagya-ink">{{ chart_name(transit_sun.rashi, lang) }}</div>
       <div class="text-[17px] text-bhagya-muted mt-0.5">
         {{ t(lang, 'house_from_lagna', n=transit_sun.house) }} &middot; {{ transit_sun.nakshatra }} {{ t(lang, 'nakshatra_suffix') }}
       </div>
@@ -59,7 +59,7 @@
 
     <!-- Header strip -->
     <div class="pb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{{ t(lang, 'todays_panchang') }}</h2>
+      <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{{ t(lang, 'todays_panchang') }}</h2>
       <div class="text-right text-[17px] text-bhagya-muted">
         <span class="font-semibold text-bhagya-ink">{{ panchang.weekday }}</span>
         &middot; {{ t(lang, 'ruled_by') }} {{ panchang.day_lord }}
@@ -90,10 +90,10 @@
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-baseline gap-2 mb-0.5">
-            <h3 class="font-marcellus text-[20px] leading-tight text-bhagya-ink">{{ t(lang, 'rahu_kaal') }}</h3>
+            <h3 class="font-title text-[20px] leading-tight text-bhagya-ink">{{ t(lang, 'rahu_kaal') }}</h3>
             <span class="text-base font-semibold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded">{{ t(lang, 'rahu_kaal_tag') }}</span>
           </div>
-          <div class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink tabular-nums">
+          <div class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink tabular-nums">
             {{ panchang.rahu_kaal_start.strftime('%H:%M') }} <span class="text-bhagya-border">–</span> {{ panchang.rahu_kaal_end.strftime('%H:%M') }}
           </div>
           <p class="text-[17px] text-bhagya-muted mt-1 leading-snug">Avoid starting anything important.</p>
@@ -109,10 +109,10 @@
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-baseline gap-2 mb-0.5">
-            <h3 class="font-marcellus text-[20px] leading-tight text-bhagya-ink">{{ t(lang, 'abhijit_muhurta') }}</h3>
+            <h3 class="font-title text-[20px] leading-tight text-bhagya-ink">{{ t(lang, 'abhijit_muhurta') }}</h3>
             <span class="text-base font-semibold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">{{ t(lang, 'abhijit_tag') }}</span>
           </div>
-          <div class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink tabular-nums">
+          <div class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink tabular-nums">
             {{ panchang.abhijit_start.strftime('%H:%M') }} <span class="text-bhagya-border">–</span> {{ panchang.abhijit_end.strftime('%H:%M') }}
           </div>
           <p class="text-[17px] text-bhagya-muted mt-1 leading-snug">The midday muhurta, centred on solar noon.</p>
@@ -126,8 +126,8 @@
              style="background-color: {{ panchang.day_color_hex }};"
              title="{{ panchang.day_color }}"></div>
         <div class="min-w-0 flex-1">
-          <h3 class="font-marcellus text-[20px] leading-tight text-bhagya-ink mb-0.5">{{ t(lang, 'favourable_colour') }}</h3>
-          <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ panchang.day_color }}</div>
+          <h3 class="font-title text-[20px] leading-tight text-bhagya-ink mb-0.5">{{ t(lang, 'favourable_colour') }}</h3>
+          <div class="font-title text-[23px] leading-tight text-bhagya-ink">{{ panchang.day_color }}</div>
           <p class="text-[17px] text-bhagya-muted mt-1 leading-snug">{{ panchang.day_lord }} is {{ panchang.weekday }}'s lord.</p>
         </div>
       </div>
@@ -141,8 +141,8 @@
           </svg>
         </div>
         <div class="min-w-0 flex-1">
-          <h3 class="font-marcellus text-[20px] leading-tight text-bhagya-ink mb-0.5">{{ t(lang, 'solar_window') }}</h3>
-          <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink tabular-nums">
+          <h3 class="font-title text-[20px] leading-tight text-bhagya-ink mb-0.5">{{ t(lang, 'solar_window') }}</h3>
+          <div class="font-title text-[23px] leading-tight text-bhagya-ink tabular-nums">
             {{ panchang.sunrise.strftime('%H:%M') }} <span class="text-bhagya-border">–</span> {{ panchang.sunset.strftime('%H:%M') }}
           </div>
           <p class="text-[17px] text-bhagya-muted mt-1 leading-snug">Sunrise to sunset, your birthplace.</p>
@@ -159,8 +159,8 @@
           </svg>
         </div>
         <div class="min-w-0 flex-1">
-          <h3 class="font-marcellus text-[20px] leading-tight text-amber-900 mb-0.5">{% if lang == 'hi' %}सूर्योदय–सूर्यास्त अवधि नहीं{% else %}No sunrise-to-sunset day{% endif %}</h3>
-          <div class="font-marcellus text-[23px] leading-tight text-amber-900 tabular-nums">
+          <h3 class="font-title text-[20px] leading-tight text-amber-900 mb-0.5">{% if lang == 'hi' %}सूर्योदय–सूर्यास्त अवधि नहीं{% else %}No sunrise-to-sunset day{% endif %}</h3>
+          <div class="font-title text-[23px] leading-tight text-amber-900 tabular-nums">
             {{ panchang.sunrise.strftime('%d %b, %H:%M') }} <span class="text-bhagya-border">·</span> {{ panchang.sunset.strftime('%d %b, %H:%M') }}
           </div>
           <p class="text-[17px] text-amber-800 mt-1 leading-snug">
@@ -177,7 +177,7 @@
   <section class="border-t border-bhagya-line pt-6">
     <details class="group">
       <summary class="cursor-pointer min-h-[48px] transition-colors flex items-center justify-between gap-3">
-        <h2 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink">
+        <h2 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink">
           {{ t(lang, 'all_transits_today') }}
           <span class="text-bhagya-muted font-normal normal-case ml-1">({{ transit.planets | length }} planets)</span>
         </h2>
@@ -217,16 +217,16 @@
 
   <!-- DAILY READING ----------------------------------------------- -->
   <article class="border-t border-bhagya-line pt-6">
-    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-3">{{ t(lang, 'todays_reading') }}</h2>
+    <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-3">{{ t(lang, 'todays_reading') }}</h2>
     <p class="leading-[1.75] text-bhagya-ink whitespace-pre-wrap text-[18px] max-w-4xl">{{ reading }}</p>
   </article>
 
   <!-- ACTIONS ----------------------------------------------------- -->
   <div class="flex flex-wrap gap-3 justify-center pt-2 no-print">
-    <a href="/today" class="inline-flex items-center min-h-[48px] px-5 py-2 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-[17px] font-semibold rounded">
+    <a href="/today" class="inline-flex items-center min-h-[48px] px-5 py-2 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-[17px] font-semibold rounded">
       {{ t(lang, 'refresh_today') }}
     </a>
-    <a href="/" class="inline-flex items-center min-h-[48px] px-5 py-2 border border-bhagya-border text-bhagya-ink hover:bg-bhagya-cream-2 text-[17px] font-semibold rounded">
+    <a href="/" class="inline-flex items-center min-h-[48px] px-5 py-2 border border-bhagya-border text-bhagya-ink hover:bg-bhagya-wash text-[17px] font-semibold rounded">
       {{ t(lang, 'back_home') }}
     </a>
   </div>

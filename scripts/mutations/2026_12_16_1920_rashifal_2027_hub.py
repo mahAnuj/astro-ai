@@ -115,7 +115,7 @@ MUTATIONS = [
      "test_gochar_2027_page_and_registry_link_the_hub"),
     ("#1920: the English /rashifal grid drops its link to the hub",
      _GRID,
-     """<a href="{{ hindi_url('/rashifal/2027') if lang == 'hi' else '/rashifal/2027' }}" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_year_link') }}</a>""",
+     """<a href="{{ hindi_url('/rashifal/2027') if lang == 'hi' else '/rashifal/2027' }}" class="text-bhagya-indigo hover:underline">{{ t(lang, 'rashifal_grid_year_link') }}</a>""",
      "{{ t(lang, 'rashifal_grid_year_link') }}",
      "test_rashifal_grid_links_the_hub_in_english_only"),
     ("#1920: the homepage Coming-up strip drops the hub row",

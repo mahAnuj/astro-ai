@@ -16,7 +16,7 @@
 <main id="main-content" class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
 
   <header class="text-center space-y-4">
-    <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink">
+    <h1 class="font-title text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink">
       Free Vimshottari Dasha — Your 120-Year Planetary Timeline
     </h1>
     <p class="text-lg text-bhagya-ink max-w-2xl mx-auto leading-relaxed">
@@ -27,42 +27,42 @@
   {# FORM — same shape as /kundli #}
   <form method="post" action="/reading" data-tool="kundli"
         class="border-t border-bhagya-line pt-6 scroll-mt-20">
-    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-1">Enter your birth details</h2>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-1">Enter your birth details</h2>
     <p class="text-[17px] text-bhagya-muted mb-5">Vimshottari starts from your natal Moon's nakshatra position, so accurate birth time matters. After you generate a Kundli, this Dasha tool becomes available under Tools.</p>
     <div class="space-y-4">
       <label class="block">
         <span class="text-[17px] font-semibold text-bhagya-ink">Name <span class="text-bhagya-muted font-normal">(optional)</span></span>
         <input type="text" name="name" maxlength="80" placeholder="e.g. Priya" autocomplete="name"
-               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
       </label>
       <label class="block">
         <span class="text-[17px] font-semibold text-bhagya-ink">Birth date</span>
         <input type="date" name="birth_date" required autocomplete="bday"
-               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
       </label>
       <label class="block">
         <span class="text-[17px] font-semibold text-bhagya-ink">Birth time <span class="text-bhagya-muted font-normal">(24-hour, local)</span></span>
         <input type="time" name="birth_time" required
-               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
       </label>
       <label class="block">
         <span class="text-[17px] font-semibold text-bhagya-ink">Birth place</span>
         <input type="text" name="birth_place" maxlength="120" placeholder="e.g. Mumbai, India" required autocomplete="address-level2"
-               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
       </label>
     </div>
-    <button type="submit" class="mt-6 w-full py-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors">
+    <button type="submit" class="mt-6 w-full py-3 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white font-semibold rounded transition-colors">
       Compute my Kundli + Dasha →
     </button>
   </form>
 
   <section class="max-w-none">
-    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink">What is Vimshottari Dasha?</h2>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink">What is Vimshottari Dasha?</h2>
     <p>
       Vimshottari (literally "one hundred and twenty") is the classical Vedic system that divides your life into nine consecutive planetary periods called <strong>Mahadashas</strong>. Each Mahadasha is ruled by one of the nine grahas, and the years-per-graha are fixed:
     </p>
     <table class="text-[17px] border border-bhagya-line">
-      <thead class="bg-bhagya-cream-2">
+      <thead class="bg-bhagya-wash">
         <tr><th class="p-2 text-left">Graha</th><th class="p-2 text-left">Years</th><th class="p-2 text-left">Character</th></tr>
       </thead>
       <tbody class="[&_td]:p-2 [&_td]:border-t [&_td]:border-bhagya-line">
@@ -81,15 +81,15 @@
       Total: 120 years. Which Mahadasha you are born into is determined by your natal Moon's exact position within its nakshatra (each nakshatra is ruled by one of the nine grahas). If your birth-Moon falls at the very start of a nakshatra ruled by Jupiter, you are born at the start of a full Jupiter Mahadasha; if it falls three-quarters through, you begin life with only a quarter of that Mahadasha remaining before the next one starts.
     </p>
 
-    <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mt-8">Mahadasha, Antardasha, Pratyantardasha</h3>
+    <h3 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mt-8">Mahadasha, Antardasha, Pratyantardasha</h3>
     <p>
       Vimshottari is a nested system. Each Mahadasha subdivides into nine <strong>Antardashas</strong> (sub-periods), each Antardasha into nine <strong>Pratyantardashas</strong>, and so on. So even during a "Saturn Mahadasha", the current 6-month Antardasha (say, of Venus) will flavour the felt experience — you might feel Saturn's overall structural pressure interpreted through a Venus lens of relationships and beauty.
     </p>
     <p>
-      Bhagya's Dasha tool surfaces both the current Mahadasha and the current Antardasha, plus the transition dates for the next several sub-periods so you can see what's ending and what's beginning. For deeper reading, see the full <a href="/learn/vimshottari-dasha-explained/" class="text-bhagya-sindoor hover:underline">Vimshottari Dasha explainer article</a>.
+      Bhagya's Dasha tool surfaces both the current Mahadasha and the current Antardasha, plus the transition dates for the next several sub-periods so you can see what's ending and what's beginning. For deeper reading, see the full <a href="/learn/vimshottari-dasha-explained/" class="text-bhagya-indigo hover:underline">Vimshottari Dasha explainer article</a>.
     </p>
 
-    <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mt-8">How to interpret your dasha honestly</h3>
+    <h3 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mt-8">How to interpret your dasha honestly</h3>
     <p>
       A Mahadasha is not destiny — it's the karmic <em>weather system</em> of that chapter of life. A Saturn Mahadasha does not mean "bad years"; it means the themes of Saturn (structure, patience, delayed rewards, responsibility) will be foregrounded. For someone with a well-placed Saturn in the natal chart, a Saturn Mahadasha can be a peak career-building period. For someone with a weak or afflicted natal Saturn, the same period may feel obstructive.
     </p>
@@ -99,19 +99,19 @@
   </section>
 
   <section>
-    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">Related reading</h2>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">Related reading</h2>
     <div class="grid sm:grid-cols-2 gap-3">
       <a href="/learn/vimshottari-dasha-explained/" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">Full Vimshottari Dasha explainer</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Full Vimshottari Dasha explainer</div>
       </a>
       <a href="/learn/sun-mahadasha/" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">Sun Mahadasha — what to expect</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Sun Mahadasha — what to expect</div>
       </a>
       <a href="/learn/rahu-mahadasha-career-problems/" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">Rahu Mahadasha — career + confusion</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Rahu Mahadasha — career + confusion</div>
       </a>
       <a href="/learn/marriage-mahadasha-timing/" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">Marriage timing via Dasha</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Marriage timing via Dasha</div>
       </a>
     </div>
   </section>

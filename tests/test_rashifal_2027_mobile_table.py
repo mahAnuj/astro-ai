@@ -18,7 +18,7 @@ import re
 import pytest
 
 PAGES = ("/rashifal/2027/planets", "/hi/rashifal/2027/planets")
-STICKY = "sticky left-0 bg-bhagya-cream"
+STICKY = "sticky left-0 bg-bhagya-white"
 
 
 def _article(client, path: str) -> str:
@@ -62,7 +62,7 @@ def test_the_moon_sign_header_and_all_twelve_row_headers_are_sticky_and_opaque(c
     assert len(sticky) == 13, f"{len(sticky)} sticky header cells, want the Moon-sign header + 12 rows"
     assert all(STICKY in c for c in sticky), [c for c in sticky if STICKY not in c]
     assert STICKY in cols[0], "the Moon-sign column header is not sticky"
-    assert all(STICKY in c for c in rows), "a row header lost sticky left-0 bg-bhagya-cream"
+    assert all(STICKY in c for c in rows), "a row header lost sticky left-0 bg-bhagya-white"
     assert not any("sticky" in c for c in cols[1:]), "only the first column sticks"
 
 

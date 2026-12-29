@@ -14,7 +14,7 @@
 <main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
 
   <header>
-    <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-1">
+    <h1 class="font-title text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-1">
       Sade Sati Report {% if details.name %}for {{ details.name }}{% endif %}
     </h1>
     <p class="text-[17px] text-bhagya-muted">
@@ -34,21 +34,21 @@
     <div class="text-4xl sm:text-5xl mb-3" aria-hidden="true">
       {% if sade_sati.phase == 'rising' %}◐{% elif sade_sati.phase == 'peak' %}●{% else %}◑{% endif %}
     </div>
-    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-{{ phase_info[0] }}-800 mb-2">{{ phase_info[1] }}</h2>
+    <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-{{ phase_info[0] }}-800 mb-2">{{ phase_info[1] }}</h2>
     <p class="text-[17px] text-bhagya-muted mb-4">{{ phase_info[2] }}</p>
 
     <div class="grid sm:grid-cols-3 gap-4 mb-4">
       <div class="bg-white rounded p-4">
         <div class="text-base text-bhagya-muted mb-1">Overall Start</div>
-        <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ sade_sati.overall_start.strftime('%b %Y') if sade_sati.overall_start else '—' }}</div>
+        <div class="font-title text-[23px] leading-tight text-bhagya-ink">{{ sade_sati.overall_start.strftime('%b %Y') if sade_sati.overall_start else '—' }}</div>
       </div>
       <div class="bg-white rounded p-4">
         <div class="text-base text-bhagya-muted mb-1">Current Phase Ends</div>
-        <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ sade_sati.phase_end.strftime('%b %Y') if sade_sati.phase_end else '—' }}</div>
+        <div class="font-title text-[23px] leading-tight text-bhagya-ink">{{ sade_sati.phase_end.strftime('%b %Y') if sade_sati.phase_end else '—' }}</div>
       </div>
       <div class="bg-white rounded p-4">
         <div class="text-base text-bhagya-muted mb-1">Overall End</div>
-        <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ sade_sati.overall_end.strftime('%b %Y') if sade_sati.overall_end else '—' }}</div>
+        <div class="font-title text-[23px] leading-tight text-bhagya-ink">{{ sade_sati.overall_end.strftime('%b %Y') if sade_sati.overall_end else '—' }}</div>
       </div>
     </div>
 
@@ -60,7 +60,7 @@
   {% elif sade_sati.ashtama_shani %}
   <section class="bg-amber-50 border-2 border-amber-200 p-6 sm:p-8">
     <div class="text-4xl mb-3" aria-hidden="true">◈</div>
-    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-amber-800 mb-2">Ashtama Shani (Saturn in 8th from Moon)</h2>
+    <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-amber-800 mb-2">Ashtama Shani (Saturn in 8th from Moon)</h2>
     <p class="text-[17px] text-bhagya-muted mb-3">Not Sade Sati — a related ~2.5-year Saturn transit worth knowing about.</p>
     <p class="text-bhagya-ink leading-relaxed">
       Saturn is currently transiting the <strong>8th house from your natal Moon</strong> — the classical "Ashtama Shani" phase. Themes: hidden struggles, health scrutiny, chronic-condition surfacing, unexpected turns, deep transformation, inheritance / legacy matters. Duration ~2.5 years total. This is not part of Sade Sati but is one of the three notable Saturn-from-Moon transits classical astrologers flag alongside it.
@@ -73,7 +73,7 @@
   {% elif sade_sati.kantaka_shani %}
   <section class="bg-amber-50 border-2 border-amber-200 p-6 sm:p-8">
     <div class="text-4xl mb-3" aria-hidden="true">◈</div>
-    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-amber-800 mb-2">Kantaka Shani (Saturn in 4th from Moon)</h2>
+    <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-amber-800 mb-2">Kantaka Shani (Saturn in 4th from Moon)</h2>
     <p class="text-[17px] text-bhagya-muted mb-3">Not Sade Sati — a related ~2.5-year Saturn transit worth knowing about.</p>
     <p class="text-bhagya-ink leading-relaxed">
       Saturn is currently transiting the <strong>4th house from your natal Moon</strong> — the classical "Kantaka Shani" (thorn-Saturn) phase. Themes: home stability, mother's health, inner peace tested, property matters, feeling emotionally unmoored, relocation possible. Duration ~2.5 years total. Distinct from Sade Sati but classically noted as a challenging Saturn-from-Moon transit.
@@ -86,7 +86,7 @@
   {% else %}
   <section class="bg-emerald-50 border-2 border-emerald-200 p-6 sm:p-8">
     <div class="text-4xl mb-3" aria-hidden="true">✓</div>
-    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-emerald-800 mb-2">Sade Sati is not currently active</h2>
+    <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-emerald-800 mb-2">Sade Sati is not currently active</h2>
     <p class="text-bhagya-ink leading-relaxed">
       Saturn is currently transiting the {{ sade_sati.saturn_house_from_moon }}{% if sade_sati.saturn_house_from_moon == 1 %}st{% elif sade_sati.saturn_house_from_moon == 2 %}nd{% else %}th{% endif %} house from your natal Moon — outside the 12th-1st-2nd Sade Sati range, and also not Ashtama Shani (8th) or Kantaka Shani (4th). Life continues on its own rhythm; Shani's next visit will begin when he enters your Moon's 12th sign.
     </p>
@@ -94,25 +94,25 @@
   {% endif %}
 
   <section class="border-t border-bhagya-line pt-6">
-    <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-3">What to do next</h3>
+    <h3 class="font-title text-[23px] leading-tight text-bhagya-ink mb-3">What to do next</h3>
     <div class="space-y-3">
       <a href="/kundli" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-[18px] text-bhagya-sindoor mb-0.5">Get your full free Janma Kundli reading →</div>
+        <div class="font-semibold text-[18px] text-bhagya-indigo mb-0.5">Get your full free Janma Kundli reading →</div>
         <div class="text-[17px] text-bhagya-muted">See how Sade Sati intersects with your Dasha, career, and health areas.</div>
       </a>
       <a href="/learn/sade-sati/" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-[18px] text-bhagya-sindoor mb-0.5">Read the full Sade Sati guide →</div>
+        <div class="font-semibold text-[18px] text-bhagya-indigo mb-0.5">Read the full Sade Sati guide →</div>
         <div class="text-[17px] text-bhagya-muted">Phase-by-phase lessons, honest expectations, and what NOT to do.</div>
       </a>
       <a href="/learn/career-during-sade-sati/" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-[18px] text-bhagya-sindoor mb-0.5">Career during Sade Sati →</div>
+        <div class="font-semibold text-[18px] text-bhagya-indigo mb-0.5">Career during Sade Sati →</div>
         <div class="text-[17px] text-bhagya-muted">How to navigate work, promotions, and job changes when Shani is transiting.</div>
       </a>
     </div>
   </section>
 
   <div class="text-center">
-    <a href="/sade-sati-check" class="text-[17px] text-bhagya-sindoor hover:text-bhagya-sindoor underline">Check another chart</a>
+    <a href="/sade-sati-check" class="text-[17px] text-bhagya-indigo hover:text-bhagya-indigo underline">Check another chart</a>
   </div>
 
 </main>

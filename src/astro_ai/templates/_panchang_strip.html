@@ -81,10 +81,10 @@
    colours only and moved it by 0px: 105px before, 105px after.
 
    (7) COLOUR (#242). Cream-2 band between the night nav and the night hero.
-   Rahu Kaal is sindoor ("avoid") and Abhijit is emerald-800 ("act") —
-   the design pairs sindoor with GOLD for that semantic, but gold is 1.93:1
-   on cream-2 and the handoff's own README forbids it off the night panels.
-   emerald-700, which this strip used before, is 4.48:1 on cream-2 and
+   Rahu Kaal is indigo ("avoid") and Abhijit is emerald-800 ("act") —
+   the design pairs indigo with GOLD for that semantic, but gold is 1.93:1
+   on wash and the handoff's own README forbids it off the night panels.
+   emerald-700, which this strip used before, is 4.48:1 on wash and
    fails AA by two hundredths; 800 is 6.28:1. The "(avoid)"/"(best)" text
    labels in rule (5) remain the non-colour cue either way.
 
@@ -97,7 +97,7 @@
 #}
 {%- set _more = 'hidden sm:flex' if strip_brief else 'flex' %}
 {% if panchang_strip %}
-<section class="border-b border-bhagya-line bg-bhagya-cream-2 no-print" aria-label="{% if lang == 'hi' %}आज का पंचांग{% else %}Today's Panchang{% endif %}">
+<section class="border-b border-bhagya-line bg-bhagya-wash no-print" aria-label="{% if lang == 'hi' %}आज का पंचांग{% else %}Today's Panchang{% endif %}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 {{ 'py-0.5' if strip_brief else 'py-2.5' }} sm:py-3">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 {{ 'text-sm' if strip_brief else 'text-xs' }} sm:text-sm"
          role="group" aria-label="{% if lang == 'hi' %}आज के पंचांग का सार{% else %}Today's Panchang summary{% endif %}">
@@ -120,12 +120,12 @@
       {%- if panchang_strip.daylight_ordinary %}
 
       <div class="flex items-center gap-1 min-w-0">
-        <span class="text-bhagya-sindoor font-semibold whitespace-nowrap">{{ t(lang, 'strip_rahu_kaal') }}</span>
+        <span class="text-bhagya-indigo font-semibold whitespace-nowrap">{{ t(lang, 'strip_rahu_kaal') }}</span>
         <span class="text-bhagya-ink font-medium tabular-nums whitespace-nowrap">{{ panchang_strip.rahu_kaal_start.strftime('%H:%M') }}–{{ panchang_strip.rahu_kaal_end.strftime('%H:%M') }}</span>
       </div>
       {%- else %}
       <div class="flex items-center gap-1 min-w-0">
-        <span class="text-bhagya-sindoor font-semibold whitespace-nowrap">{% if lang == 'hi' %}सूर्योदय–सूर्यास्त अवधि नहीं{% else %}No sunrise-to-sunset day{% endif %}</span>
+        <span class="text-bhagya-indigo font-semibold whitespace-nowrap">{% if lang == 'hi' %}सूर्योदय–सूर्यास्त अवधि नहीं{% else %}No sunrise-to-sunset day{% endif %}</span>
         <span class="text-bhagya-ink font-medium">{% if lang == 'hi' %}राहु काल व अभिजित उपलब्ध नहीं{% else %}Rahu Kaal &amp; Abhijit unavailable{% endif %}</span>
       </div>
       {%- endif %}
@@ -156,7 +156,7 @@
       {% endif %}
 
       <div class="flex items-center min-w-0">
-        <a href="/panchang" class="text-bhagya-sindoor hover:underline font-semibold whitespace-nowrap">{{ t(lang, 'strip_full_panchang') }} &rarr;</a>
+        <a href="/panchang" class="text-bhagya-indigo hover:underline font-semibold whitespace-nowrap">{{ t(lang, 'strip_full_panchang') }} &rarr;</a>
       </div>
     </div>
   </div>

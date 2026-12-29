@@ -12,10 +12,10 @@
   <div class="grid grid-cols-3 gap-2 max-w-[540px] mx-auto mt-2" role="group" aria-label="{% if lang == 'hi' %}आकाश से कुंडली तक{% else %}From the sky to the kundli{% endif %}">
     {% for step in (['1. आकाश', '2. घुमाएँ', '3. कुंडली'] if lang == 'hi' else ['1. The sky', '2. Turn it', '3. Kundli']) %}
     <button type="button" data-fold="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" disabled
-            class="min-h-[48px] px-1 border border-bhagya-cream/[.4] rounded text-base text-bhagya-cream aria-pressed:bg-bhagya-saffron aria-pressed:text-bhagya-night aria-pressed:border-bhagya-saffron aria-pressed:font-semibold">{{ step }}</button>
+            class="min-h-[48px] px-1 border border-bhagya-white/[.4] rounded text-base text-bhagya-white aria-pressed:bg-bhagya-turmeric aria-pressed:text-bhagya-night aria-pressed:border-bhagya-turmeric aria-pressed:font-semibold">{{ step }}</button>
     {% endfor %}
   </div>
-  <div class="max-w-[540px] mx-auto mt-3 min-h-[78px] text-[17px] leading-relaxed text-bhagya-cream break-words" aria-live="polite">
+  <div class="max-w-[540px] mx-auto mt-3 min-h-[78px] text-[17px] leading-relaxed text-bhagya-white break-words" aria-live="polite">
     <p data-fold-line="0">{% if lang == 'hi' %}{{ details.birth_place }} के ऊपर जन्म के समय का आकाश। बीच में आप हैं। बिंदु वाली रेखा पूर्व की ओर है।{% else %}The sky over {{ details.birth_place }} at the moment of birth. You stand in the middle. The dotted line points east.{% endif %}</p>
     <p data-fold-line="1" hidden>{% if lang == 'hi' %}पूर्व में {{ _rising }} राशि उग रही थी। उसे ऊपर घुमाएँ, तो वही पहला भाव बन जाती है।{% else %}{{ _rising }} was rising in the east. Turned to the top, it becomes the first house.{% endif %}</p>
     <p data-fold-line="2" hidden>{% if lang == 'hi' %}गोला मुड़कर चौकोर बन गया। वही ग्रह, वही राशियाँ: यही कुंडली है।{% else %}The circle folded into a square. The same planets in the same signs: this is the kundli.{% endif %}</p>

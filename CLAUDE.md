@@ -514,17 +514,19 @@ Why and history: docs/claude-md-history.md#running-locally
 
 ### The look: "Mool and Tika" (owner, 2026-12-29: *"Looks good, implement it"*)
 
-Indigo, white and turmeric; the main text large, its meaning beside it. It goes live in eight steps:
+Indigo, white and turmeric; the main text large, its meaning beside it.
 `docs/decisions/2026-12-29-mool-and-tika-look.md`. **Build new pages in it. Never bring back the dark
 red, the warm cream, Marcellus or Manrope**, whatever an older file or decision shows.
 `base.html`'s REDESIGN CANONICALS block says which colour may go on which surface;
 `scripts/verify_contrast.py` checks it.
 
-- **Use the `bhagya` tokens, never `astro` and never a loose hex. Read the role, not the name:**
-  `sindoor` is INDIGO (links, buttons on a light page), `saffron` is TURMERIC (now, the main button on
-  night). The names are renamed in the last step.
-- **Two faces:** Eczar 600 for titles (`font-marcellus` and `font-display` both resolve to it), Hind
-  400 and 600 for reading. Add no family and no weight without re-reading the font note in `base.html`.
+- **Use the `bhagya` tokens, never a loose hex:** `indigo` (links, buttons on a light page), `turmeric`
+  (now, the main button on night), `night`, `ink`, `muted`, `white`, `wash`, `line`. The names of the
+  look before it (`sindoor`, `saffron`, `cream`, `font-marcellus`) are gone: a class built from one
+  emits no rule, and Gate 3 of `scripts/verify_css_build.py` fails on it.
+- **Two faces:** Eczar 600 for titles (`font-title`), Hind 400 and 600 for reading. Add no family and
+  no weight without re-reading the font note in `base.html`.
+- **Reading text is 17px and up, labels 16px, a chip or caption 15px at the least.** No small capitals.
 - **Gold and turmeric are never text on a light surface.** They are fills and ornaments there.
 - **A page whose job is a form keeps the form and its button on the first screen** (owner, 2026-12-29:
   *"Make sure form remains above the fold"*), on a phone with the bottom bar showing and on a computer.
@@ -533,7 +535,6 @@ red, the warm cream, Marcellus or Manrope**, whatever an older file or decision 
 - **A translucent text utility must be declared** in `DECLARED_PAIRS`.
 - **Hairline grids put padding on the CELLS**, never on the grid element.
 - **Semantic status colours are not brand colours** — emerald/amber/rose stay, at the -800 stop.
-- **Keep the `astro` ramp defined and safelisted** — Python builds class names at render time.
 - **Tailwind classes live outside templates too**: `i18n.py`, `routes/deps.py:_linkify_learn`,
   `routes/rashifal.py`, SVG attributes, inline `<style>` blocks, non-standard prefixes
   (`decoration-`, `shadow-`). Never assemble a class from a colour-FAMILY name

@@ -1,10 +1,8 @@
 """Intrinsic width/height on the rashi grid and learn hero images — #1979.
 
 Missing dimensions let the browser reserve no box, so the page shifts when the
-image arrives (CLS). The twelve rashi silhouettes have different aspects (Virgo
-673x901, Gemini 899x587), so a square hint would clip the tall ones; each slug
-must carry its own real size, read here from the PNG IHDR rather than copied
-from the template so the two cannot drift together.
+image arrives (CLS). Each size is read here from the picture file rather than copied
+from the template, so the two cannot drift together.
 """
 from __future__ import annotations
 
@@ -26,10 +24,6 @@ def _png_size_at(path: Path) -> tuple[int, int]:
     head = path.read_bytes()[:24]
     assert head[:8] == b"\x89PNG\r\n\x1a\n", path
     return struct.unpack(">II", head[16:24])
-
-
-def _png_size(slug: str) -> tuple[int, int]:
-    return _png_size_at(STATIC / "rashi" / f"{slug}.png")
 
 
 def _img_tag(html: str, src: str) -> str:
@@ -67,9 +61,11 @@ def test_rashi_grid_images_carry_real_png_dimensions(client, path):
 
 
 def test_rashi_dimensions_are_not_one_square_hint():
-    # Guards the premise: if the PNGs ever became uniform this test is moot.
-    sizes = {_png_size(s) for s in SLUGS}
-    assert len(sizes) == 12
+    """Each coin ships in the three sizes its name says, so a page's width and height are the file's and not a hint."""
+    for slug in SLUGS:
+        for px in (72, 184, 440):
+            assert _webp_size(STATIC / "coins" / f"{slug}-{px}.webp") == (px, px), (slug, px)
+    assert not (STATIC / "rashi").exists(), "the black silhouettes went with the old look"
 
 
 def test_learn_hero_img_has_dimensions_and_stays_decorative(client):

@@ -7,15 +7,15 @@
 {% set active_page = "learn" %}
 {% include "_nav.html" %}
 
-<main id="main-content" class="bg-bhagya-cream">
+<main id="main-content" class="bg-bhagya-white">
 
   <!-- HERO -->
-  <header class="learn-index-head bg-bhagya-cream-2">
+  <header class="learn-index-head bg-bhagya-wash">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-12">
       <span class="text-base text-bhagya-muted inline-block mb-1">
         Learning Hub &middot; {{ articles | length }} explainers
       </span>
-      <h1 class="font-marcellus text-[32px] sm:text-[48px] text-bhagya-ink leading-tight mb-2">
+      <h1 class="font-title text-[32px] sm:text-[48px] text-bhagya-ink leading-tight mb-2">
         Vedic Astrology, Clearly Explained
       </h1>
       <p class="text-lg sm:text-xl text-bhagya-ink max-w-3xl leading-relaxed">
@@ -40,7 +40,7 @@
         <input id="learn-search" type="search" autocomplete="off"
                aria-label="Search articles"
                placeholder="Search articles"
-               class="w-full pl-11 pr-11 py-3 bg-white border border-bhagya-border rounded text-lg text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="w-full pl-11 pr-11 py-3 bg-white border border-bhagya-border rounded text-lg text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
         <button id="learn-search-clear" type="button" aria-label="Clear search"
                 class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-bhagya-muted-2 hover:text-bhagya-ink p-1">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
@@ -73,20 +73,20 @@
       {% for a in articles %}
       {# data-title / data-summary / data-cat power the client-side filter. #}
       <a href="/learn/{{ a.slug }}/"
-         class="learn-card group block bg-white border border-bhagya-line overflow-hidden hover:border-bhagya-saffron hover:transition-all"
+         class="learn-card group block bg-white border border-bhagya-line overflow-hidden hover:border-bhagya-turmeric hover:transition-all"
          data-cat="{{ a.category }}"
          data-title="{{ a.title | lower }}"
          data-summary="{{ a.summary | lower }}">
-        <div class="aspect-[16/9] bg-bhagya-cream-2 flex items-center justify-center p-3">
+        <div class="aspect-[16/9] bg-bhagya-wash flex items-center justify-center p-3">
           <img src="{{ a.hero_image }}" width="320" height="320" alt="{{ a.title }} illustration" class="max-h-full max-w-full" loading="lazy">
         </div>
         <div class="p-5">
           <div class="flex items-center gap-2 mb-2">
-            <span class="text-base font-semibold text-bhagya-sindoor">{{ a.category }}</span>
+            <span class="text-base font-semibold text-bhagya-indigo">{{ a.category }}</span>
             <span class="text-base text-bhagya-muted" aria-hidden="true">&middot;</span>
             <span class="text-base text-bhagya-muted">{{ a.read_time }}</span>
           </div>
-          <h2 class="font-marcellus text-[22px] text-bhagya-ink leading-snug mb-2 group-hover:text-bhagya-sindoor">
+          <h2 class="font-title text-[22px] text-bhagya-ink leading-snug mb-2 group-hover:text-bhagya-indigo">
             {{ a.title }}
           </h2>
           <p class="text-[17px] text-bhagya-muted leading-relaxed line-clamp-3">{{ a.summary }}</p>
@@ -115,17 +115,17 @@
       border-color: #D8DDEE; /* bhagya.line */
     }
     .learn-cat-chip:hover {
-      color: #2A3BB0;        /* bhagya.sindoor — 7.43:1 on white */
-      border-color: #F6BE2C; /* bhagya.saffron: a border, never text */
+      color: #2A3BB0;        /* bhagya.indigo — 7.43:1 on white */
+      border-color: #F6BE2C; /* bhagya.turmeric: a border, never text */
     }
     /* Count beside the label. Was opacity-70 on the chip colour: 4.21:1 on
        white, under AA. A solid token instead: bhagya.muted, 5.97:1 on white.
-       The active chip is night, so its count inherits cream (17.49:1). */
+       The active chip is night, so its count inherits white (17.49:1). */
     .learn-cat-chip .learn-cat-n { color: #4B5378; }
     .learn-cat-chip.is-active .learn-cat-n { color: inherit; }
     .learn-cat-chip.is-active {
       background: #0E1440;   /* bhagya.night */
-      color: #FFFFFF;        /* bhagya.cream — 17.49:1 on night */
+      color: #FFFFFF;        /* bhagya.white — 17.49:1 on night */
       border-color: #0E1440;
     }
   </style>
@@ -182,12 +182,12 @@
 
   <!-- BOTTOM CTA -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
-    <div class="bg-bhagya-cream-2 p-5 sm:p-8">
-      <h3 class="font-marcellus text-[28px] leading-tight text-bhagya-ink mb-2">Want it personalised to your own chart?</h3>
+    <div class="bg-bhagya-wash p-5 sm:p-8">
+      <h3 class="font-title text-[28px] leading-tight text-bhagya-ink mb-2">Want it personalised to your own chart?</h3>
       <p class="text-lg text-bhagya-muted mb-4">
         Get your free Janma Kundli &mdash; every dosha, yoga, and dasha checked against your actual placements.
       </p>
-      <a href="/" class="inline-block bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold text-lg px-6 py-3 rounded">
+      <a href="/" class="inline-block bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white font-semibold text-lg px-6 py-3 rounded">
         Get my free Kundli &rarr;
       </a>
     </div>

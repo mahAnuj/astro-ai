@@ -47,7 +47,7 @@
 
   {% if not reading %}
   <header>
-    <h1 class="font-marcellus text-[28px] sm:text-[40px] leading-tight text-bhagya-ink sm:mb-2">Free Numerology Calculator</h1>
+    <h1 class="font-title text-[28px] sm:text-[40px] leading-tight text-bhagya-ink sm:mb-2">Free Numerology Calculator</h1>
     {# #944 and the owner's rule of 2026-12-29 ("Make sure form remains above the fold"): below `sm` the title and the tradition
        note are all that stands above the form. The full list stays from `sm` up. #}
     <p class="hidden sm:block text-lg text-bhagya-muted leading-relaxed">
@@ -87,12 +87,12 @@
         <input type="text" name="name" maxlength="80" id="name" required autocomplete="name"
                aria-describedby="name-help"
                placeholder="e.g. Priya Sharma"
-               class="w-full border border-bhagya-border rounded px-3 h-[44px] text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="w-full border border-bhagya-border rounded px-3 h-[44px] text-base focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
       </div>
       <div>
         <label for="birth_date" class="block text-base font-semibold text-bhagya-ink mb-1">Birth date</label>
         <input type="date" name="birth_date" id="birth_date" required autocomplete="bday"
-               class="w-full border border-bhagya-border rounded px-3 h-[44px] text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="w-full border border-bhagya-border rounded px-3 h-[44px] text-base focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
       </div>
       </div>
       {# The Chaldean/Pythagorean radio pair stood here until #202. It was
@@ -104,7 +104,7 @@
          shipped bugs (#167, and the compound caption that needed three QA
          rounds), because two tables could disagree about the same name.
          Do not restore a system selector without a sourced second table. #}
-      <button type="submit" class="w-full bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-base font-semibold py-3 rounded transition-colors">
+      <button type="submit" class="w-full bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-base font-semibold py-3 rounded transition-colors">
         Calculate my numbers →
       </button>
     </form>
@@ -114,7 +114,7 @@
   </section>
 
   <section>
-    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">What numerology reads (and doesn't)</h2>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">What numerology reads (and doesn't)</h2>
     <div class="border-t border-bhagya-line pt-6 space-y-3 mb-4">
       <p class="text-[17px] text-bhagya-ink leading-relaxed">
         Numerology reads your <strong>name + birth date</strong> through a modern Western (Chaldean) or ancient Chinese (Lo Shu) framework. Vedic astrology reads your <strong>full birth chart</strong> from a completely different tradition. These are separate systems, not two views of the same underlying method &mdash; sometimes their readings coincidentally align, sometimes they don't.
@@ -123,7 +123,7 @@
         Numerology cannot predict marriage timing, career changes, or specific life events &mdash; those need chart-based Jyotish analysis. What numerology can offer: a compact prompt for self-reflection on your inner drive, external personality, and how you see your own life theme. Treat it as a mirror, not an oracle.
       </p>
       <p class="text-[17px] text-bhagya-ink leading-relaxed">
-        For a genuinely Vedic reading, <a href="/" class="text-bhagya-sindoor hover:underline">generate your free Janma Kundli</a> &mdash; that's classical Jyotish from the actual Sanskrit sources this site cites.
+        For a genuinely Vedic reading, <a href="/" class="text-bhagya-indigo hover:underline">generate your free Janma Kundli</a> &mdash; that's classical Jyotish from the actual Sanskrit sources this site cites.
       </p>
     </div>
 
@@ -142,7 +142,7 @@
          visible copy names those authors any more. The bullets' "~1908-1940s
          American" dating was softened to "20th-century Western" (#773 item 3),
          the wording num_caveat_body_1 and _3 already use. #}
-    <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">The 5 numbers we compute (and where they come from)</h3>
+    <h3 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">The 5 numbers we compute (and where they come from)</h3>
     <div class="border-t border-bhagya-line pt-6">
       <ul class="space-y-2.5 text-[17px] text-bhagya-ink leading-relaxed">
         <li>&bull; <strong>Life Path Number</strong> &mdash; all the digits of your birth date added together, then reduced; your reading spells out that convention and why this page uses it. Origin: 20th-century Western numerology.</li>
@@ -157,14 +157,14 @@
   {# #1175: the form view had no article links. The planetary pairing named here
      is the one the reading's Vedic Remedies block already shows. #}
   <section class="border-t border-bhagya-line pt-6">
-    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-3">Related reading</h2>
+    <h2 class="font-title text-[23px] leading-tight text-bhagya-ink mb-3">Related reading</h2>
     <div class="space-y-3">
       <a href="/learn/name-numerology-explained/" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">Name Numerology: which name actually counts &rarr;</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Name Numerology: which name actually counts &rarr;</div>
         <div class="text-base text-bhagya-muted">Why the name people call you is the one to enter, and how the birth number and name number divide the work</div>
       </a>
       <a href="/learn/the-9-grahas-overview/" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">The 9 Grahas: meet the planets of your Kundli &rarr;</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">The 9 Grahas: meet the planets of your Kundli &rarr;</div>
         <div class="text-base text-bhagya-muted">The nine planets behind the planetary remedies your reading pairs with each Life Path number</div>
       </a>
     </div>
@@ -173,7 +173,7 @@
   {% else %}
 
   <header>
-    <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-1">Numerology Reading for {{ reading.name }}</h1>
+    <h1 class="font-title text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-1">Numerology Reading for {{ reading.name }}</h1>
     <p class="text-[17px] text-bhagya-muted mb-3">
       {{ reading.birth_date }} · {{ reading.system | capitalize }} system
     </p>
@@ -192,27 +192,27 @@
   {% if num_bhagya_score %}
   {# Same treatment as result.html's dial (#243): the four-step semantic scale
      (emerald strong / astro steady / amber testing / rose deep) drives the
-     LABEL only, and the container is a fixed cream panel. `astro` was the brand
+     LABEL only, and the container is a fixed white panel. `astro` was the brand
      purple standing in for "steady", so a migrated page rendered a purple dial
-     for exactly the middle bucket. Measured on bhagya-cream-2: emerald-800
-     6.28:1, sindoor 6.07, amber-800 5.79, rose-800 6.55.
+     for exactly the middle bucket. Measured on bhagya-wash: emerald-800
+     6.28:1, indigo 6.07, amber-800 5.79, rose-800 6.55.
 
      numerology.py:492-498 still decides the buckets; this map is presentation,
      and an unknown value falls back to ink rather than emitting a class name
      that does not exist. #}
-  {% set _nc_text = {'emerald': 'text-emerald-800', 'astro': 'text-bhagya-sindoor',
+  {% set _nc_text = {'emerald': 'text-emerald-800', 'astro': 'text-bhagya-indigo',
                      'amber': 'text-amber-800', 'rose': 'text-rose-800'}
                     .get(num_bhagya_score.label_class, 'text-bhagya-ink') %}
-  <section class="bg-bhagya-cream-2 border border-bhagya-line p-5 sm:p-6">
+  <section class="bg-bhagya-wash border border-bhagya-line p-5 sm:p-6">
     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
-      <div class="shrink-0 relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-bhagya-cream border border-bhagya-gold/60 flex flex-col items-center justify-center">
+      <div class="shrink-0 relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-bhagya-white border border-bhagya-gold/60 flex flex-col items-center justify-center">
         <div class="text-base text-bhagya-muted font-bold">{{ t(lang, 'bhagya_label') }}</div>
-        <div class="font-marcellus text-4xl sm:text-5xl {{ _nc_text }} tabular-nums leading-none">{{ num_bhagya_score.value }}</div>
+        <div class="font-title text-4xl sm:text-5xl {{ _nc_text }} tabular-nums leading-none">{{ num_bhagya_score.value }}</div>
         <div class="text-base text-bhagya-muted">{{ t(lang, 'bhagya_out_of') }}</div>
       </div>
       <div class="flex-1 min-w-0">
         <div class="text-base font-bold {{ _nc_text }} mb-1">{{ t(lang, 'num_bhagya_heading') }}</div>
-        <h2 class="font-marcellus text-[24px] sm:text-[30px] leading-tight text-bhagya-ink mb-2">{{ num_bhagya_score.label }}</h2>
+        <h2 class="font-title text-[24px] sm:text-[30px] leading-tight text-bhagya-ink mb-2">{{ num_bhagya_score.label }}</h2>
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
           {{ t(lang, 'num_bhagya_lede') | safe }}
         </p>
@@ -236,7 +236,7 @@
       {% endfor %}
       {% if num_bhagya_score.drivers | length > 3 %}
       <details class="mt-2 group">
-        <summary class="cursor-pointer text-base text-bhagya-muted hover:text-bhagya-sindoor">
+        <summary class="cursor-pointer text-base text-bhagya-muted hover:text-bhagya-indigo">
           {{ t(lang, 'bhagya_show_all', n=num_bhagya_score.drivers | length) }}
         </summary>
         <div class="mt-2 space-y-2">
@@ -273,7 +273,7 @@
      is a soul-work indicator worth naming rather than burying. #}
   {% if reading.karmic_debt_numbers %}
   <section class="bg-amber-50 border-2 border-amber-200 p-5 sm:p-6">
-    <h2 class="font-marcellus text-[23px] leading-tight text-amber-900 mb-2">Karmic Debt Numbers detected: {{ reading.karmic_debt_numbers | join(', ') }}</h2>
+    <h2 class="font-title text-[23px] leading-tight text-amber-900 mb-2">Karmic Debt Numbers detected: {{ reading.karmic_debt_numbers | join(', ') }}</h2>
     <p class="text-[17px] text-bhagya-ink leading-relaxed">
       In the modern Western numerology tradition (popularised by 20th-century American authors like Dan Millman and Hans Decoz — not from any classical Vedic text), the numbers 13, 14, 16, and 19 appearing in your Core Number intermediate sums are interpreted as themes for reflection. The framework suggests: 13 = ethical vigilance / avoid selfishness; 14 = master balance and freedom; 16 = beware pride and sudden reversals; 19 = handle power without self-glorification. Not "unlucky" and not scripturally binding — treat as prompts for self-reflection.
     </p>
@@ -297,7 +297,7 @@
      doesn't read the descriptions as fate. Deliberately quiet visual
      (small italic stone text) so it doesn't compete with the score
      panel above; but it's there BEFORE the reading begins. #}
-  <p class="text-[17px] text-bhagya-ink leading-relaxed border-l-[5px] border-double border-bhagya-sindoor pl-3">
+  <p class="text-[17px] text-bhagya-ink leading-relaxed border-l-[5px] border-double border-bhagya-indigo pl-3">
     {{ t(lang, 'num_reflective_header') }}
   </p>
 
@@ -320,17 +320,17 @@
   {% macro number_card(num, label, meaning, subtitle) %}
     {# The number and what it says, large; where it comes from, beside it. #}
     <article class="border-t border-bhagya-line py-5 sm:py-6 grid grid-cols-[72px_minmax(0,1fr)] sm:grid-cols-[96px_minmax(0,1fr)] lg:grid-cols-[96px_minmax(0,1fr)_300px] gap-x-4 gap-y-3">
-      <span class="font-marcellus text-[56px] sm:text-[72px] leading-none text-bhagya-sindoor tabular-nums">{{ num }}</span>
+      <span class="font-title text-[56px] sm:text-[72px] leading-none text-bhagya-indigo tabular-nums">{{ num }}</span>
       <div class="min-w-0">
-        <h2 class="font-marcellus text-[23px] sm:text-[26px] leading-tight text-bhagya-ink mb-1">{{ label }}</h2>
+        <h2 class="font-title text-[23px] sm:text-[26px] leading-tight text-bhagya-ink mb-1">{{ label }}</h2>
         <p class="text-[18px] text-bhagya-ink leading-relaxed">{{ meaning }}</p>
       </div>
-      <p class="col-start-2 lg:col-start-auto self-start border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] leading-relaxed text-bhagya-muted">{{ subtitle }}</p>
+      <p class="col-start-2 lg:col-start-auto self-start border-l-[5px] border-double border-bhagya-indigo pl-3 text-[16.5px] leading-relaxed text-bhagya-muted">{{ subtitle }}</p>
     </article>
   {% endmacro %}
 
   <div>
-  <div class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-4">From your birth date</div>
+  <div class="font-title text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-4">From your birth date</div>
   <section class="border-b border-bhagya-line">
     {{ number_card(reading.life_path, 'Life Path Number', reading.life_path_meaning, 'Also called Bhagyank in Hindi numerology books (a modern coinage, not classical). Main life theme, from all digits of your birth date added, then reduced — see the conventions note below.') }}
     {{ number_card(reading.birthday, 'Birthday Number', reading.birthday_meaning, 'Also called Mulank in Hindi numerology books (modern coinage). Self-image, said to dominate to about age 40. Reduced to 1-9.') }}
@@ -338,7 +338,7 @@
   </div>
 
   <div>
-  <div class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-2">From your name</div>
+  <div class="font-title text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-2">From your name</div>
   <p class="text-[17px] text-bhagya-ink mb-4 leading-relaxed">
     All three come from the same letters &mdash; <strong>{{ reading.name }}</strong> &mdash; read three ways: the whole name, its vowels, its consonants. Spelling counts: Sanjay and Sanjai, or a fuller form of the name you gave, would change all three.
   </p>
@@ -363,7 +363,7 @@
      shipped; the reason for not shipping it belongs in front of the reader,
      not only in a commit message, so it is the last bullet here. #}
   <section class="border-t border-bhagya-line pt-6">
-    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">Conventions used in this reading</h2>
+    <h2 class="font-title text-[23px] leading-tight text-bhagya-ink mb-2">Conventions used in this reading</h2>
     <p class="text-[17px] text-bhagya-ink leading-relaxed mb-3">
       Numerology has more than one live convention for these calculations, and they give different answers. Here is what this page uses &mdash; the same way it names Chaldean for letters.
     </p>
@@ -397,8 +397,8 @@
   {% if reading.lo_shu %}
   {% set _grid = reading.lo_shu %}
   <section class="border-t border-bhagya-line pt-6">
-    <div class="text-base font-semibold text-bhagya-sindoor mb-1">Lo Shu Birth-Number Matrix</div>
-    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-2">Your 3×3 Number Grid</h2>
+    <div class="text-base font-semibold text-bhagya-indigo mb-1">Lo Shu Birth-Number Matrix</div>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-2">Your 3×3 Number Grid</h2>
     <p class="text-[17px] text-bhagya-muted mb-4">
       Classical 3×3 matrix from your DOB digits ({{ _grid.dob_digits }}). Cells show how many times each digit appears in your birth date. Missing digits point to life lessons; repeated digits mark natural strengths. <span class="">This grid belongs to the Chinese Lo Shu tradition, not to Vedic Jyotish.</span>
     </p>
@@ -410,10 +410,10 @@
         {% for row_digits in [[4,9,2],[3,5,7],[8,1,6]] %}
         {% for digit in row_digits %}
         {% set count = _grid.counts[digit] %}
-        <div class="relative flex flex-col items-center justify-center rounded border-2 {% if count > 0 %}bg-bhagya-cream-2 border-bhagya-saffron{% else %}bg-bhagya-cream-2 border-bhagya-line border-dashed{% endif %} aspect-square">
-          <div class="font-marcellus text-[28px] sm:text-[36px] leading-tight {% if count > 0 %}text-bhagya-sindoor{% else %}text-bhagya-muted{% endif %} leading-none">{{ digit }}</div>
+        <div class="relative flex flex-col items-center justify-center rounded border-2 {% if count > 0 %}bg-bhagya-wash border-bhagya-turmeric{% else %}bg-bhagya-wash border-bhagya-line border-dashed{% endif %} aspect-square">
+          <div class="font-title text-[28px] sm:text-[36px] leading-tight {% if count > 0 %}text-bhagya-indigo{% else %}text-bhagya-muted{% endif %} leading-none">{{ digit }}</div>
           {% if count > 0 %}
-          <div class="text-base mt-1 px-1.5 py-0.5 rounded-full bg-bhagya-night text-bhagya-cream font-semibold tabular-nums">×{{ count }}</div>
+          <div class="text-base mt-1 px-1.5 py-0.5 rounded-full bg-bhagya-night text-bhagya-white font-semibold tabular-nums">×{{ count }}</div>
           {% else %}
           <div class="text-base mt-1 text-bhagya-muted">Missing</div>
           {% endif %}
@@ -460,27 +460,27 @@
     {% endif %}
 
     {% if not _grid.present_arrows and not _grid.missing_arrows %}
-    <div class="p-3 bg-bhagya-cream-2 border border-bhagya-line rounded text-[17px] text-bhagya-ink">
+    <div class="p-3 bg-bhagya-wash border border-bhagya-line rounded text-[17px] text-bhagya-ink">
       No fully-present or fully-missing arrows in your grid. Your digit distribution is balanced across rows, columns, and diagonals — no single classical 'arrow' dominates, which itself indicates versatility.
     </div>
     {% endif %}
 
     {# Per-digit interpretation — expandable so it doesn't dominate. #}
     <details class="mt-4 group">
-      <summary class="cursor-pointer p-3 bg-bhagya-cream-2 border border-bhagya-line rounded font-semibold text-[17px] text-bhagya-sindoor flex items-center justify-between hover:bg-bhagya-cream-2 transition-colors">
+      <summary class="cursor-pointer p-3 bg-bhagya-wash border border-bhagya-line rounded font-semibold text-[17px] text-bhagya-indigo flex items-center justify-between hover:bg-bhagya-wash transition-colors">
         <span>All 9 digit meanings (present + missing in your grid)</span>
-        <svg aria-hidden="true" class="w-4 h-4 text-bhagya-sindoor transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        <svg aria-hidden="true" class="w-4 h-4 text-bhagya-indigo transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
       </summary>
       <div class="mt-3 space-y-2 text-[17px]">
         {% for m in _grid.digit_meanings %}
         {% set c = _grid.counts[m.digit] %}
-        <div class="p-3 rounded {% if c > 0 %}bg-bhagya-cream-2 border border-bhagya-line{% else %}bg-bhagya-cream-2 border border-bhagya-line{% endif %}">
+        <div class="p-3 rounded {% if c > 0 %}bg-bhagya-wash border border-bhagya-line{% else %}bg-bhagya-wash border border-bhagya-line{% endif %}">
           <div class="flex items-baseline gap-2 mb-1">
-            <span class="font-marcellus text-[23px] leading-tight {% if c > 0 %}text-bhagya-sindoor{% else %}text-bhagya-muted{% endif %}">{{ m.digit }}</span>
+            <span class="font-title text-[23px] leading-tight {% if c > 0 %}text-bhagya-indigo{% else %}text-bhagya-muted{% endif %}">{{ m.digit }}</span>
             <span class="text-base text-bhagya-muted">·</span>
             <span class="text-[17px] font-semibold text-bhagya-ink">{{ m.theme }}</span>
             <span class="text-base text-bhagya-muted">({{ m.planet }})</span>
-            <span class="ml-auto shrink-0 whitespace-nowrap text-base px-1.5 py-0.5 rounded-full {% if c > 0 %}bg-bhagya-night text-bhagya-cream{% else %}bg-bhagya-line text-bhagya-ink{% endif %} font-semibold tabular-nums">
+            <span class="ml-auto shrink-0 whitespace-nowrap text-base px-1.5 py-0.5 rounded-full {% if c > 0 %}bg-bhagya-night text-bhagya-white{% else %}bg-bhagya-line text-bhagya-ink{% endif %} font-semibold tabular-nums">
               {% if c > 0 %}×{{ c }} present{% else %}missing{% endif %}
             </span>
           </div>
@@ -501,8 +501,8 @@
   {% set prof = reading.life_path_profile %}
   <section class="border-t border-bhagya-line pt-7 space-y-5">
     <div>
-      <div class="text-base font-semibold text-bhagya-sindoor mb-1">Your Life Path {{ prof.number }} in depth</div>
-      <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-3">Ruled by {{ prof.planet }} · {{ prof.planet_sanskrit }}</h2>
+      <div class="text-base font-semibold text-bhagya-indigo mb-1">Your Life Path {{ prof.number }} in depth</div>
+      <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-3">Ruled by {{ prof.planet }} · {{ prof.planet_sanskrit }}</h2>
       <p class="text-bhagya-ink leading-relaxed">{{ prof.character }}</p>
     </div>
 
@@ -522,21 +522,21 @@
     </div>
 
     <div>
-      <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">Life challenges — the honest read</h3>
+      <h3 class="font-title text-[23px] leading-tight text-bhagya-ink mb-2">Life challenges — the honest read</h3>
       <p class="text-[17px] text-bhagya-ink leading-relaxed">{{ prof.life_challenges }}</p>
     </div>
 
     <div>
-      <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">Health tendencies</h3>
+      <h3 class="font-title text-[23px] leading-tight text-bhagya-ink mb-2">Health tendencies</h3>
       <p class="text-[17px] text-bhagya-ink leading-relaxed">{{ prof.health }}</p>
       <p class="text-base text-bhagya-muted mt-2">Not medical advice. If a health issue is active, consult a physician first — numerology reads karmic pattern, not disease.</p>
     </div>
 
     <div>
-      <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">Career direction</h3>
+      <h3 class="font-title text-[23px] leading-tight text-bhagya-ink mb-2">Career direction</h3>
       <p class="text-[17px] text-bhagya-ink leading-relaxed mb-3">{{ prof.career }}</p>
       <div class="flex flex-wrap gap-1.5">
-        {% for f in prof.career_fields %}<span class="inline-block px-2 py-1 text-base bg-bhagya-cream-2 text-bhagya-sindoor rounded border border-bhagya-line">{{ f }}</span>{% endfor %}
+        {% for f in prof.career_fields %}<span class="inline-block px-2 py-1 text-base bg-bhagya-wash text-bhagya-indigo rounded border border-bhagya-line">{{ f }}</span>{% endfor %}
       </div>
     </div>
 
@@ -544,29 +544,29 @@
       <div class="p-4 bg-emerald-50 rounded border border-emerald-100">
         <h3 class="text-base font-semibold text-emerald-800 mb-1.5">Best partner numbers</h3>
         <div class="flex gap-1.5 flex-wrap">
-          {% for p in prof.best_partners %}<span class="w-8 h-8 flex items-center justify-center font-marcellus text-[23px] leading-tight text-emerald-800 bg-white rounded-full border border-emerald-300">{{ p }}</span>{% endfor %}
+          {% for p in prof.best_partners %}<span class="w-8 h-8 flex items-center justify-center font-title text-[23px] leading-tight text-emerald-800 bg-white rounded-full border border-emerald-300">{{ p }}</span>{% endfor %}
         </div>
       </div>
       <div class="p-4 bg-rose-50 rounded border border-rose-100">
         <h3 class="text-base font-semibold text-bhagya-ink mb-1.5">Challenging partner numbers</h3>
         <div class="flex gap-1.5 flex-wrap">
-          {% for p in prof.worst_partners %}<span class="w-8 h-8 flex items-center justify-center font-marcellus text-[23px] leading-tight text-rose-800 bg-white rounded-full border border-rose-300">{{ p }}</span>{% endfor %}
+          {% for p in prof.worst_partners %}<span class="w-8 h-8 flex items-center justify-center font-title text-[23px] leading-tight text-rose-800 bg-white rounded-full border border-rose-300">{{ p }}</span>{% endfor %}
         </div>
       </div>
     </div>
 
     <div>
-      <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">Timing patterns</h3>
+      <h3 class="font-title text-[23px] leading-tight text-bhagya-ink mb-2">Timing patterns</h3>
       <div class="grid sm:grid-cols-2 gap-3 text-[17px]">
-        <div class="p-3 bg-bhagya-cream-2 rounded"><span class="text-base text-bhagya-muted">Peak career period</span><div class="text-bhagya-ink">{{ prof.peak_period }}</div></div>
-        <div class="p-3 bg-bhagya-cream-2 rounded"><span class="text-base text-bhagya-muted">Best day of week</span><div class="text-bhagya-ink font-medium">{{ prof.best_day }}</div></div>
+        <div class="p-3 bg-bhagya-wash rounded"><span class="text-base text-bhagya-muted">Peak career period</span><div class="text-bhagya-ink">{{ prof.peak_period }}</div></div>
+        <div class="p-3 bg-bhagya-wash rounded"><span class="text-base text-bhagya-muted">Best day of week</span><div class="text-bhagya-ink font-medium">{{ prof.best_day }}</div></div>
         <div class="p-3 bg-emerald-50 rounded border border-emerald-100"><span class="text-base text-emerald-800">Strong months</span><div class="text-bhagya-ink">{{ prof.strong_months }}</div></div>
         <div class="p-3 bg-amber-50 rounded border border-amber-100"><span class="text-base text-amber-800">Cautious months</span><div class="text-bhagya-ink">{{ prof.weak_months }}</div>{# #583: only Life Path 1's cautious months have a held source (Johari §4:200); 2-9 are editorial and the page says so. #}{% if prof.number != 1 %}<div class="text-base text-bhagya-muted mt-1">Editorial guidance, not a dated rule from a classical text.</div>{% endif %}</div>
-        <div class="p-3 bg-bhagya-cream-2 rounded sm:col-span-2">
+        <div class="p-3 bg-bhagya-wash rounded sm:col-span-2">
           <span class="text-base text-bhagya-muted">Auspicious dates for launches (any month)</span>
           <div class="flex gap-1 flex-wrap mt-1">
             {% for d in prof.good_dates %}<span class="w-7 h-7 flex items-center justify-center text-base tabular-nums bg-white rounded border border-bhagya-border">{{ d }}</span>{% endfor %}
-            {% for d in prof.exalted_dates %}<span class="w-7 h-7 flex items-center justify-center text-base tabular-nums bg-bhagya-cream-2 text-bhagya-sindoor font-semibold rounded border-2 border-bhagya-saffron" title="Exalted — most fortunate">{{ d }}★</span>{% endfor %}
+            {% for d in prof.exalted_dates %}<span class="w-7 h-7 flex items-center justify-center text-base tabular-nums bg-bhagya-wash text-bhagya-indigo font-semibold rounded border-2 border-bhagya-turmeric" title="Exalted — most fortunate">{{ d }}★</span>{% endfor %}
           </div>
           {# Exalted-date lists are Johari §4 (the "Exalted N: from birth-date …"
              lines per number, knowledge/numerology.md:204-323); named in the
@@ -582,61 +582,61 @@
   {% if reading.life_path_remedy %}
   {% set rem = reading.life_path_remedy %}
   <section class="border-t border-bhagya-line pt-7">
-    <div class="text-base font-semibold text-bhagya-sindoor mb-1">Vedic Remedies</div>
-    <h2 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-1">Your Life Path {{ reading.life_path }} is ruled by {{ rem.planet }} ({{ rem.planet_sanskrit }})</h2>
+    <div class="text-base font-semibold text-bhagya-indigo mb-1">Vedic Remedies</div>
+    <h2 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-1">Your Life Path {{ reading.life_path }} is ruled by {{ rem.planet }} ({{ rem.planet_sanskrit }})</h2>
     {# "Per Johari's Vedic-integrated system" until #200 — Johari §3/§4/§11
        (colour, gemstone, day, direction, deity table at knowledge/numerology.md
        :162; rudraksha, fasting and mantra in §11). The page names the tradition. #}
     <p class="text-base text-bhagya-muted mb-4">These remedies follow the Vedic-integrated numerology tradition. Practise consistency over intensity — remedies work by shifting your relationship with the planet's energy, not by magic.</p>
     <div class="grid sm:grid-cols-2 gap-3 text-[17px]">
-      <div class="p-3 bg-bhagya-cream-2 rounded"><span class="text-base text-bhagya-muted">Best day</span><div class="text-bhagya-ink font-medium">{{ rem.day }}</div></div>
-      <div class="p-3 bg-bhagya-cream-2 rounded"><span class="text-base text-bhagya-muted">Direction to face</span><div class="text-bhagya-ink font-medium">{{ rem.direction }}</div></div>
-      <div class="p-3 bg-bhagya-cream-2 rounded"><span class="text-base text-bhagya-muted">Deity</span><div class="text-bhagya-ink font-medium">{{ rem.deity }}</div></div>
-      <div class="p-3 bg-bhagya-cream-2 rounded"><span class="text-base text-bhagya-muted">Ayurvedic dosha</span><div class="text-bhagya-ink font-medium">{{ rem.dosha }}</div></div>
-      <div class="p-3 bg-bhagya-cream-2 rounded sm:col-span-2"><span class="text-base text-bhagya-muted">Favourable colours</span><div class="text-bhagya-ink font-medium">{{ rem.colors }}</div></div>
-      <div class="p-3 bg-bhagya-cream-2 rounded sm:col-span-2"><span class="text-base text-bhagya-muted">Mantra (108 repetitions daily)</span><div class="text-bhagya-ink font-medium font-serif">{{ rem.mantra }}</div></div>
-      <div class="p-3 bg-bhagya-cream-2 rounded sm:col-span-2"><span class="text-base text-bhagya-muted">Fasting practice (optional)</span><div class="text-bhagya-ink text-[17px]">{{ rem.fasting_day }}</div></div>
+      <div class="p-3 bg-bhagya-wash rounded"><span class="text-base text-bhagya-muted">Best day</span><div class="text-bhagya-ink font-medium">{{ rem.day }}</div></div>
+      <div class="p-3 bg-bhagya-wash rounded"><span class="text-base text-bhagya-muted">Direction to face</span><div class="text-bhagya-ink font-medium">{{ rem.direction }}</div></div>
+      <div class="p-3 bg-bhagya-wash rounded"><span class="text-base text-bhagya-muted">Deity</span><div class="text-bhagya-ink font-medium">{{ rem.deity }}</div></div>
+      <div class="p-3 bg-bhagya-wash rounded"><span class="text-base text-bhagya-muted">Ayurvedic dosha</span><div class="text-bhagya-ink font-medium">{{ rem.dosha }}</div></div>
+      <div class="p-3 bg-bhagya-wash rounded sm:col-span-2"><span class="text-base text-bhagya-muted">Favourable colours</span><div class="text-bhagya-ink font-medium">{{ rem.colors }}</div></div>
+      <div class="p-3 bg-bhagya-wash rounded sm:col-span-2"><span class="text-base text-bhagya-muted">Mantra (108 repetitions daily)</span><div class="text-bhagya-ink font-medium font-serif">{{ rem.mantra }}</div></div>
+      <div class="p-3 bg-bhagya-wash rounded sm:col-span-2"><span class="text-base text-bhagya-muted">Fasting practice (optional)</span><div class="text-bhagya-ink text-[17px]">{{ rem.fasting_day }}</div></div>
     </div>
 
     {# Deeper classical remedies — Rudraksha / Yantra / Charity / Sacred plants / Puja.
        These sit inside a details/summary so the section defaults collapsed
        and doesn't dominate the page. Users who want depth expand it. #}
     <details class="mt-4 group">
-      <summary class="cursor-pointer p-3 bg-bhagya-cream-2 border border-bhagya-line rounded font-semibold text-[17px] text-bhagya-sindoor flex items-center justify-between hover:bg-bhagya-cream-2 transition-colors">
+      <summary class="cursor-pointer p-3 bg-bhagya-wash border border-bhagya-line rounded font-semibold text-[17px] text-bhagya-indigo flex items-center justify-between hover:bg-bhagya-wash transition-colors">
         <span>Deeper Vedic remedies (Rudraksha, Yantra, Charity, Sacred plants, Puja)</span>
-        <svg aria-hidden="true" class="w-4 h-4 text-bhagya-sindoor transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        <svg aria-hidden="true" class="w-4 h-4 text-bhagya-indigo transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
       </summary>
       <div class="mt-3 space-y-3 text-[17px]">
         {% if rem.rudraksha %}
         {# The per-number bead is tradition we cannot cite (#173) — knowledge/numerology.md
            §11's Rudraksha column has no traced source, and this is a remedy people spend
            money on. Say so here, once, rather than in all nine strings. #}
-        <div class="p-3 bg-bhagya-cream-2 rounded">
+        <div class="p-3 bg-bhagya-wash rounded">
           <div class="text-base font-semibold text-bhagya-muted mb-1">Rudraksha</div>
           <div class="text-bhagya-ink">{{ rem.rudraksha }}</div>
           <p class="text-base text-bhagya-muted mt-2">Which bead suits which number varies between lineages, and we have not been able to trace this mapping to a classical text &mdash; treat it as tradition, not scripture. A costlier or rarer bead is not a more effective one, and the scarcest grades are the most often faked. Never spend more than you'd be happy to lose.</p>
         </div>
         {% endif %}
         {% if rem.yantra %}
-        <div class="p-3 bg-bhagya-cream-2 rounded">
+        <div class="p-3 bg-bhagya-wash rounded">
           <div class="text-base font-semibold text-bhagya-muted mb-1">Yantra</div>
           <div class="text-bhagya-ink">{{ rem.yantra }}</div>
         </div>
         {% endif %}
         {% if rem.charity %}
-        <div class="p-3 bg-bhagya-cream-2 rounded">
+        <div class="p-3 bg-bhagya-wash rounded">
           <div class="text-base font-semibold text-bhagya-muted mb-1">Charity / Dan</div>
           <div class="text-bhagya-ink">{{ rem.charity }}</div>
         </div>
         {% endif %}
         {% if rem.sacred_plants %}
-        <div class="p-3 bg-bhagya-cream-2 rounded">
+        <div class="p-3 bg-bhagya-wash rounded">
           <div class="text-base font-semibold text-bhagya-muted mb-1">Sacred plants / trees</div>
           <div class="text-bhagya-ink">{{ rem.sacred_plants }}</div>
         </div>
         {% endif %}
         {% if rem.puja %}
-        <div class="p-3 bg-bhagya-cream-2 rounded">
+        <div class="p-3 bg-bhagya-wash rounded">
           <div class="text-base font-semibold text-bhagya-muted mb-1">Puja practice</div>
           <div class="text-bhagya-ink">{{ rem.puja }}</div>
         </div>
@@ -653,10 +653,10 @@
 
   {# Personal Year forecast — Kumar Ch.1 formula. #}
   {% if reading.personal_year %}
-  <section class="bg-bhagya-cream-2 border border-bhagya-line p-5 sm:p-6">
-    <div class="text-base font-semibold text-bhagya-sindoor mb-1">Personal Year {{ reading.personal_year_target }}</div>
+  <section class="bg-bhagya-wash border border-bhagya-line p-5 sm:p-6">
+    <div class="text-base font-semibold text-bhagya-indigo mb-1">Personal Year {{ reading.personal_year_target }}</div>
     <div class="flex items-baseline gap-3 mb-2">
-      <span class="font-marcellus text-5xl text-bhagya-sindoor tabular-nums">{{ reading.personal_year }}</span>
+      <span class="font-title text-5xl text-bhagya-indigo tabular-nums">{{ reading.personal_year }}</span>
       <span class="text-[17px] text-bhagya-muted">of the 9-year cycle</span>
     </div>
     <p class="text-[17px] text-bhagya-ink leading-relaxed">{{ reading.personal_year_theme }}</p>
@@ -727,7 +727,7 @@
   {% if reading.name_birth_accord %}
   <section class="bg-emerald-50/50 border border-emerald-200 p-5 sm:p-6">
     <div class="text-base font-semibold text-emerald-800 mb-1">Name and birth agree</div>
-    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">Your Name Number matches your Birthday Number</h2>
+    <h2 class="font-title text-[23px] leading-tight text-bhagya-ink mb-2">Your Name Number matches your Birthday Number</h2>
     <p class="text-[17px] text-bhagya-ink leading-relaxed">
       Both come to <strong>{{ reading.birthday }}</strong>{% if reading.name_number != reading.birthday %} &mdash; your name totals {{ reading.name_number }}, which is the same number in a higher degree{% endif %}. In this tradition that agreement is read as confirmation that you have entered the name that actually carries your number, since the birth date is fixed while the name is the part a reading can get wrong.
     </p>
@@ -742,8 +742,8 @@
        else (_compound_digit_sum if _compound_digit_sum < 10 or _compound_digit_sum in (11, 22, 33)
              else (_compound_digit_sum // 10) + (_compound_digit_sum % 10)) %}
   <section class="border-t border-bhagya-line pt-6">
-    <div class="text-base font-semibold text-bhagya-sindoor mb-1">Name Compound Number</div>
-    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">Compound {{ reading.name_compound }}</h2>
+    <div class="text-base font-semibold text-bhagya-indigo mb-1">Name Compound Number</div>
+    <h2 class="font-title text-[23px] leading-tight text-bhagya-ink mb-2">Compound {{ reading.name_compound }}</h2>
     <p class="text-[17px] text-bhagya-ink leading-relaxed">{{ reading.name_compound_meaning }}</p>
     <p class="text-base text-bhagya-muted mt-2">{% if _compound_reduced == reading.name_number %}In the compound-number tradition, the total of the letters of a name (10&ndash;52) carries a secondary vibration alongside the reduced Name Number ({{ reading.name_number }}), which this compound reduces to. Here that total is taken over the whole name; the tradition also reads each word of a name on its own.{% else %}In the compound-number tradition, the total of the letters of a name (10&ndash;52) carries a secondary vibration of its own. That tradition defines its series over the Chaldean letter values, so this compound is read on those values, taken over the whole name, and stands alongside your Name Number ({{ reading.name_number }}). The tradition also reads each word of a name on its own.{% endif %} The two are read together, not one instead of the other: in this tradition the single numbers speak to the material side of life and the compounds to the inner side, so your compound colours the reading rather than overruling it &mdash; a difficult compound alongside a fortunate single is read very differently from the same compound alone. The rows read as images rather than adjectives because the symbolism was handed down in pictures. The series stops at 52, one for each week of the year.</p>
     {# #582 — tradition notes, rendered only where the same numeral is also
@@ -766,8 +766,8 @@
   {% endif %}
   {% if reading.word_compounds %}
   <section class="border-t border-bhagya-line pt-6" id="word-compounds">
-    <div class="text-base font-semibold text-bhagya-sindoor mb-1">Each word of your name</div>
-    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">Compound numbers, word by word</h2>
+    <div class="text-base font-semibold text-bhagya-indigo mb-1">Each word of your name</div>
+    <h2 class="font-title text-[23px] leading-tight text-bhagya-ink mb-2">Compound numbers, word by word</h2>
     <p class="text-[17px] text-bhagya-ink leading-relaxed mb-3">In the compound-number tradition each word of a name is totalled and read on its own, as well as the name as a whole. That shows which <em>part</em> of a name carries which vibration.</p>
     <ul class="space-y-3">
       {% for word, compound, meaning in reading.word_compounds %}
@@ -782,21 +782,21 @@
   {% endif %}
 
   <section class="border-t border-bhagya-line pt-6">
-    <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-3">Compare with your Vedic chart</h3>
+    <h3 class="font-title text-[23px] leading-tight text-bhagya-ink mb-3">Compare with your Vedic chart</h3>
     <p class="text-[17px] text-bhagya-ink mb-4 leading-relaxed">
       Numerology gave you a snapshot. Your Vedic Kundli gives you the depth — personality, career, marriage, life-stage predictions rooted in classical Jyotish. When both agree, the signal is stronger.
     </p>
     <div class="space-y-3">
-      <a href="/" class="block p-4 bg-white rounded border border-bhagya-border hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor mb-0.5">Get your full free Janma Kundli →</div>
+      <a href="/" class="block p-4 bg-white rounded border border-bhagya-border hover:border-bhagya-turmeric transition-colors">
+        <div class="font-semibold text-bhagya-indigo mb-0.5">Get your full free Janma Kundli →</div>
         <div class="text-[17px] text-bhagya-muted">Complete chart + LLM narrative + 7 life areas covered.</div>
       </a>
-      <a href="/numerology/compatibility" class="block p-4 bg-white rounded border border-bhagya-border hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor mb-0.5">Check compatibility with another person →</div>
+      <a href="/numerology/compatibility" class="block p-4 bg-white rounded border border-bhagya-border hover:border-bhagya-turmeric transition-colors">
+        <div class="font-semibold text-bhagya-indigo mb-0.5">Check compatibility with another person →</div>
         <div class="text-[17px] text-bhagya-muted">Two-person numerology pairing — marriage, business, or general relationship dynamic.</div>
       </a>
-      <a href="/numerology" class="block p-4 bg-white rounded border border-bhagya-border hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor mb-0.5">Try another name →</div>
+      <a href="/numerology" class="block p-4 bg-white rounded border border-bhagya-border hover:border-bhagya-turmeric transition-colors">
+        <div class="font-semibold text-bhagya-indigo mb-0.5">Try another name →</div>
         <div class="text-[17px] text-bhagya-muted">Family members, partners, colleagues.</div>
       </a>
     </div>

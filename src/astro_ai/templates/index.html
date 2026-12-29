@@ -29,7 +29,7 @@
    On a short laptop screen the Hindi form, 8% larger than the English one, ended below the first screen with its button cut.
    There the space above it is smaller, and still taller than the campaign line that lies in it. #}
 <style>
-  #main-content .font-marcellus:not([lang="sa"]):not(#kundli-form *) { line-height: 1.3; }
+  #main-content .font-title:not([lang="sa"]):not(#kundli-form *) { line-height: 1.3; }
   #main-content .italic { font-style: normal; }  /* Devanagari has no italic: a browser fakes one by slanting it (#189) */
   @media (min-width: 1024px) and (max-height: 700px) { #main-content .hero-grid { padding-top: 3rem; } }
 </style>
@@ -57,8 +57,8 @@
   'ask':      "प्रश्न पूछने",
 }.get(needs_chart_for, "इस सुविधा") %}
 {% endif %}
-<div class="bg-bhagya-cream-2 border-b border-bhagya-line">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 text-base text-bhagya-sindoor flex items-start gap-2">
+<div class="bg-bhagya-wash border-b border-bhagya-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 text-base text-bhagya-indigo flex items-start gap-2">
     <svg aria-hidden="true" class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
     </svg>
@@ -69,7 +69,7 @@
 
 <!-- HERO ------------------------------------------------------------- -->
 {# #242: the hero is a NIGHT panel now. Two decorative layers replace the three
-   pastel blur blobs that used to sit here — a 720px radial saffron glow and a
+   pastel blur blobs that used to sit here — a 720px radial turmeric glow and a
    44px dot grid, both from the handoff.
 
    Both are Tailwind arbitrary-value utilities rather than inline `style`
@@ -115,7 +115,7 @@
        moon sign either, so this branch never renders today). Kept as
        a stub for a future 'enter your rashi manually' quick-input. #}
     {% if user_moon_slug and user_moon_display and not (collection and collection.charts) %}
-    <div class="mb-4 rounded-md border border-bhagya-border bg-bhagya-cream p-4 sm:p-5">
+    <div class="mb-4 rounded-md border border-bhagya-border bg-bhagya-white p-4 sm:p-5">
       <div class="flex items-center gap-3">
         <img src="/static/coins/{{ user_moon_slug }}-184.webp"
              alt=""
@@ -123,10 +123,10 @@
              class="w-14 h-14 object-contain shrink-0"
              decoding="async" fetchpriority="high">
         <div class="flex-1 min-w-0">
-          <div class="text-base font-semibold text-bhagya-sindoor">Your Rashifal today</div>
-          <div class="font-marcellus text-lg text-bhagya-ink truncate">{{ user_moon_display }}</div>
+          <div class="text-base font-semibold text-bhagya-indigo">Your Rashifal today</div>
+          <div class="font-title text-lg text-bhagya-ink truncate">{{ user_moon_display }}</div>
           <a href="/rashifal/{{ user_moon_slug }}"
-             class="inline-flex items-center gap-1 mt-1 text-bhagya-sindoor hover:text-bhagya-ink font-semibold text-base">
+             class="inline-flex items-center gap-1 mt-1 text-bhagya-indigo hover:text-bhagya-ink font-semibold text-base">
             Read today's reading →
           </a>
         </div>
@@ -134,23 +134,23 @@
     </div>
     {% endif %}
     {% if collection and collection.charts %}
-      <div class="bg-bhagya-cream rounded-md p-6 sm:p-8 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]">
+      <div class="bg-bhagya-white rounded-md p-6 sm:p-8 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]">
         <span class="text-[17px] text-bhagya-muted">
           {% if lang == 'hi' %}{{ collection.charts | length }} सहेजी हुई {{ "कुंडलियाँ" if collection.charts | length != 1 else "कुंडली" }}{% else %}{{ collection.charts | length }} saved chart{{ "s" if collection.charts | length != 1 else "" }}{% endif %}
         </span>
-        <h2 class="font-marcellus text-[28px] leading-tight text-bhagya-ink mb-1">{% if lang == 'hi' %}आपकी कुंडलियाँ{% else %}Your charts{% endif %}</h2>
+        <h2 class="font-title text-[28px] leading-tight text-bhagya-ink mb-1">{% if lang == 'hi' %}आपकी कुंडलियाँ{% else %}Your charts{% endif %}</h2>
         <p class="text-[17px] text-bhagya-muted mb-4">
           {% if lang == 'hi' %}आज का राशिफल चुनी हुई कुंडली से बनता है। इसे कभी भी बदल सकते हैं।{% else %}The active chart powers today&rsquo;s reading. Switch any time.{% endif %}
         </p>
 
         {% set active = collection.active %}
         {# ACTIVE chart — prominent card with actions. #}
-        <div class="rounded border-2 border-bhagya-saffron bg-bhagya-cream-2 p-4 mb-3">
+        <div class="rounded border-2 border-bhagya-turmeric bg-bhagya-wash p-4 mb-3">
           <div class="flex items-start justify-between gap-2 mb-1">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-semibold text-bhagya-ink text-base truncate">{{ active.name if active.name else ('सहेजी हुई कुंडली' if lang == 'hi' else 'Saved chart') }}</span>
-                <span class="text-base font-semibold text-bhagya-sindoor bg-bhagya-cream border border-bhagya-saffron px-1.5 py-0.5 rounded">{% if lang == 'hi' %}चुनी हुई{% else %}Active{% endif %}</span>
+                <span class="text-base font-semibold text-bhagya-indigo bg-bhagya-white border border-bhagya-turmeric px-1.5 py-0.5 rounded">{% if lang == 'hi' %}चुनी हुई{% else %}Active{% endif %}</span>
               </div>
               <div class="text-[17px] text-bhagya-muted mt-0.5 truncate">
                 {{ active.birth_date }} &middot; {{ active.birth_time }} &middot; {{ active.birth_place }}
@@ -160,17 +160,17 @@
             <form method="post" action="/delete-chart"
                   onsubmit="return confirm('{% if lang == 'hi' %}यह सहेजी हुई कुंडली हटाएँ?{% else %}Delete this saved chart?{% endif %}');">
               <input type="hidden" name="chart_id" value="{{ active.id }}">
-              <button type="submit" class="text-bhagya-muted hover:text-bhagya-sindoor text-lg leading-none px-1" aria-label="{% if lang == 'hi' %}हटाएँ{% else %}Delete{% endif %}">
+              <button type="submit" class="text-bhagya-muted hover:text-bhagya-indigo text-lg leading-none px-1" aria-label="{% if lang == 'hi' %}हटाएँ{% else %}Delete{% endif %}">
                 &times;
               </button>
             </form>
             {% endif %}
           </div>
           <div class="flex flex-wrap gap-2 mt-3">
-            <a href="/today" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-[17px] font-semibold rounded">
+            <a href="/today" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-3 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-[17px] font-semibold rounded">
               {% if lang == 'hi' %}आज का राशिफल{% else %}Today's Horoscope{% endif %} &rarr;
             </a>
-            <a href="/kundli" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-3 border border-bhagya-border text-bhagya-sindoor hover:bg-bhagya-cream-2 text-[17px] font-semibold rounded">
+            <a href="/kundli" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-3 border border-bhagya-border text-bhagya-indigo hover:bg-bhagya-wash text-[17px] font-semibold rounded">
               {% if lang == 'hi' %}कुंडली{% else %}Kundli{% endif %}
             </a>
           </div>
@@ -189,8 +189,8 @@
               <input type="hidden" name="chart_id" value="{{ c.id }}">
               <input type="hidden" name="next" value="/">
               <button type="submit"
-                      class="w-full min-h-[48px] text-left px-3 py-2 rounded hover:bg-bhagya-cream-2 border border-transparent hover:border-bhagya-line flex items-center gap-2 text-[17px] min-w-0">
-                <span class="text-bhagya-border group-hover:text-bhagya-saffron transition-colors flex-shrink-0">○</span>
+                      class="w-full min-h-[48px] text-left px-3 py-2 rounded hover:bg-bhagya-wash border border-transparent hover:border-bhagya-line flex items-center gap-2 text-[17px] min-w-0">
+                <span class="text-bhagya-border group-hover:text-bhagya-turmeric transition-colors flex-shrink-0">○</span>
                 <span class="font-semibold text-bhagya-ink truncate">{{ c.name if c.name else ('सहेजी हुई कुंडली' if lang == 'hi' else 'Saved chart') }}</span>
                 <span class="text-[17px] text-bhagya-muted truncate ml-auto">{{ c.birth_date }} &middot; {{ c.birth_place.split(',')[0] }}</span>
               </button>
@@ -199,7 +199,7 @@
                   onsubmit="return confirm('{% if lang == 'hi' %}यह सहेजी हुई कुंडली हटाएँ?{% else %}Delete this saved chart?{% endif %}');">
               <input type="hidden" name="chart_id" value="{{ c.id }}">
               <button type="submit"
-                      class="text-bhagya-muted hover:text-bhagya-sindoor text-[24px] leading-none min-w-[44px] min-h-[44px]"
+                      class="text-bhagya-muted hover:text-bhagya-indigo text-[24px] leading-none min-w-[44px] min-h-[44px]"
                       aria-label="{% if lang == 'hi' %}{{ c.name }} हटाएँ{% else %}Delete {{ c.name }}{% endif %}">&times;</button>
             </form>
           </div>
@@ -209,19 +209,19 @@
 
         {% if collection.charts | length < 10 %}
         <div class="mt-6 pt-5 border-t border-bhagya-line-2">
-          <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-1">{% if lang == 'hi' %}+ एक और कुंडली सहेजें{% else %}+ Save another chart{% endif %}</h3>
+          <h3 class="font-title text-[23px] leading-tight text-bhagya-ink mb-1">{% if lang == 'hi' %}+ एक और कुंडली सहेजें{% else %}+ Save another chart{% endif %}</h3>
           <p class="text-[17px] text-bhagya-muted mb-3">{% if lang == 'hi' %}परिवार के सदस्य, साथी या मित्र की कुंडली जोड़ें। कुल 10 तक सहेज सकते हैं।{% else %}Add a family member, partner, or friend &mdash; up to 10 total.{% endif %}</p>
           <form method="post" action="/reading" data-tool="kundli" class="grid grid-cols-2 gap-3">
             <label class="block min-w-0 col-span-2"><span class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">{% if lang == 'hi' %}नाम (वैकल्पिक){% else %}Name (optional){% endif %}</span>
-              <input type="text" name="name" maxlength="80" class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none"></label>
+              <input type="text" name="name" maxlength="80" class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none"></label>
             <label class="block min-w-0"><span class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
-              <input type="date" name="birth_date" required class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none"></label>
+              <input type="date" name="birth_date" required class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none"></label>
             <label class="block min-w-0"><span class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %}</span>
-              <input type="time" name="birth_time" required class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none"></label>
+              <input type="time" name="birth_time" required class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none"></label>
             <label class="block min-w-0 col-span-2"><span class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">{% if lang == 'hi' %}जन्म स्थान (शहर, देश){% else %}Birth place (city, country){% endif %}</span>
-              <input type="text" name="birth_place" maxlength="120" required class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none"></label>
+              <input type="text" name="birth_place" maxlength="120" required class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none"></label>
             <button type="submit"
-                    class="col-span-2 min-h-[52px] bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-[18px] font-semibold rounded">
+                    class="col-span-2 min-h-[52px] bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-[18px] font-semibold rounded">
               {% if lang == 'hi' %}यह कुंडली बनाएँ{% else %}Get this Kundli{% endif %} &rarr;
             </button>
           </form>
@@ -233,7 +233,7 @@
         {% endif %}
 
         <form method="post" action="/reset" class="text-center mt-4 pt-4 border-t border-bhagya-line-2">
-          <button type="submit" class="min-h-[44px] text-base text-bhagya-muted hover:text-bhagya-sindoor underline">
+          <button type="submit" class="min-h-[44px] text-base text-bhagya-muted hover:text-bhagya-indigo underline">
             {% if lang == 'hi' %}सभी कुंडलियाँ हटाएँ{% else %}Forget all charts{% endif %}
           </button>
         </form>
@@ -244,9 +244,9 @@
          the single elevated thing on the page. Do not copy the shadow onto
          another card "for consistency" — the inconsistency is the point. #}
       <form method="post" action="/reading" id="kundli-form" data-tool="kundli"
-            class="bg-bhagya-cream rounded-md p-4 sm:p-6 scroll-mt-20
+            class="bg-bhagya-white rounded-md p-4 sm:p-6 scroll-mt-20
                    shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]">
-        <h2 class="font-marcellus text-[22px] sm:text-[26px] leading-tight text-bhagya-ink mb-2">{% if lang == 'hi' %}अपना जन्म विवरण भरें{% else %}Start with your birth details{% endif %}</h2>
+        <h2 class="font-title text-[22px] sm:text-[26px] leading-tight text-bhagya-ink mb-2">{% if lang == 'hi' %}अपना जन्म विवरण भरें{% else %}Start with your birth details{% endif %}</h2>
         {# `sr-only` below sm, not `hidden` (#195). Both free the same ~40px of
            vertical space, but `hidden` computes to display:none, which drops the
            node out of the accessibility tree — independent QA confirmed a mobile
@@ -267,33 +267,33 @@
           <label class="block">
             <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="font-normal text-sm text-bhagya-muted">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
             <input type="text" name="name" maxlength="80" placeholder="{% if lang == 'hi' %}जैसे प्रिया{% else %}e.g. Priya{% endif %}" autocomplete="name"
-                   class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border bg-white rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                   class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border bg-white rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
           </label>
           <div class="grid grid-cols-2 gap-3">
             <label class="block">
               <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
               <input type="date" name="birth_date" required autocomplete="bday"
-                     class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border bg-white rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                     class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border bg-white rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
             </label>
             <label class="block">
               <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="font-normal text-sm text-bhagya-muted">({% if lang == 'hi' %}स्थानीय{% else %}local{% endif %})</span></span>
               <input type="time" name="birth_time" required
-                     class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border bg-white rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                     class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border bg-white rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
             </label>
           </div>
           <label class="block">
             <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="font-normal text-sm text-bhagya-muted">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
             <input type="text" name="birth_place" maxlength="120" placeholder="{% if lang == 'hi' %}जैसे मुंबई, भारत{% else %}e.g. Mumbai, India{% endif %}" required autocomplete="address-level2"
-                   class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border bg-white rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                   class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border bg-white rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
           </label>
         </div>
 
-        {# NIGHT, not saffron — the handoff is explicit that the page's primary
-           button must not compete with the saffron "Free Kundli" pill in the
+        {# NIGHT, not turmeric — the handoff is explicit that the page's primary
+           button must not compete with the turmeric "Free Kundli" pill in the
            nav. Saffron is the HOVER state instead, which keeps the accent in
-           play without two saffron blocks fighting above the fold. #}
+           play without two turmeric blocks fighting above the fold. #}
         <button type="submit"
-                class="mt-4 w-full min-h-[48px] px-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:text-bhagya-cream disabled:cursor-wait">
+                class="mt-4 w-full min-h-[48px] px-3 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:text-bhagya-white disabled:cursor-wait">
           <span class="htmx-default">{% if lang == 'hi' %}मेरी मुफ्त कुंडली तुरंत बनाएँ{% else %}Get my free Kundli instantly{% endif %} &rarr;</span>
           <span class="htmx-indicator">
             <svg aria-hidden="true" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -377,13 +377,13 @@
          shloka living there disappears for returning visitors; and on mobile
          it would sit above the CTA and cost ~40px of a 44px fold margin. #}
 
-      <h1 class="font-marcellus text-[32px] sm:text-[40px] lg:text-[46px] text-bhagya-cream leading-[1.15] mb-3">{% if lang == 'hi' %}आपकी जन्म कुंडली, <span class="text-bhagya-saffron">सरल</span> भाषा में।{% else %}Your Janma Kundali, <span class="text-bhagya-saffron">simply</span> explained.{% endif %}</h1>
+      <h1 class="font-title text-[32px] sm:text-[40px] lg:text-[46px] text-bhagya-white leading-[1.15] mb-3">{% if lang == 'hi' %}आपकी जन्म कुंडली, <span class="text-bhagya-turmeric">सरल</span> भाषा में।{% else %}Your Janma Kundali, <span class="text-bhagya-turmeric">simply</span> explained.{% endif %}</h1>
 
       {# Tonight's sky (redesign, step 2) took the place of a small sample chart. It comes straight under the title, so a laptop
          shows the title, the sky and the whole birth form on its first screen. On a phone it is below the form. #}
       {% if sky %}{% include "_home_sky.html" %}{% endif %}
 
-      <p class="text-[17px] sm:text-lg text-bhagya-cream/[.8] leading-relaxed max-w-[600px] mt-5 mb-4">
+      <p class="text-[17px] sm:text-lg text-bhagya-white/[.8] leading-relaxed max-w-[600px] mt-5 mb-4">
         {% if lang == 'hi' %}मुफ्त जन्म कुंडली, दैनिक, मासिक और वार्षिक राशिफल, दशा काल और विवाह के लिए
         कुंडली मिलान। गणना का तरीका वही, जो पेशेवर ज्योतिषी अपनाते हैं।{% else %}Free Janma Kundali, daily horoscope, monthly &amp; yearly readings, Dasha periods,
         and Kundli matching for marriage &mdash; with the same chart math professional
@@ -404,29 +404,29 @@
          nothing may push it further. These four mobile-only margin reductions give
          back 18px, netting +2px. All are sm:-restored, so desktop is unchanged — the
          row measures 16px tall at 1280px both before and after. #}
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-0.5 sm:gap-x-2.5 sm:gap-y-2 text-sm text-bhagya-cream/[.8] mb-2 sm:mb-4">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-0.5 sm:gap-x-2.5 sm:gap-y-2 text-sm text-bhagya-white/[.8] mb-2 sm:mb-4">
         {% if trust_kundlis and trust_kundlis >= trust_kundlis_min %}
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_kundlis) }}</strong> {% if lang == 'hi' %}कुंडलियाँ बनीं{% else %}Kundlis generated{% endif %}
+          <strong class="text-bhagya-white font-semibold">{{ "{:,}".format(trust_kundlis) }}</strong> {% if lang == 'hi' %}कुंडलियाँ बनीं{% else %}Kundlis generated{% endif %}
         </span>
         {% endif %}
         {% if trust_asks and trust_asks >= trust_asks_min %}
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_asks) }}</strong> {% if lang == 'hi' %}प्रश्नों के उत्तर दिए{% else %}questions answered{% endif %}
+          <strong class="text-bhagya-white font-semibold">{{ "{:,}".format(trust_asks) }}</strong> {% if lang == 'hi' %}प्रश्नों के उत्तर दिए{% else %}questions answered{% endif %}
         </span>
         {% endif %}
         {% if trust_users and trust_users >= trust_users_min %}
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-5.13a4 4 0 11-8 0 4 4 0 018 0zm6 3a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_users) }}</strong> {% if lang == 'hi' %}पंजीकृत पाठक{% else %}registered readers{% endif %}
+          <strong class="text-bhagya-white font-semibold">{{ "{:,}".format(trust_users) }}</strong> {% if lang == 'hi' %}पंजीकृत पाठक{% else %}registered readers{% endif %}
         </span>
         {% endif %}
         {% if trust_subscribers and trust_subscribers >= trust_subscribers_min %}
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          <strong class="text-bhagya-cream font-semibold">{{ "{:,}".format(trust_subscribers) }}</strong> {% if lang == 'hi' %}दैनिक राशिफल सदस्य{% else %}daily Rashifal subscribers{% endif %}
+          <strong class="text-bhagya-white font-semibold">{{ "{:,}".format(trust_subscribers) }}</strong> {% if lang == 'hi' %}दैनिक राशिफल सदस्य{% else %}daily Rashifal subscribers{% endif %}
         </span>
         {% endif %}
         {# Provenance chips (#188). They fill the slot that renders when the four gated
@@ -451,7 +451,7 @@
         </span>
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          <a href="/learn/" class="hover:text-bhagya-saffron"><strong class="text-bhagya-cream font-semibold">{{ learn_article_count }}</strong> {% if lang == 'hi' %}लेख{% else %}explainers{% endif %}</a>
+          <a href="/learn/" class="hover:text-bhagya-turmeric"><strong class="text-bhagya-white font-semibold">{{ learn_article_count }}</strong> {% if lang == 'hi' %}लेख{% else %}explainers{% endif %}</a>
         </span>
         <span class="inline-flex items-center gap-1 sm:gap-1.5 sm:border sm:border-bhagya-gold/[.35] sm:rounded-full sm:px-4 sm:py-2 sm:font-medium">
           <svg aria-hidden="true" class="w-3.5 h-3.5 text-bhagya-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
@@ -459,7 +459,7 @@
              (`Since 2026 · classical-source cited`) carried the hero's only link to
              /about, and dropping it was an internal-link change nobody asked for.
              Wording is unchanged and must stay unchanged — see the note above. #}
-          <a href="/about" class="hover:text-bhagya-saffron">{% if lang == 'hi' %}शास्त्रीय स्रोतों के हवाले के साथ{% else %}Cited to classical sources{% endif %}</a>
+          <a href="/about" class="hover:text-bhagya-turmeric">{% if lang == 'hi' %}शास्त्रीय स्रोतों के हवाले के साथ{% else %}Cited to classical sources{% endif %}</a>
         </span>
       </div>
 
@@ -473,12 +473,12 @@
          `[lang="sa"]` is load-bearing, not decoration: base.html scopes the
          Devanagari SERIF to that attribute, and scripts/verify_devanagari_serif.py
          fails if no such node exists. This is one of the three on this page. #}
-      <div class="hidden sm:block mt-6 pt-6 border-t border-bhagya-cream/[.12]">
-        <p class="font-marcellus text-base sm:text-lg text-bhagya-cream" lang="sa">
+      <div class="hidden sm:block mt-6 pt-6 border-t border-bhagya-white/[.12]">
+        <p class="font-title text-base sm:text-lg text-bhagya-white" lang="sa">
           नमः सूर्याय चन्द्राय मङ्गलाय बुधाय च।<br>
           गुरु शुक्र शनिभ्यश्च राहवे केतवे नमः॥
         </p>
-        <p class="text-base text-bhagya-cream/[.72] mt-1.5">{% if lang == 'hi' %}सभी नौ ग्रहों को नमस्कार। नवग्रह स्तोत्र{% else %}Salutations to all nine grahas &mdash; Navagraha Stotra{% endif %}</p>
+        <p class="text-base text-bhagya-white/[.72] mt-1.5">{% if lang == 'hi' %}सभी नौ ग्रहों को नमस्कार। नवग्रह स्तोत्र{% else %}Salutations to all nine grahas &mdash; Navagraha Stotra{% endif %}</p>
       </div>
     </div>
   </div>
@@ -487,15 +487,15 @@
      section. Sits at the bottom of the hero band so the brand's
      classical anchor stays visible without eating a whole section. #}
   <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10 text-center">
-    <p class="font-marcellus text-lg sm:text-xl text-bhagya-cream" lang="sa">ज्योतिषं नयनम् वेदस्य</p>
-    <p class="text-base text-bhagya-cream/[.72] mt-1">{% if lang == 'hi' %}ज्योतिष वेदों का नेत्र है।{% else %}Jyotisham Nayanam Vedasya &mdash; Astrology is the eye of the Vedas.{% endif %}</p>
+    <p class="font-title text-lg sm:text-xl text-bhagya-white" lang="sa">ज्योतिषं नयनम् वेदस्य</p>
+    <p class="text-base text-bhagya-white/[.72] mt-1">{% if lang == 'hi' %}ज्योतिष वेदों का नेत्र है।{% else %}Jyotisham Nayanam Vedasya &mdash; Astrology is the eye of the Vedas.{% endif %}</p>
   </div>
 </section>
 
 {# TODAY, FOR YOUR SIGN (redesign, step 2): the twelve coins, each a link to that sign's reading for today. #}
-<section class="bg-bhagya-cream" aria-labelledby="home-coins-heading">
+<section class="bg-bhagya-white" aria-labelledby="home-coins-heading">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-    <h2 id="home-coins-heading" class="font-marcellus text-[28px] sm:text-4xl leading-tight text-bhagya-ink">{{ t(lang, 'home_coins_heading') }}</h2>
+    <h2 id="home-coins-heading" class="font-title text-[28px] sm:text-4xl leading-tight text-bhagya-ink">{{ t(lang, 'home_coins_heading') }}</h2>
     <p class="mt-2 mb-6 sm:mb-8 text-[17px] leading-relaxed text-bhagya-muted max-w-2xl">{{ t(lang, 'home_coins_note') }}</p>
     {% include "_rashi_coins.html" %}
   </div>
@@ -508,16 +508,16 @@
    The homepage is the page it fetches daily, so it carries plain anchors to
    the next three festivals that have an article. Deliberately NOT gated on a
    saved chart (Googlebot has none), no JS, no htmx. href keeps the trailing
-   slash exactly as the helper gives it. bg-bhagya-cream, not cream-2: the
-   trust cells directly below are cream-2. #}
+   slash exactly as the helper gives it. bg-bhagya-white, not wash: the
+   trust cells directly below are wash. #}
 {% if coming_up %}
-<section class="bg-bhagya-cream border-b border-bhagya-line" aria-labelledby="coming-up-heading">
+<section class="bg-bhagya-white border-b border-bhagya-line" aria-labelledby="coming-up-heading">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
-    <h2 id="coming-up-heading" class="text-base font-semibold text-bhagya-sindoor shrink-0">{% if lang == 'hi' %}आगे आ रहा है{% else %}Coming up{% endif %}</h2>
+    <h2 id="coming-up-heading" class="text-base font-semibold text-bhagya-indigo shrink-0">{% if lang == 'hi' %}आगे आ रहा है{% else %}Coming up{% endif %}</h2>
     <ul class="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-2">
       {% for f in coming_up %}
       <li class="text-base">
-        <a href="{{ f.href }}" class="font-semibold text-bhagya-ink underline hover:text-bhagya-sindoor">{{ f.name }}</a>
+        <a href="{{ f.href }}" class="font-semibold text-bhagya-ink underline hover:text-bhagya-indigo">{{ f.name }}</a>
         <time datetime="{{ f.date_iso }}" class="text-bhagya-muted ml-1 whitespace-nowrap">{{ f.pretty_date }}</time>
       </li>
       {% endfor %}
@@ -543,8 +543,8 @@
 <section class="bg-bhagya-line border-b border-bhagya-line">
   <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-px">
     {% macro trust_cell(value, label) %}
-    <div class="bg-bhagya-cream-2 px-4 sm:px-7 py-5 sm:py-6">
-      <div class="font-marcellus text-lg sm:text-[22px] text-bhagya-ink leading-tight">{{ value }}</div>
+    <div class="bg-bhagya-wash px-4 sm:px-7 py-5 sm:py-6">
+      <div class="font-title text-lg sm:text-[22px] text-bhagya-ink leading-tight">{{ value }}</div>
       <div class="text-base leading-snug text-bhagya-muted mt-1">{{ label }}</div>
     </div>
     {% endmacro %}
@@ -582,7 +582,7 @@
    The hrefs keep their trailing slash: /learn/<slug> answers 307 and redirects
    to /learn/<slug>/, so the bare form costs the visitor a hop.
 
-   Colour arithmetic on night, all measured: the myth line is cream at .48, NOT
+   Colour arithmetic on night, all measured: the myth line is white at .48, NOT
    the handoff's .45 — .45 composites to 4.29:1 and fails AA at 14px, .48 gives
    4.71:1 (#236, and the correction is recorded in tailwind.config.js). The
    truth line is .72 (9.29:1) and the link gold (7.96:1). #}
@@ -594,22 +594,22 @@
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
     <div class="sm:flex sm:items-end sm:justify-between sm:gap-10 mb-8 sm:mb-9">
       <div class="max-w-[560px]">
-        <div class="text-base font-semibold text-bhagya-saffron mb-3">{% if lang == 'hi' %}जो कुंडली देखने से झिझकते हैं{% else %}For those who hesitate{% endif %}</div>
-        <h2 class="font-marcellus text-[29px] sm:text-4xl lg:text-[44px] leading-[1.08] text-bhagya-cream">{% if lang == 'hi' %}अपनी कुंडली से डरें नहीं।{% else %}Don&rsquo;t fear your Kundali.{% endif %}</h2>
+        <div class="text-base font-semibold text-bhagya-turmeric mb-3">{% if lang == 'hi' %}जो कुंडली देखने से झिझकते हैं{% else %}For those who hesitate{% endif %}</div>
+        <h2 class="font-title text-[29px] sm:text-4xl lg:text-[44px] leading-[1.08] text-bhagya-white">{% if lang == 'hi' %}अपनी कुंडली से डरें नहीं।{% else %}Don&rsquo;t fear your Kundali.{% endif %}</h2>
       </div>
-      <p class="text-bhagya-cream/[.55] max-w-[330px] mt-3 sm:mt-0 leading-relaxed">
+      <p class="text-bhagya-white/[.55] max-w-[330px] mt-3 sm:mt-0 leading-relaxed">
         {% if lang == 'hi' %}तीन बातें, जिन्हें देखने से लोग सबसे ज़्यादा डरते हैं, और उनके बारे में हमारे पास मौजूद ग्रंथ असल में क्या कहते हैं।{% else %}The three things people are most afraid to look up &mdash; and what the books we hold actually say about them.{% endif %}
       </p>
     </div>
 
     {% macro worry_card(href, glyph, title, myth, truth) %}
     <a href="{{ href }}"
-       class="group flex flex-col gap-3 border border-bhagya-gold/30 bg-bhagya-cream/[.04]
-              p-5 sm:p-7 hover:border-bhagya-saffron transition-colors">
-      <span class="font-marcellus text-[34px] leading-none text-bhagya-saffron" aria-hidden="true">{{ glyph | safe }}</span>
-      <span class="font-marcellus text-xl sm:text-[26px] text-bhagya-cream">{{ title }}</span>
-      <span class="text-base text-bhagya-cream/[.62]">{{ myth | safe }}</span>
-      <span class="text-base leading-relaxed text-bhagya-cream/[.8]">{{ truth | safe }}</span>
+       class="group flex flex-col gap-3 border border-bhagya-gold/30 bg-bhagya-white/[.04]
+              p-5 sm:p-7 hover:border-bhagya-turmeric transition-colors">
+      <span class="font-title text-[34px] leading-none text-bhagya-turmeric" aria-hidden="true">{{ glyph | safe }}</span>
+      <span class="font-title text-xl sm:text-[26px] text-bhagya-white">{{ title }}</span>
+      <span class="text-base text-bhagya-white/[.62]">{{ myth | safe }}</span>
+      <span class="text-base leading-relaxed text-bhagya-white/[.8]">{{ truth | safe }}</span>
       <span class="mt-auto pt-2 text-base font-semibold text-bhagya-gold">{% if lang == 'hi' %}पूरा लेख पढ़ें{% else %}Read the explainer{% endif %} &rarr;</span>
     </a>
     {% endmacro %}
@@ -631,22 +631,22 @@
 </section>
 
 <!-- GITA BAND — 18.66, the verse this whole section is built around ------- -->
-{# Its own cream-2 band now (#242), rather than a card inside the night
+{# Its own wash band now (#242), rather than a card inside the night
    section. `lang="sa"` is load-bearing — see the note on the hero shloka. #}
-<section class="bg-bhagya-cream-2 border-y border-bhagya-line">
+<section class="bg-bhagya-wash border-y border-bhagya-line">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid md:grid-cols-2 gap-8 md:gap-[72px] items-center">
     <div class="border-l-2 border-bhagya-gold pl-5 sm:pl-8">
-      <p class="font-marcellus text-lg sm:text-[23px] leading-[1.85] text-bhagya-ink" lang="sa">
+      <p class="font-title text-lg sm:text-[23px] leading-[1.85] text-bhagya-ink" lang="sa">
         सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।<br>
         अहं त्वा सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥
       </p>
-      <p class="text-base font-semibold text-bhagya-sindoor mt-4">{% if lang == 'hi' %}भगवद्गीता 18.66 &middot; श्रीकृष्ण का अंतिम उपदेश{% else %}Bhagavad Gita 18.66 &mdash; Krishna&rsquo;s final teaching{% endif %}</p>
+      <p class="text-base font-semibold text-bhagya-indigo mt-4">{% if lang == 'hi' %}भगवद्गीता 18.66 &middot; श्रीकृष्ण का अंतिम उपदेश{% else %}Bhagavad Gita 18.66 &mdash; Krishna&rsquo;s final teaching{% endif %}</p>
     </div>
     <div>
-      <p class="font-marcellus text-xl sm:text-[30px] leading-[1.4] text-bhagya-ink">
+      <p class="font-title text-xl sm:text-[30px] leading-[1.4] text-bhagya-ink">
         {% if lang == 'hi' %}&ldquo;सब धर्मों को छोड़कर केवल मेरी शरण में आओ। मैं तुम्हें सारे पापों से मुक्त कर दूँगा,
-        <span class="text-bhagya-sindoor">शोक मत करो</span>।&rdquo;{% else %}&ldquo;Take refuge in the Divine. I will free you from all that weighs you down &mdash;
-        <span class="text-bhagya-sindoor">do not fear, do not grieve</span>.&rdquo;{% endif %}
+        <span class="text-bhagya-indigo">शोक मत करो</span>।&rdquo;{% else %}&ldquo;Take refuge in the Divine. I will free you from all that weighs you down &mdash;
+        <span class="text-bhagya-indigo">do not fear, do not grieve</span>.&rdquo;{% endif %}
       </p>
       <p class="text-bhagya-muted leading-[1.7] max-w-[460px] mt-5">
         {% if lang == 'hi' %}कोई कुंडली, कोई दोष, कोई गोचर भक्ति से बड़ा नहीं है। सच्चे मन से अपने इष्ट देव का नाम लें,
@@ -654,7 +654,7 @@
         with sincerity and even Saturn lightens his hand.{% endif %}
       </p>
       <a href="#kundli-form"
-         class="inline-block mt-6 font-semibold text-bhagya-ink border-b-2 border-bhagya-saffron pb-1 hover:text-bhagya-sindoor transition-colors">
+         class="inline-block mt-6 font-semibold text-bhagya-ink border-b-2 border-bhagya-turmeric pb-1 hover:text-bhagya-indigo transition-colors">
         {% if lang == 'hi' %}अपनी मुफ्त कुंडली देखें{% else %}See your free Kundli{% endif %} &rarr;
       </a>
     </div>
@@ -674,12 +674,12 @@
    would ship to every visitor on every homepage render, and would put the
    stale strings it describes back into the served markup. #}
 
-<section class="bg-bhagya-cream">
+<section class="bg-bhagya-white">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
     <div class="sm:flex sm:items-end sm:justify-between sm:gap-10 mb-8 sm:mb-10">
       <div class="max-w-[620px]">
-        <div class="text-base font-semibold text-bhagya-sindoor mb-3">{% if lang == 'hi' %}एक कुंडली, सारी जानकारी{% else %}One chart, every reading{% endif %}</div>
-        <h2 class="font-marcellus text-[29px] sm:text-4xl lg:text-[44px] leading-[1.08] text-bhagya-ink mb-3">{% if lang == 'hi' %}सब कुछ एक ही कुंडली से{% else %}Every reading, one chart{% endif %}</h2>
+        <div class="text-base font-semibold text-bhagya-indigo mb-3">{% if lang == 'hi' %}एक कुंडली, सारी जानकारी{% else %}One chart, every reading{% endif %}</div>
+        <h2 class="font-title text-[29px] sm:text-4xl lg:text-[44px] leading-[1.08] text-bhagya-ink mb-3">{% if lang == 'hi' %}सब कुछ एक ही कुंडली से{% else %}Every reading, one chart{% endif %}</h2>
         <p class="text-bhagya-muted leading-[1.65]">
           {% if lang == 'hi' %}जन्म विवरण बस एक बार भरें, बाकी सब उसी कुंडली से बनता है। साइनअप की ज़रूरत नहीं।{% else %}Enter your birth details once &mdash; they all work off the same chart. No signup needed.{% endif %}
         </p>
@@ -698,12 +698,12 @@
        the one way this pattern goes wrong. #}
     {% macro feature_card(href, icon_svg, title, tag, body) %}
     <a href="{{ chart_href(request, href) }}"
-       class="group flex flex-col gap-3 bg-bhagya-cream hover:bg-white p-6 sm:p-7 sm:min-h-[186px] transition-colors">
-      <div class="flex items-center justify-between text-bhagya-sindoor">
+       class="group flex flex-col gap-3 bg-bhagya-white hover:bg-white p-6 sm:p-7 sm:min-h-[186px] transition-colors">
+      <div class="flex items-center justify-between text-bhagya-indigo">
         <span class="w-6 h-6" aria-hidden="true">{{ icon_svg | safe }}</span>
         <span class="text-base font-semibold">{{ tag }}</span>
       </div>
-      <h3 class="font-marcellus text-xl sm:text-[23px] leading-[1.15] text-bhagya-ink group-hover:text-bhagya-ink transition-colors">{{ title }} &rarr;</h3>
+      <h3 class="font-title text-xl sm:text-[23px] leading-[1.15] text-bhagya-ink group-hover:text-bhagya-ink transition-colors">{{ title }} &rarr;</h3>
       <p class="text-base text-bhagya-muted leading-relaxed">{{ body }}</p>
     </a>
     {% endmacro %}
@@ -785,7 +785,7 @@
      Signed-in subscribers see a "you're subscribed" confirmation state
      instead of the subscribe button, so we don't nudge them for something
      they've already opted into. -->
-{# #242: two columns per the handoff, and the subscribe control is a saffron
+{# #242: two columns per the handoff, and the subscribe control is a turmeric
    block with a hard 1px ink border and no radius. There is deliberately NO
    inline email input, which is where this diverges from the design frame:
    subscription runs through _subscribe_modal.html, which collects rashi,
@@ -794,18 +794,18 @@
    address twice. `data-subscribe-trigger` is the hook base.html binds. #}
 {% set _cta_user = load_current_user(request) %}
 {% set _cta_subscribed = _cta_user and is_subscribed(_cta_user.email) %}
-<section class="bg-bhagya-cream border-t border-bhagya-line">
+<section class="bg-bhagya-white border-t border-bhagya-line">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid md:grid-cols-[1fr_auto] gap-6 md:gap-14 items-center">
     <div>
-      <div class="text-base font-semibold text-bhagya-sindoor mb-3">{% if lang == 'hi' %}हर सुबह सूर्योदय पर{% else %}Every morning at sunrise{% endif %}</div>
+      <div class="text-base font-semibold text-bhagya-indigo mb-3">{% if lang == 'hi' %}हर सुबह सूर्योदय पर{% else %}Every morning at sunrise{% endif %}</div>
       <div class="flex items-center gap-2.5 mb-2">
-        <svg viewBox="0 0 100 100" class="w-7 h-7 flex-none text-bhagya-sindoor" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="w-7 h-7 flex-none text-bhagya-indigo" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="6">
             <path d="M7 7H93V93H7zM7 7L93 93M93 7L7 93M50 7L93 50 50 93 7 50z"/>
           </g>
           <circle cx="50" cy="50" r="12" fill="#F6BE2C"/>
         </svg>
-        <h2 class="font-marcellus text-2xl sm:text-[34px] leading-tight text-bhagya-ink">{% if lang == 'hi' %}आज का राशिफल, हर सुबह{% else %}Today&rsquo;s Rashifal, every morning{% endif %}</h2>
+        <h2 class="font-title text-2xl sm:text-[34px] leading-tight text-bhagya-ink">{% if lang == 'hi' %}आज का राशिफल, हर सुबह{% else %}Today&rsquo;s Rashifal, every morning{% endif %}</h2>
       </div>
       {% if _cta_subscribed %}
       <p class="text-bhagya-muted">
@@ -823,19 +823,19 @@
 
     <div class="flex flex-wrap items-center gap-3">
       {% if _cta_subscribed %}
-      <span class="inline-flex items-center gap-2 bg-bhagya-cream-2 border border-bhagya-line text-emerald-800 font-medium px-5 py-2.5">
+      <span class="inline-flex items-center gap-2 bg-bhagya-wash border border-bhagya-line text-emerald-800 font-medium px-5 py-2.5">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
         </svg>
         {% if lang == 'hi' %}आप सदस्य हैं{% else %}You're subscribed{% endif %}
       </span>
       <button type="button" data-subscribe-trigger
-              class="text-bhagya-sindoor hover:text-bhagya-ink font-medium underline underline-offset-2">
+              class="text-bhagya-indigo hover:text-bhagya-ink font-medium underline underline-offset-2">
         {% if lang == 'hi' %}पसंद बदलें{% else %}Edit preferences{% endif %}
       </button>
       {% else %}
       <button type="button" data-subscribe-trigger
-              class="border border-bhagya-ink bg-bhagya-saffron text-bhagya-night font-bold px-7 py-4 hover:bg-bhagya-night hover:text-bhagya-cream transition-colors">
+              class="border border-bhagya-ink bg-bhagya-turmeric text-bhagya-night font-bold px-7 py-4 hover:bg-bhagya-night hover:text-bhagya-white transition-colors">
         {% if lang == 'hi' %}मुफ्त सदस्यता लें{% else %}Subscribe &mdash; it&rsquo;s free{% endif %}
       </button>
       {% endif %}

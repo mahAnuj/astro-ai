@@ -108,7 +108,7 @@ def test_the_hindi_home_cards_open_the_hindi_pages_where_one_exists(client, monk
             return cls(2026, 12, 26)
 
     monkeypatch.setattr(deps, "date", _Dec2026)
-    cards = re.findall(r'<a href="([^"]*)"\s+class="group flex flex-col gap-3 bg-bhagya-cream ', _main(_get(client, "/?lang=hi")))
+    cards = re.findall(r'<a href="([^"]*)"\s+class="group flex flex-col gap-3 bg-bhagya-white ', _main(_get(client, "/?lang=hi")))
     assert len(cards) == 9
     assert [c for c in cards if "/rashifal" in c] == ["/hi/rashifal", "/hi/rashifal/2027"]
 

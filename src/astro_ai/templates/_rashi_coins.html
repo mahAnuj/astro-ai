@@ -6,7 +6,7 @@
   {%- for slug in ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'] %}
   <li>
     <a href="{{ _coin_prefix }}/rashifal/{{ slug }}" data-cta="rashi-coin"{% if current == slug %} aria-current="page"{% endif %}
-       class="group flex flex-col items-center gap-1.5 text-center text-base leading-tight {{ 'text-bhagya-sindoor font-semibold' if current == slug else 'text-bhagya-ink' }} hover:text-bhagya-sindoor">
+       class="group flex flex-col items-center gap-1.5 text-center text-base leading-tight {{ 'text-bhagya-indigo font-semibold' if current == slug else 'text-bhagya-ink' }} hover:text-bhagya-indigo">
       <img src="/static/coins/{{ slug }}-184.webp" srcset="/static/coins/{{ slug }}-72.webp 72w, /static/coins/{{ slug }}-184.webp 184w" sizes="72px"
            width="184" height="184" alt="" loading="lazy" decoding="async" class="w-[72px] h-auto transition-transform motion-reduce:transition-none group-hover:-translate-y-1">
       <span>{{ t(lang, 'rashi_name_' ~ slug) }}</span>

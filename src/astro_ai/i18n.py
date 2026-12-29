@@ -488,7 +488,7 @@ _EN: Final[dict[str, str]] = {
     "bhagya_show_all":         "Show all {n} signals →",
     # Numerology-only Bhagya Score sits on /numerology
     "num_bhagya_heading":      "Your Numerology Bhagya Score",
-    "num_bhagya_lede":         "Character-level snapshot from your numbers. Shifts slowly (only the Personal Year updates annually). For daily transit weather, generate your <a href=\"/kundli\" class=\"text-bhagya-sindoor hover:underline font-semibold\">Janma Kundli Bhagya Score</a>.",
+    "num_bhagya_lede":         "Character-level snapshot from your numbers. Shifts slowly (only the Personal Year updates annually). For daily transit weather, generate your <a href=\"/kundli\" class=\"text-bhagya-indigo hover:underline font-semibold\">Janma Kundli Bhagya Score</a>.",
     # #584: the 0-100 is not a classical computation; knowledge/numerology.md §13.2 records no numeric scoring formula in either held book.
     "num_score_disclosure":    "This 0–100 score is Bhagya's own editorial weighting, not a classical computation — the classical numerology texts we follow give no formula for a numeric score.",
 
@@ -1100,7 +1100,7 @@ _HI: Final[dict[str, str]] = {
     "bhagya_why":              "यह अंक क्यों",
     "bhagya_show_all":         "सभी {n} संकेत दिखाएँ →",
     "num_bhagya_heading":      "आपका अंकशास्त्र भाग्य स्कोर",
-    "num_bhagya_lede":         "आपकी संख्याओं से चरित्र-स्तरीय झलक। धीरे बदलती है (केवल व्यक्तिगत वर्ष सालाना बदलता है)। दैनिक गोचर के मौसम के लिए, अपनी <a href=\"/kundli\" class=\"text-bhagya-sindoor hover:underline font-semibold\">जन्म कुंडली भाग्य स्कोर</a> बनाएँ।",
+    "num_bhagya_lede":         "आपकी संख्याओं से चरित्र-स्तरीय झलक। धीरे बदलती है (केवल व्यक्तिगत वर्ष सालाना बदलता है)। दैनिक गोचर के मौसम के लिए, अपनी <a href=\"/kundli\" class=\"text-bhagya-indigo hover:underline font-semibold\">जन्म कुंडली भाग्य स्कोर</a> बनाएँ।",
     "num_score_disclosure":    "यह 0–100 स्कोर भाग्य का अपना संपादकीय भारांकन है, कोई शास्त्रीय गणना नहीं — जिन शास्त्रीय अंकशास्त्र ग्रंथों का हम अनुसरण करते हैं, उनमें अंकों से स्कोर निकालने का कोई सूत्र नहीं मिलता।",
 
     # ─── Ask CTA ─────────────────────────────────────────────────────

@@ -26,28 +26,28 @@
        plus the couple's Guna Milan — so promising "both birth charts" here is
        simply false, and offering a "Both charts" toggle offers something that
        is not theirs. QA OBS-2. #}
-    <h1 class="font-marcellus text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
+    <h1 class="font-title text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
       {{ t(lang, 'ask_head_matching_third') }}
     </h1>
     <p class="sr-only sm:not-sr-only text-lg leading-relaxed text-bhagya-muted">
       {{ t(lang, 'ask_blurb_matching_third') }}
     </p>
     {% elif current_context == 'matching' %}
-    <h1 class="font-marcellus text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
+    <h1 class="font-title text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
       {{ t(lang, 'ask_head_matching') }}
     </h1>
     <p class="sr-only sm:not-sr-only text-lg leading-relaxed text-bhagya-muted">
       {{ t(lang, 'ask_blurb_matching') }}
     </p>
     {% elif current_context == 'numerology' %}
-    <h1 class="font-marcellus text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
+    <h1 class="font-title text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
       {{ t(lang, 'ask_head_numerology') }}
     </h1>
     <p class="sr-only sm:not-sr-only text-lg leading-relaxed text-bhagya-muted">
       {{ t(lang, 'ask_blurb_numerology') }}
     </p>
     {% else %}
-    <h1 class="font-marcellus text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
+    <h1 class="font-title text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
       {{ t(lang, 'ask_head_chart') }}
     </h1>
     <p class="sr-only sm:not-sr-only text-lg leading-relaxed text-bhagya-muted">
@@ -59,12 +59,12 @@
       {% if current_context == 'matching' and matching_names %}
       {% if seeker_role == 'other' %}{{ t(lang, 'ask_asking_about_their') }}{% else %}{{ t(lang, 'ask_asking_about') }}{% endif %}
       <strong>{{ matching_names }}</strong>
-      &middot; <a href="/matching" class="text-bhagya-sindoor hover:text-bhagya-sindoor underline">{{ t(lang, 'ask_new_match') }}</a>
+      &middot; <a href="/matching" class="text-bhagya-indigo hover:text-bhagya-indigo underline">{{ t(lang, 'ask_new_match') }}</a>
       {% else %}
       {{ t(lang, 'ask_asking_for') }} <strong>{{ active_chart.display_name() }}</strong>
-      &middot; <a href="/" class="text-bhagya-sindoor hover:text-bhagya-sindoor underline">{{ t(lang, 'ask_switch_chart') }}</a>
+      &middot; <a href="/" class="text-bhagya-indigo hover:text-bhagya-indigo underline">{{ t(lang, 'ask_switch_chart') }}</a>
       {% if current_context == 'numerology' %}
-      &middot; <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-bhagya-cream-2 text-bhagya-sindoor font-semibold text-base">{{ t(lang, 'ask_numerology_badge') }}</span>
+      &middot; <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-bhagya-wash text-bhagya-indigo font-semibold text-base">{{ t(lang, 'ask_numerology_badge') }}</span>
       {% endif %}
       {% endif %}
     </p>
@@ -83,17 +83,17 @@
        quota by itself. #}
     {% if matching_available and matching_names and current_context in ['chart', 'matching'] %}
     {% set _qs = ('&q=' ~ (current_question | urlencode) ~ '&c=' ~ (current_category | urlencode)) if current_question else '' %}
-    <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-1 p-1 bg-bhagya-cream-2 border border-bhagya-line">
+    <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-1 p-1 bg-bhagya-wash border border-bhagya-line">
       <span class="px-2 text-base text-bhagya-muted">{{ t(lang, 'ask_answer_using') }}</span>
       <a href="/ask?ctx=matching{{ _qs }}"
          class="inline-flex items-center min-h-[44px] px-3 py-1.5 rounded text-base font-semibold transition-colors
-                {% if current_context == 'matching' %}bg-white text-bhagya-sindoor border border-bhagya-line{% else %}text-bhagya-muted hover:text-bhagya-sindoor{% endif %}"
+                {% if current_context == 'matching' %}bg-white text-bhagya-indigo border border-bhagya-line{% else %}text-bhagya-muted hover:text-bhagya-indigo{% endif %}"
          {% if current_context == 'matching' %}aria-current="true"{% endif %}>
         {% if seeker_role == 'other' %}{{ t(lang, 'ask_opt_their_match') }}{% else %}{{ t(lang, 'ask_opt_both_charts') }}{% endif %} &mdash; {{ matching_names }}
       </a>
       <a href="/ask?ctx=chart{{ _qs }}"
          class="inline-flex items-center min-h-[44px] px-3 py-1.5 rounded text-base font-semibold transition-colors
-                {% if current_context != 'matching' %}bg-white text-bhagya-sindoor border border-bhagya-line{% else %}text-bhagya-muted hover:text-bhagya-sindoor{% endif %}"
+                {% if current_context != 'matching' %}bg-white text-bhagya-indigo border border-bhagya-line{% else %}text-bhagya-muted hover:text-bhagya-indigo{% endif %}"
          {% if current_context != 'matching' %}aria-current="true"{% endif %}>
         {{ t(lang, 'ask_opt_my_chart') }} &mdash; {{ active_chart.display_name() }}
       </a>
@@ -111,22 +111,22 @@
         &middot; {{ _topics.get(current_category, current_category) if _hi else current_category }}
         {% endif %}
       </p>
-      <a href="/ask{% if current_context and current_context != 'chart' %}?ctx={{ current_context }}{% endif %}" class="inline-flex items-center min-h-[44px] text-[17px] text-bhagya-sindoor hover:text-bhagya-sindoor underline">{% if lang == 'hi' %}दूसरा प्रश्न पूछें{% else %}Ask another{% endif %}</a>
+      <a href="/ask{% if current_context and current_context != 'chart' %}?ctx={{ current_context }}{% endif %}" class="inline-flex items-center min-h-[44px] text-[17px] text-bhagya-indigo hover:text-bhagya-indigo underline">{% if lang == 'hi' %}दूसरा प्रश्न पूछें{% else %}Ask another{% endif %}</a>
     </div>
-    <h2 class="font-marcellus text-[22px] sm:text-[27px] leading-snug text-bhagya-ink break-words">{{ current_question }}</h2>
+    <h2 class="font-title text-[22px] sm:text-[27px] leading-snug text-bhagya-ink break-words">{{ current_question }}</h2>
 
     <div class="mt-5 text-[18px] text-bhagya-ink leading-[1.75] whitespace-pre-wrap">{{ answer | linkify_learn(lang) }}</div>
 
     {# Per-answer AI honesty note: Shyamasundara Dasa raised that AI has no intuition; rather than argue, it is said plainly next to
        every answer, where the reader actually reads. #}
-    <p class="mt-6 border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] leading-relaxed text-bhagya-muted">{{ t(lang, 'ask_ai_note_short') }}</p>
+    <p class="mt-6 border-l-[5px] border-double border-bhagya-indigo pl-3 text-[16.5px] leading-relaxed text-bhagya-muted">{{ t(lang, 'ask_ai_note_short') }}</p>
   </article>
   {% endif %}
 
   <!-- FORM -->
   <section class="border-t border-bhagya-line pt-4 sm:pt-6">
     {% if answer %}
-    <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-3">{% if _hi %}दूसरा प्रश्न पूछें{% else %}Ask another{% endif %}</h2>
+    <h2 class="font-title text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-3">{% if _hi %}दूसरा प्रश्न पूछें{% else %}Ask another{% endif %}</h2>
     {% endif %}
 
     {% if error %}
@@ -139,7 +139,7 @@
     {# #1087: the link carried a question but the saved answer is gone (answers
        are kept briefly and are cleared when the site updates). Not an error
        and not a 4xx, so neutral styling; the question is already in the box. #}
-    <div role="status" data-ask-expired class="mb-4 p-3 bg-bhagya-cream-2 border border-bhagya-line rounded text-[17px] leading-relaxed text-bhagya-ink">
+    <div role="status" data-ask-expired class="mb-4 p-3 bg-bhagya-wash border border-bhagya-line rounded text-[17px] leading-relaxed text-bhagya-ink">
       {% if _hi %}वह उत्तर अब सहेजा हुआ नहीं है, इसलिए फिर से नहीं दिखाया जा सकता। आपका प्रश्न नीचे है। दोबारा पूछने के लिए &ldquo;मेरा उत्तर पाएँ&rdquo; दबाएँ। इससे आज के मुफ्त प्रश्नों में से एक खर्च हो सकता है।{% else %}That answer is no longer saved, so it can't be shown again. Your question is below &mdash; press &ldquo;Get my answer&rdquo; to ask it again. Asking again may use one of today's free questions.{% endif %}
     </div>
     {% endif %}
@@ -160,11 +160,11 @@
       <textarea id="question" name="question" required rows="4" minlength="5" maxlength="600"
                 placeholder="{% if _hi %}जैसे मेरी अभी की दशा कब ख़त्म होगी, और आगे क्या है?{% else %}e.g. When does my current dasha end, and what comes next?{% endif %}"
                 class="w-full border border-bhagya-border rounded px-3 py-3 text-[18px] leading-relaxed resize-y
-                       focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">{{ current_question if not answer else '' }}</textarea>
+                       focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">{{ current_question if not answer else '' }}</textarea>
 
       <button type="submit" {% if remaining_today <= 0 %}disabled{% endif %}
-              class="w-full bg-bhagya-sindoor hover:bg-bhagya-night disabled:bg-bhagya-muted-2 disabled:text-bhagya-cream disabled:cursor-not-allowed
-                     text-bhagya-cream text-[18px] font-semibold min-h-[52px] py-3 rounded transition-colors">
+              class="w-full bg-bhagya-indigo hover:bg-bhagya-night disabled:bg-bhagya-muted-2 disabled:text-bhagya-white disabled:cursor-not-allowed
+                     text-bhagya-white text-[18px] font-semibold min-h-[52px] py-3 rounded transition-colors">
         <span class="htmx-default">{% if _hi %}मेरा उत्तर पाएँ{% else %}Get my answer{% endif %} &rarr;</span>
         <span class="htmx-indicator">{% if _hi %}आपकी कुंडली पढ़ी जा रही है&hellip;{% else %}Reading your chart&hellip;{% endif %}</span>
       </button>
@@ -184,8 +184,8 @@
             <input type="radio" name="category" value="{{ cat }}" class="peer sr-only"
                    {% if (current_category or 'general') == cat %}checked{% endif %}>
             <span class="inline-flex items-center min-h-[44px] px-4 text-[17px] rounded border border-bhagya-border text-bhagya-ink
-                        peer-checked:bg-bhagya-sindoor peer-checked:border-bhagya-sindoor peer-checked:text-bhagya-cream peer-checked:font-semibold
-                        peer-focus-visible:ring-[3px] peer-focus-visible:ring-bhagya-saffron hover:border-bhagya-sindoor transition-colors{% if not _hi %} capitalize{% endif %}">
+                        peer-checked:bg-bhagya-indigo peer-checked:border-bhagya-indigo peer-checked:text-bhagya-white peer-checked:font-semibold
+                        peer-focus-visible:ring-[3px] peer-focus-visible:ring-bhagya-turmeric hover:border-bhagya-indigo transition-colors{% if not _hi %} capitalize{% endif %}">
               {{ _topics[cat] if _hi else cat }}
             </span>
           </label>
@@ -197,7 +197,7 @@
 
   <!-- Honest note about limits — expanded to acknowledge AI-generation
        explicitly (per Shyamasundara Dasa audit reply, 2026-08-02). -->
-  <p class="border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] text-bhagya-muted leading-relaxed">
+  <p class="border-l-[5px] border-double border-bhagya-indigo pl-3 text-[16.5px] text-bhagya-muted leading-relaxed">
     {{ t(lang, 'ask_ai_note_footer') }}
   </p>
 

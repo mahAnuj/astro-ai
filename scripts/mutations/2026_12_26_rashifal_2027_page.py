@@ -55,7 +55,7 @@ MUTATIONS = [
      'templates.env.globals["rashifal_year"] = _rashifal_year', 'templates.env.globals["rashifal_year"] = lambda lang="en": None',
      "test_a_visitor_with_a_chart_keeps_the_personal_yearly_link"),
     ("header menu: the panel has no ground of its own, so its links run into the page", _NAV,
-     'class="hidden absolute top-full inset-x-0 bg-bhagya-cream', 'class="hidden absolute top-full inset-x-0',
+     'class="hidden absolute top-full inset-x-0 bg-bhagya-white', 'class="hidden absolute top-full inset-x-0',
      "test_the_menu_entries_can_be_read_on_a_phone"),
     ("header menu: a tap on the page leaves it open", _NAV,
      "if (menuIsOpen() && !menu.contains(e.target) && !btn.contains(e.target)) setMenu(false);", "",
@@ -103,8 +103,8 @@ MUTATIONS = [
     ("campaign: the year page left the count of tool links when it left /learn/", _JS,
      r"var RASHIFAL_PAGES = /^(\/hi)?\/rashifal(\/|$)/;", r"var RASHIFAL_PAGES = /^(\/hi)?\/rashifal$/;",
      "test_the_rashifal_year_page_still_counts_after_it_left_learn"),
-    ("rashifal page: Libra keeps the size of the picture with the stray mark", _HEAD,
-     "'libra': (128, 109)", "'libra': (121, 128)", "test_every_sign_tile_has_its_own_small_picture_with_its_real_size"),
+    ("rashifal page: a coin is given a size that is not its own", _HEAD,
+     'width="72" height="72"', 'width="72" height="64"', "test_every_sign_tile_has_its_own_small_picture_with_its_real_size"),
     # ---- the stories first, one at a time --------------------------------------------------------
     ("rashifal page: a tile lands with the sign's heading hidden under the header", _STORIES,
      "scroll-margin-top: 4.5rem;", "scroll-margin-top: 0;",
@@ -135,7 +135,7 @@ MUTATIONS = [
      "test_the_positions_and_sources_have_their_own_page_that_search_engines_skip"),
     # ---- why the dates are the same ------------------------------------------------------------
     ("rashifal page: no word on why all 12 signs show the same dates", _STORIES,
-     '<p class="mb-4 text-sm text-bhagya-muted">{{ year_page.same_dates }}</p>\n', "",
+     '<p class="mb-4 text-base text-bhagya-muted">{{ year_page.same_dates }}</p>\n', "",
      "test_the_page_says_why_every_sign_has_the_same_dates_and_it_is_true"),
     ("rashifal page: the line stands above the signs and pushes them down", _HEAD,
      '{{ year_page.tap }} {{ year_page.unsure }}</p>', '{{ year_page.tap }} {{ year_page.unsure }}</p><p>{{ year_page.same_dates }}</p>',

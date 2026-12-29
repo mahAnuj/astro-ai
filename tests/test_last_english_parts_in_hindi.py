@@ -152,7 +152,7 @@ def test_the_kundli_page_is_the_same_page_in_both_languages(client):
 
 def test_a_link_from_the_hindi_kundli_page_to_an_english_article_says_so(client):
     main = _main(_get(client, "/kundli?lang=hi"))
-    inline = re.findall(r'<a href="/learn/[^"]*" class="text-bhagya-sindoor hover:underline">(.*?)</a>', main)
+    inline = re.findall(r'<a href="/learn/[^"]*" class="text-bhagya-indigo hover:underline">(.*?)</a>', main)
     assert len(inline) == 4 and all("(अंग्रेज़ी में)" in label for label in inline)
     before_cards = main.split('<a href="/learn/the-9-grahas-overview/"', 1)[0]
     assert "ये लेख अभी अंग्रेज़ी में हैं।" in before_cards

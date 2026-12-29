@@ -167,7 +167,7 @@ async def submit_feedback(
     # Notify admin via email so feedback doesn't sit unread in a GCS file.
     # Best-effort — failure to email shouldn't fail the user's submit.
     #
-    # The hexes below are redesign tokens (#239): sindoor #2A3BB0 rule, cream
+    # The hexes below are redesign tokens (#239): indigo #2A3BB0 rule, white
     # #FFFFFF fill, muted #4B5378 meta. Moved with the three email templates
     # rather than with the shell, which is where #238's commit message put it:
     # this is an EMAIL body, not browser chrome, so the "half-migrated chrome a

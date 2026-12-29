@@ -51,13 +51,13 @@ OUT.mkdir(parents=True, exist_ok=True)
 W, H = 1200, 630
 
 # bhagya palette — tailwind.config.js `theme.extend.colors.bhagya`.
-CREAM = (255, 255, 255)     # #FFFFFF  bhagya-cream, the card ground
+CREAM = (255, 255, 255)     # #FFFFFF  bhagya-white, the card ground
 NIGHT = (14, 20, 64)        # #0E1440  bhagya-night, left band + mark tile
 INK = (21, 26, 59)          # #151A3B  bhagya-ink, the title
 MUTED = (75, 83, 120)       # #4B5378  bhagya-muted, tagline + proof
-TURMERIC = (246, 190, 44)   # #F6BE2C  bhagya-saffron — a fill only: the rule
+TURMERIC = (246, 190, 44)   # #F6BE2C  bhagya-turmeric — a fill only: the rule
                             # and the Sun in the mark, never text on white
-INDIGO = (42, 59, 176)      # #2A3BB0  bhagya-sindoor, the URL
+INDIGO = (42, 59, 176)      # #2A3BB0  bhagya-indigo, the URL
 
 # The card is drawn on white rather than night: a light card stands out in
 # both light and dark chat threads, and dark cards disappear against WhatsApp's

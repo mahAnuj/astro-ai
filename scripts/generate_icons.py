@@ -27,8 +27,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 # Palette — the `bhagya` tokens (tailwind.config.js, 2026-12-29), the same
 # three generate_og_card.py uses. BG matches manifest.webmanifest theme_color.
 BG = (14, 20, 64)         # #0E1440 bhagya-night
-FG = (255, 255, 255)      # #FFFFFF bhagya-cream
-ACCENT = (246, 190, 44)   # #F6BE2C bhagya-saffron (turmeric), the Sun
+FG = (255, 255, 255)      # #FFFFFF bhagya-white
+ACCENT = (246, 190, 44)   # #F6BE2C bhagya-turmeric (turmeric), the Sun
 
 
 def draw_kundli(size: int, *, r_ratio: float = 0.33, stroke_ratio: float = 0.032,

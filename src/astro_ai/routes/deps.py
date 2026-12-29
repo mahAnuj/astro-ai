@@ -389,7 +389,7 @@ def _linkify_learn(text: str, lang: str = "en") -> str:
             # is `_linkify_learn`, which rewrites every /learn/<slug>/ mention
             # inside LLM prose across the whole site, so a stale colour here
             # shows up in the body of readings on every migrated screen at once.
-            f'class="text-bhagya-sindoor hover:text-bhagya-ink underline underline-offset-2">'
+            f'class="text-bhagya-indigo hover:text-bhagya-ink underline underline-offset-2">'
             f'{_html.escape(title)}</a>'
         )
 

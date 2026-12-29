@@ -42,7 +42,7 @@
    marked on the panchang pages, but `aria-current` stays off there because the
    tab opens another page. #}
 {% set _path = strip_hi_prefix(request.url.path) %}
-<nav id="mobile-tab-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-bhagya-cream
+<nav id="mobile-tab-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-bhagya-white
             border-t border-bhagya-line grid grid-cols-5 pb-5 no-print"
      aria-label="{% if lang == 'hi' %}मुख्य पृष्ठों की पट्टी{% else %}Quick navigation{% endif %}">
   {# Icons are drawn here as lines, never as text characters: a zodiac sign or
@@ -68,7 +68,7 @@
      directly. `_on` above is computed from the DIRECT href, never this one. #}
   <a href="{{ '/?needs_chart=ask' if (href == '/ask' and not has_chart(request)) else ((lang == 'hi' and hindi_url(href)) or href) }}"
      class="flex flex-col items-center justify-center gap-1 min-h-[44px] py-2 whitespace-nowrap
-            {% if _in_group %}tab--on text-bhagya-sindoor font-semibold{% else %}text-bhagya-muted hover:text-bhagya-sindoor{% endif %}"
+            {% if _in_group %}tab--on text-bhagya-indigo font-semibold{% else %}text-bhagya-muted hover:text-bhagya-indigo{% endif %}"
      {% if _on %}aria-current="page"{% endif %}>
     <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ icon }}"/></svg>

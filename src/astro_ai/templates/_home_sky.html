@@ -12,9 +12,9 @@
   <div class="relative w-full aspect-[5/3]" data-sky='{{ {"from": sky.from, "days": sky.days, "names": _names, "signs": _signs, "you": t(lang, "home_sky_you"), "in": _in, "lang": lang, "coins": "/static/sky/coins.webp", "globes": "/static/sky/globes.webp"} | tojson }}'>
     <img src="/static/sky/ring.webp" width="1300" height="780" alt="{{ t(lang, 'home_sky_alt') }}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full">
   </div>
-  <div class="mt-2 text-bhagya-cream">
-    <label for="home-sky-day" class="block text-base leading-snug text-bhagya-cream/[.8]">{{ t(lang, 'home_sky_slide') }}</label>
-    <input id="home-sky-day" type="range" min="0" max="{{ sky.days | length - 1 }}" value="0" disabled class="block w-full h-11 accent-bhagya-saffron">
+  <div class="mt-2 text-bhagya-white">
+    <label for="home-sky-day" class="block text-base leading-snug text-bhagya-white/[.8]">{{ t(lang, 'home_sky_slide') }}</label>
+    <input id="home-sky-day" type="range" min="0" max="{{ sky.days | length - 1 }}" value="0" disabled class="block w-full h-11 accent-bhagya-turmeric">
     <p data-sky-line aria-live="polite" class="text-base leading-relaxed"><strong>{{ sky.pretty }}</strong>
       {% for p in ['Moon', 'Sun', 'Jupiter'] %}{{ _in | replace('{planet}', planet_name(p, lang)) | replace('{sign}', _signs[sky.signs[p]]) }}{{ ', ' if not loop.last }}{% endfor %}</p>
   </div>

@@ -12,12 +12,12 @@
 <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
   <header>
-    <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-1">Dashboard</h1>
+    <h1 class="font-title text-3xl sm:text-4xl text-bhagya-ink mb-1">Dashboard</h1>
     <p class="text-sm text-bhagya-muted">
-      Window: <a href="/admin?days=1" class="{% if days == 1 %}font-semibold text-bhagya-sindoor{% else %}text-bhagya-sindoor hover:underline{% endif %}">today</a> ·
-      <a href="/admin?days=7" class="{% if days == 7 %}font-semibold text-bhagya-sindoor{% else %}text-bhagya-sindoor hover:underline{% endif %}">7d</a> ·
-      <a href="/admin?days=30" class="{% if days == 30 %}font-semibold text-bhagya-sindoor{% else %}text-bhagya-sindoor hover:underline{% endif %}">30d</a> ·
-      <a href="/admin?days=90" class="{% if days == 90 %}font-semibold text-bhagya-sindoor{% else %}text-bhagya-sindoor hover:underline{% endif %}">90d</a>
+      Window: <a href="/admin?days=1" class="{% if days == 1 %}font-semibold text-bhagya-indigo{% else %}text-bhagya-indigo hover:underline{% endif %}">today</a> ·
+      <a href="/admin?days=7" class="{% if days == 7 %}font-semibold text-bhagya-indigo{% else %}text-bhagya-indigo hover:underline{% endif %}">7d</a> ·
+      <a href="/admin?days=30" class="{% if days == 30 %}font-semibold text-bhagya-indigo{% else %}text-bhagya-indigo hover:underline{% endif %}">30d</a> ·
+      <a href="/admin?days=90" class="{% if days == 90 %}font-semibold text-bhagya-indigo{% else %}text-bhagya-indigo hover:underline{% endif %}">90d</a>
     </p>
   </header>
 
@@ -26,26 +26,26 @@
      Uses events.counts_by_type. Errors card goes rose when > 0.
      ═══════════════════════════════════════════════════════════════ #}
   <section class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-    <a href="/admin/activity?days={{ days }}#kundlis" class="block bg-white border border-bhagya-line p-4 hover:border-bhagya-saffron hover:transition">
+    <a href="/admin/activity?days={{ days }}#kundlis" class="block bg-white border border-bhagya-line p-4 hover:border-bhagya-turmeric hover:transition">
       <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Kundlis</div>
-      <div class="font-marcellus text-3xl text-bhagya-sindoor tabular-nums">{{ event_totals.get('form_kundli', 0) }}</div>
+      <div class="font-title text-3xl text-bhagya-indigo tabular-nums">{{ event_totals.get('form_kundli', 0) }}</div>
       <div class="text-xs text-bhagya-muted mt-1">generated in {{ days }}d</div>
     </a>
-    <a href="/admin/activity?days={{ days }}#asks" class="block bg-white border border-bhagya-line p-4 hover:border-bhagya-saffron hover:transition">
+    <a href="/admin/activity?days={{ days }}#asks" class="block bg-white border border-bhagya-line p-4 hover:border-bhagya-turmeric hover:transition">
       <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Q&amp;A asked</div>
-      <div class="font-marcellus text-3xl text-bhagya-sindoor tabular-nums">{{ event_totals.get('form_ask', 0) }}</div>
+      <div class="font-title text-3xl text-bhagya-indigo tabular-nums">{{ event_totals.get('form_ask', 0) }}</div>
       <div class="text-xs text-bhagya-muted mt-1">fresh questions</div>
     </a>
-    <a href="/admin/activity?days={{ days }}#matches" class="block bg-white border border-bhagya-line p-4 hover:border-bhagya-saffron hover:transition">
+    <a href="/admin/activity?days={{ days }}#matches" class="block bg-white border border-bhagya-line p-4 hover:border-bhagya-turmeric hover:transition">
       <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Matches</div>
-      <div class="font-marcellus text-3xl text-bhagya-sindoor tabular-nums">{{ event_totals.get('form_matching', 0) }}</div>
+      <div class="font-title text-3xl text-bhagya-indigo tabular-nums">{{ event_totals.get('form_matching', 0) }}</div>
       <div class="text-xs text-bhagya-muted mt-1">Kundli matching runs</div>
     </a>
     {% set _err_n = event_totals.get('error', 0) %}
     <a href="/admin/activity?days={{ days }}#errors" class="block border p-4 hover:transition
-       {% if _err_n %}bg-rose-50 border-rose-300 hover:border-rose-500{% else %}bg-white border-bhagya-line hover:border-bhagya-saffron{% endif %}">
-      <div class="text-xs font-semibold uppercase tracking-wider {% if _err_n %}text-bhagya-sindoor{% else %}text-bhagya-muted{% endif %} mb-1">Errors</div>
-      <div class="font-marcellus text-3xl tabular-nums {% if _err_n %}text-bhagya-sindoor{% else %}text-bhagya-ink-soft{% endif %}">{{ _err_n }}</div>
+       {% if _err_n %}bg-rose-50 border-rose-300 hover:border-rose-500{% else %}bg-white border-bhagya-line hover:border-bhagya-turmeric{% endif %}">
+      <div class="text-xs font-semibold uppercase tracking-wider {% if _err_n %}text-bhagya-indigo{% else %}text-bhagya-muted{% endif %} mb-1">Errors</div>
+      <div class="font-title text-3xl tabular-nums {% if _err_n %}text-bhagya-indigo{% else %}text-bhagya-ink-soft{% endif %}">{{ _err_n }}</div>
       <div class="text-xs text-bhagya-muted mt-1">{% if _err_n %}needs attention{% else %}all clear{% endif %}</div>
     </a>
   </section>
@@ -55,19 +55,19 @@
      deep-dive tab where applicable.
      ═══════════════════════════════════════════════════════════════ #}
   <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-    <div class="bg-bhagya-cream-2/50 border border-bhagya-line p-5">
-      <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-sindoor mb-1">Signed-in users</div>
-      <div class="font-marcellus text-2xl text-bhagya-sindoor tabular-nums">{{ user_count }}</div>
+    <div class="bg-bhagya-wash/50 border border-bhagya-line p-5">
+      <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-indigo mb-1">Signed-in users</div>
+      <div class="font-title text-2xl text-bhagya-indigo tabular-nums">{{ user_count }}</div>
       <div class="text-xs text-bhagya-muted mt-1">Google Sign-In persisted (all-time)</div>
     </div>
     <a href="/admin/subscribers" class="block bg-emerald-50/50 border border-emerald-200 p-5 hover:border-emerald-500 hover:transition">
       <div class="text-xs font-semibold uppercase tracking-wider text-emerald-800 mb-1">Rashifal subscribers</div>
-      <div class="font-marcellus text-2xl text-emerald-800 tabular-nums">{{ subscriber_count }}</div>
+      <div class="font-title text-2xl text-emerald-800 tabular-nums">{{ subscriber_count }}</div>
       <div class="text-xs text-bhagya-muted mt-1">Daily email opt-in (all-time) · see list →</div>
     </a>
     <a href="/admin/feedback" class="block bg-amber-50/50 border border-amber-200 p-5 hover:border-amber-500 hover:transition">
       <div class="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1">Feedback entries</div>
-      <div class="font-marcellus text-2xl text-amber-800 tabular-nums">{{ feedback_count }}</div>
+      <div class="font-title text-2xl text-amber-800 tabular-nums">{{ feedback_count }}</div>
       <div class="text-xs text-bhagya-muted mt-1">All-time · see list →</div>
     </a>
   </section>
@@ -79,13 +79,13 @@
   {% if recent_errors %}
   <section class="bg-rose-50 border-2 border-rose-300 p-5 sm:p-6">
     <div class="flex items-baseline justify-between mb-3">
-      <h2 class="font-marcellus text-lg text-rose-800">Recent errors ({{ recent_errors | length }})</h2>
-      <a href="/admin/activity?days={{ days }}#errors" class="text-xs text-bhagya-sindoor hover:underline">See all →</a>
+      <h2 class="font-title text-lg text-rose-800">Recent errors ({{ recent_errors | length }})</h2>
+      <a href="/admin/activity?days={{ days }}#errors" class="text-xs text-bhagya-indigo hover:underline">See all →</a>
     </div>
     <ul class="space-y-2 text-sm">
       {% for e in recent_errors %}
       <li class="border-l-2 border-rose-400 pl-3">
-        <div class="text-xs text-bhagya-sindoor tabular-nums">{{ e.ts[:16] | replace('T', ' ') }} · {{ e.data.get('where', '?') }}</div>
+        <div class="text-xs text-bhagya-indigo tabular-nums">{{ e.ts[:16] | replace('T', ' ') }} · {{ e.data.get('where', '?') }}</div>
         <div class="text-bhagya-ink truncate">{{ e.data.get('message', '(no message)') | truncate(160, True) }}</div>
       </li>
       {% endfor %}
@@ -98,32 +98,32 @@
      /admin/usage page; folded in here per user request 2026-08-06.
      ═══════════════════════════════════════════════════════════════ #}
   <section class="space-y-4">
-    <h2 class="font-marcellus text-xl text-bhagya-ink">LLM usage</h2>
+    <h2 class="font-title text-xl text-bhagya-ink">LLM usage</h2>
 
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
       <div class="bg-white border border-bhagya-line p-4">
         <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Total calls</div>
-        <div class="font-marcellus text-2xl text-bhagya-sindoor tabular-nums">{{ summary.total_calls }}</div>
+        <div class="font-title text-2xl text-bhagya-indigo tabular-nums">{{ summary.total_calls }}</div>
       </div>
       <div class="bg-white border border-bhagya-line p-4">
         <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Response-cache hits</div>
-        <div class="font-marcellus text-2xl text-emerald-800 tabular-nums">{{ summary.cache_hits }}
+        <div class="font-title text-2xl text-emerald-800 tabular-nums">{{ summary.cache_hits }}
           <span class="text-sm text-bhagya-muted">({{ summary.hit_rate_pct }}%)</span>
         </div>
       </div>
       <div class="bg-white border border-bhagya-line p-4">
         <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Response-cache misses</div>
-        <div class="font-marcellus text-2xl text-bhagya-sindoor tabular-nums">{{ summary.cache_misses }}</div>
+        <div class="font-title text-2xl text-bhagya-indigo tabular-nums">{{ summary.cache_misses }}</div>
       </div>
       <div class="bg-white border border-bhagya-line p-4">
         <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Avg miss latency</div>
-        <div class="font-marcellus text-2xl text-bhagya-ink-soft tabular-nums">{{ summary.avg_miss_latency_ms }}ms</div>
+        <div class="font-title text-2xl text-bhagya-ink-soft tabular-nums">{{ summary.avg_miss_latency_ms }}ms</div>
       </div>
     </div>
 
     {# BY ROUTE #}
     <div class="bg-white border border-bhagya-line p-5 sm:p-6">
-      <h3 class="font-marcellus text-base text-bhagya-ink mb-3">By route</h3>
+      <h3 class="font-title text-base text-bhagya-ink mb-3">By route</h3>
       {% if summary.by_route %}
       <div class="overflow-x-auto">
       <table class="w-full text-sm">
@@ -159,15 +159,15 @@
     </div>
 
     {# CACHE ENTRIES #}
-    <div class="bg-bhagya-cream-2 border border-bhagya-line p-4 flex items-baseline gap-3">
-      <div class="font-marcellus text-xl text-bhagya-sindoor">{{ summary.cache_entries }}</div>
+    <div class="bg-bhagya-wash border border-bhagya-line p-4 flex items-baseline gap-3">
+      <div class="font-title text-xl text-bhagya-indigo">{{ summary.cache_entries }}</div>
       <div class="text-sm text-bhagya-muted">cached responses currently in storage (per-instance SQLite; not shared across Cloud Run pods)</div>
     </div>
 
     {# LLM CALL BREAKDOWN — per-model + per-route + per-provider #}
     <div class="bg-white border border-bhagya-line p-5 sm:p-6">
       <div class="flex items-baseline justify-between mb-3 flex-wrap gap-2">
-        <h3 class="font-marcellus text-base text-bhagya-ink">Fresh LLM calls (response-cache misses)</h3>
+        <h3 class="font-title text-base text-bhagya-ink">Fresh LLM calls (response-cache misses)</h3>
         <div class="text-xs text-bhagya-muted tabular-nums">
           Total: <strong>{{ llm_stats.aggregate.total_calls }}</strong>
           {% if llm_stats.aggregate.fallbacks %}
@@ -186,7 +186,7 @@
             {% for model, count in llm_stats.aggregate.by_model.items() %}
             <li class="flex justify-between border-b border-bhagya-line-2 pb-1">
               <span class="text-bhagya-ink-soft truncate" title="{{ model }}">{{ model }}</span>
-              <span class="text-bhagya-sindoor font-semibold tabular-nums pl-2">{{ count }}</span>
+              <span class="text-bhagya-indigo font-semibold tabular-nums pl-2">{{ count }}</span>
             </li>
             {% endfor %}
           </ul>
@@ -197,7 +197,7 @@
             {% for route, count in llm_stats.aggregate.by_route.items() %}
             <li class="flex justify-between border-b border-bhagya-line-2 pb-1">
               <span class="text-bhagya-ink-soft">{{ route }}</span>
-              <span class="text-bhagya-sindoor font-semibold tabular-nums pl-2">{{ count }}</span>
+              <span class="text-bhagya-indigo font-semibold tabular-nums pl-2">{{ count }}</span>
             </li>
             {% endfor %}
           </ul>
@@ -208,7 +208,7 @@
             {% for provider, count in llm_stats.aggregate.by_provider.items() %}
             <li class="flex justify-between border-b border-bhagya-line-2 pb-1">
               <span class="text-bhagya-ink-soft">{{ provider }}</span>
-              <span class="text-bhagya-sindoor font-semibold tabular-nums pl-2">{{ count }}</span>
+              <span class="text-bhagya-indigo font-semibold tabular-nums pl-2">{{ count }}</span>
             </li>
             {% endfor %}
           </ul>
@@ -247,7 +247,7 @@
           <tbody>
             {% for route, pc in llm_stats.aggregate.prefix_cache.items() %}
             <tr class="border-b border-bhagya-line-2 last:border-0">
-              <td class="py-2 font-semibold text-bhagya-ink">{{ route }}{% if pc.impossible %}<span class="text-bhagya-sindoor" title="IMPOSSIBLE: the stored sums for this route cannot describe a real cache (cached exceeds prompt, or a counter exceeds the call count). Every percentage on this row is clamped and untrustworthy.">&nbsp;&#9888;</span>{% endif %}{% if pc.models | length > 1 %}<span class="block text-xs font-normal text-bhagya-muted" title="Groq's prefix cache is per model. This row adds up {{ pc.models | length }} models' calls ({{ pc.models | join(', ') }}), so this row's Hit rate and Effective can mix independent caches.">blends {{ pc.models | length }} models</span>{% endif %}</td>
+              <td class="py-2 font-semibold text-bhagya-ink">{{ route }}{% if pc.impossible %}<span class="text-bhagya-indigo" title="IMPOSSIBLE: the stored sums for this route cannot describe a real cache (cached exceeds prompt, or a counter exceeds the call count). Every percentage on this row is clamped and untrustworthy.">&nbsp;&#9888;</span>{% endif %}{% if pc.models | length > 1 %}<span class="block text-xs font-normal text-bhagya-muted" title="Groq's prefix cache is per model. This row adds up {{ pc.models | length }} models' calls ({{ pc.models | join(', ') }}), so this row's Hit rate and Effective can mix independent caches.">blends {{ pc.models | length }} models</span>{% endif %}</td>
               <td class="py-2 text-right text-bhagya-ink tabular-nums">{{ pc.calls }}</td>
               <td class="py-2 text-right text-bhagya-muted tabular-nums">{{ pc.measurable }}</td>
               <td class="py-2 text-right text-bhagya-muted tabular-nums">{% if pc.measurable %}{{ pc.prompt_measurable }} / {{ pc.cached_measurable }}{% else %}&mdash;{% endif %}</td>
@@ -261,7 +261,7 @@
               {% if pc.effective_pct is none %}
               <td class="py-2 text-right text-bhagya-muted tabular-nums" title="Unmeasured, not 0%: no call on this route was Measurable. The note below the table lists the four causes.">&mdash;</td>
               {% else %}
-              <td class="py-2 text-right text-bhagya-sindoor font-semibold tabular-nums">{{ pc.effective_pct }}%</td>
+              <td class="py-2 text-right text-bhagya-indigo font-semibold tabular-nums">{{ pc.effective_pct }}%</td>
               {% endif %}
             </tr>
             {% endfor %}
@@ -347,7 +347,7 @@
             {% for day in llm_stats.days %}
             <tr class="border-b border-bhagya-line-2">
               <td class="py-1 text-bhagya-ink-soft tabular-nums">{{ day.date }}</td>
-              <td class="py-1 text-right text-bhagya-sindoor font-semibold tabular-nums">{{ day.total }}</td>
+              <td class="py-1 text-right text-bhagya-indigo font-semibold tabular-nums">{{ day.total }}</td>
               <td class="py-1 text-right tabular-nums {% if day.fallbacks %}text-amber-800 font-semibold{% else %}text-bhagya-muted-2{% endif %}">{{ day.fallbacks }}</td>
             </tr>
             {% endfor %}
@@ -371,8 +371,8 @@
      ═══════════════════════════════════════════════════════════════ #}
   <section class="bg-white border border-bhagya-line p-5 sm:p-6">
     <div class="flex items-baseline justify-between mb-3">
-      <h2 class="font-marcellus text-xl text-bhagya-ink">Recent activity</h2>
-      <a href="/admin/activity?days={{ days }}" class="text-xs text-bhagya-sindoor hover:underline">See all →</a>
+      <h2 class="font-title text-xl text-bhagya-ink">Recent activity</h2>
+      <a href="/admin/activity?days={{ days }}" class="text-xs text-bhagya-indigo hover:underline">See all →</a>
     </div>
     {% if recent_events %}
     <ul class="space-y-2 text-sm">
@@ -384,7 +384,7 @@
           <span aria-hidden="true">{{ _t[0] }}</span>
           <span class="font-semibold text-bhagya-ink">{{ _t[1] }}</span>
           <span>{{ e.ts[:16] | replace('T', ' ') }}</span>
-          {% if e.email %}<span class="text-bhagya-sindoor">{{ e.email }}</span>{% endif %}
+          {% if e.email %}<span class="text-bhagya-indigo">{{ e.email }}</span>{% endif %}
         </div>
         <div class="text-bhagya-ink mt-0.5">
           {% if e.type == 'form_kundli' %}
@@ -394,10 +394,10 @@
             <span class="truncate block">{{ e.data.get('name') or '(anon)' }} · {{ e.data.get('birth_date') or '—' }} · {{ e.data.get('birth_place') or '—' }}</span>
             {% endif %}
           {% elif e.type == 'form_ask' %}
-            <span class="block"><span class="text-bhagya-sindoor font-semibold">Q:</span> {{ (e.data.get('question') or '') | truncate(200, True) }}</span>
+            <span class="block"><span class="text-bhagya-indigo font-semibold">Q:</span> {{ (e.data.get('question') or '') | truncate(200, True) }}</span>
             {% if e.data.get('answer') %}
             <details class="mt-1 text-xs">
-              <summary class="cursor-pointer text-bhagya-sindoor hover:text-bhagya-ink font-semibold uppercase tracking-wider">
+              <summary class="cursor-pointer text-bhagya-indigo hover:text-bhagya-ink font-semibold uppercase tracking-wider">
                 A: show answer ({{ e.data.get('answer') | length }} chars)
               </summary>
               <div class="mt-1 pl-3 border-l-2 border-bhagya-line text-bhagya-ink whitespace-pre-wrap leading-relaxed text-sm">{{ e.data.get('answer') }}</div>
