@@ -162,6 +162,12 @@
       That answer is no longer saved, so it can't be shown again. Your question is below &mdash; press &ldquo;Get my answer&rdquo; to ask it again. Asking again may use one of today's free questions.
     </div>
     {% endif %}
+    {# A visitor who comes back with no free question left meets a disabled button, so no POST ever says so (the 429 above
+       is reached only from a page opened earlier). This is how many people want more than the free limit. #}
+    {% if not error and not answer and remaining_today <= 0 %}
+    {% from "_analytics_event.html" import analytics_event %}
+    {{ analytics_event('tool_error', {'tool': 'ask', 'kind': 'quota'}) }}
+    {% endif %}
 
     <form method="post" action="/ask" data-tool="ask" class="space-y-4">
       {# Hidden context field — preserved from GET's ctx query param so

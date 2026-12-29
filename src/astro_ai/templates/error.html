@@ -18,7 +18,7 @@
 </div>
 {# #1416: the failure half of matching_completed. error.html is shared by outlook, panchang,
    ask, rashifal, dasha, today, subscribe, kundli and the main.py handlers, so this is opt-in:
-   only a route that sets `tool_error_tool` declares it (today only /matching). The kind is
+   only a route that sets `tool_error_tool` declares it (/matching, and POST /reading below). The kind is
    re-checked against its one-word whitelist. Params are exactly {tool, kind}; never `message`
    or `title` (they echo the typed place), the names or the birth data. Counts error RENDERS:
    a reload re-fires it. #}
@@ -26,6 +26,13 @@
 {% from "_analytics_event.html" import analytics_event %}
 {% set _k = tool_error_kind if tool_error_kind in ['validation'] else 'validation' %}
 {{ analytics_event('tool_error', {'tool': 'matching', 'kind': _k}) }}
+{% endif %}
+{# The failure half of kundli_generated: POST /reading refused the birth details (`validation`) or the visitor already has the most
+   charts we keep (`limit`). #}
+{% if tool_error_tool == 'kundli' %}
+{% from "_analytics_event.html" import analytics_event %}
+{% set _kind = tool_error_kind if tool_error_kind in ['validation', 'limit'] else 'validation' %}
+{{ analytics_event('tool_error', {'tool': 'kundli', 'kind': _kind}) }}
 {% endif %}
 
 <a href="/"

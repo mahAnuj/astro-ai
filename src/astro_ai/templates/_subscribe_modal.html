@@ -279,10 +279,32 @@
       lookupTimer = setTimeout(function() { doLookup(v); }, 500);
     });
 
-    function show()  { backdrop.classList.remove('hidden'); backdrop.classList.add('flex'); }
+    // What opened the box: 'auto' (the visit counter), 'story' (the end of a 2027 story)
+    // or 'button' (a link the visitor pressed). Analytics counts how many saw the box,
+    // closed it, failed or signed up, by that and by page; never the address or a message.
+    // This announces the step and analytics.js counts it, so the box works without it.
+    var openedBy = 'auto';
+    function announce(step, kind) {
+      try {
+        document.dispatchEvent(new CustomEvent('bhagya:subscribe', {
+          detail: { step: step, trigger: openedBy, from_path: location.pathname, kind: kind }
+        }));
+      } catch (e) {}
+    }
+
+    function show(by) {
+      var wasOpen = !backdrop.classList.contains('hidden');
+      backdrop.classList.remove('hidden'); backdrop.classList.add('flex');
+      // The 1.5s timer below can outlive its page: a box already swapped out was not seen.
+      if (wasOpen || !document.contains(backdrop)) return;
+      openedBy = by;
+      announce('shown');
+    }
     function hide()  { backdrop.classList.add('hidden');    backdrop.classList.remove('flex'); }
 
     function dismiss() {
+      // Closing the thank-you panel is not turning the offer down.
+      if (!defaultPanel.classList.contains('hidden')) announce('dismissed');
       hide();
       try {
         var d = parseInt(localStorage.getItem(DISMISSED_KEY) || '0', 10) + 1;
@@ -317,7 +339,7 @@
         // Trigger the lookup path immediately.
         doLookup(_signedInEmail);
       }
-      show();
+      show('button');
     }
 
     // Expose show() globally so manual CTAs anywhere on the site can open
@@ -344,9 +366,10 @@
             successPanel.classList.remove('hidden');
             try { localStorage.setItem(DONE_KEY, '1'); } catch (e) {}
             var langSel = form.querySelector('input[name="lang"]:checked');
-            Analytics.subscribeCompleted({ lang: langSel ? langSel.value : 'en', from_path: location.pathname });
+            Analytics.subscribeCompleted({ lang: langSel ? langSel.value : 'en', from_path: location.pathname, trigger: openedBy });
             setTimeout(hide, 3000);
           } else {
+            announce('failed', 'refused');
             errBox.textContent = j.error || 'Something went wrong. Please try again.';
             errBox.classList.remove('hidden');
             btn.disabled = false;
@@ -355,6 +378,7 @@
           }
         })
         .catch(function() {
+          announce('failed', 'network');
           errBox.textContent = 'Network error. Please try again.';
           errBox.classList.remove('hidden');
           btn.disabled = false;
@@ -380,7 +404,7 @@
         var end = story.querySelector('.rashi-after');
         if (!end || end.getBoundingClientRect().top > window.innerHeight) return;
         clearInterval(timer);
-        show();
+        show('story');
       }, 1000);
     }
 
@@ -426,6 +450,6 @@
     } catch (e) { return; }
 
     // Delay 1.5s so we don't interrupt the user the moment they land.
-    setTimeout(show, 1500);
+    setTimeout(function() { show('auto'); }, 1500);
   })();
 </script>

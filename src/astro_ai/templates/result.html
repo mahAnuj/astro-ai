@@ -1150,4 +1150,8 @@
 {% if fire_kundli_generated %}
 {{ analytics_event('kundli_generated', {'lang': lang}) }}
 {% endif %}
+{# The chart is on the page but its written reading could not be made: the visit counts as a kundli and as this failure. #}
+{% if fire_kundli_generated and reading_unavailable %}
+{{ analytics_event('tool_error', {'tool': 'kundli', 'kind': 'reading'}) }}
+{% endif %}
 {% endblock %}

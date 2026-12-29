@@ -79,12 +79,11 @@ the property may simply not have been collecting, which is not a collapse.
 #1070's metric is a completion ratio (completed / submitted) per tool, and "which
 landing pages lead to a tool being used". `--events` counts events site-wide and
 cannot say which page the visitor arrived on; the default report has landings but no
-events. `--journeys` asks four things as FOUR requests, because they fail
+events. `--journeys` asks each thing as its OWN request, because they fail
 differently: (A) landing page x eventName with `sessions` and `eventCount`, which
-needs nothing from the property; and (B, C, D) eventName x one of `customEvent:tool`,
-`customEvent:event_type`, `customEvent:mode`, each of which needs that parameter
-registered as a custom dimension (GA4 Admin > Custom definitions, an owner step on
-#1070). An unregistered one answers HTTP 400, so each split is its own request and a
+needs nothing from the property; and then eventName x one dimension per row of
+JOURNEY_SPLITS, most of which need that parameter registered as a custom dimension
+(GA4 Admin > Custom definitions; registered 2026-12-29, SPLITS_REGISTERED). An unregistered one answers HTTP 400, so each split is its own request and a
 400 voids only that split (`status: "unregistered"`), as `--events` treats
 `cta_click` (#782). Only a 400 means unregistered; a 403 or a 5xx fails the run.
 
@@ -189,6 +188,14 @@ WIRED INTO CI: `agent-measure.yml` runs
 itself is #1237), non-fatally. An absent file is "not measured". Because a failed fetch
 writes no partial file, an absent file is never read as "no leak".
 
+--funnels SAYS WHERE PEOPLE STOP (2026-12-29)
+---------------------------------------------
+The same events as steps: per tool started -> submitted -> completed with its errors by
+kind, and the email sign-up box and the sign-in box shown -> done, with closed and failed
+beside them; then each by the site's language, and the boxes by what opened them and on
+which page. Sessions, not events, and only over days on which every step existed: null is
+"not measured". For `measurements/ga4-funnels.json`; the shape is in `funnels()`.
+
 --leaving SAYS HOW MANY READERS SAW A SECOND PAGE (2026-12-28)
 --------------------------------------------------------------
 `bounce_rate` is "not engaged", and `pages_per_session` is a mean one long visit can carry,
@@ -246,6 +253,7 @@ CTA_SINCE = "2026-11-03"
 # single-page session the two coincide. event_count counts scroll events (one per page at
 # 90%), so it can exceed sessions. landing_count therefore also includes a landing that
 # has only a scroll row (no clamp).
+NEW_EVENTS_SINCE = "2026-12-30"
 JOURNEY_SINCE = {
     "tool_submitted": None,
     "kundli_generated": None,
@@ -257,16 +265,39 @@ JOURNEY_SINCE = {
     "subscribe_completed": None,
     "cta_click": CTA_SINCE,
     "scroll": None,
+    # 2026-12-29: what happens BEFORE a completion, so a funnel has its missing steps.
+    # `tool_error` and `login` are older than this file's dates can prove. The rest first
+    # reached GA4 when this change deployed; the date is the first whole day after it, so
+    # the deploy day itself reads low and is not called a measurement.
+    "tool_error": None,
+    "login": None,
+    **dict.fromkeys(("tool_started", "subscribe_shown", "subscribe_dismissed",
+                     "subscribe_failed", "signin_shown", "signin_failed"),
+                    NEW_EVENTS_SINCE),
 }
 JOURNEY_EVENTS = tuple(JOURNEY_SINCE)
 # Each split is its own request (an unregistered custom dimension answers 400), filtered
 # to the events that carry that parameter: tool on tool_submitted; event_type and mode
 # on muhurat_searched (templates/muhurat_finder.html, #1217).
 JOURNEY_SPLITS = (
-    ("tool", "customEvent:tool", ("tool_submitted",)),
+    ("tool", "customEvent:tool", ("tool_submitted", "tool_started", "tool_error")),
     ("event_type", "customEvent:event_type", ("muhurat_searched",)),
     ("mode", "customEvent:mode", ("muhurat_searched",)),
+    ("check", "customEvent:check", ("dosha_check_completed",)),
+    ("kind", "customEvent:kind", ("tool_error", "subscribe_failed", "signin_failed",
+                                  "numerology_completed")),
+    ("trigger", "customEvent:trigger", ("subscribe_shown", "subscribe_dismissed",
+                                        "subscribe_failed", "subscribe_completed")),
+    # A USER property, so it splits every event, page_view aside, by the site's language.
+    ("site_lang", "customUser:lang", JOURNEY_EVENTS),
+    # GA4's own dimensions for these two parameters: nothing to register.
+    ("share_method", "method", ("share",)),
+    ("share_content", "contentType", ("share",)),
 )
+# The day the custom dimensions above were registered (GA4 Admin > Custom definitions; the
+# full list is in docs/decisions/2026-12-29-analytics-events-and-dimensions.md). GA4 fills
+# one from that day on and never backwards: an earlier event reports (not set).
+SPLITS_REGISTERED = "2026-12-29"
 
 
 def _returning_rows(url: str, bearer: str, start: str, end: str) -> tuple[dict, int, str]:
@@ -738,7 +769,7 @@ def _since_note(start: str, event: str) -> dict:
 def journeys(args, start: str, end: str, bearer: str) -> int:
     """Landing x event rows plus tool / event_type / mode splits (#1226).
 
-    Four requests (see the module docstring). A 400 on a split marks that split
+    One request, then one per split (see the module docstring). A 400 on a split marks that split
     `unregistered` and leaves request A and the other splits intact; any other
     error propagates and fails the run.
     """
@@ -772,7 +803,8 @@ def journeys(args, start: str, end: str, bearer: str) -> int:
     splits, parts = {}, []
     for name, dim, names in JOURNEY_SPLITS:
         entry = {"dimension": dim, "events": list(names), "rows": [],
-                 "row_count": 0, "truncated": False}
+                 "row_count": 0, "truncated": False,
+                 "registered": SPLITS_REGISTERED if dim.startswith("custom") else None}
         try:
             got = post(url, {
                 "dateRanges": ranges,
@@ -812,6 +844,10 @@ def journeys(args, start: str, end: str, bearer: str) -> int:
                              f"{entry['row_count']} rows returned")
         splits[name] = entry
 
+    if start <= SPLITS_REGISTERED:
+        parts.append(f"custom dimensions were registered {SPLITS_REGISTERED} and never fill "
+                     f"backwards, so {NOT_SET} in a split is mostly events from before that "
+                     "day: read shares among the named values, over days after it")
     parts.insert(0, "`sessions` per landing x event are NOT additive across events: one "
                     "session that submits and then completes is counted in both rows, so "
                     "never add sessions over different events (over landings, for one "
@@ -840,6 +876,148 @@ def journeys(args, start: str, end: str, bearer: str) -> int:
         "rows": rows,
         "splits": splits,
         "coverage_note": "; ".join(parts),
+    }, indent=2))
+    return 0
+
+
+# --funnels (owner, 2026-12-29: "ensure that the information from new events is also used to
+# learn and fix things"). Per tool: event -> the step it is. A completion is named after its
+# tool; the dosha checks and the two numerology forms say which in a parameter.
+TOOL_STEPS = {"tool_started": "started", "tool_submitted": "submitted"}
+TOOL_DONE = {"kundli": ("kundli_generated", ""), "ask": ("ask_answered", ""),
+             "matching": ("matching_completed", ""), "muhurat": ("muhurat_searched", ""),
+             "numerology": ("numerology_completed", "reading"),
+             "numerology_compat": ("numerology_completed", "compat"),
+             "manglik": ("dosha_check_completed", "manglik"),
+             "sade_sati": ("dosha_check_completed", "sade_sati"),
+             "kaal_sarp": ("dosha_check_completed", "kaal_sarp")}
+# box -> its steps in order, then the ways out of it that are not a step.
+BOX_STEPS = {
+    "subscribe": ((("shown", "subscribe_shown"), ("sent", "subscribe_completed")),
+                  (("dismissed", "subscribe_dismissed"), ("failed", "subscribe_failed"))),
+    "signin": ((("shown", "signin_shown"), ("signed_in", "login")),
+               (("failed", "signin_failed"),)),
+}
+BOX_EVENTS = tuple(e for steps, exits in BOX_STEPS.values() for _s, e in (*steps, *exits))
+FUNNEL_EVENTS = (*TOOL_STEPS, "tool_error", *dict.fromkeys(e for e, _v in TOOL_DONE.values()),
+                 *BOX_EVENTS)
+# (name in `split`, GA4 dimension, the boxes only). from_path is on the box events alone.
+FUNNEL_SPLITS = (("site_lang", "customUser:lang", False),
+                 ("trigger", "customEvent:trigger", True),
+                 ("from_path", "customEvent:from_path", True))
+FUNNEL_PAGES = 15
+
+
+def funnels(args, start: str, end: str, bearer: str) -> int:
+    """Where people stop: started -> submitted -> completed per tool, and what became of the
+    email sign-up box and the sign-in box. One entry per funnel, then per funnel and split.
+
+    SESSIONS that sent the event, not events, so pressing a button twice is one. A later step
+    can still pass an earlier one: a form sent exactly as it was served has no start, and a
+    session can finish what an earlier one began. So a rate over 1 is not a fault.
+
+    Asked only over whole days on which every step existed (`since`), so 0 is a measurement.
+    What could not be read (the window ends before `since`, or GA4 does not know a dimension)
+    is null, never 0. `days` says how many days are behind the counts.
+    """
+    url = API.format(pid=args.property)
+    first = max(start, NEW_EVENTS_SINCE)
+    notes = [f"no figure exists before {NEW_EVENTS_SINCE}; null is not measured, never zero",
+             "sessions, so they do not add up over steps, splits or exits"]
+    measured = end >= first
+
+    def ask(names: tuple, *dims: str) -> dict | None:
+        """{(event, *dims): sessions}, or None when this question has no answer."""
+        if not measured:
+            return None
+        try:
+            got = post(url, {
+                "dateRanges": [{"startDate": first, "endDate": end}],
+                "dimensions": [{"name": "eventName"}, *({"name": d} for d in dims)],
+                "metrics": [{"name": "sessions"}],
+                "dimensionFilter": _in_list(names),
+                "orderBys": [{"metric": {"metricName": "sessions"}, "desc": True}],
+                "limit": LIMIT,
+            }, bearer)
+        except ApiError as e:
+            if e.status != 400:
+                raise
+            notes.append(f"GA4 answered HTTP 400 for {', '.join(dims)}: not registered, so null")
+            return None
+        rows = got.get("rows", [])
+        if got.get("rowCount", len(rows)) > len(rows):
+            notes.append(f"TRUNCATED: {len(rows)} of {got['rowCount']} rows for {', '.join(dims)}")
+        return {tuple(d["value"] for d in r["dimensionValues"]): int(r["metricValues"][0]["value"])
+                for r in rows}
+
+    # The parameters that tell one tool's events from another's. Each event carries at most
+    # one value of each per tool, so reading one cell is exact; nothing is summed.
+    keys = ("customEvent:tool", "customEvent:kind", "customEvent:check")
+    tool_names = tuple(e for e in FUNNEL_EVENTS if e not in BOX_EVENTS)
+
+    def tool_entry(tool: str, got: dict | None, tail: tuple = ()) -> dict:
+        done, which = TOOL_DONE[tool]
+        cell = {"started": ("tool_started", tool, NOT_SET, NOT_SET),
+                "submitted": ("tool_submitted", tool, NOT_SET, NOT_SET),
+                "completed": (done, NOT_SET, which if done == "numerology_completed" else NOT_SET,
+                              which if done == "dosha_check_completed" else NOT_SET)}
+        n = None if got is None else (lambda k: got.get((*k, *tail), 0))
+        return {"steps": [{"step": s, "event": k[0], "sessions": n and n(k)} for s, k in cell.items()],
+                "exits": None if got is None else [
+                    {"step": "error", "event": "tool_error", "kind": k[2], "sessions": v}
+                    for k, v in got.items()
+                    if k[0] == "tool_error" and k[1] == tool and k[4:] == tail]}
+
+    def box_entry(box: str, got: dict | None, tail: tuple = ()) -> dict:
+        steps, exits = BOX_STEPS[box]
+        return {name: [{"step": s, "event": e,
+                        "sessions": None if got is None else got.get((e, *tail), 0)}
+                       for s, e in part]
+                for name, part in (("steps", steps), ("exits", exits))}
+
+    out = []
+
+    def add(funnel: str, split: dict | None, entry: dict) -> None:
+        out.append({"funnel": funnel, "split": split, "since": NEW_EVENTS_SINCE, **entry})
+
+    tools, boxes = ask(tool_names, *keys), ask(BOX_EVENTS)
+    for tool in TOOL_DONE:
+        add(tool, None, tool_entry(tool, tools))
+    for box in BOX_STEPS:
+        add(box, None, box_entry(box, boxes))
+    failed = ask(("subscribe_failed", "signin_failed"), "customEvent:kind")
+    for entry in out:
+        for x in entry["exits"] or []:
+            if x["event"] in ("subscribe_failed", "signin_failed"):
+                x["by_kind"] = failed and {k[1]: v for k, v in failed.items() if k[0] == x["event"]}
+
+    for name, dim, boxes_only in FUNNEL_SPLITS:
+        got = ask(BOX_EVENTS, dim)
+        values = [] if got is None else [
+            v for v in dict.fromkeys(k[1] for k in got) if v != NOT_SET][:FUNNEL_PAGES]
+        for box in BOX_STEPS:
+            for v in values:
+                e = box_entry(box, got, (v,))
+                if any(x["sessions"] for x in (*e["steps"], *e["exits"])):
+                    add(box, {name: v}, e)
+        if boxes_only:
+            continue
+        got = ask(tool_names, *keys, dim)
+        values = [] if got is None else [v for v in dict.fromkeys(k[4] for k in got) if v != NOT_SET]
+        for tool in TOOL_DONE:
+            for v in values:
+                e = tool_entry(tool, got, (v,))
+                if any(x["sessions"] for x in (*e["steps"], *e["exits"])):
+                    add(tool, {name: v}, e)
+
+    print(json.dumps({
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "ga4", "property": args.property, "mode": "funnels",
+        "status": "ok" if measured else "not_measured",
+        "window": [first, end] if measured else None,
+        "days": (date.fromisoformat(end) - date.fromisoformat(first)).days + 1 if measured else 0,
+        "note": "; ".join(dict.fromkeys(notes)),
+        "funnels": out,
     }, indent=2))
     return 0
 
@@ -1546,7 +1724,7 @@ def main() -> int:
                          "totals and by channel (mutually exclusive with the other reports)")
     ap.add_argument("--journeys", action="store_true",
                     help="landing x event rows for the #1070 funnel events plus tool / "
-                         "event_type / mode splits (mutually exclusive with the other reports)")
+                         "event_type / mode and other splits (mutually exclusive with the other reports)")
     ap.add_argument("--cohorts", action="store_true",
                     help="channel x browser x device x country over the window, flagging "
                          "zero-engagement cohorts (mutually exclusive with the other reports)")
@@ -1557,6 +1735,9 @@ def main() -> int:
     ap.add_argument("--leaving", action="store_true",
                     help="for each of the busiest landings, how many sessions reached a "
                          "second page (mutually exclusive with the other reports)")
+    ap.add_argument("--funnels", action="store_true",
+                    help="sessions per step of each tool, the sign-up box and the sign-in box, "
+                         "null where not measured (mutually exclusive with the other reports)")
     ap.add_argument("--provisional", action="store_true",
                     help="sessions a day up to today, for the traffic-drop alarm and nothing "
                          "else (ignores --days; mutually exclusive with the other reports)")
@@ -1590,6 +1771,10 @@ def main() -> int:
     if args.provisional and (args.daily or args.events or args.anomalies or args.trend
                              or args.journeys or args.cohorts or args.page_locations or args.leaving):
         sys.exit("--provisional is a separate report from the others; run them one at a time")
+    if args.funnels and (args.daily or args.events or args.anomalies or args.trend
+                         or args.journeys or args.cohorts or args.page_locations or args.leaving
+                         or args.provisional):
+        sys.exit("--funnels is a separate report from the others; run them one at a time")
     if not args.property.isdigit():
         sys.exit("GA4_PROPERTY_ID must be the numeric property id "
                  "(GA4 > Admin > Property Settings), not the G- measurement id")
@@ -1609,6 +1794,8 @@ def main() -> int:
         return anomalies(args, start, end, bearer)
     if args.journeys:
         return journeys(args, start, end, bearer)
+    if args.funnels:
+        return funnels(args, start, end, bearer)
     if args.trend:
         return trend(args, start, end, bearer)
     if args.cohorts:

@@ -240,10 +240,12 @@ async def reading(
         compute_chart(details.birth_date, details.birth_time, details.birth_place)
     except ChartError as err:
         _fire_error_alert(request, err, "chart:reading_form")
+        # Opt-in for error.html's tool_error marker: fixed words, never the message.
         return templates.TemplateResponse(
             request,
             "error.html",
-            _chart_error_context(err, _lang(request)),
+            {**_chart_error_context(err, _lang(request)),
+             "tool_error_tool": "kundli", "tool_error_kind": "validation"},
             status_code=400,
         )
     # Cap check before saving so we don't accept a chart we can't store.
@@ -255,7 +257,8 @@ async def reading(
             request,
             "error.html",
             {"lang": lang, "title": t(lang, "error_chart_limit_title"),
-             "message": t(lang, "error_chart_limit", n=MAX_CHARTS) if lang == "hi" else str(err)},
+             "message": t(lang, "error_chart_limit", n=MAX_CHARTS) if lang == "hi" else str(err),
+             "tool_error_tool": "kundli", "tool_error_kind": "limit"},
             status_code=400,
         )
     response = RedirectResponse("/kundli", status_code=303)

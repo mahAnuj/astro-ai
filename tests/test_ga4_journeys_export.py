@@ -23,7 +23,9 @@ ga = importlib.util.module_from_spec(_spec)
 sys.modules["fetch_ga4"] = ga
 _spec.loader.exec_module(ga)
 
-SPLIT_DIMS = ("customEvent:tool", "customEvent:event_type", "customEvent:mode")
+SPLIT_DIMS = ("customEvent:tool", "customEvent:event_type", "customEvent:mode",
+              "customEvent:check", "customEvent:kind", "customEvent:trigger",
+              "customUser:lang", "method", "contentType")
 
 
 def _row(dims, *metrics):
@@ -86,20 +88,22 @@ def test_the_requests_ask_for_the_declared_events_and_each_split_on_its_own(
     fake = Fake(A_ROWS, split_rows=SPLITS_OK)
     run(monkeypatch, capsys, fake, "--journeys")
     a, *splits = fake.bodies
-    assert len(fake.bodies) == 4
+    assert len(fake.bodies) == 1 + len(SPLIT_DIMS)
     assert [d["name"] for d in a["dimensions"]] == ["landingPage", "eventName"]
     assert [m["name"] for m in a["metrics"]] == ["sessions", "eventCount"]
     assert a["limit"] == ga.LIMIT
     declared = ["tool_submitted", "kundli_generated", "matching_completed",
                 "numerology_completed", "muhurat_searched", "dosha_check_completed",
-                "ask_answered", "subscribe_completed", "cta_click", "scroll"]
+                "ask_answered", "subscribe_completed", "cta_click", "scroll",
+                "tool_error", "login", "tool_started", "subscribe_shown",
+                "subscribe_dismissed", "subscribe_failed", "signin_shown", "signin_failed"]
     assert a["dimensionFilter"]["filter"]["fieldName"] == "eventName"
     assert a["dimensionFilter"]["filter"]["inListFilter"]["values"] == declared
     assert [[d["name"] for d in b["dimensions"]] for b in splits] == [
         ["eventName", dim] for dim in SPLIT_DIMS]      # one custom dimension per request
     assert all(b["metrics"] == [{"name": "eventCount"}] for b in splits)
     assert splits[0]["dimensionFilter"]["filter"]["inListFilter"]["values"] == [
-        "tool_submitted"]
+        "tool_submitted", "tool_started", "tool_error"]
     assert splits[1]["dimensionFilter"]["filter"]["inListFilter"]["values"] == [
         "muhurat_searched"]
 
@@ -134,7 +138,8 @@ def test_fold_landing(raw, path):
 def test_splits_are_emitted_with_status_ok(monkeypatch, capsys):
     rc, out = run(monkeypatch, capsys, Fake(A_ROWS, split_rows=SPLITS_OK), "--journeys")
     s = out["splits"]
-    assert set(s) == {"tool", "event_type", "mode"}
+    assert set(s) == {"tool", "event_type", "mode", "check", "kind", "trigger",
+                      "site_lang", "share_method", "share_content"}
     assert all(v["status"] == "ok" and v["truncated"] is False for v in s.values())
     assert s["tool"]["dimension"] == "customEvent:tool"
     assert s["tool"]["rows"] == [{"event": "tool_submitted", "value": "matching", "count": 18},
@@ -282,3 +287,47 @@ def test_the_unknown_since_note_names_every_undated_event(monkeypatch, capsys):
     segment = segment.split(")", 1)[0]
     assert all(e in segment for e in undated)
     assert "not a measurement" in note
+
+
+# --- 2026-12-29: the steps before a completion, and the dimensions registered that day ---
+
+def test_the_sign_up_box_is_split_by_what_opened_it(monkeypatch, capsys):
+    rows = dict(SPLITS_OK, **{"customEvent:trigger": [
+        _row(["subscribe_shown", "auto"], 40), _row(["subscribe_shown", "button"], 3),
+        _row(["subscribe_dismissed", "auto"], 21), _row(["subscribe_completed", "button"], 1)]})
+    fake = Fake(A_ROWS, split_rows=rows)
+    rc, out = run(monkeypatch, capsys, fake, "--journeys")
+    s = out["splits"]["trigger"]
+    assert s["status"] == "ok" and s["registered"] == "2026-12-29"
+    assert {"event": "subscribe_shown", "value": "auto", "count": 40} in s["rows"]
+    asked = [b for b in fake.bodies if b["dimensions"][1]["name"] == "customEvent:trigger"]
+    assert asked[0]["dimensionFilter"]["filter"]["inListFilter"]["values"] == [
+        "subscribe_shown", "subscribe_dismissed", "subscribe_failed", "subscribe_completed"]
+
+
+def test_a_new_event_is_dated_so_an_early_zero_is_not_read_as_nobody(monkeypatch, capsys):
+    rc, out = run(monkeypatch, capsys, Fake(A_ROWS, split_rows=SPLITS_OK), "--journeys")
+    for e in ("tool_started", "subscribe_shown", "subscribe_dismissed", "subscribe_failed",
+              "signin_shown", "signin_failed"):
+        assert out["events"][e] == {"since": "2026-12-30", "partial_history": True}, e
+    assert out["events"]["tool_error"]["since"] is None
+
+
+@pytest.mark.parametrize("start,said", [("2026-12-02", True), ("2026-12-29", True), ("2026-12-30", False)])
+def test_the_note_says_not_set_is_history_only_while_the_window_reaches_it(
+        monkeypatch, capsys, start, said):
+    monkeypatch.setattr(ga, "window", lambda days: (start, "2027-01-26"))
+    monkeypatch.setattr(ga, "post", Fake(A_ROWS, split_rows=SPLITS_OK))
+    monkeypatch.setattr(ga, "token", lambda *a, **k: "t")
+    monkeypatch.setattr(sys, "argv", ["fetch_ga4.py", "--property", "123", "--journeys"])
+    ga.main()
+    out = json.loads(capsys.readouterr().out)
+    assert ("were registered 2026-12-29" in out["coverage_note"]) is said
+    assert out["splits"]["share_method"]["registered"] is None, "GA4's own dimension"
+
+
+def test_no_split_asks_for_a_parameter_made_from_birth_details_or_typed_text():
+    dims = {d for _n, d, _e, *_ in ga.JOURNEY_SPLITS}
+    for banned in ("category", "mahadasha", "antardasha", "score_band", "age_bucket", "search_term"):
+        assert not any(d.endswith(":" + banned) for d in dims), banned
+
