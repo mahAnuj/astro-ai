@@ -230,3 +230,19 @@ def test_a_boundary_hold_outranks_a_conflict(monkeypatch):
                   boundary={"src/astro_ai/prompts/natal.txt"})
     assert "pr-conflicting" not in _kinds(stalls)
     assert any(k.startswith("boundary-hold") for k in _kinds(stalls)), _kinds(stalls)
+
+
+def test_a_CONFLICTING_qa_fail_pr_is_pr_conflicting_not_a_qa_fail_kind(monkeypatch):
+    """#648 item 4: a conflicting `qa-fail` PR is reported as the conflict.
+
+    The conflict is the blocker -- a push that resolves it makes a new head, so
+    the FAIL has to be re-judged against that head anyway. The `qa-fail` is not
+    lost: it resurfaces as `qa-fail-unaddressed` / `qa-fail-refixed` once the
+    conflict clears. Reclassifying under #642 was deliberate, and this pins it
+    so the order of the arms cannot drift back unnoticed.
+    """
+    stalls = _run(monkeypatch, [_pr(mergeable="CONFLICTING", labels=("qa-fail",))],
+                  checks={"gates": "success"})
+    assert _kinds(stalls) == {"pr-conflicting"}, _kinds(stalls)
+    assert not any(k.startswith("qa-fail") for k in _kinds(stalls)), _kinds(stalls)
+    assert _for(stalls, 608)[0]["conflicting"] is True
