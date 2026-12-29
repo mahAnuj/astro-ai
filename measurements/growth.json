@@ -1,35 +1,28 @@
 {
- "generated_at": "2026-12-29T17:25:46Z",
+ "generated_at": "2026-12-29T19:14:26Z",
  "target": 0.6,
  "week": "2026-W53",
- "today_date": "2026-12-29",
+ "today_date": "2026-12-30",
  "today": {
-  "growth": 3,
-  "other": 4,
-  "exempt": 0,
-  "share": 0.429
+  "growth": 0,
+  "other": 0,
+  "exempt": 1,
+  "share": null
  },
  "this_week": {
   "growth": 7,
   "other": 9,
-  "exempt": 0,
+  "exempt": 1,
   "share": 0.438
  },
  "this_month": {
   "growth": 149,
   "other": 179,
-  "exempt": 19,
+  "exempt": 20,
   "share": 0.454
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-16",
-   "growth": 6,
-   "other": 4,
-   "exempt": 0,
-   "share": 0.6
-  },
   {
    "date": "2026-12-17",
    "growth": 3,
@@ -120,9 +113,31 @@
    "other": 4,
    "exempt": 0,
    "share": 0.429
+  },
+  {
+   "date": "2026-12-30",
+   "growth": 0,
+   "other": 0,
+   "exempt": 1,
+   "share": null
   }
  ],
  "cycles": [
+  {
+   "run": 52587353482,
+   "started": "2026-12-29T18:36:22Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "pr open",
+   "pr": 2367,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 52554120141,
    "started": "2026-12-29T15:36:28Z",
@@ -574,18 +589,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 51899260936,
-   "started": "2026-12-26T04:52:23Z",
-   "issue": 2243,
-   "title": "seo: name the 10th lord and its 6th-house sign for each rising sign near the top of the 10th-lord-in-6th page (slice of #267)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2244,
-   "agents": {
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -855,7 +858,6 @@
   "email_signups_28d": 1,
   "returning_share_28d": 11.4,
   "objective_top5": 0,
-  "growth_share_today": 0.429,
   "growth_share_week": 0.438,
   "growth_share_month": 0.454
  },
@@ -867,9 +869,9 @@
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-29",
-   "progress": 0.715,
-   "detail": "3 of 7 cycles on growth, target 60%",
+   "period": "2026-12-30",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%, 1 exempt",
    "goals": []
   },
   "weekly": {
