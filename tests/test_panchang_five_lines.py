@@ -78,6 +78,9 @@ def test_a_day_when_the_clocks_change_keeps_real_time():
     lines = _lines("2026-03-07", (40.7128, -74.0060, "America/New_York"))
     assert abs((lines.finish.timestamp() - lines.begin.timestamp()) - 86400) < 300
     assert lines.finish.hour == lines.begin.hour + 1
+    total = lines.finish.timestamp() - lines.begin.timestamp()
+    for part in (p for parts in lines.lines.values() for p in parts[1:]):
+        assert part.left == pytest.approx((part.start.timestamp() - lines.begin.timestamp()) / total * 100, abs=0.05)
 
 
 def test_the_page_prints_the_end_times_and_the_date_of_one_after_midnight(client):
