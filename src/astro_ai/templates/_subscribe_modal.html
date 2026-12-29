@@ -180,8 +180,10 @@
     // only on the homepage / /learn / /about never trigger this gate.
     // Sticky: once set, stays set (visiting the homepage later doesn't
     // reset it).
+    // The Hindi rashifal pages are the only ones with an address of their own under /hi
+    // (hindi_pages.HINDI_PUBLISHED); every other page is Hindi at the same address.
     var INTENT_PATHS = [
-      /^\/rashifal(\/|$)/,
+      /^(\/hi)?\/rashifal(\/|$)/,
       /^\/reading(\/|$)/,     // kundli result page
       /^\/ask(\/|$)/,
       /^\/matching(\/|$)/,
