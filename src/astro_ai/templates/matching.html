@@ -122,7 +122,7 @@
 
     {# Desktop-inline submit (hidden on mobile since we duplicate as sticky) #}
     <button type="submit"
-            class="hidden md:block mt-6 w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
+            class="hidden md:block mt-6 w-full py-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
       <span class="htmx-default">{{ t(lang, 'matching_submit') }} &rarr;</span>
       <span class="htmx-indicator">{% if lang == 'hi' %}गणना हो रही है&hellip;{% else %}Computing&hellip;{% endif %}</span>
     </button>
@@ -133,7 +133,7 @@
        and reduces the scroll-to-check-progress friction. #}
     <div class="md:hidden mt-6">
       <button type="submit"
-              class="w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
+              class="w-full py-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
         <span class="htmx-default">{{ t(lang, 'matching_submit') }} &rarr;</span>
         <span class="htmx-indicator">{% if lang == 'hi' %}गणना हो रही है&hellip;{% else %}Computing&hellip;{% endif %}</span>
       </button>
@@ -147,7 +147,7 @@
        id="matching-sticky-cta"
        style="display: none;">
     <button type="submit" form="matching-form"
-            class="w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors">
+            class="w-full py-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors">
       {{ t(lang, 'matching_submit') }} &rarr;
     </button>
   </div>

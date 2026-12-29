@@ -13,20 +13,16 @@
      strips the trailing slash, adding a second redirect hop to all 77 /learn/
      URLs. strip_hi_prefix removes the prefix and changes nothing else. #}
   <input type="hidden" name="next" value="{{ strip_hi_prefix(request.url.path) }}">
-  {# #241: this control sits INSIDE the night nav bar, so it is styled
-     light-on-dark rather than as a page-level input. The <option> rows are
-     painted by the OS, not by us — every browser draws them on its own
-     surface — so they are deliberately left alone and only the closed
-     control is themed. #}
+  {# The <option> rows are painted by the OS, not by us — every browser draws
+     them on its own surface — so only the closed control is themed. #}
   <select name="lang" onchange="this.form.submit()"
-          class="bg-transparent border border-bhagya-gold/40 rounded-md px-2 py-1 text-xs
-                 text-bhagya-cream/[.78]
-                 hover:border-bhagya-saffron focus:ring-2 focus:ring-bhagya-saffron
-                 focus:border-bhagya-saffron
-                 focus:outline-none cursor-pointer transition-colors"
+          class="bg-transparent border-0 rounded-md pl-1 pr-0 min-h-[44px] text-base font-semibold
+                 text-bhagya-sindoor
+                 focus:ring-2 focus:ring-bhagya-sindoor
+                 focus:outline-none cursor-pointer"
           aria-label="Language">
     <option class="text-bhagya-ink" value="en" {% if lang == 'en' %}selected{% endif %}>English</option>
-    <option class="text-bhagya-ink" value="hi" {% if lang == 'hi' %}selected{% endif %}>हिन्दी (Hindi)</option>
+    <option class="text-bhagya-ink" value="hi" {% if lang == 'hi' %}selected{% endif %}>हिन्दी</option>
   </select>
-  <noscript><button type="submit" class="ml-1 text-xs text-bhagya-cream/[.62] underline">Apply</button></noscript>
+  <noscript><button type="submit" class="ml-1 text-xs text-bhagya-sindoor underline">Apply</button></noscript>
 </form>

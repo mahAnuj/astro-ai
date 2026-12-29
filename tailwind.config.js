@@ -58,72 +58,19 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        // Manrope for Latin, Noto Sans Devanagari as a graceful fallback for Hindi text.
+        // TWO FAMILIES, BOTH SCRIPTS (redesign, 2026-12-29). Eczar 600 for
+        // titles, Hind 400 and 600 for reading. Each carries Latin and
+        // Devanagari, so nothing on a Hindi page depends on a fallback face.
+        // The weights are the three base.html's font <link> asks for; the
+        // reasons and the byte budget are in the comment beside it.
         //
-        // #242 SWAPPED THE BODY FACE GLOBALLY, and the reason is arithmetic, not
-        // taste. The homepage needs Marcellus loaded, and the font budget
-        // (MAX_FONT_BYTES = 285,000 in scripts/verify_devanagari_serif.py) had
-        // ~16 KB of headroom against a measured 268,820 B. Adding Marcellus on
-        // top of Inter would have blown it. Measured from Google Fonts on
-        // 2026-09-03, latin subset, the exact URLs this repo requests:
-        //
-        //   Inter    (variable, wght@400;500;600;700) ....... 48,256 B
-        //   Manrope  (variable, wght@400;500;600;700) ....... 24,836 B
-        //   Marcellus (static 400 — it has no other weight) . 14,552 B
-        //
-        // So swapping Inter out pays for Marcellus with 8,868 B to spare, and
-        // the whole page drops to ~260 KB. Re-run the gate; do not re-derive
-        // these from memory.
-        //
-        // `display` below is deliberately NOT swapped in the same motion. See
-        // the note there.
-        sans: ['Manrope', '"Noto Sans Devanagari"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // #189: the Devanagari fallback here stays the SANS face, and the
-        // serif Devanagari is applied by the [lang="sa"] rule in base.html
-        // instead. Marcellus carries no Devanagari glyphs, so this second entry
-        // is what renders any Devanagari inside a `font-display` element.
-        //
-        // Putting "Noto Serif Devanagari" here (the first shape of the #189
-        // fix) worked visually but forced us to load the serif's 700 weight,
-        // tripling its cost — 127,280 B variable against 51,048 B for a static
-        // 400. Shlokas are the only Devanagari that needs a serif and they are
-        // never bold, so the narrower hook is both cheaper and more accurate.
-        display: ['Marcellus', '"Noto Sans Devanagari"', 'ui-serif', 'Georgia', 'serif'],
-
-        // ─── Redesign stack (#233/#238) ───────────────────────────────
-        // `display` and `marcellus` now resolve to the same stack: every screen
-        // has migrated, so Crimson Pro was removed from the font request
-        // entirely (#261). Both keys stay because ~30 templates say
-        // `font-marcellus` and a handful still say `font-display`; collapsing
-        // them is a rename with no payload effect, and not worth a sweep.
-        //
-        // NOTHING IN THIS TREE MAY PUT font-bold ON EITHER. Marcellus ships one
-        // weight and Google Fonts will never serve another, so a bold is
-        // SYNTHESISED — the same defect family as the synthesised oblique #189
-        // exists to remove. The seven elements that used to carry one (two
-        // wordmarks, four modal headings, the sign-in title) were unbolded when
-        // Crimson Pro left; two of those four modal headings render Devanagari
-        // under the Hindi toggle and now resolve to Noto Sans Devanagari 400,
-        // which is real, loaded, and regular.
-        //
-        // Marcellus and Manrope ship NO Devanagari subset, so both keep
-        // "Noto Sans Devanagari" as their second entry. That is not belt-and-
-        // braces — the handoff proposed Marcellus + Manrope + Tiro Devanagari
-        // Sanskrit and nothing else, which would have left every Hindi heading
-        // in the tree falling back to a system font at
-        // html[lang="hi"]{font-size:108%}. That is #189 returning, and
-        // scripts/verify_devanagari_serif.py fails statically if the sans stops
-        // being requested at 400-700 (#235).
-        //
-        // TIRO DEVANAGARI SANSKRIT IS NOT USED, AND THE REASON IS MEASURED.
-        // The handoff specifies it for all Devanagari. Google Fonts serves its
-        // devanagari subset at 183,900 B against Noto Serif Devanagari's
-        // 50,952 B — 3.6x, +132,948 B — which takes the page from ~164 KB to
-        // ~297 KB against a 285,000 B budget. It does not fit, and the correct
-        // output when the budget does not fit is a stated finding rather than a
-        // quiet overspend. Measured 2026-09-03 from the css2 URLs directly.
-        marcellus: ['Marcellus', '"Noto Sans Devanagari"', 'ui-serif', 'Georgia', 'serif'],
-        manrope: ['Manrope', '"Noto Sans Devanagari"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // `display`, `marcellus` and `manrope` are names from the look before
+        // this one. About 45 templates use them, so they stay as aliases until
+        // that look's last screen is rebuilt.
+        sans: ['Hind', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        manrope: ['Hind', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Eczar', 'ui-serif', 'Georgia', 'serif'],
+        marcellus: ['Eczar', 'ui-serif', 'Georgia', 'serif'],
       },
       colors: {
         // STAYS, and the reason is a gate, not inertia. Nothing renders
@@ -142,53 +89,35 @@ module.exports = {
         // anything new.
         cream: '#faf7f2',
 
-        // ─── Redesign palette (#233/#238) ─────────────────────────────
-        // Role-based, unlike the `astro` ramp below it: night is "the sky"
-        // (hero/nav/footer panels), parchment is the editorial page the
-        // reading sits on, saffron is action, gold is ornament ON NIGHT ONLY,
-        // sindoor is glyphs and citations on the light surfaces.
+        // ─── Palette: indigo, white and turmeric (owner, 2026-12-29) ──
+        // The owner approved the "Mool and Tika" design that day;
+        // docs/decisions/2026-12-29-mool-and-tika-look.md has the reasons and
+        // base.html's REDESIGN CANONICALS says which colour goes where.
         //
-        // Namespaced under `bhagya` rather than dropped in at the top level
-        // because `cream` already exists at #faf7f2 and the redesign's cream
-        // is #FAF6EF. Two near-identical names for two different values is how
-        // a migration ships a page that is half one palette and half the
-        // other. The old one keeps its name until nothing uses it.
+        // READ THE ROLE, NOT THE NAME. `sindoor` is indigo and `saffron` is
+        // turmeric: the names belong to the look before this one and are kept
+        // so that every template took the new colours in one step. They are
+        // renamed when that look's last screen is rebuilt. Do not put the old
+        // dark red or the warm cream back because a name suggests it.
         //
-        // THREE VALUES DIFFER FROM THE HANDOFF, and the arithmetic is the
-        // reason (#236). WCAG AA needs 4.5:1 for normal text; the 3.0:1
-        // exemption wants >=24px, or >=18.66px bold, and none of these is
-        // close to either:
-        //
-        //   muted-2      #8A8175 -> #6F675E   was 3.56:1 on cream / 3.13:1 on
-        //                                     cream-2, at 50 uses of 9-14px.
-        //                                     Now 5.16 / 4.54.
-        //   placeholder  #A9A096 -> #71675D   was 2.39:1, at 20 uses of
-        //                                     10-15px. Now 5.13 / 4.52.
-        //
-        // The third correction is not a colour: the "myth line" on night moves
-        // from rgba(250,246,239,.45) to .48 (4.29:1 -> 4.71:1). It lives in
-        // whichever template renders that card, not here.
-        //
-        // The handoff's own README recommends #8A8175 as one of two safe
-        // colours on cream, which is how all three got through its review. Add
-        // each of these to DECLARED_PAIRS in scripts/verify_contrast.py as a
-        // screen starts using it — the gate reads the real hex out of this
-        // file and the built CSS, so declaring the pairing is all it needs.
+        // Every value is measured by scripts/verify_contrast.py, which reads
+        // it from here. The lowest text pairing on a light surface is muted-2
+        // on cream-2 at 6.15:1.
         bhagya: {
-          night:       '#140F1C',  // hero/nav/footer panels, primary button fill
-          ink:         '#17131A',  // headings, primary text on the light surfaces
-          'ink-soft':  '#4A4238',  // long-form body
-          muted:       '#6B6259',  // secondary copy
-          'muted-2':   '#6F675E',  // micro-labels, meta — CORRECTED from #8A8175
-          placeholder: '#71675D',  // input placeholder — CORRECTED from #A9A096
-          cream:       '#FAF6EF',  // page background
-          'cream-2':   '#F1E7D8',  // alternating band, subtle card fill
-          line:        '#E2D6C2',  // 1px dividers, hairline-grid gutters
-          'line-2':    '#EDE4D5',  // list row dividers
-          border:      '#DED4C2',  // input + card borders
-          saffron:     '#E4913C',  // primary accent, CTA fill
-          gold:        '#C8A44D',  // ornament — ON NIGHT ONLY, 2.20:1 on cream
-          sindoor:     '#9E2B25',  // glyphs, eyebrows, citations, links on light
+          night:       '#0E1440',  // the sky: heroes, the chart, the footer
+          ink:         '#151A3B',  // titles, primary text on the light surfaces
+          'ink-soft':  '#37406B',  // long-form body
+          muted:       '#4B5378',  // meanings, secondary copy
+          'muted-2':   '#525A80',  // micro-labels, meta
+          placeholder: '#525A80',  // input placeholder
+          cream:       '#FFFFFF',  // the page
+          'cream-2':   '#F3F5FC',  // pale wash: alternating band, subtle card fill
+          line:        '#D8DDEE',  // 1px dividers, hairline-grid gutters
+          'line-2':    '#E6EAF8',  // list row dividers
+          border:      '#AEB7DA',  // input + card borders
+          saffron:     '#F6BE2C',  // TURMERIC: "now", the main button on night
+          gold:        '#E2C078',  // fine lines and ornament — ON NIGHT ONLY
+          sindoor:     '#2A3BB0',  // INDIGO: links, buttons on light, citations
         },
         astro: {
           50:  '#f6f1fb',
@@ -250,7 +179,7 @@ module.exports = {
         },
       },
       animation: {
-        // _nav.html:31, the logo. base.html carries an identical `breathe`
+        // matching.html. base.html carries an identical `breathe`
         // keyframe for #kundli-loader .caption, which is plain CSS rather than
         // a utility — both are needed, and their values must not drift apart.
         'breathe': 'breathe 3s ease-in-out infinite',

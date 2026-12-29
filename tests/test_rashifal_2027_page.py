@@ -236,15 +236,15 @@ def _nav(html: str) -> str:
 
 
 def _menu(html: str) -> list[tuple[str, str]]:
-    """[(href, label)] of the panel under Rashifal."""
+    """[(href, label)] of the list under Today."""
     panel = _nav(html).split('id="nav-rashifal-menu"', 1)[1].split("</div>", 1)[0]
     return [(h, " ".join(re.sub(r"<[^>]+>", " ", t).split())) for h, t in re.findall(r'<a href="([^"]*)"[^>]*>(.*?)</a>', panel, re.S)]
 
 
 @pytest.mark.parametrize("page,daily,entries", [
-    ("/panchang", "/rashifal", [("/rashifal", "Daily Rashifal"), (EN, "Rashifal 2027")]),
-    (EN, "/rashifal", [("/rashifal", "Daily Rashifal"), (EN, "Rashifal 2027")]),
-    (HI, "/hi/rashifal", [("/hi/rashifal", "आज का राशिफल"), (HI, "राशिफल 2027")]),
+    ("/panchang", "/rashifal", [("/rashifal", "Daily Rashifal"), (EN, "Rashifal 2027"), ("/panchang", "Panchang Today")]),
+    (EN, "/rashifal", [("/rashifal", "Daily Rashifal"), (EN, "Rashifal 2027"), ("/panchang", "Panchang Today")]),
+    (HI, "/hi/rashifal", [("/hi/rashifal", "आज का राशिफल"), (HI, "राशिफल 2027"), ("/panchang", "आज का पंचांग")]),
 ])
 def test_rashifal_in_the_header_opens_to_daily_and_the_year(client, monkeypatch, page, daily, entries):
     _pin_deps(monkeypatch, 2026, 12, 26)
@@ -252,7 +252,7 @@ def test_rashifal_in_the_header_opens_to_daily_and_the_year(client, monkeypatch,
     assert _menu(html) == entries
     group = _nav(html).split("data-nav-hover", 1)[1].split('id="nav-rashifal-menu"', 1)[0]
     # the word itself is a plain link to the daily page, and a real button beside it opens the menu
-    assert re.search(rf'<a href="{daily}"[^>]*>(?:Rashifal|राशिफल)</a>', group), group
+    assert re.search(rf'<a href="{daily}"[^>]*>(?:Today|आज)</a>', group), group
     button = re.search(r"<button\b[^>]*>", group).group(0)
     for want in ('type="button"', "nav-dropdown-trigger", 'aria-expanded="false"', 'aria-controls="nav-rashifal-menu"',
                  'aria-label="'):
@@ -260,21 +260,36 @@ def test_rashifal_in_the_header_opens_to_daily_and_the_year(client, monkeypatch,
 
 
 def test_the_year_is_listed_once_in_the_header(client, monkeypatch):
+    """Once under Today and once in the Menu panel, which is all a phone has."""
     _pin_deps(monkeypatch, 2026, 12, 26)
     nav = _nav(_get(client, "/panchang"))
-    assert nav.count(f'href="{EN}"') == 1 and "Horoscope 2027" not in nav and "needs_chart=yearly" not in nav
+    row, menu = nav.split('id="nav-menu"', 1)
+    for where, part in (("the list under Today", row), ("the Menu panel", menu)):
+        assert part.count(f'href="{EN}"') == 1, where
+    assert "Horoscope 2027" not in nav and "needs_chart=yearly" not in nav
+
+
+def test_the_menu_panel_holds_every_page_the_header_links(client, monkeypatch):
+    """The Menu is the whole site on a phone: a page in the header's row and missing from it cannot be reached there."""
+    _pin_deps(monkeypatch, 2026, 12, 26)
+    for page in ("/panchang", HI):
+        row, menu = _nav(_get(client, page)).split('id="nav-menu"', 1)
+        links = lambda part: set(re.findall(r'<a href="([^"]*)"', part)) - {"/"}  # noqa: E731
+        assert links(row) <= links(menu), links(row) - links(menu)
+        for tool in ("/festivals", "/muhurat", "/manglik-check", "/sade-sati-check", "/kaal-sarp-check", "/dasha", "/numerology"):
+            assert tool in links(menu), tool
 
 
 def test_a_year_without_a_page_leaves_a_plain_rashifal_link(client, monkeypatch):
     _pin_deps(monkeypatch, 2030, 6, 15)
     nav = _nav(_get(client, "/panchang"))
-    assert "nav-rashifal-menu" not in nav and nav.count('href="/rashifal"') == 1
-    assert 'href="/?needs_chart=yearly"' in nav, "the yearly link is back under More"
+    assert "nav-rashifal-menu" not in nav and nav.count('href="/rashifal"') == 2   # the word in the row, and the Menu
+    assert 'href="/?needs_chart=yearly"' in nav, "the yearly link is back in the Menu"
 
 
 _NAV_DRIVER = r"""
 const fs = require('fs'), vm = require('vm');
-const { script, desktop, hover, steps } = JSON.parse(fs.readFileSync(0, 'utf8'));
+const { script, hover, steps } = JSON.parse(fs.readFileSync(0, 'utf8'));
 let timers = [];
 function node(cls) {
   const on = {}, attrs = {}, classes = new Set(cls || []);
@@ -287,16 +302,16 @@ function node(cls) {
 }
 const word = node(), trigger = node(), chev = node(), entry = node(), panel = node(['md:hidden']), wrap = node(), outside = node();
 trigger.focus = () => { doc.activeElement = trigger; };
-panel.kids = [entry]; panel.attrs['data-collapsed'] = 'true'; trigger.attrs['aria-expanded'] = 'false';
+panel.kids = [entry]; trigger.attrs['aria-expanded'] = 'false';
 wrap.kids = [word, trigger, panel]; wrap.attrs['data-nav-hover'] = '';
 wrap.querySelector = s => ({ '.nav-dropdown-trigger': trigger, '.nav-dropdown-menu': panel, '.nav-dropdown-chev': chev })[s];
 const doc = node();
 doc.getElementById = () => null; doc.querySelectorAll = s => s === '[data-nav-dropdown]' ? [wrap] : []; doc.activeElement = outside;
-const ctx = { document: doc, window: { matchMedia: q => ({ matches: q.includes('hover') ? hover : desktop }) },
+const ctx = { document: doc, window: { matchMedia: q => ({ matches: q.includes('hover') && hover }) },
   setTimeout: f => { timers.push(f); return timers.length; }, clearTimeout: i => { if (i) timers[i - 1] = null; } };
 vm.createContext(ctx); vm.runInContext(script, ctx);
 const fire = (n, t, e) => (n.on[t] || []).forEach(f => f(Object.assign({ stopPropagation() {} }, e)));
-const isOpen = () => desktop ? !panel.classList.contains('md:hidden') : panel.attrs['data-collapsed'] !== 'true';
+const isOpen = () => !panel.classList.contains('md:hidden');
 const act = {
   enter: () => fire(wrap, 'mouseenter'), leave: () => fire(wrap, 'mouseleave'),
   wait: () => { const t = timers; timers = []; t.forEach(f => f && f()); },
@@ -311,7 +326,7 @@ process.stdout.write(JSON.stringify({ seen, expanded: trigger.attrs['aria-expand
 """
 
 
-def _drive(tmp_path, steps: list[str], desktop=True, hover=True) -> dict:
+def _node(tmp_path, driver: str, data: dict) -> str:
     node = shutil.which("node")
     if node is None:
         if os.environ.get("CI"):
@@ -319,11 +334,15 @@ def _drive(tmp_path, steps: list[str], desktop=True, hover=True) -> dict:
         pytest.skip("no node on this box; CI installs it")
     script = re.findall(r"<script>(.*?)</script>", (TEMPLATES / "_nav.html").read_text(encoding="utf-8"), re.S)
     assert len(script) == 1
-    (tmp_path / "nav.js").write_text(_NAV_DRIVER)
+    (tmp_path / "nav.js").write_text(driver)
     r = subprocess.run([node, str(tmp_path / "nav.js")], text=True, capture_output=True, timeout=30,
-                       input=json.dumps({"script": script[0], "desktop": desktop, "hover": hover, "steps": steps}))
+                       input=json.dumps({"script": script[0], **data}))
     assert r.returncode == 0, r.stderr
-    return json.loads(r.stdout)
+    return r.stdout
+
+
+def _drive(tmp_path, steps: list[str], hover=True) -> dict:
+    return json.loads(_node(tmp_path, _NAV_DRIVER, {"hover": hover, "steps": steps}))
 
 
 @pytest.mark.parametrize("steps,seen", [
@@ -344,30 +363,61 @@ def test_escape_closes_the_menu_and_gives_the_focus_back(tmp_path):
 
 
 def test_on_a_phone_the_menu_opens_and_closes_by_tap_and_never_by_hover(tmp_path):
-    out = _drive(tmp_path, ["enter", "press", "press"], desktop=False, hover=False)
+    out = _drive(tmp_path, ["enter", "press", "press"], hover=False)
     assert out["seen"] == [False, True, False] and out["expanded"] == "false"
     # a wide touch screen fires mouseenter on a tap: that alone must not open it
-    assert _drive(tmp_path, ["enter", "press"], desktop=True, hover=False)["seen"] == [False, True]
+    assert _drive(tmp_path, ["enter", "press"], hover=False)["seen"] == [False, True]
 
 
-def test_the_menu_entries_can_be_read_on_a_phone(client):
-    """Seen on the live site: the entries kept the desktop panel's dark text on the phone's dark header."""
-    def lum(hexed):
-        c = [int(hexed[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-        c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
-        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+_MENU_DRIVER = r"""
+const fs = require('fs'), vm = require('vm');
+const { script, steps } = JSON.parse(fs.readFileSync(0, 'utf8'));
+function node(cls) {
+  const on = {}, attrs = {}, classes = new Set(cls || []);
+  return { on, attrs, style: {}, kids: [],
+    classList: { contains: c => classes.has(c), toggle: (c, f) => { f ? classes.add(c) : classes.delete(c); } },
+    addEventListener: (t, f) => (on[t] = on[t] || []).push(f), setAttribute: (k, v) => { attrs[k] = v; },
+    contains(n) { return n === this || this.kids.some(k => k.contains && k.contains(n)); } };
+}
+const btn = node(), link = node(), menu = node(['hidden']), open = node(), shut = node(['hidden']), outside = node(), doc = node();
+menu.kids = [link]; btn.focus = () => { doc.activeElement = btn; }; doc.activeElement = btn;
+doc.getElementById = id => ({ 'nav-toggle': btn, 'nav-menu': menu, 'nav-icon-open': open, 'nav-icon-close': shut })[id];
+doc.querySelectorAll = () => [];
+vm.runInNewContext(script, { document: doc, window: {} });
+const fire = (n, t, e) => (n.on[t] || []).forEach(f => f(e));
+const click = target => { fire(target, 'click', { target }); fire(doc, 'click', { target }); };   // as it bubbles
+const act = { tap: () => click(btn), tapLink: () => click(link), tapPage: () => click(outside),
+  tabIn: () => { doc.activeElement = link; }, tabOut: () => fire(menu, 'focusout', { relatedTarget: outside }),
+  escape: () => fire(doc, 'keydown', { key: 'Escape' }) };
+const seen = steps.map(s => { act[s](); return !menu.classList.contains('hidden'); });
+process.stdout.write(JSON.stringify({ seen, expanded: btn.attrs['aria-expanded'], cross: !shut.classList.contains('hidden'),
+  focusOnButton: doc.activeElement === btn }));
+"""
 
-    html = _get(client, EN)
-    phone = re.search(r"@media \(max-width: 767px\) \{\s*\.nav-dropdown-menu\[data-collapsed.*?\n  \}", html, re.S).group(0)
-    css = (ROOT / "src/astro_ai/static/css/app.css").read_text(encoding="utf-8")   # shipped with the site, unlike the config
-    rgb = re.search(r"\.bg-bhagya-night\{[^}]*rgb\((\d+) (\d+) (\d+)", css).groups()
-    night = "#" + "".join(f"{int(v):02X}" for v in rgb)
-    # plain, the page the reader is on, and under a finger: each beats the utility class on the entry
-    for selector in (".nav-dropdown-menu a", ".nav-dropdown-menu a.font-semibold", ".nav-dropdown-menu a:hover"):
-        color = re.search(re.escape(selector) + r" \{ color: (#[0-9A-F]{6}); \}", phone)
-        assert color, selector
-        assert (lum(color.group(1)) + 0.05) / (lum(night) + 0.05) >= 4.5, (selector, color.group(1))
-    assert html.count('class="nav-dropdown-menu ') == 3, "Rashifal, Tools and More"
+
+@pytest.mark.parametrize("steps,seen", [
+    (["tap", "tap"], [True, False]),
+    (["tap", "tapLink", "tapPage"], [True, True, False]),     # a tap inside keeps it, a tap on the page closes it
+    (["tap", "tabIn", "tabOut"], [True, True, False]),
+    (["tap", "tabIn", "escape"], [True, True, False]),
+])
+def test_the_menu_panel_opens_and_closes(tmp_path, steps, seen):
+    out = json.loads(_node(tmp_path, _MENU_DRIVER, {"steps": steps}))
+    assert out["seen"] == seen
+    assert out["expanded"] == "false" and out["cross"] is False, "the button says what the panel is"
+    if steps[-1] == "escape":
+        assert out["focusOnButton"], "Escape gives the keyboard its place back"
+
+
+def test_the_menu_can_be_read_and_pressed_on_a_phone(client):
+    """Seen on the live site once: the entries kept a dark text on a dark header. The panel brings its own ground."""
+    nav = _nav(_get(client, EN))
+    panel = re.search(r'<div id="nav-menu"\s+class="([^"]*)"', nav).group(1).split()
+    assert {"hidden", "bg-bhagya-cream", "overflow-y-auto"} <= set(panel), panel
+    entries = re.findall(r'<a href="[^"]*"[^>]*class="([^"]*)"', nav.split('id="nav-menu"', 1)[1])
+    assert len(entries) >= 15
+    for cls in entries:
+        assert "min-h-[44px]" in cls and re.search(r"(?<!:)text-bhagya-(ink|sindoor)\b", cls), cls   # both measured on this ground by verify_contrast.py
 
 
 # --------------------------------------------------------------------------------------------- the home page campaign

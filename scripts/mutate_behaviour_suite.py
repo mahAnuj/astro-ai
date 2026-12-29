@@ -1231,8 +1231,8 @@ MUTATIONS = [
     # every "\n" collapsed to a space in the owner's mail client.
     ("#388: the feedback email blockquote loses white-space:pre-wrap",
      "src/astro_ai/routes/feedback.py",
-     "background:#FAF6EF;white-space:pre-wrap;'>{msg}",
-     "background:#FAF6EF;'>{msg}",
+     "background:#FFFFFF;white-space:pre-wrap;'>{msg}",
+     "background:#FFFFFF;'>{msg}",
      "test_a_multi_line_message_keeps_its_line_breaks_in_the_owners_mail"),
 
     # The defect as it shipped: `import logging` inside the email `except`

@@ -91,10 +91,10 @@
 <link rel="manifest" href="/static/manifest.webmanifest">
 <!-- theme-color tints the Android Chrome address bar and PWA status bar
      to match the nav's backdrop. -->
-<!-- #140F1C is bhagya.night, the nav/footer panel colour (#241). Kept in
+<!-- #0E1440 is bhagya.night, the nav/footer panel colour (#241). Kept in
      step with static/manifest.webmanifest, which sets the same value for the
      installed PWA; the two disagreeing is a visible seam on Android. -->
-<meta name="theme-color" content="#140F1C">
+<meta name="theme-color" content="#0E1440">
 
 <!-- iOS Safari: PWA install via "Add to Home Screen" needs separate hints
      because Safari ignores most of the manifest. apple-mobile-web-app-capable
@@ -194,94 +194,26 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Manrope for Latin body, Crimson Pro for Latin display (Marcellus on the
-     screens that have migrated), Noto Sans Devanagari for Hindi body, Noto
-     SERIF Devanagari for Devanagari display.
-     display=swap prevents FOIT — text renders in fallback immediately, then
-     swaps when the face arrives. With the two preconnects above this saves
-     ~150-300ms LCP on cold cache.
+<!-- TWO FAMILIES, EACH COVERING BOTH SCRIPTS (redesign, 2026-12-29).
+     Eczar 600 sets titles and Sanskrit; Hind 400 and 600 set everything that
+     is read. Both were drawn in India for Devanagari and Latin together, so a
+     Hindi page and an English page are one design instead of an English face
+     with a fallback under it.
 
-     #189: the serif Devanagari is the fix for shlokas rendering in a sans
-     face under a serif English headline. Crimson Pro carries no Devanagari
-     glyphs, so every `font-display` element containing Devanagari fell
-     through to Noto Sans.
+     display=swap prevents FOIT: text renders in the fallback at once and swaps
+     when the face arrives.
 
-     COST, measured — and do not repeat the weight-trimming mistake this
-     comment used to make. Google Fonts serves ONE variable woff2 per
-     family+subset, so `wght@400;500;600;700` and `wght@400;700` resolve to a
-     byte-identical file; trimming the SANS weight list saves exactly 0 bytes
-     because it is the same URL. Asking for a SINGLE weight is different — it
-     returns a static axis instance at a different URL, which is genuinely
-     smaller. Measured on the devanagari subset (the only one Devanagari text
-     pulls), 2026-08-09:
-       Noto Serif Devanagari  wght@400;700 (variable) ..... 127,280 B
-       Noto Serif Devanagari  wght@400     (static) .......  51,048 B
+     ONLY THESE THREE FILES PER SCRIPT, AND THAT IS THE BUDGET. Each weight is a
+     static file. About 157 KB on a Hindi page, all three weights in both
+     scripts; MAX_FONT_BYTES in scripts/verify_devanagari_serif.py is the limit
+     and that gate prints the real figure. A browser asked for 500 uses 400 and
+     asked for 700 uses 600, both real drawings: neither is a synthesised bold.
+     Add a weight here before asking for a lighter or an italic one, because
+     that WOULD be synthesised (#189).
 
-     So the serif is requested at 400 ONLY, and scoped to [lang="sa"] rather
-     than wired into the `display` family (see tailwind.config.js). Both
-     halves of that are load-bearing:
-
-       - Scoping it to [lang="sa"] means `font-display font-bold` elements
-         holding Hindi (_subscribe_modal.html:37,143, which render
-         Devanagari under the Hindi toggle) keep falling to Noto
-         Sans Devanagari, which we already load at 700. Wire the serif into
-         `display` instead and those headings need a serif 700 we would not
-         be loading — a SYNTHESISED bold, the same defect family as the
-         synthesised oblique #189 exists to remove.
-       - Requesting 400 only is therefore safe: nothing carrying lang="sa"
-         is bold (index.html:55, 367, 469 are the three sites, all regular).
-         Add a bold shloka and you must restore wght@400;700 here, paying
-         the full 127,280 B — there is no third option.
-
-     PAYLOAD, all three measured the same way — headless Chromium, 390x844,
-     signed out, `/`, summing every gstatic .woff2 the page actually pulled
-     (scripts/verify_devanagari_serif.py prints this):
-
-       no serif at all (pre-#189) .................. 217,772 B   3 files
-       serif in `display`, wght@400;700 ............ 345,052 B   4 files
-       serif scoped to lang="sa", wght@400 ......... 268,820 B   4 files
-
-     So #189 costs +51,048 B (+23.4%) in this shape, against +127,280 B
-     (+58.4%) in the first one — 76,232 B cheaper for identical rendering.
-     Do not trust the earlier figures in this comment's history (a 236,156 B
-     baseline, +55.1%); they came from a different measurement setup and do
-     not reconcile with these.
-
-     It is still ABOVE #189's "flat or lower" criterion, and that remains a
-     deliberate waiver rather than a pass: the alternative is shipping
-     Sanskrit in a sans face under a serif headline, which is the entire
-     defect. This is the cheapest correct shape, not a free one.
-
-     REDESIGN (#233/#242): both redesign families are now requested, and the
-     budget did not stretch to accommodate them — Inter was removed to pay for
-     them. That is the whole reason the body face changed in a homepage issue.
-     Measured from Google Fonts on 2026-09-03, latin subset, these exact URLs:
-
-       Inter     wght@400;500;600;700 (variable) ....... 48,256 B  REMOVED
-       Manrope   wght@400;500;600;700 (variable) ....... 24,836 B  added
-       Marcellus (no weight axis — it has only 400) .... 14,552 B  added
-
-     Net −8,868 B on the latin subset, so the total falls rather than rises.
-     MAX_FONT_BYTES = 285,000 in scripts/verify_devanagari_serif.py; the gate
-     prints the real figure, and that is the number to trust, not this one.
-
-     Crimson Pro STAYS, and that is deliberate rather than an oversight: it is
-     still the display face for every screen that has not migrated. It comes
-     out with the last of them, which is another ~48 KB back. The redesign
-     display face is applied per-screen until then — see the fontFamily note in
-     tailwind.config.js for why it cannot simply replace `display` today (it
-     has no bold, and 15 elements in this tree ask for one).
-
-     Do not name the utilities literally in this comment. Tailwind's content
-     scanner reads raw text, comments included, so writing the class name here
-     generates its rule — an 80-byte declaration asking for a font the page
-     does not load, which is the exact state this note exists to prevent.
-     Measured 2026-09-02: it did, and this wording is the fix.
-
-     Noto Sans Devanagari at 400-700 is load-bearing and must survive the
-     redesign — see the #189 reasoning above and the static check in
-     verify_devanagari_serif.py, which fails if it stops being requested. -->
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Marcellus&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400&display=swap" rel="stylesheet">
+     Do not name the utilities literally in this comment: Tailwind's scanner
+     reads raw text, comments included, and would generate the rule. -->
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600&family=Hind:wght@400;600&display=swap" rel="stylesheet">
 
 <!-- The Tailwind theme that used to live here as `tailwind.config = {...}`
      now lives in tailwind.config.js and is compiled into the stylesheet
@@ -316,26 +248,9 @@
        rounded-full → pills, chips, avatar wells, tag labels
        rounded-xl   → RESERVED for the kundli SVG wrapper only
 
-     TEXT COLOR ON bg-cream:
+     TEXT COLOR ON bg-cream (un-migrated screens; none is left):
        text-stone-600 → informational meta (dates, categories, hints).
                         Passes WCAG AA at ~7.14:1.
-       text-stone-500 → decorative only (subtle disclaimers, italic
-                        transliterations, dot separators). Never for
-                        actionable or standalone-readable text.
-                        4.49:1 — just under the 4.5:1 AA needs, which is
-                        exactly why this rule exists.
-       Ratios are checked by scripts/verify_contrast.py, not by eye.
-       This block previously credited stone-600 with ~4.6:1, which is
-       stone-500's figure — the two were crossed, so the colour being
-       recommended was carrying the number belonging to the colour being
-       restricted. Understated, so nothing shipped unsafe, but a wrong
-       number in the design system's own source of truth.
-
-     PLACEHOLDER TEXT:
-       placeholder-stone-500 → 4.80:1 on white. stone-400 was used until
-                        2026-09-02 and is 2.52:1 — a plain AA failure in
-                        every form on the site. Placeholder text is text;
-                        it gets no large-text exemption.
 
      META TEXT SIZE:
        text-sm  → informational meta text (dates, categories, read
@@ -344,48 +259,58 @@
                   imagery captions where compactness beats readability.
 
      ══════════════════════════════════════════════════════════════════
-     REDESIGN CANONICALS (#233) — for screens that have migrated
+     REDESIGN CANONICALS — "Mool and Tika" (owner, 2026-12-29)
      ══════════════════════════════════════════════════════════════════
-     Everything above still governs the screens that have NOT migrated,
-     and both sets are live at once for the duration of the epic. Do not
-     mix them inside one screen.
+     docs/decisions/2026-12-29-mool-and-tika-look.md holds the reasons.
+     The main text (mool) is set large, and its meaning (tika) stands
+     beside it, as in a printed manuscript. Indigo, white and turmeric.
+
+     THE COLOURS ARE ROLES. The token NAMES are from the look before this one
+     and are kept until its last screen is rebuilt; read the role, not the
+     name:
+       night    → the sky: heroes, the chart, the footer
+       ink      → titles and primary text
+       ink-soft → long-form body
+       muted    → meanings and secondary copy
+       cream    → the page, white          cream-2 → the pale wash band
+       sindoor  → INDIGO: links, buttons on a light page, the current page
+       saffron  → TURMERIC: "now", and the main button on the night panels
+       gold     → fine lines and ornament on night only
 
      TEXT COLOUR ON THE LIGHT SURFACES (bhagya-cream / cream-2 / white):
        text-bhagya-ink      → headings and primary text.
-                              Passes WCAG AA at 17.03:1 on bg-bhagya-cream.
+                              Passes WCAG AA at 16.90:1 on bg-bhagya-cream.
        text-bhagya-ink-soft → long-form body copy.
-                              Passes WCAG AA at 9.16:1 on bg-bhagya-cream.
+                              Passes WCAG AA at 9.96:1 on bg-bhagya-cream.
        text-bhagya-muted    → secondary copy.
-                              Passes WCAG AA at 5.54:1 on bg-bhagya-cream.
+                              Passes WCAG AA at 7.48:1 on bg-bhagya-cream.
        text-bhagya-muted-2  → micro-labels, eyebrows, meta.
-                              Passes WCAG AA at 5.16:1 on bg-bhagya-cream.
+                              Passes WCAG AA at 6.70:1 on bg-bhagya-cream.
        text-bhagya-sindoor  → glyphs, citations and links on light.
-                              Passes WCAG AA at 6.90:1 on bg-bhagya-cream.
-       The cream-2 band is darker, so every figure above drops by roughly
-       0.6 there; muted-2 lands at 4.54:1, which is the tightest margin in
-       the palette. Nothing smaller or lighter than that on cream-2.
+                              Passes WCAG AA at 8.93:1 on bg-bhagya-cream.
+       On the cream-2 band every figure drops by about a tenth; muted-2 is the
+       lowest at 6.15:1. Use nothing lighter than muted-2 for text.
 
      TEXT COLOUR ON NIGHT (bg-bhagya-night):
        text-bhagya-cream    → primary text on the night panels.
-                              Passes WCAG AA at 17.49:1 on bg-bhagya-night.
+                              Passes WCAG AA at 17.60:1 on bg-bhagya-night.
        text-bhagya-gold     → ornament, hairlines and micro-labels.
-                              Passes WCAG AA at 7.96:1 on bg-bhagya-night.
+                              Passes WCAG AA at 10.10:1 on bg-bhagya-night.
        text-bhagya-saffron  → accents and eyebrows.
-                              Passes WCAG AA at 7.55:1 on bg-bhagya-night.
+                              Passes WCAG AA at 10.33:1 on bg-bhagya-night.
 
-     GOLD AND SAFFRON NEVER TOUCH A LIGHT SURFACE. gold is 2.20:1 on
-     cream and 1.93:1 on cream-2; saffron is 2.32 / 2.04. They are fills
-     and ornaments there, never text. The handoff's own README says so and
-     then broke its own rule twice; scripts/verify_contrast.py does not.
+     GOLD AND TURMERIC ARE NEVER TEXT ON A LIGHT SURFACE. Both are about
+     1.7:1 on white. They are fills there: a bar, a dot, a button with ink
+     text on it (9.91:1).
+
+     BUTTONS — one main button to a screen:
+       on a light page → bg-bhagya-sindoor with cream text, night on hover
+       on night        → bg-bhagya-saffron with night text
 
      TRANSLUCENT TEXT — cream at a fractional opacity on night:
-       .48 is the FLOOR (4.71:1). The handoff specifies .45, which is
-       4.29:1 and fails. Above that: .55 → 5.83, .62 → 7.13, .66 → 7.93,
-       .72 → 9.29, .78 → 10.77, .8 → 11.33.
+       .48 is the FLOOR (4.85:1), then .62 → 7.28 and .78 → 10.91.
        Every one of these must be listed in DECLARED_PAIRS in
-       scripts/verify_contrast.py. Gate 4 fails any that is not, because
-       a translucent colour nobody measured is how the 4.29:1 line got
-       through the handoff's review in the first place.
+       scripts/verify_contrast.py. Gate 4 fails any that is not.
 
      BORDER RADIUS — the redesign is square by default:
        (none)       → sections, bands, cards, the hairline grids
@@ -401,11 +326,9 @@
      bhagya-cream. PADDING GOES ON THE CELLS. Put it on the grid element
      and the gutter colour paints a thick frame round the whole block.
 
-     TYPE — font-marcellus for display on migrated screens, and NEVER with
-     font-bold: Marcellus ships one weight and the bold would be
-     synthesised. Body is the default sans (Manrope). font-display stays
-     Crimson Pro for un-migrated screens and for the four modal headings
-     here, which carry Devanagari and need a real 700.
+     TYPE — titles are Eczar 600 (font-marcellus and font-display both resolve
+     to it), everything read is Hind 400 with 600 for emphasis. Both carry
+     Devanagari. See the font <link> above for why there are no other weights.
      ────────────────────────────────────────────────────────────────── */
 
   /* HTMX loading state: swap "default" / "loading" copy inside any button while a request is in flight. */
@@ -506,8 +429,8 @@
     transition: transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
                 box-shadow 220ms ease-out;
   }
-  /* NO TRANSFORM. The handoff's motion rule 7 is "Hover — cards go #FAF6EF →
-     #fff, or gain a #E4913C border on night panels. 120ms. No lift, no
+  /* NO TRANSFORM. The handoff's motion rule 7 is "Hover — cards go #FFFFFF →
+     #fff, or gain a #F6BE2C border on night panels. 120ms. No lift, no
      scale." This rule used to translateY(-2px) with a two-layer shadow, which
      is both a lift and a second shadow on a site whose spec allows exactly
      one (the homepage form card). Colour only now. */
@@ -540,7 +463,7 @@
   /* `breathe` is defined here AND in tailwind.config.js, with identical
      values. Not redundancy to tidy away: this copy drives #kundli-loader
      .caption below, which is plain CSS rather than a utility class, while the
-     config copy is what `animate-breathe` compiles to (_nav.html:31, the logo).
+     config copy is what the `breathe` utility compiles to (matching.html).
      Deleting either breaks one of the two. If you edit one, edit both — the
      values must not drift apart.
 
@@ -568,7 +491,7 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(250, 246, 239, 0.94);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
     display: none;
@@ -584,13 +507,9 @@
     opacity: 1;
   }
   #kundli-loader .caption {
-    /* Marcellus, not Crimson Pro — ea0725b retired Crimson Pro from the font
-       request, so this rule had been resolving to a generic serif. And no
-       italic: Marcellus ships one weight and no italic, so font-style would
-       synthesise an oblique. The breathe animation carries the feel. */
-    font-family: Marcellus, 'Noto Serif Devanagari', serif;
+    font-family: Eczar, serif;
     font-size: 1.1rem;
-    color: #9E2B25;
+    color: #2A3BB0;
     animation: breathe 2s ease-in-out infinite;
   }
 
@@ -622,9 +541,8 @@
      exact classes so it cannot describe fills the strip does not have
      — the handoff records that mismatch as a defect it hit.
 
-     #E6DAC6 and #FBEBD6 are the handoff's own values for this one
-     component. They are not palette roles and get no bhagya token;
-     both are declared in verify_redesign_tokens.py's LEGACY.
+     #E6EAF8 is the line-2 token. #FFF3CF, light turmeric, belongs to this
+     one component and is declared in verify_redesign_tokens.py's LEGACY.
 
      The top rule is 3px on all three, not only on the current one.
      The spec states 3px for current and leaves the others unstated;
@@ -632,9 +550,9 @@
      make the baseline ragged. State is carried by the rule's COLOUR,
      and the current segment is separately marked with a sindoor
      "NOW" label — colour is never the only signal (WCAG 1.4.1). */
-  .dasha-seg--past   { background: #E6DAC6; border-top: 3px solid #DED4C2; }
-  .dasha-seg--now    { background: #FBEBD6; border-top: 3px solid #E4913C; }
-  .dasha-seg--future { background: #FAF6EF; border-top: 3px solid #C8A44D; }
+  .dasha-seg--past   { background: #E6EAF8; border-top: 3px solid #AEB7DA; }
+  .dasha-seg--now    { background: #FFF3CF; border-top: 3px solid #F6BE2C; }
+  .dasha-seg--future { background: #FFFFFF; border-top: 3px solid #E2C078; }
 
   /* Growing from the left via CLIP-PATH, not `transform: scaleX()`.
      The handoff names scaleX, and for an empty bar the two are
@@ -665,8 +583,8 @@
   #kundli-loader .chart-cast {
     width: 180px;
     height: 180px;
-    color: #9E2B25;
-    filter: drop-shadow(0 0 20px rgba(158, 43, 37, 0.15));
+    color: #2A3BB0;
+    filter: drop-shadow(0 0 20px rgba(42, 59, 176, 0.15));
   }
   #kundli-loader .chart-cast .cast-line {
     fill: none;
@@ -679,7 +597,7 @@
     animation: castDraw 1.4s ease-out forwards;
   }
   #kundli-loader .chart-cast .cast-glyph {
-    fill: #E4913C;
+    fill: #F6BE2C;
     opacity: 0;
     animation: castGlyphIn 500ms ease-out 1.3s forwards;
   }
@@ -696,15 +614,6 @@
     #kundli-loader .chart-cast .cast-glyph { opacity: 1; animation: none; }
   }
 
-  /* ─── Nav dropdown smooth expand ────────────────────────────────────
-     The "Readings ▾" dropdown in _nav.html toggles between the classes
-     .md\:hidden (closed) and .md\:flex (open) on desktop. Currently
-     that snaps the panel in/out. Override the .md\:hidden display:none
-     with opacity + transform so the panel eases open from just above
-     the trigger, then eases closed.
-
-     Desktop-only: mobile shows the dropdown items inline under the
-     "Readings" label with no toggle needed. */
   /* ─── Footer link groups ────────────────────────────────────────────
      On a phone the footer was 4 stacked columns carrying 20 links and a
      button — about 25 rows before the copyright line. The reference
@@ -733,30 +642,18 @@
     .footer-group > summary { pointer-events: none; }
   }
 
-  /* ─── Mobile nav sub-groups ─────────────────────────────────────────
-     Tools and More used to render FLAT inside the hamburger — the panels
-     carry `md:hidden`, which hides them only from 768px up, so on a phone
-     every item showed inline. That made the menu ~20 rows: 7 links, a
-     Tools label and its 5, a More label and its 4, sign-in and language.
+  /* ─── The header (_nav.html) ───────────────────────────────────────
+     The yellow bar marks the group the page belongs to. Colour is never the
+     only signal: the word is also heavier, and the page's own link carries
+     aria-current. The double rule under each group's name in the Menu is the
+     site's mark for "a heading of its own", the line a manuscript draws
+     round its text. */
+  .nav-top--on { box-shadow: inset 0 -4px #F6BE2C; }
+  .tab--on { box-shadow: inset 0 4px #F6BE2C; }
+  .nav-group { border-bottom: 5px double #2A3BB0; }
 
-     `data-collapsed` rather than Tailwind's `hidden`, deliberately: the
-     desktop transition below toggles `md:hidden` / `md:flex` on this same
-     element, and a `hidden` in the mix would fight it — `display: none`
-     from `hidden` beats the `display: flex !important` the closed-state
-     rule relies on. A separate attribute keeps the two mechanisms from
-     touching each other. */
-  @media (max-width: 767px) {
-    .nav-dropdown-menu[data-collapsed="true"] { display: none; }
-    /* The chevron beside "Rashifal": the word next to it is a link of its own,
-       so the button needs a finger-sized target instead of the 12px glyph. */
-    .nav-rashifal-toggle { min-width: 44px; min-height: 40px; }
-    /* On a phone the entries under Rashifal, Tools and More sit on the dark header itself, not on the
-       cream panel they get from 768px, so the panel's dark text could not be read (2026-12-26). */
-    .nav-dropdown-menu a { color: #C7C1BE; }
-    .nav-dropdown-menu a.font-semibold { color: #FAF6EF; }
-    .nav-dropdown-menu a:hover { color: #E4913C; }
-  }
-
+  /* The list under Today eases open: .md\:hidden's display:none is overridden
+     with opacity + transform so both directions can run. */
   @media (min-width: 768px) {
     .nav-dropdown-menu {
       transform-origin: top center;
@@ -801,26 +698,25 @@
   }
 
   /* ─── Form focus border (#732) ──────────────────────────────────────
-     The saffron focus border (#E4913C) on a white input is 2.50:1; WCAG
+     The saffron focus border (#F6BE2C) on a white input is 1.70:1; WCAG
      1.4.11 asks 3:1 for the part of a component that shows its state. 59
      utilities carry it, so one rule here repaints the border instead of
      editing every template. The 16% saffron ring stays — it is the brand's
-     glow — and the border is what carries the indicator. #4A4238 is
-     bhagya-ink-soft: 9.87:1 on white, and scripts/verify_contrast.py Gate 5
+     glow — and the border is what carries the indicator. #37406B is
+     bhagya-ink-soft: 9.96:1 on white, and scripts/verify_contrast.py Gate 5
      re-measures it on every surface an input sits on.
 
      Specificity: the utility is `.focus\:border-bhagya-saffron:focus`
      (0,2,0); an attribute selector + :focus + element is (0,2,1), so this
      wins without !important and without depending on source order.
 
-     name="lang" is excluded on purpose: the language picker sits INSIDE the
-     night nav bar, where saffron is 7:1 and a dark border would vanish. The
-     skip link (an <a>, not a field) is outside the element list for the same
-     reason. */
+     name="lang" is excluded on purpose: the language picker is a word in the
+     header with a ring of its own, not a field in a form. The skip link (an
+     <a>, not a field) is outside the element list because it sits on night. */
   input[class*="focus:border-bhagya-saffron"]:focus,
   textarea[class*="focus:border-bhagya-saffron"]:focus,
   select[class*="focus:border-bhagya-saffron"]:not([name="lang"]):focus {
-    border-color: #4A4238;
+    border-color: #37406B;
   }
 
   /* ─── Modal open/close transitions ──────────────────────────────────
@@ -885,14 +781,14 @@
   a.bg-bhagya-night:hover,
   button.bg-bhagya-night:not(:disabled):hover,
   input[type="submit"].bg-bhagya-night:not(:disabled):hover {
-    box-shadow: inset 0 0 0 1px #E4913C;
+    box-shadow: inset 0 0 0 1px #F6BE2C;
   }
   /* The press dip went with the hover lift — it is a scale, and the same rule
      forbids it. A pressed button already reads as pressed from the border. */
   a.bg-bhagya-night:active,
   button.bg-bhagya-night:not(:disabled):active,
   input[type="submit"].bg-bhagya-night:not(:disabled):active {
-    box-shadow: inset 0 0 0 2px #E4913C;
+    box-shadow: inset 0 0 0 2px #F6BE2C;
     transition-duration: 80ms;
   }
 
@@ -942,7 +838,7 @@
        dark rectangle — wasted ink and, worse, cream text on it goes invisible
        the moment a printer honours the background and then does not. */
     main > header { background: none !important; padding-left: 0 !important; padding-right: 0 !important; }
-    main > header, main > header * { color: #17131A !important; }
+    main > header, main > header * { color: #151A3B !important; }
     main > header [class*="bg-bhagya-night"] { background: none !important; }
     /* Major section boundaries — break BEFORE each h2-headed section
        when the previous section pushes it too far down. Uses `avoid`
@@ -968,28 +864,16 @@
 
   /* ─── Devanagari display type (#189) ──────────────────────────────────
      Sanskrit is set with lang="sa" throughout (hero shlokas, the Gita card,
-     /learn articles). Four corrections, all on that hook so nothing else
-     on the page is affected:
+     /learn articles), in Eczar, the face the titles use. Three corrections,
+     all on that hook so nothing else on the page is affected:
 
-     0. font-family: the SERIF Devanagari. This is why the fix lives here
-        rather than in tailwind.config.js's `display` family — see the font
-        <link> comment above. Scoping it to lang="sa" is what lets us
-        request the serif at weight 400 only (51,048 B instead of 127,280 B)
-        without giving Hindi headings a synthesised bold.
      1. font-style: normal. Devanagari has NO italic form. Several shlokas
         carry Tailwind's `italic`, so the browser synthesises an oblique by
-        shearing the glyphs — a slanted sans shloka under a serif English
-        headline, two mismatches stacked on the most reverent text we set.
-        This wins over `.italic` on source order: equal specificity (0,1,0),
-        and this block comes after the Tailwind stylesheet.
-     2. line-height: 1.85, on measured grounds. At 100px with
-        `line-height: normal`, Noto Serif Devanagari's natural line box is
-        156px (1.56), against 1.31 for Noto Sans Devanagari — the serif
-        needs materially more room for the matras above and below the
-        headline. 1.85 clears them with breathing space; a `leading-snug`
-        (1.375) shloka would clip its matras outright.
-     3. letter-spacing: 0.01em, because the serif sets ~3% narrower than the
-        sans it replaces (358 vs 370 advance, same measurement).
+        shearing the glyphs.
+     2. line-height: 1.85. Eczar's matras above and below the headline need the
+        room; a `leading-snug` (1.375) shloka would clip them.
+     3. letter-spacing: none. Spacing cuts the line that runs along the top of
+        a Devanagari word.
 
      SPECIFICITY WARNING: this selector is (0,1,0) and this block comes later
      in source order than /static/css/app.css, so it BEATS Tailwind's
@@ -997,17 +881,11 @@
      `class="leading-tight" lang="sa"` will be silently ignored — override
      with a more specific selector here, not with a utility class. */
   [lang="sa"] {
-    /* The LATIN serif FIRST, deliberately — Marcellus now, Crimson Pro
-       before ea0725b retired it. It carries no Devanagari, so every
-       Devanagari glyph still falls through to Noto Serif Devanagari — but
-       the Latin characters inside a shloka block (spacing, punctuation, the
-       stray transliteration) resolve to a face that is already loaded. List
-       the Devanagari serif first instead and the browser also fetches ITS
-       Latin subset: measured 11,908 B for glyphs we already have. */
-    font-family: Marcellus, "Noto Serif Devanagari", ui-serif, Georgia, serif;
+    font-family: Eczar, ui-serif, Georgia, serif;
+    font-weight: 600;
     font-style: normal;
     line-height: 1.85;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
   }
 
   /* ─── View Transitions ────────────────────────────────────────────────
@@ -1098,8 +976,8 @@
 
   /* Skip-link landing offset (#731). The nav is `sticky top-0`, so without this
      the browser scrolls #main-content flush to the viewport top and the nav
-     paints over the first lines of the page heading. Measured nav height:
-     65px at 375px, 57px at 1280px; 4.5rem (72px) clears both. Declared on the
+     paints over the first lines of the page heading. The nav is 60px tall at
+     every width (_nav.html); 4.5rem (72px) clears it. Declared on the
      id, not per-template, so every page inherits it. */
   #main-content {
     scroll-margin-top: 4.5rem;
@@ -1121,7 +999,7 @@
      iterates templates/*.html to keep it so). `sr-only` hides it until focus;
      `focus:fixed` pins it top-left because `not-sr-only` alone restores
      `position: static` and would shove the whole page down. Night ground with
-     cream text is 17.49:1 (charter above) and the saffron border is a non-text
+     cream text is 17.60:1 (charter above) and the saffron border is a non-text
      ornament on night — no translucent utility, so nothing new for
      verify_contrast's DECLARED_PAIRS. z-[60] clears the z-50 loader and modal.
      A `#fragment` href is in-page navigation: htmx's hx-boost only boosts links
@@ -1138,7 +1016,7 @@
   <div id="bhagya-loader" class="fixed top-0 left-0 right-0 z-50 h-1 pointer-events-none no-print">
     <div id="bhagya-loader-bar"
          class="h-full bg-gradient-to-r from-bhagya-gold via-bhagya-saffron to-bhagya-sindoor
-                transition-all ease-out shadow-[0_0_8px_rgba(228,145,60,0.6)]"
+                transition-all ease-out shadow-[0_0_8px_rgba(246,190,44,0.6)]"
          style="width:0;opacity:0;transition-duration:300ms;"></div>
   </div>
   <script>
@@ -1210,8 +1088,8 @@
       {# Central Om glyph — fades in after diamond lines complete #}
       <circle cx="100" cy="100" r="14" class="cast-glyph"/>
       <text x="100" y="110" text-anchor="middle" class="cast-glyph"
-            font-family="'Noto Sans Devanagari', Marcellus, Georgia, serif"
-            font-size="24" font-weight="700" fill="#17131A"
+            font-family="Eczar, serif"
+            font-size="24" font-weight="700" fill="#151A3B"
             style="transform-origin: 100px 100px">ॐ</text>
     </svg>
     <div class="caption" id="kundli-loader-caption">{% if lang == 'hi' %}आपकी कुंडली बन रही है&hellip;{% else %}Casting your chart&hellip;{% endif %}</div>
@@ -1283,12 +1161,9 @@
           <div class="flex items-center gap-2 mb-3 text-bhagya-saffron">
             <svg viewBox="0 0 100 100" class="w-7 h-7 shrink-0" aria-hidden="true">
               <g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter">
-                <polygon points="50,5 95,50 50,95 5,50"/>
-                <line x1="50" y1="5" x2="50" y2="95"/>
-                <line x1="5" y1="50" x2="95" y2="50"/>
-                <polygon points="72.5,27.5 72.5,72.5 27.5,72.5 27.5,27.5"/>
+                <path d="M7 7H93V93H7zM7 7L93 93M93 7L7 93M50 7L93 50 50 93 7 50z"/>
               </g>
-              <circle cx="50" cy="50" r="7" fill="#ffd764"/>
+              <circle cx="50" cy="50" r="12" fill="#F6BE2C"/>
             </svg>
             <span class="font-marcellus text-lg">Shubh Bhagya</span>
           </div>
@@ -1473,7 +1348,7 @@
       </button>
     </div>
     <button id="pwa-install-action" type="button"
-            class="hidden mt-2 w-full bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night text-sm font-medium py-1.5 rounded">
+            class="hidden mt-2 w-full bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-medium py-1.5 rounded">
       {% if lang == 'hi' %}इंस्टॉल करें{% else %}Install{% endif %}
     </button>
   </div>

@@ -51,13 +51,12 @@ def test_the_fields_the_issue_measured_still_carry_the_selector_hook(client, pat
     )
 
 
-def test_language_picker_keeps_its_saffron_border_on_the_night_nav(client):
+def test_the_language_picker_is_not_repainted_as_a_form_field(client):
+    """It is a word in the header with a focus ring of its own, not a boxed field."""
     html = client.get("/numerology").text
     sel = re.search(r'<select\b[^>]*name="lang"[^>]*>', html)
-    assert sel and "focus:border-bhagya-saffron" in sel.group(0), "lang picker changed shape"
-    assert ':not([name="lang"])' in html, (
-        "the override would repaint the night-nav language picker dark-on-dark"
-    )
+    assert sel and "focus:ring-2 focus:ring-bhagya-sindoor" in sel.group(0), "the picker has no focus ring"
+    assert ':not([name="lang"])' in html, "the override would draw a field border round the picker"
 
 
 def test_gate_5_passes_on_the_tree():
@@ -68,12 +67,12 @@ def test_gate_5_passes_on_the_tree():
 
 
 def test_gate_5_goes_red_when_the_border_is_saffron_again(monkeypatch):
-    colours = {"bg-white": (255, 255, 255), "bg-bhagya-cream": (250, 246, 239),
-               "bg-bhagya-cream-2": (241, 231, 216)}
+    colours = {"bg-white": (255, 255, 255), "bg-bhagya-cream": (255, 255, 255),
+               "bg-bhagya-cream-2": (243, 245, 252)}
     real = vc.focus_rule
-    monkeypatch.setattr(vc, "focus_rule", lambda text: (real(text)[0], (228, 145, 60)))
+    monkeypatch.setattr(vc, "focus_rule", lambda text: (real(text)[0], (246, 190, 44)))
     fails = vc.gate_5_focus_border(colours)
-    assert any("2.50:1" in f for f in fails), fails
+    assert any("1.70:1" in f for f in fails), fails
 
 
 def test_gate_5_goes_red_when_the_rule_is_missing(monkeypatch):

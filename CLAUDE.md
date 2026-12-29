@@ -512,15 +512,25 @@ Requires `.env` (copy `.env.example`). `OPENAI_API_KEY` is the only hard require
 
 Why and history: docs/claude-md-history.md#running-locally
 
-### The palette: `bhagya`, not `astro`
+### The look: "Mool and Tika" (owner, 2026-12-29: *"Looks good, implement it"*)
 
+Indigo, white and turmeric; the main text large, its meaning beside it. It goes live in eight steps:
+`docs/decisions/2026-12-29-mool-and-tika-look.md`. **Build new pages in it. Never bring back the dark
+red, the warm cream, Marcellus or Manrope**, whatever an older file or decision shows.
 `base.html`'s REDESIGN CANONICALS block says which colour may go on which surface;
 `scripts/verify_contrast.py` checks it.
 
-- **Gold and saffron never touch a light surface.** They are fills and ornaments there, never
-  text.
+- **Use the `bhagya` tokens, never `astro` and never a loose hex. Read the role, not the name:**
+  `sindoor` is INDIGO (links, buttons on a light page), `saffron` is TURMERIC (now, the main button on
+  night). The names are renamed in the last step.
+- **Two faces:** Eczar 600 for titles (`font-marcellus` and `font-display` both resolve to it), Hind
+  400 and 600 for reading. Add no family and no weight without re-reading the font note in `base.html`.
+- **Gold and turmeric are never text on a light surface.** They are fills and ornaments there.
+- **A page whose job is a form keeps the form and its button on the first screen** (owner, 2026-12-29:
+  *"Make sure form remains above the fold"*), on a phone with the bottom bar showing and on a computer.
+- **The header's five words and the bottom bar's five tabs are the same five.** A new page goes in the
+  Menu panel in `_nav.html`, not in a new top-level link.
 - **A translucent text utility must be declared** in `DECLARED_PAIRS`.
-- **Never `font-bold` on Marcellus** (`font-display` and `font-marcellus` both resolve to it).
 - **Hairline grids put padding on the CELLS**, never on the grid element.
 - **Semantic status colours are not brand colours** — emerald/amber/rose stay, at the -800 stop.
 - **Keep the `astro` ramp defined and safelisted** — Python builds class names at render time.

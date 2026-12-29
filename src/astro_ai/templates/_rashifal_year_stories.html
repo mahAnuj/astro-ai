@@ -12,23 +12,23 @@
   article.speakable-body { padding-top: 1rem; }
   .rashi-year-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); scroll-margin-top: 10rem; }
   @media (min-width: 640px) { .rashi-year-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-  .rashi-sign { position: relative; scroll-margin-top: 4.5rem; border-bottom: 1px solid #DED4C2; padding: 0.9rem 0; }
+  .rashi-sign { position: relative; scroll-margin-top: 4.5rem; border-bottom: 1px solid #AEB7DA; padding: 0.9rem 0; }
   .rashi-story { scroll-margin-top: 8rem; }
   .rashi-year .rashi-sign h3 { margin: 0 0 0.25rem; }
   .rashi-sign h3 a { color: inherit; text-decoration: none; }
   .rashi-story > p { margin: 0 0 1rem; }
-  .rashi-story > details > summary::after, .rashi-year ~ details > summary::after { content: " +" / ""; color: #9E2B25; }
+  .rashi-story > details > summary::after, .rashi-year ~ details > summary::after { content: " +" / ""; color: #2A3BB0; }
   .rashi-story > details[open] > summary::after, .rashi-year ~ details[open] > summary::after { content: " \2212" / ""; }
   @supports selector(:has(:target)) {
     .rashi-sign:not(:target, :has(:target)) > .rashi-after,
     .rashi-sign:not(:target, :has(:target)) > .rashi-story > :not(:first-child) { display: none; }
     .rashi-sign:not(:target, :has(:target)) > .rashi-story > p { margin: 0; font-weight: 400; }
     .rashi-sign:not(:target, :has(:target)) h3 a::after { content: ""; position: absolute; inset: 0; }
-    .rashi-sign:not(:target, :has(:target)) h3::after { content: "\203A" / ""; float: right; color: #9E2B25; }
+    .rashi-sign:not(:target, :has(:target)) h3::after { content: "\203A" / ""; float: right; color: #2A3BB0; }
     .rashi-year:has(:target) > .rashi-sign:not(:target, :has(:target)) { display: none; }
     {%- for slug in year_page.signs %}
     body:has(#{{ slug }}:target, #{{ slug }}-2027:target) .rashi-year-grid a[href="#{{ slug }}"]{{ "," if not loop.last }}
-    {%- endfor %} { background: #FFFFFF; color: #9E2B25; }
+    {%- endfor %} { background: #FFFFFF; color: #2A3BB0; }
   }
 </style>
 <h2 class="sr-only">{{ year_page.stories }}</h2>

@@ -29,12 +29,9 @@
       <div class="flex items-center gap-3 mb-3">
         <svg viewBox="0 0 100 100" class="w-9 h-9 text-bhagya-sindoor shrink-0" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="6">
-            <polygon points="50,5 95,50 50,95 5,50"/>
-            <line x1="50" y1="5" x2="50" y2="95"/>
-            <line x1="5" y1="50" x2="95" y2="50"/>
-            <polygon points="72.5,27.5 72.5,72.5 27.5,72.5 27.5,27.5"/>
+            <path d="M7 7H93V93H7zM7 7L93 93M93 7L7 93M50 7L93 50 50 93 7 50z"/>
           </g>
-          <circle cx="50" cy="50" r="7" fill="#E4913C"/>
+          <circle cx="50" cy="50" r="12" fill="#F6BE2C"/>
         </svg>
         <h2 id="subscribe-modal-title" class="font-marcellus text-xl text-bhagya-ink">
           {% if lang == 'hi' %}रोज़ का राशिफल अपने इनबॉक्स में{% else %}Today's Rashifal in your inbox{% endif %}
@@ -136,7 +133,7 @@
         </div>
 
         <button type="submit"
-                class="bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night text-sm font-medium py-2 rounded-lg transition-colors">
+                class="bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-medium py-2 rounded-lg transition-colors">
           <span class="subscribe-default-text">{% if lang == 'hi' %}सदस्यता लें{% else %}Subscribe{% endif %}</span>
           <span class="subscribe-loading-text hidden">…</span>
         </button>

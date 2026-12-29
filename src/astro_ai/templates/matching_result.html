@@ -15,7 +15,7 @@
    the screen that owns this file. #}
 {% set verdict_palette = {
   "Uttam":           {"border": "border-emerald-300",  "bg": "bg-bhagya-cream-2", "text": "text-emerald-800",    "dot": "bg-emerald-700",    "hex": "#065f46"},
-  "Madhyam":         {"border": "border-bhagya-gold",  "bg": "bg-bhagya-cream-2", "text": "text-bhagya-sindoor", "dot": "bg-bhagya-saffron", "hex": "#9E2B25"},
+  "Madhyam":         {"border": "border-bhagya-gold",  "bg": "bg-bhagya-cream-2", "text": "text-bhagya-sindoor", "dot": "bg-bhagya-saffron", "hex": "#2A3BB0"},
   "Avara":           {"border": "border-amber-300",    "bg": "bg-bhagya-cream-2", "text": "text-amber-800",      "dot": "bg-amber-600",      "hex": "#92400e"},
   "Not recommended": {"border": "border-rose-300",     "bg": "bg-bhagya-cream-2", "text": "text-rose-800",       "dot": "bg-rose-600",       "hex": "#9f1239"},
 } %}
@@ -58,12 +58,12 @@
       <div class="relative w-56 h-56 sm:w-64 sm:h-64">
         <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90"
              aria-label="{{ t(lang, 'matching_total') }}: {% if lang == 'hi' %}{{ guna.total_max }} में से {{ guna.total_awarded }}{% else %}{{ guna.total_awarded }} of {{ guna.total_max }}{% endif %}">
-          {# Background arc — full circle. #E6DAC6 is the handoff's "past /
+          {# Background arc — full circle. #E6EAF8 is the handoff's "past /
              unfilled" tone (it names it for the spent dasha segments); it was
              stone-200 #e7e5e4, a cool grey that read as a different page
              against cream. #}
           <circle cx="100" cy="100" r="80" fill="none"
-                  stroke="#E6DAC6" stroke-width="14"/>
+                  stroke="#E6EAF8" stroke-width="14"/>
           {# Foreground arc — palette-driven, animates from empty to score #}
           <circle cx="100" cy="100" r="80" fill="none"
                   stroke="{{ palette.hex }}" stroke-width="14" stroke-linecap="round"

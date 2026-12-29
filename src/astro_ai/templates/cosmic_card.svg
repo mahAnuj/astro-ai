@@ -18,7 +18,7 @@
    sindoor glyphs on the light surface, saffron the accent. Gold is NOT
    used — it is 2.20:1 on cream and this card has no night surface.
 
-   Fonts: Crimson Pro for display, Noto Devanagari for Sanskrit.
+   Fonts: Eczar for display and Sanskrit, Hind for the rest.
    Falls back to system serif if fonts missing (SVG renderers on
    phones handle this OK).
 #}<?xml version="1.0" encoding="UTF-8"?>
@@ -27,15 +27,15 @@
     {# bhagya cream -> warm wash -> cream-2. The top stop was #fefbf3, a
        third near-cream two units off the token; folded rather than kept. #}
     <linearGradient id="cc_bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%"  stop-color="#FAF6EF"/>
+      <stop offset="0%"  stop-color="#FFFFFF"/>
       <stop offset="40%" stop-color="#fef3c7" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#F1E7D8"/>
+      <stop offset="100%" stop-color="#F3F5FC"/>
     </linearGradient>
     {# saffron -> sindoor keeps the light-to-dark sweep the purple ramp had,
        using two real tokens instead of inventing a darker sindoor stop. #}
     <linearGradient id="cc_diamond" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E4913C"/>
-      <stop offset="100%" stop-color="#9E2B25"/>
+      <stop offset="0%" stop-color="#F6BE2C"/>
+      <stop offset="100%" stop-color="#2A3BB0"/>
     </linearGradient>
     <radialGradient id="cc_gold" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0%" stop-color="#fef08a"/>
@@ -47,7 +47,7 @@
   <rect width="1080" height="1920" fill="url(#cc_bg)"/>
 
   {# Star field background #}
-  <g fill="#9E2B25" opacity="0.25">
+  <g fill="#2A3BB0" opacity="0.25">
     <circle cx="80"   cy="200"  r="3"/>
     <circle cx="960"  cy="180"  r="3.5"/>
     <circle cx="200"  cy="400"  r="2"/>
@@ -60,15 +60,15 @@
   </g>
 
   {# ─── TOP THIRD: name + title ─────────────────────────────── #}
-  <g font-family="Crimson Pro, Georgia, serif" text-anchor="middle">
+  <g font-family="Eczar, Georgia, serif" text-anchor="middle">
     <text x="540" y="220"
-          font-size="60" font-weight="700" fill="#17131A">
+          font-size="60" font-weight="700" fill="#151A3B">
       {{ display_name or 'Janma Kundli' }}
     </text>
     {% if display_name %}
     <text x="540" y="300"
-          font-family="Noto Serif Devanagari, Noto Sans Devanagari, serif"
-          font-size="52" font-weight="500" fill="#9E2B25">
+          font-family="Eczar, Noto Serif Devanagari, serif"
+          font-size="52" font-weight="500" fill="#2A3BB0">
       {# Devanagari: "janma kundali" #}जन्म कुण्डली
     </text>
     {% endif %}
@@ -91,7 +91,7 @@
     <line x1="500" y1="0" x2="0" y2="500"/>
   </g>
   {# House numbers 1-12 in traditional N-Indian positions #}
-  <g font-family="Crimson Pro, Georgia, serif" font-size="28" font-weight="700" fill="#9E2B25" text-anchor="middle" opacity="0.7">
+  <g font-family="Eczar, Georgia, serif" font-size="28" font-weight="700" fill="#2A3BB0" text-anchor="middle" opacity="0.7">
     <text x="540" y="700">1</text>
     <text x="380" y="700">12</text>
     <text x="330" y="810">11</text>
@@ -108,44 +108,44 @@
 
   {# Lagna glyph in the 1st house — a subtle gold circle #}
   <circle cx="540" cy="800" r="30" fill="url(#cc_gold)"/>
-  <text x="540" y="810" font-family="Crimson Pro, Georgia, serif" font-size="30" font-weight="700" text-anchor="middle" fill="#78350f">
+  <text x="540" y="810" font-family="Eczar, Georgia, serif" font-size="30" font-weight="700" text-anchor="middle" fill="#78350f">
     {{ lagna_glyph }}
   </text>
 
   {# ─── LOWER THIRD: three hero pills ─────────────────────────── #}
-  <g font-family="Inter, Helvetica, sans-serif" text-anchor="middle">
+  <g font-family="Hind, Helvetica, sans-serif" text-anchor="middle">
     {# Pill 1: Lagna #}
-    <rect x="60" y="1400" width="300" height="150" rx="30" fill="white" stroke="#E4913C" stroke-width="2"/>
+    <rect x="60" y="1400" width="300" height="150" rx="30" fill="white" stroke="#F6BE2C" stroke-width="2"/>
     <text x="210" y="1445" font-size="20" font-weight="600" fill="#78350f" letter-spacing="2">LAGNA</text>
-    <text x="210" y="1495" font-size="34" font-weight="700" fill="#17131A">{{ chart.lagna_rashi.split(' ')[0] }}</text>
-    <text x="210" y="1530" font-family="Crimson Pro, Georgia, serif" font-size="34" fill="#f59e0b">{{ lagna_glyph }}</text>
+    <text x="210" y="1495" font-size="34" font-weight="700" fill="#151A3B">{{ chart.lagna_rashi.split(' ')[0] }}</text>
+    <text x="210" y="1530" font-family="Eczar, Georgia, serif" font-size="34" fill="#f59e0b">{{ lagna_glyph }}</text>
 
     {# Pill 2: Moon nakshatra #}
-    <rect x="390" y="1400" width="300" height="150" rx="30" fill="white" stroke="#E4913C" stroke-width="2"/>
+    <rect x="390" y="1400" width="300" height="150" rx="30" fill="white" stroke="#F6BE2C" stroke-width="2"/>
     <text x="540" y="1445" font-size="20" font-weight="600" fill="#78350f" letter-spacing="2">MOON</text>
-    <text x="540" y="1495" font-size="30" font-weight="700" fill="#17131A">{{ moon_nakshatra or 'Nakshatra' }}</text>
-    <text x="540" y="1530" font-family="Crimson Pro, Georgia, serif" font-size="34" fill="#f59e0b">{{ moon_glyph }}</text>
+    <text x="540" y="1495" font-size="30" font-weight="700" fill="#151A3B">{{ moon_nakshatra or 'Nakshatra' }}</text>
+    <text x="540" y="1530" font-family="Eczar, Georgia, serif" font-size="34" fill="#f59e0b">{{ moon_glyph }}</text>
 
     {# Pill 3: Sun sign #}
     {% set sun = chart.planets|selectattr('name','equalto','Sun')|first %}
-    <rect x="720" y="1400" width="300" height="150" rx="30" fill="white" stroke="#E4913C" stroke-width="2"/>
+    <rect x="720" y="1400" width="300" height="150" rx="30" fill="white" stroke="#F6BE2C" stroke-width="2"/>
     <text x="870" y="1445" font-size="20" font-weight="600" fill="#78350f" letter-spacing="2">SUN</text>
-    <text x="870" y="1495" font-size="34" font-weight="700" fill="#17131A">{{ sun.rashi.split(' ')[0] if sun else '' }}</text>
-    <text x="870" y="1530" font-family="Crimson Pro, Georgia, serif" font-size="34" fill="#f59e0b">{{ sun_glyph }}</text>
+    <text x="870" y="1495" font-size="34" font-weight="700" fill="#151A3B">{{ sun.rashi.split(' ')[0] if sun else '' }}</text>
+    <text x="870" y="1530" font-family="Eczar, Georgia, serif" font-size="34" fill="#f59e0b">{{ sun_glyph }}</text>
   </g>
 
   {# Sade Sati or Manglik flag bar (if either active) #}
   {% if manglik and manglik.is_manglik %}
   <g>
     <rect x="60" y="1600" width="960" height="80" rx="20" fill="#f59e0b" opacity="0.15"/>
-    <text x="540" y="1650" font-family="Inter, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#78350f">
+    <text x="540" y="1650" font-family="Hind, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#78350f">
       ⚠ Mangal Dosh — {{ manglik.effective_status | title }}
     </text>
   </g>
   {% elif sade_sati and sade_sati.is_active %}
   <g>
     <rect x="60" y="1600" width="960" height="80" rx="20" fill="#f59e0b" opacity="0.15"/>
-    <text x="540" y="1650" font-family="Inter, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#78350f">
+    <text x="540" y="1650" font-family="Hind, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#78350f">
       ◐ Sade Sati Active — {{ sade_sati.phase | title }} Phase
     </text>
   </g>
@@ -153,13 +153,13 @@
 
   {# ─── FOOTER: brand ───────────────────────────────────────── #}
   <g text-anchor="middle">
-    <text x="540" y="1810" font-family="Crimson Pro, Georgia, serif" font-size="42" font-weight="600" fill="#9E2B25">
+    <text x="540" y="1810" font-family="Eczar, Georgia, serif" font-size="42" font-weight="600" fill="#2A3BB0">
       Shubh Bhagya
     </text>
-    <text x="540" y="1860" font-family="Inter, sans-serif" font-size="24" font-weight="400" fill="#78350f">
+    <text x="540" y="1860" font-family="Hind, sans-serif" font-size="24" font-weight="400" fill="#78350f">
       Get your free reading · shubhagya.com
     </text>
     {# Om glyph #}
-    <text x="540" y="1900" font-family="Noto Sans Devanagari, serif" font-size="30" fill="#a16207" opacity="0.7">ॐ</text>
+    <text x="540" y="1900" font-family="Hind, Noto Sans Devanagari, serif" font-size="30" fill="#a16207" opacity="0.7">ॐ</text>
   </g>
 </svg>

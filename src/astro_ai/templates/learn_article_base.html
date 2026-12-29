@@ -228,12 +228,9 @@
       <div class="flex items-center gap-3 mb-3">
         <svg viewBox="0 0 100 100" class="w-7 h-7 shrink-0 text-bhagya-cream/90" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="6">
-            <polygon points="50,5 95,50 50,95 5,50"/>
-            <line x1="50" y1="5" x2="50" y2="95"/>
-            <line x1="5" y1="50" x2="95" y2="50"/>
-            <polygon points="72.5,27.5 72.5,72.5 27.5,72.5 27.5,27.5"/>
+            <path d="M7 7H93V93H7zM7 7L93 93M93 7L7 93M50 7L93 50 50 93 7 50z"/>
           </g>
-          <circle cx="50" cy="50" r="7" fill="#E4913C"/>
+          <circle cx="50" cy="50" r="12" fill="#F6BE2C"/>
         </svg>
         <div class="min-w-0">
           <div class="font-marcellus text-base sm:text-lg leading-tight">See it in YOUR chart</div>
@@ -283,39 +280,24 @@
 </main>
 
 {# Shared prose styles for all article bodies. Inline so the design system
-   ships with the template, no external stylesheet to maintain.
-
-   #239 left the purple in here (prose links, the insight callout, the pull
-   quote rule) at the old ramp on purpose: the CTA banner above was still on
-   the purple utilities, so recolouring the prose alone would have left one
-   article half each palette. The banner moved in #250 and this block did
-   not, so prose links stayed astro-700 on all 76 article bodies — and the
-   four `Crimson Pro` rules kept naming a face that ea0725b had retired,
-   falling back to a generic serif with nothing to signal it. Both fixed now,
-   and the file is in verify_redesign_tokens.py's MIGRATED so neither can
-   come back quietly. The 76 article hero SVGs are #259; the six shlok
-   mantras are #260 and are deliberately untouched here. #}
+   ships with the template, no external stylesheet to maintain. Its hexes are
+   tokens, held to tailwind.config.js by scripts/verify_redesign_tokens.py. #}
 <style>
   .article-prose h2 {
-    /* Marcellus at 400, explicitly. Browsers default h2/h3 to bold, and
-       Marcellus ships ONE weight — an unset weight here is a synthesised
-       bold, which is #189's defect. Crimson Pro used to live here and was
-       retired in ea0725b, so these four rules had been falling back to a
-       generic serif on all 76 articles ever since. */
-    font-family: Marcellus, 'Noto Serif Devanagari', serif;
-    font-weight: 400;
+    font-family: Eczar, serif;
+    font-weight: 600;
     font-size: 1.6rem;
-    color: #17131A;
+    color: #151A3B;
     margin-top: 2.2rem;
     margin-bottom: 0.8rem;
     line-height: 1.25;
   }
   .article-prose h2:first-child { margin-top: 0; }
   .article-prose h3 {
-    font-family: Marcellus, 'Noto Serif Devanagari', serif;
-    font-weight: 400;
+    font-family: Eczar, serif;
+    font-weight: 600;
     font-size: 1.25rem;
-    color: #17131A;
+    color: #151A3B;
     margin-top: 1.6rem;
     margin-bottom: 0.5rem;
   }
@@ -327,14 +309,14 @@
   .article-prose ul { list-style: disc; }
   .article-prose ol { list-style: decimal; }
   .article-prose li { margin-bottom: 0.4rem; padding-left: 0.2rem; }
-  .article-prose strong { color: #17131A; font-weight: 600; }
+  .article-prose strong { color: #151A3B; font-weight: 600; }
   .article-prose a {
-    color: #9E2B25;
+    color: #2A3BB0;
     text-decoration: underline;
     text-underline-offset: 2px;
     text-decoration-thickness: 1px;
   }
-  .article-prose a:hover { color: #140F1C; }
+  .article-prose a:hover { color: #0E1440; }
   /* Custom callouts — author uses these via <div class="callout callout-tip"> */
   .article-prose .callout {
     margin: 1.5rem 0;
@@ -345,8 +327,8 @@
   .article-prose .callout p:last-child { margin-bottom: 0; }
   .article-prose .callout-tip      { background: #fef3c7; border-color: #d97706; }
   .article-prose .callout-warning  { background: #fee2e2; border-color: #dc2626; }
-  .article-prose .callout-insight  { background: #F1E7D8; border-color: #C8A44D; }
-  .article-prose .callout-classic  { background: #FAF6EF; border-color: #DED4C2; }
+  .article-prose .callout-insight  { background: #F3F5FC; border-color: #2A3BB0; }
+  .article-prose .callout-classic  { background: #FFFFFF; border-color: #AEB7DA; }
   .article-prose .callout-label {
     font-size: 0.75rem;
     font-weight: 700;
@@ -355,18 +337,16 @@
     margin-bottom: 0.35rem;
     opacity: 0.85;
   }
-  /* Pull quote — gold rule, Marcellus at 400. NOT italic: Marcellus ships
-     no italic either, so font-style would synthesise an oblique. The gold
-     rule and the size mark it as a quote without one — the same call
-     86bd2be made on dasha.html's heading. */
+  /* Pull quote — the double indigo rule. NOT italic: Eczar has no italic, so
+     font-style would synthesise an oblique. */
   .article-prose .pullquote {
     margin: 2rem 0;
     padding: 1rem 0 1rem 1.5rem;
-    border-left: 4px solid #C8A44D;
-    font-family: Marcellus, 'Noto Serif Devanagari', serif;
-    font-weight: 400;
+    border-left: 5px double #2A3BB0;
+    font-family: Eczar, serif;
+    font-weight: 600;
     font-size: 1.25rem;
-    color: #4A4238;
+    color: #37406B;
     line-height: 1.55;
   }
   /* Shlok card — cream background with Devanagari. The Sanskrit line
@@ -387,15 +367,13 @@
   }
   /* #260 — NO font-family, font-weight or line-height here, on purpose. The
      markup carries lang="sa", so base.html's [lang="sa"] rule supplies the
-     serif Devanagari (Marcellus, Noto Serif Devanagari), weight 400 and
-     line-height 1.85. This selector is (0,3,0) against that rule's (0,1,0):
-     any of those three declared here wins silently and puts the mantra back
-     in Noto Sans at a synthesised 600 (the defect #189 removed elsewhere,
-     which sat here unseen because the gate only walks [lang="sa"] nodes).
+     title face (Eczar 600) and line-height 1.85. This selector is (0,3,0)
+     against that rule's (0,1,0): any of those three declared here wins
+     silently.
      Only size, colour, spacing and the reveal belong in this rule. */
   .article-prose .shlok .sanskrit {
     font-size: 1.2rem;
-    color: #17131A;
+    color: #151A3B;
     margin-bottom: 0.5rem;
     animation: shlokReveal 900ms ease-out both;
   }
@@ -404,7 +382,7 @@
   }
   .article-prose .shlok .meaning {
     font-size: 0.9rem;
-    color: #6B6259;
+    color: #4B5378;
     font-style: italic;
   }
 </style>

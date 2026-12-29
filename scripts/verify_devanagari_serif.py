@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""Gate for #189 — Devanagari display type, and the payload shape it ships in.
+"""Gate for #189 — Devanagari type, and the payload shape it ships in.
 
 WHY THIS NEEDS A BROWSER
-The thing #189 fixes is which font the RENDERER picks. A template can list
-`"Noto Serif Devanagari"` in a font-family and still paint sans — the face may
-not have loaded, a later rule may win the cascade, or the glyph may not exist
-in that face and fall through silently. Reading the CSS proves nothing. So this
-walks CDP's CSS.getPlatformFontsForNode, which reports the faces Chromium
-ACTUALLY used to paint each node.
+The thing #189 fixes is which font the RENDERER picks. A template can list a
+family and still paint something else — the face may not have loaded, a later
+rule may win the cascade, or the glyph may not exist in that face and fall
+through silently. Reading the CSS proves nothing. So this walks CDP's
+CSS.getPlatformFontsForNode, which reports the faces Chromium ACTUALLY used to
+paint each node.
+
+THE FACES (redesign, 2026-12-29). Eczar 600 for titles and Sanskrit, Hind 400
+and 600 for reading. Both carry Latin and Devanagari. The file keeps its name
+because pr-gates and other gates call it by that name.
 
 WHAT IT ENFORCES
 
-  1. Every rendered [lang="sa"] node paints in Noto Serif Devanagari.
-  2. None of them is bold or italic. Devanagari has no italic form (a browser
-     synthesises an oblique by shearing glyphs — the original #189 defect), and
-     nothing being bold is the PRECONDITION for requesting the serif at
-     wght@400 only. Add a bold shloka and this gate fails, correctly: you must
-     then restore wght@400;700 in base.html and pay the full variable face.
-  3. Devanagari inside `font-display font-bold` paints in Noto SANS Devanagari,
-     which we load at 700. This is the regression that scoping the serif to
-     lang="sa" exists to prevent — wire the serif into the `display` family
-     instead and those headings get a SYNTHESISED bold, the same defect class
-     #189 removes. Checked directly, because it is invisible in the diff.
+  1. Every rendered [lang="sa"] node paints in Eczar.
+  2. None of them is italic: Devanagari has no italic form, and a browser
+     synthesises an oblique by shearing glyphs (the original #189 defect). None
+     asks for more than 600 either: 600 is the only weight loaded.
+  3. A Hindi title (`font-display font-bold`) paints in Eczar, and bold Hindi
+     body text paints in Hind. Checked directly, because a fallback is
+     invisible in the diff.
   4. Web-font transfer stays at or under MAX_FONT_BYTES.
 
 STATIC HALF, NEEDS NO BROWSER (#260). Checks 1-4 above only ever look at nodes
@@ -30,10 +30,6 @@ that ALREADY carry lang="sa". Six learn articles set their mantra in
 while they painted in semibold sans — invisible to it by construction. The
 static half therefore also requires that every element with class "sanskrit",
 and every Devanagari text run inside class "shlok", sits under lang="sa".
-
-The gate was bite-tested against commit 4904f3b (the first shape of the #189
-fix, serif wired into `display` at wght@400;700): check 3 fails and the payload
-check fails at 345,052 B. It is not vacuous.
 
 USAGE
     uv run astro-ai &                     # gate needs the dev server
@@ -60,23 +56,21 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 BASE_HTML = REPO_ROOT / "src/astro_ai/templates/base.html"
 TEMPLATES = REPO_ROOT / "src/astro_ai/templates"
 
-# The Hindi UI needs a Devanagari SANS at every weight the templates use bold
-# at. This is the static half of the gate and it is the half that survives a
-# browser it cannot launch or a font host it cannot reach.
+# What the font <link> must request, family by family. This is the static half of
+# the gate and it is the half that survives a browser it cannot launch or a font
+# host it cannot reach.
 #
-# Why it exists (#235). A redesign handoff proposed replacing the type stack
-# with Marcellus + Manrope + Tiro Devanagari Sanskrit. Neither Marcellus nor
-# Manrope ships a Devanagari subset, and Tiro is a 400-only Sanskrit serif —
-# so the whole Hindi UI would have lost its face and every bold Hindi heading
-# would have fallen through to a system font. That is #189 returning.
-#
-# The browser probe below catches it too, and more strongly, because it reads
-# what actually painted. But it needs a running server, a working Chromium and
-# network access to fonts.gstatic. This check needs a file.
-REQUIRED_DEVANAGARI_SANS = "Noto Sans Devanagari"
-REQUIRED_SANS_WEIGHTS = (400, 500, 600, 700)
+# Why it exists (#235). A redesign handoff once proposed faces that ship no
+# Devanagari subset, so the whole Hindi UI would have fallen through to a system
+# font with nothing failing. Hind at 400 and 600 covers every weight the
+# templates ask for: CSS font matching gives 500 the 400 face and 700 the 600
+# face, both real drawings, and a bold is synthesised only when the best face
+# available is lighter than 600.
+REQUIRED_FACES = {"Hind": (400, 600), "Eczar": (600,)}
+BODY_FACE, TITLE_FACE = "Hind", "Eczar"
 
-# Measured 2026-08-09 at 390x844 signed out: 268,820 B over 4 files.
+# Set 2026-08-09 against 268,820 B over 4 files. The two families of 2026-12-29
+# come to about 157,000 B on a page that uses both scripts.
 # Headroom for subset drift, not for adding a family — adding one should make
 # you re-read the payload table in base.html and decide deliberately.
 MAX_FONT_BYTES = 285_000
@@ -89,7 +83,7 @@ VIEWPORTS = (390, 1280)
 
 
 def check_font_link_statically() -> list[str]:
-    """Assert base.html still requests a Devanagari sans at 400-700.
+    """Assert base.html still requests REQUIRED_FACES at their weights.
 
     Runs with no browser, no server and no network, so it is the one part of
     this gate that cannot be skipped into silence. Returns failure strings.
@@ -103,30 +97,28 @@ def check_font_link_statically() -> list[str]:
 
     families: dict[str, set[int]] = {}
     for link in links:
-        # family=Noto+Sans+Devanagari:wght@400;500;600;700
+        # family=Hind:wght@400;600
         for spec in re.findall(r"family=([^&]+)", link):
             name, _, axis = spec.partition(":")
             name = name.replace("+", " ")
             weights = {int(w) for w in re.findall(r"\d{3}", axis)} or {400}
             families.setdefault(name, set()).update(weights)
 
-    have = families.get(REQUIRED_DEVANAGARI_SANS)
-    if have is None:
-        fails.append(
-            f"the font <link> no longer requests {REQUIRED_DEVANAGARI_SANS!r}. "
-            f"Requested families: {sorted(families) or 'none'}. The Hindi UI "
-            "renders at html[lang=hi]{font-size:108%} across 43 templates; "
-            "without a Devanagari sans every bold Hindi heading falls back to "
-            "a system font (#189, #235)."
-        )
-    else:
-        missing = sorted(w for w in REQUIRED_SANS_WEIGHTS if w not in have)
+    for face, weights in REQUIRED_FACES.items():
+        have = families.get(face)
+        if have is None:
+            fails.append(
+                f"the font <link> no longer requests {face!r}. Requested families: "
+                f"{sorted(families) or 'none'}. Every Hindi page is set in it, so "
+                "its Devanagari falls back to a system font (#189, #235)."
+            )
+            continue
+        missing = sorted(w for w in weights if w not in have)
         if missing:
             fails.append(
-                f"{REQUIRED_DEVANAGARI_SANS} is requested at {sorted(have)} but "
-                f"the templates need {list(REQUIRED_SANS_WEIGHTS)} — missing "
-                f"{missing}. A weight that is not loaded is synthesised by the "
-                "browser, which is what #189 looked like."
+                f"{face} is requested at {sorted(have)} but the templates need "
+                f"{list(weights)} — missing {missing}. A weight that is not loaded "
+                "is synthesised by the browser, which is what #189 looked like."
             )
 
     fails.extend(check_hardcoded_faces_are_loaded(set(families)))
@@ -365,16 +357,15 @@ async def run(url: str, widths: tuple[int, ...]) -> int:
                         print(f"    skip  not rendered at this width :: {label}")
                         continue
 
-                    if not any("Noto Serif Devanagari" in f for f in used):
-                        failures.append(f"lang=sa painted in {used}, not the serif :: {label}")
+                    if not any(TITLE_FACE in f for f in used):
+                        failures.append(f"lang=sa painted in {used}, not {TITLE_FACE} :: {label}")
                     else:
-                        print(f"    ok    serif  w={cs.get('font-weight')} :: {used}")
+                        print(f"    ok    {TITLE_FACE}  w={cs.get('font-weight')} :: {used}")
 
-                    if cs.get("font-weight") and int(cs["font-weight"]) >= 600:
+                    if cs.get("font-weight") and int(cs["font-weight"]) > 600:
                         failures.append(
-                            f"lang=sa is BOLD (w={cs['font-weight']}) but the serif is "
-                            f"requested at wght@400 only — this is a synthesised bold. "
-                            f"Restore wght@400;700 in base.html :: {label}"
+                            f"lang=sa asks for w={cs['font-weight']} but {TITLE_FACE} is "
+                            f"requested at 600 only :: {label}"
                         )
                     if cs.get("font-style") != "normal":
                         failures.append(
@@ -385,41 +376,35 @@ async def run(url: str, widths: tuple[int, ...]) -> int:
                 # ── 3 ────────────────────────────────────────────────────
                 await page.evaluate(
                     """async () => {
-                        const el = document.createElement('div');
-                        el.id = '__bold_deva_probe';
-                        el.className = 'font-display font-bold';
-                        el.textContent = 'शुभ भाग्य';
-                        el.style.cssText = 'position:fixed;top:0;left:0;z-index:99999;'
-                                         + 'font-size:32px;background:#fff';
-                        document.body.appendChild(el);
+                        for (const [id, cls] of [['__title_probe', 'font-display font-bold'],
+                                                 ['__body_probe', 'font-sans font-bold']]) {
+                            const el = document.createElement('div');
+                            el.id = id;
+                            el.className = cls;
+                            el.textContent = 'शुभ भाग्य';
+                            el.style.cssText = 'position:fixed;top:0;left:0;z-index:99999;'
+                                             + 'font-size:32px;background:#fff';
+                            document.body.appendChild(el);
+                        }
                         await document.fonts.ready;
                         await new Promise(r =>
                             requestAnimationFrame(() => requestAnimationFrame(r)));
                     }"""
                 )
-                for nid in (
-                    await cdp.send(
-                        "DOM.querySelectorAll",
-                        {"nodeId": root, "selector": "#__bold_deva_probe"},
-                    )
-                )["nodeIds"]:
+                for probe, face in (("__title_probe", TITLE_FACE), ("__body_probe", BODY_FACE)):
+                    nid = (await cdp.send(
+                        "DOM.querySelector", {"nodeId": root, "selector": f"#{probe}"},
+                    ))["nodeId"]
                     used = [
                         f["familyName"]
                         for f in (
                             await cdp.send("CSS.getPlatformFontsForNode", {"nodeId": nid})
                         )["fonts"]
                     ]
-                    if any("Noto Serif Devanagari" in f for f in used):
-                        failures.append(
-                            f"bold Devanagari painted in the SERIF {used}; only its 400 "
-                            f"is loaded, so that is a synthesised bold"
-                        )
-                    elif not any("Noto Sans Devanagari" in f for f in used):
-                        failures.append(
-                            f"bold Devanagari painted in {used}, expected Noto Sans Devanagari"
-                        )
+                    if not any(face in f for f in used):
+                        failures.append(f"bold Hindi ({probe}) painted in {used}, expected {face}")
                     else:
-                        print(f"    ok    bold Devanagari stays sans :: {used}")
+                        print(f"    ok    {probe} :: {used}")
 
                 # ── 4 ────────────────────────────────────────────────────
                 total = sum(font_bytes.values())
@@ -467,8 +452,8 @@ async def run(url: str, widths: tuple[int, ...]) -> int:
         for f in all_failures:
             print(f"  - {f}")
         return 1
-    print("PASS — serif on every rendered shloka, none bold or obliqued,")
-    print("       bold Devanagari stays sans, payload within budget")
+    print("PASS — every rendered shloka and Hindi title in the title face, none")
+    print("       obliqued, bold body text in the body face, payload within budget")
     return 0
 
 
@@ -485,16 +470,16 @@ def main() -> int:
 
     # Static check first, and its failure is final. It needs no browser and no
     # network, so it is the part that still runs when the rest cannot — and a
-    # missing Devanagari sans is a defect whether or not a browser was
+    # missing face is a defect whether or not a browser was
     # available to watch it happen.
-    print("Static check — the font <link> requests a Devanagari sans\n")
+    print("Static check — the font <link> requests the site's faces\n")
     static_failures = check_font_link_statically()
     static_failures += check_sanskrit_carries_lang()
     for f in static_failures:
         print(f"  FAIL {f}")
     if not static_failures:
-        print(f"  ok   {REQUIRED_DEVANAGARI_SANS} requested at "
-              f"{list(REQUIRED_SANS_WEIGHTS)}")
+        for face, weights in REQUIRED_FACES.items():
+            print(f"  ok   {face} requested at {list(weights)}")
         print('  ok   every .sanskrit element and every Devanagari run in .shlok '
               'is under lang="sa"')
     print()

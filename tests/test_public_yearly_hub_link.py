@@ -82,7 +82,7 @@ def test_no_chart_nav_and_footer_link_the_english_hub_in_december_2026(monkeypat
     r = _client(False).get("/panchang")
     assert r.status_code == 200
     hrefs = _hrefs(r.text)
-    assert hrefs[HUB_EN] == 2, hrefs[HUB_EN]  # nav + footer; /panchang has no other hub link
+    assert hrefs[HUB_EN] == 3, hrefs[HUB_EN]  # the header's list under Today + its Menu + footer; /panchang has no other hub link
     assert hrefs[GATED] == 0
     assert "Horoscope 2027" in r.text
 
@@ -92,7 +92,7 @@ def test_no_chart_hindi_nav_and_footer_link_the_hindi_hub(monkeypatch):
     r = _client(False).get("/hi/rashifal")
     assert r.status_code == 200
     hrefs = _hrefs(r.text)
-    assert hrefs[HUB_HI] == 3, hrefs[HUB_HI]  # the grid's own link + nav + footer
+    assert hrefs[HUB_HI] == 4, hrefs[HUB_HI]  # the grid's own link + the header twice + footer
     assert hrefs[HUB_EN] == 0 and hrefs[GATED] == 0
     assert "राशिफल 2027" in r.text
 
@@ -100,7 +100,7 @@ def test_no_chart_hindi_nav_and_footer_link_the_hindi_hub(monkeypatch):
 def test_the_hub_year_holds_through_2027(monkeypatch):
     _on(monkeypatch, 2027, 6, 1)
     hrefs = _hrefs(_client(False).get("/panchang").text)
-    assert hrefs[HUB_EN] == 2 and hrefs[GATED] == 0
+    assert hrefs[HUB_EN] == 3 and hrefs[GATED] == 0
 
 
 @pytest.mark.parametrize("today", [(2027, 12, 1), (2030, 3, 1)])
@@ -116,8 +116,8 @@ def test_a_visitor_with_a_chart_keeps_the_personal_yearly_link(monkeypatch):
     _on(monkeypatch, 2026, 12, 19)
     hrefs = _hrefs(_client(True).get("/panchang").text)
     assert hrefs["/yearly"] == 2
-    # the Rashifal menu lists the year for everyone; the yearly links stay the personal ones
-    assert hrefs[HUB_EN] == 1 and hrefs[GATED] == 0
+    # the header lists the year for everyone, under Today and in the Menu; the yearly links stay the personal ones
+    assert hrefs[HUB_EN] == 2 and hrefs[GATED] == 0
 
 
 def test_no_chart_homepage_yearly_card_links_the_english_hub_in_december_2026(monkeypatch):
@@ -133,10 +133,10 @@ def test_no_chart_homepage_yearly_card_links_the_english_hub_in_december_2026(mo
     r = _client(False).get("/")
     assert r.status_code == 200
     hrefs = _hrefs(r.text)
-    # the card + nav + footer, plus the campaign's own "see all" link, present because the homepage
+    # the card + the header twice + footer, plus the campaign's own "see all" link, present because the homepage
     # clock is pinned to 2026-12-19 by `_home_clock` (the "upcoming" row gives way to the campaign),
     # plus the campaign line across the top of the page on laptops
-    assert hrefs[HUB_EN] == 5, hrefs[HUB_EN]
+    assert hrefs[HUB_EN] == 6, hrefs[HUB_EN]
     assert hrefs[GATED] == 0, hrefs[GATED]
     assert "Horoscope 2027 &rarr;" in r.text  # the card's own title (the nav/footer text has no arrow)
     assert "through 2027 for each of the 12 Moon signs" in r.text
@@ -160,8 +160,8 @@ def test_chart_holder_homepage_keeps_the_personal_yearly_card(monkeypatch):
     r = _client(True).get("/")
     hrefs = _hrefs(r.text)
     assert hrefs["/yearly"] == 3, hrefs["/yearly"]  # the card + nav + footer
-    # the Rashifal menu, the campaign's "see all" link and its line across the top, pinned present
-    assert hrefs[HUB_EN] == 3
+    # the header twice, the campaign's "see all" link and its line across the top, pinned present
+    assert hrefs[HUB_EN] == 4
     assert hrefs[GATED] == 0
     assert "Horoscope 2026 &rarr;" in r.text  # the card's own title
     assert "Horoscope 2027" not in r.text

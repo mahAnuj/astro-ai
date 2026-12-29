@@ -51,15 +51,15 @@ OUT.mkdir(parents=True, exist_ok=True)
 W, H = 1200, 630
 
 # bhagya palette — tailwind.config.js `theme.extend.colors.bhagya`.
-CREAM = (250, 246, 239)     # #FAF6EF  bhagya-cream, the card ground
-NIGHT = (20, 15, 28)        # #140F1C  bhagya-night, left band + mark tile
-INK = (23, 19, 26)          # #17131A  bhagya-ink, the title
-MUTED = (107, 98, 89)       # #6B6259  bhagya-muted, tagline + proof
-GOLD = (200, 164, 77)       # #C8A44D  bhagya-gold — ORNAMENT ONLY: 2.20:1 on
-                            # cream, so it is the rule and the bindu, never text
-SINDOOR = (158, 43, 37)     # #9E2B25  bhagya-sindoor, the URL
+CREAM = (255, 255, 255)     # #FFFFFF  bhagya-cream, the card ground
+NIGHT = (14, 20, 64)        # #0E1440  bhagya-night, left band + mark tile
+INK = (21, 26, 59)          # #151A3B  bhagya-ink, the title
+MUTED = (75, 83, 120)       # #4B5378  bhagya-muted, tagline + proof
+TURMERIC = (246, 190, 44)   # #F6BE2C  bhagya-saffron — a fill only: the rule
+                            # and the Sun in the mark, never text on white
+INDIGO = (42, 59, 176)      # #2A3BB0  bhagya-sindoor, the URL
 
-# The card is drawn on cream rather than night: a light card stands out in
+# The card is drawn on white rather than night: a light card stands out in
 # both light and dark chat threads, and dark cards disappear against WhatsApp's
 # dark mode.
 TITLE = "Shubh Bhagya"
@@ -74,7 +74,11 @@ def load_font(size: int, *, bold: bool = False) -> ImageFont.FreeTypeFont:
     """First font that exists wins. Pillow's built-in bitmap font is unusable
     at this size, so a real face is required — but which faces exist differs
     between a Mac laptop and a CI container, hence the chain."""
+    # The site's own faces first (Eczar and Hind, Google Fonts, OFL), for a
+    # machine that has them installed.
+    own = Path.home() / ".fonts"
     candidates = [
+        str(own / ("Eczar-SemiBold.ttf" if bold else "Hind-Regular.ttf")),
         "/System/Library/Fonts/Supplemental/Arial Bold.ttf" if bold
         else "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/System/Library/Fonts/Helvetica.ttc",
@@ -101,17 +105,17 @@ def main() -> None:
     d.rectangle([(0, 0), (18, H)], fill=NIGHT)
 
     # The same mark as the favicon, pasted with its own alpha.
-    mark = draw_kundli(148, bg=NIGHT, fg=CREAM, accent=GOLD).convert("RGBA")
+    mark = draw_kundli(148, bg=NIGHT, fg=CREAM, accent=TURMERIC).convert("RGBA")
     img.paste(mark, (84, 92), mark)
 
     d.text((266, 108), TITLE, font=load_font(72, bold=True), fill=INK)
-    d.text((266, 196), TAGLINE, font=load_font(38), fill=MUTED)
+    d.text((266, 208), TAGLINE, font=load_font(38), fill=MUTED)
 
-    # Gold rule — the bindu colour, tying the card to the mark.
-    d.rectangle([(84, 372), (200, 380)], fill=GOLD)
+    # Turmeric rule — the Sun's colour, tying the card to the mark.
+    d.rectangle([(84, 372), (200, 380)], fill=TURMERIC)
 
     d.text((84, 424), PROOF, font=load_font(30), fill=MUTED)
-    d.text((84, 520), "shubhagya.com", font=load_font(30, bold=True), fill=SINDOOR)
+    d.text((84, 520), "shubhagya.com", font=load_font(30, bold=True), fill=INDIGO)
 
     path = OUT / "default.png"
     # tEXt chunks: what the render was built FROM, readable without OCR.
