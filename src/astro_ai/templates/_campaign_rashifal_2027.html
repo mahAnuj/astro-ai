@@ -19,18 +19,18 @@
 </style>
 <section class="campaign-2027 border border-bhagya-gold/30 bg-bhagya-cream/[.04] p-4 sm:p-6 space-y-3" aria-labelledby="campaign-2027-heading">
   <div>
-    <h2 id="campaign-2027-heading" class="font-marcellus text-2xl text-bhagya-cream leading-tight">{{ t(lang, 'home_campaign_heading') }}</h2>
-    <p class="mt-1 text-sm sm:text-base text-bhagya-cream/[.72] leading-relaxed">{{ t(lang, 'home_campaign_line') }}</p>
+    <h2 id="campaign-2027-heading" class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-cream leading-tight">{{ t(lang, 'home_campaign_heading') }}</h2>
+    <p class="mt-1 text-[17px] text-bhagya-cream/[.72] leading-relaxed">{{ t(lang, 'home_campaign_line') }}</p>
   </div>
   <div class="campaign-signs gap-px bg-bhagya-gold/25 border border-bhagya-gold/30">
     {%- for slug, glyph in [('aries', '♈︎'), ('taurus', '♉︎'), ('gemini', '♊︎'), ('cancer', '♋︎'), ('leo', '♌︎'), ('virgo', '♍︎'),
                             ('libra', '♎︎'), ('scorpio', '♏︎'), ('sagittarius', '♐︎'), ('capricorn', '♑︎'), ('aquarius', '♒︎'), ('pisces', '♓︎')] %}
     <a href="{{ _year }}#{{ slug }}" hx-boost="false" data-cta="rashifal-2027"
-       class="flex flex-col items-center justify-center gap-1 bg-bhagya-night px-1 py-2.5 text-center text-xs text-bhagya-cream hover:text-bhagya-saffron transition-colors">
+       class="flex flex-col items-center justify-center gap-1 bg-bhagya-night px-1 py-2.5 text-center text-base text-bhagya-cream hover:text-bhagya-saffron transition-colors">
       <span class="text-xl leading-none text-bhagya-saffron" aria-hidden="true">{{ glyph }}</span>
       <span>{{ t(lang, 'rashi_name_' ~ slug) }}</span>
     </a>
     {%- endfor %}
   </div>
-  <p class="text-sm"><a href="{{ _year }}" data-cta="rashifal-2027" class="text-bhagya-gold hover:text-bhagya-saffron underline underline-offset-2">{{ t(lang, 'home_campaign_all') }}</a></p>
+  <p class="text-[17px]"><a href="{{ _year }}" data-cta="rashifal-2027" class="text-bhagya-gold hover:text-bhagya-saffron underline underline-offset-2">{{ t(lang, 'home_campaign_all') }}</a></p>
 </section>

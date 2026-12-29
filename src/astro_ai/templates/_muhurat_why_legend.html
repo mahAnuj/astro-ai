@@ -9,13 +9,13 @@
      'site_convention': ['site convention', 'bg-bhagya-cream-2 text-bhagya-ink-soft'],
      'contested': ['traditions differ', 'bg-amber-100 text-amber-800']} %}
 <details class="mt-4 rounded border border-bhagya-line bg-bhagya-cream-2 p-3">
-  <summary class="cursor-pointer text-sm font-semibold text-bhagya-ink-soft hover:text-bhagya-sindoor">What these labels mean</summary>
-  <div class="mt-3 text-xs text-bhagya-muted space-y-2">
+  <summary class="cursor-pointer text-[17px] font-semibold text-bhagya-ink hover:text-bhagya-sindoor">What these labels mean</summary>
+  <div class="mt-3 text-base text-bhagya-muted space-y-2">
     {% if legend.noon %}<p>{{ legend.noon }}</p>{% endif %}
     <ul class="space-y-2">
       {% for e in legend.entries %}
       <li>
-        <span class="font-semibold text-bhagya-ink-soft">{{ e.label }}</span>
+        <span class="font-semibold text-bhagya-ink">{{ e.label }}</span>
         <span class="inline-block px-1.5 py-0.5 rounded {{ why_tags[e.status][1] }}">{{ why_tags[e.status][0] }}</span>
         <div>{{ e.sentence }}</div>
       </li>

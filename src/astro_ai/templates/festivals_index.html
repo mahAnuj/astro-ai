@@ -34,11 +34,10 @@
 {%- endif -%}
 {% endmacro %}
 
-<main id="main-content" class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+<main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-10 sm:py-12 space-y-10 sm:space-y-14">
 
-  <header class="text-center space-y-2">
-    <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-sindoor">Festival Calendar</div>
-    <h1 class="font-marcellus text-3xl sm:text-4xl md:text-5xl text-bhagya-ink">
+  <header class="space-y-2 max-w-4xl">
+    <h1 class="font-marcellus text-[32px] sm:text-[48px] leading-[1.12] text-bhagya-ink">
       Upcoming Hindu Festivals
     </h1>
     {# Claim only what the registry actually holds: a fixed, hand-verified set
@@ -60,7 +59,7 @@
        header read "The 0 festivals in our verified calendar". #}
     {% set n = festival_count | default(festivals | length) %}
     {% if n %}
-    <p class="text-bhagya-muted">
+    <p class="text-[17px] sm:text-[18px] leading-relaxed text-bhagya-ink">
       The <strong>{{ n }}</strong> festival{{ 's' if n != 1 }} in our
       verified calendar between
       <strong>{{ window_start_pretty }}</strong> and <strong>{{ window_end_pretty }}</strong>
@@ -68,7 +67,7 @@
       it, what it means, and how it is observed.
     </p>
     {% else %}
-    <p class="text-bhagya-muted">
+    <p class="text-[17px] sm:text-[18px] leading-relaxed text-bhagya-ink">
       Hindu festival dates, the tithi rule behind each one, what they mean, and how they are
       observed &mdash; on one page.
     </p>
@@ -79,7 +78,7 @@
        paragraphs of methodology standing between the reader and the date they
        came for. The full block is rendered at the foot of the page and this
        links down to it. #}
-    <p class="text-xs text-bhagya-muted">
+    <p class="text-base text-bhagya-muted">
       Dates:
       <a href="{{ source_url }}" rel="noopener" class="underline underline-offset-2 hover:text-bhagya-ink">{{ source_name }}</a>
       <span class="text-bhagya-border">&middot;</span> New Delhi, IST
@@ -89,185 +88,19 @@
     </p>
   </header>
 
-  {# MONTH-GRID CALENDAR — the at-a-glance view above the cards.
-     Every festival name here is server-rendered text, not a JS tooltip
-     payload: this page exists to rank, and the calendar must be as
-     crawlable as the card list. Each marked day is a real <a> to the
-     matching card's #slug below, so tap, click and keyboard Enter all
-     do the same thing and none of the information is hover-only. #}
-  {% if festivals and calendar_months %}
-  <section class="space-y-4" aria-labelledby="calendar-heading">
-    <div class="space-y-1">
-      <h2 id="calendar-heading" class="font-marcellus text-2xl text-bhagya-ink">Calendar view</h2>
-      {# The sentence describing bold-solid vs light-dotted days went with #132:
-         the legend directly below names all four marks, and the distinction is
-         self-evident the moment a grid is on screen. What stayed is the one
-         thing the legend cannot say — that the names under each month are
-         links. #}
-      <p class="text-sm text-bhagya-muted">
-        Every marked day is named in the list under its month &mdash; pick either to jump
-        straight to the full entry below.
-      </p>
-      {# Legend. The marks are decodable here without hovering, tapping or
-         focusing anything, which is the point: the grid is the at-a-glance
-         view and it has to be readable at a glance. #}
-      <ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-bhagya-muted">
-        <li class="flex items-center gap-1.5">
-          <span class="block h-2 w-2 rounded-full bg-bhagya-night" aria-hidden="true"></span>Named festival
-        </li>
-        <li class="flex items-center gap-1.5">
-          <span class="block h-1.5 w-1.5 rounded-full border border-bhagya-muted-2 bg-transparent" aria-hidden="true"></span>Purnima (full moon)
-        </li>
-        <li class="flex items-center gap-1.5">
-          <span class="block h-1.5 w-1.5 rounded-full bg-bhagya-muted-2" aria-hidden="true"></span>Amavasya (new moon)
-        </li>
-        <li class="flex items-center gap-1.5">
-          <span class="block h-1.5 w-0.5 rounded-sm bg-bhagya-muted-2" aria-hidden="true"></span>Ekadashi
-        </li>
-      </ul>
-    </div>
-
-    <div class="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {% for m in calendar_months %}
-      <section class="bg-white border border-bhagya-line p-3 sm:p-4"
-               aria-labelledby="cal-{{ m.year }}-{{ '%02d' % m.month }}">
-
-        <h3 id="cal-{{ m.year }}-{{ '%02d' % m.month }}"
-            class="font-marcellus text-lg text-bhagya-ink text-center mb-2">{{ m.label }}</h3>
-
-        {# Purely decorative: every day cell already carries its own full
-           date in the aria-label, so a screen reader gains nothing from
-           seven ambiguous single letters. #}
-        <div class="grid grid-cols-7 text-center text-xs font-semibold uppercase tracking-wider text-bhagya-border"
-             aria-hidden="true">
-          {% for wd in ['S', 'M', 'T', 'W', 'T', 'F', 'S'] %}<div class="pb-1">{{ wd }}</div>{% endfor %}
-        </div>
-
-        {# role="group" rather than a half-implemented role="grid": the day
-           numbers are a visual index, and the authoritative, fully-labelled
-           version of this month is the list rendered directly beneath it. #}
-        <div class="grid grid-cols-7 gap-px text-center text-sm tabular-nums"
-             role="group" aria-label="{{ m.label }} — days">
-          {% for week in m.weeks %}
-            {% for cell in week %}
-              {% if not cell %}
-              <div aria-hidden="true"></div>
-
-              {% elif cell.festivals %}
-              {# A festival day. `festivals` is a list because two festivals
-                 can share one date — every entry is rendered (one dot each,
-                 every name in the label and tooltip); only the href has to
-                 pick one, and it picks the first. Both names stay reachable
-                 via the per-month list below. #}
-              {% set c = namespace(major=false) %}
-              {% for fx in cell.festivals %}{% if (fx.tier | default("major", true)) != "recurring" %}{% set c.major = true %}{% endif %}{% endfor %}
-              {#- Class list is written with `{%-` trim markers rather than as free
-                 multi-line text: this attribute is emitted once per marked day and
-                 the source indentation between class tokens was shipping ~150 bytes
-                 of nothing per cell. Each conditional branch carries its own leading
-                 space so the tokens still separate. (#144 page weight.)
-
-                 Named festival: filled, bold, thick solid underline. Recurring lunar
-                 day: no fill, normal weight, thin dotted underline — so ~80 Ekadashis
-                 a year cannot visually bury ~20 real festivals. -#}
-              <a href="#{{ cell.festivals[0].slug }}"
-                 title="{{ cell.festivals | map(attribute='name_en') | join(' · ') }}"
-                 aria-label="{{ cell.festivals | map(attribute='name_en') | join(', ') }}, {{ cell.day }} {{ m.label }}{% if cell.is_today %} (today){% endif %} — see details"
-                 class="group relative flex min-h-[2.75rem] flex-col items-center justify-center rounded-md underline underline-offset-2 hover:bg-bhagya-cream-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-bhagya-sindoor
-                        {%- if c.major %} font-bold text-bhagya-ink bg-bhagya-cream-2 decoration-2 decoration-bhagya-sindoor{% else %} font-normal text-bhagya-ink-soft decoration-dotted decoration-bhagya-muted{% endif %}
-                        {%- if cell.is_today %} ring-2 ring-emerald-600{% elif c.major %} ring-1 ring-bhagya-saffron{% endif %}
-                        {%- if cell.is_past %} opacity-50{% endif %}">
-                <span>{{ cell.day }}</span>
-                {# Shape cue, not colour alone (WCAG 1.4.1) — one mark per
-                   entry, so a day that is both a festival and a Purnima shows
-                   both marks and loses neither, and the four mark shapes stay
-                   distinguishable in greyscale. Single row, max ~3 marks at
-                   ~8px each: it cannot widen a 44px cell. #}
-                <span class="mt-0.5 flex items-center gap-0.5" aria-hidden="true">
-                  {% for fx in cell.festivals %}{{ day_mark(fx) }}{% endfor %}
-                </span>
-                {# Supplementary only. The names are also always-visible in the
-                   list below, so nothing here is hover-gated. Revealed on
-                   keyboard focus as well as hover; column-aware alignment keeps
-                   the bubble inside the month card so it can never push the
-                   375px layout sideways. #}
-                <span class="pointer-events-none absolute bottom-full z-20 mb-1 hidden w-max max-w-[9rem] rounded-md bg-bhagya-night px-2 py-1 text-xs font-normal normal-case leading-snug text-bhagya-cream group-hover:block group-focus:block
-                             {%- if loop.index0 <= 1 %} left-0{% elif loop.index0 >= 5 %} right-0{% else %} left-1/2 -translate-x-1/2{% endif %}">
-                  {{ cell.festivals | map(attribute='name_en') | join(' · ') }}
-                </span>
-              </a>
-
-              {% elif cell.is_today %}
-              <div class="flex min-h-[2.75rem] items-center justify-center rounded-md font-bold text-emerald-800 ring-2 ring-emerald-600">
-                <span class="sr-only">Today, </span>{{ cell.day }}
-              </div>
-
-              {% else %}
-              <div class="flex min-h-[2.75rem] items-center justify-center {% if cell.is_past %}text-bhagya-border{% else %}text-bhagya-muted-2{% endif %}">
-                {{ cell.day }}
-              </div>
-              {% endif %}
-            {% endfor %}
-          {% endfor %}
-        </div>
-
-        {# The month's festivals spelled out. This is what makes the grid
-           work on a touch screen, where there is no hover to reveal a
-           name, and it is the copy Google actually reads.
-
-           A month can legitimately hold no named festival — December 2026
-           holds none — and the block is still drawn, because "nothing this
-           month" is an answer people come here for. `major` is tracked
-           separately from `any` so the note under such a month can say what
-           is true of it: the recurring lunar days are usually still there,
-           and the copy must not read "nothing" over a grid with marks on it. #}
-        {% set ns = namespace(any=false, major=false) %}
-        {% for week in m.weeks %}{% for cell in week %}{% if cell %}{% for f in cell.festivals %}{% set ns.any = true %}{% if (f.tier | default("major", true)) != "recurring" %}{% set ns.major = true %}{% endif %}{% endfor %}{% endif %}{% endfor %}{% endfor %}
-        {% if not ns.any %}
-        <p class="mt-3 border-t border-bhagya-line-2 pt-3 text-xs text-bhagya-muted-2">
-          No festival or lunar observance falls in this month.
-        </p>
-        {% else %}
-        {% if not ns.major %}
-        <p class="mt-3 border-t border-bhagya-line-2 pt-3 text-xs text-bhagya-muted-2">
-          No named festival this month &mdash; the recurring lunar days are listed below.
-        </p>
-        {% endif %}
-        <ul class="{% if ns.major %}mt-3 border-t border-bhagya-line-2 pt-3{% else %}mt-1{% endif %} space-y-1 text-xs">
-          {% for week in m.weeks %}{% for cell in week %}{% if cell %}{% for f in cell.festivals %}
-          <li>
-            <a href="#{{ f.slug }}" class="flex gap-2 rounded hover:bg-bhagya-cream-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-bhagya-sindoor {% if cell.is_past %}opacity-60{% endif %}">
-              <span class="w-5 shrink-0 text-right font-semibold tabular-nums text-bhagya-muted-2">{{ cell.day }}</span>
-              {# Same mark as the grid cell, so the legend decodes this list
-                 too and the two views can never disagree about what a day is. #}
-              <span class="mt-1 shrink-0" aria-hidden="true">{{ day_mark(f) }}</span>
-              <span class="underline underline-offset-2 {% if (f.tier | default('major', true)) != 'recurring' %}text-bhagya-sindoor{% else %}text-bhagya-muted decoration-dotted{% endif %}">{{ f.name_en }}{% if f.name_hi %}
-                <span lang="hi" class="font-normal text-bhagya-muted-2">{{ f.name_hi }}</span>{% endif %}</span>
-            </a>
-          </li>
-          {% endfor %}{% endif %}{% endfor %}{% endfor %}
-        </ul>
-        {% endif %}
-
-      </section>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
   {# Named festivals only — see the BUG-3 note in the header. `festivals` also
      holds the computed lunar observances, which get their own section below and
      must not keep this one (or its "The next six months" heading) alive over an
      empty festival list. #}
   {% if n %}
-  <section class="space-y-3">
-    <h2 class="font-marcellus text-2xl text-bhagya-ink">The next six months</h2>
+  <section class="border-b border-bhagya-line">
+    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-4">The next six months</h2>
 
     {# The registry has Hindi names and notes but no Hindi significance or
        observance copy, so those two sections stay English on ?lang=hi. Stated,
        not silently mixed. #}
     {% if lang == "hi" %}
-    <p class="text-sm text-bhagya-muted" lang="hi">
+    <p class="text-[17px] text-bhagya-muted" lang="hi">
       नाम, तिथि और परिचय हिन्दी में हैं। &ldquo;Significance&rdquo; और &ldquo;How it is
       observed&rdquo; अभी केवल अंग्रेज़ी में उपलब्ध हैं।
     </p>
@@ -298,7 +131,7 @@
       details.festival-card:target > *:not(summary) { display: block; }
       details.festival-card:target::details-content { content-visibility: visible; }
       /* Landing mark: which card did that calendar day just send me to? */
-      details.festival-card:target { box-shadow: 0 0 0 2px #b45309; }
+      details.festival-card:target { box-shadow: 0 0 0 2px #F6BE2C; }
       /* Same gap the reckoning block's scroll-mt-4 leaves, set once here
          rather than as a utility repeated on all 24 cards. */
       details.festival-card { scroll-margin-top: 1rem; }
@@ -306,7 +139,7 @@
          straight at #purnima-2026-12-23 and friends) but had no scroll offset and
          no landing mark. Same treatment, same reason. */
       li.recurring-row { scroll-margin-top: 1rem; }
-      li.recurring-row:target { box-shadow: inset 0 0 0 2px #b45309; }
+      li.recurring-row:target { box-shadow: inset 0 0 0 2px #F6BE2C; }
     </style>
 
     {# Named festivals get the full card, exactly as before — but collapsed, so
@@ -323,7 +156,7 @@
        either way. #}
     {% for f in festivals %}{% if (f.tier | default("major", true)) != "recurring" %}
     <details id="{{ f.slug }}"
-             class="festival-card group bg-white border {% if f.is_today %}border-bhagya-saffron{% else %}border-bhagya-line{% endif %}"
+             class="festival-card group bg-white border-t {% if f.is_today %}border-bhagya-saffron{% else %}border-bhagya-line{% endif %}"
              {% if f.is_today %}open{% endif %}>
 
       {# summary holds phrasing content plus ONE heading-content element, so the
@@ -338,41 +171,41 @@
       {# No list-none / ::-webkit-details-marker utilities here: base.html already
          strips the native marker from every summary site-wide, and repeating
          those two classes 24 times on one page is ~1&nbsp;KB of nothing. #}
-      <summary class="flex cursor-pointer items-start gap-2.5 px-5 py-4 sm:px-6 hover:bg-bhagya-cream-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-bhagya-sindoor">
+      <summary class="flex cursor-pointer items-start gap-2.5 py-4 sm:px-2 hover:bg-bhagya-cream-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-bhagya-sindoor">
         {# Text triangle rather than the repo's usual inline SVG chevron: this
            marker is emitted 24 times on one page and the SVG costs ~6&nbsp;KB of
            the byte budget #144 fought for. Same affordance, ~1/6th the weight. #}
-        <span class="mt-1.5 shrink-0 select-none text-xs text-bhagya-border transition-transform group-open:rotate-90" aria-hidden="true">&#9656;</span>
+        <span class="mt-1.5 shrink-0 select-none text-base text-bhagya-sindoor transition-transform group-open:rotate-90" aria-hidden="true">&#9656;</span>
         <hgroup class="min-w-0 flex-1">
-          <h3 class="font-marcellus text-xl text-bhagya-ink">
+          <h3 class="font-marcellus text-[23px] sm:text-[26px] leading-tight text-bhagya-ink">
             {{ f.name_en }}{% if f.name_hi %}
-            <span lang="hi" class="font-normal text-base text-bhagya-muted">{{ f.name_hi }}</span>{% endif %}
+            <span lang="hi" class="font-normal text-[18px] text-bhagya-muted">{{ f.name_hi }}</span>{% endif %}
           </h3>
-          <p class="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-bhagya-ink-soft">
+          <p class="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[17px] text-bhagya-ink">
             <span>
               <time datetime="{{ f.date_iso }}" class="font-semibold">{{ f.pretty_date }}</time>
-              <span class="text-bhagya-muted-2">&middot;</span> {{ f.weekday }}
+              <span class="text-bhagya-muted">&middot;</span> {{ f.weekday }}
             </span>
             {% if f.is_today %}
-            <span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">Today</span>
+            <span class="inline-block px-2 py-0.5 rounded text-base font-semibold bg-emerald-100 text-emerald-800">Today</span>
             {% elif f.days_away == 1 %}
-            <span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800">Tomorrow</span>
+            <span class="inline-block px-2 py-0.5 rounded text-base font-semibold bg-amber-100 text-amber-800">Tomorrow</span>
             {% else %}
-            <span class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-bhagya-cream-2 text-bhagya-ink-soft">in {{ f.days_away }} days</span>
+            <span class="inline-block px-2 py-0.5 rounded text-base font-semibold bg-bhagya-cream-2 text-bhagya-ink">in {{ f.days_away }} days</span>
             {% endif %}
           </p>
         </hgroup>
       </summary>
 
-      <div class="space-y-3 border-t border-bhagya-line-2 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+      <div class="space-y-3 pb-7 pl-6 sm:pl-9 max-w-4xl">
 
         {% if f.rule or f.observance_window %}
-        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <div class="border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] leading-relaxed text-bhagya-muted flex flex-wrap items-center gap-x-2 gap-y-1">
           {% if f.rule %}
-          <span class="text-xs text-bhagya-muted">{{ f.rule }}</span>
+          <span class="text-base text-bhagya-muted">{{ f.rule }}</span>
           {% endif %}
           {% if f.observance_window %}
-          <span class="text-xs text-bhagya-muted" title="How the almanac picks this civil day. Not a puja time.">&middot; almanac reckoning: {{ f.observance_window }}</span>
+          <span class="text-base text-bhagya-muted" title="How the almanac picks this civil day. Not a puja time.">&middot; almanac reckoning: {{ f.observance_window }}</span>
           {% endif %}
         </div>
         {% endif %}
@@ -381,27 +214,27 @@
            registry has note_hi for every festival, it was just never reaching
            this page (QA BUG-2). #}
         {% if f.note %}
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed font-semibold" {% if lang == "hi" %}lang="hi"{% endif %}>{{ f.note }}</p>
+        <p class="text-[17px] text-bhagya-ink leading-relaxed font-semibold" {% if lang == "hi" %}lang="hi"{% endif %}>{{ f.note }}</p>
         {% endif %}
 
         {% if f.significance %}
         <div>
-          <div class="text-xs uppercase font-semibold text-bhagya-muted tracking-wider mb-1">Significance</div>
-          <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">{{ f.significance }}</p>
+          <div class="text-[17px] font-semibold text-bhagya-ink mb-1">Significance</div>
+          <p class="text-[17px] text-bhagya-ink leading-relaxed">{{ f.significance }}</p>
         </div>
         {% endif %}
 
         {% if f.observance %}
         <div>
-          <div class="text-xs uppercase font-semibold text-bhagya-muted tracking-wider mb-1">How it is observed</div>
-          <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">{{ f.observance }}</p>
+          <div class="text-[17px] font-semibold text-bhagya-ink mb-1">How it is observed</div>
+          <p class="text-[17px] text-bhagya-ink leading-relaxed">{{ f.observance }}</p>
         </div>
         {% endif %}
 
         {# Only festivals that already have a /learn article get a link.
            No article → render nothing at all, never a dead or stub link. #}
         {% if f.learn_url %}
-        <p class="text-sm">
+        <p class="text-[17px]">
           <a href="{{ f.learn_url }}" class="text-bhagya-sindoor font-semibold underline underline-offset-2 hover:text-bhagya-ink">
             Read the full guide{% if f.learn_title %}: {{ f.learn_title }}{% endif %} &rarr;
           </a>
@@ -419,14 +252,180 @@
      window rolls past the last verified year, happens while the computed lunar
      observances below are still there (QA BUG-3). #}
   <section>
-    <div class="bg-white border border-bhagya-line p-5 sm:p-6 space-y-3">
-      <h2 class="font-marcellus text-2xl text-bhagya-ink">No festivals in this window</h2>
-      <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+    <div class="border-t border-bhagya-line pt-6 space-y-3">
+      <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">No festivals in this window</h2>
+      <p class="text-[17px] text-bhagya-ink leading-relaxed">
         We don't have festival dates listed for the next six months yet. Our verified
         calendar currently runs through {{ verified_through }}. In the meantime, check
         today's tithi and muhurta on the <a href="/panchang" class="text-bhagya-sindoor underline underline-offset-2 hover:text-bhagya-ink">daily Panchang</a>,
         or read the festival guides in our <a href="/learn/" class="text-bhagya-sindoor underline underline-offset-2 hover:text-bhagya-ink">Learning Hub</a>.
       </p>
+    </div>
+  </section>
+  {% endif %}
+
+  {# MONTH-GRID CALENDAR — the at-a-glance view under the list of festivals.
+     Every festival name here is server-rendered text, not a JS tooltip
+     payload: this page exists to rank, and the calendar must be as
+     crawlable as the card list. Each marked day is a real <a> to the
+     matching card's #slug above, so tap, click and keyboard Enter all
+     do the same thing and none of the information is hover-only. #}
+  {% if festivals and calendar_months %}
+  <section class="space-y-4" aria-labelledby="calendar-heading">
+    <div class="space-y-1">
+      <h2 id="calendar-heading" class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">Calendar view</h2>
+      {# The sentence describing bold-solid vs light-dotted days went with #132:
+         the legend directly below names all four marks, and the distinction is
+         self-evident the moment a grid is on screen. What stayed is the one
+         thing the legend cannot say — that the names under each month are
+         links. #}
+      <p class="text-[17px] text-bhagya-muted">
+        Every marked day is named in the list under its month &mdash; pick either to jump
+        straight to its full entry.
+      </p>
+      {# Legend. The marks are decodable here without hovering, tapping or
+         focusing anything, which is the point: the grid is the at-a-glance
+         view and it has to be readable at a glance. #}
+      <ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-bhagya-muted">
+        <li class="flex items-center gap-1.5">
+          <span class="block h-2 w-2 rounded-full bg-bhagya-night" aria-hidden="true"></span>Named festival
+        </li>
+        <li class="flex items-center gap-1.5">
+          <span class="block h-1.5 w-1.5 rounded-full border border-bhagya-muted-2 bg-transparent" aria-hidden="true"></span>Purnima (full moon)
+        </li>
+        <li class="flex items-center gap-1.5">
+          <span class="block h-1.5 w-1.5 rounded-full bg-bhagya-muted-2" aria-hidden="true"></span>Amavasya (new moon)
+        </li>
+        <li class="flex items-center gap-1.5">
+          <span class="block h-1.5 w-0.5 rounded-sm bg-bhagya-muted-2" aria-hidden="true"></span>Ekadashi
+        </li>
+      </ul>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for m in calendar_months %}
+      <section class="bg-white border border-bhagya-line p-3 sm:p-4"
+               aria-labelledby="cal-{{ m.year }}-{{ '%02d' % m.month }}">
+
+        <h3 id="cal-{{ m.year }}-{{ '%02d' % m.month }}"
+            class="font-marcellus text-[23px] leading-tight text-bhagya-ink text-center mb-2">{{ m.label }}</h3>
+
+        {# Purely decorative: every day cell already carries its own full
+           date in the aria-label, so a screen reader gains nothing from
+           seven ambiguous single letters. #}
+        <div class="grid grid-cols-7 text-center text-base font-semibold text-bhagya-muted"
+             aria-hidden="true">
+          {% for wd in ['S', 'M', 'T', 'W', 'T', 'F', 'S'] %}<div class="pb-1">{{ wd }}</div>{% endfor %}
+        </div>
+
+        {# role="group" rather than a half-implemented role="grid": the day
+           numbers are a visual index, and the authoritative, fully-labelled
+           version of this month is the list rendered directly beneath it. #}
+        <div class="grid grid-cols-7 gap-px text-center text-[17px] tabular-nums"
+             role="group" aria-label="{{ m.label }} — days">
+          {% for week in m.weeks %}
+            {% for cell in week %}
+              {% if not cell %}
+              <div aria-hidden="true"></div>
+
+              {% elif cell.festivals %}
+              {# A festival day. `festivals` is a list because two festivals
+                 can share one date — every entry is rendered (one dot each,
+                 every name in the label and tooltip); only the href has to
+                 pick one, and it picks the first. Both names stay reachable
+                 via the per-month list below. #}
+              {% set c = namespace(major=false) %}
+              {% for fx in cell.festivals %}{% if (fx.tier | default("major", true)) != "recurring" %}{% set c.major = true %}{% endif %}{% endfor %}
+              {#- Class list is written with `{%-` trim markers rather than as free
+                 multi-line text: this attribute is emitted once per marked day and
+                 the source indentation between class tokens was shipping ~150 bytes
+                 of nothing per cell. Each conditional branch carries its own leading
+                 space so the tokens still separate. (#144 page weight.)
+
+                 Named festival: filled, bold, thick solid underline. Recurring lunar
+                 day: no fill, normal weight, thin dotted underline — so ~80 Ekadashis
+                 a year cannot visually bury ~20 real festivals. -#}
+              <a href="#{{ cell.festivals[0].slug }}"
+                 title="{{ cell.festivals | map(attribute='name_en') | join(' · ') }}"
+                 aria-label="{{ cell.festivals | map(attribute='name_en') | join(', ') }}, {{ cell.day }} {{ m.label }}{% if cell.is_today %} (today){% endif %} — see details"
+                 class="group relative flex min-h-[2.75rem] flex-col items-center justify-center rounded underline underline-offset-2 hover:bg-bhagya-cream-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-bhagya-sindoor
+                        {%- if c.major %} font-bold text-bhagya-ink bg-bhagya-cream-2 decoration-2 decoration-bhagya-sindoor{% else %} font-normal text-bhagya-ink decoration-dotted decoration-bhagya-muted{% endif %}
+                        {%- if cell.is_today %} ring-2 ring-emerald-600{% elif c.major %} ring-1 ring-bhagya-saffron{% endif %}
+                        {%- if cell.is_past %} opacity-50{% endif %}">
+                <span>{{ cell.day }}</span>
+                {# Shape cue, not colour alone (WCAG 1.4.1) — one mark per
+                   entry, so a day that is both a festival and a Purnima shows
+                   both marks and loses neither, and the four mark shapes stay
+                   distinguishable in greyscale. Single row, max ~3 marks at
+                   ~8px each: it cannot widen a 44px cell. #}
+                <span class="mt-0.5 flex items-center gap-0.5" aria-hidden="true">
+                  {% for fx in cell.festivals %}{{ day_mark(fx) }}{% endfor %}
+                </span>
+                {# Supplementary only. The names are also always-visible in the
+                   list below, so nothing here is hover-gated. Revealed on
+                   keyboard focus as well as hover; column-aware alignment keeps
+                   the bubble inside the month card so it can never push the
+                   375px layout sideways. #}
+                <span class="pointer-events-none absolute bottom-full z-20 mb-1 hidden w-max max-w-[9rem] rounded bg-bhagya-night px-2 py-1 text-base font-normal normal-case leading-snug text-bhagya-cream group-hover:block group-focus:block
+                             {%- if loop.index0 <= 1 %} left-0{% elif loop.index0 >= 5 %} right-0{% else %} left-1/2 -translate-x-1/2{% endif %}">
+                  {{ cell.festivals | map(attribute='name_en') | join(' · ') }}
+                </span>
+              </a>
+
+              {% elif cell.is_today %}
+              <div class="flex min-h-[2.75rem] items-center justify-center rounded font-bold text-emerald-800 ring-2 ring-emerald-600">
+                <span class="sr-only">Today, </span>{{ cell.day }}
+              </div>
+
+              {% else %}
+              <div class="flex min-h-[2.75rem] items-center justify-center {% if cell.is_past %}text-bhagya-border{% else %}text-bhagya-muted{% endif %}">
+                {{ cell.day }}
+              </div>
+              {% endif %}
+            {% endfor %}
+          {% endfor %}
+        </div>
+
+        {# The month's festivals spelled out. This is what makes the grid
+           work on a touch screen, where there is no hover to reveal a
+           name, and it is the copy Google actually reads.
+
+           A month can legitimately hold no named festival — December 2026
+           holds none — and the block is still drawn, because "nothing this
+           month" is an answer people come here for. `major` is tracked
+           separately from `any` so the note under such a month can say what
+           is true of it: the recurring lunar days are usually still there,
+           and the copy must not read "nothing" over a grid with marks on it. #}
+        {% set ns = namespace(any=false, major=false) %}
+        {% for week in m.weeks %}{% for cell in week %}{% if cell %}{% for f in cell.festivals %}{% set ns.any = true %}{% if (f.tier | default("major", true)) != "recurring" %}{% set ns.major = true %}{% endif %}{% endfor %}{% endif %}{% endfor %}{% endfor %}
+        {% if not ns.any %}
+        <p class="mt-3 border-t border-bhagya-line-2 pt-3 text-base text-bhagya-muted">
+          No festival or lunar observance falls in this month.
+        </p>
+        {% else %}
+        {% if not ns.major %}
+        <p class="mt-3 border-t border-bhagya-line-2 pt-3 text-base text-bhagya-muted">
+          No named festival this month &mdash; the recurring lunar days are listed below.
+        </p>
+        {% endif %}
+        <ul class="{% if ns.major %}mt-3 border-t border-bhagya-line-2 pt-3{% else %}mt-1{% endif %} space-y-1 text-base">
+          {% for week in m.weeks %}{% for cell in week %}{% if cell %}{% for f in cell.festivals %}
+          <li>
+            <a href="#{{ f.slug }}" class="flex gap-2 rounded hover:bg-bhagya-cream-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-bhagya-sindoor {% if cell.is_past %}opacity-60{% endif %}">
+              <span class="w-5 shrink-0 text-right font-semibold tabular-nums text-bhagya-muted">{{ cell.day }}</span>
+              {# Same mark as the grid cell, so the legend decodes this list
+                 too and the two views can never disagree about what a day is. #}
+              <span class="mt-1 shrink-0" aria-hidden="true">{{ day_mark(f) }}</span>
+              <span class="underline underline-offset-2 {% if (f.tier | default('major', true)) != 'recurring' %}text-bhagya-sindoor{% else %}text-bhagya-muted decoration-dotted{% endif %}">{{ f.name_en }}{% if f.name_hi %}
+                <span lang="hi" class="font-normal text-bhagya-muted">{{ f.name_hi }}</span>{% endif %}</span>
+            </a>
+          </li>
+          {% endfor %}{% endif %}{% endfor %}{% endfor %}
+        </ul>
+        {% endif %}
+
+      </section>
+      {% endfor %}
     </div>
   </section>
   {% endif %}
@@ -443,8 +442,8 @@
   {% if rec.any %}
   <section class="space-y-4" aria-labelledby="recurring-heading">
     <div class="space-y-1">
-      <h2 id="recurring-heading" class="font-marcellus text-2xl text-bhagya-ink">Purnima, Amavasya and Ekadashi</h2>
-      <p class="text-sm text-bhagya-muted">
+      <h2 id="recurring-heading" class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">Purnima, Amavasya and Ekadashi</h2>
+      <p class="text-[17px] text-bhagya-muted">
         The recurring lunar observances in the same window. They fall every fortnight, so they
         are listed rather than written up one by one.
       </p>
@@ -457,10 +456,10 @@
       {% set seen = namespace(rules=[]) %}
       {% for f in festivals %}{% if (f.tier | default("major", true)) == "recurring" and f.rule and f.rule not in seen.rules %}{% set seen.rules = seen.rules + [f.rule] %}{% endif %}{% endfor %}
       {% if seen.rules %}
-      <p class="text-xs text-bhagya-muted">{% for r in seen.rules %}{% if not loop.first %} <span class="text-bhagya-border">&middot;</span> {% endif %}{{ r }}{% endfor %}</p>
+      <p class="text-base text-bhagya-muted">{% for r in seen.rules %}{% if not loop.first %} <span class="text-bhagya-border">&middot;</span> {% endif %}{{ r }}{% endfor %}</p>
       {% endif %}
     </div>
-    <ul class="bg-white border border-bhagya-line divide-y divide-bhagya-line-2">
+    <ul class="border-y border-bhagya-line divide-y divide-bhagya-line-2">
       {% for f in festivals %}{% if (f.tier | default("major", true)) == "recurring" %}
       {# Row title is the rule's own subject ("Krishna Ekadashi") rather than the
          bare name_en ("Ekadashi") when the two differ, so the one piece of
@@ -469,12 +468,12 @@
          the rule has no em dash the whole head would be long, hence the guard. #}
       {% set head = (f.rule | default("", true)).split("—")[0] | trim %}
       {% set title = head if (head and head != f.name_en and head | length <= 28) else f.name_en %}
-      <li id="{{ f.slug }}" class="recurring-row flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-4 py-2 sm:px-5">
-        <span class="font-semibold text-sm text-bhagya-sindoor">{{ title }}{% if f.name_hi %}
+      <li id="{{ f.slug }}" class="recurring-row flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-3 sm:px-2">
+        <span class="font-semibold text-[17px] text-bhagya-ink">{{ title }}{% if f.name_hi %}
           <span lang="hi" class="font-normal text-bhagya-muted">{{ f.name_hi }}</span>{% endif %}</span>
-        <span class="text-sm text-bhagya-ink-soft">
+        <span class="text-[17px] text-bhagya-ink">
           <time datetime="{{ f.date_iso }}">{{ f.pretty_date }}</time>
-          <span class="text-bhagya-muted-2">&middot;</span> {{ f.weekday }}
+          <span class="text-bhagya-muted">&middot;</span> {{ f.weekday }}
         </span>
       </li>
       {% endif %}{% endfor %}
@@ -490,25 +489,25 @@
 
   {# CROSS-LINKS #}
   <section>
-    <h2 class="font-marcellus text-2xl text-bhagya-ink mb-4">Related</h2>
-    <div class="grid sm:grid-cols-2 gap-3">
-      <a href="/panchang" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Today's Panchang →</div>
-        <div class="text-xs text-bhagya-muted mt-1">Tithi, nakshatra, yoga, karana, sunrise/sunset, Rahu Kaal and Choghadiya for your city.</div>
+    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-4">Related</h2>
+    <div class="grid sm:grid-cols-2 gap-x-10 border-b border-bhagya-line">
+      <a href="/panchang" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Today's Panchang →</div>
+        <div class="text-base text-bhagya-muted mt-1">Tithi, nakshatra, yoga, karana, sunrise/sunset, Rahu Kaal and Choghadiya for your city.</div>
       </a>
-      <a href="/learn/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Learning Hub →</div>
-        <div class="text-xs text-bhagya-muted mt-1">In-depth guides on festivals, muhurat, doshas, and how classical Vedic astrology works.</div>
+      <a href="/learn/" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Learning Hub →</div>
+        <div class="text-base text-bhagya-muted mt-1">In-depth guides on festivals, muhurat, doshas, and how classical Vedic astrology works.</div>
       </a>
       {% for g in related_guides %}
-      <a href="{{ g.url }}" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">{{ g.title }} →</div>
-        <div class="text-xs text-bhagya-muted mt-1">{{ g.blurb }}</div>
+      <a href="{{ g.url }}" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">{{ g.title }} →</div>
+        <div class="text-base text-bhagya-muted mt-1">{{ g.blurb }}</div>
       </a>
       {% endfor %}
-      <a href="/learn/vivah-muhurat-2027/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Vivah Muhurat 2027 guide →</div>
-        <div class="text-xs text-bhagya-muted mt-1">The rules behind wedding dates, and where each comes from</div>
+      <a href="/learn/vivah-muhurat-2027/" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Vivah Muhurat 2027 guide →</div>
+        <div class="text-base text-bhagya-muted mt-1">The rules behind wedding dates, and where each comes from</div>
       </a>
     </div>
   </section>

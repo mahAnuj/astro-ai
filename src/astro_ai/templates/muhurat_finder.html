@@ -19,50 +19,51 @@
 {% include "_tool_seo.html" %}
 {% include "_nav.html" %}
 
-<main id="main-content" class="{% if candidates %}max-w-5xl{% else %}max-w-4xl{% endif %} mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+<main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-10 sm:py-10 space-y-4 sm:space-y-8">
 
-  <header class="text-center">
-    <h1 class="font-marcellus text-3xl sm:text-4xl md:text-5xl text-bhagya-ink mb-3">Muhurat Finder</h1>
-    <p class="text-base sm:text-lg text-bhagya-muted max-w-xl mx-auto leading-relaxed">
-      Personalised auspicious dates from tithi, nakshatra, weekday, Panchak and karaka-planet combustion, plus widely followed conventions such as Chaturmas that this page labels as its own. 5 event types. Abujha dates are flagged, after the usual checks. Free, no sign-up.
+  {# Below sm the line under the title is read out but not painted, so the form and its button stay on the first phone screen
+     (owner, 2026-12-29: "Make sure form remains above the fold"; scripts/verify_form_fold.py). #}
+  <header>
+    <h1 class="font-marcellus text-[26px] sm:text-[44px] leading-tight text-bhagya-ink">Muhurat Finder</h1>
+    <p class="sr-only sm:not-sr-only text-[18px] text-bhagya-muted max-w-4xl leading-relaxed">
+      Auspicious dates for five kinds of event, from tithi, nakshatra, weekday, Panchak and karaka-planet combustion, plus widely followed conventions such as Chaturmas that this page labels as its own. Abujha dates are flagged, after the usual checks. Free, no sign-up.
     </p>
   </header>
 
-  <section class="bg-white border border-bhagya-line p-6 sm:p-8">
+  <section class="border-t border-bhagya-line pt-4 sm:pt-6">
     {% if error %}
-    <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-md text-sm text-red-800">{{ error }}</div>
+    <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded text-[17px] text-red-800">{{ error }}</div>
     {# #1070: the failure half of muhurat_searched. `error_kind` is the route's fixed word, re-checked here; params are exactly {tool, kind}; never the error text (it echoes the exception, which can carry the city or a partner's place), the city or the date. A city that fails to geocode lands in `compute`, there is no `geocode` kind here. Counts error RENDERS: a reload re-fires it. #}
     {% from "_analytics_event.html" import analytics_event %}
     {% set _k = error_kind if error_kind in ['validation', 'compute'] else 'validation' %}
     {{ analytics_event('tool_error', {'tool': 'muhurat', 'kind': _k}) }}
     {% endif %}
     <form method="post" action="/muhurat" data-tool="muhurat" class="space-y-4">
-      <div>
-        <label for="event_type" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Event type</label>
-        <select name="event_type" id="event_type" class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-3 sm:gap-4">
+      <div class="col-span-2 sm:col-span-1">
+        <label for="event_type" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Event type</label>
+        <select name="event_type" id="event_type" class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
           {% for et_key, et_label in event_types %}
           <option value="{{ et_key }}" {% if selected_event == et_key %}selected{% endif %}>{{ et_label }}</option>
           {% endfor %}
         </select>
       </div>
-      <div>
-        <label for="city" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Ceremony city</label>
+      <div class="col-span-2 sm:col-span-1">
+        <label for="city" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Ceremony city</label>
         <input type="text" name="city" maxlength="120" id="city" required autocomplete="address-level2"
                placeholder="e.g. Delhi, India"
                value="{{ prefill_city if prefill_city else '' }}"
-               class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-        <p class="text-xs text-bhagya-muted mt-1">Used for local Panchang timing (sunrise, tithi).</p>
+               class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </div>
-      <div class="grid sm:grid-cols-2 gap-4">
         <div>
-          <label for="start_date" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Search from date</label>
+          <label for="start_date" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">From date</label>
           <input type="date" name="start_date" id="start_date" required
                  value="{{ prefill_start if prefill_start else '' }}"
-                 class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
         </div>
         <div>
-          <label for="days" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Range (days)</label>
-          <select name="days" id="days" class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+          <label for="days" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">For how long</label>
+          <select name="days" id="days" class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
             {#- #1339: the select shows the days that were searched. `prefill_days` is absent on the bare form
                 (default 60); a value outside 1..365 falls back to 60 (the route clamps a result's days to 365
                 before it reaches here, so this guards only the error re-renders). A value that is not one of
@@ -76,14 +77,17 @@
           </select>
         </div>
       </div>
+      <button type="submit" class="w-full bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-[18px] font-semibold min-h-[52px] py-3 rounded transition-colors">
+        Find auspicious dates →
+      </button>
       {% if has_saved_chart %}
       <div class="rounded bg-bhagya-cream-2 border border-bhagya-line p-3">
         <label class="flex items-start gap-3 cursor-pointer">
           <input type="checkbox" name="use_personal" value="1" {% if use_personal %}checked{% endif %}
-                 class="mt-1 h-4 w-4 text-bhagya-sindoor border-bhagya-border rounded focus:ring-bhagya-saffron">
-          <span class="text-sm text-bhagya-ink-soft">
+                 class="mt-0.5 h-6 w-6 flex-none text-bhagya-sindoor border-bhagya-border rounded focus:ring-bhagya-saffron">
+          <span class="text-[17px] text-bhagya-ink">
             <span class="font-semibold text-bhagya-sindoor">Match with my chart</span>
-            <span class="block text-xs text-bhagya-muted mt-0.5">Adds Tara Bala + Chandra Bala per day + soft cautions from Sade Sati or Rahu/Ketu Dasha. Classical rating stays universal — this is an extra column, not an override.</span>
+            <span class="block text-base text-bhagya-muted mt-0.5">Adds Tara Bala + Chandra Bala per day + soft cautions from Sade Sati or Rahu/Ketu Dasha. Classical rating stays universal — this is an extra column, not an override.</span>
           </span>
         </label>
       </div>
@@ -91,69 +95,77 @@
 
       {# Couple mode — Vivah only. Optional bride + groom charts for the
          real-astrologer-grade wedding-date verdict. #}
-      <details class="rounded bg-white border-2 border-bhagya-line p-3" {% if prefill_bride_dob or prefill_groom_dob %}open{% endif %} id="couple-fieldset">
-        <summary class="cursor-pointer text-sm font-semibold text-bhagya-sindoor">
+      <details class="rounded bg-white border border-bhagya-line p-3 sm:p-4" {% if prefill_bride_dob or prefill_groom_dob %}open{% endif %} id="couple-fieldset">
+        <summary class="cursor-pointer text-[17px] font-semibold text-bhagya-sindoor">
           Match for both bride & groom charts (Vivah only — recommended)
-          <span class="block text-xs text-bhagya-muted font-normal mt-0.5">Real astrologers ALWAYS use both charts for wedding dates. Adds per-partner Tara/Chandra Bala + Manglik + Sade Sati flags per candidate.</span>
+          <span class="block text-base text-bhagya-muted font-normal mt-0.5">Real astrologers ALWAYS use both charts for wedding dates. Adds per-partner Tara/Chandra Bala + Manglik + Sade Sati flags per candidate.</span>
         </summary>
-        <div class="mt-3 grid sm:grid-cols-2 gap-4">
+        <div class="mt-3 grid sm:grid-cols-2 gap-6">
           <div class="space-y-2">
-            <div class="text-xs uppercase font-semibold text-bhagya-sindoor tracking-wider">Bride</div>
-            <input type="text" name="bride_name" maxlength="80" placeholder="Bride's name (optional)"
+            <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink">Bride</div>
+            <label for="bride_name" class="block text-base text-bhagya-ink">Name (optional)</label>
+            <input type="text" id="bride_name" name="bride_name" maxlength="80"
                    value="{{ prefill_bride_name or '' }}"
-                   class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <input type="date" name="bride_dob" placeholder="Birth date"
+                   class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+            <label for="bride_dob" class="block text-base text-bhagya-ink">Birth date</label>
+            <input type="date" id="bride_dob" name="bride_dob"
                    value="{{ prefill_bride_dob or '' }}"
-                   class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <input type="time" name="bride_time" step="60" placeholder="Birth time (24h)"
+                   class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+            <label for="bride_time" class="block text-base text-bhagya-ink">Birth time</label>
+            <input type="time" id="bride_time" name="bride_time" step="60"
                    value="{{ prefill_bride_time or '' }}"
-                   class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <input type="text" name="bride_place" maxlength="120" placeholder="Birth city (e.g. Mumbai, India)"
+                   class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+            <label for="bride_place" class="block text-base text-bhagya-ink">Birth city</label>
+            <input type="text" id="bride_place" name="bride_place" maxlength="120" placeholder="Birth city (e.g. Mumbai, India)"
                    value="{{ prefill_bride_place or '' }}"
-                   class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                   class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
           </div>
           <div class="space-y-2">
-            <div class="text-xs uppercase font-semibold text-bhagya-sindoor tracking-wider">Groom</div>
-            <input type="text" name="groom_name" maxlength="80" placeholder="Groom's name (optional)"
+            <div class="font-marcellus text-[23px] leading-tight text-bhagya-ink">Groom</div>
+            <label for="groom_name" class="block text-base text-bhagya-ink">Name (optional)</label>
+            <input type="text" id="groom_name" name="groom_name" maxlength="80"
                    value="{{ prefill_groom_name or '' }}"
-                   class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <input type="date" name="groom_dob"
+                   class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+            <label for="groom_dob" class="block text-base text-bhagya-ink">Birth date</label>
+            <input type="date" id="groom_dob" name="groom_dob"
                    value="{{ prefill_groom_dob or '' }}"
-                   class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <input type="time" name="groom_time" step="60"
+                   class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+            <label for="groom_time" class="block text-base text-bhagya-ink">Birth time</label>
+            <input type="time" id="groom_time" name="groom_time" step="60"
                    value="{{ prefill_groom_time or '' }}"
-                   class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <input type="text" name="groom_place" maxlength="120" placeholder="Birth city"
+                   class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+            <label for="groom_place" class="block text-base text-bhagya-ink">Birth city</label>
+            <input type="text" id="groom_place" name="groom_place" maxlength="120" placeholder="Birth city"
                    value="{{ prefill_groom_place or '' }}"
-                   class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                   class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
           </div>
         </div>
-        <p class="text-xs text-bhagya-muted mt-2 italic">Both partners' full birth details required (date + time + place) for couple mode to activate. Leave empty to use single-chart mode.</p>
+        <p class="text-base text-bhagya-muted mt-2">Both partners' full birth details required (date + time + place) for couple mode to activate. Leave empty to use single-chart mode.</p>
       </details>
 
       {# Namkaran only — child's birth details to derive first-letter suggestions. #}
       {% if selected_event == 'namkaran' or prefill_child_dob %}
-      <details class="rounded bg-white border-2 border-bhagya-line p-3" {% if prefill_child_dob %}open{% endif %}>
-        <summary class="cursor-pointer text-sm font-semibold text-bhagya-sindoor">
+      <details class="rounded bg-white border border-bhagya-line p-3 sm:p-4" {% if prefill_child_dob %}open{% endif %}>
+        <summary class="cursor-pointer text-[17px] font-semibold text-bhagya-sindoor">
           Child's birth details → suggest first letters (Namkaran only)
-          <span class="block text-xs text-bhagya-muted font-normal mt-0.5">Classical Namkaran uses the child's Moon-nakshatra-pada at birth to pick auspicious first syllables (108-letter table).</span>
+          <span class="block text-base text-bhagya-muted font-normal mt-0.5">Classical Namkaran uses the child's Moon-nakshatra-pada at birth to pick auspicious first syllables (108-letter table).</span>
         </summary>
         <div class="mt-3 space-y-2">
-          <input type="date" name="child_dob" placeholder="Child's birth date"
+          <label for="child_dob" class="block text-base text-bhagya-ink">Birth date</label>
+          <input type="date" id="child_dob" name="child_dob"
                  value="{{ prefill_child_dob or '' }}"
-                 class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-          <input type="time" name="child_time" step="60" placeholder="Birth time (24h)"
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+          <label for="child_time" class="block text-base text-bhagya-ink">Birth time</label>
+          <input type="time" id="child_time" name="child_time" step="60"
                  value="{{ prefill_child_time or '' }}"
-                 class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-          <input type="text" name="child_place" maxlength="120" placeholder="Birth city"
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+          <label for="child_place" class="block text-base text-bhagya-ink">Birth city</label>
+          <input type="text" id="child_place" name="child_place" maxlength="120" placeholder="Birth city"
                  value="{{ prefill_child_place or '' }}"
-                 class="w-full border border-bhagya-border rounded-md px-3 py-2 text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
         </div>
       </details>
       {% endif %}
-      <button type="submit" class="w-full bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-base font-semibold py-3 rounded transition-colors">
-        Find auspicious dates →
-      </button>
     </form>
   </section>
 
@@ -209,15 +221,15 @@
       }
     }
   </style>
-  <section class="bg-white border border-bhagya-line p-5 sm:p-6">
+  <section class="border-t border-bhagya-line pt-6">
     <div class="flex items-start justify-between gap-3 flex-wrap mb-2">
-      <h2 class="font-marcellus text-xl text-bhagya-ink">{{ event_label or 'Muhurat' }} candidates for {{ city }}</h2>
-      {% if share_url %}<a href="{{ share_url }}" class="text-xs text-bhagya-muted underline">Share these dates</a>{% endif %}
+      <h2 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink">{{ event_label or 'Muhurat' }} candidates for {{ city }}</h2>
+      {% if share_url %}<a href="{{ share_url }}" class="text-base text-bhagya-muted underline">Share these dates</a>{% endif %}
       {% with pdf_filename_hint = ((event_label or 'Muhurat') + ' - ' + (city or 'Search')) %}
         {% include "_pdf_download_button.html" %}
       {% endwith %}
     </div>
-    <p class="text-sm text-bhagya-muted mb-4">
+    <p class="text-[17px] text-bhagya-muted mb-4">
       <span class="font-semibold text-bhagya-sindoor">{{ auspicious_candidates | length }} auspicious {{ 'date' if auspicious_candidates | length == 1 else 'dates' }}</span> found in {{ candidates | length }}-day search from {{ start_date }}
       · {{ avoid_candidates | length }} restricted (see below){% if caution_candidates %}
       · {{ caution_candidates | length }} use with caution{% endif %}
@@ -228,7 +240,7 @@
         date it is for. Shown only when the route resolved a zone; empty sunrise = polar date (#228). -#}
     {% if search_tz and listed_candidates %}
     {% set anchor = listed_candidates[0] %}
-    <p class="text-xs text-bhagya-muted mb-4">
+    <p class="text-base text-bhagya-muted mb-4">
       Times are local to {{ city }} ({{ search_tz }}).
       {% if anchor.sunrise %}Sunrise on the first listed date, {{ anchor.d.strftime('%b %d, %Y') }}: {{ anchor.sunrise }}.{% else %}First listed date, {{ anchor.d.strftime('%b %d, %Y') }}: no ordinary sunrise on this date at this latitude.{% endif %}
     </p>
@@ -242,47 +254,47 @@
     {% set tp = top_pick %}
     {% set tp_ties = top_pick_ties | default(0) %}
     <div id="top-pick" class="mb-4 p-4 bg-bhagya-cream-2 border border-bhagya-line rounded">
-      <h3 class="text-xs font-semibold uppercase tracking-wider text-bhagya-sindoor mb-1">Top pick</h3>
-      <p class="font-marcellus text-2xl text-bhagya-ink mb-2">{{ tp.weekday }}, {{ tp.d.strftime('%b %d, %Y') }}</p>
+      <h3 class="text-base font-semibold text-bhagya-sindoor mb-1">Top pick</h3>
+      <p class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-2">{{ tp.weekday }}, {{ tp.d.strftime('%b %d, %Y') }}</p>
       <div class="flex flex-wrap items-center gap-2 mb-2">
-        <span class="inline-block px-2 py-0.5 text-xs font-semibold rounded {{ colors.get(tp.rating, 'bg-bhagya-cream-2 text-bhagya-ink-soft') }} capitalize">{{ tp.rating }}</span>
-        {% if tp.boosters %}<span class="inline-block px-1.5 py-0.5 text-xs rounded bg-emerald-100 text-emerald-800" title="{{ ' + '.join(tp.boosters) }}">★ boost</span>{% endif %}
-        <span class="text-sm text-bhagya-ink-soft">{{ tp.tithi_paksha }} {{ tp.tithi }} · {{ tp.nakshatra }}</span>
+        <span class="inline-block px-2 py-0.5 text-base font-semibold rounded {{ colors.get(tp.rating, 'bg-bhagya-cream-2 text-bhagya-ink') }} capitalize">{{ tp.rating }}</span>
+        {% if tp.boosters %}<span class="inline-block px-1.5 py-0.5 text-base rounded bg-emerald-100 text-emerald-800" title="{{ ' + '.join(tp.boosters) }}">★ boost</span>{% endif %}
+        <span class="text-[17px] text-bhagya-ink">{{ tp.tithi_paksha }} {{ tp.tithi }} · {{ tp.nakshatra }}</span>
       </div>
-      <p class="text-sm text-bhagya-ink-soft mb-2">{{ tp.reason[:1] | upper }}{{ tp.reason[1:] }}.</p>
+      <p class="text-[17px] text-bhagya-ink mb-2">{{ tp.reason[:1] | upper }}{{ tp.reason[1:] }}.</p>
       {% if tp_ties > 0 %}
-      <p class="text-sm text-bhagya-ink-soft mb-2">Tied on {{ 'verdict and points' if couple_active and tp.couple else 'points' }} with {{ tp_ties }} other {{ 'date' if tp_ties == 1 else 'dates' }}; earliest first.</p>
+      <p class="text-[17px] text-bhagya-ink mb-2">Tied on {{ 'verdict and points' if couple_active and tp.couple else 'points' }} with {{ tp_ties }} other {{ 'date' if tp_ties == 1 else 'dates' }}; earliest first.</p>
       {% endif %}
       {% if couple_active and tp.couple %}
-      <p class="text-sm text-bhagya-ink-soft mb-2">Couple verdict: {{ tp.couple.combined_verdict.replace('-', ' ') }}. Dates marked avoid for the couple are skipped here, though they stay in the table. This is the top date on the panchang rules under this finder's own both-partners rule (explained below). It is not a classical endorsement for your two charts.</p>
+      <p class="text-[17px] text-bhagya-ink mb-2">Couple verdict: {{ tp.couple.combined_verdict.replace('-', ' ') }}. Dates marked avoid for the couple are skipped here, though they stay in the table. This is the top date on the panchang rules under this finder's own both-partners rule (explained below). It is not a classical endorsement for your two charts.</p>
       {% endif %}
       {% if couple_active and tp.couple %}
-      <p class="text-xs text-bhagya-muted">Among dates of the same grade, this card goes first to a date this finder marks good for both partners, ahead of a mixed one, and then to the one with the most points. Both orders are this site's own convention: the classical rules fix which dates qualify, but the tradition we follow gives no ranking between them.</p>
+      <p class="text-base text-bhagya-muted">Among dates of the same grade, this card goes first to a date this finder marks good for both partners, ahead of a mixed one, and then to the one with the most points. Both orders are this site's own convention: the classical rules fix which dates qualify, but the tradition we follow gives no ranking between them.</p>
       {% else %}
-      <p class="text-xs text-bhagya-muted">Among dates of the same grade, this card goes first to the one with the most points under this site's own point count: the classical rules fix which dates qualify, but the tradition we follow gives no weighting between them.</p>
+      <p class="text-base text-bhagya-muted">Among dates of the same grade, this card goes first to the one with the most points under this site's own point count: the classical rules fix which dates qualify, but the tradition we follow gives no weighting between them.</p>
       {% endif %}
     </div>
     {% elif auspicious_candidates and couple_active %}
-    <p id="top-pick-none" class="mb-4 text-sm text-bhagya-muted">Every date in this range is marked avoid for the couple, so no top pick is shown.</p>
+    <p id="top-pick-none" class="mb-4 text-[17px] text-bhagya-muted">Every date in this range is marked avoid for the couple, so no top pick is shown.</p>
     {% endif %}
 
     {% if child_first_letter %}
     <div class="mb-4 p-4 bg-bhagya-cream-2 border border-bhagya-line rounded">
-      <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-sindoor mb-1">Namkaran first-letter suggestion</div>
+      <div class="text-base font-semibold text-bhagya-sindoor mb-1">Namkaran first-letter suggestion</div>
       <div class="flex items-baseline gap-3 mb-2">
         <span class="font-marcellus text-4xl text-bhagya-sindoor">{{ child_first_letter }}</span>
-        <span class="text-sm text-bhagya-muted">is the traditional starting syllable</span>
+        <span class="text-[17px] text-bhagya-muted">is the traditional starting syllable</span>
       </div>
-      <p class="text-sm text-bhagya-ink-soft">Your child was born under nakshatra <strong>{{ child_nakshatra }}</strong>, pada <strong>{{ child_pada }}</strong>. This finder's list gives <strong>{{ child_first_letter }}</strong> for that pada. It is the commonly circulated 27-nakshatra &times; 4-pada list; B.V. Raman's <em>Muhurtha</em> (1948) prints a list in his own spelling that agrees with it on most nakshatras. Some families prefer to choose from the full nakshatra rather than pada-strict — the four syllables for {{ child_nakshatra }} are: <strong>{{ child_all_letters | join(' · ') }}</strong>.</p>
+      <p class="text-[17px] text-bhagya-ink">Your child was born under nakshatra <strong>{{ child_nakshatra }}</strong>, pada <strong>{{ child_pada }}</strong>. This finder's list gives <strong>{{ child_first_letter }}</strong> for that pada. It is the commonly circulated 27-nakshatra &times; 4-pada list; B.V. Raman's <em>Muhurtha</em> (1948) prints a list in his own spelling that agrees with it on most nakshatras. Some families prefer to choose from the full nakshatra rather than pada-strict — the four syllables for {{ child_nakshatra }} are: <strong>{{ child_all_letters | join(' · ') }}</strong>.</p>
       {% if child_alternate_letters %}
-      <p class="text-sm text-bhagya-ink-soft mt-2">Two sets of syllables circulate for {{ child_nakshatra }}. The finder uses the first; Raman's <em>Muhurtha</em> has the second: <strong>{{ child_alternate_letters | join(' · ') }}</strong>.</p>
+      <p class="text-[17px] text-bhagya-ink mt-2">Two sets of syllables circulate for {{ child_nakshatra }}. The finder uses the first; Raman's <em>Muhurtha</em> has the second: <strong>{{ child_alternate_letters | join(' · ') }}</strong>.</p>
       {% endif %}
-      <p class="text-xs text-bhagya-muted mt-2 italic">Traditional practice: name should start with this syllable, or contain it as the first phoneme. Modern practice often uses it as inspiration rather than a hard rule.</p>
+      <p class="text-base text-bhagya-muted mt-2">Traditional practice: name should start with this syllable, or contain it as the first phoneme. Modern practice often uses it as inspiration rather than a hard rule.</p>
     </div>
     {% endif %}
 
     {% if personal_active and listed_candidates and listed_candidates[0].personal and listed_candidates[0].personal.notes %}
-    <div class="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-md text-xs text-amber-900">
+    <div class="mb-4 p-3 bg-amber-50 border border-amber-200 rounded text-base text-amber-900">
       <div class="font-semibold mb-1">Chart-level cautions for your search range:</div>
       <ul class="list-disc list-inside space-y-0.5">
         {% for note in listed_candidates[0].personal.notes %}
@@ -293,7 +305,7 @@
     {% endif %}
 
     {% if not auspicious_candidates %}
-    <div class="p-4 bg-amber-50 border border-amber-200 rounded-md text-sm text-amber-900">
+    <div class="p-4 bg-amber-50 border border-amber-200 rounded text-[17px] text-amber-900">
       No auspicious dates found in this window — every day was excluded (usually by Chaturmas, Kharmas, Panchak, Dagdha, or eclipse rules) or scored only caution. Dates marked caution, if any, are listed below; restricted dates are in the "restricted dates" section further down. Try a longer range or move the start date past the next restriction period.
       {#- #1336 (#1017 R8): named by the route's forward scan, which runs only on this zero path. `next_valid.link` is empty outside basic mode, so the date is then plain text. -#}
       {% if next_valid %}
@@ -309,12 +321,12 @@
     {% for group_key, group_rows in [('auspicious', auspicious_candidates), ('caution', caution_candidates)] %}
     {% if group_rows %}
     {% if group_key == 'caution' %}
-    <h3 class="text-amber-800 font-semibold text-sm mt-6 mb-1">Use with caution</h3>
-    <p class="text-xs text-bhagya-muted mb-2">These dates passed no hard exclusion but scored lowest on this finder's own criteria. They are not counted as auspicious above.</p>
+    <h3 class="text-amber-800 font-semibold text-[17px] mt-6 mb-1">Use with caution</h3>
+    <p class="text-base text-bhagya-muted mb-2">These dates passed no hard exclusion but scored lowest on this finder's own criteria. They are not counted as auspicious above.</p>
     {% endif %}
-    <table class="w-full text-sm mu-cards">
+    <table class="w-full text-[17px] mu-cards">
       <thead>
-        <tr class="text-left text-xs uppercase text-bhagya-muted border-b border-bhagya-line">
+        <tr class="text-left text-base text-bhagya-muted border-b border-bhagya-line">
           <th class="pb-1.5 pr-3">Date</th>
           <th class="pb-1.5 pr-3">Day</th>
           <th class="pb-1.5 pr-3" title="Tithi, nakshatra and yoga are all read at {{ '%02d:00' % muhurta_instant_hour() }} local time on the date">Tithi</th>
@@ -334,21 +346,21 @@
         <tr class="border-b border-bhagya-line-2 align-top">
           <td data-label="Date" class="py-2 pr-3 tabular-nums whitespace-nowrap font-medium">{{ c.d.strftime('%b %d, %Y') }}</td>
           <td data-label="Day" class="py-2 pr-3">{{ c.weekday[:3] }}</td>
-          <td data-label="Tithi" class="py-2 pr-3">{{ c.tithi }}<span class="text-xs text-bhagya-muted-2 ml-1">{{ c.tithi_paksha }}</span></td>
-          <td data-label="Nakshatra" class="py-2 pr-3 text-xs">
+          <td data-label="Tithi" class="py-2 pr-3">{{ c.tithi }}<span class="text-base text-bhagya-muted ml-1">{{ c.tithi_paksha }}</span></td>
+          <td data-label="Nakshatra" class="py-2 pr-3 text-base">
             {{ c.nakshatra }}
-            {% if c.nitya_yoga %}<div class="text-xs text-bhagya-muted-2 mt-0.5">Yoga: {{ c.nitya_yoga }}</div>{% endif %}
+            {% if c.nitya_yoga %}<div class="text-base text-bhagya-muted mt-0.5">Yoga: {{ c.nitya_yoga }}</div>{% endif %}
           </td>
           <td data-label="Rating" class="py-2 pr-3">
             <div class="flex flex-col gap-1">
-              <span class="inline-block px-2 py-0.5 text-xs font-semibold rounded {{ color }} capitalize">{{ c.rating }}</span>
+              <span class="inline-block px-2 py-0.5 text-base font-semibold rounded {{ color }} capitalize">{{ c.rating }}</span>
               {% if c.boosters %}
-              <span class="inline-block px-1.5 py-0.5 text-xs rounded bg-emerald-100 text-emerald-800" title="{{ ' + '.join(c.boosters) }}">★ boost</span>
+              <span class="inline-block px-1.5 py-0.5 text-base rounded bg-emerald-100 text-emerald-800" title="{{ ' + '.join(c.boosters) }}">★ boost</span>
               {% endif %}
             </div>
           </td>
           {% if personal_active %}
-          <td data-label="Personal" class="py-2 pr-3 text-xs">
+          <td data-label="Personal" class="py-2 pr-3 text-base">
             {% if c.personal %}
             {% set tcolor = personal_colors.get(c.personal.tara_bala, 'bg-bhagya-cream-2 text-bhagya-ink-soft') %}
             {% set ccolor = personal_colors.get(c.personal.chandra_bala, 'bg-bhagya-cream-2 text-bhagya-ink-soft') %}
@@ -360,11 +372,11 @@
                 Chandra: {{ c.personal.chandra_bala }}
               </span>
             </div>
-            {% else %}<span class="text-bhagya-muted-2">—</span>{% endif %}
+            {% else %}<span class="text-bhagya-muted">—</span>{% endif %}
           </td>
           {% endif %}
           {% if couple_active %}
-          <td data-label="Couple" class="py-2 pr-3 text-xs">
+          <td data-label="Couple" class="py-2 pr-3 text-base">
             {% if c.couple %}
             {% set couple_colors = {'excellent-for-both': 'bg-emerald-100 text-emerald-800', 'good-for-both': 'bg-emerald-100 text-emerald-800', 'mixed': 'bg-amber-100 text-amber-800', 'avoid': 'bg-rose-100 text-rose-800'} %}
             {% set vcolor = couple_colors.get(c.couple.combined_verdict, 'bg-bhagya-cream-2 text-bhagya-ink-soft') %}
@@ -372,17 +384,17 @@
               <span class="inline-block px-1.5 py-0.5 rounded {{ vcolor }} font-semibold" title="Combined bride+groom verdict">
                 {{ c.couple.combined_verdict.replace('-', ' ') }}
               </span>
-              <div class="text-xs text-bhagya-muted leading-tight" title="Bride: Tara / Chandra / Manglik">
+              <div class="text-base text-bhagya-muted leading-tight" title="Bride: Tara / Chandra / Manglik">
                 Bride: {{ c.couple.bride.tara_bala_name }} · Ch:{{ c.couple.bride.chandra_bala }}
               </div>
-              <div class="text-xs text-bhagya-muted leading-tight" title="Groom: Tara / Chandra / Manglik">
+              <div class="text-base text-bhagya-muted leading-tight" title="Groom: Tara / Chandra / Manglik">
                 Groom: {{ c.couple.groom.tara_bala_name }} · Ch:{{ c.couple.groom.chandra_bala }}
               </div>
             </div>
-            {% else %}<span class="text-bhagya-muted-2">—</span>{% endif %}
+            {% else %}<span class="text-bhagya-muted">—</span>{% endif %}
           </td>
           {% endif %}
-          <td data-label="Windows" data-span class="py-2 pr-3 text-xs text-bhagya-muted tabular-nums whitespace-nowrap">
+          <td data-label="Windows" data-span class="py-2 pr-3 text-base text-bhagya-muted tabular-nums whitespace-nowrap">
             {#- Empty means "this date has no sunrise-to-sunset span", not
                "not computed" — muhurat.py leaves all three window fields empty
                on such a date because each is a fraction of that span (#228).
@@ -410,24 +422,24 @@
                the contradiction. -#}
             <div title="Abhijit Muhurta — the midday muhurta: a fifteenth of daylight centred on solar noon. Its length follows the day: ~48 min on a 12-hour day, but 16 min to 84 min across a year at high latitude. {% if c.abhijit_overlaps %}It overlaps Rahu Kaal or Bhadra on this day, so it carries ~ and not ✓.{% else %}✓ means it lies clear of Rahu Kaal and Bhadra on this day.{% endif %}">{% if c.abhijit_overlaps %}<span class="text-amber-800">~</span>{% else %}<span class="text-emerald-800">✓</span>{% endif %} Abhijit {{ c.abhijit_muhurta }}</div>
             <div title="Rahu Kaal — avoid for launches"><span class="text-rose-600">✗</span> Rahu Kaal {{ c.rahu_kaal }}</div>
-            {% for note in c.abhijit_overlaps %}<div class="text-amber-800 text-xs whitespace-normal max-w-[220px] leading-tight">{{ note }}</div>{% endfor %}
+            {% for note in c.abhijit_overlaps %}<div class="text-amber-800 text-base whitespace-normal max-w-[220px] leading-tight">{{ note }}</div>{% endfor %}
             {%- else %}
-            <div class="text-amber-800 text-xs whitespace-normal max-w-[220px] leading-tight"
+            <div class="text-amber-800 text-base whitespace-normal max-w-[220px] leading-tight"
                  title="Abhijit, Rahu Kaal and Choghadiya are each a fixed fraction of the sunrise-to-sunset period">
               No sunrise-to-sunset span on this date — the sub-day windows are fractions of one, so none is shown.
             </div>
             {% endif %}
-            {% if c.bhadra_window %}<div class="text-rose-600 text-xs" title="Vishti/Bhadra karana active">✗ Bhadra active</div>{% endif %}
+            {% if c.bhadra_window %}<div class="text-rose-600 text-base" title="Vishti/Bhadra karana active">✗ Bhadra active</div>{% endif %}
             {% if c.choghadiya %}
             <details class="mt-1">
-              <summary class="cursor-pointer text-bhagya-sindoor text-xs font-semibold">Choghadiya ▼</summary>
+              <summary class="cursor-pointer text-bhagya-sindoor text-base font-semibold">Choghadiya ▼</summary>
               <div class="mt-1 space-y-0.5">
                 {% for w in c.choghadiya %}
                 {% set ch_colors = {'best': 'emerald-100 text-emerald-800', 'good': 'emerald-50 text-emerald-800', 'neutral': 'bhagya-cream-2 text-bhagya-ink-soft', 'avoid': 'rose-50 text-bhagya-sindoor'} %}
                 {% set ch_class = ch_colors.get(w.auspiciousness, 'bhagya-cream-2 text-bhagya-ink-soft') %}
-                <div class="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded bg-{{ ch_class }}">
+                <div class="flex items-center gap-1 text-base px-1.5 py-0.5 rounded bg-{{ ch_class }}">
                   <span class="font-semibold w-12">{{ w.name }}</span>
-                  <span class="text-xs opacity-70">{{ w.start }}-{{ w.end }}</span>
+                  <span class="text-base opacity-70">{{ w.start }}-{{ w.end }}</span>
                 </div>
                 {% endfor %}
               </div>
@@ -439,9 +451,9 @@
                drop the Bhadra detail on exactly those dates. Bhadra is a
                karana window — Sun and Moon longitudes, not daylength — so it
                is unaffected and belongs outside. #}
-            {% if c.bhadra_window %}<div class="text-xs text-bhagya-sindoor mt-1 whitespace-normal max-w-[220px] leading-tight">{{ c.bhadra_window }}</div>{% endif %}
+            {% if c.bhadra_window %}<div class="text-base text-bhagya-sindoor mt-1 whitespace-normal max-w-[220px] leading-tight">{{ c.bhadra_window }}</div>{% endif %}
           </td>
-          <td data-label="Notes" data-span class="py-2 text-xs text-bhagya-muted">{{ c.reason }}{% include "_muhurat_why.html" %}
+          <td data-label="Notes" data-span class="py-2 text-base text-bhagya-muted">{{ c.reason }}{% include "_muhurat_why.html" %}
 {%- include "_muhurat_lagna.html" -%}
 </td>
         </tr>
@@ -452,23 +464,23 @@
     {% endfor %}
     {% include "_muhurat_why_legend.html" %}
     {% include "_muhurat_lagna_legend.html" %}
-    <p class="text-xs text-bhagya-muted mt-2 italic">
+    <p class="text-base text-bhagya-muted mt-2">
       <span class="text-emerald-800">✓</span> Abhijit Muhurta = the midday muhurta, a fifteenth of daylight centred on solar noon; <span class="text-emerald-800">✓</span> means it lies clear of Rahu Kaal and Bhadra that day, and <span class="text-amber-800">~</span> means it overlaps one of them, with the overlap named on the row. The finder holds no source that calls Abhijit the most auspicious window or ranks it above either. <span class="text-rose-600">✗</span> Rahu Kaal = inauspicious, an eighth of daylight. Both are <em>fractions of the sunrise-to-sunset period</em>, not fixed durations — about 48 and 90 minutes on a 12-hour day, and longer or shorter as the day is. On a date with no ordinary sunrise-to-sunset span there is nothing to divide, so neither is shown. Yoga = Nitya Yoga; Days under Atiganda, Shula, Ganda, Vyatipata or Vaidhriti are excluded from this list. Boost ★ = Amrit Siddhi / Sarvartha Siddhi / Ravi Yoga present. These weekday-nakshatra booster tables are this finder&rsquo;s own convention: Raman&rsquo;s <em>Muhurtha</em> has a similar Siddha Yoga list, but these are not the same tables.
     </p>
-    <p class="text-xs text-bhagya-muted mt-1 italic">
+    <p class="text-base text-bhagya-muted mt-1">
       One verdict, one moment: tithi, nakshatra, yoga, Panchak, Dagdha and combustion are all read at {{ '%02d:00' % muhurta_instant_hour() }} local time on the date, so each rating judges stars and tithis that hold together. The <a href="/panchang" class="underline">Panchang</a> page names a day by its tithi at sunrise, so the two can show a different tithi or yoga for the same date when one changes in between. Where Abhijit falls inside Rahu Kaal or Bhadra the row says so and the minutes are shown as they are; this finder does not rank one window above the other.
     </p>
     {% endif %}
 
     {% if avoid_candidates %}
     <details class="mt-4 rounded border border-bhagya-line bg-bhagya-cream-2 p-3">
-      <summary class="cursor-pointer text-sm font-semibold text-bhagya-ink-soft hover:text-bhagya-sindoor">
+      <summary class="cursor-pointer text-[17px] font-semibold text-bhagya-ink hover:text-bhagya-sindoor">
         Show {{ avoid_candidates | length }} restricted dates &amp; why
       </summary>
       <div class="mt-3">
-        <table class="w-full text-xs">
+        <table class="w-full text-base">
           <thead>
-            <tr class="text-left uppercase text-bhagya-muted border-b border-bhagya-line">
+            <tr class="text-left text-bhagya-muted border-b border-bhagya-line">
               <th class="pb-1 pr-3">Date</th>
               <th class="pb-1 pr-3">Day</th>
               <th class="pb-1">Reason</th>
@@ -488,7 +500,7 @@
     </details>
     {% endif %}
 
-    <div class="text-xs text-bhagya-muted mt-4 space-y-1">
+    <div class="text-base text-bhagya-muted mt-4 space-y-1">
       <p><strong>Criteria applied:</strong> tithi + nakshatra + weekday scoring; hard exclusions for Panchak, the Atiganda, Shula, Ganda, Vyatipata and Vaidhriti nitya-yogas. Panchak and those five yogas are from B.V. Raman&rsquo;s <em>Muhurtha</em>. Bhadra / Vishti Karana sub-day windows are computed and shown on each day so you can plan the ceremony around them; Raman&rsquo;s <em>Muhurtha</em> is the held source for Vishti. Combustion checks (orbs below) are also applied; that they rule a date out is this finder&rsquo;s own convention, said there.</p>
       {#- #1024: the rules below are NOT in the books this site holds (knowledge/vedic_reference.md 29.10: chaturmas, kharmas, dagdha, choghadiya absent; Siddha Yoga tables differ; Ravi Yoga and the eclipse day rule unsourced). Said as the finder's own conventions, in the style of the Tara "both partners" and Business Budh disclosures; never as classical. -#}
       <p><strong>Widely followed conventions this finder applies:</strong> these are not rules from the books this site holds, and are this finder&rsquo;s own choices. Hard exclusions for Chaturmas (Devshayani → Devuthani), Kharmas / Malmas (Sun in Sagittarius/Pisces), Adhik Maas (computed from the ephemeris for each date searched, not read from a fixed table), Dagdha tithi-weekday combinations, and eclipse days (±1 day blocker); the Choghadiya sub-day windows; the Amrit Siddhi, Sarvartha Siddhi and Ravi Yoga boosters; and the Abujha dates: a regional almanac custom that lifts a date a grade only when it clears every exclusion, and never waives Panchak or another exclusion.</p>
@@ -525,27 +537,27 @@
   {% endif %}
 
   <section class="bg-bhagya-cream-2 border border-bhagya-line p-6">
-    <h3 class="font-marcellus text-lg text-bhagya-ink mb-3">Related</h3>
+    <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-3">Related</h3>
     <div class="space-y-3">
       <a href="/learn/vivah-muhurat-2027/" class="block p-3 bg-white rounded border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Vivah Muhurat 2027 guide →</div>
-        <div class="text-xs text-bhagya-muted">The rules behind wedding dates, and where each comes from</div>
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Vivah Muhurat 2027 guide →</div>
+        <div class="text-base text-bhagya-muted">The rules behind wedding dates, and where each comes from</div>
       </a>
       <a href="/learn/griha-pravesh-muhurat-2026-2027/" class="block p-3 bg-white rounded border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Griha Pravesh Muhurat 2026-27 guide →</div>
-        <div class="text-xs text-bhagya-muted">House-warming dates and the criteria behind them</div>
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Griha Pravesh Muhurat 2026-27 guide →</div>
+        <div class="text-base text-bhagya-muted">House-warming dates and the criteria behind them</div>
       </a>
       <a href="/learn/diwali-muhurat-2026/" class="block p-3 bg-white rounded border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Diwali Muhurat 2026 guide →</div>
-        <div class="text-xs text-bhagya-muted">The five days of Diwali and the puja window for each</div>
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Diwali Muhurat 2026 guide →</div>
+        <div class="text-base text-bhagya-muted">The five days of Diwali and the puja window for each</div>
       </a>
       <a href="/matching" class="block p-3 bg-white rounded border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Kundali Matching (Ashtakoot) →</div>
-        <div class="text-xs text-bhagya-muted">Compatibility check for the couple</div>
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Kundali Matching (Ashtakoot) →</div>
+        <div class="text-base text-bhagya-muted">Compatibility check for the couple</div>
       </a>
       <a href="/manglik-check" class="block p-3 bg-white rounded border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Manglik Dosh Check →</div>
-        <div class="text-xs text-bhagya-muted">Both partners before wedding date</div>
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Manglik Dosh Check →</div>
+        <div class="text-base text-bhagya-muted">Both partners before wedding date</div>
       </a>
     </div>
   </section>
