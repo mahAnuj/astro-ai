@@ -91,11 +91,11 @@
   {% endif %}
 
   <!-- IDENTITY BAND (#243) — the header IS the night band. -------- -->
-  <header class="relative isolate overflow-hidden bg-bhagya-night px-4 sm:px-6 py-7 sm:py-12">
+  <header class="relative isolate overflow-hidden bg-bhagya-night py-7 sm:py-12">
     <div aria-hidden="true"
          class="pointer-events-none absolute -z-10 -top-56 -right-24 w-[600px] h-[600px] rounded-full animate-glow
                 bg-[radial-gradient(circle,rgba(246,190,44,0.2)_0%,rgba(246,190,44,0)_62%)] no-print"></div>
-    <div class="max-w-6xl mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_500px] lg:gap-14 lg:items-center">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_500px] lg:gap-14 lg:items-center">
     <div class="min-w-0">
     <div class="flex items-start justify-between gap-3">
     <div class="min-w-0 flex-1">
@@ -301,6 +301,12 @@
         {{ diamond_labels(chart, '#525A80', '#151A3B', '#92400e', lang=lang) }}
       </g>
       {# The cells a reader presses lie over the drawing (static/js/kundli.js shows that house's panel). #}
+      <style>
+        .chart-cells polygon { fill: transparent; cursor: pointer; outline: none; }
+        .chart-cells polygon:hover { fill: rgb(42 59 176 / 0.07); }
+        .chart-cells polygon[aria-pressed="true"] { fill: rgb(246 190 44 / 0.24); }
+        .chart-cells polygon:focus-visible { stroke: rgb(42 59 176); stroke-width: 5; }
+      </style>
       <g class="chart-cells no-print">
         {% for h in view.houses %}
         <polygon points="{{ view.cells[loop.index0] }}" data-house="{{ h.n }}" role="button" tabindex="0" aria-pressed="{{ 'true' if loop.first else 'false' }}"
@@ -360,14 +366,14 @@
 
     {% if navamsha_chart %}
     <details class="mt-5 border-t border-bhagya-line pt-3 group">
-      <summary class="cursor-pointer text-sm font-semibold text-bhagya-sindoor hover:text-bhagya-ink flex items-center gap-1.5 list-none">
+      <summary class="cursor-pointer min-h-[44px] text-[17px] font-semibold text-bhagya-sindoor hover:text-bhagya-ink flex items-center flex-wrap gap-x-1.5 list-none">
         <svg class="w-4 h-4 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
         </svg>
-        {% if lang == 'hi' %}D-9 नवांश कुंडली <span class="text-xs font-normal text-bhagya-muted ml-1">— विवाह और धर्म की दृष्टि से</span>{% else %}D-9 Navamsha chart <span class="text-xs font-normal text-bhagya-muted ml-1">— marriage &amp; dharma lens</span>{% endif %}
+        {% if lang == 'hi' %}D-9 नवांश कुंडली <span class="text-base font-normal text-bhagya-muted ml-1">— विवाह और धर्म की दृष्टि से</span>{% else %}D-9 Navamsha chart <span class="text-base font-normal text-bhagya-muted ml-1">— marriage &amp; dharma lens</span>{% endif %}
       </summary>
       <div class="mt-3">
-        <p class="text-xs text-bhagya-muted mb-3">
+        <p class="text-base text-bhagya-muted mb-3">
           {% if lang == 'hi' %}लग्न: <span class="font-semibold text-bhagya-sindoor">{{ chart_name(navamsha_chart.lagna_rashi, lang) }}</span>।
           परंपरा में इसे विवाह के संकेतों के लिए पढ़ा जाता है, और यह देखने के लिए कि जन्म कुंडली के कौन से योग पूरी तरह सक्रिय होते हैं।{% else %}Ascendant: <span class="font-semibold text-bhagya-sindoor">{{ navamsha_chart.lagna_rashi }}</span>.
           Read classically for marriage indicators and to confirm which natal yogas fully activate.{% endif %}
@@ -379,14 +385,14 @@
 
     {% if dashamsa_chart %}
     <details class="mt-5 border-t border-bhagya-line pt-3 group">
-      <summary class="cursor-pointer text-sm font-semibold text-bhagya-sindoor hover:text-bhagya-ink flex items-center gap-1.5 list-none">
+      <summary class="cursor-pointer min-h-[44px] text-[17px] font-semibold text-bhagya-sindoor hover:text-bhagya-ink flex items-center flex-wrap gap-x-1.5 list-none">
         <svg class="w-4 h-4 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
         </svg>
-        {% if lang == 'hi' %}D-10 दशमांश कुंडली <span class="text-xs font-normal text-bhagya-muted ml-1">— करियर और पेशे की दृष्टि से</span>{% else %}D-10 Dashamsa chart <span class="text-xs font-normal text-bhagya-muted ml-1">— career &amp; profession lens</span>{% endif %}
+        {% if lang == 'hi' %}D-10 दशमांश कुंडली <span class="text-base font-normal text-bhagya-muted ml-1">— करियर और पेशे की दृष्टि से</span>{% else %}D-10 Dashamsa chart <span class="text-base font-normal text-bhagya-muted ml-1">— career &amp; profession lens</span>{% endif %}
       </summary>
       <div class="mt-3">
-        <p class="text-xs text-bhagya-muted mb-3">
+        <p class="text-base text-bhagya-muted mb-3">
           {% if lang == 'hi' %}लग्न: <span class="font-semibold text-bhagya-sindoor">{{ chart_name(dashamsa_chart.lagna_rashi, lang) }}</span>।
           करियर की शास्त्रीय कुंडली: यहाँ दसवें भाव से पेशे की मज़बूती देखी जाती है।{% else %}Ascendant: <span class="font-semibold text-bhagya-sindoor">{{ dashamsa_chart.lagna_rashi }}</span>.
           Classical career chart — the 10th house here is read for professional strength.{% endif %}
@@ -814,6 +820,7 @@
     {% endif %}
   </section>
   {% endif %}
+  {% if sections %}<div class="space-y-8 sm:space-y-10">
   {% for title, body in sections %}
   {% set _first_word = title.split()[0] if title else '' %}
   {% set _icon = _section_icons.get(_first_word, '⋄') %}
@@ -825,6 +832,7 @@
     <p class="leading-[1.75] text-bhagya-ink whitespace-pre-wrap text-lg max-w-3xl">{{ body | linkify_learn(lang) }}</p>
   </article>
   {% endfor %}
+  </div>{% endif %}
 
   {% if is_snapshot %}
   {# SNAPSHOT recipient CTA — replaces the return-triggers block for
