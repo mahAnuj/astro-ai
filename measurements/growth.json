@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-29T19:14:26Z",
+ "generated_at": "2026-12-29T21:58:45Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-30",
  "today": {
   "growth": 0,
-  "other": 0,
-  "exempt": 1,
-  "share": null
+  "other": 1,
+  "exempt": 2,
+  "share": 0.0
  },
  "this_week": {
   "growth": 7,
-  "other": 9,
-  "exempt": 1,
-  "share": 0.438
+  "other": 10,
+  "exempt": 2,
+  "share": 0.412
  },
  "this_month": {
   "growth": 149,
-  "other": 179,
-  "exempt": 20,
-  "share": 0.454
+  "other": 180,
+  "exempt": 21,
+  "share": 0.453
  },
  "must_pick_growth": true,
  "days": [
@@ -117,26 +117,46 @@
   {
    "date": "2026-12-30",
    "growth": 0,
-   "other": 0,
-   "exempt": 1,
-   "share": null
+   "other": 1,
+   "exempt": 2,
+   "share": 0.0
   }
  ],
  "cycles": [
+  {
+   "run": 52619322247,
+   "started": "2026-12-29T21:38:25Z",
+   "issue": 2366,
+   "title": "QA follow-up: minor items from PR #2363",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2374,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 52594553413,
+   "started": "2026-12-29T19:16:46Z",
+   "issue": 1133,
+   "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
+   "class": "exempt",
+   "outcome": "shipped",
+   "pr": 2367,
+   "agents": {}
+  },
   {
    "run": 52587353482,
    "started": "2026-12-29T18:36:22Z",
    "issue": 1133,
    "title": "[OPS] Upgrade /admin/ops into a side-rail, tabbed control plane with charts (owner blueprint, 2026-11-16) \u2014 umbrella",
    "class": "exempt",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2367,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 52554120141,
@@ -559,36 +579,6 @@
     "project-manager": 1,
     "qa": 1
    }
-  },
-  {
-   "run": 51909648837,
-   "started": "2026-12-26T06:31:54Z",
-   "issue": 1636,
-   "title": "seo: indexing \u2014 vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2250,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 51899672010,
-   "started": "2026-12-26T04:56:26Z",
-   "issue": 2245,
-   "title": "analytics: growth goals can name only raw GA4 sessions and users \u2014 48% of Direct is zero-engagement cohorts (25% a window ago), so a goal can be met by bots",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2248,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -858,8 +848,9 @@
   "email_signups_28d": 1,
   "returning_share_28d": 11.4,
   "objective_top5": 0,
-  "growth_share_week": 0.438,
-  "growth_share_month": 0.454
+  "growth_share_today": 0.0,
+  "growth_share_week": 0.412,
+  "growth_share_month": 0.453
  },
  "supply": {
   "ready": [],
@@ -870,8 +861,8 @@
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-30",
-   "progress": null,
-   "detail": "0 of 0 cycles on growth, target 60%, 1 exempt",
+   "progress": 0.0,
+   "detail": "0 of 1 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {

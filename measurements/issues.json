@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T19:13:41Z",
+  "generated_at": "2026-12-29T21:58:03Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 125,
@@ -56,10 +56,13 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-29T18:47:28Z",
-      "updated": "2026-12-29T18:47:58Z",
+      "updated": "2026-12-29T21:57:12Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1011,7 +1014,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-16T17:33:22Z",
-      "updated": "2026-12-29T19:12:57Z",
+      "updated": "2026-12-29T19:52:29Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2108,10 +2111,11 @@
         "seo",
         "category:technical",
         "priority:high",
+        "provenance:trusted",
         "growth"
       ],
       "created": "2026-07-31T04:30:11Z",
-      "updated": "2026-12-26T07:27:40Z",
+      "updated": "2026-12-29T21:44:55Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2149,7 +2153,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-29T19:13:41Z",
+    "generated_at": "2026-12-29T21:58:03Z",
     "window_days": 28,
     "open_now": 125,
     "merged_open_hours": 24,
@@ -2535,16 +2539,17 @@
       },
       {
         "date": "2026-12-29",
-        "opened": 3,
-        "closed": 4,
+        "opened": 4,
+        "closed": 5,
         "net": -1,
         "open_end": 125,
         "opened_by": {
-          "loop": 3
+          "loop": 4
         },
         "closed_by": {
           "close-on-evidence": 3,
-          "prioritise": 1
+          "prioritise": 1,
+          "main-red-report": 1
         }
       }
     ],
@@ -3724,14 +3729,19 @@
         "number": 2356,
         "closed_at": "2026-12-29T17:05:25Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2370,
+        "closed_at": "2026-12-29T21:24:00Z",
+        "closer": "main-red-report"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 129,
+          "merged": 132,
           "median_h": 0.7,
           "p90_h": 2.2,
           "max_h": 23.2,
@@ -3854,7 +3864,7 @@
           ]
         },
         "28d": {
-          "merged": 281,
+          "merged": 286,
           "median_h": 0.8,
           "p90_h": 3.6,
           "max_h": 160.3,
@@ -4133,22 +4143,22 @@
         },
         {
           "date": "2026-12-29",
-          "merged": 15,
-          "median_h": 0.5,
-          "max_h": 1.8
+          "merged": 20,
+          "median_h": 0.6,
+          "max_h": 2.4
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 219.8,
+          "age_h": 222.5,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "219.8h waiting for gates to start",
+            "reason": "222.5h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 219.8
+              "no_gates": 222.5
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4157,35 +4167,35 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 155.5,
+          "age_h": 158.2,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 139.5,
+          "age_h": 142.2,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 102.2,
+          "age_h": 104.9,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2363,
-          "title": "New look, step 1 of 8: letters, colours, buttons and menu on every page",
-          "age_h": 2.0,
-          "waiting_on": "a fix after QA failed",
+          "number": 2373,
+          "title": "New look, step 5 of 8: the kundli, with the sky that folds into it",
+          "age_h": 0.3,
+          "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2367,
-          "title": "Ops Analytics: Claude plan quota and App LLM usage panels on Cost & Usage (#1133 slice 7b)",
-          "age_h": 0.2,
+          "number": 2374,
+          "title": "Nav words as translation keys and a real contrast check on the menu (#2366)",
+          "age_h": 0.1,
           "waiting_on": "merge",
           "why": null
         }
