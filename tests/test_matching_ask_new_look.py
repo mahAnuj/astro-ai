@@ -163,3 +163,12 @@ def test_a_refused_question_is_refused_in_the_readers_language(client, ask, lang
 def test_the_ask_box_comes_before_the_topics(ask):
     main = _main(ask("en").text)
     assert main.index("<textarea") < main.index('type="submit"') < main.index('name="category"')
+
+
+def test_the_heart_between_the_two_people_covers_nobodys_boxes():
+    """`breathe` animates `transform`, which replaced the utilities that centre the heart: it sat 26px off, over a label."""
+    form = (ROOT / "src/astro_ai/templates/matching.html").read_text(encoding="utf-8")
+    heart = form[form.index("{# Central heart connector"):]
+    heart = heart[heart.index("<div"):heart.index("</div>")]
+    assert "left-1/2 -translate-x-1/2" in heart and "w-10 h-10" in heart and "animat" not in heart
+    assert "md:gap-10" in form

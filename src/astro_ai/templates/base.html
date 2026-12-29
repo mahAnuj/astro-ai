@@ -407,18 +407,8 @@
     background-color: #fff;
   }
 
-  /* `breathe` is defined here AND in tailwind.config.js, with identical
-     values. Not redundancy to tidy away: this copy drives #kundli-loader
-     .caption below, which is plain CSS rather than a utility class, while the
-     config copy is what the `breathe` utility compiles to (matching.html).
-     Deleting either breaks one of the two. If you edit one, edit both — the
-     values must not drift apart.
-
-     The stale note this comment replaces claimed these were fallbacks "in case
-     Tailwind's utility CSS hasn't finished bootstrapping", which stopped being
-     true when the Play CDN was removed; a pre-built stylesheet has no bootstrap
-     to lose. `spinSlow` was declared alongside it and is now deleted — nothing
-     referenced it once the #78 chart-cast replaced the rotating mandala. */
+  /* Drives #kundli-loader .caption below. It sets `transform`, so never put it on an element that is centred with a
+     translate utility: it undoes the centring (the heart on /matching sat 26px off, over a label, until 2026-12-30). */
   @keyframes breathe {
     0%, 100% { transform: scale(1); }
     50%      { transform: scale(1.025); }

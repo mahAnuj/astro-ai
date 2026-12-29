@@ -103,10 +103,6 @@ module.exports = {
       //
       // Add one back when a template actually needs it, not before.
       keyframes: {
-        breathe: {
-          '0%, 100%': { transform: 'scale(1)' },
-          '50%':      { transform: 'scale(1.025)' },
-        },
         // The handoff's `bhagyaGlow`, verbatim. Both stops are OPACITY, and
         // 0%/100% carrying the same value is load-bearing: base.html's
         // prefers-reduced-motion gate sets animation-duration to 0.01ms and
@@ -119,10 +115,6 @@ module.exports = {
         },
       },
       animation: {
-        // matching.html. base.html carries an identical `breathe`
-        // keyframe for #kundli-loader .caption, which is plain CSS rather than
-        // a utility — both are needed, and their values must not drift apart.
-        'breathe': 'breathe 3s ease-in-out infinite',
         // index.html, the hero's radial saffron glow (#242).
         'glow': 'glow 9s ease-in-out infinite',
       },
