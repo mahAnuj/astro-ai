@@ -1,4 +1,7 @@
-# 2026-12-29: forms stay on the first screen, and the home page gets tonight's sky (redesign, step 2)
+# Every form stays on the first screen, and the home page gets tonight's sky
+
+- **Date:** 2026-12-29
+- **PR / issue:** the PR that adds this file (step 2 of 8). No issue: the owner asked in chat.
 
 Owner, 2026-12-29: *"Looks good, implement it"* and, a minute later, *"Make sure form remains above the fold"*.
 
@@ -8,6 +11,8 @@ On `/`, `/kundli`, `/matching`, `/numerology` and `/ask`, the whole form down to
 bottom bar, in both languages. `scripts/verify_form_fold.py` opens each page in a real browser at 360x640, 375x667, 390x844, 1280x640,
 1366x641 and 1440x800 and measures it; it also fails a field that takes the focus by itself, a field under 44px and a page wider than
 the screen. It starts its own copy of the app, so it needs no key and no change to the workflow.
+
+## Why, measured
 
 What moved to make room:
 
