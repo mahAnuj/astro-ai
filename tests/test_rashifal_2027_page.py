@@ -409,7 +409,7 @@ def test_the_menu_panel_opens_and_closes(tmp_path, steps, seen):
         assert out["focusOnButton"], "Escape gives the keyboard its place back"
 
 
-def test_the_menu_can_be_read_and_pressed_on_a_phone(client):
+def test_the_menu_entries_can_be_read_on_a_phone(client):
     """Seen on the live site once: the entries kept a dark text on a dark header. The panel brings its own ground."""
     nav = _nav(_get(client, EN))
     panel = re.search(r'<div id="nav-menu"\s+class="([^"]*)"', nav).group(1).split()

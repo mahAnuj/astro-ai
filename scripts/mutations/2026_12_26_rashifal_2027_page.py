@@ -56,7 +56,7 @@ MUTATIONS = [
      "test_a_visitor_with_a_chart_keeps_the_personal_yearly_link"),
     ("header menu: the panel has no ground of its own, so its links run into the page", _NAV,
      'class="hidden absolute top-full inset-x-0 bg-bhagya-cream', 'class="hidden absolute top-full inset-x-0',
-     "test_the_menu_can_be_read_and_pressed_on_a_phone"),
+     "test_the_menu_entries_can_be_read_on_a_phone"),
     ("header menu: a tap on the page leaves it open", _NAV,
      "if (menuIsOpen() && !menu.contains(e.target) && !btn.contains(e.target)) setMenu(false);", "",
      "test_the_menu_panel_opens_and_closes"),

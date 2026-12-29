@@ -15,5 +15,5 @@ MUTATIONS = [
      "src/astro_ai/templates/base.html",
      ':not([name="lang"]):focus',
      ':focus',
-     "test_the_language_picker_is_not_repainted_as_a_form_field"),
+     "test_language_picker_keeps_its_saffron_border_on_the_night_nav"),
 ]
