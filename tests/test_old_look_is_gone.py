@@ -1,6 +1,6 @@
 """The look before "Mool and Tika" is gone: its names, its pictures and its small capitals.
 
-A class built from a retired name (`bg-bhagya-sindoor`, `font-marcellus`) emits no rule, so the element loses its colour with
+A class built from a retired name (`bg-bhagya-indigo`, `font-title`) emits no rule, so the element loses its colour with
 nothing in the browser to say so. An agent copying an older branch or an older decision is the likely way back.
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ def test_every_brand_colour_and_face_in_use_is_defined():
     assert _gate().gate_3_palette_complete() == []
 
 
-@pytest.mark.parametrize("line", ['<p class="bg-bhagya-sindoor">x</p>', '<h1 class="font-marcellus">x</h1>', '<p class="text-bhagya-cream-2">x</p>'])
+@pytest.mark.parametrize("line", ['<p class="bg-bhagya-indigo">x</p>', '<h1 class="font-title">x</h1>', '<p class="text-bhagya-wash">x</p>'])
 def test_a_retired_name_turns_the_gate_red(tmp_path, monkeypatch, line):
     mod = _gate()
     (tmp_path / "page.html").write_text(line, encoding="utf-8")
