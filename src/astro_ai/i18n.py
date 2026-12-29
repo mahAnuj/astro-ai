@@ -380,10 +380,6 @@ _EN: Final[dict[str, str]] = {
     "matching_nadi_nocancel":
         "Nadi is not among the Bhakoot parihāras, and no mitigation adds points to it.",
     "matching_breakdown":  "Koota-by-Koota breakdown",
-    "matching_col_koota":  "Koota",
-    "matching_col_max":    "Max",
-    "matching_col_score":  "Score",
-    "matching_col_note":   "Note",
     "matching_back":       "Match different charts",
     "matching_verdict_uttam":   "Excellent compatibility (Uttam)",
     "matching_verdict_madhyam": "Good compatibility (Madhyam)",
@@ -1031,10 +1027,6 @@ _HI: Final[dict[str, str]] = {
     "matching_nadi_nocancel":
         "भकूट के परिहारों में नाड़ी सम्मिलित नहीं है; किसी भी छूट से इसके अंक नहीं बढ़ते।",
     "matching_breakdown":  "कूट-वार विवरण",
-    "matching_col_koota":  "कूट",
-    "matching_col_max":    "अधिकतम",
-    "matching_col_score":  "प्राप्त",
-    "matching_col_note":   "टिप्पणी",
     "matching_back":       "अन्य कुंडलियों का मिलान",
     "matching_caveat_heading": "अष्टकूट केवल पहला फ़िल्टर है, अंतिम निर्णय नहीं",
     "matching_caveat_body_1":  "गुण मिलान दो चंद्र-राशियों की आठ क्षेत्रों में तुलना करता है। यह यह नहीं जाँचता कि किसी एक कुंडली में स्वयं गंभीर दोष है या नहीं — भारी पापी दृष्टियों वाला सप्तम भाव, पीड़ित शुक्र, चंद्रमा से युत पापी ग्रह, या कठिन दशा-समय — जिन्हें शास्त्रीय ज्योतिष विवाह-निर्णय के लिए अनिवार्य मानता है।",
