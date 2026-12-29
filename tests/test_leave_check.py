@@ -214,6 +214,22 @@ def test_the_command_writes_the_pick_and_exits_2_without_figures(tmp_path, monke
     assert lc.HEADING in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("doc", [
+    {"days": 14, "window": WIN, "rows": [{"path": "/a", "sessions": 0, "went_on": 0, "left": 0, "left_after_reading": 0,
+                                           "left_quickly": 0, "avg_engagement_seconds": 0, "direct_sessions": 0}]},
+    {"days": 0, "window": WIN, "rows": [ARTICLE]},
+], ids=["a page with no sessions", "a window of 0 days"])
+def test_a_zero_in_the_export_ends_the_check_with_its_own_warning_and_exit_2(tmp_path, monkeypatch, capsys, doc):
+    # #2320: a zero divisor raised ZeroDivisionError, which main() did not catch, so the traceback failed the
+    # step. The check is advisory (the discover workflow carries on without it), so it warns and exits 2.
+    monkeypatch.setattr(lc, "read_issues", lambda: [])
+    src, out = tmp_path / "l.json", tmp_path / "p.json"
+    src.write_text(json.dumps(doc))
+    assert lc.main(["pick", "--leaving", str(src), "--out", str(out)]) == 2
+    assert not out.exists()
+    assert "could not read" in capsys.readouterr().out
+
+
 def test_a_report_that_says_nothing_about_the_check_gets_its_table(tmp_path):
     pick, report = tmp_path / "p.json", tmp_path / "r.md"
     pick.write_text(json.dumps(_build([ARTICLE])))
