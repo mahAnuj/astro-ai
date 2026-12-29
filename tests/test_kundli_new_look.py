@@ -81,7 +81,7 @@ def test_what_a_house_and_a_planet_stand_for_comes_from_the_knowledge_files():
 
 def test_no_house_is_described_with_a_frightening_word():
     for words in chart_view.HOUSES.values():
-        assert not re.search(r"death|enem|disease|illness|loss|evil|accident", " ".join(words["en"]))
+        assert not re.search(r"death|enem|disease|illness|loss|evil|accident", " ".join(words["en"]), re.I)
         assert not re.search(r"मृत्यु|शत्रु|रोग|हानि|दुर्घटना", " ".join(words["hi"]))
 
 

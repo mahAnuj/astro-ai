@@ -19,7 +19,7 @@ MUTATIONS = [
      '("Change", "sudden turns,', '("Death", "sudden turns,',
      "test_no_house_is_described_with_a_frightening_word"),
     ("kundli look: two cells of the chart are the same", _V,
-     '"200,398 299,299 398,398"', '"200,398 101,299 2,398"',
+     '"200,398 299,299 398,398"', '"2,398 101,299 200,398"',
      "test_every_house_can_be_pressed_on_the_chart_and_under_it"),
     ("kundli look: the sky is printed as an empty box", _S,
      'lg:mt-0 no-print" data-kundli-sky', 'lg:mt-0" data-kundli-sky',
