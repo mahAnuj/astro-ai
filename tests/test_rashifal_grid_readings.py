@@ -394,6 +394,30 @@ def test_hi_meta_and_intro_never_say_padhai_dekhen(client, exhausted, seed, with
     assert ("आज का भविष्यफल एक ही पन्ने पर" in meta) is with_day, meta
 
 
+@pytest.mark.parametrize("with_day", [False, True])
+def test_hi_title_and_meta_carry_the_latin_name_once_en_does_not(client, exhausted, seed, with_day):
+    """#2345: 6,827 of 7,537 query-visible impressions on the Hindi hub were Latin-script
+    ("aaj ka rashifal") at position 18-28, and neither the title nor the description
+    held a Latin form. One each, once; the H1 stays Devanagari; English is untouched."""
+    if with_day:
+        seed(_combined(headings=HINDI, filler=_HI_FILLER), lang="hi")
+    # English first: a /hi/ visit sets the language cookie, which the same client would
+    # then send to /rashifal.
+    en = client.get("/rashifal").text
+    assert "Aaj Ka" not in en
+    html = client.get("/hi/rashifal").text
+    prefix = "आज का राशिफल (Aaj Ka Rashifal) — "
+    title = re.search(r"<title>([^<]*)</title>", html).group(1).strip()
+    meta = re.search(r'name="description" content="([^"]*)"', html).group(1)
+    h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S).group(1)).strip()
+    assert title.startswith(prefix), title
+    assert meta.startswith(prefix), meta
+    assert title.count("Aaj Ka Rashifal") == 1, title
+    assert meta.count("Aaj Ka Rashifal") == 1, meta
+    assert h1 == "आज का राशिफल", h1
+    assert 50 <= len(meta) <= 160, len(meta)
+
+
 def test_hi_card_faces_and_placeholder_have_no_english(client, exhausted, gcs):
     """The placeholder went on 2026-12-28, when a card became a link; the test keeps its name."""
     html = client.get("/hi/rashifal").text

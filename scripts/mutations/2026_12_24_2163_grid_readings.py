@@ -60,7 +60,7 @@ MUTATIONS = [
      "          {% if false %}\n          <div class=\"font-marcellus text-lg sm:text-xl text-bhagya-ink\">{{ t(lang, 'rashi_name_' ~ slug) }}</div>\n          {% else %}",
      "test_hi_card_faces_and_placeholder_have_no_english"),
     ("#2163: the Hindi meta description claims 12 readings on a page with none",
-     _T, "{% if readings %}आज का राशिफल — {{ today_pretty }}। सभी 12", "{% if true %}आज का राशिफल — {{ today_pretty }}। सभी 12",
+     _T, "{% if readings %}आज का राशिफल (Aaj Ka Rashifal) — {{ today_pretty }}। सभी 12", "{% if true %}आज का राशिफल (Aaj Ka Rashifal) — {{ today_pretty }}। सभी 12",
      "test_hi_meta_and_intro_never_say_padhai_dekhen"),
     ("#2163: the wrong Hindi phrase returns to the intro",
      _T, "अपनी राशि पर क्लिक करें और आज का राशिफल देखें। सभी 12 राशियों के लिए मुफ़्त, कोई साइनअप नहीं।\n      {% else %}",
