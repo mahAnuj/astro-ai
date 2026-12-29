@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T10:56:47Z",
+ "generated_at": "2026-12-29T16:20:55Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -274,6 +274,15 @@
     "themes": [
      "tokens"
     ]
+   },
+   {
+    "number": 2354,
+    "at": "2026-12-29T14:06:09Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2354#issuecomment-8188121388",
+    "summary": "QA: FAIL at 69d1c0bb50b8d067da3b9d99e75353b593355d9e (round: independent, executed on the head)  **One blocking defect: an issue number in a discovery report that GitHub cannot return makes `growth_split.py` write nothing, and makes `ask` fail, for good.**  Reproduction (real `gh`, real `measurement",
+    "themes": [
+     "regression"
+    ]
    }
   ],
   "reverts": [],
@@ -318,14 +327,14 @@
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 3.9 -> 7.56",
-    "detail": "1483 loop comments in the last 7d against 686 the window before; busiest threads #2048 (52), #2113 (27), #2108 (17). 71 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: comments per PR 3.84 -> 7.51",
+    "detail": "1542 loop comments in the last 7d against 669 the window before; busiest threads #2048 (52), #2113 (27), #2108 (17). 71 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "regression": 13,
+  "regression": 14,
   "i18n": 9,
   "tests": 5,
   "grounding": 4,
