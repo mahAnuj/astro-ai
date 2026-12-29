@@ -36,4 +36,7 @@ MUTATIONS = [
     ("panchang lines: the month forgets the festivals", _R,
      '"festival": bool(festivals.festivals_for_date(d)),', '"festival": False,',
      "test_the_month_marks_the_festival_days_and_the_full_moon"),
+    ("panchang Moon: a waxing Moon keeps the picture's own light, so its lit edge is dark", _T,
+     "{% if moon_angle < 180 %} transform=", "{% if moon_angle < 0 %} transform=",
+     "test_the_moons_picture_is_lit_on_the_side_that_is_lit"),
 ]

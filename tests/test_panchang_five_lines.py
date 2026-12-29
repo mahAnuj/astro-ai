@@ -164,6 +164,15 @@ def test_the_moon_slider_names_the_thirty_tithis_in_both_languages(client):
         assert len(set(moon["names"])) == 30 and moon["names"][0] == first and moon["angle"] == pytest.approx(_lines("2026-01-15", (19.076, 72.8777, "Asia/Kolkata")).angle, abs=0.2)
 
 
+def test_the_moons_picture_is_lit_on_the_side_that_is_lit(client):
+    """The picture's own light comes from the left. A waxing Moon is lit on the right: without the turn its bright edge is drawn dark."""
+    waxing, waning = (client.get(f"/panchang/{d}?lang=en").text for d in ("2027-01-15", "2026-01-15"))
+    assert '<image data-moon-face' in waxing and '<image data-moon-face' in waning
+    assert 'transform="matrix(-1 0 0 1 200 0)"' in waxing and 'transform="matrix(-1 0 0 1 200 0)"' not in waning
+    js = (ROOT / "src/astro_ai/static/js/panchang.js").read_text(encoding="utf-8")
+    assert "if (angle < 180) face.setAttribute('transform', 'matrix(-1 0 0 1 200 0)'); else face.removeAttribute('transform');" in js
+
+
 def test_a_polar_day_keeps_its_lines_and_draws_no_hours(client, monkeypatch):
     monkeypatch.setattr(chart, "geocode_place", lambda place: (69.6492, 18.9553, "Europe/Oslo"))
     page = client.get("/panchang/2026-05-17", params={"city": "Tromso"}).text
