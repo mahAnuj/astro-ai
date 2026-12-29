@@ -59,13 +59,20 @@ def test_the_marker_main_red_report_reads_keeps_its_meaning():
 
 def test_the_sweep_is_split_four_ways_on_both_branches():
     """The matrix and the `/N` in both commands agree; a mismatch would drop rows, or run them
-    twice, silently. (Eight ways since 2026-12-24. The name stays for verify_test_floor.)"""
+    twice, silently. (Twelve ways since 2026-12-29. The name stays for verify_test_floor.)"""
     m = _jobs()["mutants"]
     shards = m["strategy"]["matrix"]["shard"]
     assert shards == list(range(len(shards))) and m["strategy"]["fail-fast"] is False
     step = next(s for s in m["steps"] if s.get("name") == "Prove the suite can fail")
     assert re.findall(r'--shard "\$SHARD/(\d+)"', step["run"]) == [str(len(shards))] * 2, "the PR leg AND the full sweep"
     assert step["env"]["SHARD"] == "${{ matrix.shard }}"
+
+
+def test_both_jobs_that_run_the_whole_suite_get_the_same_time():
+    """`build-gates` had 15 minutes for the suite `suite` has 30 for, and was cancelled on #2362 at 15:06."""
+    build = yaml.safe_load((WF.parent / "verify-build.yml").read_text())["jobs"]["build-gates"]
+    assert any("verify_behaviour.py" in s.get("run", "") for s in build["steps"])
+    assert build["timeout-minutes"] >= _jobs()["suite"]["timeout-minutes"]
 
 
 def test_a_bad_shard_is_refused_not_run():

@@ -74,7 +74,7 @@ SWEEP_SAY = ("A build does not run the mutation sweep: it takes an hour here, an
 
 QA_SAY = ("This QA round has run {m} minutes, past its {limit}-minute clock (#2222): the token that posts the "
           "verdict dies at minute 60. Stop the optional checks. Post the verdict NOW with "
-          "`scripts/qa_verdict.sh`, and list whatever did not finish as NOT RUN. The CI `mutants (0..7)` "
+          "`scripts/qa_verdict.sh`, and list whatever did not finish as NOT RUN. The CI `mutants (0..11)` "
           "shards cover the rest. `gh`, `git`, `qa_verdict.sh` and a narrow pytest still run.")
 
 WHAT_NOW = ("Do not dispatch `qa`. Commit, push the branch, open the PR ready for review (or `gh pr ready` a "

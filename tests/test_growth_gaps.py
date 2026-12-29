@@ -133,6 +133,19 @@ def test_a_stage_that_was_not_measured_has_no_line_to_copy(tmp_path):
     assert all(gp.lines_for(r)["metric_line"] is None for r in gp.stages(tmp_path))
 
 
+FULL = {"stage": "signup", "what": "w", "value": 0.2, "count": 1, "of": 540, "target": 1.3,
+        "window": ["2026-11-29", "2026-12-26"]}
+
+
+@pytest.mark.parametrize("key,bad", [("count", None), ("of", None), ("target", None), ("window", None),
+                                     ("window", ["2026-11-29"])])
+def test_a_stage_missing_any_figure_or_its_window_has_no_line_to_copy(key, bad):
+    """QA on #2354: a null figure or window reached an issue as "reads None" and "? to ?"."""
+    assert gp.lines_for(FULL | {key: bad}) == {"ga4_line": None, "metric_line": None}
+    full = gp.lines_for(FULL)
+    assert all(line and "None" not in line and "?" not in line for line in full.values())
+
+
 def test_the_weekly_run_asks_before_the_agent_and_ends_red_after_the_report_is_kept():
     steps = yaml.safe_load((ROOT / ".github/workflows/agent-discover.yml").read_text())["jobs"]["discover"]["steps"]
     at = lambda s: next(i for i, x in enumerate(steps) if s in str(x))  # noqa: E731
@@ -232,3 +245,30 @@ def test_every_queue_run_looks_whether_or_not_it_chains(tmp_path, monkeypatch):
     monkeypatch.delenv("WR_NAME", raising=False)
     assert cc.main(["x"], gh=lambda a: "", now=NOW, usage_path=tmp_path / "claude_usage.json") == 0
     assert seen == ["growth.json"]
+
+
+# ------------------------------------------------------------- the edges QA named on #2354
+
+def test_an_issue_read_one_by_one_keeps_its_creation_date_so_supply_counts_it():
+    read = json.dumps({"title": "x", "state": "open", "created_at": "2027-01-04T00:00:00Z",
+                       "labels": [{"name": "growth"}]})
+    issues: dict = {}
+    gs.fill_missing(lambda args: read, "o/r", [], issues, NOW, extra={5})
+    assert issues[5]["created_at"] == "2027-01-04T00:00:00Z"
+    assert gs.supply(issues, [], set(), NOW)["ready"] == [5]
+
+
+def test_a_date_tomorrow_is_refused_because_the_stamp_may_fall_on_the_next_utc_day(tmp_path, capsys):
+    """The persist job stamps the report with `date -u` after the check; across 00:00 UTC that is tomorrow,
+    and an answer dated tomorrow is then dropped on the re-read, leaving the stage unowned after a green run."""
+    report = "<!-- growth-path: return #7 -->\n<!-- growth-path: signup not-now {} -->"
+    assert _check(tmp_path, report.format("2027-01-06")) == 1
+    assert "signup: put off until 2027-01-06" in capsys.readouterr().out
+    assert _check(tmp_path, report.format("2027-01-07")) == 0
+
+
+def test_the_longest_put_off_still_holds(tmp_path):
+    assert gp.MAX_DAYS == 35
+    longest = (NOW.date() + timedelta(days=gp.MAX_DAYS)).isoformat()
+    assert longest == "2027-02-09"
+    assert _check(tmp_path, f"<!-- growth-path: return #7 -->\n<!-- growth-path: signup not-now {longest} -->") == 0
