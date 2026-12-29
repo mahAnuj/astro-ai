@@ -453,13 +453,13 @@ def test_a_laptop_gets_one_line_at_the_top_that_moves_nothing(client, monkeypatc
     html = _home_on(client, monkeypatch, date(2027, 1, 31), query)
     line = re.search(r'<p class="campaign-line .*?</p>', html, re.S).group(0)
     assert words in line and re.findall(r'<a href="([^"]*)" data-cta="rashifal-2027"', line) == [page]
-    # it lies over the hero's empty top padding (80px from 1024px): out of the flow, so the form does not move
+    # it lies over the hero's empty top padding (64px from 1024px): out of the flow, so the form does not move
     css = re.search(r"\.campaign-line \{ display: none; \}\s*@media \(min-width: 1024px\) \{ (.*?) \}\n", html).group(1)
     assert css == ".campaign-line { display: block; position: absolute; top: 0; left: 0; right: 0; }"
     hero = html[html.index("<!-- HERO"):html.index(line)]
     assert re.search(r'<section class="relative [^"]*overflow-hidden', hero) and "<form" not in hero
-    grid = re.search(r'<div class="([^"]*lg:grid-cols-\[1fr_430px\][^"]*)"', html[html.index(line):]).group(1)
-    assert "lg:py-20" in grid.split(), "the padding the line lies in"
+    grid = re.search(r'<div class="([^"]*lg:grid-cols-\[minmax\(0,1fr\)_410px\][^"]*)"', html[html.index(line):]).group(1)
+    assert "lg:pt-16" in grid.split(), "the padding the line lies in: 64px, and the line is about 41px tall"
     assert "campaign-line" not in _home_on(client, monkeypatch, date(2027, 2, 1), query), "it ends with the campaign"
 
 

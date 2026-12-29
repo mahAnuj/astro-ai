@@ -14,11 +14,13 @@
 <style>#main-content .font-marcellus { line-height: 1.3; }</style>
 {% endif %}
 
-<main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+<main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 pt-2 pb-8 sm:py-8 space-y-2 sm:space-y-6">
 
   <header>
-    <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-2">{{ t(lang, 'matching_title') }}</h1>
-    <p class="text-sm text-bhagya-muted">{{ t(lang, 'matching_subtitle') }}</p>
+    <h1 class="font-marcellus text-[24px] sm:text-4xl leading-tight text-bhagya-ink sm:mb-2">{{ t(lang, 'matching_title') }}</h1>
+    {# Below sm the line is read out but not painted: both birth details and the button must fit one phone screen (owner,
+       2026-12-29: "Make sure form remains above the fold"; scripts/verify_form_fold.py). #}
+    <p class="sr-only sm:not-sr-only text-base text-bhagya-muted">{{ t(lang, 'matching_subtitle') }}</p>
   </header>
 
   {# Reusable macro: one side of the matching form with optional saved-chart dropdown.
@@ -26,8 +28,8 @@
      autofill store doesn't fill BOTH people's fields with the same person. #}
   {% macro person_form(prefix, heading_key, placeholder_place, collection) %}
   {% set section = 'section-groom' if prefix == 'g_' else 'section-bride' %}
-  <div class="space-y-4">
-    <h2 class="font-marcellus text-xl text-bhagya-ink">{{ t(lang, heading_key) }}</h2>
+  <div class="space-y-1 sm:space-y-4">
+    <h2 class="font-marcellus text-[17px] sm:text-2xl leading-tight text-bhagya-ink">{{ t(lang, heading_key) }}</h2>
 
     {% if collection and collection.charts %}
     <label class="block">
@@ -49,26 +51,30 @@
     <div class="text-xs text-bhagya-muted -mt-2">{% if lang == 'hi' %}या खुद भरें:{% else %}or fill in manually:{% endif %}</div>
     {% endif %}
 
-    <label class="block">
-      <span class="text-sm font-semibold text-bhagya-ink-soft">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
-      <input type="text" name="{{ prefix }}name" maxlength="80" id="{{ prefix }}name" autofocus autocomplete="{{ section }} name"
-             class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+    {# Two across at every width: name and place, then date and time. Eight fields, one phone screen. No autofocus: it opened the
+       keyboard over the page (2026-12-29). #}
+    <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 sm:gap-y-4">
+    <label class="block min-w-0">
+      <span class="block truncate text-base leading-[20px] font-semibold text-bhagya-ink">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
+      <input type="text" name="{{ prefix }}name" maxlength="80" id="{{ prefix }}name" autocomplete="{{ section }} name"
+             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
     </label>
-    <label class="block">
-      <span class="text-sm font-semibold text-bhagya-ink-soft">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
-      <input type="date" name="{{ prefix }}birth_date" id="{{ prefix }}birth_date" required autocomplete="{{ section }} bday"
-             class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-    </label>
-    <label class="block">
-      <span class="text-sm font-semibold text-bhagya-ink-soft">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}24 घंटे वाला, जन्म स्थान का{% else %}24h local{% endif %})</span></span>
-      <input type="time" name="{{ prefix }}birth_time" id="{{ prefix }}birth_time" required
-             class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-    </label>
-    <label class="block">
-      <span class="text-sm font-semibold text-bhagya-ink-soft">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
+    <label class="block min-w-0">
+      <span class="block truncate text-base leading-[20px] font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
       <input type="text" name="{{ prefix }}birth_place" maxlength="120" id="{{ prefix }}birth_place" required placeholder="{{ placeholder_place }}" autocomplete="{{ section }} address-level2"
-             class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
     </label>
+    <label class="block min-w-0">
+      <span class="block truncate text-base leading-[20px] font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
+      <input type="date" name="{{ prefix }}birth_date" id="{{ prefix }}birth_date" required autocomplete="{{ section }} bday"
+             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+    </label>
+    <label class="block min-w-0">
+      <span class="block truncate text-base leading-[20px] font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}स्थानीय{% else %}local{% endif %})</span></span>
+      <input type="time" name="{{ prefix }}birth_time" id="{{ prefix }}birth_time" required
+             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+    </label>
+    </div>
   </div>
   {% endmacro %}
 
@@ -82,28 +88,15 @@
        Below `sm` the cards are flat (no border, fill or padding of their own,
        the outer form already pads and borders) and the <h2> plus the heart
        divider carry the Person A / Person B grouping. #}
-    <div class="relative grid md:grid-cols-2 gap-6 md:gap-10">
+    <div class="relative grid md:grid-cols-2 gap-2.5 sm:gap-6 md:gap-10">
       <div class="sm:border-2 sm:border-bhagya-line sm:bg-bhagya-cream-2/30 sm:p-5">
         {{ person_form("g_", "matching_groom", "जैसे मुंबई, भारत" if lang == 'hi' else "e.g. Mumbai, India", collection) }}
       </div>
 
-      {# Mobile heart divider — visible ONLY on mobile where the cards
-         stack vertically and the desktop absolute-positioned heart
-         (below) is out of the visual flow. Without this, users on phones
-         scroll from groom's Birth place field straight into bride's Name
-         with no signal they've moved to a different person's chart. #}
-      <div class="md:hidden flex items-center justify-center gap-3 -my-2 text-bhagya-muted">
-        <div class="flex-1 h-px bg-bhagya-border"></div>
-        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-white border-2 border-amber-400 shadow"
-             style="animation: breathe 3s ease-in-out infinite">
-          <svg class="w-5 h-5 text-rose-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </div>
-        <div class="flex-1 h-px bg-bhagya-border"></div>
-      </div>
+      {# Below md the two people stack: a line between them, so nobody runs from one person's boxes into the other's. #}
+      <div class="md:hidden h-px bg-bhagya-border" aria-hidden="true"></div>
 
-      <div class="sm:border-2 sm:border-rose-200 sm:bg-rose-50/30 sm:p-5">
+      <div class="sm:border-2 sm:border-bhagya-line sm:bg-bhagya-cream-2/30 sm:p-5">
         {{ person_form("b_", "matching_bride", "जैसे दिल्ली, भारत" if lang == 'hi' else "e.g. Delhi, India",  collection) }}
       </div>
 
@@ -131,7 +124,7 @@
        for 2 people); on 375×667 mobile the submit is scrolled far off
        the fold as user fills in. Sticky bottom bar keeps it in reach
        and reduces the scroll-to-check-progress friction. #}
-    <div class="md:hidden mt-6">
+    <div class="md:hidden mt-3">
       <button type="submit"
               class="w-full py-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
         <span class="htmx-default">{{ t(lang, 'matching_submit') }} &rarr;</span>

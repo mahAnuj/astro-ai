@@ -15,9 +15,9 @@
 {% include "_tool_seo.html" %}
 {% include "_nav.html" %}
 
-<main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+<main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 pt-3 pb-8 sm:py-8 space-y-2.5 sm:space-y-6">
 
-  {# Compact top-of-page caveat — one-line summary always visible, full
+  {# Compact caveat — one-line summary always visible, full
      disclosure collapsed behind a details/summary so it doesn't push
      the form off-screen on mobile. Classical-source research from
      2026-08-04 lives in the expanded body: BPHS/Phaladeepika/etc.
@@ -26,48 +26,49 @@
      "scholar Shyamasundara Dasa argues" sentence is removed (not in
      knowledge/*.md, #773 item 2). The earlier "Balliett/
      Seton invented the Life Path framework" line is removed — also
-     unsourced there (#200, chief's ruling 2026-11-07). #}
-  <details class="border border-amber-300 bg-amber-50/60 px-4 py-3 group">
-    <summary class="cursor-pointer flex items-start gap-2 text-sm text-amber-900 leading-snug list-none">
+     unsourced there (#200, chief's ruling 2026-11-07).
+     It stands directly under the title on the form page and above a reading. #}
+  {% macro tradition_note() %}
+  <details class="border border-amber-300 bg-amber-50/60 px-3 py-2 sm:px-4 sm:py-3 group">
+    <summary class="cursor-pointer flex items-start gap-2 text-base text-amber-900 leading-snug list-none">
       <svg class="shrink-0 mt-0.5 w-4 h-4 text-amber-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
       </svg>
       <span class="flex-1"><strong>Note:</strong> Numerology is a modern Western tradition, not classical Vedic Jyotish. <span class="text-amber-800 underline underline-offset-2 group-open:hidden">Read full disclosure</span><span class="text-amber-800 underline underline-offset-2 hidden group-open:inline">Hide disclosure</span></span>
     </summary>
-    <div class="mt-3 pl-6 space-y-2 text-sm text-bhagya-ink leading-relaxed">
+    <div class="mt-3 pl-6 space-y-2 text-base text-bhagya-ink leading-relaxed">
       <p>{{ t(lang, 'num_caveat_body_1') }}</p>
       <p>{{ t(lang, 'num_caveat_body_2') }}</p>
       <p>{{ t(lang, 'num_caveat_body_3') }}</p>
     </div>
   </details>
+  {% endmacro %}
+  {% if reading %}{{ tradition_note() }}{% endif %}
 
   {% if not reading %}
-  <header class="text-center">
-    <h1 class="font-marcellus text-3xl sm:text-4xl md:text-5xl text-bhagya-ink mb-3">Free Numerology Calculator</h1>
-    {# #944: at 375x667 the full lede below is 182px (7 lines) and pushed the first
-       input to y 611-661, entirely under the fixed tab bar (y 591-667). Below `sm`
-       the visitor gets one short line; the full list stays from `sm` up. The
-       tradition note above is untouched. #}
-    <p class="sm:hidden text-base text-bhagya-muted max-w-xl mx-auto leading-relaxed">
-      Life Path, Soul Urge, Karmic Debt and your Lo Shu grid. Free, no sign-up.
-    </p>
-    <p class="hidden sm:block text-base sm:text-lg text-bhagya-muted max-w-xl mx-auto leading-relaxed">
+  <header>
+    <h1 class="font-marcellus text-[28px] sm:text-[40px] leading-tight text-bhagya-ink sm:mb-2">Free Numerology Calculator</h1>
+    {# #944 and the owner's rule of 2026-12-29 ("Make sure form remains above the fold"): below `sm` the title and the tradition
+       note are all that stands above the form. The full list stays from `sm` up. #}
+    <p class="hidden sm:block text-lg text-bhagya-muted leading-relaxed">
       {# Was "Chaldean (Cheiro) and Lo Shu grid" (#200). The author went from the
          visible copy first and from the SEO strings (page_title/page_meta in
          routes/numerology.py, tool_desc above) on chief's ruling: "cheiro
          numerology calculator" had 1 impression in 19,608 (measurements/
          gsc-trend-query.json, 2026-10-08..11-04), so nothing was being kept. #}
-      Chaldean and Lo Shu grid calculators — Life Path, Birthday, Destiny/Expression, Soul Urge, Personality numbers plus Personal Year forecast, Karmic Debt flags, per-number remedies (gemstone, colour, deity, mantra), and the 3×3 Lo Shu birth-number matrix. Free, no sign-up. See caveat above about tradition.
+      Chaldean and Lo Shu grid calculators — Life Path, Birthday, Destiny/Expression, Soul Urge, Personality numbers plus Personal Year forecast, Karmic Debt flags, per-number remedies (gemstone, colour, deity, mantra), and the 3×3 Lo Shu birth-number matrix. Free, no sign-up. See the note below about tradition.
     </p>
   </header>
+  {{ tradition_note() }}
 
-  <section class="bg-white border border-bhagya-line p-6 sm:p-8">
+  <section class="bg-white border border-bhagya-line p-3 sm:p-6">
     {% if error %}
     <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-md text-sm text-red-800">{{ error }}</div>
     {% endif %}
-    <form method="post" action="/numerology" data-tool="numerology" class="space-y-4">
+    <form method="post" action="/numerology" data-tool="numerology" class="space-y-3 sm:space-y-4">
+      <div class="grid sm:grid-cols-[3fr_2fr] gap-2.5 sm:gap-4 sm:items-end">
       <div>
-        <label for="name" class="block text-sm font-medium text-bhagya-ink-soft mb-1">The name you are known by</label>
+        <label for="name" class="block text-base font-semibold text-bhagya-ink mb-1">The name you are known by</label>
         {# #203: the name that governs is the one in actual use, not the one on
            documents. Sourced to Cheiro (knowledge/numerology.md §14.2), who is
            explicit that it is "the most used" name that gives the key number,
@@ -80,18 +81,19 @@
            y=885 — more than half the 212px that removing the system selector
            (#202) had just won back. The rule itself is one idea; the rest was
            elaboration, and it was not worth a fold's worth of scroll. #}
-        <p id="name-help" class="text-xs text-bhagya-muted mb-2 leading-relaxed">
+        <p id="name-help" class="text-sm text-bhagya-muted mb-1.5 leading-snug">
           The name people actually call you &mdash; not the one on your documents.
         </p>
         <input type="text" name="name" maxlength="80" id="name" required autocomplete="name"
                aria-describedby="name-help"
                placeholder="e.g. Priya Sharma"
-               class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="w-full border border-bhagya-border rounded px-3 h-[44px] text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </div>
       <div>
-        <label for="birth_date" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Birth date</label>
+        <label for="birth_date" class="block text-base font-semibold text-bhagya-ink mb-1">Birth date</label>
         <input type="date" name="birth_date" id="birth_date" required autocomplete="bday"
-               class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="w-full border border-bhagya-border rounded px-3 h-[44px] text-base focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+      </div>
       </div>
       {# The Chaldean/Pythagorean radio pair stood here until #202. It was
          removed rather than defaulted because the Pythagorean letter table
@@ -106,7 +108,9 @@
         Calculate my numbers →
       </button>
     </form>
-    <p class="text-xs text-bhagya-muted text-center mt-4">Free. No sign-up needed.</p>
+    {# #944: the short form of the lede, for a phone: under the button, where it takes nothing from the first screen. #}
+    <p class="sm:hidden text-base leading-snug text-bhagya-muted mt-4">Life Path, Soul Urge, Karmic Debt and your Lo Shu grid. Free, no sign-up.</p>
+    <p class="hidden sm:block text-base text-bhagya-muted mt-4">Free. No sign-up needed.</p>
   </section>
 
   <section>

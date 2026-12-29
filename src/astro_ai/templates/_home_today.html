@@ -1,0 +1,29 @@
+{# TODAY IN THE VISITOR'S CITY: the four times and the day's tithi and nakshatra, one line each with its meaning beside it.
+   Everything is read from the same `panchang_strip` as the band under the header; nothing is worked out here. On a phone that
+   band shows Rahu Kaal alone (the birth form comes first there), so this is where the rest of it is.
+   A date with no ordinary sunrise to sunset span has no Rahu Kaal and no Abhijit to show (#227): the section is left out. #}
+{% if panchang_strip and panchang_strip.daylight_ordinary %}
+<section class="bg-bhagya-cream-2 border-y border-bhagya-line" aria-labelledby="home-today-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <h2 id="home-today-heading" class="font-marcellus text-[28px] sm:text-4xl leading-tight text-bhagya-ink mb-5 sm:mb-7">{{ t(lang, 'home_today_heading', city=panchang_name(panchang_city or 'Mumbai', lang)) }}</h2>
+    {% macro time_row(start, end, name, note, edge) %}
+    <div class="bg-white border-l-4 {{ edge }} px-4 py-3">
+      <dt class="text-base font-semibold text-bhagya-ink">{{ name }}</dt>
+      <dd class="font-marcellus text-2xl sm:text-[28px] leading-snug text-bhagya-ink tabular-nums">{{ start.strftime('%H:%M') }}{% if end %} <span class="font-sans text-base">{{ t(lang, 'home_today_to') }}</span> {{ end.strftime('%H:%M') }}{% endif %}</dd>
+      <dd class="text-base leading-snug text-bhagya-muted">{{ note }}</dd>
+    </div>
+    {% endmacro %}
+    <dl class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      {{ time_row(panchang_strip.sunrise, None, t(lang, 'home_today_sunrise'), t(lang, 'home_today_sunrise_note'), 'border-bhagya-saffron') }}
+      {{ time_row(panchang_strip.abhijit_start, panchang_strip.abhijit_end, t(lang, 'home_today_abhijit'), t(lang, 'home_today_abhijit_note'), 'border-emerald-800') }}
+      {{ time_row(panchang_strip.rahu_kaal_start, panchang_strip.rahu_kaal_end, t(lang, 'home_today_rahu'), t(lang, 'home_today_rahu_note'), 'border-amber-800') }}
+      {{ time_row(panchang_strip.sunset, None, t(lang, 'home_today_sunset'), t(lang, 'home_today_sunset_note'), 'border-bhagya-sindoor') }}
+    </dl>
+    <p class="mt-5 text-[17px] leading-relaxed text-bhagya-ink">
+      <strong>{{ t(lang, 'strip_tithi') }}</strong> {{ panchang_name(panchang_strip.tithi_paksha, lang) }} {{ panchang_name(panchang_strip.tithi_name, lang) }}: {{ t(lang, 'home_today_tithi_note') }}
+      {% if panchang_moon %}<br><strong>{{ t(lang, 'home_today_moon') }}</strong> {{ panchang_name(panchang_moon.nakshatra, lang) }}, {{ panchang_name(panchang_moon.rashi.split(' ')[0], lang) }}: {{ t(lang, 'home_today_moon_note') }}{% endif %}
+    </p>
+    <p class="mt-3"><a href="/panchang" class="inline-flex min-h-[44px] items-center text-[17px] font-semibold text-bhagya-sindoor underline underline-offset-4 hover:text-bhagya-ink">{{ t(lang, 'home_today_link') }}</a></p>
+  </div>
+</section>
+{% endif %}

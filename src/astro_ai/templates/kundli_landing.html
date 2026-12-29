@@ -48,14 +48,18 @@
    two lines touch (the home page has the same rule). #}
 <style>#main-content .font-marcellus { line-height: 1.3; }</style>
 {% endif %}
-<main id="main-content" class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-8 sm:py-12 space-y-10 max-sm:flex max-sm:flex-col">
+<main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-8 sm:py-8 space-y-10 max-sm:flex max-sm:flex-col">
 
   {# HERO — H1 + intro + form #}
-  <header class="text-center space-y-4 max-sm:contents">
-    <h1 class="font-marcellus text-2xl sm:text-4xl md:text-5xl text-bhagya-ink max-sm:order-[-4]">
+  {# From lg the title and the form sit side by side, so the form's button is on a laptop's first screen (owner, 2026-12-29:
+     "Make sure form remains above the fold"; scripts/verify_form_fold.py). Below sm the wrapper is `contents`, so the
+     reordering described above still sees the same flex children. #}
+  <div class="max-sm:contents sm:max-lg:space-y-8 lg:grid lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-12 lg:items-start">
+  <header class="space-y-4 max-sm:contents lg:pt-4 lg:col-start-1 lg:row-start-1">
+    <h1 class="font-marcellus text-2xl sm:text-4xl lg:text-[44px] leading-tight text-bhagya-ink max-sm:order-[-4]">
       {% if lang == 'hi' %}मुफ्त वैदिक जन्म कुंडली: तुरंत, ईमानदार, बिना साइनअप{% else %}Free Vedic Janma Kundli — Instant, Honest, No Signup{% endif %}
     </h1>
-    <p class="text-lg text-bhagya-ink-soft max-w-2xl mx-auto leading-relaxed max-sm:order-[-2] max-sm:!mt-6">
+    <p class="text-lg text-bhagya-ink-soft max-w-2xl leading-relaxed max-sm:order-[-2] max-sm:!mt-6">
       {% if lang == 'hi' %}
       शास्त्रीय निरयण पद्धति और लाहिरी अयनांश से बनी आपकी जन्म कुंडली: सभी 12 भाव, नक्षत्र पाद में ग्रहों की स्थिति,
       चल रही महादशा, मंगल दोष और साढ़े साती की स्थिति, और सरल भाषा में ऐसा फल जो सच में काम आए।
@@ -65,48 +69,51 @@
       Manglik &amp; Sade Sati status, and a plain-language reading you can actually use.
       {% endif %}
     </p>
-    <p class="text-sm text-bhagya-muted max-w-lg mx-auto max-sm:order-[-1]">
+    <p class="text-base text-bhagya-muted max-w-lg max-sm:order-[-1]">
       {% if lang == 'hi' %}हम आकाश पढ़ते हैं, आपकी जेब नहीं। न डराते हैं, न आपको ज्योतिषी से चैट वाली सेवाओं को बेचते हैं।{% else %}Bhagya reads the sky, not your wallet. Never fear-based, never sold to astrologer-chat rooms.{% endif %}
     </p>
   </header>
 
   {# FORM #}
   <form method="post" action="/reading" id="kundli-form" data-tool="kundli"
-        class="bg-white border border-bhagya-line p-4 sm:p-8 scroll-mt-20 max-sm:flex max-sm:flex-col max-sm:order-[-3] max-sm:!mt-4">
+        class="bg-white border border-bhagya-line p-4 sm:p-6 scroll-mt-20 lg:col-start-2 lg:row-start-1 max-sm:flex max-sm:flex-col max-sm:order-[-3] max-sm:!mt-3">
     <h2 class="font-marcellus text-xl sm:text-2xl text-bhagya-ink mb-2 sm:mb-1">{% if lang == 'hi' %}अपना जन्म विवरण भरें{% else %}Start with your birth details{% endif %}</h2>
-    <p class="text-sm text-bhagya-muted mb-0 mt-3 sm:mt-0 sm:mb-5 max-sm:order-1">{% if lang == 'hi' %}चारों जानकारियाँ भरने में कुछ ही सेकंड लगते हैं। आपका विवरण कुंडली की गणना में काम आता है और आपके ब्राउज़र की कुकी में रहता है।{% else %}All four fields take a few seconds. Your details are used to compute your chart and are kept in your browser cookie.{% endif %}</p>
+    <p class="text-base leading-snug text-bhagya-muted mb-0 mt-3 sm:mt-0 sm:mb-4 max-sm:order-1">{% if lang == 'hi' %}चारों जानकारियाँ भरने में कुछ ही सेकंड लगते हैं। आपका विवरण कुंडली की गणना में काम आता है और आपके ब्राउज़र की कुकी में रहता है।{% else %}All four fields take a few seconds. Your details are used to compute your chart and are kept in your browser cookie.{% endif %}</p>
 
-    <div class="space-y-2.5 sm:space-y-4">
-      <label class="block">
-        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
+    <div class="space-y-2.5 sm:space-y-3">
+      <label class="block min-w-0">
+        <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
         <input type="text" name="name" maxlength="80" placeholder="{% if lang == 'hi' %}जैसे प्रिया{% else %}e.g. Priya{% endif %}" autocomplete="name"
-               class="mt-1 sm:mt-1.5 w-full px-3 py-[9px] sm:py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
-      <label class="block">
-        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
+      <div class="grid grid-cols-2 gap-3">
+      <label class="block min-w-0">
+        <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
         <input type="date" name="birth_date" required autocomplete="bday"
-               class="mt-1 sm:mt-1.5 w-full px-3 py-[9px] sm:py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
-      <label class="block">
-        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}24 घंटे वाला, जन्म स्थान का{% else %}24-hour, local at birthplace{% endif %})</span></span>
+      <label class="block min-w-0">
+        <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}स्थानीय{% else %}local{% endif %})</span></span>
         <input type="time" name="birth_time" required
-               class="mt-1 sm:mt-1.5 w-full px-3 py-[9px] sm:py-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
-      <label class="block">
-        <span class="text-sm font-semibold text-bhagya-ink-soft max-sm:block">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="text-bhagya-muted-2 font-normal">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
+      </div>
+      <label class="block min-w-0">
+        <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
         <input type="text" name="birth_place" maxlength="120" placeholder="{% if lang == 'hi' %}जैसे मुंबई, भारत{% else %}e.g. Mumbai, India{% endif %}" required autocomplete="address-level2"
-               class="mt-1 sm:mt-1.5 w-full px-3 py-[9px] sm:py-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
     </div>
 
     <button type="submit"
-            class="mt-4 sm:mt-6 w-full py-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors">
+            class="mt-4 w-full min-h-[48px] px-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors">
       {% if lang == 'hi' %}मेरी मुफ्त कुंडली तुरंत बनाएँ{% else %}Get my free Kundli instantly{% endif %} →
     </button>
-    <p class="text-xs text-bhagya-muted mt-3 text-center">
+    <p class="text-sm text-bhagya-muted mt-3">
       {% if lang == 'hi' %}जन्म का सही समय बहुत ज़रूरी है: 5 मिनट का अंतर भी लग्न की राशि बदल सकता है, और उसके साथ ग्रहों के भाव भी। पक्का न हो तो जन्म प्रमाणपत्र पर लिखा समय लें या परिवार से पूछें।{% else %}Accurate birth time is critical — even 5 minutes changes the Lagna and moves planets across house cusps. If you're unsure, use the time on your birth certificate or ask family.{% endif %}
     </p>
   </form>
+  </div>
 
 {% if lang == 'hi' %}
   {% include "hi/_kundli_landing_body.html" %}

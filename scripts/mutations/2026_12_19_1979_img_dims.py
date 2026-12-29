@@ -13,4 +13,10 @@ MUTATIONS = [
      '<img src="/static/icons/icon-192.png" width="192" height="192" alt=',
      '<img src="/static/icons/icon-192.png" alt=',
      "test_install_banner_icon_carries_the_png_size"),
+
+    ("#1979: the rashifal coins lose their width/height pair",
+     "src/astro_ai/templates/rashifal_grid.html",
+     '<img src="/static/coins/{{ slug }}-184.webp" width="184" height="184"',
+     '<img src="/static/coins/{{ slug }}-184.webp"',
+     "test_rashi_grid_images_carry_real_png_dimensions"),
 ]

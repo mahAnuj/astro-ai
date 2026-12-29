@@ -38,15 +38,32 @@ def _img_tag(html: str, src: str) -> str:
     return m.group(0)
 
 
-@pytest.mark.parametrize("path", ["/rashifal", "/hi/rashifal"])
+def _webp_size(path: Path) -> tuple[int, int]:
+    head = path.read_bytes()[:30]
+    assert head[:4] == b"RIFF" and head[8:12] == b"WEBP", path
+    if head[12:16] == b"VP8X":
+        return 1 + int.from_bytes(head[24:27], "little"), 1 + int.from_bytes(head[27:30], "little")
+    if head[12:16] == b"VP8L":
+        bits = int.from_bytes(head[21:25], "little")
+        return 1 + (bits & 0x3FFF), 1 + (bits >> 14 & 0x3FFF)
+    w, h = struct.unpack("<HH", head[26:30])
+    return w & 0x3FFF, h & 0x3FFF
+
+
+@pytest.mark.parametrize("path", ["/rashifal", "/hi/rashifal", "/", "/?lang=hi"])
 def test_rashi_grid_images_carry_real_png_dimensions(client, path):
-    r = client.get(path)
-    assert r.status_code == 200
-    for slug in SLUGS:
-        w, h = _png_size(slug)
-        tag = _img_tag(r.text, f"/static/rashi/{slug}.png")
-        assert f'width="{w}"' in tag, (path, slug, tag)
-        assert f'height="{h}"' in tag, (path, slug, tag)
+    """Coins, planets and the sky's still picture: the width and height in the page are the file's own, so nothing moves when a
+    picture arrives, and every size a page offers is a file that ships."""
+    html = client.get(path).text
+    tags = re.findall(r'<img\s[^>]*src="(/static/(?:coins|planets|sky)/[^"?]+)"[^>]*>', html, re.S)
+    assert len(tags) >= 12, tags
+    for src in set(tags):
+        tag = _img_tag(html, src)
+        w, h = _webp_size(STATIC / src.removeprefix("/static/"))
+        assert f'width="{w}"' in tag and f'height="{h}"' in tag, tag
+        assert " alt=" in tag, tag
+        for other, wide in re.findall(r"(/static/\S+\.webp) (\d+)w", tag):
+            assert _webp_size(STATIC / other.removeprefix("/static/"))[0] == int(wide), other
 
 
 def test_rashi_dimensions_are_not_one_square_hint():

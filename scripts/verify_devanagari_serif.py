@@ -70,7 +70,7 @@ REQUIRED_FACES = {"Hind": (400, 600), "Eczar": (600,)}
 BODY_FACE, TITLE_FACE = "Hind", "Eczar"
 
 # Set 2026-08-09 against 268,820 B over 4 files. The two families of 2026-12-29
-# come to about 157,000 B on a page that uses both scripts.
+# measure 250,964 B over 7 files on the home page, in either language.
 # Headroom for subset drift, not for adding a family — adding one should make
 # you re-read the payload table in base.html and decide deliberately.
 MAX_FONT_BYTES = 285_000
