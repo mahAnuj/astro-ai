@@ -409,15 +409,55 @@ def test_the_menu_panel_opens_and_closes(tmp_path, steps, seen):
         assert out["focusOnButton"], "Escape gives the keyboard its place back"
 
 
+def _verify_contrast():
+    """scripts/ is not a package, so the gate's own arithmetic is loaded by path (as test_ops_cycle_page.py does)."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("verify_contrast_menu", ROOT / "scripts" / "verify_contrast.py")
+    vc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vc)
+    return vc
+
+
+_NAV_WORDS = [("nav_group_today", "Today", "आज"), ("nav_group_chart", "My chart", "मेरी कुंडली"),
+              ("nav_group_marriage", "Marriage", "विवाह"), ("nav_group_marriage_dates", "Marriage and dates", "विवाह और मुहूर्त"),
+              ("nav_group_ask_learn", "Ask and learn", "पूछें और सीखें"), ("nav_menu", "Menu", "सूची"),
+              ("nav_sign_in", "Sign in", "साइन इन")]
+
+
+@pytest.mark.parametrize("page,col", [(EN, 1), (HI, 2)])
+def test_the_header_words_are_the_same_in_each_language(client, monkeypatch, page, col):
+    """The header's own words live in i18n.py. A typo in a value passes the symmetry test, which sees keys and not words."""
+    from astro_ai.routes.deps import templates
+
+    monkeypatch.setitem(templates.env.globals, "google_client_id", "test-client")   # "Sign in" shows only where sign-in is set up
+    nav = _nav(_get(client, page))
+    lang = "en" if col == 1 else "hi"
+    for row in _NAV_WORDS:
+        want = row[col]
+        assert f">{want}<" in nav or f'"{want}"' in nav, f"{want!r} is not in the {lang} header"
+
+
 def test_the_menu_entries_can_be_read_on_a_phone(client):
     """Seen on the live site once: the entries kept a dark text on a dark header. The panel brings its own ground."""
     nav = _nav(_get(client, EN))
+    vc = _verify_contrast()
+    colours = vc.config_bhagya_colours()
     panel = re.search(r'<div id="nav-menu"\s+class="([^"]*)"', nav).group(1).split()
-    assert {"hidden", "bg-bhagya-cream", "overflow-y-auto"} <= set(panel), panel
+    assert {"hidden", "overflow-y-auto"} <= set(panel), panel
+    grounds = [c for c in panel if c.startswith("bg-bhagya-")]
+    assert len(grounds) == 1 and grounds[0] in colours, f"the panel needs one ground the palette knows: {panel}"
+    ground = colours[grounds[0]]
     entries = re.findall(r'<a href="[^"]*"[^>]*class="([^"]*)"', nav.split('id="nav-menu"', 1)[1])
     assert len(entries) >= 15
     for cls in entries:
-        assert "min-h-[44px]" in cls and re.search(r"(?<!:)text-bhagya-(ink|sindoor)\b", cls), cls   # both measured on this ground by verify_contrast.py
+        assert "min-h-[44px]" in cls, cls
+        # Un-prefixed only: a hover: or dark: variant is a different state, and `text-white` or a loose hex would be
+        # invisible to the palette, so the entry must name a bhagya colour for the measure below to see it.
+        text = [c for c in cls.split() if c.startswith("text-bhagya-")]
+        assert len(text) == 1 and text[0] in colours, f"an entry needs one palette text colour: {cls}"
+        ratio = vc.contrast_ratio(colours[text[0]], ground)
+        assert ratio >= vc.AA_NORMAL, f"{text[0]} on {grounds[0]} is {ratio:.2f}:1, under {vc.AA_NORMAL}: {cls}"
 
 
 # --------------------------------------------------------------------------------------------- the home page campaign

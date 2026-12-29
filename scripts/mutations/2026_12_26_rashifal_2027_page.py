@@ -10,6 +10,7 @@ _HOME = "src/astro_ai/routes/home.py"
 _REG = "src/astro_ai/learn_registry.py"
 _DEPS = "src/astro_ai/routes/deps.py"
 _NAV = "src/astro_ai/templates/_nav.html"
+_I18N = "src/astro_ai/i18n.py"
 _CAMPAIGN = "src/astro_ai/templates/_campaign_rashifal_2027.html"
 _INDEX = "src/astro_ai/templates/index.html"
 _HEAD = "src/astro_ai/templates/_rashifal_year_head.html"
@@ -57,6 +58,12 @@ MUTATIONS = [
     ("header menu: the panel has no ground of its own, so its links run into the page", _NAV,
      'class="hidden absolute top-full inset-x-0 bg-bhagya-cream', 'class="hidden absolute top-full inset-x-0',
      "test_the_menu_entries_can_be_read_on_a_phone"),
+    ("header menu: an entry's text turns turmeric on the white panel, 1.7 to 1 where 4.5 is the floor", _NAV,
+     "text-bhagya-ink hover:text-bhagya-sindoor hover:underline", "text-bhagya-saffron hover:text-bhagya-sindoor hover:underline",
+     "test_the_menu_entries_can_be_read_on_a_phone"),
+    ("header words: the Hindi Menu button is worded differently from the menu it opens", _I18N,
+     '    "nav_menu":                "सूची",', '    "nav_menu":                "मेनू",',
+     "test_the_header_words_are_the_same_in_each_language"),
     ("header menu: a tap on the page leaves it open", _NAV,
      "if (menuIsOpen() && !menu.contains(e.target) && !btn.contains(e.target)) setMenu(false);", "",
      "test_the_menu_panel_opens_and_closes"),
