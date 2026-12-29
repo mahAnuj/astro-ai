@@ -18,5 +18,5 @@ MUTATIONS = [
      "src/astro_ai/templates/rashifal_grid.html",
      '<img src="/static/coins/{{ slug }}-184.webp" width="184" height="184"',
      '<img src="/static/coins/{{ slug }}-184.webp"',
-     "test_every_picture_says_its_real_shape_and_exists"),
+     "test_rashi_grid_images_carry_real_png_dimensions"),
 ]

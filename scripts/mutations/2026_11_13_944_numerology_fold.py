@@ -18,4 +18,9 @@ MUTATIONS = [
      "<strong>Note:</strong> Numerology is a modern Western tradition, not classical Vedic Jyotish. <span",
      "<strong>Note:</strong> Numerology is a modern tradition. <span",
      "test_tradition_note_is_untouched_and_stays_visible"),
+    ("#944: the short mobile lede shows at every width",
+     "src/astro_ai/templates/numerology.html",
+     '<p class="sm:hidden text-base leading-snug text-bhagya-muted mt-4">',
+     '<p class="text-base leading-snug text-bhagya-muted mt-4">',
+     "test_a_short_lede_shows_only_below_sm"),
 ]

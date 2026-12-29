@@ -51,7 +51,7 @@ def _webp_size(path: Path) -> tuple[int, int]:
 
 
 @pytest.mark.parametrize("path", ["/rashifal", "/hi/rashifal", "/", "/?lang=hi"])
-def test_every_picture_says_its_real_shape_and_exists(client, path):
+def test_rashi_grid_images_carry_real_png_dimensions(client, path):
     """Coins, planets and the sky's still picture: the width and height in the page are the file's own, so nothing moves when a
     picture arrives, and every size a page offers is a file that ships."""
     html = client.get(path).text
@@ -64,6 +64,12 @@ def test_every_picture_says_its_real_shape_and_exists(client, path):
         assert " alt=" in tag, tag
         for other, wide in re.findall(r"(/static/\S+\.webp) (\d+)w", tag):
             assert _webp_size(STATIC / other.removeprefix("/static/"))[0] == int(wide), other
+
+
+def test_rashi_dimensions_are_not_one_square_hint():
+    # Guards the premise: if the PNGs ever became uniform this test is moot.
+    sizes = {_png_size(s) for s in SLUGS}
+    assert len(sizes) == 12
 
 
 def test_learn_hero_img_has_dimensions_and_stays_decorative(client):
