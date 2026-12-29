@@ -1,0 +1,16 @@
+{# THE TWELVE SIGNS AS COINS, each a link to that sign's reading for today. Used on the home page and on a sign's own page
+   (`current` is the slug to mark there). The pictures are our own drawings: static/coins/<sign>-72, -184 and -440.webp.
+   `alt=""` because the name is written under every coin, and a screen reader would say it twice. #}
+{%- set _coin_prefix = '/hi' if lang == 'hi' else '' %}
+<ul class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-x-2 gap-y-5">
+  {%- for slug in ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'] %}
+  <li>
+    <a href="{{ _coin_prefix }}/rashifal/{{ slug }}" data-cta="rashi-coin"{% if current == slug %} aria-current="page"{% endif %}
+       class="group flex flex-col items-center gap-1.5 text-center text-base leading-tight {{ 'text-bhagya-sindoor font-semibold' if current == slug else 'text-bhagya-ink' }} hover:text-bhagya-sindoor">
+      <img src="/static/coins/{{ slug }}-184.webp" srcset="/static/coins/{{ slug }}-72.webp 72w, /static/coins/{{ slug }}-184.webp 184w" sizes="72px"
+           width="184" height="184" alt="" loading="lazy" decoding="async" class="w-[72px] h-auto transition-transform motion-reduce:transition-none group-hover:-translate-y-1">
+      <span>{{ t(lang, 'rashi_name_' ~ slug) }}</span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

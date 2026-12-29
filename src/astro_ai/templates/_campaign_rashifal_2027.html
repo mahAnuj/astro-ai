@@ -4,8 +4,8 @@
 
    IT SITS UNDER THE BIRTH-DETAILS FORM, NOT ABOVE IT. On a phone the form's button ends 44px above the fold (#195), so
    anything above the form pushes the page's main action off the first screen. Here it is the first thing below the button on
-   a phone, and a full-width band under both columns from 768px up (`order: 3`; one more place where the desktop focus order
-   differs from the paint order, the trade the hero already makes).
+   a phone, and from 768px up it stays under the form in the same column (`order: 3; grid-column: 2`), beside the sky, where a
+   laptop shows its heading on the first or second look (it was a band under both columns until the redesign).
 
    Nothing here can shift the layout or slow the page: no image, no script, server-rendered. The signs are text glyphs with
    U+FE0E, so no phone paints them as colour emoji. No countdown and no urgency line, on purpose.
@@ -15,8 +15,7 @@
 <style>
   .campaign-signs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (min-width: 640px)  { .campaign-signs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-  @media (min-width: 768px)  { .campaign-2027 { order: 3; grid-column: 1 / -1; } }
-  @media (min-width: 1024px) { .campaign-signs { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+  @media (min-width: 768px)  { .campaign-2027 { order: 3; grid-column: 2; } .campaign-signs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 <section class="campaign-2027 border border-bhagya-gold/30 bg-bhagya-cream/[.04] p-4 sm:p-6 space-y-3" aria-labelledby="campaign-2027-heading">
   <div>

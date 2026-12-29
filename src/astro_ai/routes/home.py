@@ -46,7 +46,7 @@ from datetime import date
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
-from astro_ai import festival_registry, trust_bar
+from astro_ai import festival_registry, home_sky, trust_bar
 from astro_ai.chart import compute_chart, reading_today
 from astro_ai.i18n import translate
 from astro_ai.routes.deps import (
@@ -152,6 +152,17 @@ def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
     except Exception as err:
         log.warning("home: coming-up strip skipped: %s", err)
         coming_up = []
+    # The sky now and on the next 90 evenings. The evenings are worked out once per Indian date and process, this moment on
+    # every request (eight ephemeris calls, a fraction of a millisecond). A failure costs the picture, never the page.
+    sky = None
+    try:
+        today = reading_today()
+        sky_now = home_sky.now()
+        _panchang_moon = home_sky.moon(sky_now)
+        sky = {"from": today.isoformat(), "pretty": _pretty_date(today.isoformat(), lang), "days": [sky_now, *home_sky.evenings(today)],
+               "signs": home_sky.signs(sky_now)}
+    except Exception as err:
+        log.warning("home: tonight's sky skipped: %s", err)
     return _no_cdn_cache(templates.TemplateResponse(
         request,
         "index.html",
@@ -161,6 +172,7 @@ def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
             "lang": lang,
             "coming_up": coming_up,
             "campaign_2027": campaign_2027,
+            "sky": sky,
             "needs_chart_for": needs_chart,
             # Trust bar counts — templates ALSO check the *_min companions
             # so a pill only renders when count >= min. Simpler than passing

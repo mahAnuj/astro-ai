@@ -7,12 +7,9 @@
 {% set active_page = "ask" %}
 {% include "_nav.html" %}
 
-<main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+<main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 pt-3 pb-8 sm:py-8 space-y-4 sm:space-y-6">
 
-  <header class="text-center">
-    <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-sindoor mb-2">
-      {{ t(lang, 'ask_eyebrow') }}
-    </div>
+  <header>
     {# The heading and blurb are context-specific. A matching seeker is asking
        about TWO people and both charts are used, so "about your chart" and a
        single name were simply wrong — and actively confusing next to a match
@@ -24,36 +21,36 @@
        plus the couple's Guna Milan — so promising "both birth charts" here is
        simply false, and offering a "Both charts" toggle offers something that
        is not theirs. QA OBS-2. #}
-    <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-2">
+    <h1 class="font-marcellus text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
       {{ t(lang, 'ask_head_matching_third') }}
     </h1>
-    <p class="text-bhagya-muted max-w-xl mx-auto">
+    <p class="sr-only sm:not-sr-only text-lg leading-relaxed text-bhagya-muted">
       {{ t(lang, 'ask_blurb_matching_third') }}
     </p>
     {% elif current_context == 'matching' %}
-    <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-2">
+    <h1 class="font-marcellus text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
       {{ t(lang, 'ask_head_matching') }}
     </h1>
-    <p class="text-bhagya-muted max-w-xl mx-auto">
+    <p class="sr-only sm:not-sr-only text-lg leading-relaxed text-bhagya-muted">
       {{ t(lang, 'ask_blurb_matching') }}
     </p>
     {% elif current_context == 'numerology' %}
-    <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-2">
+    <h1 class="font-marcellus text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
       {{ t(lang, 'ask_head_numerology') }}
     </h1>
-    <p class="text-bhagya-muted max-w-xl mx-auto">
+    <p class="sr-only sm:not-sr-only text-lg leading-relaxed text-bhagya-muted">
       {{ t(lang, 'ask_blurb_numerology') }}
     </p>
     {% else %}
-    <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-2">
+    <h1 class="font-marcellus text-[26px] sm:text-4xl leading-tight text-bhagya-ink mb-1 sm:mb-2">
       {{ t(lang, 'ask_head_chart') }}
     </h1>
-    <p class="text-bhagya-muted max-w-xl mx-auto">
+    <p class="sr-only sm:not-sr-only text-lg leading-relaxed text-bhagya-muted">
       {{ t(lang, 'ask_blurb_chart') }}
     </p>
     {% endif %}
     {% if active_chart %}
-    <p class="text-xs text-bhagya-muted mt-2">
+    <p class="text-base text-bhagya-muted sm:mt-2">
       {% if current_context == 'matching' and matching_names %}
       {% if seeker_role == 'other' %}{{ t(lang, 'ask_asking_about_their') }}{% else %}{{ t(lang, 'ask_asking_about') }}{% endif %}
       <strong>{{ matching_names }}</strong>
@@ -130,17 +127,17 @@
   {% endif %}
 
   <!-- FORM -->
-  <section class="bg-white border border-bhagya-line p-6 sm:p-8">
+  <section class="bg-white border border-bhagya-line p-4 sm:p-6">
     {% if not answer %}
     <h2 class="font-marcellus text-xl text-bhagya-ink mb-1">What's on your mind?</h2>
     {% if remaining_today > 0 %}
     {# Positive framing (Issue #70): "Free · N per day" instead of scarcity-
        leading "You have N left today". Same info, less loss-aversion friction. #}
-    <p class="text-sm text-bhagya-muted mb-4">
+    <p class="text-base leading-snug text-bhagya-muted mb-3">
       Free &middot; up to <strong>3</strong> questions per day &middot; answers grounded in your chart.
     </p>
     {% else %}
-    <p class="text-sm text-bhagya-muted mb-4">
+    <p class="text-base leading-snug text-bhagya-muted mb-3">
       You've used today's free questions. Come back tomorrow &mdash; your chart's already saved.
     </p>
     {% endif %}
@@ -180,14 +177,14 @@
          WITHOUT having to categorize first (which was creating decision
          fatigue at the friction-heaviest point per engagement-optimizer #71). #}
       <label for="question" class="sr-only">Your question about the chart</label>
-      <textarea id="question" name="question" required rows="4" minlength="5" maxlength="600" autofocus
+      <textarea id="question" name="question" required rows="4" minlength="5" maxlength="600"
                 placeholder="e.g. What does Ketu in 11th house mean for my career? Or: when does my current Dasha end?"
                 class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base resize-y
                        focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">{{ current_question if not answer else '' }}</textarea>
 
       <button type="submit" {% if remaining_today <= 0 %}disabled{% endif %}
               class="w-full bg-bhagya-sindoor hover:bg-bhagya-night disabled:bg-bhagya-muted-2 disabled:text-bhagya-cream disabled:cursor-not-allowed
-                     text-bhagya-cream text-sm font-medium py-3 rounded transition-colors">
+                     text-bhagya-cream text-base font-semibold min-h-[48px] py-3 rounded transition-colors">
         <span class="htmx-default">Get my answer &rarr;</span>
         <span class="htmx-indicator">Asking the stars&hellip;</span>
       </button>

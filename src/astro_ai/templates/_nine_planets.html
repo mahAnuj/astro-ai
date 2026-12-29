@@ -1,0 +1,20 @@
+{# THE NINE PLANETS, each a link to our article on it. The one word under each name is from knowledge/grahas.md section 3
+   (what each planet governs); Rahu and Ketu are "points, not bodies" because they are where the Moon's path crosses the
+   Sun's. The pictures are our own drawings (static/planets). #}
+<section class="bg-bhagya-cream" aria-labelledby="nine-planets-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+    <h2 id="nine-planets-heading" class="font-marcellus text-[28px] sm:text-4xl leading-tight text-bhagya-ink mb-6 sm:mb-8">{{ t(lang, 'home_planets_heading') }}</h2>
+    <ul class="grid grid-cols-3 lg:grid-cols-9 gap-x-2 gap-y-6">
+      {%- for p, slug, word in [('Sun', 'surya-sun-in-vedic-astrology', 'home_planet_sun'), ('Moon', 'chandra-moon-in-vedic-astrology', 'home_planet_moon'), ('Mars', 'mangal-mars-in-vedic-astrology', 'home_planet_mars'), ('Mercury', 'budha-mercury-in-vedic-astrology', 'home_planet_mercury'), ('Jupiter', 'guru-jupiter-in-vedic-astrology', 'home_planet_jupiter'), ('Venus', 'shukra-venus-in-vedic-astrology', 'home_planet_venus'), ('Saturn', 'shani-saturn', 'home_planet_saturn'), ('Rahu', 'rahu-in-vedic-astrology', 'home_planet_rahu'), ('Ketu', 'ketu-in-vedic-astrology', 'home_planet_ketu')] %}
+      <li>
+        <a href="/learn/{{ slug }}/" class="group flex flex-col items-center text-center text-bhagya-ink hover:text-bhagya-sindoor">
+          <img src="/static/planets/{{ p | lower }}.webp" width="280" height="280" alt="" loading="lazy" decoding="async" class="w-[88px] h-auto mb-1 transition-transform motion-reduce:transition-none group-hover:-translate-y-1">
+          <span class="text-[17px] font-semibold leading-snug">{{ planet_name(p, lang) }}</span>
+          <span class="text-base leading-snug text-bhagya-muted">{{ t(lang, word) }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="mt-6 text-base leading-relaxed text-bhagya-muted max-w-2xl">{{ t(lang, 'home_planets_note') }}</p>
+  </div>
+</section>
