@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-29T00:12:51Z",
+ "generated_at": "2026-12-29T02:23:25Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-29",
  "today": {
   "growth": 0,
-  "other": 2,
+  "other": 3,
   "exempt": 0,
   "share": 0.0
  },
  "this_week": {
   "growth": 4,
-  "other": 7,
+  "other": 8,
   "exempt": 0,
-  "share": 0.364
+  "share": 0.333
  },
  "this_month": {
   "growth": 144,
-  "other": 179,
+  "other": 180,
   "exempt": 19,
-  "share": 0.446
+  "share": 0.444
  },
  "must_pick_growth": true,
  "days": [
@@ -117,26 +117,36 @@
   {
    "date": "2026-12-29",
    "growth": 0,
-   "other": 2,
+   "other": 3,
    "exempt": 0,
    "share": 0.0
   }
  ],
  "cycles": [
   {
-   "run": 52412934811,
-   "started": "2026-12-28T23:59:11Z",
-   "issue": 648,
-   "title": "Four accuracy defects left by #642's conflict reclassification \u2014 including a dead arm whose replacement detail is wrong for the case it inherited",
+   "run": 52431119964,
+   "started": "2026-12-29T02:11:39Z",
+   "issue": 2320,
+   "title": "QA follow-up: minor items from PR #2319",
    "class": "other",
    "outcome": "pr open",
-   "pr": 2341,
+   "pr": 2343,
    "agents": {
     "architect": 1,
     "backend-engineer": 1,
     "project-manager": 1,
     "qa": 1
    }
+  },
+  {
+   "run": 52412934811,
+   "started": "2026-12-28T23:59:11Z",
+   "issue": 648,
+   "title": "Four accuracy defects left by #642's conflict reclassification \u2014 including a dead arm whose replacement detail is wrong for the case it inherited",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2341,
+   "agents": null
   },
   {
    "run": 52388532646,
@@ -586,16 +596,6 @@
    "outcome": "shipped",
    "pr": 2239,
    "agents": null
-  },
-  {
-   "run": 51883351908,
-   "started": "2026-12-26T02:22:05Z",
-   "issue": 2132,
-   "title": "QA follow-up: govardhan-puja 2028-10-18 is Amavasya at sunrise, the sunrise rule gives no Pratipada day (PR #2129)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2236,
-   "agents": null
   }
  ],
  "goals": {
@@ -863,15 +863,15 @@
   "ga4_organic_sessions_28d": 811,
   "objective_top5": 0,
   "growth_share_today": 0.0,
-  "growth_share_week": 0.364,
-  "growth_share_month": 0.446
+  "growth_share_week": 0.333,
+  "growth_share_month": 0.444
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-29",
    "progress": 0.0,
-   "detail": "0 of 2 cycles on growth, target 60%",
+   "detail": "0 of 3 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
