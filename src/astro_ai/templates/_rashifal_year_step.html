@@ -15,7 +15,7 @@
    Needs: lang, rashi_slug. #}
 {% set _year_url = (hindi_url('/rashifal/2027') if lang == 'hi' else '/rashifal/2027') ~ '#' ~ rashi_slug %}
 {% if step == 'switch' %}
-<div class="grid grid-cols-2 gap-px bg-bhagya-line border border-bhagya-line text-center text-sm font-semibold no-print">
+<div class="grid grid-cols-2 gap-px bg-bhagya-line border border-bhagya-line text-center text-base font-semibold no-print">
   <span class="bg-white text-bhagya-ink px-2 py-3" aria-current="page">{{ t(lang, 'nav_rashifal_daily') }}</span>
   <a href="{{ _year_url }}" hx-boost="false" data-cta="rashifal-2027"
      class="bg-bhagya-cream text-bhagya-sindoor hover:underline px-2 py-3">{{ t(lang, 'nav_rashifal_year', year=2027) }} →</a>
@@ -24,8 +24,8 @@
 {% set _story %}{% include "rashi_story/2027/" ~ rashi_slug ~ "." ~ ('hi' if lang == 'hi' else 'en') ~ ".html" %}{% endset %}
 <a href="{{ _year_url }}" hx-boost="false" data-cta="rashifal-2027"
    class="block bg-bhagya-cream border border-bhagya-line hover:border-bhagya-saffron p-4 space-y-2 transition-colors no-print">
-  <span class="block text-sm font-semibold text-bhagya-muted">{{ t(lang, 'rashifal_single_year_link', rashi_en=rashi_en, rashi_hi=t(lang, 'rashi_name_' ~ rashi_slug)) }}</span>
+  <span class="block text-base font-semibold text-bhagya-muted">{{ t(lang, 'rashifal_single_year_link', rashi_en=rashi_en, rashi_hi=t(lang, 'rashi_name_' ~ rashi_slug)) }}</span>
   <span class="block text-lg text-bhagya-ink leading-relaxed">{{ _story.split('</p>')[0] | striptags }}</span>
-  <span class="block text-sm font-semibold text-bhagya-sindoor">{{ t(lang, 'home_campaign_read') }}</span>
+  <span class="block text-base font-semibold text-bhagya-sindoor">{{ t(lang, 'home_campaign_read') }}</span>
 </a>
 {% endif %}

@@ -74,15 +74,15 @@
   <section class="bg-bhagya-cream-2 border border-bhagya-line p-5 sm:p-6 no-print">
     <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
       <div class="flex-1">
-        <div class="text-xs font-semibold uppercase tracking-wider text-emerald-800 mb-1">{% if lang == 'hi' %}साझा की गई कुंडली{% else %}Shared reading{% endif %}</div>
-        <h2 class="font-marcellus text-lg text-bhagya-ink mb-1">
+        <div class="text-base font-semibold text-emerald-800 mb-1">{% if lang == 'hi' %}साझा की गई कुंडली{% else %}Shared reading{% endif %}</div>
+        <h2 class="font-marcellus text-[24px] leading-tight text-bhagya-ink mb-1">
           {% if lang == 'hi' %}{% if details.name %}{{ details.name }} की जन्म कुंडली{% else %}साझा की गई जन्म कुंडली{% endif %}{% elif details.name %}{{ details.name }}'s Janma Kundli reading{% else %}A shared Janma Kundli reading{% endif %}
         </h2>
-        <p class="text-sm text-bhagya-muted">
+        <p class="text-[17px] text-bhagya-muted">
           {% if lang == 'hi' %}किसी ने यह वैदिक कुंडली आपके साथ साझा की है। क्या आप अपनी कुंडली भी देखना चाहेंगे?{% else %}Someone shared this Vedic reading with you. Curious about your own chart?{% endif %}
         </p>
       </div>
-      <a href="/" class="inline-flex items-center justify-center gap-2 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-semibold px-5 py-3 rounded transition-colors whitespace-nowrap">
+      <a href="/" class="inline-flex items-center justify-center gap-2 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-base font-semibold px-5 py-3 rounded transition-colors whitespace-nowrap">
         {% if lang == 'hi' %}अपनी मुफ्त कुंडली पाएँ &rarr;{% else %}Get your free reading &rarr;{% endif %}
       </a>
     </div>
@@ -467,9 +467,9 @@
       {% for d in bhagya_score.top_drivers %}
       <div class="flex items-start gap-2 text-[17px]">
         {% if d.kind == 'boost' %}
-        <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold" title="{% if lang == 'hi' %}अंक बढ़ाता है{% else %}Booster{% endif %}">+{{ d.weight }}</span>
+        <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 text-base font-bold" title="{% if lang == 'hi' %}अंक बढ़ाता है{% else %}Booster{% endif %}">+{{ d.weight }}</span>
         {% else %}
-        <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 text-amber-800 text-sm font-bold" title="{% if lang == 'hi' %}अंक घटाता है{% else %}Reducer{% endif %}">{{ d.weight }}</span>
+        <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 text-amber-800 text-base font-bold" title="{% if lang == 'hi' %}अंक घटाता है{% else %}Reducer{% endif %}">{{ d.weight }}</span>
         {% endif %}
         <span class="text-bhagya-ink leading-snug">{{ d.note }}</span>
       </div>
@@ -484,9 +484,9 @@
         {% for d in bhagya_score.drivers[3:] %}
         <div class="flex items-start gap-2 text-[17px]">
           {% if d.kind == 'boost' %}
-          <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold">+{{ d.weight }}</span>
+          <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 text-base font-bold">+{{ d.weight }}</span>
           {% else %}
-          <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 text-amber-800 text-sm font-bold">{{ d.weight }}</span>
+          <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 text-amber-800 text-base font-bold">{{ d.weight }}</span>
           {% endif %}
           <span class="text-bhagya-ink leading-snug">{{ d.note }}</span>
         </div>
@@ -954,7 +954,7 @@
           // Toast instead of alert() — softer UX
           var toast = document.createElement('div');
           toast.textContent = {% if lang == 'hi' %}'इस कुंडली को बुकमार्क करने के लिए ' + shortcut + ' दबाएँ'{% else %}'Press ' + shortcut + ' to bookmark this reading'{% endif %};
-          toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-bhagya-night text-bhagya-cream text-sm px-4 py-2.5 rounded';
+          toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-bhagya-night text-bhagya-cream text-base px-4 py-2.5 rounded';
           toast.style.transition = 'opacity 400ms';
           document.body.appendChild(toast);
           setTimeout(function () { toast.style.opacity = '0'; }, 2600);
@@ -986,7 +986,7 @@
       function toast(msg, isErr) {
         var t = document.createElement('div');
         t.textContent = msg;
-        t.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 text-sm px-4 py-2.5 rounded ' +
+        t.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 text-base px-4 py-2.5 rounded ' +
                       (isErr ? 'bg-bhagya-sindoor text-bhagya-cream' : 'bg-emerald-700 text-bhagya-cream');
         t.style.transition = 'opacity 400ms';
         document.body.appendChild(t);
@@ -1030,7 +1030,7 @@
       function toast(msg, isErr) {
         var t = document.createElement('div');
         t.textContent = msg;
-        t.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 text-sm px-4 py-2.5 rounded ' +
+        t.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 text-base px-4 py-2.5 rounded ' +
                       (isErr ? 'bg-bhagya-sindoor text-bhagya-cream' : 'bg-emerald-700 text-bhagya-cream');
         t.style.transition = 'opacity 400ms';
         document.body.appendChild(t);
@@ -1094,18 +1094,18 @@
           <svg viewBox="0 0 24 24" class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
           </svg>
-          <span class="text-xs font-semibold uppercase tracking-wider">
+          <span class="text-base font-semibold">
             {% if lang == 'hi' %}अपनी कुंडली से पूछें{% else %}Got a question about your chart?{% endif %}
           </span>
         </div>
-        <h2 class="font-marcellus text-xl sm:text-2xl text-bhagya-cream mb-1.5">
+        <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-cream mb-1.5">
           {% if lang == 'hi' %}शुभ भाग्य से पूछें{% else %}Ask Shubh Bhagya{% endif %}
         </h2>
-        <p class="text-bhagya-cream/[.72] text-sm sm:text-base leading-relaxed max-w-xl">
+        <p class="text-bhagya-cream/[.78] text-[17px] leading-relaxed max-w-xl">
           {% if lang == 'hi' %}करियर, विवाह, स्वास्थ्य या किसी भी जीवन के विषय पर अपनी कुंडली के आधार पर सटीक उत्तर पाएँ। आपका चार्ट पहले से सहेजा गया है।{% else %}Ask anything about career, marriage, health, or life timing — answers grounded in your saved chart, not generic advice. Your chart is already loaded.{% endif %}
         </p>
       </div>
-      <a href="/ask" class="inline-flex items-center justify-center gap-2 bg-bhagya-saffron hover:bg-bhagya-cream text-bhagya-night font-semibold px-6 py-3 rounded transition-colors text-sm sm:text-base whitespace-nowrap flex-shrink-0">
+      <a href="/ask" class="inline-flex items-center justify-center gap-2 bg-bhagya-saffron hover:bg-bhagya-cream text-bhagya-night font-semibold px-6 py-3 rounded transition-colors text-base whitespace-nowrap flex-shrink-0">
         {% if lang == 'hi' %}प्रश्न पूछें{% else %}Ask a question{% endif %}
         <span aria-hidden="true">&rarr;</span>
       </a>
@@ -1119,29 +1119,21 @@
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
       <a href="/today" class="group bg-white p-4 border border-bhagya-line hover:border-bhagya-saffron hover:transition-all relative">
-        <span class="absolute top-3 right-3 text-xs font-semibold tracking-wider text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded uppercase">{{ t(lang, 'badge_live') }}</span>
-        <div class="text-2xl mb-1">&#9728;</div>
         <h3 class="font-marcellus text-[21px] text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{{ t(lang, 'daily_horoscope') }} &rarr;</h3>
         <p class="text-base text-bhagya-muted leading-relaxed">{{ t(lang, 'daily_horoscope_desc') }}</p>
       </a>
 
       <a href="/ask" class="group bg-white p-4 border border-bhagya-line hover:border-bhagya-saffron hover:transition-all relative">
-        <span class="absolute top-3 right-3 text-xs font-semibold tracking-wider text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded uppercase">{{ t(lang, 'badge_live') }}</span>
-        <div class="text-2xl mb-1">&#128172;</div>
         <h3 class="font-marcellus text-[21px] text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{% if lang == 'hi' %}प्रश्न पूछें{% else %}Ask a question{% endif %} &rarr;</h3>
         <p class="text-base text-bhagya-muted leading-relaxed">{% if lang == 'hi' %}अपनी कुंडली पर आधारित कोई भी प्रश्न पूछें{% else %}Free-form Q&amp;A grounded in your chart{% endif %}</p>
       </a>
 
       <a href="/matching" class="group bg-white p-4 border border-bhagya-line hover:border-bhagya-saffron hover:transition-all relative">
-        <span class="absolute top-3 right-3 text-xs font-semibold tracking-wider text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded uppercase">{{ t(lang, 'badge_live') }}</span>
-        <div class="text-2xl mb-1">&#10084;</div>
         <h3 class="font-marcellus text-[21px] text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{{ t(lang, 'kundali_matching') }} &rarr;</h3>
         <p class="text-base text-bhagya-muted leading-relaxed">{{ t(lang, 'kundali_matching_desc') }}</p>
       </a>
 
       <a href="/dasha" class="group bg-white p-4 border border-bhagya-line hover:border-bhagya-saffron hover:transition-all relative">
-        <span class="absolute top-3 right-3 text-xs font-semibold tracking-wider text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded uppercase">{{ t(lang, 'badge_live') }}</span>
-        <div class="text-2xl mb-1">&#9211;</div>
         <h3 class="font-marcellus text-[21px] text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{{ t(lang, 'dasha_periods') }} &rarr;</h3>
         <p class="text-base text-bhagya-muted leading-relaxed">{{ t(lang, 'dasha_periods_desc') }}</p>
       </a>
@@ -1149,7 +1141,7 @@
   </section>
 
   <div class="text-center no-print">
-    <a href="/" class="inline-flex items-center gap-1 text-bhagya-sindoor hover:text-bhagya-sindoor font-semibold text-sm">
+    <a href="/" class="inline-flex items-center gap-1 text-bhagya-sindoor hover:text-bhagya-sindoor font-semibold text-[17px]">
       <span aria-hidden="true">&larr;</span> {{ t(lang, 'generate_another') }}
     </a>
   </div>

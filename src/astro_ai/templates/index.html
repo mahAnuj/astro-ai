@@ -58,7 +58,7 @@
 }.get(needs_chart_for, "इस सुविधा") %}
 {% endif %}
 <div class="bg-bhagya-cream-2 border-b border-bhagya-line">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 text-sm text-bhagya-sindoor flex items-start gap-2">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 text-base text-bhagya-sindoor flex items-start gap-2">
     <svg aria-hidden="true" class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
     </svg>
@@ -77,8 +77,8 @@
    AND to scripts/verify_redesign_tokens.py's hex check, so a colour written
    there drifts from the palette with nothing to catch it. As utilities they
    are greppable, they live in app.css like everything else, and the rgba()
-   channels below are exactly the token values (228,145,60 = saffron #F6BE2C,
-   250,246,239 = cream #FFFFFF).
+   channels below are exactly the token values (246,190,44 is turmeric #F6BE2C,
+   255,255,255 is white).
 
    `isolate` + `-z-10` is the reason these paint above the section's own night
    background but below the content: CSS paints an element's background first,
@@ -123,10 +123,10 @@
              class="w-14 h-14 object-contain shrink-0"
              decoding="async" fetchpriority="high">
         <div class="flex-1 min-w-0">
-          <div class="text-xs uppercase tracking-wider font-semibold text-bhagya-sindoor">Your Rashifal today</div>
+          <div class="text-base font-semibold text-bhagya-sindoor">Your Rashifal today</div>
           <div class="font-marcellus text-lg text-bhagya-ink truncate">{{ user_moon_display }}</div>
           <a href="/rashifal/{{ user_moon_slug }}"
-             class="inline-flex items-center gap-1 mt-1 text-bhagya-sindoor hover:text-bhagya-ink font-semibold text-sm">
+             class="inline-flex items-center gap-1 mt-1 text-bhagya-sindoor hover:text-bhagya-ink font-semibold text-base">
             Read today's reading →
           </a>
         </div>
@@ -478,7 +478,7 @@
           नमः सूर्याय चन्द्राय मङ्गलाय बुधाय च।<br>
           गुरु शुक्र शनिभ्यश्च राहवे केतवे नमः॥
         </p>
-        <p class="text-sm text-bhagya-cream/[.72] mt-1.5">{% if lang == 'hi' %}सभी नौ ग्रहों को नमस्कार। नवग्रह स्तोत्र{% else %}Salutations to all nine grahas &mdash; Navagraha Stotra{% endif %}</p>
+        <p class="text-base text-bhagya-cream/[.72] mt-1.5">{% if lang == 'hi' %}सभी नौ ग्रहों को नमस्कार। नवग्रह स्तोत्र{% else %}Salutations to all nine grahas &mdash; Navagraha Stotra{% endif %}</p>
       </div>
     </div>
   </div>
@@ -488,7 +488,7 @@
      classical anchor stays visible without eating a whole section. #}
   <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10 text-center">
     <p class="font-marcellus text-lg sm:text-xl text-bhagya-cream" lang="sa">ज्योतिषं नयनम् वेदस्य</p>
-    <p class="text-sm text-bhagya-cream/[.72] mt-1">{% if lang == 'hi' %}ज्योतिष वेदों का नेत्र है।{% else %}Jyotisham Nayanam Vedasya &mdash; Astrology is the eye of the Vedas.{% endif %}</p>
+    <p class="text-base text-bhagya-cream/[.72] mt-1">{% if lang == 'hi' %}ज्योतिष वेदों का नेत्र है।{% else %}Jyotisham Nayanam Vedasya &mdash; Astrology is the eye of the Vedas.{% endif %}</p>
   </div>
 </section>
 
@@ -516,7 +516,7 @@
     <h2 id="coming-up-heading" class="text-base font-semibold text-bhagya-sindoor shrink-0">{% if lang == 'hi' %}आगे आ रहा है{% else %}Coming up{% endif %}</h2>
     <ul class="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-2">
       {% for f in coming_up %}
-      <li class="text-sm">
+      <li class="text-base">
         <a href="{{ f.href }}" class="font-semibold text-bhagya-ink underline hover:text-bhagya-sindoor">{{ f.name }}</a>
         <time datetime="{{ f.date_iso }}" class="text-bhagya-muted ml-1 whitespace-nowrap">{{ f.pretty_date }}</time>
       </li>
@@ -701,7 +701,7 @@
        class="group flex flex-col gap-3 bg-bhagya-cream hover:bg-white p-6 sm:p-7 sm:min-h-[186px] transition-colors">
       <div class="flex items-center justify-between text-bhagya-sindoor">
         <span class="w-6 h-6" aria-hidden="true">{{ icon_svg | safe }}</span>
-        <span class="text-sm font-semibold">{{ tag }}</span>
+        <span class="text-base font-semibold">{{ tag }}</span>
       </div>
       <h3 class="font-marcellus text-xl sm:text-[23px] leading-[1.15] text-bhagya-ink group-hover:text-bhagya-ink transition-colors">{{ title }} &rarr;</h3>
       <p class="text-base text-bhagya-muted leading-relaxed">{{ body }}</p>
@@ -811,7 +811,7 @@
       <p class="text-bhagya-muted">
         {% if lang == 'hi' %}आपका राशिफल हर सुबह सूर्योदय पर आता है। ईमेल:{% else %}Your Rashifal arrives every morning at sunrise. Delivered to{% endif %} <strong class="text-bhagya-ink font-semibold">{{ _cta_user.email }}</strong>{% if lang != 'hi' %}.{% endif %}
       </p>
-      <p class="text-sm text-bhagya-muted-2 mt-2">
+      <p class="text-base text-bhagya-muted-2 mt-2">
         {% if lang == 'hi' %}राशि, भाषा या शहर कभी भी बदलें, या ईमेल बंद करें।{% else %}Change your rashi, language, city, or unsubscribe anytime.{% endif %}
       </p>
       {% else %}

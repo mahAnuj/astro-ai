@@ -101,13 +101,6 @@ INPUT_SURFACES = ("bg-white",)
 # cream, which is how all three got through review. Add the new tokens to
 # DECLARED_PAIRS as they land so the next palette edit is checked, not read.
 DECLARED_PAIRS: tuple[tuple[str, tuple[str, ...], str], ...] = (
-    ("text-stone-900", ("bg-cream", "bg-white", "bg-stone-50", "bg-astro-50"), "body text"),
-    ("text-stone-800", ("bg-cream", "bg-white", "bg-stone-50", "bg-astro-50"), "headings"),
-    ("text-stone-600", ("bg-cream", "bg-white", "bg-stone-50", "bg-astro-50"), "informational meta"),
-    ("text-astro-700", ("bg-cream", "bg-white"), "links and accents"),
-    ("text-astro-800", ("bg-cream", "bg-white"), "emphasis"),
-    ("text-white",     ("bg-astro-700", "bg-astro-800"), "text on primary fills"),
-
     # Redesign shell (#241). The nav and footer are night panels, so these are
     # the light-on-dark pairs — the opposite direction to everything above.
     # `gold` appears here and NOWHERE against a cream surface: it is 2.20:1 on
@@ -162,7 +155,7 @@ DECLARED_PAIRS: tuple[tuple[str, tuple[str, ...], str], ...] = (
 # (subtle disclaimers, italic transliterations, dot separators). Never for
 # actionable or standalone-readable text." Reported, never failed — whether a
 # given use is decorative needs a human, and this gate does arithmetic.
-DECORATIVE = {"text-stone-500"}
+DECORATIVE: set[str] = set()
 
 
 class CssUnavailable(RuntimeError):

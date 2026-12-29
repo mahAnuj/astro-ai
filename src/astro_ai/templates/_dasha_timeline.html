@@ -61,13 +61,13 @@
                   animation-delay: {{ 50 * (dasha_strip | length if _st == 'now' else loop.index0) }}ms"
            {% if _st == 'now' %}aria-current="true"{% endif %}>
         <div class="font-marcellus text-lg leading-none {{ 'text-bhagya-ink' if _st != 'past' else 'text-bhagya-muted' }}">{{ planet_name(p.lord, lang) }}</div>
-        <div class="text-sm tabular-nums mt-1 {{ 'text-bhagya-muted' if _st == 'past' else 'text-bhagya-ink-soft' }}">
+        <div class="text-base tabular-nums mt-1 {{ 'text-bhagya-muted' if _st == 'past' else 'text-bhagya-ink-soft' }}">
           {{ p.start.year }}–{{ p.end.year }}
         </div>
         {% if _st == 'now' %}
         <div class="text-base font-semibold text-bhagya-sindoor mt-1">{{ t(lang, 'dasha_now') }}</div>
         {% else %}
-        <div class="text-sm text-bhagya-muted-2 mt-1 tabular-nums">{{ p.years | round(1) }}{% if lang == 'hi' %} वर्ष{% else %}y{% endif %}</div>
+        <div class="text-base text-bhagya-muted-2 mt-1 tabular-nums">{{ p.years | round(1) }}{% if lang == 'hi' %} वर्ष{% else %}y{% endif %}</div>
         {% endif %}
       </div>
       {% endfor %}
@@ -87,10 +87,10 @@
           <div class="dasha-seg dasha-seg--{{ _st }} h-8 flex items-center px-2"
                style="width: {{ (p.years / _total * 100) | round(1) }}%; min-width: {% if lang == 'hi' %}4.75rem{% else %}3.5rem{% endif %};
                       animation-delay: {{ 50 * (dasha_strip | length if _st == 'now' else loop.index0) }}ms">
-            <span class="text-sm tabular-nums {{ 'text-bhagya-muted' if _st == 'past' else 'text-bhagya-ink-soft' }}">{{ p.years | round(1) }}{% if lang == 'hi' %} वर्ष{% else %}y{% endif %}</span>
+            <span class="text-base tabular-nums {{ 'text-bhagya-muted' if _st == 'past' else 'text-bhagya-ink-soft' }}">{{ p.years | round(1) }}{% if lang == 'hi' %} वर्ष{% else %}y{% endif %}</span>
           </div>
         </div>
-        <div class="w-24 shrink-0 text-right text-sm tabular-nums {{ 'text-bhagya-sindoor font-bold' if _st == 'now' else 'text-bhagya-muted' }}">
+        <div class="w-24 shrink-0 text-right text-base tabular-nums {{ 'text-bhagya-sindoor font-bold' if _st == 'now' else 'text-bhagya-muted' }}">
           {% if _st == 'now' %}{{ t(lang, 'dasha_now') }}{% else %}{{ p.start.year }}–{{ p.end.year }}{% endif %}
         </div>
       </div>

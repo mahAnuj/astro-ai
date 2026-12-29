@@ -2,9 +2,7 @@
 
 // Build-time Tailwind config. Ported verbatim from the inline
 // `tailwind.config = {...}` that used to sit in base.html beside the Play
-// CDN <script>, with two deliberate changes: the astro palette gains its
-// missing 200/300/400 stops (#186), and a safelist covers the class names
-// templates build dynamically.
+// CDN <script>; a safelist covers the class names templates build dynamically.
 //
 // WHY THE BUILT CSS IS COMMITTED
 // The Cloud Run image is Python-only (see Dockerfile — single stage, uv,
@@ -32,8 +30,8 @@ module.exports = {
   // generated rules from the live DOM at runtime.
   //
   // Families come from the render-time sources, all enumerated:
-  //   chart.py:3567-3576      label_class -> emerald | astro | amber | rose
-  //   numerology.py:492-498   label_class -> emerald | astro | amber | rose
+  //   chart.py:3567-3576      label_class -> a key; the template maps it to a class
+  //   numerology.py:492-498   label_class -> a key; the template maps it to a class
   //   numerology_compat.html:111  v_colors -> emerald | stone | amber
   //   muhurat_finder.html:235-298 colors/personal/couple/ch -> emerald | amber | stone | rose
   //   manglik_check_result.html:26 status_color -> emerald | amber
@@ -45,14 +43,8 @@ module.exports = {
   safelist: [
     {
       pattern:
-        /^(bg|text|border|from|via|to)-(astro|emerald|amber|rose|stone)-(50|100|200|300|400|500|600|700|800|900)$/,
+        /^(bg|text|border|from|via|to)-(emerald|amber|rose|stone)-(50|100|200|300|400|500|600|700|800|900)$/,
     },
-    // Exists ONLY so scripts/verify_contrast.py Gate 3 stays measurable: its
-    // DECLARED_PAIRS row for text-white on the primary fills needs a rule to
-    // exist in app.css, and since #262 deleted templates/rashifal.html no
-    // template emits one. Retires with those legacy rows and the `cream`
-    // colour token below, in a follow-up change.
-    'text-white',
   ],
 
   theme: {
@@ -64,45 +56,18 @@ module.exports = {
         // The weights are the three base.html's font <link> asks for; the
         // reasons and the byte budget are in the comment beside it.
         //
-        // `display`, `marcellus` and `manrope` are names from the look before
-        // this one. About 45 templates use them, so they stay as aliases until
-        // that look's last screen is rebuilt.
         sans: ['Hind', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        manrope: ['Hind', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['Eczar', 'ui-serif', 'Georgia', 'serif'],
-        marcellus: ['Eczar', 'ui-serif', 'Georgia', 'serif'],
+        title: ['Eczar', 'ui-serif', 'Georgia', 'serif'],
       },
       colors: {
-        // STAYS, and the reason is a gate, not inertia. Nothing renders
-        // `bg-cream` any more, so removing it looks like free hygiene — but
-        // scripts/verify_contrast.py resolves five legacy DECLARED_PAIRS rows
-        // (text-stone-600/800/900, text-astro-700/800) against `bg-cream`, and
-        // deleting the token made that gate exit 2, COULD NOT VERIFY. Tried
-        // 2026-09-04 and reverted.
-        //
-        // Those five rows guarded only templates/rashifal.html, which #262
-        // deleted as dead code (no route, no test, no reference). They now
-        // guard nothing, so the token, the five legacy rows and the
-        // `text-white` safelist entry above should retire together in a
-        // follow-up change, not this one: pulling the token alone silences a
-        // working gate to tidy a line of config. Use `bhagya.cream` for
-        // anything new.
-        cream: '#faf7f2',
-
         // ─── Palette: indigo, white and turmeric (owner, 2026-12-29) ──
         // The owner approved the "Mool and Tika" design that day;
         // docs/decisions/2026-12-29-mool-and-tika-look.md has the reasons and
         // base.html's REDESIGN CANONICALS says which colour goes where.
         //
-        // READ THE ROLE, NOT THE NAME. `sindoor` is indigo and `saffron` is
-        // turmeric: the names belong to the look before this one and are kept
-        // so that every template took the new colours in one step. They are
-        // renamed when that look's last screen is rebuilt. Do not put the old
-        // dark red or the warm cream back because a name suggests it.
-        //
         // Every value is measured by scripts/verify_contrast.py, which reads
         // it from here. The lowest text pairing on a light surface is muted-2
-        // on cream-2 at 6.15:1.
+        // on wash at 6.15:1.
         bhagya: {
           night:       '#0E1440',  // the sky: heroes, the chart, the footer
           ink:         '#151A3B',  // titles, primary text on the light surfaces
@@ -110,39 +75,14 @@ module.exports = {
           muted:       '#4B5378',  // meanings, secondary copy
           'muted-2':   '#525A80',  // micro-labels, meta
           placeholder: '#525A80',  // input placeholder
-          cream:       '#FFFFFF',  // the page
-          'cream-2':   '#F3F5FC',  // pale wash: alternating band, subtle card fill
+          white:       '#FFFFFF',  // the page
+          wash:        '#F3F5FC',  // pale wash: alternating band, subtle card fill
           line:        '#D8DDEE',  // 1px dividers, hairline-grid gutters
           'line-2':    '#E6EAF8',  // list row dividers
           border:      '#AEB7DA',  // input + card borders
-          saffron:     '#F6BE2C',  // TURMERIC: "now", the main button on night
+          turmeric:    '#F6BE2C',  // "now", the main button on night
           gold:        '#E2C078',  // fine lines and ornament — ON NIGHT ONLY
-          sindoor:     '#2A3BB0',  // INDIGO: links, buttons on light, citations
-        },
-        astro: {
-          50:  '#f6f1fb',
-          100: '#ece1f6',
-          // ─── #186 ───────────────────────────────────────────────────
-          // 200/300/400 were referenced 106 times across the templates
-          // (62 + 33 + 11) but never defined, so every one of those
-          // utilities emitted no colour rule and the element fell back to
-          // Tailwind's default border grey — 95 borders rendering cold.
-          //
-          // Values are Tailwind's own violet-200/300/400. That is not an
-          // arbitrary pick: this palette's 500 (#8b5cf6) and 600 (#7c3aed)
-          // are already violet-500 and violet-600 exactly, so borrowing the
-          // adjacent stops continues the ramp the palette was built on
-          // instead of introducing a hand-mixed hue that would read muddy
-          // between 100 and 500.
-          200: '#ddd6fe',
-          300: '#c4b5fd',
-          400: '#a78bfa',
-          // ────────────────────────────────────────────────────────────
-          500: '#8b5cf6',
-          600: '#7c3aed',
-          700: '#6b21a8',
-          800: '#581c87',
-          900: '#3b0764',
+          indigo:      '#2A3BB0',  // links, buttons on light, citations
         },
       },
       // ─── Motion vocabulary ────────────────────────────────────────

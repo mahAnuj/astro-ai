@@ -1143,9 +1143,9 @@
               </g>
               <circle cx="50" cy="50" r="12" fill="#F6BE2C"/>
             </svg>
-            <span class="font-marcellus text-lg">Shubh Bhagya</span>
+            <span class="font-marcellus text-xl">Shubh Bhagya</span>
           </div>
-          <p class="text-sm text-bhagya-cream/[.62] leading-relaxed">
+          <p class="text-base text-bhagya-cream/[.78] leading-relaxed">
             {% if lang == 'hi' %}मुफ्त ऑनलाइन वैदिक ज्योतिष: आपकी जन्म कुंडली, सभी 12 राशियों का आज का
             राशिफल, दशा काल, मंगल दोष और साढ़े साती की जाँच, और विवाह के लिए कुंडली
             मिलान। सटीक गणना, सरल भाषा।{% else %}Free instant Vedic astrology online &mdash; your Janma Kundli,
@@ -1159,7 +1159,7 @@
            both win — site-wide navigation discoverable from any URL. #}
         <div class="md:col-span-2">
           <details open data-footer-group class="footer-group">
-          <summary class="text-xs uppercase font-semibold text-bhagya-cream/[.62] tracking-wider mb-0 md:mb-3 flex items-center justify-between
+          <summary class="text-[17px] font-semibold text-bhagya-cream mb-0 md:mb-3 flex items-center justify-between
                           cursor-pointer md:cursor-default select-none py-2.5 md:py-0">
             <span>{% if lang == 'hi' %}कुंडली और राशिफल{% else %}Readings{% endif %}</span>
             <svg class="footer-group-chev md:hidden w-3 h-3 shrink-0 transition-transform"
@@ -1167,7 +1167,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
-          <ul class="space-y-2 text-sm">
+          <ul class="space-y-2.5 text-base">
             <li><a href="/"         class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}मुफ्त जन्म कुंडली{% else %}Free Janma Kundli{% endif %}</a></li>
             <li><a href="{{ hindi_url('/rashifal') if lang == 'hi' else '/rashifal' }}" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}दैनिक राशिफल{% else %}Daily Rashifal{% endif %}</a></li>
             <li><a href="{{ chart_href(request, '/today') }}"    class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}आज का राशिफल{% else %}Today's Horoscope{% endif %}</a></li>
@@ -1190,7 +1190,7 @@
            + gives users a persistent way to discover them from any page. #}
         <div class="md:col-span-2">
           <details open data-footer-group class="footer-group">
-          <summary class="text-xs uppercase font-semibold text-bhagya-cream/[.62] tracking-wider mb-0 md:mb-3 flex items-center justify-between
+          <summary class="text-[17px] font-semibold text-bhagya-cream mb-0 md:mb-3 flex items-center justify-between
                           cursor-pointer md:cursor-default select-none py-2.5 md:py-0">
             <span>{% if lang == 'hi' %}मुफ्त उपकरण{% else %}Free Tools{% endif %}</span>
             <svg class="footer-group-chev md:hidden w-3 h-3 shrink-0 transition-transform"
@@ -1198,7 +1198,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
-          <ul class="space-y-2 text-sm">
+          <ul class="space-y-2.5 text-base">
             <li><a href="/panchang"        class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}आज का पंचांग{% else %}Panchang Today{% endif %}</a></li>
             <li><a href="/muhurat"         class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}मुहूर्त खोजें{% else %}Muhurat Finder{% endif %}</a></li>
             <li><a href="/festivals"       class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}त्यौहार कैलेंडर{% else %}Festival Calendar{% endif %}</a></li>
@@ -1214,7 +1214,7 @@
            (subscribe), and a sitemap pointer for power users. #}
         <div class="md:col-span-2">
           <details open data-footer-group class="footer-group">
-          <summary class="text-xs uppercase font-semibold text-bhagya-cream/[.62] tracking-wider mb-0 md:mb-3 flex items-center justify-between
+          <summary class="text-[17px] font-semibold text-bhagya-cream mb-0 md:mb-3 flex items-center justify-between
                           cursor-pointer md:cursor-default select-none py-2.5 md:py-0">
             <span>{% if lang == 'hi' %}संपर्क{% else %}Connect{% endif %}</span>
             <svg class="footer-group-chev md:hidden w-3 h-3 shrink-0 transition-transform"
@@ -1222,7 +1222,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
-          <ul class="space-y-2 text-sm">
+          <ul class="space-y-2.5 text-base">
             <li><a href="/about" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron">{% if lang == 'hi' %}शुभ भाग्य के बारे में{% else %}About Bhagya{% endif %}</a></li>
             <li><a href="mailto:contact@shubhagya.com" class="text-bhagya-cream/[.78] hover:text-bhagya-saffron break-all">contact@shubhagya.com</a></li>
             <li><button type="button" data-subscribe-trigger
@@ -1242,7 +1242,7 @@
            the bottom; reduces bounces on landing pages. #}
         <div class="md:col-span-2">
           <details open data-footer-group class="footer-group">
-          <summary class="text-xs uppercase font-semibold text-bhagya-cream/[.62] tracking-wider mb-0 md:mb-3 flex items-center justify-between
+          <summary class="text-[17px] font-semibold text-bhagya-cream mb-0 md:mb-3 flex items-center justify-between
                           cursor-pointer md:cursor-default select-none py-2.5 md:py-0">
             <span>{% if lang == 'hi' %}हमें क्यों चुनें{% else %}Why us{% endif %}</span>
             <svg class="footer-group-chev md:hidden w-3 h-3 shrink-0 transition-transform"
@@ -1250,7 +1250,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
-          <ul class="space-y-2 text-sm text-bhagya-cream/[.78]">
+          <ul class="space-y-2.5 text-base text-bhagya-cream/[.78]">
             <li>&check; {% if lang == 'hi' %}मुफ्त और ईमानदार{% else %}Free &amp; honest{% endif %}</li>
             <li>&check; {% if lang == 'hi' %}साइनअप की ज़रूरत नहीं{% else %}No signup needed{% endif %}</li>
             <li>&check; {% if lang == 'hi' %}कभी कोई स्पैम नहीं{% else %}No spam, ever{% endif %}</li>
@@ -1260,13 +1260,13 @@
         </div>
       </div>
 
-      <div class="border-t border-bhagya-gold/20 mt-8 pt-6 text-center text-xs text-bhagya-cream/[.62] leading-relaxed">
+      <div class="border-t border-bhagya-gold/20 mt-8 pt-6 text-center text-[15px] text-bhagya-cream/[.78] leading-relaxed">
         <p class="mb-2">
           {% if lang == 'hi' %}यहाँ दिए गए फल व्याख्या हैं और आत्मचिंतन के लिए हैं। ये चिकित्सा, कानूनी या
           वित्तीय सलाह नहीं हैं।{% else %}Readings are interpretive and for personal reflection &mdash;
           not medical, legal, or financial advice.{% endif %}
         </p>
-        <p class="text-bhagya-cream/[.62]">
+        <p>
           &copy; {{ current_year() }} {% if lang == 'hi' %}शुभ भाग्य &middot; भारत में लगन से बनाया गया।{% else %}Shubh Bhagya &middot; Built with care in India.{% endif %}
         </p>
       </div>
@@ -1311,12 +1311,12 @@
      accepted. On /learn articles the sticky CTA sits at the same height, so
      learn_article_base.html stacks the banner above it. #}
   <div id="pwa-install-banner" class="hidden fixed bottom-24 md:bottom-3 inset-x-3 sm:left-3 sm:right-auto sm:w-80
-                                       z-40 bg-bhagya-cream border border-bhagya-border rounded-md p-3 text-sm no-print">
+                                       z-40 bg-bhagya-cream border border-bhagya-border rounded-md p-3 text-base no-print">
     <div class="flex items-start gap-3">
       <img src="/static/icons/icon-192.png" width="192" height="192" alt="" loading="lazy" decoding="async" class="w-10 h-10 rounded shrink-0">
       <div class="flex-1 min-w-0">
         <div class="font-semibold text-bhagya-ink">{% if lang == 'hi' %}शुभ भाग्य इंस्टॉल करें{% else %}Install Shubh Bhagya{% endif %}</div>
-        <div id="pwa-install-msg" class="text-bhagya-muted text-xs mt-0.5"></div>
+        <div id="pwa-install-msg" class="text-bhagya-muted text-[15px] mt-0.5"></div>
       </div>
       <button id="pwa-install-close" type="button" class="p-1 -m-1 text-bhagya-muted-2 hover:text-bhagya-ink"
               aria-label="{% if lang == 'hi' %}इंस्टॉल की यह सूचना बंद करें{% else %}Dismiss install banner{% endif %}">
@@ -1326,7 +1326,7 @@
       </button>
     </div>
     <button id="pwa-install-action" type="button"
-            class="hidden mt-2 w-full bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-medium py-1.5 rounded">
+            class="hidden mt-2 w-full bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-base font-medium py-1.5 rounded">
       {% if lang == 'hi' %}इंस्टॉल करें{% else %}Install{% endif %}
     </button>
   </div>
@@ -1442,8 +1442,8 @@
         </svg>
       </button>
       <h2 id="google-signin-title" class="font-marcellus text-xl text-bhagya-ink mb-1.5">{% if lang == 'hi' %}शुभ भाग्य में साइन इन करें{% else %}Sign in to Shubh Bhagya{% endif %}</h2>
-      <p class="text-sm text-bhagya-muted mb-3.5 leading-relaxed">{% if lang == 'hi' %}आपका खाता, हर डिवाइस पर:{% else %}Your account, on any device:{% endif %}</p>
-      <ul class="space-y-2 mb-4 text-sm text-bhagya-ink-soft">
+      <p class="text-base text-bhagya-muted mb-3.5 leading-relaxed">{% if lang == 'hi' %}आपका खाता, हर डिवाइस पर:{% else %}Your account, on any device:{% endif %}</p>
+      <ul class="space-y-2 mb-4 text-base text-bhagya-ink-soft">
         <li class="flex items-start gap-2">
           <svg class="w-4 h-4 text-bhagya-sindoor flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
           <span>{% if lang == 'hi' %}अपनी कुंडली हमेशा सहेजकर रखें: फ़ोन, लैपटॉप, कहीं भी।{% else %}Keep your Kundli chart forever &mdash; on phone, laptop, wherever.{% endif %}</span>
@@ -1483,10 +1483,10 @@
           <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
           <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
         </svg>
-        <p class="text-sm text-bhagya-muted">{% if lang == 'hi' %}साइन इन हो रहा है&hellip;{% else %}Signing you in&hellip;{% endif %}</p>
+        <p class="text-base text-bhagya-muted">{% if lang == 'hi' %}साइन इन हो रहा है&hellip;{% else %}Signing you in&hellip;{% endif %}</p>
       </div>
-      <p id="google-signin-error" class="hidden text-xs text-bhagya-sindoor mt-3"></p>
-      <p class="text-xs text-bhagya-muted mt-4 leading-relaxed">
+      <p id="google-signin-error" class="hidden text-[15px] text-bhagya-sindoor mt-3"></p>
+      <p class="text-[15px] text-bhagya-muted mt-4 leading-relaxed">
         {% if lang == 'hi' %}Google से हमें केवल आपका ईमेल और नाम मिलता है। हम आपकी ओर से कभी कुछ पोस्ट नहीं करते, और आपका डेटा कभी न बेचते हैं, न किराए पर देते हैं।{% else %}We only receive your email + name from Google. We never post on your behalf and never sell or rent your data.{% endif %}
       </p>
     </div>

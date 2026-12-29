@@ -109,7 +109,7 @@
           <span lang="hi" class="font-normal text-base text-bhagya-muted">{{ festival.name_hi }}</span>{% endif %}{% endif %}
         </h2>
         {% if loop.first %}
-        <span class="inline-block px-2.5 py-1 rounded text-sm font-semibold bg-emerald-100 text-emerald-800">
+        <span class="inline-block px-2.5 py-1 rounded text-base font-semibold bg-emerald-100 text-emerald-800">
           {% if lang == 'hi' %}{% if is_today %}आज{% else %}इस दिन{% endif %}{% elif is_today %}Today{% else %}On this day{% endif %}
         </span>
         {% endif %}
@@ -128,7 +128,7 @@
   {% endif %}
 
   {% if error %}
-  <div class="p-4 bg-amber-50 border border-amber-200 rounded text-sm text-amber-800">
+  <div class="p-4 bg-amber-50 border border-amber-200 rounded text-base text-amber-800">
     {% if lang == 'hi' %}"{{ city }}" नाम की जगह नहीं मिली, इसलिए मुंबई का पंचांग दिखाया जा रहा है। वर्तनी बदलकर देखें या देश का नाम भी लिखें (जैसे "दिल्ली, भारत")।{% else %}Couldn't geocode "{{ city }}" — showing Panchang for Mumbai instead. Try a different spelling or add the country name (e.g. "Delhi, India").{% endif %}
   </div>
   {# #1402: `geocode` = the requested city failed and a fallback was served; `compute` = the fallback failed too. The route's word is re-checked here, so a stray value can only read as 'geocode'; never the city, which is typed text. This counts error RENDERS, not seekers: a reload re-fires it. Params are exactly {tool, kind}. #}
@@ -176,7 +176,7 @@
     </div>
     {%- else %}
     <div class="sm:col-span-2 lg:col-span-3 bg-amber-50 border border-amber-200 p-4">
-      <div class="text-xs uppercase font-semibold text-amber-800 tracking-wider mb-1">{% if lang == 'hi' %}इस दिन सूर्योदय से सूर्यास्त वाला सामान्य दिन नहीं है{% else %}No ordinary sunrise-to-sunset day{% endif %}</div>
+      <div class="text-base font-semibold text-amber-800 mb-1">{% if lang == 'hi' %}इस दिन सूर्योदय से सूर्यास्त वाला सामान्य दिन नहीं है{% else %}No ordinary sunrise-to-sunset day{% endif %}</div>
       <div class="text-lg font-marcellus text-amber-900 tabular-nums">
         {% if lang == 'hi' %}सूर्योदय{% else %}Sunrise{% endif %} {{ day_month(p.sunrise, lang) }}, {{ p.sunrise.strftime('%H:%M') }} · {% if lang == 'hi' %}सूर्यास्त{% else %}Sunset{% endif %} {{ day_month(p.sunset, lang) }}, {{ p.sunset.strftime('%H:%M') }}
       </div>
