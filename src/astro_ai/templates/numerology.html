@@ -15,7 +15,7 @@
 {% include "_tool_seo.html" %}
 {% include "_nav.html" %}
 
-<main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-8 sm:py-8 space-y-4 sm:space-y-6">
+<main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 pt-3 pb-8 sm:py-8 space-y-2.5 sm:space-y-6">
 
   {# Compact caveat — one-line summary always visible, full
      disclosure collapsed behind a details/summary so it doesn't push
@@ -61,12 +61,12 @@
   </header>
   {{ tradition_note() }}
 
-  <section class="bg-white border border-bhagya-line p-4 sm:p-6">
+  <section class="bg-white border border-bhagya-line p-3 sm:p-6">
     {% if error %}
     <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-md text-sm text-red-800">{{ error }}</div>
     {% endif %}
-    <form method="post" action="/numerology" data-tool="numerology" class="space-y-4">
-      <div class="grid sm:grid-cols-[3fr_2fr] gap-4 sm:items-end">
+    <form method="post" action="/numerology" data-tool="numerology" class="space-y-3 sm:space-y-4">
+      <div class="grid sm:grid-cols-[3fr_2fr] gap-2.5 sm:gap-4 sm:items-end">
       <div>
         <label for="name" class="block text-base font-semibold text-bhagya-ink mb-1">The name you are known by</label>
         {# #203: the name that governs is the one in actual use, not the one on
