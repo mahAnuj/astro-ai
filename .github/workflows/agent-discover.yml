@@ -274,7 +274,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          [ -s /tmp/growth-path.json ] || { echo "::warning::the path was not read"; exit 0; }
+          [ -s /tmp/growth-path.json ] || { echo "::error::the path was not read, so nobody was asked"; exit 1; }
           python3 scripts/growth_path.py check --path /tmp/growth-path.json --report /tmp/report.md
 
   # Separate job, no agent in it — the discover job stays contents:read so the

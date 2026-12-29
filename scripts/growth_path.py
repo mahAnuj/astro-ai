@@ -73,6 +73,7 @@ SCORING_DAYS = 35            # 28 days after the deploy, the 3 GA4 lags, and sla
 MAX_DAYS = 35                # the longest a stage may be put off
 HEADING = "## The path to a regular reader"
 LINE = re.compile(r"<!--\s*growth-path:\s*(\w+)\s+(?:#(\d+)|not-now\s+(\d{4}-\d{2}-\d{2}))\s*-->")
+GONE = re.compile(r"HTTP 4(?:04|10)\b")
 REPORT_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -183,12 +184,20 @@ def said_so_far(reports: Path) -> dict[str, list[dict]]:
 
 
 def why_not(answer: dict, now: datetime, issue: Callable[[int], dict]) -> str | None:
-    """None when the answer still holds, else what is wrong with it."""
+    """None when the answer still holds, else what is wrong with it. A number GitHub does not know is a
+    wrong answer. Any other failed read says nothing about the answer, so it is taken at its word:
+    raising here once left every figure in growth.json unwritten over one mistyped number."""
     from growth_split import TRUSTED, classify  # noqa: PLC0415
     if "until" in answer:
         return None if now.date() < date.fromisoformat(answer["until"]) else f"put off until {answer['until']}, which is past"
     n = answer["issue"]
-    i = issue(n)
+    try:
+        i = issue(n)
+    except (RuntimeError, OSError, ValueError) as exc:
+        if GONE.search(str(exc)):
+            return f"#{n} does not exist"
+        print(f"::warning::growth_path.py could not check #{n}, so its answer stands for now: {exc}", file=sys.stderr)
+        return None
     labels = {(l.get("name") if isinstance(l, dict) else l) for l in i.get("labels") or []}
     if "pull_request" in i or (i.get("user") or {}).get("login") not in TRUSTED or classify(i, set()) != "growth":
         return f"#{n} is not a growth issue filed by the loop or the owner"
@@ -220,7 +229,10 @@ def reader(gh, repo: str) -> Callable[[int], dict]:
 
 
 def lines_for(r: dict) -> dict[str, str]:
-    """The two Evidence Block lines an issue on this stage copies as they stand."""
+    """The two Evidence Block lines an issue on this stage copies as they stand. None when the stage
+    was not measured: the broken export is the finding then, not the stage."""
+    if r["value"] is None:
+        return {"ga4_line": None, "metric_line": None}
     window = " to ".join(r["window"] or ["?", "?"])
     return {"ga4_line": f"ga4: stage `{r['stage']}` ({r['what']}) reads {r['value']}, {r['count']} of {r['of']}, "
                         f"{window} (`scripts/growth_path.py`)",
@@ -250,18 +262,13 @@ def markdown(rows: list[dict]) -> str:
 
 
 def unanswered(rows: list[dict], report: str, now: datetime, issue: Callable[[int], dict]) -> list[str]:
-    """What is still wrong, one line a stage. An issue GitHub would not show is taken at its word:
-    a failed read must not turn a run red that did its work."""
+    """What is still wrong, one line a stage."""
     said, out = answers(report, now.date()), []
     for r in rows:
         if r.get("owner"):
             continue
         a = said.get(r["stage"])
-        try:
-            wrong = why_not(a, now, issue) if a else "no answer in the report"
-        except (RuntimeError, OSError, ValueError) as exc:
-            print(f"::warning::growth_path.py could not check #{a['issue']}: {exc}")
-            wrong = None
+        wrong = why_not(a, now, issue) if a else "no answer in the report"
         if wrong:
             out.append(f"{r['stage']}: {wrong}")
     return out

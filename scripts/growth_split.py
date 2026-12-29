@@ -513,7 +513,7 @@ def fill_missing(gh: Runner, repo: str, rows: list[dict], issues: dict[int, dict
                    | set(extra)) - set(issues))
     for n in want[:MAX_SINGLE_READS]:
         i = json.loads(gh(["api", f"repos/{repo}/issues/{n}"]))
-        issues[n] = {"number": n, "title": i.get("title"), "state": i.get("state"),
+        issues[n] = {"number": n, "title": i.get("title"), "state": i.get("state"), "created_at": i.get("created_at"),
                      "labels": [l.get("name") for l in i.get("labels") or []]}
 
 

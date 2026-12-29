@@ -103,12 +103,43 @@ def test_a_failed_read_of_github_does_not_fail_a_run_that_answered(tmp_path):
     assert _check(tmp_path, "<!-- growth-path: return #7 --> <!-- growth-path: signup #8 -->", gh=down) == 0
 
 
+def test_a_number_github_does_not_know_is_a_wrong_answer_and_stops_nothing(tmp_path, capsys):
+    """QA on #2354: one mistyped issue number left growth.json unwritten and every later run unasked."""
+    def gone(args):
+        if "/issues/99999999" in args[1]:
+            raise RuntimeError("gh: Not Found (HTTP 404)")
+        return "" if "--jq" in args else "[]"
+    line = "<!-- growth-path: return #99999999 -->"
+    r = _owners(tmp_path, {"2027-01-04": line}, gp.reader(gone, "o/r"))
+    assert r["return"]["why_unowned"] == "#99999999 does not exist" and r["return"]["owner"] is None
+    (tmp_path / "loop.json").write_text('{"rows": []}')
+    out = tmp_path / "growth.json"
+    assert gs.main(["--loop", str(tmp_path / "loop.json"), "--measurements", str(tmp_path), "--repo", "o/r",
+                    "--out", str(out)], gh=gone, now=NOW) == 0
+    assert "supply" in json.loads(out.read_text())
+    assert gp.main(["ask", "--measurements", str(tmp_path), "--out", str(tmp_path / "p.json")], gh=gone, now=NOW) == 0
+    assert _check(tmp_path, line + "<!-- growth-path: signup not-now 2027-01-30 -->", gh=gone) == 1
+    assert "return: #99999999 does not exist" in capsys.readouterr().out
+
+
+def test_github_being_down_does_not_reopen_a_stage(tmp_path):
+    def down(n):
+        raise RuntimeError("gh: Bad Gateway (HTTP 502)")
+    r = _owners(tmp_path, {"2027-01-04": "<!-- growth-path: return #7 -->"}, down)
+    assert r["return"]["owner"]["issue"] == 7
+
+
+def test_a_stage_that_was_not_measured_has_no_line_to_copy(tmp_path):
+    assert all(gp.lines_for(r)["metric_line"] is None for r in gp.stages(tmp_path))
+
+
 def test_the_weekly_run_asks_before_the_agent_and_ends_red_after_the_report_is_kept():
     steps = yaml.safe_load((ROOT / ".github/workflows/agent-discover.yml").read_text())["jobs"]["discover"]["steps"]
     at = lambda s: next(i for i, x in enumerate(steps) if s in str(x))  # noqa: E731
     ask, agent, add = at("growth_path.py ask"), at("claude-code-action"), at("growth_path.py check --add")
     assert ask < agent < add < at("Publish the report") < at("upload-artifact") < len(steps) - 1
     assert "growth_path.py check --path" in steps[-1]["run"] and "continue-on-error" not in steps[-1]
+    assert "exit 1" in steps[-1]["run"], "a path nobody read is not a path everybody owns"
     assert "/tmp/growth-path.json" in steps[agent]["with"]["prompt"]
     assert steps[agent]["with"]["allowed_bots"] == "github-actions", "or a refill run is refused, never '*'"
 

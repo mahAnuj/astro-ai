@@ -19,7 +19,8 @@ The loop had seen it all and nobody had to act:
 - **Each stage has an owner.** The discovery run answers `found`, `kundli`, `signup` and `return`: one `growth` issue with
   the stage's target, an issue already on it, or a date at most 35 days ahead with the reason. A line in the report
   carries the answer, and `scripts/growth_path.py` checks it on GitHub: a parked issue, a stranger's, one closed
-  unbuilt or one already scored owns nothing.
+  unbuilt, one already scored or a number GitHub does not know owns nothing. A read that fails for any other
+  reason leaves the answer standing, and never stops the other figures.
 - **Silence is loud.** An unanswered stage turns the run red after its report is kept. A stage with no owner for over
   8 days raises `growth-gap`.
 - **Refill before it runs out.** `growth.json` counts the growth issues a cycle could still take: open, not parked, under
