@@ -84,7 +84,7 @@ Any of those failing: say which, and stop. This is Step 0a's substitute in this 
   App token that posts the verdict dies at minute 60; run 51814695193 (PR #2200) took 87 minutes,
   got HTTP 401 and posted nothing. Required checks first. Start a long optional check
   (`prove_rows.py` over many files, a sweep) only if it can finish before minute 40; otherwise skip
-  it and post the verdict marking it NOT RUN. The CI `mutants (0..7)` shards cover the rest. From
+  it and post the verdict marking it NOT RUN. The CI `mutants (0..11)` shards cover the rest. From
   minute 40 the hook refuses a `qa` dispatch, a sweep, the whole suite, a wait and `prove_rows.py`.
 - **Pass `run_in_background: false` on the `qa` `Agent` call**, and on every other. `Agent` runs in
   the background by default, and your first message without a tool call ends the run and kills it.

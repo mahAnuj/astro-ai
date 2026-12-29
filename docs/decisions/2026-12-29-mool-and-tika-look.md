@@ -23,7 +23,10 @@ double indigo rule. Seven large astrology sites were read first; none of them ex
 - **Colour:** indigo for anything that can be pressed, white pages, a navy sky for heroes and the chart, turmeric for "now" and for
   the main button on navy. No dark red, no warm cream. The lowest text pairing on a light surface is 6.15:1.
 - **Type:** Eczar 600 for titles and Sanskrit, Hind 400 and 600 for reading. Both were drawn for Devanagari and Latin together, so a
-  Hindi page is not an English design with a fallback face. About 157 KB on a Hindi page against 285,000 B allowed.
+  Hindi page is not an English design with a fallback face. Measured in Chromium at the
+  step 1 head: 250,964 B over 7 files on `/`, in English and in Hindi alike, against 285,000 B allowed. The Devanagari files load on
+  English pages too, because the header offers "हिन्दी" and menu titles carry it. Against the look before: `/` +18 KB, `/learn/` +35 KB,
+  `/hi/rashifal` +85 KB (244,080 B over 6 files).
 - **Navigation:** five words in the reader's language (Today, My chart, Marriage, Ask, Learn), the same five in the header and in
   the phone's bottom bar, and one Menu panel in four groups that holds every page. Panchang gives up its own tab and sits under
   Today.
