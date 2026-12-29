@@ -51,7 +51,7 @@ def test_the_fields_the_issue_measured_still_carry_the_selector_hook(client, pat
     )
 
 
-def test_the_language_picker_is_not_repainted_as_a_form_field(client):
+def test_language_picker_keeps_its_saffron_border_on_the_night_nav(client):
     """It is a word in the header with a focus ring of its own, not a boxed field."""
     html = client.get("/numerology").text
     sel = re.search(r'<select\b[^>]*name="lang"[^>]*>', html)
