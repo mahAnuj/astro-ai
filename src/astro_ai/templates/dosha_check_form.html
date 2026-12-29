@@ -36,14 +36,23 @@
     {% endif %}
 
     <form method="post" action="{{ form_action }}"{% if _tool %} data-tool="{{ _tool }}"{% endif %} class="space-y-3 sm:space-y-4">
-      <div>
-        <label for="name" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Your name (optional)</label>
-        <input type="text" name="name" maxlength="80" id="name" value="{{ prefill.name if prefill else '' }}"
-               autocomplete="name"
-               class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
-      </div>
-
+      {# From sm the four boxes stand two by two: in one column the button ended under the first screen of a 640px-high laptop
+         window (scripts/verify_form_fold.py). #}
       <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <div class="col-span-2 sm:col-span-1">
+          <label for="name" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Your name (optional)</label>
+          <input type="text" name="name" maxlength="80" id="name" value="{{ prefill.name if prefill else '' }}"
+                 autocomplete="name"
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <label for="birth_place" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Birth city</label>
+          <input type="text" name="birth_place" maxlength="120" id="birth_place" required
+                 placeholder="e.g. Delhi, India"
+                 value="{{ prefill.birth_place if prefill else '' }}"
+                 autocomplete="address-level2"
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
+        </div>
         <div>
           <label for="birth_date" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Birth date</label>
           <input type="date" name="birth_date" id="birth_date" required
@@ -57,15 +66,6 @@
                  value="{{ prefill.birth_time if prefill else '' }}"
                  class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
         </div>
-      </div>
-
-      <div>
-        <label for="birth_place" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Birth city</label>
-        <input type="text" name="birth_place" maxlength="120" id="birth_place" required
-               placeholder="e.g. Delhi, India"
-               value="{{ prefill.birth_place if prefill else '' }}"
-               autocomplete="address-level2"
-               class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
       </div>
 
       <button type="submit"
