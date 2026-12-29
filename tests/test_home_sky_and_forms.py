@@ -191,5 +191,6 @@ def test_the_browser_check_can_fail():
 
 def test_the_browser_check_opens_every_page_whose_job_is_a_form():
     paths = {p for p, _, _ in _gate().PAGES}
-    assert paths == {"/", "/kundli", "/matching", "/numerology", "/ask", "/panchang"}
+    assert paths == {"/", "/kundli", "/matching", "/numerology", "/ask", "/panchang", "/muhurat", "/manglik-check", "/sade-sati-check",
+                     "/kaal-sarp-check", "/numerology/compatibility"}
     assert (360, 640) in _gate().SCREENS and min(h for w, h in _gate().SCREENS if w > 1000) <= 641

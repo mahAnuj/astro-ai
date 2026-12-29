@@ -253,7 +253,7 @@ def test_the_legend_carries_the_noon_sentence_and_the_scoring_weights_once(clien
 
 def test_each_legend_entry_is_listed_once_with_a_status_tag(client):
     leg = _legend(_page(client, "vivah", 180))
-    labels = re.findall(r'<span class="font-semibold text-bhagya-ink-soft">(.*?)</span>', leg)
+    labels = re.findall(r'<span class="font-semibold text-bhagya-ink">(.*?)</span>', leg)
     assert len(labels) > 10 and len(labels) == len(set(labels))
     items = re.findall(r"<li>.*?</li>", leg, flags=re.S)
     assert len(items) == len(labels)

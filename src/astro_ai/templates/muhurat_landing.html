@@ -19,12 +19,12 @@
 
 <main id="main-content" class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
-  <header class="text-center">
+  <header>
     <div class="text-base text-bhagya-sindoor font-semibold mb-2">
       <a href="/muhurat" class="hover:text-bhagya-sindoor">Muhurat Finder</a> · {{ event_label }}
     </div>
     <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-3">{{ landing.hero_title }}</h1>
-    <p class="text-base sm:text-lg text-bhagya-muted max-w-xl mx-auto leading-relaxed">
+    <p class="text-base sm:text-lg text-bhagya-muted max-w-3xl leading-relaxed">
       {{ landing.hero_subtitle }}
     </p>
   </header>
@@ -129,7 +129,7 @@
   </section>
 
   {# ─── Rules summary ─── #}
-  <section class="bg-bhagya-cream-2 border border-bhagya-line p-6">
+  <section class="border-t border-bhagya-line pt-6">
     <h2 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Criteria checked</h2>
     <ul class="space-y-1.5 text-[17px] text-bhagya-ink">
       {% for rule in landing.rules_summary %}

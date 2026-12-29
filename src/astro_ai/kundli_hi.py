@@ -151,5 +151,12 @@ def chart_short(abbr: str, lang: str) -> str:
     return _SHORT_HI.get(abbr) or _SIGN_SHORT_HI.get(abbr, abbr)
 
 
+def house_word(house: int, lang: str) -> str:
+    """A house as it is said in a sentence: "2nd" in English, "दूसरे" in Hindi."""
+    if lang == "hi":
+        return in_house_hi(house)
+    return f"{house}{'th' if 11 <= house <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(house % 10, 'th')}"
+
+
 def in_house_hi(house: int) -> str:
     return _IN_HOUSE_HI.get(house, str(house))

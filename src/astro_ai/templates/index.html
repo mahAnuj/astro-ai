@@ -135,24 +135,24 @@
     {% endif %}
     {% if collection and collection.charts %}
       <div class="bg-bhagya-cream rounded-md p-6 sm:p-8 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]">
-        <span class="inline-block text-xs font-semibold tracking-wider text-bhagya-sindoor uppercase bg-bhagya-cream-2 px-3 py-1 rounded-full mb-3">
+        <span class="text-[17px] text-bhagya-muted">
           {% if lang == 'hi' %}{{ collection.charts | length }} सहेजी हुई {{ "कुंडलियाँ" if collection.charts | length != 1 else "कुंडली" }}{% else %}{{ collection.charts | length }} saved chart{{ "s" if collection.charts | length != 1 else "" }}{% endif %}
         </span>
-        <h2 class="font-marcellus text-2xl text-bhagya-ink mb-1">{% if lang == 'hi' %}आपकी कुंडलियाँ{% else %}Your charts{% endif %}</h2>
-        <p class="text-sm text-bhagya-muted mb-5">
+        <h2 class="font-marcellus text-[28px] leading-tight text-bhagya-ink mb-1">{% if lang == 'hi' %}आपकी कुंडलियाँ{% else %}Your charts{% endif %}</h2>
+        <p class="text-[17px] text-bhagya-muted mb-4">
           {% if lang == 'hi' %}आज का राशिफल चुनी हुई कुंडली से बनता है। इसे कभी भी बदल सकते हैं।{% else %}The active chart powers today&rsquo;s reading. Switch any time.{% endif %}
         </p>
 
         {% set active = collection.active %}
         {# ACTIVE chart — prominent card with actions. #}
-        <div class="rounded-2xl border-2 border-bhagya-saffron bg-bhagya-cream-2 p-4 mb-3">
+        <div class="rounded border-2 border-bhagya-saffron bg-bhagya-cream-2 p-4 mb-3">
           <div class="flex items-start justify-between gap-2 mb-1">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-semibold text-bhagya-ink text-base truncate">{{ active.name if active.name else ('सहेजी हुई कुंडली' if lang == 'hi' else 'Saved chart') }}</span>
-                <span class="text-xs font-semibold tracking-wider text-bhagya-sindoor bg-bhagya-cream border border-bhagya-saffron px-1.5 py-0.5 rounded uppercase">{% if lang == 'hi' %}चुनी हुई{% else %}Active{% endif %}</span>
+                <span class="text-base font-semibold text-bhagya-sindoor bg-bhagya-cream border border-bhagya-saffron px-1.5 py-0.5 rounded">{% if lang == 'hi' %}चुनी हुई{% else %}Active{% endif %}</span>
               </div>
-              <div class="text-sm text-bhagya-muted mt-0.5 truncate">
+              <div class="text-[17px] text-bhagya-muted mt-0.5 truncate">
                 {{ active.birth_date }} &middot; {{ active.birth_time }} &middot; {{ active.birth_place }}
               </div>
             </div>
@@ -160,17 +160,17 @@
             <form method="post" action="/delete-chart"
                   onsubmit="return confirm('{% if lang == 'hi' %}यह सहेजी हुई कुंडली हटाएँ?{% else %}Delete this saved chart?{% endif %}');">
               <input type="hidden" name="chart_id" value="{{ active.id }}">
-              <button type="submit" class="text-bhagya-muted-2 hover:text-bhagya-sindoor text-lg leading-none px-1" aria-label="{% if lang == 'hi' %}हटाएँ{% else %}Delete{% endif %}">
+              <button type="submit" class="text-bhagya-muted hover:text-bhagya-sindoor text-lg leading-none px-1" aria-label="{% if lang == 'hi' %}हटाएँ{% else %}Delete{% endif %}">
                 &times;
               </button>
             </form>
             {% endif %}
           </div>
           <div class="flex flex-wrap gap-2 mt-3">
-            <a href="/today" class="flex-1 text-center px-3 py-1.5 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-semibold rounded-lg">
+            <a href="/today" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-[17px] font-semibold rounded">
               {% if lang == 'hi' %}आज का राशिफल{% else %}Today's Horoscope{% endif %} &rarr;
             </a>
-            <a href="/kundli" class="flex-1 text-center px-3 py-1.5 border border-bhagya-border text-bhagya-sindoor hover:bg-bhagya-cream-2 text-sm font-semibold rounded-lg">
+            <a href="/kundli" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-3 border border-bhagya-border text-bhagya-sindoor hover:bg-bhagya-cream-2 text-[17px] font-semibold rounded">
               {% if lang == 'hi' %}कुंडली{% else %}Kundli{% endif %}
             </a>
           </div>
@@ -179,7 +179,7 @@
         {# INACTIVE charts — compact tappable rows in a scrollable list. #}
         {% set inactive = collection.charts | rejectattr('id', 'equalto', active.id) | list %}
         {% if inactive %}
-        <div class="text-xs uppercase tracking-wider font-semibold text-bhagya-muted mb-1.5 mt-4">
+        <div class="text-base font-semibold text-bhagya-muted mb-1.5 mt-4">
           {% if lang == 'hi' %}दूसरी कुंडली चुनें{% else %}Switch to{% endif %}
         </div>
         <div class="max-h-48 overflow-y-auto -mx-1 px-1 space-y-1">
@@ -189,17 +189,17 @@
               <input type="hidden" name="chart_id" value="{{ c.id }}">
               <input type="hidden" name="next" value="/">
               <button type="submit"
-                      class="w-full text-left px-3 py-2 rounded-md hover:bg-bhagya-cream-2 border border-transparent hover:border-bhagya-line flex items-center gap-2 text-sm min-w-0">
+                      class="w-full min-h-[48px] text-left px-3 py-2 rounded hover:bg-bhagya-cream-2 border border-transparent hover:border-bhagya-line flex items-center gap-2 text-[17px] min-w-0">
                 <span class="text-bhagya-border group-hover:text-bhagya-saffron transition-colors flex-shrink-0">○</span>
                 <span class="font-semibold text-bhagya-ink truncate">{{ c.name if c.name else ('सहेजी हुई कुंडली' if lang == 'hi' else 'Saved chart') }}</span>
-                <span class="text-sm text-bhagya-muted truncate ml-auto">{{ c.birth_date }} &middot; {{ c.birth_place.split(',')[0] }}</span>
+                <span class="text-[17px] text-bhagya-muted truncate ml-auto">{{ c.birth_date }} &middot; {{ c.birth_place.split(',')[0] }}</span>
               </button>
             </form>
             <form method="post" action="/delete-chart"
                   onsubmit="return confirm('{% if lang == 'hi' %}यह सहेजी हुई कुंडली हटाएँ?{% else %}Delete this saved chart?{% endif %}');">
               <input type="hidden" name="chart_id" value="{{ c.id }}">
               <button type="submit"
-                      class="text-bhagya-border hover:text-bhagya-sindoor text-base leading-none px-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                      class="text-bhagya-muted hover:text-bhagya-sindoor text-[24px] leading-none min-w-[44px] min-h-[44px]"
                       aria-label="{% if lang == 'hi' %}{{ c.name }} हटाएँ{% else %}Delete {{ c.name }}{% endif %}">&times;</button>
             </form>
           </div>
@@ -209,31 +209,31 @@
 
         {% if collection.charts | length < 10 %}
         <div class="mt-6 pt-5 border-t border-bhagya-line-2">
-          <h3 class="font-marcellus text-lg text-bhagya-ink mb-1">{% if lang == 'hi' %}+ एक और कुंडली सहेजें{% else %}+ Save another chart{% endif %}</h3>
-          <p class="text-sm text-bhagya-muted mb-3">{% if lang == 'hi' %}परिवार के सदस्य, साथी या मित्र की कुंडली जोड़ें। कुल 10 तक सहेज सकते हैं।{% else %}Add a family member, partner, or friend &mdash; up to 10 total.{% endif %}</p>
-          <form method="post" action="/reading" data-tool="kundli" class="space-y-2.5">
-            <input type="text" name="name" maxlength="80" placeholder="{% if lang == 'hi' %}नाम (वैकल्पिक){% else %}Name (optional){% endif %}"
-                   class="w-full px-3 py-2 border border-bhagya-border rounded-lg text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <input type="date" name="birth_date" required
-                   class="w-full px-3 py-2 border border-bhagya-border rounded-lg text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <input type="time" name="birth_time" required
-                   class="w-full px-3 py-2 border border-bhagya-border rounded-lg text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <input type="text" name="birth_place" maxlength="120" required placeholder="{% if lang == 'hi' %}जन्म स्थान (शहर, देश){% else %}Birth place (city, country){% endif %}"
-                   class="w-full px-3 py-2 border border-bhagya-border rounded-lg text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+          <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-1">{% if lang == 'hi' %}+ एक और कुंडली सहेजें{% else %}+ Save another chart{% endif %}</h3>
+          <p class="text-[17px] text-bhagya-muted mb-3">{% if lang == 'hi' %}परिवार के सदस्य, साथी या मित्र की कुंडली जोड़ें। कुल 10 तक सहेज सकते हैं।{% else %}Add a family member, partner, or friend &mdash; up to 10 total.{% endif %}</p>
+          <form method="post" action="/reading" data-tool="kundli" class="grid grid-cols-2 gap-3">
+            <label class="block min-w-0 col-span-2"><span class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">{% if lang == 'hi' %}नाम (वैकल्पिक){% else %}Name (optional){% endif %}</span>
+              <input type="text" name="name" maxlength="80" class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none"></label>
+            <label class="block min-w-0"><span class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
+              <input type="date" name="birth_date" required class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none"></label>
+            <label class="block min-w-0"><span class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %}</span>
+              <input type="time" name="birth_time" required class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none"></label>
+            <label class="block min-w-0 col-span-2"><span class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">{% if lang == 'hi' %}जन्म स्थान (शहर, देश){% else %}Birth place (city, country){% endif %}</span>
+              <input type="text" name="birth_place" maxlength="120" required class="w-full min-w-0 h-[48px] px-3 border border-bhagya-border rounded text-[17px] focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none"></label>
             <button type="submit"
-                    class="w-full py-2.5 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-semibold rounded-lg">
+                    class="col-span-2 min-h-[52px] bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-[18px] font-semibold rounded">
               {% if lang == 'hi' %}यह कुंडली बनाएँ{% else %}Get this Kundli{% endif %} &rarr;
             </button>
           </form>
         </div>
         {% else %}
-        <p class="text-sm text-bhagya-muted mt-5 pt-5 border-t border-bhagya-line-2">
+        <p class="text-[17px] text-bhagya-muted mt-5 pt-5 border-t border-bhagya-line-2">
           {% if lang == 'hi' %}आप पूरी 10 कुंडलियाँ सहेज चुके हैं। नई जोड़ने के लिए ऊपर से एक हटाएँ।{% else %}You&rsquo;ve saved the max of 10 charts. Delete one above to add another.{% endif %}
         </p>
         {% endif %}
 
         <form method="post" action="/reset" class="text-center mt-4 pt-4 border-t border-bhagya-line-2">
-          <button type="submit" class="text-xs text-bhagya-muted hover:text-bhagya-sindoor underline">
+          <button type="submit" class="min-h-[44px] text-base text-bhagya-muted hover:text-bhagya-sindoor underline">
             {% if lang == 'hi' %}सभी कुंडलियाँ हटाएँ{% else %}Forget all charts{% endif %}
           </button>
         </form>

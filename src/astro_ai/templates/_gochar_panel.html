@@ -1,16 +1,11 @@
-{# Gochar Highlights panel — 4 cards for the slow movers (Saturn, Jupiter, Rahu, Ketu).
+{# Gochar Highlights panel — one row for each slow mover (Saturn, Jupiter, Rahu, Ketu).
    Reused by today.html, outlook.html (monthly), and outlook.html (yearly).
    Caller must pass `gochar_impacts` (list of GocharImpact) and `lang`. #}
 
-{% set favorability_card = {
-  'favorable':   'border-emerald-200 bg-emerald-50/30',
-  'neutral':     'border-bhagya-line bg-white',
-  'challenging': 'border-rose-200 bg-rose-50/30',
-} %}
 {% set favorability_badge = {
   'favorable':   'text-emerald-800 bg-emerald-100',
   'neutral':     'text-bhagya-muted bg-bhagya-cream-2',
-  'challenging': 'text-bhagya-sindoor bg-rose-100',
+  'challenging': 'text-amber-800 bg-amber-50',
 } %}
 {% set favorability_label = {
   'favorable':   'favorability_favorable',
@@ -18,30 +13,24 @@
   'challenging': 'favorability_challenging',
 } %}
 
-<section class="bg-white border border-bhagya-line overflow-hidden">
-  <div class="bg-bhagya-cream-2 px-6 py-4 border-b border-bhagya-line-2">
-    <h2 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink">{{ t(lang, 'gochar_title') }}</h2>
-    <p class="text-[17px] text-bhagya-muted mt-0.5">{{ t(lang, 'gochar_subtitle') }}</p>
-  </div>
-  <div class="px-6 py-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<section>
+  <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{{ t(lang, 'gochar_title') }}</h2>
+  <p class="text-[17px] text-bhagya-muted mt-1">{{ t(lang, 'gochar_subtitle') }}</p>
+  <ul class="mt-5 border-b border-bhagya-line lg:grid lg:grid-cols-2 lg:gap-x-12">
     {% for g in gochar_impacts %}
-    <div class="border {{ favorability_card[g.favorability] }} p-4">
-      <div class="flex items-baseline justify-between gap-2 mb-1.5">
-        <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink">
-          {{ g.planet }}{% if g.retrograde %}<span class="text-base font-semibold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded ml-1 align-middle">R</span>{% endif %}
-        </h3>
-        <span class="text-base font-semibold {{ favorability_badge[g.favorability] }} px-1.5 py-0.5 rounded whitespace-nowrap">
-          {{ t(lang, favorability_label[g.favorability]) }}
-        </span>
+    <li class="border-t border-bhagya-line py-4 flex gap-4 items-start">
+      <img src="/static/planets/{{ g.planet | lower }}.webp" width="64" height="64" alt="" loading="lazy" class="w-16 h-16 flex-none">
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ planet_name(g.planet, lang) }}{% if g.retrograde %} <span class="font-sans text-base text-amber-800">{% if lang == 'hi' %}वक्री{% else %}retrograde{% endif %}</span>{% endif %}</h3>
+          <span class="text-base font-semibold {{ favorability_badge[g.favorability] }} px-2.5 py-0.5 rounded whitespace-nowrap">{{ t(lang, favorability_label[g.favorability]) }}</span>
+        </div>
+        <p class="text-[17px] leading-relaxed text-bhagya-ink">{{ chart_name(g.sign, lang) }}</p>
+        <p class="text-[17px] leading-relaxed text-bhagya-muted">{{ t(lang, 'gochar_house_lagna', n=house_word(g.house_from_lagna, lang)) }} &middot; {{ t(lang, 'gochar_house_moon', n=house_word(g.house_from_moon, lang)) }}</p>
       </div>
-      <div class="font-marcellus text-base text-bhagya-ink">{{ g.sign }}</div>
-      <dl class="mt-2 text-[17px] text-bhagya-muted space-y-0.5">
-        <div>{{ t(lang, 'gochar_house_lagna', n=g.house_from_lagna) }}</div>
-        <div>{{ t(lang, 'gochar_house_moon', n=g.house_from_moon) }}</div>
-      </dl>
-    </div>
+    </li>
     {% endfor %}
-  </div>
+  </ul>
   {# Base rate, not reassurance. Raman classifies every one of the twelve
      houses as benefic or malefic — there is no neutral category — and the
      slow malefics are malefic in nine of them. So a correct table puts most
@@ -49,7 +38,7 @@
      all four. Without this line that reads as personal catastrophe rather
      than as the arithmetic of the source. CLAUDE.md forbids fear framing;
      stating the base rate is how this table complies without being bent. #}
-  <p class="px-6 pb-5 -mt-1 text-base text-bhagya-muted leading-relaxed">
+  <p class="mt-4 border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] text-bhagya-muted leading-relaxed max-w-4xl">
     {{ t(lang, 'gochar_base_rate') }}
   </p>
 </section>

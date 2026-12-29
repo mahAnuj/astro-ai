@@ -82,7 +82,7 @@
 
     <div class="space-y-2.5 sm:space-y-3">
       <label class="block min-w-0">
-        <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
+        <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="text-[17px] text-bhagya-muted font-normal">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
         <input type="text" name="name" maxlength="80" placeholder="{% if lang == 'hi' %}जैसे प्रिया{% else %}e.g. Priya{% endif %}" autocomplete="name"
                class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
@@ -93,13 +93,13 @@
                class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
       <label class="block min-w-0">
-        <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}स्थानीय{% else %}local{% endif %})</span></span>
+        <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="text-[17px] text-bhagya-muted font-normal">({% if lang == 'hi' %}स्थानीय{% else %}local{% endif %})</span></span>
         <input type="time" name="birth_time" required
                class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border rounded text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
       </div>
       <label class="block min-w-0">
-        <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
+        <span class="block text-base leading-5 font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="text-[17px] text-bhagya-muted font-normal">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
         <input type="text" name="birth_place" maxlength="120" placeholder="{% if lang == 'hi' %}जैसे मुंबई, भारत{% else %}e.g. Mumbai, India{% endif %}" required autocomplete="address-level2"
                class="mt-1 w-full min-w-0 h-[44px] px-3 border border-bhagya-border rounded text-bhagya-ink placeholder-bhagya-placeholder focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
@@ -109,7 +109,7 @@
             class="mt-4 w-full min-h-[48px] px-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors">
       {% if lang == 'hi' %}मेरी मुफ्त कुंडली तुरंत बनाएँ{% else %}Get my free Kundli instantly{% endif %} →
     </button>
-    <p class="text-sm text-bhagya-muted mt-3">
+    <p class="text-[17px] text-bhagya-muted mt-3">
       {% if lang == 'hi' %}जन्म का सही समय बहुत ज़रूरी है: 5 मिनट का अंतर भी लग्न की राशि बदल सकता है, और उसके साथ ग्रहों के भाव भी। पक्का न हो तो जन्म प्रमाणपत्र पर लिखा समय लें या परिवार से पूछें।{% else %}Accurate birth time is critical — even 5 minutes changes the Lagna and moves planets across house cusps. If you're unsure, use the time on your birth certificate or ask family.{% endif %}
     </p>
   </form>
@@ -123,21 +123,21 @@
      so we don't use `prose`). #}
   <section class="space-y-8">
     <div>
-      <h2 class="font-marcellus text-2xl text-bhagya-ink mb-3">What is a Janma Kundli?</h2>
-      <div class="bg-white border border-bhagya-line p-5 sm:p-6 space-y-3">
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+      <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-3">What is a Janma Kundli?</h2>
+      <div class="border-t border-bhagya-line pt-6 space-y-3">
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">
           A <strong>Janma Kundli</strong> &mdash; literally "birth chart" &mdash; is a snapshot of the sky at the exact moment and location of your birth. Vedic astrology reads it not as fortune-telling but as a diagnostic: the arrangement of the nine grahas (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu) across the twelve houses tells a classical astrologer where your natural strengths lie, what karmic patterns you'll navigate, and which life periods (dashas) will accelerate or slow certain areas of life.
         </p>
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">
           The chart uses the <strong>sidereal Lahiri ayanamsa</strong>, the standard reference frame in Indian classical astrology. This is what makes Vedic astrology different from Western &mdash; the same birth date can put your Sun in a different sign because sidereal astrology accounts for the ~24&deg; drift of the zodiac since the classical texts were written. Bhagya computes charts using Swiss Ephemeris, the same astronomical library serious astrologers use in their software.
         </p>
       </div>
     </div>
 
     <div>
-      <h3 class="font-marcellus text-xl text-bhagya-ink mb-3">What your free Kundli reading includes</h3>
-      <div class="bg-white border border-bhagya-line p-5 sm:p-6">
-        <ul class="space-y-2.5 text-sm sm:text-base text-bhagya-ink leading-relaxed">
+      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">What your free Kundli reading includes</h3>
+      <div class="border-t border-bhagya-line pt-6">
+        <ul class="space-y-2.5 text-[17px] text-bhagya-ink leading-relaxed">
           <li>&bull; <strong>Lagna (Ascendant)</strong> &mdash; your rising sign, the axis around which every house is measured.</li>
           <li>&bull; <strong>Rashi chart (D-1)</strong> &mdash; the primary chart, all 9 grahas placed in the 12 houses.</li>
           <li>&bull; <strong>Planetary positions in nakshatra + pada</strong> &mdash; each of the 27 nakshatras split into its four padas, 108 divisions in all.</li>
@@ -152,24 +152,24 @@
     </div>
 
     <div>
-      <h3 class="font-marcellus text-xl text-bhagya-ink mb-3">How Bhagya is different</h3>
-      <div class="bg-white border border-bhagya-line p-5 sm:p-6 space-y-3">
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">How Bhagya is different</h3>
+      <div class="border-t border-bhagya-line pt-6 space-y-3">
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">
           Most free-Kundli sites are lead-gen funnels for astrologer chat services. The chart is a doorway &mdash; the goal is to hand you off to a paid consultant who will find something scary in your chart and prescribe an expensive gemstone or puja. That business model requires the reading to plant anxiety.
         </p>
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">
           Bhagya's editorial rule is the opposite: <em>read the sky honestly, and let readers act on what they learn</em>. If your chart has a difficult Sade Sati transit, we'll name the challenge and explain the classical response &mdash; we won't manufacture a Kaal Sarp Dosh that isn't there. Every classical rule cited in your reading is sourced from BPHS, Phaladeepika, Jataka Parijata, or another canonical text. When the classical texts disagree, we say so.
         </p>
       </div>
     </div>
 
     <div>
-      <h3 class="font-marcellus text-xl text-bhagya-ink mb-3">Do you need your exact birth time?</h3>
-      <div class="bg-white border border-bhagya-line p-5 sm:p-6 space-y-3">
-        <p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">
+      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Do you need your exact birth time?</h3>
+      <div class="border-t border-bhagya-line pt-6 space-y-3">
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">
           Yes. The Lagna (Ascendant) changes sign every ~2 hours, and moves ~1&deg; every 4 minutes. A wrong Lagna changes every house cusp &mdash; planets get reassigned to different houses, and the interpretation shifts completely. If you don't know your birth time:
         </p>
-        <ul class="space-y-2 text-sm sm:text-base text-bhagya-ink leading-relaxed">
+        <ul class="space-y-2 text-[17px] text-bhagya-ink leading-relaxed">
           <li>&bull; Check your birth certificate first &mdash; it's usually there.</li>
           <li>&bull; Ask your parents or a close family member.</li>
           <li>&bull; For a rough Moon-sign reading (Chandra Kundli) noon local time is a common convention, but the Ascendant will be unreliable.</li>
@@ -181,47 +181,47 @@
 
   {# WHY SIDEREAL section #}
   <section class="bg-bhagya-cream-2 border border-bhagya-line p-6 sm:p-8">
-    <h2 class="font-marcellus text-2xl text-bhagya-ink mb-3">Sidereal vs Tropical — why Vedic looks different</h2>
-    <p class="text-bhagya-ink-soft leading-relaxed mb-2">
+    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-3">Sidereal vs Tropical — why Vedic looks different</h2>
+    <p class="text-bhagya-ink leading-relaxed mb-2">
       Vedic astrology uses the <strong>sidereal zodiac</strong> — signs anchored to the fixed background stars.
       Western astrology uses the <strong>tropical zodiac</strong> — signs anchored to the seasons (equinoxes and solstices).
     </p>
-    <p class="text-bhagya-ink-soft leading-relaxed">
+    <p class="text-bhagya-ink leading-relaxed">
       Because of a slow wobble in Earth's axis (called <em>precession</em>), the two systems have drifted ~24° apart in the ~2,000 years since ancient astronomers first mapped them. That means someone born on 5 April with a "Western Aries Sun" typically has their sidereal Sun in <strong>Pisces (Meena)</strong>. Bhagya reports the sidereal placements per classical Vedic tradition — the same convention used in every serious Sanskrit text on the subject.
     </p>
   </section>
 
   {# RELATED LINKS #}
   <section>
-    <h2 class="font-marcellus text-2xl text-bhagya-ink mb-4">Learn more about your Kundli</h2>
+    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">Learn more about your Kundli</h2>
     <div class="grid sm:grid-cols-2 gap-3">
-      <a href="/learn/the-9-grahas-overview/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">The 9 Grahas — meet your planets</div>
-        <div class="text-xs text-bhagya-muted mt-1">Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu — what each governs.</div>
+      <a href="/learn/the-9-grahas-overview/" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">The 9 Grahas — meet your planets</div>
+        <div class="text-base text-bhagya-muted mt-1">Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu — what each governs.</div>
       </a>
-      <a href="/learn/vimshottari-dasha-explained/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Vimshottari Dasha explained</div>
-        <div class="text-xs text-bhagya-muted mt-1">The 120-year planetary-period system that shapes your life chapters.</div>
+      <a href="/learn/vimshottari-dasha-explained/" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Vimshottari Dasha explained</div>
+        <div class="text-base text-bhagya-muted mt-1">The 120-year planetary-period system that shapes your life chapters.</div>
       </a>
-      <a href="/learn/manglik-dosh/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Manglik Dosh — the honest guide</div>
-        <div class="text-xs text-bhagya-muted mt-1">Why most Manglik declarations ignore classical cancellations.</div>
+      <a href="/learn/manglik-dosh/" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Manglik Dosh — the honest guide</div>
+        <div class="text-base text-bhagya-muted mt-1">Why most Manglik declarations ignore classical cancellations.</div>
       </a>
-      <a href="/learn/sade-sati/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Sade Sati — 7.5 years of Saturn</div>
-        <div class="text-xs text-bhagya-muted mt-1">Rising, peak, setting phases and what each demands of you.</div>
+      <a href="/learn/sade-sati/" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Sade Sati — 7.5 years of Saturn</div>
+        <div class="text-base text-bhagya-muted mt-1">Rising, peak, setting phases and what each demands of you.</div>
       </a>
-      <a href="/learn/job-or-business-kundli-guide/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Job or business? What your Kundali says →</div>
-        <div class="text-xs text-bhagya-muted mt-1">A five-signal checklist and the Dasha windows that support a change of direction.</div>
+      <a href="/learn/job-or-business-kundli-guide/" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Job or business? What your Kundali says →</div>
+        <div class="text-base text-bhagya-muted mt-1">A five-signal checklist and the Dasha windows that support a change of direction.</div>
       </a>
-      <a href="/learn/santan-prapti-children-in-kundli/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Santan Prapti — children in your Kundli →</div>
-        <div class="text-xs text-bhagya-muted mt-1">Seven chart signals read alongside modern fertility care.</div>
+      <a href="/learn/santan-prapti-children-in-kundli/" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Santan Prapti — children in your Kundli →</div>
+        <div class="text-base text-bhagya-muted mt-1">Seven chart signals read alongside modern fertility care.</div>
       </a>
-      <a href="/learn/chronic-health-issues-kundli/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">Chronic health issues in the Kundli →</div>
-        <div class="text-xs text-bhagya-muted mt-1">Seven chart signals, always alongside a doctor and never instead of one.</div>
+      <a href="/learn/chronic-health-issues-kundli/" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">Chronic health issues in the Kundli →</div>
+        <div class="text-base text-bhagya-muted mt-1">Seven chart signals, always alongside a doctor and never instead of one.</div>
       </a>
     </div>
   </section>
@@ -229,7 +229,7 @@
 
   {# FAQ #}
   <section>
-    <h2 class="font-marcellus text-2xl text-bhagya-ink mb-4">{% if lang == 'hi' %}अक्सर पूछे जाने वाले प्रश्न{% else %}Common questions{% endif %}</h2>
+    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">{% if lang == 'hi' %}अक्सर पूछे जाने वाले प्रश्न{% else %}Common questions{% endif %}</h2>
     <div class="space-y-3">
       {% set faqs = [
         ('Is my birth data stored anywhere?', 'Your birth details are kept in a signed cookie in your browser. If you sign in with Google, your saved charts and reading history are stored in your account so you can reach them from any device. The reading we generate is cached against a one-way fingerprint of your birth details. If you use Share on WhatsApp, your birth details and reading are stored behind a public link that anyone with the link can open for 30 days. Full details are on our privacy page.'),
@@ -249,17 +249,17 @@
       {% endif %}
       {% for q, a in faqs %}
       <details class="group bg-white border border-bhagya-line">
-        <summary class="cursor-pointer p-4 font-semibold text-bhagya-sindoor text-sm hover:text-bhagya-sindoor flex items-center justify-between">
+        <summary class="cursor-pointer p-4 font-semibold text-bhagya-sindoor text-[17px] hover:text-bhagya-sindoor flex items-center justify-between">
           {{ q }}
-          <svg class="w-4 h-4 text-bhagya-muted-2 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-4 h-4 text-bhagya-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
           </svg>
         </summary>
-        <div class="px-4 pb-4 text-sm text-bhagya-ink-soft leading-relaxed">{{ a }}</div>
+        <div class="px-4 pb-4 text-[17px] text-bhagya-ink leading-relaxed">{{ a }}</div>
       </details>
       {% endfor %}
     </div>
-    <p class="text-sm text-bhagya-muted mt-4">{% if lang == 'hi' %}हम आपके डेटा का क्या करते हैं, यह हमारी <a href="/privacy" class="text-bhagya-sindoor hover:underline">गोपनीयता नीति</a> में पढ़ें।{% else %}How we handle your data: read the <a href="/privacy" class="text-bhagya-sindoor hover:underline">privacy policy</a>.{% endif %}</p>
+    <p class="text-[17px] text-bhagya-muted mt-4">{% if lang == 'hi' %}हम आपके डेटा का क्या करते हैं, यह हमारी <a href="/privacy" class="text-bhagya-sindoor hover:underline">गोपनीयता नीति</a> में पढ़ें।{% else %}How we handle your data: read the <a href="/privacy" class="text-bhagya-sindoor hover:underline">privacy policy</a>.{% endif %}</p>
 
     {# JSON-LD FAQPage for the above #}
     <script type="application/ld+json">

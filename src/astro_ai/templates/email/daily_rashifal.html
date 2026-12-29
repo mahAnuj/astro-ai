@@ -76,11 +76,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% if lang == 'hi' %}आज का राशिफल — Shubh Bhagya{% else %}Today's Rashifal — Shubh Bhagya{% endif %}</title>
 </head>
-<body style="margin:0;padding:0;background:#F3F5FC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;color:#1c1917;">
+<body style="margin:0;padding:0;background:#F3F5FC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;color:#151A3B;">
 <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background:#F3F5FC;">
   <tr>
     <td align="center" style="padding:20px 12px;">
-      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e7e5e4;">
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #D8DDEE;">
 
         {#- BRANDED HEADER BAND ─ night background, larger logo + tagline -#}
         <tr>
@@ -96,8 +96,8 @@
                   </svg>
                 </td>
                 <td style="vertical-align:middle;">
-                  <div style="font-size:24px;font-weight:700;color:#ffffff;letter-spacing:-0.3px;line-height:1.1;">Shubh Bhagya</div>
-                  <div style="font-size:12px;color:#F3F5FC;margin-top:2px;letter-spacing:0.5px;">
+                  <div style="font-size:24px;font-weight:700;color:#ffffff;line-height:1.1;">Shubh Bhagya</div>
+                  <div style="font-size:15px;color:#F3F5FC;margin-top:2px;">
                     {% if lang == 'hi' %}आपका दैनिक वैदिक पञ्चांग{% else %}Your daily Vedic almanac{% endif %}
                   </div>
                 </td>
@@ -109,13 +109,13 @@
         {#- DATE + greeting -#}
         <tr>
           <td style="padding:22px 28px 4px 28px;">
-            <div style="font-size:11px;color:#2A3BB0;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;">
+            <div style="font-size:14px;color:#2A3BB0;font-weight:600;">
               {{ today_pretty }}
             </div>
-            <h1 style="margin:8px 0 0 0;font-size:22px;font-weight:700;color:#1c1917;">
+            <h1 style="margin:8px 0 0 0;font-size:22px;font-weight:700;color:#151A3B;">
               {% if lang == 'hi' %}आज का राशिफल{% else %}Today's Rashifal{% endif %}
             </h1>
-            <p style="margin:6px 0 0 0;font-size:13px;color:#57534e;line-height:1.5;">
+            <p style="margin:6px 0 0 0;font-size:16px;color:#4B5378;line-height:1.5;">
               {% if rashifal_sections | length > 1 %}
                 {% if lang == 'hi' %}सभी 12 राशियों का संक्षिप्त राशिफल। पूरी भविष्यवाणी पढ़ने के लिए लिंक पर क्लिक करें।{% else %}A quick preview for all 12 rashis. Tap any card to read the full prediction on Shubh Bhagya.{% endif %}
               {% else %}
@@ -132,12 +132,12 @@
             <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background:#F3F5FC;border-left:3px solid #2A3BB0;border-radius:4px;">
               <tr>
                 <td style="padding:12px 14px;">
-                  <div style="font-size:11px;color:#2A3BB0;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">
+                  <div style="font-size:14px;color:#2A3BB0;font-weight:700;margin-bottom:6px;">
                     {% if lang == 'hi' %}आज का पंचांग{% else %}Today's Panchang{% endif %}
                   </div>
                   <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                     <tr>
-                      <td style="font-size:12px;color:#44403c;padding:2px 0;line-height:1.5;">
+                      <td style="font-size:15px;color:#151A3B;padding:2px 0;line-height:1.5;">
                         <strong>{% if lang == 'hi' %}सूर्योदय{% else %}Sunrise{% endif %}</strong>
                         {{ panchang.sunrise.strftime('%I:%M %p' if panchang.daylight_ordinary else '%d %b, %I:%M %p').lstrip('0') }}
                         &nbsp;·&nbsp;
@@ -169,17 +169,17 @@
                        #228. -#}
                     {%- if panchang.daylight_ordinary %}
                     <tr>
-                      <td style="font-size:12px;color:#44403c;padding:2px 0;line-height:1.5;">
-                        <strong style="color:#b91c1c;">{% if lang == 'hi' %}राहु काल{% else %}Rahu Kaal{% endif %}</strong>
+                      <td style="font-size:15px;color:#151A3B;padding:2px 0;line-height:1.5;">
+                        <strong style="color:#92400e;">{% if lang == 'hi' %}राहु काल{% else %}Rahu Kaal{% endif %}</strong>
                         {{ panchang.rahu_kaal_start.strftime('%I:%M').lstrip('0') }}–{{ panchang.rahu_kaal_end.strftime('%I:%M %p').lstrip('0') }}
-                        <span style="color:#b91c1c;font-size:11px;">({% if lang == 'hi' %}टालें{% else %}avoid{% endif %})</span>
+                        <span style="color:#92400e;font-size:14px;">({% if lang == 'hi' %}टालें{% else %}avoid{% endif %})</span>
                       </td>
                     </tr>
                     <tr>
-                      <td style="font-size:12px;color:#44403c;padding:2px 0;line-height:1.5;">
+                      <td style="font-size:15px;color:#151A3B;padding:2px 0;line-height:1.5;">
                         <strong style="color:#15803d;">{% if lang == 'hi' %}अभिजित मुहूर्त{% else %}Abhijit Muhurta{% endif %}</strong>
                         {{ panchang.abhijit_start.strftime('%I:%M').lstrip('0') }}–{{ panchang.abhijit_end.strftime('%I:%M %p').lstrip('0') }}
-                        <span style="color:#15803d;font-size:11px;">({% if lang == 'hi' %}मध्याह्न{% else %}midday{% endif %})</span>
+                        <span style="color:#15803d;font-size:14px;">({% if lang == 'hi' %}मध्याह्न{% else %}midday{% endif %})</span>
                       </td>
                     </tr>
                     {#- Day colour: the weekday-lord's colour, computed in
@@ -192,17 +192,17 @@
                        day, and the prompt no longer asks for one. -#}
                     {%- if panchang.day_color %}
                     <tr>
-                      <td style="font-size:12px;color:#44403c;padding:2px 0;line-height:1.5;">
-                        <strong style="color:#b45309;">{% if lang == 'hi' %}आज का रंग{% else %}Today's colour{% endif %}</strong>
+                      <td style="font-size:15px;color:#151A3B;padding:2px 0;line-height:1.5;">
+                        <strong style="color:#92400e;">{% if lang == 'hi' %}आज का रंग{% else %}Today's colour{% endif %}</strong>
                         {{ panchang.day_color }}
-                        <span style="color:#78716c;font-size:11px;">({% if lang == 'hi' %}{{ panchang.day_lord }} का दिन{% else %}{{ panchang.day_lord }}'s day{% endif %})</span>
+                        <span style="color:#4B5378;font-size:14px;">({% if lang == 'hi' %}{{ panchang.day_lord }} का दिन{% else %}{{ panchang.day_lord }}'s day{% endif %})</span>
                       </td>
                     </tr>
                     {%- endif %}
                     {%- else %}
                     <tr>
-                      <td style="font-size:12px;color:#44403c;padding:2px 0;line-height:1.5;">
-                        <strong style="color:#b45309;">{% if lang == 'hi' %}सूर्योदय–सूर्यास्त अवधि नहीं।{% else %}No sunrise-to-sunset day.{% endif %}</strong>
+                      <td style="font-size:15px;color:#151A3B;padding:2px 0;line-height:1.5;">
+                        <strong style="color:#92400e;">{% if lang == 'hi' %}सूर्योदय–सूर्यास्त अवधि नहीं।{% else %}No sunrise-to-sunset day.{% endif %}</strong>
                         {% if lang == 'hi' %}राहु काल और अभिजित मुहूर्त इसी अवधि के नियत भाग हैं, इसलिए आज इन्हें अनुमान से नहीं दिखाया गया।{% else %}Rahu Kaal and Abhijit Muhurta are each a fixed fraction of that period, so with none today they are left out rather than guessed.{% endif %}
                       </td>
                     </tr>
@@ -226,14 +226,14 @@
             <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background:#fef3c7;border-left:3px solid #d97706;border-radius:4px;">
               <tr>
                 <td style="padding:12px 14px;">
-                  <div style="font-size:11px;color:#92400e;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">
+                  <div style="font-size:14px;color:#92400e;font-weight:700;margin-bottom:4px;">
                     🪔 {% if lang == 'hi' %}आज का पर्व{% else %}Today's Festival{% endif %}
                   </div>
                   {%- for festival in festivals %}
-                  <div style="font-size:16px;font-weight:700;color:#1c1917;line-height:1.3;{% if not loop.first %}margin-top:10px;{% endif %}">
+                  <div style="font-size:16px;font-weight:700;color:#151A3B;line-height:1.3;{% if not loop.first %}margin-top:10px;{% endif %}">
                     {{ festival['name_' + lang] if ('name_' + lang) in festival else festival['name_en'] }}
                   </div>
-                  <div style="font-size:13px;color:#57534e;margin-top:4px;line-height:1.5;">
+                  <div style="font-size:16px;color:#4B5378;margin-top:4px;line-height:1.5;">
                     {{ festival['note_' + lang] if ('note_' + lang) in festival else festival['note_en'] }}
                   </div>
                   {%- endfor %}
@@ -268,7 +268,7 @@
                   <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                     <tr>
                       <td style="font-size:20px;color:#2A3BB0;padding-right:8px;vertical-align:middle;width:28px;">{{ glyph }}</td>
-                      <td style="font-size:15px;font-weight:600;color:#1c1917;vertical-align:middle;">{{ title }}</td>
+                      <td style="font-size:17px;font-weight:600;color:#151A3B;vertical-align:middle;">{{ title }}</td>
                     </tr>
                   </table>
 
@@ -282,11 +282,11 @@
                      rather than a guess. -#}
                   {%- set cb = (chandra_bala or {}).get(rashi_slug) %}
                   {%- if cb and cb[1] %}
-                  {%- set cb_color = '#15803d' if cb[1] == 'strong' else ('#b45309' if cb[1] == 'weak' else '#78716c') %}
-                  <div style="font-size:12px;color:#57534e;margin-top:6px;line-height:1.5;">
+                  {%- set cb_color = '#15803d' if cb[1] == 'strong' else ('#92400e' if cb[1] == 'weak' else '#4B5378') %}
+                  <div style="font-size:15px;color:#4B5378;margin-top:6px;line-height:1.5;">
                     <strong style="color:{{ cb_color }};">{% if lang == 'hi' %}चंद्र बल{% else %}Chandra Bala{% endif %}</strong>
                     <span style="color:{{ cb_color }};">{% if lang == 'hi' %}{{ {'strong':'बलवान','weak':'कमज़ोर'}[cb[1]] }}{% else %}{{ cb[1] }}{% endif %}</span>
-                    <span style="color:#a8a29e;font-size:11px;">{% if lang == 'hi' %}(चंद्रमा {{ cb[0] }}वें भाव में){% else %}(Moon in house {{ cb[0] }} from this rashi){% endif %}</span>
+                    <span style="color:#4B5378;font-size:14px;">{% if lang == 'hi' %}(चंद्रमा {{ cb[0] }}वें भाव में){% else %}(Moon in house {{ cb[0] }} from this rashi){% endif %}</span>
                   </div>
                   {%- endif %}
                   {#- The day's verdict, same computation the reading was
@@ -317,36 +317,36 @@
                   {#- 2026-11-09, owner's option 1: "Work 1/4 · Health 0/4" read as marks out
                      of four and contradicted "Chandra Bala strong" beside it. The areas
                      with support are named; the counts stay in the note below. -#}
-                  <div style="font-size:13px;color:#57534e;margin-top:8px;line-height:1.5;"><strong style="color:#15803d;">{%- set sup = dd.areas|selectattr('favourable')|list %}{% if sup %}{% if lang == 'hi' %}आज साथ देने वाले क्षेत्र: {% else %}Supported today: {% endif %}{% for a in sup %}{% if lang == 'hi' %}{{ {'Work':'कार्य','Money':'धन','Relationships':'संबंध','Health':'स्वास्थ्य'}[a.area] }}{% else %}{{ a.area }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}{% if lang == 'hi' %}आज किसी क्षेत्र को ग्रहों का अतिरिक्त साथ नहीं है{% else %}No area has extra support from the planets today{% endif %}{% endif %}</strong></div>
-                  <div style="font-size:11px;color:#a8a29e;margin-top:4px;line-height:1.5;">
+                  <div style="font-size:16px;color:#4B5378;margin-top:8px;line-height:1.5;"><strong style="color:#15803d;">{%- set sup = dd.areas|selectattr('favourable')|list %}{% if sup %}{% if lang == 'hi' %}आज साथ देने वाले क्षेत्र: {% else %}Supported today: {% endif %}{% for a in sup %}{% if lang == 'hi' %}{{ {'Work':'कार्य','Money':'धन','Relationships':'संबंध','Health':'स्वास्थ्य'}[a.area] }}{% else %}{{ a.area }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}{% if lang == 'hi' %}आज किसी क्षेत्र को ग्रहों का अतिरिक्त साथ नहीं है{% else %}No area has extra support from the planets today{% endif %}{% endif %}</strong></div>
+                  <div style="font-size:14px;color:#4B5378;margin-top:4px;line-height:1.5;">
                     {% if lang == 'hi' %}कोई क्षेत्र तब दिखाया जाता है जब उसके कारक ग्रहों में से कम से कम एक आज आपकी राशि से शुभ स्थिति में हो। यह अंक नहीं है। आज की गिनती: {% else %}An area is listed when at least one of the planets that signify it (its karaka grahas) is well placed from your rashi today. Not a score. Today's counts: {% endif %}{% for a in dd.areas %}{% if lang == 'hi' %}{{ {'Work':'कार्य','Money':'धन','Relationships':'संबंध','Health':'स्वास्थ्य'}[a.area] }}{% else %}{{ a.area }}{% endif %} {{ a.favourable }}/{{ a.total }}{% if not loop.last %}, {% endif %}{% endfor %}.
                   </div>
                   {%- endif %}
                   {%- if dd and dd.remedy %}
-                  <div style="font-size:12px;color:#57534e;margin-top:6px;line-height:1.5;">
-                    <strong style="color:#b45309;">{% if lang == 'hi' %}आज का उपाय{% else %}Today's remedy{% endif %}</strong>
+                  <div style="font-size:15px;color:#4B5378;margin-top:6px;line-height:1.5;">
+                    <strong style="color:#92400e;">{% if lang == 'hi' %}आज का उपाय{% else %}Today's remedy{% endif %}</strong>
                     {{ dd.remedy.deed }}
-                    <span style="color:#a8a29e;font-size:11px;">({% if lang == 'hi' %}{{ dd.remedy.planet_label }} {{ dd.remedy.house_ord }} भाव में{% else %}for {{ dd.remedy.planet }} in the {{ dd.remedy.house_ord }} house{% endif %})</span>
+                    <span style="color:#4B5378;font-size:14px;">({% if lang == 'hi' %}{{ dd.remedy.planet_label }} {{ dd.remedy.house_ord }} भाव में{% else %}for {{ dd.remedy.planet }} in the {{ dd.remedy.house_ord }} house{% endif %})</span>
                   </div>
                   {%- endif %}
                   {%- set gc = (gochara or {}).get(rashi_slug) %}
                   {%- if gc %}
-                  {%- set g_color = '#15803d' if gc.favourable >= 6 else ('#b45309' if gc.favourable <= 1 else '#57534e') %}
-                  <div style="font-size:12px;color:#57534e;margin-top:4px;line-height:1.5;">
+                  {%- set g_color = '#15803d' if gc.favourable >= 6 else ('#92400e' if gc.favourable <= 1 else '#4B5378') %}
+                  <div style="font-size:15px;color:#4B5378;margin-top:4px;line-height:1.5;">
                     <strong style="color:{{ g_color }};">{% if lang == 'hi' %}आज का गोचर{% else %}Today's Gochara{% endif %}</strong>
                     <span style="color:{{ g_color }};">{{ gc.favourable }}/{{ gc.total }}</span>
-                    <span style="color:#a8a29e;font-size:11px;">{% if lang == 'hi' %}ग्रह अनुकूल{% else %}grahas transiting favourably{% endif %}</span>
+                    <span style="color:#4B5378;font-size:14px;">{% if lang == 'hi' %}ग्रह अनुकूल{% else %}grahas transiting favourably{% endif %}</span>
                   </div>
                   {%- endif %}
 
                   {% if is_digest %}
                   {#- DIGEST: teaser-only + prominent deep link -#}
-                  <div style="font-size:14px;color:#44403c;line-height:1.55;margin-top:8px;">
+                  <div style="font-size:16px;color:#151A3B;line-height:1.55;margin-top:8px;">
                     {{ teaser }}
                   </div>
                   <div style="margin-top:10px;">
                     <a href="{{ site_url }}/rashifal#{{ rashi_slug }}"
-                       style="font-size:13px;color:#2A3BB0;font-weight:600;text-decoration:none;">
+                       style="font-size:16px;color:#2A3BB0;font-weight:600;text-decoration:none;">
                       {% if lang == 'hi' %}पूरा राशिफल पढ़ें{% else %}Read full reading{% endif %} &rarr;
                     </a>
                   </div>
@@ -357,12 +357,12 @@
                       so without this the single-rashi email is one unreadable wall of
                       text. The web card gets this from Tailwind's whitespace-pre-line;
                       email has no stylesheet, so it must be inline. -#}
-                  <div style="font-size:14px;color:#44403c;line-height:1.55;margin-top:8px;white-space:pre-line;">
+                  <div style="font-size:16px;color:#151A3B;line-height:1.55;margin-top:8px;white-space:pre-line;">
                     {{ body }}
                   </div>
                   <div style="margin-top:12px;">
                     <a href="{{ site_url }}/rashifal#{{ rashi_slug }}"
-                       style="font-size:12px;color:#2A3BB0;text-decoration:underline;">
+                       style="font-size:15px;color:#2A3BB0;text-decoration:underline;">
                       {% if lang == 'hi' %}Shubh Bhagya पर देखें{% else %}Read on Shubh Bhagya{% endif %} &rarr;
                     </a>
                   </div>
@@ -382,16 +382,16 @@
             <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background:#fef3c7;border:1px solid #fde68a;border-radius:6px;">
               <tr>
                 <td style="padding:16px 18px;">
-                  <div style="font-size:11px;color:#92400e;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">
+                  <div style="font-size:14px;color:#92400e;font-weight:700;margin-bottom:8px;">
                     🕉 {% if lang == 'hi' %}आज का श्लोक · {{ shlok.graha_hi }}{% else %}Shlok of the Day · {{ shlok.graha_en }}{% endif %}
                   </div>
-                  <div style="font-size:17px;color:#1c1917;font-style:italic;line-height:1.5;font-weight:600;">
+                  <div style="font-size:17px;color:#151A3B;font-style:italic;line-height:1.5;font-weight:600;">
                     {{ shlok.sanskrit }}
                   </div>
-                  <div style="font-size:12px;color:#78716c;margin-top:4px;font-style:italic;">
+                  <div style="font-size:15px;color:#4B5378;margin-top:4px;font-style:italic;">
                     {{ shlok.transliteration }}
                   </div>
-                  <div style="font-size:13px;color:#57534e;margin-top:8px;line-height:1.55;">
+                  <div style="font-size:16px;color:#4B5378;margin-top:8px;line-height:1.55;">
                     — {{ shlok.meaning_hi if lang == 'hi' else shlok.meaning_en }}
                   </div>
                 </td>
@@ -408,10 +408,10 @@
             <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background:#F3F5FC;border-radius:6px;">
               <tr>
                 <td style="padding:14px 16px;">
-                  <div style="font-size:11px;color:#2A3BB0;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">
+                  <div style="font-size:14px;color:#2A3BB0;font-weight:700;margin-bottom:6px;">
                     ✨ {% if lang == 'hi' %}क्या आप जानते हैं?{% else %}Did You Know?{% endif %}
                   </div>
-                  <div style="font-size:13px;color:#44403c;line-height:1.6;">
+                  <div style="font-size:16px;color:#151A3B;line-height:1.6;">
                     {{ trivia.hi if lang == 'hi' else trivia.en }}
                   </div>
                 </td>
@@ -424,7 +424,7 @@
         {#- CTA back to Shubh Bhagya -#}
         <tr>
           <td align="center" style="padding:28px 28px 24px 28px;">
-            <a href="{{ site_url }}" style="background:#F6BE2C;color:#151A3B;text-decoration:none;padding:11px 24px;border-radius:6px;font-size:14px;font-weight:600;display:inline-block;">
+            <a href="{{ site_url }}" style="background:#F6BE2C;color:#151A3B;text-decoration:none;padding:11px 24px;border-radius:6px;font-size:16px;font-weight:600;display:inline-block;">
               {% if lang == 'hi' %}अपनी पूरी कुंडली देखें →{% else %}Get your full Kundli on Shubh Bhagya →{% endif %}
             </a>
           </td>
@@ -432,14 +432,14 @@
 
         {#- FOOTER -#}
         <tr>
-          <td style="padding:20px 28px;border-top:1px solid #f5f5f4;background:#F3F5FC;">
-            <div style="font-size:12px;color:#78716c;text-align:center;line-height:1.6;">
+          <td style="padding:20px 28px;border-top:1px solid #F3F5FC;background:#F3F5FC;">
+            <div style="font-size:15px;color:#4B5378;text-align:center;line-height:1.6;">
               {% if lang == 'hi' %}यह ईमेल आपको Shubh Bhagya की दैनिक राशिफल सदस्यता के लिए मिला है।{% else %}You're receiving this because you subscribed to Shubh Bhagya's daily Rashifal.{% endif %}<br>
-              <a href="{{ unsubscribe_url }}" style="color:#78716c;text-decoration:underline;">{% if lang == 'hi' %}सदस्यता समाप्त करें{% else %}Unsubscribe{% endif %}</a>
+              <a href="{{ unsubscribe_url }}" style="color:#4B5378;text-decoration:underline;">{% if lang == 'hi' %}सदस्यता समाप्त करें{% else %}Unsubscribe{% endif %}</a>
               &nbsp;&middot;&nbsp;
-              <a href="{{ site_url }}" style="color:#78716c;text-decoration:underline;">Shubh Bhagya</a>
+              <a href="{{ site_url }}" style="color:#4B5378;text-decoration:underline;">Shubh Bhagya</a>
               &nbsp;&middot;&nbsp;
-              <a href="mailto:contact@shubhagya.com" style="color:#78716c;text-decoration:underline;">contact@shubhagya.com</a>
+              <a href="mailto:contact@shubhagya.com" style="color:#4B5378;text-decoration:underline;">contact@shubhagya.com</a>
             </div>
           </td>
         </tr>

@@ -325,7 +325,7 @@ templates.env.globals["day_colour_name"] = _colour_name
 from astro_ai import kundli_hi
 # The same for the matching result (its notes) and the panchang page (yoga, karana and Choghadiya names, and their notes).
 from astro_ai import matching_hi, panchang_hi
-for _fn in (kundli_hi.chart_name, kundli_hi.chart_short, kundli_hi.in_house_hi, kundli_hi.rule_text,
+for _fn in (kundli_hi.chart_name, kundli_hi.chart_short, kundli_hi.in_house_hi, kundli_hi.house_word, kundli_hi.rule_text,
             matching_hi.match_text, panchang_hi.panchang_text, panchang_hi.place_name):
     templates.env.globals[_fn.__name__] = _fn
 

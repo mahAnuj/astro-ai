@@ -36,7 +36,7 @@ _NO_SOURCE = (
 )
 _DATES = "dates={2026: \"2026-10-10\", 2027: \"2027-09-29\", 2028: \"2028-09-18\"},\n        rule=\"Ashwina Krishna Amavasya"
 _JSON_WIN = "\"observance_window\": \"Amavasya tithi, as listed by Drik Panchang (New Delhi)\","
-_NOTE_P = "<p class=\"text-sm sm:text-base text-bhagya-ink leading-relaxed\">{{ festival.note_en }}</p>"
+_NOTE_P = "<p class=\"text-[17px] text-bhagya-ink leading-relaxed\">{{ festival.note_en }}</p>"
 
 MUTATIONS = [
     ("#2087: mahalaya-amavasya note_en says 'Last day of Pitru Paksha — shraddha for every ancestor' again",
@@ -99,7 +99,7 @@ MUTATIONS = [
     ("#2087: the panchang date page prints the festival name instead of its note_en",
      _PANCHANG,
      _NOTE_P,
-     "<p class=\"text-sm sm:text-base text-bhagya-ink leading-relaxed\">{{ festival.name_en }}</p>",
+     "<p class=\"text-[17px] text-bhagya-ink leading-relaxed\">{{ festival.name_en }}</p>",
      _PAGE),
     ("#2093: mahalaya-amavasya note_en drops the listed-day / sunrise-day sentence (back to the one-sentence note)",
      _REG,

@@ -33,6 +33,11 @@ PAGES = (
     ("/numerology", 'form[data-tool="numerology"]', False),
     ("/ask", 'form[data-tool="ask"]', True),
     ("/panchang", 'form[action="/panchang"]', False),   # the city box
+    ("/muhurat", 'form[data-tool="muhurat"]', False),
+    ("/manglik-check", 'form[data-tool="manglik"]', False),
+    ("/sade-sati-check", 'form[data-tool="sade_sati"]', False),
+    ("/kaal-sarp-check", 'form[data-tool="kaal_sarp"]', False),
+    ("/numerology/compatibility", 'form[action="/numerology/compatibility"]', False),
 )
 # Small and common phones as the page sees them, then the two laptops with the least height left once a browser's own bars
 # are taken off, then an ordinary computer.

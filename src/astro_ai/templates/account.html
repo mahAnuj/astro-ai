@@ -7,7 +7,7 @@
 {% set active_page = "" %}
 {% include "_nav.html" %}
 
-<main id="main-content" class="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+<main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
 
   <header>
     <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-1">Your account</h1>
@@ -34,11 +34,11 @@
 
     <dl class="grid grid-cols-2 gap-4 text-[17px]">
       <div>
-        <dt class="text-base font-semibold text-bhagya-muted mb-0.5">Saved charts</dt>
+        <dt class="text-base text-bhagya-muted">Saved charts</dt>
         <dd class="text-bhagya-ink">{{ saved_charts_count }} of 10</dd>
       </div>
       <div>
-        <dt class="text-base font-semibold text-bhagya-muted mb-0.5">Member since</dt>
+        <dt class="text-base text-bhagya-muted">Member since</dt>
         <dd class="text-bhagya-ink">{{ member_since[:10] if member_since else '—' }}</dd>
       </div>
     </dl>
@@ -47,7 +47,7 @@
   {# Saved charts summary — quick view of what's tied to this session #}
   {% if charts %}
   <section class="border-t border-bhagya-line pt-6">
-    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-3">Your saved charts</h2>
+    <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-3">Your saved charts</h2>
     <ul class="divide-y divide-bhagya-line-2">
       {% for chart in charts %}
       <li class="py-3 flex items-center justify-between gap-3">
@@ -63,7 +63,7 @@
       </li>
       {% endfor %}
     </ul>
-    <a href="/" class="inline-block mt-4 text-[17px] text-bhagya-sindoor hover:text-bhagya-ink font-medium">
+    <a href="/" class="inline-flex items-center min-h-[44px] mt-2 text-[17px] text-bhagya-sindoor hover:text-bhagya-ink font-medium">
       Manage charts on homepage →
     </a>
   </section>
@@ -71,12 +71,12 @@
 
   {# Sign out — the ONLY destructive action; make it clearly labelled. #}
   <section class="border-t border-bhagya-line pt-6">
-    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">Sign out</h2>
+    <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-2">Sign out</h2>
     <p class="text-[17px] text-bhagya-muted mb-4">
       Signing out removes your sign-in from this device. Charts saved in this browser stay in its cookie until you clear it. Your account copy stays until you ask us to delete it.
     </p>
     <button type="button" id="account-signout"
-            class="inline-flex items-center gap-2 bg-bhagya-night hover:bg-bhagya-night text-bhagya-cream text-[17px] font-medium px-4 py-2 rounded transition-colors">
+            class="inline-flex items-center gap-2 bg-bhagya-night hover:bg-bhagya-night text-bhagya-cream text-[17px] font-medium min-h-[48px] px-5 py-2 rounded transition-colors">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
       </svg>
@@ -86,7 +86,7 @@
 
   {# Delete account (#1105) — POST, typed confirmation, no JS. English-only like the rest of this page. #}
   <section class="border-t border-bhagya-line pt-6">
-    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">Delete my account</h2>
+    <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-2">Delete my account</h2>
     <p class="text-[17px] text-bhagya-muted mb-4">
       This removes your account record, saved charts, saved readings and newsletter subscription, and signs you out. Our 30-day activity log may still hold entries that include your email address; see the Privacy page. This cannot be undone.
     </p>
@@ -94,10 +94,10 @@
       <label class="block text-[17px] text-bhagya-ink">
         Type DELETE to confirm
         <input type="text" name="confirm" required autocomplete="off" placeholder="type DELETE"
-               class="mt-1 w-full border border-bhagya-border rounded px-3 py-2 text-[17px] focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+               class="mt-1 w-full min-h-[48px] border border-bhagya-border rounded px-3 py-2 text-[17px] focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </label>
       <button type="submit"
-              class="inline-flex items-center gap-2 bg-bhagya-night hover:bg-bhagya-night text-bhagya-cream text-[17px] font-medium px-4 py-2 rounded transition-colors">
+              class="inline-flex items-center gap-2 bg-bhagya-night hover:bg-bhagya-night text-bhagya-cream text-[17px] font-medium min-h-[48px] px-5 py-2 rounded transition-colors">
         Delete my account
       </button>
     </form>
