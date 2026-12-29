@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T02:23:25Z",
+ "generated_at": "2026-12-29T04:03:52Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-29",
@@ -129,14 +129,9 @@
    "issue": 2320,
    "title": "QA follow-up: minor items from PR #2319",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2343,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 52412934811,
@@ -1069,6 +1064,7 @@
   1834,
   1922,
   1979,
-  2074
+  2074,
+  2345
  ]
 }

@@ -3,31 +3,31 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-28",
-    "2026-12-25"
+    "2026-11-29",
+    "2026-12-26"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 470,
-  "total_events": 6154,
-  "query_share_pct": 7.6,
-  "rows_events": 470,
+  "events_with_query": 497,
+  "total_events": 6490,
+  "query_share_pct": 7.7,
+  "rows_events": 497,
   "coverage_pct": 100,
-  "row_count": 153,
+  "row_count": 163,
   "truncated": false,
   "other_row_data_loss": false,
-  "shape_count": 25,
-  "headline": "470 of 6154 events (7.6%) carry a query string in page_location; watched params city=31, email=1, token=0, q=135",
+  "shape_count": 27,
+  "headline": "497 of 6490 events (7.7%) carry a query string in page_location; watched params city=31, email=1, token=0, q=145",
   "watch": {
     "q": {
-      "events": 135,
+      "events": 145,
       "shapes": 1,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 135
+          "events": 145
         }
       ]
     },
@@ -69,17 +69,17 @@
   "by_param": [
     {
       "param": "c",
-      "events": 307,
+      "events": 328,
       "shapes": 2
     },
     {
       "param": "q",
-      "events": 135,
+      "events": 145,
       "shapes": 1
     },
     {
       "param": "needs_chart",
-      "events": 39,
+      "events": 37,
       "shapes": 1
     },
     {
@@ -108,12 +108,12 @@
       "shapes": 3
     },
     {
-      "param": "googsrc",
-      "events": 20,
-      "shapes": 5
+      "param": "hl",
+      "events": 23,
+      "shapes": 6
     },
     {
-      "param": "hl",
+      "param": "googsrc",
       "events": 20,
       "shapes": 5
     },
@@ -131,6 +131,11 @@
       "param": "flow_extra",
       "events": 9,
       "shapes": 2
+    },
+    {
+      "param": "lang",
+      "events": 7,
+      "shapes": 3
     },
     {
       "param": "fbclid",
@@ -151,11 +156,6 @@
       "param": "_x_tr_tl",
       "events": 3,
       "shapes": 1
-    },
-    {
-      "param": "lang",
-      "events": 2,
-      "shapes": 2
     },
     {
       "param": "rashi",
@@ -184,13 +184,6 @@
     }
   ],
   "by_day": [
-    {
-      "date": "2026-11-28",
-      "q": 4,
-      "city": 0,
-      "email": 0,
-      "token": 0
-    },
     {
       "date": "2026-11-29",
       "q": 0,
@@ -379,6 +372,13 @@
       "city": 0,
       "email": 0,
       "token": 0
+    },
+    {
+      "date": "2026-12-26",
+      "q": 14,
+      "city": 0,
+      "email": 0,
+      "token": 0
     }
   ],
   "by_day_complete": true,
@@ -387,7 +387,7 @@
     "q": [
       {
         "event": "page_view",
-        "events": 135
+        "events": 145
       }
     ],
     "city": [
@@ -415,7 +415,7 @@
       "params": [
         "c"
       ],
-      "events": 172,
+      "events": 183,
       "locations": 8
     },
     {
@@ -424,15 +424,15 @@
         "c",
         "q"
       ],
-      "events": 135,
-      "locations": 101
+      "events": 145,
+      "locations": 108
     },
     {
       "path": "/",
       "params": [
         "needs_chart"
       ],
-      "events": 39,
+      "events": 37,
       "locations": 4
     },
     {
@@ -497,6 +497,14 @@
         "fbclid"
       ],
       "events": 6,
+      "locations": 2
+    },
+    {
+      "path": "/",
+      "params": [
+        "lang"
+      ],
+      "events": 5,
       "locations": 2
     },
     {
@@ -577,6 +585,14 @@
       "path": "/learn/sade-sati",
       "params": [
         "googsrc"
+      ],
+      "events": 3,
+      "locations": 1
+    },
+    {
+      "path": "/learn/saturn-in-10th-house-career",
+      "params": [
+        "hl"
       ],
       "events": 3,
       "locations": 1

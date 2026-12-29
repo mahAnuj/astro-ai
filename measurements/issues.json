@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-29T02:22:53Z",
+  "generated_at": "2026-12-29T04:03:18Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 126,
   "with_ask": 30,
   "by_area": {
-    "UNCLASSIFIED": 46,
+    "UNCLASSIFIED": 45,
     "INFRA": 11,
     "REDESIGN": 10,
-    "SEO": 8,
+    "SEO": 9,
     "OPS": 8,
     "FEATURE": 7,
     "TOKENS": 5,
@@ -31,21 +31,36 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "untyped": 35,
-    "bug": 31,
+    "untyped": 36,
+    "bug": 30,
     "enhancement": 26,
     "chore": 21,
     "correctness": 8,
     "design": 5
   },
   "by_priority": {
-    "unset": 70,
+    "unset": 71,
     "high": 24,
     "medium": 17,
-    "low": 15
+    "low": 14
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 2345,
+      "title": "seo: /hi/rashifal has no Latin-script name in its title or description, and 91% of its search impressions (6,827 of 7,537) are Latin-script queries at position 19-28",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2026-12-29T02:49:19Z",
+      "updated": "2026-12-29T02:49:24Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2335,
       "title": "agents: give the planner a searchable list of past decisions (two-week trial, refs #1256)",
@@ -114,26 +129,6 @@
       ],
       "created": "2026-12-28T07:03:24Z",
       "updated": "2026-12-28T07:03:24Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2320,
-      "title": "QA follow-up: minor items from PR #2319",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2026-12-28T06:55:54Z",
-      "updated": "2026-12-29T02:22:16Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -289,7 +284,7 @@
         "qa:independent"
       ],
       "created": "2026-12-26T01:24:47Z",
-      "updated": "2026-12-27T03:17:30Z",
+      "updated": "2026-12-29T03:59:55Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -519,7 +514,7 @@
         "growth"
       ],
       "created": "2026-12-16T09:55:43Z",
-      "updated": "2026-12-16T23:07:59Z",
+      "updated": "2026-12-29T02:53:18Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2169,7 +2164,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-29T02:22:53Z",
+    "generated_at": "2026-12-29T04:03:18Z",
     "window_days": 28,
     "open_now": 126,
     "merged_open_hours": 24,
@@ -2555,12 +2550,16 @@
       },
       {
         "date": "2026-12-29",
-        "opened": 0,
-        "closed": 0,
+        "opened": 1,
+        "closed": 1,
         "net": 0,
         "open_end": 126,
-        "opened_by": {},
-        "closed_by": {}
+        "opened_by": {
+          "loop": 1
+        },
+        "closed_by": {
+          "close-on-evidence": 1
+        }
       }
     ],
     "merged_open": [],
@@ -3706,6 +3705,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2320,
+        "closed_at": "2026-12-29T02:48:45Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 2324,
         "closed_at": "2026-12-28T09:07:48Z",
         "closer": "close-on-evidence"
@@ -3721,12 +3725,12 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 120,
+          "merged": 121,
           "median_h": 0.8,
           "p90_h": 2.4,
           "max_h": 23.2,
@@ -3849,7 +3853,7 @@
           ]
         },
         "28d": {
-          "merged": 274,
+          "merged": 275,
           "median_h": 0.8,
           "p90_h": 3.8,
           "max_h": 160.3,
@@ -4128,7 +4132,7 @@
         },
         {
           "date": "2026-12-29",
-          "merged": 1,
+          "merged": 2,
           "median_h": 0.3,
           "max_h": 0.3
         }
@@ -4137,13 +4141,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 202.9,
+          "age_h": 204.6,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "202.9h waiting for gates to start",
+            "reason": "204.6h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 202.9
+              "no_gates": 204.6
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4152,29 +4156,22 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 138.7,
+          "age_h": 140.3,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 122.7,
+          "age_h": 124.3,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 85.3,
+          "age_h": 87.0,
           "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2343,
-          "title": "Leave check: a zero in the export ends with its own warning and exit 2 (#2320)",
-          "age_h": 0.0,
-          "waiting_on": "merge",
           "why": null
         }
       ]
