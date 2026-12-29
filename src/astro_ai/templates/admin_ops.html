@@ -2058,6 +2058,95 @@ body{font-variant-numeric:tabular-nums}
   </section>
 {% endif %}
 
+{% if tab == 'analytics' and a_sub == 'cost' and analytics.cost %}
+  {# ── Claude plan quota and App LLM usage (#1133 slice 7b), both pre-computed by ops_analytics:
+     the template types no number and does no arithmetic. The quota headline is `ops.claude`,
+     the Overview strip's own view; the readings are the file's newest rows. A figure the file
+     does not report prints in words, never 0. LLM usage is the committed roll-up
+     measurements/llm-usage.json, a different source from Monitoring's live Token budget panel;
+     nothing is summed across them. Every string from a file is autoescaped, none is `|safe`,
+     and nothing here says any agent caused a figure. #}
+  {% set CQ = analytics.cost.quota %}
+  <section class="panel ax" id="claude-quota" aria-labelledby="cq-h">
+    <h2 id="cq-h">Claude plan quota <span class="lbl">{{ CQ.age_text }}</span></h2>
+    <div class="body">
+    {% if CQ.state == 'ok' %}
+      <ul class="ax-counts" aria-label="Weekly and five-hour quota">
+        <li><b>{{ CQ.used_text }}</b> weekly used</li>
+        <li><b>{{ CQ.left_text }}</b> weekly left</li>
+        <li><b>{{ CQ.five_text }}</b> five-hour used</li>
+        <li><b>{{ CQ.peak_text }}</b> weekly peak</li>
+      </ul>
+      <p class="ax-meta">Weekly window resets {{ CQ.resets_text }}. Latest status: <b>{{ CQ.status }}</b>. {{ CQ.rejected_text }}.</p>
+      <p class="ax-meta" role="status">{{ CQ.alert_text }}</p>
+      <p class="ax-meta">Source: {{ CQ.source }}; the headline is the same reading as the Overview strip.</p>
+      {% if CQ.readings %}
+      <div class="tscroll" role="region" aria-label="Quota readings, newest first" style="margin-top:14px"><table class="ax-t">
+        <thead><tr><th scope="col">When</th><th scope="col">Workflow</th><th scope="col">Five-hour</th><th scope="col">Weekly</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+        {% for r in CQ.readings %}
+          <tr>
+            <td class="ax-d">{{ r.at_ist }}</td>
+            <td class="ax-h">{{ r.workflow }}</td>
+            <td>{{ r.five_text }}</td>
+            <td>{{ r.seven_text }}</td>
+            <td class="ax-v">{{ r.status }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      {% if CQ.readings_more %}<p class="ax-more">{{ CQ.readings_more }} more not shown, newest listed.</p>{% endif %}
+      {% endif %}
+      {% if CQ.readings_note %}<p class="ax-meta">{{ CQ.readings_note }}</p>{% endif %}
+    {% else %}
+      <p class="ax-meta" role="status"><b>Claude plan quota unavailable.</b> {{ CQ.reason }}.</p>
+    {% endif %}
+    </div>
+  </section>
+
+  {% set LU = analytics.cost.llm %}
+  <section class="panel ax" id="app-llm-usage" aria-labelledby="lu-h">
+    <h2 id="lu-h">App LLM usage <span class="lbl">{{ LU.window_text }}</span>
+      <span class="age" title="from {{ LU.source }}">as of {{ LU.as_of }}</span></h2>
+    <div class="body">
+    {% if LU.state == 'ok' %}
+      <ul class="ax-counts" aria-label="App LLM usage">
+        <li><b>{{ LU.calls_text }}</b> calls</li>
+        <li><b>{{ LU.hits_text }}</b> cache hits</li>
+        <li><b>{{ LU.hit_rate_text }}</b> hit rate</li>
+        <li><b>{{ LU.fallbacks_text }}</b> provider fallbacks</li>
+      </ul>
+      <p class="ax-meta">Input tokens: <b>{{ LU.tokens_in_text }}</b>. Output tokens: <b>{{ LU.tokens_out_text }}</b>. {{ LU.tokens_note }}</p>
+      {% if LU.reasons %}
+      <p class="ax-meta">Fallback reasons:
+        {% for r in LU.reasons %}{{ r.reason }} ({{ r.n }}){% if not loop.last %}, {% endif %}{% endfor %}{% if LU.reasons_more %}, {{ LU.reasons_more }} more not shown{% endif %}.</p>
+      {% endif %}
+      <p class="ax-meta">{{ LU.errors_text }}.</p>
+      {% if LU.routes %}
+      <div class="tscroll" role="region" aria-label="LLM calls by route" style="margin-top:14px"><table class="ax-t">
+        <thead><tr><th scope="col">Route</th><th scope="col">Calls</th><th scope="col">Cache hits</th><th scope="col">Tokens per call</th></tr></thead>
+        <tbody>
+        {% for r in LU.routes %}
+          <tr>
+            <td class="ax-h">{{ r.route }}</td>
+            <td>{{ r.calls }}</td>
+            <td>{{ r.hit_text }}</td>
+            <td>{{ r.tpc_text }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      {% if LU.routes_more %}<p class="ax-more">{{ LU.routes_more }} more routes not shown.</p>{% endif %}
+      {% endif %}
+      <p class="ax-cap">Source: {{ LU.source }}. {{ LU.caption }}</p>
+    {% else %}
+      <p class="ax-meta" role="status"><b>App LLM usage unavailable.</b> {{ LU.reason }}.</p>
+      <p class="ax-cap">{{ LU.caption }}</p>
+    {% endif %}
+    </div>
+  </section>
+{% endif %}
+
 {% if tab == 'monitoring' %}
   {# ── How noisy the loop's own comments are. measurements/outbox.json
      (scripts/collect_outbox.py, #1188). Computed from EVERY comment by the loop's

@@ -106,17 +106,17 @@
   <article class="learn-text px-4 sm:px-6 py-8 sm:py-12
                   article-prose speakable-body
                   text-[18px] leading-[1.7] text-bhagya-ink">
-    {{ _body if _own_words else beside(_body, article.slug ~ ' ' ~ article.title) }}
+    {{ _body if _own_words else beside(_body, article.slug ~ ' ' ~ article.title, lang) }}
   </article>
 
   {% block article_extras scoped %}
   {% set _words = words_in(_body, article.slug) if _own_words and not article.path else [] %}
   {% if _words %}
   <section class="learn-col px-4 sm:px-6 pb-10" aria-labelledby="page-words">
-    <h2 id="page-words" class="font-title text-[28px] leading-tight text-bhagya-ink mb-4">Words on this page</h2>
+    <h2 id="page-words" class="font-title text-[28px] leading-tight text-bhagya-ink mb-4">{% if lang == 'hi' %}इस पृष्ठ के शब्द{% else %}Words on this page{% endif %}</h2>
     <dl class="border-l-[5px] border-double border-bhagya-indigo pl-4 space-y-3 text-[17px] leading-relaxed">
       {% for w in _words %}
-      <div><dt class="inline font-semibold text-bhagya-ink">{{ w.word }} <span lang="hi" class="font-normal text-bhagya-muted">{{ w.hi }}</span>:</dt> <dd class="inline text-bhagya-muted">{{ w.en }}</dd></div>
+      <div><dt class="inline font-semibold text-bhagya-ink">{{ w.word }} <span lang="hi" class="font-normal text-bhagya-muted">{{ w.hi }}</span>:</dt> <dd class="inline text-bhagya-muted"{% if lang == 'hi' %} lang="hi"{% endif %}>{{ w.meaning_hi if lang == 'hi' else w.en }}</dd></div>
       {% endfor %}
     </dl>
   </section>
