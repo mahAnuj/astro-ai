@@ -64,7 +64,7 @@ def test_llm_failure_still_renders_the_computed_chart(client, saved_chart, monke
     assert "Mrigashira" in r.text, "the Moon nakshatra, computed without the LLM, is missing"
     assert "data-reading-unavailable" in r.text, "no notice where the reading would sit"
     assert "High demand right now" not in r.text, "still rendering the error page"
-    assert r.text.count("border-left: 3px solid #E4913C") == 1, (
+    assert r.text.count("border-left: 3px solid #F6BE2C") == 1, (
         "exactly one left-ruled card (the notice) is expected, no reading chapters"
     )
 

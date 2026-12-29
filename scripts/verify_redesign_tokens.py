@@ -135,8 +135,7 @@ LEGACY: dict[str, str] = {
     # current one are states of a single widget, and minting two bhagya tokens
     # for one strip would put them on a table that every other screen has to
     # read past. Declared in base.html's .dasha-seg--* rules and nowhere else.
-    "#e6dac6": "spent Mahadasha segment fill (also the matching ring's track)",
-    "#fbebd6": "current Mahadasha segment fill",
+    "#fff3cf": "current Mahadasha segment fill (light turmeric)",
     # Semantic status colours in the panchang strip. Not brand colours.
     "#b91c1c": "Rahu Kaal warning",
     "#15803d": "Abhijit Muhurta positive",

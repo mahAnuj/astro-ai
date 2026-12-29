@@ -29,54 +29,50 @@
    defect than the one this bar fixes.
 
    HINDI. Each tab carries its Hindi label too, and on a Hindi page the
-   Rashifal tab opens the Hindi daily page: it is the one tab whose page is
+   Today tab opens the Hindi daily page: it is the one tab whose page is
    published at a /hi address (hindi_pages.py). The active tab is read from
    the path WITHOUT /hi, or no tab would be current on the Hindi pages.
 
-   `aria-current="page"` rather than colour alone: the active tab is saffron,
-   and colour must never be the only signal (WCAG 1.4.1). #}
+   `aria-current="page"` rather than colour alone: the active tab is indigo
+   under a turmeric bar and heavier, and colour must never be the only signal
+   (WCAG 1.4.1).
+
+   FIVE JOBS, IN THE READER'S WORDS (redesign, 2026-12-29): the same five as
+   the header. Panchang lost its own tab and sits under Today: the Today tab is
+   marked on the panchang pages, but `aria-current` stays off there because the
+   tab opens another page. #}
 {% set _path = strip_hi_prefix(request.url.path) %}
-<nav id="mobile-tab-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-bhagya-night/[.96] backdrop-blur
-            border-t border-bhagya-gold/25 grid grid-cols-5 pb-5 no-print"
+<nav id="mobile-tab-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-bhagya-cream
+            border-t border-bhagya-line grid grid-cols-5 pb-5 no-print"
      aria-label="{% if lang == 'hi' %}मुख्य पृष्ठों की पट्टी{% else %}Quick navigation{% endif %}">
-  {# Glyphs are text-presentation characters, deliberately.
-
-     The Aries glyph carries U+FE0E: U+2648-2653 are dual-presentation and a
-     browser may otherwise paint them as colour emoji, which is the handoff's
-     non-negotiable #2.
-
-     The Ask tab used U+2753 BLACK QUESTION MARK ORNAMENT. That one is
-     emoji-presentation by default and Unicode defines NO text variation
-     sequence for it, so unlike the zodiac glyphs a selector cannot pull it
-     back — it rendered as a full-colour emoji on iOS and Android and put
-     Apple's red on a night bar. The fullwidth question mark (U+FF1F) was the
-     first replacement and is no good either: without a CJK fallback font it
-     renders as an empty box. The tab is now plain ASCII ? (U+003F), an
-     ordinary text character that takes the page font and the tab's own
-     colour (#1530).
+  {# Icons are drawn here as lines, never as text characters: a zodiac sign or
+     a question mark is painted by whatever font the phone has, and two earlier
+     glyphs came out as a colour emoji and as an empty box (#1530).
 
      A Jinja comment cannot sit INSIDE the list literal below — `{#` mid-
      expression is a TemplateSyntaxError, and it took down every page on the
      site for one test run. Keep notes out here. #}
   {% set _tabs = [
-    ('/kundli',   'Kundli',   'ॐ'),
-    ('/rashifal', 'Rashifal', '♈︎'),
-    ('/panchang', 'Panchang', '☽'),
-    ('/matching', 'Match',    '⚚'),
-    ('/ask',      'Ask',      '?'),
+    ('/rashifal', 'Today',    'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.5 4.5L6 6M18 18l1.5 1.5M4.5 19.5L6 18M18 6l1.5-1.5'),
+    ('/kundli',   'My chart', 'M3 3h18v18H3zM3 3l18 18M21 3L3 21M12 3l9 9-9 9-9-9z'),
+    ('/matching', 'Marriage', 'M14.5 12a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M20.5 12a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'),
+    ('/ask',      'Ask',      'M4 4h16v12H10l-5 4.5V16H4zM8 10h8'),
+    ('/learn/',   'Learn',    'M12 6c-2-2-5-2.5-9-2v14c4-.5 7 0 9 2 2-2 5-2.5 9-2V4c-4-.5-7 0-9 2zM12 6v14'),
   ] %}
-  {% set _hindi = {'/kundli': 'कुंडली', '/rashifal': 'राशिफल', '/panchang': 'पंचांग', '/matching': 'मिलान', '/ask': 'पूछें'} %}
-  {% for href, label, glyph in _tabs %}
-  {% set _on = _path == href or _path.startswith(href ~ '/') %}
+  {% set _hindi = {'/rashifal': 'आज', '/kundli': 'मेरी कुंडली', '/matching': 'विवाह', '/ask': 'पूछें', '/learn/': 'सीखें'} %}
+  {% for href, label, icon in _tabs %}
+  {% set _base = href.rstrip('/') %}
+  {% set _on = _path == _base or _path.startswith(_base ~ '/') %}
+  {% set _in_group = _on or (href == '/rashifal' and (_path == '/panchang' or _path.startswith('/panchang/'))) %}
   {# #1177: no saved chart -> /ask would 303 to /?needs_chart=ask; link there
      directly. `_on` above is computed from the DIRECT href, never this one. #}
   <a href="{{ '/?needs_chart=ask' if (href == '/ask' and not has_chart(request)) else ((lang == 'hi' and hindi_url(href)) or href) }}"
-     class="flex flex-col items-center justify-center gap-1 min-h-[44px] py-2
-            {% if _on %}text-bhagya-saffron{% else %}text-bhagya-cream/[.62] hover:text-bhagya-saffron{% endif %}
-            transition-colors"
+     class="flex flex-col items-center justify-center gap-1 min-h-[44px] py-2 whitespace-nowrap
+            {% if _in_group %}tab--on text-bhagya-sindoor font-semibold{% else %}text-bhagya-muted hover:text-bhagya-sindoor{% endif %}"
      {% if _on %}aria-current="page"{% endif %}>
-    <span class="text-[19px] leading-none" aria-hidden="true">{{ glyph }}</span>
-    <span class="text-xs font-semibold tracking-[0.06em]">{{ _hindi[href] if lang == 'hi' else label }}</span>
+    <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ icon }}"/></svg>
+    <span class="text-[13px] leading-tight">{{ _hindi[href] if lang == 'hi' else label }}</span>
   </a>
   {% endfor %}
 </nav>

@@ -62,7 +62,7 @@
         {% else %}{{ t(lang, 'ask_cta_body_saved') }}{% endif %}
       </p>
       <a href="{% if has_saved_chart %}/ask{% if _ctx %}?ctx={{ _ctx }}{% endif %}{% else %}/{% endif %}"
-         class="inline-flex items-center gap-1.5 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night text-sm font-semibold px-4 py-2 rounded transition-colors">
+         class="inline-flex items-center gap-1.5 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-semibold px-4 py-2 rounded transition-colors">
         {{ t(lang, 'ask_cta_button_saved') if has_saved_chart else t(lang, 'ask_cta_button_no_chart') }}
       </a>
     </div>

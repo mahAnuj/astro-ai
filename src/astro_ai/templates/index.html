@@ -77,8 +77,8 @@
    AND to scripts/verify_redesign_tokens.py's hex check, so a colour written
    there drifts from the palette with nothing to catch it. As utilities they
    are greppable, they live in app.css like everything else, and the rgba()
-   channels below are exactly the token values (228,145,60 = saffron #E4913C,
-   250,246,239 = cream #FAF6EF).
+   channels below are exactly the token values (228,145,60 = saffron #F6BE2C,
+   250,246,239 = cream #FFFFFF).
 
    `isolate` + `-z-10` is the reason these paint above the section's own night
    background but below the content: CSS paints an element's background first,
@@ -88,10 +88,10 @@
   <div aria-hidden="true"
        class="pointer-events-none absolute -z-10 -top-40 sm:-top-56 -right-32 lg:right-28
               w-[720px] h-[720px] rounded-full animate-glow
-              bg-[radial-gradient(circle,rgba(228,145,60,0.22)_0%,rgba(228,145,60,0)_62%)]"></div>
+              bg-[radial-gradient(circle,rgba(246,190,44,0.22)_0%,rgba(246,190,44,0)_62%)]"></div>
   <div aria-hidden="true"
        class="pointer-events-none absolute inset-0 -z-10 opacity-50
-              bg-[radial-gradient(rgba(250,246,239,0.14)_1px,transparent_1px)]
+              bg-[radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)]
               [background-size:44px_44px]"></div>
 
   {% if campaign_2027 %}{% include "_campaign_rashifal_2027_line.html" %}{% endif %}
@@ -167,7 +167,7 @@
             {% endif %}
           </div>
           <div class="flex flex-wrap gap-2 mt-3">
-            <a href="/today" class="flex-1 text-center px-3 py-1.5 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night text-sm font-semibold rounded-lg">
+            <a href="/today" class="flex-1 text-center px-3 py-1.5 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-semibold rounded-lg">
               {% if lang == 'hi' %}आज का राशिफल{% else %}Today's Horoscope{% endif %} &rarr;
             </a>
             <a href="/kundli" class="flex-1 text-center px-3 py-1.5 border border-bhagya-border text-bhagya-sindoor hover:bg-bhagya-cream-2 text-sm font-semibold rounded-lg">
@@ -221,7 +221,7 @@
             <input type="text" name="birth_place" maxlength="120" required placeholder="{% if lang == 'hi' %}जन्म स्थान (शहर, देश){% else %}Birth place (city, country){% endif %}"
                    class="w-full px-3 py-2 border border-bhagya-border rounded-lg text-sm focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
             <button type="submit"
-                    class="w-full py-2.5 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night text-sm font-semibold rounded-lg">
+                    class="w-full py-2.5 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-semibold rounded-lg">
               {% if lang == 'hi' %}यह कुंडली बनाएँ{% else %}Get this Kundli{% endif %} &rarr;
             </button>
           </form>
@@ -292,7 +292,7 @@
            nav. Saffron is the HOVER state instead, which keeps the accent in
            play without two saffron blocks fighting above the fold. #}
         <button type="submit"
-                class="mt-4 sm:mt-6 w-full py-3 bg-bhagya-night hover:bg-bhagya-saffron text-bhagya-cream hover:text-bhagya-night font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:text-bhagya-cream disabled:cursor-wait">
+                class="mt-4 sm:mt-6 w-full py-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:text-bhagya-cream disabled:cursor-wait">
           <span class="htmx-default">{% if lang == 'hi' %}मेरी मुफ्त कुंडली तुरंत बनाएँ{% else %}Get my free Kundli instantly{% endif %} &rarr;</span>
           <span class="htmx-indicator">
             <svg aria-hidden="true" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -494,8 +494,8 @@
         <div class="border border-bhagya-gold/[.5] p-3.5">
           {# #239 left the hexes below on the old purple ramp deliberately, to move
              with the screen that owns this file. #242 is that screen, so they moved:
-             strokes and house numerals to gold #C8A44D, the three planet glyphs to
-             saffron #E4913C, the plate to night #140F1C. All three are on night, where
+             strokes and house numerals to gold #E2C078, the three planet glyphs to
+             saffron #F6BE2C, the plate to night #0E1440. All three are on night, where
              gold is 7.96:1 and saffron 7.55:1 — gold on a CREAM surface is 2.20:1 and
              is forbidden, so do not lift this block onto a light panel unrecoloured.
 
@@ -505,42 +505,42 @@
              fails if one stops matching a bhagya token in tailwind.config.js. #}
           <svg viewBox="0 0 400 400" class="w-full block" xmlns="http://www.w3.org/2000/svg" aria-label="{% if lang == 'hi' %}जन्म कुंडली का नमूना{% else %}Sample Janma Kundali preview{% endif %}">
             {# Outer border #}
-            <rect x="2" y="2" width="396" height="396" fill="#140F1C" stroke="#C8A44D" stroke-width="2"
+            <rect x="2" y="2" width="396" height="396" fill="#0E1440" stroke="#E2C078" stroke-width="2"
                   class="chart-draw" style="--dash: 1584; animation-delay: 200ms"/>
             {# Diamond outline — 4 sides #}
-            <line x1="200" y1="2"   x2="398" y2="200" stroke="#C8A44D" stroke-width="2"
+            <line x1="200" y1="2"   x2="398" y2="200" stroke="#E2C078" stroke-width="2"
                   class="chart-draw" style="--dash: 280; animation-delay: 400ms"/>
-            <line x1="398" y1="200" x2="200" y2="398" stroke="#C8A44D" stroke-width="2"
+            <line x1="398" y1="200" x2="200" y2="398" stroke="#E2C078" stroke-width="2"
                   class="chart-draw" style="--dash: 280; animation-delay: 520ms"/>
-            <line x1="200" y1="398" x2="2"   y2="200" stroke="#C8A44D" stroke-width="2"
+            <line x1="200" y1="398" x2="2"   y2="200" stroke="#E2C078" stroke-width="2"
                   class="chart-draw" style="--dash: 280; animation-delay: 640ms"/>
-            <line x1="2"   y1="200" x2="200" y2="2"   stroke="#C8A44D" stroke-width="2"
+            <line x1="2"   y1="200" x2="200" y2="2"   stroke="#E2C078" stroke-width="2"
                   class="chart-draw" style="--dash: 280; animation-delay: 760ms"/>
             {# Two diagonals #}
-            <line x1="2"   y1="2"   x2="398" y2="398" stroke="#C8A44D" stroke-width="2"
+            <line x1="2"   y1="2"   x2="398" y2="398" stroke="#E2C078" stroke-width="2"
                   class="chart-draw" style="--dash: 560; animation-delay: 920ms"/>
-            <line x1="398" y1="2"   x2="2"   y2="398" stroke="#C8A44D" stroke-width="2"
+            <line x1="398" y1="2"   x2="2"   y2="398" stroke="#E2C078" stroke-width="2"
                   class="chart-draw" style="--dash: 560; animation-delay: 1050ms"/>
             {# Sample house numbers 1-12 in North-Indian arrangement.
                These are STATIC placeholders — real chart uses per-user
                computed positions. Numbers fade in after strokes complete. #}
             <g class="chart-labels">
-              <text x="200" y="88"  text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">1</text>
-              <text x="110" y="80"  text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">2</text>
-              <text x="80"  y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">3</text>
-              <text x="112" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">4</text>
-              <text x="80"  y="295" text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">5</text>
-              <text x="110" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">6</text>
-              <text x="200" y="320" text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">7</text>
-              <text x="290" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">8</text>
-              <text x="320" y="295" text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">9</text>
-              <text x="288" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">10</text>
-              <text x="320" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">11</text>
-              <text x="290" y="80"  text-anchor="middle" font-size="15" font-weight="700" fill="#C8A44D">12</text>
+              <text x="200" y="88"  text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">1</text>
+              <text x="110" y="80"  text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">2</text>
+              <text x="80"  y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">3</text>
+              <text x="112" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">4</text>
+              <text x="80"  y="295" text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">5</text>
+              <text x="110" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">6</text>
+              <text x="200" y="320" text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">7</text>
+              <text x="290" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">8</text>
+              <text x="320" y="295" text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">9</text>
+              <text x="288" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">10</text>
+              <text x="320" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">11</text>
+              <text x="290" y="80"  text-anchor="middle" font-size="15" font-weight="700" fill="#E2C078">12</text>
               {# One sample planet glyph to hint at what a real chart shows #}
-              <text x="200" y="115" text-anchor="middle" font-size="13" font-weight="600" fill="#E4913C">La</text>
-              <text x="112" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="#E4913C">Mo</text>
-              <text x="288" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="#E4913C">Su</text>
+              <text x="200" y="115" text-anchor="middle" font-size="13" font-weight="600" fill="#F6BE2C">La</text>
+              <text x="112" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="#F6BE2C">Mo</text>
+              <text x="288" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="#F6BE2C">Su</text>
             </g>
           </svg>
         </div>
@@ -664,7 +664,7 @@
 <section class="relative isolate overflow-hidden bg-bhagya-night">
   <div aria-hidden="true"
        class="pointer-events-none absolute -z-10 -bottom-72 -left-32 w-[640px] h-[640px] rounded-full
-              bg-[radial-gradient(circle,rgba(158,43,37,0.3)_0%,rgba(158,43,37,0)_65%)]"></div>
+              bg-[radial-gradient(circle,rgba(42,59,176,0.3)_0%,rgba(42,59,176,0)_65%)]"></div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
     <div class="sm:flex sm:items-end sm:justify-between sm:gap-10 mb-8 sm:mb-9">
@@ -874,12 +874,9 @@
       <div class="flex items-center gap-2.5 mb-2">
         <svg viewBox="0 0 100 100" class="w-7 h-7 flex-none text-bhagya-sindoor" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="6">
-            <polygon points="50,5 95,50 50,95 5,50"/>
-            <line x1="50" y1="5" x2="50" y2="95"/>
-            <line x1="5" y1="50" x2="95" y2="50"/>
-            <polygon points="72.5,27.5 72.5,72.5 27.5,72.5 27.5,27.5"/>
+            <path d="M7 7H93V93H7zM7 7L93 93M93 7L7 93M50 7L93 50 50 93 7 50z"/>
           </g>
-          <circle cx="50" cy="50" r="7" fill="#E4913C"/>
+          <circle cx="50" cy="50" r="12" fill="#F6BE2C"/>
         </svg>
         <h2 class="font-marcellus text-2xl sm:text-[34px] leading-tight text-bhagya-ink">{% if lang == 'hi' %}आज का राशिफल, हर सुबह{% else %}Today&rsquo;s Rashifal, every morning{% endif %}</h2>
       </div>

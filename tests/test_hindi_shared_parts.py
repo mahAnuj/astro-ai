@@ -79,7 +79,7 @@ def test_the_footer_and_the_bottom_bar_are_in_hindi_on_every_hindi_page(client, 
     assert _english(_footer(page)) == [] and _english(_bar(page)) == []
     assert "Quick navigation" not in page
     assert [re.sub(r"<[^>]+>|\s", "", a) for a in re.findall(r"<a .*?</a>", _bar(page), re.S)] == [
-        "ॐकुंडली", "♈︎राशिफल", "☽पंचांग", "⚚मिलान", "?पूछें"]
+        "आज", "मेरीकुंडली", "विवाह", "पूछें", "सीखें"]
 
 
 @pytest.mark.parametrize("path,daily", [("/?lang=hi", "/hi/rashifal"), ("/hi/rashifal/2027", "/hi/rashifal"), ("/", "/rashifal")])

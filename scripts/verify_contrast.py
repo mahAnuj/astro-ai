@@ -130,6 +130,11 @@ DECLARED_PAIRS: tuple[tuple[str, tuple[str, ...], str], ...] = (
     ("text-bhagya-sindoor",  ("bg-white",), "glyphs and eyebrows on white cells"),
     ("placeholder-bhagya-placeholder", ("bg-white",), "form placeholders"),
 
+    # The buttons (2026-12-29): indigo on a light page, turmeric on night.
+    ("text-bhagya-cream", ("bg-bhagya-sindoor",), "main button on a light page"),
+    ("text-bhagya-night", ("bg-bhagya-saffron",), "main button on night"),
+    ("text-bhagya-ink",   ("bg-bhagya-saffron",), "ink on a turmeric fill"),
+
     # ALPHA ON NIGHT. `/[.NN]` is not a separate colour — it is bhagya-cream
     # composited over whatever it sits on, and the composite is what a reader
     # sees. Measured over night: .48 -> 4.71:1 (the handoff's own .45 is 4.29:1
@@ -244,7 +249,7 @@ def utilities_used(prefix: str) -> dict[str, list[str]]:
         # utilities while documenting them, and counting a comment as a usage
         # would point the failure message at the wrong file.
         text = re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
-        for util in set(re.findall(rf"\b({prefix}-[a-z]+-\d{{2,3}})\b", text)):
+        for util in set(re.findall(rf"\b({prefix}-(?:[a-z]+-\d{{2,3}}|bhagya-[a-z]+(?:-[a-z0-9]+)*))(?![\w/-])", text)):
             found.setdefault(util, []).append(str(path.relative_to(REPO_ROOT)))
     return found
 

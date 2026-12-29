@@ -1,67 +1,37 @@
-"""#1530 -- the mobile tab bar's Ask glyph is ASCII `?`, not a fullwidth form.
+"""#1530 -- the mobile tab bar's icons are drawn lines, never text characters.
 
-U+2753 (the original) paints as a colour emoji; U+FF1F (its first replacement)
-renders as an empty box on a device with no CJK fallback font. Plain U+003F is
-in every font. The tab is found by its LABEL text, never its href: with no
-saved chart the href is `/?needs_chart=ask` (#1177). Nothing here calls a model.
+U+2753 (the Ask tab's first icon) paints as a colour emoji; U+FF1F (its first
+replacement) renders as an empty box on a device with no CJK fallback font. A
+plain `?` fixed that one tab. Since the redesign (2026-12-29) every tab carries
+an inline SVG, so no icon depends on the phone's fonts at all. Tabs are found by
+their LABEL text, never their href: with no saved chart the Ask href is
+`/?needs_chart=ask` (#1177). Nothing here calls a model.
 """
 from __future__ import annotations
 
-from html.parser import HTMLParser
+import re
 
 FULLWIDTH_QUESTION = chr(0xFF1F)
 
 
-class _TabGlyphs(HTMLParser):
-    """Maps tab label -> its first aria-hidden span's text, inside the quick nav."""
-
-    def __init__(self):
-        super().__init__()
-        self._in_nav = False
-        self._a_spans: list[dict] = []
-        self._span: dict | None = None
-        self._in_a = False
-        self.tabs: list[list[dict]] = []
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if tag == "nav":
-            self._in_nav = a.get("aria-label") == "Quick navigation"
-        elif self._in_nav and tag == "a":
-            self._in_a, self._a_spans = True, []
-        elif self._in_nav and self._in_a and tag == "span":
-            self._span = {"hidden": a.get("aria-hidden") == "true", "text": ""}
-            self._a_spans.append(self._span)
-
-    def handle_data(self, data):
-        if self._span is not None:
-            self._span["text"] += data
-
-    def handle_endtag(self, tag):
-        if tag == "span":
-            self._span = None
-        elif tag == "a" and self._in_nav and self._in_a:
-            self.tabs.append(self._a_spans)
-            self._in_a = False
-        elif tag == "nav":
-            self._in_nav = False
-
-
-def _ask_glyph(html: str) -> str:
-    p = _TabGlyphs()
-    p.feed(html)
-    assert p.tabs, "no <a> found inside the Quick navigation nav"
-    for spans in p.tabs:
-        label = next((s["text"].strip() for s in spans if not s["hidden"]), "")
-        if label == "Ask":
-            return next(s["text"] for s in spans if s["hidden"])
-    raise AssertionError("no tab labelled 'Ask' in the Quick navigation nav")
+def _tabs(html: str) -> dict[str, str]:
+    """{label: the tab's whole <a> element} in the quick navigation bar."""
+    bar = html.split('aria-label="Quick navigation"', 1)[1].split("</nav>", 1)[0]
+    out = {}
+    for tab in re.findall(r"<a\b.*?</a>", bar, re.S):
+        out[" ".join(re.sub(r"<[^>]+>", " ", tab).split())] = tab
+    return out
 
 
 def test_ask_tab_glyph_is_ascii_question_mark(client):
+    """The name is kept: a mutation row names it. The rule is now stronger, no character at all."""
     r = client.get("/")
     assert r.status_code == 200
     assert FULLWIDTH_QUESTION not in r.text
-    glyph = _ask_glyph(r.text).strip()
-    assert glyph == "?"
-    assert not any(ord(ch) >= 0xFF00 for ch in glyph)
+    tabs = _tabs(r.text)
+    # the label is ALL the text a tab holds, so an icon typed as a character would show up here
+    assert list(tabs) == ["Today", "My chart", "Marriage", "Ask", "Learn"]
+    for label, tab in tabs.items():
+        svg = re.findall(r"<svg\b[^>]*>.*?</svg>", tab, re.S)
+        assert len(svg) == 1 and 'aria-hidden="true"' in svg[0], label
+        assert re.search(r'<path d="M[^"]{12,}"', svg[0]), f"{label}: the icon draws nothing"

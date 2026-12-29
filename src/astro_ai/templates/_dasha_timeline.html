@@ -14,13 +14,13 @@
    render is worse than no legend. The three states below and the three legend
    swatches are driven from the same `_seg_class` macro, so they cannot drift.
 
-   #E6DAC6 (spent) and #FBEBD6 (current) are the handoff's own values for this
+   #E6EAF8 (spent) and #FFF3CF (current) are the values for this
    component and have no bhagya token — they are one component's fills, not
    palette roles, and inventing two tokens for one strip would be worse. Both
    are declared in verify_redesign_tokens.py's LEGACY with that reason.
 
-   Contrast, measured: ink #17131A on #E6DAC6 is 14.0:1 and on #FBEBD6 15.6:1;
-   muted #6B6259 on #E6DAC6 is 4.6:1. All pass AA at the sizes used here.
+   Contrast, measured: ink #151A3B on #E6EAF8 is 14.1:1 and on #FFF3CF 15.2:1;
+   muted #4B5378 on #E6EAF8 is 6.2:1. All pass AA at the sizes used here.
 -#}
 {% if dasha_strip %}
 {% set _total = dasha_strip | sum(attribute='years') %}

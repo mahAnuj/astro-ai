@@ -10,10 +10,9 @@ Outputs to src/astro_ai/static/icons/:
     favicon-32.png          — crisp browser-tab favicon
     apple-touch-icon.png    — iOS home-screen icon (180x180 is Apple's canonical size)
 
-Design: North-Indian Kundli (outer diamond + diagonals + inner diamond from
-edge midpoints, creating the classic 12-house layout) with a gold center
-dot ("bindu") on bhagya-night. Reads as Vedic astrology to Indian
-viewers at any size from 16px to 512px.
+Design: an empty North Indian kundli (square, diagonals, and the diamond
+through the edge midpoints: the 12 houses) with a turmeric Sun at its centre,
+on bhagya-night. The header draws the same mark in indigo on white.
 
 Re-run any time the brand palette or shape changes.
 """
@@ -25,63 +24,47 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT = REPO_ROOT / "src" / "astro_ai" / "static" / "icons"
 OUT.mkdir(parents=True, exist_ok=True)
 
-# Palette — the redesign `bhagya` tokens (tailwind.config.js, #233), the same
+# Palette — the `bhagya` tokens (tailwind.config.js, 2026-12-29), the same
 # three generate_og_card.py uses. BG matches manifest.webmanifest theme_color.
-# Gold is allowed here: it sits on night, never on cream.
-BG = (20, 15, 28)         # #140F1C bhagya-night
-FG = (250, 246, 239)      # #FAF6EF bhagya-cream
-ACCENT = (200, 164, 77)   # #C8A44D bhagya-gold, the bindu
+BG = (14, 20, 64)         # #0E1440 bhagya-night
+FG = (255, 255, 255)      # #FFFFFF bhagya-cream
+ACCENT = (246, 190, 44)   # #F6BE2C bhagya-saffron (turmeric), the Sun
 
 
-def draw_kundli(size: int, *, r_ratio: float = 0.42, stroke_ratio: float = 0.022,
-                dot_ratio: float = 0.045, bg_alpha: int = 255,
+def draw_kundli(size: int, *, r_ratio: float = 0.33, stroke_ratio: float = 0.032,
+                dot_ratio: float = 0.105, bg_alpha: int = 255,
                 bg: tuple | None = None, fg: tuple | None = None,
                 accent: tuple | None = None) -> Image.Image:
-    """Render the Kundli-diamond logo at `size`x`size`.
+    """Render the kundli mark at `size`x`size`.
 
-    r_ratio:      diamond half-width as a fraction of canvas size. 0.42 is
-                  good for normal icons; drop to ~0.35 for maskable so the
-                  vertices stay inside Android's adaptive safe zone.
+    r_ratio:      half the square's side as a fraction of the canvas. Its
+                  corners reach r_ratio * 1.41 from the centre, so 0.27 is the
+                  most that stays inside Android's adaptive safe zone (0.4).
     stroke_ratio: line width as a fraction of canvas size.
-    dot_ratio:    center bindu radius as a fraction of canvas size.
-    bg/fg/accent: optional RGB overrides, default to the module constants so
-                  the install icons take the bhagya night/cream/gold (#381).
-                  generate_og_card.py passes the bhagya palette (#265).
+    dot_ratio:    the Sun's radius as a fraction of canvas size.
+    bg/fg/accent: optional RGB overrides, default to the module constants (#381).
+
+    Drawn at 4x and scaled down: Pillow does not smooth a slanted line.
     """
     bg = BG if bg is None else bg
     fg = FG if fg is None else fg
     accent = ACCENT if accent is None else accent
-    img = Image.new("RGBA", (size, size), bg + (bg_alpha,))
+    big = size * 4
+    img = Image.new("RGBA", (big, big), bg + (bg_alpha,))
     d = ImageDraw.Draw(img)
-    cx, cy = size // 2, size // 2
-    r = int(size * r_ratio)
-    stroke = max(2, int(size * stroke_ratio))
-
-    # Diamond vertices.
-    top    = (cx,     cy - r)
-    right  = (cx + r, cy)
-    bottom = (cx,     cy + r)
-    left   = (cx - r, cy)
-
-    # Outer diamond.
-    d.line([top, right, bottom, left, top],
-           fill=fg + (255,), width=stroke, joint="curve")
-    # The two through-lines (vertical + horizontal) carve the 12 houses.
-    d.line([top, bottom], fill=fg + (255,), width=stroke)
-    d.line([left, right], fill=fg + (255,), width=stroke)
-    # Inner diamond from edge midpoints — completes the classical layout.
-    m_tr = ((top[0]+right[0])//2,  (top[1]+right[1])//2)
-    m_rb = ((right[0]+bottom[0])//2, (right[1]+bottom[1])//2)
-    m_bl = ((bottom[0]+left[0])//2,  (bottom[1]+left[1])//2)
-    m_lt = ((left[0]+top[0])//2,     (left[1]+top[1])//2)
-    d.line([m_tr, m_rb, m_bl, m_lt, m_tr],
-           fill=fg + (255,), width=stroke, joint="curve")
-
-    # Gold bindu at center — the spiritual anchor point.
-    dot_r = int(size * dot_ratio)
-    d.ellipse([(cx-dot_r, cy-dot_r), (cx+dot_r, cy+dot_r)],
-              fill=accent + (255,))
-    return img
+    c, r = big / 2, big * r_ratio
+    stroke = round(big * stroke_ratio)
+    line = lambda pts: d.line(pts, fill=fg + (255,), width=stroke, joint="curve")  # noqa: E731
+    half = stroke / 2
+    d.rectangle([(c - r - half, c - r - half), (c + r + half, c + r + half)], outline=fg + (255,), width=stroke)
+    line([(c - r, c - r), (c + r, c + r)])
+    line([(c + r, c - r), (c - r, c + r)])
+    line([(c, c - r), (c + r, c), (c, c + r), (c - r, c), (c, c - r)])
+    # The Sun, inside a ring of the ground colour so the lines stop short of it.
+    dot = big * dot_ratio
+    for radius, colour in ((dot + stroke * 0.9, bg), (dot, accent)):
+        d.ellipse([(c - radius, c - radius), (c + radius, c + radius)], fill=colour + (255,))
+    return img.resize((size, size), Image.LANCZOS)
 
 
 def save(img: Image.Image, name: str) -> None:
@@ -92,16 +75,16 @@ def save(img: Image.Image, name: str) -> None:
 
 def main() -> None:
     print(f"Writing icons to {OUT.relative_to(REPO_ROOT)}/")
-    # PWA install icons (normal — vertices reach close to the canvas edge).
+    # PWA install icons (normal — vertices corners well inside the canvas).
     save(draw_kundli(192), "icon-192.png")
     save(draw_kundli(512), "icon-512.png")
     # Maskable — vertices shrunk inside the safe-zone circle (radius 0.4*size)
     # so Android's adaptive-icon masking can crop to circle/squircle/etc.
-    save(draw_kundli(512, r_ratio=0.36, stroke_ratio=0.022, dot_ratio=0.04),
+    save(draw_kundli(512, r_ratio=0.27, stroke_ratio=0.028, dot_ratio=0.088),
          "icon-maskable-512.png")
     # Browser-tab favicon — slightly thicker stroke at 32px keeps the lines
-    # visible against the purple ground.
-    save(draw_kundli(32, r_ratio=0.42, stroke_ratio=0.05, dot_ratio=0.10),
+    # visible against the night ground.
+    save(draw_kundli(32, r_ratio=0.40, stroke_ratio=0.055, dot_ratio=0.15),
          "favicon-32.png")
     # iOS home-screen icon (Apple's canonical size).
     save(draw_kundli(180), "apple-touch-icon.png")

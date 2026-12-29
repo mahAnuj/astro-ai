@@ -167,8 +167,8 @@ async def submit_feedback(
     # Notify admin via email so feedback doesn't sit unread in a GCS file.
     # Best-effort — failure to email shouldn't fail the user's submit.
     #
-    # The hexes below are redesign tokens (#239): sindoor #9E2B25 rule, cream
-    # #FAF6EF fill, muted #6B6259 meta. Moved with the three email templates
+    # The hexes below are redesign tokens (#239): sindoor #2A3BB0 rule, cream
+    # #FFFFFF fill, muted #4B5378 meta. Moved with the three email templates
     # rather than with the shell, which is where #238's commit message put it:
     # this is an EMAIL body, not browser chrome, so the "half-migrated chrome a
     # user would see" reasoning that deferred meta theme-color and the
@@ -211,9 +211,9 @@ async def submit_feedback(
             # Inline, because mail clients never see a stylesheet.
             html = (
                 f"<p><strong>{label}</strong> via {page}</p>"
-                f"<blockquote style='border-left:3px solid #9E2B25;padding:8px 12px;"
-                f"margin:8px 0;background:#FAF6EF;white-space:pre-wrap;'>{msg}</blockquote>"
-                f"<p style='font-size:12px;color:#6B6259;'>"
+                f"<blockquote style='border-left:3px solid #2A3BB0;padding:8px 12px;"
+                f"margin:8px 0;background:#FFFFFF;white-space:pre-wrap;'>{msg}</blockquote>"
+                f"<p style='font-size:12px;color:#4B5378;'>"
                 f"From: {frm}<br>"
                 f"At: {_html.escape(str(entry['ts']))}<br>"
                 f"ID: <code>{_html.escape(str(entry['id']))}</code></p>"

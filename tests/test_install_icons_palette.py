@@ -1,7 +1,7 @@
 """The install and favicon icons must wear the live palette, not the retired one (#381).
 
-#233 moved the whole site onto the `bhagya` night/cream/gold palette, and the
-manifest already declares `theme_color #140F1C`. The five PNGs in
+#233 moved the whole site onto the `bhagya` palette (its values changed again on
+2026-12-29), and the manifest declares the night colour as its `theme_color`. The five PNGs in
 `static/icons/` are committed binaries that nothing re-renders, so they kept
 `astro-700` purple (107, 33, 168) on every tab and every home screen until
 `scripts/generate_icons.py` was re-run.
@@ -58,7 +58,7 @@ def _theme_color() -> tuple[int, int, int]:
 
 def test_every_icon_corner_is_the_manifest_theme_colour():
     expected = _theme_color()
-    assert expected == (20, 15, 28), "manifest theme_color moved; re-check the icons"
+    assert expected == (14, 20, 64), "manifest theme_color moved; re-check the icons"
     wrong = {n: _corner_rgb(ICONS / n) for n in NAMES if _corner_rgb(ICONS / n) != expected}
     assert not wrong, f"icons not on the manifest theme colour {expected}: {wrong}"
 

@@ -1650,7 +1650,7 @@ def test_rashifal_grid_links_the_hub_in_english_only(client, monkeypatch):
     substring of `/hi/rashifal/2027`, so every count here is on the whole quoted href."""
     # The nav and footer also link the forecast year's hub for a no-chart visitor (rank audit
     # 2026-12, deps._public_yearly): two more hrefs while that year is 2027. Date pinned to
-    # December 2026 and the count a literal (1 grid + nav + footer), never read back from
+    # December 2026 and the count a literal (1 grid + the header's list under Today + its Menu panel + footer), never read back from
     # deps._public_yearly: a feature switched off would then expect its own absence.
     from astro_ai.routes import deps
     import datetime
@@ -1661,7 +1661,7 @@ def test_rashifal_grid_links_the_hub_in_english_only(client, monkeypatch):
             return cls(2026, 12, 19)
 
     monkeypatch.setattr(deps, "date", _Dec2026)
-    n = 3
+    n = 4
     en = client.get("/rashifal")
     assert en.status_code == 200 and en.text.count(f'href="{PATH}"') == n
     assert f'href="/hi{PATH}"' not in en.text
