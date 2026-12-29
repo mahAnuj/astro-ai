@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-29T04:03:52Z",
+ "generated_at": "2026-12-29T10:49:52Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-29",
  "today": {
-  "growth": 0,
+  "growth": 2,
   "other": 3,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.4
  },
  "this_week": {
-  "growth": 4,
+  "growth": 6,
   "other": 8,
   "exempt": 0,
-  "share": 0.333
+  "share": 0.429
  },
  "this_month": {
-  "growth": 144,
-  "other": 180,
+  "growth": 148,
+  "other": 178,
   "exempt": 19,
-  "share": 0.444
+  "share": 0.454
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,43 @@
   },
   {
    "date": "2026-12-29",
-   "growth": 0,
+   "growth": 2,
    "other": 3,
    "exempt": 0,
-   "share": 0.0
+   "share": 0.4
   }
  ],
  "cycles": [
+  {
+   "run": 52502594427,
+   "started": "2026-12-29T10:37:34Z",
+   "issue": 2345,
+   "title": "seo: /hi/rashifal has no Latin-script name in its title or description, and 91% of its search impressions (6,827 of 7,537) are Latin-script queries at position 19-28",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2349,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 52449746988,
+   "started": "2026-12-29T04:34:37Z",
+   "issue": 1636,
+   "title": "seo: indexing \u2014 vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2348,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 52431119964,
    "started": "2026-12-29T02:11:39Z",
@@ -566,31 +596,6 @@
    "outcome": "shipped",
    "pr": 2244,
    "agents": null
-  },
-  {
-   "run": 51888870729,
-   "started": "2026-12-26T03:13:44Z",
-   "issue": 2240,
-   "title": "seo: name the 7th lord for each rising sign near the top of the planets-in-7th page (slice of #267)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2242,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 51886099158,
-   "started": "2026-12-26T02:47:39Z",
-   "issue": 2238,
-   "title": "seo: answer 'which houses does Jupiter in the 10th aspect' near the top of the Jupiter-in-10th page (slice of #267)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2239,
-   "agents": null
   }
  ],
  "goals": {
@@ -849,24 +854,24 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 706,
-  "gsc_impressions_28d": 57787,
-  "ga4_users_28d": 1292,
-  "ga4_new_users_28d": 1234,
-  "ga4_sessions_28d": 1433,
-  "ga4_engaged_sessions_28d": 492,
-  "ga4_organic_sessions_28d": 811,
+  "gsc_clicks_28d": 768,
+  "gsc_impressions_28d": 62279,
+  "ga4_users_28d": 1353,
+  "ga4_new_users_28d": 1287,
+  "ga4_sessions_28d": 1504,
+  "ga4_engaged_sessions_28d": 540,
+  "ga4_organic_sessions_28d": 871,
   "objective_top5": 0,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.333,
-  "growth_share_month": 0.444
+  "growth_share_today": 0.4,
+  "growth_share_week": 0.429,
+  "growth_share_month": 0.454
  },
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2026-12-29",
-   "progress": 0.0,
-   "detail": "0 of 3 cycles on growth, target 60%",
+   "progress": 0.667,
+   "detail": "2 of 5 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -893,7 +898,7 @@
       1635,
       1600
      ],
-     "current": 706,
+     "current": 768,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -909,7 +914,7 @@
       1714,
       1065
      ],
-     "current": 57787,
+     "current": 62279,
      "progress": 1.0,
      "basis": "gsc_impressions_28d"
     },
@@ -924,7 +929,7 @@
       1638,
       1107
      ],
-     "current": 1234,
+     "current": 1287,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     },
@@ -978,7 +983,7 @@
       1071,
       1072
      ],
-     "current": 706,
+     "current": 768,
      "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
@@ -990,7 +995,7 @@
      "baseline": 640,
      "target": 1000,
      "issues": [],
-     "current": 1234,
+     "current": 1287,
      "progress": 1.0,
      "basis": "ga4_new_users_28d"
     }
@@ -1004,53 +1009,53 @@
    "queries": [
     {
      "query": "rashifal",
-     "impressions": 2553,
-     "position": 21.5
+     "impressions": 3074,
+     "position": 19.9
     },
     {
      "query": "aaj ka rashifal",
-     "impressions": 1447,
-     "position": 28.1
+     "impressions": 1763,
+     "position": 26.3
     },
     {
      "query": "rashifal today",
-     "impressions": 588,
-     "position": 18.7
+     "impressions": 706,
+     "position": 17.4
     },
     {
      "query": "today rashifal",
-     "impressions": 512,
-     "position": 23.6
+     "impressions": 623,
+     "position": 21.4
     },
     {
      "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 314,
-     "position": 27.7
+     "impressions": 436,
+     "position": 23.3
+    },
+    {
+     "query": "today rashi bhavishya",
+     "impressions": 266,
+     "position": 11.7
     },
     {
      "query": "jupiter in 10th house",
-     "impressions": 229,
-     "position": 8.0
-    },
-    {
-     "query": "rahu mahadasha ketu antardasha",
-     "impressions": 186,
-     "position": 7
+     "impressions": 219,
+     "position": 8.1
     },
     {
      "query": "\u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 176,
-     "position": 25.7
+     "impressions": 210,
+     "position": 22.9
     },
     {
      "query": "today's rashi bhavishya",
-     "impressions": 170,
-     "position": 10
+     "impressions": 193,
+     "position": 10.0
     },
     {
-     "query": "7th lord",
-     "impressions": 158,
-     "position": 9.0
+     "query": "rahu mahadasha ketu antardasha",
+     "impressions": 189,
+     "position": 6.9
     }
    ],
    "goals": []
@@ -1061,6 +1066,7 @@
   140,
   267,
   1636,
+  1714,
   1834,
   1922,
   1979,

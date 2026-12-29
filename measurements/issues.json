@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-29T04:03:18Z",
+  "generated_at": "2026-12-29T10:49:19Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 126,
+  "open": 125,
   "with_ask": 30,
   "by_area": {
-    "UNCLASSIFIED": 45,
+    "UNCLASSIFIED": 44,
     "INFRA": 11,
     "REDESIGN": 10,
     "SEO": 9,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 36,
-    "bug": 30,
+    "bug": 29,
     "enhancement": 26,
     "chore": 21,
     "correctness": 8,
@@ -41,7 +41,7 @@
   "by_priority": {
     "unset": 71,
     "high": 24,
-    "medium": 17,
+    "medium": 16,
     "low": 14
   },
   "blocked": 6,
@@ -54,10 +54,13 @@
       "type": "untyped",
       "priority": "unset",
       "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
         "growth"
       ],
       "created": "2026-12-29T02:49:19Z",
-      "updated": "2026-12-29T02:49:24Z",
+      "updated": "2026-12-29T10:48:39Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -284,7 +287,7 @@
         "qa:independent"
       ],
       "created": "2026-12-26T01:24:47Z",
-      "updated": "2026-12-29T03:59:55Z",
+      "updated": "2026-12-29T08:31:05Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -326,23 +329,6 @@
       "needs_evidence": false
     },
     {
-      "number": 2117,
-      "title": "QA follow-up: the weekly /ask audit cannot run Bash under the subprocess scrub, so it files nothing (found on PR #2114)",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "medium",
-      "labels": [
-        "bug",
-        "priority:medium",
-        "qa"
-      ],
-      "created": "2026-12-23T09:23:40Z",
-      "updated": "2026-12-23T09:23:40Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
       "number": 2103,
       "title": "Rashifal: the daily reading has no daily ingredient — add the Moon's per-house Gochara result",
       "ask": "Extract the Moon's twelve per-house results verbatim from Raman",
@@ -355,7 +341,7 @@
         "qa:independent"
       ],
       "created": "2026-12-23T04:25:45Z",
-      "updated": "2026-12-25T06:38:13Z",
+      "updated": "2026-12-29T08:31:01Z",
       "blocked": false,
       "needs_evidence": true
     },
@@ -386,7 +372,7 @@
       "priority": "unset",
       "labels": [],
       "created": "2026-12-22T10:16:17Z",
-      "updated": "2026-12-25T06:37:22Z",
+      "updated": "2026-12-29T08:30:59Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -549,7 +535,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-12-11T08:17:25Z",
-      "updated": "2026-12-11T20:23:05Z",
+      "updated": "2026-12-29T08:30:58Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -584,7 +570,7 @@
         "growth"
       ],
       "created": "2026-12-05T03:12:26Z",
-      "updated": "2026-12-05T09:44:15Z",
+      "updated": "2026-12-29T08:30:56Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -617,7 +603,7 @@
         "growth"
       ],
       "created": "2026-12-01T09:15:22Z",
-      "updated": "2026-12-26T21:32:58Z",
+      "updated": "2026-12-29T05:15:43Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2164,9 +2150,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-29T04:03:18Z",
+    "generated_at": "2026-12-29T10:49:19Z",
     "window_days": 28,
-    "open_now": 126,
+    "open_now": 125,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2551,14 +2537,15 @@
       {
         "date": "2026-12-29",
         "opened": 1,
-        "closed": 1,
-        "net": 0,
-        "open_end": 126,
+        "closed": 2,
+        "net": -1,
+        "open_end": 125,
         "opened_by": {
           "loop": 1
         },
         "closed_by": {
-          "close-on-evidence": 1
+          "close-on-evidence": 1,
+          "prioritise": 1
         }
       }
     ],
@@ -3440,6 +3427,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2117,
+        "closed_at": "2026-12-29T08:31:04Z",
+        "closer": "prioritise"
+      },
+      {
         "number": 2118,
         "closed_at": "2026-12-26T09:20:29Z",
         "closer": "close-on-evidence"
@@ -3730,7 +3722,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 121,
+          "merged": 120,
           "median_h": 0.8,
           "p90_h": 2.4,
           "max_h": 23.2,
@@ -3853,7 +3845,7 @@
           ]
         },
         "28d": {
-          "merged": 275,
+          "merged": 274,
           "median_h": 0.8,
           "p90_h": 3.8,
           "max_h": 160.3,
@@ -4132,7 +4124,7 @@
         },
         {
           "date": "2026-12-29",
-          "merged": 2,
+          "merged": 3,
           "median_h": 0.3,
           "max_h": 0.3
         }
@@ -4141,13 +4133,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 204.6,
+          "age_h": 211.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "204.6h waiting for gates to start",
+            "reason": "211.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 204.6
+              "no_gates": 211.4
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4156,22 +4148,29 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 140.3,
+          "age_h": 147.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 124.3,
+          "age_h": 131.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 87.0,
+          "age_h": 93.8,
           "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2349,
+          "title": "Hindi rashifal hub: Latin 'Aaj Ka Rashifal' in title and description (#2345)",
+          "age_h": 0.0,
+          "waiting_on": "merge",
           "why": null
         }
       ]
