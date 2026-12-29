@@ -10,7 +10,7 @@ panchang for, and every big almanac prints it. The owner approved the drawing wi
 implement it"*).
 
 - `src/astro_ai/day_lines.py` finds each change of tithi, nakshatra, yoga and karana between one sunrise and the next, to the second. It
-  asks `chart.py`'s own functions which limb holds, so there is one copy of the rule. About 4 ms for a new day and city, then cached.
+  asks `chart.py`'s own functions which limb holds, so there is one copy of the rule. About 4 ms for a new day and city here and 10 ms on the reviewer's machine, then cached.
 - **Checked against a published almanac**: 31 end times that drikpanchang.com prints for New Delhi on nine days of 2026 (the days
   `verify_panchang_angas.py` already records with their addresses) all agree to within two minutes.
 - The first line of the page is the tithi and its end time. On today's page it is the tithi that holds now; a dated page names the one at
