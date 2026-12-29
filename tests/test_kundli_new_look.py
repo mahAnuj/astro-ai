@@ -119,7 +119,7 @@ def test_the_sky_says_what_it_shows_and_is_left_out_of_print(pages):
         assert len(data["pos"]) == len(data["names"]) == 9 and all(0 <= d < 360 for d in [*data["pos"], data["lag"]])
         assert re.findall(r'data-fold="(\d)" aria-pressed="(\w+)" disabled', box) == [("0", "true"), ("1", "false"), ("2", "false")]
         assert re.findall(r'data-fold-line="(\d)"( hidden)?', box) == [("0", ""), ("1", " hidden"), ("2", " hidden")]
-        assert 'no-print" data-kundli-sky' in page and "<noscript><style>[data-kundli-sky]{display:none}" in page
+        assert 'no-print" data-kundli-sky' in page and "<style>@media (scripting:none){[data-kundli-sky]{display:none}}</style>" in page
 
 
 def test_a_yogas_source_is_always_on_the_page():
@@ -160,3 +160,11 @@ def test_a_visitor_who_asked_for_less_motion_gets_the_kundli_at_once_and_others_
     assert still["drawn"] == 1 and moving["drawn"] > 20
     for r in (still, moving):
         assert r["end"] == 2 and r["pressed"] == ["false", "false", "true"] and r["shown"] == [False, False, True]
+
+
+def test_no_template_hides_anything_with_a_style_inside_noscript():
+    """htmx parses the page it swaps in with scripting off, so a <style> inside <noscript> is a live one there. It hid the sky from
+    every reader who had just sent the birth form, while a reload of the same page showed it."""
+    bad = [p.name for p in (ROOT / "src/astro_ai/templates").rglob("*.html")
+           if re.search(r"<noscript>(?:(?!</noscript>).)*<style", re.sub(r"\{#.*?#\}", "", p.read_text(encoding="utf-8"), flags=re.S), re.S)]
+    assert bad == []
