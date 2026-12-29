@@ -1,0 +1,23 @@
+{# THE SKY THAT FOLDS (redesign, step 5). One canvas, three moments of the same nine planets: the sky over the birth place, the
+   sky turned so that the rising sign is on top, and the square kundli. static/js/kundli.js draws it with sky.js.
+   Context: view (chart_view.page), details, chart, lang.
+   The box keeps its square from the start, so nothing below moves when the canvas arrives. Without scripts it is not shown: the
+   chart below says the same. #}
+{%- set _signs = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'] %}
+{%- set _names = [] %}{% for p in ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'] %}{% set _ = _names.append(planet_name(p, lang)) %}{% endfor %}
+{%- set _rising = chart_name(chart.lagna_rashi, lang).split(' (')[0] %}
+<noscript><style>[data-kundli-sky]{display:none}</style></noscript>
+<div class="mt-8 lg:mt-0 no-print" data-kundli-sky='{{ {"pos": view.sky.pos, "lag": view.sky.lag, "names": _names, "you": t(lang, "home_sky_you"), "coins": "/static/sky/coins.webp", "globes": "/static/sky/globes.webp"} | tojson }}'>
+  <div class="relative w-full aspect-square max-w-[540px] mx-auto" data-kundli-canvas role="img" aria-label="{% if lang == 'hi' %}जन्म के समय का आकाश: आपके चारों ओर बारह राशियाँ और नौ ग्रह{% else %}The sky at the moment of birth: the twelve signs around you and the nine planets among them{% endif %}"></div>
+  <div class="grid grid-cols-3 gap-2 max-w-[540px] mx-auto mt-2" role="group" aria-label="{% if lang == 'hi' %}आकाश से कुंडली तक{% else %}From the sky to the kundli{% endif %}">
+    {% for step in (['1. आकाश', '2. घुमाएँ', '3. कुंडली'] if lang == 'hi' else ['1. The sky', '2. Turn it', '3. Kundli']) %}
+    <button type="button" data-fold="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" disabled
+            class="min-h-[48px] px-1 border border-bhagya-cream/[.4] rounded text-base text-bhagya-cream aria-pressed:bg-bhagya-saffron aria-pressed:text-bhagya-night aria-pressed:border-bhagya-saffron aria-pressed:font-semibold">{{ step }}</button>
+    {% endfor %}
+  </div>
+  <div class="max-w-[540px] mx-auto mt-3 min-h-[78px] text-[17px] leading-relaxed text-bhagya-cream break-words" aria-live="polite">
+    <p data-fold-line="0">{% if lang == 'hi' %}{{ details.birth_place }} के ऊपर जन्म के समय का आकाश। बीच में आप हैं। बिंदु वाली रेखा पूर्व की ओर है।{% else %}The sky over {{ details.birth_place }} at the moment of birth. You stand in the middle. The dotted line points east.{% endif %}</p>
+    <p data-fold-line="1" hidden>{% if lang == 'hi' %}पूर्व में {{ _rising }} राशि उग रही थी। उसे ऊपर घुमाएँ, तो वही पहला भाव बन जाती है।{% else %}{{ _rising }} was rising in the east. Turned to the top, it becomes the first house.{% endif %}</p>
+    <p data-fold-line="2" hidden>{% if lang == 'hi' %}गोला मुड़कर चौकोर बन गया। वही ग्रह, वही राशियाँ: यही कुंडली है।{% else %}The circle folded into a square. The same planets in the same signs: this is the kundli.{% endif %}</p>
+  </div>
+</div>

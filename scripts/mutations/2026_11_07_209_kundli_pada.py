@@ -2,7 +2,7 @@
 
 MUTATIONS = [
     ("#209: the result planet table stops rendering each planet's pada",
-     "src/astro_ai/templates/result.html",
+     "src/astro_ai/templates/_planet_rows.html",
      "{% if p.pada %} <span class=\"text-bhagya-muted-2\">&middot;</span> <span data-pada>",
      "{% if false %} <span class=\"text-bhagya-muted-2\">&middot;</span> <span data-pada>",
      "test_result_planet_table_shows_each_planets_pada"),

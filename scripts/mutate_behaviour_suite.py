@@ -735,8 +735,8 @@ MUTATIONS = [
 
     ("#305: `truncate` back on the snapshot tile meta line (Uttara Ashadha Nakshatra clipped)",
      "src/astro_ai/templates/result.html",
-     "text-bhagya-cream/[.62] mt-1 break-words\">",
-     "text-bhagya-cream/[.62] mt-1 truncate\">",
+     "text-bhagya-cream/[.8] mt-1 break-words\">",
+     "text-bhagya-cream/[.8] mt-1 truncate\">",
      "test_no_tile_clips_its_text"),
 
     ("#305: meta words lose nowrap (the Mahadasha dates split at their hyphens)",

@@ -154,7 +154,7 @@ def test_the_false_sentence_about_the_positions_table_is_gone():
 
 def test_every_page_that_calls_the_diamond_macro_can_recover_what_it_drops():
     """The claim in the header, as a check: a template that calls `diamond_labels`
-    without abbr_only must carry a positions table (/kundli) or the line (/matching)."""
+    without abbr_only must carry the planet rows (/kundli) or the line (/matching)."""
     for p in (ROOT / "src/astro_ai/templates").glob("*.html"):
         if p.name == "_diamond_labels.html":
             continue
@@ -162,5 +162,5 @@ def test_every_page_that_calls_the_diamond_macro_can_recover_what_it_drops():
         full = re.search(r"diamond_labels\((?![^)]*abbr_only)", text)
         if not full:
             continue
-        assert "<table" in text or "chart_positions(" in text, (
+        assert "_planet_rows.html" in text or "<table" in text or "chart_positions(" in text, (
             f"{p.name} prints the diamond labels but has no table or positions line for what they drop")

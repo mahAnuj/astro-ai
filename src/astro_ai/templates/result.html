@@ -68,7 +68,7 @@
 <main id="main-content" class="pb-8 sm:pb-12">
 
   {% if is_snapshot %}
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5">
   {# SNAPSHOT BANNER — makes it unmistakably clear this is someone else's
      shared reading (not the recipient's own) + provides an early CTA. #}
   <section class="bg-bhagya-cream-2 border border-bhagya-line p-5 sm:p-6 no-print">
@@ -91,16 +91,18 @@
   {% endif %}
 
   <!-- IDENTITY BAND (#243) — the header IS the night band. -------- -->
-  <header class="relative isolate overflow-hidden bg-bhagya-night px-4 sm:px-6 py-8 sm:py-12 mb-8">
+  <header class="relative isolate overflow-hidden bg-bhagya-night py-7 sm:py-12">
     <div aria-hidden="true"
          class="pointer-events-none absolute -z-10 -top-56 -right-24 w-[600px] h-[600px] rounded-full animate-glow
                 bg-[radial-gradient(circle,rgba(246,190,44,0.2)_0%,rgba(246,190,44,0)_62%)] no-print"></div>
-    <div class="max-w-5xl mx-auto flex items-start justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_500px] lg:gap-14 lg:items-center">
+    <div class="min-w-0">
+    <div class="flex items-start justify-between gap-3">
     <div class="min-w-0 flex-1">
-      <h1 class="font-marcellus text-3xl sm:text-5xl text-bhagya-cream mb-2">
+      <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-cream mb-2">
         {% if details.name %}{{ t(lang, 'natal_title', name=details.name) }}{% else %}{{ t(lang, 'natal_title_anon') }}{% endif %}
       </h1>
-      <p class="text-sm text-bhagya-cream/[.66] mb-3">
+      <p class="text-[17px] leading-relaxed text-bhagya-cream mb-3">
         {{ t(lang, 'natal_subtitle', date=details.birth_date, time=details.birth_time, place=details.birth_place) }}
       </p>
       {# Download PDF — sits directly under the header line where a user
@@ -186,15 +188,15 @@
        grow. Each meta word is nowrap so an ISO date (2030-05-01) is never split
        at its hyphens. tests/test_snapshot_tiles_wrap.py pins this;
        scripts/measure_snapshot_tiles.py measures it in a browser. #}
-    <div class="max-w-5xl mx-auto mt-8 grid grid-cols-2 lg:grid-cols-4 gap-px bg-bhagya-gold/25 border border-bhagya-gold/25">
+    <div class="mt-6 grid grid-cols-2 gap-px bg-bhagya-gold/25 border border-bhagya-gold/25">
       {% macro snapshot_tile(label, value, meta, glyph=None) %}
       <div data-snapshot-tile class="bg-bhagya-night px-4 py-4 sm:px-5 sm:py-5 min-w-0">
-        <div class="text-xs font-bold uppercase tracking-[0.16em] text-bhagya-gold mb-1.5">{{ label }}</div>
-        <div class="font-marcellus text-xl sm:text-[29px] leading-tight text-bhagya-cream break-words">
+        <div class="text-base text-bhagya-gold mb-0.5">{{ label }}</div>
+        <div class="font-marcellus text-[22px] sm:text-[27px] leading-tight text-bhagya-cream break-words">
           {%- if glyph %}<span aria-hidden="true" class="text-bhagya-saffron">{{ glyph }}</span> {% endif -%}
           {{ chart_name(value, lang) }}
         </div>
-        {% if meta %}<div class="text-xs text-bhagya-cream/[.62] mt-1 break-words">
+        {% if meta %}<div class="text-base leading-snug text-bhagya-cream/[.8] mt-1 break-words">
           {%- for word in meta.split(' ') %}<span class="whitespace-nowrap">{{ word }}</span> {% endfor -%}
         </div>{% endif %}
       </div>
@@ -204,9 +206,21 @@
       {{ snapshot_tile(t(lang, 'sun_rashi'), sun.rashi, panchang_name(sun.nakshatra, lang) ~ " " ~ t(lang, 'nakshatra_suffix'), sun_glyph) }}
       {{ snapshot_tile(t(lang, 'dasha_active_maha'), dasha.mahadasha.lord, dasha.mahadasha.start.isoformat() ~ " → " ~ dasha.mahadasha.end.isoformat()) }}
     </div>
+    </div>
+    {% include "_kundli_sky.html" %}
+    </div>
   </header>
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+  {# The page in one line, so a reader who came for one thing goes straight to it. #}
+  <nav class="border-b border-bhagya-line overflow-x-auto no-print" aria-label="{% if lang == 'hi' %}इस पृष्ठ पर{% else %}On this page{% endif %}">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex gap-6 sm:gap-9 text-[17px]">
+      {% for target, en, hi in [('chart', 'Chart', 'कुंडली'), ('planets', 'Planets', 'ग्रह'), ('periods', 'Periods', 'दशा')] + ([('yogas', 'Yogas', 'योग')] if yogas else []) + ([('checks', 'Checks', 'दोष')] if manglik.is_manglik or sade_sati.is_active else []) + ([('reading', 'Reading', 'फल')] if sections or reading_unavailable else []) %}
+      <a href="#{{ target }}" class="inline-flex items-center min-h-[52px] whitespace-nowrap font-semibold text-bhagya-sindoor hover:underline">{{ hi if lang == 'hi' else en }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-9 sm:pt-12 space-y-12 sm:space-y-16">
 
   <!-- CHART HERO — the visual anchor of the reading (Issue #79) --
        Moved from below the LLM prose sections to the TOP so the chart
@@ -217,26 +231,28 @@
        NOTE: no data-reveal on this section — the chart has its own
        stroke-draw animation via .chart-draw. Double-wrapping in
        data-reveal (which starts at opacity: 0) was hiding the chart. -->
-  <section class="bg-bhagya-cream-2 border border-bhagya-line p-5 sm:p-7">
+  <section id="chart" class="scroll-mt-20">
     {# Title at top — hero chart deserves a proper heading, not a tiny caption. #}
-    <div class="text-center mb-4 sm:mb-5">
-      <h2 class="font-marcellus text-2xl sm:text-3xl text-bhagya-ink">{{ t(lang, 'lagna_kundali') }}</h2>
-      <p class="text-sm text-bhagya-muted mt-1">{{ chart_name(chart.lagna_rashi, lang) }} {{ t(lang, 'lagna') | lower }}</p>
+    <div class="mb-4 sm:mb-6">
+      <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{{ t(lang, 'lagna_kundali') }}</h2>
+      <p class="text-[17px] sm:text-lg text-bhagya-ink mt-1">{{ chart_name(chart.lagna_rashi, lang) }} {{ t(lang, 'lagna') | lower }}<span class="no-print">{% if lang == 'hi' %}। कोई भी भाव दबाएँ और पढ़ें कि वहाँ क्या है।{% else %}. Press any house to read what is in it.{% endif %}</span></p>
     </div>
+    <div class="grid gap-7 lg:grid-cols-[480px_minmax(0,1fr)] lg:gap-14 lg:items-start">
+    <div>
     {# Chart style toggle (SEO audit #130) — North Indian is default (matches
        every existing screenshot + PDF export); South Indian is preserved via
        localStorage so returning readers see their preferred style. Both SVGs
        ship in-page and CSS toggles which is visible — zero flash, no JS
        loading spinner. #}
-    <div class="flex justify-center mb-3 no-print" data-chart-toggle>
-      <div class="inline-flex bg-white border border-bhagya-line rounded p-0.5 text-xs">
+    <div class="flex mb-3 no-print" data-chart-toggle>
+      <div class="inline-flex bg-white border border-bhagya-line rounded p-0.5 text-base">
         <button type="button" data-chart-style="north"
-                class="px-3 py-1.5 rounded-md font-semibold text-bhagya-muted hover:text-bhagya-sindoor transition-colors data-[active=true]:bg-bhagya-night data-[active=true]:text-bhagya-cream"
+                class="px-4 min-h-[44px] rounded font-semibold text-bhagya-muted hover:text-bhagya-sindoor transition-colors data-[active=true]:bg-bhagya-night data-[active=true]:text-bhagya-cream"
                 data-active="true">
           {% if lang == 'hi' %}उत्तर भारतीय{% else %}North Indian{% endif %}
         </button>
         <button type="button" data-chart-style="south"
-                class="px-3 py-1.5 rounded-md font-semibold text-bhagya-muted hover:text-bhagya-sindoor transition-colors data-[active=true]:bg-bhagya-night data-[active=true]:text-bhagya-cream">
+                class="px-4 min-h-[44px] rounded font-semibold text-bhagya-muted hover:text-bhagya-sindoor transition-colors data-[active=true]:bg-bhagya-night data-[active=true]:text-bhagya-cream">
           {% if lang == 'hi' %}दक्षिण भारतीय{% else %}South Indian{% endif %}
         </button>
       </div>
@@ -262,7 +278,7 @@
        Three sites in this file: this diamond, the divisional-chart macro
        below, and the reading-section left rule further down. The south-Indian
        partial this page also includes carries the same colour. #}
-    <svg viewBox="0 0 400 400" class="w-full max-w-lg mx-auto block" xmlns="http://www.w3.org/2000/svg" aria-label="{{ t(lang, 'lagna_kundali') }}">
+    <svg viewBox="0 0 400 400" class="w-full max-w-lg mx-auto lg:mx-0 block" xmlns="http://www.w3.org/2000/svg" aria-label="{{ t(lang, 'lagna_kundali') }}">
       <rect x="2" y="2" width="396" height="396" fill="transparent" stroke="#2A3BB0" stroke-width="2"
             class="chart-draw" style="--dash: 1584; animation-delay: 0ms"/>
       {# Diamond outline — 4 sides #}
@@ -283,6 +299,19 @@
       <g class="chart-labels">
         {% from "_diamond_labels.html" import diamond_labels %}
         {{ diamond_labels(chart, '#525A80', '#151A3B', '#92400e', lang=lang) }}
+      </g>
+      {# The cells a reader presses lie over the drawing (static/js/kundli.js shows that house's panel). #}
+      <style>
+        .chart-cells polygon { fill: transparent; cursor: pointer; outline: none; }
+        .chart-cells polygon:hover { fill: rgb(42 59 176 / 0.07); }
+        .chart-cells polygon[aria-pressed="true"] { fill: rgb(246 190 44 / 0.24); }
+        .chart-cells polygon:focus-visible { stroke: rgb(42 59 176); stroke-width: 5; }
+      </style>
+      <g class="chart-cells no-print">
+        {% for h in view.houses %}
+        <polygon points="{{ view.cells[loop.index0] }}" data-house="{{ h.n }}" role="button" tabindex="0" aria-pressed="{{ 'true' if loop.first else 'false' }}"
+                 aria-label="{% if lang == 'hi' %}भाव {{ h.n }}, {{ view.house_words[h.n]['hi'][0] }}{% else %}House {{ h.n }}, {{ view.house_words[h.n]['en'][0] }}{% endif %}"/>
+        {% endfor %}
       </g>
     </svg>
     </div>{# /data-chart-style-panel=north #}
@@ -315,10 +344,9 @@
         });
       })();
     </script>
-    {# Planet positions table — collapsed by default, sits right under
-       the chart so advanced readers can verify data without scrolling
-       past 2000 words. The table this replaces at the bottom has been
-       removed. #}
+    </div>
+    {% include "_kundli_houses.html" %}
+    </div>
     {# D-9 + D-10 divisional mini-diamonds. Same collapsed-details pattern
        as planetary positions so they don't clutter above-fold but
        advanced readers can access them in one click. #}
@@ -337,15 +365,15 @@
     {%- endmacro %}
 
     {% if navamsha_chart %}
-    <details class="mt-5 border-t border-bhagya-line pt-4 group">
-      <summary class="cursor-pointer text-sm font-semibold text-bhagya-sindoor hover:text-bhagya-ink flex items-center gap-1.5 list-none">
+    <details class="mt-5 border-t border-bhagya-line pt-3 group">
+      <summary class="cursor-pointer min-h-[44px] text-[17px] font-semibold text-bhagya-sindoor hover:text-bhagya-ink flex items-center flex-wrap gap-x-1.5 list-none">
         <svg class="w-4 h-4 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
         </svg>
-        {% if lang == 'hi' %}D-9 नवांश कुंडली <span class="text-xs font-normal text-bhagya-muted ml-1">— विवाह और धर्म की दृष्टि से</span>{% else %}D-9 Navamsha chart <span class="text-xs font-normal text-bhagya-muted ml-1">— marriage &amp; dharma lens</span>{% endif %}
+        {% if lang == 'hi' %}D-9 नवांश कुंडली <span class="text-base font-normal text-bhagya-muted ml-1">— विवाह और धर्म की दृष्टि से</span>{% else %}D-9 Navamsha chart <span class="text-base font-normal text-bhagya-muted ml-1">— marriage &amp; dharma lens</span>{% endif %}
       </summary>
       <div class="mt-3">
-        <p class="text-xs text-bhagya-muted mb-3">
+        <p class="text-base text-bhagya-muted mb-3">
           {% if lang == 'hi' %}लग्न: <span class="font-semibold text-bhagya-sindoor">{{ chart_name(navamsha_chart.lagna_rashi, lang) }}</span>।
           परंपरा में इसे विवाह के संकेतों के लिए पढ़ा जाता है, और यह देखने के लिए कि जन्म कुंडली के कौन से योग पूरी तरह सक्रिय होते हैं।{% else %}Ascendant: <span class="font-semibold text-bhagya-sindoor">{{ navamsha_chart.lagna_rashi }}</span>.
           Read classically for marriage indicators and to confirm which natal yogas fully activate.{% endif %}
@@ -356,15 +384,15 @@
     {% endif %}
 
     {% if dashamsa_chart %}
-    <details class="mt-5 border-t border-bhagya-line pt-4 group">
-      <summary class="cursor-pointer text-sm font-semibold text-bhagya-sindoor hover:text-bhagya-ink flex items-center gap-1.5 list-none">
+    <details class="mt-5 border-t border-bhagya-line pt-3 group">
+      <summary class="cursor-pointer min-h-[44px] text-[17px] font-semibold text-bhagya-sindoor hover:text-bhagya-ink flex items-center flex-wrap gap-x-1.5 list-none">
         <svg class="w-4 h-4 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
         </svg>
-        {% if lang == 'hi' %}D-10 दशमांश कुंडली <span class="text-xs font-normal text-bhagya-muted ml-1">— करियर और पेशे की दृष्टि से</span>{% else %}D-10 Dashamsa chart <span class="text-xs font-normal text-bhagya-muted ml-1">— career &amp; profession lens</span>{% endif %}
+        {% if lang == 'hi' %}D-10 दशमांश कुंडली <span class="text-base font-normal text-bhagya-muted ml-1">— करियर और पेशे की दृष्टि से</span>{% else %}D-10 Dashamsa chart <span class="text-base font-normal text-bhagya-muted ml-1">— career &amp; profession lens</span>{% endif %}
       </summary>
       <div class="mt-3">
-        <p class="text-xs text-bhagya-muted mb-3">
+        <p class="text-base text-bhagya-muted mb-3">
           {% if lang == 'hi' %}लग्न: <span class="font-semibold text-bhagya-sindoor">{{ chart_name(dashamsa_chart.lagna_rashi, lang) }}</span>।
           करियर की शास्त्रीय कुंडली: यहाँ दसवें भाव से पेशे की मज़बूती देखी जाती है।{% else %}Ascendant: <span class="font-semibold text-bhagya-sindoor">{{ dashamsa_chart.lagna_rashi }}</span>.
           Classical career chart — the 10th house here is read for professional strength.{% endif %}
@@ -374,33 +402,13 @@
     </details>
     {% endif %}
 
-    <details class="mt-5 border-t border-bhagya-line pt-4 group">
-      <summary class="cursor-pointer text-sm font-semibold text-bhagya-sindoor hover:text-bhagya-ink flex items-center gap-1.5 list-none">
-        <svg class="w-4 h-4 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-        </svg>
-        {{ t(lang, 'planetary_positions') }}
-      </summary>
-      <table class="w-full text-sm mt-3">
-        <tbody>
-          <tr class="border-b border-bhagya-line-2">
-            <td class="py-2 font-semibold text-bhagya-sindoor w-24">{{ t(lang, 'lagna') }}</td>
-            <td class="py-2 text-bhagya-ink">{{ chart_name(chart.lagna_rashi, lang) }} <span class="text-bhagya-muted">({{ chart.lagna_longitude|degree_text }}&deg;)</span></td>
-          </tr>
-          {% for p in chart.planets %}
-          <tr class="border-b border-bhagya-line-2 last:border-0">
-            <td class="py-2 text-bhagya-ink-soft w-24 align-top">
-              {{ chart_name(p.name, lang) }}{% if p.retrograde %}<span class="text-xs font-semibold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded ml-1 align-middle">{% if lang == 'hi' %}वक्री{% else %}R{% endif %}</span>{% endif %}
-            </td>
-            <td class="py-2 text-bhagya-ink leading-relaxed">
-              <div>{{ chart_name(p.rashi, lang) }} <span class="text-bhagya-muted-2">&middot;</span> {% if lang == 'hi' %}भाव{% else %}House{% endif %} {{ p.house }} <span class="text-bhagya-muted-2">&middot;</span> {{ p.longitude|degree_text }}&deg;</div>
-              <div class="text-sm text-bhagya-muted">{{ panchang_name(p.nakshatra, lang) }} {{ t(lang, 'nakshatra_suffix') }}{% if p.pada %} <span class="text-bhagya-muted-2">&middot;</span> <span data-pada>{{ t(lang, 'pada_label', n=p.pada) }}</span>{% endif %}</div>
-            </td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </details>
+  </section>
+
+  {# The planets, next to the chart they came from. #}
+  <section id="planets" class="scroll-mt-20">
+    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{{ t(lang, 'planetary_positions') }}</h2>
+    <p class="text-[17px] sm:text-lg leading-relaxed text-bhagya-ink mt-1 mb-4 max-w-3xl">{% if lang == 'hi' %}हर ग्रह कहाँ है, और उसके बगल में ग्रह और भाव का अर्थ।{% else %}Where each planet stands, and beside it what the planet and the house stand for.{% endif %}</p>
+    {% include "_planet_rows.html" %}
   </section>
 
   {# ─── BHAGYA SCORE ──────────────────────────────────────────────
@@ -437,31 +445,31 @@
   {% set _score_text = {'emerald': 'text-emerald-800', 'astro': 'text-bhagya-sindoor',
                         'amber': 'text-amber-800', 'rose': 'text-rose-800'}
                        .get(bhagya_score.label_class, 'text-bhagya-ink') %}
-  <section data-bhagya-score class="bg-bhagya-cream-2 border border-bhagya-line p-5 sm:p-7">
+  <section data-bhagya-score class="bg-bhagya-cream-2 border-l-[5px] border-double border-bhagya-sindoor p-5 sm:p-7">
     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
       {# The big number — a stylized dial-style label. #}
       <div class="shrink-0 relative w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-bhagya-cream border border-bhagya-gold/60 flex flex-col items-center justify-center">
-        <div class="text-xs uppercase tracking-[0.16em] text-bhagya-muted-2 font-bold">{{ t(lang, 'bhagya_label') }}</div>
+        <div class="text-base text-bhagya-muted-2 font-semibold">{{ t(lang, 'bhagya_label') }}</div>
         <div class="font-marcellus text-5xl sm:text-6xl {{ _score_text }} tabular-nums leading-none">{{ bhagya_score.value }}</div>
-        <div class="text-xs text-bhagya-muted-2">{{ t(lang, 'bhagya_out_of') }}</div>
+        <div class="text-base text-bhagya-muted-2">{{ t(lang, 'bhagya_out_of') }}</div>
       </div>
       <div class="flex-1 min-w-0">
-        <div class="text-xs uppercase tracking-[0.16em] font-bold {{ _score_text }} mb-1">{{ t(lang, 'bhagya_heading') }}</div>
-        <h2 class="font-marcellus text-xl sm:text-2xl text-bhagya-ink leading-tight mb-2">{{ bhagya_score.label }}</h2>
-        <p class="text-sm text-bhagya-ink-soft leading-relaxed">
+        <div class="text-base font-semibold {{ _score_text }} mb-1">{{ t(lang, 'bhagya_heading') }}</div>
+        <h2 class="font-marcellus text-[24px] sm:text-[28px] text-bhagya-ink leading-tight mb-2">{{ bhagya_score.label }}</h2>
+        <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">
           {{ t(lang, 'bhagya_lede') | safe }}
         </p>
       </div>
     </div>
     {% if bhagya_score.top_drivers %}
     <div class="mt-4 pt-4 border-t border-bhagya-line space-y-2">
-      <div class="text-xs uppercase tracking-wider font-semibold text-bhagya-muted mb-2">{{ t(lang, 'bhagya_why') }}</div>
+      <div class="text-base font-semibold text-bhagya-muted mb-2">{{ t(lang, 'bhagya_why') }}</div>
       {% for d in bhagya_score.top_drivers %}
-      <div class="flex items-start gap-2 text-sm">
+      <div class="flex items-start gap-2 text-[17px]">
         {% if d.kind == 'boost' %}
-        <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold" title="{% if lang == 'hi' %}अंक बढ़ाता है{% else %}Booster{% endif %}">+{{ d.weight }}</span>
+        <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold" title="{% if lang == 'hi' %}अंक बढ़ाता है{% else %}Booster{% endif %}">+{{ d.weight }}</span>
         {% else %}
-        <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-800 text-xs font-bold" title="{% if lang == 'hi' %}अंक घटाता है{% else %}Reducer{% endif %}">{{ d.weight }}</span>
+        <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 text-amber-800 text-sm font-bold" title="{% if lang == 'hi' %}अंक घटाता है{% else %}Reducer{% endif %}">{{ d.weight }}</span>
         {% endif %}
         <span class="text-bhagya-ink leading-snug">{{ d.note }}</span>
       </div>
@@ -469,16 +477,16 @@
     </div>
     {% if bhagya_score.drivers | length > 3 %}
     <details class="mt-3 group">
-      <summary class="cursor-pointer text-xs text-bhagya-muted hover:text-bhagya-sindoor">
+      <summary class="cursor-pointer text-base text-bhagya-muted hover:text-bhagya-sindoor">
         {{ t(lang, 'bhagya_show_all', n=bhagya_score.drivers | length) }}
       </summary>
       <div class="mt-2 space-y-2">
         {% for d in bhagya_score.drivers[3:] %}
-        <div class="flex items-start gap-2 text-sm">
+        <div class="flex items-start gap-2 text-[17px]">
           {% if d.kind == 'boost' %}
-          <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">+{{ d.weight }}</span>
+          <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold">+{{ d.weight }}</span>
           {% else %}
-          <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">{{ d.weight }}</span>
+          <span class="shrink-0 mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 text-amber-800 text-sm font-bold">{{ d.weight }}</span>
           {% endif %}
           <span class="text-bhagya-ink leading-snug">{{ d.note }}</span>
         </div>
@@ -501,7 +509,7 @@
      timeline: six Mahadashas sized by their LENGTH, so a reader sees that
      Venus runs 20 years and Ketu 7 without reading a single date. The
      Maha/Antar detail line survives inside the partial. #}
-  {% include "_dasha_timeline.html" %}
+  <div id="periods" class="scroll-mt-20">{% include "_dasha_timeline.html" %}</div>
 
   <!-- MANGAL DOSH panel (only if present) ------------------------- -->
   {% if manglik.is_manglik %}
@@ -510,20 +518,20 @@
   {% set _eff_colour = {'cancelled':'emerald', 'mitigated':'amber', 'present':'rose'}.get(_eff, 'rose') %}
   {% set _eff_label  = {'cancelled':'Cancelled', 'mitigated':'Mitigated', 'present':'Present — no cancellations'}.get(_eff, 'Present') %}
   {% if lang == 'hi' %}{% set _eff_label = {'cancelled':'निरस्त', 'mitigated':'हल्का', 'present':'उपस्थित, कोई निवारण नहीं'}.get(_eff, 'उपस्थित') %}{% endif %}
-  <section data-reveal class="bg-white border border-bhagya-line overflow-hidden">
-    <div class="px-6 py-4 border-b border-bhagya-line-2 flex items-baseline justify-between gap-4">
+  <section id="checks" data-reveal class="border-t border-bhagya-border pt-6 sm:pt-8">
+    <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 mb-4">
       <div>
-        <h2 class="font-marcellus text-xl text-{{ _eff_colour }}-700">{{ t(lang, 'manglik_title') }}</h2>
-        <p class="text-sm text-bhagya-muted mt-0.5">{{ _eff_label }} &middot; {{ t(lang, manglik_severity_label) }}</p>
+        <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{{ t(lang, 'manglik_title') }}</h2>
+        <p class="text-base text-bhagya-muted mt-0.5">{{ _eff_label }} &middot; {{ t(lang, manglik_severity_label) }}</p>
       </div>
-      <span class="text-xs font-semibold uppercase tracking-wider text-{{ _eff_colour }}-700 bg-{{ _eff_colour }}-50 border border-{{ _eff_colour }}-200 px-2 py-1 rounded">
+      <span class="text-base font-semibold text-{{ _eff_colour }}-700 bg-{{ _eff_colour }}-50 border border-{{ _eff_colour }}-200 px-2 py-1 rounded">
         {{ _eff_label }}
       </span>
     </div>
-    <div class="px-6 py-5 space-y-4">
+    <div class="space-y-5 max-w-3xl">
       <div>
-        <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1.5">{{ t(lang, 'manglik_houses_label') }}</div>
-        <ul class="text-sm text-bhagya-ink-soft space-y-0.5">
+        <div class="text-base font-semibold text-bhagya-muted mb-1.5">{{ t(lang, 'manglik_houses_label') }}</div>
+        <ul class="text-[17px] text-bhagya-ink-soft space-y-0.5">
           {% for h in manglik.houses %}
           <li class="flex items-center gap-2">
             <span class="w-1.5 h-1.5 rounded-full bg-{{ _eff_colour }}-400"></span>
@@ -533,26 +541,26 @@
         </ul>
       </div>
       <div>
-        <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1.5">{{ t(lang, 'manglik_about_label') }}</div>
-        <p class="text-base text-bhagya-ink leading-relaxed">{{ t(lang, manglik_about_key) }}</p>
+        <div class="text-base font-semibold text-bhagya-muted mb-1.5">{{ t(lang, 'manglik_about_label') }}</div>
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">{{ t(lang, manglik_about_key) }}</p>
         {% if manglik.venus_axis_only %}
-        <p class="text-sm text-bhagya-muted leading-relaxed mt-2">{{ t(lang, 'manglik_venus_only_note') }}</p>
+        <p class="text-base text-bhagya-muted leading-relaxed mt-2">{{ t(lang, 'manglik_venus_only_note') }}</p>
         {% endif %}
       </div>
       {# COMPUTED CANCELLATIONS — replaces the old "consult an astrologer" boilerplate
          with the actual classical rules that fire for this chart, cited by source. #}
       {% if manglik.cancellations %}
       <div>
-        <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1.5">
+        <div class="text-base font-semibold text-bhagya-muted mb-1.5">
           {% if lang == 'hi' %}{% if _eff == 'cancelled' %}लागू होने वाले शास्त्रीय निवारण नियम{% else %}दोष हल्का करने वाले लागू नियम{% endif %}{% elif _eff == 'cancelled' %}Classical cancellation rules that apply{% else %}Mitigations that apply{% endif %}
         </div>
-        <ul class="text-sm text-bhagya-ink-soft space-y-2">
+        <ul class="text-[17px] text-bhagya-ink-soft space-y-2">
           {% for rule in manglik.cancellations %}
           <li class="flex items-start gap-2">
             <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-{{ _eff_colour }}-400 flex-shrink-0"></span>
             <span>
               <span class="text-bhagya-ink">{{ rule_text(rule.description, lang) }}</span>
-              <span class="text-xs text-bhagya-muted italic ml-1">— {{ rule_text(rule.source, lang) }}</span>
+              <span class="text-base text-bhagya-muted italic ml-1">— {{ rule_text(rule.source, lang) }}</span>
             </span>
           </li>
           {% endfor %}
@@ -560,14 +568,14 @@
       </div>
       {% else %}
       <div>
-        <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1.5">{{ t(lang, 'manglik_cancel_label') }}</div>
+        <div class="text-base font-semibold text-bhagya-muted mb-1.5">{{ t(lang, 'manglik_cancel_label') }}</div>
         {# Mutual Manglik-Manglik cancellation carries Bhagya's own comparable-severity condition
            (the one held antidote list names none, #1369), and this page holds only one chart — so it cannot be evaluated here. The band is
            defined once, in matching.py: _SEVERITY_GRADING_SENTENCE and
            _COMPARABILITY_BAND_SENTENCE. That is the source of truth; the sentences below
            are the same rule in this page's shorter result-prose voice. If the band moves
            there, move it here too. #}
-        <p class="text-base text-bhagya-ink-soft leading-relaxed">{% if lang == 'hi' %}इस कुंडली पर कोई शास्त्रीय निवारण नियम लागू नहीं होता। दूसरे मंगली साथी से मिलान होने पर यह दोष आपस में कट सकता है। निवारणों की जो सूची हमारे पास है, उसमें प्रभाव की कोई शर्त नहीं है। बराबर प्रभाव की शर्त शुभ भाग्य की अपनी है, शास्त्र की नहीं: शुभ भाग्य बराबर या पास की श्रेणियों को तुलनीय मानता है, और अल्प के साथ उच्च को नहीं। इस तुलना के लिए दोनों कुंडलियाँ चाहिए, इसलिए इसका निर्णय <a href="/matching" class="text-bhagya-sindoor hover:text-bhagya-sindoor underline">कुंडली मिलान</a> में होता है, यहाँ नहीं। उपायों पर भरोसा करने से पहले किसी जानकार ज्योतिषी से सलाह लें।{% else %}No classical cancellation rules apply to this chart. Matching with another Manglik partner can still cancel the dosha mutually — but one held antidote list names no severity condition; comparable severity is Bhagya's own condition, not scripture, so Bhagya treats equal or adjacent grades as comparable and a low-versus-high pairing as not. That comparison needs both charts, so it is decided on the <a href="/matching" class="text-bhagya-sindoor hover:text-bhagya-sindoor underline">compatibility check</a>, not here. Consult a knowledgeable astrologer before relying on remedies.{% endif %}</p>
+        <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">{% if lang == 'hi' %}इस कुंडली पर कोई शास्त्रीय निवारण नियम लागू नहीं होता। दूसरे मंगली साथी से मिलान होने पर यह दोष आपस में कट सकता है। निवारणों की जो सूची हमारे पास है, उसमें प्रभाव की कोई शर्त नहीं है। बराबर प्रभाव की शर्त शुभ भाग्य की अपनी है, शास्त्र की नहीं: शुभ भाग्य बराबर या पास की श्रेणियों को तुलनीय मानता है, और अल्प के साथ उच्च को नहीं। इस तुलना के लिए दोनों कुंडलियाँ चाहिए, इसलिए इसका निर्णय <a href="/matching" class="text-bhagya-sindoor hover:text-bhagya-sindoor underline">कुंडली मिलान</a> में होता है, यहाँ नहीं। उपायों पर भरोसा करने से पहले किसी जानकार ज्योतिषी से सलाह लें।{% else %}No classical cancellation rules apply to this chart. Matching with another Manglik partner can still cancel the dosha mutually — but one held antidote list names no severity condition; comparable severity is Bhagya's own condition, not scripture, so Bhagya treats equal or adjacent grades as comparable and a low-versus-high pairing as not. That comparison needs both charts, so it is decided on the <a href="/matching" class="text-bhagya-sindoor hover:text-bhagya-sindoor underline">compatibility check</a>, not here. Consult a knowledgeable astrologer before relying on remedies.{% endif %}</p>
       </div>
       {% endif %}
 
@@ -576,8 +584,8 @@
          lord, Venus, Upapada, and Dasha timing. Neutral (stone) tone —
          not a warning, just a broader-context note. #}
       <div class="mt-2 pt-4 border-t border-bhagya-line/70">
-        <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1.5">{{ t(lang, 'manglik_caveat_heading') }}</div>
-        <p class="text-sm text-bhagya-ink-soft leading-relaxed">{{ t(lang, 'manglik_caveat_body') }}</p>
+        <div class="text-base font-semibold text-bhagya-muted mb-1.5">{{ t(lang, 'manglik_caveat_heading') }}</div>
+        <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">{{ t(lang, 'manglik_caveat_body') }}</p>
       </div>
     </div>
   </section>
@@ -611,33 +619,33 @@
        ('challenge',          'ध्यान देने वाले योग',      'ऐसे शास्त्रीय योग जिन्हें शुभ नहीं, कठिन माना जाता है। परंपरा इन्हें ध्यान देने की जगह मानती है, और इनमें से अधिकतर के भंग होने के नियम भी हैं, जिन्हें जाँचना चाहिए'),
   ] %}{% endif %}
   {% set _auspicious = yogas | rejectattr("category", "equalto", "challenge") | list %}
-  <section data-reveal class="bg-white border border-bhagya-line overflow-hidden">
-    <div class="px-6 py-4 border-b border-bhagya-line-2 flex items-baseline justify-between gap-4">
+  <section id="yogas" data-reveal class="border-t border-bhagya-border pt-6 sm:pt-8">
+    <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 mb-4">
       <div>
-        <h2 class="font-marcellus text-xl text-emerald-800">{% if lang == 'hi' %}आपकी कुंडली के योग{% else %}Yogas in your chart{% endif %}</h2>
-        <p class="text-sm text-bhagya-muted mt-0.5">{% if lang == 'hi' %}{{ _auspicious | length }} शास्त्रीय योग सक्रिय{% if _auspicious | length != yogas | length %}, और {{ yogas | length - _auspicious | length }} ध्यान देने वाला{% endif %}{% else %}{{ _auspicious | length }} classical combination{{ '' if _auspicious | length == 1 else 's' }} active{% if _auspicious | length != yogas | length %}, plus {{ yogas | length - _auspicious | length }} to be aware of{% endif %}{% endif %}</p>
+        <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{% if lang == 'hi' %}आपकी कुंडली के योग{% else %}Yogas in your chart{% endif %}</h2>
+        <p class="text-base text-bhagya-muted mt-0.5">{% if lang == 'hi' %}{{ _auspicious | length }} शास्त्रीय योग सक्रिय{% if _auspicious | length != yogas | length %}, और {{ yogas | length - _auspicious | length }} ध्यान देने वाला{% endif %}{% else %}{{ _auspicious | length }} classical combination{{ '' if _auspicious | length == 1 else 's' }} active{% if _auspicious | length != yogas | length %}, plus {{ yogas | length - _auspicious | length }} to be aware of{% endif %}{% endif %}</p>
       </div>
       {% if _auspicious %}
-      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded">{% if lang == 'hi' %}शुभ योग{% else %}Strengths{% endif %}</span>
+      <span class="text-base font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded">{% if lang == 'hi' %}शुभ योग{% else %}Strengths{% endif %}</span>
       {% endif %}
     </div>
-    <div class="px-6 py-5 space-y-5">
+    <div class="space-y-7">
       {% for cat_slug, cat_label, cat_desc in _yoga_groups %}
         {% set cat_yogas = yogas | selectattr("category", "equalto", cat_slug) | list %}
         {% if cat_yogas %}
         <div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-0.5">{{ cat_label }}</div>
-          <div class="text-xs text-bhagya-muted mb-2.5">{{ cat_desc }}</div>
-          <div class="grid sm:grid-cols-2 gap-3">
+          <div class="text-base font-semibold text-bhagya-muted mb-0.5">{{ cat_label }}</div>
+          <div class="text-base text-bhagya-muted mb-2.5">{{ cat_desc }}</div>
+          <div class="grid sm:grid-cols-2 gap-x-10 gap-y-5">
             {% for y in cat_yogas %}
             {# Group hover reveals the classical source citation — hidden
                by default so the card feels clean, appears on hover with
                a small upward slide. Focus-within keeps it accessible for
                keyboard users. #}
-            <div class="yoga-card group bg-bhagya-cream-2 border border-bhagya-line rounded p-3.5 transition-shadow">
-              <div class="font-marcellus text-base text-emerald-800 mb-1">{{ yoga_name(y.name, lang) }}</div>
-              <p class="text-sm text-bhagya-ink-soft leading-relaxed">{{ rule_text(y.effect, lang) }}</p>
-              <div class="yoga-source text-xs text-bhagya-muted italic mt-1.5">{% if lang == 'hi' %}स्रोत:{% else %}Source:{% endif %} {{ rule_text(y.source, lang) }}</div>
+            <div class="yoga-card group border-t border-bhagya-line pt-3">
+              <div class="font-marcellus text-[21px] text-emerald-800 mb-1">{{ yoga_name(y.name, lang) }}</div>
+              <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">{{ rule_text(y.effect, lang) }}</p>
+              <div class="yoga-source text-base text-bhagya-muted italic mt-1.5">{% if lang == 'hi' %}स्रोत:{% else %}Source:{% endif %} {{ rule_text(y.source, lang) }}</div>
             </div>
             {% endfor %}
           </div>
@@ -652,7 +660,7 @@
          do hold and read the rule in, and this paragraph says plainly what
          that reference is and is not. Do not restore a book name here that
          scripts/verify_rule_citations.py cannot resolve. #}
-      <p class="text-xs text-bhagya-muted italic border-t border-bhagya-line-2 pt-3">
+      <p class="text-base text-bhagya-muted italic border-t border-bhagya-line-2 pt-3">
         {% if lang == 'hi' %}योग ग्रहों के शास्त्रीय मेल हैं। अधिकतर योग जीवन भर कोई विशेष गुण देते हैं;
         कुछ, जो ऊपर अलग दिखाए जाते हैं, शुभ नहीं, कठिन माने जाते हैं।
         हर कार्ड के नीचे उस पुस्तक का नाम है जिसमें हमने वह नियम पढ़ा और जाँचा, यानी पी.वी.आर. नरसिम्हा राव की
@@ -674,18 +682,18 @@
 
   <!-- SADE SATI panel (only if active) ---------------------------- -->
   {% if sade_sati.is_active %}
-  <section data-reveal class="bg-white border border-bhagya-line overflow-hidden">
-    <div class="px-6 py-4 border-b border-bhagya-line-2 flex items-baseline justify-between gap-4">
+  <section{% if not manglik.is_manglik %} id="checks"{% endif %} data-reveal class="border-t border-bhagya-border pt-6 sm:pt-8">
+    <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 mb-4">
       <div>
-        <h2 class="font-marcellus text-xl text-amber-800">{{ t(lang, 'sade_sati_title') }}</h2>
-        <p class="text-sm text-bhagya-muted mt-0.5">{{ t(lang, 'sade_sati_active') }} &middot; {{ t(lang, 'sade_sati_duration') }}</p>
+        <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{{ t(lang, 'sade_sati_title') }}</h2>
+        <p class="text-base text-bhagya-muted mt-0.5">{{ t(lang, 'sade_sati_active') }} &middot; {{ t(lang, 'sade_sati_duration') }}</p>
       </div>
-      <span class="text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-2 py-1 rounded">
+      <span class="text-base font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-1 rounded">
         {{ t(lang, sade_phase_key) }}
       </span>
     </div>
-    <div class="px-6 py-5 space-y-4">
-      <p class="text-base text-bhagya-ink leading-relaxed">{{ t(lang, sade_about_key) }}</p>
+    <div class="space-y-5 max-w-3xl">
+      <p class="text-[17px] text-bhagya-ink leading-relaxed">{{ t(lang, sade_about_key) }}</p>
 
       {# TIMELINE — 3-column compact stat strip with dates + progress #}
       {% if sade_sati.overall_start and sade_sati.overall_end %}
@@ -694,18 +702,18 @@
       {# Compute elapsed/remaining via dates passed in context: rely on Jinja math #}
       <div class="grid sm:grid-cols-3 gap-3 bg-bhagya-cream-2 rounded p-4 border border-bhagya-line-2">
         <div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-0.5">{{ t(lang, 'sade_sati_started') }}</div>
-          <div class="font-marcellus text-base text-bhagya-ink tabular-nums">{{ month_year(sade_sati.overall_start, lang) }}</div>
+          <div class="text-base font-semibold text-bhagya-muted mb-0.5">{{ t(lang, 'sade_sati_started') }}</div>
+          <div class="font-marcellus text-[21px] text-bhagya-ink tabular-nums">{{ month_year(sade_sati.overall_start, lang) }}</div>
         </div>
         {% if sade_sati.phase_end %}
         <div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-0.5">{{ t(lang, 'sade_sati_phase_ends') }}</div>
-          <div class="font-marcellus text-base text-bhagya-ink tabular-nums">{{ month_year(sade_sati.phase_end, lang) }}</div>
+          <div class="text-base font-semibold text-bhagya-muted mb-0.5">{{ t(lang, 'sade_sati_phase_ends') }}</div>
+          <div class="font-marcellus text-[21px] text-bhagya-ink tabular-nums">{{ month_year(sade_sati.phase_end, lang) }}</div>
         </div>
         {% endif %}
         <div>
-          <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-0.5">{{ t(lang, 'sade_sati_ends') }}</div>
-          <div class="font-marcellus text-base text-bhagya-ink tabular-nums">{{ month_year(sade_sati.overall_end, lang) }}</div>
+          <div class="text-base font-semibold text-bhagya-muted mb-0.5">{{ t(lang, 'sade_sati_ends') }}</div>
+          <div class="font-marcellus text-[21px] text-bhagya-ink tabular-nums">{{ month_year(sade_sati.overall_end, lang) }}</div>
         </div>
       </div>
 
@@ -715,7 +723,7 @@
         <div class="h-2 bg-bhagya-line overflow-hidden">
           <div class="h-full bg-bhagya-saffron transition-all" style="width: {{ pct }}%;"></div>
         </div>
-        <div class="flex justify-between text-xs text-bhagya-muted mt-1.5 tabular-nums">
+        <div class="flex justify-between text-base text-bhagya-muted mt-1.5 tabular-nums">
           <span>{{ sade_sati_elapsed_years }} {{ t(lang, 'sade_sati_years') }} {{ t(lang, 'sade_sati_elapsed') }}</span>
           <span>{{ sade_sati_remaining_years }} {{ t(lang, 'sade_sati_years') }} {{ t(lang, 'sade_sati_remaining') }}</span>
         </div>
@@ -724,25 +732,25 @@
 
       <div class="grid sm:grid-cols-2 gap-4">
         <div class="bg-amber-50/50 border border-amber-100 rounded p-4">
-          <div class="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1.5">{{ t(lang, 'sade_sati_themes_label') }}</div>
-          <p class="text-sm text-bhagya-ink-soft leading-relaxed">{{ t(lang, sade_themes_key) }}</p>
+          <div class="text-base font-semibold text-amber-800 mb-1.5">{{ t(lang, 'sade_sati_themes_label') }}</div>
+          <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">{{ t(lang, sade_themes_key) }}</p>
         </div>
         <div class="bg-emerald-50/40 border border-emerald-100 rounded p-4">
-          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-800 mb-1.5">{{ t(lang, 'sade_sati_guidance_label') }}</div>
-          <p class="text-sm text-bhagya-ink-soft leading-relaxed">{{ t(lang, sade_guide_key) }}</p>
+          <div class="text-base font-semibold text-emerald-800 mb-1.5">{{ t(lang, 'sade_sati_guidance_label') }}</div>
+          <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">{{ t(lang, sade_guide_key) }}</p>
         </div>
       </div>
 
       {# Balance — what this period gives in return #}
       <div class="bg-bhagya-cream-2 border border-bhagya-line-2 rounded p-4">
-        <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1.5">{{ t(lang, 'sade_sati_balance_label') }}</div>
-        <p class="text-sm text-bhagya-ink-soft leading-relaxed">{{ t(lang, 'sade_sati_balance') }}</p>
+        <div class="text-base font-semibold text-bhagya-muted mb-1.5">{{ t(lang, 'sade_sati_balance_label') }}</div>
+        <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">{{ t(lang, 'sade_sati_balance') }}</p>
       </div>
 
       {# Traditional precautions / remedies #}
       <div class="bg-bhagya-cream-2 border border-bhagya-line rounded p-4">
-        <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-sindoor mb-1.5">{{ t(lang, 'sade_sati_precautions_label') }}</div>
-        <p class="text-sm text-bhagya-ink-soft leading-relaxed">{{ t(lang, 'sade_sati_precautions') }}</p>
+        <div class="text-base font-semibold text-bhagya-sindoor mb-1.5">{{ t(lang, 'sade_sati_precautions_label') }}</div>
+        <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">{{ t(lang, 'sade_sati_precautions') }}</p>
       </div>
 
     </div>
@@ -801,42 +809,43 @@
      The retry is a plain GET /kundli, which regenerates because nothing was
      cached. Not offered for a too-large chart, where a retry builds the same
      request. #}
-  <section data-reading-unavailable role="status"
-           class="bg-white border border-bhagya-line p-6 sm:p-8"
+  <section id="reading" data-reading-unavailable role="status"
+           class="bg-white border border-bhagya-line p-6 sm:p-8 scroll-mt-20"
            style="border-left: 3px solid #F6BE2C;">
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-3">{{ reading_unavailable.title }}</h2>
+    <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-3">{{ reading_unavailable.title }}</h2>
     <p class="leading-relaxed text-bhagya-ink text-base">{{ reading_unavailable.message }}</p>
     {% if reading_unavailable.retry %}
     <a href="{{ request.url.path }}{% if request.url.query %}?{{ request.url.query }}{% endif %}" data-reading-retry
-       class="inline-block mt-4 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-semibold px-4 py-2 rounded transition-colors">{{ t(lang, 'natal_unavailable_retry') }}</a>
+       class="inline-block mt-4 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-base font-semibold px-4 min-h-[44px] rounded transition-colors">{{ t(lang, 'natal_unavailable_retry') }}</a>
     {% endif %}
   </section>
   {% endif %}
+  {% if sections %}<div class="space-y-8 sm:space-y-10">
   {% for title, body in sections %}
   {% set _first_word = title.split()[0] if title else '' %}
   {% set _icon = _section_icons.get(_first_word, '⋄') %}
-  <article data-reveal class="bg-white border border-bhagya-line p-6 sm:p-8"
-           style="border-left: 3px solid #F6BE2C;">
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-3 flex items-center gap-2.5">
+  <article data-reveal class="border-t border-bhagya-border pt-6 sm:pt-8"{% if loop.first and not reading_unavailable %} id="reading"{% endif %}>
+    <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-3 flex items-center gap-2.5">
       <span aria-hidden="true" class="text-2xl leading-none opacity-70">{{ _icon }}</span>
       <span>{{ title }}</span>
     </h2>
-    <p class="leading-relaxed text-bhagya-ink whitespace-pre-wrap text-base">{{ body | linkify_learn(lang) }}</p>
+    <p class="leading-[1.75] text-bhagya-ink whitespace-pre-wrap text-lg max-w-3xl">{{ body | linkify_learn(lang) }}</p>
   </article>
   {% endfor %}
+  </div>{% endif %}
 
   {% if is_snapshot %}
   {# SNAPSHOT recipient CTA — replaces the return-triggers block for
      shared-view mode. Only real action: get their own reading. #}
   <section data-reveal class="bg-bhagya-cream-2 border border-bhagya-line p-6 sm:p-8 no-print text-center">
     <h2 class="font-marcellus text-2xl text-bhagya-ink mb-2">{% if lang == 'hi' %}क्या आप अपनी मुफ्त कुंडली चाहते हैं?{% else %}Want your own free reading?{% endif %}</h2>
-    <p class="text-sm text-bhagya-ink-soft max-w-xl mx-auto mb-5 leading-relaxed">
+    <p class="text-[17px] text-bhagya-ink-soft max-w-xl mx-auto mb-5 leading-relaxed">
       {% if lang == 'hi' %}अपना जन्म विवरण भरें और कुछ ही सेकंड में ऐसी ही अपनी वैदिक कुंडली पाएँ। मुफ्त, ईमानदार और आपकी कुंडली पर आधारित। न कोई बिक्री, न लॉगिन की ज़रूरत।{% else %}Enter your birth details and get a personalised Vedic Kundli reading like this one in seconds. Free, honest, chart-based — no upsell, no login required.{% endif %}
     </p>
     <a href="/" class="inline-flex items-center gap-2 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-base font-semibold px-6 py-3 rounded transition-colors">
       {% if lang == 'hi' %}मेरी मुफ्त कुंडली बनाएँ &rarr;{% else %}Generate my free Kundli &rarr;{% endif %}
     </a>
-    <p class="text-xs text-bhagya-muted mt-4">
+    <p class="text-base text-bhagya-muted mt-4">
       {% if lang == 'hi' %}साझा करने की तिथि {{ snapshot.created_at[:10] if snapshot else '' }} &middot;
       लिंक {{ snapshot.expires_at[:10] if snapshot else '' }} तक खुलेगा{% else %}Shared reading created {{ snapshot.created_at[:10] if snapshot else '' }} &middot;
       Link expires {{ snapshot.expires_at[:10] if snapshot else '' }}{% endif %}
@@ -855,8 +864,8 @@
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
       </svg>
       <div>
-        <h2 class="font-marcellus text-xl text-bhagya-ink mb-1">{% if lang == 'hi' %}कल फिर आइए{% else %}Come back tomorrow{% endif %}</h2>
-        <p class="text-sm text-bhagya-ink-soft leading-relaxed">
+        <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-1">{% if lang == 'hi' %}कल फिर आइए{% else %}Come back tomorrow{% endif %}</h2>
+        <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">
           {% if reading_unavailable %}
             {% if lang == 'hi' %}बुकमार्क जोड़ लें, ताकि लिखित फल पढ़ने के लिए लौटने पर आपकी कुंडली एक टैप में खुल जाए।{% else %}Add a bookmark so your chart is one tap away when you come back for the written reading.{% endif %}
           {% elif _rt_user %}
@@ -871,7 +880,7 @@
     <div class="flex flex-wrap gap-2.5">
       {# Bookmark button — Ctrl+D shortcut on desktop; explicit hint on mobile #}
       <button type="button" data-bookmark-trigger
-              class="inline-flex items-center gap-2 bg-white border border-bhagya-border hover:border-bhagya-saffron text-bhagya-sindoor text-sm font-semibold px-4 py-2 rounded transition-colors">
+              class="inline-flex items-center gap-2 bg-white border border-bhagya-border hover:border-bhagya-saffron text-bhagya-sindoor text-base font-semibold px-4 min-h-[44px] rounded transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
         </svg>
@@ -881,7 +890,7 @@
       {% if not _rt_user and google_client_id %}
       {# Signed-out visitors: nudge sign-in for cross-device sync of saved charts #}
       <button type="button" id="google-signin-trigger-natal"
-              class="inline-flex items-center gap-2 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-sm font-semibold px-4 py-2 rounded transition-colors">
+              class="inline-flex items-center gap-2 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-base font-semibold px-4 min-h-[44px] rounded transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16 12v-4a4 4 0 10-8 0v4M6 12h12v9H6z"/>
         </svg>
@@ -893,7 +902,7 @@
       {# Email-me-this-reading — signed-in only (send goes to their own
          address). Rate-limited server-side to 1 per minute per user. #}
       <button type="button" data-email-reading
-              class="inline-flex items-center gap-2 bg-white border border-bhagya-border hover:border-bhagya-saffron text-bhagya-sindoor text-sm font-semibold px-4 py-2 rounded transition-colors">
+              class="inline-flex items-center gap-2 bg-white border border-bhagya-border hover:border-bhagya-saffron text-bhagya-sindoor text-base font-semibold px-4 min-h-[44px] rounded transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
         </svg>
@@ -907,7 +916,7 @@
          snapshot creation fails. #}
       {% if not reading_unavailable %}
       <a href="#" data-whatsapp-share data-share-method="whatsapp" data-share-content="kundli"
-         class="inline-flex items-center gap-2 bg-white border border-emerald-300 hover:border-emerald-500 text-emerald-800 text-sm font-semibold px-4 py-2 rounded transition-colors">
+         class="inline-flex items-center gap-2 bg-white border border-emerald-300 hover:border-emerald-500 text-emerald-800 text-base font-semibold px-4 min-h-[44px] rounded transition-colors">
         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
         </svg>
@@ -917,7 +926,7 @@
 
       {# Rashifal follow-up — the reader's own Moon rashi #}
       <a href="{{ hindi_url('/rashifal') if lang == 'hi' else '/rashifal' }}#{{ moon.rashi.split(' ')[0] | lower }}"
-         class="inline-flex items-center gap-2 bg-white border border-bhagya-border hover:border-bhagya-saffron text-bhagya-ink-soft text-sm font-semibold px-4 py-2 rounded transition-colors">
+         class="inline-flex items-center gap-2 bg-white border border-bhagya-border hover:border-bhagya-saffron text-bhagya-ink-soft text-base font-semibold px-4 min-h-[44px] rounded transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2M5 12H3m18 0h-2m-2.05-7.05l-1.41 1.41M6.46 17.54l-1.41 1.41m0-14.14l1.41 1.41m11.08 11.08l1.41 1.41M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
         </svg>
@@ -1104,37 +1113,37 @@
   </section>
 
   <!-- CONTINUE YOUR CHART ----------------------------------------- -->
-  <section data-reveal class="bg-bhagya-cream-2 border border-bhagya-line p-6 sm:p-8 no-print">
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-2">{{ t(lang, 'continue_chart') }}</h2>
-    <p class="text-bhagya-muted text-sm mb-5">{{ t(lang, 'continue_chart_desc') }}</p>
+  <section data-reveal class="border-t border-bhagya-border pt-6 sm:pt-8 no-print">
+    <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-2">{{ t(lang, 'continue_chart') }}</h2>
+    <p class="text-bhagya-muted text-[17px] mb-5">{{ t(lang, 'continue_chart_desc') }}</p>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
       <a href="/today" class="group bg-white p-4 border border-bhagya-line hover:border-bhagya-saffron hover:transition-all relative">
         <span class="absolute top-3 right-3 text-xs font-semibold tracking-wider text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded uppercase">{{ t(lang, 'badge_live') }}</span>
         <div class="text-2xl mb-1">&#9728;</div>
-        <h3 class="font-marcellus text-base text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{{ t(lang, 'daily_horoscope') }} &rarr;</h3>
-        <p class="text-sm text-bhagya-muted leading-relaxed">{{ t(lang, 'daily_horoscope_desc') }}</p>
+        <h3 class="font-marcellus text-[21px] text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{{ t(lang, 'daily_horoscope') }} &rarr;</h3>
+        <p class="text-base text-bhagya-muted leading-relaxed">{{ t(lang, 'daily_horoscope_desc') }}</p>
       </a>
 
       <a href="/ask" class="group bg-white p-4 border border-bhagya-line hover:border-bhagya-saffron hover:transition-all relative">
         <span class="absolute top-3 right-3 text-xs font-semibold tracking-wider text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded uppercase">{{ t(lang, 'badge_live') }}</span>
         <div class="text-2xl mb-1">&#128172;</div>
-        <h3 class="font-marcellus text-base text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{% if lang == 'hi' %}प्रश्न पूछें{% else %}Ask a question{% endif %} &rarr;</h3>
-        <p class="text-sm text-bhagya-muted leading-relaxed">{% if lang == 'hi' %}अपनी कुंडली पर आधारित कोई भी प्रश्न पूछें{% else %}Free-form Q&amp;A grounded in your chart{% endif %}</p>
+        <h3 class="font-marcellus text-[21px] text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{% if lang == 'hi' %}प्रश्न पूछें{% else %}Ask a question{% endif %} &rarr;</h3>
+        <p class="text-base text-bhagya-muted leading-relaxed">{% if lang == 'hi' %}अपनी कुंडली पर आधारित कोई भी प्रश्न पूछें{% else %}Free-form Q&amp;A grounded in your chart{% endif %}</p>
       </a>
 
       <a href="/matching" class="group bg-white p-4 border border-bhagya-line hover:border-bhagya-saffron hover:transition-all relative">
         <span class="absolute top-3 right-3 text-xs font-semibold tracking-wider text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded uppercase">{{ t(lang, 'badge_live') }}</span>
         <div class="text-2xl mb-1">&#10084;</div>
-        <h3 class="font-marcellus text-base text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{{ t(lang, 'kundali_matching') }} &rarr;</h3>
-        <p class="text-sm text-bhagya-muted leading-relaxed">{{ t(lang, 'kundali_matching_desc') }}</p>
+        <h3 class="font-marcellus text-[21px] text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{{ t(lang, 'kundali_matching') }} &rarr;</h3>
+        <p class="text-base text-bhagya-muted leading-relaxed">{{ t(lang, 'kundali_matching_desc') }}</p>
       </a>
 
       <a href="/dasha" class="group bg-white p-4 border border-bhagya-line hover:border-bhagya-saffron hover:transition-all relative">
         <span class="absolute top-3 right-3 text-xs font-semibold tracking-wider text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded uppercase">{{ t(lang, 'badge_live') }}</span>
         <div class="text-2xl mb-1">&#9211;</div>
-        <h3 class="font-marcellus text-base text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{{ t(lang, 'dasha_periods') }} &rarr;</h3>
-        <p class="text-sm text-bhagya-muted leading-relaxed">{{ t(lang, 'dasha_periods_desc') }}</p>
+        <h3 class="font-marcellus text-[21px] text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{{ t(lang, 'dasha_periods') }} &rarr;</h3>
+        <p class="text-base text-bhagya-muted leading-relaxed">{{ t(lang, 'dasha_periods_desc') }}</p>
       </a>
     </div>
   </section>
@@ -1148,6 +1157,8 @@
 
   </div>
 </main>
+<script src="/static/js/sky.js?v={{ asset_v('js/sky.js') }}" defer></script>
+<script src="/static/js/kundli.js?v={{ asset_v('js/kundli.js') }}" defer></script>
 {# #1067: declared, fired by analytics.js (an inline Analytics call runs before the deferred script and throws). #}
 {% from "_analytics_event.html" import analytics_event %}
 {% if fire_kundli_generated %}
