@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T02:30:03Z",
+ "generated_at": "2026-12-29T04:10:46Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -318,8 +318,8 @@
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 3.79 -> 7.57",
-    "detail": "1490 loop comments in the last 7d against 668 the window before; busiest threads #2048 (52), #2113 (27), #2108 (17). 65 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: comments per PR 3.78 -> 7.59",
+    "detail": "1483 loop comments in the last 7d against 686 the window before; busiest threads #2048 (52), #2113 (27), #2108 (17). 65 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -819,11 +819,25 @@
    "headline": "MET",
    "at": "2026-12-27T00:49:56Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/2230#issuecomment-8107894585"
+  },
+  {
+   "number": 2245,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2026-12-29T03:57:43Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/2245#issuecomment-8173604378"
+  },
+  {
+   "number": 2307,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2026-12-29T03:57:42Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/2307#issuecomment-8173604076"
   }
  ],
  "outcome_counts": {
   "PENDING": 15,
-  "MET": 22,
+  "MET": 24,
   "HIT": 2,
   "MISS": 15,
   "INCONCLUSIVE": 3,
@@ -886,12 +900,12 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 18,
+  "comments": 17,
   "reasons": {
    "already delivered": 7,
    "other": 5,
-   "fails the evidence check": 3,
-   "needs a workflow edit": 3
+   "needs a workflow edit": 3,
+   "fails the evidence check": 2
   },
   "by_issue": [
    {

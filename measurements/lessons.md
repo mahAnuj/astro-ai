@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-29T02:30:03Z)
+# Lessons — last 30 days (generated 2026-12-29T04:10:46Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -20,7 +20,7 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-18 stand-down comments; reasons: already delivered 7, other 5, fails the evidence check 3, needs a workflow edit 3
+17 stand-down comments; reasons: already delivered 7, other 5, needs a workflow edit 3, fails the evidence check 2
 - #2173: 3 cycles stood down on it (other) — chief rules on it
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
@@ -31,11 +31,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - reverted commits on main: 0
 - failed verify-production runs: 7
 - ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.79 -> 7.57
+  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.78 -> 7.59
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 3, MET 22, MET_QUALIFIED 1, MISS 15, OTHER 4, PARTIAL 6, PENDING 15
+counts: HIT 2, INCONCLUSIVE 3, MET 24, MET_QUALIFIED 1, MISS 15, OTHER 4, PARTIAL 6, PENDING 15
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -104,6 +104,8 @@ counts: HIT 2, INCONCLUSIVE 3, MET 22, MET_QUALIFIED 1, MISS 15, OTHER 4, PARTIA
 - #2163: PENDING — pending — scoreable from 2027-01-24
 - #2179: MET — MET
 - #2230: MET — MET
+- #2245: MET — MET
+- #2307: MET — MET
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 

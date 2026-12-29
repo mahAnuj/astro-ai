@@ -1,0 +1,185 @@
+{
+  "source": "ga4",
+  "property": "543505751",
+  "mode": "leaving",
+  "window": [
+    "2026-11-29",
+    "2026-12-26"
+  ],
+  "days": 28,
+  "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
+  "channels_left_out": [
+    "Direct",
+    "Unassigned"
+  ],
+  "landing_count": 81,
+  "truncated": false,
+  "rows": [
+    {
+      "path": "/learn/7th-lord-placement-marriage-guide",
+      "sessions": 118,
+      "went_on": 8,
+      "went_on_rate": 0.0678,
+      "left": 110,
+      "left_after_reading": 51,
+      "left_quickly": 59,
+      "avg_engagement_seconds": 95,
+      "direct_sessions": 30
+    },
+    {
+      "path": "/hi/rashifal",
+      "sessions": 107,
+      "went_on": 4,
+      "went_on_rate": 0.0374,
+      "left": 103,
+      "left_after_reading": 58,
+      "left_quickly": 45,
+      "avg_engagement_seconds": 23,
+      "direct_sessions": 1
+    },
+    {
+      "path": "/learn/jupiter-in-10th-house-career",
+      "sessions": 51,
+      "went_on": 0,
+      "went_on_rate": 0.0,
+      "left": 51,
+      "left_after_reading": 27,
+      "left_quickly": 24,
+      "avg_engagement_seconds": 114,
+      "direct_sessions": 4
+    },
+    {
+      "path": "/learn/rahu-mahadasha-ketu-antardasha",
+      "sessions": 40,
+      "went_on": 8,
+      "went_on_rate": 0.2,
+      "left": 32,
+      "left_after_reading": 18,
+      "left_quickly": 14,
+      "avg_engagement_seconds": 198,
+      "direct_sessions": 7
+    },
+    {
+      "path": "/learn/saturn-in-10th-house-career",
+      "sessions": 38,
+      "went_on": 2,
+      "went_on_rate": 0.0526,
+      "left": 36,
+      "left_after_reading": 13,
+      "left_quickly": 23,
+      "avg_engagement_seconds": 84,
+      "direct_sessions": 5
+    },
+    {
+      "path": "/muhurat/griha-pravesh",
+      "sessions": 38,
+      "went_on": 18,
+      "went_on_rate": 0.4737,
+      "left": 20,
+      "left_after_reading": 9,
+      "left_quickly": 11,
+      "avg_engagement_seconds": 67,
+      "direct_sessions": 7
+    },
+    {
+      "path": "/learn/career-during-sade-sati",
+      "sessions": 37,
+      "went_on": 9,
+      "went_on_rate": 0.2432,
+      "left": 28,
+      "left_after_reading": 10,
+      "left_quickly": 18,
+      "avg_engagement_seconds": 206,
+      "direct_sessions": 6
+    },
+    {
+      "path": "/",
+      "sessions": 34,
+      "went_on": 22,
+      "went_on_rate": 0.6471,
+      "left": 12,
+      "left_after_reading": 0,
+      "left_quickly": 12,
+      "avg_engagement_seconds": 219,
+      "direct_sessions": 68
+    },
+    {
+      "path": "/panchang",
+      "sessions": 32,
+      "went_on": 9,
+      "went_on_rate": 0.2812,
+      "left": 23,
+      "left_after_reading": 5,
+      "left_quickly": 18,
+      "avg_engagement_seconds": 65,
+      "direct_sessions": 0
+    },
+    {
+      "path": "/learn/rahu-mahadasha-career-problems",
+      "sessions": 27,
+      "went_on": 3,
+      "went_on_rate": 0.1111,
+      "left": 24,
+      "left_after_reading": 8,
+      "left_quickly": 16,
+      "avg_engagement_seconds": 140,
+      "direct_sessions": 14
+    },
+    {
+      "path": "/learn/chronic-health-issues-kundli",
+      "sessions": 22,
+      "went_on": 4,
+      "went_on_rate": 0.1818,
+      "left": 18,
+      "left_after_reading": 8,
+      "left_quickly": 10,
+      "avg_engagement_seconds": 294,
+      "direct_sessions": 1
+    },
+    {
+      "path": "/learn/10th-lord-in-6th-house-career",
+      "sessions": 16,
+      "went_on": 2,
+      "went_on_rate": 0.125,
+      "left": 14,
+      "left_after_reading": 9,
+      "left_quickly": 5,
+      "avg_engagement_seconds": 176,
+      "direct_sessions": 7
+    },
+    {
+      "path": "/learn/debilitated-sun-career",
+      "sessions": 16,
+      "went_on": 2,
+      "went_on_rate": 0.125,
+      "left": 14,
+      "left_after_reading": 12,
+      "left_quickly": 2,
+      "avg_engagement_seconds": 199,
+      "direct_sessions": 8
+    },
+    {
+      "path": "/learn/gochar-2026-planetary-transits",
+      "sessions": 15,
+      "went_on": 0,
+      "went_on_rate": 0.0,
+      "left": 15,
+      "left_after_reading": 4,
+      "left_quickly": 11,
+      "avg_engagement_seconds": 7,
+      "direct_sessions": 27
+    },
+    {
+      "path": "/learn/name-numerology-explained",
+      "sessions": 15,
+      "went_on": 0,
+      "went_on_rate": 0.0,
+      "left": 15,
+      "left_after_reading": 9,
+      "left_quickly": 6,
+      "avg_engagement_seconds": 85,
+      "direct_sessions": 1
+    }
+  ],
+  "coverage_note": "the 15 busiest of 81 landings; went_on is sessions that recorded an event on another path (for the rashifal hub, one that is not a sign's page); a page missing here is not measured, never zero"
+}
