@@ -1,0 +1,25 @@
+{# THE NINE PLANETS (redesign, step 5): the positions table as rows a reader can follow. Every value the table had is here: sign,
+   degree, house, nakshatra, pada and retrograde. The meaning beside a row restates it in the words of the knowledge files; the page
+   says so and claims nothing more. Context: view, chart, lang. #}
+{% set _l = 'hi' if lang == 'hi' else 'en' %}
+<div data-planet-rows>
+  <div class="border-t border-bhagya-line py-4 grid gap-x-5 lg:grid-cols-[4rem_9rem_minmax(0,1fr)]">
+    <span class="hidden lg:block"></span>
+    <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ t(lang, 'lagna') }}</h3>
+    <p class="text-[17px] text-bhagya-ink"><strong>{{ chart_name(chart.lagna_rashi, lang) }}</strong> <span class="text-bhagya-muted">({{ chart.lagna_longitude|degree_text }}&deg;)</span></p>
+  </div>
+  {% for p in chart.planets %}
+  <div class="border-t border-bhagya-line py-4 grid gap-x-10 gap-y-2 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center">
+    <div class="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 lg:grid-cols-[4rem_9rem_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-5 lg:items-center text-[17px] leading-snug text-bhagya-ink">
+      <img src="/static/planets/{{ p.name | lower }}.webp" width="64" height="64" alt="" loading="lazy" class="w-14 h-14 lg:w-16 lg:h-16 row-span-4 lg:row-span-1">
+      <h3 class="font-marcellus text-[23px] leading-tight">{{ chart_name(p.name, lang) }}
+        {% for tone, en, hi in view.states[p.name] %}<span class="inline-block align-middle font-hind text-sm font-semibold px-2 py-0.5 rounded {% if tone == 'good' %}bg-emerald-100 text-emerald-800{% else %}bg-bhagya-cream-2 text-bhagya-ink-soft{% endif %}">{{ hi if lang == 'hi' else en }}</span> {% endfor %}</h3>
+      <p><strong>{{ chart_name(p.rashi, lang) }}</strong> <span class="text-bhagya-muted">{{ p.longitude|degree_text }}&deg;</span><span class="block text-bhagya-muted">{{ panchang_name(p.nakshatra, lang) }} {{ t(lang, 'nakshatra_suffix') }}{% if p.pada %} <span class="text-bhagya-muted-2">&middot;</span> <span data-pada>{{ t(lang, 'pada_label', n=p.pada) }}</span>{% endif %}</span></p>
+      <p><strong>{% if lang == 'hi' %}भाव{% else %}House{% endif %} {{ p.house }}</strong><span class="text-bhagya-muted lg:block">{{ ' ' }}{{ view.house_words[p.house][_l][0] }}</span></p>
+    </div>
+    <p class="border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] leading-relaxed text-bhagya-muted">
+      {%- if lang == 'hi' %}{{ planet_name(p.name, lang) }} यानी {{ view.planet_words[p.name]['hi'] }}। भाव {{ p.house }} यानी {{ view.house_words[p.house]['hi'][1] }}।
+      {%- else %}{% if p.name in ['Sun', 'Moon'] %}The {% endif %}{{ p.name }} stands for {{ view.planet_words[p.name]['en'] }}. House {{ p.house }} is {{ view.house_words[p.house]['en'][1] }}.{% endif %}</p>
+  </div>
+  {% endfor %}
+</div>

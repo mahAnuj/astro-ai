@@ -1,0 +1,29 @@
+{# PRESS ANY HOUSE (redesign, step 5): what a house stands for, the sign it holds, its ruler and the planets in it. All of it is read
+   from the computed chart (chart_view.houses) and the short lists of knowledge/houses.md and grahas.md. The numbers under the
+   chart do the same as the cells, for the South Indian drawing, a keyboard and a thumb. Context: view, lang. #}
+<div class="no-print" data-houses>
+  <div class="grid grid-cols-6 gap-1.5" role="group" aria-label="{% if lang == 'hi' %}भाव चुनें{% else %}Choose a house{% endif %}">
+    {% for h in view.houses %}
+    <button type="button" data-house="{{ h.n }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"
+            aria-label="{% if lang == 'hi' %}भाव {{ h.n }}, {{ view.house_words[h.n]['hi'][0] }}{% else %}House {{ h.n }}, {{ view.house_words[h.n]['en'][0] }}{% endif %}"
+            class="min-h-[44px] bg-white border border-bhagya-border rounded text-lg text-bhagya-ink aria-pressed:bg-bhagya-sindoor aria-pressed:text-bhagya-cream aria-pressed:border-bhagya-sindoor aria-pressed:font-semibold">{{ h.n }}</button>
+    {% endfor %}
+  </div>
+  <div class="mt-5 border-l-[5px] border-double border-bhagya-sindoor pl-4 min-h-[250px]" aria-live="polite">
+    {% for h in view.houses %}
+    {% set _w = view.house_words[h.n][lang if lang == 'hi' else 'en'] %}
+    <div data-house-panel="{{ h.n }}"{% if not loop.first %} hidden{% endif %}>
+      <p class="text-base text-bhagya-muted">{% if lang == 'hi' %}भाव {{ h.n }} · {{ chart_name(h.rashi, lang) }}{% else %}House {{ h.n }} · {{ h.rashi }}{% endif %}</p>
+      <p class="font-marcellus text-[28px] leading-tight text-bhagya-ink">{{ _w[0] }}</p>
+      <p class="text-[17px] leading-relaxed text-bhagya-ink mt-1">{{ _w[1][:1] | upper }}{{ _w[1][1:] }}{{ '।' if lang == 'hi' else '.' }}</p>
+      {% for name in h.planets %}
+      <p class="flex gap-3 items-start mt-3 text-[17px] leading-relaxed text-bhagya-ink"><img src="/static/planets/{{ name | lower }}.webp" width="40" height="40" alt="" loading="lazy" class="w-10 h-10 flex-none">
+        <span><strong>{{ planet_name(name, lang) }}</strong>{% if lang == 'hi' %} यहाँ है: {{ view.planet_words[name]['hi'] }}।{% else %} is here: {{ view.planet_words[name]['en'] }}.{% endif %}</span></p>
+      {% endfor %}
+      <p class="text-[17px] leading-relaxed text-bhagya-muted mt-3">
+        {%- if lang == 'hi' %}{% if not h.planets %}यहाँ कोई ग्रह नहीं है। {% endif %}इस राशि के स्वामी {{ planet_name(h.ruler, lang) }} {% if h.ruler_house == h.n %}इसी भाव में हैं।{% else %}{{ in_house_hi(h.ruler_house) }} भाव में हैं ({{ view.house_words[h.ruler_house]['hi'][0] }})।{% endif %}
+        {%- else %}{% if not h.planets %}No planet stands here. {% endif %}Its sign is ruled by {{ h.ruler }}, which stands {% if h.ruler_house == h.n %}in this same house.{% else %}in house {{ h.ruler_house }} ({{ view.house_words[h.ruler_house]['en'][0] | lower }}).{% endif %}{% endif %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>

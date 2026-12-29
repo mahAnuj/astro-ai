@@ -33,6 +33,7 @@ from astro_ai import cache, email_sender, events, notify, probe, snapshots, stor
 from astro_ai.identity import identity_key, short_key
 from astro_ai.profiling import NATAL_SNAPSHOT_EVENT, coarse_profile
 from astro_ai import providers as llm_providers
+from astro_ai import chart_view
 from astro_ai.chart import (
     ChartError,
     compute_bhagya_score,
@@ -522,6 +523,7 @@ async def _render_natal_for(request: Request, details: BirthDetails,
             "reading_unavailable": reading_unavailable,
             "sections": sections,
             "chart": chart,
+            "view": chart_view.page(chart),
             "flags": flags,
             "lang": lang,
             "lagna_glyph": symbol_for_rashi_label(chart.lagna_rashi),
@@ -914,6 +916,7 @@ async def view_kundli_snapshot(request: Request, short_id: str) -> HTMLResponse:
             "reading": snap.reading_text,
             "sections": sections,
             "chart": chart,
+            "view": chart_view.page(chart),
             "flags": compute_vedic_flags(chart),
             "lang": snap.lang,
             "lagna_glyph": symbol_for_rashi_label(chart.lagna_rashi),
