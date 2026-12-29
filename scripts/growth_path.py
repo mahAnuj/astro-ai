@@ -45,6 +45,16 @@ detect_ops_regressions.py raises `growth-gap` when that is more than a week and 
     growth_path.py ask --out /tmp/growth-path.json
     growth_path.py check --path /tmp/growth-path.json --report /tmp/report.md [--add]
 
+THE STEPS INSIDE A TOOL OR A SIGN-UP
+------------------------------------
+`measurements/ga4-funnels.json` counts the sessions that reached each step of a tool or a sign-up:
+box shown, opened, sent. Every pair of steps next to each other is a row with a rate and a target,
+named `<funnel>/<from>-<to>`. One of them is asked about per run (`pick`): the one that loses the
+most sessions, in a funnel nobody is already changing. It is answered, checked, alarmed on and
+scored exactly like a stage. A pair has to have MIN_SESSIONS at its first step, MIN_FUNNEL_DAYS of
+figures and a target within MAX_RISE, or it is not asked about: a field created last week is not
+measured yet, and never a zero.
+
 No model. EXIT CODES: 0 done; 1 `check` found a stage without an answer; 2 a file it cannot read.
 """
 from __future__ import annotations
@@ -71,9 +81,12 @@ KEYS = {"found": "objective_top5", "kundli": "kundlis_28d", "signup": "email_sig
 Z = 1.645 + 0.842            # one-sided 5%, 80% power, as leave_check.py
 SCORING_DAYS = 35            # 28 days after the deploy, the 3 GA4 lags, and slack, as leave_check.py
 MAX_DAYS = 35                # the longest a stage may be put off
+MIN_SESSIONS, MAX_RISE = 40, 20.0       # a funnel step, as leave_check.py picks a page
+MAX_SPLITS = 8                          # where a step loses the most, the rest is a long tail
+MIN_FUNNEL_DAYS = 14                    # two whole weeks, so weekends weigh the same
 HEADING = "## The path to a regular reader"
-LINE = re.compile(r"<!--\s*growth-path:\s*(\w+)\s+(?:#(\d+)|not-now\s+(\d{4}-\d{2}-\d{2}))\s*-->")
 GONE = re.compile(r"HTTP 4(?:04|10)\b")
+LINE = re.compile(r"<!--\s*growth-path:\s*(\w+(?:/[\w-]+)?)\s+(?:#(\d+)|not-now\s+(\d{4}-\d{2}-\d{2}))\s*-->")
 REPORT_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -160,7 +173,7 @@ def answers(text: str, on: date) -> dict[str, dict]:
     """{stage: {"issue": n} or {"until": date}} from one report written `on` that day."""
     out = {}
     for stage, issue, until in LINE.findall(text):
-        if stage not in STAGES:
+        if stage not in STAGES and "/" not in stage:
             continue
         if issue:
             out[stage] = {"issue": int(issue), "said": on.isoformat()}
@@ -179,7 +192,7 @@ def said_so_far(reports: Path) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {s: [] for s in STAGES}
     for p in sorted((q for q in Path(reports).glob("*.md") if REPORT_NAME.match(q.stem)), reverse=True):
         for stage, a in answers(p.read_text(encoding="utf-8", errors="replace"), date.fromisoformat(p.stem)).items():
-            out[stage].append(a)
+            out.setdefault(stage, []).append(a)
     return out
 
 
@@ -212,15 +225,77 @@ def why_not(answer: dict, now: datetime, issue: Callable[[int], dict]) -> str | 
 def owned(mdir: Path, issue: Callable[[int], dict], now: datetime, previous: list[dict] = ()) -> list[dict]:
     """`stages`, each with `owner` (the newest answer that holds, or None) and `unowned_since`.
     Only the newest answer counts: an older one that still held was replaced on purpose."""
+    return _name_owners(stages(mdir), mdir, issue, now, previous)
+
+
+def _name_owners(rows: list[dict], mdir: Path, issue, now: datetime, previous) -> list[dict]:
     since = {r.get("stage"): r.get("unowned_since") for r in previous or [] if isinstance(r, dict)}
     said = said_so_far(Path(mdir) / "discover")
-    rows = stages(mdir)
     for r in rows:
-        last = said[r["stage"]][0] if said[r["stage"]] else None
+        last = (said.get(r["stage"]) or [None])[0]
         wrong = why_not(last, now, issue) if last else "never answered"
         r["owner"] = None if wrong else last
         r["why_unowned"] = wrong
         r["unowned_since"] = (since.get(r["stage"]) or now.date().isoformat()) if wrong else None
+    return rows
+
+
+# ------------------------------------------------------------ the steps inside a tool
+
+def _days(window) -> int:
+    try:
+        a, b = (date.fromisoformat(d) for d in window)
+    except (TypeError, ValueError):
+        return 0
+    return (b - a).days + 1
+
+
+def _pairs(funnel: dict) -> list[tuple[dict, dict]]:
+    steps = [s for s in funnel.get("steps") or [] if isinstance(s, dict)]
+    return list(zip(steps, steps[1:]))
+
+
+def funnel_steps(mdir: Path) -> list[dict]:
+    """A row for each pair of neighbouring steps both of which were counted. A later step above an
+    earlier one is a miscount, so it is left out."""
+    doc, rows, by = _load(mdir, "ga4-funnels.json"), {}, {}
+    for f in doc.get("funnels") or []:
+        if not isinstance(f, dict):
+            continue
+        start = max(filter(None, [(doc.get("window") or [None])[0], f.get("since")]), default=None)
+        window = [start, (doc.get("window") or [None, None])[1]]
+        for a, b in _pairs(f):
+            n, of = b.get("sessions"), a.get("sessions")
+            if not (_num(n) and _num(of) and 0 <= n <= of and of > 0):
+                continue
+            stage = f"{f.get('funnel')}/{a.get('step')}-{b.get('step')}"
+            if f.get("split"):
+                by.setdefault(stage, []).append({"split": f["split"], "count": n, "of": of, "lost": of - n})
+                continue
+            target = round(_target(n, of), 1)
+            value = round(100 * n / of, 1)
+            rows[stage] = {"stage": stage, "what": f"sessions in `{f.get('funnel')}` that went from `{a.get('step')}` "
+                                                   f"to `{b.get('step')}`, %",
+                           "funnel": f.get("funnel"), "value": value, "previous": None, "target": target, "count": n,
+                           "of": of, "lost": of - n, "window": window, "exits": f.get("exits"),
+                           "enough_data": of >= MIN_SESSIONS and target - value <= MAX_RISE and n < of
+                           and _days(window) >= MIN_FUNNEL_DAYS}
+    return [r | {"by": sorted(by.get(s, []), key=lambda x: -x["lost"])[:MAX_SPLITS]} for s, r in rows.items()]
+
+
+def funnels(mdir: Path, issue: Callable[[int], dict], now: datetime, previous: list[dict] = ()) -> list[dict]:
+    """`funnel_steps` with owners. `asked` is True on at most one: the unowned step that loses the most
+    sessions, outside any funnel being changed. The others are not overdue, so they carry no
+    `unowned_since`. A funnel asked about last time stays asked until it is answered."""
+    rows = _name_owners(funnel_steps(mdir), mdir, issue, now, previous)
+    busy = {r["funnel"] for r in rows if r["owner"]}
+    free = [r for r in rows if r["enough_data"] and not r["owner"] and r["funnel"] not in busy]
+    before = {r.get("stage") for r in previous or [] if isinstance(r, dict) and r.get("asked")}
+    pick = max(free, key=lambda r: (r["stage"] in before, r["lost"], r["stage"]), default=None)
+    for r in rows:
+        r["asked"] = r is pick
+        if not r["asked"]:
+            r["unowned_since"] = None
     return rows
 
 
@@ -236,7 +311,7 @@ def lines_for(r: dict) -> dict[str, str]:
     window = " to ".join(r["window"] or ["?", "?"])
     return {"ga4_line": f"ga4: stage `{r['stage']}` ({r['what']}) reads {r['value']}, {r['count']} of {r['of']}, "
                         f"{window} (`scripts/growth_path.py`)",
-            "metric_line": f"metric: stage `{r['stage']}` under `path` in `measurements/growth.json` has `value` at "
+            "metric_line": f"metric: stage `{r['stage']}` under `{'funnels' if '/' in r['stage'] else 'path'}` in `measurements/growth.json` has `value` at "
                            f"least {r['target']} (from {r['value']}) in the 28 days after deploy"}
 
 
@@ -290,7 +365,13 @@ def main(argv: list[str] | None = None, gh=None, now: datetime | None = None) ->
     issue = reader(gh or run_gh, os.environ.get("GH_REPO", "mahAnuj/astro-ai"))
     try:
         if a.cmd == "ask":
-            rows = owned(Path(a.measurements), issue, now)
+            before = _load(Path(a.measurements), "growth.json")
+            rows = owned(Path(a.measurements), issue, now, before.get("path"))
+            steps = funnels(Path(a.measurements), issue, now, before.get("funnels"))
+            rows += [r for r in steps if r["asked"]]
+            if not rows[-1].get("asked"):
+                print("No step inside a tool or a sign-up is asked about: " + (
+                    "each is being changed, or has too few sessions or days to judge." if steps else "none is measured yet."))
             Path(a.out).write_text(json.dumps([r | lines_for(r) for r in rows], indent=1) + "\n", encoding="utf-8")
             print(markdown(rows))
             return 0

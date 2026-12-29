@@ -221,6 +221,10 @@ jobs:
           # this 28-day one is what the analyst scores its fixes on.
           uv run python scripts/fetch_ga4.py --days 28 --leaving > /tmp/ga4-leaving.json \
             || { echo "::warning::GA4 second-page export failed; absent this run"; rm -f /tmp/ga4-leaving.json; }
+          # Sessions at each step of every tool and sign-up (owner, 2026-12-29). growth_path.py
+          # asks the discovery run about the step that loses the most, and its fix is scored here.
+          uv run python scripts/fetch_ga4.py --days 28 --funnels > /tmp/ga4-funnels.json \
+            || { echo "::warning::GA4 funnel export failed; absent this run"; rm -f /tmp/ga4-funnels.json; }
           # Sessions a day up to TODAY, for the `traffic-drop` alarm only (owner, 2026-12-28).
           # The analyst is not told of it: those days are not finished, and it scores.
           uv run python scripts/fetch_ga4.py --provisional > /tmp/ga4-provisional.json \
@@ -311,6 +315,8 @@ jobs:
                                          before calling any rise in Direct growth; may be absent
               /tmp/ga4-leaving.json      the busiest landings: how many sessions reached a second page,
                                          Direct left out; scores a `leave-check` issue; may be absent
+              /tmp/ga4-funnels.json      sessions at each step of every tool and sign-up, from the first
+                                         day each was counted; null is not measured, never 0; may be absent
               /tmp/measure/signins.json  successful sign-ins the server counted per day (#1861);
                                          null is unknown, never 0; may be absent
               /tmp/ga4-anomalies.json    spike days, each broken down by source, landing,
@@ -460,7 +466,7 @@ jobs:
           cp -f /tmp/ga4-trend.json /tmp/measure/ 2>/dev/null || true
           cp -f /tmp/gsc-query-page.json /tmp/gsc-page-daily.json /tmp/ga4-page-locations.json \
                 /tmp/ga4-journeys.json /tmp/ga4-cohorts.json /tmp/ga4-cohorts-prev.json \
-                /tmp/ga4-leaving.json /tmp/ga4-provisional.json /tmp/measure/ 2>/dev/null || true
+                /tmp/ga4-leaving.json /tmp/ga4-funnels.json /tmp/ga4-provisional.json /tmp/measure/ 2>/dev/null || true
           date -u +%Y-%m-%dT%H:%M:%SZ > /tmp/measure/generated-at.txt
 
       # ---- The weekly /ask answer audit (#1167) -------------------------------

@@ -532,7 +532,7 @@ def find(now: datetime | None = None) -> tuple[list[dict], list[str]]:
     except (OSError, json.JSONDecodeError) as exc:
         gr = {}
         unreadable.append(f"growth.json ({exc.__class__.__name__})")
-    old = [(r, s) for r in gr.get("path") or []
+    old = [(r, s) for r in [*(gr.get("path") or []), *(gr.get("funnels") or [])]
            if (s := _instant(f"{r.get('unowned_since')}T00:00:00Z")) and now - s > timedelta(days=GAP_DAYS)]
     if old:
         names = ", ".join(f"`{r['stage']}` ({r['what']}: {r['value']})" for r, _ in old)
