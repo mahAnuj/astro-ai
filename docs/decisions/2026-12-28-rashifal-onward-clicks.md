@@ -29,3 +29,12 @@ other page of ours sends `cta_click` with `from_path` and `to_path`.
 ## Tokens
 
 0. No model call and no new request on the site.
+
+## Correction (#2320, 2026-12-29)
+
+The line "Not counted: opening a sign's reading on the hub. It opens in place" was true on 2026-12-28 when it was
+written. Later that day `2026-12-28-today-to-2027-step.md` made a tap on a sign open its own page:
+`src/astro_ai/templates/rashifal_grid.html` links each sign to `/rashifal/<slug>` (`/hi/rashifal/<slug>` in Hindi).
+That tap is now a link to another page of ours, and the rule above counts it as `cta_click`
+(`static/analytics.js` is unchanged). So a rise in rashifal `cta_click` from `/rashifal` after 2026-12-28 is largely
+readers opening their sign, not readers going somewhere new.

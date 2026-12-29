@@ -181,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
         if a.cmd == "pick":
             doc = build(doc, read_issues(), datetime.now(timezone.utc))
         text = markdown(doc)
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError) as exc:
         print(f"::warning::leave_check.py could not read {src}: {exc!r}")
         return 2
     if a.cmd == "pick":
