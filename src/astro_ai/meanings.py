@@ -92,7 +92,7 @@ _M = [
     Meaning("Purnimanta", "पूर्णिमांत", "counting each month from one full moon to the next.",
             "पूर्णिमा से पूर्णिमा तक मास गिनना।", "vedic_reference.md", ()),
     Meaning("Muhurat", "मुहूर्त", "a time chosen for beginning something.", "कोई काम शुरू करने के लिए चुना गया समय।", "vedic_reference.md", ("muhurta",)),
-    Meaning("Rahu Kaal", "राहु काल", "one part of eight of the day, when by custom nothing new is begun.", "दिन के आठ भागों में से एक, जब रिवाज़ से नया काम शुरू नहीं करते।",
+    Meaning("Rahu Kaal", "राहु काल", "one of the eight equal parts of the daylight, a different one each weekday.", "दिन के उजाले के आठ बराबर भागों में से एक, जो हर वार को अलग होता है।",
             "vedic_reference.md", ("rahu kala", "rahukaal")),
     Meaning("Sidereal", "निरयण", "measured against the stars, not against the seasons as in Western astrology.", "तारों से नापा गया, पश्चिमी ज्योतिष की तरह ऋतुओं से नहीं।",
             "rashis.md", ("ayanamsa",)),
@@ -143,13 +143,13 @@ class _Blocks(HTMLParser):
             self.text.append(data)
 
 
-def _note(m: Meaning) -> str:
-    return (f'<aside class="tika"><p><b>{escape(m.word)}</b> <span lang="hi">{m.hi}</span></p>'
-            f"<p>{escape(m.en, quote=False)}</p></aside>")
+def _note(m: Meaning, lang: str) -> str:
+    said = f'<p lang="hi">{m.meaning_hi}</p>' if lang == "hi" else f"<p>{escape(m.en, quote=False)}</p>"
+    return f'<aside class="tika"><p><b>{escape(m.word)}</b> <span lang="hi">{m.hi}</span></p>{said}</aside>'
 
 
 @lru_cache(maxsize=256)
-def _placed(html: str, skip: tuple[str, ...]) -> str:
+def _placed(html: str, skip: tuple[str, ...], lang: str) -> str:
     out, last, said, since, notes = [], 0, set(skip), APART, 0
     blocks = _Blocks(html).blocks
     for (end, tag, cls, text), (_, _, after, _) in zip(blocks, [*blocks[1:], (0, "", "", "")]):
@@ -181,7 +181,7 @@ def _placed(html: str, skip: tuple[str, ...]) -> str:
             else:
                 said.discard(m.word)   # no room beside this block: the next use can have it
         if fresh:
-            out += [html[last:end], _note(fresh)]
+            out += [html[last:end], _note(fresh, lang)]
             last, since, notes = end, 0, notes + 1
     return "".join([*out, html[last:]])
 
@@ -206,9 +206,10 @@ def words_in(html: str, about: str = "", most: int = 6) -> list[Meaning]:
     return list(found.values())[:most]
 
 
-def beside(html: str, about: str = "") -> Markup:
+def beside(html: str, about: str = "", lang: str = "en") -> Markup:
     """The article body with the meanings of its words set beside the blocks that first use them.
 
     `about` is the article's slug and title. A word that names the article's own subject gets no note: the article is the note.
+    A reader who chose Hindi gets the meaning in Hindi, though the article itself is in English.
     """
-    return Markup(_placed(str(html), _subjects(about)))
+    return Markup(_placed(str(html), _subjects(about), lang))

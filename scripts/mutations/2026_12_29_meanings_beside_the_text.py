@@ -5,7 +5,7 @@ _T = "src/astro_ai/templates/learn_article_base.html"
 
 MUTATIONS = [
     ("meanings: the note goes in before its block and splits it", _M,
-     "out += [html[last:end], _note(fresh)]\n            last,", "out += [html[last:end - 1], _note(fresh)]\n            last,",
+     "out += [html[last:end], _note(fresh, lang)]\n            last,", "out += [html[last:end - 1], _note(fresh, lang)]\n            last,",
      "test_no_article_loses_or_changes_a_single_letter"),
     ("meanings: a word is explained every time", _M,
      "            said.add(m.word)\n", "",
@@ -25,4 +25,7 @@ MUTATIONS = [
     ("meanings: on a computer the notes sit in the text's column", _T,
      ".learn-text > .tika { grid-column: 2;", ".learn-text > .tika { grid-column: 1;",
      "test_on_a_computer_the_notes_stand_in_a_margin_and_the_text_keeps_its_column"),
+    ("meanings: a reader who chose Hindi gets the note in English", _M,
+     'if lang == "hi" else', 'if lang == "xx" else',
+     "test_a_reader_who_chose_hindi_gets_the_meaning_in_hindi"),
 ]

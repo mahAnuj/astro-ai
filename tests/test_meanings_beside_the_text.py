@@ -33,7 +33,7 @@ def test_no_article_loses_or_changes_a_single_letter(client):
 
     arts = [a for a in _articles() if not a.slug[-4:].isdigit()]
     with pytest.MonkeyPatch.context() as mp:
-        mp.setitem(templates.env.globals, "beside", lambda html, about="": html)
+        mp.setitem(templates.env.globals, "beside", lambda html, *_: html)
         own = {a.slug: body(a.slug) for a in arts}
     seen = 0
     for a in arts:
@@ -83,6 +83,16 @@ def test_every_meaning_is_short_plain_and_used_that_way_in_a_book_note():
         assert any(w in text for w in (m.word.lower(), *m.also)), (m.word, m.source)
         assert len(m.en) <= 110 and m.en.endswith(".") and m.meaning_hi.endswith("।"), m.word
         assert re.search(r"[ऀ-ॿ]", m.hi) and not re.search(r"\b(will|must|always|never|curse is|guarantee)\b", m.en), m.word
+
+
+def test_a_reader_who_chose_hindi_gets_the_meaning_in_hindi(client):
+    """The articles are in English; the note beside one follows the reader's own choice of language."""
+    lagna = meanings.MEANINGS["lagna"]
+    en, hi = (meanings.beside("<p>The lagna here.</p>", "", lang) for lang in ("en", "hi"))
+    assert lagna.en in en and lagna.meaning_hi not in en
+    assert f'<p lang="hi">{lagna.meaning_hi}</p>' in hi and lagna.en not in hi
+    en, hi = (client.get(f"/learn/diwali-2027/?lang={lang}").text for lang in ("en", "hi"))
+    assert "Words on this page" in en and "इस पृष्ठ के शब्द" in hi and "Words on this page" not in hi
 
 
 def test_the_year_page_keeps_its_own_layout(client):

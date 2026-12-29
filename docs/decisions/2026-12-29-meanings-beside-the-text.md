@@ -13,7 +13,8 @@ its explanation in the margin. Seven rival sites were read before the design; no
 - `src/astro_ai/meanings.py`: 41 words (lagna, karaka, tithi, amanta ...), each with one short sentence in English and in Hindi and the
   knowledge file that uses the word that way. A meaning says what the word means. It never predicts, advises or states a rule as true.
 - `beside(html)` adds up to seven notes to an article, each right after the block that first uses the word. From 1024px they stand in a
-  margin on the right (CSS grid, no script); on a phone each follows its paragraph. Nothing to press.
+  margin on the right (CSS grid, no script); on a phone each follows its paragraph. Nothing to press. A reader who chose Hindi gets the
+  meaning in Hindi, though the article is in English (added in step 4: step 3's review found the Hindi sentences written but never shown).
 - **The author's text is never edited.** Notes go between blocks. A test takes the notes out of every article and compares what is left
   letter for letter.
 - A note is left out where it would be noise: in headings and verses, where the article explains the word itself, on the page that is
