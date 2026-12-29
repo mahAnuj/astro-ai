@@ -325,7 +325,8 @@ def _render_panchang(request: Request, target_date, city: str = "") -> HTMLRespo
             "moon_info": moon_info,
             "moon_times": moon_times,
             **_lines_context(p, chart_for_loc, target_date, is_today, lang),
-            "coming_up": _coming_up(target_date, lang),
+            # On /panchang only. A dated page is about its own day: the claim tests hold the day before a festival to not naming it.
+            "coming_up": _coming_up(target_date, lang) if want_today else [],
             "moon_dark": day_lines.moon_dark,
             # Keyed off target_date, not today — an archive URL for a festival
             # date must surface that date's festival (issue #132 cross-link).
