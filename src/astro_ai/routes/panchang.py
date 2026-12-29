@@ -19,13 +19,17 @@ here may import ``astro_ai.main``.
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from calendar import Calendar
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
-from astro_ai import festivals
+from astro_ai import day_lines, festivals
 from astro_ai.chart import (
+    _RAHU_KAAL_SEGMENT,
+    _TITHI_NAMES,
     compute_chart,
     compute_moon_rise_set,
     compute_panchang,
@@ -34,7 +38,7 @@ from astro_ai.chart import (
 )
 from astro_ai.i18n import panchang_name
 from astro_ai.panchang_hi import place_name
-from astro_ai.routes.deps import _lang, _no_cdn_cache, _pretty_date, templates
+from astro_ai.routes.deps import _day_month, _lang, _no_cdn_cache, _pretty_date, templates
 from astro_ai.session import load_collection
 
 router = APIRouter()
@@ -107,6 +111,70 @@ def _answer_snippet_hi(p, moon_info, city_display: str, pretty: str) -> dict:
     if len(sentence) + len(_DESCRIPTION_TAIL_HI) <= 160:
         description += _DESCRIPTION_TAIL_HI
     return {"sentence": sentence, "description": description}
+
+
+_WEEKDAYS = {"en": ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"), "hi": ("सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि")}
+
+
+def _festival_name(row: dict, lang: str) -> str:
+    return (row.get("name_hi") or row["name_en"]) if lang == "hi" else row["name_en"]
+
+
+def _month(day: date, tz_name: str, lang: str) -> dict:
+    """The month around `day` with the Moon's phase at each noon and the festival days marked."""
+    zone = ZoneInfo(tz_name)
+
+    def cell(d: date) -> dict | None:
+        if d.month != day.month:
+            return None
+        return {"iso": d.isoformat(), "day": d.day, "festival": bool(festivals.festivals_for_date(d)),
+                "angle": day_lines.phase_angle(datetime(d.year, d.month, d.day, 12, tzinfo=zone))}
+
+    # "29 December 2026" without its day, so the month's name comes from the one place that spells it in both languages.
+    title = _pretty_date(day.isoformat(), lang).split(" ", 1)[1]
+    return {"title": title, "weekdays": _WEEKDAYS["hi" if lang == "hi" else "en"],
+            "weeks": [[cell(d) for d in week] for week in Calendar(0).monthdatescalendar(day.year, day.month)]}
+
+
+def _coming_up(day: date, lang: str, most: int = 3) -> list[dict]:
+    """The next festival days after `day`, one row a day, looking four months ahead."""
+    rows: list[dict] = []
+    for n in range(1, 121):
+        d = day + timedelta(days=n)
+        names = [_festival_name(f, lang) for f in festivals.festivals_for_date(d)]
+        if names:
+            rows.append({"iso": d.isoformat(), "pretty": _day_month(d, lang), "name": ", ".join(names)})
+            if len(rows) == most:
+                break
+    return rows
+
+
+def _lines_context(p, chart_for_loc, target_date: date, is_today: bool, lang: str) -> dict:
+    """What the five lines, the Choghadiya strip and the Moon need (redesign, step 4). Empty where there is no panchang."""
+    empty = {"lines": None, "tithi_now": None, "now_percent": None, "day_percent": None, "month": None, "ticks": [],
+             "rahu_left": 0, "tithi_names": [], "moon_angle": 0.0}
+    if not p or not chart_for_loc:
+        return empty
+    tz = chart_for_loc.birth_tz
+    lines = day_lines.day_lines(target_date, chart_for_loc.birth_lat, chart_for_loc.birth_lon, tz, p.sunrise)
+    now = datetime.now(ZoneInfo(tz))
+    # Before sunrise the civil day has begun and these lines have not: the mark is left out and the sunrise tithi is named.
+    now_percent = lines.percent(now) if is_today else None
+    day_percent = None
+    if is_today and p.daylight_ordinary and p.sunrise <= now <= p.sunset:
+        day_percent = round((now - p.sunrise) / (p.sunset - p.sunrise) * 100, 2)
+    quarter = (lines.finish - lines.begin) / 4
+    return empty | {
+        "lines": lines,
+        "tithi_now": lines.at("tithi", now if now_percent is not None else lines.begin),
+        "now_percent": now_percent,
+        "day_percent": day_percent,
+        "ticks": [(lines.begin + quarter * i).strftime("%H:%M") for i in range(4)],
+        "rahu_left": (_RAHU_KAAL_SEGMENT[target_date.weekday()] - 1) * 12.5,
+        "tithi_names": [f"{panchang_name('Shukla' if i < 15 else 'Krishna', lang)} {panchang_name(n, lang)}" for i, n in enumerate(_TITHI_NAMES)],
+        "moon_angle": day_lines.phase_angle(now) if now_percent is not None else lines.angle,
+        "month": _month(target_date, tz, lang),
+    }
 
 
 def _render_panchang(request: Request, target_date, city: str = "") -> HTMLResponse:
@@ -256,6 +324,10 @@ def _render_panchang(request: Request, target_date, city: str = "") -> HTMLRespo
             "choghadiya": choghadiya_windows,
             "moon_info": moon_info,
             "moon_times": moon_times,
+            **_lines_context(p, chart_for_loc, target_date, is_today, lang),
+            # On /panchang only. A dated page is about its own day: the claim tests hold the day before a festival to not naming it.
+            "coming_up": _coming_up(target_date, lang) if want_today else [],
+            "moon_dark": day_lines.moon_dark,
             # Keyed off target_date, not today — an archive URL for a festival
             # date must surface that date's festival (issue #132 cross-link).
             # ALL festivals, not the first: this callout and the /festivals hub
