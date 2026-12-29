@@ -6,32 +6,32 @@
      aria-label="Rohini nakshatra symbol — banyan tree beneath a full moon">
   <defs>
     <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#fef9c3"/>
-      <stop offset="80%" stop-color="#fef3c7" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFF3CF"/>
+      <stop offset="80%" stop-color="#FFF3CF" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFF3CF" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="foliage" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#CB5A2E"/>
-      <stop offset="60%" stop-color="#B03A22"/>
-      <stop offset="100%" stop-color="#140F1C"/>
+      <stop offset="0%" stop-color="#DE6222"/>
+      <stop offset="60%" stop-color="#2A3BB0"/>
+      <stop offset="100%" stop-color="#151A3B"/>
     </linearGradient>
   </defs>
 
-  <rect x="0" y="0" width="320" height="320" fill="#fefbf3" rx="24"/>
+  <rect x="0" y="0" width="320" height="320" fill="#F3F5FC" rx="24"/>
 
   <!-- Full moon -->
   <circle cx="230" cy="90" r="42" fill="url(#moon)"/>
-  <circle cx="230" cy="90" r="30" fill="#fef9c3" opacity="0.9"/>
+  <circle cx="230" cy="90" r="30" fill="#FFF3CF" opacity="0.9"/>
 
   <!-- Trunk -->
   <path d="M 154 245 L 156 155 Q 160 145 164 155 L 166 245 Z"
-        fill="#9E2B25"/>
+        fill="#2A3BB0"/>
 
   <!-- Aerial roots (banyan signature) -->
-  <path d="M 135 170 L 137 245" stroke="#B03A22" stroke-width="3" stroke-linecap="round"/>
-  <path d="M 118 178 L 118 245" stroke="#B03A22" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 185 170 L 183 245" stroke="#B03A22" stroke-width="3" stroke-linecap="round"/>
-  <path d="M 202 178 L 202 245" stroke="#B03A22" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 135 170 L 137 245" stroke="#2A3BB0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 118 178 L 118 245" stroke="#2A3BB0" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 185 170 L 183 245" stroke="#2A3BB0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 202 178 L 202 245" stroke="#2A3BB0" stroke-width="2.5" stroke-linecap="round"/>
 
   <!-- Foliage: overlapping circles -->
   <g fill="url(#foliage)">
@@ -43,9 +43,9 @@
   </g>
 
   <!-- Base ground line -->
-  <line x1="70" y1="248" x2="250" y2="248" stroke="#E4A96A" stroke-width="1.5" opacity="0.5"/>
+  <line x1="70" y1="248" x2="250" y2="248" stroke="#E2C078" stroke-width="1.5" opacity="0.5"/>
 
   <!-- Small "4" -->
   <text x="30" y="46" font-family="Crimson Pro, serif" font-size="26"
-        font-weight="700" fill="#9E2B25" opacity="0.35">4</text>
+        font-weight="700" fill="#2A3BB0" opacity="0.35">4</text>
 </svg>

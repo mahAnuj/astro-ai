@@ -195,13 +195,13 @@ MUTATIONS = [
     ("#1749 nag-panchami: the festival registry row's 2028 date moves (the year-blind shadow is pinned)",
      _FR, _REG_DATES, _REG_DATES.replace("2028-07-26", "2028-07-27"), _CARD),
     ("#1749 nag-panchami: the hero gains a moon",
-     _H, "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C8A44D\" stroke-width=\"2\" opacity=\"0.8\"/>\n",
-     "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C8A44D\" stroke-width=\"2\" opacity=\"0.8\"/>\n"
+     _H, "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C99A3E\" stroke-width=\"2\" opacity=\"0.8\"/>\n",
+     "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C99A3E\" stroke-width=\"2\" opacity=\"0.8\"/>\n"
      "  <circle cx=\"160\" cy=\"160\" r=\"20\" id=\"moon\"/>\n", _HERO),
     ("#1749 nag-panchami: the hero loses a tick",
      _H, "    <path d=\"M202.3 65.0L207.2 54.0\"/>\n", "", _HERO),
     ("#1749 nag-panchami: the hero's fifth tick is no longer gold",
-     _H, "fill=\"none\" stroke=\"#C8A44D\" stroke-width=\"4\"", "fill=\"none\" stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
+     _H, "fill=\"none\" stroke=\"#C99A3E\" stroke-width=\"4\"", "fill=\"none\" stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
     ("#1749 nag-panchami: the registry entry opens the LLM path with a summary",
      _R,
      "        llm_summary=\"\",\n        qa_status=\"unaudited\",\n    ),\n    Article(\n        slug=\"krishna-janmashtami-2027\"",

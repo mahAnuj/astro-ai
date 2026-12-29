@@ -7,22 +7,22 @@
      aria-label="Pushya nakshatra symbol — golden lotus of nourishment">
   <defs>
     <radialGradient id="psglow" cx="0.5" cy="0.5" r="0.6">
-      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
-      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFF3CF" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#F6BE2C" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#F6BE2C" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="pspetal" cx="0.5" cy="0.6" r="0.6">
-      <stop offset="0%" stop-color="#fef9c3"/>
-      <stop offset="55%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#d97706"/>
+      <stop offset="0%" stop-color="#FFF3CF"/>
+      <stop offset="55%" stop-color="#F6BE2C"/>
+      <stop offset="100%" stop-color="#C99A3E"/>
     </radialGradient>
     <radialGradient id="pscentre" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#fef3c7"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
+      <stop offset="0%" stop-color="#FFF3CF"/>
+      <stop offset="100%" stop-color="#F6BE2C"/>
     </radialGradient>
   </defs>
 
-  <rect x="0" y="0" width="320" height="320" fill="#fefbf3" rx="24"/>
+  <rect x="0" y="0" width="320" height="320" fill="#F3F5FC" rx="24"/>
   <circle cx="160" cy="160" r="140" fill="url(#psglow)"/>
 
   <!-- Lotus petals — 8 petals radiating -->
@@ -38,13 +38,13 @@
   </g>
 
   <!-- Purple inner ring accent -->
-  <circle cx="160" cy="160" r="42" fill="#9E2B25" opacity="0.85"/>
+  <circle cx="160" cy="160" r="42" fill="#2A3BB0" opacity="0.85"/>
 
   <!-- Golden centre -->
   <circle cx="160" cy="160" r="30" fill="url(#pscentre)"/>
-  <circle cx="160" cy="160" r="12" fill="#fef9c3"/>
+  <circle cx="160" cy="160" r="12" fill="#FFF3CF"/>
 
   <!-- Small "8" -->
   <text x="30" y="46" font-family="Crimson Pro, serif" font-size="26"
-        font-weight="700" fill="#9E2B25" opacity="0.35">8</text>
+        font-weight="700" fill="#2A3BB0" opacity="0.35">8</text>
 </svg>

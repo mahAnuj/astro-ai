@@ -64,8 +64,8 @@ _REG_SEO = ("Krishna Janmashtami 2027 is on Wednesday, 25 August (Drik Panchang,
 _REG_Q2 = "the tithi at Tuesday's sunrise is Saptami, at Wednesday's sunrise it is Ashtami"
 _REG_S7 = (" On the night that begins on Tuesday evening the Ashtami is running through midnight; on the night that "
            "begins on Wednesday evening it has ended before midnight; this page uses the sunrise rule and no other.")
-_HERO_RIM = "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C8A44D\" stroke-width=\"2\" opacity=\"0.8\"/>\n"
-_HERO_GOLD = "<path d=\"M181.6 261.7L187.4 289.1\" fill=\"none\" stroke=\"#C8A44D\" stroke-width=\"4\""
+_HERO_RIM = "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C99A3E\" stroke-width=\"2\" opacity=\"0.8\"/>\n"
+_HERO_GOLD = "<path d=\"M181.6 261.7L187.4 289.1\" fill=\"none\" stroke=\"#C99A3E\" stroke-width=\"4\""
 
 MUTATIONS = [
     ("#1749 krishna-janmashtami: the In-short sentence moves the date to 24 August",
@@ -284,7 +284,7 @@ MUTATIONS = [
     ("#1749 krishna-janmashtami: the hero loses a tick",
      _H, "    <path d=\"M202.3 65.0L207.2 54.0\"/>\n", "", _HERO),
     ("#1749 krishna-janmashtami: the hero's eighth tick is no longer gold",
-     _H, _HERO_GOLD, _HERO_GOLD.replace("#C8A44D", "#9E2B25"), _HERO),
+     _H, _HERO_GOLD, _HERO_GOLD.replace("#C99A3E", "#9E2B25"), _HERO),
     ("#1749 krishna-janmashtami: the hero's gold tick moves to the seventh position",
      _H, "M181.6 261.7L187.4 289.1", "M221.1 244.1L233.3 270.6", _HERO),
     ("#1749 krishna-janmashtami: the hero's gold tick is no longer longer than the others",

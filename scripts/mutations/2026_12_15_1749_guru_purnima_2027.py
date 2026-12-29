@@ -154,13 +154,13 @@ MUTATIONS = [
     ("#1749 guru-purnima: the festival registry row's 2028 date moves (the year-blind shadow is pinned)",
      _FR, _REG_DATES, _REG_DATES.replace("2028-07-06", "2028-07-07"), _CARD),
     ("#1749 guru-purnima: the hero gains a moon",
-     _H, "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C8A44D\" stroke-width=\"2\" opacity=\"0.8\"/>\n",
-     "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C8A44D\" stroke-width=\"2\" opacity=\"0.8\"/>\n"
+     _H, "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C99A3E\" stroke-width=\"2\" opacity=\"0.8\"/>\n",
+     "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C99A3E\" stroke-width=\"2\" opacity=\"0.8\"/>\n"
      "  <circle cx=\"160\" cy=\"160\" r=\"20\" id=\"moon\"/>\n", _HERO),
     ("#1749 guru-purnima: the hero loses a tick",
      _H, "    <path d=\"M82.7 90.4L73.8 82.4\"/>\n", "", _HERO),
     ("#1749 guru-purnima: the hero's fifteenth tick is no longer gold",
-     _H, "<path d=\"M117.7 65.0L106.3 39.4\" fill=\"none\" stroke=\"#C8A44D\"",
+     _H, "<path d=\"M117.7 65.0L106.3 39.4\" fill=\"none\" stroke=\"#C99A3E\"",
      "<path d=\"M117.7 65.0L106.3 39.4\" fill=\"none\" stroke=\"#9E2B25\"", _HERO),
     ("#1749 guru-purnima: the registry entry opens the LLM path with a summary",
      _R,

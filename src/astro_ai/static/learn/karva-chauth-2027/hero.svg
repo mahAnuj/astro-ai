@@ -6,14 +6,14 @@
   <title id="title-kc27">Karva Chauth 2027</title>
   <desc id="desc-kc27">Two thin gold vertical ticks, and one short dark rounded bar that begins between them and ends after the second.</desc>
 
-  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#FAF6EF"/>
+  <rect x="0" y="0" width="320" height="320" rx="28" ry="28" fill="#F3F5FC"/>
 
   <!-- The ticks -->
-  <g fill="none" stroke="#C8A44D" stroke-width="4" stroke-linecap="round">
+  <g fill="none" stroke="#C99A3E" stroke-width="4" stroke-linecap="round">
     <path d="M110 70L110 250"/>
     <path d="M210 70L210 250"/>
   </g>
 
   <!-- The bar: begins between the ticks and ends right of the second -->
-  <rect x="145" y="150" width="80" height="20" rx="10" ry="10" fill="#140F1C"/>
+  <rect x="145" y="150" width="80" height="20" rx="10" ry="10" fill="#151A3B"/>
 </svg>

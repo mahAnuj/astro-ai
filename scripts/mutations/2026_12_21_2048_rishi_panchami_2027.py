@@ -73,7 +73,7 @@ _S11 = ("<p>This site&rsquo;s calendar follows the amanta month, which opens at 
 _STORY = "It tells no story of the day."
 _CLOSE_END = "see the <a href=\"/festivals\">festivals page</a>.</p>"
 _HERO_TICK = "    <path d=\"M90 70L90 250\"/>\n"
-_HERO_BAR = "  <rect x=\"150\" y=\"150\" width=\"110\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#140F1C\"/>"
+_HERO_BAR = "  <rect x=\"150\" y=\"150\" width=\"110\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#151A3B\"/>"
 _REG = ("dates={2026: \"2026-09-15\", 2027: \"2027-09-04\", 2028: \"2028-08-24\"},\n"
         "        rule=\"Bhadrapada Shukla Panchami\",\n"
         "        observance_window=\"madhyahna\",")
@@ -308,15 +308,15 @@ MUTATIONS = [
          "> \"Look at the moonrise to determine a Tithi.", _RULE),
     ("#2048 rishi-panchami-2027: the corpus tithi definition changes", _K, "changes by exactly 12°.\"", "changes by exactly 10°.\"", _RULE),
     # --- the hero ---------------------------------------------------------------------------------------------------------------------
-    ("#2048 rishi-panchami-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + "\n  <circle cx=\"160\" cy=\"160\" r=\"20\" fill=\"#C8A44D\"/>", _HERO),
+    ("#2048 rishi-panchami-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + "\n  <circle cx=\"160\" cy=\"160\" r=\"20\" fill=\"#C99A3E\"/>", _HERO),
     ("#2048 rishi-panchami-2027: the hero gains a text element", _H, _HERO_BAR, _HERO_BAR + "\n  <text x=\"160\" y=\"300\">Rishi</text>", _HERO),
     ("#2048 rishi-panchami-2027: the hero loses a tick", _H, _HERO_TICK, "", _HERO),
     ("#2048 rishi-panchami-2027: the hero's second tick is not vertical", _H, "M230 70L230 250", "M230 70L240 250", _HERO),
     ("#2048 rishi-panchami-2027: the hero's bar begins on the left tick", _H, "<rect x=\"150\" y=\"150\"", "<rect x=\"88\" y=\"150\"", _HERO),
     ("#2048 rishi-panchami-2027: the hero's bar ends before the right tick", _H, "width=\"110\" height=\"20\"", "width=\"60\" height=\"20\"", _HERO),
     ("#2048 rishi-panchami-2027: the hero's bar is a square", _H, "width=\"110\" height=\"20\"", "width=\"20\" height=\"20\"", _HERO),
-    ("#2048 rishi-panchami-2027: the hero's ticks are no longer gold", _H, "stroke=\"#C8A44D\" stroke-width=\"4\"", "stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
-    ("#2048 rishi-panchami-2027: the hero's bar is gold, not dark", _H, "fill=\"#140F1C\"/>", "fill=\"#C8A44D\"/>", _HERO),
+    ("#2048 rishi-panchami-2027: the hero's ticks are no longer gold", _H, "stroke=\"#C99A3E\" stroke-width=\"4\"", "stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
+    ("#2048 rishi-panchami-2027: the hero's bar is gold, not dark", _H, "fill=\"#151A3B\"/>", "fill=\"#C99A3E\"/>", _HERO),
     ("#2048 rishi-panchami-2027: the hero's ticks are thick", _H, "stroke-width=\"4\" stroke-linecap", "stroke-width=\"14\" stroke-linecap", _HERO),
     ("#2048 rishi-panchami-2027: the hero's bar pokes out of the ticks' span", _H, "<rect x=\"150\" y=\"150\"", "<rect x=\"150\" y=\"60\"", _HERO),
     ("#2048 rishi-panchami-2027: the hero's header no longer says it states no date, time or verdict", _H,

@@ -592,8 +592,8 @@ def test_np_the_hero_is_abstract_fourteen_ticks_and_one_gold_fifth(client):
     plain = re.search(r"<!-- Fourteen ticks -->\s*<g[^>]*>(.*?)</g>", svg, flags=re.S)
     fifth = re.search(r"<!-- The fifth tick -->\s*(<path [^>]*/>)", svg, flags=re.S)
     assert plain and fifth
-    assert len(re.findall(r"<path ", plain.group(1))) == 14 and 'stroke="#C8A44D"' in fifth.group(1)
-    assert 'stroke-width="4"' in fifth.group(1) and "#C8A44D" not in plain.group(1)
+    assert len(re.findall(r"<path ", plain.group(1))) == 14 and 'stroke="#C99A3E"' in fifth.group(1)
+    assert 'stroke-width="4"' in fifth.group(1) and "#C99A3E" not in plain.group(1)
     assert f"/static/learn/{SLUG}/hero.svg" in _page(client)
 
 

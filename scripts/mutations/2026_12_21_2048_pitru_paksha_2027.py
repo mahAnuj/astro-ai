@@ -74,7 +74,7 @@ _S9B_P = ("<p>The Pratipada also runs on into early Friday morning, before sunri
 _CLOSING_ANCHOR = "It does not say which hours of Thursday or of any other day suit any rite."
 _CLOSE_END = "see the <a href=\"/festivals\">festivals page</a>.</p>"
 _HERO_TICK = "    <path d=\"M160 70L160 250\"/>\n"
-_HERO_BAR = "  <rect x=\"70\" y=\"150\" width=\"180\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#140F1C\"/>"
+_HERO_BAR = "  <rect x=\"70\" y=\"150\" width=\"180\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#151A3B\"/>"
 _REG_D = "dates={2026: \"2026-09-27\", 2027: \"2027-09-16\", 2028: \"2028-09-04\"},"
 _REG_RULE = "rule=\"Ashwina Krishna Pratipada (purnimanta), the tithi that opens the shraddha fortnight\","
 _REG_OBS = "observance_window=\"aparahna, Pratipada prevailing\","
@@ -372,7 +372,7 @@ MUTATIONS = [
     ("#2048 pitru-paksha-2027: the corpus gains a Mahalaya line", _K, "> \"Look at the sunrise to determine a Tithi.",
          "> Mahalaya is the new moon of Ashwina.\n> \"Look at the sunrise to determine a Tithi.", _COR),
     # --- the hero ---------------------------------------------------------------------------------------------------------------------
-    ("#2048 pitru-paksha-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + "\n  <circle cx=\"160\" cy=\"160\" r=\"20\" fill=\"#C8A44D\"/>", _HERO),
+    ("#2048 pitru-paksha-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + "\n  <circle cx=\"160\" cy=\"160\" r=\"20\" fill=\"#C99A3E\"/>", _HERO),
     ("#2048 pitru-paksha-2027: the hero gains a text element", _H, _HERO_BAR, _HERO_BAR + "\n  <text x=\"160\" y=\"300\">Pitru</text>", _HERO),
     ("#2048 pitru-paksha-2027: the hero loses its tick", _H, _HERO_TICK, "", _HERO),
     ("#2048 pitru-paksha-2027: the hero gains a second tick", _H, _HERO_TICK, _HERO_TICK + "    <path d=\"M230 70L230 250\"/>\n", _HERO),
@@ -380,8 +380,8 @@ MUTATIONS = [
     ("#2048 pitru-paksha-2027: the hero's bar begins on the tick", _H, "<rect x=\"70\" y=\"150\"", "<rect x=\"158\" y=\"150\"", _HERO),
     ("#2048 pitru-paksha-2027: the hero's bar ends before the tick", _H, "width=\"180\" height=\"20\"", "width=\"60\" height=\"20\"", _HERO),
     ("#2048 pitru-paksha-2027: the hero's bar is a square", _H, "width=\"180\" height=\"20\"", "width=\"20\" height=\"20\"", _HERO),
-    ("#2048 pitru-paksha-2027: the hero's tick is no longer gold", _H, "stroke=\"#C8A44D\" stroke-width=\"4\"", "stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
-    ("#2048 pitru-paksha-2027: the hero's bar is gold, not dark", _H, "fill=\"#140F1C\"/>", "fill=\"#C8A44D\"/>", _HERO),
+    ("#2048 pitru-paksha-2027: the hero's tick is no longer gold", _H, "stroke=\"#C99A3E\" stroke-width=\"4\"", "stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
+    ("#2048 pitru-paksha-2027: the hero's bar is gold, not dark", _H, "fill=\"#151A3B\"/>", "fill=\"#C99A3E\"/>", _HERO),
     ("#2048 pitru-paksha-2027: the hero's tick is thick", _H, "stroke-width=\"4\" stroke-linecap", "stroke-width=\"14\" stroke-linecap", _HERO),
     ("#2048 pitru-paksha-2027: the hero's bar pokes out of the tick's span", _H, "<rect x=\"70\" y=\"150\"", "<rect x=\"70\" y=\"60\"", _HERO),
     ("#2048 pitru-paksha-2027: the hero's header no longer says it states no date, time or verdict", _H,

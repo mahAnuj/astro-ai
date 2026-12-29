@@ -5,8 +5,8 @@ Each row re-breaks one property tests/test_text_floor_inline_css.py holds."""
 MUTATIONS = [
     ("#924: the /learn callout label goes back to 0.7rem (11.2px)",
      "src/astro_ai/templates/learn_article_base.html",
-     "    font-size: 0.75rem;\n    font-weight: 700;\n    text-transform: uppercase;",
-     "    font-size: 0.7rem;\n    font-weight: 700;\n    text-transform: uppercase;",
+     "    font-size: 1.15rem;\n    font-weight: 600;\n    line-height: 1.3;",
+     "    font-size: 0.7rem;\n    font-weight: 600;\n    line-height: 1.3;",
      "test_callout_label_is_at_least_12px"),
     ("#924: the muhurat card label goes back to 10px below 1024px",
      "src/astro_ai/templates/muhurat_finder.html",

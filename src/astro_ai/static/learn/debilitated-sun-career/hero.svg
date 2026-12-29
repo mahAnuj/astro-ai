@@ -8,22 +8,22 @@
      aria-label="Debilitated Sun — a dimmed Sun sitting on Libra's scales of judgement">
   <defs>
     <radialGradient id="ds_aura" cx="0.5" cy="0.4" r="0.7">
-      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.6"/>
-      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFF3CF" stop-opacity="0.6"/>
+      <stop offset="55%" stop-color="#F6BE2C" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#F6BE2C" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="ds_sun" cx="0.4" cy="0.4" r="0.65">
-      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
-      <stop offset="70%" stop-color="#d97706" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#78350f" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#F6BE2C" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#C99A3E" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#151A3B" stop-opacity="0.55"/>
     </radialGradient>
     <linearGradient id="ds_scale" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#CB5A2E"/>
-      <stop offset="100%" stop-color="#140F1C"/>
+      <stop offset="0%" stop-color="#DE6222"/>
+      <stop offset="100%" stop-color="#151A3B"/>
     </linearGradient>
   </defs>
 
-  <rect x="0" y="0" width="320" height="320" fill="#fefbf3" rx="24"/>
+  <rect x="0" y="0" width="320" height="320" fill="#F3F5FC" rx="24"/>
   <ellipse cx="160" cy="130" rx="150" ry="115" fill="url(#ds_aura)"/>
 
   <!-- Central column of the scale -->
@@ -37,14 +37,14 @@
   <!-- Beam -->
   <line x1="60" y1="115" x2="260" y2="115" stroke="url(#ds_scale)" stroke-width="4" stroke-linecap="round"/>
   <!-- Fulcrum knot -->
-  <circle cx="160" cy="115" r="6" fill="#140F1C"/>
+  <circle cx="160" cy="115" r="6" fill="#151A3B"/>
 
   <!-- Left chains -->
-  <line x1="80" y1="115" x2="65" y2="165" stroke="#140F1C" stroke-width="1.5" opacity="0.75"/>
-  <line x1="80" y1="115" x2="95" y2="165" stroke="#140F1C" stroke-width="1.5" opacity="0.75"/>
+  <line x1="80" y1="115" x2="65" y2="165" stroke="#151A3B" stroke-width="1.5" opacity="0.75"/>
+  <line x1="80" y1="115" x2="95" y2="165" stroke="#151A3B" stroke-width="1.5" opacity="0.75"/>
   <!-- Right chains -->
-  <line x1="240" y1="115" x2="225" y2="170" stroke="#140F1C" stroke-width="1.5" opacity="0.75"/>
-  <line x1="240" y1="115" x2="255" y2="170" stroke="#140F1C" stroke-width="1.5" opacity="0.75"/>
+  <line x1="240" y1="115" x2="225" y2="170" stroke="#151A3B" stroke-width="1.5" opacity="0.75"/>
+  <line x1="240" y1="115" x2="255" y2="170" stroke="#151A3B" stroke-width="1.5" opacity="0.75"/>
 
   <!-- Left pan (heavier, holding the dimmed Sun) -->
   <ellipse cx="80" cy="170" rx="40" ry="8" fill="url(#ds_scale)" opacity="0.9"/>
@@ -53,7 +53,7 @@
   <!-- Dimmed Sun sitting on left pan -->
   <g transform="translate(80, 155)">
     <!-- Uneven rays -->
-    <g stroke="#f59e0b" stroke-width="2" opacity="0.55">
+    <g stroke="#F6BE2C" stroke-width="2" opacity="0.55">
       <line x1="0" y1="-22" x2="0" y2="-14"/>
       <line x1="14" y1="-14" x2="9" y2="-9"/>
       <line x1="20" y1="0" x2="14" y2="0"/>
@@ -64,7 +64,7 @@
     </g>
     <circle r="14" fill="url(#ds_sun)"/>
     <!-- Slight shadow patch indicating "dimmed" -->
-    <path d="M -8 4 Q 0 10 8 4 L 8 -8 L -8 -8 Z" fill="#78350f" opacity="0.28"/>
+    <path d="M -8 4 Q 0 10 8 4 L 8 -8 L -8 -8 Z" fill="#151A3B" opacity="0.28"/>
   </g>
 
   <!-- Right pan (lighter, holding a small counterweight — Venus circle) -->
@@ -73,12 +73,12 @@
 
   <!-- Small Venus symbol / counterweight -->
   <g transform="translate(240, 160)">
-    <circle r="9" fill="#fef3c7" stroke="#CB5A2E" stroke-width="1.5"/>
-    <path d="M 0 9 L 0 16 M -4 12 L 4 12" stroke="#140F1C" stroke-width="1.5" fill="none"/>
+    <circle r="9" fill="#FFF3CF" stroke="#DE6222" stroke-width="1.5"/>
+    <path d="M 0 9 L 0 16 M -4 12 L 4 12" stroke="#151A3B" stroke-width="1.5" fill="none"/>
   </g>
 
   <!-- Gold accent dots -->
-  <g fill="#fbbf24" opacity="0.7">
+  <g fill="#F6BE2C" opacity="0.7">
     <circle cx="55" cy="55" r="1.8"/>
     <circle cx="265" cy="60" r="2.1"/>
     <circle cx="40" cy="90" r="1.5"/>

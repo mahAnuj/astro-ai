@@ -576,6 +576,6 @@ def test_gp_the_hero_is_abstract_fourteen_ticks_and_one_gold(client):
     plain = re.search(r"<!-- Fourteen ticks -->\s*<g[^>]*>(.*?)</g>", svg, flags=re.S)
     last = re.search(r"<!-- The fifteenth tick -->\s*(<path [^>]*/>)", svg, flags=re.S)
     assert plain and last
-    assert len(re.findall(r"<path ", plain.group(1))) == 14 and 'stroke="#C8A44D"' in last.group(1)
-    assert "#C8A44D" not in plain.group(1)
+    assert len(re.findall(r"<path ", plain.group(1))) == 14 and 'stroke="#C99A3E"' in last.group(1)
+    assert "#C99A3E" not in plain.group(1)
     assert f"/static/learn/{SLUG}/hero.svg" in _page(client)

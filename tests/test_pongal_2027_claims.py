@@ -522,9 +522,9 @@ def test_pg_the_hero_is_abstract_four_ticks_and_one_gold_second(client):
     plain = re.search(r"<!-- Three short ticks[^>]*-->\s*<g[^>]*>(.*?)</g>", svg, flags=re.S)
     second = re.search(r"<!-- The second tick -->\s*(<path [^>]*/>)", svg, flags=re.S)
     assert plain and second
-    assert len(re.findall(r"<path ", plain.group(1))) == 3 and 'stroke="#C8A44D"' in second.group(1)
-    assert 'stroke-width="4"' in second.group(1) and "#C8A44D" not in plain.group(1)
-    assert svg.count('stroke="#C8A44D"') == 2  # the disc rim and the one gold tick; no second gold tick.
+    assert len(re.findall(r"<path ", plain.group(1))) == 3 and 'stroke="#C99A3E"' in second.group(1)
+    assert 'stroke-width="4"' in second.group(1) and "#C99A3E" not in plain.group(1)
+    assert svg.count('stroke="#C99A3E"') == 2  # the disc rim and the one gold tick; no second gold tick.
 
     # Geometry, derived rather than typed: four ticks 90 degrees apart (clockwise from the top), the SECOND (90 degrees)
     # the long gold one, so the plain group holds the other three angles.

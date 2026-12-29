@@ -46,7 +46,7 @@ from astro_ai.i18n import translate as _i18n_translate
 # module-import order the app has always had (see constraint 1 above). Pruning
 # it would move load_dotenv earlier in the import graph for whichever module
 # got dropped.
-from astro_ai import cache, daily_cache, email_sender, events, feedback, festivals, learn_registry, notify, shloks, snapshots, storage, subscribers, trivia, trust_bar, users
+from astro_ai import cache, daily_cache, email_sender, events, feedback, festivals, learn_registry, meanings, notify, shloks, snapshots, storage, subscribers, trivia, trust_bar, users
 
 
 from astro_ai.session import (
@@ -254,6 +254,9 @@ templates = Jinja2Templates(env=jinja2.Environment(
 templates.env.globals["t"] = _i18n_translate
 # Cache-busting fingerprints for service-worker-cached static assets (#253).
 templates.env.globals["asset_v"] = _asset_fingerprint
+# The meanings of an article's words, set beside the blocks that use them (meanings.py).
+templates.env.globals["beside"] = meanings.beside
+templates.env.globals["words_in"] = meanings.words_in
 
 
 def _muhurta_instant_hour() -> int:

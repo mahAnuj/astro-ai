@@ -66,8 +66,8 @@ _REG_SEO = ("seo_description=\"Thai Pongal 2027 is on Friday, 15 January (Drik P
 _REG_Q2 = "Thursday's sunset in Chennai is about 18:01 IST, so the entry is about three hours after it; Friday's sunrise in Chennai is about 06:35 IST."
 _REG_ONLY = "and it is applied to 2027 only.\","
 _REG_TAIL = "and the page carries 2027 only.\","
-_HERO_RIM = "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C8A44D\" stroke-width=\"2\" opacity=\"0.8\"/>\n"
-_HERO_GOLD = ("<path d=\"M264 160L292 160\" fill=\"none\" stroke=\"#C8A44D\" stroke-width=\"4\" "
+_HERO_RIM = "  <circle cx=\"160\" cy=\"160\" r=\"94\" fill=\"none\" stroke=\"#C99A3E\" stroke-width=\"2\" opacity=\"0.8\"/>\n"
+_HERO_GOLD = ("<path d=\"M264 160L292 160\" fill=\"none\" stroke=\"#C99A3E\" stroke-width=\"4\" "
               "stroke-linecap=\"round\"/>")
 
 
@@ -241,7 +241,7 @@ MUTATIONS = [
          "<a href=\"/learn/vasant-panchami-2027/\">", _HOST),
     ("#1749 pongal-2027: the hero gains a sun", _H, _HERO_RIM, _HERO_RIM + "  <circle cx=\"160\" cy=\"160\" r=\"20\" id=\"sun\"/>\n", _HERO),
     ("#1749 pongal-2027: the hero loses a tick", _H, "    <path d=\"M160 56L160 44\"/>\n", "", _HERO),
-    ("#1749 pongal-2027: the hero's second tick is no longer gold", _H, _HERO_GOLD, _HERO_GOLD.replace("#C8A44D", "#9E2B25"), _HERO),
+    ("#1749 pongal-2027: the hero's second tick is no longer gold", _H, _HERO_GOLD, _HERO_GOLD.replace("#C99A3E", "#9E2B25"), _HERO),
     ("#1749 pongal-2027: the hero's gold tick moves to the third position", _H, "M264 160L292 160", "M160 264L160 292", _HERO),
     ("#1749 pongal-2027: the hero's gold tick is no longer longer than the others", _H, "M264 160L292 160", "M264 160L276 160", _HERO),
     ("#1749 pongal-2027: the registry entry opens the LLM path with a summary", _R,

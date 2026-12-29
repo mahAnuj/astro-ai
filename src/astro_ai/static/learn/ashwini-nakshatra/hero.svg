@@ -6,31 +6,31 @@
      aria-label="Ashwini nakshatra symbol — horse's head at dawn">
   <defs>
     <radialGradient id="dawn" cx="0.5" cy="0.68" r="0.7">
-      <stop offset="0%" stop-color="#fef3c7" stop-opacity="1"/>
-      <stop offset="45%" stop-color="#fde68a" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#f5f5f4" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFF3CF" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#FFE79A" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F3F5FC" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="horse" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#B03A22"/>
-      <stop offset="60%" stop-color="#9E2B25"/>
-      <stop offset="100%" stop-color="#140F1C"/>
+      <stop offset="0%" stop-color="#2A3BB0"/>
+      <stop offset="60%" stop-color="#2A3BB0"/>
+      <stop offset="100%" stop-color="#151A3B"/>
     </linearGradient>
     <linearGradient id="sunray" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.15"/>
-      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.15"/>
+      <stop offset="0%" stop-color="#F6BE2C" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#F6BE2C" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F6BE2C" stop-opacity="0.15"/>
     </linearGradient>
   </defs>
 
   <!-- Cream background rounded card -->
-  <rect x="0" y="0" width="320" height="320" fill="#fefbf3" rx="24"/>
+  <rect x="0" y="0" width="320" height="320" fill="#F3F5FC" rx="24"/>
 
   <!-- Dawn glow -->
   <ellipse cx="160" cy="215" rx="150" ry="120" fill="url(#dawn)"/>
 
   <!-- Sun disc rising at bottom -->
-  <circle cx="160" cy="235" r="34" fill="#fbbf24"/>
-  <circle cx="160" cy="235" r="34" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="160" cy="235" r="34" fill="#F6BE2C"/>
+  <circle cx="160" cy="235" r="34" fill="none" stroke="#F6BE2C" stroke-width="1.5"/>
 
   <!-- Sun rays (subtle) -->
   <g stroke="url(#sunray)" stroke-width="2" stroke-linecap="round">
@@ -75,12 +75,12 @@
   </g>
 
   <!-- Horse eye (gold dot) -->
-  <circle cx="199" cy="121" r="3" fill="#fbbf24"/>
+  <circle cx="199" cy="121" r="3" fill="#F6BE2C"/>
 
   <!-- Nostril (small dark accent) -->
-  <ellipse cx="234" cy="140" rx="2.5" ry="1.5" fill="#140F1C"/>
+  <ellipse cx="234" cy="140" rx="2.5" ry="1.5" fill="#151A3B"/>
 
   <!-- Small "1" — first nakshatra -->
   <text x="30" y="46" font-family="Crimson Pro, serif" font-size="26"
-        font-weight="700" fill="#9E2B25" opacity="0.35">1</text>
+        font-weight="700" fill="#2A3BB0" opacity="0.35">1</text>
 </svg>

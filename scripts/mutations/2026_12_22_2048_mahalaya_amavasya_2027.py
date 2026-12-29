@@ -75,7 +75,7 @@ _CLOSING_ANCHOR = "and it does not say which of the two days to keep."
 _CLOSE_END = "see the <a href=\"/festivals\">festivals page</a>.</p>"
 _HERO_T1 = "    <path d=\"M110 70L110 250\"/>\n"
 _HERO_T2 = "    <path d=\"M210 70L210 250\"/>\n"
-_HERO_BAR = "  <rect x=\"150\" y=\"150\" width=\"110\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#140F1C\"/>"
+_HERO_BAR = "  <rect x=\"150\" y=\"150\" width=\"110\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#151A3B\"/>"
 _REG_D = "dates={2026: \"2026-10-10\", 2027: \"2027-09-29\", 2028: \"2028-09-18\"},"
 _REG_RULE = "rule=\"Ashwina Krishna Amavasya (purnimanta), as listed by Drik Panchang (New Delhi)\","
 _REG_OBS = "observance_window=\"Amavasya tithi, as listed by Drik Panchang (New Delhi)\","
@@ -419,7 +419,7 @@ MUTATIONS = [
     ("#2048 mahalaya-amavasya-2027: the corpus amanta line changes", _K, "> AMANTA, new months starts just after AMAVASYA.",
          "> AMANTA, new months starts just after PURNIMA.", _RULE),
     # --- the hero ----------------------------------------------------------------------------------------------------------------------------------------
-    ("#2048 mahalaya-amavasya-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + "\n  <circle cx=\"160\" cy=\"160\" r=\"20\" fill=\"#C8A44D\"/>", _HERO),
+    ("#2048 mahalaya-amavasya-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + "\n  <circle cx=\"160\" cy=\"160\" r=\"20\" fill=\"#C99A3E\"/>", _HERO),
     ("#2048 mahalaya-amavasya-2027: the hero gains a text element", _H, _HERO_BAR, _HERO_BAR + "\n  <text x=\"160\" y=\"300\">Mahalaya</text>", _HERO),
     ("#2048 mahalaya-amavasya-2027: the hero loses its first tick", _H, _HERO_T1, "", _HERO),
     ("#2048 mahalaya-amavasya-2027: the hero loses its second tick", _H, _HERO_T2, "", _HERO),
@@ -431,8 +431,8 @@ MUTATIONS = [
     ("#2048 mahalaya-amavasya-2027: the hero's bar stops before the second tick", _H, "width=\"110\" height=\"20\"", "width=\"40\" height=\"20\"", _HERO),
     ("#2048 mahalaya-amavasya-2027: the hero's bar ends on the second tick", _H, "width=\"110\" height=\"20\"", "width=\"62\" height=\"20\"", _HERO),
     ("#2048 mahalaya-amavasya-2027: the hero's bar is a square", _H, "width=\"110\" height=\"20\"", "width=\"20\" height=\"20\"", _HERO),
-    ("#2048 mahalaya-amavasya-2027: the hero's ticks are no longer gold", _H, "stroke=\"#C8A44D\" stroke-width=\"4\"", "stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
-    ("#2048 mahalaya-amavasya-2027: the hero's bar is gold, not dark", _H, "fill=\"#140F1C\"/>", "fill=\"#C8A44D\"/>", _HERO),
+    ("#2048 mahalaya-amavasya-2027: the hero's ticks are no longer gold", _H, "stroke=\"#C99A3E\" stroke-width=\"4\"", "stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
+    ("#2048 mahalaya-amavasya-2027: the hero's bar is gold, not dark", _H, "fill=\"#151A3B\"/>", "fill=\"#C99A3E\"/>", _HERO),
     ("#2048 mahalaya-amavasya-2027: the hero's ticks are thick", _H, "stroke-width=\"4\" stroke-linecap", "stroke-width=\"14\" stroke-linecap", _HERO),
     ("#2048 mahalaya-amavasya-2027: the hero's bar pokes out of the ticks' span", _H, "<rect x=\"150\" y=\"150\"", "<rect x=\"150\" y=\"60\"", _HERO),
     ("#2048 mahalaya-amavasya-2027: the hero's header no longer says it states no date, time or verdict", _H,

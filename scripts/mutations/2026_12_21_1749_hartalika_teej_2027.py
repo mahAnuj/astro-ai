@@ -59,7 +59,7 @@ _P10 = ("<p>Drik Panchang names the month Bhadrapada in the purnimanta and in th
 _STORY = "It tells no story of the day and describes no custom of it."
 _CLOSE_END = "see the <a href=\"/festivals\">festivals page</a>.</p>"
 _HERO_TICK = "    <path d=\"M170 70L170 250\"/>\n"
-_HERO_BAR = "  <rect x=\"90\" y=\"150\" width=\"130\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#140F1C\"/>"
+_HERO_BAR = "  <rect x=\"90\" y=\"150\" width=\"130\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"#151A3B\"/>"
 _REG = ("dates={2026: \"2026-09-14\", 2027: \"2027-09-03\", 2028: \"2028-08-22\"},\n"
         "        rule=\"Bhadrapada Shukla Tritiya\",\n"
         "        observance_window=\"pratah and pradosh, Tritiya prevailing\",")
@@ -255,7 +255,7 @@ MUTATIONS = [
          "> \"Look at the moonrise to determine a Tithi.", _HERO),
     ("#1749 hartalika-teej-2027: the corpus tithi definition changes", _K, "changes by exactly 12°.\"", "changes by exactly 10°.\"", _HERO),
     # --- the hero ----------------------------------------------------------------------------------------------------
-    ("#1749 hartalika-teej-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + "\n  <circle cx=\"160\" cy=\"160\" r=\"20\" fill=\"#C8A44D\"/>", _HERO),
+    ("#1749 hartalika-teej-2027: the hero gains a circle", _H, _HERO_BAR, _HERO_BAR + "\n  <circle cx=\"160\" cy=\"160\" r=\"20\" fill=\"#C99A3E\"/>", _HERO),
     ("#1749 hartalika-teej-2027: the hero gains a text element", _H, _HERO_BAR, _HERO_BAR + "\n  <text x=\"160\" y=\"300\">Teej</text>", _HERO),
     ("#1749 hartalika-teej-2027: the hero gains a second tick", _H, _HERO_TICK, _HERO_TICK + "    <path d=\"M240 70L240 250\"/>\n", _HERO),
     ("#1749 hartalika-teej-2027: the hero loses its tick", _H, _HERO_TICK, "", _HERO),
@@ -263,8 +263,8 @@ MUTATIONS = [
     ("#1749 hartalika-teej-2027: the hero's bar begins on the tick", _H, "<rect x=\"90\" y=\"150\"", "<rect x=\"168\" y=\"150\"", _HERO),
     ("#1749 hartalika-teej-2027: the hero's bar ends before the tick", _H, "width=\"130\" height=\"20\"", "width=\"40\" height=\"20\"", _HERO),
     ("#1749 hartalika-teej-2027: the hero's bar is a square", _H, "width=\"130\" height=\"20\"", "width=\"20\" height=\"20\"", _HERO),
-    ("#1749 hartalika-teej-2027: the hero's tick is no longer gold", _H, "stroke=\"#C8A44D\" stroke-width=\"4\"", "stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
-    ("#1749 hartalika-teej-2027: the hero's bar is gold, not dark", _H, "fill=\"#140F1C\"/>", "fill=\"#C8A44D\"/>", _HERO),
+    ("#1749 hartalika-teej-2027: the hero's tick is no longer gold", _H, "stroke=\"#C99A3E\" stroke-width=\"4\"", "stroke=\"#9E2B25\" stroke-width=\"4\"", _HERO),
+    ("#1749 hartalika-teej-2027: the hero's bar is gold, not dark", _H, "fill=\"#151A3B\"/>", "fill=\"#C99A3E\"/>", _HERO),
     ("#1749 hartalika-teej-2027: the hero's tick is thick", _H, "stroke-width=\"4\" stroke-linecap", "stroke-width=\"14\" stroke-linecap", _HERO),
     ("#1749 hartalika-teej-2027: the hero's bar pokes out of the tick's span", _H, "<rect x=\"90\" y=\"150\"", "<rect x=\"90\" y=\"60\"", _HERO),
     ("#1749 hartalika-teej-2027: the hero's header no longer says it states no date, time or verdict", _H,

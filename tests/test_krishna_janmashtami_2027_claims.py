@@ -692,9 +692,9 @@ def test_jm_the_hero_is_abstract_fourteen_ticks_and_one_gold_eighth(client):
     plain = re.search(r"<!-- Fourteen ticks -->\s*<g[^>]*>(.*?)</g>", svg, flags=re.S)
     eighth = re.search(r"<!-- The eighth tick -->\s*(<path [^>]*/>)", svg, flags=re.S)
     assert plain and eighth
-    assert len(re.findall(r"<path ", plain.group(1))) == 14 and 'stroke="#C8A44D"' in eighth.group(1)
-    assert 'stroke-width="4"' in eighth.group(1) and "#C8A44D" not in plain.group(1)
-    assert svg.count('stroke="#C8A44D"') == 2  # the disc rim and the one gold tick; no second gold tick.
+    assert len(re.findall(r"<path ", plain.group(1))) == 14 and 'stroke="#C99A3E"' in eighth.group(1)
+    assert 'stroke-width="4"' in eighth.group(1) and "#C99A3E" not in plain.group(1)
+    assert svg.count('stroke="#C99A3E"') == 2  # the disc rim and the one gold tick; no second gold tick.
 
     # Geometry, derived rather than typed: fifteen ticks at 24 degrees apart (clockwise from the top), the EIGHTH
     # (index 7, 168 degrees) the long gold one, so the plain group holds the other fourteen angles.
