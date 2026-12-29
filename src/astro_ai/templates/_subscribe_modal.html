@@ -184,7 +184,6 @@
     // (hindi_pages.HINDI_PUBLISHED); every other page is Hindi at the same address.
     var INTENT_PATHS = [
       /^(\/hi)?\/rashifal(\/|$)/,
-      /^\/reading(\/|$)/,     // kundli result page
       /^\/ask(\/|$)/,
       /^\/matching(\/|$)/,
       /^\/numerology(\/|$)/,
@@ -211,6 +210,9 @@
           break;
         }
       }
+      // A kundli someone made: the result is at /kundli, the same address as its empty form,
+      // so the result marks itself (result.html). Opening the form alone shows no interest.
+      if (document.querySelector('[data-subscribe-interest]')) localStorage.setItem(INTENT_KEY, '1');
     } catch (e) {}
 
     var backdrop = document.getElementById('subscribe-modal-backdrop');
