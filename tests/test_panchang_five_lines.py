@@ -169,3 +169,10 @@ def test_a_polar_day_keeps_its_lines_and_draws_no_hours(client, monkeypatch):
     page = client.get("/panchang/2026-05-17", params={"city": "Tromso"}).text
     assert "No ordinary sunrise-to-sunset day" in page and "Five limbs, five lines" in page
     assert "Choghadiya — 8 daytime windows" not in page and "Sunrise / Sunset" not in page
+
+
+def test_the_festivals_ahead_are_on_todays_page_and_not_on_a_dated_one(client):
+    assert "Festivals coming up" in client.get("/panchang").text
+    assert "Festivals coming up" not in client.get("/panchang/2027-11-03").text
+    rows = route._coming_up(date(2027, 10, 26), "en")
+    assert [r["iso"] for r in rows] == ["2027-10-27", "2027-10-28", "2027-10-29"] and rows[0]["name"].startswith("Dhanteras")
