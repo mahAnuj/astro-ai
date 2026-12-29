@@ -734,14 +734,16 @@ def main(argv: list[str] | None = None, gh: Runner = run_gh, now: datetime | Non
         goals = read_goals(gh, a.repo, now)
         issues = recent_issues(gh, a.repo, now)
         fill_missing(gh, a.repo, rows, issues, now, goal_issue_numbers(goals))
-        before = (_load(Path(a.out).parent, Path(a.out).name) or {}).get("path") if a.out else None
-        path = growth_path.owned(Path(a.measurements), growth_path.reader(gh, a.repo), now, before)
+        before = (_load(Path(a.out).parent, Path(a.out).name) or {}) if a.out else {}
+        reader = growth_path.reader(gh, a.repo)
+        path = growth_path.owned(Path(a.measurements), reader, now, before.get("path"))
+        funnels = growth_path.funnels(Path(a.measurements), reader, now, before.get("funnels"))
     except (RuntimeError, ValueError, TypeError) as e:
         print(f"::error::GitHub read failed, nothing written: {e}")
         return 1
     try:
         doc = build(rows, issues, goals, now, Path(a.measurements))
-        doc["path"] = path
+        doc |= {"path": path, "funnels": funnels}
     except (TypeError, ValueError, KeyError) as e:
         print(f"::error::could not build the document, nothing written: {e}")
         return 1

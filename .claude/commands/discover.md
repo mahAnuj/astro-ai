@@ -114,6 +114,9 @@ answer lines as they stand, into `/tmp/report.md`. One line a stage, in exactly 
     <!-- growth-path: return #<issue> -->
     <!-- growth-path: found not-now <YYYY-MM-DD> -->
 
+A step inside a tool or a sign-up is a stage too, written with its full name:
+`<!-- growth-path: subscribe/shown-sent #<issue> -->`.
+
 The first names an open `growth` issue that is not parked, or one closed as completed in the last 35
 days and still being scored. The second is a date at most 35 days ahead, with the reason in the text
 beside it. A stage that already has an owner needs no line. Then run

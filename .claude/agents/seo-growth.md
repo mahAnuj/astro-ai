@@ -119,6 +119,14 @@ almost nobody coming back. Every report had both numbers, and no run had to answ
 5. **Return a `## The path to a regular reader` block:** a line of text for each stage you answered, then
    its answer line, in the exact form `.claude/commands/discover.md` gives.
 
+**A stage with a `/` in its name is a step inside a tool or a sign-up**, such as `subscribe/shown-sent`:
+of the sessions that reached the first step, how many reached the second. At most one is there each run,
+the one that loses the most people. Answer it like any other, with its full name in the line. `by` says
+where the loss is worst (which trigger, which language) and `exits` how people left it (an error, or closed the box). A tool opened from a saved
+chart is filled in already and fires no `started`, so its first step can read low. Do the
+step yourself on a phone screen before you name a cause. No such stage in the file means that nothing has
+enough data yet: do not pick a step by eye.
+
 `return` counts readers who had been here before, so its fix is a reason to come back (tomorrow's
 reading, the daily email, the saved chart), not more pages in one visit.
 
