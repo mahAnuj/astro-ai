@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import html
 import re
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -15,6 +16,7 @@ from astro_ai import match_view
 from astro_ai.chart import NAKSHATRAS, compute_chart
 from astro_ai.matching import compute_guna_milan
 
+ROOT = Path(__file__).resolve().parents[1]
 GROOM = ("1991-09-13", "10:15")
 BRIDES = ["1994-08-17", "1990-01-03", "1990-01-10", "1990-02-01"]
 
