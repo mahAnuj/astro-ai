@@ -63,6 +63,15 @@ quota. Same scope as the chain: `actions: write`.
 mid-window as cycle output (QA on #841): both bumped `updated_at`, so an
 empty cycle read as productive and chained.
 
+WHEN GROWTH WORK RUNS LOW, IT STARTS A DISCOVERY RUN (2026-12-29)
+----------------------------------------------------------------
+Growth is 60% of the cycles and only the Monday discovery run files it. On
+12-29 no open growth issue could be built, and the ranker had written "needs
+supply" two days before with nobody to read it. So on every run, chained or
+not, `refill_reason` reads `supply` in measurements/growth.json and dispatches
+`agent-discover.yml` when it is short: never twice in `REFILL_COOLDOWN`, the
+Monday run counted, and never on an unread or exhausted quota.
+
 A MALFORMED READING STOPS THE CHAIN (2026-11-22, #1282)
 -------------------------------------------------------
 `NaN >= 0.70` is False and a future `generated_at` makes a negative age that
@@ -126,6 +135,13 @@ RETROFIT_COOLDOWN = timedelta(hours=6)
 #: Refused issues worth a retrofit run. One is #444-shaped noise (a standing
 #: report issue with no defect); three is a ranker with real work locked out.
 RETROFIT_MIN_REFUSED = 3
+#: One discovery run costs about a build cycle or two and files several issues, so
+#: twice a week beside the Monday one is the most that can happen.
+REFILL_COOLDOWN = timedelta(hours=72)
+#: measurements/growth.json is rewritten several times a day; older than this it says nothing.
+SUPPLY_MAX_AGE = timedelta(hours=36)
+REFILL_FOCUS = ("growth work is running out, so find the next growth issues: "
+                "the stages of the path nobody owns come first")
 #: agent-prioritise.yml's run-name in mode=evidence. `gh run list` cannot show
 #: inputs, so the title is how a retrofit run is recognised -- the same reason
 #: the QA lane is told apart by QA_TITLE. tests/test_evidence_retrofit.py pins both copies.
@@ -437,6 +453,40 @@ def retrofit_reason(gh: Runner, repo: str, usage: dict | None, now: datetime) ->
     return None
 
 
+def refill_reason(gh: Runner, repo: str, growth: dict | None, usage: dict | None, now: datetime) -> str | None:
+    """None to dispatch a discovery run, else why not. The free checks come first."""
+    supply = (growth or {}).get("supply")
+    if not isinstance(supply, dict) or "short" not in supply:
+        return "measurements/growth.json holds no supply reading"
+    age = now - _ts(growth["generated_at"])
+    if not -QUOTA_FUTURE_SKEW <= age <= SUPPLY_MAX_AGE:
+        return "the supply reading is stale or from the future"
+    if supply["short"] is not True:
+        return f"{len(supply.get('ready') or [])} growth issue(s) are ready"
+    reason = quota_reason(usage, now)
+    if reason:
+        return reason
+    out = gh(["api", f"repos/{repo}/actions/workflows/agent-discover.yml/runs?per_page=5"])
+    for r in json.loads(out).get("workflow_runs") or []:
+        if r.get("status") != "completed":
+            return "a discovery run is already going"
+        ago = now - _ts(r["created_at"])
+        if ago < REFILL_COOLDOWN:
+            return f"a discovery run started {ago.total_seconds() / 3600:.0f}h ago"
+    return None
+
+
+def refill(gh: Runner, repo: str, growth_file: Path, usage: dict | None, now: datetime) -> None:
+    try:
+        growth = json.loads(growth_file.read_text())
+        why = refill_reason(gh, repo, growth, usage, now)
+        if why is None:
+            gh(["workflow", "run", "agent-discover.yml", "--repo", repo, "-f", f"focus={REFILL_FOCUS}"])
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        why = f"could not decide ({exc.__class__.__name__}: {str(exc)[:120]})"
+    print(f"no refill: {why}." if why else "growth work is short: dispatched a discovery run.")
+
+
 def main(argv: list[str], gh: Runner = run_gh, now: datetime | None = None,
          usage_path: Path = USAGE) -> int:
     repo = os.environ.get("GH_REPO", "")
@@ -455,6 +505,7 @@ def main(argv: list[str], gh: Runner = run_gh, now: datetime | None = None,
     if fresh and usage and usage.get("latest") is fresh:
         print(f"quota: the newest finished cycle's own reading (run {fresh.get('run')}, "
               f"{fresh['seven_day']:.0%} weekly, {fresh['status']}) -- newer than claude_usage.json.")
+    refill(gh, repo, usage_path.with_name("growth.json"), usage, now)
     idle = not run["name"]       # the hourly cron or the heartbeat: no finished cycle
     try:
         reason = idle_reason(gh, repo, usage, now) if idle else decide(gh, repo, run, usage, now)
