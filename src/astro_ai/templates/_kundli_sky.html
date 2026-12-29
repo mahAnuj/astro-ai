@@ -6,7 +6,9 @@
 {%- set _signs = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'] %}
 {%- set _names = [] %}{% for p in ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'] %}{% set _ = _names.append(planet_name(p, lang)) %}{% endfor %}
 {%- set _rising = chart_name(chart.lagna_rashi, lang).split(' (')[0] %}
-<noscript><style>[data-kundli-sky]{display:none}</style></noscript>
+{# A media query and never <noscript><style>: htmx parses the page it swaps in with scripting off, so a style inside <noscript>
+   becomes a live one and hides the sky from every reader who has just sent the birth form (seen live, 2026-12-29). #}
+<style>@media (scripting:none){[data-kundli-sky]{display:none}}</style>
 <div class="mt-8 lg:mt-0 no-print" data-kundli-sky='{{ {"pos": view.sky.pos, "lag": view.sky.lag, "names": _names, "you": t(lang, "home_sky_you"), "coins": "/static/sky/coins.webp", "globes": "/static/sky/globes.webp"} | tojson }}'>
   <div class="relative w-full aspect-square max-w-[540px] mx-auto" data-kundli-canvas role="img" aria-label="{% if lang == 'hi' %}जन्म के समय का आकाश: आपके चारों ओर बारह राशियाँ और नौ ग्रह{% else %}The sky at the moment of birth: the twelve signs around you and the nine planets among them{% endif %}"></div>
   <div class="grid grid-cols-3 gap-2 max-w-[540px] mx-auto mt-2" role="group" aria-label="{% if lang == 'hi' %}आकाश से कुंडली तक{% else %}From the sky to the kundli{% endif %}">

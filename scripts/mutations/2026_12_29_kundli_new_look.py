@@ -30,4 +30,7 @@ MUTATIONS = [
     ("kundli look: a link in the row points at nothing", _R,
      '<section id="planets" class="scroll-mt-20">', '<section class="scroll-mt-20">',
      "test_the_row_of_links_only_points_at_what_is_on_the_page"),
+    ("kundli look: the sky is hidden from everyone who has just sent the birth form", _S,
+     "<style>@media (scripting:none){[data-kundli-sky]{display:none}}</style>", "<noscript><style>[data-kundli-sky]{display:none}</style></noscript>",
+     "test_no_template_hides_anything_with_a_style_inside_noscript"),
 ]
