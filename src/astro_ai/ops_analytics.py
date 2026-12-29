@@ -1,9 +1,10 @@
-"""The Analytics tab's sub-tabs on /admin/ops (#1133 slice 7a): Overview, Impact, Cost & Usage.
+"""The Analytics tab's sub-tabs on /admin/ops (#1133 slices 7a, 7b): Overview, Impact, Cost & Usage.
 
-PURE, and it READS NOTHING of its own: `build(ops, links, sub, lessons_doc, now=)` takes the dict
-`ops_data.snapshot()` already assembled and, for the Impact sub-tab only, the parsed
-`lessons.json` the route fetched through `ops_data._fetch` (300 s in-process cache). So the tab
-adds 0 GitHub calls, 0 GCS ops and 0 LLM tokens beyond what `snapshot()` already spends. The
+PURE, and it READS NOTHING of its own: `build(ops, links, sub, lessons_doc, now=, claude_doc=,
+llm_doc=)` takes the dict `ops_data.snapshot()` already assembled and, for the Impact sub-tab
+only, the parsed `lessons.json` (for Cost & Usage, `claude_usage.json` and `llm-usage.json`) the
+route fetched through `ops_data._fetch` (300 s in-process cache). So the tab adds 0 GitHub calls,
+0 GCS ops and 0 LLM tokens beyond what `snapshot()` already spends. The
 template gets a FULLY PRE-COMPUTED dict, every key present in every state, and does no
 arithmetic (the `ops_failures` / `ops_trends` rule).
 
@@ -20,7 +21,23 @@ None) and `a_sub` (the validated sub-tab key, always) to `admin_ops.html`. Shape
              {state ok|unavailable, reason, window{days, label, as_of}, n, n_text,
               counts[{key, label, n}], rows[{number, issue_url, verdict, verdict_label, headline,
               at_ist, href}], shown, more, caption, other_note, confidence{state, text}, source}
-`cost` has no key of its own: its two panels are drawn from `ops` as before.
+  cost       None unless sub == "cost", else {quota, llm} (slice 7b; the two fail independently)
+               quota  {state, reason, source, used_text, left_text, five_text, resets_text,
+                       status, peak_text, rejected_text, alert, alert_text, age_text,
+                       readings[{at_ist, workflow, five_text, seven_text, status}],
+                       readings_more, readings_note}
+               llm    {state, reason, source, window_text, as_of, calls_text, hits_text,
+                       hit_rate_text, tokens_in_text, tokens_out_text, tokens_note,
+                       fallbacks_text, reasons[{reason, n}], reasons_more, errors_text,
+                       routes[{route, calls, hit_text, tpc_text}], routes_more, caption}
+The two panels on Cost & Usage ("Claude tokens per shipped fix" and "Cost") are still drawn from
+`ops` as before. CLAUDE PLAN QUOTA takes its headline numbers from `ops["claude"]` (the Overview
+strip's own `_claude_view`), so the two cannot disagree; the file's `readings` add the history.
+APP LLM USAGE is the committed roll-up `measurements/llm-usage.json`, a DIFFERENT source from
+Monitoring's live Token budget panel: nothing is summed across the two. In that file null means
+unknown, never 0: `rashifal` has 28 calls and null tokens, and only the measured calls carry
+tokens, so the token totals say "summed over N of M calls". The hit rate is computed here from the
+counts, and only when they are consistent (calls > 0, hits <= calls). `peak_day*` is not used.
 
 ONE DEFINITION OF "ORGANIC". The headline IS `ops_trends._organic(ops, links)`, imported and not
 recomputed, so this tab and Overview's Key metrics row cannot disagree: GSC clicks over the 7
@@ -58,18 +75,19 @@ prints, unlinked). The issue link is built from `GH_REPO` plus the integer. Ever
 file is trimmed text for the template's autoescape, never markup.
 
 NEVER RAISES. `build` ends in a last-resort try/except that returns the fully keyed blank dict;
-`organic` and `impact` fail independently.
+`organic`, `impact` and the two `cost` views fail independently.
 """
 from __future__ import annotations
 
 import logging
+import math
 import re
 from datetime import date
 from urllib.parse import urlencode
 
 from astro_ai.ops_activity import _issue_url, _text
 from astro_ai.ops_cycle import _COMMENT_URL
-from astro_ai.ops_data import APP_WINDOWS, DEFAULT_APP_DAYS, _ist, _series
+from astro_ai.ops_data import APP_WINDOWS, CLAUDE_QUOTA_ALERT, DEFAULT_APP_DAYS, _ist, _series
 from astro_ai.ops_failures import _window_label
 from astro_ai.ops_trends import _daily, _int, _iso, _organic
 
@@ -258,16 +276,190 @@ def _impact_view(lessons) -> dict:
             "source": IMPACT_SOURCE}
 
 
+# ---------------------------------------------------------------- Cost & Usage
+
+MAX_READINGS = 8          # quota readings listed, newest first
+MAX_ROUTES = 20           # App LLM usage routes listed; the rest are "+N more"
+MAX_REASONS = 5           # fallback reasons listed
+QUOTA_SOURCE = "measurements/claude_usage.json"
+LLM_SOURCE = "measurements/llm-usage.json"
+NOT_REPORTED = "not reported"
+NOT_AVAILABLE = "not available"
+LLM_CAPTION = ("This is the committed roll-up in measurements/llm-usage.json, a different source "
+               "from the live Token budget panel on the Monitoring tab; the two are not summed.")
+
+
+def _count(v) -> int | None:
+    """`v` when it is a real non-negative int. A bool, a float, a string or a negative is not."""
+    return v if type(v) is int and v >= 0 else None
+
+
+def _frac_text(v) -> str:
+    """A 0..1 quota fraction as a percent, or "not reported". NaN and inf pass `json.loads`, and
+    `round(nan * 100)` raises, so a non-finite number is refused first (a range test alone would
+    let NaN through). Null is not 0."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return NOT_REPORTED
+    if isinstance(v, float) and not math.isfinite(v):
+        return NOT_REPORTED
+    if v < 0 or v > 1.5:
+        return NOT_REPORTED
+    return f"{round(v * 100)}%"
+
+
+def _pct_text(v) -> str:
+    """A whole percent already computed by `_claude_view`; anything else is "not reported"."""
+    return f"{v}%" if type(v) is int and 0 <= v <= 150 else NOT_REPORTED
+
+
+def _quota_blank(reason: str) -> dict:
+    return {"state": "unavailable", "reason": reason, "source": QUOTA_SOURCE,
+            "used_text": NOT_REPORTED, "left_text": NOT_REPORTED, "five_text": NOT_REPORTED,
+            "resets_text": NOT_REPORTED, "status": NOT_REPORTED, "peak_text": NOT_REPORTED,
+            "rejected_text": NOT_REPORTED, "alert": False, "alert_text": "",
+            "age_text": "age unknown", "readings": [], "readings_more": 0, "readings_note": ""}
+
+
+def _reading(r: dict) -> dict:
+    stamp = _ist(r["at"]) if isinstance(r.get("at"), str) else None
+    return {"at_ist": stamp.strftime("%Y-%m-%d %H:%M IST") if stamp else "no readable time",
+            "workflow": _text(r.get("workflow"), 40) or "unnamed",
+            "five_text": _frac_text(r.get("five_hour")), "seven_text": _frac_text(r.get("seven_day")),
+            "status": _text(r.get("status"), 40) or NOT_REPORTED}
+
+
+def _quota_view(claude, doc) -> dict:
+    """Claude plan quota. The headline is `ops["claude"]` (`ops_data._claude_view`), never a second
+    reading of the file; `doc` adds only the newest MAX_READINGS rows of `readings`."""
+    if not isinstance(claude, dict):
+        return _quota_blank(f"{QUOTA_SOURCE} is absent or its latest reading is unreadable; "
+                            "that does not mean none of the quota is used")
+    alert = claude.get("alert") is True
+    at7, in7 = claude.get("seven_resets_at"), claude.get("seven_resets_in")
+    resets = (f"in {_text(in7, 20)} ({_text(at7, 30)} IST)"
+              if isinstance(in7, str) and isinstance(at7, str) else NOT_REPORTED)
+    age = claude.get("age")
+    rej = _count(claude.get("rejected_runs"))
+    pct = round(CLAUDE_QUOTA_ALERT * 100)
+    out = _quota_blank("")
+    out.update({
+        "state": "ok", "used_text": _pct_text(claude.get("seven_used_pct")),
+        "left_text": _pct_text(claude.get("seven_left_pct")),
+        "five_text": _pct_text(claude.get("five_used_pct")), "resets_text": resets,
+        "status": _text(claude.get("status"), 40) or NOT_REPORTED,
+        "peak_text": _pct_text(claude.get("peak_seven_pct")),
+        "rejected_text": f"{rej} run(s) rejected at a limit" if rej is not None else NOT_REPORTED,
+        "alert": alert,
+        "alert_text": (f"At or above the {pct}% alert line for the weekly window: the plan can run "
+                       "out before it resets." if alert else
+                       f"Below the {pct}% alert line for the weekly window."),
+        "age_text": _text(age.get("text"), 30) if isinstance(age, dict) else "age unknown"})
+    rows = doc.get("readings") if isinstance(doc, dict) else None
+    if not isinstance(rows, list):
+        out["readings_note"] = f"The readings list in {QUOTA_SOURCE} could not be read."
+        return out
+    valid = [r for r in rows if isinstance(r, dict)]
+    # newest first; an ISO-Z string sorts as time, anything else sorts last. Capped BEFORE the
+    # per-row dicts are built, so a 100,000-row file costs O(file) to read and O(cap) to return.
+    valid.sort(key=lambda r: r["at"] if isinstance(r.get("at"), str)
+               and _AT_KEY.fullmatch(r["at"]) else "", reverse=True)
+    out["readings"] = [_reading(r) for r in valid[:MAX_READINGS]]
+    out["readings_more"] = len(valid) - len(out["readings"])
+    if not valid:
+        out["readings_note"] = f"{QUOTA_SOURCE} lists no readings."
+    return out
+
+
+def _llm_blank(reason: str) -> dict:
+    return {"state": "unavailable", "reason": reason, "source": LLM_SOURCE,
+            "window_text": "window unreadable", "as_of": "unavailable",
+            "calls_text": NOT_AVAILABLE, "hits_text": NOT_AVAILABLE, "hit_rate_text": NOT_AVAILABLE,
+            "tokens_in_text": "not measured", "tokens_out_text": "not measured", "tokens_note": "",
+            "fallbacks_text": "unknown", "reasons": [], "reasons_more": 0,
+            "errors_text": "unknown", "routes": [], "routes_more": 0, "caption": LLM_CAPTION}
+
+
+def _rate(hits, calls) -> str:
+    """Hit rate from the counts, only when they are consistent; else "not available". Floored, as
+    the collector's own `int(hits / calls * 100)` is (cache.py), so 134 of 158 reads 84% here and
+    in the file, not 85%."""
+    if calls is None or hits is None or calls <= 0 or hits > calls:
+        return NOT_AVAILABLE
+    return f"{100 * hits // calls}%"
+
+
+def _num(v, unknown: str) -> str:
+    return f"{v:,}" if v is not None else unknown
+
+
+def _llm_view(doc) -> dict:
+    calls = _count(doc.get("total_calls")) if isinstance(doc, dict) else None
+    if calls is None:
+        return _llm_blank(f"{LLM_SOURCE} is absent or its call count is unreadable; "
+                          "that does not mean no calls were made")
+    hits = _count(doc.get("cache_hits"))
+    days = _count(doc.get("days"))
+    stamp = _ist(doc.get("generated_at")) if isinstance(doc.get("generated_at"), str) else None
+    routes = doc.get("by_route")
+    routes = [r for r in routes if isinstance(r, dict)] if isinstance(routes, list) else None
+    note = ""
+    if routes is not None:
+        measured = sum(m for m in (_count(r.get("measured_calls")) for r in routes) if m is not None)
+        note = (f"Tokens are summed over {measured:,} of {calls:,} calls; the rest were not measured."
+                if measured <= calls else
+                "Tokens cover only the measured calls; the measured count in the file is unreliable.")
+    fb = _count(doc.get("fallbacks"))
+    rs = doc.get("fallback_reasons")
+    reasons = sorted(((_text(k, 60), n) for k, v in (rs.items() if isinstance(rs, dict) else ())
+                      if isinstance(k, str) and (n := _count(v)) is not None),
+                     key=lambda kv: (-kv[1], kv[0]))
+    total5, rec = _count(doc.get("http_5xx_total")), _count(doc.get("http_5xx_days_recorded"))
+    w = doc.get("http_5xx_window")
+    w = w if isinstance(w, dict) else {}
+    frm = w.get("from") if _iso(w.get("from")) else None
+    to = w.get("to") if _iso(w.get("to")) else None
+    span = f"{frm} to {to}" if frm and to else "window dates not stated"
+    errors = (f"{_num(total5, 'unknown')} server errors (5xx) over "
+              f"{_num(rec, 'an unknown number of')} recorded day(s), {span}")
+    shown = sorted(routes or [], key=lambda r: -(_count(r.get("calls")) or 0))[:MAX_ROUTES]
+    rows = []
+    for r in shown:
+        c, h, m = _count(r.get("calls")), _count(r.get("hits")), _count(r.get("measured_calls"))
+        tpc = _count(r.get("tokens_per_call"))
+        rate = _rate(h, c)
+        rows.append({
+            "route": _text(r.get("route"), 60) or "unnamed route",
+            "calls": _num(c, NOT_AVAILABLE),
+            "hit_text": (f"{h} of {c} ({rate})" if rate != NOT_AVAILABLE else NOT_AVAILABLE),
+            "tpc_text": (f"{tpc:,} over {m:,} measured" if tpc is not None and m else "not measured")})
+    return {"state": "ok", "reason": "", "source": LLM_SOURCE,
+            "window_text": f"last {days} days" if days else "window unreadable",
+            "as_of": stamp.strftime("%Y-%m-%d %H:%M IST") if stamp else "unavailable",
+            "calls_text": f"{calls:,}", "hits_text": _num(hits, NOT_AVAILABLE),
+            "hit_rate_text": _rate(hits, calls),
+            "tokens_in_text": _num(_count(doc.get("total_input_tokens")), "not measured"),
+            "tokens_out_text": _num(_count(doc.get("total_output_tokens")), "not measured"),
+            "tokens_note": note, "fallbacks_text": _num(fb, "unknown"),
+            "reasons": [{"reason": k, "n": n} for k, n in reasons[:MAX_REASONS]],
+            "reasons_more": max(len(reasons) - MAX_REASONS, 0), "errors_text": errors,
+            "routes": rows, "routes_more": len(routes or []) - len(rows), "caption": LLM_CAPTION}
+
+
+def _cost_blank(reason: str) -> dict:
+    return {"quota": _quota_blank(reason), "llm": _llm_blank(reason)}
+
+
 # --------------------------------------------------------------------- build
 
 def _blank(sub: str = DEFAULT_SUB, reason: str = "the analytics view could not be computed") -> dict:
     sub = pick_sub(sub)
     return {"sub": sub, "sub_links": sub_links(sub, DEFAULT_APP_DAYS, ""),
             "organic": _organic_blank(reason) if sub == "overview" else None,
-            "impact": _impact_blank(reason) if sub == "impact" else None}
+            "impact": _impact_blank(reason) if sub == "impact" else None,
+            "cost": _cost_blank(reason) if sub == "cost" else None}
 
 
-def build(ops, links, sub, lessons_doc, now=None) -> dict:
+def build(ops, links, sub, lessons_doc, now=None, claude_doc=None, llm_doc=None) -> dict:
     """The Analytics tab's dict; never raises (see the module docstring). `links` is
     `ops_tabs.tab_links(...)`. `now` is accepted for the pattern's sake and unused: every figure
     is as of its own file."""
@@ -277,8 +469,8 @@ def build(ops, links, sub, lessons_doc, now=None) -> dict:
         day = app.get("day") if isinstance(app, dict) else ""
         out = {"sub": sub,
                "sub_links": sub_links(sub, ops.get("app_days") if isinstance(ops, dict) else None, day),
-               "organic": None, "impact": None}
-        # Only the selected sub-tab pays for its view; the two fail independently.
+               "organic": None, "impact": None, "cost": None}
+        # Only the selected sub-tab pays for its view; the views fail independently.
         if sub == "overview":
             try:
                 out["organic"] = _organic_view(ops, links)
@@ -291,6 +483,19 @@ def build(ops, links, sub, lessons_doc, now=None) -> dict:
             except Exception:  # noqa: BLE001
                 log.debug("ops_analytics: impact failed", exc_info=True)
                 out["impact"] = _impact_blank("the analyst verdicts could not be computed")
+        elif sub == "cost":
+            out["cost"] = {}
+            try:
+                out["cost"]["quota"] = _quota_view(ops.get("claude") if isinstance(ops, dict) else None,
+                                                   claude_doc)
+            except Exception:  # noqa: BLE001
+                log.debug("ops_analytics: quota failed", exc_info=True)
+                out["cost"]["quota"] = _quota_blank("the Claude plan quota could not be computed")
+            try:
+                out["cost"]["llm"] = _llm_view(llm_doc)
+            except Exception:  # noqa: BLE001
+                log.debug("ops_analytics: llm usage failed", exc_info=True)
+                out["cost"]["llm"] = _llm_blank("the App LLM usage could not be computed")
         return out
     except Exception:  # noqa: BLE001 - the page never fails
         log.debug("ops_analytics.build failed", exc_info=True)
