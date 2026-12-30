@@ -165,7 +165,7 @@ def test_sade_sati_is_told_to_the_signs_that_have_it():
 def test_every_story_keeps_the_order_and_says_whose_reading_it_is():
     from astro_ai.rashi_story_text import SAY
 
-    want = [SAY[k][0] for k in ("h_work", "h_money", "h_home", "h_dates", "h_do", "basis")]
+    want = [SAY[k][0] for k in ("h_pair", "h_work", "h_money", "h_home", "h_dates", "h_do", "basis")]
     for slug, blocks in zip(SIGNS, _stories()):
         assert blocks[0].kind == "head" and [b.title[0] for b in blocks if b.title[0]] == want, slug
         assert blocks[-2].kind == "note" and blocks[-1].kind == "basis", slug
@@ -191,14 +191,18 @@ def test_every_planet_has_words_for_every_house():
         for house in range(1, 13):
             cell, kind = t.CELL[planet, house], house in {"Saturn": (3, 6, 11), "Jupiter": (2, 5, 7, 9, 11)}.get(planet, ())
             want = {"Saturn": {"head", "line", "thread", "enter", "back", "tag", "do"} | ({"best"} if kind else set()),
-                    "Jupiter": {"enter", "back", "tag"} | ({"head", "gift", "best"} if kind else set()),
+                    "Jupiter": {"enter", "back", "tag", "carry"} | ({"head", "gift", "best"} if kind else set()),
                     "Rahu": {"line", "do"}, "Ketu": {"line"}}[planet]
             assert set(cell) == want, (planet, house, set(cell) ^ want)
             for en, hi in cell.values():
                 en, hi = (re.sub(r"\{(?:noun|arrives)\}", "", x) for x in (en, hi))
                 assert re.search(r"[a-z]", en) and not re.search(r"[ऀ-ॿ{]", en), (planet, house, en)
                 assert re.search(r"[ऀ-ॿ]", hi) and not re.search(r"[A-Za-z{]", hi), (planet, house, hi)
-    assert set(t.HOUSE) == set(t.HOUSE_RULES) == set(range(1, 13))
+    assert set(t.HOUSE) == set(t.HOUSE_RULES) == set(t.PAIR) == set(t.MATTER) == set(range(1, 13))
+    for house, cell in t.PAIR.items():
+        assert set(cell) == {"open", "help", "duty"}, house
+        for key, (en, hi) in cell.items():
+            assert ("{noun}" in en and "{noun}" in hi) if key == "open" else (en.startswith("{When}, ") and hi.startswith("{when} ")), (house, key)
 
 
 def test_what_a_house_and_a_planet_stand_for_is_in_the_knowledge_files():
@@ -231,7 +235,7 @@ def test_nothing_is_promised_and_nobody_is_frightened():
     from astro_ai import rashi_story_text as t
 
     # RESULT is the one table left out: it quotes the classical text, under "What this is based on", with the source named.
-    ours = " | ".join(x for table in (t.CELL, t.EFFECT, t.PART, t.STATE, t.SAY, t.HOUSE, t.HOUSE_RULES,
+    ours = " | ".join(x for table in (t.CELL, t.PAIR, t.MATTER, t.EFFECT, t.PART, t.STATE, t.SAY, t.HOUSE, t.HOUSE_RULES,
                                               t.PLANET_RULES) for x in _strings(table))
     assert len(ours) > 20_000, len(ours)
     for rx in _BANNED_EN:
@@ -348,6 +352,54 @@ def test_the_part_of_the_year_is_said_as_the_calendar_has_it():
                         ([(d(1, 25), d(6, 26))], "first"), ([(d(6, 3), d(10, 20))], "middle"), ([(d(6, 26), d(11, 26))], "second"),
                         ([(d(11, 26), end)], "end"), ([(d(1, 1), d(1, 25)), (d(6, 26), d(11, 26))], "second")):
         assert _part(spans, period) == want, (spans, want)
+
+
+# --------------------------------------------------------------------------- one story, not separate notes (owner, 2026-12-30)
+
+def test_rahu_and_ketu_are_told_as_one_pair_with_the_help_and_the_duty_the_sky_gives():
+    """2027, read off the positions by hand: Rahu is in Capricorn all year. Jupiter looks at it from Cancer (its 7th, 25 January to
+    26 June) and from Virgo (its 5th, from 26 November); Saturn from Aries (its 10th, 3 June to 20 October)."""
+    from astro_ai.rashi_story_text import CELL, PAIR
+
+    openers = set()
+    for i, (slug, blocks) in enumerate(zip(SIGNS, _stories())):
+        rahu, ketu = (9 - i) % 12 + 1, (3 - i) % 12 + 1
+        said = _sentences([b for b in blocks if b.title[0] == "Two things to balance"])
+        assert [s.facts for s in said] == [(f"Rahu:{rahu}", f"Ketu:{ketu}"), (f"Rahu:{rahu}",), (f"Rahu:{rahu}", f"Ketu:{ketu}"),
+                                           (f"Jupiter>{rahu}", f"Rahu:{rahu}"), (f"Saturn>{rahu}", f"Rahu:{rahu}")], slug
+        assert said[0].text[0] == PAIR[rahu]["open"][0].replace("{noun}", "year"), slug
+        assert said[2].text == (f"Exactly opposite, {CELL['Ketu', ketu]['line'][0]}", f"ठीक सामने, {CELL['Ketu', ketu]['line'][1]}"), slug
+        assert said[3].text[0].startswith("In the first half and again towards the end, "), (slug, said[3].text[0])
+        assert said[3].text[1].startswith("साल के पहले हिस्से में और फिर साल के आख़िर में "), (slug, said[3].text[1])
+        assert said[4].text[0].startswith("In the middle of the year, ") and said[4].text[1].startswith("साल के बीच में "), slug
+        fold = " ".join(s.text[0] for s in _sentences(blocks[-1:]))
+        assert "Jupiter looks at Rahu from 25 January to 26 June and from 26 November." in fold, slug
+        assert "Saturn looks at Rahu from 3 June to 20 October." in fold, slug
+        # told once: the topics below no longer repeat either line
+        rest = " ".join(s.text[0] for b in blocks if b.title[0] != "Two things to balance" and b.kind == "text" for s in _sentences([b]))
+        assert "Rahu" not in rest and "Ketu" not in rest, slug
+        openers.add(said[0].text)
+    assert len(openers) == 12
+
+
+def test_each_stretch_is_tied_to_the_one_it_comes_from_or_goes_back_to():
+    """Jupiter steps back on 25 January and returns on 26 June, Saturn moves on 3 June and goes back on 20 October, and on
+    26 November Jupiter goes on: the first two name the day of the return, the last says what it brings along."""
+    from astro_ai.rashi_story_text import CELL, MATTER
+
+    for i, (slug, blocks) in enumerate(zip(SIGNS, _stories())):
+        rows = [ss for b in blocks if b.title[0] == "Dates to know" for _, ss in b.items]
+        assert len(rows) == 6, slug
+        january, june, november = rows[1][-1], rows[2][-1], rows[5][-1]
+        leo, pisces = (4 - i) % 12 + 1, (11 - i) % 12 + 1
+        assert "26 June" in january.text[0] and MATTER[leo][0] in january.text[0] and MATTER[leo][1] in january.text[1], (slug, january.text)
+        assert "20 October" in june.text[0] and MATTER[pisces][0] in june.text[0] and MATTER[pisces][1] in june.text[1], (slug, june.text)
+        assert november.text == CELL["Jupiter", leo % 12 + 1]["carry"], slug
+        assert ("only a pause" in january.text[0]) == (leo in (2, 5, 7, 9, 11)), slug
+        assert ("repay your effort" in june.text[0]) == (pisces in (3, 6, 11)), slug
+        assert not any("goes back on" in s.text[0] or "ask for care again" in s.text[0] for row in rows[3:] for s in row), slug
+        carried = {CELL["Jupiter", h]["carry"] for h in range(1, 13)}
+        assert not any(s.text in carried for row in rows[:5] for s in row), slug      # a planet that is back says so itself
 
 
 # --------------------------------------------------------------------------- any stretch of time

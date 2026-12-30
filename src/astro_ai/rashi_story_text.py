@@ -70,6 +70,7 @@ PLANET_RULES = {
 # in before. tag: that stretch in a few words. best (favourable houses only): what to use the most open stretch for, when it is
 # this planet that keeps it open. do: one piece of advice. {arrives} is how the planet comes in, filled by the engine.
 # JUPITER. head and gift only for the houses the table favours: the headline's second half, and what the lighter side brings.
+# carry: how the stretch before leads into this one, when Jupiter goes on to the next house.
 # RAHU, KETU. line; Rahu also has the advice for the pair, which always sits in opposite houses.
 CELL = {
     ("Saturn", 1): dict(
@@ -232,12 +233,16 @@ CELL = {
         do=("Decide the month's spending before the month begins.", "महीना शुरू होने से पहले उसका ख़र्च तय कर लें।")),
 
     ("Jupiter", 1): dict(
+        carry=("What the last stretch taught you about costs can help you plan.",
+               "पिछले समय ने ख़र्च के बारे में जो सिखाया, वह अब योजना बनाने में काम आ सकता है।"),
         enter=("{arrives}, so travel or a change of plans may unsettle you. Leave a little slack in every plan.",
                "{arrives}, तो यात्रा या बदली हुई योजना थोड़ा बेचैन कर सकती है। हर योजना में थोड़ी गुंजाइश रखें।"),
         back=("Plans may shift again, so stay flexible and don't read too much into a delay.",
               "योजनाएँ फिर बदल सकती हैं, तो मन को थोड़ा ढीला रखें और देरी को दिल पर न लें।"),
         tag=("changes of plan", "बदलती योजनाएँ")),
     ("Jupiter", 2): dict(
+        carry=("The start you made before this may now turn into savings, so give it a number.",
+               "इससे पहले जो शुरुआत की थी, वह अब बचत में बदल सकती है, तो उसका एक लक्ष्य तय करें।"),
         head=("better savings and family support", "बचत और परिवार में राहत"),
         gift=("savings and family life may feel easier", "बचत और घर-परिवार में राहत मिल सकती है"),
         enter=("{arrives}, so savings may improve and talks at home may go more smoothly. Put part of anything extra "
@@ -250,6 +255,8 @@ CELL = {
         best=("Savings and family life are well supported, so start the saving plan you have in mind.",
               "बचत और परिवार, दोनों को अच्छा सहारा है, तो बचत की जो योजना मन में है उसे शुरू करें।")),
     ("Jupiter", 3): dict(
+        carry=("The money you put aside earlier can now back your own effort.",
+               "पहले जो पैसा जोड़ा है, वह अब आपकी अपनी कोशिश का सहारा बन सकता है।"),
         enter=("{arrives}, so small things may get in the way and progress depends on your own push. Follow up twice "
                "instead of waiting for a reply.",
                "{arrives}, तो छोटी-छोटी अड़चनें आ सकती हैं और बात अपनी कोशिश से ही आगे बढ़ती है। जवाब का इंतज़ार "
@@ -258,6 +265,8 @@ CELL = {
               "छोटी अड़चनें फिर आ सकती हैं, तो बात साफ़-साफ़ करें और हर काम में थोड़ा अतिरिक्त समय जोड़कर चलें।"),
         tag=("small obstacles", "छोटी अड़चनें")),
     ("Jupiter", 4): dict(
+        carry=("The effort you have been making can now go into your home.",
+               "अब तक जो मेहनत बाहर लग रही थी, वह अब घर के काम आ सकती है।"),
         enter=("{arrives}, so a move, repairs or a purchase may take your attention, and money may go out with it. "
                "Set the budget first.",
                "{arrives}, तो घर बदलने, मरम्मत या किसी ख़रीद पर ध्यान जा सकता है और पैसा भी लग सकता है। पहले बजट तय "
@@ -266,6 +275,8 @@ CELL = {
               "घर का काम फिर निकल सकता है और उसका ख़र्च भी, तो एक काम पूरा करके ही दूसरा छेड़ें।"),
         tag=("home takes your attention", "घर पर ध्यान")),
     ("Jupiter", 5): dict(
+        carry=("Once home is settled, there may be more room for children and study.",
+               "घर की बात सँभल जाए, तो बच्चों और पढ़ाई के लिए जगह बन सकती है।"),
         head=("happier news around children, learning and ideas", "बच्चों, पढ़ाई और नए विचारों से ख़ुशी"),
         gift=("children, studies and new ideas may bring you happiness", "बच्चों, पढ़ाई और नए विचारों से ख़ुशी मिल सकती है"),
         enter=("{arrives}, so a child, a course or a new idea may bring you happiness. Give it real time.",
@@ -276,6 +287,8 @@ CELL = {
         best=("Learning and new ideas are still well supported, so begin what needs a clear head.",
               "पढ़ाई और नए विचारों को अब भी अच्छा सहारा है, तो जिस काम में साफ़ दिमाग़ चाहिए उसे अब शुरू करें।")),
     ("Jupiter", 6): dict(
+        carry=("What you learned in the stretch before this can now be put to use in daily work.",
+               "इससे पहले जो सीखा, उसे अब रोज़ के काम में लगाया जा सकता है।"),
         enter=("{arrives}, so the routine may feel heavy and thanks may be slow to come. Do the necessary work well, "
                "and leave the arguments.",
                "{arrives}, तो रोज़ का काम भारी लग सकता है और तारीफ़ देर से मिल सकती है। काम ठीक से करें, बहस छोड़ "
@@ -284,6 +297,8 @@ CELL = {
               "रोज़ का बोझ फिर बढ़ सकता है, तो जो काम आपके हिस्से का नहीं है उसे नरमी से मना कर दें।"),
         tag=("a heavier routine", "भारी दिनचर्या")),
     ("Jupiter", 7): dict(
+        carry=("The patience you built at work can now help you with people.",
+               "काम में जो सब्र सीखा, वह अब रिश्तों में काम आ सकता है।"),
         head=("warmth in marriage and partnerships", "विवाह और साझेदारी में अपनापन"),
         gift=("marriage and partnerships may feel warmer", "विवाह और साझेदारी में अपनापन बढ़ सकता है"),
         enter=("{arrives}, so people may be readier to meet you halfway. It's a good time for an honest talk.",
@@ -294,6 +309,8 @@ CELL = {
         best=("People close to you are still on your side, so agree on the plan you have been talking about.",
               "अपने लोग अब भी आपके साथ हैं, तो जिस बात पर चर्चा चल रही है उसे मिलकर तय करें।")),
     ("Jupiter", 8): dict(
+        carry=("Stay close to the people who stood by you, because their advice can help with what is pending.",
+               "जिन लोगों ने साथ दिया उनके संपर्क में रहें, अटके मामलों में उनकी सलाह काम आ सकती है।"),
         enter=("{arrives}, so you may feel unsatisfied even when things are moving. Take no money decision in a "
                "hurry.",
                "{arrives}, तो काम चलते हुए भी मन में कुछ कमी सी लग सकती है। पैसों का कोई फ़ैसला जल्दी में न लें।"),
@@ -301,6 +318,8 @@ CELL = {
               "वही अधूरापन फिर लौट सकता है, तो हर काग़ज़ दो बार पढ़ें और बड़े वादे अभी टाल दें।"),
         tag=("a restless mood", "मन की बेचैनी")),
     ("Jupiter", 9): dict(
+        carry=("What you cleared up earlier can now make room for something larger.",
+               "पहले जो उलझन सुलझाई, उससे अब किसी बड़े काम के लिए जगह बन सकती है।"),
         head=("a lift in fortune and learning", "भाग्य और पढ़ाई में बढ़त"),
         gift=("fortune, higher studies or travel may open up", "भाग्य, ऊँची पढ़ाई या यात्रा के रास्ते खुल सकते हैं"),
         enter=("{arrives}, so a course, a trip or a good piece of advice may open a door. Look ahead, but keep an "
@@ -313,6 +332,8 @@ CELL = {
         best=("Study, travel and good advice are still well supported, so apply or book now.",
               "पढ़ाई, यात्रा और अच्छी सलाह को अब भी सहारा है, तो आवेदन या बुकिंग अभी करें।")),
     ("Jupiter", 10): dict(
+        carry=("The course, trip or advice from before this can now shape your work.",
+               "इससे पहले की पढ़ाई, यात्रा या सलाह अब आपके काम को दिशा दे सकती है।"),
         enter=("{arrives}, so your role or place of work may change, and progress may not feel smooth. Keep a record "
                "of what you deliver.",
                "{arrives}, तो काम की भूमिका या जगह बदल सकती है और रास्ता थोड़ा ऊपर-नीचे लग सकता है। जो काम पूरा "
@@ -321,6 +342,8 @@ CELL = {
               "काम में फिर बदलाव आ सकता है, तो नई ज़िम्मेदारी लिखित में लेकर ही हाँ कहें।"),
         tag=("changes at work", "काम में बदलाव")),
     ("Jupiter", 11): dict(
+        carry=("The changes at work may now begin to show in what you earn.",
+               "काम में हुए बदलाव अब कमाई में दिखना शुरू हो सकते हैं।"),
         head=("better openings for income", "आमदनी के बेहतर मौक़े"),
         gift=("income and the work you take on may go well", "आमदनी बढ़ सकती है और हाथ में लिए काम अच्छे चल सकते हैं"),
         enter=("{arrives}, so money may come more easily and what you take on may go well. Ask for the raise, the "
@@ -333,6 +356,8 @@ CELL = {
         best=("Income and gains are still well supported, so launch what is ready.",
               "आमदनी और लाभ को अब भी सहारा है, तो जो काम तैयार है उसे सामने लाएँ।")),
     ("Jupiter", 12): dict(
+        carry=("Some of what came in earlier can cover what goes out now, so keep it within reach.",
+               "पहले जो पैसा आया, उसका एक हिस्सा अब का ख़र्च सँभाल सकता है, तो उसे हाथ में रखें।"),
         enter=("{arrives}, so an unplanned cost or a worry may come up. Keep some money and some quiet hours in "
                "reserve.",
                "{arrives}, तो कोई अनसोचा ख़र्च या चिंता सामने आ सकती है। थोड़ा पैसा और थोड़ा शांत समय बचाकर रखें।"),
@@ -426,6 +451,113 @@ CELL = {
     ("Ketu", 12): dict(
         line=("Ketu in your house of expenses can turn you towards prayer or quiet, and small costs may slip by unnoticed.",
               "ख़र्च के भाव में केतु पूजा-पाठ या एकांत की ओर मोड़ सकता है, और छोटे ख़र्च नज़र से छूट सकते हैं।")),
+}
+
+# RAHU AND KETU AS ONE PAIR, keyed by Rahu's house (owner, 2026-12-30). They are in opposite houses by calculation, so what one
+# draws you to stands across from what the other loosens. open: the two sides in one line. help: while Jupiter looks at Rahu
+# (aspects.md: "significantly protected"). duty: while Saturn looks at Rahu (discipline and delay). That one side pulls against the
+# other is OUR reading, like every joined line.
+PAIR = {
+    1: dict(
+        open=("What you want and what your partner needs may pull in different directions this {noun}.",
+              "इस {noun} आपकी अपनी चाह और जीवनसाथी या साझेदार की ज़रूरत अलग-अलग तरफ़ खींच सकती हैं।"),
+        help=("{When}, people may meet your plans halfway, so say plainly what you are after.",
+              "{when} लोग आपकी योजनाओं में साथ दे सकते हैं, तो अपनी बात साफ़ कहें।"),
+        duty=("{When}, the same ambition may take more work before it shows results, so settle for one goal.",
+              "{when} वही चाह ज़्यादा मेहनत माँग सकती है और नतीजे देर से आ सकते हैं, तो एक ही लक्ष्य पर टिकें।")),
+    2: dict(
+        open=("Earning more and clearing old dues may both want your attention this {noun}.",
+              "इस {noun} ज़्यादा कमाने की चाह और पुराना हिसाब निपटाना, दोनों साथ चल सकते हैं।"),
+        help=("{When}, a new way to earn may find better support, so try it in a small way.",
+              "{when} कमाई के नए तरीके को अच्छा सहारा मिल सकता है, तो उसे छोटे रूप में आज़माएँ।"),
+        duty=("{When}, money may come more slowly and ask for more effort, so keep accounts in writing.",
+              "{when} पैसा धीरे आ सकता है और मेहनत ज़्यादा लग सकती है, तो हिसाब लिखकर रखें।")),
+    3: dict(
+        open=("Your own nerve may carry you further than luck or advice this {noun}.",
+              "इस {noun} क़िस्मत या सलाह से ज़्यादा आपकी अपनी हिम्मत काम आ सकती है।"),
+        help=("{When}, a bold step may find support, so send the message or make the offer then.",
+              "{when} हिम्मत वाले कदम को सहारा मिल सकता है, तो जो बात कहनी है या जो प्रस्ताव भेजना है, तभी भेजें।"),
+        duty=("{When}, the same step may take more effort than you planned, so prepare well before you speak.",
+              "{when} उसी कदम में सोच से ज़्यादा मेहनत लग सकती है, तो बोलने से पहले तैयारी कर लें।")),
+    4: dict(
+        open=("Home may want changes just when your heart is less in your work this {noun}.",
+              "इस {noun} घर बदलाव माँग सकता है और काम से मन थोड़ा हट सकता है।"),
+        help=("{When}, changes at home may find support, so take up the move or the repair then.",
+              "{when} घर के बदलावों को सहारा मिल सकता है, तो घर बदलने या मरम्मत का काम तभी उठाएँ।"),
+        duty=("{When}, home may ask for more duty and patience, so share the work with the people who live there.",
+              "{when} घर की ज़िम्मेदारी बढ़ सकती है, तो काम घर के लोगों में बाँट लें।")),
+    5: dict(
+        open=("Your own ideas may interest you more than the usual ways of earning this {noun}.",
+              "इस {noun} कमाई के पुराने तरीकों से ज़्यादा आपके अपने विचार आपको खींच सकते हैं।"),
+        help=("{When}, a new subject or idea may find support, so show it to someone you trust.",
+              "{when} नए विषय या विचार को सहारा मिल सकता है, तो उसे किसी भरोसे के इंसान को दिखाएँ।"),
+        duty=("{When}, the idea may need more work before it pays, so keep your regular income going beside it.",
+              "{when} उस विचार पर ज़्यादा मेहनत लग सकती है और फल देर से मिल सकता है, तो नियमित कमाई साथ चलने दें।")),
+    6: dict(
+        open=("The day's work and your quiet time may compete with each other this {noun}.",
+              "इस {noun} रोज़ के काम और अपने शांत समय के बीच खींचतान रह सकती है।"),
+        help=("{When}, a difficult job or an old dispute may be easier to settle, so take it up then.",
+              "{when} मुश्किल काम या पुराना झगड़ा आसानी से सुलझ सकता है, तो उसे तभी उठाएँ।"),
+        duty=("{When}, the workload may grow, so fix an hour at which work stops.",
+              "{when} काम का बोझ बढ़ सकता है, तो दिन का एक समय तय करें जब काम रुक जाए।")),
+    7: dict(
+        open=("Other people may take up more room than your own plans this {noun}.",
+              "इस {noun} आपकी अपनी योजनाओं से ज़्यादा जगह दूसरे लोग ले सकते हैं।"),
+        help=("{When}, a new partnership may find support, so meet people and ask your questions openly.",
+              "{when} नई साझेदारी को सहारा मिल सकता है, तो लोगों से मिलें और खुलकर सवाल पूछें।"),
+        duty=("{When}, a partnership may take more work and patience, so put in writing who does what.",
+              "{when} साझेदारी में ज़्यादा मेहनत और सब्र लग सकता है, तो कौन क्या करे, यह लिखकर तय करें।")),
+    8: dict(
+        open=("Sudden changes and steady savings may pull against each other this {noun}.",
+              "इस {noun} अचानक आए बदलाव और जमा बचत, दोनों एक-दूसरे को खींच सकते हैं।"),
+        help=("{When}, research or old paperwork may go more easily, so open the file you have been avoiding.",
+              "{when} खोजबीन या पुराने काग़ज़ सुलझाने का काम आसान हो सकता है, तो जिस फ़ाइल से बच रहे थे उसे खोलें।"),
+        duty=("{When}, pending matters may take longer, so leave some room in your budget.",
+              "{when} अटके मामले ज़्यादा समय ले सकते हैं, तो बजट में थोड़ी गुंजाइश रखें।")),
+    9: dict(
+        open=("Far places and new beliefs may call louder than the routine around you this {noun}.",
+              "इस {noun} दूर की जगहें और नए विचार आपको रोज़ की दिनचर्या से ज़्यादा खींच सकते हैं।"),
+        help=("{When}, a journey or higher study may find support, so apply for it or plan it then.",
+              "{when} यात्रा या ऊँची पढ़ाई को सहारा मिल सकता है, तो आवेदन या तैयारी तभी करें।"),
+        duty=("{When}, the same plan may meet delays, so keep your papers ready and your dates loose.",
+              "{when} उसी योजना में देर लग सकती है, तो काग़ज़ तैयार रखें और तारीख़ों में गुंजाइश छोड़ें।")),
+    10: dict(
+        open=("Work and home may ask for the same hours this {noun}.",
+              "इस {noun} काम और घर, दोनों आपका एक ही समय माँग सकते हैं।"),
+        help=("{When}, new openings may find the best support, so ask for the role you want then.",
+              "{when} नए मौक़ों को अच्छा सहारा मिल सकता है, तो जो भूमिका चाहिए उसकी बात तभी करें।"),
+        duty=("{When}, the same work may bring more duty and slower credit, so finish what you have said yes to, and keep one meal a day at home with the phone away.",
+              "{when} उसी काम के साथ ज़िम्मेदारी बढ़ सकती है और नाम देर से मिल सकता है, तो हाथ का काम पूरा करें, और दिन का एक खाना घरवालों के साथ, फ़ोन दूर रखकर खाएँ।")),
+    11: dict(
+        open=("Earning through others and learning for yourself may want the same attention this {noun}.",
+              "इस {noun} बाहर की कमाई और अपनी पढ़ाई, दोनों एक साथ ध्यान माँग सकती हैं।"),
+        help=("{When}, new contacts may open a door to income, so follow up on every introduction.",
+              "{when} नए संपर्क कमाई का रास्ता खोल सकते हैं, तो जिनसे मिलवाया जाए उनसे दोबारा बात करें।"),
+        duty=("{When}, the money may arrive later than agreed, so settle the dates before you begin.",
+              "{when} तय पैसा देर से आ सकता है, तो काम शुरू करने से पहले तारीख़ पक्की करें।")),
+    12: dict(
+        open=("The wish to be somewhere else and the work in front of you may pull apart this {noun}.",
+              "इस {noun} कहीं और जाने का मन और सामने पड़ा काम, दोनों अलग-अलग तरफ़ खींच सकते हैं।"),
+        help=("{When}, travel or work linked to other countries may find support, so plan the trip then.",
+              "{when} यात्रा या विदेश से जुड़े काम को सहारा मिल सकता है, तो सफ़र की योजना तभी बनाएँ।"),
+        duty=("{When}, travel may cost more time and effort than you planned, so go only where you need to.",
+              "{when} यात्रा में सोच से ज़्यादा समय और मेहनत लग सकती है, तो जहाँ जाना ज़रूरी हो वहीं जाएँ।")),
+}
+
+# What a house is about in a few words, for the line that ties one stretch to a later one. Hindi in the oblique.
+MATTER = {
+    1: ("your own plans", "आपकी अपनी योजनाओं"),
+    2: ("savings and family", "बचत और परिवार"),
+    3: ("courage and communication", "साहस और बातचीत"),
+    4: ("home and property", "घर और ज़मीन"),
+    5: ("children, learning and ideas", "बच्चों, पढ़ाई और नए विचारों"),
+    6: ("daily work", "रोज़ के काम"),
+    7: ("marriage and partnership", "विवाह और साझेदारी"),
+    8: ("pending matters", "अटके मामलों"),
+    9: ("fortune and higher learning", "भाग्य और ऊँची पढ़ाई"),
+    10: ("your career", "करियर"),
+    11: ("income", "आमदनी"),
+    12: ("spending and rest", "ख़र्च और आराम"),
 }
 
 # What Saturn or Jupiter does to one matter of work, money or home, from inside the house or by looking at it (aspects.md:
@@ -527,6 +659,20 @@ SAY = {
     "mainly": (", mainly {part}", "{part}"),
     "off_moon": ("Saturn leaves your Moon sign, and your head may feel clearer.", "शनि आपकी चंद्र राशि से निकलता है, और मन कुछ साफ़ लग सकता है।"),
     "node_moves": ("From this day {line}", "इस दिन से {line}"),
+    "again": ("{one} and again {two}", "{one} और फिर {two}"),
+    "opposite": ("Exactly opposite, {line}", "ठीक सामने, {line}"),
+    "h_pair": ("Two things to balance", "दो बातों में तालमेल"),
+    "told_above": ("What stands out here is told above, with Rahu and Ketu.", "इस हिस्से की ख़ास बात ऊपर राहु और केतु के साथ कही गई है।"),
+    "Jupiter_back_good": ("This is only a pause: the focus can return to {matter} from {day}.",
+                          "यह बस एक ठहराव है: {day} से ध्यान फिर {matter} पर आ सकता है।"),
+    "Jupiter_back": ("Use this stretch well, because {matter} may ask for care again from {day}.",
+                     "इस समय का अच्छा उपयोग करें, क्योंकि {day} से {matter} पर फिर ध्यान देना पड़ सकता है।"),
+    "Jupiter_back_both": ("From {day}, {matter} may ask for care again, so settle what you can before then.",
+                          "{day} से {matter} पर फिर ध्यान देना पड़ सकता है, तो जो निपट सके उसे पहले निपटा लें।"),
+    "Saturn_back_good": ("Saturn goes back on {day}, and then {matter} may repay your effort again.",
+                         "शनि {day} को लौटता है, और उसके बाद {matter} में मेहनत का फल फिर मिल सकता है।"),
+    "Saturn_back": ("Saturn goes back on {day}, and then {matter} may need the careful touch again.",
+                    "शनि {day} को लौटता है, और उसके बाद {matter} में फिर सँभलकर चलना पड़ सकता है।"),
     "tag_best": ("the most open stretch", "सबसे खुला समय"),
     "tag_hard": ("the most demanding stretch", "सबसे मुश्किल समय"),
     "hard_relief": ("Go slowly, and let someone experienced look at the big decisions.",
@@ -550,6 +696,9 @@ SAY = {
     "good": ("favourable", "अनुकूल"),
     "not_good": ("unfavourable", "अनुकूल नहीं"),
     "stands_for": ("{planet} stands for: {rules}.", "{planet} इनका कारक है: {rules}।"),
+    "pair_note": ("Rahu and Ketu sit in opposite houses at all times, so the story tells them together.",
+                  "राहु और केतु हमेशा आमने-सामने के भावों में रहते हैं, इसलिए यहाँ दोनों की बात साथ कही गई है।"),
+    "pair_look": ("{planet} looks at Rahu {when}.", "{when} {planet} की दृष्टि राहु पर है।"),
     "looks_note": ("A house Jupiter looks at is read as supported, and one Saturn looks at as slower. That is where the lines "
                    "about help and delay come from.",
                    "जिस भाव पर गुरु की दृष्टि हो उसे सहारा मिला हुआ पढ़ा जाता है, और जिस पर शनि की हो उसे धीमा। मदद और देरी की बातें यहीं से "
