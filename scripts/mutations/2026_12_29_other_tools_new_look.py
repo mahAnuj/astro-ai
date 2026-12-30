@@ -13,4 +13,6 @@ MUTATIONS = [
      '<label for="bride_time" class="block text-base text-bhagya-ink">Birth time</label>', "", "test_every_box_in_a_form_says_what_it_is_for"),
     ("other tools look: an email goes back to 12px", _T + "email/welcome.html",
      "font-size:36px", "font-size:12px", "test_an_email_is_large_enough_to_read"),
+    ("other tools look: the long dasha reading goes back to 15px", _T + "dasha_deep_dive.html",
+     'text-[18px] leading-[1.75]', 'text-[15px] leading-relaxed', "test_a_written_reading_is_set_in_reading_size"),
 ]

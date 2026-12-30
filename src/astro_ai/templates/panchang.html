@@ -177,7 +177,7 @@
     </div>
     {%- else %}
     <div class="sm:col-span-2 lg:col-span-3 bg-amber-50 border border-amber-200 p-4">
-      <div class="text-xs uppercase font-semibold text-amber-800 tracking-wider mb-1">{% if lang == 'hi' %}इस दिन सूर्योदय से सूर्यास्त वाला सामान्य दिन नहीं है{% else %}No ordinary sunrise-to-sunset day{% endif %}</div>
+      <div class="text-base font-semibold text-amber-800 mb-1">{% if lang == 'hi' %}इस दिन सूर्योदय से सूर्यास्त वाला सामान्य दिन नहीं है{% else %}No ordinary sunrise-to-sunset day{% endif %}</div>
       <div class="text-lg font-marcellus text-amber-900 tabular-nums">
         {% if lang == 'hi' %}सूर्योदय{% else %}Sunrise{% endif %} {{ day_month(p.sunrise, lang) }}, {{ p.sunrise.strftime('%H:%M') }} · {% if lang == 'hi' %}सूर्यास्त{% else %}Sunset{% endif %} {{ day_month(p.sunset, lang) }}, {{ p.sunset.strftime('%H:%M') }}
       </div>

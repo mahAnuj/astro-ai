@@ -49,7 +49,7 @@
     {% for title, body in sections %}
     <article class="border-t border-bhagya-line pt-6">
       <h2 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">{{ title }}</h2>
-      <div class="text-bhagya-ink leading-relaxed whitespace-pre-wrap text-[15px]">{{ body | linkify_learn }}</div>
+      <div class="text-[18px] leading-[1.75] text-bhagya-ink whitespace-pre-wrap max-w-4xl">{{ body | linkify_learn }}</div>
     </article>
     {% endfor %}
   </div>

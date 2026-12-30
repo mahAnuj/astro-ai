@@ -96,3 +96,12 @@ def test_an_email_is_large_enough_to_read(name):
     sizes = [int(x) for x in re.findall(r"font-size:(\d+)px", body)]
     assert sizes and min(sizes) >= 14, sorted(set(sizes))
     assert "uppercase" not in body
+
+
+@pytest.mark.parametrize("name", ["today", "outlook", "dasha_deep_dive"])
+def test_a_written_reading_is_set_in_reading_size(name):
+    """The long dasha reading kept 15px when the pages around it went to 18px (QA on PR #2378)."""
+    bodies = re.findall(r'<(?:p|div) class="([^"]*whitespace-pre-wrap[^"]*)"', (T / f"{name}.html").read_text(encoding="utf-8"))
+    assert bodies
+    for classes in bodies:
+        assert "text-[18px]" in classes.split() and "leading-[1.75]" in classes.split(), classes
