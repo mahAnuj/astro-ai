@@ -172,6 +172,7 @@ async def _render_outlook(
                 events=events,
                 prompt_path=prompt_path,
                 lang=lang,
+                window=(reading_today(), reading_today() + timedelta(days=events_days)),
             ),
         )
     except Exception as err:
