@@ -120,14 +120,22 @@ def match_message(client, monkeypatch):
 def test_a_match_reading_says_nothing_the_match_did_not_check(match_message, lang):
     """1990-01-01 with 1990-01-10 is a 5/9 Bhakoot, which only our own convention scores 0."""
     said = ("Both should watch for Sade Sati. साढ़े साती पर ध्यान दें। The classical tradition warns of friction here. "
-            "शास्त्रीय परंपरा में यह भकूट दोष है। Read our full Kundali Matching guide → /learn/kundali-matching-ashtakoot/")
+            "शास्त्रीय परंपरा में यह भकूट दोष है। Read our full Kundali Matching guide → /learn/kundali-matching-ashtakoot/ "
+            "Learn more → /learn/no-such-article/")
     sent, page = match_message(f"## Overall Compatibility\n{BODY}\n\n## Marriage Foundation\n{BODY}{said}", lang)
     text = _article(page)
     assert "The day looks steady and kind." in text
     assert not SADE.search(text) and "classical" not in text and "शास्त्रीय" not in text
-    assert "/learn/kundali-matching-ashtakoot/" not in text, "this address is a 404"
+    assert 'href="/learn/kundali-matching-ashtakoot-guna-milan/"' in text and text.count("/learn/") == 1, "no-such-article is a 404"
     assert "BHAKOOT HERE IS THIS SITE'S OWN RULE" in sent
     assert "Meera" in sent and "Kabir" in sent and "Anuj" not in sent and "Priya" not in sent
+
+
+@pytest.mark.parametrize("old", ["/learn/kundali-matching-ashtakoot", "/learn/kundali-matching-ashtakoot/"])
+def test_the_address_in_older_match_readings_opens_the_article(client, old):
+    r = client.get(old, follow_redirects=False)
+    assert (r.status_code, r.headers["location"]) == (301, "/learn/kundali-matching-ashtakoot-guna-milan/")
+    assert client.get(old).status_code == 200
 
 
 def test_a_classical_bhakoot_is_not_called_our_own_rule(match_message):

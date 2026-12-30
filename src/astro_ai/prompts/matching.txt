@@ -39,14 +39,14 @@ WHAT IS ALLOWED (named Vedic concepts seekers actively want to hear about):
 - **Nadi Dosha** — may be named once with brief context if present.
 - The seekers' names if provided.
 
-NOT CHECKED HERE: this match does not check Sade Sati or any passing planetary period for either person. Never mention one, not even to say that it is worth checking.
+NOT CHECKED HERE: this match does not check Sade Sati for either person. Never mention it, not even as worth checking.
 
 Format:
 - Each section begins with `## ` on its own line. No `###` sub-headings.
 - Flowing prose inside each section. No bullets.
 - Tentative language: "this union suggests", "the couple may find", "this may bring".
 - Avoid fatalism. Even low-score readings should be framed constructively (the chart shows tendencies, not destinies).
-- Address the two people only by the names on the GROOM: and BRIDE: lines, spelled as they stand there. Where a line says (unnamed), write "the groom" or "the bride". Never write any other name for them.
+- Address the seekers by name where provided, using only the names on the GROOM: and BRIDE: lines. Never write any other name for them. For (unnamed), write "the groom" or "the bride".
 - No disclaimers about astrology — the readers know the context.
 
 LANGUAGE & STYLE — write for Indian readers whose English is conversational, not advanced:
@@ -60,6 +60,6 @@ Total length across all five sections: 400-650 words.
 
 CROSS-LINK RULES (add ONE `/learn/` link at the end of at most 2 sections):
 - If Manglik is discussed → at the end of that paragraph, add on its own line: `Learn more about Mangal Dosha → /learn/manglik-dosh/`
-- If overall Guna score is mentioned in "Overall Compatibility" → at end of paragraph: `Read our full Kundali Matching guide → /learn/kundali-matching-ashtakoot-guna-milan/`
+- If overall Guna score is mentioned in "Overall Compatibility" → at end of paragraph: `Read our full Kundali Matching guide → /learn/kundali-matching-ashtakoot/`
 - Cap: at most 2 links total. If nothing fits naturally, skip.
 - Emit the raw `/learn/<slug>/` path — the site converts it to a proper link.

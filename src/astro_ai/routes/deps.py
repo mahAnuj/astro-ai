@@ -371,8 +371,9 @@ def _linkify_learn(text: str, lang: str = "en") -> str:
 
     Anchor label is the article's title (via slug lookup) — much nicer to read
     than the raw URL. A sentence that links an article we do not have is left out
-    and logged: until 2026-12-30 it was shown as a link, and every match reading
-    that carried one sent its reader to a 404.
+    and logged; an article's other name (`learn_registry.ALSO_KNOWN_AS`) becomes its
+    own. Until 2026-12-30 such a link was shown as it stood, and match readings sent
+    people to a 404.
 
     For a Hindi reader the sentence before the link and the link's label are in
     Hindi. The articles are in English, and the label says so.
@@ -384,8 +385,10 @@ def _linkify_learn(text: str, lang: str = "en") -> str:
     import html as _html
     from markupsafe import Markup
 
+    text = _LEARN_SLUG.sub(
+        lambda m: f"/learn/{learn_registry.ALSO_KNOWN_AS.get(m.group(1), m.group(1))}/", text or "")
     text, dead = drop_sentences(
-        text or "", lambda s: any(slug not in _ARTICLE_TITLE_BY_SLUG for slug in _LEARN_SLUG.findall(s)))
+        text, lambda s: any(slug not in _ARTICLE_TITLE_BY_SLUG for slug in _LEARN_SLUG.findall(s)))
     if dead:
         logging.getLogger(__name__).warning("reading: %d sentence(s) linking an article that does not exist left out", dead)
     if lang == "hi":

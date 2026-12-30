@@ -76,9 +76,12 @@ def _slugs() -> set[str]:
 
 @pytest.mark.parametrize("path", sorted((SRC / "prompts").glob("*.txt")) + [SRC / "reading_guard.py"], ids=lambda p: p.name)
 def test_every_article_a_prompt_names_exists(path):
-    """matching.txt sent every reader to /learn/kundali-matching-ashtakoot/, which is a 404."""
+    """matching.txt sent readers to /learn/kundali-matching-ashtakoot/, which was a 404. It opens the article now."""
+    from astro_ai.learn_registry import ALSO_KNOWN_AS
+
+    assert set(ALSO_KNOWN_AS.values()) <= _slugs() and not set(ALSO_KNOWN_AS) & _slugs()
     named = set(re.findall(r"/learn/([a-z0-9][a-z0-9-]*[a-z0-9])/", path.read_text(encoding="utf-8")))
-    assert named <= _slugs(), named - _slugs()
+    assert named <= _slugs() | set(ALSO_KNOWN_AS), named - _slugs()
 
 
 @pytest.mark.parametrize("path", sorted((SRC / "prompts").glob("*.txt")), ids=lambda p: p.name)

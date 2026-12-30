@@ -64,6 +64,9 @@ for _article in learn_registry.all_articles():
     if _article.path:
         for _old in (f"/learn/{_article.slug}", f"/learn/{_article.slug}/"):
             router.add_api_route(_old, _moved_to(_article.path), methods=["GET"], include_in_schema=False)
+for _alias, _slug in learn_registry.ALSO_KNOWN_AS.items():
+    for _old in (f"/learn/{_alias}", f"/learn/{_alias}/"):
+        router.add_api_route(_old, _moved_to(f"/learn/{_slug}/"), methods=["GET"], include_in_schema=False)
 
 
 @router.get("/learn/{slug}/", response_class=HTMLResponse)

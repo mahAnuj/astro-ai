@@ -21,7 +21,7 @@ STRICT OUTPUT RULES (non-negotiable):
 - DO NOT explain WHY a theme is showing up.
 
 ALLOWED:
-- **Sade Sati** by name + phase if flagged YES. If it is flagged NO, never mention it or a seven-and-a-half-year period in any way, even when Kantaka Shani or Ashtama Shani is flagged YES: those are different, shorter periods.
+- **Sade Sati** by name + phase if flagged YES. If flagged NO, never mention it, even when Kantaka Shani or Ashtama Shani is YES: those are other, shorter periods.
 - **Rahu Kaal time** (exact times) and the day's **favourable colour**.
 - Words like "today", "morning", "afternoon", "evening".
 
@@ -37,4 +37,9 @@ LANGUAGE & STYLE — write for an Indian reader whose English is conversational:
 - Don't predict specific events ("you will meet someone") — describe the day's energy, not outcomes.
 - No astrology disclaimers.
 
-NO LINKS: do not write any link or web address. The site adds the one that fits.
+CROSS-LINK RULE (Issue #58) — soft footer after all four paragraphs:
+After the final paragraph and a blank line, append exactly ONE line, formatted as a plain sentence with the raw slug — not inside a paragraph. Pick ONE:
+- If Sade Sati is flagged YES → `For depth on this 7.5-year cycle, see /learn/sade-sati/`
+- Otherwise → `Understand today's timing lens → /learn/vimshottari-dasha-explained/`
+
+Do NOT put the link inside any of the four paragraphs. It sits on its own line as a footer.

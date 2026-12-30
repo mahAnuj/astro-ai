@@ -359,7 +359,7 @@ all = ['Total length across all five sections:\s*\d+\s*-\s*\d+\s*words']
 
 [[prompts."matching.txt".rules]]
 id = "cross-link-is-capped"
-why = "At most two /learn/ links per reading. Not anchored on a slug: tests/test_reading_guard.py checks that every slug in every prompt is an article (one of these was a 404 until 2026-12-30)."
+why = "At most two /learn/ links per reading. Not anchored on a slug: tests/test_reading_guard.py checks that every slug in every prompt opens an article (one of these was a 404 until 2026-12-30)."
 all = ['Cap:\s*at most 2 links total']
 
 [[prompts."matching.txt".rules]]
@@ -371,7 +371,7 @@ forbid = ['is currently in Sade Sati']
 [[prompts."matching.txt".rules]]
 id = "only-the-names-given"
 why = "The example named two people, and a live reading of Sample and Priya called one of them by the other example name (2026-12-30)."
-all = ['only by the names on the GROOM: and BRIDE: lines', 'Never write any other name']
+all = ['using only the names on the GROOM: and BRIDE: lines', 'Never write any other name']
 forbid = ['Anuj', 'Priya']
 
 [prompts."monthly.txt"]
@@ -430,15 +430,14 @@ why = "Voice rule."
 all = ['No astrology disclaimers']
 
 [[prompts."monthly.txt".rules]]
-id = "no-links-written-by-the-model"
-why = "2026-12-30: the model linked Sade Sati for a chart that is not in it. The closing link is chosen by code now (reading_guard.with_guide)."
-all = ['NO LINKS: do not write any link']
-forbid = ['/learn/']
+id = "footer-link-sits-on-its-own-line"
+why = "_linkify_learn turns a bare slug into an anchor; woven into prose it reads as a stray URL."
+all = ['CROSS-LINK RULE', 'Do NOT weave the link into any paragraph']
 
 [[prompts."monthly.txt".rules]]
 id = "a-NO-means-no-sade-sati"
 why = "2026-12-30: a chart with Sade Sati NO and Kantaka Shani YES was read as being in Sade Sati."
-all = ['If it is flagged NO, never mention it', 'even when Kantaka Shani or Ashtama Shani is flagged YES']
+all = ['If flagged NO, never mention it', 'even when Kantaka Shani or Ashtama Shani is YES']
 
 [[prompts."monthly.txt".rules]]
 id = "length-is-capped"
@@ -501,15 +500,14 @@ why = "Voice rule."
 all = ['No astrology disclaimers']
 
 [[prompts."yearly.txt".rules]]
-id = "no-links-written-by-the-model"
-why = "2026-12-30: the model linked Sade Sati for a chart that is not in it. The closing link is chosen by code now (reading_guard.with_guide)."
-all = ['NO LINKS: do not write any link']
-forbid = ['/learn/']
+id = "footer-link-sits-on-its-own-line"
+why = "_linkify_learn turns a bare slug into an anchor; woven into prose it reads as a stray URL."
+all = ['CROSS-LINK RULE', 'Never weave the link into the narrative']
 
 [[prompts."yearly.txt".rules]]
 id = "a-NO-means-no-sade-sati"
 why = "2026-12-30: a chart with Sade Sati NO and Kantaka Shani YES was read as being in Sade Sati."
-all = ['If it is flagged NO, never mention it', 'even when Kantaka Shani or Ashtama Shani is flagged YES']
+all = ['If flagged NO, never mention it', 'even when Kantaka Shani or Ashtama Shani is YES']
 
 [[prompts."yearly.txt".rules]]
 id = "length-is-capped"
@@ -627,15 +625,14 @@ why = "Voice rule."
 all = ['No astrology disclaimers']
 
 [[prompts."daily.txt".rules]]
-id = "no-links-written-by-the-model"
-why = "2026-12-30: the model linked Sade Sati for a chart that is not in it. The closing link is chosen by code now (reading_guard.with_guide)."
-all = ['NO LINKS: do not write any link']
-forbid = ['/learn/']
+id = "footer-link-sits-on-its-own-line"
+why = "_linkify_learn turns a bare slug into an anchor."
+all = ['CROSS-LINK RULE', 'Do NOT put the link inside any of the four paragraphs']
 
 [[prompts."daily.txt".rules]]
 id = "a-NO-means-no-sade-sati"
 why = "2026-12-30: a chart with Sade Sati NO and Kantaka Shani YES was read as being in Sade Sati."
-all = ['If it is flagged NO, never mention it', 'even when Kantaka Shani or Ashtama Shani is flagged YES']
+all = ['If flagged NO, never mention it', 'even when Kantaka Shani or Ashtama Shani is YES']
 
 [prompts."rashifal_single.txt"]
 include = ["plain-words-core"]

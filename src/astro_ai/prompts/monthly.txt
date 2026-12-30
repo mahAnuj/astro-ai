@@ -38,7 +38,7 @@ STRICT OUTPUT RULES:
 - DO NOT explain WHY a theme is showing up.
 
 ALLOWED:
-- **Sade Sati** by name + phase if flagged YES. If it is flagged NO, never mention it or a seven-and-a-half-year period in any way, even when Kantaka Shani or Ashtama Shani is flagged YES: those are different, shorter periods.
+- **Sade Sati** by name + phase if flagged YES. If flagged NO, never mention it, even when Kantaka Shani or Ashtama Shani is YES: those are other, shorter periods.
 - **Manglik / Mangal Dosh** by name if flagged.
 - Time windows ("from mid-month", "around the new moon", "in the third week").
 
@@ -52,6 +52,11 @@ LANGUAGE & STYLE — write for an Indian reader whose English is conversational:
 - Tentative: "this month suggests", "may bring", "is likely to", "lean into".
 - No astrology disclaimers.
 
-NO LINKS: do not write any link or web address. The site adds the one that fits.
+CROSS-LINK RULE (Issue #58) — footer after the reading:
+On its own line after the final paragraph (blank line separator), append ONE:
+- If Sade Sati is active → `More on this 7.5-year period → /learn/sade-sati/`
+- Otherwise → `Learn the timing lens behind this reading → /learn/vimshottari-dasha-explained/`
+
+Do NOT weave the link into any paragraph.
 
 Total length across BOTH parts: 580-800 words.

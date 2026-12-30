@@ -4539,6 +4539,13 @@ ARTICLES: tuple[Article, ...] = (
 )
 
 
+#: An address that opens an article under its other name, and that article's slug. `matching.txt` has always given readers this
+#: short one, and until 2026-12-30 it was a 404: saved, shared and e-mailed match readings carry it, so it is served, not only fixed.
+ALSO_KNOWN_AS: dict[str, str] = {
+    "kundali-matching-ashtakoot": "kundali-matching-ashtakoot-guna-milan",
+}
+
+
 def all_articles() -> tuple[Article, ...]:
     """Every published article, in display order (most recent / important first)."""
     return ARTICLES
