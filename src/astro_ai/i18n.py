@@ -478,6 +478,13 @@ _EN: Final[dict[str, str]] = {
     "nav_tool_manglik":        "Manglik Check",
     "nav_tool_sade_sati":      "Sade Sati Report",
     "nav_tool_kaal_sarp":      "Kaal Sarp Check",
+    "nav_group_today":         "Today",
+    "nav_group_chart":         "My chart",
+    "nav_group_marriage":      "Marriage",
+    "nav_group_marriage_dates": "Marriage and dates",
+    "nav_group_ask_learn":     "Ask and learn",
+    "nav_menu":                "Menu",
+    "nav_sign_in":             "Sign in",
 
     # ─── Bhagya Score section (result.html) ─────────────────────────
     "bhagya_label":            "Bhagya",
@@ -1091,6 +1098,13 @@ _HI: Final[dict[str, str]] = {
     "nav_tool_manglik":        "मंगल दोष जाँच",
     "nav_tool_sade_sati":      "साढ़े साती",
     "nav_tool_kaal_sarp":      "काल सर्प जाँच",
+    "nav_group_today":         "आज",
+    "nav_group_chart":         "मेरी कुंडली",
+    "nav_group_marriage":      "विवाह",
+    "nav_group_marriage_dates": "विवाह और मुहूर्त",
+    "nav_group_ask_learn":     "पूछें और सीखें",
+    "nav_menu":                "सूची",
+    "nav_sign_in":             "साइन इन",
 
     # ─── Bhagya Score section ───────────────────────────────────────
     "bhagya_label":            "भाग्य",

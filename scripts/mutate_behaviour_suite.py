@@ -5277,7 +5277,10 @@ _SANDBOX_SUBDIRS = ("src", "tests", ".github", "scripts", "measurements", ".clau
 # repo the same way `.claude/` is -- it is loaded into every session, several gates
 # and tests read it, and a mutation row targeting it could not run at all before
 # #607. Keep this list short: every entry is copied into every worker sandbox.
-_SANDBOX_FILES = ("CLAUDE.md", "ARCHITECTURE.md")
+# tailwind.config.js (10 KB): tests/test_rashifal_2027_page.py reads the palette from it through
+# verify_contrast.config_bhagya_colours(), which returns {} when it is missing, so every shard's
+# CONTROL run failed on PR #2374 (run 52622404192) -- the suite was green, the sandbox was blind.
+_SANDBOX_FILES = ("CLAUDE.md", "ARCHITECTURE.md", "tailwind.config.js")
 
 
 def _drop_worker_sandbox() -> None:

@@ -74,7 +74,7 @@
       {% if _ry %}
       <div class="nav-dropdown relative" data-nav-dropdown data-nav-hover>
         <div class="flex items-center gap-1">
-          {{ top(_daily, 'आज' if lang == 'hi' else 'Today', _today_pages, 'rashifal') }}
+          {{ top(_daily, t(lang, 'nav_group_today'), _today_pages, 'rashifal') }}
           <button type="button"
                   class="nav-dropdown-trigger inline-flex items-center justify-center min-w-[24px] min-h-[44px] text-bhagya-indigo"
                   aria-haspopup="true" aria-expanded="false" aria-controls="nav-rashifal-menu"
@@ -93,10 +93,10 @@
         </div>
       </div>
       {% else %}
-      {{ top(_daily, 'आज' if lang == 'hi' else 'Today', _today_pages, 'rashifal') }}
+      {{ top(_daily, t(lang, 'nav_group_today'), _today_pages, 'rashifal') }}
       {% endif %}
-      {{ top('/kundli',   'मेरी कुंडली' if lang == 'hi' else 'My chart', _chart_pages, 'natal') }}
-      {{ top('/matching', 'विवाह' if lang == 'hi' else 'Marriage', _match_pages, 'matching') }}
+      {{ top('/kundli',   t(lang, 'nav_group_chart'), _chart_pages, 'natal') }}
+      {{ top('/matching', t(lang, 'nav_group_marriage'), _match_pages, 'matching') }}
       {{ top('/ask',      t(lang, 'nav_ask_link'), ['ask'], 'ask') }}
       {{ top('/learn/',   t(lang, 'nav_learn_link'), _learn_pages, 'learn') }}
     </div>
@@ -120,7 +120,7 @@
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H3m0 0l4-4m-4 4l4 4m8-11h4a2 2 0 012 2v10a2 2 0 01-2 2h-4"/>
         </svg>
-        <span>{% if lang == 'hi' %}साइन इन{% else %}Sign in{% endif %}</span>
+        <span>{{ t(lang, 'nav_sign_in') }}</span>
       </button>
       {% endif %}
       {%- endmacro %}
@@ -130,7 +130,7 @@
 
       <button id="nav-toggle" type="button"
               class="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] text-bhagya-indigo font-semibold"
-              aria-label="{% if lang == 'hi' %}सूची{% else %}Menu{% endif %}"
+              aria-label="{{ t(lang, 'nav_menu') }}"
               aria-expanded="false"
               aria-controls="nav-menu">
         <svg id="nav-icon-open" class="w-6 h-6" fill="none" stroke="currentColor"
@@ -141,7 +141,7 @@
              stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/>
         </svg>
-        <span class="hidden lg:inline">{% if lang == 'hi' %}सूची{% else %}Menu{% endif %}</span>
+        <span class="hidden lg:inline">{{ t(lang, 'nav_menu') }}</span>
       </button>
     </div>
   </div>
@@ -157,14 +157,14 @@
               max-h-[calc(100vh-60px)] overflow-y-auto overscroll-contain">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-9 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-6 text-base">
       <div class="flex flex-col items-start">
-        {{ group('आज' if lang == 'hi' else 'Today') }}
+        {{ group(t(lang, 'nav_group_today')) }}
         {{ dlink(_daily, t(lang, 'nav_rashifal_link'), 'rashifal') }}
         {% if _ry %}{{ dlink(_ry.href, t(lang, 'nav_rashifal_year', year=_ry.year), _ry_key) }}{% endif %}
         {{ dlink("/panchang",  t(lang, 'nav_tool_panchang'),  'panchang') }}
         {{ dlink("/festivals", t(lang, 'nav_tool_festivals'), 'festivals') }}
       </div>
       <div class="flex flex-col items-start">
-        {{ group('मेरी कुंडली' if lang == 'hi' else 'My chart') }}
+        {{ group(t(lang, 'nav_group_chart')) }}
         {{ dlink("/kundli",  t(lang, 'nav_natal_link'),   'natal') }}
         {{ dlink("/dasha",   t(lang, 'nav_dasha_link'),   'dasha') }}
         {{ dlink("/today",   t(lang, 'nav_today_link'),   'today') }}
@@ -179,12 +179,12 @@
         {{ dlink("/kaal-sarp-check", t(lang, 'nav_tool_kaal_sarp'), 'kaal-sarp-check') }}
       </div>
       <div class="flex flex-col items-start">
-        {{ group('विवाह और मुहूर्त' if lang == 'hi' else 'Marriage and dates') }}
+        {{ group(t(lang, 'nav_group_marriage_dates')) }}
         {{ dlink("/matching", t(lang, 'nav_matching_link'), 'matching') }}
         {{ dlink("/muhurat",  t(lang, 'nav_tool_muhurat'),  'muhurat') }}
       </div>
       <div class="flex flex-col items-start">
-        {{ group('पूछें और सीखें' if lang == 'hi' else 'Ask and learn') }}
+        {{ group(t(lang, 'nav_group_ask_learn')) }}
         {{ dlink("/ask",        t(lang, 'nav_ask_link'),        'ask') }}
         {{ dlink("/learn/",     t(lang, 'nav_learn_link'),      'learn') }}
         {{ dlink("/numerology", t(lang, 'nav_numerology_link'), 'numerology') }}

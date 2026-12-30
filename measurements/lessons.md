@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-29T22:06:18Z)
+# Lessons — last 30 days (generated 2026-12-30T00:28:39Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -27,11 +27,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 32
+- QA FAIL verdicts: 33
 - reverted commits on main: 0
 - failed verify-production runs: 7
 - ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.92 -> 7.59
+  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.95 -> 7.58
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
