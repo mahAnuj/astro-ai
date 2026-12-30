@@ -99,7 +99,9 @@
   {# md:grid-cols-2 before the design's `1fr 430px` kicks in at lg. At md the
      viewport is 768px and a fixed 430px form column would leave the prose
      ~290px — narrower than it gets on a phone. #}
-  <div class="hero-grid max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-8 lg:pt-16 lg:pb-12 grid md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_410px] gap-6 md:gap-8 lg:gap-12 items-start">
+  {# Without a saved chart the left column spans two rows; `auto 1fr` keeps what stands under the form close to it. #}
+  {% set has_charts = collection and collection.charts %}
+  <div class="hero-grid {{ '' if has_charts else 'md:grid-rows-[auto_1fr] ' }}max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-8 lg:pt-16 lg:pb-12 grid md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_410px] gap-6 md:gap-8 lg:gap-12 items-start">
     <!-- RIGHT — chart list if cookie present, else form -->
     {# md:order-2 — see the note on the left column (#195). #}
     <div class="md:order-2 min-w-0">
@@ -182,7 +184,8 @@
         <div class="text-base font-semibold text-bhagya-muted mb-1.5 mt-4">
           {% if lang == 'hi' %}दूसरी कुंडली चुनें{% else %}Switch to{% endif %}
         </div>
-        <div class="max-h-48 overflow-y-auto -mx-1 px-1 space-y-1">
+        {# From 768px up two rows and half of the next: the half says there is more, and ten charts leave no hole beside them. #}
+        <div class="max-h-48 md:max-h-[130px] overflow-y-auto -mx-1 px-1 space-y-1">
           {% for c in inactive %}
           <div class="flex items-center gap-1 group">
             <form method="post" action="/switch" class="flex-1 min-w-0">
@@ -307,7 +310,14 @@
     {% endif %}
     </div>
 
-    {% if campaign_2027 %}{% include "_campaign_rashifal_2027.html" %}{% endif %}
+    {# THE TWO COLUMNS END TOGETHER (owner, 2026-12-30: "how is hero section having this empty space"). What stands on the right
+       decides where the rest goes, from 768px up; a phone has one column and keeps the source order.
+         - no saved chart: the form is short, so the 2027 card stands under it and fills the column;
+         - saved charts: their box is as tall as the whole left column, so the 2027 card is a band under both;
+         - no saved chart and the campaign over (after its last day): the introduction stands under the form instead.
+       scripts/verify_empty_columns.py measures each of these in a browser. #}
+    {% set intro_under_form = not has_charts and not campaign_2027 %}
+    {% if campaign_2027 %}{% with campaign_wide = has_charts %}{% include "_campaign_rashifal_2027.html" %}{% endwith %}{% endif %}
 
     <!-- LEFT — value prop -->
     {# Form-first on mobile (#195). THE FORM COLUMN COMES FIRST IN THE SOURCE, just
@@ -361,7 +371,7 @@
        real focus-order violation on the primary platform. The alternative, demoting
        that <h2> to a <p>, would strip a heading landmark screen-reader users navigate
        by, which is a worse trade. #}
-    <div class="md:order-1 md:row-span-2 md:col-start-1 min-w-0">
+    <div class="md:order-1 {{ '' if has_charts else 'md:row-span-2 ' }}md:col-start-1 min-w-0 md:self-stretch md:flex md:flex-col">
       {# #242 reordered the INSIDE of this column to the handoff's sequence —
          eyebrow, H1, lede, chips, then a rule and the ornament. The Navagraha
          shloka moved from the top of the column to the bottom of it.
@@ -383,6 +393,7 @@
          shows the title, the sky and the whole birth form on its first screen. On a phone it is below the form. #}
       {% if sky %}{% include "_home_sky.html" %}{% endif %}
 
+      {% set introduction %}
       <p class="text-[17px] sm:text-lg text-bhagya-white/[.8] leading-relaxed max-w-[600px] mt-5 mb-4">
         {% if lang == 'hi' %}मुफ्त जन्म कुंडली, दैनिक, मासिक और वार्षिक राशिफल, दशा काल और विवाह के लिए
         कुंडली मिलान। गणना का तरीका वही, जो पेशेवर ज्योतिषी अपनाते हैं।{% else %}Free Janma Kundali, daily horoscope, monthly &amp; yearly readings, Dasha periods,
@@ -462,6 +473,8 @@
           <a href="/about" class="hover:text-bhagya-turmeric">{% if lang == 'hi' %}शास्त्रीय स्रोतों के हवाले के साथ{% else %}Cited to classical sources{% endif %}</a>
         </span>
       </div>
+      {% endset %}
+      {% if not intro_under_form %}{{ introduction }}{% endif %}
 
       {# Navagraha Stotra invocation (Issue #75) — hidden on mobile so the
          above-fold on 375×667 shows the form first. Desktop keeps the shloka
@@ -473,14 +486,18 @@
          `[lang="sa"]` is load-bearing, not decoration: base.html scopes the
          Devanagari SERIF to that attribute, and scripts/verify_devanagari_serif.py
          fails if no such node exists. This is one of the three on this page. #}
-      <div class="hidden sm:block mt-6 pt-6 border-t border-bhagya-white/[.12]">
+      {# mt-auto: where the right column is the taller one, the shloka goes down to its end and the space opens above the rule. #}
+      <div class="hidden sm:block pt-2 md:mt-auto">
+      <div class="mt-4 pt-6 border-t border-bhagya-white/[.12]">
         <p class="font-title text-base sm:text-lg text-bhagya-white" lang="sa">
           नमः सूर्याय चन्द्राय मङ्गलाय बुधाय च।<br>
           गुरु शुक्र शनिभ्यश्च राहवे केतवे नमः॥
         </p>
         <p class="text-base text-bhagya-white/[.72] mt-1.5">{% if lang == 'hi' %}सभी नौ ग्रहों को नमस्कार। नवग्रह स्तोत्र{% else %}Salutations to all nine grahas &mdash; Navagraha Stotra{% endif %}</p>
       </div>
+      </div>
     </div>
+    {% if intro_under_form %}<div class="md:order-3 md:col-start-2 min-w-0">{{ introduction }}</div>{% endif %}
   </div>
 
   {# Tradition strip — one shlok kept after removing the full Shloks
