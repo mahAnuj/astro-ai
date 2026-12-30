@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import copy
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -88,7 +89,8 @@ def test_tokens_are_summed_over_the_measured_calls_and_the_text_says_so():
 def test_a_route_with_null_tokens_says_not_measured_never_zero():
     d = _llm(LLM)
     row = next(r for r in d["routes"] if r["route"] == "rashifal")
-    assert row["tpc_text"] == "not measured" and row["calls"] == "28"
+    src = next(r for r in LLM["by_route"] if r["route"] == "rashifal")
+    assert row["tpc_text"] == "not measured" and row["calls"] == str(src["calls"])
 
 
 def test_null_totals_print_not_measured_and_not_zero():
@@ -155,7 +157,8 @@ def test_a_bad_route_row_is_inert_and_does_not_raise():
 def test_the_source_the_window_and_the_as_of_are_stated_with_no_age():
     d = _llm(LLM)
     assert d["source"] == "measurements/llm-usage.json" and d["window_text"] == f"last {LLM['days']} days"
-    assert d["as_of"] == "2026-12-29 08:57 IST" and "ago" not in d["as_of"]
+    stamp = datetime.fromisoformat(LLM["generated_at"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=5, minutes=30)))
+    assert d["as_of"] == stamp.strftime("%Y-%m-%d %H:%M IST") and "ago" not in d["as_of"]
     assert "not summed" in d["caption"] and "Monitoring" in d["caption"]
 
 

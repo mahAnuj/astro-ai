@@ -15,8 +15,9 @@ MUTATIONS = [
      '        gh(["api", "-X", "DELETE", f"repos/{repo}/issues/{cur[\'number\']}/labels/{HOLD}"])\n',
      "        pass\n", "test_an_escalated_alarm_leaves_chiefs_queue_when_it_stops"),
     ("alert age: a failed hold removal is swallowed without a word", _F,
+     '        msg = " ".join(str(exc).split())\n'
      '        print(f"::warning::file_ops_findings.py: could not drop {HOLD} from #{cur[\'number\']} "\n'
-     '              f"({exc}); it is retried next run")\n', "        pass\n",
+     '              f"({msg}); it is retried next run")\n', "        pass\n",
      "test_a_failed_label_removal_is_said_and_retried_on_the_next_run"),
     ("alert age: a hold set for another reason is taken off", _F,
      "    if not firing_since(gh, repo, cur)[1]:\n        return\n", "",

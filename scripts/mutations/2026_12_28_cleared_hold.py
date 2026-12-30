@@ -22,4 +22,7 @@ MUTATIONS = [
      '            since = None if unreadable else quiet_since(gh, repo, cur["number"])\n'
      "            if since:\n                _leave_chiefs_queue(gh, repo, cur)\n",
      "test_the_hold_is_dropped_even_when_the_alarm_cannot_close"),
+    ("cleared hold: the warning carries the raw multi-line error", _F,
+     'msg = " ".join(str(exc).split())', "msg = str(exc)",
+     "test_a_failed_removal_warning_is_one_line_whatever_the_error_says"),
 ]
