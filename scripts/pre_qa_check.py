@@ -106,6 +106,7 @@ FAST_GATES: tuple[str, ...] = (
 SLOW_GATES: dict[str, str] = {
     "verify_behaviour": "the whole behaviour suite, 152.7s; the diff's own tests run instead",
     "verify_devanagari_serif": "needs the app serving on 127.0.0.1:8000 (NEEDS_SERVER in pr-gates)",
+    "verify_empty_columns": "drives Chromium against an app it starts itself, about 220 page loads",
     "verify_form_fold": "drives Chromium against an app it starts itself, about 60 page loads",
     "verify_lang_switch_browser": "drives Chromium against the app (NEEDS_SERVER in pr-gates)",
     "verify_english_surface": "needs the app serving on 127.0.0.1:8000 (NEEDS_SERVER in pr-gates)",

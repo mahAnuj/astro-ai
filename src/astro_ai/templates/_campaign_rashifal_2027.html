@@ -5,7 +5,8 @@
    IT SITS UNDER THE BIRTH-DETAILS FORM, NOT ABOVE IT. On a phone the form's button ends 44px above the fold (#195), so
    anything above the form pushes the page's main action off the first screen. Here it is the first thing below the button on
    a phone, and from 768px up it stays under the form in the same column (`order: 3; grid-column: 2`), beside the sky, where a
-   laptop shows its heading on the first or second look (it was a band under both columns until the redesign).
+   laptop shows its heading on the first or second look. With `campaign_wide` (a visitor with saved charts, whose box fills that
+   column by itself) it is a band under both columns: under the box it left the whole left half of the hero empty.
 
    Nothing here can shift the layout or slow the page: no image, no script, server-rendered. The signs are text glyphs with
    U+FE0E, so no phone paints them as colour emoji. No countdown and no urgency line, on purpose.
@@ -16,8 +17,10 @@
   .campaign-signs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (min-width: 640px)  { .campaign-signs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   @media (min-width: 768px)  { .campaign-2027 { order: 3; grid-column: 2; } .campaign-signs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 768px)  { .campaign-wide { grid-column: 1 / -1; } .campaign-wide .campaign-signs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .campaign-wide .campaign-signs { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
 </style>
-<section class="campaign-2027 border border-bhagya-gold/30 bg-bhagya-white/[.04] p-4 sm:p-6 space-y-3" aria-labelledby="campaign-2027-heading">
+<section class="campaign-2027{{ ' campaign-wide' if campaign_wide }} border border-bhagya-gold/30 bg-bhagya-white/[.04] p-4 sm:p-6 space-y-3" aria-labelledby="campaign-2027-heading">
   <div>
     <h2 id="campaign-2027-heading" class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-white leading-tight">{{ t(lang, 'home_campaign_heading') }}</h2>
     <p class="mt-1 text-[17px] text-bhagya-white/[.72] leading-relaxed">{{ t(lang, 'home_campaign_line') }}</p>

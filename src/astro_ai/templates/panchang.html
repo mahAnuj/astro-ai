@@ -365,7 +365,7 @@
       </p>
     </div>
     {%- else %}
-    <div class="border-t border-bhagya-line pt-3">
+    <div class="sm:col-span-2 border-t border-bhagya-line pt-3">
       <div class="text-base text-bhagya-muted">{% if lang == 'hi' %}चंद्रोदय / चंद्रास्त{% else %}Moonrise / Moonset{% endif %}</div>
       <div class="text-[21px] font-title leading-snug text-bhagya-ink tabular-nums">
         {% if moon_times.rise %}{% if lang == 'hi' %}चंद्रोदय{% else %}Moonrise{% endif %} {{ moon_times.rise.strftime('%H:%M') }}{% if moon_times.rise_next_day %} <span class="text-base text-bhagya-muted">{% if lang == 'hi' %}({{ day_month(moon_times.rise, lang) }}){% else %}on {{ day_month(moon_times.rise, lang) }}{% endif %}</span>{% endif %}{% else %}<span class="text-base text-bhagya-muted">{% if lang == 'hi' %}इस तारीख़ में चंद्रोदय नहीं है{% else %}No moonrise on this date{% endif %}</span>{% endif %}
