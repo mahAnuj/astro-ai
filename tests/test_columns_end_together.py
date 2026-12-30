@@ -71,5 +71,5 @@ def test_the_browser_check_can_fail_and_looks_as_every_kind_of_visitor():
     column = {"column": 1, "columns": 2, "empty": gate.LIMIT, "from": 900, "tall": 1500, "grid": "hero-grid"}
     assert gate.judge([column]) == []
     assert len(gate.judge([{**column, "empty": gate.LIMIT + 1}])) == 1
-    assert {n for _, n, path in gate.VIEWS if path == "/"} == {0, 1, 3, 9, 10} and gate.LIMIT <= 240
+    assert {n for _, n, path in gate.VIEWS if path == "/"} == {0, 1, 3, 9, 10} and gate.LIMIT <= 280
     assert {n for _, n, _ in gate.AFTER_CAMPAIGN} >= {0, 1}

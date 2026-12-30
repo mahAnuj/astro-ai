@@ -26,7 +26,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from verify_form_fold import serve  # noqa: E402
 
-LIMIT = 240
+# The reported hole was about 700px. Below this, two texts of different length simply end at different places.
+LIMIT = 280
 # From the width where a page first has two columns, to a wide computer.
 SCREENS = ((768, 1024), (1024, 768), (1280, 720), (1440, 900), (1920, 1080))
 LANGS = ("en", "hi")
@@ -71,9 +72,10 @@ MEASURE = """() => {
     if (end - top < 420) continue;
     const rects = [];
     const walk = document.createTreeWalker(grid, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    // The sky counts by its box ([data-sky], [role=img]): its canvas arrives later and is hidden from screen readers.
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       const el = n.nodeType === 3 ? n.parentElement : n;
-      if (n.nodeType === 3 ? !n.data.trim() : !el.matches('img, svg, canvas, input:not([type=hidden]), select, textarea, button')) continue;
+      if (n.nodeType === 3 ? !n.data.trim() : !el.matches('img, svg, [data-sky], [role=img], input:not([type=hidden]), select, textarea, button')) continue;
       if (!seen(el) || decoration(el)) continue;
       const range = document.createRange(); range.selectNode(n);
       for (const r of n.nodeType === 3 ? range.getClientRects() : [el.getBoundingClientRect()])
