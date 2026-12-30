@@ -35,4 +35,7 @@ MUTATIONS = [
     ("dated answers: the transits article no longer opens with today",
      _T + "learn/gochar-2027-planetary-transits.html", "{% block hero_extra %}{% set sky", "{% block hero_unused %}{% set sky",
      "test_the_transits_article_opens_with_where_the_planets_are_today"),
+    ("dated answers: a failed ephemeris call takes the transits article down",
+     "src/astro_ai/routes/deps.py", 'templates.env.globals["slow_planets"] = _slow_planets', 'templates.env.globals["slow_planets"] = lambda: dated_answers.slow_planets()',
+     "test_the_transits_article_stands_when_the_sky_cannot_be_worked_out"),
 ]

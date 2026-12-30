@@ -45,12 +45,18 @@ def _no_cooldown():
 
 # --- the figures ----------------------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("day", [date(2026, 12, 30), date(2027, 1, 14), date(2027, 6, 21), date(2028, 2, 29)])
-def test_the_tithi_and_the_nakshatra_hold_to_the_minute_named_and_not_after(day):
+# At 5 PM on 30 December 2026 the Moon has left the nakshatra it was in at sunrise (15:37, the panchang page's own time). At noon
+# on the other days it has not, and a sentence that asked at sunrise would read the same.
+@pytest.mark.parametrize("day, hour, moved", [
+    (date(2026, 12, 30), 12, False), (date(2026, 12, 30), 17, True), (date(2027, 1, 14), 12, False), (date(2027, 6, 21), 12, False), (date(2028, 2, 29), 12, False),
+])
+def test_the_tithi_and_the_nakshatra_hold_to_the_minute_named_and_not_after(day, hour, moved):
     pan = chart.compute_panchang(chart.compute_chart("2000-01-01", "12:00", "Mumbai, India"), when=chart.rashifal_day_moment(day))
-    now = chart.rashifal_day_moment(day)
+    now = datetime(day.year, day.month, day.day, hour, tzinfo=IST)
     got = dated_answers.day_in_city(pan, now)
     assert got["date"] == day
+    at_sunrise = day_lines.LIMBS["nakshatra"](chart.julian_day_utc(pan.sunrise))[1]
+    assert (got["nakshatra"].name != at_sunrise) is moved, "the nakshatra now, not the one at sunrise"
     assert (got["tithi"].name, got["tithi"].paksha) == (pan.tithi_name, pan.tithi_paksha), "the page's own tithi, the one at sunrise"
     for limb, held, since in (("tithi", got["tithi"], pan.sunrise), ("nakshatra", got["nakshatra"], now)):
         at = lambda when: day_lines.LIMBS[limb](chart.julian_day_utc(when))[1]  # noqa: E731, B023
@@ -151,6 +157,15 @@ def test_the_transits_article_opens_with_where_the_planets_are_today(client):
     assert f"on {_pretty_date(sky['next']['date'].isoformat())}." in said
     assert page.index("data-answer-sentence") < page.index("<h1") < page.index("<article"), "first, and outside the article's pinned dates"
     assert 'href="/kundli"' in page[page.index("data-answer-sentence"):page.index("<h1")]
+
+
+def test_the_transits_article_stands_when_the_sky_cannot_be_worked_out(client, monkeypatch):
+    def broken(*_a, **_k):
+        raise RuntimeError("no ephemeris")
+
+    monkeypatch.setattr(dated_answers, "slow_planets", broken)
+    page = _get(client, "/learn/gochar-2027-planetary-transits/")
+    assert "data-answer-sentence" not in page and "<h1" in page and "<article" in page
 
 
 def test_no_language_is_missing_a_value():
