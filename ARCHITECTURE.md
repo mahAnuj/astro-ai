@@ -198,6 +198,7 @@ src/astro_ai/
   prompts/*.txt      11 LLM prompt templates
   reading_guard.py   takes out of a finished reading what the chart or our sources do not support
   dasha_remedies.py  the dasha reading's remedies, one row for each planet from knowledge/remedies.md
+  dasha_facts.py     house rulers, dignity, aspects and the two lords' friendship, computed for the dasha message
 ```
 
 `chart.py` is huge and concurrently edited. **Re-read the region immediately before
