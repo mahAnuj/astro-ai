@@ -140,7 +140,7 @@ def test_a_repeat_never_costs_the_day(monkeypatch, tmp_path, capsys):
 def test_history_survives_a_change_of_prompt(monkeypatch, tmp_path):
     """The storage key carries a fingerprint of the prompt, so the readings from
     before a prompt change are under the old name."""
-    old = f"rashifal/2027-01-08-hi-{fetch.OLDER_FINGERPRINTS[0]}.txt"
+    old = "rashifal/2027-01-08-hi-v4093f8a21.txt"
     monkeypatch.setattr(fetch.storage, "get", lambda k: "## old" if k == old else None)
     assert fetch.fetch("2027-01-09", tmp_path) == 1
     assert (tmp_path / "2027-01-08-hi.txt").read_text() == "## old"
