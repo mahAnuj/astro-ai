@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T11:04:40Z",
+ "generated_at": "2026-12-30T15:02:39Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -364,24 +364,31 @@
   ],
   "ops_findings": [
    {
-    "kind": "claude-quota",
+    "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "Claude weekly quota 99% used",
-    "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "title": "agent-work.yml, rashifal-generate.yml: last run failed",
+    "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
+    "where": "/admin/ops"
+   },
+   {
+    "kind": "claude-quota",
+    "level": "red",
+    "title": "Claude weekly quota 100% used",
+    "detail": "Every agent shares one Claude Max subscription. 4 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {
     "kind": "loop-starved",
     "level": "amber",
-    "title": "3 of the last 4 build cycles built nothing",
-    "detail": "Empty cycles started 2026-12-30T04:19, 2026-12-30T05:13, 2026-12-30T05:54. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "title": "2 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-30T05:54, 2026-12-30T10:52. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
     "where": "/admin/ops"
    },
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 4.59 -> 7.32",
-    "detail": "1636 loop comments in the last 7d against 739 the window before; busiest threads #2048 (44), #2389 (23), #2200 (17). 75 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: comments per PR 4.81 -> 7.33",
+    "detail": "1628 loop comments in the last 7d against 747 the window before; busiest threads #2048 (41), #2389 (23), #2200 (17). 77 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]

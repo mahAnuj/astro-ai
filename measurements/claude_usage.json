@@ -1,20 +1,25 @@
 {
- "generated_at": "2026-12-30T11:03:30Z",
+ "generated_at": "2026-12-30T15:01:29Z",
  "window_hours": 48,
  "latest": {
   "workflow": "agent-work",
-  "run": 52734730004,
-  "at": "2026-12-30T10:52:10Z",
-  "five_hour": 0.5,
-  "seven_day": 0.99,
-  "status": "allowed_warning",
+  "run": 52774312450,
+  "at": "2026-12-30T14:52:05Z",
+  "five_hour": 0,
+  "seven_day": 1,
+  "status": "rejected",
   "resets": {
-   "five_hour": 1798632600,
+   "five_hour": 1798660200,
    "seven_day": 1798783200
   }
  },
- "peak_seven_day": 0.99,
- "rejected_runs": [],
+ "peak_seven_day": 1,
+ "rejected_runs": [
+  52743382142,
+  52743683639,
+  52743994336,
+  52774312450
+ ],
  "readings": [
   {
    "workflow": "agent-prioritise",
@@ -42,11 +47,11 @@
   },
   {
    "workflow": "agent-work",
-   "run": 52727585214,
-   "at": "2026-12-30T10:07:33Z",
-   "five_hour": 0.42,
-   "seven_day": 0.98,
-   "status": "allowed_warning",
+   "run": 52743382142,
+   "at": "2026-12-30T11:46:40Z",
+   "five_hour": 0.57,
+   "seven_day": 1,
+   "status": "rejected",
    "resets": {
     "five_hour": 1798632600,
     "seven_day": 1798783200
@@ -54,11 +59,11 @@
   },
   {
    "workflow": "agent-work",
-   "run": 52730617437,
-   "at": "2026-12-30T10:26:22Z",
-   "five_hour": 0.44,
-   "seven_day": 0.98,
-   "status": "allowed_warning",
+   "run": 52743683639,
+   "at": "2026-12-30T11:48:36Z",
+   "five_hour": 0.57,
+   "seven_day": 1,
+   "status": "rejected",
    "resets": {
     "five_hour": 1798632600,
     "seven_day": 1798783200
@@ -66,11 +71,11 @@
   },
   {
    "workflow": "agent-work",
-   "run": 52732464179,
-   "at": "2026-12-30T10:37:53Z",
-   "five_hour": 0.44,
-   "seven_day": 0.98,
-   "status": "allowed_warning",
+   "run": 52743994336,
+   "at": "2026-12-30T11:50:37Z",
+   "five_hour": 0.57,
+   "seven_day": 1,
+   "status": "rejected",
    "resets": {
     "five_hour": 1798632600,
     "seven_day": 1798783200
@@ -78,13 +83,13 @@
   },
   {
    "workflow": "agent-work",
-   "run": 52734730004,
-   "at": "2026-12-30T10:52:10Z",
-   "five_hour": 0.5,
-   "seven_day": 0.99,
-   "status": "allowed_warning",
+   "run": 52774312450,
+   "at": "2026-12-30T14:52:05Z",
+   "five_hour": 0,
+   "seven_day": 1,
+   "status": "rejected",
    "resets": {
-    "five_hour": 1798632600,
+    "five_hour": 1798660200,
     "seven_day": 1798783200
    }
   }
