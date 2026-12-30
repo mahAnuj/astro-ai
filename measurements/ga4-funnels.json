@@ -1,0 +1,274 @@
+{
+  "generated_at": "2026-12-30T01:49:33Z",
+  "source": "ga4",
+  "property": "543505751",
+  "mode": "funnels",
+  "status": "not_measured",
+  "window": null,
+  "days": 0,
+  "note": "no figure exists before 2026-12-30; null is not measured, never zero; sessions, so they do not add up over steps, splits or exits",
+  "funnels": [
+    {
+      "funnel": "kundli",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "started",
+          "event": "tool_started",
+          "sessions": null
+        },
+        {
+          "step": "submitted",
+          "event": "tool_submitted",
+          "sessions": null
+        },
+        {
+          "step": "completed",
+          "event": "kundli_generated",
+          "sessions": null
+        }
+      ],
+      "exits": null
+    },
+    {
+      "funnel": "ask",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "started",
+          "event": "tool_started",
+          "sessions": null
+        },
+        {
+          "step": "submitted",
+          "event": "tool_submitted",
+          "sessions": null
+        },
+        {
+          "step": "completed",
+          "event": "ask_answered",
+          "sessions": null
+        }
+      ],
+      "exits": null
+    },
+    {
+      "funnel": "matching",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "started",
+          "event": "tool_started",
+          "sessions": null
+        },
+        {
+          "step": "submitted",
+          "event": "tool_submitted",
+          "sessions": null
+        },
+        {
+          "step": "completed",
+          "event": "matching_completed",
+          "sessions": null
+        }
+      ],
+      "exits": null
+    },
+    {
+      "funnel": "muhurat",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "started",
+          "event": "tool_started",
+          "sessions": null
+        },
+        {
+          "step": "submitted",
+          "event": "tool_submitted",
+          "sessions": null
+        },
+        {
+          "step": "completed",
+          "event": "muhurat_searched",
+          "sessions": null
+        }
+      ],
+      "exits": null
+    },
+    {
+      "funnel": "numerology",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "started",
+          "event": "tool_started",
+          "sessions": null
+        },
+        {
+          "step": "submitted",
+          "event": "tool_submitted",
+          "sessions": null
+        },
+        {
+          "step": "completed",
+          "event": "numerology_completed",
+          "sessions": null
+        }
+      ],
+      "exits": null
+    },
+    {
+      "funnel": "numerology_compat",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "started",
+          "event": "tool_started",
+          "sessions": null
+        },
+        {
+          "step": "submitted",
+          "event": "tool_submitted",
+          "sessions": null
+        },
+        {
+          "step": "completed",
+          "event": "numerology_completed",
+          "sessions": null
+        }
+      ],
+      "exits": null
+    },
+    {
+      "funnel": "manglik",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "started",
+          "event": "tool_started",
+          "sessions": null
+        },
+        {
+          "step": "submitted",
+          "event": "tool_submitted",
+          "sessions": null
+        },
+        {
+          "step": "completed",
+          "event": "dosha_check_completed",
+          "sessions": null
+        }
+      ],
+      "exits": null
+    },
+    {
+      "funnel": "sade_sati",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "started",
+          "event": "tool_started",
+          "sessions": null
+        },
+        {
+          "step": "submitted",
+          "event": "tool_submitted",
+          "sessions": null
+        },
+        {
+          "step": "completed",
+          "event": "dosha_check_completed",
+          "sessions": null
+        }
+      ],
+      "exits": null
+    },
+    {
+      "funnel": "kaal_sarp",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "started",
+          "event": "tool_started",
+          "sessions": null
+        },
+        {
+          "step": "submitted",
+          "event": "tool_submitted",
+          "sessions": null
+        },
+        {
+          "step": "completed",
+          "event": "dosha_check_completed",
+          "sessions": null
+        }
+      ],
+      "exits": null
+    },
+    {
+      "funnel": "subscribe",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "shown",
+          "event": "subscribe_shown",
+          "sessions": null
+        },
+        {
+          "step": "sent",
+          "event": "subscribe_completed",
+          "sessions": null
+        }
+      ],
+      "exits": [
+        {
+          "step": "dismissed",
+          "event": "subscribe_dismissed",
+          "sessions": null
+        },
+        {
+          "step": "failed",
+          "event": "subscribe_failed",
+          "sessions": null,
+          "by_kind": null
+        }
+      ]
+    },
+    {
+      "funnel": "signin",
+      "split": null,
+      "since": "2026-12-30",
+      "steps": [
+        {
+          "step": "shown",
+          "event": "signin_shown",
+          "sessions": null
+        },
+        {
+          "step": "signed_in",
+          "event": "login",
+          "sessions": null
+        }
+      ],
+      "exits": [
+        {
+          "step": "failed",
+          "event": "signin_failed",
+          "sessions": null,
+          "by_kind": null
+        }
+      ]
+    }
+  ]
+}

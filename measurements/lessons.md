@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-30T00:28:39Z)
+# Lessons — last 30 days (generated 2026-12-30T02:29:43Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -31,11 +31,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - reverted commits on main: 0
 - failed verify-production runs: 7
 - ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.95 -> 7.58
+  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.96 -> 7.63
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 3, MET 24, MET_QUALIFIED 1, MISS 15, OTHER 4, PARTIAL 6, PENDING 15
+counts: HIT 2, INCONCLUSIVE 3, MET 25, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 14
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -81,8 +81,8 @@ counts: HIT 2, INCONCLUSIVE 3, MET 24, MET_QUALIFIED 1, MISS 15, OTHER 4, PARTIA
 - #1506: MET — MET, with a coverage caveat
 - #1534: PARTIAL — PARTIAL
 - #1571: PENDING — pending — scoreable from 2027-02-28
-- #1600: PENDING — pending — scoreable from 2026-12-30
-- #1606: PENDING — pending — scoreable from 2026-12-30
+- #1600: MISS — MISS
+- #1606: MET — MET
 - #1634: PENDING — pending — scoreable from 2027-01-01
 - #1637: PENDING — pending — scoreable from 2027-01-01
 - #1639: PENDING — pending — scoreable from 2027-01-31
@@ -106,6 +106,7 @@ counts: HIT 2, INCONCLUSIVE 3, MET 24, MET_QUALIFIED 1, MISS 15, OTHER 4, PARTIA
 - #2230: MET — MET
 - #2245: MET — MET
 - #2307: MET — MET
+- #2345: PENDING — pending — scoreable from 2027-01-29
 
 A MISS is the most useful line here: before proposing work of the same kind, say why this time differs, or do not propose it.
 

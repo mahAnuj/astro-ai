@@ -1,7 +1,7 @@
 {
   "source": "gsc-url-inspection",
   "site": "sc-domain:shubhagya.com",
-  "generated_at": "2026-12-29T03:55:24Z",
+  "generated_at": "2026-12-30T02:17:00Z",
   "sitemap_url": "https://shubhagya.com/sitemap.xml",
   "git_shallow": false,
   "partial": false,
@@ -12,8 +12,8 @@
   },
   "impressions_source": "/tmp/gsc-all.json",
   "impressions_matched": {
-    "matched": 168,
-    "with_impressions": 178
+    "matched": 171,
+    "with_impressions": 182
   },
   "impressions_prev_source": "/tmp/gsc-trend-page.json",
   "note": "base.html, i18n.py and learn_registry.py are excluded from every page's file list on purpose: one edit to any of them would flag all pages. /rashifal* and /panchang* change by data, not by commit, so commit staleness understates them. stale_in_index is null (never false) when it cannot be computed; a not_inspected row has no verdict at all.",
@@ -22,9 +22,9 @@
     "inspected": 258,
     "not_inspected": 0,
     "errors": 0,
-    "indexed": 214,
-    "not_indexed": 44,
-    "stale": 191,
+    "indexed": 213,
+    "not_indexed": 45,
+    "stale": 200,
     "canonical_mismatch": 0,
     "blocked": 0,
     "unknown": 0
@@ -66,7 +66,7 @@
     {
       "url": "https://shubhagya.com/learn/ganesh-chaturthi-2027/",
       "reasons": [
-        "not indexed: Discovered - currently not indexed",
+        "not indexed: URL is unknown to Google",
         "names 2027: ask before it has impressions"
       ],
       "impressions": 0,
@@ -90,10 +90,10 @@
       "reasons": [
         "changed after Google's last crawl",
         "not indexed: Crawled - currently not indexed",
-        "lost its impressions: 14 in the previous window, 0 now"
+        "lost its impressions: 12 in the previous window, 0 now"
       ],
       "impressions": 0,
-      "impressions_prev": 14,
+      "impressions_prev": 12,
       "changed_at": "2026-12-15T18:38:56Z",
       "lastCrawlTime": "2026-10-11T03:18:20Z"
     },
@@ -102,10 +102,10 @@
       "reasons": [
         "changed after Google's last crawl",
         "not indexed: Crawled - currently not indexed",
-        "lost its impressions: 13 in the previous window, 0 now"
+        "lost its impressions: 11 in the previous window, 0 now"
       ],
       "impressions": 0,
-      "impressions_prev": 13,
+      "impressions_prev": 11,
       "changed_at": "2026-12-15T18:38:56Z",
       "lastCrawlTime": "2026-10-23T21:02:24Z"
     },
@@ -114,10 +114,10 @@
       "reasons": [
         "changed after Google's last crawl",
         "not indexed: Crawled - currently not indexed",
-        "lost its impressions: 8 in the previous window, 0 now"
+        "lost its impressions: 7 in the previous window, 0 now"
       ],
       "impressions": 0,
-      "impressions_prev": 8,
+      "impressions_prev": 7,
       "changed_at": "2026-12-15T18:38:56Z",
       "lastCrawlTime": "2026-10-01T18:27:01Z"
     },
@@ -126,9 +126,9 @@
       "reasons": [
         "changed after Google's last crawl"
       ],
-      "impressions": 9794,
-      "impressions_prev": 40,
-      "changed_at": "2026-12-28T07:27:17Z",
+      "impressions": 12772,
+      "impressions_prev": 46,
+      "changed_at": "2026-12-29T20:31:08Z",
       "lastCrawlTime": "2026-12-10T13:15:16Z"
     },
     {
@@ -136,8 +136,8 @@
       "reasons": [
         "changed after Google's last crawl"
       ],
-      "impressions": 7212,
-      "impressions_prev": 2257,
+      "impressions": 7670,
+      "impressions_prev": 2359,
       "changed_at": "2026-12-26T03:48:41Z",
       "lastCrawlTime": "2026-12-23T01:00:44Z"
     }
@@ -147,8 +147,8 @@
       "url": "https://shubhagya.com/",
       "path": "/",
       "sitemap_priority": 1.0,
-      "impressions": 328,
-      "impressions_prev": 212,
+      "impressions": 340,
+      "impressions_prev": 221,
       "source_files": [
         "src/astro_ai/templates/index.html"
       ],
@@ -164,17 +164,17 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-26T22:32:01Z",
-      "changed_sha": "9a14c72b1abfdc57f2170145558dc5307162b349",
-      "stale_in_index": false,
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
       "url": "https://shubhagya.com/rashifal",
       "path": "/rashifal",
       "sitemap_priority": 0.9,
-      "impressions": 309,
-      "impressions_prev": 96,
+      "impressions": 349,
+      "impressions_prev": 94,
       "source_files": [
         "src/astro_ai/templates/rashifal_grid.html"
       ],
@@ -190,8 +190,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -199,8 +199,8 @@
       "url": "https://shubhagya.com/hi/rashifal",
       "path": "/hi/rashifal",
       "sitemap_priority": 0.9,
-      "impressions": 9794,
-      "impressions_prev": 40,
+      "impressions": 12772,
+      "impressions_prev": 46,
       "source_files": [
         "src/astro_ai/templates/rashifal_grid.html"
       ],
@@ -216,8 +216,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -225,8 +225,8 @@
       "url": "https://shubhagya.com/matching",
       "path": "/matching",
       "sitemap_priority": 0.7,
-      "impressions": 91,
-      "impressions_prev": 114,
+      "impressions": 89,
+      "impressions_prev": 116,
       "source_files": [
         "src/astro_ai/templates/matching.html"
       ],
@@ -242,8 +242,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-29T23:30:02Z",
+      "changed_sha": "7965deb6231eb023f6db1ca9240bed65161b012b",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -251,8 +251,8 @@
       "url": "https://shubhagya.com/learn/",
       "path": "/learn/",
       "sitemap_priority": 0.8,
-      "impressions": 159,
-      "impressions_prev": 127,
+      "impressions": 157,
+      "impressions_prev": 131,
       "source_files": [
         "src/astro_ai/templates/learn_index.html"
       ],
@@ -268,8 +268,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-19T16:17:45Z",
-      "changed_sha": "a8d15a64763cdfbd563b69b644431e0bf80f5588",
+      "changed_at": "2026-12-29T21:06:28Z",
+      "changed_sha": "374a4d8e09224666566ae67280246cb562994178",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -277,7 +277,7 @@
       "url": "https://shubhagya.com/muhurat",
       "path": "/muhurat",
       "sitemap_priority": 0.7,
-      "impressions": 0,
+      "impressions": 2,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/muhurat_finder.html"
@@ -294,9 +294,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
-      "stale_in_index": false,
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -304,7 +304,7 @@
       "path": "/manglik-check",
       "sitemap_priority": 0.7,
       "impressions": 21,
-      "impressions_prev": 7,
+      "impressions_prev": 8,
       "source_files": [
         "src/astro_ai/templates/dosha_check_form.html"
       ],
@@ -320,8 +320,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -329,8 +329,8 @@
       "url": "https://shubhagya.com/sade-sati-check",
       "path": "/sade-sati-check",
       "sitemap_priority": 0.7,
-      "impressions": 12,
-      "impressions_prev": 6,
+      "impressions": 13,
+      "impressions_prev": 7,
       "source_files": [
         "src/astro_ai/templates/dosha_check_form.html"
       ],
@@ -346,8 +346,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -372,8 +372,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -382,7 +382,7 @@
       "path": "/numerology",
       "sitemap_priority": 0.7,
       "impressions": 386,
-      "impressions_prev": 234,
+      "impressions_prev": 229,
       "source_files": [
         "src/astro_ai/templates/numerology.html"
       ],
@@ -398,8 +398,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -424,8 +424,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -433,8 +433,8 @@
       "url": "https://shubhagya.com/kundli",
       "path": "/kundli",
       "sitemap_priority": 0.8,
-      "impressions": 365,
-      "impressions_prev": 106,
+      "impressions": 405,
+      "impressions_prev": 105,
       "source_files": [
         "src/astro_ai/templates/kundli_landing.html"
       ],
@@ -450,8 +450,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -476,8 +476,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -502,17 +502,17 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
-      "stale_in_index": false,
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
       "url": "https://shubhagya.com/festivals",
       "path": "/festivals",
       "sitemap_priority": 0.7,
-      "impressions": 194,
-      "impressions_prev": 232,
+      "impressions": 167,
+      "impressions_prev": 260,
       "source_files": [
         "src/astro_ai/templates/festivals_index.html"
       ],
@@ -528,8 +528,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-25T15:29:14Z",
-      "changed_sha": "89e585f84a7a8c7e31110628c4975a5990cabc8c",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -537,7 +537,7 @@
       "url": "https://shubhagya.com/about",
       "path": "/about",
       "sitemap_priority": 0.5,
-      "impressions": 27,
+      "impressions": 28,
       "impressions_prev": 49,
       "source_files": [
         "src/astro_ai/templates/about.html"
@@ -554,9 +554,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-26T20:12:27Z",
-      "changed_sha": "7f1eb2d69acd1416ca98c694488b2820ae271896",
-      "stale_in_index": false,
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -580,8 +580,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-26T21:38:53Z",
-      "changed_sha": "10e60689cbb42b52189013e923a42f9f21fce715",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -606,17 +606,17 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-11-18T03:36:18Z",
-      "changed_sha": "890d516ed8bdbf1a3341026ec67974ff0be2079a",
-      "stale_in_index": false,
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
       "url": "https://shubhagya.com/muhurat/vivah",
       "path": "/muhurat/vivah",
       "sitemap_priority": 0.7,
-      "impressions": 63,
-      "impressions_prev": 31,
+      "impressions": 65,
+      "impressions_prev": 30,
       "source_files": [
         "src/astro_ai/templates/muhurat_landing.html",
         "src/astro_ai/muhurat.py"
@@ -633,8 +633,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -642,8 +642,8 @@
       "url": "https://shubhagya.com/muhurat/griha-pravesh",
       "path": "/muhurat/griha-pravesh",
       "sitemap_priority": 0.7,
-      "impressions": 1400,
-      "impressions_prev": 845,
+      "impressions": 1532,
+      "impressions_prev": 876,
       "source_files": [
         "src/astro_ai/templates/muhurat_landing.html",
         "src/astro_ai/muhurat.py"
@@ -660,9 +660,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
-      "stale_in_index": false,
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -687,8 +687,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -696,8 +696,8 @@
       "url": "https://shubhagya.com/muhurat/vidyarambh",
       "path": "/muhurat/vidyarambh",
       "sitemap_priority": 0.7,
-      "impressions": 366,
-      "impressions_prev": 89,
+      "impressions": 384,
+      "impressions_prev": 95,
       "source_files": [
         "src/astro_ai/templates/muhurat_landing.html",
         "src/astro_ai/muhurat.py"
@@ -714,16 +714,16 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
-      "stale_in_index": false,
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
       "url": "https://shubhagya.com/muhurat/business",
       "path": "/muhurat/business",
       "sitemap_priority": 0.7,
-      "impressions": 47,
+      "impressions": 63,
       "impressions_prev": 6,
       "source_files": [
         "src/astro_ai/templates/muhurat_landing.html",
@@ -741,9 +741,9 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-21T19:26:36Z",
-      "changed_sha": "bad27bbb838a90f88d0f3979a3938ed4776b3975",
-      "stale_in_index": false,
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
@@ -767,8 +767,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -793,8 +793,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -819,8 +819,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -845,8 +845,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -871,8 +871,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -897,8 +897,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -923,8 +923,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -949,8 +949,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -975,8 +975,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1001,8 +1001,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1027,8 +1027,8 @@
       "not_indexed": true,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1053,8 +1053,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1079,8 +1079,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1105,8 +1105,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1115,7 +1115,7 @@
       "path": "/rashifal/scorpio",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 1,
+      "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/rashifal_single.html"
       ],
@@ -1131,8 +1131,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1157,8 +1157,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1183,8 +1183,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1209,8 +1209,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1235,8 +1235,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1261,8 +1261,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1287,8 +1287,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1313,8 +1313,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1323,7 +1323,7 @@
       "path": "/rashifal/pisces",
       "sitemap_priority": 0.7,
       "impressions": 6,
-      "impressions_prev": 16,
+      "impressions_prev": 15,
       "source_files": [
         "src/astro_ai/templates/rashifal_single.html"
       ],
@@ -1339,8 +1339,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1365,34 +1365,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-28T07:27:17Z",
-      "changed_sha": "fa293da245b92f43d6f3d3cc60f8d1c667e1d218",
-      "stale_in_index": true,
-      "stale_reason": null
-    },
-    {
-      "url": "https://shubhagya.com/panchang/2026-11-29",
-      "path": "/panchang/2026-11-29",
-      "sitemap_priority": 0.5,
-      "impressions": 0,
-      "impressions_prev": 1,
-      "source_files": [
-        "src/astro_ai/templates/panchang.html"
-      ],
-      "status": "inspected",
-      "verdict": "PASS",
-      "coverageState": "Submitted and indexed",
-      "lastCrawlTime": "2026-10-05T08:12:03Z",
-      "googleCanonical": "https://shubhagya.com/panchang/2026-11-29",
-      "userCanonical": "https://shubhagya.com/panchang/2026-11-29",
-      "robotsTxtState": "ALLOWED",
-      "indexingState": "INDEXING_ALLOWED",
-      "pageFetchState": "SUCCESSFUL",
-      "not_indexed": false,
-      "canonical_mismatch": false,
-      "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-29T20:31:08Z",
+      "changed_sha": "de62d4349c0ee81ea845568e5a783e6acb711d2f",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1417,8 +1391,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1426,8 +1400,8 @@
       "url": "https://shubhagya.com/panchang/2026-12-01",
       "path": "/panchang/2026-12-01",
       "sitemap_priority": 0.5,
-      "impressions": 47,
-      "impressions_prev": 11,
+      "impressions": 40,
+      "impressions_prev": 16,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
       ],
@@ -1443,8 +1417,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1452,8 +1426,8 @@
       "url": "https://shubhagya.com/panchang/2026-12-02",
       "path": "/panchang/2026-12-02",
       "sitemap_priority": 0.5,
-      "impressions": 102,
-      "impressions_prev": 75,
+      "impressions": 93,
+      "impressions_prev": 85,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
       ],
@@ -1469,8 +1443,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1495,8 +1469,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1504,8 +1478,8 @@
       "url": "https://shubhagya.com/panchang/2026-12-04",
       "path": "/panchang/2026-12-04",
       "sitemap_priority": 0.5,
-      "impressions": 27,
-      "impressions_prev": 6,
+      "impressions": 26,
+      "impressions_prev": 7,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
       ],
@@ -1521,8 +1495,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1547,8 +1521,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1556,8 +1530,8 @@
       "url": "https://shubhagya.com/panchang/2026-12-06",
       "path": "/panchang/2026-12-06",
       "sitemap_priority": 0.5,
-      "impressions": 15,
-      "impressions_prev": 16,
+      "impressions": 14,
+      "impressions_prev": 17,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
       ],
@@ -1573,8 +1547,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1599,8 +1573,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1609,7 +1583,7 @@
       "path": "/panchang/2026-12-08",
       "sitemap_priority": 0.5,
       "impressions": 4,
-      "impressions_prev": 2,
+      "impressions_prev": 1,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
       ],
@@ -1625,8 +1599,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1651,8 +1625,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1677,8 +1651,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1703,8 +1677,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1729,8 +1703,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1755,8 +1729,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1765,7 +1739,7 @@
       "path": "/panchang/2026-12-14",
       "sitemap_priority": 0.5,
       "impressions": 0,
-      "impressions_prev": 1,
+      "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
       ],
@@ -1781,8 +1755,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1791,7 +1765,7 @@
       "path": "/panchang/2026-12-15",
       "sitemap_priority": 0.5,
       "impressions": 3,
-      "impressions_prev": 1,
+      "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
       ],
@@ -1807,8 +1781,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1833,8 +1807,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1859,8 +1833,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1868,8 +1842,8 @@
       "url": "https://shubhagya.com/panchang/2026-12-18",
       "path": "/panchang/2026-12-18",
       "sitemap_priority": 0.5,
-      "impressions": 47,
-      "impressions_prev": 5,
+      "impressions": 46,
+      "impressions_prev": 6,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
       ],
@@ -1885,8 +1859,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1894,7 +1868,7 @@
       "url": "https://shubhagya.com/panchang/2026-12-19",
       "path": "/panchang/2026-12-19",
       "sitemap_priority": 0.5,
-      "impressions": 9,
+      "impressions": 10,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -1911,8 +1885,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1937,8 +1911,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1963,8 +1937,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -1989,8 +1963,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2015,8 +1989,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2041,8 +2015,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2067,8 +2041,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2093,8 +2067,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2102,8 +2076,8 @@
       "url": "https://shubhagya.com/panchang/2026-12-27",
       "path": "/panchang/2026-12-27",
       "sitemap_priority": 0.5,
-      "impressions": 1,
-      "impressions_prev": 0,
+      "impressions": 0,
+      "impressions_prev": 1,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
       ],
@@ -2119,8 +2093,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2145,8 +2119,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2171,8 +2145,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2197,8 +2171,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2206,7 +2180,7 @@
       "url": "https://shubhagya.com/panchang/2026-12-31",
       "path": "/panchang/2026-12-31",
       "sitemap_priority": 0.5,
-      "impressions": 23,
+      "impressions": 25,
       "impressions_prev": 3,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -2223,8 +2197,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2249,8 +2223,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2275,8 +2249,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2284,7 +2258,7 @@
       "url": "https://shubhagya.com/panchang/2027-01-03",
       "path": "/panchang/2027-01-03",
       "sitemap_priority": 0.5,
-      "impressions": 2,
+      "impressions": 3,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -2301,8 +2275,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2327,8 +2301,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -2353,8 +2327,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2379,8 +2353,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2405,8 +2379,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2431,8 +2405,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2457,8 +2431,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2483,8 +2457,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2492,7 +2466,7 @@
       "url": "https://shubhagya.com/panchang/2027-01-11",
       "path": "/panchang/2027-01-11",
       "sitemap_priority": 0.5,
-      "impressions": 9,
+      "impressions": 10,
       "impressions_prev": 4,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -2509,8 +2483,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2535,8 +2509,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2561,8 +2535,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -2587,8 +2561,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2613,8 +2587,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2639,8 +2613,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2665,8 +2639,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2691,8 +2665,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2717,8 +2691,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2743,8 +2717,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2769,8 +2743,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2795,8 +2769,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2821,8 +2795,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2847,8 +2821,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2873,8 +2847,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2899,8 +2873,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2925,8 +2899,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2951,8 +2925,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -2977,8 +2951,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3003,8 +2977,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3029,8 +3003,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3055,8 +3029,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3081,8 +3055,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3107,8 +3081,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3133,8 +3107,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3159,8 +3133,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3185,8 +3159,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3211,8 +3185,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3237,8 +3211,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3263,8 +3237,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3289,8 +3263,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3315,8 +3289,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3341,8 +3315,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3367,8 +3341,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -3393,8 +3367,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3419,8 +3393,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3445,8 +3419,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3454,7 +3428,7 @@
       "url": "https://shubhagya.com/panchang/2027-02-17",
       "path": "/panchang/2027-02-17",
       "sitemap_priority": 0.5,
-      "impressions": 3,
+      "impressions": 5,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/panchang.html"
@@ -3471,8 +3445,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3497,8 +3471,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3523,8 +3497,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3549,8 +3523,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3575,8 +3549,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3601,8 +3575,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3627,8 +3601,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -3653,8 +3627,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -3679,8 +3653,8 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -3705,8 +3679,34 @@
       "not_indexed": true,
       "canonical_mismatch": null,
       "blocked": false,
-      "changed_at": "2026-12-27T07:27:13Z",
-      "changed_sha": "31c087b63915bf9c12a218136fc1cf39ee340f6d",
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
+      "stale_in_index": null,
+      "stale_reason": "never-crawled"
+    },
+    {
+      "url": "https://shubhagya.com/panchang/2027-02-27",
+      "path": "/panchang/2027-02-27",
+      "sitemap_priority": 0.5,
+      "impressions": 0,
+      "impressions_prev": 0,
+      "source_files": [
+        "src/astro_ai/templates/panchang.html"
+      ],
+      "status": "inspected",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null,
+      "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "not_indexed": true,
+      "canonical_mismatch": null,
+      "blocked": false,
+      "changed_at": "2026-12-30T01:12:15Z",
+      "changed_sha": "93fd582ae9c63f8092d1254e05217d1779fabcc8",
       "stale_in_index": null,
       "stale_reason": "never-crawled"
     },
@@ -3714,8 +3714,8 @@
       "url": "https://shubhagya.com/learn/the-9-grahas-overview/",
       "path": "/learn/the-9-grahas-overview/",
       "sitemap_priority": 0.7,
-      "impressions": 546,
-      "impressions_prev": 81,
+      "impressions": 554,
+      "impressions_prev": 90,
       "source_files": [
         "src/astro_ai/templates/learn/the-9-grahas-overview.html"
       ],
@@ -3740,8 +3740,8 @@
       "url": "https://shubhagya.com/learn/vimshottari-dasha-explained/",
       "path": "/learn/vimshottari-dasha-explained/",
       "sitemap_priority": 0.7,
-      "impressions": 368,
-      "impressions_prev": 440,
+      "impressions": 370,
+      "impressions_prev": 428,
       "source_files": [
         "src/astro_ai/templates/learn/vimshottari-dasha-explained.html"
       ],
@@ -3793,7 +3793,7 @@
       "path": "/learn/chandra-moon-in-vedic-astrology/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 2,
+      "impressions_prev": 1,
       "source_files": [
         "src/astro_ai/templates/learn/chandra-moon-in-vedic-astrology.html"
       ],
@@ -3818,8 +3818,8 @@
       "url": "https://shubhagya.com/learn/guru-jupiter-in-vedic-astrology/",
       "path": "/learn/guru-jupiter-in-vedic-astrology/",
       "sitemap_priority": 0.7,
-      "impressions": 333,
-      "impressions_prev": 268,
+      "impressions": 414,
+      "impressions_prev": 274,
       "source_files": [
         "src/astro_ai/templates/learn/guru-jupiter-in-vedic-astrology.html"
       ],
@@ -3844,8 +3844,8 @@
       "url": "https://shubhagya.com/learn/mangal-mars-in-vedic-astrology/",
       "path": "/learn/mangal-mars-in-vedic-astrology/",
       "sitemap_priority": 0.7,
-      "impressions": 673,
-      "impressions_prev": 671,
+      "impressions": 754,
+      "impressions_prev": 673,
       "source_files": [
         "src/astro_ai/templates/learn/mangal-mars-in-vedic-astrology.html"
       ],
@@ -3870,8 +3870,8 @@
       "url": "https://shubhagya.com/learn/shukra-venus-in-vedic-astrology/",
       "path": "/learn/shukra-venus-in-vedic-astrology/",
       "sitemap_priority": 0.7,
-      "impressions": 685,
-      "impressions_prev": 448,
+      "impressions": 755,
+      "impressions_prev": 457,
       "source_files": [
         "src/astro_ai/templates/learn/shukra-venus-in-vedic-astrology.html"
       ],
@@ -3896,8 +3896,8 @@
       "url": "https://shubhagya.com/learn/budha-mercury-in-vedic-astrology/",
       "path": "/learn/budha-mercury-in-vedic-astrology/",
       "sitemap_priority": 0.7,
-      "impressions": 36,
-      "impressions_prev": 34,
+      "impressions": 34,
+      "impressions_prev": 32,
       "source_files": [
         "src/astro_ai/templates/learn/budha-mercury-in-vedic-astrology.html"
       ],
@@ -3922,8 +3922,8 @@
       "url": "https://shubhagya.com/learn/rahu-in-vedic-astrology/",
       "path": "/learn/rahu-in-vedic-astrology/",
       "sitemap_priority": 0.7,
-      "impressions": 930,
-      "impressions_prev": 370,
+      "impressions": 1012,
+      "impressions_prev": 393,
       "source_files": [
         "src/astro_ai/templates/learn/rahu-in-vedic-astrology.html"
       ],
@@ -3974,8 +3974,8 @@
       "url": "https://shubhagya.com/learn/gochar-2026-planetary-transits/",
       "path": "/learn/gochar-2026-planetary-transits/",
       "sitemap_priority": 0.7,
-      "impressions": 6145,
-      "impressions_prev": 4129,
+      "impressions": 6451,
+      "impressions_prev": 4187,
       "source_files": [
         "src/astro_ai/templates/learn/gochar-2026-planetary-transits.html"
       ],
@@ -4000,7 +4000,7 @@
       "url": "https://shubhagya.com/learn/gochar-2027-planetary-transits/",
       "path": "/learn/gochar-2027-planetary-transits/",
       "sitemap_priority": 0.7,
-      "impressions": 185,
+      "impressions": 193,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/gochar-2027-planetary-transits.html"
@@ -4078,8 +4078,8 @@
       "url": "https://shubhagya.com/learn/kundali-matching-ashtakoot-guna-milan/",
       "path": "/learn/kundali-matching-ashtakoot-guna-milan/",
       "sitemap_priority": 0.7,
-      "impressions": 576,
-      "impressions_prev": 280,
+      "impressions": 561,
+      "impressions_prev": 307,
       "source_files": [
         "src/astro_ai/templates/learn/kundali-matching-ashtakoot-guna-milan.html"
       ],
@@ -4104,8 +4104,8 @@
       "url": "https://shubhagya.com/learn/sun-mahadasha/",
       "path": "/learn/sun-mahadasha/",
       "sitemap_priority": 0.7,
-      "impressions": 813,
-      "impressions_prev": 642,
+      "impressions": 844,
+      "impressions_prev": 655,
       "source_files": [
         "src/astro_ai/templates/learn/sun-mahadasha.html"
       ],
@@ -4130,8 +4130,8 @@
       "url": "https://shubhagya.com/learn/sade-sati/",
       "path": "/learn/sade-sati/",
       "sitemap_priority": 0.7,
-      "impressions": 1710,
-      "impressions_prev": 1947,
+      "impressions": 1736,
+      "impressions_prev": 1932,
       "source_files": [
         "src/astro_ai/templates/learn/sade-sati.html"
       ],
@@ -4156,8 +4156,8 @@
       "url": "https://shubhagya.com/learn/kaal-sarp-dosh/",
       "path": "/learn/kaal-sarp-dosh/",
       "sitemap_priority": 0.7,
-      "impressions": 270,
-      "impressions_prev": 170,
+      "impressions": 284,
+      "impressions_prev": 182,
       "source_files": [
         "src/astro_ai/templates/learn/kaal-sarp-dosh.html"
       ],
@@ -4182,8 +4182,8 @@
       "url": "https://shubhagya.com/learn/shani-saturn/",
       "path": "/learn/shani-saturn/",
       "sitemap_priority": 0.7,
-      "impressions": 78,
-      "impressions_prev": 59,
+      "impressions": 80,
+      "impressions_prev": 52,
       "source_files": [
         "src/astro_ai/templates/learn/shani-saturn.html"
       ],
@@ -4208,8 +4208,8 @@
       "url": "https://shubhagya.com/learn/rahu-mahadasha-ketu-antardasha/",
       "path": "/learn/rahu-mahadasha-ketu-antardasha/",
       "sitemap_priority": 0.7,
-      "impressions": 1932,
-      "impressions_prev": 2731,
+      "impressions": 2014,
+      "impressions_prev": 2620,
       "source_files": [
         "src/astro_ai/templates/learn/rahu-mahadasha-ketu-antardasha.html"
       ],
@@ -4234,8 +4234,8 @@
       "url": "https://shubhagya.com/learn/manglik-dosh/",
       "path": "/learn/manglik-dosh/",
       "sitemap_priority": 0.7,
-      "impressions": 540,
-      "impressions_prev": 499,
+      "impressions": 577,
+      "impressions_prev": 503,
       "source_files": [
         "src/astro_ai/templates/learn/manglik-dosh.html"
       ],
@@ -4286,7 +4286,7 @@
       "url": "https://shubhagya.com/learn/krittika-nakshatra/",
       "path": "/learn/krittika-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 122,
+      "impressions": 127,
       "impressions_prev": 132,
       "source_files": [
         "src/astro_ai/templates/learn/krittika-nakshatra.html"
@@ -4312,8 +4312,8 @@
       "url": "https://shubhagya.com/learn/jupiter-remedies/",
       "path": "/learn/jupiter-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 278,
-      "impressions_prev": 3,
+      "impressions": 317,
+      "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/jupiter-remedies.html"
       ],
@@ -4329,17 +4329,17 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-15T18:38:56Z",
-      "changed_sha": "dbba79b790d8aa40f6c521e9f5201700f2655250",
-      "stale_in_index": false,
+      "changed_at": "2026-12-29T19:32:57Z",
+      "changed_sha": "adb216e8e6f1993c40c33755d69e7980db301583",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
       "url": "https://shubhagya.com/learn/mercury-remedies/",
       "path": "/learn/mercury-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 771,
-      "impressions_prev": 539,
+      "impressions": 804,
+      "impressions_prev": 551,
       "source_files": [
         "src/astro_ai/templates/learn/mercury-remedies.html"
       ],
@@ -4355,8 +4355,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-25T18:03:26Z",
-      "changed_sha": "31a6bc2929d19a5f773ea68b68c25b3c20cc12dc",
+      "changed_at": "2026-12-29T19:32:57Z",
+      "changed_sha": "adb216e8e6f1993c40c33755d69e7980db301583",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -4364,8 +4364,8 @@
       "url": "https://shubhagya.com/learn/venus-remedies/",
       "path": "/learn/venus-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 39,
-      "impressions_prev": 43,
+      "impressions": 37,
+      "impressions_prev": 44,
       "source_files": [
         "src/astro_ai/templates/learn/venus-remedies.html"
       ],
@@ -4381,8 +4381,8 @@
       "not_indexed": true,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-15T18:38:56Z",
-      "changed_sha": "dbba79b790d8aa40f6c521e9f5201700f2655250",
+      "changed_at": "2026-12-29T19:32:57Z",
+      "changed_sha": "adb216e8e6f1993c40c33755d69e7980db301583",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -4390,8 +4390,8 @@
       "url": "https://shubhagya.com/learn/mars-remedies/",
       "path": "/learn/mars-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 400,
-      "impressions_prev": 114,
+      "impressions": 426,
+      "impressions_prev": 122,
       "source_files": [
         "src/astro_ai/templates/learn/mars-remedies.html"
       ],
@@ -4407,17 +4407,17 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-15T18:38:56Z",
-      "changed_sha": "dbba79b790d8aa40f6c521e9f5201700f2655250",
-      "stale_in_index": false,
+      "changed_at": "2026-12-29T19:32:57Z",
+      "changed_sha": "adb216e8e6f1993c40c33755d69e7980db301583",
+      "stale_in_index": true,
       "stale_reason": null
     },
     {
       "url": "https://shubhagya.com/learn/saturn-remedies/",
       "path": "/learn/saturn-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 560,
-      "impressions_prev": 216,
+      "impressions": 623,
+      "impressions_prev": 213,
       "source_files": [
         "src/astro_ai/templates/learn/saturn-remedies.html"
       ],
@@ -4433,8 +4433,8 @@
       "not_indexed": false,
       "canonical_mismatch": false,
       "blocked": false,
-      "changed_at": "2026-12-15T18:38:56Z",
-      "changed_sha": "dbba79b790d8aa40f6c521e9f5201700f2655250",
+      "changed_at": "2026-12-29T19:32:57Z",
+      "changed_sha": "adb216e8e6f1993c40c33755d69e7980db301583",
       "stale_in_index": true,
       "stale_reason": null
     },
@@ -4442,8 +4442,8 @@
       "url": "https://shubhagya.com/learn/marriage-delayed/",
       "path": "/learn/marriage-delayed/",
       "sitemap_priority": 0.7,
-      "impressions": 60,
-      "impressions_prev": 16,
+      "impressions": 78,
+      "impressions_prev": 13,
       "source_files": [
         "src/astro_ai/templates/learn/marriage-delayed.html"
       ],
@@ -4494,7 +4494,7 @@
       "url": "https://shubhagya.com/learn/career-not-progressing/",
       "path": "/learn/career-not-progressing/",
       "sitemap_priority": 0.7,
-      "impressions": 224,
+      "impressions": 239,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/career-not-progressing.html"
@@ -4520,8 +4520,8 @@
       "url": "https://shubhagya.com/learn/saturn-in-10th-house-career/",
       "path": "/learn/saturn-in-10th-house-career/",
       "sitemap_priority": 0.7,
-      "impressions": 1845,
-      "impressions_prev": 722,
+      "impressions": 1997,
+      "impressions_prev": 767,
       "source_files": [
         "src/astro_ai/templates/learn/saturn-in-10th-house-career.html"
       ],
@@ -4546,8 +4546,8 @@
       "url": "https://shubhagya.com/learn/career-during-sade-sati/",
       "path": "/learn/career-during-sade-sati/",
       "sitemap_priority": 0.7,
-      "impressions": 1706,
-      "impressions_prev": 1397,
+      "impressions": 1737,
+      "impressions_prev": 1392,
       "source_files": [
         "src/astro_ai/templates/learn/career-during-sade-sati.html"
       ],
@@ -4572,8 +4572,8 @@
       "url": "https://shubhagya.com/learn/debilitated-sun-career/",
       "path": "/learn/debilitated-sun-career/",
       "sitemap_priority": 0.7,
-      "impressions": 1789,
-      "impressions_prev": 2517,
+      "impressions": 1848,
+      "impressions_prev": 2469,
       "source_files": [
         "src/astro_ai/templates/learn/debilitated-sun-career.html"
       ],
@@ -4598,8 +4598,8 @@
       "url": "https://shubhagya.com/learn/jupiter-in-10th-house-career/",
       "path": "/learn/jupiter-in-10th-house-career/",
       "sitemap_priority": 0.7,
-      "impressions": 3932,
-      "impressions_prev": 2587,
+      "impressions": 3977,
+      "impressions_prev": 2651,
       "source_files": [
         "src/astro_ai/templates/learn/jupiter-in-10th-house-career.html"
       ],
@@ -4624,8 +4624,8 @@
       "url": "https://shubhagya.com/learn/sun-in-10th-house-career/",
       "path": "/learn/sun-in-10th-house-career/",
       "sitemap_priority": 0.7,
-      "impressions": 776,
-      "impressions_prev": 595,
+      "impressions": 834,
+      "impressions_prev": 620,
       "source_files": [
         "src/astro_ai/templates/learn/sun-in-10th-house-career.html"
       ],
@@ -4650,7 +4650,7 @@
       "url": "https://shubhagya.com/learn/foreign-career-yoga-kundli/",
       "path": "/learn/foreign-career-yoga-kundli/",
       "sitemap_priority": 0.7,
-      "impressions": 113,
+      "impressions": 156,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/foreign-career-yoga-kundli.html"
@@ -4676,7 +4676,7 @@
       "url": "https://shubhagya.com/learn/marriage-mahadasha-timing/",
       "path": "/learn/marriage-mahadasha-timing/",
       "sitemap_priority": 0.7,
-      "impressions": 1251,
+      "impressions": 1321,
       "impressions_prev": 876,
       "source_files": [
         "src/astro_ai/templates/learn/marriage-mahadasha-timing.html"
@@ -4702,8 +4702,8 @@
       "url": "https://shubhagya.com/learn/love-vs-arranged-marriage-kundli/",
       "path": "/learn/love-vs-arranged-marriage-kundli/",
       "sitemap_priority": 0.7,
-      "impressions": 12,
-      "impressions_prev": 14,
+      "impressions": 11,
+      "impressions_prev": 15,
       "source_files": [
         "src/astro_ai/templates/learn/love-vs-arranged-marriage-kundli.html"
       ],
@@ -4728,7 +4728,7 @@
       "url": "https://shubhagya.com/learn/marriage-timing-kundli/",
       "path": "/learn/marriage-timing-kundli/",
       "sitemap_priority": 0.7,
-      "impressions": 101,
+      "impressions": 109,
       "impressions_prev": 7,
       "source_files": [
         "src/astro_ai/templates/learn/marriage-timing-kundli.html"
@@ -4754,8 +4754,8 @@
       "url": "https://shubhagya.com/learn/job-or-business-kundli-guide/",
       "path": "/learn/job-or-business-kundli-guide/",
       "sitemap_priority": 0.7,
-      "impressions": 54,
-      "impressions_prev": 6,
+      "impressions": 61,
+      "impressions_prev": 5,
       "source_files": [
         "src/astro_ai/templates/learn/job-or-business-kundli-guide.html"
       ],
@@ -4780,8 +4780,8 @@
       "url": "https://shubhagya.com/learn/10th-lord-in-6th-house-career/",
       "path": "/learn/10th-lord-in-6th-house-career/",
       "sitemap_priority": 0.7,
-      "impressions": 1024,
-      "impressions_prev": 748,
+      "impressions": 1061,
+      "impressions_prev": 737,
       "source_files": [
         "src/astro_ai/templates/learn/10th-lord-in-6th-house-career.html"
       ],
@@ -4806,8 +4806,8 @@
       "url": "https://shubhagya.com/learn/rahu-mahadasha-career-problems/",
       "path": "/learn/rahu-mahadasha-career-problems/",
       "sitemap_priority": 0.7,
-      "impressions": 1151,
-      "impressions_prev": 1187,
+      "impressions": 1160,
+      "impressions_prev": 1177,
       "source_files": [
         "src/astro_ai/templates/learn/rahu-mahadasha-career-problems.html"
       ],
@@ -4858,8 +4858,8 @@
       "url": "https://shubhagya.com/learn/chronic-health-issues-kundli/",
       "path": "/learn/chronic-health-issues-kundli/",
       "sitemap_priority": 0.7,
-      "impressions": 1037,
-      "impressions_prev": 581,
+      "impressions": 1110,
+      "impressions_prev": 580,
       "source_files": [
         "src/astro_ai/templates/learn/chronic-health-issues-kundli.html"
       ],
@@ -4884,7 +4884,7 @@
       "url": "https://shubhagya.com/learn/gajakesari-yoga/",
       "path": "/learn/gajakesari-yoga/",
       "sitemap_priority": 0.7,
-      "impressions": 205,
+      "impressions": 217,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/gajakesari-yoga.html"
@@ -4910,8 +4910,8 @@
       "url": "https://shubhagya.com/learn/panch-mahapurush-yoga/",
       "path": "/learn/panch-mahapurush-yoga/",
       "sitemap_priority": 0.7,
-      "impressions": 1498,
-      "impressions_prev": 1221,
+      "impressions": 1614,
+      "impressions_prev": 1241,
       "source_files": [
         "src/astro_ai/templates/learn/panch-mahapurush-yoga.html"
       ],
@@ -4963,7 +4963,7 @@
       "path": "/learn/hasta-nakshatra/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 7,
+      "impressions_prev": 6,
       "source_files": [
         "src/astro_ai/templates/learn/hasta-nakshatra.html"
       ],
@@ -5014,8 +5014,8 @@
       "url": "https://shubhagya.com/learn/swati-nakshatra/",
       "path": "/learn/swati-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 179,
-      "impressions_prev": 19,
+      "impressions": 203,
+      "impressions_prev": 17,
       "source_files": [
         "src/astro_ai/templates/learn/swati-nakshatra.html"
       ],
@@ -5040,8 +5040,8 @@
       "url": "https://shubhagya.com/learn/magha-nakshatra/",
       "path": "/learn/magha-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 332,
-      "impressions_prev": 204,
+      "impressions": 364,
+      "impressions_prev": 209,
       "source_files": [
         "src/astro_ai/templates/learn/magha-nakshatra.html"
       ],
@@ -5066,8 +5066,8 @@
       "url": "https://shubhagya.com/learn/purva-phalguni-nakshatra/",
       "path": "/learn/purva-phalguni-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 353,
-      "impressions_prev": 87,
+      "impressions": 431,
+      "impressions_prev": 92,
       "source_files": [
         "src/astro_ai/templates/learn/purva-phalguni-nakshatra.html"
       ],
@@ -5119,7 +5119,7 @@
       "path": "/learn/punarvasu-nakshatra/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 5,
+      "impressions_prev": 4,
       "source_files": [
         "src/astro_ai/templates/learn/punarvasu-nakshatra.html"
       ],
@@ -5144,8 +5144,8 @@
       "url": "https://shubhagya.com/learn/pushya-nakshatra/",
       "path": "/learn/pushya-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 856,
-      "impressions_prev": 5,
+      "impressions": 931,
+      "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/pushya-nakshatra.html"
       ],
@@ -5170,8 +5170,8 @@
       "url": "https://shubhagya.com/learn/ashlesha-nakshatra/",
       "path": "/learn/ashlesha-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 12,
-      "impressions_prev": 7,
+      "impressions": 9,
+      "impressions_prev": 9,
       "source_files": [
         "src/astro_ai/templates/learn/ashlesha-nakshatra.html"
       ],
@@ -5196,8 +5196,8 @@
       "url": "https://shubhagya.com/learn/rohini-nakshatra/",
       "path": "/learn/rohini-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 361,
-      "impressions_prev": 14,
+      "impressions": 392,
+      "impressions_prev": 12,
       "source_files": [
         "src/astro_ai/templates/learn/rohini-nakshatra.html"
       ],
@@ -5223,7 +5223,7 @@
       "path": "/learn/mrigashira-nakshatra/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 5,
+      "impressions_prev": 4,
       "source_files": [
         "src/astro_ai/templates/learn/mrigashira-nakshatra.html"
       ],
@@ -5248,8 +5248,8 @@
       "url": "https://shubhagya.com/learn/ardra-nakshatra/",
       "path": "/learn/ardra-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 64,
-      "impressions_prev": 39,
+      "impressions": 76,
+      "impressions_prev": 40,
       "source_files": [
         "src/astro_ai/templates/learn/ardra-nakshatra.html"
       ],
@@ -5274,8 +5274,8 @@
       "url": "https://shubhagya.com/learn/ashwini-nakshatra/",
       "path": "/learn/ashwini-nakshatra/",
       "sitemap_priority": 0.7,
-      "impressions": 1,
-      "impressions_prev": 58,
+      "impressions": 22,
+      "impressions_prev": 55,
       "source_files": [
         "src/astro_ai/templates/learn/ashwini-nakshatra.html"
       ],
@@ -5300,8 +5300,8 @@
       "url": "https://shubhagya.com/learn/planets-in-7th-house-marriage/",
       "path": "/learn/planets-in-7th-house-marriage/",
       "sitemap_priority": 0.7,
-      "impressions": 2744,
-      "impressions_prev": 2059,
+      "impressions": 2949,
+      "impressions_prev": 2126,
       "source_files": [
         "src/astro_ai/templates/learn/planets-in-7th-house-marriage.html"
       ],
@@ -5326,8 +5326,8 @@
       "url": "https://shubhagya.com/learn/7th-lord-placement-marriage-guide/",
       "path": "/learn/7th-lord-placement-marriage-guide/",
       "sitemap_priority": 0.7,
-      "impressions": 7212,
-      "impressions_prev": 2257,
+      "impressions": 7670,
+      "impressions_prev": 2359,
       "source_files": [
         "src/astro_ai/templates/learn/7th-lord-placement-marriage-guide.html"
       ],
@@ -5379,7 +5379,7 @@
       "path": "/learn/rahu-remedies/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 8,
+      "impressions_prev": 7,
       "source_files": [
         "src/astro_ai/templates/learn/rahu-remedies.html"
       ],
@@ -5405,7 +5405,7 @@
       "path": "/learn/ketu-remedies/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 13,
+      "impressions_prev": 11,
       "source_files": [
         "src/astro_ai/templates/learn/ketu-remedies.html"
       ],
@@ -5431,7 +5431,7 @@
       "path": "/learn/surya-sun-remedies/",
       "sitemap_priority": 0.7,
       "impressions": 6,
-      "impressions_prev": 19,
+      "impressions_prev": 20,
       "source_files": [
         "src/astro_ai/templates/learn/surya-sun-remedies.html"
       ],
@@ -5456,8 +5456,8 @@
       "url": "https://shubhagya.com/learn/chandra-moon-remedies/",
       "path": "/learn/chandra-moon-remedies/",
       "sitemap_priority": 0.7,
-      "impressions": 16,
-      "impressions_prev": 14,
+      "impressions": 15,
+      "impressions_prev": 15,
       "source_files": [
         "src/astro_ai/templates/learn/chandra-moon-remedies.html"
       ],
@@ -5509,7 +5509,7 @@
       "path": "/learn/kaal-sarp-dosh-remedies/",
       "sitemap_priority": 0.7,
       "impressions": 1,
-      "impressions_prev": 4,
+      "impressions_prev": 3,
       "source_files": [
         "src/astro_ai/templates/learn/kaal-sarp-dosh-remedies.html"
       ],
@@ -5561,7 +5561,7 @@
       "path": "/learn/dhana-yoga-wealth-combinations/",
       "sitemap_priority": 0.7,
       "impressions": 0,
-      "impressions_prev": 14,
+      "impressions_prev": 12,
       "source_files": [
         "src/astro_ai/templates/learn/dhana-yoga-wealth-combinations.html"
       ],
@@ -5586,8 +5586,8 @@
       "url": "https://shubhagya.com/learn/2nd-lord-placement-wealth-guide/",
       "path": "/learn/2nd-lord-placement-wealth-guide/",
       "sitemap_priority": 0.7,
-      "impressions": 88,
-      "impressions_prev": 86,
+      "impressions": 125,
+      "impressions_prev": 82,
       "source_files": [
         "src/astro_ai/templates/learn/2nd-lord-placement-wealth-guide.html"
       ],
@@ -5612,7 +5612,7 @@
       "url": "https://shubhagya.com/learn/vivah-muhurat-2027/",
       "path": "/learn/vivah-muhurat-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 95,
+      "impressions": 115,
       "impressions_prev": 11,
       "source_files": [
         "src/astro_ai/templates/learn/vivah-muhurat-2027.html"
@@ -5717,7 +5717,7 @@
       "path": "/learn/11th-lord-placement-gains-guide/",
       "sitemap_priority": 0.7,
       "impressions": 12,
-      "impressions_prev": 14,
+      "impressions_prev": 13,
       "source_files": [
         "src/astro_ai/templates/learn/11th-lord-placement-gains-guide.html"
       ],
@@ -5742,8 +5742,8 @@
       "url": "https://shubhagya.com/learn/name-numerology-explained/",
       "path": "/learn/name-numerology-explained/",
       "sitemap_priority": 0.7,
-      "impressions": 742,
-      "impressions_prev": 334,
+      "impressions": 808,
+      "impressions_prev": 343,
       "source_files": [
         "src/astro_ai/templates/learn/name-numerology-explained.html"
       ],
@@ -5768,7 +5768,7 @@
       "url": "https://shubhagya.com/learn/makar-sankranti-2027/",
       "path": "/learn/makar-sankranti-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 69,
+      "impressions": 91,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/makar-sankranti-2027.html"
@@ -5794,7 +5794,7 @@
       "url": "https://shubhagya.com/learn/vasant-panchami-2027/",
       "path": "/learn/vasant-panchami-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 33,
+      "impressions": 34,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/vasant-panchami-2027.html"
@@ -5820,7 +5820,7 @@
       "url": "https://shubhagya.com/learn/maha-shivratri-2027/",
       "path": "/learn/maha-shivratri-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 17,
+      "impressions": 19,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/maha-shivratri-2027.html"
@@ -5872,7 +5872,7 @@
       "url": "https://shubhagya.com/learn/ugadi-gudi-padwa-2027/",
       "path": "/learn/ugadi-gudi-padwa-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 26,
+      "impressions": 27,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/ugadi-gudi-padwa-2027.html"
@@ -6054,7 +6054,7 @@
       "url": "https://shubhagya.com/learn/devuthani-ekadashi-2027/",
       "path": "/learn/devuthani-ekadashi-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 0,
+      "impressions": 1,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/devuthani-ekadashi-2027.html"
@@ -6080,7 +6080,7 @@
       "url": "https://shubhagya.com/learn/tulsi-vivah-2027/",
       "path": "/learn/tulsi-vivah-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 2,
+      "impressions": 8,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/tulsi-vivah-2027.html"
@@ -6269,7 +6269,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "Discovered - currently not indexed",
+      "coverageState": "URL is unknown to Google",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -6399,7 +6399,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -6425,7 +6425,7 @@
       ],
       "status": "inspected",
       "verdict": "NEUTRAL",
-      "coverageState": "URL is unknown to Google",
+      "coverageState": "Discovered - currently not indexed",
       "lastCrawlTime": null,
       "googleCanonical": null,
       "userCanonical": null,
@@ -6444,7 +6444,7 @@
       "url": "https://shubhagya.com/learn/pongal-2027/",
       "path": "/learn/pongal-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 52,
+      "impressions": 73,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/pongal-2027.html"
@@ -6470,7 +6470,7 @@
       "url": "https://shubhagya.com/learn/navratri-2027/",
       "path": "/learn/navratri-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 4,
+      "impressions": 5,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/navratri-2027.html"
@@ -6496,7 +6496,7 @@
       "url": "https://shubhagya.com/learn/dussehra-2027/",
       "path": "/learn/dussehra-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 7,
+      "impressions": 9,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/dussehra-2027.html"
@@ -6652,7 +6652,7 @@
       "url": "https://shubhagya.com/learn/mahalaya-amavasya-2027/",
       "path": "/learn/mahalaya-amavasya-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 0,
+      "impressions": 5,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/mahalaya-amavasya-2027.html"
@@ -6808,7 +6808,7 @@
       "url": "https://shubhagya.com/learn/bhai-dooj-2027/",
       "path": "/learn/bhai-dooj-2027/",
       "sitemap_priority": 0.7,
-      "impressions": 0,
+      "impressions": 1,
       "impressions_prev": 0,
       "source_files": [
         "src/astro_ai/templates/learn/bhai-dooj-2027.html"

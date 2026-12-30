@@ -2,110 +2,110 @@
  "source": "ga4",
  "provisional": true,
  "property": "543505751",
- "generated_at": "2026-12-29T03:27:54Z",
+ "generated_at": "2026-12-30T01:49:34Z",
  "note": "PROVISIONAL. GA4 may still be adding to the last two days. For the traffic-drop alarm only: never score a change, report a trend or set a goal from it. The settled series is ga4-daily.json. A day GA4 returned nothing for is 0 sessions.",
  "rows": [
   {
-   "date": "2026-12-13",
-   "sessions": 55,
-   "days_ago": 16,
-   "first_seen": 55
-  },
-  {
    "date": "2026-12-14",
    "sessions": 49,
-   "days_ago": 15,
+   "days_ago": 16,
    "first_seen": 49
   },
   {
    "date": "2026-12-15",
    "sessions": 71,
-   "days_ago": 14,
+   "days_ago": 15,
    "first_seen": 71
   },
   {
    "date": "2026-12-16",
    "sessions": 54,
-   "days_ago": 13,
+   "days_ago": 14,
    "first_seen": 54
   },
   {
    "date": "2026-12-17",
    "sessions": 39,
-   "days_ago": 12,
+   "days_ago": 13,
    "first_seen": 39
   },
   {
    "date": "2026-12-18",
    "sessions": 52,
-   "days_ago": 11,
+   "days_ago": 12,
    "first_seen": 52
   },
   {
    "date": "2026-12-19",
    "sessions": 44,
-   "days_ago": 10,
+   "days_ago": 11,
    "first_seen": 44
   },
   {
    "date": "2026-12-20",
    "sessions": 45,
-   "days_ago": 9,
+   "days_ago": 10,
    "first_seen": 45
   },
   {
    "date": "2026-12-21",
    "sessions": 42,
-   "days_ago": 8,
+   "days_ago": 9,
    "first_seen": 42
   },
   {
    "date": "2026-12-22",
    "sessions": 65,
-   "days_ago": 7,
+   "days_ago": 8,
    "first_seen": 65
   },
   {
    "date": "2026-12-23",
    "sessions": 46,
-   "days_ago": 6,
+   "days_ago": 7,
    "first_seen": 46
   },
   {
    "date": "2026-12-24",
    "sessions": 58,
-   "days_ago": 5,
+   "days_ago": 6,
    "first_seen": 58
   },
   {
    "date": "2026-12-25",
    "sessions": 101,
-   "days_ago": 4,
+   "days_ago": 5,
    "first_seen": 101
   },
   {
    "date": "2026-12-26",
    "sessions": 121,
-   "days_ago": 3,
+   "days_ago": 4,
    "first_seen": 121
   },
   {
    "date": "2026-12-27",
    "sessions": 101,
-   "days_ago": 2,
+   "days_ago": 3,
    "first_seen": 101
   },
   {
    "date": "2026-12-28",
    "sessions": 120,
-   "days_ago": 1,
+   "days_ago": 2,
    "first_seen": 120
   },
   {
    "date": "2026-12-29",
-   "sessions": 16,
-   "days_ago": 0,
+   "sessions": 133,
+   "days_ago": 1,
    "first_seen": 16
+  },
+  {
+   "date": "2026-12-30",
+   "sessions": 33,
+   "days_ago": 0,
+   "first_seen": 33
   }
  ]
 }
