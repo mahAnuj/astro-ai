@@ -9,6 +9,7 @@ _P = "src/astro_ai/prompts/"
 _OUT = "test_a_chart_outside_sade_sati_is_never_told_of_it"
 _MATCH = "test_a_match_reading_says_nothing_the_match_did_not_check"
 _NEXT = "test_a_dasha_reading_is_told_which_period_comes_next"
+_WRONG = "test_a_dasha_reading_about_the_wrong_planet_is_never_shown"
 _DASHA = "test_the_dasha_remedies_come_from_our_sources"
 
 MUTATIONS = [
@@ -72,6 +73,17 @@ MUTATIONS = [
     ("dasha: the model has to guess the next period", _L, 'f"{_next_antardasha_line(dasha)}"', '""', _NEXT),
     ("dasha: after the last sub-period the model has to guess again", _L,
      "    if dasha.next_mahadasha:\n        p = dasha.next_mahadasha", "    if False:\n        p = dasha.next_mahadasha", _NEXT),
+    ("dasha: a reading about the wrong planet is shown", _L, "    if names_the_wrong_planet(text, dasha):\n        # Seen",
+     "    if False:\n        # Seen", _WRONG),
+    ("dasha: a second wrong reading is shown", _L, "        if names_the_wrong_planet(text, dasha):\n            raise", "        if False:\n            raise",
+     _WRONG),
+    ("dasha: a sentence the chart contradicts is shown", _L, "any(contradicts_chart(s, chart) for s in", "any(False for s in", _WRONG),
+    ("dasha facts: a wrong sign passes", _F, "sign not in held for sign", "False for sign", "test_a_sentence_the_chart_contradicts_is_caught"),
+    ("dasha facts: a wrong house ruler passes", _F, "% 12] != planet for planet", "% 12] == '' for planet",
+     "test_a_sentence_the_chart_contradicts_is_caught"),
+    ("dasha facts: Sunday counts as the Sun", _F, "(?![\\w\\u0900-\\u0963]){after}", "{after}", "test_a_reading_that_calls_rahu_the_sun_is_caught"),
+    ("providers: a reading of one chart goes to either model", "src/astro_ai/providers.py", "    if route not in _ONE_CHART_ROUTES:",
+     "    if True:", "test_a_reading_of_one_chart_asks_the_larger_model_first"),
     ("dasha: the model has to guess who rules a house", _L, 'f"\\n{facts_for_prompt(chart, dasha)}\\n"', '""',
      "test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for"),
     ("dasha facts: houses are counted from Aries, not the Lagna", _F, "RASHI_LORDS[(lagna + n) % 12]", "RASHI_LORDS[n]",

@@ -6,6 +6,7 @@ Moon's) and "Rahu and Saturn are natural enemies" (`knowledge/grahas.md` 11.1 ca
 """
 from __future__ import annotations
 
+import re
 from typing import Final
 
 from astro_ai.chart import (
@@ -37,6 +38,49 @@ def friendship(a: str, b: str) -> str:
         return f"{node} and {other} are by nature {stand} (traditions vary on Rahu and Ketu)."
     return (f"By nature {a} counts {b} {_COUNTS_AS[_planet_relationship(a, b)]}, "
             f"and {b} counts {a} {_COUNTS_AS[_planet_relationship(b, a)]}.")
+
+
+#: Every name a reading gives a planet or a sign, in both languages. "रवि" is the Sun, and a reading has called Rahu that.
+_PLANET_NAMES: Final = {
+    "Sun": "Sun|Surya|Ravi|सूर्य|रवि", "Moon": "Moon|Chandra|चंद्र|चन्द्र|चंद्रमा|चन्द्रमा", "Mars": "Mars|Mangal|मंगल",
+    "Mercury": "Mercury|Budh|Budha|बुध", "Jupiter": "Jupiter|Guru|Brihaspati|गुरु|बृहस्पति", "Venus": "Venus|Shukra|शुक्र",
+    "Saturn": "Saturn|Shani|शनि", "Rahu": "Rahu|राहु", "Ketu": "Ketu|केतु"}
+_SIGN_NAMES: Final = (
+    "Aries|Mesha|मेष", "Taurus|Vrishabha|वृषभ", "Gemini|Mithuna|मिथुन", "Cancer|Karka|कर्क", "Leo|Simha|सिंह", "Virgo|Kanya|कन्या",
+    "Libra|Tula|तुला", "Scorpio|Vrishchika|वृश्चिक", "Sagittarius|Dhanu|धनु", "Capricorn|Makara|मकर", "Aquarius|Kumbha|कुम्भ|कुंभ",
+    "Pisces|Meena|मीन")
+
+
+def _word(names: str, after: str = "") -> re.Pattern[str]:
+    # \b does not see where a Hindi word ends: a vowel sign is not a letter to it. "रविवार" is not "रवि".
+    return re.compile(rf"(?<![\w\u0900-\u0963])(?:{names})(?![\w\u0900-\u0963]){after}")
+
+
+_PLANET: Final = {planet: _word(names) for planet, names in _PLANET_NAMES.items()}
+#: A sign as a PLACE: "in Capricorn", "in the sign of Capricorn", "मकर में", "मकर राशि में". "The ruler of Aquarius" is not one.
+_IN_SIGN: Final = tuple(
+    re.compile(rf"\bin (?:the sign of )?(?:{names})\b|" + _word(names, r"\s+(?:राशि\s+)?में").pattern) for names in _SIGN_NAMES)
+_ANY_PLANET: Final = "|".join(_PLANET_NAMES)
+_RULES: Final = re.compile(rf"\b({_ANY_PLANET}) (?:also )?rules (?:the|your) (\d{{1,2}})(?:st|nd|rd|th)\b")
+_RULED: Final = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th) house\b[^.;]{{0,40}}?\bruled by ({_ANY_PLANET})\b")
+
+
+def contradicts_chart(sentence: str, chart: Chart) -> bool:
+    """True of a sentence that puts the planets it names in a sign none of them is in, or gives a house the wrong ruler."""
+    lagna = RASHIS.index(chart.lagna_rashi)
+    said = [(planet, int(house)) for planet, house in _RULES.findall(sentence)]
+    said += [(planet, int(house)) for house, planet in _RULED.findall(sentence)]
+    if any(1 <= house <= 12 and RASHI_LORDS[(lagna + house - 1) % 12] != planet for planet, house in said):
+        return True
+    held = {RASHIS.index(p.rashi) for p in chart.planets if _PLANET[p.name].search(sentence)}
+    return bool(held) and any(place.search(sentence) and sign not in held for sign, place in enumerate(_IN_SIGN))
+
+
+def names_the_wrong_planet(text: str, dasha: DashaState) -> bool:
+    """True when some other planet is named more often than one of the two the reading is about."""
+    count = {planet: len(name.findall(text)) for planet, name in _PLANET.items()}
+    lords = {dasha.mahadasha.lord, dasha.antardasha.lord}
+    return max(n for planet, n in count.items() if planet not in lords) > min(count[lord] for lord in lords)
 
 
 def _house_rulers(chart: Chart) -> str:
