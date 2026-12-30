@@ -153,7 +153,8 @@ def test_the_month_marks_the_festival_days_and_the_full_moon(client):
     assert {d["day"] for d in days if d["festival"]} == {d.day for n in range(31) if festivals.festivals_for_date(d := date(2026, 12, 1) + timedelta(days=n))}
     assert max(days, key=lambda d: -abs(d["angle"] - 180))["day"] in (23, 24)       # Purnima on 23 December 2026
     page = client.get("/panchang/2026-12-29").text
-    assert len(re.findall(r'href="/panchang/2026-12-\d\d" class="block min-h', page)) == 31
+    # A link, or a button once December 2026 is more than a year away (panchang_window.py).
+    assert len(re.findall(r'(?:href|formaction)="/panchang/2026-12-\d\d" class="block min-h', page)) == 31
     assert page.count('aria-current="date"') == 1
 
 
