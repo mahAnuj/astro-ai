@@ -371,6 +371,24 @@ def test_a_failed_label_removal_is_said_and_retried_on_the_next_run(capsys):
     assert fo.HOLD not in gh.issues[n]["labels"]
 
 
+def test_a_failed_removal_warning_is_one_line_whatever_the_error_says(capsys):
+    """#2380: a workflow command ends at the newline, and gh's stderr is untrusted text, so a
+    multi-line error must not spill a second line (or a forged `::error::`) into the log."""
+    gh, n = _old_issue(("2026-12-05T00:00:00Z", RED), labels=[fo.HOLD])
+
+    def failing(args):
+        if args[:3] == ["api", "-X", "DELETE"]:
+            raise RuntimeError("gh api: HTTP 502\nsecond line\n::error::x")
+        return gh(args)
+
+    fo.carry(failing, REPO, [], "t2", now_dt=NOW)
+    lines = capsys.readouterr().out.splitlines()
+    warnings = [ln for ln in lines if ln.startswith("::warning::")]
+    assert len(warnings) == 1
+    assert "HTTP 502" in warnings[0] and "second line" in warnings[0]
+    assert not [ln for ln in lines if ln is not warnings[0] and ("second line" in ln or "::error::" in ln)]
+
+
 def test_a_red_alarm_still_firing_keeps_its_hold():
     """#1351's shape: red, escalated, still firing. Its hold is the point of it."""
     gh, n = _old_issue(("2026-12-07T00:00:00Z", RED), labels=[fo.HOLD])
