@@ -352,6 +352,25 @@ def test_a_second_run_does_not_touch_the_label_again():
     assert len(deletes) == 1
 
 
+def test_a_failed_label_removal_is_said_and_retried_on_the_next_run(capsys):
+    """#2329: the DELETE failing once must neither be silent nor be forgotten."""
+    gh, n = _old_issue(("2026-12-05T00:00:00Z", RED), labels=[fo.HOLD])
+    fail = {"left": 1}
+
+    def flaky(args):
+        if args[:3] == ["api", "-X", "DELETE"] and fail["left"]:
+            fail["left"] -= 1
+            raise RuntimeError("gh api: HTTP 502")
+        return gh(args)
+
+    fo.carry(flaky, REPO, [], "t2", now_dt=NOW)            # clears, the removal fails
+    assert fo.HOLD in gh.issues[n]["labels"]
+    said = capsys.readouterr().out
+    assert "::warning::" in said and f"#{n}" in said and "HTTP 502" in said
+    fo.carry(flaky, REPO, [], "t3", now_dt=NOW)            # already cleared: the retry lands
+    assert fo.HOLD not in gh.issues[n]["labels"]
+
+
 def test_a_red_alarm_still_firing_keeps_its_hold():
     """#1351's shape: red, escalated, still firing. Its hold is the point of it."""
     gh, n = _old_issue(("2026-12-07T00:00:00Z", RED), labels=[fo.HOLD])
