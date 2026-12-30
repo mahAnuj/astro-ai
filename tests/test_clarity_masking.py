@@ -162,5 +162,5 @@ def test_privacy_page_says_the_request_log_holds_the_panchang_city(client):
     assert "pre-filled with your saved birth place" in ops[:1400]
     # and the source it is true of: still a GET form carrying `city`
     panchang = (BASE_HTML.parent / "panchang.html").read_text()
-    assert re.search(r'<form method="get" action="/panchang"', panchang)
+    assert re.search(r'<form method="get" action="\{\{ lang_prefix \}\}/panchang"', panchang)
     assert 'name="city"' in panchang

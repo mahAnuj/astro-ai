@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}{% if lang == 'hi' %}शुभ भाग्य — मुफ्त कुंडली, राशिफल, पंचांग, अंकशास्त्र{% else %}Shubh Bhagya — Free Kundli, Rashifal, Panchang, Numerology{% endif %}{% endblock %}
-{% block meta_description %}Free Vedic astrology — Janma Kundli, daily Rashifal for all 12 rashis, today's Panchang, Numerology, Muhurat, Kundli Matching and 3 free questions a day.{% endblock %}
+{% block meta_description %}{% if lang == 'hi' %}मुफ्त वैदिक ज्योतिष: जन्म कुंडली, सभी 12 राशियों का दैनिक राशिफल, आज का पंचांग, अंकशास्त्र, मुहूर्त, कुंडली मिलान और हर दिन 3 मुफ्त प्रश्न।{% else %}Free Vedic astrology — Janma Kundli, daily Rashifal for all 12 rashis, today's Panchang, Numerology, Muhurat, Kundli Matching and 3 free questions a day.{% endif %}{% endblock %}
 
 {% block content %}
 {% set active_page = "home" %}
@@ -172,7 +172,7 @@
             <a href="/today" class="flex-auto whitespace-nowrap inline-flex items-center justify-center min-h-[48px] px-3 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-[17px] font-semibold rounded">
               {% if lang == 'hi' %}आज का राशिफल{% else %}Today's Horoscope{% endif %} &rarr;
             </a>
-            <a href="/kundli" class="flex-auto whitespace-nowrap inline-flex items-center justify-center min-h-[48px] px-3 border border-bhagya-border text-bhagya-indigo hover:bg-bhagya-wash text-[17px] font-semibold rounded">
+            <a href="{{ url_in(lang, '/kundli') }}" class="flex-auto whitespace-nowrap inline-flex items-center justify-center min-h-[48px] px-3 border border-bhagya-border text-bhagya-indigo hover:bg-bhagya-wash text-[17px] font-semibold rounded">
               {% if lang == 'hi' %}कुंडली{% else %}Kundli{% endif %}
             </a>
           </div>
@@ -192,7 +192,7 @@
           <div class="flex items-center gap-1 group">
             <form method="post" action="/switch" class="flex-1 min-w-0">
               <input type="hidden" name="chart_id" value="{{ c.id }}">
-              <input type="hidden" name="next" value="/">
+              <input type="hidden" name="next" value="{{ url_in(lang, '/') }}">
               <button type="submit"
                       class="w-full min-h-[48px] text-left px-3 py-2 rounded hover:bg-bhagya-wash border border-transparent hover:border-bhagya-line flex items-center gap-2 text-[17px] min-w-0">
                 <span class="text-bhagya-border group-hover:text-bhagya-turmeric transition-colors flex-shrink-0">○</span>
@@ -729,7 +729,7 @@
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-bhagya-line border border-bhagya-line">
 
-      {{ feature_card("/kundli",
+      {{ feature_card(url_in(lang, "/kundli"),
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>',
         "कुंडली" if lang == 'hi' else "Kundli",
         "जन्म कुंडली" if lang == 'hi' else "Birth chart",
@@ -767,7 +767,7 @@
         "वार्षिक" if lang == 'hi' else "Yearly",
         ((_py.year ~ " में सभी 12 चंद्र राशियों के लिए शनि, गुरु, राहु और केतु। शनि और गुरु कब राशि बदलते हैं और राहु-केतु कहाँ हैं, यह भी। अपना अलग राशिफल पाने के लिए जन्म विवरण भरें।") if _py else "हर तिमाही का हाल, और वर्षफल (सूर्य के अपनी जन्म स्थिति पर लौटने के समय की वार्षिक कुंडली)। वही पाँच क्षेत्र, पूरे साल के लिए।") if lang == 'hi' else ("Saturn, Jupiter, Rahu and Ketu through " ~ _py.year ~ " for each of the 12 Moon signs, with the dates Saturn and Jupiter change sign and where Rahu and Ketu sit. Add your birth details for your own reading.") if _py else "Quarter-by-quarter narrative plus Varshaphala (your annual chart cast at solar return). Same five life areas, year-long horizon.") }}
 
-      {{ feature_card("/matching",
+      {{ feature_card(url_in(lang, "/matching"),
         '<svg aria-hidden="true" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 016.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/></svg>',
         "कुंडली मिलान" if lang == 'hi' else "Kundli Matching",
         "विवाह" if lang == 'hi' else "Marriage",

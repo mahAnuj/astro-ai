@@ -1049,6 +1049,8 @@
       ];
 
       function captionFor(path) {
+        // A Hindi address is the same tool: /hi/matching is /matching.
+        if (typeof path === 'string') path = path.replace(/^\/hi(?=\/)/, '');
         for (var i = 0; i < CAPTIONS.length; i++) {
           if (typeof path === 'string' && path.indexOf(CAPTIONS[i].prefix) === 0) {
             return CAPTIONS[i].caption;
@@ -1127,7 +1129,7 @@
             </svg>
           </summary>
           <ul class="space-y-2.5 text-base">
-            <li><a href="/"         class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}मुफ्त जन्म कुंडली{% else %}Free Janma Kundli{% endif %}</a></li>
+            <li><a href="{{ url_in(lang, '/') }}" class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}मुफ्त जन्म कुंडली{% else %}Free Janma Kundli{% endif %}</a></li>
             <li><a href="{{ hindi_url('/rashifal') if lang == 'hi' else '/rashifal' }}" class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}दैनिक राशिफल{% else %}Daily Rashifal{% endif %}</a></li>
             <li><a href="{{ chart_href(request, '/today') }}"    class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}आज का राशिफल{% else %}Today's Horoscope{% endif %}</a></li>
             <li><a href="{{ chart_href(request, '/monthly') }}"  class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}मासिक राशिफल{% else %}Monthly Horoscope{% endif %}</a></li>
@@ -1138,7 +1140,7 @@
             <li><a href="{{ chart_href(request, '/yearly') }}"   class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{{ t(lang, 'nav_yearly_link', year=current_year()) }}</a></li>
             {%- endif %}
             <li><a href="/dasha"    class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}विंशोत्तरी दशा{% else %}Vimshottari Dasha{% endif %}</a></li>
-            <li><a href="/matching" class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}कुंडली मिलान{% else %}Kundli Matching{% endif %}</a></li>
+            <li><a href="{{ url_in(lang, '/matching') }}" class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}कुंडली मिलान{% else %}Kundli Matching{% endif %}</a></li>
             <li class="pt-2 mt-2 border-t border-bhagya-gold/20"><a href="/learn/" class="text-bhagya-white/[.78] hover:text-bhagya-turmeric font-semibold">{% if lang == 'hi' %}ज्योतिष सीखें{% else %}Learning Hub{% endif %} &rarr;</a></li>
           </ul>
         </details>
@@ -1158,7 +1160,7 @@
             </svg>
           </summary>
           <ul class="space-y-2.5 text-base">
-            <li><a href="/panchang"        class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}आज का पंचांग{% else %}Panchang Today{% endif %}</a></li>
+            <li><a href="{{ url_in(lang, '/panchang') }}" class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}आज का पंचांग{% else %}Panchang Today{% endif %}</a></li>
             <li><a href="/muhurat"         class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}मुहूर्त खोजें{% else %}Muhurat Finder{% endif %}</a></li>
             <li><a href="/festivals"       class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}त्यौहार कैलेंडर{% else %}Festival Calendar{% endif %}</a></li>
             <li><a href="/manglik-check"   class="text-bhagya-white/[.78] hover:text-bhagya-turmeric">{% if lang == 'hi' %}मंगल दोष जाँच{% else %}Manglik Dosh Check{% endif %}</a></li>

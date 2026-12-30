@@ -21,7 +21,7 @@
 
 {% block content %}
 {% set active_page = "rashifal" %}
-{% set breadcrumbs = [(t(lang, 'nav_home'), '/'), (t(lang, 'nav_rashifal_link'), lang_prefix ~ '/rashifal'), (rashi_hi if lang == 'hi' else rashi_en, self_path)] %}
+{% set breadcrumbs = [(t(lang, 'nav_home'), lang_prefix or '/'), (t(lang, 'nav_rashifal_link'), lang_prefix ~ '/rashifal'), (rashi_hi if lang == 'hi' else rashi_en, self_path)] %}
 {% include "_breadcrumb_schema.html" %}
 {# Article schema for daily-fresh content — Google indexes this as news-like.
    Speakable spec added so Google Assistant / Alexa can read the reading
@@ -204,11 +204,11 @@
   <section>
     <h2 class="font-title text-[28px] leading-tight text-bhagya-ink mb-3">{{ t(lang, 'rashifal_deeper') }}</h2>
     <div class="grid sm:grid-cols-2 gap-3">
-      <a href="/kundli" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+      <a href="{{ url_in(lang, '/kundli') }}" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
         <div class="font-semibold text-bhagya-indigo text-lg">{{ t(lang, 'rashifal_kundli_cta') }}</div>
         <div class="text-base text-bhagya-muted mt-1">{{ t(lang, 'rashifal_kundli_desc') }}</div>
       </a>
-      <a href="/panchang" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+      <a href="{{ url_in(lang, '/panchang') }}" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
         <div class="font-semibold text-bhagya-indigo text-lg">{{ t(lang, 'rashifal_panchang_cta') }}</div>
         <div class="text-base text-bhagya-muted mt-1">{{ t(lang, 'rashifal_panchang_desc') }}</div>
       </a>

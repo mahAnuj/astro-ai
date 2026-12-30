@@ -151,7 +151,7 @@ def test_the_notice_is_in_hindi_on_a_hindi_page(client, saved_chart, monkeypatch
     assert "data-reading-unavailable" in r.text
     assert "आपका लिखित पठन अभी तैयार नहीं है" in r.text
     # The retry keeps the language the seeker asked for.
-    assert 'href="/kundli?lang=hi" data-reading-retry' in r.text
+    assert 'href="/hi/kundli" data-reading-retry' in r.text
     assert "Your written reading isn't ready" not in r.text
 
 

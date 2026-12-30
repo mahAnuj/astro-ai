@@ -5,7 +5,8 @@
 
 {% block content %}
 {% set active_page = "matching" %}
-{% set breadcrumbs = [(t(lang, 'nav_home') if lang == 'hi' else 'Home', '/'), (t(lang, 'matching_title') if lang == 'hi' else 'Kundli Matching', '/matching')] %}
+{% set lang_prefix = lang_prefix_for(lang, request.url.path) %}
+{% set breadcrumbs = [(t(lang, 'nav_home') if lang == 'hi' else 'Home', lang_prefix or '/'), (t(lang, 'matching_title') if lang == 'hi' else 'Kundli Matching', lang_prefix ~ '/matching')] %}
 {% include "_breadcrumb_schema.html" %}
 {% include "_nav.html" %}
 {% if lang == 'hi' %}
@@ -78,7 +79,7 @@
   </div>
   {% endmacro %}
 
-  <form method="post" action="/matching" id="matching-form" data-tool="matching"
+  <form method="post" action="{{ lang_prefix }}/matching" id="matching-form" data-tool="matching"
         class="bg-white border border-bhagya-line p-3 sm:p-8">
     {# UNION-VISUAL FORM (Issue #82) — two person-forms visually meet in
        the middle via distinct accent borders (astro-purple for groom,

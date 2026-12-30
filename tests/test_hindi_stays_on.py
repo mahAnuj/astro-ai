@@ -14,7 +14,8 @@ import pytest
 from astro_ai import session
 
 BIRTH = {"name": "", "birth_date": "1990-04-15", "birth_time": "07:30", "birth_place": "New Delhi"}
-HINDI = ["/hi/rashifal", "/hi/rashifal/aries", "/hi/rashifal/2027", "/hi/rashifal/2027/planets"]
+HINDI = ["/hi/rashifal", "/hi/rashifal/aries", "/hi/rashifal/2027", "/hi/rashifal/2027/planets",
+         "/hi", "/hi/kundli", "/hi/matching", "/hi/panchang"]
 NEXT = ["/", "/panchang", "/learn/", "/matching", "/rashifal/2027"]
 
 
@@ -73,7 +74,7 @@ def test_a_saved_chart_survives_the_first_hindi_page(reader):
     assert '<html lang="hi"' in page and "New Delhi" in page
 
 
-@pytest.mark.parametrize("path", ["/", "/rashifal", "/rashifal/2027", "/panchang", "/panchang?lang=hi", "/learn/"])
+@pytest.mark.parametrize("path", ["/", "/rashifal", "/rashifal/2027", "/panchang", "/muhurat?lang=hi", "/learn/"])
 def test_no_other_page_writes_a_language(reader, path):
     """English visitors see no change, and a shared ?lang=hi link stays about the one page it opens."""
     assert _cookies(reader.get(path)) == []
@@ -81,7 +82,7 @@ def test_no_other_page_writes_a_language(reader, path):
 
 
 @pytest.mark.parametrize("path,headers,status", [
-    ("/hi/rashifal/nonsense", {}, 404), ("/hi/rashifal/aries", {"HX-Rashifal-Fragment": "1"}, 200), ("/hi/panchang", {}, 301)])
+    ("/hi/rashifal/nonsense", {}, 404), ("/hi/rashifal/aries", {"HX-Rashifal-Fragment": "1"}, 200), ("/hi/muhurat", {}, 301)])
 def test_what_is_not_a_hindi_page_writes_nothing(reader, path, headers, status):
     r = reader.get(path, headers=headers, follow_redirects=False)
     assert r.status_code == status and _cookies(r) == []
@@ -89,7 +90,9 @@ def test_what_is_not_a_hindi_page_writes_nothing(reader, path, headers, status):
 
 def test_a_crawler_reads_each_address_in_its_own_language(reader):
     """Search engines keep no cookies: the same addresses, asked for in turn, each answer in their own language."""
-    for path, lang in (("/hi/rashifal", "hi"), ("/rashifal", "en"), ("/hi/rashifal/2027", "hi"), ("/rashifal/2027", "en"), ("/", "en")):
+    for path, lang in (("/hi/rashifal", "hi"), ("/rashifal", "en"), ("/hi/rashifal/2027", "hi"), ("/rashifal/2027", "en"), ("/", "en"),
+                       ("/hi", "hi"), ("/kundli", "en"), ("/hi/kundli", "hi"), ("/matching", "en"), ("/hi/matching", "hi"),
+                       ("/panchang", "en"), ("/hi/panchang", "hi")):
         reader.cookies.clear()
         html = reader.get(path).text
         assert re.search(r'<html[^>]*\blang="([^"]*)"', html).group(1) == lang, path
