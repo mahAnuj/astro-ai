@@ -47,18 +47,21 @@
         <p class="font-title leading-[1.15] mt-1"><span class="block text-[38px] sm:text-[54px]">{{ limb_name(tithi_now) }}</span> <span class="block text-[24px] sm:text-[30px] text-bhagya-turmeric">{% if lang == 'hi' %}{{ at(tithi_now.end) }} तक{% else %}until {{ at(tithi_now.end) }}{% endif %}</span></p>
         {% endif %}
         {% if answer_sentence %}<p class="text-[17px] sm:text-lg leading-relaxed text-bhagya-white mt-3 max-w-2xl" data-answer-sentence>{{ answer_sentence }}</p>{% endif %}
-        {# Prev / next day navigation — indexable so Google can crawl the
-           rolling window without needing every URL in sitemap. #}
+        {# Prev / next day navigation. A link while the day is within a year of today, so a crawler can walk those days. Further
+           out the same control is a button: a person goes on day by day to any year, and a crawler has no address to follow
+           (panchang_window.py). The month below does the same. The buttons share this empty form; each names its own page. #}
+        {% if not is_today %}<form id="pan-far-days" method="get" hx-boost="false"></form>{% endif %}
         <nav class="flex flex-wrap items-center gap-2 mt-4 no-print" aria-label="{% if lang == 'hi' %}दिन बदलें{% else %}Day navigation{% endif %}">
-          <a href="/panchang/{{ prev_day }}" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-white/[.4] hover:border-bhagya-turmeric text-base text-bhagya-white" rel="prev">
-            &larr;&nbsp;{% if lang == 'hi' %}पिछला दिन{% else %}Previous day{% endif %}
-          </a>
+          {% set _prev %}&larr;&nbsp;{% if lang == 'hi' %}पिछला दिन{% else %}Previous day{% endif %}{% endset %}
+          {% set _next %}{% if lang == 'hi' %}अगला दिन{% else %}Next day{% endif %}&nbsp;&rarr;{% endset %}
+          {% set _step = "inline-flex items-center min-h-[44px] px-3 border border-bhagya-white/[.4] hover:border-bhagya-turmeric text-base text-bhagya-white" %}
+          {% if prev_linked %}<a href="/panchang/{{ prev_day }}" class="{{ _step }}" rel="prev">{{ _prev }}</a>
+          {%- else %}<button type="submit" form="pan-far-days" formaction="/panchang/{{ prev_day }}" class="{{ _step }}">{{ _prev }}</button>{% endif %}
           {% if not is_today %}
           <a href="/panchang" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-turmeric text-base font-semibold text-bhagya-turmeric">{% if lang == 'hi' %}आज पर जाएँ{% else %}Jump to today{% endif %}</a>
           {% endif %}
-          <a href="/panchang/{{ next_day }}" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-white/[.4] hover:border-bhagya-turmeric text-base text-bhagya-white" rel="next">
-            {% if lang == 'hi' %}अगला दिन{% else %}Next day{% endif %}&nbsp;&rarr;
-          </a>
+          {% if next_linked %}<a href="/panchang/{{ next_day }}" class="{{ _step }}" rel="next">{{ _next }}</a>
+          {%- else %}<button type="submit" form="pan-far-days" formaction="/panchang/{{ next_day }}" class="{{ _step }}">{{ _next }}</button>{% endif %}
         </nav>
         {# City picker — inline mini-form. Defaults to Mumbai; users can pick
            any city on demand. If they have a saved Kundli chart, we prefill. #}
@@ -395,7 +398,7 @@
         <thead class="text-bhagya-muted"><tr>{% for d in month.weekdays %}<th class="font-normal pb-1">{{ d }}</th>{% endfor %}</tr></thead>
         <tbody>
         {% for week in month.weeks %}
-          <tr>{% for d in week %}<td class="p-0.5">{% if d %}<a href="/panchang/{{ d.iso }}" class="block min-h-[56px] pt-1 border-b-[4px] {% if d.iso == today_date %}bg-bhagya-indigo text-bhagya-white {% else %}bg-bhagya-wash text-bhagya-ink {% endif %}{% if d.festival %}border-bhagya-turmeric{% elif d.iso == today_date %}border-bhagya-indigo{% else %}border-bhagya-wash{% endif %}"{% if d.iso == today_date %} aria-current="date"{% endif %}{% if d.festival %} title="{% if lang == 'hi' %}त्यौहार का दिन{% else %}A festival day{% endif %}"{% endif %}><span class="block font-semibold leading-tight">{{ d.day }}</span><svg viewBox="0 0 24 24" class="w-6 h-6 mx-auto" aria-hidden="true"><circle cx="12" cy="12" r="10" class="fill-bhagya-gold"/><path d="{{ moon_dark(d.angle, 12, 12, 10) }}" class="fill-bhagya-ink"/></svg></a>{% endif %}</td>{% endfor %}</tr>
+          <tr>{% for d in week %}<td class="p-0.5">{% if d %}<{% if d.linked %}a href="/panchang/{{ d.iso }}"{% else %}button type="submit" form="pan-far-days" formaction="/panchang/{{ d.iso }}"{% endif %} class="block min-h-[56px] w-full pt-1 border-b-[4px] {% if d.iso == today_date %}bg-bhagya-indigo text-bhagya-white {% else %}bg-bhagya-wash text-bhagya-ink {% endif %}{% if d.festival %}border-bhagya-turmeric{% elif d.iso == today_date %}border-bhagya-indigo{% else %}border-bhagya-wash{% endif %}"{% if d.iso == today_date %} aria-current="date"{% endif %}{% if d.festival %} title="{% if lang == 'hi' %}त्यौहार का दिन{% else %}A festival day{% endif %}"{% endif %}><span class="block font-semibold leading-tight">{{ d.day }}</span><svg viewBox="0 0 24 24" class="w-6 h-6 mx-auto" aria-hidden="true"><circle cx="12" cy="12" r="10" class="fill-bhagya-gold"/><path d="{{ moon_dark(d.angle, 12, 12, 10) }}" class="fill-bhagya-ink"/></svg></{{ 'a' if d.linked else 'button' }}>{% endif %}</td>{% endfor %}</tr>
         {% endfor %}
         </tbody>
       </table>
