@@ -219,3 +219,36 @@ def test_a_short_dasha_reading_loses_the_model_s_remedies_too(client, saved_char
     saved_chart(birth_date="1990-01-05", birth_time="10:00")
     page = client.get("/dasha/deep-dive").text
     assert "Part 0" in page and "Give time to others" not in page and "Remedies for you" not in page
+
+
+def test_a_dasha_reading_is_told_which_period_comes_next(monkeypatch):
+    """The prompt says to name it. Unsaid, a Hindi reading gave Mars where the page's own list gives Mercury."""
+    from dataclasses import replace
+
+    from astro_ai import chart, llm
+    from astro_ai.routes import deps
+
+    sent: dict = {}
+    monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: sent.update(m=messages) or "## A")
+    natal = chart.compute_chart("1990-05-14", "18:45", "Delhi")
+    state = chart.compute_dasha_state(natal, NOW)
+    assert (state.mahadasha.lord, state.antardasha.lord) == ("Rahu", "Saturn")
+    for case, line in (
+        (state, f"- Next Antardasha (after current): Mercury ({state.antardasha.end} to "),
+        (replace(state, upcoming_antardashas=()), "- Next Antardasha (after current): Jupiter, the first of the Jupiter Mahadasha, "
+                                                 f"starting {state.mahadasha.end}"),
+    ):
+        llm.generate_dasha_deep_dive(natal, case, deps.DASHA_DEEP_DIVE_PROMPT_PATH, "hi")
+        assert line in sent["m"][1]["content"]
+
+
+@pytest.mark.parametrize("path,last", [("/monthly", "2027-01-29"), ("/yearly", "2027-12-30")])
+def test_an_outlook_is_told_which_days_it_covers(client, saved_chart, monkeypatch, pinned, path, last):
+    """A year read on 30 December 2026 was written as the year 2026."""
+    from astro_ai import llm
+
+    sent: dict = {}
+    saved_chart()
+    monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: sent.update(m=messages) or f"{BODY}\n\n## Work\n{BODY}")
+    client.get(path)
+    assert f"This reading covers 2026-12-30 to {last}:" in sent["m"][1]["content"]

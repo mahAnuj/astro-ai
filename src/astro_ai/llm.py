@@ -454,6 +454,7 @@ def generate_outlook_reading(
     model: str | None = None,
     lang: str = "en",
     route: str = "outlook",
+    window: tuple[_date, _date] | None = None,
 ) -> str:
     """Multi-week or multi-month outlook (used by /monthly and /yearly).
 
@@ -474,7 +475,7 @@ def generate_outlook_reading(
         {"role": "system", "content": _system_prompt(prompt_path, lang)},
         {
             "role": "user",
-            "content": _format_outlook_message(details, natal, transit, flags, gochar_impacts, events),
+            "content": _format_outlook_message(details, natal, transit, flags, gochar_impacts, events, window),
         },
     ], route=_outlook_route(route))
     return content.strip()
@@ -487,8 +488,15 @@ def _format_outlook_message(
     flags: VedicFlags,
     gochar_impacts: list[GocharImpact],
     events: list[TransitEvent],
+    window: tuple[_date, _date] | None = None,
 ) -> str:
-    """User-message block: seeker + natal + transits + flags + gochar + events."""
+    """User-message block: seeker + natal + transits + flags + gochar + events.
+
+    `window` is the first and last day the reading covers. Without it a year read on 30 December 2026 was written as the year 2026,
+    and closed by looking ahead to 2027 (seen live, 2026-12-30).
+    """
+    window_line = (f"This reading covers {window[0]} to {window[1]}: its year or month is that span, not the calendar one.\n"
+                   if window else "")
     name_line = f"Name: {details.name}" if details.name.strip() else "Name: (not provided)"
     gochar_lines = [
         "Gochar impacts (slow movers, sign + house + favourability). Favourability "
@@ -507,6 +515,7 @@ def _format_outlook_message(
         )
     return (
         f"{today_anchor()}\n"
+        f"{window_line}"
         f"{name_line}\n"
         f"Birth date: {details.birth_date}\n"
         f"Birth time: {details.birth_time} (local time)\n"
@@ -771,6 +780,21 @@ def _guard_ask_answer(answer: str, question: str, flags: VedicFlags | None) -> s
     return guarded if len(guarded) >= 100 else answer
 
 
+def _next_antardasha_line(dasha: DashaState) -> str:
+    """The period after the current Antardasha, which the prompt asks the model to name.
+
+    It was not in the message, so the model guessed: a Hindi reading gave Mars after Rahu-Saturn, where the page's own list gives
+    Mercury (seen live, 2026-12-30). After a Mahadasha's last Antardasha comes the next Mahadasha, which opens with its own lord.
+    """
+    if dasha.upcoming_antardashas:
+        p = dasha.upcoming_antardashas[0]
+        return f"- Next Antardasha (after current): {p.lord} ({p.start.isoformat()} to {p.end.isoformat()})\n"
+    if dasha.next_mahadasha:
+        p = dasha.next_mahadasha
+        return f"- Next Antardasha (after current): {p.lord}, the first of the {p.lord} Mahadasha, starting {p.start.isoformat()}\n"
+    return ""
+
+
 def generate_dasha_deep_dive(
     chart: Chart,
     dasha: DashaState,
@@ -790,6 +814,7 @@ def generate_dasha_deep_dive(
         f"\n"
         f"--- CURRENT DASHA STATE ---\n"
         f"{format_dasha_for_prompt(dasha)}\n"
+        f"{_next_antardasha_line(dasha)}"
     )
     content = providers.chat(messages=[
         {"role": "system", "content": _system_prompt(prompt_path, lang)},

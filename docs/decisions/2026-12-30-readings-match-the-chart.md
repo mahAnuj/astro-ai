@@ -39,10 +39,23 @@ The prompts of the daily and monthly reading already said "if flagged YES". So w
 
 ## Saved readings
 
-- Daily, monthly, yearly, dasha and kundli readings are not written again. They are corrected as they are shown, saved ones included.
-- Match and Ask readings are saved under the prompt's fingerprint, and those two prompts changed, so each is written again the next time
-  its owner opens it: one call each, on the free tier, and none in bulk.
+- Kundli readings are the only ones kept for good (`_cached`'s `durable_key`). They are not written again; they are corrected as they are
+  shown.
+- Daily, monthly, yearly, dasha, match and Ask readings are held in the server's own temporary store, which every deploy empties
+  (`cache.py`). So each is written again the next time its owner opens it, as after any deploy: one call each, on the free tier, and none in
+  bulk. Until the next deploy they are corrected as they are shown too.
 - `PROMPT_LOGIC_VERSION` is unchanged on purpose: it would have every kundli reading written again, about 7,800 tokens each.
+
+## Two more facts the model was left to guess
+
+Found the same day, reading the live site after the first change shipped. Both were gaps in what the model is sent, so both are fixed there,
+with no prompt changed:
+
+- **The next Antardasha.** The dasha prompt says to name it, and the message never gave it. A Hindi reading named Mars after Rahu-Saturn; the
+  list on the same page says Mercury. The message now gives its lord and dates (about 30 tokens). `/ask` is left as it is: its budget has no
+  room for the line, and its prompt does not ask for the next Antardasha.
+- **The span an outlook covers.** A year read on 30 December 2026 was written as the year 2026 and closed by looking ahead to 2027. The monthly
+  and yearly messages now give the first and last day (about 35 tokens).
 
 ## Rejected
 
