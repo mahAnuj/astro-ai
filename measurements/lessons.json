@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T18:28:14Z",
+ "generated_at": "2026-12-30T21:09:31Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -364,9 +364,16 @@
   ],
   "ops_findings": [
    {
+    "kind": "loop-broken",
+    "level": "red",
+    "title": "agent-work.yml is broken",
+    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
+    "where": "/admin/ops"
+   },
+   {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-work.yml, rashifal-generate.yml: last run failed",
+    "title": "rashifal-generate.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    },
@@ -380,8 +387,8 @@
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 4.89 -> 7.36",
-    "detail": "1613 loop comments in the last 7d against 763 the window before; busiest threads #2048 (41), #2389 (23), #2200 (17). 77 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: comments per PR 4.91 -> 7.37",
+    "detail": "1605 loop comments in the last 7d against 765 the window before; busiest threads #2048 (38), #2389 (23), #2200 (17). 78 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -899,9 +906,9 @@
   }
  ],
  "outcome_counts": {
-  "MISS": 16,
-  "MET": 25,
   "HIT": 2,
+  "MET": 25,
+  "MISS": 16,
   "PENDING": 13,
   "INCONCLUSIVE": 3,
   "PARTIAL": 6,
