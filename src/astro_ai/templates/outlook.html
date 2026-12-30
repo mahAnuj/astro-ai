@@ -106,7 +106,7 @@
   {% if reading_intro %}
   <article class="border-t border-bhagya-line pt-6">
     <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-3">{{ t(lang, reading_label_key) }}</h2>
-    <p class="leading-[1.75] text-bhagya-ink whitespace-pre-wrap text-[18px] max-w-4xl">{{ reading_intro }}</p>
+    <p class="leading-[1.75] text-bhagya-ink whitespace-pre-wrap text-[18px] max-w-4xl">{{ reading_intro | linkify_learn(lang) }}</p>
   </article>
   {% endif %}
 
@@ -114,7 +114,7 @@
   {% for title, body in reading_sections %}
   <article class="border-t border-bhagya-line pt-6">
     <h2 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">{{ title }}</h2>
-    <p class="leading-[1.75] text-bhagya-ink whitespace-pre-wrap text-[18px] max-w-4xl">{{ body }}</p>
+    <p class="leading-[1.75] text-bhagya-ink whitespace-pre-wrap text-[18px] max-w-4xl">{{ body | linkify_learn(lang) }}</p>
   </article>
   {% endfor %}
   {% endif %}
@@ -123,7 +123,7 @@
   {% if not reading_intro and not reading_sections %}
   <article class="border-t border-bhagya-line pt-6">
     <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-3">{{ t(lang, reading_label_key) }}</h2>
-    <p class="leading-[1.75] text-bhagya-ink whitespace-pre-wrap text-[18px] max-w-4xl">{{ reading }}</p>
+    <p class="leading-[1.75] text-bhagya-ink whitespace-pre-wrap text-[18px] max-w-4xl">{{ reading | linkify_learn(lang) }}</p>
   </article>
   {% endif %}
 
