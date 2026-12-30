@@ -1,0 +1,188 @@
+"""The pages: a written reading says about Sade Sati, remedies and names only what the chart and our sources say (2026-12-30).
+
+Each test drives the real route with the model stubbed to write exactly what it wrote live, and reads the page a person gets. The
+clock is pinned: which Moon signs are in Sade Sati changes with Saturn (next on 3 June 2027).
+"""
+from __future__ import annotations
+
+import html
+import re
+from datetime import datetime, timezone
+
+import pytest
+
+NOW = datetime(2026, 12, 30, 6, 0, tzinfo=timezone.utc)
+BODY = "The day looks steady and kind. " * 20
+SADE = re.compile(r"sade[\s-]?sati|साढ़े साती|7\.5-year", re.I)
+
+
+@pytest.fixture
+def births():
+    """{Saturn's house from the Moon on NOW: a birth date}. 4 is Kantaka Shani, the chart that was misread; 1 is in Sade Sati."""
+    from astro_ai import chart
+
+    found: dict[int, str] = {}
+    for day in range(1, 29):
+        date = f"1990-01-{day:02d}"
+        flags = chart.compute_vedic_flags(chart.compute_chart(date, "10:00", "Mumbai"), NOW)
+        found.setdefault(flags.saturn_house_from_natal_moon, date)
+    assert {1, 4} <= set(found)
+    return found
+
+
+@pytest.fixture
+def pinned(monkeypatch):
+    """The Sade Sati flags as they stand on NOW, in every module that reads them."""
+    from astro_ai import chart
+    from astro_ai.routes import ask, kundli, outlook, today
+
+    flags, details = chart.compute_vedic_flags, chart.compute_sade_sati_details
+    for module in (today, outlook, kundli, ask):
+        monkeypatch.setattr(module, "compute_vedic_flags", lambda c, when=None: flags(c, when or NOW), raising=False)
+    monkeypatch.setattr(outlook, "reading_today", NOW.date)
+    monkeypatch.setattr(kundli, "compute_sade_sati_details", lambda c, when=None: details(c, when or NOW))
+
+
+def _article(page: str) -> str:
+    """The written part of a page: everything set as reading text."""
+    parts = re.findall(r"<(?:p|div) class=\"[^\"]*whitespace-pre-wrap[^\"]*\">(.*?)</(?:p|div)>", page, re.S)
+    assert parts, "no written reading on the page"
+    return html.unescape("\n".join(parts))
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+@pytest.mark.parametrize("path", ["/today", "/monthly", "/yearly"])
+def test_a_chart_outside_sade_sati_is_never_told_of_it(client, saved_chart, stub_llm, births, pinned, path, lang):
+    stub_llm(f"{BODY}\n\n## Work\n{BODY}Sade Sati asks for patience now. साढ़े साती चल रही है।\n\n## Mind\n{BODY}\n\n"
+             "For depth on this 7.5-year cycle, see /learn/sade-sati/")
+    saved_chart(birth_date=births[4], birth_time="10:00")
+    text = _article(client.get(f"{path}?lang={lang}").text)
+    assert not SADE.search(text), SADE.search(text)
+    assert text.count("/learn/") == 1, "one closing link, chosen by the site"
+    assert ("/learn/gochar-2027-planetary-transits/" if path == "/yearly" else "/learn/vimshottari-dasha-explained/") in text
+
+
+@pytest.mark.parametrize("path", ["/today", "/monthly", "/yearly"])
+def test_a_chart_in_sade_sati_still_is(client, saved_chart, stub_llm, births, pinned, path):
+    stub_llm(f"{BODY}Sade Sati is in its peak phase.\n\n## Work\n{BODY}\n\n## Mind\n{BODY}")
+    saved_chart(birth_date=births[1], birth_time="10:00")
+    text = _article(client.get(path).text)
+    assert "Sade Sati is in its peak phase." in text and '/learn/sade-sati/' in text
+
+
+@pytest.mark.parametrize("house,shown", [(4, False), (1, True)])
+def test_a_saved_kundli_reading_is_corrected_when_it_is_shown(client, saved_chart, stub_llm, births, pinned, house, shown):
+    calls = stub_llm("".join(f"## Part {n}\n{BODY}\n\n" for n in range(6)) + f"## Life Stages\n{BODY}Sade Sati is on now.")
+    saved_chart(birth_date=births[house], birth_time="10:00")
+    client.get("/kundli")
+    page = client.get("/kundli").text  # the second view is the saved text
+    assert calls["n"] == 1
+    assert ("Sade Sati is on now." in page) is shown
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_the_dasha_remedies_come_from_our_sources(client, saved_chart, stub_llm, lang):
+    from astro_ai import chart
+    from astro_ai.dasha_remedies import REMEDIES
+
+    stub_llm(f"## Where you are\n{BODY}Sade Sati adds weight.\n\n## The road ahead\n{BODY}Chant the Shani Gayatri Mantra daily.\n\n"
+             "## Remedies for the Antardasha\n- Wear a blue sapphire\n- Fast on Saturday")
+    saved_chart(birth_date="1990-01-05", birth_time="10:00")
+    page = client.get(f"/dasha/deep-dive?lang={lang}").text
+    text = _article(page)
+    lord = chart.compute_dasha_state(chart.compute_chart("1990-01-05", "10:00", "Mumbai")).antardasha.lord
+    assert REMEDIES[lord].mantra in text and REMEDIES[lord].deed[lang == "hi"] in text
+    assert not SADE.search(text)
+    for invented in ("Gayatri", "sapphire", "Fast on Saturday"):
+        assert invented not in page
+    assert len(re.findall(r"<h2[^>]*>(?:Remedies for the Antardasha|अंतर्दशा के उपाय)</h2>", page)) == 1
+
+
+PAIR = {"g_birth_date": "1990-01-01", "g_birth_time": "10:00", "g_birth_place": "Mumbai",
+        "b_birth_date": "1990-01-10", "b_birth_time": "10:00", "b_birth_place": "Mumbai"}
+
+
+@pytest.fixture
+def match_message(client, monkeypatch):
+    """POST a match and return (what the model was sent, the page)."""
+    from astro_ai import llm
+
+    def go(reading: str, lang: str = "en", **form):
+        sent: dict = {}
+        monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: sent.update(m=messages) or reading)
+        r = client.post(f"/matching?lang={lang}", data={"g_name": "Meera", "b_name": "Kabir", **PAIR, **form})
+        assert r.status_code == 200
+        return "\n".join(m["content"] for m in sent["m"]), r.text
+    return go
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_a_match_reading_says_nothing_the_match_did_not_check(match_message, lang):
+    """1990-01-01 with 1990-01-10 is a 5/9 Bhakoot, which only our own convention scores 0."""
+    said = ("Both should watch for Sade Sati. साढ़े साती पर ध्यान दें। The classical tradition warns of friction here. "
+            "शास्त्रीय परंपरा में यह भकूट दोष है। Read our full Kundali Matching guide → /learn/kundali-matching-ashtakoot/")
+    sent, page = match_message(f"## Overall Compatibility\n{BODY}\n\n## Marriage Foundation\n{BODY}{said}", lang)
+    text = _article(page)
+    assert "The day looks steady and kind." in text
+    assert not SADE.search(text) and "classical" not in text and "शास्त्रीय" not in text
+    assert "/learn/kundali-matching-ashtakoot/" not in text, "this address is a 404"
+    assert "BHAKOOT HERE IS THIS SITE'S OWN RULE" in sent
+    assert "Meera" in sent and "Kabir" in sent and "Anuj" not in sent and "Priya" not in sent
+
+
+def test_a_classical_bhakoot_is_not_called_our_own_rule(match_message):
+    from astro_ai import chart
+    from astro_ai.matching import compute_guna_milan
+
+    groom = chart.compute_chart("1990-01-01", "10:00", "Mumbai")
+    bride = next(d for d in (f"1990-01-{n:02d}" for n in range(2, 29)) if (
+        g := compute_guna_milan(groom, chart.compute_chart(d, "10:00", "Mumbai")).bhakoot_dosha).present and not g.convention_only)
+    sent, page = match_message(f"## A\n{BODY}\n\n## B\n{BODY}The classical tradition sees Bhakoot Dosha here.", b_birth_date=bride)
+    assert "THIS SITE'S OWN RULE" not in sent and "The classical tradition sees Bhakoot Dosha here." in page
+
+
+def _ask(monkeypatch, question: str, answer: str, birth: str, dasha: bool = True):
+    from astro_ai import chart, llm
+    from astro_ai.routes import deps
+
+    sent: dict = {}
+    monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: sent.update(m=messages) or answer)
+    natal = chart.compute_chart(birth, "10:00", "Mumbai")
+    out = llm.generate_ask_answer(natal, chart.compute_dasha_state(natal) if dasha else None,
+                                  chart.compute_vedic_flags(natal, NOW), question, "general", deps.ASK_PROMPT_PATH)
+    return sent["m"][1]["content"], out
+
+
+def test_an_answer_brings_up_sade_sati_only_when_it_is_true_or_asked(monkeypatch, births):
+    answer = "This is a steady time for work. " * 6 + "Sade Sati makes it slower."
+    assert "Sade Sati" not in _ask(monkeypatch, "Will I get a new job?", answer, births[4])[1]
+    assert "Sade Sati" in _ask(monkeypatch, "Will I get a new job?", answer, births[1])[1]
+    for question in ("Am I in Sade Sati?", "क्या मेरी साढ़े साती चल रही है?", "Is Shani troubling me?"):
+        assert "Sade Sati" in _ask(monkeypatch, question, answer, births[4])[1], question
+
+
+def test_an_answer_that_would_be_left_too_short_is_left_whole(monkeypatch, births):
+    assert _ask(monkeypatch, "Will I move?", "Sade Sati is why.", births[4])[1] == "Sade Sati is why."
+
+
+def test_a_question_about_remedies_is_answered_from_our_sources(monkeypatch, births):
+    from astro_ai import chart
+    from astro_ai.dasha_remedies import REMEDIES
+
+    answer = "Give your time to others in this period. " * 5 + "Say Om Sham Shanaishcharaya Namah daily."
+    lord = chart.compute_dasha_state(chart.compute_chart(births[4], "10:00", "Mumbai")).antardasha.lord
+    for question in ("Which remedy will help me?", "मेरे लिए कौन सा उपाय ठीक है?", "mera upay kya hai"):
+        sent, out = _ask(monkeypatch, question, answer, births[4])
+        assert sent.count("--- REMEDY RULES ---") == 1 and REMEDIES[lord].deed[0] in sent
+        assert sent.index("--- REMEDY RULES ---") < sent.index("--- QUESTION ---")
+        assert "Namah" not in out and out.startswith("Give your time to others")
+    assert "--- REMEDY RULES ---" not in _ask(monkeypatch, "Will I get a new job?", answer, births[4])[0]
+    assert "--- REMEDY RULES ---" not in _ask(monkeypatch, "Which remedy?", answer, births[4], dasha=False)[0]
+
+
+def test_the_matching_page_gives_no_nadi_points_back_and_promises_no_links(client):
+    page = " ".join(html.unescape(re.sub(r"<[^>]+>", "", client.get("/matching").text)).split())
+    nadi = page[page.index("Nadi (8 points)"):][:420]
+    assert "nothing gives those points back" in nadi and "reduced, not removed" in nadi and "same rashi" not in nadi
+    assert "from the results page" not in page and "covers Mangal Dosh but not Sade Sati" in page
+    assert "Nadi cancellation" not in client.get("/matching").text

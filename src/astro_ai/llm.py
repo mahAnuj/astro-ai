@@ -62,7 +62,8 @@ from astro_ai.chart import (
     format_dashamsa_for_prompt,
     planet_dignities,
 )
-from . import knowledge_lookup
+from . import knowledge_lookup, reading_guard
+from .dasha_remedies import remedy_rules
 from .learn_registry import ARTICLES
 
 # Appended to the system prompt to switch the LLM's output language.
@@ -728,6 +729,7 @@ def generate_ask_answer(
         f"{('--- VEDIC FLAGS ---' + chr(10) + flags_block + chr(10) + chr(10)) if flags_block else ''}"
         f"{optional_blocks}"
         f"{transit_block}"
+        f"{_ask_remedy_block(question, dasha)}"
         f"--- QUESTION ---\n"
         f"Category hint: {category}\n"
         f"Question: {question.strip()}\n"
@@ -736,7 +738,37 @@ def generate_ask_answer(
         {"role": "system", "content": _system_prompt(prompt_path, lang, overlay_path)},
         {"role": "user", "content": user_message},
     ], route="ask")
-    return content.strip()
+    return _guard_ask_answer(content.strip(), question, flags)
+
+
+#: A question about remedies, in the scripts and spellings seekers use.
+_REMEDY_QUESTION = re.compile(
+    r"\bremed(?:y|ies)\b|\bmantras?\b|\bup(?:ay|aay|aya|ai|aye)\b|\btotk[ae]\b|\bp(?:u|oo)ja\b|\bgem(?:s|stones?)?\b|\bstones?\b"
+    r"|\bratna?\b|\bpariha?a?ram?\b|\bpacify\b|उपाय|उपाए|मंत्र|मन्त्र|पूजा|रत्न|टोटक|परिहार"
+    r"|பரிகார|పరిహార|ಪರಿಹಾರ|പരിഹാര|প্রতিকার|ઉપાય|ਉਪਾ", re.I)
+_SATURN_QUESTION = re.compile(r"\bsaturn\b|\bs(?:h)?ani\b|\bsat[iy]\b|शनि|साती|சனி|శని|ಶನಿ|ശനി|শনি|શનિ|ਸ਼ਨੀ", re.I)
+
+
+def _ask_remedy_block(question: str, dasha: DashaState | None) -> str:
+    """What the sources hold for the two planets whose period it is, only when the question asks about remedies."""
+    if dasha is None or not _REMEDY_QUESTION.search(question or ""):
+        return ""
+    block = remedy_rules([dasha.antardasha.lord, dasha.mahadasha.lord])
+    return f"{block}\n\n" if block else ""
+
+
+def _guard_ask_answer(answer: str, question: str, flags: VedicFlags | None) -> str:
+    """The answer without a Sade Sati the chart is not in, or the words of a mantra (reading_guard).
+
+    Somebody who asks about Saturn or Sade Sati needs the "no, you are not in it", so that answer is left whole. An answer that
+    would be left with too little to read is left whole as well: this route has no second try.
+    """
+    asked = _SATURN_QUESTION.search(question or "") or reading_guard.SADE_SATI.search(question or "")
+    guarded = answer
+    if flags is not None and not flags.sade_sati and not asked:
+        guarded = reading_guard.without_sade_sati(guarded, "ask")
+    guarded = reading_guard.without_mantra_words(guarded, "ask")
+    return guarded if len(guarded) >= 100 else answer
 
 
 def generate_dasha_deep_dive(
@@ -1573,6 +1605,14 @@ def generate_matching_narrative(
     return content.strip()
 
 
+#: Said to the model when the Bhakoot zero rests on Bhagya's own 5/9 convention. The koota's note says it too, but beside the
+#: words "the classical text", and a live Hindi reading (2026-12-27) called the rule classical all the same.
+_OWN_BHAKOOT_RULE = (
+    "BHAKOOT HERE IS THIS SITE'S OWN RULE: if you mention this concern, say it is Bhagya's own way of counting. "
+    "Never call it classical, traditional, ancient or scriptural.\n"
+)
+
+
 def _format_matching_message(
     groom_name: str,
     bride_name: str,
@@ -1602,6 +1642,7 @@ def _format_matching_message(
         f"{b_block}\n"
         f"--- KUNDALI MATCHING RESULT ---\n"
         + "\n".join(koota_lines) + "\n"
+        + (_OWN_BHAKOOT_RULE if guna.bhakoot_dosha.convention_only else "")  # type: ignore[attr-defined]
         + f"\nTotal: {guna.total_awarded}/{guna.total_max} ({guna.percent}%)\n"  # type: ignore[attr-defined]
         + f"Verdict: {guna.overall_verdict_label}\n"  # type: ignore[attr-defined]
         + f"Mangal Dosh compatibility: "

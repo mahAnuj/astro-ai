@@ -15,12 +15,15 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from astro_ai import cache
+from astro_ai import cache, reading_guard
 from astro_ai.chart import ChartError, compute_chart, compute_dasha_state
+from astro_ai.dasha_remedies import remedies_section
+from astro_ai.i18n import planet_name
 from astro_ai.llm import generate_dasha_deep_dive, parse_sectioned_reading
 from astro_ai.providers import AllProvidersExhausted
 from astro_ai.routes.deps import DASHA_DEEP_DIVE_PROMPT_PATH, _lang, templates
@@ -28,6 +31,9 @@ from astro_ai.routes.llm_support import _cached, _fire_error_alert, _llm_error_f
 from astro_ai.session import load_collection
 
 log = logging.getLogger(__name__)
+
+#: A remedies section the model wrote although it was told not to. Ours takes its place.
+_REMEDY_TITLE = re.compile(r"remed|उपाय", re.I)
 
 router = APIRouter()
 
@@ -74,8 +80,9 @@ async def dasha_deep_dive(request: Request) -> HTMLResponse:
 
     Goes deeper than the timeline at /dasha: looks at where the period
     lords actually sit in this seeker's chart, explains the interaction,
-    forecasts the next Antardasha, and lists remedies tied to the current
-    Antardasha lord. Cached by (chart fingerprint, antardasha id) so we
+    and forecasts the next Antardasha. The remedies for the current Antardasha
+    lord are added by code from our sources (`dasha_remedies`), never written
+    by the model. Cached by (chart fingerprint, antardasha id) so we
     only burn an LLM call once per active Antardasha — periods last weeks
     to months so this is heavily reused.
     """
@@ -132,7 +139,13 @@ async def dasha_deep_dive(request: Request) -> HTMLResponse:
             status_code=503 if isinstance(err, AllProvidersExhausted) else 502,
         )
 
-    sections = parse_sectioned_reading(text)
+    # The prompt carries no Sade Sati flag, so the reading may not speak of it; and its remedies are the section below, taken
+    # from knowledge/remedies.md, so the model's own prose may name no mantra or stone (reading_guard).
+    text = reading_guard.without_mantras_or_gems(reading_guard.without_sade_sati(text, "dasha"), "dasha")
+    sections = [(title, body) for title, body in parse_sectioned_reading(text) if not _REMEDY_TITLE.search(title)]
+    remedies = remedies_section(dasha.antardasha.lord, planet_name(dasha.antardasha.lord, lang), lang)
+    if sections and remedies:
+        sections.append(remedies)
     return templates.TemplateResponse(
         request,
         "dasha_deep_dive.html",

@@ -333,6 +333,7 @@ for _fn in (kundli_hi.chart_name, kundli_hi.chart_short, kundli_hi.in_house_hi, 
 # slug → title lookup for the linkify filter (renders anchors with the
 # article's proper title instead of the raw slug URL).
 from astro_ai.learn_registry import ARTICLES as _ARTICLES
+from astro_ai.reading_guard import drop_sentences
 _ARTICLE_TITLE_BY_SLUG: dict[str, str] = {
     a.slug: (a.seo_title.strip() or a.title.strip()) for a in _ARTICLES
 }
@@ -356,6 +357,10 @@ _ITALIC = re.compile(r"(?<![*\w])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![*\w])")
 _POINT = re.compile(r"^[ \t]*[-*][ \t]+(?=\S)", re.M)
 
 
+# Only well-formed slugs (lowercase letters, digits, hyphens).
+_LEARN_SLUG = re.compile(r"/learn/([a-z0-9][a-z0-9-]*[a-z0-9])/")
+
+
 def _linkify_learn(text: str, lang: str = "en") -> str:
     """Convert plain "/learn/<slug>/" occurrences in LLM output into <a href> tags.
 
@@ -365,8 +370,9 @@ def _linkify_learn(text: str, lang: str = "en") -> str:
     clickable anchors when the reading is rendered.
 
     Anchor label is the article's title (via slug lookup) — much nicer to read
-    than the raw URL. Unknown slugs fall back to the URL as label so nothing
-    silently disappears.
+    than the raw URL. A sentence that links an article we do not have is left out
+    and logged: until 2026-12-30 it was shown as a link, and every match reading
+    that carried one sent its reader to a 404.
 
     For a Hindi reader the sentence before the link and the link's label are in
     Hindi. The articles are in English, and the label says so.
@@ -376,18 +382,19 @@ def _linkify_learn(text: str, lang: str = "en") -> str:
     Jinja does not re-escape the anchor.
     """
     import html as _html
-    import re as _re
     from markupsafe import Markup
 
+    text, dead = drop_sentences(
+        text or "", lambda s: any(slug not in _ARTICLE_TITLE_BY_SLUG for slug in _LEARN_SLUG.findall(s)))
+    if dead:
+        logging.getLogger(__name__).warning("reading: %d sentence(s) linking an article that does not exist left out", dead)
     if lang == "hi":
-        text = _FOR_MORE.sub("विस्तार से पढ़ें: ", text or "")
-    escaped = _html.escape(text or "")
-    # Only match well-formed slugs (lowercase letters, digits, hyphens).
-    pattern = _re.compile(r"/learn/([a-z0-9][a-z0-9-]*[a-z0-9])/")
+        text = _FOR_MORE.sub("विस्तार से पढ़ें: ", text)
+    escaped = _html.escape(text)
 
     def _replace(match):
         slug = match.group(1)
-        title = "हमारा लेख (अंग्रेज़ी में)" if lang == "hi" else _ARTICLE_TITLE_BY_SLUG.get(slug, f"/learn/{slug}/")
+        title = "हमारा लेख (अंग्रेज़ी में)" if lang == "hi" else _ARTICLE_TITLE_BY_SLUG[slug]
         return (
             f'<a href="/learn/{slug}/" '
             # Built in Python, so Tailwind's scanner never sees it — these
@@ -400,7 +407,7 @@ def _linkify_learn(text: str, lang: str = "en") -> str:
         )
 
     marked = _ITALIC.sub(r"<em>\1</em>", _BOLD.sub(r"<strong>\1</strong>", _POINT.sub("• ", escaped)))
-    return Markup(pattern.sub(_replace, marked))
+    return Markup(_LEARN_SLUG.sub(_replace, marked))
 
 
 templates.env.filters["linkify_learn"] = _linkify_learn

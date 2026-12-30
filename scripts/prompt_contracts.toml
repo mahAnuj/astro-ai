@@ -280,6 +280,16 @@ id = "cross-link-only-from-the-listed-slugs"
 why = "A model told to link a guide will invent slugs unless told it may not."
 all = ['Use ONLY these exact article slugs', 'do not invent slugs', 'Only ONE link per answer']
 
+[[prompts."ask.txt".rules]]
+id = "remedies-only-from-the-supplied-block"
+why = "2026-12-30: with no source in the message, a model asked for a remedy invents one. llm._ask_remedy_block supplies it."
+all = ['offer only what a `--- REMEDY RULES ---` block in the message lists', 'Never give a mantra.s words']
+
+[[prompts."ask.txt".rules]]
+id = "sade-sati-only-when-flagged"
+why = "Same confusion with Kantaka Shani as in daily.txt and monthly.txt."
+all = ['SADE SATI: only if the flags say YES', 'Kantaka and Ashtama Shani are not Sade Sati']
+
 # --- reading prompts with a heading contract ----------------------------------
 
 [prompts."matching.txt"]
@@ -349,8 +359,20 @@ all = ['Total length across all five sections:\s*\d+\s*-\s*\d+\s*words']
 
 [[prompts."matching.txt".rules]]
 id = "cross-link-is-capped"
-why = "At most two /learn/ links per reading. Deliberately NOT anchored on a slug (one of them is stale, see the design note)."
+why = "At most two /learn/ links per reading. Not anchored on a slug: tests/test_reading_guard.py checks that every slug in every prompt is an article (one of these was a 404 until 2026-12-30)."
 all = ['Cap:\s*at most 2 links total']
+
+[[prompts."matching.txt".rules]]
+id = "no-sade-sati-in-a-match"
+why = "A match never computes Sade Sati, and this prompt used to invite the model to name it (seen live 2026-12-27)."
+all = ['this match does not check Sade Sati']
+forbid = ['is currently in Sade Sati']
+
+[[prompts."matching.txt".rules]]
+id = "only-the-names-given"
+why = "The example named two people, and a live reading of Sample and Priya called one of them by the other example name (2026-12-30)."
+all = ['only by the names on the GROOM: and BRIDE: lines', 'Never write any other name']
+forbid = ['Anuj', 'Priya']
 
 [prompts."monthly.txt"]
 include = ["plain-words-core"]
@@ -408,9 +430,15 @@ why = "Voice rule."
 all = ['No astrology disclaimers']
 
 [[prompts."monthly.txt".rules]]
-id = "footer-link-sits-on-its-own-line"
-why = "_linkify_learn turns a bare slug into an anchor; woven into prose it reads as a stray URL."
-all = ['CROSS-LINK RULE', 'Do NOT weave the link into any paragraph']
+id = "no-links-written-by-the-model"
+why = "2026-12-30: the model linked Sade Sati for a chart that is not in it. The closing link is chosen by code now (reading_guard.with_guide)."
+all = ['NO LINKS: do not write any link']
+forbid = ['/learn/']
+
+[[prompts."monthly.txt".rules]]
+id = "a-NO-means-no-sade-sati"
+why = "2026-12-30: a chart with Sade Sati NO and Kantaka Shani YES was read as being in Sade Sati."
+all = ['If it is flagged NO, never mention it', 'even when Kantaka Shani or Ashtama Shani is flagged YES']
 
 [[prompts."monthly.txt".rules]]
 id = "length-is-capped"
@@ -473,9 +501,15 @@ why = "Voice rule."
 all = ['No astrology disclaimers']
 
 [[prompts."yearly.txt".rules]]
-id = "footer-link-sits-on-its-own-line"
-why = "_linkify_learn turns a bare slug into an anchor; woven into prose it reads as a stray URL."
-all = ['CROSS-LINK RULE', 'Never weave the link into the narrative']
+id = "no-links-written-by-the-model"
+why = "2026-12-30: the model linked Sade Sati for a chart that is not in it. The closing link is chosen by code now (reading_guard.with_guide)."
+all = ['NO LINKS: do not write any link']
+forbid = ['/learn/']
+
+[[prompts."yearly.txt".rules]]
+id = "a-NO-means-no-sade-sati"
+why = "2026-12-30: a chart with Sade Sati NO and Kantaka Shani YES was read as being in Sade Sati."
+all = ['If it is flagged NO, never mention it', 'even when Kantaka Shani or Ashtama Shani is flagged YES']
 
 [[prompts."yearly.txt".rules]]
 id = "length-is-capped"
@@ -489,13 +523,12 @@ headings = [
   "The Antardasha flavour ([Antardasha lord])",
   "How these two interact for you",
   "The road ahead",
-  "Remedies for the Antardasha",
 ]
 
 [[prompts."dasha_deep_dive.txt".rules]]
-id = "exactly-six-sections-in-order"
+id = "exactly-five-sections-in-order"
 why = "The headings list checks the text; this checks the instruction that makes them mandatory."
-all = ['exactly these 6 sections, in this order']
+all = ['exactly these 5 sections, in this order']
 
 [[prompts."dasha_deep_dive.txt".rules]]
 id = "second-person-never-the-name"
@@ -513,9 +546,15 @@ why = "Product safety: difficulty is framed with a way through."
 all = ['not punishment', 'Always offer the way through']
 
 [[prompts."dasha_deep_dive.txt".rules]]
-id = "remedies-are-bulleted-and-bounded"
-why = "Three to five remedies, with the gemstone caveat the prompt itself states."
-all = ['3-5 specific, practical remedies', 'bulleted list', 'gemstone caution']
+id = "remedies-are-not-the-model-s-to-write"
+why = "INVERTED 2026-12-30: this rule required 3-5 remedies of a model that was given no source for any, and a live reading gave a mantra found nowhere in knowledge/. dasha_remedies.py writes the section from remedies.md."
+all = ['do NOT write a remedies section', 'do NOT give or name a mantra, shloka, stone, fast, ritual or donation']
+forbid = ['## Remedies', 'shloka-style line']
+
+[[prompts."dasha_deep_dive.txt".rules]]
+id = "sade-sati-is-not-in-the-message"
+why = "The dasha message carries no Sade Sati flag, so any mention would be a guess."
+all = ['Never mention it, or a seven-and-a-half-year period']
 
 [[prompts."dasha_deep_dive.txt".rules]]
 id = "cross-link-is-single"
@@ -588,9 +627,15 @@ why = "Voice rule."
 all = ['No astrology disclaimers']
 
 [[prompts."daily.txt".rules]]
-id = "footer-link-sits-on-its-own-line"
-why = "_linkify_learn turns a bare slug into an anchor."
-all = ['CROSS-LINK RULE', 'Do NOT put the link inside any of the four paragraphs']
+id = "no-links-written-by-the-model"
+why = "2026-12-30: the model linked Sade Sati for a chart that is not in it. The closing link is chosen by code now (reading_guard.with_guide)."
+all = ['NO LINKS: do not write any link']
+forbid = ['/learn/']
+
+[[prompts."daily.txt".rules]]
+id = "a-NO-means-no-sade-sati"
+why = "2026-12-30: a chart with Sade Sati NO and Kantaka Shani YES was read as being in Sade Sati."
+all = ['If it is flagged NO, never mention it', 'even when Kantaka Shani or Ashtama Shani is flagged YES']
 
 [prompts."rashifal_single.txt"]
 include = ["plain-words-core"]

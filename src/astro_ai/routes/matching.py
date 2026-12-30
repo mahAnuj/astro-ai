@@ -22,7 +22,7 @@ import time
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse
 
-from astro_ai import cache, events, match_view, notify
+from astro_ai import cache, events, match_view, notify, reading_guard
 from astro_ai import providers as llm_providers
 from astro_ai.identity import identity_key, short_key
 from astro_ai.chart import ChartError, compute_chart
@@ -174,6 +174,10 @@ async def matching_result(
                 call_fn=_generate,
             )
             was_cached = not llm_invoked[0]
+            # A match never checks Sade Sati, and its 5/9 Bhakoot zero is our own rule: no line may say otherwise (reading_guard).
+            narrative_text = reading_guard.without_sade_sati(narrative_text, "matching")
+            if guna.bhakoot_dosha.convention_only:
+                narrative_text = reading_guard.without_borrowed_authority(narrative_text, "matching")
             narrative_sections = parse_natal_reading(narrative_text)
             if lang == "hi":
                 # "Reading" is the parser's own title for a reading that came without headings.

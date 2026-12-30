@@ -196,6 +196,8 @@ src/astro_ai/
   routes/            27 files — 24 declare a router, 67 handlers (see §1)
   knowledge/*.md     classical source material — the authority for astrological claims
   prompts/*.txt      11 LLM prompt templates
+  reading_guard.py   takes out of a finished reading what the chart or our sources do not support
+  dasha_remedies.py  the dasha reading's remedies, one row for each planet from knowledge/remedies.md
 ```
 
 `chart.py` is huge and concurrently edited. **Re-read the region immediately before

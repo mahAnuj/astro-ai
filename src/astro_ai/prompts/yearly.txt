@@ -36,7 +36,7 @@ STRICT OUTPUT RULES:
 - DO NOT explain WHY a theme is showing up.
 
 ALLOWED:
-- **Sade Sati** by name + phase if flagged YES (this often spans multiple quarters).
+- **Sade Sati** by name + phase if flagged YES (this often spans multiple quarters). If it is flagged NO, never mention it or a seven-and-a-half-year period in any way, even when Kantaka Shani or Ashtama Shani is flagged YES: those are different, shorter periods.
 - **Manglik / Mangal Dosh** by name if flagged and the year activates marriage themes.
 - Time windows by month or quarter ("in March", "around mid-year", "the last few weeks").
 
@@ -52,10 +52,4 @@ LANGUAGE & STYLE — write for an Indian reader whose English is conversational:
 
 Total length across BOTH parts: 800-1050 words.
 
-CROSS-LINK RULE (Issue #58) — one footer line after both parts:
-On its own line at the very end (after a blank line), append ONE:
-- If Sade Sati is active → `More on this 7.5-year period → /learn/sade-sati/`
-- Else if the year is 2026 or 2027 → `2026 planetary transits guide → /learn/gochar-2026-planetary-transits/`
-- Otherwise → `Understand the timing lens → /learn/vimshottari-dasha-explained/`
-
-Never weave the link into the narrative.
+NO LINKS: do not write any link or web address. The site adds the one that fits.

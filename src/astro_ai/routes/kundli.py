@@ -29,7 +29,7 @@ from datetime import date
 from fastapi import APIRouter, Form, Request, Response
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
-from astro_ai import cache, email_sender, events, notify, probe, snapshots, storage, users
+from astro_ai import cache, email_sender, events, notify, probe, reading_guard, snapshots, storage, users
 from astro_ai.identity import identity_key, short_key
 from astro_ai.profiling import NATAL_SNAPSHOT_EVENT, coarse_profile
 from astro_ai import providers as llm_providers
@@ -326,6 +326,15 @@ def _natal_reading_unavailable(err: Exception, lang: str) -> dict:
             "message": t(lang, "natal_unavailable_msg_error"), "retry": True}
 
 
+def _natal_sections(text: str, in_sade_sati: bool) -> list[tuple[str, str]]:
+    """A natal reading as (title, body) pairs, without a Sade Sati the chart is not in (reading_guard).
+
+    Done on the way to the reader and not in the prompt: a natal reading is saved for good, so this corrects the ones already
+    written, and a change to natal.txt would have every one of them written again.
+    """
+    return parse_natal_reading(text if in_sade_sati else reading_guard.without_sade_sati(text, "natal"))
+
+
 async def _render_natal_for(request: Request, details: BirthDetails,
                             chart_id: str = "") -> HTMLResponse:
     """Shared natal-reading renderer used by both GET /natal and POST /reading."""
@@ -405,8 +414,8 @@ async def _render_natal_for(request: Request, details: BirthDetails,
     # fire the owner alert or the `form_kundli` event, and there is no text to
     # check or to save to the seeker's history.
     was_cached = not _generated["fired"] or reading_unavailable is not None
-    sections = parse_natal_reading(reading_text) if reading_text else []
     sade_sati = compute_sade_sati_details(chart)
+    sections = _natal_sections(reading_text, sade_sati.is_active) if reading_text else []
     # One DashaState for both template variables — the strip and the
     # active-pair detail line must agree, and passing the same object is how
     # that is guaranteed rather than hoped for.
@@ -618,8 +627,6 @@ async def email_kundli_reading(request: Request) -> JSONResponse:
         return JSONResponse({"ok": False, "error": "no_reading"}, status_code=404)
 
     lang = _lang(request)
-    sections = parse_natal_reading(kundli_reading.body)
-
     saved_chart = load_collection(request).active
     chart_ctx = None
     birth_details_ctx = None
@@ -635,6 +642,10 @@ async def email_kundli_reading(request: Request) -> JSONResponse:
             chart_ctx = compute_chart(details.birth_date, details.birth_time, details.birth_place)
         except Exception:  # noqa: BLE001 — chart is best-effort for the email header
             chart_ctx = None
+    # The saved reading may belong to another of their charts, and then we cannot say whether it is in Sade Sati.
+    known = chart_ctx is not None and kundli_reading.chart_id == saved_chart.id
+    sections = _natal_sections(
+        kundli_reading.body, compute_sade_sati_details(chart_ctx).is_active if known else True)
 
     ctx = {
         "lang": lang,
@@ -875,8 +886,8 @@ async def view_kundli_snapshot(request: Request, short_id: str) -> HTMLResponse:
             status_code=400,
         )
 
-    sections = parse_natal_reading(snap.reading_text)
     sade_sati = compute_sade_sati_details(chart)
+    sections = _natal_sections(snap.reading_text, sade_sati.is_active)
     # One DashaState for both template variables — the strip and the
     # active-pair detail line must agree, and passing the same object is how
     # that is guaranteed rather than hoped for.
