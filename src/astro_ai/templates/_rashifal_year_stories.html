@@ -44,7 +44,7 @@
 <p class="rashi-after text-base">
   <a href="#signs" class="text-bhagya-indigo underline underline-offset-2">{{ year_page.another }}</a> ·
   <a href="{{ year_page.daily }}/{{ slug }}" class="text-bhagya-indigo underline underline-offset-2">{{ year_page.today }}</a> ·
-  <a href="https://wa.me/?text={{ (year_page.h1 ~ ', ' ~ t(year_page.lang, 'rashi_name_' ~ slug) ~ ': ' ~ site_url ~ year_page.path ~ '#' ~ slug) | urlencode }}"
+  <a href="https://wa.me/?text={{ (year_page.h1 ~ ', ' ~ t(year_page.lang, 'rashi_name_' ~ slug) ~ ': ' ~ counted_share(site_url ~ year_page.path ~ '#' ~ slug)) | urlencode }}"
      target="_blank" rel="noopener" data-share-method="whatsapp" data-share-content="rashifal"
      class="text-emerald-800 underline underline-offset-2">{{ t(year_page.lang, 'rashifal_share_whatsapp') }}</a>
 </p>
