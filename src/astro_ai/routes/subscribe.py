@@ -52,7 +52,7 @@ from astro_ai.chart import (
 )
 from astro_ai.llm import generate_rashifal, parse_sectioned_reading
 from astro_ai.providers import AllProvidersExhausted
-from astro_ai.rashifal_derive import combined_keys, sections_by_rashi
+from astro_ai.rashifal_derive import combined_keys, sections_by_rashi, yesterdays_readings
 from astro_ai.routes.deps import (
     RASHIFAL_PROMPT_PATH,
     _pretty_date,
@@ -624,6 +624,7 @@ async def warm_rashifal(request: Request, lang: str = "en") -> JSONResponse:
                 panchang=compute_panchang(neutral_chart),
                 festival=festivals.festival_for_date(reading_today()),
                 pace_deadline=pace_deadline,
+                previous=lambda: yesterdays_readings(lang, today_iso),
             ),
         )
     except AllProvidersExhausted as err:
@@ -760,6 +761,7 @@ async def send_daily_rashifal(request: Request) -> JSONResponse:
                     festival=festivals.festival_for_date(reading_today()),
                     # Batch job (the 7 AM blast): see /admin/warm-rashifal.
                     pace_deadline=pace_deadline,
+                    previous=lambda lang=lang: yesterdays_readings(lang, today_iso),
                 ),
             )
             sections_by_lang[lang] = [

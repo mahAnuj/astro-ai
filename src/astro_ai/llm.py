@@ -26,7 +26,7 @@ from astro_ai import providers
 from astro_ai.ask_transit import ask_transit_moment, format_ask_transit
 
 _log = logging.getLogger(__name__)
-from astro_ai import rashifal_quality
+from astro_ai import rashifal_memory, rashifal_quality, rashifal_subject
 from astro_ai.chart import (
     area_ratings_for_rashi as chart_area_ratings,
     reader_groups_for_rashi as chart_reader_groups,
@@ -1004,9 +1004,12 @@ def _build_rashifal_day_signals(
         signals.append(
             f"Today's tithi: {panchang.tithi_paksha} Paksha, {panchang.tithi_name}. "
             + ("Raman lists this lunar day as unsuitable for starting auspicious work "
-               "(Muhurtha Ch. II; Panchanga Suddhi): favour finishing over starting."
+               "(Muhurtha Ch. II; Panchanga Suddhi). Mention it only if the reading is "
+               "already about beginning something important, such as a ceremony; most "
+               "readings should leave it out. It is not advice about ordinary work."
                if avoid else
-               "Raman gives this lunar day no caution. Give it no character of its own.")
+               "Raman gives this lunar day no caution. Give it no character of its own, and "
+               "do not advise finishing old work or putting off new work.")
         )
         # Named, never clocked — see format_day_windows_for_rashifal. This
         # replaces times the model used to invent outright: the prompt itself
@@ -1096,6 +1099,14 @@ _HOUSE_ORD = {1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th", 6: "6th",
               7: "7th", 8: "8th", 9: "9th", 10: "10th", 11: "11th", 12: "12th"}
 
 
+def _transit_day_iso(transit: "TransitSnapshot") -> str:
+    """The IST day a snapshot is for, "" if it carries no moment. Never raises."""
+    try:
+        return transit.moment.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    except Exception:  # noqa: BLE001 - a missing date only drops the day's rotation
+        return ""
+
+
 @functools.lru_cache(maxsize=8)
 def _previous_day_transit(moment: datetime, lagna_rashi: str) -> "TransitSnapshot | None":
     """The same snapshot one day earlier (same pinned clock time). None on any error.
@@ -1165,6 +1176,52 @@ def _day_change_block(rashi_index: int, transit: "TransitSnapshot") -> str:
             "lead from yesterday's.\n")
 
 
+def _day_tilt(favourable: int) -> str:
+    """Which of the four tones a count of favourable grahas gets. One definition,
+    so "the same as yesterday" and the tone sentence cannot disagree."""
+    if favourable >= 6:
+        return "good"
+    if favourable >= 4:
+        return "mixed, tilted favourable"
+    return "mixed, tilted difficult" if favourable >= 2 else "hard"
+
+
+def _same_verdict_block(rashi_index: int, transit: "TransitSnapshot") -> str:
+    """Which lines' evidence is what it was yesterday, as prompt text. "" if none.
+
+    With new advice in hand the readings still opened every line on yesterday's
+    verdict ("support is low", "a hard day"): in the first blind test those were
+    nearly all of what still repeated (2026-12-30: 4.5 messages a day in English,
+    3.8 in Hindi). An unchanged verdict is true and is not news, so the line goes
+    straight to what to do. The panel beside the reading still prints the counts.
+    """
+    try:
+        prev = _previous_day_transit(transit.moment, transit.natal_lagna_rashi)
+        if prev is None:
+            return ""
+
+        def counts(tr):
+            return {g["area"]: g["favourable"] for g in
+                    (chart_area_ratings(rashi_index, tr) or []) + chart_reader_groups(rashi_index, tr)}
+        now, old = counts(transit), counts(prev)
+        same = [k for k in now if now[k] == old.get(k)]
+        fav = [sum(e["verdict"] == "favourable" for e in gochara_for_rashi(rashi_index, tr))
+               for tr in (transit, prev)]
+    except Exception:  # noqa: BLE001 - a missing comparison must not fail the call
+        return ""
+    if not same:
+        return ""
+    names = ["In a relationship, Married, Single and looking to marry" if k == "Relationships"
+             else k for k in same]
+    tilt = ""
+    if _day_tilt(fav[0]) == _day_tilt(fav[1]):
+        tilt = (f"  The day was {_day_tilt(fav[0])} yesterday too: let that show in what you "
+                f"suggest, without announcing it again or contradicting it.\n")
+    return (f"- SAME EVIDENCE AS YESTERDAY for: {', '.join(names)}. The reader knows that verdict, "
+            f"so do not open these lines on it (\"support is low\", \"strength is good\"). Go "
+            f"straight to one thing to do that fits it.\n{tilt}")
+
+
 def _moon_result_line(entries: list[dict]) -> str:
     """The Moon's classical per-house result for today, as one prompt line.
 
@@ -1205,6 +1262,25 @@ def _moon_result_line(entries: list[dict]) -> str:
         f"illness, payment or gain, and where the SHAPE or the tone rules say "
         f"otherwise, they win.\n"
     )
+
+
+def _subject_line(entries: list[dict], today_iso: str) -> str:
+    """TODAY'S SUBJECT: the part of life the Moon is passing through. "" if unknown.
+
+    The sourcing and the choice that is ours are both in `rashifal_subject`. The
+    verdict lines above still say whether the day helps; this says what the
+    reading is ABOUT, which nothing did (owner, 2026-12-30).
+    """
+    moon = next((e for e in entries if e.get("planet") == "Moon"), None)
+    subject = rashifal_subject.subject_for((moon or {}).get("house"), today_iso)
+    if not subject:
+        return ""
+    return (
+        f"- TODAY'S SUBJECT: {subject} (the house the Moon is passing through: Rao §7.2, "
+        f"§25.3). Build the paragraphs around it, with one situation the reader can picture, "
+        f"offered as an \"if\", and one act that belongs to it. The verdicts above say whether "
+        f"it goes easily. Say what suits it, never what will happen or why it is the subject. "
+        f"Look at the SHAPE's other concerns through it.\n")
 
 
 def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
@@ -1260,6 +1336,17 @@ def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
     except Exception:  # noqa: BLE001 - a missing group must not fail the call
         groups = {}
 
+    # The IST day the reading is for: the snapshot is pinned to it.
+    today_iso = _transit_day_iso(transit)
+
+    def angle(labels):
+        said = []
+        for label in labels:
+            a = rashifal_subject.angle_for(label, rashi_index, today_iso)
+            if a:
+                said.append(f"{label} from {a[1]}" if len(labels) > 1 else a[1])
+        return f"; TODAY SPEAK OF {', '.join(said)}" if said else ""
+
     def evidence(g):
         sup = ", ".join(f"{k['planet']} ({_HOUSE_ORD[k['house']]})" for k in g["karakas"]
                         if k["verdict"] == "favourable") or "none"
@@ -1272,7 +1359,10 @@ def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
         ("Students", "Students"))]
     if all(g for _, g in rows):
         lines_block = ("- EVIDENCE FOR THE EIGHT LINES (each line must agree with its own):\n"
-                       + "".join(f"  {label}: {evidence(g)}\n" for label, g in rows))
+                       + "".join(f"  {label}: {evidence(g)}{angle(label.split(', '))}\n"
+                                 for label, g in rows)
+                       + "  Write each line about what it is told to speak of, in everyday terms: "
+                         "\"trade\" may be a bill, a price or a sale.\n")
     # The remedy is rendered as its own line, so the prose must not repeat it --
     # the day colour taught that lesson (#514): a duplicate in prose reads as
     # filler and, when invented, contradicts the computed field.
@@ -1315,7 +1405,9 @@ def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
         f"{lines_block}"
         f"{remedy_line}"
         f"{_day_change_block(rashi_index, transit)}"
+        f"{_same_verdict_block(rashi_index, transit)}"
         f"{_moon_result_line(entries)}"
+        f"{_subject_line(entries, today_iso)}"
         f"- {tone}\n"
         f"Do not name any planet in your prose — describe the qualities, as the "
         f"system prompt requires. This block tells you WHAT IS TRUE, not what to "
@@ -1324,7 +1416,7 @@ def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
 
 
 def _format_rashifal_message(anchor: dict, day_signals_block: str, transit_block: str,
-                             gochara_block: str, shape: str) -> str:
+                             gochara_block: str, shape: str, told: str = "") -> str:
     """The per-rashi USER message, exactly as `chat()` receives it.
 
     Extracted from `_generate_rashifal_single` so `verify_token_budget` can
@@ -1356,6 +1448,7 @@ def _format_rashifal_message(anchor: dict, day_signals_block: str, transit_block
         f"- Quality (Guna): {anchor['quality']}\n"
         f"\n"
         + (f"{gochara_block}\n\n" if gochara_block else "")
+        + (f"WHAT THIS SIGN'S READERS HAVE ALREADY READ:\n{told}\n" if told else "")
         + (
         f"THE SHAPE FOR TODAY (overrides the generic structure in the system "
         f"prompt — follow THIS):\n"
@@ -1377,6 +1470,7 @@ def _generate_rashifal_single(
     pace_deadline: float | None = None,
     shape: str = _RASHIFAL_SHAPES[0],
     gochara_block: str = "",
+    told: str = "",
 ) -> str:
     """Generate a single rashi's daily reading — one LLM call, ~200 tokens output.
 
@@ -1390,7 +1484,7 @@ def _generate_rashifal_single(
     runs in a ThreadPoolExecutor worker and context does not propagate into one.
     """
     user_message = _format_rashifal_message(
-        anchor, day_signals_block, transit_block, gochara_block, shape)
+        anchor, day_signals_block, transit_block, gochara_block, shape, told)
     content = providers.chat(messages=[
         {"role": "system", "content": _system_prompt(prompt_path, lang)},
         {"role": "user", "content": user_message},
@@ -1516,6 +1610,7 @@ def generate_rashifal(
     panchang: DailyPanchang | None = None,
     festival: dict | None = None,
     pace_deadline: float | None = None,
+    previous: Callable[[], dict[int, str]] | None = None,
 ) -> str:
     """Generate today's Rashifal — sectioned predictions for all 12 rashis.
 
@@ -1542,7 +1637,18 @@ def generate_rashifal(
     send-daily job passes the SAME one for both languages, which is what bounds
     its 24 calls. The welcome email is sent after the subscriber's response
     (#1163), where nobody waits on it either, and passes none.
+
+    `previous` returns yesterday's readings by rashi index, so this backup writer
+    is told by name what it said yesterday (about 40 tokens a call; the nightly
+    writer is shown seven days). A callable, so the read happens only when a
+    generation really runs, and one that fails costs the line and not the day.
     """
+    yesterday: dict[int, str] = {}
+    if previous is not None:
+        try:
+            yesterday = previous() or {}
+        except Exception:  # noqa: BLE001 - see docstring
+            _log.warning("rashifal: yesterday's readings unavailable", exc_info=True)
     day_signals = _build_rashifal_day_signals(transit, today_iso, lang, panchang, festival)
     day_signals_block = "\n".join(f"- {s}" for s in day_signals)
     transit_block = format_transit_for_prompt(transit)
@@ -1585,6 +1691,7 @@ def generate_rashifal(
                 _RASHIFAL_SHAPES[_rotation_index(today_iso, idx,
                                                  len(_RASHIFAL_SHAPES))],
                 _gochara_block(idx, transit),
+                rashifal_memory.told_block([yesterday.get(idx, "")], brief=True),
             ): idx
             for idx, anchor in enumerate(_RASHI_ANCHORS)
         }

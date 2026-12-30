@@ -36,7 +36,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from astro_ai import festivals, llm                      # noqa: E402
 from astro_ai.chart import (compute_chart, compute_panchang,              # noqa: E402
                             compute_transit_snapshot, rashifal_day_moment)
-from astro_ai.rashifal_derive import combined_keys                        # noqa: E402
+from astro_ai.rashifal_derive import combined_keys, load_history          # noqa: E402
+from astro_ai.rashifal_memory import told_block                           # noqa: E402
 from astro_ai.routes.deps import RASHIFAL_PROMPT_PATH                     # noqa: E402
 
 # The same neutral reference chart `send_daily_rashifal` uses. The rashifal is
@@ -57,7 +58,8 @@ def _ist_today() -> str:
     return datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
 
 
-def build(lang: str, today_iso: str, rashi: str = "all") -> tuple[str, str]:
+def build(lang: str, today_iso: str, rashi: str = "all",
+          history_dir: Path | None = None) -> tuple[str, str]:
     """(storage key, brief markdown) for one language, all twelve or one rashi.
 
     `rashi` is an English slug ("aries") or "all". A single-rashi brief exists
@@ -112,15 +114,20 @@ def build(lang: str, today_iso: str, rashi: str = "all") -> tuple[str, str]:
         parts += [f"**Regenerating ONE rashi ({wanted[0]['en']}).** The other eleven "
                   f"stay as published; your text is spliced into them and the whole "
                   f"day is re-validated. Write only this one.", ""]
+    history = load_history(history_dir, lang, today_iso)
+    print("rashifal_brief: earlier readings found for "
+          f"{sum(bool(d) for d in history)} of {len(history)} days", file=sys.stderr)
     for anchor in wanted:
+        idx = llm._RASHI_ANCHORS.index(anchor)
+        told = told_block([d.get(idx, "") for d in history])
         parts += [f"### {anchor['en']} / {anchor['sa']}", "", "```",
-                  user_message(anchor, day_signals_block, transit_block, transit, today_iso),
+                  user_message(anchor, day_signals_block, transit_block, transit, today_iso, told),
                   "```", ""]
     return storage_key, "\n".join(parts)
 
 
 def user_message(anchor: dict, day_signals_block: str, transit_block: str,
-                 transit, today_iso: str) -> str:
+                 transit, today_iso: str, told: str = "") -> str:
     """The per-rashi user message, built by the SAME function and with the SAME
     per-rashi arguments `llm.generate_rashifal` gives each of its twelve calls:
     `_format_rashifal_message` with this rashi's gochara block and today's
@@ -138,7 +145,8 @@ def user_message(anchor: dict, day_signals_block: str, transit_block: str,
     idx = llm._RASHI_ANCHORS.index(anchor)
     return llm._format_rashifal_message(
         anchor, day_signals_block, transit_block, llm._gochara_block(idx, transit),
-        llm._RASHIFAL_SHAPES[llm._rotation_index(today_iso, idx, len(llm._RASHIFAL_SHAPES))])
+        llm._RASHIFAL_SHAPES[llm._rotation_index(today_iso, idx, len(llm._RASHIFAL_SHAPES))],
+        told)
 
 
 def main() -> int:
@@ -149,9 +157,11 @@ def main() -> int:
                     help="English slug (aries, taurus, ...) or 'all'")
     ap.add_argument("--key-only", action="store_true",
                     help="print just the GCS storage key and exit")
+    ap.add_argument("--history", type=Path, default=None,
+                    help="folder of earlier days' readings, from fetch_rashifal_history.py")
     args = ap.parse_args()
     try:
-        key, brief = build(args.lang, args.date, args.rashi)
+        key, brief = build(args.lang, args.date, args.rashi, args.history)
     except Exception as exc:  # noqa: BLE001 — the caller must write nothing
         print(f"rashifal_brief: could not build the brief: {exc}", file=sys.stderr)
         return 2
