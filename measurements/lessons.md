@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-30T02:29:43Z)
+# Lessons — last 30 days (generated 2026-12-30T11:04:40Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,10 +10,11 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
+- **copy** — 2 QA FAIL(s): #2111, #2389
 - **grounding** — 4 QA FAIL(s): #2023, #2103, #2124, #2136
-- **i18n** — 10 QA FAIL(s): #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148, #2363
-- **performance** — 2 QA FAIL(s): #2023, #2109
-- **regression** — 15 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161, #2354, #2363
+- **i18n** — 12 QA FAIL(s): #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148, #2363, #2389, #2398
+- **performance** — 3 QA FAIL(s): #2023, #2109, #2398
+- **regression** — 17 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161, #2354, #2363, #2389, #2398
 - **security** — 2 QA FAIL(s): #2113, #2114
 - **tests** — 5 QA FAIL(s): #1836, #1838, #1977, #1979, #2201
 - **tokens** — 3 QA FAIL(s): #2103, #2108, #2206
@@ -27,15 +28,17 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 ## Our errors
 
-- QA FAIL verdicts: 33
+- QA FAIL verdicts: 35
 - reverted commits on main: 0
 - failed verify-production runs: 7
-- ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.96 -> 7.63
+- ops findings now: 3
+  - [amber] claude-quota: Claude weekly quota 99% used
+  - [amber] loop-starved: 3 of the last 4 build cycles built nothing
+  - [amber] outbox-noise: Loop comment noise rose: comments per PR 4.59 -> 7.32
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 3, MET 25, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 14
+counts: HIT 2, INCONCLUSIVE 3, MET 25, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 13
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -80,7 +83,6 @@ counts: HIT 2, INCONCLUSIVE 3, MET 25, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIA
 - #1469: PARTIAL — PARTIAL
 - #1506: MET — MET, with a coverage caveat
 - #1534: PARTIAL — PARTIAL
-- #1571: PENDING — pending — scoreable from 2027-02-28
 - #1600: MISS — MISS
 - #1606: MET — MET
 - #1634: PENDING — pending — scoreable from 2027-01-01
