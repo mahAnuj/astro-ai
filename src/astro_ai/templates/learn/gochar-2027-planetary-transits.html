@@ -1,5 +1,13 @@
-{# lastmod: 2026-12-26 #}
+{# lastmod: 2026-12-30 #}
 {% extends "learn_article_base.html" %}
+
+{# THE SKY TODAY, dated, before anything else: the page is opened for people who ask "where is Jupiter now". Worked out on every
+   Indian date (dated_answers.slow_planets), so it is never typed and never old. It stands above the title and outside the
+   article, whose own dates are pinned one by one to the ephemeris (tests/test_gochar_2027_claims.py). #}
+{% block hero_extra %}{% set sky = slow_planets() %}{% set _sign = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'] %}<p class="mb-3 text-[17px] leading-relaxed text-bhagya-ink" data-answer-sentence><strong>On <time datetime="{{ sky.date.isoformat() }}">{{ pretty_date(sky.date.isoformat()) }}</time></strong>
+{%- for p in sky.planets %}{% if loop.last %} and {% elif not loop.first %}, {% else %} {% endif %}{{ p.name }} is in {{ t('en', 'rashi_name_' ~ _sign[p.sign]) }}{% if p.retrograde %} (retrograde){% endif %}{% endfor %}.
+{%- if sky.next %} The next to change sign is {{ sky.next.name }}, which enters {{ t('en', 'rashi_name_' ~ _sign[sky.next.sign]) }} on {{ pretty_date(sky.next.date.isoformat()) }}.{% endif %}
+What that means for you is counted from your Moon sign. <a href="/kundli" class="font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">Find yours with a free kundli</a>, no signup.</p>{% endblock %}
 
 {% block article_body %}
 

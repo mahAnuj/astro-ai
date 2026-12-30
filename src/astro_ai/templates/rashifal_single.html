@@ -104,9 +104,20 @@
      was written from. #}
   <article class="grid lg:grid-cols-[minmax(0,1fr)_330px] gap-x-10 gap-y-7">
     <div class="min-w-0">
+    {# THE DAY IN ONE SENTENCE, dated: where the Moon is and what that counts for this sign, with the areas that have support. The
+       figures of the panel beside the reading, in words, so the first lines answer "what is today like for Aries". #}
+    {% if chandra_bala and moon_slug %}
+    <p class="mb-4 border-l-4 border-bhagya-turmeric pl-4 text-[17px] sm:text-lg leading-relaxed text-bhagya-ink" data-answer-sentence>{{ t(lang, 'rashifal_day_sentence', weekday=weekday, date=today_pretty,
+        moon=t(lang, 'rashi_name_' ~ moon_slug), rashi=(rashi_hi if lang == 'hi' else rashi_en), house=moon_house_ord, strength=t(lang, 'rashifal_day_strong') if chandra_bala[1] == 'strong' else t(lang, 'rashifal_day_weak')) }}
+      {%- if day_detail and day_detail.areas %} {% set _sup = day_detail.areas | selectattr('favourable') | list %}
+      {%- if _sup %}{% if lang == 'hi' %}आज साथ देने वाले क्षेत्र: {% else %}Supported today: {% endif %}{% for a in _sup %}{% if lang == 'hi' %}{{ {'Work':'कार्य','Money':'धन','Relationships':'संबंध','Health':'स्वास्थ्य'}[a.area] }}{% else %}{{ a.area }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if lang == 'hi' %}।{% else %}.{% endif %}{% endif %}{% endif %}</p>
+    {% endif %}
     <div class="speakable-body text-[19px] sm:text-xl text-bhagya-ink leading-relaxed whitespace-pre-line break-words">{{ reading_body }}</div>
     {# Straight after the reading and before the planet notes: the old text link sat under those notes. #}
     <div class="mt-5">{% with step = 'end' %}{% include "_rashifal_year_step.html" %}{% endwith %}</div>
+    {# After the 2027 step and never before it: how many readers take that step is being counted (2026-12-28). #}
+    <p class="mt-5 text-[17px] leading-relaxed text-bhagya-ink no-print">{{ t(lang, 'rashifal_own', rashi=(rashi_hi if lang == 'hi' else rashi_en)) }}
+      <a href="/kundli" class="font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">{{ t(lang, 'home_day_own_link') }}</a>{% if lang == 'hi' %}।{% else %}.{% endif %}</p>
     </div>
     <div class="min-w-0 border-t lg:border-t-0 lg:border-l border-bhagya-border pt-5 lg:pt-0 lg:pl-8 text-base leading-relaxed">
     <h2 class="font-title text-2xl text-bhagya-ink">{{ t(lang, 'rashifal_worked_out') }}</h2>

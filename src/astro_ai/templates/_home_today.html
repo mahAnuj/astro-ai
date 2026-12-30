@@ -6,6 +6,17 @@
 <section class="bg-bhagya-wash border-y border-bhagya-line" aria-labelledby="home-today-heading">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
     <h2 id="home-today-heading" class="font-title text-[28px] sm:text-4xl leading-tight text-bhagya-ink mb-5 sm:mb-7">{{ t(lang, 'home_today_heading', city=panchang_name(panchang_city or 'Mumbai', lang)) }}</h2>
+    {# THE DAY IN ONE SENTENCE, with its date and the times it changes: what a reader, or an assistant reading for one, came for.
+       The tithi is the one at sunrise, as on /panchang, and "then" names what follows it. #}
+    {% if home_day %}
+    {% macro at(moment) %}{{ moment.strftime('%H:%M') }}{% if moment.date() != home_day.date %} {% if lang == 'hi' %}({{ day_month(moment, lang) }}){% else %}on {{ day_month(moment, lang) }}{% endif %}{% endif %}{% endmacro %}
+    <p class="mb-5 text-[17px] sm:text-lg leading-relaxed text-bhagya-ink max-w-2xl" data-answer-sentence>{{ t(lang, 'home_day_sentence',
+        weekday=pretty_weekday(home_day.date, lang), date=pretty_date(home_day.date.isoformat(), lang), city=panchang_name(panchang_city or 'Mumbai', lang),
+        tithi=panchang_name(home_day.tithi.paksha, lang) ~ ' ' ~ panchang_name(home_day.tithi.name, lang), tithi_end=at(home_day.tithi.end) | trim,
+        next_tithi=panchang_name(home_day.tithi.next_paksha, lang) ~ ' ' ~ panchang_name(home_day.tithi.next_name, lang),
+        nakshatra=panchang_name(home_day.nakshatra.name, lang), nakshatra_end=at(home_day.nakshatra.end) | trim,
+        rahu_start=panchang_strip.rahu_kaal_start.strftime('%H:%M'), rahu_end=panchang_strip.rahu_kaal_end.strftime('%H:%M')) }}</p>
+    {% endif %}
     {% macro time_row(start, end, name, note, edge) %}
     <div class="bg-white border-l-4 {{ edge }} px-4 py-3">
       <dt class="text-base font-semibold text-bhagya-ink">{{ name }}</dt>
@@ -23,6 +34,8 @@
       <strong>{{ t(lang, 'strip_tithi') }}</strong> {{ panchang_name(panchang_strip.tithi_paksha, lang) }} {{ panchang_name(panchang_strip.tithi_name, lang) }}: {{ t(lang, 'home_today_tithi_note') }}
       {% if panchang_moon %}<br><strong>{{ t(lang, 'home_today_moon') }}</strong> {{ panchang_name(panchang_moon.nakshatra, lang) }}, {{ panchang_name(panchang_moon.rashi.split(' ')[0], lang) }}: {{ t(lang, 'home_today_moon_note') }}{% endif %}
     </p>
+    <p class="mt-5 text-[17px] leading-relaxed text-bhagya-ink max-w-2xl">{{ t(lang, 'home_day_own', city=panchang_name(panchang_city or 'Mumbai', lang)) }}
+      <a href="/kundli" data-cta="home-day-kundli" class="font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">{{ t(lang, 'home_day_own_link') }}</a>{% if lang == 'hi' %}।{% else %}.{% endif %}</p>
     <p class="mt-3"><a href="/panchang" class="inline-flex min-h-[44px] items-center text-[17px] font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">{{ t(lang, 'home_today_link') }}</a></p>
   </div>
 </section>

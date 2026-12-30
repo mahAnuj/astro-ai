@@ -46,7 +46,7 @@ from datetime import date
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
-from astro_ai import festival_registry, home_sky, trust_bar
+from astro_ai import dated_answers, festival_registry, home_sky, trust_bar
 from astro_ai.chart import compute_chart, reading_today
 from astro_ai.i18n import translate
 from astro_ai.routes.deps import (
@@ -163,6 +163,13 @@ def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
                "signs": home_sky.signs(sky_now)}
     except Exception as err:
         log.warning("home: tonight's sky skipped: %s", err)
+    # The day's tithi and nakshatra with the times they end, for the sentence that opens "Today in <city>" and the band under
+    # the header (dated_answers). About a hundred ephemeris calls, no storage. A failure costs the times, never the page.
+    home_day = None
+    try:
+        home_day = dated_answers.day_in_city(_panchang_strip)
+    except Exception as err:
+        log.warning("home: the day's end times skipped: %s", err)
     return _no_cdn_cache(templates.TemplateResponse(
         request,
         "index.html",
@@ -173,6 +180,7 @@ def index(request: Request, needs_chart: str | None = None) -> HTMLResponse:
             "coming_up": coming_up,
             "campaign_2027": campaign_2027,
             "sky": sky,
+            "home_day": home_day,
             "needs_chart_for": needs_chart,
             # Trust bar counts — templates ALSO check the *_min companions
             # so a pill only renders when count >= min. Simpler than passing
