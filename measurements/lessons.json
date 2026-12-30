@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T02:29:43Z",
+ "generated_at": "2026-12-30T11:04:40Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -300,6 +300,28 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/2378#issuecomment-8204733247",
     "summary": "QA: FAIL \u2014 verified at `4b74a997e3d285f1a6eeb4121bae07b2a653b275` DEFECT: src/astro_ai/templates/dasha_deep_dive.html:52 still sets the main reading body at text-[15px] (the PR changed only its colour on that line), so the PR's claim 'nothing is under 16px, reading text 17 or 18' and docs/decisions/",
     "themes": []
+   },
+   {
+    "number": 2389,
+    "at": "2026-12-30T05:52:41Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2389#issuecomment-8211575342",
+    "summary": "QA: FAIL  SHA examined: 71188f368d4bcfa815c64c5d0135a864819792cd. Provenance: independent (dispatched cold; I had no hand in the code).  ## Blocking defect (1)  **The Hindi Matching page still says a shared Nadi can be cancelled.** The PR set out to remove that claim from the Matching page. It fixed",
+    "themes": [
+     "i18n",
+     "copy",
+     "regression"
+    ]
+   },
+   {
+    "number": 2398,
+    "at": "2026-12-30T10:31:25Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2398#issuecomment-8217993209",
+    "summary": "QA: FAIL at f88ac91784cd71998d1e8c94833d970fc2adcbda  Verdict: FAIL. Two defects; the product behaviour itself is correct. SHA examined: f88ac91784cd71998d1e8c94833d970fc2adcbda (`git rev-parse HEAD` confirmed). Provenance: independent. No issue is named by the branch, so there are no issue acceptan",
+    "themes": [
+     "i18n",
+     "performance",
+     "regression"
+    ]
    }
   ],
   "reverts": [],
@@ -342,25 +364,40 @@
   ],
   "ops_findings": [
    {
+    "kind": "claude-quota",
+    "level": "amber",
+    "title": "Claude weekly quota 99% used",
+    "detail": "Every agent shares one Claude Max subscription. 0 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "where": "/admin/ops"
+   },
+   {
+    "kind": "loop-starved",
+    "level": "amber",
+    "title": "3 of the last 4 build cycles built nothing",
+    "detail": "Empty cycles started 2026-12-30T04:19, 2026-12-30T05:13, 2026-12-30T05:54. Usually the ranker has only one or two items it may hand over because the rest fail scripts/verify_issue_evidence.py, which the cycle may not fix for itself. Lever: agent-prioritise.yml with mode=evidence (chain_cycle.py dispatches it once 3+ open issues fail the gate, at most once per 6h); check its last run, then scripts/evidence_backlog.py for what is left.",
+    "where": "/admin/ops"
+   },
+   {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 3.96 -> 7.63",
-    "detail": "1612 loop comments in the last 7d against 693 the window before; busiest threads #2048 (46), #2113 (27), #2108 (17). 72 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: comments per PR 4.59 -> 7.32",
+    "detail": "1636 loop comments in the last 7d against 739 the window before; busiest threads #2048 (44), #2389 (23), #2200 (17). 75 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "regression": 15,
-  "i18n": 10,
+  "regression": 17,
+  "i18n": 12,
   "tests": 5,
   "grounding": 4,
+  "performance": 3,
   "tokens": 3,
-  "performance": 2,
   "security": 2,
-  "copy": 1
+  "copy": 2
  },
  "repeated_themes": [
+  "copy",
   "grounding",
   "i18n",
   "performance",
@@ -679,13 +716,6 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1534#issuecomment-7935147005"
   },
   {
-   "number": 1571,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2027-02-28",
-   "at": "2026-11-30T02:51:49Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1571#issuecomment-7267382167"
-  },
-  {
    "number": 1600,
    "verdict": "MISS",
    "headline": "MISS",
@@ -869,10 +899,10 @@
   }
  ],
  "outcome_counts": {
-  "MET": 25,
-  "PENDING": 14,
   "MISS": 16,
+  "MET": 25,
   "HIT": 2,
+  "PENDING": 13,
   "INCONCLUSIVE": 3,
   "PARTIAL": 6,
   "OTHER": 4,

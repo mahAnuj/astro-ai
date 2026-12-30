@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T02:21:51Z",
+  "generated_at": "2026-12-30T10:55:30Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 127,
+  "open": 131,
   "with_ask": 30,
   "by_area": {
-    "UNCLASSIFIED": 47,
+    "UNCLASSIFIED": 51,
     "INFRA": 11,
     "REDESIGN": 10,
     "SEO": 8,
@@ -31,8 +31,8 @@
     "BLOCKER": 1
   },
   "by_type": {
+    "bug": 36,
     "untyped": 35,
-    "bug": 32,
     "enhancement": 26,
     "chore": 21,
     "correctness": 8,
@@ -41,11 +41,99 @@
   "by_priority": {
     "unset": 70,
     "high": 24,
-    "low": 17,
-    "medium": 16
+    "low": 20,
+    "medium": 17
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 2405,
+      "title": "QA follow-up: minor items from PR #2403",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-30T10:45:44Z",
+      "updated": "2026-12-30T10:45:44Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2404,
+      "title": "QA follow-up: reading guard keeps 'a gem of Saturn' / 'a pearl of the Moon' remedy sentences (PR #2403)",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "medium",
+      "labels": [
+        "bug",
+        "priority:medium",
+        "qa"
+      ],
+      "created": "2026-12-30T10:45:36Z",
+      "updated": "2026-12-30T10:45:36Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2402,
+      "title": "QA follow-up: minor items from PR #2398",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-30T10:30:53Z",
+      "updated": "2026-12-30T10:31:00Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2392,
+      "title": "QA follow-up: minor items from PR #2389",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
+      ],
+      "created": "2026-12-30T07:10:49Z",
+      "updated": "2026-12-30T10:46:37Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2391,
+      "title": "QA follow-up: minor items from PR #2389",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-30T05:52:15Z",
+      "updated": "2026-12-30T05:52:15Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2381,
       "title": "QA follow-up: minor items from PR #2378",
@@ -60,23 +148,6 @@
       ],
       "created": "2026-12-30T00:27:01Z",
       "updated": "2026-12-30T00:27:01Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2380,
-      "title": "QA follow-up: minor items from PR #2379",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa"
-      ],
-      "created": "2026-12-30T00:17:28Z",
-      "updated": "2026-12-30T00:17:44Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -116,7 +187,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-12-28T16:48:04Z",
-      "updated": "2026-12-28T18:16:46Z",
+      "updated": "2026-12-30T08:07:48Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -642,7 +713,7 @@
         "growth"
       ],
       "created": "2026-12-01T09:15:22Z",
-      "updated": "2026-12-29T05:15:43Z",
+      "updated": "2026-12-30T08:07:46Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -816,7 +887,7 @@
         "chore"
       ],
       "created": "2026-11-21T16:27:59Z",
-      "updated": "2026-12-28T22:01:10Z",
+      "updated": "2026-12-30T06:52:20Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1387,7 +1458,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-11-01T06:22:14Z",
-      "updated": "2026-12-29T00:30:20Z",
+      "updated": "2026-12-30T08:07:47Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2190,9 +2261,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-30T02:21:51Z",
+    "generated_at": "2026-12-30T10:55:30Z",
     "window_days": 28,
-    "open_now": 127,
+    "open_now": 131,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2576,14 +2647,17 @@
       },
       {
         "date": "2026-12-30",
-        "opened": 2,
-        "closed": 0,
-        "net": 2,
-        "open_end": 127,
+        "opened": 9,
+        "closed": 3,
+        "net": 6,
+        "open_end": 131,
         "opened_by": {
-          "loop": 2
+          "loop": 9
         },
-        "closed_by": {}
+        "closed_by": {
+          "close-on-evidence": 2,
+          "main-red-report": 1
+        }
       }
     ],
     "merged_open": [],
@@ -3677,14 +3751,29 @@
         "number": 2370,
         "closed_at": "2026-12-29T21:24:00Z",
         "closer": "main-red-report"
+      },
+      {
+        "number": 2380,
+        "closed_at": "2026-12-30T04:19:48Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2387,
+        "closed_at": "2026-12-30T03:13:12Z",
+        "closer": "main-red-report"
+      },
+      {
+        "number": 2390,
+        "closed_at": "2026-12-30T07:19:48Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 3,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 135,
+          "merged": 140,
           "median_h": 0.8,
           "p90_h": 2.2,
           "max_h": 23.2,
@@ -3807,9 +3896,9 @@
           ]
         },
         "28d": {
-          "merged": 291,
+          "merged": 295,
           "median_h": 0.8,
-          "p90_h": 3.3,
+          "p90_h": 3.0,
           "max_h": 160.3,
           "slowest": [
             {
@@ -3826,27 +3915,6 @@
                 },
                 "qa_fails": 0,
                 "pushes": 1
-              }
-            },
-            {
-              "number": 1515,
-              "title": "Workflow halves of 12 QA follow-ups: rename-safe scope diff, no false main-red, safer merg",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-02T04:51:26Z",
-              "hours": 131.8,
-              "why": {
-                "reason": "130.4h waiting for a fix after QA failed (1 QA FAIL); 6 pushes",
-                "primary": "qa_fail",
-                "hours": {
-                  "no_gates": 0.5,
-                  "qa_fail": 130.4,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 0.3,
-                  "awaiting_merge": 0.0,
-                  "held": 0.4
-                },
-                "qa_fails": 1,
-                "pushes": 6
               }
             },
             {
@@ -3903,6 +3971,25 @@
                 "qa_fails": 3,
                 "pushes": 8
               }
+            },
+            {
+              "number": 1755,
+              "title": "Unstall the loop: rigorous non-growth fallback, chief checks its picks, ops findings escal",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-09T08:39:59Z",
+              "hours": 16.8,
+              "why": {
+                "reason": "15.1h QA passed, waiting for the merge",
+                "primary": "awaiting_merge",
+                "hours": {
+                  "no_gates": 0.6,
+                  "gates_running": 0.2,
+                  "awaiting_qa": 0.8,
+                  "awaiting_merge": 15.1
+                },
+                "qa_fails": 0,
+                "pushes": 3
+              }
             }
           ],
           "top_reasons": [
@@ -3911,12 +3998,8 @@
               "prs": 3
             },
             {
-              "reason": "waiting for a fix after QA failed",
-              "prs": 1
-            },
-            {
               "reason": "QA passed, waiting for the merge",
-              "prs": 1
+              "prs": 2
             }
           ]
         }
@@ -4086,22 +4169,22 @@
         },
         {
           "date": "2026-12-30",
-          "merged": 2,
-          "median_h": 1.7,
-          "max_h": 1.7
+          "merged": 11,
+          "median_h": 1.4,
+          "max_h": 3.6
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 226.9,
+          "age_h": 235.5,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "226.9h waiting for gates to start",
+            "reason": "235.5h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 226.9
+              "no_gates": 235.5
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4110,29 +4193,57 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 162.6,
+          "age_h": 171.2,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 146.6,
+          "age_h": 155.2,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 109.3,
+          "age_h": 117.9,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2384,
-          "title": "New look, step 8 of 8: the old look is taken out",
-          "age_h": 1.1,
+          "number": 2399,
+          "title": "Daily readings stop repeating their advice (hold until the Jan 1 trial passes)",
+          "age_h": 2.3,
           "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2398,
+          "title": "Home, rashifal and the 2027 transits article open with a dated sentence",
+          "age_h": 2.3,
+          "waiting_on": "a fix after QA failed",
+          "why": null
+        },
+        {
+          "number": 2400,
+          "title": "Home, Kundli, Matching and today's Panchang get Hindi addresses of their own",
+          "age_h": 1.5,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2401,
+          "title": "Personal readings ask the larger model first, and dasha readings are checked against the c",
+          "age_h": 1.2,
+          "waiting_on": "gates / QA",
+          "why": null
+        },
+        {
+          "number": 2403,
+          "title": "Readings keep a sentence after Dr., a gem idiom survives, and the matching page drops an u",
+          "age_h": 0.2,
+          "waiting_on": "merge",
           "why": null
         }
       ]
