@@ -759,9 +759,9 @@ async def send_daily_rashifal(request: Request) -> JSONResponse:
                     # blast: a type error here fails the whole 7 AM send.
                     # The email's festival callout renders all of them.
                     festival=festivals.festival_for_date(reading_today()),
+                    previous=lambda lang=lang: yesterdays_readings(lang, today_iso),
                     # Batch job (the 7 AM blast): see /admin/warm-rashifal.
                     pace_deadline=pace_deadline,
-                    previous=lambda lang=lang: yesterdays_readings(lang, today_iso),
                 ),
             )
             sections_by_lang[lang] = [
