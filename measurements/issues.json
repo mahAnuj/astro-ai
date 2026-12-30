@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T10:55:30Z",
+  "generated_at": "2026-12-30T14:53:45Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 131,
@@ -44,7 +44,7 @@
     "low": 20,
     "medium": 17
   },
-  "blocked": 6,
+  "blocked": 8,
   "rows": [
     {
       "number": 2405,
@@ -1211,11 +1211,12 @@
       "priority": "high",
       "labels": [
         "priority:high",
+        "needs-human-review",
         "chore"
       ],
       "created": "2026-11-13T03:30:48Z",
-      "updated": "2026-12-28T17:42:41Z",
-      "blocked": false,
+      "updated": "2026-12-30T14:53:33Z",
+      "blocked": true,
       "needs_evidence": false
     },
     {
@@ -1288,11 +1289,12 @@
       "priority": "high",
       "labels": [
         "priority:high",
+        "needs-human-review",
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2026-12-28T17:42:45Z",
-      "blocked": false,
+      "updated": "2026-12-30T14:53:37Z",
+      "blocked": true,
       "needs_evidence": false
     },
     {
@@ -2261,7 +2263,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-30T10:55:30Z",
+    "generated_at": "2026-12-30T14:53:45Z",
     "window_days": 28,
     "open_now": 131,
     "merged_open_hours": 24,
@@ -3768,14 +3770,14 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 3,
+    "timelines_read": 0,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 140,
+          "merged": 139,
           "median_h": 0.8,
-          "p90_h": 2.2,
+          "p90_h": 2.1,
           "max_h": 23.2,
           "slowest": [
             {
@@ -3856,30 +3858,31 @@
               }
             },
             {
-              "number": 2114,
-              "title": "Keep the job's keys out of reach of the agent steps",
+              "number": 2389,
+              "title": "Readings say only what the chart and our sources support",
               "author": "mahAnuj",
-              "merged_at": "2026-12-23T11:54:08Z",
-              "hours": 3.8,
+              "merged_at": "2026-12-30T07:12:50Z",
+              "hours": 3.6,
               "why": {
-                "reason": "2.9h held for chief (trust boundary); 0.7h waiting for a QA round",
-                "primary": "held",
+                "reason": "1.3h waiting for gates to start; 1.0h gates running; 9 pushes",
+                "primary": "no_gates",
                 "hours": {
-                  "no_gates": 0.1,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 0.7,
+                  "no_gates": 1.3,
+                  "gates_running": 1.0,
+                  "awaiting_qa": 0.9,
+                  "qa_fail": 0.0,
                   "awaiting_merge": 0.0,
-                  "held": 2.9
+                  "held": 0.4
                 },
                 "qa_fails": 2,
-                "pushes": 3
+                "pushes": 9
               }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 2
+              "prs": 3
             },
             {
               "reason": "QA passed, waiting for the merge",
@@ -3887,10 +3890,6 @@
             },
             {
               "reason": "gates red",
-              "prs": 1
-            },
-            {
-              "reason": "held for chief (trust boundary)",
               "prs": 1
             }
           ]
@@ -4169,8 +4168,8 @@
         },
         {
           "date": "2026-12-30",
-          "merged": 11,
-          "median_h": 1.4,
+          "merged": 12,
+          "median_h": 1.7,
           "max_h": 3.6
         }
       ],
@@ -4178,13 +4177,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 235.5,
+          "age_h": 239.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "235.5h waiting for gates to start",
+            "reason": "239.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 235.5
+              "no_gates": 239.4
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4193,57 +4192,57 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 171.2,
+          "age_h": 175.2,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 155.2,
+          "age_h": 159.2,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 117.9,
-          "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2399,
-          "title": "Daily readings stop repeating their advice (hold until the Jan 1 trial passes)",
-          "age_h": 2.3,
+          "age_h": 121.8,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2398,
           "title": "Home, rashifal and the 2027 transits article open with a dated sentence",
-          "age_h": 2.3,
+          "age_h": 6.3,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
-          "number": 2400,
-          "title": "Home, Kundli, Matching and today's Panchang get Hindi addresses of their own",
-          "age_h": 1.5,
+          "number": 2399,
+          "title": "Daily readings stop repeating their advice (hold until the Jan 1 trial passes)",
+          "age_h": 6.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2401,
           "title": "Personal readings ask the larger model first, and dasha readings are checked against the c",
-          "age_h": 1.2,
+          "age_h": 5.1,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2403,
           "title": "Readings keep a sentence after Dr., a gem idiom survives, and the matching page drops an u",
-          "age_h": 0.2,
+          "age_h": 4.2,
           "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2406,
+          "title": "The 2027 stories tell Rahu and Ketu as one pair and tie each stretch to another",
+          "age_h": 3.8,
+          "waiting_on": "gates / QA",
           "why": null
         }
       ]
