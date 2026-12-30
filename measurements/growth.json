@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-30T18:20:36Z",
+ "generated_at": "2026-12-30T20:59:58Z",
  "target": 0.6,
  "week": "2026-W53",
- "today_date": "2026-12-30",
+ "today_date": "2026-12-31",
  "today": {
   "growth": 0,
-  "other": 6,
-  "exempt": 2,
-  "share": 0.0
+  "other": 0,
+  "exempt": 0,
+  "share": null
  },
  "this_week": {
   "growth": 7,
@@ -23,13 +23,6 @@
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-17",
-   "growth": 3,
-   "other": 0,
-   "exempt": 0,
-   "share": 1.0
-  },
   {
    "date": "2026-12-18",
    "growth": 4,
@@ -120,6 +113,13 @@
    "other": 6,
    "exempt": 2,
    "share": 0.0
+  },
+  {
+   "date": "2026-12-31",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
   }
  ],
  "cycles": [
@@ -933,7 +933,6 @@
   "email_signups_28d": 1,
   "returning_share_28d": 11.5,
   "objective_top5": 0,
-  "growth_share_today": 0.0,
   "growth_share_week": 0.318,
   "growth_share_month": 0.44
  },
@@ -945,9 +944,9 @@
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-30",
-   "progress": 0.0,
-   "detail": "0 of 6 cycles on growth, target 60%, 2 exempt",
+   "period": "2026-12-31",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
