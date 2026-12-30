@@ -27,6 +27,7 @@ from astro_ai.ask_transit import ask_transit_moment, format_ask_transit
 
 _log = logging.getLogger(__name__)
 from astro_ai import rashifal_quality
+from astro_ai.dasha_facts import facts_for_prompt
 from astro_ai.chart import (
     area_ratings_for_rashi as chart_area_ratings,
     reader_groups_for_rashi as chart_reader_groups,
@@ -815,6 +816,7 @@ def generate_dasha_deep_dive(
         f"--- CURRENT DASHA STATE ---\n"
         f"{format_dasha_for_prompt(dasha)}\n"
         f"{_next_antardasha_line(dasha)}"
+        f"\n{facts_for_prompt(chart, dasha)}\n"
     )
     content = providers.chat(messages=[
         {"role": "system", "content": _system_prompt(prompt_path, lang)},

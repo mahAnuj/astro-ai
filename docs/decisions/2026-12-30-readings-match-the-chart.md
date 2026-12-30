@@ -46,9 +46,9 @@ The prompts of the daily and monthly reading already said "if flagged YES". So w
   bulk. Until the next deploy they are corrected as they are shown too.
 - `PROMPT_LOGIC_VERSION` is unchanged on purpose: it would have every kundli reading written again, about 7,800 tokens each.
 
-## Two more facts the model was left to guess
+## Three more facts the model was left to guess
 
-Found the same day, reading the live site after the first change shipped. Both were gaps in what the model is sent, so both are fixed there,
+Found the same day, reading the live site after the first change shipped. All were gaps in what the model is sent, so they are fixed there,
 with no prompt changed:
 
 - **The next Antardasha.** The dasha prompt says to name it, and the message never gave it. A Hindi reading named Mars after Rahu-Saturn; the
@@ -56,6 +56,10 @@ with no prompt changed:
   room for the line, and its prompt does not ask for the next Antardasha.
 - **The span an outlook covers.** A year read on 30 December 2026 was written as the year 2026 and closed by looking ahead to 2027. The monthly
   and yearly messages now give the first and last day (about 35 tokens).
+- **House rulers, dignity, aspects and friendship.** The dasha prompt asks for all four, and the message gave only positions. An English
+  reading for a Libra Lagna said that Saturn rules the 10th (it is Cancer, the Moon's) and that Rahu and Saturn are natural enemies
+  (`knowledge/grahas.md` §11.1 calls them friendly). `dasha_facts.py` now computes them. This is the largest addition, about 400 tokens on
+  a dasha call, which stays near 2,000 tokens in against the 8,000 a minute each model allows.
 
 ## Rejected
 
