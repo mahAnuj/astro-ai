@@ -35,7 +35,7 @@ _WORDING = "test_hindi_wording_no_luck_remedy_career_or_auspiciousness_stem"
 
 _CAVEAT = ("नीचे का हर आकलन शास्त्रीय तालिका द्वारा ग्रह के भाव का आकलन है, उस क्षेत्र के बारे में कथन नहीं।")
 _SUMMARY = '<summary class="cursor-pointer py-2 font-semibold text-bhagya-ink">छह जीवन क्षेत्र</summary>\n'
-_H3_ARIES = '<h3 class="font-marcellus text-xl text-bhagya-ink mt-4 mb-1">मेष राशि</h3>'
+_H3_ARIES = '<h3 class="font-title text-xl text-bhagya-ink mt-4 mb-1">मेष राशि</h3>'
 _H4 = '<h4 class="font-semibold text-bhagya-ink mt-4 mb-1">'
 _EMPTY_TAIL = "इसलिए इसके लिए बताने को कुछ नहीं है। यह पृष्ठ केवल इन्हीं चार ग्रहों को गिनता है।</p>"
 
@@ -146,12 +146,12 @@ MUTATIONS = [
     ("#1978 hi: Aries's h3 carries id=\"aries\", which the table row already owns (ids.count(slug) would be 2)",
      _H,
      _H3_ARIES,
-     '<h3 id="aries" class="font-marcellus text-xl text-bhagya-ink mt-4 mb-1">मेष राशि</h3>',
+     '<h3 id="aries" class="font-title text-xl text-bhagya-ink mt-4 mb-1">मेष राशि</h3>',
      _STRUCTURE),
     ("#1978 hi: a thirteenth <details> is added inside the article, where only the twelve folds may sit",
      _H,
-     '    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">आगे कहाँ</h2>',
+     '    <h2 class="font-title text-2xl text-bhagya-ink pt-4">आगे कहाँ</h2>',
      '    <details class="group"><summary>x</summary><p>x</p></details>\n'
-     '    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">आगे कहाँ</h2>',
+     '    <h2 class="font-title text-2xl text-bhagya-ink pt-4">आगे कहाँ</h2>',
      _STRUCTURE),
 ]

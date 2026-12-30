@@ -9,12 +9,12 @@
 <div class="text-left space-y-3 h-full flex flex-col">
   <div class="flex items-baseline justify-between border-b border-bhagya-line-2 pb-2">
     <div>
-      <div class="text-xs uppercase tracking-wider text-bhagya-sindoor font-semibold">{% if lang == 'hi' %}आज{% else %}Today{% endif %}</div>
-      <div class="font-marcellus text-base text-bhagya-ink leading-tight">{% if lang == 'hi' %}{{ t(lang, 'rashi_name_' ~ rashi_slug) }}{% else %}{{ rashi_en }} <span class="text-bhagya-muted-2 font-normal">/ {{ rashi_sa }}</span>{% endif %}</div>
+      <div class="text-base text-bhagya-indigo font-semibold">{% if lang == 'hi' %}आज{% else %}Today{% endif %}</div>
+      <div class="font-title text-base text-bhagya-ink leading-tight">{% if lang == 'hi' %}{{ t(lang, 'rashi_name_' ~ rashi_slug) }}{% else %}{{ rashi_en }} <span class="text-bhagya-muted-2 font-normal">/ {{ rashi_sa }}</span>{% endif %}</div>
     </div>
-    <div class="text-2xl text-bhagya-sindoor leading-none" aria-hidden="true">{{ glyph }}</div>
+    <div class="text-2xl text-bhagya-indigo leading-none" aria-hidden="true">{{ glyph }}</div>
   </div>
-  <div class="text-[13px] text-bhagya-ink-soft leading-relaxed space-y-2 whitespace-pre-line flex-1 min-h-0 overflow-y-auto pr-1">
+  <div class="text-base text-bhagya-ink-soft leading-relaxed space-y-2 whitespace-pre-line flex-1 min-h-0 overflow-y-auto pr-1">
 {{ reading_body }}
 {#- #523: the HTMX flip-card got chandra_bala but not the area counts, so the
    route computed day_detail and discarded it on this branch. Same numbers,
@@ -27,8 +27,8 @@
 {% if lang == 'hi' %}चंद्र बल{% else %}Chandra Bala{% endif %}: {% if lang == 'hi' %}{{ {'strong':'बलवान','weak':'कमज़ोर'}[chandra_bala[1]] }}{% else %}{{ chandra_bala[1] }}{% endif %}{% if panchang_strip and panchang_strip.day_color %} · {% if lang == 'hi' %}आज का रंग{% else %}Today's colour{% endif %}: {{ day_colour_name(panchang_strip.day_color, lang) }}{% endif %}
 {%- endif %}
   </div>
-  <div class="pt-2 border-t border-bhagya-line-2 flex items-center justify-between text-xs shrink-0">
-    <a href="{{ permalink }}" target="_blank" rel="noopener" class="text-bhagya-sindoor hover:underline font-semibold">{{ t(lang, 'rashifal_card_open') }} →</a>
+  <div class="pt-2 border-t border-bhagya-line-2 flex items-center justify-between text-base shrink-0">
+    <a href="{{ permalink }}" target="_blank" rel="noopener" class="text-bhagya-indigo hover:underline font-semibold">{{ t(lang, 'rashifal_card_open') }} →</a>
     <a href="https://wa.me/?text={{ t(lang, 'rashifal_single_share', rashi_en=rashi_en, rashi_hi=t(lang, 'rashi_name_' ~ rashi_slug), url=site_url ~ permalink) | urlencode }}"
        target="_blank" rel="noopener" data-share-method="whatsapp" data-share-content="rashifal" class="text-emerald-800 hover:underline">{% if lang == 'hi' %}साझा करें{% else %}Share{% endif %}</a>
   </div>

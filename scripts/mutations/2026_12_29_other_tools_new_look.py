@@ -15,4 +15,8 @@ MUTATIONS = [
      "font-size:36px", "font-size:12px", "test_an_email_is_large_enough_to_read"),
     ("other tools look: the long dasha reading goes back to 15px", _T + "dasha_deep_dive.html",
      'text-[18px] leading-[1.75]', 'text-[15px] leading-relaxed', "test_a_written_reading_is_set_in_reading_size"),
+    ("other tools look: the daily reading prints the model's marks", _T + "today.html",
+     "{{ body | linkify_learn(lang) }}", "{{ body }}", "test_a_reading_has_real_headings"),
+    ("other tools look: bold marks stand in a reading as typed", "src/astro_ai/routes/deps.py",
+     '_BOLD.sub(r"<strong>\\1</strong>", _POINT.sub("• ", escaped))', '_POINT.sub("• ", escaped)', "test_a_reading_shows_no_marks_of_the_model"),
 ]

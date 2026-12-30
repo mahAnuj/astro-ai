@@ -12,16 +12,16 @@
 <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
   <header>
-    <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-2">Activity &mdash; last {{ days }} day(s)</h1>
+    <h1 class="font-title text-3xl sm:text-4xl text-bhagya-ink mb-2">Activity &mdash; last {{ days }} day(s)</h1>
     <p class="text-sm text-bhagya-muted">
       Window:
-      <a href="/admin/activity?days=1&amp;limit={{ limit }}" class="text-bhagya-sindoor hover:underline">1d</a> &middot;
-      <a href="/admin/activity?days=7&amp;limit={{ limit }}" class="text-bhagya-sindoor hover:underline">7d</a> &middot;
-      <a href="/admin/activity?days=30&amp;limit={{ limit }}" class="text-bhagya-sindoor hover:underline">30d</a>
+      <a href="/admin/activity?days=1&amp;limit={{ limit }}" class="text-bhagya-indigo hover:underline">1d</a> &middot;
+      <a href="/admin/activity?days=7&amp;limit={{ limit }}" class="text-bhagya-indigo hover:underline">7d</a> &middot;
+      <a href="/admin/activity?days=30&amp;limit={{ limit }}" class="text-bhagya-indigo hover:underline">30d</a>
       &nbsp;&middot;&nbsp; Limit:
-      <a href="/admin/activity?days={{ days }}&amp;limit=100" class="text-bhagya-sindoor hover:underline">100</a> &middot;
-      <a href="/admin/activity?days={{ days }}&amp;limit=200" class="text-bhagya-sindoor hover:underline">200</a> &middot;
-      <a href="/admin/activity?days={{ days }}&amp;limit=500" class="text-bhagya-sindoor hover:underline">500</a>
+      <a href="/admin/activity?days={{ days }}&amp;limit=100" class="text-bhagya-indigo hover:underline">100</a> &middot;
+      <a href="/admin/activity?days={{ days }}&amp;limit=200" class="text-bhagya-indigo hover:underline">200</a> &middot;
+      <a href="/admin/activity?days={{ days }}&amp;limit=500" class="text-bhagya-indigo hover:underline">500</a>
     </p>
   </header>
 
@@ -29,25 +29,25 @@
   <section class="grid grid-cols-2 sm:grid-cols-4 gap-4">
     <div class="bg-white border border-bhagya-line p-4">
       <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Kundli forms</div>
-      <div class="font-marcellus text-2xl text-bhagya-sindoor tabular-nums">{{ totals.get('form_kundli', 0) }}</div>
+      <div class="font-title text-2xl text-bhagya-indigo tabular-nums">{{ totals.get('form_kundli', 0) }}</div>
     </div>
     <div class="bg-white border border-bhagya-line p-4">
       <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Matching forms</div>
-      <div class="font-marcellus text-2xl text-bhagya-sindoor tabular-nums">{{ totals.get('form_matching', 0) }}</div>
+      <div class="font-title text-2xl text-bhagya-indigo tabular-nums">{{ totals.get('form_matching', 0) }}</div>
     </div>
     <div class="bg-white border border-bhagya-line p-4">
       <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Ask questions</div>
-      <div class="font-marcellus text-2xl text-bhagya-sindoor tabular-nums">{{ totals.get('form_ask', 0) }}</div>
+      <div class="font-title text-2xl text-bhagya-indigo tabular-nums">{{ totals.get('form_ask', 0) }}</div>
     </div>
     <div class="bg-white border border-bhagya-line p-4">
       <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-muted mb-1">Errors</div>
-      <div class="font-marcellus text-2xl {% if totals.get('error', 0) %}text-bhagya-sindoor{% else %}text-emerald-800{% endif %} tabular-nums">{{ totals.get('error', 0) }}</div>
+      <div class="font-title text-2xl {% if totals.get('error', 0) %}text-bhagya-indigo{% else %}text-emerald-800{% endif %} tabular-nums">{{ totals.get('error', 0) }}</div>
     </div>
   </section>
 
   <!-- KUNDLIS -->
   <section class="bg-white border border-bhagya-line p-5 sm:p-6">
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-4">Kundli submissions ({{ kundlis | length }})</h2>
+    <h2 class="font-title text-xl text-bhagya-ink mb-4">Kundli submissions ({{ kundlis | length }})</h2>
     {% if not kundlis %}
     <p class="text-sm text-bhagya-muted italic">No Kundli forms in this window.</p>
     {% else %}
@@ -95,7 +95,7 @@
 
   <!-- ASKS -->
   <section class="bg-white border border-bhagya-line p-5 sm:p-6">
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-4">Ask questions ({{ asks | length }})</h2>
+    <h2 class="font-title text-xl text-bhagya-ink mb-4">Ask questions ({{ asks | length }})</h2>
     {% if not asks %}
     <p class="text-sm text-bhagya-muted italic">No Ask questions in this window.</p>
     {% else %}
@@ -107,16 +107,16 @@
           <span class="uppercase">{{ e.data.category or 'general' }}</span>
           <span class="uppercase">{{ e.data.lang }}</span>
           {% if e.data.context and e.data.context != 'chart' %}
-          <span class="uppercase text-bhagya-sindoor font-semibold">ctx={{ e.data.context }}</span>
+          <span class="uppercase text-bhagya-indigo font-semibold">ctx={{ e.data.context }}</span>
           {% endif %}
           {% if e.data.cache_hit %}
           <span class="uppercase text-bhagya-muted-2" title="Answer was served from cache; not a fresh LLM call">cache</span>
           {% endif %}
-          {% if e.email %}<span class="text-bhagya-sindoor">{{ e.email }}</span>{% endif %}
+          {% if e.email %}<span class="text-bhagya-indigo">{{ e.email }}</span>{% endif %}
           {% if e.data.model %}<span class="font-mono text-bhagya-muted">{{ e.data.model | truncate(24, True) }}</span>{% endif %}
         </div>
         <p class="text-sm text-bhagya-ink mt-0.5">
-          <span class="text-bhagya-sindoor font-semibold">Q:</span>
+          <span class="text-bhagya-indigo font-semibold">Q:</span>
           {{ e.data.question | truncate(400, True) }}
         </p>
         {# Answer collapsible — click summary to expand full text. Only
@@ -125,7 +125,7 @@
            4000 chars server-side so this can be shown inline safely. #}
         {% if e.data.answer %}
         <details class="mt-1 text-sm">
-          <summary class="cursor-pointer text-bhagya-sindoor hover:text-bhagya-ink text-xs font-semibold uppercase tracking-wider">
+          <summary class="cursor-pointer text-bhagya-indigo hover:text-bhagya-ink text-xs font-semibold uppercase tracking-wider">
             A: show answer ({{ e.data.answer | length }} chars)
           </summary>
           <div class="mt-1 pl-3 border-l-2 border-bhagya-line text-bhagya-ink whitespace-pre-wrap leading-relaxed">{{ e.data.answer }}</div>
@@ -139,7 +139,7 @@
 
   <!-- MATCHES -->
   <section class="bg-white border border-bhagya-line p-5 sm:p-6">
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-4">Kundli matching ({{ matches | length }})</h2>
+    <h2 class="font-title text-xl text-bhagya-ink mb-4">Kundli matching ({{ matches | length }})</h2>
     {% if not matches %}
     <p class="text-sm text-bhagya-muted italic">No matching submissions in this window.</p>
     {% else %}
@@ -177,7 +177,7 @@
 
   <!-- ERRORS -->
   <section class="bg-white border border-rose-200 p-5 sm:p-6">
-    <h2 class="font-marcellus text-xl text-bhagya-ink mb-4">Errors ({{ errors | length }})</h2>
+    <h2 class="font-title text-xl text-bhagya-ink mb-4">Errors ({{ errors | length }})</h2>
     {% if not errors %}
     <p class="text-sm text-emerald-800 italic">No errors in this window &mdash; nice.</p>
     {% else %}
@@ -186,16 +186,16 @@
       <li class="border-l-2 border-rose-400 pl-3">
         <div class="text-xs text-bhagya-muted tabular-nums flex flex-wrap gap-x-3">
           <span>{{ e.ts[:16] | replace('T', ' ') }}</span>
-          <span class="uppercase font-semibold text-bhagya-sindoor">{{ e.data.source }}</span>
+          <span class="uppercase font-semibold text-bhagya-indigo">{{ e.data.source }}</span>
           <span class="font-mono text-bhagya-ink-soft">{{ e.data.error_type }}</span>
           {% if e.data.method or e.data.path %}<span>{{ e.data.method }} {{ e.data.path }}</span>{% endif %}
-          {% if e.email %}<span class="text-bhagya-sindoor">{{ e.email }}</span>{% endif %}
+          {% if e.email %}<span class="text-bhagya-indigo">{{ e.email }}</span>{% endif %}
         </div>
         <p class="text-sm text-bhagya-ink mt-0.5">{{ e.data.error_message }}</p>
         {% if e.data.traceback %}
         <details class="mt-1">
           <summary class="text-xs text-bhagya-muted cursor-pointer">Traceback</summary>
-          <pre class="text-xs bg-bhagya-cream-2 p-2 rounded mt-1 overflow-x-auto">{{ e.data.traceback }}</pre>
+          <pre class="text-xs bg-bhagya-wash p-2 rounded mt-1 overflow-x-auto">{{ e.data.traceback }}</pre>
         </details>
         {% endif %}
       </li>

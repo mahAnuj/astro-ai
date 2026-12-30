@@ -16,7 +16,7 @@
   {# Below sm the line under the title is read out but not painted, so the form and its button stay on the first phone screen
      (owner, 2026-12-29: "Make sure form remains above the fold"; scripts/verify_form_fold.py). #}
   <header>
-    <h1 class="font-marcellus text-[26px] sm:text-[44px] leading-tight text-bhagya-ink">{{ page_title }}</h1>
+    <h1 class="font-title text-[26px] sm:text-[44px] leading-tight text-bhagya-ink">{{ page_title }}</h1>
     <p class="sr-only sm:not-sr-only text-[18px] text-bhagya-muted leading-relaxed">
       {{ page_lead }}
     </p>
@@ -43,7 +43,7 @@
           <label for="name" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Your name (optional)</label>
           <input type="text" name="name" maxlength="80" id="name" value="{{ prefill.name if prefill else '' }}"
                  autocomplete="name"
-                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
         </div>
         <div class="col-span-2 sm:col-span-1">
           <label for="birth_place" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Birth city</label>
@@ -51,25 +51,25 @@
                  placeholder="e.g. Delhi, India"
                  value="{{ prefill.birth_place if prefill else '' }}"
                  autocomplete="address-level2"
-                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
         </div>
         <div>
           <label for="birth_date" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Birth date</label>
           <input type="date" name="birth_date" id="birth_date" required
                  value="{{ prefill.birth_date if prefill else '' }}"
                  autocomplete="bday"
-                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
         </div>
         <div>
           <label for="birth_time" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Birth time</label>
           <input type="time" name="birth_time" id="birth_time" required
                  value="{{ prefill.birth_time if prefill else '' }}"
-                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
         </div>
       </div>
 
       <button type="submit"
-              class="w-full bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-[18px] font-semibold min-h-[52px] py-3 rounded transition-colors">
+              class="w-full bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-[18px] font-semibold min-h-[52px] py-3 rounded transition-colors">
         {{ submit_label }}
       </button>
     </form>
@@ -87,7 +87,7 @@
   {% endif %}
 
   {% if intro_body %}
-  <section class="border-l-[5px] border-double border-bhagya-sindoor pl-4 text-[17px] text-bhagya-ink leading-relaxed">
+  <section class="border-l-[5px] border-double border-bhagya-indigo pl-4 text-[17px] text-bhagya-ink leading-relaxed">
     {{ intro_body | safe }}
   </section>
   {% endif %}
@@ -115,11 +115,11 @@
   }.get(form_action, []) %}
   {% if _guides %}
   <section class="border-t border-bhagya-line pt-6">
-    <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-3">Read more</h2>
+    <h2 class="font-title text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-3">Read more</h2>
     <div class="border-b border-bhagya-line">
       {% for href, title, desc in _guides %}
       <a href="{{ href }}" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">{{ title }} &rarr;</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">{{ title }} &rarr;</div>
         <div class="text-base text-bhagya-muted">{{ desc }}</div>
       </a>
       {% endfor %}

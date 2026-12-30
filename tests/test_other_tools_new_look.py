@@ -105,3 +105,33 @@ def test_a_written_reading_is_set_in_reading_size(name):
     assert bodies
     for classes in bodies:
         assert "text-[18px]" in classes.split() and "leading-[1.75]" in classes.split(), classes
+
+
+READING = ("Opening line.\n\n## Work & money\nA steady day.\n- **Saturn mantra**: chant it *softly*\n- Give sesame\n\n"
+           "For depth on this 7.5-year cycle, see /learn/sade-sati/\n")
+
+
+def test_a_reading_shows_no_marks_of_the_model():
+    """Seen live on 2026-12-30: "- **Saturn mantra**: ..." stood in the dasha reading as typed."""
+    from astro_ai.routes.deps import _linkify_learn
+
+    html = str(_linkify_learn(READING.split("money\n", 1)[1]))
+    assert "• <strong>Saturn mantra</strong>: chant it <em>softly</em>\n• Give sesame" in html and "*" not in html
+    assert 'href="/learn/sade-sati/"' in html and "see /learn" not in html
+    assert str(_linkify_learn("<b>x</b> 5 * 9 * 2 and 5*9*2")) == "&lt;b&gt;x&lt;/b&gt; 5 * 9 * 2 and 5*9*2"
+    assert "depth" not in str(_linkify_learn(READING, "hi"))
+
+
+@pytest.mark.parametrize("path", ["/today", "/monthly"])
+def test_a_reading_has_real_headings(client, saved_chart, monkeypatch, path):
+    """Seen live on 2026-12-30: "## " stood before each part of the /today reading."""
+    from astro_ai.routes import outlook, today
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    for module in (outlook, today):
+        monkeypatch.setattr(module, "_cached", lambda *a, **k: READING)
+    saved_chart()
+    page = client.get(path)
+    assert page.status_code == 200
+    assert "## " not in page.text and "**" not in page.text.split("<main", 1)[1].split("</main>")[0]
+    assert re.search(r"<h[23][^>]*>Work &amp; money</h[23]>", page.text) and "<strong>Saturn mantra</strong>" in page.text

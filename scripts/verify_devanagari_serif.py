@@ -19,7 +19,7 @@ WHAT IT ENFORCES
   2. None of them is italic: Devanagari has no italic form, and a browser
      synthesises an oblique by shearing glyphs (the original #189 defect). None
      asks for more than 600 either: 600 is the only weight loaded.
-  3. A Hindi title (`font-display font-bold`) paints in Eczar, and bold Hindi
+  3. A Hindi title (`font-title font-bold`) paints in Eczar, and bold Hindi
      body text paints in Hind. Checked directly, because a fallback is
      invisible in the diff.
   4. Web-font transfer stays at or under MAX_FONT_BYTES.
@@ -376,7 +376,7 @@ async def run(url: str, widths: tuple[int, ...]) -> int:
                 # ── 3 ────────────────────────────────────────────────────
                 await page.evaluate(
                     """async () => {
-                        for (const [id, cls] of [['__title_probe', 'font-display font-bold'],
+                        for (const [id, cls] of [['__title_probe', 'font-title font-bold'],
                                                  ['__body_probe', 'font-sans font-bold']]) {
                             const el = document.createElement('div');
                             el.id = id;

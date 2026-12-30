@@ -4,7 +4,7 @@
 
 {% set favorability_badge = {
   'favorable':   'text-emerald-800 bg-emerald-100',
-  'neutral':     'text-bhagya-muted bg-bhagya-cream-2',
+  'neutral':     'text-bhagya-muted bg-bhagya-wash',
   'challenging': 'text-amber-800 bg-amber-50',
 } %}
 {% set favorability_label = {
@@ -14,7 +14,7 @@
 } %}
 
 <section>
-  <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{{ t(lang, 'gochar_title') }}</h2>
+  <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{{ t(lang, 'gochar_title') }}</h2>
   <p class="text-[17px] text-bhagya-muted mt-1">{{ t(lang, 'gochar_subtitle') }}</p>
   <ul class="mt-5 border-b border-bhagya-line lg:grid lg:grid-cols-2 lg:gap-x-12">
     {% for g in gochar_impacts %}
@@ -22,7 +22,7 @@
       <img src="/static/planets/{{ g.planet | lower }}.webp" width="64" height="64" alt="" loading="lazy" class="w-16 h-16 flex-none">
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink">{{ planet_name(g.planet, lang) }}{% if g.retrograde %} <span class="font-sans text-base text-amber-800">{% if lang == 'hi' %}वक्री{% else %}retrograde{% endif %}</span>{% endif %}</h3>
+          <h3 class="font-title text-[23px] leading-tight text-bhagya-ink">{{ planet_name(g.planet, lang) }}{% if g.retrograde %} <span class="font-sans text-base text-amber-800">{% if lang == 'hi' %}वक्री{% else %}retrograde{% endif %}</span>{% endif %}</h3>
           <span class="text-base font-semibold {{ favorability_badge[g.favorability] }} px-2.5 py-0.5 rounded whitespace-nowrap">{{ t(lang, favorability_label[g.favorability]) }}</span>
         </div>
         <p class="text-[17px] leading-relaxed text-bhagya-ink">{{ chart_name(g.sign, lang) }}</p>
@@ -38,7 +38,7 @@
      all four. Without this line that reads as personal catastrophe rather
      than as the arithmetic of the source. CLAUDE.md forbids fear framing;
      stating the base rate is how this table complies without being bent. #}
-  <p class="mt-4 border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] text-bhagya-muted leading-relaxed max-w-4xl">
+  <p class="mt-4 border-l-[5px] border-double border-bhagya-indigo pl-3 text-[16.5px] text-bhagya-muted leading-relaxed max-w-4xl">
     {{ t(lang, 'gochar_base_rate') }}
   </p>
 </section>

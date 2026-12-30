@@ -24,9 +24,9 @@ _spec.loader.exec_module(vc)
 
 PAGES = ["/", "/kundli", "/matching", "/numerology"]
 RULE = re.compile(
-    r'input\[class\*="focus:border-bhagya-saffron"\]:focus,\s*'
-    r'textarea\[class\*="focus:border-bhagya-saffron"\]:focus,\s*'
-    r'select\[class\*="focus:border-bhagya-saffron"\]:not\(\[name="lang"\]\):focus\s*'
+    r'input\[class\*="focus:border-bhagya-turmeric"\]:focus,\s*'
+    r'textarea\[class\*="focus:border-bhagya-turmeric"\]:focus,\s*'
+    r'select\[class\*="focus:border-bhagya-turmeric"\]:not\(\[name="lang"\]\):focus\s*'
     r"\{\s*border-color:\s*#([0-9A-Fa-f]{6})\s*;\s*\}"
 )
 
@@ -46,8 +46,8 @@ def test_served_page_carries_a_focus_border_rule_that_passes_3_to_1(client, path
 def test_the_fields_the_issue_measured_still_carry_the_selector_hook(client, path):
     """The rule matches on the class substring; a field that loses it would fall back to nothing."""
     html = client.get(path).text
-    assert re.search(r"<input\b[^>]*focus:border-bhagya-saffron", html), (
-        f"{path}: no <input> carries focus:border-bhagya-saffron, so the override matches nothing here"
+    assert re.search(r"<input\b[^>]*focus:border-bhagya-turmeric", html), (
+        f"{path}: no <input> carries focus:border-bhagya-turmeric, so the override matches nothing here"
     )
 
 
@@ -55,7 +55,7 @@ def test_language_picker_keeps_its_saffron_border_on_the_night_nav(client):
     """It is a word in the header with a focus ring of its own, not a boxed field."""
     html = client.get("/numerology").text
     sel = re.search(r'<select\b[^>]*name="lang"[^>]*>', html)
-    assert sel and "focus:ring-2 focus:ring-bhagya-sindoor" in sel.group(0), "the picker has no focus ring"
+    assert sel and "focus:ring-2 focus:ring-bhagya-indigo" in sel.group(0), "the picker has no focus ring"
     assert ':not([name="lang"])' in html, "the override would draw a field border round the picker"
 
 
@@ -67,8 +67,8 @@ def test_gate_5_passes_on_the_tree():
 
 
 def test_gate_5_goes_red_when_the_border_is_saffron_again(monkeypatch):
-    colours = {"bg-white": (255, 255, 255), "bg-bhagya-cream": (255, 255, 255),
-               "bg-bhagya-cream-2": (243, 245, 252)}
+    colours = {"bg-white": (255, 255, 255), "bg-bhagya-white": (255, 255, 255),
+               "bg-bhagya-wash": (243, 245, 252)}
     real = vc.focus_rule
     monkeypatch.setattr(vc, "focus_rule", lambda text: (real(text)[0], (246, 190, 44)))
     fails = vc.gate_5_focus_border(colours)

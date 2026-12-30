@@ -35,15 +35,15 @@
 <h2 class="sr-only">{{ year_page.stories }}</h2>
 {# The owner read the same dates under every sign and asked whether it was a copy-paste error (2026-12-26). It is under the signs, so
    the first screen of a phone keeps all 12. #}
-<p class="mb-4 text-sm text-bhagya-muted">{{ year_page.same_dates }}</p>
+<p class="mb-4 text-base text-bhagya-muted">{{ year_page.same_dates }}</p>
 <div class="rashi-year" data-subscribe-after-story>
 {%- for slug, sa in year_page.signs.items() %}
 <section id="{{ slug }}" class="rashi-sign" aria-labelledby="{{ slug }}-name">
-<h3 id="{{ slug }}-name" class="font-marcellus text-2xl text-bhagya-ink"><a href="#{{ slug }}">{{ t(year_page.lang, 'rashi_name_' ~ slug) }}{% if sa %} <span class="text-sm text-bhagya-muted">{{ sa }} · <span lang="hi">{{ t('hi', 'rashi_name_' ~ slug) }}</span></span>{% endif %}</a></h3>
+<h3 id="{{ slug }}-name" class="font-title text-2xl text-bhagya-ink"><a href="#{{ slug }}">{{ t(year_page.lang, 'rashi_name_' ~ slug) }}{% if sa %} <span class="text-base text-bhagya-muted">{{ sa }} · <span lang="hi">{{ t('hi', 'rashi_name_' ~ slug) }}</span></span>{% endif %}</a></h3>
 {% include "rashi_story/2027/" ~ slug ~ "." ~ year_page.lang ~ ".html" %}
-<p class="rashi-after text-sm">
-  <a href="#signs" class="text-bhagya-sindoor underline underline-offset-2">{{ year_page.another }}</a> ·
-  <a href="{{ year_page.daily }}/{{ slug }}" class="text-bhagya-sindoor underline underline-offset-2">{{ year_page.today }}</a> ·
+<p class="rashi-after text-base">
+  <a href="#signs" class="text-bhagya-indigo underline underline-offset-2">{{ year_page.another }}</a> ·
+  <a href="{{ year_page.daily }}/{{ slug }}" class="text-bhagya-indigo underline underline-offset-2">{{ year_page.today }}</a> ·
   <a href="https://wa.me/?text={{ (year_page.h1 ~ ', ' ~ t(year_page.lang, 'rashi_name_' ~ slug) ~ ': ' ~ site_url ~ year_page.path ~ '#' ~ slug) | urlencode }}"
      target="_blank" rel="noopener" data-share-method="whatsapp" data-share-content="rashifal"
      class="text-emerald-800 underline underline-offset-2">{{ t(year_page.lang, 'rashifal_share_whatsapp') }}</a>
@@ -59,5 +59,5 @@
   <li>{{ line }}</li>
   {%- endfor %}
 </ul>
-<p>{{ year_page.reckoning }} <a href="{{ year_page.path }}/planets" class="text-bhagya-sindoor underline underline-offset-2">{{ year_page.planets }}</a></p>
+<p>{{ year_page.reckoning }} <a href="{{ year_page.path }}/planets" class="text-bhagya-indigo underline underline-offset-2">{{ year_page.planets }}</a></p>
 </details>

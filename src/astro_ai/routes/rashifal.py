@@ -104,11 +104,11 @@ def _reading_error_fragment(slug: str, is_rate: bool, msg: str,
         f'  <div data-retry-head class="text-sm font-semibold text-bhagya-ink">{head}</div>'
         f'  <div data-retry-body class="text-xs text-bhagya-muted leading-relaxed">{msg}</div>'
         '  <div class="flex gap-2 pt-1">'
-        f'    <button type="button" class="text-xs text-bhagya-sindoor hover:text-bhagya-ink hover:underline font-semibold" '
+        f'    <button type="button" class="text-base text-bhagya-indigo hover:text-bhagya-ink hover:underline font-semibold" '
         f'            hx-get="{prefix}/rashifal/{slug}" hx-target="closest [data-card-front]" hx-swap="innerHTML" '
         f'            hx-headers=\'{{"HX-Rashifal-Fragment": "1"}}\'>{t(lang, "rashifal_card_retry")}</button>'
         '    <span class="text-bhagya-border">\u00B7</span>'
-        f'    <a href="{prefix}/rashifal/{slug}" class="text-xs text-bhagya-sindoor hover:text-bhagya-ink hover:underline font-semibold">{t(lang, "rashifal_card_open")}</a>'
+        f'    <a href="{prefix}/rashifal/{slug}" class="text-base text-bhagya-indigo hover:text-bhagya-ink hover:underline font-semibold">{t(lang, "rashifal_card_open")}</a>'
         '  </div>'
         '</div>'
     )

@@ -17,12 +17,12 @@
      them on its own surface — so only the closed control is themed. #}
   <select name="lang" onchange="this.form.submit()"
           class="bg-transparent border-0 rounded-md pl-1 pr-0 min-h-[44px] text-base font-semibold
-                 text-bhagya-sindoor
-                 focus:ring-2 focus:ring-bhagya-sindoor
+                 text-bhagya-indigo
+                 focus:ring-2 focus:ring-bhagya-indigo
                  focus:outline-none cursor-pointer"
           aria-label="Language">
     <option class="text-bhagya-ink" value="en" {% if lang == 'en' %}selected{% endif %}>English</option>
     <option class="text-bhagya-ink" value="hi" {% if lang == 'hi' %}selected{% endif %}>हिन्दी</option>
   </select>
-  <noscript><button type="submit" class="ml-1 text-xs text-bhagya-sindoor underline">Apply</button></noscript>
+  <noscript><button type="submit" class="ml-1 text-[15px] text-bhagya-indigo underline">Apply</button></noscript>
 </form>

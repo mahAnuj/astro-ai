@@ -10,7 +10,7 @@ MUTATIONS = [
      "test_callout_label_is_at_least_12px"),
     ("#924: the muhurat card label goes back to 10px below 1024px",
      "src/astro_ai/templates/muhurat_finder.html",
-     "font-size: 12px; line-height: 1.2; font-weight: 600;",
+     "font-size: 15px; line-height: 1.2; font-weight: 600;",
      "font-size: 10px; line-height: 1.2; font-weight: 600;",
      "test_muhurat_card_label_is_at_least_12px"),
     ("#924: the gate reads rem as 100px, so 0.7rem is no longer seen as under the floor",

@@ -1,4 +1,4 @@
-{# lastmod: 2026-12-26 #}
+{# lastmod: 2026-12-29 #}
 {% extends "learn_article_base.html" %}
 
 {% block article_body %}
@@ -38,20 +38,20 @@
 {# #2176. The twelve rows (48 date cells) are the output of the oracle in tests/test_learn_sade_sati_dates.py (swisseph, Lahiri
    sidereal, IST, as of 24 December 2026) and are pinned cell by cell by that test. Do not edit a cell or a date by hand: re-run the
    oracle and paste. The H2, the lead, the note and the swipe cue are hand-typed. The Moon-sign header and the twelve row `th` carry
-   `sticky left-0 bg-bhagya-cream` and the cue is `md:hidden`, copied from the rashifal-2027 table (#1969). Refresh the table, the
+   `sticky left-0 bg-bhagya-white` and the cue is `md:hidden`, copied from the rashifal-2027 table (#1969). Refresh the table, the
    lead's "as of" date, AS_OF in the test and the registry note together. The three date cells after Starts add `whitespace-nowrap` (the emitter
    does not print it) so a date never wraps; Starts may, for "under way (began ...)". No Arambha/Madhya/Uttara (SOURCES.md:530). #}
 <h2 id="sade-sati-dates-by-moon-sign">Sade Sati dates by Moon sign</h2>
 
 <p>Sade Sati start and end date by Moon sign: for Aries Moon, it began 29 March 2025, Saturn enters Aries on 3 June 2027, it ends 31 May 2032, and the next Sade Sati starts 14 May 2054. All twelve signs are below; these are ephemeris computations (Swiss Ephemeris, Lahiri, IST) as of 24 December 2026, so confirm exact days in a Panchang.</p>
 
-<p class="md:hidden text-xs text-bhagya-muted" style="margin-bottom: 0.5rem">Swipe the table sideways to see when it ends and when the next one starts. Your Moon sign stays in view.</p>
+<p class="md:hidden text-base text-bhagya-muted" style="margin-bottom: 0.5rem">Swipe the table sideways to see when it ends and when the next one starts. Your Moon sign stays in view.</p>
 
 <div class="overflow-x-auto">
-  <table class="w-full text-sm" style="min-width: 38rem">
+  <table class="w-full text-base" style="min-width: 38rem">
     <thead>
       <tr class="border-b border-bhagya-line align-top">
-        <th scope="col" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink">Moon sign</th>
+        <th scope="col" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink">Moon sign</th>
         <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">Starts</th>
         <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">Saturn enters your Moon sign</th>
         <th scope="col" class="py-2 pr-3 text-left font-semibold text-bhagya-ink">Ends</th>
@@ -60,84 +60,84 @@
     </thead>
     <tbody>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Aries<br><span class="text-xs font-normal text-bhagya-muted">Mesha · मेष</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Aries<br><span class="text-[15px] font-normal text-bhagya-muted">Mesha · मेष</span></th>
         <td class="py-2 pr-3">under way (began 29 Mar 2025)</td>
         <td class="py-2 pr-3 whitespace-nowrap">3 Jun 2027</td>
         <td class="py-2 pr-3 whitespace-nowrap">31 May 2032</td>
         <td class="py-2 whitespace-nowrap">14 May 2054</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Taurus<br><span class="text-xs font-normal text-bhagya-muted">Vrishabha · वृषभ</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Taurus<br><span class="text-[15px] font-normal text-bhagya-muted">Vrishabha · वृषभ</span></th>
         <td class="py-2 pr-3">3 Jun 2027</td>
         <td class="py-2 pr-3 whitespace-nowrap">8 Aug 2029</td>
         <td class="py-2 pr-3 whitespace-nowrap">13 Jul 2034</td>
         <td class="py-2 whitespace-nowrap">7 Apr 2057</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Gemini<br><span class="text-xs font-normal text-bhagya-muted">Mithuna · मिथुन</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Gemini<br><span class="text-[15px] font-normal text-bhagya-muted">Mithuna · मिथुन</span></th>
         <td class="py-2 pr-3">8 Aug 2029</td>
         <td class="py-2 pr-3 whitespace-nowrap">31 May 2032</td>
         <td class="py-2 pr-3 whitespace-nowrap">27 Aug 2036</td>
         <td class="py-2 whitespace-nowrap">27 May 2059</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Cancer<br><span class="text-xs font-normal text-bhagya-muted">Karka · कर्क</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Cancer<br><span class="text-[15px] font-normal text-bhagya-muted">Karka · कर्क</span></th>
         <td class="py-2 pr-3">31 May 2032</td>
         <td class="py-2 pr-3 whitespace-nowrap">13 Jul 2034</td>
         <td class="py-2 pr-3 whitespace-nowrap">13 Jul 2039</td>
         <td class="py-2 whitespace-nowrap">11 Jul 2061</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Leo<br><span class="text-xs font-normal text-bhagya-muted">Simha · सिंह</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Leo<br><span class="text-[15px] font-normal text-bhagya-muted">Simha · सिंह</span></th>
         <td class="py-2 pr-3">13 Jul 2034</td>
         <td class="py-2 pr-3 whitespace-nowrap">27 Aug 2036</td>
         <td class="py-2 pr-3 whitespace-nowrap">26 Sep 2041</td>
         <td class="py-2 whitespace-nowrap">24 Aug 2063</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Virgo<br><span class="text-xs font-normal text-bhagya-muted">Kanya · कन्या</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Virgo<br><span class="text-[15px] font-normal text-bhagya-muted">Kanya · कन्या</span></th>
         <td class="py-2 pr-3">27 Aug 2036</td>
         <td class="py-2 pr-3 whitespace-nowrap">22 Oct 2038</td>
         <td class="py-2 pr-3 whitespace-nowrap">30 Aug 2044</td>
         <td class="py-2 whitespace-nowrap">13 Oct 2065</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Libra<br><span class="text-xs font-normal text-bhagya-muted">Tula · तुला</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Libra<br><span class="text-[15px] font-normal text-bhagya-muted">Tula · तुला</span></th>
         <td class="py-2 pr-3">22 Oct 2038</td>
         <td class="py-2 pr-3 whitespace-nowrap">28 Jan 2041</td>
         <td class="py-2 pr-3 whitespace-nowrap">8 Dec 2046</td>
         <td class="py-2 whitespace-nowrap">30 Aug 2068</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Scorpio<br><span class="text-xs font-normal text-bhagya-muted">Vrishchika · वृश्चिक</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Scorpio<br><span class="text-[15px] font-normal text-bhagya-muted">Vrishchika · वृश्चिक</span></th>
         <td class="py-2 pr-3">28 Jan 2041</td>
         <td class="py-2 pr-3 whitespace-nowrap">11 Dec 2043</td>
         <td class="py-2 pr-3 whitespace-nowrap">4 Dec 2049</td>
         <td class="py-2 whitespace-nowrap">4 Nov 2070</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Sagittarius<br><span class="text-xs font-normal text-bhagya-muted">Dhanu · धनु</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Sagittarius<br><span class="text-[15px] font-normal text-bhagya-muted">Dhanu · धनु</span></th>
         <td class="py-2 pr-3">11 Dec 2043</td>
         <td class="py-2 pr-3 whitespace-nowrap">8 Dec 2046</td>
         <td class="py-2 pr-3 whitespace-nowrap">25 Feb 2052</td>
         <td class="py-2 whitespace-nowrap">5 Feb 2073</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Capricorn<br><span class="text-xs font-normal text-bhagya-muted">Makara · मकर</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Capricorn<br><span class="text-[15px] font-normal text-bhagya-muted">Makara · मकर</span></th>
         <td class="py-2 pr-3">8 Dec 2046</td>
         <td class="py-2 pr-3 whitespace-nowrap">6 Mar 2049</td>
         <td class="py-2 pr-3 whitespace-nowrap">5 Feb 2055</td>
         <td class="py-2 whitespace-nowrap">16 Jan 2076</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Aquarius<br><span class="text-xs font-normal text-bhagya-muted">Kumbha · कुम्भ</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Aquarius<br><span class="text-[15px] font-normal text-bhagya-muted">Kumbha · कुम्भ</span></th>
         <td class="py-2 pr-3">under way (began 24 Jan 2020)</td>
         <td class="py-2 pr-3 whitespace-nowrap">29 Apr 2022</td>
         <td class="py-2 pr-3 whitespace-nowrap">23 Feb 2028</td>
         <td class="py-2 whitespace-nowrap">6 Mar 2049</td>
       </tr>
       <tr class="border-t border-bhagya-line align-top">
-        <th scope="row" class="sticky left-0 bg-bhagya-cream py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Pisces<br><span class="text-xs font-normal text-bhagya-muted">Meena · मीन</span></th>
+        <th scope="row" class="sticky left-0 bg-bhagya-white py-2 pr-3 text-left font-semibold text-bhagya-ink whitespace-nowrap">Pisces<br><span class="text-[15px] font-normal text-bhagya-muted">Meena · मीन</span></th>
         <td class="py-2 pr-3">under way (began 29 Apr 2022)</td>
         <td class="py-2 pr-3 whitespace-nowrap">29 Mar 2025</td>
         <td class="py-2 pr-3 whitespace-nowrap">17 Apr 2030</td>

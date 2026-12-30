@@ -18,7 +18,7 @@ So four gates:
 
   Gate 1  the committed CSS matches a fresh build of the current sources
   Gate 2  every colour family templates use dynamically is safelisted
-  Gate 3  the astro palette has no holes (#186 regression guard)
+  Gate 3  every brand colour and face in use is defined (#186 regression guard)
   Gate 4  no Play CDN reference has crept back into a template
 
 Exit 0 on pass, 1 on any failure, **2 on COULD NOT VERIFY** — no npx, or npx
@@ -50,10 +50,6 @@ BUILT_CSS = REPO_ROOT / "src" / "astro_ai" / "static" / "css" / "app.css"
 CONFIG = REPO_ROOT / "tailwind.config.js"
 INPUT_CSS = REPO_ROOT / "assets" / "tailwind.css"
 
-# Shades the astro palette must define. 200/300/400 are the ones #186 found
-# missing after 106 template usages had already shipped against them.
-REQUIRED_ASTRO_SHADES = ("50", "100", "200", "300", "400",
-                         "500", "600", "700", "800", "900")
 
 # `bg-{{ var }}-100`, `border-{{ status_color[0] }}-200`, ...
 DYNAMIC_CLASS = re.compile(
@@ -208,34 +204,34 @@ def gate_2_dynamic_families_safelisted() -> list[str]:
     return failures
 
 
-def gate_3_astro_palette_complete() -> list[str]:
-    """#186: 106 usages shipped against three shades that did not exist."""
-    failures: list[str] = []
-    if not BUILT_CSS.exists():
-        return [_fail("no built CSS to check the palette against")]
-    css = BUILT_CSS.read_text(encoding="utf-8")
+def _token_uses() -> dict[str, list[str]]:
+    """Every `bhagya-<name>` and retired font class in a template, a script or a Python string, with where it is used."""
+    used: dict[str, list[str]] = {}
+    files = [*TEMPLATES.rglob("*.html"), *(REPO_ROOT / "src/astro_ai").rglob("*.py"),
+             *(REPO_ROOT / "src/astro_ai/static").rglob("*.js")]
+    pattern = re.compile(r"\b(?:bg|text|border|from|via|to|ring|fill|stroke|divide|decoration|accent|placeholder|outline|shadow|caret)"
+                         r"-bhagya-([a-z]+(?:-[a-z0-9]+)*)|(?<![\w-])(font-(?:marcellus|display|manrope))\b(?!\s*:)")
+    for path in sorted(files):
+        for m in pattern.finditer(path.read_text(encoding="utf-8", errors="ignore")):
+            used.setdefault(m.group(1) or m.group(2), []).append(str(path.relative_to(REPO_ROOT)))
+    return used
+
+
+def gate_3_palette_complete() -> list[str]:
+    """#186: 106 usages shipped against three shades that did not exist. Every brand name in use must be a name the config defines."""
     config = CONFIG.read_text(encoding="utf-8")
-
-    for shade in REQUIRED_ASTRO_SHADES:
-        if not re.search(rf"^\s*{shade}:\s*'#", config, re.M):
-            failures.append(_fail(
-                f"astro-{shade} is not defined in tailwind.config.js. This is "
-                f"exactly #186: templates reference the shade, Tailwind emits "
-                f"no colour rule, and the element falls back to the default "
-                f"border grey."
-            ))
+    block = re.search(r"bhagya:\s*\{(.*?)\n\s*\},", config, re.S)
+    names = set(re.findall(r"^\s*'?([a-z][a-z0-9-]*)'?:\s*'#", block.group(1), re.M)) if block else set()
+    if len(names) < 10:
+        return [_fail("could not read the bhagya palette out of tailwind.config.js")]
+    used = _token_uses()
+    if len(used) < 8:
+        return [_fail(f"only {len(used)} bhagya colours found in use: this gate is asserting nothing")]
+    failures = [_fail(f"{name} is used in {', '.join(sorted(set(paths))[:3])} but tailwind.config.js does not define it, so "
+                      "Tailwind emits no rule and the element falls back to the browser's default (#186).")
+                for name, paths in sorted(used.items()) if name not in names]
     if not failures:
-        print(f"  ok   astro palette defines all {len(REQUIRED_ASTRO_SHADES)} "
-              f"shades ({', '.join(REQUIRED_ASTRO_SHADES)})")
-
-    # and the three #186 shades must actually reach the stylesheet
-    for shade, hexv in (("200", "#ddd6fe"), ("300", "#c4b5fd"), ("400", "#a78bfa")):
-        if hexv not in css:
-            failures.append(_fail(
-                f"astro-{shade} ({hexv}) is defined in the config but absent "
-                f"from the built CSS — the build is stale or the shade is "
-                f"referenced nowhere and got purged."
-            ))
+        print(f"  ok   all {len(used)} bhagya colours in use are defined ({', '.join(sorted(used))})")
     return failures
 
 
@@ -268,7 +264,7 @@ def main() -> int:
     gates = [
         ("Gate 1 - committed CSS is a fresh build", gate_1_css_is_fresh),
         ("Gate 2 - dynamic colour families are safelisted", gate_2_dynamic_families_safelisted),
-        ("Gate 3 - astro palette has no holes (#186)", gate_3_astro_palette_complete),
+        ("Gate 3 - every brand colour and face in use is defined (#186)", gate_3_palette_complete),
         ("Gate 4 - no Play CDN regression", gate_4_no_cdn_regression),
     ]
     if "--skip-rebuild" in sys.argv[1:]:

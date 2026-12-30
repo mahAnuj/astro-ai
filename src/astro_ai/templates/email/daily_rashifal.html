@@ -16,27 +16,27 @@
 
       night   #0E1440  header band
       gold    #E2C078  the logo's centre dot — gold is permitted ON NIGHT
-                       ONLY (2.20:1 on cream), and the header is the only
+                       ONLY (2.20:1 on white), and the header is the only
                        night surface in the email
-      cream   #FFFFFF  card fills, on a page of cream-2
-      cream-2 #F3F5FC  header tagline, and the "did you know" panel
+      white   #FFFFFF  card fills, on a page of wash
+      wash #F3F5FC  header tagline, and the "did you know" panel
                        (was #f0e7fb, a near-duplicate of astro-50)
-      sindoor #2A3BB0  eyebrows, rashi glyphs, links, the panchang rule
-      saffron #F6BE2C  the CTA fill, with ink #151A3B text on it
+      indigo #2A3BB0  eyebrows, rashi glyphs, links, the panchang rule
+      turmeric #F6BE2C  the CTA fill, with ink #151A3B text on it
 
     The amber family (#fef3c7 / #92400e / #fde68a) on the shlok and
     festival panels is deliberately untouched: it already reads warm
-    against the new cream, and it is not one of the redesign tokens.
+    against the new white, and it is not one of the redesign tokens.
 
     Measured, since nothing checks inline email hexes automatically —
     scripts/verify_contrast.py reads Tailwind utilities out of the built
     CSS and cannot see this file:
 
-      cream-2 on night     15.39:1     gold dot on night     7.96:1
-      sindoor on cream      6.90:1     sindoor on white      7.43:1
-      ink on saffron        7.35:1     white on night       18.84:1
+      wash on night     15.39:1     gold dot on night     7.96:1
+      indigo on white      6.90:1     indigo on white      7.43:1
+      ink on turmeric        7.35:1     white on night       18.84:1
 
-    Note white on saffron is 2.50:1, which is why the CTA carries ink
+    Note white on turmeric is 2.50:1, which is why the CTA carries ink
     text rather than the white it used to have on purple.
 
     Sections (in render order):

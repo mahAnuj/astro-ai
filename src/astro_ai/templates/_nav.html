@@ -36,7 +36,7 @@
 {%- set _chart_pages = ['natal', 'today', 'monthly', 'yearly', 'dasha', 'manglik-check', 'sade-sati-check', 'kaal-sarp-check'] %}
 {%- set _match_pages = ['matching', 'muhurat'] %}
 {%- set _learn_pages = ['learn', 'numerology'] %}
-<nav aria-label="Main" class="sticky top-0 z-30 border-b border-bhagya-line bg-bhagya-cream no-print">
+<nav aria-label="Main" class="sticky top-0 z-30 border-b border-bhagya-line bg-bhagya-white no-print">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[60px] flex items-center justify-between gap-x-2 md:gap-x-4">
 
     <a href="/" class="flex items-center gap-2 text-bhagya-ink shrink-0">
@@ -45,7 +45,7 @@
         <path d="M3 3H37V37H3zM3 3L37 37M37 3L3 37M20 3L37 20 20 37 3 20z" fill="none" stroke="#2A3BB0" stroke-width="2" stroke-linejoin="round"/>
         <circle cx="20" cy="20" r="5.4" fill="#F6BE2C" stroke="#2A3BB0" stroke-width="2"/>
       </svg>
-      <span class="font-marcellus text-[19px] lg:text-[21px] leading-none pt-[3px] whitespace-nowrap">{% if lang == 'hi' %}शुभ भाग्य{% else %}Shubh Bhagya{% endif %}</span>
+      <span class="font-title text-[19px] lg:text-[21px] leading-none pt-[3px] whitespace-nowrap">{% if lang == 'hi' %}शुभ भाग्य{% else %}Shubh Bhagya{% endif %}</span>
     </a>
 
     {# The five words. `on` is the group the page belongs to; aria-current="page"
@@ -54,14 +54,14 @@
     {% macro top(href, label, pages, page_key) -%}
       <a href="{{ '/?needs_chart=' ~ _chart_gated[href] if (not _has_chart and href in _chart_gated) else href }}"
          {% if active_page == page_key %}aria-current="page"{% endif %}
-         class="nav-top h-[60px] inline-flex items-center whitespace-nowrap {% if active_page in pages %}nav-top--on text-bhagya-sindoor font-semibold{% else %}text-bhagya-ink hover:text-bhagya-sindoor{% endif %}">{{ label }}</a>
+         class="nav-top h-[60px] inline-flex items-center whitespace-nowrap {% if active_page in pages %}nav-top--on text-bhagya-indigo font-semibold{% else %}text-bhagya-ink hover:text-bhagya-indigo{% endif %}">{{ label }}</a>
     {%- endmacro %}
 
     {# Shared by the list under Today and by the Menu panel. #}
     {% macro dlink(href, label, page_key) -%}
       <a href="{{ '/?needs_chart=' ~ _chart_gated[href] if (not _has_chart and href in _chart_gated) else href }}"
          {% if active_page == page_key %}aria-current="page"{% endif %}
-         class="flex items-center min-h-[44px] py-1.5 leading-snug {% if active_page == page_key %}text-bhagya-sindoor font-semibold{% else %}text-bhagya-ink hover:text-bhagya-sindoor hover:underline{% endif %}">{{ label }}</a>
+         class="flex items-center min-h-[44px] py-1.5 leading-snug {% if active_page == page_key %}text-bhagya-indigo font-semibold{% else %}text-bhagya-ink hover:text-bhagya-indigo hover:underline{% endif %}">{{ label }}</a>
     {%- endmacro %}
 
     <div class="hidden md:flex items-center gap-x-4 lg:gap-x-8 text-base">
@@ -76,7 +76,7 @@
         <div class="flex items-center gap-1">
           {{ top(_daily, t(lang, 'nav_group_today'), _today_pages, 'rashifal') }}
           <button type="button"
-                  class="nav-dropdown-trigger inline-flex items-center justify-center min-w-[24px] min-h-[44px] text-bhagya-sindoor"
+                  class="nav-dropdown-trigger inline-flex items-center justify-center min-w-[24px] min-h-[44px] text-bhagya-indigo"
                   aria-haspopup="true" aria-expanded="false" aria-controls="nav-rashifal-menu"
                   aria-label="{{ t(lang, 'nav_rashifal_toggle', year=_ry.year) }}">
             <svg class="nav-dropdown-chev w-3 h-3 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -86,7 +86,7 @@
         </div>
         <div id="nav-rashifal-menu"
              class="nav-dropdown-menu md:hidden flex-col absolute top-full left-0 w-60 z-20 px-4 py-2
-                    bg-bhagya-cream rounded-md border border-bhagya-border">
+                    bg-bhagya-white rounded-md border border-bhagya-border">
           {{ dlink(_daily,    t(lang, 'nav_rashifal_daily'), 'rashifal') }}
           {{ dlink(_ry.href,  t(lang, 'nav_rashifal_year', year=_ry.year), _ry_key) }}
           {{ dlink("/panchang", t(lang, 'nav_tool_panchang'), 'panchang') }}
@@ -108,7 +108,7 @@
       {% macro auth() -%}
       {% if current_user %}
       <a href="/account" title="{{ current_user.email }}"
-         class="inline-flex items-center gap-1.5 min-h-[44px] text-bhagya-sindoor font-semibold">
+         class="inline-flex items-center gap-1.5 min-h-[44px] text-bhagya-indigo font-semibold">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
         </svg>
@@ -116,7 +116,7 @@
       </a>
       {% elif google_client_id %}
       <button type="button" data-signin-trigger
-              class="inline-flex items-center gap-1.5 min-h-[44px] text-bhagya-sindoor font-semibold whitespace-nowrap">
+              class="inline-flex items-center gap-1.5 min-h-[44px] text-bhagya-indigo font-semibold whitespace-nowrap">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H3m0 0l4-4m-4 4l4 4m8-11h4a2 2 0 012 2v10a2 2 0 01-2 2h-4"/>
         </svg>
@@ -129,7 +129,7 @@
       {% include "_lang_picker.html" %}
 
       <button id="nav-toggle" type="button"
-              class="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] text-bhagya-sindoor font-semibold"
+              class="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] text-bhagya-indigo font-semibold"
               aria-label="{{ t(lang, 'nav_menu') }}"
               aria-expanded="false"
               aria-controls="nav-menu">
@@ -150,10 +150,10 @@
      never moves what the reader was looking at. It scrolls inside itself, with
      room at the end for the phone's bottom bar. #}
   {% macro group(title) -%}
-    <h2 class="nav-group self-stretch font-marcellus text-lg text-bhagya-ink pb-1.5 mb-1">{{ title }}</h2>
+    <h2 class="nav-group self-stretch font-title text-lg text-bhagya-ink pb-1.5 mb-1">{{ title }}</h2>
   {%- endmacro %}
   <div id="nav-menu"
-       class="hidden absolute top-full inset-x-0 bg-bhagya-cream border-b border-bhagya-border
+       class="hidden absolute top-full inset-x-0 bg-bhagya-white border-b border-bhagya-border
               max-h-[calc(100vh-60px)] overflow-y-auto overscroll-contain">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-9 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-6 text-base">
       <div class="flex flex-col items-start">

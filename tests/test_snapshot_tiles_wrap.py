@@ -75,7 +75,7 @@ def test_no_tile_clips_its_text(result_pages, lang):
 def test_value_and_meta_lines_wrap(result_pages, lang):
     for tile in _tiles(result_pages[lang]):
         tile = tile.split("</header>")[0]
-        lines = re.findall(r'<div class="([^"]*(?:text-bhagya-cream)[^"]*)"', tile)
+        lines = re.findall(r'<div class="([^"]*(?:text-bhagya-white)[^"]*)"', tile)
         assert lines, tile
         assert all("break-words" in c.split() for c in lines), lines
 

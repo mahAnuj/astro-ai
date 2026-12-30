@@ -115,7 +115,7 @@ MUTATIONS = [
      'test_hindi_nothing_to_report_is_exactly_the_auditors_nineteen_blocks_and_marriage_says_six'),
     ('#2073 hi: the top note loses its link to the personal-year page',
      _H,
-     '<a href="{{ chart_href(request, \'/yearly\') }}" class="text-bhagya-sindoor underline underline-offset-2 hover:no-underline">12 महीने के दृष्टिकोण</a>',
+     '<a href="{{ chart_href(request, \'/yearly\') }}" class="text-bhagya-indigo underline underline-offset-2 hover:no-underline">12 महीने के दृष्टिकोण</a>',
      '12 महीने के दृष्टिकोण',
      'test_the_top_note_is_pinned_word_for_word_and_links_the_personal_year'),
     ('#2073 hi: the top note calls the page a personal reading',

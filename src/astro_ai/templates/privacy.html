@@ -9,13 +9,13 @@
 <main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
 
   <header>
-    <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-2">Privacy Policy</h1>
+    <h1 class="font-title text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-2">Privacy Policy</h1>
     <p class="text-[17px] text-bhagya-muted">Last updated: 2026-11-29</p>
   </header>
 
   {# The short version — bold summary, sets expectations before the detail. #}
-  <section class="border-2 border-bhagya-border bg-bhagya-cream-2/50 p-5 sm:p-7">
-    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-2">The short version</h2>
+  <section class="border-2 border-bhagya-border bg-bhagya-wash/50 p-5 sm:p-7">
+    <h2 class="font-title text-[23px] leading-tight text-bhagya-ink mb-2">The short version</h2>
     <p class="text-[17px] text-bhagya-ink leading-relaxed">
       We keep your birth details so we can compute your chart. We keep your email only if you sign in with Google, subscribe, or write to us. We use standard third-party services for analytics, hosting, and AI-generated readings. <strong>We don't sell or rent your personal information, we don't run ads, and we don't email you unless you subscribe.</strong> You can ask us to delete your data anytime by writing to us.
     </p>
@@ -23,13 +23,13 @@
 
   {# What we collect — clean card grid, no <dl>, no prose wrapper conflicts. #}
   <section>
-    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">What we collect and why</h2>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">What we collect and why</h2>
     <div class="space-y-3">
 
       <div class="border-t border-bhagya-line pt-6">
         <div class="font-semibold text-bhagya-ink mb-1">Birth details (name, date, time, place)</div>
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
-          Required to compute your Vedic birth chart. Stored in a signed browser cookie so you don't re-enter them each visit. If you sign in, they persist across your devices. The &times; on a saved chart on the <a href="/" class="text-bhagya-sindoor hover:underline">home page</a> removes that chart from this browser and, if you are signed in, from your account. "Forget all charts" there, and clearing your browser cookies, clear this browser only: if you are signed in, the copy in your account comes back at your next sign-in until you ask us by email to delete it (see "Your rights").
+          Required to compute your Vedic birth chart. Stored in a signed browser cookie so you don't re-enter them each visit. If you sign in, they persist across your devices. The &times; on a saved chart on the <a href="/" class="text-bhagya-indigo hover:underline">home page</a> removes that chart from this browser and, if you are signed in, from your account. "Forget all charts" there, and clearing your browser cookies, clear this browser only: if you are signed in, the copy in your account comes back at your next sign-in until you ask us by email to delete it (see "Your rights").
         </p>
       </div>
 
@@ -87,7 +87,7 @@
 
   {# Third parties — high-level, no naming ceremony. #}
   <section>
-    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">Who we share data with</h2>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">Who we share data with</h2>
     <div class="border-t border-bhagya-line pt-6 space-y-3">
       <p class="text-[17px] text-bhagya-ink leading-relaxed">
         To operate the site we rely on a small number of standard third-party services: <strong>cloud infrastructure</strong> (hosting + logs), <strong>AI language-model providers</strong> (chart-reading + Ask generation), <strong>Google Sign-In</strong> (if you sign in), <strong>email delivery</strong> (Brevo, used only to send you something you subscribed to or asked us to email, and to forward feedback to us), <strong>place lookup</strong> (OpenStreetMap's Nominatim, which receives only a place name), and <strong>analytics</strong> (anonymous usage patterns). Each receives only what it needs; none are permitted to use your data to train models or serve you ads.{% if clarity_project_id %} Our usage analytics may record your clicks, scrolling and page layout as a session replay. On every page the on-screen text is masked, so a replay does not show what the page said. Clicks, scrolling and page layout may still be recorded.{% endif %}
@@ -103,7 +103,7 @@
 
   {# Retention — plain list, no over-technical detail. #}
   <section>
-    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">How long we keep it</h2>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">How long we keep it</h2>
     <div class="border-t border-bhagya-line pt-6">
       <ul class="space-y-2 text-[17px] text-bhagya-ink">
         <li>&bull; <strong>Browser cookies:</strong> kept for {{ cookie_days }} days from the last time something is saved to it (saving a chart, switching language, opening a page in Hindi before you have picked a language, asking a question, signing in). Visits that only read it do not extend it.</li>
@@ -120,20 +120,20 @@
 
   {# Your rights — the important legal part. #}
   <section>
-    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">Your rights</h2>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">Your rights</h2>
     <div class="border-t border-bhagya-line pt-6">
       <ul class="space-y-3 text-[17px] text-bhagya-ink">
         <li>
-          <strong>See your data.</strong> Visit <a href="/account" class="text-bhagya-sindoor hover:underline">/account</a> when signed in to see your profile and saved charts. For anything else, such as the activity log or cached readings, email us at <a href="mailto:{{ contact_email }}" class="text-bhagya-sindoor hover:underline">{{ contact_email }}</a>.
+          <strong>See your data.</strong> Visit <a href="/account" class="text-bhagya-indigo hover:underline">/account</a> when signed in to see your profile and saved charts. For anything else, such as the activity log or cached readings, email us at <a href="mailto:{{ contact_email }}" class="text-bhagya-indigo hover:underline">{{ contact_email }}</a>.
         </li>
         <li>
           <strong>Correct your data.</strong> Re-enter your birth details from the home page or Kundli page to overwrite what we have.
         </li>
         <li>
-          <strong>Delete your data.</strong> Email <a href="mailto:{{ contact_email }}" class="text-bhagya-sindoor hover:underline">{{ contact_email }}</a> and we'll delete it within 7 days. The one exception is the sign-out record (see "How long we keep it" above): deleting your account does not remove it, because it is what keeps a copy of your sign-in cookie on another device from working. It holds only your Google account ID and a time, and entries older than 90 days are dropped the next time the record is written, so one can stay a little longer than 90 days. If you never signed in, we hold no email address for you: anonymous use is keyed to a one-way fingerprint of your birth details, not to who you are. To remove a cached reading, send us the birth date, time and place so we can compute the fingerprint and find it.
+          <strong>Delete your data.</strong> Email <a href="mailto:{{ contact_email }}" class="text-bhagya-indigo hover:underline">{{ contact_email }}</a> and we'll delete it within 7 days. The one exception is the sign-out record (see "How long we keep it" above): deleting your account does not remove it, because it is what keeps a copy of your sign-in cookie on another device from working. It holds only your Google account ID and a time, and entries older than 90 days are dropped the next time the record is written, so one can stay a little longer than 90 days. If you never signed in, we hold no email address for you: anonymous use is keyed to a one-way fingerprint of your birth details, not to who you are. To remove a cached reading, send us the birth date, time and place so we can compute the fingerprint and find it.
         </li>
         <li>
-          <strong>Withdraw sign-in consent.</strong> Click "Sign out" on the <a href="/account" class="text-bhagya-sindoor hover:underline">/account</a> page. You can also revoke Shubh Bhagya's Google access at <a href="https://myaccount.google.com/permissions" rel="noopener" class="text-bhagya-sindoor hover:underline">myaccount.google.com/permissions</a>.
+          <strong>Withdraw sign-in consent.</strong> Click "Sign out" on the <a href="/account" class="text-bhagya-indigo hover:underline">/account</a> page. You can also revoke Shubh Bhagya's Google access at <a href="https://myaccount.google.com/permissions" rel="noopener" class="text-bhagya-indigo hover:underline">myaccount.google.com/permissions</a>.
         </li>
       </ul>
     </div>
@@ -156,13 +156,13 @@
   </section>
 
   <section>
-    <h2 class="font-marcellus text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-3">Changes &amp; contact</h2>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-3">Changes &amp; contact</h2>
     <div class="border-t border-bhagya-line pt-6 space-y-3">
       <p class="text-[17px] text-bhagya-ink leading-relaxed">
         If we materially change this policy, we'll update the "Last updated" date at the top and, where we can, tell people who have emailed us. Minor edits happen silently.
       </p>
       <p class="text-[17px] text-bhagya-ink leading-relaxed">
-        Questions, requests, or concerns: email <a href="mailto:{{ contact_email }}" class="text-bhagya-sindoor hover:underline">{{ contact_email }}</a>, or use the <strong>Feedback button</strong> in the bottom-right corner of any page. A human replies, usually within 48 hours.
+        Questions, requests, or concerns: email <a href="mailto:{{ contact_email }}" class="text-bhagya-indigo hover:underline">{{ contact_email }}</a>, or use the <strong>Feedback button</strong> in the bottom-right corner of any page. A human replies, usually within 48 hours.
       </p>
     </div>
   </section>

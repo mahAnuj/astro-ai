@@ -212,15 +212,15 @@ def test_the_h2_sits_after_how_often_and_before_the_phases(client):
 def test_one_scroller_one_phone_cue_twelve_sticky_opaque_row_headers(client):
     sec = _section(client)
     assert sec.count('<div class="overflow-x-auto"') == 1
-    assert re.search(r'<p class="md:hidden text-xs text-bhagya-muted"[^>]*>[^<]+</p>\s*<div class="overflow-x-auto"', sec)
+    assert re.search(r'<p class="md:hidden text-base text-bhagya-muted"[^>]*>[^<]+</p>\s*<div class="overflow-x-auto"', sec)
     assert 'style="min-width: 38rem"' in sec
     heads = re.findall(r'<th scope="(col|row)" class="([^"]*)"', sec)
     rows = [cl for s, cl in heads if s == "row"]
     cols = [cl for s, cl in heads if s == "col"]
     assert len(rows) == 12 and len(cols) == 5, (len(rows), len(cols))
     for cl in rows:
-        assert "sticky left-0 bg-bhagya-cream" in cl
-    assert "sticky left-0 bg-bhagya-cream" in [cl for s, cl in heads if s == "col"][0]
+        assert "sticky left-0 bg-bhagya-white" in cl
+    assert "sticky left-0 bg-bhagya-white" in [cl for s, cl in heads if s == "col"][0]
     # the cue is the section's only phone-only element, and the page has no other one in the article
     assert _article(client).count("md:hidden") == 1
 

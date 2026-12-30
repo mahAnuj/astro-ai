@@ -6,15 +6,15 @@
     {% for h in view.houses %}
     <button type="button" data-house="{{ h.n }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"
             aria-label="{% if lang == 'hi' %}भाव {{ h.n }}, {{ view.house_words[h.n]['hi'][0] }}{% else %}House {{ h.n }}, {{ view.house_words[h.n]['en'][0] }}{% endif %}"
-            class="min-h-[44px] bg-white border border-bhagya-border rounded text-lg text-bhagya-ink aria-pressed:bg-bhagya-sindoor aria-pressed:text-bhagya-cream aria-pressed:border-bhagya-sindoor aria-pressed:font-semibold">{{ h.n }}</button>
+            class="min-h-[44px] bg-white border border-bhagya-border rounded text-lg text-bhagya-ink aria-pressed:bg-bhagya-indigo aria-pressed:text-bhagya-white aria-pressed:border-bhagya-indigo aria-pressed:font-semibold">{{ h.n }}</button>
     {% endfor %}
   </div>
-  <div class="mt-5 border-l-[5px] border-double border-bhagya-sindoor pl-4 min-h-[250px]" aria-live="polite">
+  <div class="mt-5 border-l-[5px] border-double border-bhagya-indigo pl-4 min-h-[250px]" aria-live="polite">
     {% for h in view.houses %}
     {% set _w = view.house_words[h.n][lang if lang == 'hi' else 'en'] %}
     <div data-house-panel="{{ h.n }}"{% if not loop.first %} hidden{% endif %}>
       <p class="text-base text-bhagya-muted">{% if lang == 'hi' %}भाव {{ h.n }} · {{ chart_name(h.rashi, lang) }}{% else %}House {{ h.n }} · {{ h.rashi }}{% endif %}</p>
-      <p class="font-marcellus text-[28px] leading-tight text-bhagya-ink">{{ _w[0] }}</p>
+      <p class="font-title text-[28px] leading-tight text-bhagya-ink">{{ _w[0] }}</p>
       <p class="text-[17px] leading-relaxed text-bhagya-ink mt-1">{{ _w[1][:1] | upper }}{{ _w[1][1:] }}{{ '।' if lang == 'hi' else '.' }}</p>
       {% for name in h.planets %}
       <p class="flex gap-3 items-start mt-3 text-[17px] leading-relaxed text-bhagya-ink"><img src="/static/planets/{{ name | lower }}.webp" width="40" height="40" alt="" loading="lazy" class="w-10 h-10 flex-none">

@@ -5,7 +5,7 @@
    No class here is new: app.css is committed as built. #}
   <section class="space-y-10">
     <div>
-      <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">पंचांग क्या है?</h2>
+      <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">पंचांग क्या है?</h2>
       <div class="max-w-3xl space-y-3">
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
           पंचांग (यानी &ldquo;पाँच अंग&rdquo;) शास्त्रीय वैदिक पत्रा है। इसके पाँच दैनिक अंग आकाश की स्थिति और कर्म, दोनों की दृष्टि से दिन का स्वभाव बताते हैं:
@@ -21,7 +21,7 @@
     </div>
 
     <div>
-      <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">राहु काल, अभिजित मुहूर्त, चौघड़िया</h2>
+      <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">राहु काल, अभिजित मुहूर्त, चौघड़िया</h2>
       <div class="max-w-3xl space-y-3">
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
           पाँच अंगों के अलावा शास्त्रीय वैदिक गणना में दिन के भीतर के कुछ समय भी आते हैं:
@@ -37,7 +37,7 @@
     </div>
 
     <div>
-      <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">शुभ भाग्य इसकी गणना कैसे करता है</h2>
+      <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">शुभ भाग्य इसकी गणना कैसे करता है</h2>
       <div class="max-w-3xl space-y-3">
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
           सारी गणना <strong>स्विस एफ़ेमेरिस</strong> से, निरयण पद्धति और <strong>लाहिरी (चित्रपक्ष) अयनांश</strong> पर होती है, जो भारतीय शास्त्रीय ज्योतिष का मानक आधार है। आपके शहर का सूर्योदय और सूर्यास्त वहाँ के अक्षांश, देशांतर और समय क्षेत्र से निकाला जाता है, अंदाज़े से नहीं। राहु काल, गुलिक काल, अभिजित और चौघड़िया के समय उसी स्थानीय सूर्योदय और सूर्यास्त से निकलते हैं, इसलिए ये उन तालिकाओं से नहीं मिलेंगे जिनमें केवल मुंबई या केवल दिल्ली के समय लिखे होते हैं।
@@ -47,7 +47,7 @@
   </section>
 
   <section>
-    <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">इससे जुड़े पृष्ठ</h2>
+    <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">इससे जुड़े पृष्ठ</h2>
     <div class="grid sm:grid-cols-2 gap-3">
       {% for href, title, about in [
         ("/muhurat", "मुहूर्त खोजें →", "विवाह, गृह प्रवेश, नामकरण, विद्यारंभ और व्यापार शुरू करने की शुभ तारीख़ें खोजें।"),
@@ -57,8 +57,8 @@
         ("/learn/griha-pravesh-muhurat-2026-2027/", "गृह प्रवेश मुहूर्त 2026-27 →", "गृह प्रवेश की तारीख़ें और उन्हें चुनने के आधार। लेख अंग्रेज़ी में है।"),
         ("/learn/diwali-muhurat-2026/", "दिवाली मुहूर्त 2026 →", "दिवाली के पाँच दिन और हर दिन की पूजा का समय। लेख अंग्रेज़ी में है।"),
       ] %}
-      <a href="{{ href }}" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-lg">{{ title }}</div>
+      <a href="{{ href }}" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+        <div class="font-semibold text-bhagya-indigo text-lg">{{ title }}</div>
         <div class="text-base text-bhagya-muted mt-1">{{ about }}</div>
       </a>
       {% endfor %}

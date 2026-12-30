@@ -540,7 +540,7 @@ def to_html(blocks: list[Block], lang: str, key: str) -> str:
                     *("  <li>" + (f"<strong>{lead[n]}{STOP[n]}</strong> " if lead[n] else "") + f"{sentences(ss)}</li>" for lead, ss in b.items),
                     "</ul>"]
         else:
-            cls = {"head": ' class="font-semibold text-bhagya-ink"', "note": ' class="text-sm text-bhagya-muted"'}.get(b.kind, "")
+            cls = {"head": ' class="font-semibold text-bhagya-ink"', "note": ' class="text-base text-bhagya-muted"'}.get(b.kind, "")
             out.append(f"<p{cls}>{sentences(b.items[0][1])}</p>")
     return "\n".join([*out, "</div>"]) + "\n"
 

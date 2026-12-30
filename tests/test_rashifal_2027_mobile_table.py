@@ -18,7 +18,7 @@ import re
 import pytest
 
 PAGES = ("/rashifal/2027/planets", "/hi/rashifal/2027/planets")
-STICKY = "sticky left-0 bg-bhagya-cream"
+STICKY = "sticky left-0 bg-bhagya-white"
 
 
 def _article(client, path: str) -> str:
@@ -44,7 +44,7 @@ def _header_classes(article: str) -> list[tuple[str, str]]:
 @pytest.mark.parametrize("path", PAGES)
 def test_the_swipe_cue_sits_directly_above_the_scroller_and_is_phone_only(client, path):
     article = _article(client, path)
-    cue = re.search(r'<p class="md:hidden text-xs text-bhagya-muted"[^>]*>[^<]+</p>\s*<div class="overflow-x-auto"', article)
+    cue = re.search(r'<p class="md:hidden text-\[15px\] text-bhagya-muted"[^>]*>[^<]+</p>\s*<div class="overflow-x-auto"', article)
     assert cue, "the md:hidden swipe cue is not immediately above the overflow-x-auto wrapper"
     assert article.count('<div class="overflow-x-auto"') == 1, "the hub has one table scroller"
     assert article.count("md:hidden") == 1, "exactly one phone-only cue, and it is the one above the table"
@@ -62,7 +62,7 @@ def test_the_moon_sign_header_and_all_twelve_row_headers_are_sticky_and_opaque(c
     assert len(sticky) == 13, f"{len(sticky)} sticky header cells, want the Moon-sign header + 12 rows"
     assert all(STICKY in c for c in sticky), [c for c in sticky if STICKY not in c]
     assert STICKY in cols[0], "the Moon-sign column header is not sticky"
-    assert all(STICKY in c for c in rows), "a row header lost sticky left-0 bg-bhagya-cream"
+    assert all(STICKY in c for c in rows), "a row header lost sticky left-0 bg-bhagya-white"
     assert not any("sticky" in c for c in cols[1:]), "only the first column sticks"
 
 

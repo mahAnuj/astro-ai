@@ -53,7 +53,7 @@
     <div class="text-base text-bhagya-muted">
       <time datetime="{{ today_date }}">{{ today_pretty }}</time>
     </div>
-    <h1 class="font-marcellus text-[32px] sm:text-[44px] leading-tight text-bhagya-ink">{{ t(lang, 'rashifal_title') }}</h1>
+    <h1 class="font-title text-[32px] sm:text-[44px] leading-tight text-bhagya-ink">{{ t(lang, 'rashifal_title') }}</h1>
     <p class="text-[17px] sm:text-lg leading-relaxed text-bhagya-muted max-w-2xl">
       {% if lang == 'hi' %}
         अपनी राशि पर क्लिक करें और आज का राशिफल देखें। सभी 12 राशियों के लिए मुफ़्त, कोई साइनअप नहीं।
@@ -62,7 +62,7 @@
       {% endif %}
     </p>
     <p class="text-base text-bhagya-muted">
-      <a href="/" class="text-bhagya-sindoor hover:text-bhagya-ink underline">{{ t(lang, 'rashifal_dont_know') }}</a>
+      <a href="/" class="text-bhagya-indigo hover:text-bhagya-ink underline">{{ t(lang, 'rashifal_dont_know') }}</a>
     </p>
   </header>
 
@@ -74,7 +74,7 @@
     {% for slug, en, sa, glyph, element, hi_element, hi_quality in _rashis %}
     <div class="rashi-card" data-rashi="{{ slug }}">
       <a href="{{ lang_prefix }}/rashifal/{{ slug }}"
-         class="group flex flex-col items-center text-center rounded-md focus:outline-none focus:ring-4 focus:ring-bhagya-saffron/40"
+         class="group flex flex-col items-center text-center rounded-md focus:outline-none focus:ring-4 focus:ring-bhagya-turmeric/40"
          aria-label="{{ t(lang, 'rashifal_grid_reveal', rashi=(t(lang, 'rashi_name_' ~ slug) if lang == 'hi' else en ~ ' / ' ~ sa)) }}">
         {# width/height are the file's real size (#1979); tests/test_img_dimensions_1979.py reads them back from the file. #}
         <img src="/static/coins/{{ slug }}-184.webp" width="184" height="184"
@@ -84,9 +84,9 @@
              class="w-24 sm:w-[150px] h-auto transition-transform motion-reduce:transition-none group-hover:-translate-y-1">
         {# #2163: the Hindi card face is Hindi. The English and Sanskrit names stay in the image alt, an attribute. #}
         {% if lang == 'hi' %}
-        <span class="mt-1.5 font-marcellus text-xl sm:text-2xl leading-tight text-bhagya-ink group-hover:text-bhagya-sindoor">{{ t(lang, 'rashi_name_' ~ slug) }}</span>
+        <span class="mt-1.5 font-title text-xl sm:text-2xl leading-tight text-bhagya-ink group-hover:text-bhagya-indigo">{{ t(lang, 'rashi_name_' ~ slug) }}</span>
         {% else %}
-        <span class="mt-1.5 font-marcellus text-lg sm:text-2xl leading-tight text-bhagya-ink group-hover:text-bhagya-sindoor">{{ en }}</span>
+        <span class="mt-1.5 font-title text-lg sm:text-2xl leading-tight text-bhagya-ink group-hover:text-bhagya-indigo">{{ en }}</span>
         <span class="text-base leading-snug text-bhagya-muted">{{ sa }}</span>
         {% endif %}
         <span class="text-sm sm:text-base leading-snug text-bhagya-muted">{% if lang == 'hi' %}{{ hi_element }} · {{ hi_quality }}{% else %}{{ element | capitalize }}{% endif %}</span>
@@ -104,14 +104,14 @@
      it is model output. #}
   {% if readings %}
   <section aria-labelledby="rashifal-readings-heading" class="space-y-4">
-    <h2 id="rashifal-readings-heading" class="font-marcellus text-[28px] sm:text-4xl leading-tight text-bhagya-ink">{{ t(lang, 'rashifal_grid_readings_heading') }}</h2>
+    <h2 id="rashifal-readings-heading" class="font-title text-[28px] sm:text-4xl leading-tight text-bhagya-ink">{{ t(lang, 'rashifal_grid_readings_heading') }}</h2>
     {% for r in readings %}
     <article id="{{ r.slug }}" class="bg-white border border-bhagya-line p-5 sm:p-6 space-y-3 scroll-mt-4">
-      <h3 class="font-marcellus text-2xl text-bhagya-ink"><a href="{{ r.href }}" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_reading_heading', rashi=r.heading) }}</a></h3>
+      <h3 class="font-title text-2xl text-bhagya-ink"><a href="{{ r.href }}" class="text-bhagya-indigo hover:underline">{{ t(lang, 'rashifal_grid_reading_heading', rashi=r.heading) }}</a></h3>
       <p class="text-[17px] sm:text-lg text-bhagya-ink leading-relaxed break-words">{{ r.opening }}</p>
       {% if r.rest %}
       <details>
-        <summary class="cursor-pointer py-3 text-base font-semibold text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_read_rest') }}</summary>
+        <summary class="cursor-pointer py-3 text-base font-semibold text-bhagya-indigo hover:underline">{{ t(lang, 'rashifal_grid_read_rest') }}</summary>
         <div class="text-[17px] sm:text-lg text-bhagya-ink leading-relaxed whitespace-pre-line break-words">{{ r.rest }}</div>
       </details>
       {% endif %}
@@ -142,9 +142,9 @@
     proves for conditionally-rendered keys. -#}
 <section class="pt-4">
   {% if lang != 'hi' %}
-    <h2 class="font-marcellus text-[28px] sm:text-4xl leading-tight text-bhagya-ink mb-3">How Bhagya's Rashifal is different</h2>
+    <h2 class="font-title text-[28px] sm:text-4xl leading-tight text-bhagya-ink mb-3">How Bhagya's Rashifal is different</h2>
   {% else %}
-    <h2 class="font-marcellus text-[28px] sm:text-4xl leading-tight text-bhagya-ink mb-3">{{ t(lang, 'rashifal_grid_cta_heading') }}</h2>
+    <h2 class="font-title text-[28px] sm:text-4xl leading-tight text-bhagya-ink mb-3">{{ t(lang, 'rashifal_grid_cta_heading') }}</h2>
   {% endif %}
     <div class="bg-white border border-bhagya-line p-5 sm:p-6 space-y-3">
     {% if lang != 'hi' %}
@@ -157,10 +157,10 @@
     {% endif %}
       {# #1926: each language links its OWN hub; the English page is not a Hindi reader's destination. #}
       <p class="text-[17px] sm:text-lg text-bhagya-ink leading-relaxed">
-        {{ t(lang, 'rashifal_grid_year_lead') }} <a href="{{ hindi_url('/rashifal/2027') if lang == 'hi' else '/rashifal/2027' }}" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_year_link') }}</a> {{ t(lang, 'rashifal_grid_year_tail') }}
+        {{ t(lang, 'rashifal_grid_year_lead') }} <a href="{{ hindi_url('/rashifal/2027') if lang == 'hi' else '/rashifal/2027' }}" class="text-bhagya-indigo hover:underline">{{ t(lang, 'rashifal_grid_year_link') }}</a> {{ t(lang, 'rashifal_grid_year_tail') }}
       </p>
       <p class="text-[17px] sm:text-lg text-bhagya-ink leading-relaxed">
-        {{ t(lang, 'rashifal_grid_cta') }} <a href="/kundli" class="text-bhagya-sindoor hover:underline">{{ t(lang, 'rashifal_grid_cta_link') }}</a> {{ t(lang, 'rashifal_grid_cta_tail') }}
+        {{ t(lang, 'rashifal_grid_cta') }} <a href="/kundli" class="text-bhagya-indigo hover:underline">{{ t(lang, 'rashifal_grid_cta_link') }}</a> {{ t(lang, 'rashifal_grid_cta_tail') }}
       </p>
     </div>
   </section>

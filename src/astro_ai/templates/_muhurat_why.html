@@ -20,11 +20,11 @@
 {%- set why = muhurat_why(c, selected_event) -%}
 {%- if why -%}
 {%- set why_tags = {
-     'site_convention': ['site convention', 'bg-bhagya-cream-2 text-bhagya-ink-soft'],
+     'site_convention': ['site convention', 'bg-bhagya-wash text-bhagya-ink-soft'],
      'contested': ['traditions differ', 'bg-amber-100 text-amber-800'],
      'against': ['counted against', 'bg-rose-100 text-rose-800']} -%}
 <details class="mt-1">
-<summary class="cursor-pointer text-bhagya-sindoor text-base font-semibold">Why this date ▼</summary>
+<summary class="cursor-pointer text-bhagya-indigo text-base font-semibold">Why this date ▼</summary>
 <div class="mt-1 space-y-1 text-bhagya-ink">
 {%- if why.note %}
 <p>{{ why.note }}</p>

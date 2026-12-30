@@ -95,8 +95,8 @@ def test_one_scroller_and_five_sticky_opaque_row_headers(client):
     cols = [cl for s, cl in heads if s == "col"]
     assert len(rows) == 5 and len(cols) == 3, (len(rows), len(cols))
     for cl in rows:
-        assert "sticky left-0 bg-bhagya-cream" in cl
-    assert "sticky left-0 bg-bhagya-cream" in cols[0]
+        assert "sticky left-0 bg-bhagya-white" in cl
+    assert "sticky left-0 bg-bhagya-white" in cols[0]
     assert "font-bold" not in sec
 
 

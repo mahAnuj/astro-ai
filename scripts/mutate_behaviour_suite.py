@@ -729,14 +729,14 @@ MUTATIONS = [
     # #305: the /kundli identity tiles ellipsis-clipped 10 of 12 rashi names at 375px.
     ("#305: `truncate` back on the snapshot tile value line (Lagna clipped to an ellipsis)",
      "src/astro_ai/templates/result.html",
-     "leading-tight text-bhagya-cream break-words\">",
-     "leading-tight text-bhagya-cream truncate\">",
+     "leading-tight text-bhagya-white break-words\">",
+     "leading-tight text-bhagya-white truncate\">",
      "test_no_tile_clips_its_text"),
 
     ("#305: `truncate` back on the snapshot tile meta line (Uttara Ashadha Nakshatra clipped)",
      "src/astro_ai/templates/result.html",
-     "text-bhagya-cream/[.8] mt-1 break-words\">",
-     "text-bhagya-cream/[.8] mt-1 truncate\">",
+     "text-bhagya-white/[.8] mt-1 break-words\">",
+     "text-bhagya-white/[.8] mt-1 truncate\">",
      "test_no_tile_clips_its_text"),
 
     ("#305: meta words lose nowrap (the Mahadasha dates split at their hyphens)",

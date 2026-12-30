@@ -14,7 +14,7 @@
 <main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
 
   <header>
-    <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-1">
+    <h1 class="font-title text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-1">
       Manglik Dosh Check {% if details.name %}for {{ details.name }}{% endif %}
     </h1>
     <p class="text-[17px] text-bhagya-muted">
@@ -35,7 +35,7 @@
         {% if manglik.effective_status == 'none' %}✓{% elif manglik.effective_status == 'cancelled' %}✓{% elif manglik.effective_status == 'mitigated' %}◐{% else %}⚠︎{% endif %}
       </div>
       <div class="min-w-0 flex-1">
-        <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-{{ status_color[0] }}-800 mb-2">
+        <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-{{ status_color[0] }}-800 mb-2">
           {{ status_color[1] }}
         </h2>
         {% if manglik.is_manglik %}
@@ -54,7 +54,7 @@
   {% if manglik.cancellations %}
   <!-- CANCELLATIONS -->
   <section class="bg-white border border-emerald-200 p-6">
-    <h3 class="font-marcellus text-[23px] leading-tight text-emerald-800 mb-3">
+    <h3 class="font-title text-[23px] leading-tight text-emerald-800 mb-3">
       {% if manglik.effective_status == 'cancelled' %}Why the dosha is cancelled{% else %}Softening factors{% endif %}
     </h3>
     <ul class="space-y-2 text-[17px] text-bhagya-ink">
@@ -70,18 +70,18 @@
 
   <!-- WHAT NEXT CTAs -->
   <section class="border-t border-bhagya-line pt-6">
-    <h3 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-3">What to do next</h3>
+    <h3 class="font-title text-[23px] leading-tight text-bhagya-ink mb-3">What to do next</h3>
     <div class="space-y-3">
       <a href="/kundli" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-[18px] text-bhagya-sindoor mb-0.5">Get your full free Janma Kundli reading →</div>
+        <div class="font-semibold text-[18px] text-bhagya-indigo mb-0.5">Get your full free Janma Kundli reading →</div>
         <div class="text-[17px] text-bhagya-muted">Same birth details, complete chart + LLM narrative + 7 life areas covered.</div>
       </a>
       <a href="/matching" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-[18px] text-bhagya-sindoor mb-0.5">Check compatibility with your partner →</div>
+        <div class="font-semibold text-[18px] text-bhagya-indigo mb-0.5">Check compatibility with your partner →</div>
         <div class="text-[17px] text-bhagya-muted">Full Ashtakoot 36-Guna matching, with Manglik reconciliation between both charts.</div>
       </a>
       <a href="/learn/manglik-dosh/" class="block py-4 border-t border-bhagya-line">
-        <div class="font-semibold text-[18px] text-bhagya-sindoor mb-0.5">Read the full Manglik Dosh guide →</div>
+        <div class="font-semibold text-[18px] text-bhagya-indigo mb-0.5">Read the full Manglik Dosh guide →</div>
         <div class="text-[17px] text-bhagya-muted">Depth: which houses count (five in the sources we work from, the 1st optional), the cancellation rules the tradition repeats (and where the sources differ), and the remedies that actually work.</div>
       </a>
     </div>
@@ -94,13 +94,13 @@
      clean chart deserves the same nuance as a Manglik one. #}
   <section class="border-t border-bhagya-line pt-6">
     <div class="flex items-start gap-3">
-      <div class="shrink-0 w-9 h-9 rounded-full bg-bhagya-cream-2 border border-bhagya-line flex items-center justify-center">
+      <div class="shrink-0 w-9 h-9 rounded-full bg-bhagya-wash border border-bhagya-line flex items-center justify-center">
         <svg class="w-4 h-4 text-bhagya-ink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
         </svg>
       </div>
       <div class="flex-1">
-        <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-1.5">{{ t(lang, 'manglik_caveat_heading') }}</h2>
+        <h2 class="font-title text-[23px] leading-tight text-bhagya-ink mb-1.5">{{ t(lang, 'manglik_caveat_heading') }}</h2>
         <p class="text-[17px] text-bhagya-ink leading-relaxed">{{ t(lang, 'manglik_caveat_body') }}</p>
       </div>
     </div>
@@ -119,7 +119,7 @@
   </div>
 
   <div class="text-center">
-    <a href="/manglik-check" class="text-[17px] text-bhagya-sindoor hover:text-bhagya-sindoor underline">Check another chart</a>
+    <a href="/manglik-check" class="text-[17px] text-bhagya-indigo hover:text-bhagya-indigo underline">Check another chart</a>
   </div>
 
 </main>

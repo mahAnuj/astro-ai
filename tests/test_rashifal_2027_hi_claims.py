@@ -361,7 +361,7 @@ _HI_RAMAN: dict[tuple[str, int], str] = {
 _HI_FRAME_TAIL = "यह ग्रंथ पूरे भाव के लिए एक ही फल देता है, हर क्षेत्र के लिए अलग नहीं।"
 _HI_MIXED = ("शास्त्रीय गोचर तालिका इस स्थिति को {v} गिनती है, पर उसी ग्रंथ का इसके लिए बताया गया फल दोनों ओर संकेत करता है; "
              "यह पृष्ठ दोनों में सामंजस्य नहीं बिठाता।")
-_HI_H3_CLASS = "font-marcellus text-xl text-bhagya-ink mt-4 mb-1"
+_HI_H3_CLASS = "font-title text-xl text-bhagya-ink mt-4 mb-1"
 _HI_H4_CLASS = "font-semibold text-bhagya-ink mt-4 mb-1"
 
 
@@ -518,7 +518,7 @@ def _hi_areas_html() -> str:
 
 
 def _hi_intro_html() -> str:
-    return (f'    <h2 class="font-marcellus text-2xl text-bhagya-ink pt-4">{_HI_H2}</h2>\n\n'
+    return (f'    <h2 class="font-title text-2xl text-bhagya-ink pt-4">{_HI_H2}</h2>\n\n'
             + "\n\n".join(f"    <p>{p}</p>" for p in _HI_INTRO))
 
 

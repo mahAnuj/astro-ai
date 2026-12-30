@@ -114,7 +114,7 @@ def test_good_hours_are_green_and_hours_to_avoid_are_not(client):
     table = page[page.index("<tbody>"):page.index("</tbody>")]
     rows = dict(re.findall(r'font-semibold">(\w+)</td>.*?(bg-[\w-]+) text', table, re.S))
     assert {n for n, c in rows.items() if c == "bg-emerald-100"} == {"Labh", "Amrit", "Shubh"}
-    assert {n for n, c in rows.items() if c == "bg-amber-50"} == {"Rog", "Kaal", "Udveg"} and rows["Chal"] == "bg-bhagya-cream-2"
+    assert {n for n, c in rows.items() if c == "bg-amber-50"} == {"Rog", "Kaal", "Udveg"} and rows["Chal"] == "bg-bhagya-wash"
     # The words above and below the table rate Udveg the way the table does.
     assert "<strong>Rog / Kaal / Udveg</strong> avoid; <strong>Chal</strong> neutral" in page
     assert "Rog / Kaal / Udveg (avoid), Chal (neutral)" in page

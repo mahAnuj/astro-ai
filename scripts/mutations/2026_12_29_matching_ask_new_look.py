@@ -22,4 +22,7 @@ MUTATIONS = [
     ("ask look: a refused question is answered in English to a Hindi reader", "src/astro_ai/routes/ask.py",
      '"error": ("कम से कम कुछ शब्दों का प्रश्न लिखिए।" if lang == "hi"', '"error": ("कम से कम कुछ शब्दों का प्रश्न लिखिए।" if lang == "xx"',
      "test_a_refused_question_is_refused_in_the_readers_language"),
+    ("matching form: the heart moves again, and off the gap", "src/astro_ai/templates/matching.html",
+     "w-10 h-10 rounded-full bg-white", "w-10 h-10 animate-breathe rounded-full bg-white",
+     "test_the_heart_between_the_two_people_covers_nobodys_boxes"),
 ]

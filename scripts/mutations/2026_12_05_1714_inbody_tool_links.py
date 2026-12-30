@@ -4,7 +4,7 @@ One literal list; the row names the test (tests/test_inbody_tool_links.py) that 
 MUTATIONS = [
     ("#1714: the landing's in-body Muhurat Finder sentence is removed, leaving only the link in the page's own <header>",
      "src/astro_ai/templates/muhurat_landing.html",
-     '<p class="text-[17px] text-bhagya-ink">Planning a different occasion? Browse every event in the free <a href="/muhurat" class="text-bhagya-sindoor hover:text-bhagya-ink underline underline-offset-2">Muhurat Finder</a>.</p>',
+     '<p class="text-[17px] text-bhagya-ink">Planning a different occasion? Browse every event in the free <a href="/muhurat" class="text-bhagya-indigo hover:text-bhagya-ink underline underline-offset-2">Muhurat Finder</a>.</p>',
      "",
      "test_page_links_its_tool_outside_the_chrome"),
 ]

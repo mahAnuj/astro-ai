@@ -11,13 +11,13 @@
 {% if lang == 'hi' %}
 {# The large headings are set for Latin. Devanagari has marks above and below the letters, and at that line height the marks of
    two lines touch (/kundli has the same rule). #}
-<style>#main-content .font-marcellus { line-height: 1.3; }</style>
+<style>#main-content .font-title { line-height: 1.3; }</style>
 {% endif %}
 
 <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 pt-2 pb-8 sm:py-8 space-y-2 sm:space-y-6">
 
   <header>
-    <h1 class="font-marcellus text-[24px] sm:text-4xl leading-tight text-bhagya-ink sm:mb-2">{{ t(lang, 'matching_title') }}</h1>
+    <h1 class="font-title text-[24px] sm:text-4xl leading-tight text-bhagya-ink sm:mb-2">{{ t(lang, 'matching_title') }}</h1>
     {# Below sm the line is read out but not painted: both birth details and the button must fit one phone screen (owner,
        2026-12-29: "Make sure form remains above the fold"; scripts/verify_form_fold.py). #}
     <p class="sr-only sm:not-sr-only text-base text-bhagya-muted">{{ t(lang, 'matching_subtitle') }}</p>
@@ -29,13 +29,13 @@
   {% macro person_form(prefix, heading_key, placeholder_place, collection) %}
   {% set section = 'section-groom' if prefix == 'g_' else 'section-bride' %}
   <div class="space-y-1 sm:space-y-4">
-    <h2 class="font-marcellus text-[17px] sm:text-2xl leading-tight text-bhagya-ink">{{ t(lang, heading_key) }}</h2>
+    <h2 class="font-title text-[17px] sm:text-2xl leading-tight text-bhagya-ink">{{ t(lang, heading_key) }}</h2>
 
     {% if collection and collection.charts %}
     <label class="block">
       <span class="text-sm font-semibold text-bhagya-ink-soft">{% if lang == 'hi' %}सहेजी हुई कुंडली चुनें{% else %}Pick from saved charts{% endif %}</span>
       <select onchange="autoFillFromSaved(this, '{{ prefix }}')"
-              class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded bg-white text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none cursor-pointer">
+              class="mt-1.5 w-full px-3 py-3 border border-bhagya-border rounded bg-white text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none cursor-pointer">
         <option value="">{% if lang == 'hi' %}नीचे खुद भरें{% else %}— Enter manually below —{% endif %}</option>
         {% for c in collection.charts %}
         <option value="{{ c.id }}"
@@ -57,22 +57,22 @@
     <label class="block min-w-0">
       <span class="block truncate text-base leading-[20px] font-semibold text-bhagya-ink">{% if lang == 'hi' %}नाम{% else %}Name{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}वैकल्पिक{% else %}optional{% endif %})</span></span>
       <input type="text" name="{{ prefix }}name" maxlength="80" id="{{ prefix }}name" autocomplete="{{ section }} name"
-             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
     </label>
     <label class="block min-w-0">
       <span class="block truncate text-base leading-[20px] font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म स्थान{% else %}Birth place{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}शहर, देश{% else %}city, country{% endif %})</span></span>
       <input type="text" name="{{ prefix }}birth_place" maxlength="120" id="{{ prefix }}birth_place" required placeholder="{{ placeholder_place }}" autocomplete="{{ section }} address-level2"
-             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
     </label>
     <label class="block min-w-0">
       <span class="block truncate text-base leading-[20px] font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म तिथि{% else %}Birth date{% endif %}</span>
       <input type="date" name="{{ prefix }}birth_date" id="{{ prefix }}birth_date" required autocomplete="{{ section }} bday"
-             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
     </label>
     <label class="block min-w-0">
       <span class="block truncate text-base leading-[20px] font-semibold text-bhagya-ink">{% if lang == 'hi' %}जन्म समय{% else %}Birth time{% endif %} <span class="text-sm text-bhagya-muted font-normal">({% if lang == 'hi' %}स्थानीय{% else %}local{% endif %})</span></span>
       <input type="time" name="{{ prefix }}birth_time" id="{{ prefix }}birth_time" required
-             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+             class="mt-0.5 sm:mt-1 w-full min-w-0 h-[44px] px-2.5 sm:px-3 border border-bhagya-border rounded focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
     </label>
     </div>
   </div>
@@ -89,25 +89,24 @@
        the outer form already pads and borders) and the <h2> plus the heart
        divider carry the Person A / Person B grouping. #}
     <div class="relative grid md:grid-cols-2 gap-2.5 sm:gap-6 md:gap-10">
-      <div class="sm:border-2 sm:border-bhagya-line sm:bg-bhagya-cream-2/30 sm:p-5">
+      <div class="sm:border-2 sm:border-bhagya-line sm:bg-bhagya-wash/30 sm:p-5">
         {{ person_form("g_", "matching_groom", "जैसे मुंबई, भारत" if lang == 'hi' else "e.g. Mumbai, India", collection) }}
       </div>
 
       {# Below md the two people stack: a line between them, so nobody runs from one person's boxes into the other's. #}
       <div class="md:hidden h-px bg-bhagya-border" aria-hidden="true"></div>
 
-      <div class="sm:border-2 sm:border-bhagya-line sm:bg-bhagya-cream-2/30 sm:p-5">
+      <div class="sm:border-2 sm:border-bhagya-line sm:bg-bhagya-wash/30 sm:p-5">
         {{ person_form("b_", "matching_bride", "जैसे दिल्ली, भारत" if lang == 'hi' else "e.g. Delhi, India",  collection) }}
       </div>
 
       {# Central heart connector — desktop only. Positioned absolutely at
-         the midpoint of the two-column grid. `animate-breathe` reuses the
-         Tailwind keyframe already defined in base.html for the Om logo. #}
+         the midpoint of the two-column grid, and no wider than the gap, so it covers nobody's boxes. It
+         keeps still: the `breathe` keyframe sets `transform`, which undid the centring here. #}
       <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-                  w-12 h-12 rounded-full bg-white border-2 border-bhagya-saffron
-                  items-center justify-center pointer-events-none z-10"
-           style="animation: breathe 3s ease-in-out infinite">
-        <svg class="w-6 h-6 text-bhagya-sindoor" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  w-10 h-10 rounded-full bg-white border-2 border-bhagya-turmeric
+                  items-center justify-center pointer-events-none z-10">
+        <svg class="w-6 h-6 text-bhagya-indigo" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
       </div>
@@ -115,7 +114,7 @@
 
     {# Desktop-inline submit (hidden on mobile since we duplicate as sticky) #}
     <button type="submit"
-            class="hidden md:block mt-6 w-full py-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
+            class="hidden md:block mt-6 w-full py-3 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
       <span class="htmx-default">{{ t(lang, 'matching_submit') }} &rarr;</span>
       <span class="htmx-indicator">{% if lang == 'hi' %}गणना हो रही है&hellip;{% else %}Computing&hellip;{% endif %}</span>
     </button>
@@ -126,7 +125,7 @@
        and reduces the scroll-to-check-progress friction. #}
     <div class="md:hidden mt-3">
       <button type="submit"
-              class="w-full py-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
+              class="w-full py-3 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white font-semibold rounded transition-colors disabled:bg-bhagya-muted-2 disabled:cursor-wait">
         <span class="htmx-default">{{ t(lang, 'matching_submit') }} &rarr;</span>
         <span class="htmx-indicator">{% if lang == 'hi' %}गणना हो रही है&hellip;{% else %}Computing&hellip;{% endif %}</span>
       </button>
@@ -136,11 +135,11 @@
   {# Sticky mobile CTA — mirrors the primary submit, appears fixed at
      bottom-of-viewport on mobile only. Uses form= attribute so the
      button submits the form above without needing to be nested inside it. #}
-  <div class="md:hidden fixed bottom-[76px] md:bottom-0 left-0 right-0 z-30 bg-bhagya-cream/95 backdrop-blur border-t border-bhagya-line p-3 no-print"
+  <div class="md:hidden fixed bottom-[76px] md:bottom-0 left-0 right-0 z-30 bg-bhagya-white/95 backdrop-blur border-t border-bhagya-line p-3 no-print"
        id="matching-sticky-cta"
        style="display: none;">
     <button type="submit" form="matching-form"
-            class="w-full py-3 bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream font-semibold rounded transition-colors">
+            class="w-full py-3 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white font-semibold rounded transition-colors">
       {{ t(lang, 'matching_submit') }} &rarr;
     </button>
   </div>
@@ -165,7 +164,7 @@
      Typography plugin is not loaded, so we don't use `prose`). #}
   <section class="pt-10 sm:pt-14 space-y-10">
     <div>
-      <h2 class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-4">What is Ashtakoot Guna Milan?</h2>
+      <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-4">What is Ashtakoot Guna Milan?</h2>
       <div class="max-w-3xl">
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
           <strong>Ashtakoot Guna Milan</strong> ("eight-fold merit matching") is the classical Vedic system for scoring the compatibility of two natal charts for marriage. Total possible: <strong>36 points</strong>, distributed across eight <em>kootas</em> (compatibility axes). A score of around <strong>18/36</strong> is the commonly used "acceptable" floor; 24+/36 is widely read as strong; 30+/36 is rare and excellent. Those cut-offs are a rule of thumb &mdash; Bhagya's own reading of the total, not drawn from the classical texts we hold. But the raw score alone is only half the picture &mdash; Bhakoot dosha, Nadi dosha, and Manglik status can override or be cancelled by other placements, and a good astrologer weighs the felt-life implications of each koota separately rather than just checking the total.
@@ -174,9 +173,9 @@
     </div>
 
     <div>
-      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">The 8 kootas</h3>
+      <h3 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">The 8 kootas</h3>
       <div class="max-w-3xl">
-        <p class="mb-5 border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] text-bhagya-muted leading-relaxed">
+        <p class="mb-5 border-l-[5px] border-double border-bhagya-indigo pl-3 text-[16.5px] text-bhagya-muted leading-relaxed">
           <strong>Which chart goes in which side matters.</strong> Two of the eight kootas
           &mdash; Varna and Gana &mdash; are scored <em>directionally</em> in the classical
           tradition: the same two charts can score differently depending on which partner
@@ -199,16 +198,16 @@
     </div>
 
     <div>
-      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Manglik matching &mdash; beyond the checkbox</h3>
+      <h3 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Manglik matching &mdash; beyond the checkbox</h3>
       <div class="max-w-3xl">
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
-          Manglik (Mangal) Dosh is the classical concern about Mars-placement causing marital friction. Bhagya's matching goes beyond "Mars in the 2nd/4th/7th/8th/12th house from Lagna" (the sources we work from list those five and treat the 1st as an optional addition, which Bhagya counts). We also check Mars from the Moon and Mars from Venus (the three-axis rule), and apply the cancellations it implements &mdash; Mars in own or exalted sign; Jupiter aspecting Mars or the 7th house; and a few others. Where both partners are Manglik, the antidote list we work from says the dosha is cancelled and names no severity condition; Bhagya cancels it only when the two are of comparable severity, which is Bhagya's own condition, not a classical one. Read the full <a href="/learn/manglik-dosh/" class="text-bhagya-sindoor hover:underline">Manglik Dosh explainer</a> for the classical logic.
+          Manglik (Mangal) Dosh is the classical concern about Mars-placement causing marital friction. Bhagya's matching goes beyond "Mars in the 2nd/4th/7th/8th/12th house from Lagna" (the sources we work from list those five and treat the 1st as an optional addition, which Bhagya counts). We also check Mars from the Moon and Mars from Venus (the three-axis rule), and apply the cancellations it implements &mdash; Mars in own or exalted sign; Jupiter aspecting Mars or the 7th house; and a few others. Where both partners are Manglik, the antidote list we work from says the dosha is cancelled and names no severity condition; Bhagya cancels it only when the two are of comparable severity, which is Bhagya's own condition, not a classical one. Read the full <a href="/learn/manglik-dosh/" class="text-bhagya-indigo hover:underline">Manglik Dosh explainer</a> for the classical logic.
         </p>
       </div>
     </div>
 
     <div>
-      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Beyond Ashtakoot &mdash; what matching does NOT check</h3>
+      <h3 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Beyond Ashtakoot &mdash; what matching does NOT check</h3>
       <div class="space-y-4 max-w-3xl">
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
           A good astrologer doesn't stop at Guna Milan. A fuller reading also considers:
@@ -221,25 +220,25 @@
           <li>&bull; Bhava Bala (house strength) via Ashtakvarga &mdash; quantifies which houses can carry their significations.</li>
         </ul>
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
-          This is why we cross-link to <a href="/manglik-check" class="text-bhagya-sindoor hover:underline">Manglik Check</a> and <a href="/sade-sati-check" class="text-bhagya-sindoor hover:underline">Sade Sati Check</a> from the results page. Ashtakoot is the fast screening tool; a full compatibility review requires all these layers.
+          This is why we cross-link to <a href="/manglik-check" class="text-bhagya-indigo hover:underline">Manglik Check</a> and <a href="/sade-sati-check" class="text-bhagya-indigo hover:underline">Sade Sati Check</a> from the results page. Ashtakoot is the fast screening tool; a full compatibility review requires all these layers.
         </p>
       </div>
     </div>
 
     <div>
-      <h3 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Related reading</h3>
+      <h3 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">Related reading</h3>
       <div class="grid sm:grid-cols-2 gap-x-8 max-w-3xl border-b border-bhagya-line">
       <a href="/learn/kundali-matching-ashtakoot-guna-milan/" class="flex items-center min-h-[52px] py-3 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">Full Ashtakoot Guna Milan article</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Full Ashtakoot Guna Milan article</div>
       </a>
       <a href="/learn/manglik-dosh/" class="flex items-center min-h-[52px] py-3 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">Manglik Dosh explainer</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Manglik Dosh explainer</div>
       </a>
       <a href="/learn/marriage-timing-kundli/" class="flex items-center min-h-[52px] py-3 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">Marriage timing in your Kundli</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Marriage timing in your Kundli</div>
       </a>
       <a href="/learn/marriage-delayed/" class="flex items-center min-h-[52px] py-3 border-t border-bhagya-line">
-        <div class="font-semibold text-bhagya-sindoor text-[17px]">Delayed marriage &mdash; classical yogas</div>
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Delayed marriage &mdash; classical yogas</div>
       </a>
       </div>
     </div>

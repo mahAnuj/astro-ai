@@ -346,8 +346,14 @@ _ARTICLE_TITLE_BY_SLUG: dict[str, str] = {
 templates.env.globals["learn_article_count"] = len(learn_registry.learn_articles())
 
 
-# The English sentences natal.txt and matching.txt have the model close a section with, which it copies into Hindi readings too.
-_FOR_MORE = re.compile(r"(?:For more, see|Learn more about|Read our full) [^\n]{0,120}?(?=/learn/[a-z0-9])")
+# The English sentences the prompts have the model close a reading with, which it copies into Hindi readings too.
+_FOR_MORE = re.compile(r"(?:For more, see|For depth on|More on this|Learn more about|Learn the|Understand (?:the|today.s)|Read our) [^\n]{0,120}?(?=/learn/[a-z0-9])")
+
+
+# The marks a model writes around a word or before a point. They were printed as they stood: "- **Saturn mantra**: ...".
+_BOLD = re.compile(r"\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*")
+_ITALIC = re.compile(r"(?<![*\w])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![*\w])")
+_POINT = re.compile(r"^[ \t]*[-*][ \t]+(?=\S)", re.M)
 
 
 def _linkify_learn(text: str, lang: str = "en") -> str:
@@ -389,11 +395,12 @@ def _linkify_learn(text: str, lang: str = "en") -> str:
             # is `_linkify_learn`, which rewrites every /learn/<slug>/ mention
             # inside LLM prose across the whole site, so a stale colour here
             # shows up in the body of readings on every migrated screen at once.
-            f'class="text-bhagya-sindoor hover:text-bhagya-ink underline underline-offset-2">'
+            f'class="text-bhagya-indigo hover:text-bhagya-ink underline underline-offset-2">'
             f'{_html.escape(title)}</a>'
         )
 
-    return Markup(pattern.sub(_replace, escaped))
+    marked = _ITALIC.sub(r"<em>\1</em>", _BOLD.sub(r"<strong>\1</strong>", _POINT.sub("• ", escaped)))
+    return Markup(pattern.sub(_replace, marked))
 
 
 templates.env.filters["linkify_learn"] = _linkify_learn

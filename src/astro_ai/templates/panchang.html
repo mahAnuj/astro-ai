@@ -23,7 +23,7 @@
 {% if lang == 'hi' %}
 {# The large headings are set for Latin. Devanagari has marks above and below the letters, and at that line height the marks of
    two lines touch (/kundli has the same rule). #}
-<style>#main-content .font-marcellus { line-height: 1.3; }</style>
+<style>#main-content .font-title { line-height: 1.3; }</style>
 {% endif %}
 
 {#- A time on this page's own date is bare; one on the next day carries its date, or "00:55" would read as this morning. #}
@@ -37,37 +37,37 @@
   {# THE DAY (redesign, step 4). What a reader opens a panchang for, first and large: the tithi and until when. The city and the
      day links stand under it, on the first screen. On today's page the tithi is the one that holds now; on a dated page it is
      the one at sunrise. #}
-  <header class="bg-bhagya-night text-bhagya-cream">
+  <header class="bg-bhagya-night text-bhagya-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-12 grid gap-7 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16 lg:items-center">
       <div>
-        <h1 class="text-lg sm:text-xl text-bhagya-cream">
+        <h1 class="text-lg sm:text-xl text-bhagya-white">
           {% if lang == 'hi' %}{% if is_today %}आज का पंचांग{% else %}पंचांग{% endif %}{% elif is_today %}Today's Panchang{% else %}Panchang{% endif %} — <time datetime="{{ today_date }}">{{ today_pretty }}</time>
         </h1>
         {% if tithi_now %}
-        <p class="font-marcellus leading-[1.15] mt-1"><span class="block text-[38px] sm:text-[54px]">{{ limb_name(tithi_now) }}</span> <span class="block text-[24px] sm:text-[30px] text-bhagya-saffron">{% if lang == 'hi' %}{{ at(tithi_now.end) }} तक{% else %}until {{ at(tithi_now.end) }}{% endif %}</span></p>
+        <p class="font-title leading-[1.15] mt-1"><span class="block text-[38px] sm:text-[54px]">{{ limb_name(tithi_now) }}</span> <span class="block text-[24px] sm:text-[30px] text-bhagya-turmeric">{% if lang == 'hi' %}{{ at(tithi_now.end) }} तक{% else %}until {{ at(tithi_now.end) }}{% endif %}</span></p>
         {% endif %}
-        {% if answer_sentence %}<p class="text-[17px] sm:text-lg leading-relaxed text-bhagya-cream mt-3 max-w-2xl" data-answer-sentence>{{ answer_sentence }}</p>{% endif %}
+        {% if answer_sentence %}<p class="text-[17px] sm:text-lg leading-relaxed text-bhagya-white mt-3 max-w-2xl" data-answer-sentence>{{ answer_sentence }}</p>{% endif %}
         {# Prev / next day navigation — indexable so Google can crawl the
            rolling window without needing every URL in sitemap. #}
         <nav class="flex flex-wrap items-center gap-2 mt-4 no-print" aria-label="{% if lang == 'hi' %}दिन बदलें{% else %}Day navigation{% endif %}">
-          <a href="/panchang/{{ prev_day }}" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-cream/[.4] hover:border-bhagya-saffron text-base text-bhagya-cream" rel="prev">
+          <a href="/panchang/{{ prev_day }}" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-white/[.4] hover:border-bhagya-turmeric text-base text-bhagya-white" rel="prev">
             &larr;&nbsp;{% if lang == 'hi' %}पिछला दिन{% else %}Previous day{% endif %}
           </a>
           {% if not is_today %}
-          <a href="/panchang" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-saffron text-base font-semibold text-bhagya-saffron">{% if lang == 'hi' %}आज पर जाएँ{% else %}Jump to today{% endif %}</a>
+          <a href="/panchang" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-turmeric text-base font-semibold text-bhagya-turmeric">{% if lang == 'hi' %}आज पर जाएँ{% else %}Jump to today{% endif %}</a>
           {% endif %}
-          <a href="/panchang/{{ next_day }}" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-cream/[.4] hover:border-bhagya-saffron text-base text-bhagya-cream" rel="next">
+          <a href="/panchang/{{ next_day }}" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-white/[.4] hover:border-bhagya-turmeric text-base text-bhagya-white" rel="next">
             {% if lang == 'hi' %}अगला दिन{% else %}Next day{% endif %}&nbsp;&rarr;
           </a>
         </nav>
         {# City picker — inline mini-form. Defaults to Mumbai; users can pick
            any city on demand. If they have a saved Kundli chart, we prefill. #}
         <form method="get" action="/panchang" class="mt-5 max-w-md no-print">
-          <label for="pan-city" class="block text-base text-bhagya-cream mb-1">{% if lang == 'hi' %}गणना <strong>{{ city_display }}</strong> के लिए। शहर बदलें:{% else %}Computed for <strong>{{ city_display }}</strong>. Change city:{% endif %}</label>
+          <label for="pan-city" class="block text-base text-bhagya-white mb-1">{% if lang == 'hi' %}गणना <strong>{{ city_display }}</strong> के लिए। शहर बदलें:{% else %}Computed for <strong>{{ city_display }}</strong>. Change city:{% endif %}</label>
           <span class="flex gap-2">
             <input id="pan-city" type="text" name="city" maxlength="120" value="{{ city }}" placeholder="{% if lang == 'hi' %}जैसे मुंबई, भारत{% else %}e.g. Mumbai, India{% endif %}"
-                   class="min-w-0 flex-1 h-12 bg-white border border-bhagya-border rounded-md px-3 text-base text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-            <button type="submit" class="h-12 px-5 rounded-md bg-bhagya-saffron hover:bg-bhagya-cream text-bhagya-night text-base font-semibold transition-colors">
+                   class="min-w-0 flex-1 h-12 bg-white border border-bhagya-border rounded-md px-3 text-base text-bhagya-ink focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
+            <button type="submit" class="h-12 px-5 rounded-md bg-bhagya-turmeric hover:bg-bhagya-white text-bhagya-night text-base font-semibold transition-colors">
               {% if lang == 'hi' %}बदलें{% else %}Update{% endif %}
             </button>
           </span>
@@ -84,7 +84,7 @@
         </svg>
         <div>
           <label for="pan-tithi" class="block text-base leading-snug">{% if lang == 'hi' %}30 तिथियाँ देखें{% else %}Slide through the 30 tithis{% endif %}</label>
-          <input id="pan-tithi" type="range" min="0" max="29" value="{{ _t }}" disabled class="block w-full h-11 accent-bhagya-saffron">
+          <input id="pan-tithi" type="range" min="0" max="29" value="{{ _t }}" disabled class="block w-full h-11 accent-bhagya-turmeric">
           <p data-moon-line aria-live="polite" class="text-lg leading-snug"><strong>{{ tithi_names[_t] }}</strong><br><span>{{ _t + 1 }}</span> / 30</p>
         </div>
       </div>
@@ -101,16 +101,16 @@
      Cross-links to /festivals (issue #132); there are no per-festival
      pages by design, long-form lives under /learn. #}
   {% if festivals_on_date %}
-  <section class="border-l-[5px] border-bhagya-saffron pl-4 sm:pl-5 space-y-4">
+  <section class="border-l-[5px] border-bhagya-turmeric pl-4 sm:pl-5 space-y-4">
     {% for festival in festivals_on_date %}
     <div class="space-y-2">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 class="font-marcellus text-[24px] text-bhagya-ink">
+        <h2 class="font-title text-[24px] text-bhagya-ink">
           {% if lang == 'hi' %}{{ festival.name_hi or festival.name_en }}{% else %}{{ festival.name_en }}{% if festival.name_hi %}
           <span lang="hi" class="font-normal text-base text-bhagya-muted">{{ festival.name_hi }}</span>{% endif %}{% endif %}
         </h2>
         {% if loop.first %}
-        <span class="inline-block px-2.5 py-1 rounded text-sm font-semibold bg-emerald-100 text-emerald-800">
+        <span class="inline-block px-2.5 py-1 rounded text-base font-semibold bg-emerald-100 text-emerald-800">
           {% if lang == 'hi' %}{% if is_today %}आज{% else %}इस दिन{% endif %}{% elif is_today %}Today{% else %}On this day{% endif %}
         </span>
         {% endif %}
@@ -122,14 +122,14 @@
       {% endif %}
     </div>
     {% endfor %}
-    <a href="/festivals" class="inline-block text-base font-semibold text-bhagya-sindoor hover:underline">
+    <a href="/festivals" class="inline-block text-base font-semibold text-bhagya-indigo hover:underline">
       {% if lang == 'hi' %}पूरा त्यौहार कैलेंडर देखें{% else %}See the full festival calendar{% endif %} &rarr;
     </a>
   </section>
   {% endif %}
 
   {% if error %}
-  <div class="p-4 bg-amber-50 border border-amber-200 rounded text-sm text-amber-800">
+  <div class="p-4 bg-amber-50 border border-amber-200 rounded text-base text-amber-800">
     {% if lang == 'hi' %}"{{ city }}" नाम की जगह नहीं मिली, इसलिए मुंबई का पंचांग दिखाया जा रहा है। वर्तनी बदलकर देखें या देश का नाम भी लिखें (जैसे "दिल्ली, भारत")।{% else %}Couldn't geocode "{{ city }}" — showing Panchang for Mumbai instead. Try a different spelling or add the country name (e.g. "Delhi, India").{% endif %}
   </div>
   {# #1402: `geocode` = the requested city failed and a fallback was served; `compute` = the fallback failed too. The route's word is re-checked here, so a stray value can only read as 'geocode'; never the city, which is typed text. This counts error RENDERS, not seekers: a reload re-fires it. Params are exactly {tool, kind}. #}
@@ -141,7 +141,7 @@
   {% if p %}
   {# THE HOURS TO KNOW #}
   <section aria-labelledby="pan-hours">
-    <h2 id="pan-hours" class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">{% if lang == 'hi' %}{% if is_today %}आज के समय{% else %}इस दिन के समय{% endif %}{% elif is_today %}Today's hours{% else %}The hours of this day{% endif %}</h2>
+    <h2 id="pan-hours" class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">{% if lang == 'hi' %}{% if is_today %}आज के समय{% else %}इस दिन के समय{% endif %}{% elif is_today %}Today's hours{% else %}The hours of this day{% endif %}</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
     {#- Rahu Kaal, Gulika Kaal, Abhijit and Choghadiya are each a fixed fraction of the
        sunrise-to-sunset period. At polar latitudes a date can hold no such
@@ -149,9 +149,9 @@
        windows that end before they start (Tromso 2026-05-17: Rahu Kaal
        00:14—00:06). Disclose instead of rendering them. Issue #227. #}
     {%- if p.daylight_ordinary %}
-    <div class="border-t-[3px] border-bhagya-saffron pt-3">
+    <div class="border-t-[3px] border-bhagya-turmeric pt-3">
       <div class="text-base text-bhagya-muted">{% if lang == 'hi' %}राहु काल (वर्जित){% else %}Rahu Kaal (avoid){% endif %}</div>
-      <div class="text-[24px] sm:text-[27px] leading-tight font-marcellus text-bhagya-ink tabular-nums">
+      <div class="text-[24px] sm:text-[27px] leading-tight font-title text-bhagya-ink tabular-nums">
         {{ p.rahu_kaal_start.strftime('%H:%M') }} — {{ p.rahu_kaal_end.strftime('%H:%M') }}
       </div>
       <div class="text-base text-bhagya-muted mt-1">{% if lang == 'hi' %}दिन के उजाले का अशुभ आठवाँ भाग{% else %}Inauspicious 1/8 of daylight{% endif %}</div>
@@ -161,16 +161,16 @@
        scripts/verify_panchang_angas.py. The subtitle says it is an inference
        because it is one (Rao gives a longitude, not a window), and attributes
        no prohibition to Rao — he supports only that Gulika is Saturn-natured. #}
-    <div class="border-t-[3px] border-bhagya-saffron pt-3">
+    <div class="border-t-[3px] border-bhagya-turmeric pt-3">
       <div class="text-base text-bhagya-muted">{% if lang == 'hi' %}गुलिक काल (वर्जित){% else %}Gulika Kaal (avoid){% endif %}</div>
-      <div class="text-[24px] sm:text-[27px] leading-tight font-marcellus text-bhagya-ink tabular-nums">
+      <div class="text-[24px] sm:text-[27px] leading-tight font-title text-bhagya-ink tabular-nums">
         {{ p.gulika_start.strftime('%H:%M') }} — {{ p.gulika_end.strftime('%H:%M') }}
       </div>
       <div class="text-base text-bhagya-muted mt-1">{% if lang == 'hi' %}दिन के उजाले का शनि वाला आठवाँ भाग; राव की पुस्तक से हमारा निष्कर्ष, जिसे एक प्रकाशित पंचांग से मिलाया गया है{% else %}Saturn's 1/8 of daylight, inferred from Rao and confirmed against a published almanac{% endif %}</div>
     </div>
-    <div class="border-t-[3px] border-bhagya-sindoor pt-3">
+    <div class="border-t-[3px] border-bhagya-indigo pt-3">
       <div class="text-base text-bhagya-muted">{% if lang == 'hi' %}अभिजित मुहूर्त (मध्याह्न){% else %}Abhijit Muhurat (midday){% endif %}</div>
-      <div class="text-[24px] sm:text-[27px] leading-tight font-marcellus text-bhagya-ink tabular-nums">
+      <div class="text-[24px] sm:text-[27px] leading-tight font-title text-bhagya-ink tabular-nums">
         {{ p.abhijit_start.strftime('%H:%M') }} — {{ p.abhijit_end.strftime('%H:%M') }}
       </div>
       <div class="text-base text-bhagya-muted mt-1">{% if lang == 'hi' %}मध्याह्न का मुहूर्त: दिन के उजाले का पंद्रहवाँ भाग, 12 घंटे के दिन में लगभग 48 मिनट, जिनके बीच में सूर्य-मध्याह्न होता है{% else %}The midday muhurta: a fifteenth of daylight, ~48 min on a 12-hour day, centred on solar noon{% endif %}</div>
@@ -178,7 +178,7 @@
     {%- else %}
     <div class="sm:col-span-2 lg:col-span-3 bg-amber-50 border border-amber-200 p-4">
       <div class="text-base font-semibold text-amber-800 mb-1">{% if lang == 'hi' %}इस दिन सूर्योदय से सूर्यास्त वाला सामान्य दिन नहीं है{% else %}No ordinary sunrise-to-sunset day{% endif %}</div>
-      <div class="text-lg font-marcellus text-amber-900 tabular-nums">
+      <div class="text-lg font-title text-amber-900 tabular-nums">
         {% if lang == 'hi' %}सूर्योदय{% else %}Sunrise{% endif %} {{ day_month(p.sunrise, lang) }}, {{ p.sunrise.strftime('%H:%M') }} · {% if lang == 'hi' %}सूर्यास्त{% else %}Sunset{% endif %} {{ day_month(p.sunset, lang) }}, {{ p.sunset.strftime('%H:%M') }}
       </div>
       <p class="text-base text-amber-800 mt-2">
@@ -196,9 +196,9 @@
     {%- endif %}
     {# Bhadra is the karana Vishti. Its hours come from the fourth line below, so the two cannot differ. #}
     {% for part in (lines.lines.karana if lines else []) if part.name == 'Vishti' %}
-    <div class="border-t-[3px] border-bhagya-saffron pt-3">
+    <div class="border-t-[3px] border-bhagya-turmeric pt-3">
       <div class="text-base text-bhagya-muted">{% if lang == 'hi' %}भद्रा (वर्जित){% else %}Bhadra (avoid){% endif %}</div>
-      <div class="text-[24px] sm:text-[27px] leading-tight font-marcellus text-bhagya-ink tabular-nums">
+      <div class="text-[24px] sm:text-[27px] leading-tight font-title text-bhagya-ink tabular-nums">
         {{ at(part.start or lines.begin) }} — {{ at(part.end) }}
       </div>
       <div class="text-base text-bhagya-muted mt-1">{% if lang == 'hi' %}विष्टि करण, जिसे परंपरा में शुभ शुरुआत के लिए छोड़ा जाता है{% else %}The karana Vishti, traditionally avoided for auspicious beginnings{% endif %}</div>
@@ -213,22 +213,22 @@
   <div class="grid gap-x-10 gap-y-2 lg:grid-cols-[minmax(0,1fr)_17rem] border-t border-bhagya-line pt-4">
     <div>
       <div class="text-base text-bhagya-muted">{{ label }}</div>
-      <div class="text-[24px] sm:text-[27px] leading-tight font-marcellus text-bhagya-ink">{{ value }}</div>
+      <div class="text-[24px] sm:text-[27px] leading-tight font-title text-bhagya-ink">{{ value }}</div>
       {% if parts %}<p class="text-[17px] leading-relaxed text-bhagya-ink">{{ until(parts) }}</p>{% endif %}
       {% if lines %}
       <div class="relative h-11 mt-2" aria-hidden="true">
         {% for part in parts or [none] %}
-        <span class="absolute inset-y-0 overflow-hidden whitespace-nowrap border border-l-[4px] border-bhagya-sindoor px-2 text-base leading-[42px] text-bhagya-ink {% if part and part.name == 'Vishti' %}bg-amber-50{% elif loop.first %}bg-bhagya-cream-2{% else %}bg-white{% endif %}" style="left:{{ part.left if part else 0 }}%;width:{{ part.width if part else 100 }}%">{% if not part %}{{ value }}{% elif part.width >= 22 %}{{ panchang_text(panchang_name(part.name, lang), lang) }}{% endif %}</span>
+        <span class="absolute inset-y-0 overflow-hidden whitespace-nowrap border border-l-[4px] border-bhagya-indigo px-2 text-base leading-[42px] text-bhagya-ink {% if part and part.name == 'Vishti' %}bg-amber-50{% elif loop.first %}bg-bhagya-wash{% else %}bg-white{% endif %}" style="left:{{ part.left if part else 0 }}%;width:{{ part.width if part else 100 }}%">{% if not part %}{{ value }}{% elif part.width >= 22 %}{{ panchang_text(panchang_name(part.name, lang), lang) }}{% endif %}</span>
         {% endfor %}
-        {% if now_percent is not none %}<i data-now class="absolute -inset-y-1 w-1.5 -ml-[3px] rounded-full bg-bhagya-saffron" style="left:{{ now_percent }}%"></i>{% endif %}
+        {% if now_percent is not none %}<i data-now class="absolute -inset-y-1 w-1.5 -ml-[3px] rounded-full bg-bhagya-turmeric" style="left:{{ now_percent }}%"></i>{% endif %}
       </div>
       {% endif %}
     </div>
-    <aside class="border-l-[5px] border-double border-bhagya-sindoor pl-3 text-[16.5px] leading-relaxed text-bhagya-muted self-start"><p>{{ meaning }}</p>{% if note %}<p class="mt-1">{{ note[:1] | upper }}{{ note[1:] }}</p>{% endif %}</aside>
+    <aside class="border-l-[5px] border-double border-bhagya-indigo pl-3 text-[16.5px] leading-relaxed text-bhagya-muted self-start"><p>{{ meaning }}</p>{% if note %}<p class="mt-1">{{ note[:1] | upper }}{{ note[1:] }}</p>{% endif %}</aside>
   </div>
   {% endmacro %}
   <section aria-labelledby="pan-limbs"{% if lines and now_percent is not none %} data-lines="{{ lines.begin.timestamp() | int }},{{ lines.finish.timestamp() | int }}"{% endif %}>
-    <h2 id="pan-limbs" class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-2">{% if lang == 'hi' %}पाँच अंग, पाँच रेखाएँ{% else %}Five limbs, five lines{% endif %}</h2>
+    <h2 id="pan-limbs" class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-2">{% if lang == 'hi' %}पाँच अंग, पाँच रेखाएँ{% else %}Five limbs, five lines{% endif %}</h2>
     <p class="text-[17px] sm:text-lg leading-relaxed text-bhagya-ink max-w-3xl">{% if lang == 'hi' %}पंचांग यानी &ldquo;पाँच अंग&rdquo;। हर रेखा इस सूर्योदय से अगले सूर्योदय तक चलती है।{% if now_percent is not none %} पीली रेखा अभी का समय है: ऊपर से नीचे पढ़ें।{% endif %}{% else %}Panchang means &ldquo;five limbs&rdquo;. Each line runs from this sunrise to the next.{% if now_percent is not none %} The yellow mark is now: read straight down it.{% endif %}{% endif %}</p>
     {% if lines %}
     <div class="relative h-6 mt-4 text-base text-bhagya-muted tabular-nums lg:mr-[19.5rem]" aria-hidden="true">
@@ -262,7 +262,7 @@
   {# CHOGHADIYA — 8 sub-day windows #}
   {% if choghadiya %}
   <section>
-    <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">{% if lang == 'hi' %}चौघड़िया: दिन के 8 भाग{% else %}Choghadiya — 8 daytime windows{% endif %}</h2>
+    <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">{% if lang == 'hi' %}चौघड़िया: दिन के 8 भाग{% else %}Choghadiya — 8 daytime windows{% endif %}</h2>
     <p class="text-[17px] leading-relaxed text-bhagya-ink mb-4 max-w-3xl">
       {% if lang == 'hi' %}
       मुहूर्त का समय चुनने के लिए दिन के पारंपरिक भाग। <strong>अमृत / शुभ / लाभ</strong> शुभ हैं; <strong>रोग / काल / उद्वेग</strong> वर्जित हैं; <strong>चर</strong> सामान्य है।
@@ -277,9 +277,9 @@
       </div>
       <div class="relative flex h-14">
         {% for w in choghadiya %}
-        <span class="flex-1 min-w-0 border-r-2 border-bhagya-cream flex items-center justify-center text-sm sm:text-base font-semibold {% if w.auspiciousness in ['good', 'best'] %}bg-emerald-100 text-emerald-800{% elif w.auspiciousness == 'avoid' %}bg-amber-50 text-amber-800{% else %}bg-bhagya-cream-2 text-bhagya-ink-soft{% endif %}">{{ panchang_text(w.name, lang) }}</span>
+        <span class="flex-1 min-w-0 border-r-2 border-bhagya-white flex items-center justify-center text-sm sm:text-base font-semibold {% if w.auspiciousness in ['good', 'best'] %}bg-emerald-100 text-emerald-800{% elif w.auspiciousness == 'avoid' %}bg-amber-50 text-amber-800{% else %}bg-bhagya-wash text-bhagya-ink-soft{% endif %}">{{ panchang_text(w.name, lang) }}</span>
         {% endfor %}
-        {% if day_percent is not none %}<i class="absolute -inset-y-1 w-1.5 -ml-[3px] rounded-full bg-bhagya-saffron" data-now-day="{{ p.sunrise.timestamp() | int }},{{ p.sunset.timestamp() | int }}" style="left:{{ day_percent }}%"></i>{% endif %}
+        {% if day_percent is not none %}<i class="absolute -inset-y-1 w-1.5 -ml-[3px] rounded-full bg-bhagya-turmeric" data-now-day="{{ p.sunrise.timestamp() | int }},{{ p.sunset.timestamp() | int }}" style="left:{{ day_percent }}%"></i>{% endif %}
       </div>
     </div>
     <table class="w-full max-w-3xl text-[17px] mt-5">
@@ -300,7 +300,7 @@
             <span class="inline-block px-2.5 py-1 rounded text-base font-semibold
               {% if aus in ['good', 'best'] %}bg-emerald-100 text-emerald-800
               {% elif aus == 'avoid' %}bg-amber-50 text-amber-800
-              {% else %}bg-bhagya-cream-2 text-bhagya-ink-soft{% endif %}">
+              {% else %}bg-bhagya-wash text-bhagya-ink-soft{% endif %}">
               {{ panchang_text(aus, lang) if lang == 'hi' else aus | capitalize }}
             </span>
           </td>
@@ -314,12 +314,12 @@
   {# SUN, MOON AND THE MONTH #}
   <section class="grid gap-12 lg:grid-cols-2 lg:gap-16">
     <div>
-      <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">{% if lang == 'hi' %}सूर्य और चंद्र{% else %}Sun and Moon{% endif %}</h2>
+      <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">{% if lang == 'hi' %}सूर्य और चंद्र{% else %}Sun and Moon{% endif %}</h2>
       <div class="grid sm:grid-cols-2 gap-x-6 gap-y-5">
     {% if p.daylight_ordinary %}
     <div class="border-t border-bhagya-line pt-3">
       <div class="text-base text-bhagya-muted">{% if lang == 'hi' %}सूर्योदय / सूर्यास्त{% else %}Sunrise / Sunset{% endif %}</div>
-      <div class="text-[21px] font-marcellus leading-snug text-bhagya-ink tabular-nums">
+      <div class="text-[21px] font-title leading-snug text-bhagya-ink tabular-nums">
         {{ p.sunrise.strftime('%H:%M') }} — {{ p.sunset.strftime('%H:%M') }}
       </div>
       <div class="text-base text-bhagya-muted mt-1">{% if lang == 'hi' %}{{ city_display }} का स्थानीय समय{% else %}Local time at {{ city_display }}{% endif %}</div>
@@ -328,7 +328,7 @@
     {% if moon_info %}
     <div class="border-t border-bhagya-line pt-3">
       <div class="text-base text-bhagya-muted">{% if lang == 'hi' %}दोपहर में चंद्र{% else %}The Moon at noon{% endif %}</div>
-      <div class="text-[21px] font-marcellus leading-snug text-bhagya-ink">{{ chart_name(moon_info.rashi, lang) }}</div>
+      <div class="text-[21px] font-title leading-snug text-bhagya-ink">{{ chart_name(moon_info.rashi, lang) }}</div>
       <div class="text-base text-bhagya-muted mt-1">{{ panchang_name(moon_info.nakshatra, lang) }} {% if lang == 'hi' %}नक्षत्र{% else %}nakshatra{% endif %}</div>
     </div>
     {% endif %}
@@ -367,10 +367,10 @@
     {%- else %}
     <div class="border-t border-bhagya-line pt-3">
       <div class="text-base text-bhagya-muted">{% if lang == 'hi' %}चंद्रोदय / चंद्रास्त{% else %}Moonrise / Moonset{% endif %}</div>
-      <div class="text-[21px] font-marcellus leading-snug text-bhagya-ink tabular-nums">
+      <div class="text-[21px] font-title leading-snug text-bhagya-ink tabular-nums">
         {% if moon_times.rise %}{% if lang == 'hi' %}चंद्रोदय{% else %}Moonrise{% endif %} {{ moon_times.rise.strftime('%H:%M') }}{% if moon_times.rise_next_day %} <span class="text-base text-bhagya-muted">{% if lang == 'hi' %}({{ day_month(moon_times.rise, lang) }}){% else %}on {{ day_month(moon_times.rise, lang) }}{% endif %}</span>{% endif %}{% else %}<span class="text-base text-bhagya-muted">{% if lang == 'hi' %}इस तारीख़ में चंद्रोदय नहीं है{% else %}No moonrise on this date{% endif %}</span>{% endif %}
       </div>
-      <div class="text-[21px] font-marcellus leading-snug text-bhagya-ink tabular-nums">
+      <div class="text-[21px] font-title leading-snug text-bhagya-ink tabular-nums">
         {% if moon_times.set %}{% if lang == 'hi' %}चंद्रास्त{% else %}Moonset{% endif %} {{ moon_times.set.strftime('%H:%M') }}{% if moon_times.set_next_day %} <span class="text-base text-bhagya-muted">{% if lang == 'hi' %}({{ day_month(moon_times.set, lang) }}){% else %}on {{ day_month(moon_times.set, lang) }}{% endif %}</span>{% endif %}{% else %}<span class="text-base text-bhagya-muted">{% if lang == 'hi' %}इस तारीख़ में चंद्रास्त नहीं है{% else %}No moonset on this date{% endif %}</span>{% endif %}
       </div>
       <div class="text-base text-bhagya-muted mt-1">{% if lang == 'hi' %}{{ city_display }} का स्थानीय समय{% else %}Local time at {{ city_display }}{% endif %}</div>
@@ -390,12 +390,12 @@
     </div>
     {% if month %}
     <div>
-      <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">{{ month.title }}</h2>
+      <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">{{ month.title }}</h2>
       <table class="w-full table-fixed text-center text-base">
         <thead class="text-bhagya-muted"><tr>{% for d in month.weekdays %}<th class="font-normal pb-1">{{ d }}</th>{% endfor %}</tr></thead>
         <tbody>
         {% for week in month.weeks %}
-          <tr>{% for d in week %}<td class="p-0.5">{% if d %}<a href="/panchang/{{ d.iso }}" class="block min-h-[56px] pt-1 border-b-[4px] {% if d.iso == today_date %}bg-bhagya-sindoor text-bhagya-cream {% else %}bg-bhagya-cream-2 text-bhagya-ink {% endif %}{% if d.festival %}border-bhagya-saffron{% elif d.iso == today_date %}border-bhagya-sindoor{% else %}border-bhagya-cream-2{% endif %}"{% if d.iso == today_date %} aria-current="date"{% endif %}{% if d.festival %} title="{% if lang == 'hi' %}त्यौहार का दिन{% else %}A festival day{% endif %}"{% endif %}><span class="block font-semibold leading-tight">{{ d.day }}</span><svg viewBox="0 0 24 24" class="w-6 h-6 mx-auto" aria-hidden="true"><circle cx="12" cy="12" r="10" class="fill-bhagya-gold"/><path d="{{ moon_dark(d.angle, 12, 12, 10) }}" class="fill-bhagya-ink"/></svg></a>{% endif %}</td>{% endfor %}</tr>
+          <tr>{% for d in week %}<td class="p-0.5">{% if d %}<a href="/panchang/{{ d.iso }}" class="block min-h-[56px] pt-1 border-b-[4px] {% if d.iso == today_date %}bg-bhagya-indigo text-bhagya-white {% else %}bg-bhagya-wash text-bhagya-ink {% endif %}{% if d.festival %}border-bhagya-turmeric{% elif d.iso == today_date %}border-bhagya-indigo{% else %}border-bhagya-wash{% endif %}"{% if d.iso == today_date %} aria-current="date"{% endif %}{% if d.festival %} title="{% if lang == 'hi' %}त्यौहार का दिन{% else %}A festival day{% endif %}"{% endif %}><span class="block font-semibold leading-tight">{{ d.day }}</span><svg viewBox="0 0 24 24" class="w-6 h-6 mx-auto" aria-hidden="true"><circle cx="12" cy="12" r="10" class="fill-bhagya-gold"/><path d="{{ moon_dark(d.angle, 12, 12, 10) }}" class="fill-bhagya-ink"/></svg></a>{% endif %}</td>{% endfor %}</tr>
         {% endfor %}
         </tbody>
       </table>
@@ -407,10 +407,10 @@
 
   {% if coming_up %}
   <section>
-    <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">{% if lang == 'hi' %}आगे के त्यौहार{% else %}Festivals coming up{% endif %}</h2>
+    <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">{% if lang == 'hi' %}आगे के त्यौहार{% else %}Festivals coming up{% endif %}</h2>
     <ul class="grid sm:grid-cols-3 gap-x-8 gap-y-4">
       {% for f in coming_up %}
-      <li class="border-t border-bhagya-line pt-3"><a href="/panchang/{{ f.iso }}" class="block group"><span class="block font-marcellus text-[24px] leading-tight text-bhagya-sindoor">{{ f.pretty }}</span><span class="block text-lg text-bhagya-ink group-hover:underline">{{ f.name }}</span></a></li>
+      <li class="border-t border-bhagya-line pt-3"><a href="/panchang/{{ f.iso }}" class="block group"><span class="block font-title text-[24px] leading-tight text-bhagya-indigo">{{ f.pretty }}</span><span class="block text-lg text-bhagya-ink group-hover:underline">{{ f.name }}</span></a></li>
       {% endfor %}
     </ul>
   </section>
@@ -424,7 +424,7 @@
      not loaded, so `prose` classes silently render unstyled). #}
   <section class="space-y-10">
     <div>
-      <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">What is Panchang?</h2>
+      <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">What is Panchang?</h2>
       <div class="max-w-3xl space-y-3">
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
           Panchang (literally "five limbs") is the classical Vedic almanac. Five daily angas describe the character of the day astronomically and karmically:
@@ -440,7 +440,7 @@
     </div>
 
     <div>
-      <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">Rahu Kaal, Abhijit Muhurta, Choghadiya</h2>
+      <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">Rahu Kaal, Abhijit Muhurta, Choghadiya</h2>
       <div class="max-w-3xl space-y-3">
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
           Beyond the five angas, classical Vedic timing includes sub-day windows:
@@ -456,7 +456,7 @@
     </div>
 
     <div>
-      <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">How Bhagya computes it</h2>
+      <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-3">How Bhagya computes it</h2>
       <div class="max-w-3xl space-y-3">
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
           All calculations use <strong>Swiss Ephemeris</strong> on sidereal <strong>Lahiri (Chitrapaksha) ayanamsa</strong>, the standard Indian classical convention. Sunrise/sunset for your city are computed from the local latitude/longitude + timezone, not approximated. Rahu Kaal, Gulika Kaal, Abhijit, and Choghadiya windows are derived from that local sunrise/sunset &mdash; they will not match tables that hardcode Mumbai-only or Delhi-only times.
@@ -467,30 +467,30 @@
 
   {# CROSS-LINKS #}
   <section>
-    <h2 class="font-marcellus text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">Related</h2>
+    <h2 class="font-title text-[28px] sm:text-[34px] leading-tight text-bhagya-ink mb-4">Related</h2>
     <div class="grid sm:grid-cols-2 gap-3">
-      <a href="/muhurat" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-lg">Muhurat Finder →</div>
+      <a href="/muhurat" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+        <div class="font-semibold text-bhagya-indigo text-lg">Muhurat Finder →</div>
         <div class="text-base text-bhagya-muted mt-1">Find auspicious dates for Vivah, Griha Pravesh, Namkaran, Vidyarambh, Business openings.</div>
       </a>
-      <a href="/rashifal" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-lg">Today's Rashifal →</div>
+      <a href="/rashifal" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+        <div class="font-semibold text-bhagya-indigo text-lg">Today's Rashifal →</div>
         <div class="text-base text-bhagya-muted mt-1">Daily reading for all 12 rashis, keyed off today's sky signals.</div>
       </a>
-      <a href="/festivals" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-lg">Festival Calendar →</div>
+      <a href="/festivals" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+        <div class="font-semibold text-bhagya-indigo text-lg">Festival Calendar →</div>
         <div class="text-base text-bhagya-muted mt-1">Upcoming Hindu festival dates with the classical tithi rule behind each one.</div>
       </a>
-      <a href="/learn/vivah-muhurat-2027/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-lg">Vivah Muhurat 2027 guide →</div>
+      <a href="/learn/vivah-muhurat-2027/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+        <div class="font-semibold text-bhagya-indigo text-lg">Vivah Muhurat 2027 guide →</div>
         <div class="text-base text-bhagya-muted mt-1">The rules behind wedding dates, and where each comes from</div>
       </a>
-      <a href="/learn/griha-pravesh-muhurat-2026-2027/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-lg">Griha Pravesh Muhurat 2026-27 guide →</div>
+      <a href="/learn/griha-pravesh-muhurat-2026-2027/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+        <div class="font-semibold text-bhagya-indigo text-lg">Griha Pravesh Muhurat 2026-27 guide →</div>
         <div class="text-base text-bhagya-muted mt-1">House-warming dates and the criteria behind them</div>
       </a>
-      <a href="/learn/diwali-muhurat-2026/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-lg">Diwali Muhurat 2026 guide →</div>
+      <a href="/learn/diwali-muhurat-2026/" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+        <div class="font-semibold text-bhagya-indigo text-lg">Diwali Muhurat 2026 guide →</div>
         <div class="text-base text-bhagya-muted mt-1">The five days of Diwali and the puja window for each</div>
       </a>
     </div>

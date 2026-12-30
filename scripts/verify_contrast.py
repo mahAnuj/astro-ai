@@ -2,7 +2,7 @@
 """Gate: text colours must actually be readable on the surfaces they sit on.
 
 Why this exists. A redesign handoff arrived with a palette whose own README
-correctly identified one contrast failure (gold #C8A44D on cream, 2.20:1) and
+correctly identified one contrast failure (gold #C8A44D on the old cream page, 2.20:1) and
 shipped three more it had not measured — a meta colour used 50 times at 9-14px
 at 3.56:1, a placeholder at 2.39:1, and a body line at 4.29:1. All three are
 below the 4.5:1 WCAG AA needs for normal text.
@@ -18,14 +18,14 @@ Contrast is arithmetic. Nothing about it needs a human eye, and a palette
 change is exactly the kind of edit where nobody re-runs the arithmetic. So:
 
   Gate 1  every placeholder-* utility used in a template passes AA on the
-          surfaces an input can have (white, cream)
+          surfaces an input can have (white)
   Gate 2  every ratio the base.html design charter states out loud is true
   Gate 3  the declared text-on-surface pairs pass at their stated threshold,
           with `/[.NN]` utilities composited onto their surface first
   Gate 4  no template uses a translucent bhagya text utility that Gate 3 has
           not been told about
   Gate 5  the focused form-field border (#732) is >= 3:1 (WCAG 1.4.11) on every
-          surface a field sits on, and no saffron-focus-border utility sits on
+          surface a field sits on, and no turmeric-focus-border utility sits on
           an element the override rule does not repaint
   Gate 6  the /admin/ops page and the Cycle Detail page (#1133) style themselves
           with CSS custom properties that Gates 1-5 never read: text tokens
@@ -74,14 +74,11 @@ AA_NORMAL = 4.5
 # reading all seven sites: learn_index.html:42 sets `bg-white` explicitly, and
 # the other six sit inside `bg-white` cards (e.g. index.html:189). Tailwind's
 # preflight makes only BUTTON-type inputs transparent — text, date and time
-# inputs keep the browser's white default — so none of them inherits the cream
-# page behind the card.
+# inputs keep the browser's white default — so none of them inherits what is
+# behind the card.
 #
-# bg-cream is deliberately NOT in this list, and the margin is the reason to
-# say so out loud: placeholder-stone-500 is 4.80:1 on white but 4.49:1 on cream,
-# which fails by a hundredth. If an input is ever placed directly on the page
-# rather than inside a white card, add "bg-cream" here and expect it to fail —
-# the placeholder would need to go a step darker.
+# The page itself is white too since 2026-12-29. If an input is ever placed on the
+# wash band, add "bg-bhagya-wash" here.
 INPUT_SURFACES = ("bg-white",)
 
 # Design intent: which text utility is allowed on which surface, and why.
@@ -89,7 +86,7 @@ INPUT_SURFACES = ("bg-white",)
 #
 # For whoever lands #238: the handoff palette ships three values that fail at
 # the sizes it uses them, measured from the prototype's own inline styles.
-# Corrected values, same hue, passing on both cream backgrounds:
+# Corrected values, same hue, passing on both cream backgrounds of that palette:
 #
 #     muted-2      #8A8175 -> #6F675E   (was 3.56:1 / 3.13:1, now 5.16 / 4.54)
 #                                        50 text uses at 9-14px
@@ -98,71 +95,64 @@ INPUT_SURFACES = ("bg-white",)
 #     myth line    rgba(250,246,239,.45) -> .48 on night  (4.29:1 -> 4.71:1)
 #
 # The handoff's own README recommends #8A8175 as one of two safe colours on
-# cream, which is how all three got through review. Add the new tokens to
+# white, which is how all three got through review. Add the new tokens to
 # DECLARED_PAIRS as they land so the next palette edit is checked, not read.
 DECLARED_PAIRS: tuple[tuple[str, tuple[str, ...], str], ...] = (
-    ("text-stone-900", ("bg-cream", "bg-white", "bg-stone-50", "bg-astro-50"), "body text"),
-    ("text-stone-800", ("bg-cream", "bg-white", "bg-stone-50", "bg-astro-50"), "headings"),
-    ("text-stone-600", ("bg-cream", "bg-white", "bg-stone-50", "bg-astro-50"), "informational meta"),
-    ("text-astro-700", ("bg-cream", "bg-white"), "links and accents"),
-    ("text-astro-800", ("bg-cream", "bg-white"), "emphasis"),
-    ("text-white",     ("bg-astro-700", "bg-astro-800"), "text on primary fills"),
-
     # Redesign shell (#241). The nav and footer are night panels, so these are
     # the light-on-dark pairs — the opposite direction to everything above.
-    # `gold` appears here and NOWHERE against a cream surface: it is 2.20:1 on
-    # cream, which is the one contrast bug the handoff caught itself.
-    ("text-bhagya-cream",   ("bg-bhagya-night",), "nav and footer text"),
-    ("text-bhagya-saffron", ("bg-bhagya-night",), "logo, active nav, hover"),
+    # `gold` appears here and NOWHERE against a white surface: it is about 1.7:1
+    # there, which is the one contrast bug the handoff caught itself.
+    ("text-bhagya-white",   ("bg-bhagya-night",), "nav and footer text"),
+    ("text-bhagya-turmeric", ("bg-bhagya-night",), "logo, active nav, hover"),
     ("text-bhagya-gold",    ("bg-bhagya-night",), "ornament — night only"),
     # Dropdown panels fall onto the page, so they are a light surface even
     # though the bar they hang from is night.
-    ("text-bhagya-ink-soft", ("bg-bhagya-cream", "bg-bhagya-cream-2"), "dropdown items"),
-    ("text-bhagya-sindoor",  ("bg-bhagya-cream", "bg-bhagya-cream-2"), "active dropdown item"),
-    ("text-bhagya-ink",      ("bg-bhagya-cream", "bg-bhagya-cream-2"), "headings on the page"),
+    ("text-bhagya-ink-soft", ("bg-bhagya-white", "bg-bhagya-wash"), "dropdown items"),
+    ("text-bhagya-indigo",  ("bg-bhagya-white", "bg-bhagya-wash"), "active dropdown item"),
+    ("text-bhagya-ink",      ("bg-bhagya-white", "bg-bhagya-wash"), "headings on the page"),
 
     # Homepage (#242). The night hero and the two night bands put light text on
-    # bhagya-night; everything below them is on cream or the alternating cream-2.
+    # bhagya-night; everything below them is on white or the alternating wash.
     ("text-bhagya-ink",      ("bg-white",), "input text in the form card"),
     ("text-bhagya-ink-soft", ("bg-white",), "long-form body"),
-    ("text-bhagya-muted",    ("bg-bhagya-cream", "bg-bhagya-cream-2", "bg-white"), "secondary copy"),
-    ("text-bhagya-muted-2",  ("bg-bhagya-cream", "bg-bhagya-cream-2"), "micro-labels and meta"),
-    ("text-bhagya-sindoor",  ("bg-white",), "glyphs and eyebrows on white cells"),
+    ("text-bhagya-muted",    ("bg-bhagya-white", "bg-bhagya-wash", "bg-white"), "secondary copy"),
+    ("text-bhagya-muted-2",  ("bg-bhagya-white", "bg-bhagya-wash"), "micro-labels and meta"),
+    ("text-bhagya-indigo",  ("bg-white",), "glyphs and eyebrows on white cells"),
     ("placeholder-bhagya-placeholder", ("bg-white",), "form placeholders"),
 
     # The buttons (2026-12-29): indigo on a light page, turmeric on night.
-    ("text-bhagya-cream", ("bg-bhagya-sindoor",), "main button on a light page"),
-    ("text-bhagya-night", ("bg-bhagya-saffron",), "main button on night"),
-    ("text-bhagya-ink",   ("bg-bhagya-saffron",), "ink on a turmeric fill"),
+    ("text-bhagya-white", ("bg-bhagya-indigo",), "main button on a light page"),
+    ("text-bhagya-night", ("bg-bhagya-turmeric",), "main button on night"),
+    ("text-bhagya-ink",   ("bg-bhagya-turmeric",), "ink on a turmeric fill"),
 
-    # ALPHA ON NIGHT. `/[.NN]` is not a separate colour — it is bhagya-cream
+    # ALPHA ON NIGHT. `/[.NN]` is not a separate colour — it is bhagya-white
     # composited over whatever it sits on, and the composite is what a reader
     # sees. Measured over night: .48 -> 4.71:1 (the handoff's own .45 is 4.29:1
     # and fails), .55 -> 5.83, .62 -> 7.13, .66 -> 7.93, .72 -> 9.29, .8 -> 11.33.
-    ("text-bhagya-cream/[.48]", ("bg-bhagya-night",), "myth line on the worry cards"),
-    ("text-bhagya-cream/[.5]",  ("bg-bhagya-night",), "sample-chart caption"),
-    ("text-bhagya-cream/[.55]", ("bg-bhagya-night",), "section standfirst"),
-    ("text-bhagya-cream/[.62]", ("bg-bhagya-night",), "shloka translations"),
-    ("text-bhagya-cream/[.66]", ("bg-bhagya-night",), "hero lede"),
-    ("text-bhagya-cream/[.72]", ("bg-bhagya-night",), "truth line on the worry cards"),
-    ("text-bhagya-cream/[.78]", ("bg-bhagya-night",), "nav links and the language select (#241)"),
-    ("text-bhagya-cream/[.8]",  ("bg-bhagya-night",), "hero trust chips"),
+    ("text-bhagya-white/[.48]", ("bg-bhagya-night",), "myth line on the worry cards"),
+    ("text-bhagya-white/[.5]",  ("bg-bhagya-night",), "sample-chart caption"),
+    ("text-bhagya-white/[.55]", ("bg-bhagya-night",), "section standfirst"),
+    ("text-bhagya-white/[.62]", ("bg-bhagya-night",), "shloka translations"),
+    ("text-bhagya-white/[.66]", ("bg-bhagya-night",), "hero lede"),
+    ("text-bhagya-white/[.72]", ("bg-bhagya-night",), "truth line on the worry cards"),
+    ("text-bhagya-white/[.78]", ("bg-bhagya-night",), "nav links and the language select (#241)"),
+    ("text-bhagya-white/[.8]",  ("bg-bhagya-night",), "hero trust chips"),
 
     # Kundli result (#243). The four SEMANTIC status colours are deliberately
     # not brand tokens — good/steady/testing/deep is a scale, and the palette
     # has no green or amber. They were all at the -700 stop, which is 4.48:1
-    # (emerald) and 4.10:1 (amber) on cream-2 — both AA failures at the sizes
+    # (emerald) and 4.10:1 (amber) on wash — both AA failures at the sizes
     # this page uses them. Moved to -800 and pinned here.
-    ("text-emerald-800", ("bg-bhagya-cream", "bg-bhagya-cream-2", "bg-white", "bg-emerald-100", "bg-emerald-50"), "positive status"),
-    ("text-amber-800",   ("bg-bhagya-cream", "bg-bhagya-cream-2", "bg-white", "bg-amber-100", "bg-amber-50"), "caution status"),
-    ("text-rose-800",    ("bg-bhagya-cream", "bg-bhagya-cream-2", "bg-white"), "warning status"),
+    ("text-emerald-800", ("bg-bhagya-white", "bg-bhagya-wash", "bg-white", "bg-emerald-100", "bg-emerald-50"), "positive status"),
+    ("text-amber-800",   ("bg-bhagya-white", "bg-bhagya-wash", "bg-white", "bg-amber-100", "bg-amber-50"), "caution status"),
+    ("text-rose-800",    ("bg-bhagya-white", "bg-bhagya-wash", "bg-white"), "warning status"),
 )
 
 # Permitted below AA, by the charter's own rule at base.html: "decorative only
 # (subtle disclaimers, italic transliterations, dot separators). Never for
 # actionable or standalone-readable text." Reported, never failed — whether a
 # given use is decorative needs a human, and this gate does arithmetic.
-DECORATIVE = {"text-stone-500"}
+DECORATIVE: set[str] = set()
 
 
 class CssUnavailable(RuntimeError):
@@ -291,21 +281,21 @@ def gate_2_charter_is_honest(colours) -> list[str]:
     """The charter states ratios out loud. Stated numbers must be true numbers.
 
     base.html's DESIGN SYSTEM CANONICALS block is the written source of truth
-    for text colour on cream. It carried "Passes WCAG AA at ~4.6:1" against
+    for text colour on the page. It carried "Passes WCAG AA at ~4.6:1" against
     text-stone-600, which is stone-500's figure — the charter's own next rule
     is what restricts stone-500 to decorative use, so the two were crossed.
     """
     fails = []
     text = BASE_HTML.read_text(encoding="utf-8")
 
-    # Two claim shapes. The original one states a ratio on bg-cream implicitly,
+    # Two claim shapes. The original one states a ratio on bg-white implicitly,
     # because that was the only page surface when it was written. The redesign
-    # block (#233) has three surfaces — cream, cream-2 and night — so its claims
+    # block (#233) has three surfaces — white, wash and night — so its claims
     # NAME the surface, and #242 extended this gate rather than letting the new
     # half of the charter go unchecked. An unchecked charter is worse than none:
     # it reads as authority.
     claims = [
-        (util, stated, "bg-cream")
+        (util, stated, "bg-white")
         for util, stated in re.findall(
             r"(text-[a-z]+-\d{2,3})[^\n]*\n?[^\n]*?Passes WCAG AA at ~?([0-9.]+):1",
             text,
@@ -327,12 +317,12 @@ def gate_2_charter_is_honest(colours) -> list[str]:
                 "is now unchecked."]
     for util, stated, surface in claims:
         fg = colours.get(util)
-        cream = colours.get(surface)
-        if fg is None or cream is None:
+        white = colours.get(surface)
+        if fg is None or white is None:
             fails.append(f"charter cites {util} on {surface} but one of them "
                          "emits no rule in app.css")
             continue
-        actual = contrast_ratio(fg, cream)
+        actual = contrast_ratio(fg, white)
         if abs(actual - float(stated)) > 0.15:
             fails.append(f"charter says {util} on {surface} is ~{stated}:1; "
                          f"it is {actual:.2f}:1")
@@ -346,8 +336,8 @@ def composite(fg: tuple[int, int, int], alpha: float,
               bg: tuple[int, int, int]) -> tuple[int, int, int]:
     """Flatten a translucent foreground onto its surface.
 
-    WCAG measures what reaches the eye. `text-bhagya-cream/[.45]` is not cream —
-    it is cream mixed with whatever is behind it, and on night that mix is
+    WCAG measures what reaches the eye. `text-bhagya-white/[.45]` is not white —
+    it is white mixed with whatever is behind it, and on night that mix is
     #7c777b, which fails AA. Measuring the un-composited token instead reports
     17.49:1 for a colour a reader experiences at 4.29:1, which is worse than not
     checking at all: it is a gate that says PASS on the exact defect it exists
@@ -415,15 +405,15 @@ def gate_4_alpha_declared(colours) -> list[str]:
 
 
 # Gate 5 (#732) ---------------------------------------------------------------
-# The saffron focus border is 2.50:1 on white. 59 utilities carry it, so
+# The turmeric focus border is 2.50:1 on white. 59 utilities carry it, so
 # base.html repaints it with ONE rule rather than 59 edits; this gate reads that
 # rule back out of base.html and measures it.
 FOCUS_MIN = 3.0
-FOCUS_SURFACES = ("bg-white", "bg-bhagya-cream", "bg-bhagya-cream-2")
-FOCUS_MARKER = 'class*="focus:border-bhagya-saffron"'
-FOCUS_UTILITY = "focus:border-bhagya-saffron"
+FOCUS_SURFACES = ("bg-white", "bg-bhagya-white", "bg-bhagya-wash")
+FOCUS_MARKER = 'class*="focus:border-bhagya-turmeric"'
+FOCUS_UTILITY = "focus:border-bhagya-turmeric"
 FOCUS_FIELD_TAGS = ("input", "textarea", "select")
-# Elements that keep the saffron border on purpose: it is on a night surface,
+# Elements that keep the turmeric border on purpose: it is on a night surface,
 # where it is >= 7:1 and a dark border would vanish. file -> tags.
 FOCUS_NON_FIELD_ALLOWED = {"src/astro_ai/templates/base.html": {"a"}}  # skip link
 _FOCUS_RULE = re.compile(
@@ -451,7 +441,7 @@ def gate_5_focus_border(colours) -> list[str]:
     rule = focus_rule(BASE_HTML.read_text(encoding="utf-8"))
     if rule is None:
         return [f"base.html has no `{{element}}[{FOCUS_MARKER}]:focus {{ border-color: #hex }}` "
-                "rule — the saffron focus border (2.50:1 on white) is back, or the rule "
+                "rule — the turmeric focus border (2.50:1 on white) is back, or the rule "
                 "was reshaped and this gate is asserting nothing."]
     selectors, rgb = rule
     for tag in FOCUS_FIELD_TAGS:
@@ -617,7 +607,7 @@ def _gate_6_page(page) -> list[str]:
 def report_decorative(colours) -> None:
     """Not a gate. Surfaces how much weight the decorative exemption carries."""
     for util in sorted(DECORATIVE):
-        fg, bg = colours.get(util), colours.get("bg-cream")
+        fg, bg = colours.get(util), colours.get("bg-white")
         if fg is None or bg is None:
             continue
         ratio = contrast_ratio(fg, bg)
@@ -625,7 +615,7 @@ def report_decorative(colours) -> None:
             len(re.findall(rf"\b{re.escape(util)}\b", p.read_text(encoding="utf-8")))
             for p in TEMPLATES.rglob("*.html")
         )
-        print(f"  note {util} on bg-cream is {ratio:.2f}:1, used {count}x. "
+        print(f"  note {util} on bg-white is {ratio:.2f}:1, used {count}x. "
               "Charter permits it for decorative text only; not failed here "
               "because whether a use is decorative needs a human.")
 
@@ -642,8 +632,8 @@ def main() -> int:
     # rules win, so this can never mask what actually ships.
     for util, rgb in config_bhagya_colours().items():
         colours.setdefault(util, rgb)
-    if "bg-cream" not in colours:
-        print("COULD NOT VERIFY: app.css parsed but yielded no bg-cream rule.")
+    if "bg-white" not in colours:
+        print("COULD NOT VERIFY: app.css parsed but yielded no bg-white rule.")
         print("-> SKIPPED (exit 2). This is NOT a pass — the check did not run.")
         return 2
 

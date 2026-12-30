@@ -11,11 +11,11 @@
 
   <!-- HEADER ─ name the period clearly + show timeline at a glance. -->
   <header>
-    <a href="/dasha" class="text-base text-bhagya-sindoor hover:text-bhagya-sindoor inline-flex items-center gap-1">
+    <a href="/dasha" class="text-base text-bhagya-indigo hover:text-bhagya-indigo inline-flex items-center gap-1">
       <span aria-hidden="true">&larr;</span> back to Dasha timeline
     </a>
-    <div class="text-base font-semibold text-bhagya-sindoor mt-3 mb-1">Active Period</div>
-    <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink leading-tight">
+    <div class="text-base font-semibold text-bhagya-indigo mt-3 mb-1">Active Period</div>
+    <h1 class="font-title text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink leading-tight">
       {{ dasha.mahadasha.lord }} Mahadasha &middot; {{ dasha.antardasha.lord }} Antardasha
     </h1>
     {% if details.name %}
@@ -25,7 +25,7 @@
     <!-- Quick period stats -->
     <div class="grid sm:grid-cols-2 gap-3 mt-5">
       <div class="border-t border-bhagya-line pt-6">
-        <div class="text-base text-bhagya-sindoor font-semibold mb-1">Mahadasha</div>
+        <div class="text-base text-bhagya-indigo font-semibold mb-1">Mahadasha</div>
         <div class="text-bhagya-ink font-semibold">{{ dasha.mahadasha.lord }}</div>
         <div class="text-base text-bhagya-muted tabular-nums">
           {{ dasha.mahadasha.start.isoformat() }} &rarr; {{ dasha.mahadasha.end.isoformat() }}
@@ -48,7 +48,7 @@
   <div class="space-y-6">
     {% for title, body in sections %}
     <article class="border-t border-bhagya-line pt-6">
-      <h2 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">{{ title }}</h2>
+      <h2 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">{{ title }}</h2>
       <div class="text-[18px] leading-[1.75] text-bhagya-ink whitespace-pre-wrap max-w-4xl">{{ body | linkify_learn }}</div>
     </article>
     {% endfor %}
@@ -58,7 +58,7 @@
   <!-- WHAT'S NEXT — peek at the upcoming antardashas as a teaser -->
   {% if dasha.upcoming_antardashas %}
   <section class="border-t border-bhagya-line pt-6">
-    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-3">After this Antardasha</h2>
+    <h2 class="font-title text-[23px] leading-tight text-bhagya-ink mb-3">After this Antardasha</h2>
     <ul class="space-y-2 text-[17px]">
       {% for p in dasha.upcoming_antardashas[:3] %}
       <li class="flex justify-between items-baseline border-b border-bhagya-line-2 pb-2 last:border-b-0">
@@ -71,12 +71,12 @@
   {% endif %}
 
   <!-- CTA back to other readings -->
-  <aside class="bg-bhagya-cream/60 border border-bhagya-line p-6 text-center no-print">
+  <aside class="bg-bhagya-white/60 border border-bhagya-line p-6 text-center no-print">
     <p class="text-[17px] text-bhagya-muted mb-3">More from your chart:</p>
     <div class="flex flex-wrap justify-center gap-2 text-[17px]">
-      <a href="/kundli" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-saffron rounded text-bhagya-ink hover:text-bhagya-sindoor">Full Kundli</a>
-      <a href="/today" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-saffron rounded text-bhagya-ink hover:text-bhagya-sindoor">Today's Reading</a>
-      <a href="/monthly" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-saffron rounded text-bhagya-ink hover:text-bhagya-sindoor">Monthly Outlook</a>
+      <a href="/kundli" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-turmeric rounded text-bhagya-ink hover:text-bhagya-indigo">Full Kundli</a>
+      <a href="/today" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-turmeric rounded text-bhagya-ink hover:text-bhagya-indigo">Today's Reading</a>
+      <a href="/monthly" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-turmeric rounded text-bhagya-ink hover:text-bhagya-indigo">Monthly Outlook</a>
     </div>
   </aside>
 

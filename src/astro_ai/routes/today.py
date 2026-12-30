@@ -27,7 +27,7 @@ from astro_ai.chart import (
     compute_vedic_flags,
     reading_today,
 )
-from astro_ai.llm import generate_daily_reading
+from astro_ai.llm import generate_daily_reading, parse_intro_and_sections
 from astro_ai.providers import AllProvidersExhausted
 from astro_ai.routes.deps import (
     DAILY_PROMPT_PATH,
@@ -115,6 +115,7 @@ async def today(request: Request) -> HTMLResponse:
             status_code=503 if isinstance(err, AllProvidersExhausted) else 502,
         )
 
+    intro, sections = parse_intro_and_sections(reading_text)
     return templates.TemplateResponse(
         request,
         "today.html",
@@ -125,7 +126,8 @@ async def today(request: Request) -> HTMLResponse:
             "flags": flags,
             "panchang": panchang,
             "gochar_impacts": gochar_impacts,
-            "reading": reading_text,
+            "reading_intro": intro,
+            "reading_sections": sections,
             "today_date": reading_today().isoformat(),
             "today_pretty": _pretty_date(reading_today().isoformat(), lang),
             "lang": lang,
