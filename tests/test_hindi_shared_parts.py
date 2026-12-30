@@ -30,7 +30,7 @@ def _part(page: str, start: str, end: str) -> str:
 
 
 def _english(fragment: str) -> list[str]:
-    body = re.sub(r"<(script|style)\b.*?</\1>", " ", fragment, flags=re.S)
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", fragment.replace("<wbr>", ""), flags=re.S)   # <wbr> is a place to break, inside one word
     said = re.findall(r'\b(?:alt|title|aria-label|placeholder)="([^"]*)"', body)
     said += re.sub(r"<[^>]+>", "\n", body).split("\n")
     said = [NAMES.sub(" ", html.unescape(s)).strip() for s in said]
