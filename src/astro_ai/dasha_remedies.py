@@ -3,7 +3,7 @@
 `dasha_deep_dive.txt` asked the model for three to five remedies, a mantra and a closing Sanskrit line, and gave it no source for
 any of them. It answered from its training: a live reading gave a "Shani Gayatri Mantra" found nowhere in `knowledge/`. A remedy
 here depends on one thing only, the planet that rules the current Antardasha, and `knowledge/remedies.md` has a row for each of
-the nine. So the section is a lookup, the same for everyone under that planet, and costs no tokens.
+the nine. So the section is a lookup, the same for everyone under that planet. It replaces the one the model writes.
 
 Every row says where it comes from: good deed §5, grain §5.1, mantra §6.3, deity §7.1. What §11.2 records as our own additions to
 §5 (blood donation, supporting artists, serving the elderly, supporting renunciates) is left out. Venus has no named grain and

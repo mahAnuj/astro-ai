@@ -24,23 +24,24 @@ The prompts of the daily and monthly reading already said "if flagged YES". So w
   when a reading is shown, so readings already saved are corrected with no new call. Each removal is logged as a count, never the words.
 - **The closing link** of the daily, monthly and yearly reading is chosen by code from the flag. A link to an article that does not exist is
   not shown in any reading. The short matching address now opens its article: older saved, shared and e-mailed readings carry it.
-- **`dasha_remedies.py`** writes the dasha reading's remedies: one row for each planet from `knowledge/remedies.md` (§5, §5.1, §6.3, §7.1),
+- **`dasha_remedies.py`** writes the dasha reading's remedies, in place of the model's: one row for each planet from `knowledge/remedies.md` (§5, §5.1, §6.3, §7.1),
   without the four additions that §11.2 records as ours. Tests hold each row to those tables, and each Devanagari mantra to the source's.
 - **`/ask`** gets the same rows for the two running periods when the question is about remedies, and names no remedy without them.
 - The match prompt lost its example names and its Sade Sati line.
-- The daily, monthly and yearly prompts gain one clause ("If flagged NO, never mention it") and keep their closing-link rule, although
-  code replaces the link. A first version told the model to write no link. The prompt evaluation judges a new prompt by the old one's
-  rules, so a reading without the link lost to one with it (yearly 0.19 against 0.50, p = 0.04), and the page is the same either way.
+- **The daily, monthly, yearly and dasha prompts are unchanged.** The page decides without them, and an unchanged prompt keeps every saved
+  reading. A first version changed them (no link, no remedies section). The prompt evaluation judges a new prompt by the old one's rules,
+  so readings that left those parts out lost to readings that had them (yearly 0.06 against 0.50, dasha 0.12), although code replaces
+  both parts either way.
 
 ## Saved readings
 
-- Match, daily, monthly, yearly, dasha and Ask readings are saved under the prompt's fingerprint, so each is written again the next time
+- Daily, monthly, yearly, dasha and kundli readings are not written again. They are corrected as they are shown, saved ones included.
+- Match and Ask readings are saved under the prompt's fingerprint, and those two prompts changed, so each is written again the next time
   its owner opens it: one call each, on the free tier, and none in bulk.
-- Kundli readings are saved for good. `natal.txt` and `PROMPT_LOGIC_VERSION` are unchanged on purpose, so none is written again (about
-  7,800 tokens each). They are corrected as they are shown.
+- `PROMPT_LOGIC_VERSION` is unchanged on purpose: it would have every kundli reading written again, about 7,800 tokens each.
 
 ## Rejected
 
 - Asking the model again when a sentence breaks a rule: a second call for each miss, and it can miss again.
 - More prompt wording alone: it was already there.
-- Removing remedies from the dasha reading: the source has a row for every planet, so there was no need to lose them.
+- Showing no remedies in the dasha reading: the source has a row for every planet, so there was no need to lose them.

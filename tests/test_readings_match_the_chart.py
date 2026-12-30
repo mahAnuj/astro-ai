@@ -80,21 +80,23 @@ def test_a_saved_kundli_reading_is_corrected_when_it_is_shown(client, saved_char
     assert ("Sade Sati is on now." in page) is shown
 
 
+@pytest.mark.parametrize("title", ["Remedies for the Antardasha", "अंतर्दशा के उपाय", "What to do now"])
 @pytest.mark.parametrize("lang", ["en", "hi"])
-def test_the_dasha_remedies_come_from_our_sources(client, saved_chart, stub_llm, lang):
+def test_the_dasha_remedies_come_from_our_sources(client, saved_chart, stub_llm, lang, title):
     from astro_ai import chart
     from astro_ai.dasha_remedies import REMEDIES
 
-    stub_llm(f"## Where you are\n{BODY}Sade Sati adds weight.\n\n## The road ahead\n{BODY}Chant the Shani Gayatri Mantra daily.\n\n"
-             "## Remedies for the Antardasha\n- Wear a blue sapphire\n- Fast on Saturday")
+    stub_llm(f"## Where you are\n{BODY}Sade Sati adds weight.\n\n" + "".join(f"## Part {n}\n{BODY}\n\n" for n in range(3))
+             + f"## The road ahead\n{BODY}Chant the Shani Gayatri Mantra daily.\n\n## {title}\n- Give time to others\n- Wear a blue sapphire\n- Fast on Saturday")
     saved_chart(birth_date="1990-01-05", birth_time="10:00")
     page = client.get(f"/dasha/deep-dive?lang={lang}").text
     text = _article(page)
     lord = chart.compute_dasha_state(chart.compute_chart("1990-01-05", "10:00", "Mumbai")).antardasha.lord
     assert REMEDIES[lord].mantra in text and REMEDIES[lord].deed[lang == "hi"] in text
     assert not SADE.search(text)
-    for invented in ("Gayatri", "sapphire", "Fast on Saturday"):
+    for invented in ("Gayatri", "sapphire", "Fast on Saturday", "Give time to others", "What to do now"):
         assert invented not in page
+    assert "The road ahead" in page and text.count("The day looks steady and kind.") == 100
     assert len(re.findall(r"<h2[^>]*>(?:Remedies for the Antardasha|अंतर्दशा के उपाय)</h2>", page)) == 1
 
 

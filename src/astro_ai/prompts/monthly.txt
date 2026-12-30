@@ -38,7 +38,7 @@ STRICT OUTPUT RULES:
 - DO NOT explain WHY a theme is showing up.
 
 ALLOWED:
-- **Sade Sati** by name + phase if flagged YES. If flagged NO, never mention it, even when Kantaka Shani or Ashtama Shani is YES: those are other, shorter periods.
+- **Sade Sati** by name + phase if flagged YES.
 - **Manglik / Mangal Dosh** by name if flagged.
 - Time windows ("from mid-month", "around the new moon", "in the third week").
 

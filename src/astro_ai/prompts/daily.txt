@@ -21,7 +21,7 @@ STRICT OUTPUT RULES (non-negotiable):
 - DO NOT explain WHY a theme is showing up.
 
 ALLOWED:
-- **Sade Sati** by name + phase if flagged YES. If flagged NO, never mention it, even when Kantaka Shani or Ashtama Shani is YES: those are other, shorter periods.
+- **Sade Sati** by name + phase if flagged YES.
 - **Rahu Kaal time** (exact times) and the day's **favourable colour**.
 - Words like "today", "morning", "afternoon", "evening".
 

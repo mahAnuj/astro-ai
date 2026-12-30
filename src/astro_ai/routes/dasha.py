@@ -32,8 +32,26 @@ from astro_ai.session import load_collection
 
 log = logging.getLogger(__name__)
 
-#: A remedies section the model wrote although it was told not to. Ours takes its place.
-_REMEDY_TITLE = re.compile(r"remed|उपाय", re.I)
+#: The model's own remedies section, in either language. The prompt asks for it and gives no source, so ours takes its place.
+_REMEDY_TITLE = re.compile(r"remed|उपाय|उपचार|निवारण|परिहार|समाधान", re.I)
+#: The parts before the remedies in dasha_deep_dive.txt.
+_PARTS_BEFORE_REMEDIES = 5
+
+
+def _supported_sections(text: str) -> list[tuple[str, str]]:
+    """The saved reading as (title, body) pairs, without what neither the chart nor our sources support (reading_guard).
+
+    The model's remedies go: by their title, or as the sixth part if the title is a new one. The message carries no Sade Sati
+    flag, so the rest may not speak of it, and may name no mantra or stone. dasha_deep_dive.txt is unchanged on purpose: a
+    changed prompt would have every saved reading written again.
+    """
+    sections = parse_sectioned_reading(text)
+    kept = [s for s in sections if not _REMEDY_TITLE.search(s[0])]
+    if len(kept) == len(sections):
+        kept = kept[:_PARTS_BEFORE_REMEDIES]
+    checked = ((title, reading_guard.without_mantras_or_gems(reading_guard.without_sade_sati(body, "dasha"), "dasha"))
+               for title, body in kept)
+    return [(title, body) for title, body in checked if body.strip()]
 
 router = APIRouter()
 
@@ -139,10 +157,7 @@ async def dasha_deep_dive(request: Request) -> HTMLResponse:
             status_code=503 if isinstance(err, AllProvidersExhausted) else 502,
         )
 
-    # The prompt carries no Sade Sati flag, so the reading may not speak of it; and its remedies are the section below, taken
-    # from knowledge/remedies.md, so the model's own prose may name no mantra or stone (reading_guard).
-    text = reading_guard.without_mantras_or_gems(reading_guard.without_sade_sati(text, "dasha"), "dasha")
-    sections = [(title, body) for title, body in parse_sectioned_reading(text) if not _REMEDY_TITLE.search(title)]
+    sections = _supported_sections(text)
     remedies = remedies_section(dasha.antardasha.lord, planet_name(dasha.antardasha.lord, lang), lang)
     if sections and remedies:
         sections.append(remedies)
