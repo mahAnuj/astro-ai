@@ -114,7 +114,8 @@ def test_the_committed_data_renders_the_numbers_the_files_hold(render):
     assert f"{LLM['total_calls']:,} calls" in u and f"{LLM['hit_rate_pct']}% hit rate" in u
     n = sum(r["measured_calls"] for r in LLM["by_route"])
     assert f"Tokens are summed over {n} of {LLM['total_calls']} calls" in u
-    assert re.search(r"rashifal 28 28 of 28 \(100%\) not measured", u)
+    rs = next(r for r in LLM["by_route"] if r["route"] == "rashifal")
+    assert re.search(rf"rashifal {rs['calls']} {rs['hits']} of {rs['calls']} \({rs['hit_rate_pct']}%\) not measured", u)
     assert "different source from the live Token budget panel" in u
     q = _flat(_section(t, "claude-quota"))
     assert "weekly used" in q and "same reading as the Overview strip" in q
