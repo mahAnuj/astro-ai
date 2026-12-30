@@ -3,41 +3,41 @@
   "property": "543505751",
   "mode": "page-locations",
   "window": [
-    "2026-11-29",
-    "2026-12-26"
+    "2026-11-30",
+    "2026-12-27"
   ],
   "dimensions": [
     "pageLocation"
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
-  "events_with_query": 497,
-  "total_events": 6490,
-  "query_share_pct": 7.7,
-  "rows_events": 497,
+  "events_with_query": 545,
+  "total_events": 6928,
+  "query_share_pct": 7.9,
+  "rows_events": 545,
   "coverage_pct": 100,
-  "row_count": 163,
+  "row_count": 176,
   "truncated": false,
   "other_row_data_loss": false,
-  "shape_count": 27,
-  "headline": "497 of 6490 events (7.7%) carry a query string in page_location; watched params city=31, email=1, token=0, q=145",
+  "shape_count": 34,
+  "headline": "545 of 6928 events (7.9%) carry a query string in page_location; watched params city=32, email=0, token=0, q=149",
   "watch": {
     "q": {
-      "events": 145,
+      "events": 149,
       "shapes": 1,
       "top_paths": [
         {
           "path": "/ask",
-          "events": 145
+          "events": 149
         }
       ]
     },
     "city": {
-      "events": 31,
+      "events": 32,
       "shapes": 3,
       "top_paths": [
         {
           "path": "/panchang",
-          "events": 29
+          "events": 30
         },
         {
           "path": "/",
@@ -50,14 +50,9 @@
       ]
     },
     "email": {
-      "events": 1,
-      "shapes": 1,
-      "top_paths": [
-        {
-          "path": "/",
-          "events": 1
-        }
-      ]
+      "events": 0,
+      "shapes": 0,
+      "top_paths": []
     },
     "token": {
       "events": 0,
@@ -69,22 +64,27 @@
   "by_param": [
     {
       "param": "c",
-      "events": 328,
+      "events": 343,
       "shapes": 2
     },
     {
       "param": "q",
-      "events": 145,
+      "events": 149,
       "shapes": 1
     },
     {
+      "param": "lang",
+      "events": 41,
+      "shapes": 10
+    },
+    {
       "param": "needs_chart",
-      "events": 37,
+      "events": 35,
       "shapes": 1
     },
     {
       "param": "city",
-      "events": 31,
+      "events": 32,
       "shapes": 3
     },
     {
@@ -133,11 +133,6 @@
       "shapes": 2
     },
     {
-      "param": "lang",
-      "events": 7,
-      "shapes": 3
-    },
-    {
       "param": "fbclid",
       "events": 6,
       "shapes": 1
@@ -168,7 +163,7 @@
       "shapes": 1
     },
     {
-      "param": "email",
+      "param": "email (hidden by GA4)",
       "events": 1,
       "shapes": 1
     },
@@ -184,13 +179,6 @@
     }
   ],
   "by_day": [
-    {
-      "date": "2026-11-29",
-      "q": 0,
-      "city": 0,
-      "email": 0,
-      "token": 0
-    },
     {
       "date": "2026-11-30",
       "q": 0,
@@ -286,7 +274,7 @@
       "date": "2026-12-13",
       "q": 16,
       "city": 1,
-      "email": 1,
+      "email": 0,
       "token": 0
     },
     {
@@ -379,6 +367,13 @@
       "city": 0,
       "email": 0,
       "token": 0
+    },
+    {
+      "date": "2026-12-27",
+      "q": 4,
+      "city": 1,
+      "email": 0,
+      "token": 0
     }
   ],
   "by_day_complete": true,
@@ -387,25 +382,20 @@
     "q": [
       {
         "event": "page_view",
-        "events": 145
+        "events": 149
       }
     ],
     "city": [
       {
         "event": "page_view",
-        "events": 29
+        "events": 30
       },
       {
         "event": "session_start",
         "events": 2
       }
     ],
-    "email": [
-      {
-        "event": "page_view",
-        "events": 1
-      }
-    ],
+    "email": [],
     "token": []
   },
   "watch_events_complete": true,
@@ -415,7 +405,7 @@
       "params": [
         "c"
       ],
-      "events": 183,
+      "events": 194,
       "locations": 8
     },
     {
@@ -424,15 +414,15 @@
         "c",
         "q"
       ],
-      "events": 145,
-      "locations": 108
+      "events": 149,
+      "locations": 111
     },
     {
       "path": "/",
       "params": [
         "needs_chart"
       ],
-      "events": 37,
+      "events": 35,
       "locations": 4
     },
     {
@@ -440,8 +430,8 @@
       "params": [
         "city"
       ],
-      "events": 29,
-      "locations": 16
+      "events": 30,
+      "locations": 17
     },
     {
       "path": "/learn/7th-lord-placement-marriage-guide",
@@ -455,12 +445,36 @@
       "locations": 3
     },
     {
+      "path": "/kundli",
+      "params": [
+        "lang"
+      ],
+      "events": 11,
+      "locations": 2
+    },
+    {
+      "path": "/",
+      "params": [
+        "lang"
+      ],
+      "events": 10,
+      "locations": 2
+    },
+    {
       "path": "/",
       "params": [
         "utm_source"
       ],
       "events": 8,
       "locations": 1
+    },
+    {
+      "path": "/matching",
+      "params": [
+        "lang"
+      ],
+      "events": 8,
+      "locations": 2
     },
     {
       "path": "/learn/gochar-2027-planetary-transits",
@@ -497,14 +511,6 @@
         "fbclid"
       ],
       "events": 6,
-      "locations": 2
-    },
-    {
-      "path": "/",
-      "params": [
-        "lang"
-      ],
-      "events": 5,
       "locations": 2
     },
     {
@@ -551,6 +557,14 @@
       "path": "/learn/sun-in-10th-house-career",
       "params": [
         "hl"
+      ],
+      "events": 4,
+      "locations": 1
+    },
+    {
+      "path": "/panchang",
+      "params": [
+        "lang"
       ],
       "events": 4,
       "locations": 1
@@ -619,10 +633,26 @@
       "locations": 1
     },
     {
+      "path": "/muhurat",
+      "params": [
+        "lang"
+      ],
+      "events": 2,
+      "locations": 1
+    },
+    {
+      "path": "/privacy",
+      "params": [
+        "lang"
+      ],
+      "events": 2,
+      "locations": 1
+    },
+    {
       "path": "/",
       "params": [
         "city",
-        "email",
+        "email (hidden by GA4)",
         "lang",
         "rashi"
       ],
@@ -634,6 +664,14 @@
       "params": [
         "lang",
         "rashi"
+      ],
+      "events": 1,
+      "locations": 1
+    },
+    {
+      "path": "/festivals",
+      "params": [
+        "lang"
       ],
       "events": 1,
       "locations": 1
@@ -645,6 +683,14 @@
         "days",
         "event",
         "start"
+      ],
+      "events": 1,
+      "locations": 1
+    },
+    {
+      "path": "/numerology",
+      "params": [
+        "lang"
       ],
       "events": 1,
       "locations": 1

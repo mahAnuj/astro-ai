@@ -3,8 +3,8 @@
   "property": "543505751",
   "mode": "cohorts",
   "window": [
-    "2026-11-29",
-    "2026-12-26"
+    "2026-11-30",
+    "2026-12-27"
   ],
   "dimensions": [
     "sessionDefaultChannelGroup",
@@ -14,37 +14,37 @@
   ],
   "note": "window excludes the last 3 days \u2014 GA4 standard reports lag 24-48h",
   "min_cohort_sessions": 20,
-  "total_sessions": 1503,
-  "rows_sessions": 1515,
+  "total_sessions": 1564,
+  "rows_sessions": 1575,
   "coverage_pct": 101,
-  "row_count": 193,
+  "row_count": 200,
   "truncated": false,
-  "cohort_count": 193,
-  "headline": "307 of 613 Direct sessions fall in cohorts with >=20 sessions and 0% engagement",
+  "cohort_count": 200,
+  "headline": "300 of 635 Direct sessions fall in cohorts with >=20 sessions and 0% engagement",
   "channels": [
     {
       "channel": "Organic Search",
-      "sessions": 871,
-      "engaged_sessions": 463,
-      "engaged_rate": 0.5316,
+      "sessions": 910,
+      "engaged_sessions": 489,
+      "engaged_rate": 0.5374,
       "zero_cohorts": 0,
       "zero_cohort_sessions": 0,
       "zero_engagement_share": 0.0,
-      "small_cohort_sessions": 222,
-      "small_cohort_engaged_sessions": 119,
-      "statement": "0 of 871 Organic Search sessions fall in 0 cohorts with >=20 sessions and 0% engagement; 222 more sit in cohorts under 20 sessions and are not judged"
+      "small_cohort_sessions": 234,
+      "small_cohort_engaged_sessions": 127,
+      "statement": "0 of 910 Organic Search sessions fall in 0 cohorts with >=20 sessions and 0% engagement; 234 more sit in cohorts under 20 sessions and are not judged"
     },
     {
       "channel": "Direct",
-      "sessions": 613,
-      "engaged_sessions": 71,
-      "engaged_rate": 0.1158,
-      "zero_cohorts": 4,
-      "zero_cohort_sessions": 307,
-      "zero_engagement_share": 0.5008,
-      "small_cohort_sessions": 205,
-      "small_cohort_engaged_sessions": 39,
-      "statement": "307 of 613 Direct sessions fall in 4 cohorts with >=20 sessions and 0% engagement; 205 more sit in cohorts under 20 sessions and are not judged"
+      "sessions": 635,
+      "engaged_sessions": 77,
+      "engaged_rate": 0.1213,
+      "zero_cohorts": 3,
+      "zero_cohort_sessions": 300,
+      "zero_engagement_share": 0.4724,
+      "small_cohort_sessions": 232,
+      "small_cohort_engaged_sessions": 43,
+      "statement": "300 of 635 Direct sessions fall in 3 cohorts with >=20 sessions and 0% engagement; 232 more sit in cohorts under 20 sessions and are not judged"
     },
     {
       "channel": "AI Assistant",
@@ -101,11 +101,11 @@
       "browser": "Chrome",
       "device": "mobile",
       "country": "India",
-      "sessions": 366,
-      "engaged_sessions": 202,
-      "engaged_rate": 0.5519,
-      "engagement_seconds": 35196,
-      "avg_engagement_seconds": 96.2,
+      "sessions": 386,
+      "engaged_sessions": 214,
+      "engaged_rate": 0.5544,
+      "engagement_seconds": 34400,
+      "avg_engagement_seconds": 89.1,
       "zero_engagement": false
     },
     {
@@ -113,7 +113,7 @@
       "browser": "Chrome",
       "device": "desktop",
       "country": "Singapore",
-      "sessions": 223,
+      "sessions": 235,
       "engaged_sessions": 0,
       "engaged_rate": 0.0,
       "engagement_seconds": 0,
@@ -125,11 +125,11 @@
       "browser": "Chrome",
       "device": "mobile",
       "country": "United States",
-      "sessions": 79,
-      "engaged_sessions": 46,
-      "engaged_rate": 0.5823,
-      "engagement_seconds": 6484,
-      "avg_engagement_seconds": 82.1,
+      "sessions": 83,
+      "engaged_sessions": 49,
+      "engaged_rate": 0.5904,
+      "engagement_seconds": 8846,
+      "avg_engagement_seconds": 106.6,
       "zero_engagement": false
     },
     {
@@ -149,11 +149,11 @@
       "browser": "Chrome",
       "device": "desktop",
       "country": "United States",
-      "sessions": 68,
+      "sessions": 66,
       "engaged_sessions": 3,
-      "engaged_rate": 0.0441,
-      "engagement_seconds": 71,
-      "avg_engagement_seconds": 1.0,
+      "engaged_rate": 0.0455,
+      "engagement_seconds": 59,
+      "avg_engagement_seconds": 0.9,
       "zero_engagement": false
     },
     {
@@ -173,11 +173,11 @@
       "browser": "Safari",
       "device": "mobile",
       "country": "India",
-      "sessions": 48,
-      "engaged_sessions": 24,
-      "engaged_rate": 0.5,
-      "engagement_seconds": 4232,
-      "avg_engagement_seconds": 88.2,
+      "sessions": 50,
+      "engaged_sessions": 26,
+      "engaged_rate": 0.52,
+      "engagement_seconds": 4352,
+      "avg_engagement_seconds": 87.0,
       "zero_engagement": false
     },
     {
@@ -185,11 +185,11 @@
       "browser": "Chrome",
       "device": "mobile",
       "country": "India",
-      "sessions": 43,
-      "engaged_sessions": 34,
-      "engaged_rate": 0.7907,
-      "engagement_seconds": 6470,
-      "avg_engagement_seconds": 150.5,
+      "sessions": 46,
+      "engaged_sessions": 36,
+      "engaged_rate": 0.7826,
+      "engagement_seconds": 6838,
+      "avg_engagement_seconds": 148.7,
       "zero_engagement": false
     },
     {
@@ -197,7 +197,7 @@
       "browser": "Android Webview",
       "device": "mobile",
       "country": "China",
-      "sessions": 36,
+      "sessions": 38,
       "engaged_sessions": 0,
       "engaged_rate": 0.0,
       "engagement_seconds": 0,
@@ -209,11 +209,11 @@
       "browser": "Chrome",
       "device": "desktop",
       "country": "United States",
-      "sessions": 29,
-      "engaged_sessions": 10,
-      "engaged_rate": 0.3448,
-      "engagement_seconds": 3776,
-      "avg_engagement_seconds": 130.2,
+      "sessions": 30,
+      "engaged_sessions": 11,
+      "engaged_rate": 0.3667,
+      "engagement_seconds": 3846,
+      "avg_engagement_seconds": 128.2,
       "zero_engagement": false
     },
     {
@@ -221,7 +221,7 @@
       "browser": "Chrome",
       "device": "desktop",
       "country": "China",
-      "sessions": 28,
+      "sessions": 27,
       "engaged_sessions": 0,
       "engaged_rate": 0.0,
       "engagement_seconds": 0,
@@ -233,23 +233,35 @@
       "browser": "Chrome",
       "device": "mobile",
       "country": "China",
-      "sessions": 20,
+      "sessions": 19,
       "engaged_sessions": 0,
       "engaged_rate": 0.0,
       "engagement_seconds": 0,
       "avg_engagement_seconds": 0.0,
-      "zero_engagement": true
+      "zero_engagement": false
     },
     {
       "channel": "Direct",
       "browser": "(not set)",
       "device": "desktop",
       "country": "(not set)",
-      "sessions": 16,
+      "sessions": 18,
       "engaged_sessions": 0,
       "engaged_rate": 0.0,
       "engagement_seconds": 0,
       "avg_engagement_seconds": 0.0,
+      "zero_engagement": false
+    },
+    {
+      "channel": "Direct",
+      "browser": "Chrome",
+      "device": "desktop",
+      "country": "(not set)",
+      "sessions": 18,
+      "engaged_sessions": 12,
+      "engaged_rate": 0.6667,
+      "engagement_seconds": 684,
+      "avg_engagement_seconds": 38.0,
       "zero_engagement": false
     },
     {
@@ -262,30 +274,6 @@
       "engaged_rate": 0.4286,
       "engagement_seconds": 191,
       "avg_engagement_seconds": 13.6,
-      "zero_engagement": false
-    },
-    {
-      "channel": "Direct",
-      "browser": "Chrome",
-      "device": "desktop",
-      "country": "(not set)",
-      "sessions": 12,
-      "engaged_sessions": 7,
-      "engaged_rate": 0.5833,
-      "engagement_seconds": 92,
-      "avg_engagement_seconds": 7.7,
-      "zero_engagement": false
-    },
-    {
-      "channel": "Direct",
-      "browser": "Chrome",
-      "device": "desktop",
-      "country": "Netherlands",
-      "sessions": 12,
-      "engaged_sessions": 2,
-      "engaged_rate": 0.1667,
-      "engagement_seconds": 41,
-      "avg_engagement_seconds": 3.4,
       "zero_engagement": false
     },
     {
@@ -322,6 +310,18 @@
       "engaged_rate": 0.5455,
       "engagement_seconds": 1715,
       "avg_engagement_seconds": 155.9,
+      "zero_engagement": false
+    },
+    {
+      "channel": "Direct",
+      "browser": "Chrome",
+      "device": "desktop",
+      "country": "Netherlands",
+      "sessions": 10,
+      "engaged_sessions": 1,
+      "engaged_rate": 0.1,
+      "engagement_seconds": 25,
+      "avg_engagement_seconds": 2.5,
       "zero_engagement": false
     },
     {
@@ -363,18 +363,6 @@
     {
       "channel": "Organic Search",
       "browser": "Chrome",
-      "device": "desktop",
-      "country": "Australia",
-      "sessions": 8,
-      "engaged_sessions": 4,
-      "engaged_rate": 0.5,
-      "engagement_seconds": 743,
-      "avg_engagement_seconds": 92.9,
-      "zero_engagement": false
-    },
-    {
-      "channel": "Organic Search",
-      "browser": "Chrome",
       "device": "mobile",
       "country": "United Arab Emirates",
       "sessions": 8,
@@ -399,13 +387,25 @@
     {
       "channel": "Organic Search",
       "browser": "Chrome",
+      "device": "desktop",
+      "country": "Australia",
+      "sessions": 7,
+      "engaged_sessions": 4,
+      "engaged_rate": 0.5714,
+      "engagement_seconds": 743,
+      "avg_engagement_seconds": 106.1,
+      "zero_engagement": false
+    },
+    {
+      "channel": "Organic Search",
+      "browser": "Chrome",
       "device": "mobile",
       "country": "Canada",
       "sessions": 7,
       "engaged_sessions": 4,
       "engaged_rate": 0.5714,
-      "engagement_seconds": 298,
-      "avg_engagement_seconds": 42.6,
+      "engagement_seconds": 251,
+      "avg_engagement_seconds": 35.9,
       "zero_engagement": false
     },
     {
@@ -517,6 +517,18 @@
       "zero_engagement": false
     },
     {
+      "channel": "Organic Search",
+      "browser": "Chrome",
+      "device": "tablet",
+      "country": "India",
+      "sessions": 5,
+      "engaged_sessions": 3,
+      "engaged_rate": 0.6,
+      "engagement_seconds": 223,
+      "avg_engagement_seconds": 44.6,
+      "zero_engagement": false
+    },
+    {
       "channel": "AI Assistant",
       "browser": "Chrome",
       "device": "desktop",
@@ -550,6 +562,30 @@
       "engaged_rate": 0.0,
       "engagement_seconds": 1,
       "avg_engagement_seconds": 0.2,
+      "zero_engagement": false
+    },
+    {
+      "channel": "Organic Search",
+      "browser": "Chrome",
+      "device": "mobile",
+      "country": "Indonesia",
+      "sessions": 4,
+      "engaged_sessions": 3,
+      "engaged_rate": 0.75,
+      "engagement_seconds": 990,
+      "avg_engagement_seconds": 247.5,
+      "zero_engagement": false
+    },
+    {
+      "channel": "Organic Search",
+      "browser": "Chrome",
+      "device": "mobile",
+      "country": "Malaysia",
+      "sessions": 4,
+      "engaged_sessions": 3,
+      "engaged_rate": 0.75,
+      "engagement_seconds": 244,
+      "avg_engagement_seconds": 61.0,
       "zero_engagement": false
     },
     {
@@ -590,14 +626,14 @@
     },
     {
       "channel": "Organic Search",
-      "browser": "Firefox",
-      "device": "desktop",
-      "country": "India",
+      "browser": "Chrome",
+      "device": "mobile",
+      "country": "Singapore",
       "sessions": 4,
-      "engaged_sessions": 3,
-      "engaged_rate": 0.75,
-      "engagement_seconds": 297,
-      "avg_engagement_seconds": 74.2,
+      "engaged_sessions": 0,
+      "engaged_rate": 0.0,
+      "engagement_seconds": 6,
+      "avg_engagement_seconds": 1.5,
       "zero_engagement": false
     },
     {
@@ -659,44 +695,8 @@
       "engagement_seconds": 0,
       "avg_engagement_seconds": 0.0,
       "zero_engagement": false
-    },
-    {
-      "channel": "Direct",
-      "browser": "Chrome",
-      "device": "desktop",
-      "country": "Colombia",
-      "sessions": 3,
-      "engaged_sessions": 1,
-      "engaged_rate": 0.3333,
-      "engagement_seconds": 22,
-      "avg_engagement_seconds": 7.3,
-      "zero_engagement": false
-    },
-    {
-      "channel": "Direct",
-      "browser": "Firefox",
-      "device": "desktop",
-      "country": "(not set)",
-      "sessions": 3,
-      "engaged_sessions": 1,
-      "engaged_rate": 0.3333,
-      "engagement_seconds": 0,
-      "avg_engagement_seconds": 0.0,
-      "zero_engagement": false
-    },
-    {
-      "channel": "Direct",
-      "browser": "Safari",
-      "device": "mobile",
-      "country": "Germany",
-      "sessions": 3,
-      "engaged_sessions": 0,
-      "engaged_rate": 0.0,
-      "engagement_seconds": 0,
-      "avg_engagement_seconds": 0.0,
-      "zero_engagement": false
     }
   ],
-  "rows_omitted": 143,
-  "coverage_note": "zero_engagement is a FLAG on a cohort, not a verdict: GA4 cannot prove automation, and the headline count is a lower bound because cohorts under 20 sessions are not counted (see small_cohort_sessions and small_cohort_engaged_sessions); rows lists the top 50 cohorts of 193; channel summaries use all of them"
+  "rows_omitted": 150,
+  "coverage_note": "zero_engagement is a FLAG on a cohort, not a verdict: GA4 cannot prove automation, and the headline count is a lower bound because cohorts under 20 sessions are not counted (see small_cohort_sessions and small_cohort_engaged_sessions); rows lists the top 50 cohorts of 200; channel summaries use all of them"
 }

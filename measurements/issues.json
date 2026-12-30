@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T00:18:58Z",
+  "generated_at": "2026-12-30T02:21:51Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 126,
+  "open": 127,
   "with_ask": 30,
   "by_area": {
-    "UNCLASSIFIED": 46,
+    "UNCLASSIFIED": 47,
     "INFRA": 11,
     "REDESIGN": 10,
     "SEO": 8,
@@ -32,7 +32,7 @@
   },
   "by_type": {
     "untyped": 35,
-    "bug": 31,
+    "bug": 32,
     "enhancement": 26,
     "chore": 21,
     "correctness": 8,
@@ -41,11 +41,28 @@
   "by_priority": {
     "unset": 70,
     "high": 24,
-    "low": 16,
+    "low": 17,
     "medium": 16
   },
   "blocked": 6,
   "rows": [
+    {
+      "number": 2381,
+      "title": "QA follow-up: minor items from PR #2378",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2026-12-30T00:27:01Z",
+      "updated": "2026-12-30T00:27:01Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2380,
       "title": "QA follow-up: minor items from PR #2379",
@@ -133,10 +150,10 @@
         "qa",
         "qa-pass",
         "provenance:trusted",
-        "qa:independent"
+        "qa:in-cycle"
       ],
       "created": "2026-12-28T09:26:07Z",
-      "updated": "2026-12-30T00:18:09Z",
+      "updated": "2026-12-30T00:43:15Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1433,7 +1450,7 @@
         "category:technical"
       ],
       "created": "2026-10-27T23:00:50Z",
-      "updated": "2026-11-10T08:53:59Z",
+      "updated": "2026-12-30T00:21:42Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2173,9 +2190,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-30T00:18:58Z",
+    "generated_at": "2026-12-30T02:21:51Z",
     "window_days": 28,
-    "open_now": 126,
+    "open_now": 127,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2559,12 +2576,12 @@
       },
       {
         "date": "2026-12-30",
-        "opened": 1,
+        "opened": 2,
         "closed": 0,
-        "net": 1,
-        "open_end": 126,
+        "net": 2,
+        "open_end": 127,
         "opened_by": {
-          "loop": 1
+          "loop": 2
         },
         "closed_by": {}
       }
@@ -3667,7 +3684,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 134,
+          "merged": 135,
           "median_h": 0.8,
           "p90_h": 2.2,
           "max_h": 23.2,
@@ -3790,9 +3807,9 @@
           ]
         },
         "28d": {
-          "merged": 289,
+          "merged": 291,
           "median_h": 0.8,
-          "p90_h": 3.6,
+          "p90_h": 3.3,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4069,22 +4086,22 @@
         },
         {
           "date": "2026-12-30",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 2,
+          "median_h": 1.7,
+          "max_h": 1.7
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 224.9,
+          "age_h": 226.9,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "224.9h waiting for gates to start",
+            "reason": "226.9h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 224.9
+              "no_gates": 226.9
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4093,36 +4110,29 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 160.6,
+          "age_h": 162.6,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 144.6,
+          "age_h": 146.6,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 107.3,
+          "age_h": 109.3,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
-          "number": 2378,
-          "title": "New look, step 7 of 8: muhurat, festivals, numerology, the other tools and emails",
-          "age_h": 0.8,
+          "number": 2384,
+          "title": "New look, step 8 of 8: the old look is taken out",
+          "age_h": 1.1,
           "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2379,
-          "title": "Say it when an ops alarm's hold cannot be dropped, and pin the retry (#2329)",
-          "age_h": 0.1,
-          "waiting_on": "merge",
           "why": null
         }
       ]
