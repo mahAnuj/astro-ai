@@ -1,6 +1,7 @@
 """The edges of the reading guard: where a sentence ends, which stones it takes out, what an emptied reading does (2026-12-30, #2392)."""
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 
 import pytest
@@ -8,6 +9,7 @@ import pytest
 from astro_ai import reading_guard
 
 NOW = datetime(2026, 12, 30, 6, 0, tzinfo=timezone.utc)
+BODY = "The day looks steady and kind. " * 20
 
 
 @pytest.fixture
@@ -66,3 +68,27 @@ def test_the_matching_page_gives_no_ashtama_figure_and_says_the_term_is_not_in_o
     assert "Ashtama Shani" in page
     assert "about 2.5 years" not in page
     assert "a modern name, not found in the books we hold" in page
+
+
+def test_an_emailed_reading_for_another_chart_is_checked_against_that_chart(client, births, pinned, monkeypatch):
+    """The reading belongs to a saved chart that is not the active one, and that chart is outside Sade Sati."""
+    from astro_ai import chart, users
+    from astro_ai.routes import kundli
+    from astro_ai.session import ChartCollection, SavedChart
+
+    flags = chart.compute_vedic_flags(chart.compute_chart(births[4], "10:00", "Mumbai"), NOW)
+    assert not flags.sade_sati
+    inside = next(d for h, d in births.items() if h == 1)
+    other, active = (SavedChart(id=i, name="", birth_date=d, birth_time="10:00", birth_place="Mumbai")
+                     for i, d in (("aaaa1111", births[4]), ("bbbb2222", inside)))
+    sent: list[str] = []
+    reading = users.Reading(id="r1", kind="natal", chart_id="aaaa1111", title="t", created_at="", meta={},
+                            body=f"## Life Stages\n{BODY}Sade Sati is on now.\n\n## Mind\n{BODY}")
+    monkeypatch.setattr(kundli, "load_user", lambda r: type("U", (), {"sub": "s-guard-edges", "email": "a@b.test", "name": "A"})())
+    monkeypatch.setattr(kundli, "load_collection", lambda r: ChartCollection(charts=(other, active), active_id="bbbb2222"))
+    monkeypatch.setattr(kundli.users, "list_readings", lambda sub, limit=5: [reading])
+    monkeypatch.setattr(kundli.email_sender, "send", lambda to, subject, html: sent.append(html) or True)
+    kundli._EMAIL_KUNDLI_LAST_SENT.pop("s-guard-edges", None)
+    monkeypatch.setattr(kundli, "compute_sade_sati_details", lambda c, when=None: chart.compute_sade_sati_details(c, when or NOW))
+    assert client.post("/email/kundli-reading").json()["ok"] is True
+    assert sent and "Mind" in sent[0] and not re.search(r"sade[\s-]?sati", sent[0], re.I)

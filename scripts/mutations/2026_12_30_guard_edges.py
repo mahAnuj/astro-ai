@@ -14,4 +14,7 @@ MUTATIONS = [
      "Ashtama Shani (Saturn in the 8th from the Moon; a modern name, not found in the books we hold)",
      "Ashtama Shani (about 2.5 years)",
      "test_the_matching_page_gives_no_ashtama_figure_and_says_the_term_is_not_in_our_books"),
+    ("kundli email: a reading for another chart is judged against the active one's state, not its own", "src/astro_ai/routes/kundli.py",
+     "    sections = _natal_sections(kundli_reading.body, in_sade_sati)", "    sections = _natal_sections(kundli_reading.body, True)",
+     "test_an_emailed_reading_for_another_chart_is_checked_against_that_chart"),
 ]
