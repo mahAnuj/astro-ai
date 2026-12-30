@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T14:54:27Z",
+ "generated_at": "2026-12-30T17:06:59Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-30",
@@ -16,10 +16,10 @@
   "share": 0.318
  },
  "this_month": {
-  "growth": 149,
-  "other": 185,
+  "growth": 147,
+  "other": 187,
   "exempt": 21,
-  "share": 0.446
+  "share": 0.44
  },
  "must_pick_growth": true,
  "days": [
@@ -935,7 +935,7 @@
   "objective_top5": 0,
   "growth_share_today": 0.0,
   "growth_share_week": 0.318,
-  "growth_share_month": 0.446
+  "growth_share_month": 0.44
  },
  "supply": {
   "ready": [],

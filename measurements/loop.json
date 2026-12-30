@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:53:13Z",
+  "generated_at": "2026-12-30T17:06:13Z",
   "rows": [
     {
       "owner_helped": null,
@@ -46645,39 +46645,39 @@
   ],
   "waste": {
     "days": 7,
-    "cycles": 283,
+    "cycles": 282,
     "minutes_by_outcome": {
-      "shipped": 2849.5,
+      "shipped": 2816.0,
       "pr open": 20.6,
       "judged": 1463.4,
       "nothing": 72.3,
       "failed": 138.1,
       "unknown": 0.0
     },
-    "minutes_total": 4543.9,
+    "minutes_total": 4510.4,
     "minutes_without_result": 210.4,
-    "share_without_result": 0.046,
-    "shipped_prs": 75,
-    "build_idle_hours": 117.6,
-    "build_idle_share": 0.7
+    "share_without_result": 0.047,
+    "shipped_prs": 74,
+    "build_idle_hours": 118.2,
+    "build_idle_share": 0.704
   },
   "tokens": {
     "days": 7,
-    "runs": 283,
-    "measured": 266,
+    "runs": 282,
+    "measured": 265,
     "total": {
-      "tokens": 689128223,
-      "input": 396313,
-      "output": 6960845,
-      "cache_read": 631560936,
-      "cache_write": 50210129,
-      "cost_list_usd": 282.46
+      "tokens": 685187902,
+      "input": 396198,
+      "output": 6927658,
+      "cache_read": 627988619,
+      "cache_write": 49875427,
+      "cost_list_usd": 280.82
     },
     "median_by_outcome": {
       "shipped": {
-        "runs": 99,
-        "tokens": 4432914,
-        "cost_list_usd": 1.8
+        "runs": 98,
+        "tokens": 4468267,
+        "cost_list_usd": 1.81
       },
       "pr open": {
         "runs": 1,
@@ -46695,16 +46695,16 @@
         "cost_list_usd": 0.2
       }
     },
-    "median_cycle": 3646664,
+    "median_cycle": 3623396,
     "median_qa_round": 725558,
-    "merged_prs": 75,
-    "per_merged_pr": 9188376,
-    "cost_list_usd_per_merged_pr": 3.77,
+    "merged_prs": 74,
+    "per_merged_pr": 9259296,
+    "cost_list_usd_per_merged_pr": 3.79,
     "previous": {
-      "runs": 148,
-      "measured": 134,
+      "runs": 149,
+      "measured": 135,
       "merged_prs": 68,
-      "per_merged_pr": 12862492
+      "per_merged_pr": 12920438
     }
   },
   "agents": {
