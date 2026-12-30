@@ -62,9 +62,9 @@ _NAME_HI = 'name_hi="भाई दूज",'
 _JSON_WIN = '"observance_window": "Dwitiya tithi, as listed by Drik Panchang (New Delhi)",'
 _JSON_RULE = '"rule": "Kartika Shukla Dwitiya, as listed by Drik Panchang (New Delhi)",'
 _JSON_NOTE = "agrees in all three years (sunrise tithi index 1 on each, no kshaya)"
-_NOTE_P = "<p class=\"text-sm sm:text-base text-bhagya-ink leading-relaxed\">{{ festival.note_en }}</p>"
-_SIG_P = '<p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">{{ f.significance }}</p>'
-_OBS_P = '<p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">{{ f.observance }}</p>'
+_NOTE_P = "<p class=\"text-[17px] text-bhagya-ink leading-relaxed\">{{ festival.note_en }}</p>"
+_SIG_P = '<p class="text-[17px] text-bhagya-ink leading-relaxed">{{ f.significance }}</p>'
+_OBS_P = '<p class="text-[17px] text-bhagya-ink leading-relaxed">{{ f.observance }}</p>'
 _WIN_SPAN = "almanac reckoning: {{ f.observance_window }}"
 _NOTE_CARD = 'leading-relaxed font-semibold" {% if lang == "hi" %}lang="hi"{% endif %}>{{ f.note }}</p>'
 
@@ -243,22 +243,22 @@ MUTATIONS = [
     ("#2048: the panchang date page prints the festival name instead of its note_en (bhai-dooj included)",
      _PANCHANG,
      _NOTE_P,
-     "<p class=\"text-sm sm:text-base text-bhagya-ink leading-relaxed\">{{ festival.name_en }}</p>",
+     "<p class=\"text-[17px] text-bhagya-ink leading-relaxed\">{{ festival.name_en }}</p>",
      _PAGE),
     ("#2048: the panchang date page stops printing note_en at all (the dependency the bhai-dooj acceptance tests read)",
      _PANCHANG,
      _NOTE_P,
-     "<p class=\"text-sm sm:text-base text-bhagya-ink leading-relaxed\">{{ festival.name_hi }}</p>",
+     "<p class=\"text-[17px] text-bhagya-ink leading-relaxed\">{{ festival.name_hi }}</p>",
      _PTEMPLATE),
     ("#2048: the festivals card prints the note where its significance belongs (bhai-dooj included)",
      _CARD_T,
      _SIG_P,
-     '<p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">{{ f.note }}</p>',
+     '<p class="text-[17px] text-bhagya-ink leading-relaxed">{{ f.note }}</p>',
      _CARD),
     ("#2048: the festivals card prints the significance where its observance belongs (bhai-dooj included)",
      _CARD_T,
      _OBS_P,
-     '<p class="text-sm sm:text-base text-bhagya-ink leading-relaxed">{{ f.significance }}</p>',
+     '<p class="text-[17px] text-bhagya-ink leading-relaxed">{{ f.significance }}</p>',
      _CARD),
     ("#2048: the festivals card stops printing the almanac-reckoning window (bhai-dooj included)",
      _CARD_T,

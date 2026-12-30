@@ -9,7 +9,7 @@
    /festivals, and a reader who follows that link should land on the answer
    rather than on something they have to click a second time.
 
-   The block now sits BELOW the calendar and the festival list. The
+   The block now sits BELOW the festival list and the calendar. The
    provenance a reader needs before the dates — almanac, city, reckoning —
    is carried by the one-line summary near the top of festivals_index.html,
    which links here. This is a credibility asset, not a disclaimer — keep it
@@ -18,29 +18,29 @@
    Expects: source_name, source_url, verified_through.
 #}
 <section id="festival-reckoning"
-         class="bg-white border border-bhagya-line p-5 sm:p-6 space-y-3 scroll-mt-4"
+         class="border-t border-bhagya-line pt-6 space-y-3 scroll-mt-4"
          aria-labelledby="festival-reckoning-heading">
-  <h2 id="festival-reckoning-heading" class="text-xs uppercase font-semibold text-bhagya-muted tracking-wider">
+  <h2 id="festival-reckoning-heading" class="font-marcellus text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">
     How these dates are reckoned
   </h2>
-  <p class="text-sm text-bhagya-ink leading-relaxed">
+  <p class="text-[17px] text-bhagya-ink leading-relaxed max-w-4xl">
     Dates follow <a href="{{ source_url }}" rel="noopener" class="text-bhagya-sindoor underline underline-offset-2 hover:text-bhagya-ink">{{ source_name }}</a>
     and are computed for <strong>New Delhi, IST</strong>. A tithi begins and ends at a clock
     instant, not at midnight &mdash; so another city, especially outside India, can
     legitimately land on the adjacent day.
   </p>
-  <p class="text-sm text-bhagya-ink leading-relaxed">
+  <p class="text-[17px] text-bhagya-ink leading-relaxed max-w-4xl">
     Month names use the <strong>purnimanta (North Indian)</strong> reckoning, in which the
     lunar month ends at the full moon. An amanta (South and West Indian) calendar names the
     same day under a different month.
   </p>
-  <p class="text-sm text-bhagya-ink leading-relaxed">
+  <p class="text-[17px] text-bhagya-ink leading-relaxed max-w-4xl">
     Several festivals are fixed by the tithi prevailing at a particular window &mdash;
     pradosh, nishita, madhyahna, aparahna, or moonrise &mdash; rather than at sunrise, and
     regional and family traditions genuinely observe some of them a day either side. Where
     your family or local priest keeps a different day, that day is not wrong.
   </p>
-  <p class="text-sm text-bhagya-ink leading-relaxed">
+  <p class="text-[17px] text-bhagya-ink leading-relaxed max-w-4xl">
     Where this calendar carries the recurring lunar days &mdash; Purnima, Amavasya and
     Ekadashi &mdash; they are reckoned from the tithi prevailing at <strong>sunrise in New
     Delhi</strong>. Where one tithi covers two sunrises (<em>vriddhi</em>) there are two
@@ -57,7 +57,7 @@
     Diwali 2026 is listed here on 8 November, while the Kartika Amavasya reckoned at sunrise
     is 9 November &mdash; Diwali is set by the pradosh (dusk) window, not by sunrise.
   </p>
-  <p class="text-xs text-bhagya-muted">
+  <p class="text-base text-bhagya-muted">
     Calendar verified through {{ verified_through }}.
   </p>
 </section>

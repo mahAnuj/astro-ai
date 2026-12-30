@@ -5,14 +5,14 @@
 {% block content %}
 <main id="main-content" class="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
 <header class="mb-6">
-  <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink mb-2">{{ title }}</h1>
+  <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink mb-2">{{ title }}</h1>
 </header>
 
 {# #1951: opt-in `tone` == 'ok' renders a success box (form replies to a no-JS submit). Whole class strings, never assembled. #}
 {% if tone == 'ok' %}
-<div class="bg-emerald-50 border border-emerald-200 p-6 text-emerald-800 text-sm leading-relaxed" role="status">
+<div class="bg-emerald-50 border border-emerald-200 p-6 text-emerald-800 text-[17px] leading-relaxed" role="status">
 {% else %}
-<div class="bg-rose-50 border border-rose-200 p-6 text-rose-900 text-sm leading-relaxed">
+<div class="bg-rose-50 border border-rose-200 p-6 text-rose-900 text-[17px] leading-relaxed">
 {% endif %}
   {{ message }}
 </div>
@@ -36,7 +36,7 @@
 {% endif %}
 
 <a href="/"
-   class="inline-flex items-center gap-1 mt-6 text-bhagya-sindoor hover:text-bhagya-sindoor font-semibold text-sm">
+   class="inline-flex items-center gap-1 mt-6 text-bhagya-sindoor hover:text-bhagya-sindoor font-semibold text-[17px]">
   {# t(), not a literal: the same English-control-label defect #124 fixed in
      the rashifal card fragment and left here. It matters because 13 Hindi
      URLs became indexable and a 503 on one of them serves this page. #}

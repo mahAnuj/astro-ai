@@ -11,30 +11,30 @@
 
   <!-- HEADER ─ name the period clearly + show timeline at a glance. -->
   <header>
-    <a href="/dasha" class="text-xs text-bhagya-sindoor hover:text-bhagya-sindoor inline-flex items-center gap-1">
+    <a href="/dasha" class="text-base text-bhagya-sindoor hover:text-bhagya-sindoor inline-flex items-center gap-1">
       <span aria-hidden="true">&larr;</span> back to Dasha timeline
     </a>
-    <div class="text-xs font-semibold uppercase tracking-wider text-bhagya-sindoor mt-3 mb-1">Active Period</div>
-    <h1 class="font-marcellus text-3xl sm:text-4xl text-bhagya-ink leading-tight">
+    <div class="text-base font-semibold text-bhagya-sindoor mt-3 mb-1">Active Period</div>
+    <h1 class="font-marcellus text-[34px] sm:text-[48px] leading-[1.12] text-bhagya-ink leading-tight">
       {{ dasha.mahadasha.lord }} Mahadasha &middot; {{ dasha.antardasha.lord }} Antardasha
     </h1>
     {% if details.name %}
-    <p class="text-sm text-bhagya-muted mt-1">For {{ details.name }}</p>
+    <p class="text-[17px] text-bhagya-muted mt-1">For {{ details.name }}</p>
     {% endif %}
 
     <!-- Quick period stats -->
     <div class="grid sm:grid-cols-2 gap-3 mt-5">
-      <div class="bg-white border border-bhagya-line p-4">
-        <div class="text-xs uppercase tracking-wider text-bhagya-sindoor font-semibold mb-1">Mahadasha</div>
+      <div class="border-t border-bhagya-line pt-6">
+        <div class="text-base text-bhagya-sindoor font-semibold mb-1">Mahadasha</div>
         <div class="text-bhagya-ink font-semibold">{{ dasha.mahadasha.lord }}</div>
-        <div class="text-xs text-bhagya-muted tabular-nums">
+        <div class="text-base text-bhagya-muted tabular-nums">
           {{ dasha.mahadasha.start.isoformat() }} &rarr; {{ dasha.mahadasha.end.isoformat() }}
         </div>
       </div>
       <div class="bg-white border border-emerald-200 p-4">
-        <div class="text-xs uppercase tracking-wider text-emerald-800 font-semibold mb-1">Current Antardasha</div>
+        <div class="text-base text-emerald-800 font-semibold mb-1">Current Antardasha</div>
         <div class="text-bhagya-ink font-semibold">{{ dasha.antardasha.lord }}</div>
-        <div class="text-xs text-bhagya-muted tabular-nums">
+        <div class="text-base text-bhagya-muted tabular-nums">
           {{ dasha.antardasha.start.isoformat() }} &rarr; {{ dasha.antardasha.end.isoformat() }}
         </div>
       </div>
@@ -43,13 +43,13 @@
 
   <!-- LLM-GENERATED SECTIONS -->
   {% if not sections %}
-  <p class="text-bhagya-muted italic">No content generated yet. Please refresh in a few seconds.</p>
+  <p class="text-bhagya-muted">No content generated yet. Please refresh in a few seconds.</p>
   {% else %}
   <div class="space-y-6">
     {% for title, body in sections %}
-    <article class="bg-white border border-bhagya-line p-6 sm:p-8">
-      <h2 class="font-marcellus text-xl text-bhagya-ink mb-3">{{ title }}</h2>
-      <div class="text-bhagya-ink-soft leading-relaxed whitespace-pre-wrap text-[15px]">{{ body | linkify_learn }}</div>
+    <article class="border-t border-bhagya-line pt-6">
+      <h2 class="font-marcellus text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">{{ title }}</h2>
+      <div class="text-[18px] leading-[1.75] text-bhagya-ink whitespace-pre-wrap max-w-4xl">{{ body | linkify_learn }}</div>
     </article>
     {% endfor %}
   </div>
@@ -57,13 +57,13 @@
 
   <!-- WHAT'S NEXT — peek at the upcoming antardashas as a teaser -->
   {% if dasha.upcoming_antardashas %}
-  <section class="bg-white border border-bhagya-line p-5 sm:p-6">
-    <h2 class="font-marcellus text-lg text-bhagya-ink mb-3">After this Antardasha</h2>
-    <ul class="space-y-2 text-sm">
+  <section class="border-t border-bhagya-line pt-6">
+    <h2 class="font-marcellus text-[23px] leading-tight text-bhagya-ink mb-3">After this Antardasha</h2>
+    <ul class="space-y-2 text-[17px]">
       {% for p in dasha.upcoming_antardashas[:3] %}
       <li class="flex justify-between items-baseline border-b border-bhagya-line-2 pb-2 last:border-b-0">
         <span><strong class="text-bhagya-ink">{{ p.lord }}</strong> Antardasha</span>
-        <span class="text-bhagya-muted tabular-nums text-xs">{{ p.start.isoformat() }} &rarr; {{ p.end.isoformat() }}</span>
+        <span class="text-bhagya-muted tabular-nums text-base">{{ p.start.isoformat() }} &rarr; {{ p.end.isoformat() }}</span>
       </li>
       {% endfor %}
     </ul>
@@ -72,11 +72,11 @@
 
   <!-- CTA back to other readings -->
   <aside class="bg-bhagya-cream/60 border border-bhagya-line p-6 text-center no-print">
-    <p class="text-sm text-bhagya-muted mb-3">More from your chart:</p>
-    <div class="flex flex-wrap justify-center gap-2 text-sm">
-      <a href="/kundli" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-saffron rounded-md text-bhagya-ink-soft hover:text-bhagya-sindoor">Full Kundli</a>
-      <a href="/today" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-saffron rounded-md text-bhagya-ink-soft hover:text-bhagya-sindoor">Today's Reading</a>
-      <a href="/monthly" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-saffron rounded-md text-bhagya-ink-soft hover:text-bhagya-sindoor">Monthly Outlook</a>
+    <p class="text-[17px] text-bhagya-muted mb-3">More from your chart:</p>
+    <div class="flex flex-wrap justify-center gap-2 text-[17px]">
+      <a href="/kundli" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-saffron rounded text-bhagya-ink hover:text-bhagya-sindoor">Full Kundli</a>
+      <a href="/today" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-saffron rounded text-bhagya-ink hover:text-bhagya-sindoor">Today's Reading</a>
+      <a href="/monthly" class="px-4 py-1.5 bg-white border border-bhagya-border hover:border-bhagya-saffron rounded text-bhagya-ink hover:text-bhagya-sindoor">Monthly Outlook</a>
     </div>
   </aside>
 

@@ -11,8 +11,8 @@
 {%- set lagna = muhurat_lagna(c, selected_event, city) -%}
 {%- if lagna -%}
 <details class="mt-1" data-lagna>
-<summary class="cursor-pointer text-bhagya-sindoor text-xs font-semibold">{{ lagna.heading }} ▼</summary>
-<div class="mt-1 space-y-1 text-bhagya-ink-soft">
+<summary class="cursor-pointer text-bhagya-sindoor text-base font-semibold">{{ lagna.heading }} ▼</summary>
+<div class="mt-1 space-y-1 text-bhagya-ink">
 {%- if lagna.windows %}
 <ul class="list-disc pl-4 space-y-0.5">
 {%- for w in lagna.windows %}

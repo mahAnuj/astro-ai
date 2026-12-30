@@ -32,8 +32,8 @@ def test_numerology_has_no_utility_text_under_12px():
 
 def test_missing_tag_and_count_chips_are_text_xs():
     text = TEMPLATE.read_text(encoding="utf-8")
-    assert re.search(r'class="text-xs mt-1 text-bhagya-muted-2 uppercase tracking-wider">Missing<', text)
-    assert re.search(r'class="text-xs mt-1 px-1\.5 py-0\.5 rounded-full bg-bhagya-night', text)
+    assert re.search(r'class="text-base mt-1 text-bhagya-muted">Missing<', text)
+    assert re.search(r'class="text-base mt-1 px-1\.5 py-0\.5 rounded-full bg-bhagya-night', text)
 
 
 def test_numerology_is_pinned_in_the_floor_clean_list():

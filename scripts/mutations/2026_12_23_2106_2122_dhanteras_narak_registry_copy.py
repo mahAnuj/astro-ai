@@ -44,7 +44,7 @@ _NK_DATES = 'dates={2026: "2026-11-08", 2027: "2027-10-28", 2028: "2028-10-17"},
 
 _JSON_DH_WIN = '"observance_window": "Trayodashi tithi, as listed by Drik Panchang (New Delhi)",'
 _JSON_NK_WIN = '"observance_window": "Chaturdashi tithi, as listed by Drik Panchang (New Delhi)",'
-_NOTE_P = "<p class=\"text-sm sm:text-base text-bhagya-ink leading-relaxed\">{{ festival.note_en }}</p>"
+_NOTE_P = "<p class=\"text-[17px] text-bhagya-ink leading-relaxed\">{{ festival.note_en }}</p>"
 
 MUTATIONS = [
     ("#2106: dhanteras note_en says 'Dhanvantari's day. Buy metal, light the yama deepam' again",
@@ -142,6 +142,6 @@ MUTATIONS = [
     ("#2106 / #2122: the panchang date page prints the festival name instead of its note_en",
      _PANCHANG,
      _NOTE_P,
-     "<p class=\"text-sm sm:text-base text-bhagya-ink leading-relaxed\">{{ festival.name_en }}</p>",
+     "<p class=\"text-[17px] text-bhagya-ink leading-relaxed\">{{ festival.name_en }}</p>",
      _PAGE),
 ]

@@ -34,7 +34,7 @@ MUTATIONS = [
      "    if c.couple is None:\n        return 2\n    if False:\n        return 0\n",
      "test_non_couple_rows_rank_zero_for_the_verdict"),
     ("#1344: the couple card drops its verdict-first disclosure and shows the non-couple sentence",
-     _T, "      {% if couple_active and tp.couple %}\n      <p class=\"text-xs text-bhagya-muted\">Among",
-     "      {% if false %}\n      <p class=\"text-xs text-bhagya-muted\">Among",
+     _T, "      {% if couple_active and tp.couple %}\n      <p class=\"text-base text-bhagya-muted\">Among",
+     "      {% if false %}\n      <p class=\"text-base text-bhagya-muted\">Among",
      "test_a_couple_search_shows_the_verdict_and_the_not_an_endorsement_line"),
 ]

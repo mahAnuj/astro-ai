@@ -11,87 +11,83 @@
 {% include "_tool_seo.html" %}
 {% include "_nav.html" %}
 
-<main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+<main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-10 sm:py-12 space-y-4 sm:space-y-8">
 
-  {# Optional route-specific top-of-page notices. Set the corresponding
-     flag from the route handler via _dosha_form_ctx (show_ksy_caveat,
-     etc.) to render classical-source honesty ABOVE the form. #}
-  {% if show_ksy_caveat %}
-  {% include "_ksy_caveat.html" %}
-  {% endif %}
-
-  <header class="text-center">
-    <h1 class="font-marcellus text-3xl sm:text-4xl md:text-5xl text-bhagya-ink mb-3">
-      {{ page_title }}
-    </h1>
-    <p class="text-base sm:text-lg text-bhagya-muted max-w-xl mx-auto leading-relaxed">
+  {# Below sm the line under the title is read out but not painted, so the form and its button stay on the first phone screen
+     (owner, 2026-12-29: "Make sure form remains above the fold"; scripts/verify_form_fold.py). #}
+  <header>
+    <h1 class="font-marcellus text-[26px] sm:text-[44px] leading-tight text-bhagya-ink">{{ page_title }}</h1>
+    <p class="sr-only sm:not-sr-only text-[18px] text-bhagya-muted leading-relaxed">
       {{ page_lead }}
     </p>
   </header>
 
-  <section class="bg-white border border-bhagya-line p-6 sm:p-8">
+  <section class="border-t border-bhagya-line pt-4 sm:pt-6">
     {# #1226: the analytics `tool` value, derived from form_action like _guides below.
        An unrecognised action emits no attribute, so analytics.js sends nothing. #}
     {% set _tool = {'/manglik-check': 'manglik', '/sade-sati-check': 'sade_sati',
                     '/kaal-sarp-check': 'kaal_sarp'}.get(form_action) %}
     {% if error %}
-    <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-md text-sm text-red-800">{{ error }}</div>
+    <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded text-[17px] text-red-800">{{ error }}</div>
     {# #1411: the failure half of dosha_check_completed. `error_kind` is the route's fixed word, re-checked here; params are exactly {tool, kind}; never the error text (it echoes the place), the name or the birth data. Counts error RENDERS: a reload re-fires it. #}
     {% from "_analytics_event.html" import analytics_event %}
     {% set _k = error_kind if error_kind in ['validation'] else 'validation' %}
     {% if _tool %}{{ analytics_event('tool_error', {'tool': _tool, 'kind': _k}) }}{% endif %}
     {% endif %}
 
-    <form method="post" action="{{ form_action }}"{% if _tool %} data-tool="{{ _tool }}"{% endif %} class="space-y-4">
-      <div>
-        <label for="name" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Your name (optional)</label>
-        <input type="text" name="name" maxlength="80" id="name" value="{{ prefill.name if prefill else '' }}"
-               autocomplete="name"
-               class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base
-                      focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-4">
+    <form method="post" action="{{ form_action }}"{% if _tool %} data-tool="{{ _tool }}"{% endif %} class="space-y-3 sm:space-y-4">
+      {# From sm the four boxes stand two by two: in one column the button ended under the first screen of a 640px-high laptop
+         window (scripts/verify_form_fold.py). #}
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <div class="col-span-2 sm:col-span-1">
+          <label for="name" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Your name (optional)</label>
+          <input type="text" name="name" maxlength="80" id="name" value="{{ prefill.name if prefill else '' }}"
+                 autocomplete="name"
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <label for="birth_place" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Birth city</label>
+          <input type="text" name="birth_place" maxlength="120" id="birth_place" required
+                 placeholder="e.g. Delhi, India"
+                 value="{{ prefill.birth_place if prefill else '' }}"
+                 autocomplete="address-level2"
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+        </div>
         <div>
-          <label for="birth_date" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Birth date</label>
+          <label for="birth_date" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Birth date</label>
           <input type="date" name="birth_date" id="birth_date" required
                  value="{{ prefill.birth_date if prefill else '' }}"
                  autocomplete="bday"
-                 class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base
-                        focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
         </div>
         <div>
-          <label for="birth_time" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Birth time</label>
+          <label for="birth_time" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Birth time</label>
           <input type="time" name="birth_time" id="birth_time" required
                  value="{{ prefill.birth_time if prefill else '' }}"
-                 class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base
-                        focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
         </div>
-      </div>
-
-      <div>
-        <label for="birth_place" class="block text-sm font-medium text-bhagya-ink-soft mb-1">Birth city</label>
-        <input type="text" name="birth_place" maxlength="120" id="birth_place" required
-               placeholder="e.g. Delhi, India"
-               value="{{ prefill.birth_place if prefill else '' }}"
-               autocomplete="address-level2"
-               class="w-full border border-bhagya-border rounded-md px-3 py-3 text-base
-                      focus:ring-[3px] focus:ring-bhagya-saffron/[.16] focus:border-bhagya-saffron focus:outline-none">
       </div>
 
       <button type="submit"
-              class="w-full bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-base font-semibold py-3 rounded transition-colors">
+              class="w-full bg-bhagya-sindoor hover:bg-bhagya-night text-bhagya-cream text-[18px] font-semibold min-h-[52px] py-3 rounded transition-colors">
         {{ submit_label }}
       </button>
     </form>
 
-    <p class="text-xs text-bhagya-muted text-center mt-4">
+    <p class="text-base text-bhagya-muted mt-3">
       Free. No sign-up needed. Your birth details are stored in a cookie on your device, and in your account if you are signed in.
     </p>
   </section>
 
+  {# Optional route-specific notices. Set the corresponding
+     flag from the route handler via _dosha_form_ctx (show_ksy_caveat,
+     etc.) to render classical-source honesty with the form. #}
+  {% if show_ksy_caveat %}
+  {% include "_ksy_caveat.html" %}
+  {% endif %}
+
   {% if intro_body %}
-  <section class="max-w-none text-bhagya-ink leading-relaxed">
+  <section class="border-l-[5px] border-double border-bhagya-sindoor pl-4 text-[17px] text-bhagya-ink leading-relaxed">
     {{ intro_body | safe }}
   </section>
   {% endif %}
@@ -118,13 +114,13 @@
     ],
   }.get(form_action, []) %}
   {% if _guides %}
-  <section class="bg-bhagya-cream-2 border border-bhagya-line p-6">
-    <h2 class="font-marcellus text-lg text-bhagya-ink mb-3">Read more</h2>
-    <div class="space-y-3">
+  <section class="border-t border-bhagya-line pt-6">
+    <h2 class="font-marcellus text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-3">Read more</h2>
+    <div class="border-b border-bhagya-line">
       {% for href, title, desc in _guides %}
-      <a href="{{ href }}" class="block p-3 bg-white rounded border border-bhagya-line hover:border-bhagya-saffron transition-colors">
-        <div class="font-semibold text-bhagya-sindoor text-sm">{{ title }} &rarr;</div>
-        <div class="text-xs text-bhagya-muted">{{ desc }}</div>
+      <a href="{{ href }}" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-sindoor text-[17px]">{{ title }} &rarr;</div>
+        <div class="text-base text-bhagya-muted">{{ desc }}</div>
       </a>
       {% endfor %}
     </div>
