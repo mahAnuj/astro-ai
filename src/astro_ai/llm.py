@@ -1276,8 +1276,8 @@ def _subject_line(entries: list[dict], today_iso: str) -> str:
     if not subject:
         return ""
     return (
-        f"- TODAY'S SUBJECT: {subject} (the house the Moon is passing through: Rao §7.2, "
-        f"§25.3). Build the paragraphs around it, with one situation the reader can picture, "
+        f"- TODAY'S SUBJECT: {subject} (the Moon's house: Rao §7.2, §25.3). "
+        f"Build the paragraphs around it, with one situation the reader can picture, "
         f"offered as an \"if\", and one act that belongs to it. The verdicts above say whether "
         f"it goes easily. Say what suits it, never what will happen or why it is the subject. "
         f"Look at the SHAPE's other concerns through it.\n")

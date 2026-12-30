@@ -73,7 +73,7 @@ def test_a_line_speaks_of_something_else_for_five_days_running():
 
 def test_the_twelve_signs_get_twelve_different_subjects_on_one_day():
     tr = _transit(date(2026, 12, 29))
-    subjects = [re.search(r"TODAY'S SUBJECT: (.*?) \(the house", llm._gochara_block(i, tr)).group(1)
+    subjects = [re.search(r"TODAY'S SUBJECT: (.*?) \(the Moon", llm._gochara_block(i, tr)).group(1)
                 for i in range(12)]
     assert len(set(subjects)) == 12
 
