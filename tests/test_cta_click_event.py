@@ -159,6 +159,8 @@ def test_tool_link_from_a_learn_page_sends_one_cta_click(tmp_path):
     "/muhurat/griha-pravesh", "/dasha/deep-dive",
     # #518 slice 5: karva-chauth-2026 routes to the Panchang, so it is a tool link now.
     "/panchang",
+    # A tool with a Hindi address of its own is the same tool; to_path keeps the address.
+    "/hi", "/hi/kundli", "/hi/matching", "/hi/panchang",
 ])
 def test_every_tool_the_articles_link_to_counts(tmp_path, href):
     out = _run(tmp_path, clicks=[{"href": href, "ancestors": ["article"]}])
@@ -177,6 +179,7 @@ def test_a_click_on_a_child_of_the_link_counts(tmp_path):
     # pins that the root is matched on a path boundary, like "/kundlifoo" does for /kundli.
     "/panchangfoo",
     "/kundlifoo", "/askew", "/numerology-fake/x",
+    "/hi/rashifal", "/hi/kundlifoo", "/hindi", "/hi/learn/sade-sati/",
 ])
 def test_navigation_and_lookalike_paths_send_nothing(tmp_path, href):
     out = _run(tmp_path, clicks=[{"href": href, "ancestors": ["article"]}])

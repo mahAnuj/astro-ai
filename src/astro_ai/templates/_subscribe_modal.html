@@ -177,27 +177,27 @@
     // only on the homepage / /learn / /about never trigger this gate.
     // Sticky: once set, stays set (visiting the homepage later doesn't
     // reset it).
-    // The Hindi rashifal pages are the only ones with an address of their own under /hi
-    // (hindi_pages.HINDI_PUBLISHED); every other page is Hindi at the same address.
+    // Both lists name each page with and without /hi: a page that gets a Hindi address of its
+    // own (hindi_pages.HINDI_PUBLISHED) is then treated as its English twin from its first day.
     var INTENT_PATHS = [
       /^(\/hi)?\/rashifal(\/|$)/,
-      /^\/ask(\/|$)/,
-      /^\/matching(\/|$)/,
-      /^\/numerology(\/|$)/,
-      /^\/muhurat(\/|$)/,
-      /^\/panchang(\/|$)/,
+      /^(\/hi)?\/ask(\/|$)/,
+      /^(\/hi)?\/matching(\/|$)/,
+      /^(\/hi)?\/numerology(\/|$)/,
+      /^(\/hi)?\/muhurat(\/|$)/,
+      /^(\/hi)?\/panchang(\/|$)/,
     ];
     // #309: pages the auto-show never opens over (see the gate below): the
     // calculators and /ask, whose forms are the thing the visitor came for.
     // /rashifal is deliberately NOT here: the issue's own direction is to prompt
     // there, where a daily-reading offer is on topic.
     var TOOL_FORM_PATHS = [
-      /^\/kundli(\/|$)/,
-      /^\/matching(\/|$)/,
-      /^\/numerology(\/|$)/,
-      /^\/muhurat(\/|$)/,
-      /^\/panchang(\/|$)/,
-      /^\/ask(\/|$)/,
+      /^(\/hi)?\/kundli(\/|$)/,
+      /^(\/hi)?\/matching(\/|$)/,
+      /^(\/hi)?\/numerology(\/|$)/,
+      /^(\/hi)?\/muhurat(\/|$)/,
+      /^(\/hi)?\/panchang(\/|$)/,
+      /^(\/hi)?\/ask(\/|$)/,
     ];
     try {
       var path = window.location.pathname || '';

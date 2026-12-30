@@ -49,3 +49,9 @@ sends it, and an event without one fails.
 ## Tokens
 
 0. No model call.
+
+## A tool's Hindi address is the same tool
+
+Kundli, matching, panchang and the home page are about to get addresses under `/hi`. The list of tools a Learn reader can move to, and the
+email box's two lists (pages that show interest, forms it must not cover), knew only the English ones, so on that day the clicks would have
+gone uncounted and the box would have opened over a form. All three now read `/hi/<tool>` as the tool. `to_path` keeps the address clicked.

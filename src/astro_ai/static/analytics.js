@@ -383,6 +383,7 @@
   function samePath(a, b) { return a.replace(/\/+$/, '') === b.replace(/\/+$/, ''); }
 
   function isToolPath(path) {
+    path = path.replace(/^\/hi(?=\/|$)/, '') || '/';  // a tool's Hindi address is the same tool
     if (path === '/') return true;
     for (var i = 0; i < TOOL_ROOTS.length; i++) {
       var r = TOOL_ROOTS[i];

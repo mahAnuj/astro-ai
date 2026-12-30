@@ -63,3 +63,10 @@ def test_every_published_hindi_page_whose_english_twin_shows_interest_shows_it_t
     hindi = _gate(["/hi" + p for p in pages])
     assert any(english.values()), "no English twin shows interest; the test proves nothing"
     assert {p: hindi["/hi" + p] for p in pages} == english
+
+
+@pytest.mark.parametrize("tool", ["/kundli", "/matching", "/panchang", "/ask", "/numerology", "/muhurat"])
+def test_the_box_never_covers_a_tools_form_at_its_hindi_address(tool):
+    """Interest is already shown and the second visit is due, so only the page itself keeps the box closed."""
+    ready = {"bhagya_visit_count": "1", "bhagya_rashifal_intent": "1"}
+    assert _gate([tool, "/hi" + tool, "/hi"], storage=ready) == {tool: False, "/hi" + tool: False, "/hi": True}

@@ -28,4 +28,8 @@ MUTATIONS = [
     ("every event: the home page's coins stop being links", "src/astro_ai/templates/_rashi_coins.html",
      '<a href="{{ _coin_prefix }}/rashifal/{{ slug }}"', '<a data-to="{{ _coin_prefix }}/rashifal/{{ slug }}"',
      "test_on_the_real_home_and_kundli_pages_every_link_onward_counts_once"),
+    ("onward clicks: a tool's Hindi address is not a tool", _JS,
+     r"path = path.replace(/^\/hi(?=\/|$)/, '') || '/';", "", "test_every_tool_the_articles_link_to_counts"),
+    ("email box: it covers the kundli form at its Hindi address", "src/astro_ai/templates/_subscribe_modal.html",
+     r"/^(\/hi)?\/kundli(\/|$)/,", r"/^\/kundli(\/|$)/,", "test_the_box_never_covers_a_tools_form_at_its_hindi_address"),
 ]
