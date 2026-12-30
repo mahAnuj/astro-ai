@@ -215,8 +215,12 @@ def _leave_chiefs_queue(gh: Runner, repo: str, cur: dict) -> None:
         return
     try:
         gh(["api", "-X", "DELETE", f"repos/{repo}/issues/{cur['number']}/labels/{HOLD}"])
-    except RuntimeError:
-        pass
+    except RuntimeError as exc:
+        # Not fatal: the label is still on, so the next run reaches this helper again from the
+        # "already cleared" branch of carry() and retries. Said, so a label that never goes is
+        # visible in the run log rather than silent (#2329).
+        print(f"::warning::file_ops_findings.py: could not drop {HOLD} from #{cur['number']} "
+              f"({exc}); it is retried next run")
 
 
 def escalation(f: dict, since: str, returns: int, now: datetime) -> str | None:
