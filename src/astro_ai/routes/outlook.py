@@ -16,12 +16,13 @@ from __future__ import annotations
 
 import logging
 import os
+from datetime import timedelta
 from pathlib import Path
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from astro_ai import cache
+from astro_ai import cache, reading_guard
 from astro_ai.chart import (
     ChartError,
     compute_chart,
@@ -37,6 +38,7 @@ from astro_ai.providers import AllProvidersExhausted
 from astro_ai.routes.deps import (
     MONTHLY_PROMPT_PATH,
     YEARLY_PROMPT_PATH,
+    _ARTICLE_TITLE_BY_SLUG,
     _lang,
     _pretty_date,
     templates,
@@ -186,6 +188,15 @@ async def _render_outlook(
             status_code=503 if isinstance(err, AllProvidersExhausted) else 502,
         )
 
+    # The flags decide what the reading may say about Sade Sati, and which article closes it; the model does not (reading_guard).
+    # A year ahead read in late December is mostly about the next year, so its transit guide is the one for the middle of it.
+    if not flags.sade_sati:
+        reading_text = reading_guard.without_sade_sati(reading_text, active_page)
+    reading_text = reading_guard.without_mantra_words(reading_text, active_page)
+    mid_year = (reading_today() + timedelta(days=events_days // 2)).year if active_page == "yearly" else None
+    reading_text = reading_guard.with_guide(
+        reading_text,
+        reading_guard.outlook_guide(flags.sade_sati, mid_year, frozenset(_ARTICLE_TITLE_BY_SLUG)), active_page)
     # Split the LLM output: time-segmented prose intro + 5 life-area cards.
     intro, sections = parse_intro_and_sections(reading_text)
     return templates.TemplateResponse(

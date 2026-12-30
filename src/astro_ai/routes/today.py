@@ -17,7 +17,7 @@ import os
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from astro_ai import cache
+from astro_ai import cache, reading_guard
 from astro_ai.chart import (
     ChartError,
     compute_chart,
@@ -115,6 +115,11 @@ async def today(request: Request) -> HTMLResponse:
             status_code=503 if isinstance(err, AllProvidersExhausted) else 502,
         )
 
+    # The flags decide what the reading may say about Sade Sati, and which article closes it; the model does not (reading_guard).
+    if not flags.sade_sati:
+        reading_text = reading_guard.without_sade_sati(reading_text, "today")
+    reading_text = reading_guard.without_mantra_words(reading_text, "today")
+    reading_text = reading_guard.with_guide(reading_text, reading_guard.outlook_guide(flags.sade_sati), "today")
     intro, sections = parse_intro_and_sections(reading_text)
     return templates.TemplateResponse(
         request,

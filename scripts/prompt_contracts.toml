@@ -280,6 +280,16 @@ id = "cross-link-only-from-the-listed-slugs"
 why = "A model told to link a guide will invent slugs unless told it may not."
 all = ['Use ONLY these exact article slugs', 'do not invent slugs', 'Only ONE link per answer']
 
+[[prompts."ask.txt".rules]]
+id = "remedies-only-from-the-supplied-block"
+why = "2026-12-30: with no source in the message, a model asked for a remedy invents one. llm._ask_remedy_block supplies it."
+all = ['only what a REMEDY RULES block in the message lists', 'Never give a mantra.s words']
+
+[[prompts."ask.txt".rules]]
+id = "sade-sati-only-when-flagged"
+why = "Same confusion with Kantaka Shani as in daily.txt and monthly.txt."
+all = ['SADE SATI: only if flagged YES', 'Kantaka and Ashtama Shani are not Sade Sati']
+
 # --- reading prompts with a heading contract ----------------------------------
 
 [prompts."matching.txt"]
@@ -349,8 +359,20 @@ all = ['Total length across all five sections:\s*\d+\s*-\s*\d+\s*words']
 
 [[prompts."matching.txt".rules]]
 id = "cross-link-is-capped"
-why = "At most two /learn/ links per reading. Deliberately NOT anchored on a slug (one of them is stale, see the design note)."
+why = "At most two /learn/ links per reading. Not anchored on a slug: tests/test_reading_guard.py checks that every slug in every prompt opens an article (one of these was a 404 until 2026-12-30)."
 all = ['Cap:\s*at most 2 links total']
+
+[[prompts."matching.txt".rules]]
+id = "no-sade-sati-in-a-match"
+why = "A match never computes Sade Sati, and this prompt used to invite the model to name it (seen live 2026-12-27)."
+all = ['this match does not check Sade Sati']
+forbid = ['is currently in Sade Sati']
+
+[[prompts."matching.txt".rules]]
+id = "only-the-names-given"
+why = "The example named two people, and a live reading of Sample and Priya called one of them by the other example name (2026-12-30)."
+all = ['using only the names on the GROOM: and BRIDE: lines', 'Never write any other name']
+forbid = ['Anuj', 'Priya']
 
 [prompts."monthly.txt"]
 include = ["plain-words-core"]

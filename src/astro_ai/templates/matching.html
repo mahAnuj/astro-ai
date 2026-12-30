@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}{% if lang == 'hi' %}मुफ्त कुंडली मिलान: अष्टकूट गुण मिलान, 36 में से अंक{% else %}Free Kundli Matching — Ashtakoot Guna Milan Score out of 36{% endif %}{% endblock %}
-{% block meta_description %}{% if lang == 'hi' %}विवाह के लिए मुफ्त कुंडली मिलान: सभी 8 कूटों का अष्टकूट गुण मिलान, 36 में से अंक, मंगल दोष और भकूट के परिहार और नाड़ी दोष की जाँच। साइनअप की ज़रूरत नहीं।{% else %}Free Kundli Matching for marriage: Ashtakoot Guna Milan across all 8 kootas, scored out of 36, with Manglik and Nadi cancellation checks. No signup.{% endif %}{% endblock %}
+{% block meta_description %}{% if lang == 'hi' %}विवाह के लिए मुफ्त कुंडली मिलान: सभी 8 कूटों का अष्टकूट गुण मिलान, 36 में से अंक, मंगल दोष और भकूट के परिहार और नाड़ी दोष की जाँच। साइनअप की ज़रूरत नहीं।{% else %}Free Kundli Matching for marriage: Ashtakoot Guna Milan across all 8 kootas, scored out of 36, with Manglik and Nadi dosha checks. No signup.{% endif %}{% endblock %}
 
 {% block content %}
 {% set active_page = "matching" %}
@@ -167,7 +167,7 @@
       <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-bhagya-ink mb-4">What is Ashtakoot Guna Milan?</h2>
       <div class="max-w-3xl">
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
-          <strong>Ashtakoot Guna Milan</strong> ("eight-fold merit matching") is the classical Vedic system for scoring the compatibility of two natal charts for marriage. Total possible: <strong>36 points</strong>, distributed across eight <em>kootas</em> (compatibility axes). A score of around <strong>18/36</strong> is the commonly used "acceptable" floor; 24+/36 is widely read as strong; 30+/36 is rare and excellent. Those cut-offs are a rule of thumb &mdash; Bhagya's own reading of the total, not drawn from the classical texts we hold. But the raw score alone is only half the picture &mdash; Bhakoot dosha, Nadi dosha, and Manglik status can override or be cancelled by other placements, and a good astrologer weighs the felt-life implications of each koota separately rather than just checking the total.
+          <strong>Ashtakoot Guna Milan</strong> ("eight-fold merit matching") is the classical Vedic system for scoring the compatibility of two natal charts for marriage. Total possible: <strong>36 points</strong>, distributed across eight <em>kootas</em> (compatibility axes). A score of around <strong>18/36</strong> is the commonly used "acceptable" floor; 24+/36 is widely read as strong; 30+/36 is rare and excellent. Those cut-offs are a rule of thumb &mdash; Bhagya's own reading of the total, not drawn from the classical texts we hold. But the raw score alone is only half the picture &mdash; a Bhakoot dosha, a Nadi dosha or Manglik status can weigh against a good total, and Bhakoot and Manglik can be cancelled by other placements, and a good astrologer weighs the felt-life implications of each koota separately rather than just checking the total.
         </p>
       </div>
     </div>
@@ -192,7 +192,7 @@
           <li>&bull; <strong>Graha Maitri (5 points)</strong> &mdash; friendship between the Moon-lords of the two charts. The single most emotionally important koota.</li>
           <li>&bull; <strong>Gana (6 points)</strong> &mdash; Deva / Manushya / Rakshasa temperament. Ideally match; Deva-Rakshasa is the most difficult.</li>
           <li>&bull; <strong>Bhakoot (7 points)</strong> &mdash; 12-house Moon-sign distance. The 6-8 and 2-12 distances traditionally score zero; Bhagya also scores 5-9 zero as its own convention, which the classical text we hold does not name. <strong>Cancellations Bhagya applies:</strong> same rashi-lord for both partners, or Naisargika (natural) friendship between the two Moon-lords.</li>
-          <li>&bull; <strong>Nadi (8 points)</strong> &mdash; the highest-weight koota, ostensibly about progeny and hereditary compatibility. Same-Nadi pairings score zero. <strong>Cancellations Bhagya applies:</strong> same nakshatra but different padas, or same rashi with different nakshatras.</li>
+          <li>&bull; <strong>Nadi (8 points)</strong> &mdash; the highest-weight koota, ostensibly about progeny and hereditary compatibility. Same-Nadi pairings score zero, and nothing gives those points back. <strong>What can make it lighter:</strong> when both share a nakshatra but their padas fall in different Nadis, the tradition calls the dosha slight &mdash; reduced, not removed.</li>
         </ul>
       </div>
     </div>
@@ -216,11 +216,11 @@
           <li>&bull; 7th house of each chart (marriage house), its lord, and any planets there.</li>
           <li>&bull; Venus (Shukra) in both charts &mdash; natural karaka of love and marriage.</li>
           <li>&bull; Dashas active around any proposed marriage date &mdash; Venus/Jupiter Dashas favour marriage; Rahu/Ketu can bring unusual partnerships.</li>
-          <li>&bull; Sade Sati and Ashtama Shani transits &mdash; Saturn's 7.5-year phases can strain any relationship.</li>
+          <li>&bull; Sade Sati (about 7.5 years) and Ashtama Shani (about 2.5 years) &mdash; Saturn periods counted from each person's Moon sign.</li>
           <li>&bull; Bhava Bala (house strength) via Ashtakvarga &mdash; quantifies which houses can carry their significations.</li>
         </ul>
         <p class="text-[17px] text-bhagya-ink leading-relaxed">
-          This is why we cross-link to <a href="/manglik-check" class="text-bhagya-indigo hover:underline">Manglik Check</a> and <a href="/sade-sati-check" class="text-bhagya-indigo hover:underline">Sade Sati Check</a> from the results page. Ashtakoot is the fast screening tool; a full compatibility review requires all these layers.
+          The match result covers Mangal Dosh but not Sade Sati. The <a href="/manglik-check" class="text-bhagya-indigo hover:underline">Manglik Check</a> shows one person's Mangal Dosh in full, and the <a href="/sade-sati-check" class="text-bhagya-indigo hover:underline">Sade Sati Check</a> shows whether each person is in Sade Sati now. Ashtakoot is the fast screening tool; a full compatibility review requires all these layers.
         </p>
       </div>
     </div>

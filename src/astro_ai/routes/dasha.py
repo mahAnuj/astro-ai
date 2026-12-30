@@ -15,12 +15,15 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from astro_ai import cache
+from astro_ai import cache, reading_guard
 from astro_ai.chart import ChartError, compute_chart, compute_dasha_state
+from astro_ai.dasha_remedies import remedies_section
+from astro_ai.i18n import planet_name
 from astro_ai.llm import generate_dasha_deep_dive, parse_sectioned_reading
 from astro_ai.providers import AllProvidersExhausted
 from astro_ai.routes.deps import DASHA_DEEP_DIVE_PROMPT_PATH, _lang, templates
@@ -28,6 +31,27 @@ from astro_ai.routes.llm_support import _cached, _fire_error_alert, _llm_error_f
 from astro_ai.session import load_collection
 
 log = logging.getLogger(__name__)
+
+#: The model's own remedies section, in either language. The prompt asks for it and gives no source, so ours takes its place.
+_REMEDY_TITLE = re.compile(r"remed|उपाय|उपचार|निवारण|परिहार|समाधान", re.I)
+#: The parts before the remedies in dasha_deep_dive.txt.
+_PARTS_BEFORE_REMEDIES = 5
+
+
+def _supported_sections(text: str) -> list[tuple[str, str]]:
+    """The saved reading as (title, body) pairs, without what neither the chart nor our sources support (reading_guard).
+
+    The model's remedies go: by their title, or as the sixth part if the title is a new one. The message carries no Sade Sati
+    flag, so the rest may not speak of it, and may name no mantra or stone. dasha_deep_dive.txt is unchanged on purpose: a
+    changed prompt would have every saved reading written again.
+    """
+    sections = parse_sectioned_reading(text)
+    kept = [s for s in sections if not _REMEDY_TITLE.search(s[0])]
+    if len(kept) == len(sections):
+        kept = kept[:_PARTS_BEFORE_REMEDIES]
+    checked = ((title, reading_guard.without_mantras_or_gems(reading_guard.without_sade_sati(body, "dasha"), "dasha"))
+               for title, body in kept)
+    return [(title, body) for title, body in checked if body.strip()]
 
 router = APIRouter()
 
@@ -74,8 +98,9 @@ async def dasha_deep_dive(request: Request) -> HTMLResponse:
 
     Goes deeper than the timeline at /dasha: looks at where the period
     lords actually sit in this seeker's chart, explains the interaction,
-    forecasts the next Antardasha, and lists remedies tied to the current
-    Antardasha lord. Cached by (chart fingerprint, antardasha id) so we
+    and forecasts the next Antardasha. The remedies for the current Antardasha
+    lord are added by code from our sources (`dasha_remedies`), never written
+    by the model. Cached by (chart fingerprint, antardasha id) so we
     only burn an LLM call once per active Antardasha — periods last weeks
     to months so this is heavily reused.
     """
@@ -132,7 +157,10 @@ async def dasha_deep_dive(request: Request) -> HTMLResponse:
             status_code=503 if isinstance(err, AllProvidersExhausted) else 502,
         )
 
-    sections = parse_sectioned_reading(text)
+    sections = _supported_sections(text)
+    remedies = remedies_section(dasha.antardasha.lord, planet_name(dasha.antardasha.lord, lang), lang)
+    if sections and remedies:
+        sections.append(remedies)
     return templates.TemplateResponse(
         request,
         "dasha_deep_dive.html",
