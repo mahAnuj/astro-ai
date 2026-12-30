@@ -19,12 +19,14 @@ Every check had opened the page as a new visitor.
 - After the campaign's last day (31 January 2027) a new visitor's form would stand alone, so then the introduction and its three facts
   stand under it.
 - The left column's closing shloka sits at the end of the column, so a small difference opens above its rule and not under it.
-- The list of other saved charts shows two rows and a half on a computer and scrolls, so ten charts do not open the hole again.
+- The list of other saved charts shows two rows and a half on a computer and scrolls. At ten charts, the most a visitor can save, the form
+  below it gives way to one line, so the list shows six rows and a half instead.
 - On the kundli, the text beside the chart is centred on it for the same reason.
 
 ## Kept from coming back
 
 `scripts/verify_empty_columns.py` opens 16 views as each kind of visitor (0, 1, 3, 9 and 10 charts, and the campaign over) at five
-widths in both languages, and fails any column with nothing in it for more than 240px.
+widths in both languages, and fails any column with nothing in it for more than 240px. It leaves out lists of cards, whose last row may
+be short, and the articles, whose right margin is kept for meanings.
 
 Rejected: shortening the form that adds a chart by hiding it behind a button, because a form stays in sight (owner, 2026-12-29).

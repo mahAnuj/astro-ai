@@ -7,9 +7,11 @@ check had looked at the page as a new visitor sees it. So this opens the pages i
 
 What is measured
 ----------------
-Every grid on the page that stands at least 420px tall with two or three columns, each 240px wide or more. For each column: the
-longest stretch, from the top of the grid to its end, with nothing a reader sees in it (text, picture, field or button). A
-box's background is not something to read, so a tall empty card counts as empty. More than LIMIT px is a fault.
+Every grid on the page that stands at least 420px tall with two or three columns, each 240px wide or more, and at most four
+blocks in it. (More blocks than that is a list of cards, whose last row may be short, or an article with its meanings in the
+margin: there a gap is not a fault.) For each column: the longest stretch, from the top of the grid to its end, with nothing a
+reader sees in it (text, picture, field or button). A box's background is not something to read, so a tall empty card counts as
+empty. More than LIMIT px is a fault.
 
 The app is started by verify_form_fold.serve(), with a fixed text in place of the language model, so no key is needed.
 Exit 0 pass, 1 a column stands empty, 2 could not verify (which is not a pass).
@@ -50,7 +52,7 @@ VIEWS = (
     ("an article", 0, "/learn/sade-sati/"),
 )
 AFTER_CAMPAIGN = (("home, no chart", 0, "/"), ("home, 1 chart", 1, "/"), ("home, 9 charts", 9, "/"))
-READING = "\n\n".join(f"## {h}\n" + "A steady day for measured work and a calm word at home. " * 9
+READING = "\n\n".join(f"## {h}\n" + "A steady day for measured work and a calm word at home. " * 24
                       for h in ("Personality", "Work", "Money", "Home"))
 
 MEASURE = """() => {
@@ -64,6 +66,7 @@ MEASURE = """() => {
     if (style.display !== 'grid' || !seen(grid)) continue;
     const widths = style.gridTemplateColumns.split(' ').map(parseFloat);
     if (widths.length < 2 || widths.length > 3 || widths.some(w => !(w >= 240))) continue;
+    if ([...grid.children].filter(seen).length > 4) continue;
     const box = grid.getBoundingClientRect(), top = box.top + parseFloat(style.paddingTop), end = box.bottom - parseFloat(style.paddingBottom);
     if (end - top < 420) continue;
     const rects = [];
@@ -112,7 +115,7 @@ def main() -> int:
 
     llm.providers.chat = lambda *a, **k: READING
     last_day = home.RASHIFAL_2027_CAMPAIGN_LAST_DAY
-    failures, close, unread = [], [], []
+    failures, worst, unread = [], {}, []
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for lang in LANGS:
@@ -137,17 +140,19 @@ def main() -> int:
                             page.evaluate("document.fonts.ready")
                             found = page.evaluate(MEASURE)
                             failures += [f"{where}: {w}" for w in judge(found)]
-                            close += [(f["empty"], f"{where}: {f['empty']}px, column {f['column']}, {f['grid']}") for f in found]
+                            for f in found:
+                                key = (what + (", " + note if note else ""), f["column"], f["grid"])
+                                worst[key] = max(worst.get(key, (0, "")), (f["empty"], f"{lang} {width}px"))
                         ctx.close()
         browser.close()
 
-    print("Longest empty stretches:")
-    for _, line in sorted(close, reverse=True)[:8]:
-        print(f"  {line}")
+    for f in failures:
+        print(f"  - {f}")
+    print("The longest empty stretch of each column, worst first:")
+    for (what, column, grid), (empty, where) in sorted(worst.items(), key=lambda kv: -kv[1][0])[:20]:
+        print(f"  {empty}px  {what}, column {column}, at {where} ({grid.split(' max-w')[0][:44]})")
     if failures:
-        print(f"\nFAIL: {len(failures)} columns stand empty for more than {LIMIT}px")
-        for f in failures[:16]:
-            print(f"  - {f}")
+        print(f"FAIL: {len(failures)} columns stand empty for more than {LIMIT}px")
         return 1
     if unread:
         print("COULD NOT VERIFY: " + "; ".join(unread[:6]))
