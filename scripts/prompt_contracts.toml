@@ -283,12 +283,12 @@ all = ['Use ONLY these exact article slugs', 'do not invent slugs', 'Only ONE li
 [[prompts."ask.txt".rules]]
 id = "remedies-only-from-the-supplied-block"
 why = "2026-12-30: with no source in the message, a model asked for a remedy invents one. llm._ask_remedy_block supplies it."
-all = ['offer only what a `--- REMEDY RULES ---` block in the message lists', 'Never give a mantra.s words']
+all = ['only what a REMEDY RULES block in the message lists', 'Never give a mantra.s words']
 
 [[prompts."ask.txt".rules]]
 id = "sade-sati-only-when-flagged"
 why = "Same confusion with Kantaka Shani as in daily.txt and monthly.txt."
-all = ['SADE SATI: only if the flags say YES', 'Kantaka and Ashtama Shani are not Sade Sati']
+all = ['SADE SATI: only if flagged YES', 'Kantaka and Ashtama Shani are not Sade Sati']
 
 # --- reading prompts with a heading contract ----------------------------------
 
