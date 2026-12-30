@@ -2,6 +2,7 @@
 
 _G = "src/astro_ai/reading_guard.py"
 _D = "src/astro_ai/dasha_remedies.py"
+_F = "src/astro_ai/dasha_facts.py"
 _L = "src/astro_ai/llm.py"
 _R = "src/astro_ai/routes/"
 _P = "src/astro_ai/prompts/"
@@ -71,6 +72,14 @@ MUTATIONS = [
     ("dasha: the model has to guess the next period", _L, 'f"{_next_antardasha_line(dasha)}"', '""', _NEXT),
     ("dasha: after the last sub-period the model has to guess again", _L,
      "    if dasha.next_mahadasha:\n        p = dasha.next_mahadasha", "    if False:\n        p = dasha.next_mahadasha", _NEXT),
+    ("dasha: the model has to guess who rules a house", _L, 'f"\\n{facts_for_prompt(chart, dasha)}\\n"', '""',
+     "test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for"),
+    ("dasha facts: houses are counted from Aries, not the Lagna", _F, "RASHI_LORDS[(lagna + n) % 12]", "RASHI_LORDS[n]",
+     "test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for"),
+    ("dasha facts: Rahu and Saturn are enemies", _F, '_NODE_FRIENDS: Final = ("Venus", "Saturn")', '_NODE_FRIENDS: Final = ("Venus",)',
+     "test_every_friendship_is_the_one_in_the_source"),
+    ("dasha facts: both sides get the first one's view", _F, "_planet_relationship(b, a)", "_planet_relationship(a, b)",
+     "test_every_friendship_is_the_one_in_the_source"),
     ("outlook: the model is not told which days it covers", _R + "outlook.py",
      "window=(reading_today(), reading_today() + timedelta(days=events_days)),", "window=None,",
      "test_an_outlook_is_told_which_days_it_covers"),

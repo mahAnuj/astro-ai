@@ -1037,14 +1037,19 @@
         setTimeout(function () { t.style.opacity = '0'; }, 2400);
         setTimeout(function () { t.remove(); }, 2800);
       }
+      // The mark that lets a visit from a shared link be counted (share_links.py). Three
+      // fixed words, the same on every link.
+      var shareMark = {{ share_mark | tojson }};
+      var homeUrl = {{ counted_share('https://shubhagya.com/') | tojson }};
       function buildFallbackWaUrl() {
         var isHi = document.documentElement.lang === 'hi';
         var msg = isHi
-          ? "मैंने Shubh Bhagya पर अपनी मुफ्त कुंडली पढ़ी - आप भी देखें: https://shubhagya.com"
-          : "I read my free Kundli on Shubh Bhagya - try yours: https://shubhagya.com";
+          ? "मैंने Shubh Bhagya पर अपनी मुफ्त कुंडली पढ़ी - आप भी देखें: " + homeUrl
+          : "I read my free Kundli on Shubh Bhagya - try yours: " + homeUrl;
         return "https://wa.me/?text=" + encodeURIComponent(msg);
       }
       function buildShareWaUrl(url) {
+        url += '?' + shareMark;
         var isHi = document.documentElement.lang === 'hi';
         var msg = isHi
           ? "मैंने अपनी कुंडली रीडिंग Shubh Bhagya पर बनवाई। देखें: " + url
