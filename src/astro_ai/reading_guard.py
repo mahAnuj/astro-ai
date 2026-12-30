@@ -40,7 +40,7 @@ SADE_SATI: Final = re.compile(
 #: The words of a mantra, a mantra by any name, or a stone to wear.
 MANTRA_OR_GEM: Final = re.compile(
     r"\bmantras?\b|\bgayatri\b|\bshlokas?\b|\bchant(?:s|ed|ing)?\b|\bjapa?\b|मंत्र|मन्त्र|गायत्री|श्लोक|ॐ|नमः|\bnamah\b"
-    r"|\bgem(?:s|stones?)?\b|\bsapphires?\b|\brub(?:y|ies)\b|\bemeralds?\b|\bpearls?\b|\bred coral\b|\bhessonite\b|\bcat.s eye\b"
+    r"|\bgem(?:s|stones?)?\b(?! of\b)|\bsapphires?\b|\brub(?:y|ies)\b|\bemeralds?\b|\bpearls?\b(?! of\b)|\bred coral\b|\bhessonite\b|\bcat.s eye\b"
     r"|रत्न|नीलम|पुखराज|माणिक|पन्ना|मोती|मूंगा|गोमेद|लहसुनिया", re.I)
 
 #: The words themselves: "ॐ ...", "Om Sham Shanaishcharaya Namah". "Om" alone is not enough: it is also a person's name.
@@ -56,7 +56,8 @@ _BHAKOOT: Final = re.compile(r"\bBhakoot\b|भकूट", re.I)
 _LEARN: Final = re.compile(r"/learn/[a-z0-9]")
 # A sentence ends at . ! ? or the Hindi full stop, with any closing quote or bold mark, before a space. "7.5" is not an end.
 # An address ends one too when a new English sentence follows it.
-_SENTENCE_END: Final = re.compile(r"(?<=[.!?।])([\"'”’)*]*)[ \t]+(?=\S)|(?<=।)(?=[^\s\"'”’)*।])|(?<=[a-z0-9]/)[ \t]+(?=[A-Z])")
+# A title before a name ("Dr. Rao") is not an end; every lookbehind is fixed-width, as `re` needs.
+_SENTENCE_END: Final = re.compile(r"(?<!\bDr\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bMs\.)(?<!\bProf\.)(?<!\bSt\.)(?<!\bShri\.)(?<!\bSmt\.)(?<!डॉ\.)(?<=[.!?।])([\"'”’)*]*)[ \t]+(?=\S)|(?<=।)(?=[^\s\"'”’)*।])|(?<=[a-z0-9]/)[ \t]+(?=[A-Z])")
 _HEADING: Final = re.compile(r"^#{1,6}\s+\S")
 
 
