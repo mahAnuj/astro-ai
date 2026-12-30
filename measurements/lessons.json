@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T22:06:18Z",
+ "generated_at": "2026-12-30T00:28:39Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -293,6 +293,13 @@
      "i18n",
      "regression"
     ]
+   },
+   {
+    "number": 2378,
+    "at": "2026-12-30T00:27:37Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2378#issuecomment-8204733247",
+    "summary": "QA: FAIL \u2014 verified at `4b74a997e3d285f1a6eeb4121bae07b2a653b275` DEFECT: src/astro_ai/templates/dasha_deep_dive.html:52 still sets the main reading body at text-[15px] (the PR changed only its colour on that line), so the PR's claim 'nothing is under 16px, reading text 17 or 18' and docs/decisions/",
+    "themes": []
    }
   ],
   "reverts": [],
@@ -337,8 +344,8 @@
    {
     "kind": "outbox-noise",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 3.92 -> 7.59",
-    "detail": "1583 loop comments in the last 7d against 683 the window before; busiest threads #2048 (50), #2113 (27), #2108 (17). 71 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "Loop comment noise rose: comments per PR 3.95 -> 7.58",
+    "detail": "1606 loop comments in the last 7d against 681 the window before; busiest threads #2048 (48), #2113 (27), #2108 (17). 72 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]

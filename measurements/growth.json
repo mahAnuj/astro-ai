@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-29T21:58:45Z",
+ "generated_at": "2026-12-30T00:19:46Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2026-12-30",
  "today": {
   "growth": 0,
-  "other": 1,
+  "other": 3,
   "exempt": 2,
   "share": 0.0
  },
  "this_week": {
   "growth": 7,
-  "other": 10,
+  "other": 12,
   "exempt": 2,
-  "share": 0.412
+  "share": 0.368
  },
  "this_month": {
   "growth": 149,
-  "other": 180,
+  "other": 182,
   "exempt": 21,
-  "share": 0.453
+  "share": 0.45
  },
  "must_pick_growth": true,
  "days": [
@@ -117,26 +117,44 @@
   {
    "date": "2026-12-30",
    "growth": 0,
-   "other": 1,
+   "other": 3,
    "exempt": 2,
    "share": 0.0
   }
  ],
  "cycles": [
   {
+   "run": 52643007273,
+   "started": "2026-12-30T00:08:34Z",
+   "issue": 2329,
+   "title": "QA follow-up: minor items from PR #2327",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2379,
+   "agents": {
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 52626655605,
+   "started": "2026-12-29T22:22:42Z",
+   "issue": 2366,
+   "title": "QA follow-up: minor items from PR #2363",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2374,
+   "agents": {}
+  },
+  {
    "run": 52619322247,
    "started": "2026-12-29T21:38:25Z",
    "issue": 2366,
    "title": "QA follow-up: minor items from PR #2363",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2374,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 52594553413,
@@ -549,36 +567,6 @@
    "outcome": "shipped",
    "pr": 2256,
    "agents": null
-  },
-  {
-   "run": 51924764863,
-   "started": "2026-12-26T08:56:06Z",
-   "issue": 2116,
-   "title": "QA follow-up: minor items from PR #2108",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2254,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 51922425437,
-   "started": "2026-12-26T08:33:49Z",
-   "issue": 2118,
-   "title": "QA follow-up: minor items from PR #2113",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2251,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -586,7 +574,56 @@
   "levels": {
    "weekly": {
     "period": "2026-W53",
-    "current": null,
+    "current": {
+     "week": "2026-W53",
+     "goals": [
+      {
+       "id": "g1",
+       "goal": "Take growth back toward the floor",
+       "metric": "growth share this week",
+       "metric_key": "growth_share_week",
+       "baseline": 0.412,
+       "target": 0.5,
+       "issues": []
+      },
+      {
+       "id": "g2",
+       "goal": "Grow search clicks",
+       "metric": "GSC clicks, 28 days",
+       "metric_key": "gsc_clicks_28d",
+       "baseline": 768,
+       "target": 800,
+       "issues": [
+        267,
+        1636
+       ]
+      },
+      {
+       "id": "g3",
+       "goal": "Grow organic visitors",
+       "metric": "GA4 organic sessions, 28 days",
+       "metric_key": "ga4_organic_sessions_28d",
+       "baseline": 871,
+       "target": 920,
+       "issues": [
+        124,
+        1636
+       ]
+      },
+      {
+       "id": "g4",
+       "goal": "Get the first sign-ups after the 12-29 offers",
+       "metric": "daily-email sign-ups, 28 days",
+       "metric_key": "email_signups_28d",
+       "baseline": 1,
+       "target": 3,
+       "issues": []
+      }
+     ],
+     "direction": "Supply, not capacity, is what holds growth down: growth.json shows ready [] against a floor of 3, and no growth issue has anything left to build (#1922 diagnosed, #1979 needs art or an owner call, #1714 and #1834 need the owner, #2074 is a measurement). So the first job this week is to make issues. seo-growth files at least three ready band-page issues from measurements/gsc-band.json and the decay table in measurements/latest.md section 2 (/numerology position 6.4 to 9.7, /learn/kaal-sarp-dosh 5.5 to 10.8, /learn/manglik-dosh, /learn/vimshottari-dasha-explained, /learn/the-9-grahas-overview at 0.55% CTR), each with a named query gap; product-manager answers the four unowned path stages in growth.json (kundli 12.2 per 100 engaged sessions, sign-up 0.2 per 100 against 1.3, return 11.4%) with one issue each, sign-up first, because the daily-email offers on the kundli and Hindi rashifal pages shipped 12-29 and nobody has yet been asked how they perform. Claude use is 0.81 against a pace of about 0.52 and the week resets 2027-01-01 06:00Z: until then the build lane takes a growth issue when one is eligible, production breakage first, and otherwise the cheapest other item (a QA follow-up), never a #1133 slice. Do not name #1922, #1979, #1714, #1834 or #2074 as picks. Score g2 and g3 knowing 12-24 to 12-26 was a seasonal spike (impressions 4,662 to 5,967 a day against 1,527 to 2,208) that sits inside the 28-day window.",
+     "at": "2026-12-29T23:11:39Z",
+     "by": "github-actions[bot]"
+    },
     "previous_score": {
      "week": "2026-W51",
      "results": [
@@ -660,6 +697,12 @@
      {
       "period": "2026-W52",
       "goals": 5,
+      "met": 0,
+      "scored": false
+     },
+     {
+      "period": "2026-W53",
+      "goals": 4,
       "met": 0,
       "scored": false
      }
@@ -795,7 +838,56 @@
     ]
    }
   },
-  "current": null,
+  "current": {
+   "week": "2026-W53",
+   "goals": [
+    {
+     "id": "g1",
+     "goal": "Take growth back toward the floor",
+     "metric": "growth share this week",
+     "metric_key": "growth_share_week",
+     "baseline": 0.412,
+     "target": 0.5,
+     "issues": []
+    },
+    {
+     "id": "g2",
+     "goal": "Grow search clicks",
+     "metric": "GSC clicks, 28 days",
+     "metric_key": "gsc_clicks_28d",
+     "baseline": 768,
+     "target": 800,
+     "issues": [
+      267,
+      1636
+     ]
+    },
+    {
+     "id": "g3",
+     "goal": "Grow organic visitors",
+     "metric": "GA4 organic sessions, 28 days",
+     "metric_key": "ga4_organic_sessions_28d",
+     "baseline": 871,
+     "target": 920,
+     "issues": [
+      124,
+      1636
+     ]
+    },
+    {
+     "id": "g4",
+     "goal": "Get the first sign-ups after the 12-29 offers",
+     "metric": "daily-email sign-ups, 28 days",
+     "metric_key": "email_signups_28d",
+     "baseline": 1,
+     "target": 3,
+     "issues": []
+    }
+   ],
+   "direction": "Supply, not capacity, is what holds growth down: growth.json shows ready [] against a floor of 3, and no growth issue has anything left to build (#1922 diagnosed, #1979 needs art or an owner call, #1714 and #1834 need the owner, #2074 is a measurement). So the first job this week is to make issues. seo-growth files at least three ready band-page issues from measurements/gsc-band.json and the decay table in measurements/latest.md section 2 (/numerology position 6.4 to 9.7, /learn/kaal-sarp-dosh 5.5 to 10.8, /learn/manglik-dosh, /learn/vimshottari-dasha-explained, /learn/the-9-grahas-overview at 0.55% CTR), each with a named query gap; product-manager answers the four unowned path stages in growth.json (kundli 12.2 per 100 engaged sessions, sign-up 0.2 per 100 against 1.3, return 11.4%) with one issue each, sign-up first, because the daily-email offers on the kundli and Hindi rashifal pages shipped 12-29 and nobody has yet been asked how they perform. Claude use is 0.81 against a pace of about 0.52 and the week resets 2027-01-01 06:00Z: until then the build lane takes a growth issue when one is eligible, production breakage first, and otherwise the cheapest other item (a QA follow-up), never a #1133 slice. Do not name #1922, #1979, #1714, #1834 or #2074 as picks. Score g2 and g3 knowing 12-24 to 12-26 was a seasonal spike (impressions 4,662 to 5,967 a day against 1,527 to 2,208) that sits inside the 28-day window.",
+   "at": "2026-12-29T23:11:39Z",
+   "by": "github-actions[bot]"
+  },
   "previous_score": {
    "week": "2026-W51",
    "results": [
@@ -849,8 +941,8 @@
   "returning_share_28d": 11.4,
   "objective_top5": 0,
   "growth_share_today": 0.0,
-  "growth_share_week": 0.412,
-  "growth_share_month": 0.453
+  "growth_share_week": 0.368,
+  "growth_share_month": 0.45
  },
  "supply": {
   "ready": [],
@@ -862,15 +954,70 @@
    "label": "Today: growth share of build cycles",
    "period": "2026-12-30",
    "progress": 0.0,
-   "detail": "0 of 1 cycles on growth, target 60%, 2 exempt",
+   "detail": "0 of 3 cycles on growth, target 60%, 2 exempt",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W53",
-   "progress": null,
-   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
-   "goals": []
+   "progress": 0.0,
+   "detail": "4 goals, 4 measurable",
+   "goals": [
+    {
+     "id": "g1",
+     "goal": "Take growth back toward the floor",
+     "metric": "growth share this week",
+     "metric_key": "growth_share_week",
+     "baseline": 0.412,
+     "target": 0.5,
+     "issues": [],
+     "current": 0.368,
+     "progress": 0.0,
+     "basis": "growth_share_week"
+    },
+    {
+     "id": "g2",
+     "goal": "Grow search clicks",
+     "metric": "GSC clicks, 28 days",
+     "metric_key": "gsc_clicks_28d",
+     "baseline": 768,
+     "target": 800,
+     "issues": [
+      267,
+      1636
+     ],
+     "current": 768,
+     "progress": 0.0,
+     "basis": "gsc_clicks_28d"
+    },
+    {
+     "id": "g3",
+     "goal": "Grow organic visitors",
+     "metric": "GA4 organic sessions, 28 days",
+     "metric_key": "ga4_organic_sessions_28d",
+     "baseline": 871,
+     "target": 920,
+     "issues": [
+      124,
+      1636
+     ],
+     "current": 871,
+     "progress": 0.0,
+     "basis": "ga4_organic_sessions_28d"
+    },
+    {
+     "id": "g4",
+     "goal": "Get the first sign-ups after the 12-29 offers",
+     "metric": "daily-email sign-ups, 28 days",
+     "metric_key": "email_signups_28d",
+     "baseline": 1,
+     "target": 3,
+     "issues": [],
+     "current": 1,
+     "progress": 0.0,
+     "basis": "email_signups_28d"
+    }
+   ]
   },
   "monthly": {
    "label": "Monthly goals",
