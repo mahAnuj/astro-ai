@@ -714,7 +714,7 @@ ARTICLES: tuple[Article, ...] = (
             },
             {
                 "q": "What is Nadi Dosha and why does it matter?",
-                "a": "Nadi is the 8-point factor and by classical rules the single most-weighted koota. If both partners have the same Nadi (Adi, Madhya, or Antya — derived from birth Nakshatra), Nadi Dosha is said to form, classically indicating risk to progeny (fertility issues, health of children). This is why many high-scoring matches get rejected — even a 30/36 overall score with Nadi Dosha is considered problematic. Cancellations exist (same Rashi + same Nakshatra + different Pada; etc.), but the concern is taken seriously.",
+                "a": "Nadi is the 8-point factor and by classical rules the single most-weighted koota. If both partners have the same Nadi (Adi, Madhya, or Antya — derived from birth Nakshatra), Nadi Dosha is said to form, classically indicating risk to progeny (fertility issues, health of children). This is why many high-scoring matches get rejected — even a 30/36 overall score with Nadi Dosha is considered problematic. It is graded, not cancelled: when both partners share a Nakshatra and their Padas fall in different Nadis, the tradition calls it slight, and the score stays the same.",
             },
             {
                 "q": "How can I get an accurate Kundli matching for my chart?",
@@ -726,7 +726,7 @@ ARTICLES: tuple[Article, ...] = (
             '• 8 kootas (categories), 36 total gunas — measures compatibility between two birth Moons\n'
             '• Commonly quoted rule of thumb (our own bands): 18+ gunas = acceptable, 24+ = good, 30+ = excellent match\n'
             '• 8 kootas: Varna (spiritual), Vashya (attraction), Tara (health), Yoni (physical), Graha Maitri (mental), Gana (temperament), Bhakoot (family), Nadi (progeny)\n'
-            '• Nadi Dosha (0/8 on Nadi) and Bhakoot Dosha have specific cancellations — do NOT reject a match on these alone\n'
+            '• Bhakoot Dosha has specific cancellations; Nadi Dosha (0/8 on Nadi) is graded, never cancelled — do NOT reject a match on these alone\n'
             '• Guna Milan is one factor — also check Manglik status, 7th house condition of both charts, D-9 Navamsha compatibility\n'
             '• A 32+ match with Manglik mismatch is a real concern; a 20 match with strong D-9 harmony often works'
         ),

@@ -451,7 +451,7 @@ async def _render_natal_for(request: Request, details: BirthDetails,
         # owner alert, which prints it as one QUALITY line (#967), and whether or
         # not the alert is suppressed: the event below needs it either way.
         _q = _natal_verdict_keys(
-            reading_text, n_sections=len(sections), name=details.name, lang=lang,
+            reading_text, n_sections=len(parse_natal_reading(reading_text)), name=details.name, lang=lang,
             manglik=bool(flags.manglik))
         # The production verifier reaches this through POST /reading -> 303 ->
         # GET /kundli with a cookie jar, on every push to `main` (#618). It

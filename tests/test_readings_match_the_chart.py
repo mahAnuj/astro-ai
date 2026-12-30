@@ -196,3 +196,26 @@ def test_the_matching_page_gives_no_nadi_points_back_and_promises_no_links(clien
     assert "nothing gives those points back" in nadi and "reduced, not removed" in nadi and "same rashi" not in nadi
     assert "from the results page" not in page and "covers Mangal Dosh but not Sade Sati" in page
     assert "Nadi cancellation" not in client.get("/matching").text
+
+
+def _words(client, path: str) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", client.get(path).text)).split())
+
+
+def test_no_page_says_a_shared_nadi_is_cancelled(client):
+    """knowledge/matching.md v.33 and v.34: Nadi is graded. None of the cancellations is for it."""
+    hindi = _words(client, "/matching?lang=hi")
+    assert "भकूट और मंगल दोष का दूसरी स्थितियों से परिहार हो सकता है, नाड़ी दोष का नहीं" in hindi and "या दूसरी स्थितियों से उनका" not in hindi
+    assert "A shared Nadi is never cancelled" in _words(client, "/about")
+    assert "It is graded, not cancelled" in _words(client, "/learn/marriage-delayed/")
+    guide = client.get("/learn/kundali-matching-ashtakoot-guna-milan/").text
+    assert "It is graded, not cancelled" in guide and "Cancellations exist" not in guide and "if cancellations apply" not in guide
+
+
+@pytest.mark.parametrize("parts", [1, 3])
+def test_a_short_dasha_reading_loses_the_model_s_remedies_too(client, saved_chart, stub_llm, parts):
+    """The sixth-part rule cannot see these: only the title says what they are."""
+    stub_llm("".join(f"## Part {n}\n{BODY * 2}\n\n" for n in range(parts)) + "## Remedies for you\n- Give time to others")
+    saved_chart(birth_date="1990-01-05", birth_time="10:00")
+    page = client.get("/dasha/deep-dive").text
+    assert "Part 0" in page and "Give time to others" not in page and "Remedies for you" not in page

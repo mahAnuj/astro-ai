@@ -32,7 +32,8 @@ MUTATIONS = [
     ("dasha: the model's mantra is shown", _R + "dasha.py",
      'reading_guard.without_mantras_or_gems(reading_guard.without_sade_sati(body, "dasha"), "dasha")',
      'reading_guard.without_sade_sati(body, "dasha")', _DASHA),
-    ("dasha: the model's own remedies stand beside ours", _R + "dasha.py", "if not _REMEDY_TITLE.search(s[0])]", "]", _DASHA),
+    ("dasha: the model's own remedies stand beside ours", _R + "dasha.py", "if not _REMEDY_TITLE.search(s[0])]", "]",
+     "test_a_short_dasha_reading_loses_the_model_s_remedies_too"),
     ("dasha: remedies under a new title stand beside ours", _R + "dasha.py", "kept = kept[:_PARTS_BEFORE_REMEDIES]", "pass", _DASHA),
     ("dasha: no remedies are added", _R + "dasha.py", "    if sections and remedies:", "    if False:", _DASHA),
     ("dasha remedies: Saturn gets a grain the source gives to the Moon", _D, '("sesame seeds", "तिल")', '("rice", "तिल")',
@@ -64,4 +65,6 @@ MUTATIONS = [
     ("matching page: a shared Nadi is said to be cancelled", "src/astro_ai/templates/matching.html",
      "and nothing gives those points back.", "unless it is cancelled.",
      "test_the_matching_page_gives_no_nadi_points_back_and_promises_no_links"),
+    ("Hindi matching page: a shared Nadi is said to be cancelled", "src/astro_ai/templates/hi/_matching_body.html",
+     "परिहार हो सकता है, नाड़ी दोष का नहीं।", "परिहार हो सकता है।", "test_no_page_says_a_shared_nadi_is_cancelled"),
 ]
