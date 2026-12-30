@@ -299,8 +299,9 @@ def _render_panchang(request: Request, target_date, city: str = "") -> HTMLRespo
     lang = _lang(request)
     # The "Today" badge compares against the same city-local date the strip
     # uses, so /panchang/2026-10-30 is badged at 05:15 IST on 30 Oct (#593).
-    today = local_today(chart_for_loc.birth_tz if chart_for_loc else "Asia/Kolkata")
-    today_iso = today.isoformat()
+    today_iso = local_today(
+        chart_for_loc.birth_tz if chart_for_loc else "Asia/Kolkata").isoformat()
+    today = date.fromisoformat(today_iso)
     target_iso = target_date.isoformat()
     is_today = (target_iso == today_iso)
     # Prev / next day for navigation on archive pages (skip on today to
