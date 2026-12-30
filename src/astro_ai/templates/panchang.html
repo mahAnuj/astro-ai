@@ -211,7 +211,8 @@
   </section>
 
   {# THE FIVE LIMBS AS FIVE LINES, from this sunrise to the next (day_lines.py). The words above each bar say everything the bar
-     shows, so the bars are hidden from a screen reader and may cut a long name on a phone. #}
+     shows, so the bars are hidden from a screen reader and may cut a long name on a phone. Only a bar with a name in it is padded:
+     the padding of one that starts minutes before sunrise pushed the page sideways on a phone (2026-12-30). #}
   {% macro limb(label, value, parts, note, meaning) %}
   <div class="grid gap-x-10 gap-y-2 lg:grid-cols-[minmax(0,1fr)_17rem] border-t border-bhagya-line pt-4">
     <div>
@@ -221,7 +222,7 @@
       {% if lines %}
       <div class="relative h-11 mt-2" aria-hidden="true">
         {% for part in parts or [none] %}
-        <span class="absolute inset-y-0 overflow-hidden whitespace-nowrap border border-l-[4px] border-bhagya-indigo px-2 text-base leading-[42px] text-bhagya-ink {% if part and part.name == 'Vishti' %}bg-amber-50{% elif loop.first %}bg-bhagya-wash{% else %}bg-white{% endif %}" style="left:{{ part.left if part else 0 }}%;width:{{ part.width if part else 100 }}%">{% if not part %}{{ value }}{% elif part.width >= 22 %}{{ panchang_text(panchang_name(part.name, lang), lang) }}{% endif %}</span>
+        <span class="absolute inset-y-0 overflow-hidden whitespace-nowrap border border-l-[4px] border-bhagya-indigo {% if not part or part.width >= 22 %}px-2 {% endif %}text-base leading-[42px] text-bhagya-ink {% if part and part.name == 'Vishti' %}bg-amber-50{% elif loop.first %}bg-bhagya-wash{% else %}bg-white{% endif %}" style="left:{{ part.left if part else 0 }}%;width:{{ part.width if part else 100 }}%">{% if not part %}{{ value }}{% elif part.width >= 22 %}{{ panchang_text(panchang_name(part.name, lang), lang) }}{% endif %}</span>
         {% endfor %}
         {% if now_percent is not none %}<i data-now class="absolute -inset-y-1 w-1.5 -ml-[3px] rounded-full bg-bhagya-turmeric" style="left:{{ now_percent }}%"></i>{% endif %}
       </div>
