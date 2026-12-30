@@ -4,6 +4,7 @@ Owns:
     GET /sitemap.xml   XML sitemap (static pages + generated muhurat / rashifal
                        / panchang-archive / learn URLs)
     GET /robots.txt    crawler directives
+    GET /.well-known/poppy.json  what a personal agent may use here
     GET /sw.js         PWA service worker, served from root for scope `/`
 
 Moved verbatim from ``main.py``; only the decorator prefix changed
@@ -14,12 +15,14 @@ Moved verbatim from ``main.py``; only the decorator prefix changed
 from __future__ import annotations
 
 from datetime import date
+from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Response
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from astro_ai import learn_registry
 from astro_ai.hindi_pages import hindi_url, hreflang_alternates
+from astro_ai.panchang_window import robots_months
 from astro_ai.routes.deps import STATIC_DIR, _site_url
 
 router = APIRouter()
@@ -149,20 +152,51 @@ async def sitemap() -> Response:
 async def robots() -> Response:
     """Crawler directives.
 
-    Allows everything except /admin/* (auth-gated; no point indexing). Points
+    Allows everything except /admin/* (auth-gated; no point indexing), shared
+    snapshots, and panchang dates more than about a year from today. Points
     crawlers at the sitemap so they discover all canonical URLs without having
     to follow internal links.
+
+    The dated panchang pages (`panchang_window`): the whole /panchang/ folder is
+    closed and the months around today are opened again. Under RFC 9309 the
+    longest matching rule wins, so the order does not matter to a crawler that
+    follows it; the narrow rules still come first, for the older readers that
+    stop at the first match. `/panchang` itself has no trailing slash, so it is
+    never touched. The months come from today's date on every request.
+
+    Closed here and NOT with a noindex tag: a crawler that is refused a page
+    cannot read a tag on it, and the point is that the page is not fetched.
     """
+    days = "".join(f"Allow: /panchang/{month}-\n" for month in robots_months(date.today()))
     body = (
         "User-agent: *\n"
-        "Allow: /\n"
+        f"{days}"
+        "Disallow: /panchang/\n"
         "Disallow: /admin/\n"
         # Snapshot pages are user-shared, ephemeral (30-day TTL), and
         # contain PII (birth details). Not for indexing.
         "Disallow: /r/\n"
+        "Allow: /\n"
         f"\nSitemap: {_site_url()}/sitemap.xml\n"
     )
     return Response(content=body, media_type="text/plain")
+
+
+@router.get("/.well-known/poppy.json", include_in_schema=False)
+async def poppy() -> JSONResponse:
+    """Whose site this is, for a personal agent (an AI doing a task for one person).
+
+    The Personal Agent Protocol 1.0 (personalagentprotocol.org) reads this file
+    at this address. `domain` must be the host that serves it. An empty `web`
+    says that agents browse as ordinary signed-out visitors, which is all that
+    works here today. List a sign-in, an agent or an API only once it exists:
+    an agent acts on what the file promises.
+    """
+    return JSONResponse({
+        "protocol_version": "1.0",
+        "organization": {"name": "Shubh Bhagya", "domain": urlsplit(_site_url()).netloc},
+        "web": {},
+    })
 
 
 @router.get("/sw.js", include_in_schema=False)

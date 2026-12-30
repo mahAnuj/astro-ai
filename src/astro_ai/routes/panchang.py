@@ -38,6 +38,7 @@ from astro_ai.chart import (
 )
 from astro_ai.i18n import panchang_name
 from astro_ai.panchang_hi import place_name
+from astro_ai.panchang_window import in_window
 from astro_ai.routes.deps import _day_month, _lang, _no_cdn_cache, _pretty_date, templates
 from astro_ai.session import load_collection
 
@@ -121,13 +122,17 @@ def _festival_name(row: dict, lang: str) -> str:
 
 
 def _month(day: date, tz_name: str, lang: str) -> dict:
-    """The month around `day` with the Moon's phase at each noon and the festival days marked."""
+    """The month around `day` with the Moon's phase at each noon and the festival days marked.
+
+    `linked` is False on the days outside `panchang_window`: the template draws those as buttons, not links."""
     zone = ZoneInfo(tz_name)
+    today = local_today(tz_name)
 
     def cell(d: date) -> dict | None:
         if d.month != day.month:
             return None
         return {"iso": d.isoformat(), "day": d.day, "festival": bool(festivals.festivals_for_date(d)),
+                "linked": in_window(d, today),
                 "angle": day_lines.phase_angle(datetime(d.year, d.month, d.day, 12, tzinfo=zone))}
 
     # "29 December 2026" without its day, so the month's name comes from the one place that spells it in both languages.
@@ -296,12 +301,12 @@ def _render_panchang(request: Request, target_date, city: str = "") -> HTMLRespo
     # uses, so /panchang/2026-10-30 is badged at 05:15 IST on 30 Oct (#593).
     today_iso = local_today(
         chart_for_loc.birth_tz if chart_for_loc else "Asia/Kolkata").isoformat()
+    today = date.fromisoformat(today_iso)
     target_iso = target_date.isoformat()
     is_today = (target_iso == today_iso)
     # Prev / next day for navigation on archive pages (skip on today to
     # keep the today URL clean).
-    prev_day = (target_date - timedelta(days=1)).isoformat()
-    next_day = (target_date + timedelta(days=1)).isoformat()
+    before, after = target_date - timedelta(days=1), target_date + timedelta(days=1)
     today_pretty = _pretty_date(target_iso, lang)
     city_display = place_name(resolved_city, lang)
     snippet = _answer_snippet(p, moon_info, city_display, today_pretty, lang)
@@ -319,8 +324,11 @@ def _render_panchang(request: Request, target_date, city: str = "") -> HTMLRespo
             "today_pretty": today_pretty,
             "is_today": is_today,
             "true_today_iso": today_iso,
-            "prev_day": prev_day,
-            "next_day": next_day,
+            "prev_day": before.isoformat(),
+            "next_day": after.isoformat(),
+            # A day outside the window is a button and not a link, so a crawler has nothing to follow (panchang_window).
+            "prev_linked": in_window(before, today),
+            "next_linked": in_window(after, today),
             "choghadiya": choghadiya_windows,
             "moon_info": moon_info,
             "moon_times": moon_times,
@@ -352,9 +360,10 @@ async def panchang_page(request: Request, city: str = "") -> HTMLResponse:
 async def panchang_archive(request: Request, date_str: str, city: str = "") -> HTMLResponse:
     """Panchang for a specific YYYY-MM-DD (SEO audit #132 Phase 2).
 
-    Each historical / future day gets its own indexable URL. Rolling 90-day
-    window sitemap ensures Google discovers a fresh 3-month archive. Older
-    dates still work by direct link — they just don't sit in the sitemap.
+    Each historical / future day gets its own URL. Rolling 90-day window
+    sitemap ensures Google discovers a fresh 3-month archive. Every date from
+    1900 to 2100 opens for a person; crawlers are pointed only at the days
+    within a year of today, by the links and by robots.txt (panchang_window).
     """
     lang = _lang(request)
     try:

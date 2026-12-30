@@ -30,7 +30,7 @@ trust the number.
 |---|---|---|
 | Python | measured | `find src -name '*.py' \| xargs cat \| wc -l` |
 | top-level modules | measured | `ls src/astro_ai/*.py \| wc -l` |
-| route handlers | 79 | `grep -rhoE '^@router\.(get\|post\|put\|delete\|patch\|head\|options)\(' src/astro_ai/routes/*.py \| wc -l` |
+| route handlers | 80 | `grep -rhoE '^@router\.(get\|post\|put\|delete\|patch\|head\|options)\(' src/astro_ai/routes/*.py \| wc -l` |
 | modules declaring a router | 25 | `grep -ln '^router = APIRouter' src/astro_ai/routes/*.py \| wc -l` |
 | top-level templates | measured | `ls src/astro_ai/templates/*.html \| wc -l` |
 | `/learn` articles | measured | `ls src/astro_ai/templates/learn/*.html \| wc -l` |
@@ -198,6 +198,8 @@ src/astro_ai/
   prompts/*.txt      11 LLM prompt templates
   reading_guard.py   takes out of a finished reading what the chart or our sources do not support
   dasha_remedies.py  the dasha reading's remedies, one row for each planet from knowledge/remedies.md
+  panchang_window.py the dated panchang pages crawlers are pointed at, a year either side of today: read by the links in
+                     panchang.html and by robots.txt (docs/decisions/2026-12-30-panchang-crawl-window.md)
 ```
 
 `chart.py` is huge and concurrently edited. **Re-read the region immediately before
