@@ -184,9 +184,10 @@
         <div class="text-base font-semibold text-bhagya-muted mb-1.5 mt-4">
           {% if lang == 'hi' %}दूसरी कुंडली चुनें{% else %}Switch to{% endif %}
         </div>
-        {# From 768px up two rows and half of the next (the half says there is more), so a long list leaves no hole on the left. At
+        {# From 1024px up two rows and half of the next (the half says there is more), so a long list leaves no hole on the left; on a
+           tablet, whose columns are narrower and the box taller, one row and a half. At
            ten charts the form below gives way to one line, so the list may show six rows and a half: the hole would be under it. #}
-        <div class="max-h-48 {{ 'md:max-h-[130px]' if collection.charts | length < 10 else 'md:max-h-[338px]' }} overflow-y-auto -mx-1 px-1 space-y-1">
+        <div class="max-h-48 {{ 'md:max-h-[78px] lg:max-h-[130px]' if collection.charts | length < 10 else 'md:max-h-[338px]' }} overflow-y-auto -mx-1 px-1 space-y-1">
           {% for c in inactive %}
           <div class="flex items-center gap-1 group">
             <form method="post" action="/switch" class="flex-1 min-w-0">

@@ -19,7 +19,7 @@ Every check had opened the page as a new visitor.
 - After the campaign's last day (31 January 2027) a new visitor's form would stand alone, so then the introduction and its three facts
   stand under it.
 - The left column's closing shloka sits at the end of the column, so a small difference opens above its rule and not under it.
-- The list of other saved charts shows two rows and a half on a computer and scrolls. At ten charts, the most a visitor can save, the form
+- The list of other saved charts shows two rows and a half on a computer, one and a half on a tablet, and scrolls. At ten charts, the most a visitor can save, the form
   below it gives way to one line, so the list shows six rows and a half instead.
 - On the panchang, moonrise and moonset take the whole row, instead of standing alone beside an empty cell.
 - On the kundli, the text beside the chart is centred on it for the same reason.
