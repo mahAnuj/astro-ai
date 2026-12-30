@@ -255,8 +255,9 @@ def test_nothing_private_leaves_a_rashifal_page(tmp_path):
     assert all(leak not in json.dumps(ev) for leak in ("Ab12Cd", "Ujjain", "secret", "private", "now"))
 
 
-@pytest.mark.parametrize("pathname", ["/rashifal", "/hi/rashifal"])
-def test_on_the_real_daily_page_only_its_own_links_fire(client, tmp_path, pathname):
+@pytest.mark.parametrize("pathname,own", [
+    ("/rashifal", {"/kundli", "/"}), ("/hi/rashifal", {"/hi/kundli", "/hi"})])
+def test_on_the_real_daily_page_only_its_own_links_fire(client, tmp_path, pathname, own):
     p = _Anchors()
     p.feed(client.get(pathname).text)
     internal = [a for a in p.anchors if a["href"].startswith("/")]
@@ -268,7 +269,7 @@ def test_on_the_real_daily_page_only_its_own_links_fire(client, tmp_path, pathna
     assert len(chrome) >= 10, "the menu and footer links vanished: is this the real page?"
     assert not [a for a in fired if {"nav", "footer"} & set(a["ancestors"])]
     # The year's reading, the Kundli line under the cards, and "Don't know your sign?" in the title block.
-    assert {"/kundli", "/"} <= {a["href"] for a in fired}
+    assert own <= {a["href"] for a in fired}
     assert any(a["href"].endswith("/rashifal/2027") for a in fired), [a["href"] for a in fired]
 
 

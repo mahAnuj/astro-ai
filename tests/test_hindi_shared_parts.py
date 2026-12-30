@@ -193,7 +193,7 @@ def test_hindi_letters_are_not_spaced_apart(client):
 
 def test_the_hindi_form_button_stays_on_a_short_laptop_screen(client):
     rule = "@media (min-width: 1024px) and (max-height: 700px) { #main-content .hero-grid { padding-top: 3rem; } }"
-    hi, en = _get(client, "/?lang=hi"), _get(client, "/")
+    en, hi = _get(client, "/"), _get(client, "/hi")   # English first: a Hindi address is remembered for the next page
     assert rule in hi and hi.count('<div class="hero-grid ') == 1
     assert rule not in en, "the English page keeps its layout"
 
