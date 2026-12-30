@@ -56,6 +56,12 @@ AFTER_CAMPAIGN = (("home, no chart", 0, "/"), ("home, 1 chart", 1, "/"), ("home,
 READING = "\n\n".join(f"## {h}\n" + "A steady day for measured work and a calm word at home. " * 24
                       for h in ("Personality", "Work", "Money", "Home"))
 
+# What is judged is the page once it stands still. The four tiles on a kundli fade in from opacity 0 in their first 600ms, and a
+# busy runner measured one in that moment as an empty column (2026-12-30, #2396). Endless animations have no end to jump to.
+STAND_STILL = """() => document.getAnimations().forEach(a => {
+  if (Number.isFinite(a.effect.getComputedTiming().endTime)) a.finish();
+})"""
+
 MEASURE = """() => {
   const root = document.querySelector('main') || document.body, found = [];
   const seen = el => el.checkVisibility({opacityProperty: true, visibilityProperty: true});
@@ -140,6 +146,7 @@ def main() -> int:
                                 unread.append(f"{where}: {answer.status}")
                                 continue
                             page.evaluate("document.fonts.ready")
+                            page.evaluate(STAND_STILL)
                             found = page.evaluate(MEASURE)
                             failures += [f"{where}: {w}" for w in judge(found)]
                             for f in found:
