@@ -237,7 +237,7 @@
       <h2 class="font-title text-[28px] sm:text-[36px] leading-tight text-bhagya-ink">{{ t(lang, 'lagna_kundali') }}</h2>
       <p class="text-[17px] sm:text-lg text-bhagya-ink mt-1">{{ chart_name(chart.lagna_rashi, lang) }} {{ t(lang, 'lagna') | lower }}<span class="no-print">{% if lang == 'hi' %}। कोई भी भाव दबाएँ और पढ़ें कि वहाँ क्या है।{% else %}. Press any house to read what is in it.{% endif %}</span></p>
     </div>
-    <div class="grid gap-7 lg:grid-cols-[480px_minmax(0,1fr)] lg:gap-14 lg:items-start">
+    <div class="grid gap-7 lg:grid-cols-[480px_minmax(0,1fr)] lg:gap-14 lg:items-center">
     <div>
     {# Chart style toggle (SEO audit #130) — North Indian is default (matches
        every existing screenshot + PDF export); South Indian is preserved via
