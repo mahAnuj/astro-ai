@@ -661,7 +661,7 @@ def _lang(request: Request) -> str:
 # is_hindi_published() is deliberately NOT exposed: it is exactly
 # `hindi_url(path) is not None`, and one predicate is one fewer thing that can
 # disagree with the other.
-from astro_ai import hindi_pages
+from astro_ai import hindi_pages, share_links
 
 
 def _lang_prefix(lang: str, path: str) -> str:
@@ -689,6 +689,9 @@ def _lang_prefix(lang: str, path: str) -> str:
 
 
 templates.env.globals["lang_prefix_for"] = _lang_prefix
+# A link we hand to WhatsApp carries a fixed mark, so a visit from it can be counted.
+templates.env.globals["counted_share"] = share_links.counted_share
+templates.env.globals["share_mark"] = share_links.SHARE_MARK
 templates.env.globals["hreflang_alternates"] = hindi_pages.hreflang_alternates
 templates.env.globals["hindi_url"] = hindi_pages.hindi_url
 templates.env.globals["english_url"] = hindi_pages.english_url

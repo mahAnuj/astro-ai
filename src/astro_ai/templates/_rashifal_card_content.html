@@ -29,7 +29,7 @@
   </div>
   <div class="pt-2 border-t border-bhagya-line-2 flex items-center justify-between text-base shrink-0">
     <a href="{{ permalink }}" target="_blank" rel="noopener" class="text-bhagya-indigo hover:underline font-semibold">{{ t(lang, 'rashifal_card_open') }} →</a>
-    <a href="https://wa.me/?text={{ t(lang, 'rashifal_single_share', rashi_en=rashi_en, rashi_hi=t(lang, 'rashi_name_' ~ rashi_slug), url=site_url ~ permalink) | urlencode }}"
+    <a href="https://wa.me/?text={{ t(lang, 'rashifal_single_share', rashi_en=rashi_en, rashi_hi=t(lang, 'rashi_name_' ~ rashi_slug), url=counted_share(site_url ~ permalink)) | urlencode }}"
        target="_blank" rel="noopener" data-share-method="whatsapp" data-share-content="rashifal" class="text-emerald-800 hover:underline">{% if lang == 'hi' %}साझा करें{% else %}Share{% endif %}</a>
   </div>
 </div>

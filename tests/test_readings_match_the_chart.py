@@ -242,6 +242,22 @@ def test_a_dasha_reading_is_told_which_period_comes_next(monkeypatch):
         assert line in sent["m"][1]["content"]
 
 
+def test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for(monkeypatch):
+    """Without them, a Libra Lagna was told that Saturn rules its 10th house. The 10th from Libra is Cancer, the Moon's."""
+    from astro_ai import chart, llm
+    from astro_ai.routes import deps
+
+    sent: dict = {}
+    monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: sent.update(m=messages) or "## A")
+    natal = next(c for c in (chart.compute_chart("1990-05-14", f"{h:02d}:45", "Delhi") for h in range(24)) if c.lagna_rashi.startswith("Libra"))
+    llm.generate_dasha_deep_dive(natal, chart.compute_dasha_state(natal, NOW), deps.DASHA_DEEP_DIVE_PROMPT_PATH, "en")
+    message = sent["m"][1]["content"]
+    house = {p.name: p.house for p in natal.planets}
+    assert f"4 Saturn (sits in {house['Saturn']})" in message and f"10 Moon (sits in {house['Moon']})" in message
+    assert "Rahu and Saturn are by nature friends" in message
+    assert "--- PLANET DIGNITY" in message and "--- CLASSICAL ASPECTS" in message
+
+
 @pytest.mark.parametrize("path,last", [("/monthly", "2027-01-29"), ("/yearly", "2027-12-30")])
 def test_an_outlook_is_told_which_days_it_covers(client, saved_chart, monkeypatch, pinned, path, last):
     """A year read on 30 December 2026 was written as the year 2026."""
