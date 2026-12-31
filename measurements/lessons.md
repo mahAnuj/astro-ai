@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-30T21:09:31Z)
+# Lessons — last 30 days (generated 2026-12-31T00:30:44Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -21,7 +21,7 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-19 stand-down comments; reasons: already delivered 8, other 6, needs a workflow edit 3, fails the evidence check 2
+18 stand-down comments; reasons: already delivered 8, other 6, fails the evidence check 2, needs a workflow edit 2
 - #2173: 3 cycles stood down on it (other) — chief rules on it
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
@@ -30,12 +30,11 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 
 - QA FAIL verdicts: 35
 - reverted commits on main: 0
-- failed verify-production runs: 7
-- ops findings now: 4
+- failed verify-production runs: 6
+- ops findings now: 3
   - [red] loop-broken: agent-work.yml is broken
   - [amber] loop-last-run-failed: rashifal-generate.yml: last run failed
   - [red] claude-quota: Claude weekly quota 100% used
-  - [amber] outbox-noise: Loop comment noise rose: comments per PR 4.91 -> 7.37
 
 ## Our outcomes (analyst verdicts, latest per issue)
 

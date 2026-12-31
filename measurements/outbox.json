@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-30T21:09:05Z",
+ "generated_at": "2026-12-31T00:30:24Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-23T21:09:05Z",
-  "end": "2026-12-30T21:09:05Z",
-  "loop_comments": 1605,
-  "on_prs": 1068,
-  "prs": 145,
-  "on_issues": 537,
-  "issues": 180,
-  "comments_per_pr": 7.37,
-  "comments_per_issue": 2.98,
+  "start": "2026-12-24T00:30:24Z",
+  "end": "2026-12-31T00:30:24Z",
+  "loop_comments": 1583,
+  "on_prs": 1058,
+  "prs": 144,
+  "on_issues": 525,
+  "issues": 177,
+  "comments_per_pr": 7.35,
+  "comments_per_issue": 2.97,
   "duplicates": 39,
-  "duplicate_rate_pct": 2.4,
+  "duplicate_rate_pct": 2.5,
   "sent_by_kind": {
    "finished-check": 50,
    "growth-goals": 1,
@@ -24,7 +24,7 @@
    {
     "on": "issue",
     "number": 2048,
-    "comments": 38
+    "comments": 35
    },
    {
     "on": "pr",
@@ -48,7 +48,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 145,
+   "prs": 144,
    "owner_commented": 5,
    "pct": 3
   },
@@ -59,42 +59,42 @@
   }
  },
  "previous": {
-  "start": "2026-12-16T21:09:05Z",
-  "end": "2026-12-23T21:09:05Z",
-  "loop_comments": 765,
-  "on_prs": 403,
+  "start": "2026-12-17T00:30:24Z",
+  "end": "2026-12-24T00:30:24Z",
+  "loop_comments": 774,
+  "on_prs": 408,
   "prs": 82,
-  "on_issues": 362,
-  "issues": 99,
-  "comments_per_pr": 4.91,
-  "comments_per_issue": 3.66,
+  "on_issues": 366,
+  "issues": 105,
+  "comments_per_pr": 4.98,
+  "comments_per_issue": 3.49,
   "duplicates": 25,
-  "duplicate_rate_pct": 3.3,
+  "duplicate_rate_pct": 3.2,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 20
+   "ops-finding": 22
   },
-  "via_outbox": 22,
+  "via_outbox": 24,
   "top_threads": [
    {
     "on": "issue",
     "number": 1978,
-    "comments": 25
+    "comments": 26
+   },
+   {
+    "on": "issue",
+    "number": 2048,
+    "comments": 23
    },
    {
     "on": "pr",
     "number": 2113,
-    "comments": 22
+    "comments": 23
    },
    {
     "on": "issue",
     "number": 1979,
     "comments": 21
-   },
-   {
-    "on": "issue",
-    "number": 2048,
-    "comments": 20
    },
    {
     "on": "pr",
