@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T21:09:31Z",
+ "generated_at": "2026-12-31T00:30:44Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -355,11 +355,6 @@
     "run": 48153434043,
     "at": "2026-12-08T20:24:39Z",
     "sha": "0872bf3"
-   },
-   {
-    "run": 46356903707,
-    "at": "2026-11-30T05:01:48Z",
-    "sha": "eef63b5"
    }
   ],
   "ops_findings": [
@@ -382,13 +377,6 @@
     "level": "red",
     "title": "Claude weekly quota 100% used",
     "detail": "Every agent shares one Claude Max subscription. 4 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
-    "where": "/admin/ops"
-   },
-   {
-    "kind": "outbox-noise",
-    "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 4.91 -> 7.37",
-    "detail": "1605 loop comments in the last 7d against 765 the window before; busiest threads #2048 (38), #2389 (23), #2200 (17). 78 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -970,12 +958,12 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 19,
+  "comments": 18,
   "reasons": {
    "already delivered": 8,
    "other": 6,
-   "needs a workflow edit": 3,
-   "fails the evidence check": 2
+   "fails the evidence check": 2,
+   "needs a workflow edit": 2
   },
   "by_issue": [
    {
