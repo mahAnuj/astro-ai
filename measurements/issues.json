@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T01:31:15Z",
+  "generated_at": "2026-12-31T03:30:25Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 131,
@@ -2263,7 +2263,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-31T01:31:15Z",
+    "generated_at": "2026-12-31T03:30:25Z",
     "window_days": 28,
     "open_now": 131,
     "merged_open_hours": 24,
@@ -3749,7 +3749,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 136,
+          "merged": 135,
           "median_h": 0.8,
           "p90_h": 2.1,
           "max_h": 23.2,
@@ -4151,13 +4151,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 250.1,
+          "age_h": 252.1,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "250.1h waiting for gates to start",
+            "reason": "252.1h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 250.1
+              "no_gates": 252.1
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4166,56 +4166,56 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 185.8,
+          "age_h": 187.8,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 169.8,
+          "age_h": 171.8,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 132.5,
+          "age_h": 134.4,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2399,
           "title": "Daily readings stop repeating their advice (hold until the Jan 1 trial passes)",
-          "age_h": 16.9,
+          "age_h": 18.9,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2398,
           "title": "Home, rashifal and the 2027 transits article open with a dated sentence",
-          "age_h": 16.9,
+          "age_h": 18.9,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2401,
           "title": "Personal readings ask the larger model first, and dasha readings are checked against the c",
-          "age_h": 15.8,
+          "age_h": 17.7,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2403,
           "title": "Readings keep a sentence after Dr., a gem idiom survives, and the matching page drops an u",
-          "age_h": 14.8,
+          "age_h": 16.8,
           "waiting_on": "merge",
           "why": null
         },
         {
           "number": 2406,
           "title": "The 2027 stories tell Rahu and Ketu as one pair and tie each stretch to another",
-          "age_h": 14.4,
+          "age_h": 16.4,
           "waiting_on": "gates / QA",
           "why": null
         }
