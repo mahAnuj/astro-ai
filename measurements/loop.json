@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T00:22:12Z",
+  "generated_at": "2026-12-31T01:31:04Z",
   "rows": [
     {
       "owner_helped": null,
@@ -46752,7 +46752,7 @@
     "per_merged_pr": 8944661,
     "cost_list_usd_per_merged_pr": 3.66,
     "previous": {
-      "runs": 150,
+      "runs": 149,
       "measured": 135,
       "merged_prs": 69,
       "per_merged_pr": 12977352
