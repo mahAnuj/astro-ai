@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T03:31:25Z",
+  "generated_at": "2026-12-31T10:26:46Z",
   "repo": "mahAnuj/astro-ai",
   "window_days": 30,
   "loops": [
@@ -15,11 +15,27 @@
         "00 19 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
+      "schedule_since": "2026-12-31T03:39:54Z",
       "slots_due": 1,
-      "runs_scheduled": 18,
+      "runs_scheduled": 19,
       "runs_total": 100,
-      "last_run": "2026-12-31T03:28:51Z",
+      "last_run": "2026-12-31T10:24:25Z",
+      "last_conclusion": "failure",
+      "last_run_health": "red",
+      "verdict": "broken"
+    },
+    {
+      "workflow": "rashifal-generate.yml",
+      "display": "Rashifal generate",
+      "cadence": [
+        "17 06 * * *"
+      ],
+      "cadence_error": null,
+      "schedule_since": "2026-12-31T03:39:54Z",
+      "slots_due": 1,
+      "runs_scheduled": 29,
+      "runs_total": 29,
+      "last_run": "2026-12-30T14:22:36Z",
       "last_conclusion": "failure",
       "last_run_health": "red",
       "verdict": "broken"
@@ -31,7 +47,7 @@
         "00 20 * * 4"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
+      "schedule_since": "2026-12-31T03:39:54Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -47,7 +63,7 @@
         "00 20 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
+      "schedule_since": "2026-12-31T03:39:54Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -63,7 +79,7 @@
         "00 19 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
+      "schedule_since": "2026-12-31T03:39:54Z",
       "slots_due": 0,
       "runs_scheduled": 5,
       "runs_total": 5,
@@ -80,14 +96,14 @@
         "23 09 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
-      "slots_due": 0,
+      "schedule_since": "2026-12-31T03:39:54Z",
+      "slots_due": 1,
       "runs_scheduled": 24,
       "runs_total": 100,
-      "last_run": "2026-12-31T03:30:03Z",
+      "last_run": "2026-12-31T10:25:26Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
-      "verdict": "not-due-yet"
+      "verdict": "ok"
     },
     {
       "workflow": "agent-merge.yml",
@@ -96,11 +112,11 @@
       "cadence_error": "only a fixed minute and hour are supported: '*/30 * * * *'",
       "schedule_since": null,
       "slots_due": null,
-      "runs_scheduled": 4,
+      "runs_scheduled": 3,
       "runs_total": 100,
-      "last_run": "2026-12-31T02:57:02Z",
-      "last_conclusion": "success",
-      "last_run_health": "green",
+      "last_run": "2026-12-31T03:51:32Z",
+      "last_conclusion": "skipped",
+      "last_run_health": "amber",
       "verdict": "on-demand"
     },
     {
@@ -111,13 +127,13 @@
         "23 01 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
+      "schedule_since": "2026-12-31T03:39:54Z",
       "slots_due": 0,
-      "runs_scheduled": 10,
-      "runs_total": 53,
-      "last_run": "2026-12-30T08:05:16Z",
-      "last_conclusion": "success",
-      "last_run_health": "green",
+      "runs_scheduled": 11,
+      "runs_total": 55,
+      "last_run": "2026-12-31T08:02:14Z",
+      "last_conclusion": "failure",
+      "last_run_health": "red",
       "verdict": "not-due-yet"
     },
     {
@@ -129,7 +145,7 @@
       "slots_due": null,
       "runs_scheduled": 3,
       "runs_total": 100,
-      "last_run": "2026-12-31T03:31:22Z",
+      "last_run": "2026-12-31T10:26:39Z",
       "last_conclusion": "pending",
       "last_run_health": "running",
       "verdict": "on-demand"
@@ -141,7 +157,7 @@
         "00 19 * * 3"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
+      "schedule_since": "2026-12-31T03:39:54Z",
       "slots_due": 0,
       "runs_scheduled": 5,
       "runs_total": 5,
@@ -159,7 +175,7 @@
       "slots_due": null,
       "runs_scheduled": 10,
       "runs_total": 100,
-      "last_run": "2026-12-31T03:30:03Z",
+      "last_run": "2026-12-31T10:25:26Z",
       "last_conclusion": "failure",
       "last_run_health": "red",
       "verdict": "on-demand"
@@ -173,7 +189,7 @@
         "23 15 * * 0"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
+      "schedule_since": "2026-12-31T03:39:54Z",
       "slots_due": 0,
       "runs_scheduled": 13,
       "runs_total": 13,
@@ -203,7 +219,7 @@
         "30 03 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
+      "schedule_since": "2026-12-31T03:39:54Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -221,7 +237,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-31T01:52:31Z",
+      "last_run": "2026-12-31T03:41:13Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -233,11 +249,11 @@
         "47 20 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
+      "schedule_since": "2026-12-31T03:39:54Z",
       "slots_due": 0,
       "runs_scheduled": 2,
       "runs_total": 100,
-      "last_run": "2026-12-31T01:42:57Z",
+      "last_run": "2026-12-31T03:39:57Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "not-due-yet"
@@ -251,26 +267,10 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-31T01:55:14Z",
+      "last_run": "2026-12-31T03:51:32Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
-    },
-    {
-      "workflow": "rashifal-generate.yml",
-      "display": "Rashifal generate",
-      "cadence": [
-        "17 06 * * *"
-      ],
-      "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
-      "slots_due": 0,
-      "runs_scheduled": 29,
-      "runs_total": 29,
-      "last_run": "2026-12-30T14:22:36Z",
-      "last_conclusion": "failure",
-      "last_run_health": "red",
-      "verdict": "not-due-yet"
     },
     {
       "workflow": "verify-build.yml",
@@ -281,7 +281,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2026-12-31T01:42:57Z",
+      "last_run": "2026-12-31T03:39:57Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -293,7 +293,7 @@
         "17 06 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2026-12-31T01:42:51Z",
+      "schedule_since": "2026-12-31T03:39:54Z",
       "slots_due": 0,
       "runs_scheduled": 1,
       "runs_total": 100,
@@ -417,29 +417,29 @@
   ],
   "delivery": {
     "ok": true,
-    "cycles": 1434,
+    "cycles": 1435,
     "outcomes": {
       "shipped": 812,
       "judged": 366,
       "nothing": 202,
-      "failed": 48,
+      "failed": 49,
       "unknown": 4,
       "pr open": 2
     },
     "yield_pct": 57,
     "median_minutes": 17.8,
-    "minutes_total": 40598.9,
+    "minutes_total": 40599.9,
     "minutes_per_shipped": 50.0
   },
   "agents": {
     "window_days": 30,
-    "comments_total": 3499,
-    "comments_by_agents": 1489,
-    "comments_by_automation": 1825,
+    "comments_total": 3478,
+    "comments_by_agents": 1479,
+    "comments_by_automation": 1814,
     "by_agent": {
-      "qa": 601,
-      "agent-cycle": 305,
-      "analyst": 76,
+      "qa": 599,
+      "agent-cycle": 302,
+      "analyst": 73,
       "project-manager": 64,
       "chief": 45,
       "architect": 32,
@@ -448,19 +448,9 @@
       "product-manager": 1,
       "infra-reviewer": 1
     },
-    "unmatched_count": 345,
+    "unmatched_count": 343,
     "unmatched_pct": 23,
     "unmatched_sample": [
-      {
-        "issue": "1522",
-        "at": "2026-12-01T05:01:40Z",
-        "head": "**/agent-cycle (build) — landed locally, PR #1629 opened; not closing.** - Provenance: `r"
-      },
-      {
-        "issue": "1437",
-        "at": "2026-12-01T08:58:23Z",
-        "head": "**/agent-cycle build run, 2026-12-01 (base `269075c6`) — no build possible, stopping here."
-      },
       {
         "issue": "1639",
         "at": "2026-12-01T10:50:26Z",
@@ -490,11 +480,21 @@
         "issue": "1638",
         "at": "2026-12-01T10:54:05Z",
         "head": "**Evidence Block (retrofit, measured at b38d3a90)** The measurement premise holds; the bu"
+      },
+      {
+        "issue": "1643",
+        "at": "2026-12-01T12:27:37Z",
+        "head": "Pushed 421f43f0. Engineer commit 3a7c9932 + astro-auditor sentence-level check (24 rows, k"
+      },
+      {
+        "issue": "1638",
+        "at": "2026-12-01T14:38:19Z",
+        "head": "**/agent-cycle 2026-12-01 — #1638: not built; premise checked and the build shape does not"
       }
     ],
     "qa": {
-      "issues_with_a_verdict": 350,
-      "issues_reaching_pass": 344,
+      "issues_with_a_verdict": 348,
+      "issues_reaching_pass": 342,
       "first_submission_failed": 29,
       "first_submission_fail_pct": 8,
       "rounds_per_issue": {
@@ -1182,12 +1182,6 @@
           "PASS",
           "PASS"
         ],
-        "1629": [
-          "PASS"
-        ],
-        "1631": [
-          "PASS"
-        ],
         "1643": [
           "PASS"
         ],
@@ -1799,6 +1793,7 @@
     }
   },
   "alerts": [
-    "agent-work.yml"
+    "agent-work.yml",
+    "rashifal-generate.yml"
   ]
 }

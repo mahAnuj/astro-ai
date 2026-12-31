@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-31T03:38:10Z)
+# Lessons — last 30 days (generated 2026-12-31T10:33:34Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -31,20 +31,20 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 35
 - reverted commits on main: 0
 - failed verify-production runs: 6
-- ops findings now: 4
+- ops findings now: 5
   - [red] loop-broken: agent-work.yml is broken
-  - [amber] loop-last-run-failed: agent-research.yml, rashifal-generate.yml: last run failed
+  - [red] loop-broken: rashifal-generate.yml is broken
+  - [amber] loop-last-run-failed: agent-prioritise.yml, agent-research.yml: last run failed
   - [red] claude-quota: Claude weekly quota 100% used
-  - [amber] loop-idle: Build lane idle 76% of the last 7d
+  - [amber] loop-idle: Build lane idle 77% of the last 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 3, MET 25, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 13
+counts: HIT 1, INCONCLUSIVE 3, MET 23, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 13
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
 - #528: MET_QUALIFIED — MET on the stated metric; the thesis is NOT met — 130 events still carried the question in `page_location`
-- #553: HIT — HIT on the number, weakly attributable
 - #570: HIT — HIT on the presence test; the "received a click" denominator is unmeasured
 - #685: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — and not a pass
 - #735: MET — MET — the tag no longer boots on admin pages
@@ -66,7 +66,6 @@ counts: HIT 2, INCONCLUSIVE 3, MET 25, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIA
 - #1093: MISS — MISS by 1 event — and the one event is not the `/unsubscribe` path
 - #1175: OTHER — NO MEASURABLE EFFECT on the readable proxy; structural half already closed on production evidence
 - #1208: MET — MET
-- #1217: MET — MET
 - #1226: OTHER — cannot be scored as written
 - #1229: PARTIAL — PARTIAL
 - #1322: MISS — MISS on the stated bounce bar; cause not separable
@@ -82,7 +81,6 @@ counts: HIT 2, INCONCLUSIVE 3, MET 25, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIA
 - #1437: MET — MET
 - #1448: MET — MET
 - #1469: PARTIAL — PARTIAL
-- #1506: MET — MET, with a coverage caveat
 - #1534: PARTIAL — PARTIAL
 - #1600: MISS — MISS
 - #1606: MET — MET
