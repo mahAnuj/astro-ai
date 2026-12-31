@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T03:38:10Z",
+ "generated_at": "2026-12-31T10:33:34Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -366,9 +366,16 @@
     "where": "/admin/ops"
    },
    {
+    "kind": "loop-broken",
+    "level": "red",
+    "title": "rashifal-generate.yml is broken",
+    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
+    "where": "/admin/ops"
+   },
+   {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-research.yml, rashifal-generate.yml: last run failed",
+    "title": "agent-prioritise.yml, agent-research.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    },
@@ -376,14 +383,14 @@
     "kind": "claude-quota",
     "level": "red",
     "title": "Claude weekly quota 100% used",
-    "detail": "Every agent shares one Claude Max subscription. 4 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "detail": "Every agent shares one Claude Max subscription. 5 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {
     "kind": "loop-idle",
     "level": "amber",
-    "title": "Build lane idle 76% of the last 7d",
-    "detail": "126.9h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "title": "Build lane idle 77% of the last 7d",
+    "detail": "129.3h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    }
   ]
@@ -436,13 +443,6 @@
    "headline": "MET on the stated metric; the thesis is NOT met \u2014 130 events still carried the question in `page_location`",
    "at": "2026-12-10T04:39:30Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/528#issuecomment-7575236358"
-  },
-  {
-   "number": 553,
-   "verdict": "HIT",
-   "headline": "HIT on the number, weakly attributable",
-   "at": "2026-12-01T04:40:34Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/553#issuecomment-7300981431"
   },
   {
    "number": 570,
@@ -592,13 +592,6 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1208#issuecomment-7401815424"
   },
   {
-   "number": 1217,
-   "verdict": "MET",
-   "headline": "MET",
-   "at": "2026-12-01T10:08:45Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1217#issuecomment-7307739859"
-  },
-  {
    "number": 1226,
    "verdict": "OTHER",
    "headline": "cannot be scored as written",
@@ -702,13 +695,6 @@
    "headline": "PARTIAL",
    "at": "2026-12-22T03:01:52Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1469#issuecomment-7935147350"
-  },
-  {
-   "number": 1506,
-   "verdict": "MET",
-   "headline": "MET, with a coverage caveat",
-   "at": "2026-12-01T04:41:03Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1506#issuecomment-7300990301"
   },
   {
    "number": 1534,
@@ -901,11 +887,11 @@
   }
  ],
  "outcome_counts": {
-  "HIT": 2,
-  "MET": 25,
-  "MISS": 16,
   "PENDING": 13,
+  "MET": 23,
+  "MISS": 16,
   "INCONCLUSIVE": 3,
+  "HIT": 1,
   "PARTIAL": 6,
   "OTHER": 4,
   "MET_QUALIFIED": 1

@@ -1,25 +1,26 @@
 {
- "generated_at": "2026-12-31T03:37:53Z",
+ "generated_at": "2026-12-31T10:33:16Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-24T03:37:53Z",
-  "end": "2026-12-31T03:37:53Z",
-  "loop_comments": 1570,
-  "on_prs": 1051,
-  "prs": 143,
-  "on_issues": 519,
-  "issues": 174,
-  "comments_per_pr": 7.35,
+  "start": "2026-12-24T10:33:16Z",
+  "end": "2026-12-31T10:33:16Z",
+  "loop_comments": 1495,
+  "on_prs": 988,
+  "prs": 136,
+  "on_issues": 507,
+  "issues": 170,
+  "comments_per_pr": 7.26,
   "comments_per_issue": 2.98,
-  "duplicates": 40,
-  "duplicate_rate_pct": 2.5,
+  "duplicates": 36,
+  "duplicate_rate_pct": 2.4,
   "sent_by_kind": {
    "finished-check": 50,
    "growth-goals": 1,
-   "ops-finding": 27
+   "ops-finding": 27,
+   "ops-finding-issue": 1
   },
-  "via_outbox": 78,
+  "via_outbox": 79,
   "top_threads": [
    {
     "on": "issue",
@@ -38,44 +39,49 @@
    },
    {
     "on": "pr",
-    "number": 2148,
-    "comments": 15
+    "number": 2354,
+    "comments": 14
    },
    {
     "on": "pr",
-    "number": 2354,
-    "comments": 14
+    "number": 2148,
+    "comments": 13
    }
   ],
   "owner_touched": {
-   "prs": 143,
+   "prs": 136,
    "owner_commented": 5,
-   "pct": 3
+   "pct": 4
   },
   "suppressed": {
    "deduped": 0,
-   "capped": 24,
+   "capped": 26,
    "failed": 0
   }
  },
  "previous": {
-  "start": "2026-12-17T03:37:53Z",
-  "end": "2026-12-24T03:37:53Z",
-  "loop_comments": 786,
-  "on_prs": 415,
-  "prs": 83,
-  "on_issues": 371,
-  "issues": 106,
-  "comments_per_pr": 5.0,
-  "comments_per_issue": 3.5,
-  "duplicates": 24,
-  "duplicate_rate_pct": 3.1,
+  "start": "2026-12-17T10:33:16Z",
+  "end": "2026-12-24T10:33:16Z",
+  "loop_comments": 862,
+  "on_prs": 478,
+  "prs": 92,
+  "on_issues": 384,
+  "issues": 112,
+  "comments_per_pr": 5.2,
+  "comments_per_issue": 3.43,
+  "duplicates": 29,
+  "duplicate_rate_pct": 3.4,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 21
+   "ops-finding": 22
   },
-  "via_outbox": 23,
+  "via_outbox": 24,
   "top_threads": [
+   {
+    "on": "pr",
+    "number": 2113,
+    "comments": 27
+   },
    {
     "on": "issue",
     "number": 1978,
@@ -85,11 +91,6 @@
     "on": "issue",
     "number": 2048,
     "comments": 26
-   },
-   {
-    "on": "pr",
-    "number": 2113,
-    "comments": 25
    },
    {
     "on": "issue",
@@ -103,7 +104,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 83,
+   "prs": 92,
    "owner_commented": 2,
    "pct": 2
   }

@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-31T03:30:25Z",
+  "generated_at": "2026-12-31T10:25:43Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 131,
+  "open": 130,
   "with_ask": 30,
   "by_area": {
     "UNCLASSIFIED": 51,
     "INFRA": 11,
     "REDESIGN": 10,
     "SEO": 8,
-    "OPS": 8,
+    "OPS": 7,
     "FEATURE": 7,
     "TOKENS": 5,
     "CORPUS": 4,
@@ -34,17 +34,17 @@
     "bug": 36,
     "untyped": 35,
     "enhancement": 26,
-    "chore": 21,
+    "chore": 20,
     "correctness": 8,
     "design": 5
   },
   "by_priority": {
     "unset": 70,
-    "high": 24,
+    "high": 23,
     "low": 20,
     "medium": 17
   },
-  "blocked": 8,
+  "blocked": 7,
   "rows": [
     {
       "number": 2405,
@@ -883,27 +883,10 @@
       "priority": "high",
       "labels": [
         "priority:high",
-        "needs-human-review",
         "chore"
       ],
       "created": "2026-11-21T16:27:59Z",
-      "updated": "2026-12-30T06:52:20Z",
-      "blocked": true,
-      "needs_evidence": false
-    },
-    {
-      "number": 1347,
-      "title": "[OPS] 1 PR(s) ready but unmerged after 6h",
-      "ask": "",
-      "area": "OPS",
-      "type": "chore",
-      "priority": "high",
-      "labels": [
-        "priority:high",
-        "chore"
-      ],
-      "created": "2026-11-21T11:29:41Z",
-      "updated": "2026-12-24T07:04:26Z",
+      "updated": "2026-12-31T03:30:35Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1232,7 +1215,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-31T00:22:32Z",
+      "updated": "2026-12-31T03:30:32Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1309,7 +1292,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-12-31T00:22:31Z",
+      "updated": "2026-12-31T03:30:37Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2263,9 +2246,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-31T03:30:25Z",
+    "generated_at": "2026-12-31T10:25:43Z",
     "window_days": 28,
-    "open_now": 131,
+    "open_now": 130,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2649,11 +2632,13 @@
       {
         "date": "2026-12-31",
         "opened": 0,
-        "closed": 0,
-        "net": 0,
-        "open_end": 131,
+        "closed": 1,
+        "net": -1,
+        "open_end": 130,
         "opened_by": {},
-        "closed_by": {}
+        "closed_by": {
+          "other": 1
+        }
       }
     ],
     "merged_open": [],
@@ -2842,6 +2827,11 @@
         "number": 1272,
         "closed_at": "2026-12-08T15:45:16Z",
         "closer": "owner"
+      },
+      {
+        "number": 1347,
+        "closed_at": "2026-12-31T07:26:35Z",
+        "closer": "other"
       },
       {
         "number": 1364,
@@ -3744,37 +3734,16 @@
         "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 135,
+          "merged": 131,
           "median_h": 0.8,
           "p90_h": 2.1,
-          "max_h": 23.2,
+          "max_h": 12.1,
           "slowest": [
-            {
-              "number": 2113,
-              "title": "Merge only on an independent QA round's PASS, relayed by the publisher App",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-24T07:16:44Z",
-              "hours": 23.2,
-              "why": {
-                "reason": "14.5h QA passed, waiting for the merge; 6.2h held for chief (trust boundary); 8 pushes",
-                "primary": "awaiting_merge",
-                "hours": {
-                  "no_gates": 0.6,
-                  "gates_running": 0.6,
-                  "awaiting_qa": 1.2,
-                  "qa_fail": 0.1,
-                  "awaiting_merge": 14.5,
-                  "held": 6.2
-                },
-                "qa_fails": 3,
-                "pushes": 8
-              }
-            },
             {
               "number": 2177,
               "title": "Sade Sati dates by Moon sign on /learn/sade-sati/ (#2176)",
@@ -3851,16 +3820,33 @@
                 "qa_fails": 2,
                 "pushes": 9
               }
+            },
+            {
+              "number": 2148,
+              "title": "The production check waits only for commits that deploy, and a slice never closes its issu",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-24T12:37:56Z",
+              "hours": 3.0,
+              "why": {
+                "reason": "1.5h waiting for gates to start; 0.8h waiting for a QA round; 4 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 1.5,
+                  "gates_running": 0.3,
+                  "awaiting_qa": 0.8,
+                  "qa_fail": 0.0,
+                  "awaiting_merge": 0.0,
+                  "held": 0.3
+                },
+                "qa_fails": 1,
+                "pushes": 4
+              }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 3
-            },
-            {
-              "reason": "QA passed, waiting for the merge",
-              "prs": 1
+              "prs": 4
             },
             {
               "reason": "gates red",
@@ -4151,71 +4137,63 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 252.1,
+          "age_h": 259.0,
           "waiting_on": "gates / QA",
-          "why": {
-            "reason": "252.1h waiting for gates to start",
-            "primary": "no_gates",
-            "hours": {
-              "no_gates": 252.1
-            },
-            "qa_fails": 0,
-            "pushes": 1
-          }
+          "why": null
         },
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 187.8,
+          "age_h": 194.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 171.8,
+          "age_h": 178.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 134.4,
+          "age_h": 141.4,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2399,
           "title": "Daily readings stop repeating their advice (hold until the Jan 1 trial passes)",
-          "age_h": 18.9,
+          "age_h": 25.8,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2398,
           "title": "Home, rashifal and the 2027 transits article open with a dated sentence",
-          "age_h": 18.9,
+          "age_h": 25.8,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2401,
           "title": "Personal readings ask the larger model first, and dasha readings are checked against the c",
-          "age_h": 17.7,
+          "age_h": 24.7,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2403,
           "title": "Readings keep a sentence after Dr., a gem idiom survives, and the matching page drops an u",
-          "age_h": 16.8,
+          "age_h": 23.7,
           "waiting_on": "merge",
           "why": null
         },
         {
           "number": 2406,
           "title": "The 2027 stories tell Rahu and Ketu as one pair and tie each stretch to another",
-          "age_h": 16.4,
+          "age_h": 23.4,
           "waiting_on": "gates / QA",
           "why": null
         }
