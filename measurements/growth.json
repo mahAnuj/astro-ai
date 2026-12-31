@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-31T17:19:04Z",
+ "generated_at": "2026-12-31T18:30:51Z",
  "target": 0.6,
  "week": "2026-W53",
- "today_date": "2026-12-31",
+ "today_date": "2027-01-01",
  "today": {
   "growth": 0,
   "other": 0,
@@ -16,20 +16,13 @@
   "share": 0.318
  },
  "this_month": {
-  "growth": 146,
-  "other": 188,
-  "exempt": 21,
-  "share": 0.437
+  "growth": 0,
+  "other": 0,
+  "exempt": 0,
+  "share": null
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-18",
-   "growth": 4,
-   "other": 9,
-   "exempt": 0,
-   "share": 0.308
-  },
   {
    "date": "2026-12-19",
    "growth": 12,
@@ -116,6 +109,13 @@
   },
   {
    "date": "2026-12-31",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
+  },
+  {
+   "date": "2027-01-01",
    "growth": 0,
    "other": 0,
    "exempt": 0,
@@ -702,64 +702,8 @@
     ]
    },
    "monthly": {
-    "period": "2026-12",
-    "current": {
-     "month": "2026-12",
-     "goals": [
-      {
-       "id": "m1",
-       "goal": "Grow search clicks",
-       "metric": "GSC clicks, 28 days",
-       "metric_key": "gsc_clicks_28d",
-       "baseline": 512,
-       "target": 600,
-       "issues": [
-        1635,
-        1600
-       ]
-      },
-      {
-       "id": "m2",
-       "goal": "Grow impressions",
-       "metric": "GSC impressions, 28 days",
-       "metric_key": "gsc_impressions_28d",
-       "baseline": 36454,
-       "target": 42000,
-       "issues": [
-        1636,
-        1714,
-        1065
-       ]
-      },
-      {
-       "id": "m3",
-       "goal": "Grow new visitors",
-       "metric": "GA4 new users, 28 days",
-       "metric_key": "ga4_new_users_28d",
-       "baseline": 808,
-       "target": 1000,
-       "issues": [
-        1638,
-        1107
-       ]
-      },
-      {
-       "id": "m4",
-       "goal": "Move one more top query into the top 5",
-       "metric": "queries at position <=5 of the top 10",
-       "metric_key": "objective_top5",
-       "baseline": 1,
-       "target": 2,
-       "issues": [
-        1076,
-        1107
-       ]
-      }
-     ],
-     "direction": "December serves the quarter's q2 and q3 goals: clicks to 600 and new users to 1,000. The pages are already at position 4-7 (gochar-2026, 7th-lord, planets-in-7th), so CTR and indexing fixes come before new pages. Growth share this month is 0.209 over 43 cycles; each week should reach 0.40 or the month cannot recover. No goal requires an astrological claim.",
-     "at": "2026-12-06T22:27:37Z",
-     "by": "github-actions[bot]"
-    },
+    "period": "2027-01",
+    "current": null,
     "previous_score": null,
     "history": [
      {
@@ -777,49 +721,8 @@
     ]
    },
    "quarterly": {
-    "period": "2026-Q4",
-    "current": {
-     "quarter": "2026-Q4",
-     "goals": [
-      {
-       "id": "q1",
-       "goal": "Move the ten highest-impression queries into the top 5",
-       "metric": "queries at position <= 5",
-       "metric_key": "objective_top5",
-       "baseline": 1,
-       "target": 4,
-       "issues": [
-        1076,
-        1107,
-        1074
-       ]
-      },
-      {
-       "id": "q2",
-       "goal": "Grow search clicks",
-       "metric": "GSC clicks, 28 days",
-       "metric_key": "gsc_clicks_28d",
-       "baseline": 383,
-       "target": 600,
-       "issues": [
-        1071,
-        1072
-       ]
-      },
-      {
-       "id": "q3",
-       "goal": "Grow new visitors",
-       "metric": "GA4 new users, 28 days",
-       "metric_key": "ga4_new_users_28d",
-       "baseline": 640,
-       "target": 1000,
-       "issues": []
-      }
-     ],
-     "direction": "Rank band pages before machinery. Premium report (#1108) waits on traffic and is an owner product decision.",
-     "at": "2026-11-19T07:40:24Z",
-     "by": "github-actions[bot]"
-    },
+    "period": "2027-Q1",
+    "current": null,
     "previous_score": null,
     "history": [
      {
@@ -933,8 +836,7 @@
   "email_signups_28d": 1,
   "returning_share_28d": 11.5,
   "objective_top5": 0,
-  "growth_share_week": 0.318,
-  "growth_share_month": 0.437
+  "growth_share_week": 0.318
  },
  "supply": {
   "ready": [],
@@ -944,7 +846,7 @@
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-31",
+   "period": "2027-01-01",
    "progress": null,
    "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
@@ -1013,123 +915,17 @@
   },
   "monthly": {
    "label": "Monthly goals",
-   "period": "2026-12",
-   "progress": 0.75,
-   "detail": "4 goals, 4 measurable",
-   "goals": [
-    {
-     "id": "m1",
-     "goal": "Grow search clicks",
-     "metric": "GSC clicks, 28 days",
-     "metric_key": "gsc_clicks_28d",
-     "baseline": 512,
-     "target": 600,
-     "issues": [
-      1635,
-      1600
-     ],
-     "current": 813,
-     "progress": 1.0,
-     "basis": "gsc_clicks_28d"
-    },
-    {
-     "id": "m2",
-     "goal": "Grow impressions",
-     "metric": "GSC impressions, 28 days",
-     "metric_key": "gsc_impressions_28d",
-     "baseline": 36454,
-     "target": 42000,
-     "issues": [
-      1636,
-      1714,
-      1065
-     ],
-     "current": 68317,
-     "progress": 1.0,
-     "basis": "gsc_impressions_28d"
-    },
-    {
-     "id": "m3",
-     "goal": "Grow new visitors",
-     "metric": "GA4 new users, 28 days",
-     "metric_key": "ga4_new_users_28d",
-     "baseline": 808,
-     "target": 1000,
-     "issues": [
-      1638,
-      1107
-     ],
-     "current": 1331,
-     "progress": 1.0,
-     "basis": "ga4_new_users_28d"
-    },
-    {
-     "id": "m4",
-     "goal": "Move one more top query into the top 5",
-     "metric": "queries at position <=5 of the top 10",
-     "metric_key": "objective_top5",
-     "baseline": 1,
-     "target": 2,
-     "issues": [
-      1076,
-      1107
-     ],
-     "current": 0,
-     "progress": 0.0,
-     "basis": "objective_top5"
-    }
-   ]
+   "period": "2027-01",
+   "progress": null,
+   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
+   "goals": []
   },
   "quarterly": {
    "label": "Quarterly goals",
-   "period": "2026-Q4",
-   "progress": 0.667,
-   "detail": "3 goals, 3 measurable",
-   "goals": [
-    {
-     "id": "q1",
-     "goal": "Move the ten highest-impression queries into the top 5",
-     "metric": "queries at position <= 5",
-     "metric_key": "objective_top5",
-     "baseline": 1,
-     "target": 4,
-     "issues": [
-      1076,
-      1107,
-      1074
-     ],
-     "current": 0,
-     "progress": 0.0,
-     "basis": "objective_top5"
-    },
-    {
-     "id": "q2",
-     "goal": "Grow search clicks",
-     "metric": "GSC clicks, 28 days",
-     "metric_key": "gsc_clicks_28d",
-     "baseline": 383,
-     "target": 600,
-     "issues": [
-      1071,
-      1072
-     ],
-     "current": 813,
-     "progress": 1.0,
-     "basis": "gsc_clicks_28d"
-    },
-    {
-     "id": "q3",
-     "goal": "Grow new visitors",
-     "metric": "GA4 new users, 28 days",
-     "metric_key": "ga4_new_users_28d",
-     "baseline": 640,
-     "target": 1000,
-     "issues": [],
-     "current": 1331,
-     "progress": 1.0,
-     "basis": "ga4_new_users_28d"
-    }
-   ]
+   "period": "2027-Q1",
+   "progress": null,
+   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
+   "goals": []
   },
   "overall": {
    "label": "Objective: top-10 queries ranking top 5",
