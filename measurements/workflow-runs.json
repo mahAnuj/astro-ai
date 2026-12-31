@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T18:31:21Z",
+  "generated_at": "2026-12-31T21:09:10Z",
   "ok": true,
   "why": null,
   "windows": [
@@ -7,8 +7,45 @@
     7,
     30
   ],
-  "requests": 199,
+  "requests": 201,
   "workflows": {
+    "agent-work.yml": {
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pausable": true,
+      "counts": {
+        "1": {
+          "total": 6,
+          "success": 0,
+          "failure": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "7": {
+          "total": 256,
+          "success": 234,
+          "failure": 22,
+          "cancelled": 0,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        },
+        "30": {
+          "total": 646,
+          "success": 605,
+          "failure": 31,
+          "cancelled": 10,
+          "skipped": 0,
+          "other": 0,
+          "reran": 0
+        }
+      },
+      "why": null
+    },
     "agent-design.yml": {
       "triggers": [
         "schedule",
@@ -147,8 +184,8 @@
           "reran": 0
         },
         "30": {
-          "total": 251,
-          "success": 239,
+          "total": 252,
+          "success": 240,
           "failure": 11,
           "cancelled": 0,
           "skipped": 0,
@@ -168,29 +205,29 @@
       "pausable": false,
       "counts": {
         "1": {
-          "total": 34,
-          "success": 18,
+          "total": 37,
+          "success": 20,
           "failure": 0,
           "cancelled": 0,
-          "skipped": 16,
+          "skipped": 17,
           "other": 0,
           "reran": 0
         },
         "7": {
-          "total": 1420,
-          "success": 1170,
+          "total": 1411,
+          "success": 1159,
           "failure": 0,
           "cancelled": 133,
-          "skipped": 117,
+          "skipped": 119,
           "other": 0,
           "reran": 0
         },
         "30": {
-          "total": 3727,
-          "success": 2702,
+          "total": 3731,
+          "success": 2704,
           "failure": 351,
           "cancelled": 171,
-          "skipped": 503,
+          "skipped": 505,
           "other": 0,
           "reran": 0
         }
@@ -243,8 +280,8 @@
       "pausable": true,
       "counts": {
         "1": {
-          "total": 94,
-          "success": 94,
+          "total": 93,
+          "success": 93,
           "failure": 0,
           "cancelled": 0,
           "skipped": 0,
@@ -252,8 +289,8 @@
           "reran": 0
         },
         "7": {
-          "total": 1187,
-          "success": 1116,
+          "total": 1182,
+          "success": 1111,
           "failure": 23,
           "cancelled": 48,
           "skipped": 0,
@@ -261,8 +298,8 @@
           "reran": 0
         },
         "30": {
-          "total": 3958,
-          "success": 3803,
+          "total": 3961,
+          "success": 3806,
           "failure": 31,
           "cancelled": 124,
           "skipped": 0,
@@ -328,17 +365,17 @@
         },
         "7": {
           "total": 59,
-          "success": 49,
-          "failure": 10,
+          "success": 48,
+          "failure": 11,
           "cancelled": 0,
           "skipped": 0,
           "other": 0,
           "reran": 0
         },
         "30": {
-          "total": 243,
+          "total": 244,
           "success": 222,
-          "failure": 19,
+          "failure": 20,
           "cancelled": 2,
           "skipped": 0,
           "other": 0,
@@ -384,43 +421,6 @@
       },
       "why": null
     },
-    "agent-work.yml": {
-      "triggers": [
-        "schedule",
-        "workflow_dispatch"
-      ],
-      "pausable": true,
-      "counts": {
-        "1": {
-          "total": 6,
-          "success": 0,
-          "failure": 6,
-          "cancelled": 0,
-          "skipped": 0,
-          "other": 0,
-          "reran": 0
-        },
-        "7": {
-          "total": 257,
-          "success": 236,
-          "failure": 21,
-          "cancelled": 0,
-          "skipped": 0,
-          "other": 0,
-          "reran": 0
-        },
-        "30": {
-          "total": 646,
-          "success": 605,
-          "failure": 30,
-          "cancelled": 11,
-          "skipped": 0,
-          "other": 0,
-          "reran": 0
-        }
-      },
-      "why": null
-    },
     "close-on-evidence.yml": {
       "triggers": [
         "workflow_run",
@@ -438,8 +438,8 @@
           "reran": 0
         },
         "7": {
-          "total": 120,
-          "success": 119,
+          "total": 118,
+          "success": 117,
           "failure": 0,
           "cancelled": 0,
           "skipped": 1,
@@ -503,29 +503,29 @@
       "pausable": false,
       "counts": {
         "1": {
-          "total": 15,
-          "success": 8,
+          "total": 17,
+          "success": 9,
           "failure": 0,
           "cancelled": 0,
-          "skipped": 7,
+          "skipped": 8,
           "other": 0,
           "reran": 0
         },
         "7": {
-          "total": 510,
+          "total": 506,
           "success": 144,
           "failure": 5,
           "cancelled": 138,
-          "skipped": 223,
+          "skipped": 219,
           "other": 0,
           "reran": 0
         },
         "30": {
-          "total": 1428,
-          "success": 502,
+          "total": 1430,
+          "success": 503,
           "failure": 9,
           "cancelled": 217,
-          "skipped": 700,
+          "skipped": 701,
           "other": 0,
           "reran": 0
         }
@@ -542,8 +542,8 @@
       "pausable": false,
       "counts": {
         "1": {
-          "total": 15,
-          "success": 15,
+          "total": 17,
+          "success": 17,
           "failure": 0,
           "cancelled": 0,
           "skipped": 0,
@@ -551,17 +551,17 @@
           "reran": 0
         },
         "7": {
-          "total": 509,
-          "success": 346,
+          "total": 504,
+          "success": 343,
           "failure": 17,
-          "cancelled": 146,
+          "cancelled": 144,
           "skipped": 0,
           "other": 0,
           "reran": 0
         },
         "30": {
-          "total": 1431,
-          "success": 1124,
+          "total": 1433,
+          "success": 1126,
           "failure": 57,
           "cancelled": 250,
           "skipped": 0,
@@ -578,8 +578,8 @@
       "pausable": false,
       "counts": {
         "1": {
-          "total": 30,
-          "success": 30,
+          "total": 33,
+          "success": 33,
           "failure": 0,
           "cancelled": 0,
           "skipped": 0,
@@ -587,8 +587,8 @@
           "reran": 0
         },
         "7": {
-          "total": 774,
-          "success": 772,
+          "total": 768,
+          "success": 766,
           "failure": 0,
           "cancelled": 2,
           "skipped": 0,
@@ -596,8 +596,8 @@
           "reran": 0
         },
         "30": {
-          "total": 2229,
-          "success": 2227,
+          "total": 2233,
+          "success": 2231,
           "failure": 0,
           "cancelled": 2,
           "skipped": 0,
@@ -653,8 +653,8 @@
       "pausable": false,
       "counts": {
         "1": {
-          "total": 14,
-          "success": 14,
+          "total": 16,
+          "success": 16,
           "failure": 0,
           "cancelled": 0,
           "skipped": 0,
@@ -662,17 +662,17 @@
           "reran": 0
         },
         "7": {
-          "total": 383,
-          "success": 339,
-          "failure": 41,
+          "total": 379,
+          "success": 336,
+          "failure": 40,
           "cancelled": 3,
           "skipped": 0,
           "other": 0,
           "reran": 0
         },
         "30": {
-          "total": 1099,
-          "success": 1019,
+          "total": 1101,
+          "success": 1021,
           "failure": 77,
           "cancelled": 3,
           "skipped": 0,
@@ -700,8 +700,8 @@
           "reran": 0
         },
         "7": {
-          "total": 120,
-          "success": 119,
+          "total": 119,
+          "success": 118,
           "failure": 1,
           "cancelled": 0,
           "skipped": 0,
@@ -995,7 +995,7 @@
   },
   "loop_paused": {
     "value": null,
-    "read_at": "2026-12-31T18:31:21Z",
+    "read_at": "2026-12-31T21:09:10Z",
     "why": "not passed to the collector"
   },
   "deployments": {
