@@ -1,6 +1,23 @@
 {
-  "generated_at": "2026-12-31T18:29:59Z",
+  "generated_at": "2026-12-31T21:08:05Z",
   "rows": [
+    {
+      "owner_helped": null,
+      "run": 53038417648,
+      "workflow": "agent-work",
+      "date": "2026-12-31",
+      "started": "2026-12-31T21:07:03Z",
+      "trigger": "schedule",
+      "conclusion": "failure",
+      "minutes": 0.7,
+      "issue": null,
+      "pr": null,
+      "pr_merged": null,
+      "outcome": "failed",
+      "attribution": "receipt",
+      "kind": "ranked",
+      "agents_called": {}
+    },
     {
       "owner_helped": null,
       "run": 53017131555,
@@ -46764,39 +46781,39 @@
   ],
   "waste": {
     "days": 7,
-    "cycles": 257,
+    "cycles": 256,
     "minutes_by_outcome": {
-      "shipped": 2129.4,
+      "shipped": 2090.4,
       "pr open": 20.6,
-      "judged": 1208.0,
+      "judged": 1196.5,
       "nothing": 71.2,
-      "failed": 24.9,
+      "failed": 25.6,
       "unknown": 0.0
     },
-    "minutes_total": 3454.1,
-    "minutes_without_result": 96.1,
+    "minutes_total": 3404.3,
+    "minutes_without_result": 96.8,
     "share_without_result": 0.028,
     "shipped_prs": 69,
-    "build_idle_hours": 131.3,
-    "build_idle_share": 0.782
+    "build_idle_hours": 132.0,
+    "build_idle_share": 0.786
   },
   "tokens": {
     "days": 7,
-    "runs": 257,
-    "measured": 236,
+    "runs": 256,
+    "measured": 234,
     "total": {
-      "tokens": 592766784,
-      "input": 393587,
-      "output": 6010228,
-      "cache_read": 544597291,
-      "cache_write": 41765678,
-      "cost_list_usd": 240.44
+      "tokens": 579439253,
+      "input": 265558,
+      "output": 5855243,
+      "cache_read": 532347024,
+      "cache_write": 40971428,
+      "cost_list_usd": 235.48
     },
     "median_by_outcome": {
       "shipped": {
-        "runs": 90,
-        "tokens": 4577432,
-        "cost_list_usd": 1.82
+        "runs": 89,
+        "tokens": 4503620,
+        "cost_list_usd": 1.81
       },
       "pr open": {
         "runs": 1,
@@ -46804,8 +46821,8 @@
         "cost_list_usd": 2.04
       },
       "judged": {
-        "runs": 127,
-        "tokens": 719029,
+        "runs": 126,
+        "tokens": 715940,
         "cost_list_usd": 0.38
       },
       "nothing": {
@@ -46814,22 +46831,22 @@
         "cost_list_usd": 0.21
       }
     },
-    "median_cycle": 3738461,
-    "median_qa_round": 719029,
+    "median_cycle": 3692562,
+    "median_qa_round": 715940,
     "merged_prs": 69,
-    "per_merged_pr": 8590823,
-    "cost_list_usd_per_merged_pr": 3.48,
+    "per_merged_pr": 8397670,
+    "cost_list_usd_per_merged_pr": 3.41,
     "previous": {
-      "runs": 171,
-      "measured": 160,
-      "merged_prs": 71,
-      "per_merged_pr": 13333606
+      "runs": 172,
+      "measured": 162,
+      "merged_prs": 72,
+      "per_merged_pr": 13333522
     }
   },
   "agents": {
     "runs_read": {
       "7d": 217,
-      "30d": 473
+      "30d": 474
     },
     "by_agent": {
       "architect": {
