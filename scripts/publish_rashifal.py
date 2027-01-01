@@ -38,7 +38,6 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
-import os
 import re
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -340,10 +339,9 @@ def main() -> int:
     ap.add_argument("--merge", action="store_true",
                     help="splice these sections into the day's published document "
                          "instead of replacing it — for regenerating one rashi")
-    ap.add_argument("--history", type=Path, default=Path("trial-history"),  # TRIAL ONLY
+    ap.add_argument("--history", type=Path, default=None,
                     help="folder of earlier days' readings, from fetch_rashifal_history.py")
-    ap.add_argument("--repeats", choices=("report", "rewrite"),  # TRIAL ONLY default below
-                    default="rewrite" if os.environ.get("CLAUDECODE") else "report",
+    ap.add_argument("--repeats", choices=("report", "rewrite"), default="report",
                     help="'rewrite' exits 3 when advice repeats, so the writer fixes it; "
                          "'report' prints the repeats and carries on")
     args = ap.parse_args()
@@ -438,8 +436,6 @@ def main() -> int:
                   "lately, then run this again. Nothing written.")
             return 3
     if args.dry_run:
-        if not os.environ.get("CLAUDECODE"):   # TRIAL ONLY: the text, for the judges
-            print("TRIAL-TEXT-BEGIN\n" + text + "\nTRIAL-TEXT-END")
         print("--dry-run: nothing written.")
         return 0
 
