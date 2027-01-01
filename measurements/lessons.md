@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2027-01-01T00:19:35Z)
+# Lessons — last 30 days (generated 2027-01-01T02:24:02Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -31,8 +31,9 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 35
 - reverted commits on main: 0
 - failed verify-production runs: 6
-- ops findings now: 3
-  - [amber] loop-last-run-failed: agent-prioritise.yml, agent-research.yml, rashifal-generate.yml: last run failed
+- ops findings now: 4
+  - [red] loop-broken: agent-prioritise.yml is broken
+  - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml, agent-work.yml, rashifal-generate.yml: last run failed
   - [red] claude-quota: Claude weekly quota 100% used
   - [amber] loop-idle: Build lane idle 79% of the last 7d
 

@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T00:11:59Z",
+ "generated_at": "2027-01-01T02:16:21Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2027-01-01",
@@ -129,14 +129,9 @@
    "issue": 2321,
    "title": "QA follow-up: minor items from PR #2319",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2421,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 52730617437,

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T00:11:17Z",
+  "generated_at": "2027-01-01T02:15:42Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 131,
@@ -260,7 +260,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-12-28T07:03:24Z",
-      "updated": "2027-01-01T00:10:42Z",
+      "updated": "2027-01-01T00:24:50Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1311,7 +1311,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-12-31T16:59:44Z",
+      "updated": "2027-01-01T00:11:27Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2265,7 +2265,7 @@
     }
   ],
   "trend": {
-    "generated_at": "2027-01-01T00:11:17Z",
+    "generated_at": "2027-01-01T02:15:42Z",
     "window_days": 28,
     "open_now": 131,
     "merged_open_hours": 24,
@@ -3725,7 +3725,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 117,
+          "merged": 118,
           "median_h": 0.7,
           "p90_h": 2.1,
           "max_h": 12.1,
@@ -3835,7 +3835,7 @@
           ]
         },
         "28d": {
-          "merged": 289,
+          "merged": 290,
           "median_h": 0.8,
           "p90_h": 3.0,
           "max_h": 160.3,
@@ -4111,22 +4111,22 @@
         },
         {
           "date": "2027-01-01",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 1,
+          "median_h": 0.3,
+          "max_h": 0.3
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 272.7,
+          "age_h": 274.8,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "272.7h waiting for gates to start",
+            "reason": "274.8h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 272.7
+              "no_gates": 274.8
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4135,64 +4135,57 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 208.5,
+          "age_h": 210.5,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 192.5,
+          "age_h": 194.5,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 155.1,
+          "age_h": 157.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2398,
           "title": "Home, rashifal and the 2027 transits article open with a dated sentence",
-          "age_h": 39.6,
+          "age_h": 41.7,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2399,
           "title": "Daily readings stop repeating their advice (hold until the Jan 1 trial passes)",
-          "age_h": 39.5,
+          "age_h": 41.6,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2401,
           "title": "Personal readings ask the larger model first, and dasha readings are checked against the c",
-          "age_h": 38.4,
-          "waiting_on": "gates / QA",
+          "age_h": 40.5,
+          "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2403,
           "title": "Readings keep a sentence after Dr., a gem idiom survives, and the matching page drops an u",
-          "age_h": 37.4,
+          "age_h": 39.5,
           "waiting_on": "merge",
           "why": null
         },
         {
           "number": 2406,
           "title": "The 2027 stories tell Rahu and Ketu as one pair and tie each stretch to another",
-          "age_h": 37.1,
+          "age_h": 39.2,
           "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2421,
-          "title": "Say the leave-check table needs a report; cite a committed session count (#2321)",
-          "age_h": 0.0,
-          "waiting_on": "merge",
           "why": null
         }
       ]
