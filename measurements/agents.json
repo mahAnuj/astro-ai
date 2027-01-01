@@ -1,29 +1,8 @@
 {
-  "generated_at": "2027-01-01T03:37:51Z",
+  "generated_at": "2027-01-01T04:52:02Z",
   "repo": "mahAnuj/astro-ai",
   "window_days": 30,
   "loops": [
-    {
-      "workflow": "agent-work.yml",
-      "display": "Agent work",
-      "cadence": [
-        "00 23 * * *",
-        "00 03 * * *",
-        "00 07 * * *",
-        "00 11 * * *",
-        "00 15 * * *",
-        "00 19 * * *"
-      ],
-      "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
-      "slots_due": 1,
-      "runs_scheduled": 23,
-      "runs_total": 100,
-      "last_run": "2027-01-01T03:35:12Z",
-      "last_conclusion": "failure",
-      "last_run_health": "red",
-      "verdict": "broken"
-    },
     {
       "workflow": "agent-design.yml",
       "display": "Agent design",
@@ -31,7 +10,7 @@
         "00 20 * * 4"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 5,
       "runs_total": 5,
@@ -47,7 +26,7 @@
         "00 20 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -63,7 +42,7 @@
         "00 19 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -80,11 +59,11 @@
         "23 09 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 24,
       "runs_total": 100,
-      "last_run": "2027-01-01T03:36:29Z",
+      "last_run": "2027-01-01T04:21:13Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "not-due-yet"
@@ -98,7 +77,7 @@
       "slots_due": null,
       "runs_scheduled": 6,
       "runs_total": 100,
-      "last_run": "2027-01-01T02:43:42Z",
+      "last_run": "2027-01-01T03:57:51Z",
       "last_conclusion": "skipped",
       "last_run_health": "amber",
       "verdict": "on-demand"
@@ -111,7 +90,7 @@
         "23 01 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 11,
       "runs_total": 51,
@@ -129,7 +108,7 @@
       "slots_due": null,
       "runs_scheduled": 3,
       "runs_total": 100,
-      "last_run": "2027-01-01T03:37:29Z",
+      "last_run": "2027-01-01T04:42:44Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "on-demand"
@@ -141,7 +120,7 @@
         "00 19 * * 3"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 5,
       "runs_total": 5,
@@ -160,8 +139,8 @@
       "runs_scheduled": 11,
       "runs_total": 100,
       "last_run": "2027-01-01T03:36:29Z",
-      "last_conclusion": "in_progress",
-      "last_run_health": "running",
+      "last_conclusion": "failure",
+      "last_run_health": "red",
       "verdict": "on-demand"
     },
     {
@@ -173,13 +152,34 @@
         "23 15 * * 0"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 12,
       "runs_total": 12,
       "last_run": "2026-12-29T22:49:09Z",
       "last_conclusion": "success",
       "last_run_health": "green",
+      "verdict": "not-due-yet"
+    },
+    {
+      "workflow": "agent-work.yml",
+      "display": "Agent work",
+      "cadence": [
+        "00 23 * * *",
+        "00 03 * * *",
+        "00 07 * * *",
+        "00 11 * * *",
+        "00 15 * * *",
+        "00 19 * * *"
+      ],
+      "cadence_error": null,
+      "schedule_since": "2027-01-01T03:46:11Z",
+      "slots_due": 0,
+      "runs_scheduled": 23,
+      "runs_total": 100,
+      "last_run": "2027-01-01T03:35:12Z",
+      "last_conclusion": "failure",
+      "last_run_health": "red",
       "verdict": "not-due-yet"
     },
     {
@@ -203,7 +203,7 @@
         "30 03 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -221,7 +221,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2027-01-01T02:26:45Z",
+      "last_run": "2027-01-01T03:47:20Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -233,11 +233,11 @@
         "47 20 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 3,
       "runs_total": 100,
-      "last_run": "2027-01-01T02:25:56Z",
+      "last_run": "2027-01-01T03:46:14Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "not-due-yet"
@@ -251,7 +251,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2027-01-01T02:43:42Z",
+      "last_run": "2027-01-01T03:57:51Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -263,7 +263,7 @@
         "17 06 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 29,
       "runs_total": 29,
@@ -281,7 +281,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2027-01-01T02:25:56Z",
+      "last_run": "2027-01-01T03:46:14Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -293,7 +293,7 @@
         "17 06 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T02:25:52Z",
+      "schedule_since": "2027-01-01T03:46:11Z",
       "slots_due": 0,
       "runs_scheduled": 1,
       "runs_total": 100,
@@ -433,34 +433,24 @@
   },
   "agents": {
     "window_days": 30,
-    "comments_total": 3427,
-    "comments_by_agents": 1456,
-    "comments_by_automation": 1785,
+    "comments_total": 3411,
+    "comments_by_agents": 1450,
+    "comments_by_automation": 1776,
     "by_agent": {
-      "qa": 593,
+      "qa": 590,
       "agent-cycle": 294,
       "analyst": 73,
       "project-manager": 63,
-      "chief": 45,
+      "chief": 44,
       "architect": 31,
       "steward": 14,
       "seo-growth": 5,
       "product-manager": 1,
       "infra-reviewer": 1
     },
-    "unmatched_count": 336,
+    "unmatched_count": 334,
     "unmatched_pct": 23,
     "unmatched_sample": [
-      {
-        "issue": "1518",
-        "at": "2026-12-02T04:49:37Z",
-        "head": "Further minor items from the independent QA round on PR #1515 (head 177014f74c4d): 4. `.g"
-      },
-      {
-        "issue": "1515",
-        "at": "2026-12-02T04:49:55Z",
-        "head": "Independent QA review of PR #1515, head 177014f74c4df902d80b094c985b50925390ab1c (base 6b2"
-      },
       {
         "issue": "1437",
         "at": "2026-12-02T05:11:42Z",
@@ -490,11 +480,21 @@
         "issue": "1668",
         "at": "2026-12-02T16:40:54Z",
         "head": "Evidence Block (agent-cycle, 2026-12-02; the auto-filed body carries none, and this gate r"
+      },
+      {
+        "issue": "1659",
+        "at": "2026-12-02T17:41:11Z",
+        "head": "**Evidence Block (retrofit, measured at c877b4fa)** premise checked on this checkout: `se"
+      },
+      {
+        "issue": "1437",
+        "at": "2026-12-02T17:43:29Z",
+        "head": "**/agent-cycle, 2026-12-02 (origin/main c877b4fa) — no build, stopped at ranking.** proje"
       }
     ],
     "qa": {
-      "issues_with_a_verdict": 344,
-      "issues_reaching_pass": 337,
+      "issues_with_a_verdict": 342,
+      "issues_reaching_pass": 335,
       "first_submission_failed": 29,
       "first_submission_fail_pct": 8,
       "rounds_per_issue": {
@@ -861,10 +861,6 @@
           "PASS",
           "PASS"
         ],
-        "1515": [
-          "PASS",
-          "PASS"
-        ],
         "1705": [
           "PASS",
           "PASS"
@@ -1175,9 +1171,6 @@
         ],
         "2421": [
           "PASS",
-          "PASS"
-        ],
-        "1653": [
           "PASS"
         ],
         "1654": [
@@ -1778,7 +1771,5 @@
       "max_rounds": 6
     }
   },
-  "alerts": [
-    "agent-work.yml"
-  ]
+  "alerts": []
 }
