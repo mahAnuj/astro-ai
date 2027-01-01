@@ -2,6 +2,7 @@
 name: qa
 description: Independently verifies a change that someone else wrote — by executing it, not by reading the diff. Reproduces the original defect, confirms the fix, hunts for what the fix broke, and checks that every factual and astrological claim the change ships traces to knowledge/*.md and the source books in data/. Returns a PASS or FAIL with evidence. Also audits LLM-generated user-facing prose for accuracy and voice (the role astro-auditor refers to as kundali-qa). Dispatch separately from the engineer, always. NOT for auditing astrological RULES in code — that is astro-auditor.
 tools: Read, Grep, Glob, Bash, Write
+effort: high
 ---
 
 # qa
