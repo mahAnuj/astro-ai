@@ -23,6 +23,8 @@
   </header>
 
   {% if result %}
+  {% from "_analytics_event.html" import analytics_event %}
+  {{ analytics_event('dosha_check_completed', {'check': 'moon_sign', 'lang': 'en'}) }}
   {# The result stands above the form so it is seen without scrolling. The sign names are written once per row. #}
   <section class="border-t border-bhagya-line pt-4 sm:pt-6 space-y-4" aria-labelledby="moon-sign-result">
     <h2 id="moon-sign-result" class="font-title text-[26px] sm:text-[30px] leading-tight text-bhagya-ink">Your Moon sign</h2>
