@@ -1,5 +1,7 @@
 # 2027-01-01 — The rashifal hub remembers the sign a browser last read (#2430)
 
+**Date:** 2027-01-01
+
 **Status:** accepted.
 
 ## Decision
