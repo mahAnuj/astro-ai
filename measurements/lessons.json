@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T02:29:43Z",
+ "generated_at": "2026-12-31T21:15:46Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -300,6 +300,28 @@
     "url": "https://github.com/mahAnuj/astro-ai/pull/2378#issuecomment-8204733247",
     "summary": "QA: FAIL \u2014 verified at `4b74a997e3d285f1a6eeb4121bae07b2a653b275` DEFECT: src/astro_ai/templates/dasha_deep_dive.html:52 still sets the main reading body at text-[15px] (the PR changed only its colour on that line), so the PR's claim 'nothing is under 16px, reading text 17 or 18' and docs/decisions/",
     "themes": []
+   },
+   {
+    "number": 2389,
+    "at": "2026-12-30T05:52:41Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2389#issuecomment-8211575342",
+    "summary": "QA: FAIL  SHA examined: 71188f368d4bcfa815c64c5d0135a864819792cd. Provenance: independent (dispatched cold; I had no hand in the code).  ## Blocking defect (1)  **The Hindi Matching page still says a shared Nadi can be cancelled.** The PR set out to remove that claim from the Matching page. It fixed",
+    "themes": [
+     "i18n",
+     "copy",
+     "regression"
+    ]
+   },
+   {
+    "number": 2398,
+    "at": "2026-12-30T10:31:25Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2398#issuecomment-8217993209",
+    "summary": "QA: FAIL at f88ac91784cd71998d1e8c94833d970fc2adcbda  Verdict: FAIL. Two defects; the product behaviour itself is correct. SHA examined: f88ac91784cd71998d1e8c94833d970fc2adcbda (`git rev-parse HEAD` confirmed). Provenance: independent. No issue is named by the branch, so there are no issue acceptan",
+    "themes": [
+     "i18n",
+     "performance",
+     "regression"
+    ]
    }
   ],
   "reverts": [],
@@ -333,34 +355,51 @@
     "run": 48153434043,
     "at": "2026-12-08T20:24:39Z",
     "sha": "0872bf3"
-   },
-   {
-    "run": 46356903707,
-    "at": "2026-11-30T05:01:48Z",
-    "sha": "eef63b5"
    }
   ],
   "ops_findings": [
    {
-    "kind": "outbox-noise",
+    "kind": "loop-broken",
+    "level": "red",
+    "title": "agent-work.yml is broken",
+    "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
+    "where": "/admin/ops"
+   },
+   {
+    "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "Loop comment noise rose: comments per PR 3.96 -> 7.63",
-    "detail": "1612 loop comments in the last 7d against 693 the window before; busiest threads #2048 (46), #2113 (27), #2108 (17). 72 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
+    "title": "agent-prioritise.yml, agent-research.yml, rashifal-generate.yml: last run failed",
+    "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
+    "where": "/admin/ops"
+   },
+   {
+    "kind": "claude-quota",
+    "level": "red",
+    "title": "Claude weekly quota 100% used",
+    "detail": "Every agent shares one Claude Max subscription. 5 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "where": "/admin/ops"
+   },
+   {
+    "kind": "loop-idle",
+    "level": "amber",
+    "title": "Build lane idle 79% of the last 7d",
+    "detail": "132.0h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
-  "regression": 15,
-  "i18n": 10,
+  "regression": 17,
+  "i18n": 12,
   "tests": 5,
   "grounding": 4,
+  "performance": 3,
   "tokens": 3,
-  "performance": 2,
   "security": 2,
-  "copy": 1
+  "copy": 2
  },
  "repeated_themes": [
+  "copy",
   "grounding",
   "i18n",
   "performance",
@@ -397,13 +436,6 @@
    "headline": "MET on the stated metric; the thesis is NOT met \u2014 130 events still carried the question in `page_location`",
    "at": "2026-12-10T04:39:30Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/528#issuecomment-7575236358"
-  },
-  {
-   "number": 553,
-   "verdict": "HIT",
-   "headline": "HIT on the number, weakly attributable",
-   "at": "2026-12-01T04:40:34Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/553#issuecomment-7300981431"
   },
   {
    "number": 570,
@@ -553,13 +585,6 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1208#issuecomment-7401815424"
   },
   {
-   "number": 1217,
-   "verdict": "MET",
-   "headline": "MET",
-   "at": "2026-12-01T10:08:45Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1217#issuecomment-7307739859"
-  },
-  {
    "number": 1226,
    "verdict": "OTHER",
    "headline": "cannot be scored as written",
@@ -665,25 +690,11 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1469#issuecomment-7935147350"
   },
   {
-   "number": 1506,
-   "verdict": "MET",
-   "headline": "MET, with a coverage caveat",
-   "at": "2026-12-01T04:41:03Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1506#issuecomment-7300990301"
-  },
-  {
    "number": 1534,
    "verdict": "PARTIAL",
    "headline": "PARTIAL",
    "at": "2026-12-22T03:01:51Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1534#issuecomment-7935147005"
-  },
-  {
-   "number": 1571,
-   "verdict": "PENDING",
-   "headline": "pending \u2014 scoreable from 2027-02-28",
-   "at": "2026-11-30T02:51:49Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1571#issuecomment-7267382167"
   },
   {
    "number": 1600,
@@ -869,11 +880,11 @@
   }
  ],
  "outcome_counts": {
-  "MET": 25,
-  "PENDING": 14,
+  "MET": 23,
+  "PENDING": 13,
   "MISS": 16,
-  "HIT": 2,
   "INCONCLUSIVE": 3,
+  "HIT": 1,
   "PARTIAL": 6,
   "OTHER": 4,
   "MET_QUALIFIED": 1
@@ -933,12 +944,12 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 19,
+  "comments": 18,
   "reasons": {
    "already delivered": 8,
    "other": 6,
-   "needs a workflow edit": 3,
-   "fails the evidence check": 2
+   "fails the evidence check": 2,
+   "needs a workflow edit": 2
   },
   "by_issue": [
    {

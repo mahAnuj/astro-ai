@@ -15,15 +15,16 @@ across 19 modules need no edit: the handler resolves Hindi through the same
 function it already called, and `request.url.path` stays `/hi/...` so the
 canonical is self-referential.
 
-WHY ONLY FOURTEEN PATHS.
+WHY ONLY EIGHTEEN PATHS.
 
 `hindi_pages.HINDI_PUBLISHED` holds the pages whose PRIMARY CONTENT is really
 Hindi — `/rashifal` and the 12 rashi pages, whose readings are generated in
-Hindi, and (#1926) the static `/rashifal/2027` page, which has its own
-Hindi template rather than a translated chrome around English prose. Measured on production, `/rashifal/aries?lang=hi` is 74.3% Devanagari
+Hindi, (#1926) the static `/rashifal/2027` page, which has its own
+Hindi template rather than a translated chrome around English prose, and (2026-12-30)
+home, `/kundli`, `/matching` and today's `/panchang`, put into Hindi whole. Measured on production, `/rashifal/aries?lang=hi` is 74.3% Devanagari
 at 0.240 text similarity to its English twin.
 
-Every other page is NOT in the set, and the measurement is why: with
+Every other page is NOT in the set, and the measurement (of 2026-09-20) is why: with
 `?lang=hi` the rest of the site is 83-98% textually identical to English,
 because only the chrome is translated. `/learn/` is 0.978 similar and 1.8%
 Devanagari — English prose under a Hindi navbar. Publishing ~200 such URLs
@@ -39,10 +40,14 @@ not in Hindi".
 """
 from __future__ import annotations
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from .. import hindi_pages
+from . import home as _home
+from . import kundli as _kundli
+from . import matching as _matching
+from . import panchang as _panchang
 from . import rashifal as _rashifal
 from ..session import has_lang, save_lang
 from .deps import _lang, _no_cdn_cache, templates
@@ -123,7 +128,42 @@ async def hindi_rashifal_single(request: Request, rashi: str) -> HTMLResponse:
     return _keep_hindi(request, await _rashifal.rashifal_single(request, rashi))
 
 
-# The page above lived at /hi/learn/rashifal-2027/ until 2026-12-26. Both forms of the old address
+# Home, Kundli, Matching and today's Panchang (owner, 2026-12-30: "Yes, start both steps").
+# Each awaits the English page's own handler, so a change there reaches both languages.
+# A plain `def`, like home.index and for its reason (#144): the handler blocks.
+@router.get("/hi", response_class=HTMLResponse)
+def hindi_home(request: Request, needs_chart: str | None = None) -> HTMLResponse:
+    _force_hindi(request)
+    return _keep_hindi(request, _home.index(request, needs_chart))
+
+
+@router.get("/hi/kundli", response_class=HTMLResponse)
+async def hindi_kundli(request: Request) -> HTMLResponse:
+    _force_hindi(request)
+    return _keep_hindi(request, await _kundli.kundli(request))
+
+
+@router.get("/hi/matching", response_class=HTMLResponse)
+async def hindi_matching(request: Request) -> HTMLResponse:
+    _force_hindi(request)
+    return _keep_hindi(request, await _matching.matching_form(request))
+
+
+# The form on that page posts to its own address, so a reader whose stored language is English still gets the
+# result of a Hindi form in Hindi. The English handler itself is registered, with its form fields as they are.
+router.add_api_route("/hi/matching", _matching.matching_result, methods=["POST"], response_class=HTMLResponse,
+                     dependencies=[Depends(_force_hindi)])
+
+
+# TODAY's page only. A dated Hindi address (/hi/panchang/2027-01-01) falls to the catch-all below, which sends it to
+# the English address: a Hindi twin of every date would be a second calendar for crawlers to walk (hindi_pages.py).
+@router.get("/hi/panchang", response_class=HTMLResponse)
+async def hindi_panchang(request: Request, city: str = "") -> HTMLResponse:
+    _force_hindi(request)
+    return _keep_hindi(request, await _panchang.panchang_page(request, city))
+
+
+# /hi/rashifal/2027 lived at /hi/learn/rashifal-2027/ until 2026-12-26. Both forms of the old address
 # are registered, because without them the catch-all below would send a Hindi reader to the ENGLISH
 # old address (it is not a published path any more) and from there to the English page.
 @router.get("/hi/learn/rashifal-2027")
@@ -220,11 +260,11 @@ class RedirectLangParamMiddleware:
     * GET only. `POST /lang` carries `lang` as a FORM field and
       `POST /admin/warm-rashifal` takes it as a query param it reads directly;
       redirecting either would drop the body or the admin's intent.
-    * Published paths only. `/matching?lang=hi` keeps working exactly as it
-      does today, because there is no `/hi/matching` to send it to — the
+    * Published paths only. `/muhurat?lang=hi` keeps working exactly as it
+      does today, because there is no `/hi/muhurat` to send it to — the
       allow-list is the single source of that truth.
     * Other query parameters are preserved. Dropping them would break
-      `/panchang?date=…&lang=hi`-shaped links, and a redirect that silently
+      `/panchang?city=…&lang=hi`-shaped links, and a redirect that silently
       loses state is worse than no redirect.
     """
 

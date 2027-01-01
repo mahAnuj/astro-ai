@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate: the 13 published Hindi URLs actually render Hindi — #124.
+"""Gate: the published Hindi URLs (hindi_pages.HINDI_PUBLISHED: 18 since 2026-12-30) actually render Hindi — #124.
 
 WHY NOTHING ELSE COVERS THIS
 
@@ -54,7 +54,7 @@ check; neither alone is.
 
 TOKEN COST — measure it before wiring this into anything automated.
 
-This gate requests all 13 URLs, and the 12 rashi pages GENERATE on a cache
+This gate requests every published URL, and the 12 rashi pages GENERATE on a cache
 miss. Measured with tiktoken o200k_base by QA round 10, driving all 13 cold:
 
     13,667 prompt chars mean  ->  3,330 input tokens per call
@@ -149,7 +149,10 @@ DEFAULT_BASE = "http://127.0.0.1:8000"
 # explainer regression is the PROSE SWEEP — verified, restoring it produces
 # 13 prose hits — not the floor. The floor is a coarse backstop for a page
 # losing most of its Hindi at once.
-FLOORS = {"hub": 0.20, "rashi": 0.60}
+# "tool" (2026-12-30): home, Kundli, Matching and today's Panchang, which hold no English word but names. "hub" was
+# measured when the hub's cards were still half English; the four pages are held to more.
+FLOORS = {"hub": 0.20, "rashi": 0.60, "tool": 0.80}
+TOOL_PAGES = ("/hi", "/hi/kundli", "/hi/matching", "/hi/panchang")
 
 # The floor for a 503 -- the degraded error card, whatever the page type (#433).
 #
@@ -414,7 +417,8 @@ def main() -> int:
                 f"{missing_nav} — a t() call site has been replaced with an "
                 f"English literal"
             )
-        kind = "rashi" if re.match(r"^/hi/rashifal/[a-z]+$", url) else "hub"
+        kind = ("rashi" if re.match(r"^/hi/rashifal/[a-z]+$", url) else
+                "tool" if url in TOOL_PAGES else "hub")
         if code == 200:
             floored += 1
             floor = FLOORS[kind]

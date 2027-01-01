@@ -1,42 +1,28 @@
 {
- "generated_at": "2026-12-30T02:22:25Z",
+ "generated_at": "2026-12-31T21:08:46Z",
  "target": 0.6,
  "week": "2026-W53",
- "today_date": "2026-12-30",
+ "today_date": "2027-01-01",
  "today": {
   "growth": 0,
-  "other": 3,
-  "exempt": 2,
-  "share": 0.0
+  "other": 0,
+  "exempt": 0,
+  "share": null
  },
  "this_week": {
   "growth": 7,
-  "other": 12,
+  "other": 15,
   "exempt": 2,
-  "share": 0.368
+  "share": 0.318
  },
  "this_month": {
-  "growth": 149,
-  "other": 182,
-  "exempt": 21,
-  "share": 0.45
+  "growth": 0,
+  "other": 0,
+  "exempt": 0,
+  "share": null
  },
  "must_pick_growth": true,
  "days": [
-  {
-   "date": "2026-12-17",
-   "growth": 3,
-   "other": 0,
-   "exempt": 0,
-   "share": 1.0
-  },
-  {
-   "date": "2026-12-18",
-   "growth": 4,
-   "other": 9,
-   "exempt": 0,
-   "share": 0.308
-  },
   {
    "date": "2026-12-19",
    "growth": 12,
@@ -117,12 +103,61 @@
   {
    "date": "2026-12-30",
    "growth": 0,
-   "other": 3,
+   "other": 6,
    "exempt": 2,
    "share": 0.0
+  },
+  {
+   "date": "2026-12-31",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
+  },
+  {
+   "date": "2027-01-01",
+   "growth": 0,
+   "other": 0,
+   "exempt": 0,
+   "share": null
   }
  ],
  "cycles": [
+  {
+   "run": 52730617437,
+   "started": "2026-12-30T10:26:22Z",
+   "issue": 2392,
+   "title": "QA follow-up: minor items from PR #2389",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2403,
+   "agents": null
+  },
+  {
+   "run": 52672828230,
+   "started": "2026-12-30T03:40:20Z",
+   "issue": 2380,
+   "title": "QA follow-up: minor items from PR #2379",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2388,
+   "agents": {}
+  },
+  {
+   "run": 52669720207,
+   "started": "2026-12-30T03:17:32Z",
+   "issue": 2380,
+   "title": "QA follow-up: minor items from PR #2379",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2388,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 52643007273,
    "started": "2026-12-30T00:08:34Z",
@@ -525,45 +560,6 @@
     "project-manager": 1,
     "qa": 2
    }
-  },
-  {
-   "run": 51932787910,
-   "started": "2026-12-26T10:10:35Z",
-   "issue": 2153,
-   "title": "QA follow-up: minor items from PR #2149",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2260,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 2
-   }
-  },
-  {
-   "run": 51930880147,
-   "started": "2026-12-26T09:52:59Z",
-   "issue": 2255,
-   "title": "QA follow-up: minor items from PR #2254",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2259,
-   "agents": {
-    "architect": 1,
-    "project-manager": 1,
-    "qa": 2
-   }
-  },
-  {
-   "run": 51928879538,
-   "started": "2026-12-26T09:34:06Z",
-   "issue": 2233,
-   "title": "QA follow-up: minor items from PR #2232",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2256,
-   "agents": null
   }
  ],
  "goals": {
@@ -706,64 +702,8 @@
     ]
    },
    "monthly": {
-    "period": "2026-12",
-    "current": {
-     "month": "2026-12",
-     "goals": [
-      {
-       "id": "m1",
-       "goal": "Grow search clicks",
-       "metric": "GSC clicks, 28 days",
-       "metric_key": "gsc_clicks_28d",
-       "baseline": 512,
-       "target": 600,
-       "issues": [
-        1635,
-        1600
-       ]
-      },
-      {
-       "id": "m2",
-       "goal": "Grow impressions",
-       "metric": "GSC impressions, 28 days",
-       "metric_key": "gsc_impressions_28d",
-       "baseline": 36454,
-       "target": 42000,
-       "issues": [
-        1636,
-        1714,
-        1065
-       ]
-      },
-      {
-       "id": "m3",
-       "goal": "Grow new visitors",
-       "metric": "GA4 new users, 28 days",
-       "metric_key": "ga4_new_users_28d",
-       "baseline": 808,
-       "target": 1000,
-       "issues": [
-        1638,
-        1107
-       ]
-      },
-      {
-       "id": "m4",
-       "goal": "Move one more top query into the top 5",
-       "metric": "queries at position <=5 of the top 10",
-       "metric_key": "objective_top5",
-       "baseline": 1,
-       "target": 2,
-       "issues": [
-        1076,
-        1107
-       ]
-      }
-     ],
-     "direction": "December serves the quarter's q2 and q3 goals: clicks to 600 and new users to 1,000. The pages are already at position 4-7 (gochar-2026, 7th-lord, planets-in-7th), so CTR and indexing fixes come before new pages. Growth share this month is 0.209 over 43 cycles; each week should reach 0.40 or the month cannot recover. No goal requires an astrological claim.",
-     "at": "2026-12-06T22:27:37Z",
-     "by": "github-actions[bot]"
-    },
+    "period": "2027-01",
+    "current": null,
     "previous_score": null,
     "history": [
      {
@@ -781,49 +721,8 @@
     ]
    },
    "quarterly": {
-    "period": "2026-Q4",
-    "current": {
-     "quarter": "2026-Q4",
-     "goals": [
-      {
-       "id": "q1",
-       "goal": "Move the ten highest-impression queries into the top 5",
-       "metric": "queries at position <= 5",
-       "metric_key": "objective_top5",
-       "baseline": 1,
-       "target": 4,
-       "issues": [
-        1076,
-        1107,
-        1074
-       ]
-      },
-      {
-       "id": "q2",
-       "goal": "Grow search clicks",
-       "metric": "GSC clicks, 28 days",
-       "metric_key": "gsc_clicks_28d",
-       "baseline": 383,
-       "target": 600,
-       "issues": [
-        1071,
-        1072
-       ]
-      },
-      {
-       "id": "q3",
-       "goal": "Grow new visitors",
-       "metric": "GA4 new users, 28 days",
-       "metric_key": "ga4_new_users_28d",
-       "baseline": 640,
-       "target": 1000,
-       "issues": []
-      }
-     ],
-     "direction": "Rank band pages before machinery. Premium report (#1108) waits on traffic and is an owner product decision.",
-     "at": "2026-11-19T07:40:24Z",
-     "by": "github-actions[bot]"
-    },
+    "period": "2027-Q1",
+    "current": null,
     "previous_score": null,
     "history": [
      {
@@ -926,20 +825,18 @@
   }
  },
  "metrics": {
-  "gsc_clicks_28d": 768,
-  "gsc_impressions_28d": 62279,
-  "ga4_users_28d": 1353,
-  "ga4_new_users_28d": 1287,
-  "ga4_sessions_28d": 1504,
-  "ga4_engaged_sessions_28d": 540,
-  "ga4_organic_sessions_28d": 871,
-  "kundlis_28d": 66,
+  "gsc_clicks_28d": 813,
+  "gsc_impressions_28d": 68317,
+  "ga4_users_28d": 1402,
+  "ga4_new_users_28d": 1331,
+  "ga4_sessions_28d": 1565,
+  "ga4_engaged_sessions_28d": 572,
+  "ga4_organic_sessions_28d": 910,
+  "kundlis_28d": 73,
   "email_signups_28d": 1,
-  "returning_share_28d": 11.4,
+  "returning_share_28d": 11.5,
   "objective_top5": 0,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.368,
-  "growth_share_month": 0.45
+  "growth_share_week": 0.318
  },
  "supply": {
   "ready": [],
@@ -949,15 +846,15 @@
  "meters": {
   "daily": {
    "label": "Today: growth share of build cycles",
-   "period": "2026-12-30",
-   "progress": 0.0,
-   "detail": "0 of 3 cycles on growth, target 60%, 2 exempt",
+   "period": "2027-01-01",
+   "progress": null,
+   "detail": "0 of 0 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W53",
-   "progress": 0.0,
+   "progress": 0.449,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -968,7 +865,7 @@
      "baseline": 0.412,
      "target": 0.5,
      "issues": [],
-     "current": 0.368,
+     "current": 0.318,
      "progress": 0.0,
      "basis": "growth_share_week"
     },
@@ -983,8 +880,8 @@
       267,
       1636
      ],
-     "current": 768,
-     "progress": 0.0,
+     "current": 813,
+     "progress": 1.0,
      "basis": "gsc_clicks_28d"
     },
     {
@@ -998,8 +895,8 @@
       124,
       1636
      ],
-     "current": 871,
-     "progress": 0.0,
+     "current": 910,
+     "progress": 0.796,
      "basis": "ga4_organic_sessions_28d"
     },
     {
@@ -1018,123 +915,17 @@
   },
   "monthly": {
    "label": "Monthly goals",
-   "period": "2026-12",
-   "progress": 0.75,
-   "detail": "4 goals, 4 measurable",
-   "goals": [
-    {
-     "id": "m1",
-     "goal": "Grow search clicks",
-     "metric": "GSC clicks, 28 days",
-     "metric_key": "gsc_clicks_28d",
-     "baseline": 512,
-     "target": 600,
-     "issues": [
-      1635,
-      1600
-     ],
-     "current": 768,
-     "progress": 1.0,
-     "basis": "gsc_clicks_28d"
-    },
-    {
-     "id": "m2",
-     "goal": "Grow impressions",
-     "metric": "GSC impressions, 28 days",
-     "metric_key": "gsc_impressions_28d",
-     "baseline": 36454,
-     "target": 42000,
-     "issues": [
-      1636,
-      1714,
-      1065
-     ],
-     "current": 62279,
-     "progress": 1.0,
-     "basis": "gsc_impressions_28d"
-    },
-    {
-     "id": "m3",
-     "goal": "Grow new visitors",
-     "metric": "GA4 new users, 28 days",
-     "metric_key": "ga4_new_users_28d",
-     "baseline": 808,
-     "target": 1000,
-     "issues": [
-      1638,
-      1107
-     ],
-     "current": 1287,
-     "progress": 1.0,
-     "basis": "ga4_new_users_28d"
-    },
-    {
-     "id": "m4",
-     "goal": "Move one more top query into the top 5",
-     "metric": "queries at position <=5 of the top 10",
-     "metric_key": "objective_top5",
-     "baseline": 1,
-     "target": 2,
-     "issues": [
-      1076,
-      1107
-     ],
-     "current": 0,
-     "progress": 0.0,
-     "basis": "objective_top5"
-    }
-   ]
+   "period": "2027-01",
+   "progress": null,
+   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
+   "goals": []
   },
   "quarterly": {
    "label": "Quarterly goals",
-   "period": "2026-Q4",
-   "progress": 0.667,
-   "detail": "3 goals, 3 measurable",
-   "goals": [
-    {
-     "id": "q1",
-     "goal": "Move the ten highest-impression queries into the top 5",
-     "metric": "queries at position <= 5",
-     "metric_key": "objective_top5",
-     "baseline": 1,
-     "target": 4,
-     "issues": [
-      1076,
-      1107,
-      1074
-     ],
-     "current": 0,
-     "progress": 0.0,
-     "basis": "objective_top5"
-    },
-    {
-     "id": "q2",
-     "goal": "Grow search clicks",
-     "metric": "GSC clicks, 28 days",
-     "metric_key": "gsc_clicks_28d",
-     "baseline": 383,
-     "target": 600,
-     "issues": [
-      1071,
-      1072
-     ],
-     "current": 768,
-     "progress": 1.0,
-     "basis": "gsc_clicks_28d"
-    },
-    {
-     "id": "q3",
-     "goal": "Grow new visitors",
-     "metric": "GA4 new users, 28 days",
-     "metric_key": "ga4_new_users_28d",
-     "baseline": 640,
-     "target": 1000,
-     "issues": [],
-     "current": 1287,
-     "progress": 1.0,
-     "basis": "ga4_new_users_28d"
-    }
-   ]
+   "period": "2027-Q1",
+   "progress": null,
+   "detail": "no goals set for this period yet (chief sets them in its Sunday review)",
+   "goals": []
   },
   "overall": {
    "label": "Objective: top-10 queries ranking top 5",
@@ -1144,53 +935,53 @@
    "queries": [
     {
      "query": "rashifal",
-     "impressions": 3074,
-     "position": 19.9
+     "impressions": 4546,
+     "position": 16.9
     },
     {
      "query": "aaj ka rashifal",
-     "impressions": 1763,
-     "position": 26.3
+     "impressions": 2106,
+     "position": 24.9
     },
     {
      "query": "rashifal today",
-     "impressions": 706,
-     "position": 17.4
+     "impressions": 875,
+     "position": 16.4
     },
     {
      "query": "today rashifal",
-     "impressions": 623,
-     "position": 21.4
+     "impressions": 793,
+     "position": 19.2
     },
     {
      "query": "\u0906\u091c \u0915\u093e \u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 436,
-     "position": 23.3
+     "impressions": 487,
+     "position": 22.3
     },
     {
      "query": "today rashi bhavishya",
-     "impressions": 266,
-     "position": 11.7
-    },
-    {
-     "query": "jupiter in 10th house",
-     "impressions": 219,
-     "position": 8.1
+     "impressions": 402,
+     "position": 10.8
     },
     {
      "query": "\u0930\u093e\u0936\u093f\u092b\u0932",
-     "impressions": 210,
-     "position": 22.9
+     "impressions": 260,
+     "position": 20.6
     },
     {
      "query": "today's rashi bhavishya",
-     "impressions": 193,
+     "impressions": 251,
      "position": 10.0
     },
     {
      "query": "rahu mahadasha ketu antardasha",
-     "impressions": 189,
-     "position": 6.9
+     "impressions": 200,
+     "position": 6.6
+    },
+    {
+     "query": "jupiter in 10th house",
+     "impressions": 198,
+     "position": 8.2
     }
    ],
    "goals": []
@@ -1218,8 +1009,8 @@
    "count": 0,
    "of": 10,
    "window": [
-    "2026-11-29",
-    "2026-12-26"
+    "2026-11-30",
+    "2026-12-27"
    ],
    "key_now": 0,
    "key_target": 1,
@@ -1231,17 +1022,17 @@
    "stage": "kundli",
    "what": "kundlis made, per 100 engaged sessions",
    "metric_key": "kundlis_28d",
-   "value": 12.2,
+   "value": 12.8,
    "previous": null,
-   "target": 17.2,
-   "count": 66,
-   "of": 540,
+   "target": 17.7,
+   "count": 73,
+   "of": 572,
    "window": [
-    "2026-11-29",
-    "2026-12-26"
+    "2026-11-30",
+    "2026-12-27"
    ],
-   "key_now": 66,
-   "key_target": 93,
+   "key_now": 73,
+   "key_target": 102,
    "owner": null,
    "why_unowned": "never answered",
    "unowned_since": "2026-12-29"
@@ -1252,15 +1043,15 @@
    "metric_key": "email_signups_28d",
    "value": 0.2,
    "previous": null,
-   "target": 1.3,
+   "target": 1.2,
    "count": 1,
-   "of": 540,
+   "of": 572,
    "window": [
-    "2026-11-29",
-    "2026-12-26"
+    "2026-11-30",
+    "2026-12-27"
    ],
    "key_now": 1,
-   "key_target": 8,
+   "key_target": 7,
    "owner": null,
    "why_unowned": "never answered",
    "unowned_since": "2026-12-29"
@@ -1269,16 +1060,16 @@
    "stage": "return",
    "what": "readers of a day who had been here before, % (automated visits left out)",
    "metric_key": "returning_share_28d",
-   "value": 11.4,
-   "previous": 11.8,
+   "value": 11.5,
+   "previous": 11.6,
    "target": 14.8,
-   "count": 125,
-   "of": 1097,
+   "count": 133,
+   "of": 1155,
    "window": [
-    "2026-11-29",
-    "2026-12-26"
+    "2026-11-30",
+    "2026-12-27"
    ],
-   "key_now": 11.4,
+   "key_now": 11.5,
    "key_target": 14.8,
    "owner": null,
    "why_unowned": "never answered",

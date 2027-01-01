@@ -73,3 +73,11 @@ def test_the_browser_check_can_fail_and_looks_as_every_kind_of_visitor():
     assert len(gate.judge([{**column, "empty": gate.LIMIT + 1}])) == 1
     assert {n for _, n, path in gate.VIEWS if path == "/"} == {0, 1, 3, 9, 10} and gate.LIMIT <= 280
     assert {n for _, n, _ in gate.AFTER_CAMPAIGN} >= {0, 1}
+
+
+def test_the_browser_check_measures_a_page_that_stands_still():
+    """A kundli's tiles start at opacity 0; measured in that first moment, their column read as empty (#2396)."""
+    source = (ROOT / "scripts/verify_empty_columns.py").read_text()
+    assert source.index("page.evaluate(STAND_STILL)") < source.index("page.evaluate(MEASURE)")
+    script = _gate().STAND_STILL
+    assert "document.getAnimations()" in script and "a.finish()" in script and "Number.isFinite" in script

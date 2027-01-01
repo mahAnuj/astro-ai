@@ -214,7 +214,7 @@ def _menu(html: str) -> list[tuple[str, str]]:
 @pytest.mark.parametrize("page,daily,entries", [
     ("/panchang", "/rashifal", [("/rashifal", "Daily Rashifal"), (EN, "Rashifal 2027"), ("/panchang", "Panchang Today")]),
     (EN, "/rashifal", [("/rashifal", "Daily Rashifal"), (EN, "Rashifal 2027"), ("/panchang", "Panchang Today")]),
-    (HI, "/hi/rashifal", [("/hi/rashifal", "आज का राशिफल"), (HI, "राशिफल 2027"), ("/panchang", "आज का पंचांग")]),
+    (HI, "/hi/rashifal", [("/hi/rashifal", "आज का राशिफल"), (HI, "राशिफल 2027"), ("/hi/panchang", "आज का पंचांग")]),
 ])
 def test_rashifal_in_the_header_opens_to_daily_and_the_year(client, monkeypatch, page, daily, entries):
     _pin_deps(monkeypatch, 2026, 12, 26)
@@ -244,7 +244,7 @@ def test_the_menu_panel_holds_every_page_the_header_links(client, monkeypatch):
     _pin_deps(monkeypatch, 2026, 12, 26)
     for page in ("/panchang", HI):
         row, menu = _nav(_get(client, page)).split('id="nav-menu"', 1)
-        links = lambda part: set(re.findall(r'<a href="([^"]*)"', part)) - {"/"}  # noqa: E731
+        links = lambda part: set(re.findall(r'<a href="([^"]*)"', part)) - {"/", "/hi"}  # noqa: E731
         assert links(row) <= links(menu), links(row) - links(menu)
         for tool in ("/festivals", "/muhurat", "/manglik-check", "/sade-sati-check", "/kaal-sarp-check", "/dasha", "/numerology"):
             assert tool in links(menu), tool
@@ -436,17 +436,17 @@ def _campaign(html: str) -> str | None:
     return m.group(0) if m else None
 
 
-def _home_on(client, monkeypatch, day: date, query: str = "") -> str:
+def _home_on(client, monkeypatch, day: date, home_path: str = "/") -> str:
     from astro_ai.routes import home
 
     monkeypatch.setattr(home, "reading_today", lambda: day)
-    return _get(client, "/" + query)
+    return _get(client, home_path)
 
 
-@pytest.mark.parametrize("query,page,heading", [
-    ("", EN, "Your 2027 Rashifal is here"), ("?lang=hi", HI, "आपका राशिफल 2027 आ गया है")])
-def test_the_campaign_opens_each_sign_on_its_own_story(client, monkeypatch, query, page, heading):
-    html = _home_on(client, monkeypatch, date(2026, 12, 26), query)
+@pytest.mark.parametrize("home_path,page,heading", [
+    ("/", EN, "Your 2027 Rashifal is here"), ("/hi", HI, "आपका राशिफल 2027 आ गया है")])
+def test_the_campaign_opens_each_sign_on_its_own_story(client, monkeypatch, home_path, page, heading):
+    html = _home_on(client, monkeypatch, date(2026, 12, 26), home_path)
     box = _campaign(html)
     assert box and heading in box
     links = re.findall(r'<a href="([^"]*)"', box)
@@ -457,10 +457,10 @@ def test_the_campaign_opens_each_sign_on_its_own_story(client, monkeypatch, quer
         assert target.count(f'id="{link.split("#")[1]}"') == 1, link
 
 
-@pytest.mark.parametrize("query,page,words", [
-    ("", EN, "Your 2027 Rashifal is here"), ("?lang=hi", HI, "आपका राशिफल 2027 आ गया है")])
-def test_a_laptop_gets_one_line_at_the_top_that_moves_nothing(client, monkeypatch, query, page, words):
-    html = _home_on(client, monkeypatch, date(2027, 1, 31), query)
+@pytest.mark.parametrize("home_path,page,words", [
+    ("/", EN, "Your 2027 Rashifal is here"), ("/hi", HI, "आपका राशिफल 2027 आ गया है")])
+def test_a_laptop_gets_one_line_at_the_top_that_moves_nothing(client, monkeypatch, home_path, page, words):
+    html = _home_on(client, monkeypatch, date(2027, 1, 31), home_path)
     line = re.search(r'<p class="campaign-line .*?</p>', html, re.S).group(0)
     assert words in line and re.findall(r'<a href="([^"]*)" data-cta="rashifal-2027"', line) == [page]
     # it lies over the hero's empty top padding (64px from 1024px): out of the flow, so the form does not move
@@ -470,7 +470,7 @@ def test_a_laptop_gets_one_line_at_the_top_that_moves_nothing(client, monkeypatc
     assert re.search(r'<section class="relative [^"]*overflow-hidden', hero) and "<form" not in hero
     grid = re.search(r'<div class="([^"]*lg:grid-cols-\[minmax\(0,1fr\)_410px\][^"]*)"', html[html.index(line):]).group(1)
     assert "lg:pt-16" in grid.split(), "the padding the line lies in: 64px, and the line is about 41px tall"
-    assert "campaign-line" not in _home_on(client, monkeypatch, date(2027, 2, 1), query), "it ends with the campaign"
+    assert "campaign-line" not in _home_on(client, monkeypatch, date(2027, 2, 1), home_path), "it ends with the campaign"
 
 
 def test_the_campaign_sits_under_the_form_and_loads_nothing(client, monkeypatch):

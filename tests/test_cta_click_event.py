@@ -159,6 +159,8 @@ def test_tool_link_from_a_learn_page_sends_one_cta_click(tmp_path):
     "/muhurat/griha-pravesh", "/dasha/deep-dive",
     # #518 slice 5: karva-chauth-2026 routes to the Panchang, so it is a tool link now.
     "/panchang",
+    # A tool with a Hindi address of its own is the same tool; to_path keeps the address.
+    "/hi", "/hi/kundli", "/hi/matching", "/hi/panchang",
 ])
 def test_every_tool_the_articles_link_to_counts(tmp_path, href):
     out = _run(tmp_path, clicks=[{"href": href, "ancestors": ["article"]}])
@@ -177,6 +179,7 @@ def test_a_click_on_a_child_of_the_link_counts(tmp_path):
     # pins that the root is matched on a path boundary, like "/kundlifoo" does for /kundli.
     "/panchangfoo",
     "/kundlifoo", "/askew", "/numerology-fake/x",
+    "/hi/rashifal", "/hi/kundlifoo", "/hindi", "/hi/learn/sade-sati/",
 ])
 def test_navigation_and_lookalike_paths_send_nothing(tmp_path, href):
     out = _run(tmp_path, clicks=[{"href": href, "ancestors": ["article"]}])
@@ -194,7 +197,7 @@ def test_an_external_origin_link_sends_nothing(tmp_path):
     assert _events(out) == []
 
 
-@pytest.mark.parametrize("pathname", ["/", "/kundli", "/panchang", "/rashifalx/aries", "/learnx/y/", "/hi/learn/x/"])
+@pytest.mark.parametrize("pathname", ["/kundlix", "/kundli/card", "/about", "/panchang", "/rashifalx/aries", "/learnx/y/", "/hi/learn/x/"])
 def test_a_click_outside_learn_sends_nothing(tmp_path, pathname):
     out = _run(tmp_path, pathname=pathname, clicks=[{"href": "/kundli", "ancestors": ["article"]}])
     assert _events(out) == []
@@ -255,8 +258,9 @@ def test_nothing_private_leaves_a_rashifal_page(tmp_path):
     assert all(leak not in json.dumps(ev) for leak in ("Ab12Cd", "Ujjain", "secret", "private", "now"))
 
 
-@pytest.mark.parametrize("pathname", ["/rashifal", "/hi/rashifal"])
-def test_on_the_real_daily_page_only_its_own_links_fire(client, tmp_path, pathname):
+@pytest.mark.parametrize("pathname,own", [
+    ("/rashifal", {"/kundli", "/"}), ("/hi/rashifal", {"/hi/kundli", "/hi"})])
+def test_on_the_real_daily_page_only_its_own_links_fire(client, tmp_path, pathname, own):
     p = _Anchors()
     p.feed(client.get(pathname).text)
     internal = [a for a in p.anchors if a["href"].startswith("/")]
@@ -268,21 +272,42 @@ def test_on_the_real_daily_page_only_its_own_links_fire(client, tmp_path, pathna
     assert len(chrome) >= 10, "the menu and footer links vanished: is this the real page?"
     assert not [a for a in fired if {"nav", "footer"} & set(a["ancestors"])]
     # The year's reading, the Kundli line under the cards, and "Don't know your sign?" in the title block.
-    assert {"/kundli", "/"} <= {a["href"] for a in fired}
+    assert own <= {a["href"] for a in fired}
     assert any(a["href"].endswith("/rashifal/2027") for a in fired), [a["href"] for a in fired]
 
 
 def test_a_link_marked_data_cta_counts_from_the_home_page_with_paths_only(tmp_path):
-    """The home page's Rashifal 2027 campaign: marked links count from any page, the unmarked ones beside them do not."""
-    out = _run(tmp_path, pathname="/", clicks=[
+    """The Rashifal 2027 campaign: a marked link counts from any page. On a page that counts no other link (/about), the
+    unmarked one beside it does not; on the home page, since 2026-12-30, both do."""
+    clicks = [
         {"href": "/rashifal/2027#leo", "ancestors": ["section"], "attrs": {"data-cta": "rashifal-2027"}},
-        {"href": "/rashifal/2027", "ancestors": ["section"]},
+        {"href": "/rashifal/2027/planets", "ancestors": ["section"]},
         {"href": "https://evil.example/x", "ancestors": ["section"], "attrs": {"data-cta": "rashifal-2027"}},
         {"href": "/rashifal/2027", "ancestors": ["footer"], "attrs": {"data-cta": "rashifal-2027"}},
-    ])
-    ev = _events(out)
-    assert [(e[2], e[3]["from_path"], e[3]["to_path"]) for e in ev] == [("cta_click", "/", "/rashifal/2027")]
-    assert "leo" not in json.dumps(ev), "the reader's own sign never leaves the page"
+    ]
+    for page, want in (("/", ["/rashifal/2027", "/rashifal/2027/planets"]), ("/about", ["/rashifal/2027"])):
+        ev = _events(_run(tmp_path, pathname=page, clicks=clicks))
+        assert [(e[2], e[3]["from_path"], e[3]["to_path"]) for e in ev] == [("cta_click", page, to) for to in want]
+        assert "leo" not in json.dumps(ev), "the reader's own sign never leaves the page"
+
+
+@pytest.mark.parametrize("pathname", ["/", "/kundli", "/hi", "/hi/kundli"])
+def test_home_and_a_finished_kundli_count_a_link_to_any_other_page_of_ours(tmp_path, pathname):
+    """2026-12-30: the new home page marked only its coins and the campaign, so every other link on it looked unused."""
+    to = ["/ask", "/matching", "/learn/sade-sati/", "/rashifal", "/today", "/panchang"]
+    out = _run(tmp_path, pathname=pathname, clicks=[{"href": h, "ancestors": ["main", "section"]} for h in to] + [
+        {"href": pathname + "#reading", "ancestors": ["main"]}, {"href": "/ask", "ancestors": ["main", "nav"]},
+        {"href": "/ask", "ancestors": ["nav"]}, {"href": "/r/Ab12Cd", "ancestors": ["main"]}])
+    assert [(e[2], e[3]["from_path"], e[3]["to_path"]) for e in _events(out)] == [("cta_click", pathname, h) for h in to]
+
+
+def test_the_snapshot_link_on_a_kundli_is_a_share_and_not_a_move(tmp_path):
+    """It opens /kundli/card, a picture of ours at our own address, and `share` already counts it (this file's stub page has
+    no `[data-share-method]` lookup, so that half is tests/test_analytics_share_login_lang.py's)."""
+    out = _run(tmp_path, pathname="/kundli", clicks=[
+        {"href": "/kundli/card", "ancestors": ["main", "header"],
+         "attrs": {"data-share-method": "snapshot", "data-share-content": "kundli"}}])
+    assert _events(out) == []
 
 
 def test_query_string_and_hash_never_reach_ga4(tmp_path):

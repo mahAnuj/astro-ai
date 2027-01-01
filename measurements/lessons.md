@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-30T02:29:43Z)
+# Lessons — last 30 days (generated 2026-12-31T21:15:46Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,37 +10,40 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
+- **copy** — 2 QA FAIL(s): #2111, #2389
 - **grounding** — 4 QA FAIL(s): #2023, #2103, #2124, #2136
-- **i18n** — 10 QA FAIL(s): #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148, #2363
-- **performance** — 2 QA FAIL(s): #2023, #2109
-- **regression** — 15 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161, #2354, #2363
+- **i18n** — 12 QA FAIL(s): #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148, #2363, #2389, #2398
+- **performance** — 3 QA FAIL(s): #2023, #2109, #2398
+- **regression** — 17 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161, #2354, #2363, #2389, #2398
 - **security** — 2 QA FAIL(s): #2113, #2114
 - **tests** — 5 QA FAIL(s): #1836, #1838, #1977, #1979, #2201
 - **tokens** — 3 QA FAIL(s): #2103, #2108, #2206
 
 ## Why cycles stood down (last 7 days): act on these
 
-19 stand-down comments; reasons: already delivered 8, other 6, needs a workflow edit 3, fails the evidence check 2
+18 stand-down comments; reasons: already delivered 8, other 6, fails the evidence check 2, needs a workflow edit 2
 - #2173: 3 cycles stood down on it (other) — chief rules on it
 
 Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
 
 ## Our errors
 
-- QA FAIL verdicts: 33
+- QA FAIL verdicts: 35
 - reverted commits on main: 0
-- failed verify-production runs: 7
-- ops findings now: 1
-  - [amber] outbox-noise: Loop comment noise rose: comments per PR 3.96 -> 7.63
+- failed verify-production runs: 6
+- ops findings now: 4
+  - [red] loop-broken: agent-work.yml is broken
+  - [amber] loop-last-run-failed: agent-prioritise.yml, agent-research.yml, rashifal-generate.yml: last run failed
+  - [red] claude-quota: Claude weekly quota 100% used
+  - [amber] loop-idle: Build lane idle 79% of the last 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 2, INCONCLUSIVE 3, MET 25, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 14
+counts: HIT 1, INCONCLUSIVE 3, MET 23, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 13
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
 - #528: MET_QUALIFIED — MET on the stated metric; the thesis is NOT met — 130 events still carried the question in `page_location`
-- #553: HIT — HIT on the number, weakly attributable
 - #570: HIT — HIT on the presence test; the "received a click" denominator is unmeasured
 - #685: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — and not a pass
 - #735: MET — MET — the tag no longer boots on admin pages
@@ -62,7 +65,6 @@ counts: HIT 2, INCONCLUSIVE 3, MET 25, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIA
 - #1093: MISS — MISS by 1 event — and the one event is not the `/unsubscribe` path
 - #1175: OTHER — NO MEASURABLE EFFECT on the readable proxy; structural half already closed on production evidence
 - #1208: MET — MET
-- #1217: MET — MET
 - #1226: OTHER — cannot be scored as written
 - #1229: PARTIAL — PARTIAL
 - #1322: MISS — MISS on the stated bounce bar; cause not separable
@@ -78,9 +80,7 @@ counts: HIT 2, INCONCLUSIVE 3, MET 25, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIA
 - #1437: MET — MET
 - #1448: MET — MET
 - #1469: PARTIAL — PARTIAL
-- #1506: MET — MET, with a coverage caveat
 - #1534: PARTIAL — PARTIAL
-- #1571: PENDING — pending — scoreable from 2027-02-28
 - #1600: MISS — MISS
 - #1606: MET — MET
 - #1634: PENDING — pending — scoreable from 2027-01-01

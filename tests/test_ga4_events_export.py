@@ -86,6 +86,7 @@ def test_happy_path_emits_integer_split_rows(monkeypatch, capsys):
         {"from_path": "/learn/b", "to_path": "/panchang", "count": 2}]
     assert all(isinstance(r["count"], int) for r in out["cta_click"]["rows"])
     assert "2026-11-03" in out["coverage_note"]       # partial history is stated
+    assert "by from_path, never by its total" in out["coverage_note"]  # what it counts widened twice
 
 
 def test_a_400_on_the_split_keeps_the_total_and_names_the_unregistered_dimensions(

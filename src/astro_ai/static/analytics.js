@@ -37,11 +37,12 @@
  *   .feedbackSent({type})          — submitted the feedback form
  *   .pageView(path)                — manual pageview (use for SPA nav)
  *   .ctaClick({from_path,to_path}) — a /learn reader followed an in-article link
- *                                    to a tool, or a rashifal reader followed any
+ *                                    to a tool, or a reader of a rashifal page, the
+ *                                    home page or a finished kundli followed any
  *                                    link to another of our pages; the site menu
  *                                    and footer never count (fired by the delegated
  *                                    listener below, not by templates — see
- *                                    TOOL_ROOTS and RASHIFAL_PAGES)
+ *                                    TOOL_ROOTS, RASHIFAL_PAGES and ONWARD_PAGES)
  *   .toolSubmitted({tool})         — a visitor submitted a tool form (#1226); fired
  *                                    by the delegated submit listener below from
  *                                    `form[data-tool]`, never by a template
@@ -365,6 +366,11 @@
   // two kinds stay apart by from_path, so a count of tool clicks reads /learn/ only.
   // docs/decisions/2026-12-28-rashifal-onward-clicks.md.
   var RASHIFAL_PAGES = /^(\/hi)?\/rashifal(\/|$)/;
+  // The home page and a finished kundli, English and Hindi, count the same way (2026-12-30). The new home page
+  // marked only its coins and the 2027 campaign, so its other links looked unused, and what
+  // a reader opens after a kundli was in no figure at all.
+  // docs/decisions/2026-12-30-events-after-the-new-look.md.
+  var ONWARD_PAGES = /^(\/hi)?(\/|\/kundli\/?)?$/;
   // A saved chart lives at /r/<id>, and the id opens it: never sent as a path.
   var PRIVATE_PATH = /^\/r(\/|$)/;
 
@@ -377,6 +383,7 @@
   function samePath(a, b) { return a.replace(/\/+$/, '') === b.replace(/\/+$/, ''); }
 
   function isToolPath(path) {
+    path = path.replace(/^\/hi(?=\/|$)/, '') || '/';  // a tool's Hindi address is the same tool
     if (path === '/') return true;
     for (var i = 0; i < TOOL_ROOTS.length; i++) {
       var r = TOOL_ROOTS[i];
@@ -399,16 +406,17 @@
       if (!a) return;
       // A template can mark ONE link as a call to action with `data-cta` (the home
       // page's Rashifal 2027 campaign). It then counts from any page and to any of our
-      // pages; from_path "/" keeps it apart from the /learn clicks this event was for.
+      // pages; from_path keeps it apart from the /learn clicks this event was for.
       var marked = !!(a.getAttribute && a.getAttribute('data-cta'));
-      var rashifal = RASHIFAL_PAGES.test(location.pathname);
-      if (!marked && !rashifal && !CTA_PAGES.test(location.pathname)) return;
-      if (a.closest(CHROME_SELECTOR) && !(rashifal && inPageTitle(a))) return;
+      var onward = RASHIFAL_PAGES.test(location.pathname) || ONWARD_PAGES.test(location.pathname);
+      if (!marked && !onward && !CTA_PAGES.test(location.pathname)) return;
+      if (a.closest(CHROME_SELECTOR) && !(onward && inPageTitle(a))) return;
       var url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
       if (PRIVATE_PATH.test(url.pathname)) return;
-      if (rashifal && samePath(url.pathname, location.pathname)) return;  // a jump within the page
-      if (!marked && !rashifal && !isToolPath(url.pathname)) return;
+      if (a.getAttribute && a.getAttribute('data-share-method')) return;  // counted as `share`
+      if (onward && samePath(url.pathname, location.pathname)) return;  // a jump within the page
+      if (!marked && !onward && !isToolPath(url.pathname)) return;
       window.Analytics.ctaClick({ from_path: location.pathname, to_path: url.pathname });
     } catch (err) { /* analytics must never break a click */ }
   }
