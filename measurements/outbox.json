@@ -1,31 +1,31 @@
 {
- "generated_at": "2026-12-31T21:15:29Z",
+ "generated_at": "2027-01-01T00:19:15Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-24T21:15:29Z",
-  "end": "2026-12-31T21:15:29Z",
-  "loop_comments": 1371,
-  "on_prs": 895,
+  "start": "2026-12-25T00:19:15Z",
+  "end": "2027-01-01T00:19:15Z",
+  "loop_comments": 1362,
+  "on_prs": 894,
   "prs": 125,
-  "on_issues": 476,
-  "issues": 151,
-  "comments_per_pr": 7.16,
-  "comments_per_issue": 3.15,
-  "duplicates": 31,
-  "duplicate_rate_pct": 2.3,
+  "on_issues": 468,
+  "issues": 152,
+  "comments_per_pr": 7.15,
+  "comments_per_issue": 3.08,
+  "duplicates": 30,
+  "duplicate_rate_pct": 2.2,
   "sent_by_kind": {
    "finished-check": 50,
    "growth-goals": 1,
-   "ops-finding": 27,
+   "ops-finding": 24,
    "ops-finding-issue": 1
   },
-  "via_outbox": 79,
+  "via_outbox": 76,
   "top_threads": [
    {
     "on": "issue",
     "number": 2048,
-    "comments": 30
+    "comments": 28
    },
    {
     "on": "pr",
@@ -55,32 +55,32 @@
   },
   "suppressed": {
    "deduped": 0,
-   "capped": 16,
+   "capped": 17,
    "failed": 0
   }
  },
  "previous": {
-  "start": "2026-12-17T21:15:29Z",
-  "end": "2026-12-24T21:15:29Z",
-  "loop_comments": 986,
-  "on_prs": 571,
-  "prs": 101,
-  "on_issues": 415,
-  "issues": 131,
-  "comments_per_pr": 5.65,
-  "comments_per_issue": 3.17,
+  "start": "2026-12-18T00:19:15Z",
+  "end": "2026-12-25T00:19:15Z",
+  "loop_comments": 1007,
+  "on_prs": 583,
+  "prs": 102,
+  "on_issues": 424,
+  "issues": 133,
+  "comments_per_pr": 5.72,
+  "comments_per_issue": 3.19,
   "duplicates": 35,
   "duplicate_rate_pct": 3.5,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 22
+   "ops-finding": 25
   },
-  "via_outbox": 24,
+  "via_outbox": 27,
   "top_threads": [
    {
     "on": "issue",
     "number": 2048,
-    "comments": 28
+    "comments": 30
    },
    {
     "on": "pr",
@@ -104,7 +104,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 101,
+   "prs": 102,
    "owner_commented": 2,
    "pct": 2
   }
