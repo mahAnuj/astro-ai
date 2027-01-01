@@ -39,7 +39,7 @@ if "verify_pii_egress" not in sys.modules:
 pii = sys.modules["verify_pii_egress"]
 
 SCENARIOS = (
-    "reading-kundli", "matching", "manglik-dosha", "sade-sati-dosha", "kaal-sarp-dosha",
+    "reading-kundli", "matching", "manglik-dosha", "sade-sati-dosha", "kaal-sarp-dosha", "moon-sign",
     "numerology", "numerology-compatibility", "ask", "subscribe", "feedback", "snapshot",
     "personal-readings", "rashifal-is-shared", "dasha", "muhurat-personal",
     "email-my-reading", "llm-exhausted", "brevo-fails", "place-rejected",

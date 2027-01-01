@@ -97,7 +97,7 @@ def test_each_tool_reads_as_started_submitted_completed_and_why_it_failed(monkey
     assert {x["kind"]: x["sessions"] for x in k["exits"]} == {"validation": 2, "reading": 1}
     done = {t: _n(_get(out, t)["steps"])["completed"] for t in ga.TOOL_DONE}
     assert done == {"kundli": 9, "ask": 6, "matching": 0, "muhurat": 0, "numerology": 2, "numerology_compat": 3,
-                    "manglik": 4, "sade_sati": 0, "kaal_sarp": 0}
+                    "manglik": 4, "sade_sati": 0, "kaal_sarp": 0, "moon_sign": 0}
     assert _n(_get(out, "sade_sati")["steps"]) == {"started": 0, "submitted": 0, "completed": 0}, "asked and empty is a real zero"
 
 

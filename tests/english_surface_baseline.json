@@ -16,9 +16,9 @@
       "final_path": "/about",
       "hreflang_count": 0,
       "html_lang": "en",
-      "meta_description": "The people, principles, and classical sources behind Shubh Bhagya: why we don't do fear-based upsell, which texts we cite, and how our chart math works.",
+      "meta_description": "Who built Shubh Bhagya, how the readings are written, which books the rules come from, and how the chart math works.",
       "status": 200,
-      "title": "About Shubh Bhagya — Editorial Principles + Classical Sources"
+      "title": "About Shubh Bhagya: Who Runs It and Which Books It Uses"
     },
     "/dasha": {
       "canonical": "https://shubhagya.com/dasha",
@@ -109,6 +109,15 @@
       "meta_description": "Free Kundli Matching for marriage: Ashtakoot Guna Milan across all 8 kootas, scored out of 36, with Manglik and Nadi dosha checks. No signup.",
       "status": 200,
       "title": "Free Kundli Matching — Ashtakoot Guna Milan Score out of 36"
+    },
+    "/moon-sign": {
+      "canonical": "https://shubhagya.com/moon-sign",
+      "final_path": "/moon-sign",
+      "hreflang_count": 0,
+      "html_lang": "en",
+      "meta_description": "Find your Moon sign (Janma Rashi) from your date of birth. On most days the date alone is enough; otherwise you get both signs and the time it changes. Free.",
+      "status": 200,
+      "title": "Find Your Moon Sign by Date of Birth — Shubh Bhagya"
     },
     "/muhurat": {
       "canonical": "https://shubhagya.com/muhurat",

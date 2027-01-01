@@ -36,6 +36,7 @@ PAGES = (
     ("/muhurat", 'form[data-tool="muhurat"]', False),
     ("/manglik-check", 'form[data-tool="manglik"]', False),
     ("/sade-sati-check", 'form[data-tool="sade_sati"]', False),
+    ("/moon-sign", 'form[data-tool="moon_sign"]', False),
     ("/kaal-sarp-check", 'form[data-tool="kaal_sarp"]', False),
     ("/numerology/compatibility", 'form[action="/numerology/compatibility"]', False),
 )

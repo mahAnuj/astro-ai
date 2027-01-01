@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2027-01-01T04:58:57Z)
+# Lessons — last 30 days (generated 2027-01-01T19:10:42Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,9 +10,9 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **copy** — 3 QA FAIL(s): #2111, #2389, #2401
-- **grounding** — 4 QA FAIL(s): #2023, #2103, #2124, #2136
-- **i18n** — 12 QA FAIL(s): #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148, #2363, #2389, #2398
+- **copy** — 4 QA FAIL(s): #2111, #2389, #2401, #2441
+- **grounding** — 6 QA FAIL(s): #2023, #2103, #2124, #2136, #2441, #2449
+- **i18n** — 13 QA FAIL(s): #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148, #2363, #2389, #2398, #2441
 - **performance** — 3 QA FAIL(s): #2023, #2109, #2398
 - **regression** — 18 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161, #2354, #2363, #2389, #2398, #2401
 - **security** — 2 QA FAIL(s): #2113, #2114
@@ -21,24 +21,22 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-18 stand-down comments; reasons: already delivered 8, other 6, fails the evidence check 2, needs a workflow edit 2
-- #2173: 3 cycles stood down on it (other) — chief rules on it
-
-Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
+- no issue cited by 3+ stand-downs
 
 ## Our errors
 
-- QA FAIL verdicts: 35
+- QA FAIL verdicts: 38
 - reverted commits on main: 0
-- failed verify-production runs: 6
-- ops findings now: 3
-  - [amber] loop-last-run-failed: agent-design.yml, agent-prioritise.yml, agent-research.yml, agent-work.yml, rashifal-generate.yml: last run failed
-  - [red] claude-quota: Claude weekly quota 100% used
-  - [amber] loop-idle: Build lane idle 79% of the last 7d
+- failed verify-production runs: 7
+- ops findings now: 4
+  - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
+  - [red] claude-quota: Claude weekly quota 17% used
+  - [amber] loop-idle: Build lane idle 83% of the last 7d
+  - [amber] loop-starved: 2 of the last 4 build cycles built nothing
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 1, INCONCLUSIVE 3, MET 23, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 13
+counts: HIT 1, INCONCLUSIVE 3, MET 23, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 12
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -84,7 +82,6 @@ counts: HIT 1, INCONCLUSIVE 3, MET 23, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIA
 - #1606: MET — MET
 - #1634: PENDING — pending — scoreable from 2027-01-01
 - #1637: PENDING — pending — scoreable from 2027-01-01
-- #1639: PENDING — pending — scoreable from 2027-01-31
 - #1641: MET — MET
 - #1690: PENDING — pending — scoreable from 2027-01-31
 - #1692: MET — MET
@@ -111,6 +108,7 @@ A MISS is the most useful line here: before proposing work of the same kind, say
 
 ## Competitor patterns
 
+- #2429 [closed] signup: the daily-email box never opens on a first visit, and 88% of a day's readers are on one (1 s
 - #1921 [closed] discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 week
 - #1920 [closed] seo: no public Rashifal / Horoscope 2027 — AstroSage has 'Horoscope 2027' live; per-Moon-sign yearly
 - #1639 [closed] seo: Makar Sankranti / Pongal 2027 has no dated /learn page (festival hub at pos 41.7, 232 impr, 0 c

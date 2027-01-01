@@ -1,7 +1,7 @@
 """Static content pages (issue #154).
 
 Owns:
-    GET /about     editorial principles, classical sources, team (E-E-A-T)
+    GET /about     who runs the site, how readings are written, the books used
     GET /privacy   short-form privacy policy
     GET /terms     short-form terms of service
 
@@ -23,10 +23,10 @@ router = APIRouter()
 
 @router.get("/about", response_class=HTMLResponse)
 async def about_page(request: Request) -> HTMLResponse:
-    """About page — editorial principles, classical sources, team.
+    """About page: who runs the site, its principles, the books its rules come from.
 
-    E-E-A-T signal for Google (SEO audit #125): named entity behind the
-    content, cited classical sources, contact-visible. Linked from the
+    E-E-A-T signal for Google (SEO audit #125): a named person behind the
+    content, the books held and not held, contact-visible. Linked from the
     footer of every page via _nav.html.
     """
     return templates.TemplateResponse(

@@ -33,7 +33,7 @@
 {%- set _ry = rashifal_year(lang) %}
 {%- set _ry_key = 'rashifal-' ~ _ry.year if _ry else '' %}
 {%- set _today_pages = ['rashifal', 'panchang', 'festivals', _ry_key] %}
-{%- set _chart_pages = ['natal', 'today', 'monthly', 'yearly', 'dasha', 'manglik-check', 'sade-sati-check', 'kaal-sarp-check'] %}
+{%- set _chart_pages = ['natal', 'today', 'monthly', 'yearly', 'dasha', 'manglik-check', 'sade-sati-check', 'kaal-sarp-check', 'moon-sign'] %}
 {%- set _match_pages = ['matching', 'muhurat'] %}
 {%- set _learn_pages = ['learn', 'numerology'] %}
 <nav aria-label="Main" class="sticky top-0 z-30 border-b border-bhagya-line bg-bhagya-white no-print">
@@ -174,6 +174,7 @@
         {% if not public_yearly(request, lang) -%}
         {{ dlink("/yearly",  t(lang, 'nav_yearly_link', year=current_year()), 'yearly') }}
         {%- endif %}
+        {{ dlink("/moon-sign", t(lang, 'nav_tool_moon_sign'), 'moon-sign') }}
         {{ dlink("/sade-sati-check", t(lang, 'nav_tool_sade_sati'), 'sade-sati-check') }}
         {{ dlink("/manglik-check",   t(lang, 'nav_tool_manglik'),   'manglik-check') }}
         {{ dlink("/kaal-sarp-check", t(lang, 'nav_tool_kaal_sarp'), 'kaal-sarp-check') }}

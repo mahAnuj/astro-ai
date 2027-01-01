@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} — Shubh Bhagya{% endblock %}
+{% block meta_description %}{{ page_meta_description }}{% endblock %}
+
+{% block content %}
+{% set active_page = "moon-sign" %}
+{% set tool_name = page_title %}
+{% set tool_desc = page_meta_description %}
+{% set tool_url = "/moon-sign" %}
+{% include "_tool_seo.html" %}
+{% include "_nav.html" %}
+
+<main id="main-content" class="max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-10 sm:py-12 space-y-4 sm:space-y-8">
+
+  {# Below sm the line under the title is read out but not painted, so the form and its button stay on the first phone screen
+     (owner, 2026-12-29: "Make sure form remains above the fold"; scripts/verify_form_fold.py). #}
+  <header>
+    <h1 class="font-title text-[26px] sm:text-[44px] leading-tight text-bhagya-ink">{{ page_title }}</h1>
+    <p class="sr-only sm:not-sr-only text-[18px] text-bhagya-muted leading-relaxed">
+      The Moon sign (Janma Rashi) is the sign the Moon was in when you were born. On most days your birth date alone is enough; when the Moon changes sign during your day, we show both signs and the time it changes.
+    </p>
+  </header>
+
+  {% if result %}
+  {% from "_analytics_event.html" import analytics_event %}
+  {{ analytics_event('dosha_check_completed', {'check': 'moon_sign', 'lang': 'en'}) }}
+  {# The result stands above the form so it is seen without scrolling. The sign names are written once per row. #}
+  <section class="border-t border-bhagya-line pt-4 sm:pt-6 space-y-4" aria-labelledby="moon-sign-result">
+    <h2 id="moon-sign-result" class="font-title text-[26px] sm:text-[30px] leading-tight text-bhagya-ink">Your Moon sign</h2>
+
+    {% if result.two_signs %}
+    <p class="text-[17px] text-bhagya-ink leading-relaxed">The Moon changed sign on your birth date, at {{ result.change_time_ist }} IST. Born before that time, your Moon sign is the first below; born after it, the second. If you are not sure of the time, check your birth certificate.</p>
+    {% elif result.timed %}
+    <p class="text-[17px] text-bhagya-ink leading-relaxed">At the time you gave (India Standard Time), the Moon was in:</p>
+    {% if result.near_change and result.change_time_ist %}
+    <p class="text-[17px] text-bhagya-ink leading-relaxed">That is close to the change of sign at {{ result.change_time_ist }} IST, so check your birth certificate for the exact minute.</p>
+    {% endif %}
+    {% else %}
+    <p class="text-[17px] text-bhagya-ink leading-relaxed">The Moon stayed in one sign for the whole of your birth date (India Standard Time):</p>
+    {% endif %}
+
+    <div class="border-b border-bhagya-line">
+      {% for r in result.rows %}
+      <div class="py-4 border-t border-bhagya-line space-y-2">
+        <div class="font-title text-[26px] leading-tight text-bhagya-ink">{{ r.name }}</div>
+        <p class="text-[17px] text-bhagya-ink leading-relaxed">
+          Sade Sati is {% if r.sade_sati %}running{% else %}not running{% endif %} for this sign today.
+          <a href="/sade-sati-check" class="font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">Check the phase and dates</a>
+        </p>
+        <p class="text-[17px]"><a href="/rashifal/{{ r.slug }}" class="font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">Read today's rashifal for this sign &rarr;</a></p>
+        <p class="no-print"><button type="button" data-subscribe-trigger data-subscribe-rashi="{{ r.slug }}" class="border border-bhagya-ink bg-bhagya-turmeric text-bhagya-night font-bold px-7 py-4 hover:bg-bhagya-night hover:text-bhagya-white transition-colors text-[17px]">Email me this sign's rashifal daily</button></p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <p class="text-[17px] text-bhagya-ink leading-relaxed"><a href="/kundli" class="font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">Generate your full Kundli</a> for the whole chart, with your birth place.</p>
+  </section>
+  {% endif %}
+
+  <section class="border-t border-bhagya-line pt-4 sm:pt-6">
+    {% if error %}
+    <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded text-[17px] text-red-800">{{ error }}</div>
+    {# Fixed word from the route; params are exactly {tool, kind}; never the error text or any birth data. #}
+    {% from "_analytics_event.html" import analytics_event %}
+    {% set _k = error_kind if error_kind in ['validation'] else 'validation' %}
+    {{ analytics_event('tool_error', {'tool': 'moon_sign', 'kind': _k}) }}
+    {% endif %}
+
+    <form method="post" action="/moon-sign" data-tool="moon_sign" class="space-y-3 sm:space-y-4">
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <div>
+          <label for="birth_date" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Birth date</label>
+          <input type="date" name="birth_date" id="birth_date" required
+                 value="{{ prefill.birth_date if prefill else '' }}"
+                 autocomplete="bday"
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
+        </div>
+        <div>
+          <label for="birth_time" class="block text-[17px] leading-[22px] font-semibold text-bhagya-ink mb-1">Time (optional)</label>
+          <input type="time" name="birth_time" id="birth_time"
+                 value="{{ prefill.birth_time if prefill and prefill.birth_time else '' }}"
+                 class="w-full min-w-0 h-[48px] border border-bhagya-border rounded px-3 text-[17px] bg-white focus:ring-[3px] focus:ring-bhagya-turmeric/[.16] focus:border-bhagya-turmeric focus:outline-none">
+        </div>
+      </div>
+
+      <button type="submit"
+              class="w-full bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-[18px] font-semibold min-h-[52px] py-3 rounded transition-colors">
+        Find my Moon sign
+      </button>
+    </form>
+
+    <p class="text-base text-bhagya-muted mt-3">
+      Free. Nothing is saved. Times are India Standard Time (IST).
+    </p>
+  </section>
+
+  <section class="border-l-[5px] border-double border-bhagya-indigo pl-4 text-[17px] text-bhagya-ink leading-relaxed">
+    Signs are sidereal, on the Lahiri reckoning, the one this site uses. This is the Moon's sign at birth (Janma Rashi), not the rashi of the first letter of your name.
+  </section>
+
+  <section class="border-t border-bhagya-line pt-6">
+    <h2 class="font-title text-[26px] sm:text-[30px] leading-tight text-bhagya-ink mb-3">Read more</h2>
+    <div class="border-b border-bhagya-line">
+      <a href="/learn/sade-sati/" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Sade Sati without the fear &rarr;</div>
+        <div class="text-base text-bhagya-muted">The three phases of Saturn's 7.5-year transit and what each teaches</div>
+      </a>
+      <a href="/rashifal/2027" class="block py-4 border-t border-bhagya-line">
+        <div class="font-semibold text-bhagya-indigo text-[17px]">Rashifal 2027 &rarr;</div>
+        <div class="text-base text-bhagya-muted">The year ahead, read from your Moon sign</div>
+      </a>
+    </div>
+  </section>
+
+</main>
+{% endblock %}

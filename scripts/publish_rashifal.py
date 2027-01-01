@@ -19,6 +19,7 @@ Checks, in order, all of them fatal:
   3. No body names a planet the prompt forbids.
   4. No body names Rahu Kaal / Abhijit, or any clock time (#513).
   5. No markdown survived (the page renders raw under `whitespace-pre-line`).
+  6. Every body is in one language, the one it is published for (2027-01-01).
 
 Then one check that is REPORTED, not fatal (#513): English only, each rashi's
 opening sentence against yesterday's published reading of the same rashi.
@@ -47,6 +48,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from astro_ai import storage                                              # noqa: E402
+from astro_ai.rashifal_quality import wrong_language                      # noqa: E402
 from astro_ai.rashifal_quality import (NAKSHATRAS, check_reading, missing_reader_lines,
                                       opening_repeats, tone_conflicts)
 from astro_ai.rashifal_derive import (combined_keys, load_history,  # noqa: E402
@@ -162,7 +164,7 @@ def grounding_fails(title: str, body: str, tithi: str, nakshatra: str) -> list[s
     return [f"{name}: {m}" for m in found["grounding"] + found["style"]]
 
 
-def validate(text: str, day: str = "") -> list[str]:
+def validate(text: str, day: str = "", lang: str = "") -> list[str]:
     """Every problem found, as human-readable lines. Empty list = publishable."""
     fails: list[str] = []
     sections = parse_sectioned_reading(text or "")
@@ -187,6 +189,8 @@ def validate(text: str, day: str = "") -> list[str]:
     for title, body in sections:
         name = title.split("/")[0].strip() or title.strip()
         fails += grounding_fails(title, body, tithi, nakshatra)
+        if foreign := wrong_language(body, lang):
+            fails.append(f"{name}: not all in the page's language ({lang}): {foreign!r}")
         gone = missing_reader_lines(body)
         if gone:
             fails.append(f"{name}: missing the line(s) {', '.join(gone)} -- every reading ends "
@@ -375,7 +379,7 @@ def main() -> int:
                   f"OWN instead. The 12-section requirement is NOT applied and "
                   f"NOT satisfied — publishing still needs a full day first.\n")
             args.merge = False
-            fails = [f for f in validate(text, args.date)
+            fails = [f for f in validate(text, args.date, args.lang)
                      if "need exactly 12" not in f and "attributable" not in f]
             print(f"lang={args.lang} date={args.date}")
             print(f"key={storage_key}")
@@ -394,7 +398,7 @@ def main() -> int:
         print(f"merged {len(incoming)} section(s) into {before} already published: "
               f"{', '.join(_rashi_of(t) for t in incoming) or '(none)'}")
 
-    fails = validate(text, args.date)
+    fails = validate(text, args.date, args.lang)
     print(f"lang={args.lang} date={args.date}")
     print(f"key={storage_key}")
     print(f"bytes={len(text.encode('utf-8'))} sections={len(parse_sectioned_reading(text))}")

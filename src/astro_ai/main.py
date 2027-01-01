@@ -35,6 +35,7 @@ from astro_ai.routes import pages as _pages_routes
 from astro_ai.routes import home as _home_routes
 from astro_ai.routes import kundli as _kundli_routes
 from astro_ai.routes import dosha as _dosha_routes
+from astro_ai.routes import moon_sign as _moon_sign_routes
 from astro_ai.routes import muhurat as _muhurat_routes
 from astro_ai.routes import numerology as _numerology_routes
 from astro_ai.routes import kundli_card as _kundli_card_routes
@@ -551,6 +552,7 @@ app.include_router(_pages_routes.router)
 app.include_router(_home_routes.router)
 app.include_router(_kundli_routes.router)
 app.include_router(_dosha_routes.router)
+app.include_router(_moon_sign_routes.router)
 app.include_router(_muhurat_routes.router)
 app.include_router(_numerology_routes.router)
 app.include_router(_kundli_card_routes.router)

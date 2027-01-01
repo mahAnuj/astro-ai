@@ -2,15 +2,11 @@
 
 _G = "src/astro_ai/reading_guard.py"
 _D = "src/astro_ai/dasha_remedies.py"
-_F = "src/astro_ai/dasha_facts.py"
 _L = "src/astro_ai/llm.py"
 _R = "src/astro_ai/routes/"
 _P = "src/astro_ai/prompts/"
 _OUT = "test_a_chart_outside_sade_sati_is_never_told_of_it"
 _MATCH = "test_a_match_reading_says_nothing_the_match_did_not_check"
-_NEXT = "test_a_dasha_reading_is_told_which_period_comes_next"
-_WRONG = "test_a_dasha_reading_about_the_wrong_planet_is_never_shown"
-_DASHA = "test_the_dasha_remedies_come_from_our_sources"
 
 MUTATIONS = [
     ("reading guard: Sade Sati in Hindi passes", _G, r'[\s-]*साती|शनि की साती"', r'[\s-]*सातीX|शनि की साती"',
@@ -32,13 +28,6 @@ MUTATIONS = [
      "timedelta(days=0)", _OUT),
     ("kundli: a saved reading is shown uncorrected", _R + "kundli.py", "return parse_natal_reading(text if in_sade_sati else",
      "return parse_natal_reading(text if True else", "test_a_saved_kundli_reading_is_corrected_when_it_is_shown"),
-    ("dasha: the model's mantra is shown", _R + "dasha.py",
-     'reading_guard.without_mantras_or_gems(reading_guard.without_sade_sati(body, "dasha"), "dasha")',
-     'reading_guard.without_sade_sati(body, "dasha")', _DASHA),
-    ("dasha: the model's own remedies stand beside ours", _R + "dasha.py", "if not _REMEDY_TITLE.search(s[0])]", "]",
-     "test_a_short_dasha_reading_loses_the_model_s_remedies_too"),
-    ("dasha: remedies under a new title stand beside ours", _R + "dasha.py", "kept = kept[:_PARTS_BEFORE_REMEDIES]", "pass", _DASHA),
-    ("dasha: no remedies are added", _R + "dasha.py", "    if sections and remedies:", "    if False:", _DASHA),
     ("dasha remedies: Saturn gets a grain the source gives to the Moon", _D, '("sesame seeds", "तिल")', '("rice", "तिल")',
      "test_a_row_says_what_the_source_says"),
     ("dasha remedies: Saturn's mantra is written with another planet's sound", _D, "ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः",
@@ -70,50 +59,10 @@ MUTATIONS = [
      "test_the_matching_page_gives_no_nadi_points_back_and_promises_no_links"),
     ("Hindi matching page: a shared Nadi is said to be cancelled", "src/astro_ai/templates/hi/_matching_body.html",
      "परिहार हो सकता है, नाड़ी दोष का नहीं।", "परिहार हो सकता है।", "test_no_page_says_a_shared_nadi_is_cancelled"),
-    ("dasha: the model has to guess the next period", _L, 'f"{_next_antardasha_line(dasha)}"', '""', _NEXT),
-    ("dasha: after the last sub-period the model has to guess again", _L,
-     "    if dasha.next_mahadasha:\n        p = dasha.next_mahadasha", "    if False:\n        p = dasha.next_mahadasha", _NEXT),
-    ("dasha: a reading about the wrong planet is shown", _L, "    if names_the_wrong_planet(text, dasha):\n        # Seen",
-     "    if False:\n        # Seen", _WRONG),
-    ("dasha: a second wrong reading is shown", _L, "        if names_the_wrong_planet(text, dasha):\n            raise", "        if False:\n            raise",
-     _WRONG),
-    ("dasha: a sentence the chart contradicts is shown", _L, "any(contradicts_chart(s, chart, dasha) for s in", "any(False for s in", _WRONG),
-    ("dasha facts: a wrong sign passes", _F, "sign not in held for sign", "False for sign", "test_a_sentence_the_chart_contradicts_is_caught"),
-    ("dasha facts: a true sentence about the Lagna's sign is taken out", _F, "if held and _LAGNA.search(sentence):", "if False:",
-     "test_a_sentence_the_chart_supports_stays"),
-    ("dasha facts: the Moon named often makes a right reading wrong", _F, "for lord in lords) < 3 and", "for lord in lords) < 99 and",
-     "test_a_right_reading_may_name_another_planet_more_often_than_a_running_one"),
-    ("dasha facts: a wrong house ruler passes", _F, "% 12] != planet for planet", "% 12] == '' for planet",
-     "test_a_sentence_the_chart_contradicts_is_caught"),
-    ("dasha facts: a wrong house ruler in Hindi passes", _F, "for house, name in _RULED_HI.findall(sentence)]", "for house, name in ()]",
-     "test_a_sentence_the_chart_contradicts_is_caught"),
-    ("dasha facts: a wrong aspect passes", _F, "_wrong_aspect(sentence, chart, dasha) or", "False or",
-     "test_a_sentence_the_chart_contradicts_is_caught"),
-    ("dasha facts: a wrong Mahadasha length passes", _F, "(dasha and _wrong_length(sentence, dasha))", "False",
-     "test_a_sentence_the_chart_contradicts_is_caught"),
-    ("dasha facts: the planet of the section may aspect any house", _F, "    if lords and any(", "    if False and any(",
-     "test_a_sentence_the_chart_contradicts_is_caught"),
-    ("dasha facts: the model is not told which houses are aspected", _F, "for p in chart.planets),\n    ]", "for p in ()),\n    ]",
-     "test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for"),
-    ("dasha facts: Saturn's own aspects are taken for wrong ones", _F, '"Saturn": (3, 10)}', '"Saturn": ()}',
-     "test_a_sentence_the_chart_supports_stays"),
-    ("dasha facts: an exaltation or transit sign is taken for the birth sign", _F, "not _NOT_AT_BIRTH.search(sentence) and any(", "any(",
-     "test_a_sentence_the_chart_supports_stays"),
-    ("dasha facts: aspects counted from the planet are read as houses", _F, "| lord|[^.;]*\\bfrom (?:itself|its))", "| lord)",
-     "test_a_sentence_the_chart_supports_stays"),
-    ("dasha facts: another Hindi spelling of Rahu is not counted", _F, "Rahu|राहु|राहू", "Rahu|राहु",
-     "test_a_right_reading_may_name_another_planet_more_often_than_a_running_one"),
-    ("dasha facts: Sunday counts as the Sun", _F, "(?![\\w\\u0900-\\u0963]){after}", "{after}", "test_a_reading_that_calls_rahu_the_sun_is_caught"),
+    ("providers: the smaller model writes a dasha reading", "src/astro_ai/providers.py", "    if larger and route in _LARGER_MODEL_ONLY:", "    if False:",
+     "test_only_the_larger_model_writes_a_dasha_reading"),
     ("providers: a reading of one chart goes to either model", "src/astro_ai/providers.py", "    if route not in _ONE_CHART_ROUTES:",
      "    if True:", "test_a_reading_of_one_chart_asks_the_larger_model_first"),
-    ("dasha: the model has to guess who rules a house", _L, 'f"\\n{facts_for_prompt(chart, dasha)}\\n"', '""',
-     "test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for"),
-    ("dasha facts: houses are counted from Aries, not the Lagna", _F, "RASHI_LORDS[(lagna + n) % 12]", "RASHI_LORDS[n]",
-     "test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for"),
-    ("dasha facts: Rahu and Saturn are enemies", _F, '_NODE_FRIENDS: Final = ("Venus", "Saturn")', '_NODE_FRIENDS: Final = ("Venus",)',
-     "test_every_friendship_is_the_one_in_the_source"),
-    ("dasha facts: both sides get the first one's view", _F, "_planet_relationship(b, a)", "_planet_relationship(a, b)",
-     "test_every_friendship_is_the_one_in_the_source"),
     ("outlook: the model is not told which days it covers", _R + "outlook.py",
      "window=(reading_today(), reading_today() + timedelta(days=events_days)),", "window=None,",
      "test_an_outlook_is_told_which_days_it_covers"),

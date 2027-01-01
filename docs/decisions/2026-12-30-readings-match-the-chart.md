@@ -1,6 +1,7 @@
 # Code, not the prompt, decides what a written reading may say about Sade Sati, remedies and links
 
 - **Date:** 2026-12-30
+- **Later:** how a dasha reading is written and checked changed on 2027-01-01, see `2027-01-01-site-writes-dasha-facts.md`. The rest stands.
 - **PR / issue:** the PR that adds this file. No issue: the owner said yes in chat, after live test readings were read against their charts.
 
 ## Why, measured
@@ -78,6 +79,13 @@ wrote these two is inferred from the shuffle and the wording; the page does not 
 - **A dasha reading is checked before it is shown** (`dasha_facts`). One that hardly names a running planet (under 3 times) and names
   another all through (6 or more) is asked for once more, then not shown at all: the page asks the reader to try again, and nothing is saved. A sentence that puts a planet in
   a sign it is not in, gives a house the wrong ruler or gives a planet an aspect it does not have, is taken out. The second call happens only after a wrong reading.
+- **Only the larger model writes a dasha reading (2027-01-01).** The smaller one still stepped in whenever the larger had used its minute. Read live
+  right after an English reading, a Hindi one gave Jupiter as the next period with invented dates (Mercury is next), and put Saturn in Aquarius. Two minutes after
+  the last call, a Hindi reading of another chart had the periods, dates and signs right. So `dasha` waits up to 20 seconds for the larger
+  model, then asks the reader to try again, in their language. No paid provider steps in. The cost: at a busy moment, or once the larger
+  model's day is used up, a reader gets that page and no reading. A reading that speaks of the next period without naming its planet is asked for again too.
+- The message tells the model to call no sign Rahu's or Ketu's own: a live reading called Capricorn Rahu's. This is an instruction, not a claim that they have
+  none: `knowledge/grahas.md` §8 gives Aquarius and Scorpio, and marks their exaltation as contested.
 - Not caught: the same mistakes worded in a way the patterns do not know, and a wrong claim of any other kind.
 
 ## Rejected

@@ -338,7 +338,7 @@
   // unclassified, so a new tool link cannot be silently ignored.
   var TOOL_ROOTS = [
     '/kundli', '/dasha', '/matching', '/ask', '/manglik-check',
-    '/sade-sati-check', '/kaal-sarp-check', '/numerology', '/muhurat',
+    '/sade-sati-check', '/moon-sign', '/kaal-sarp-check', '/numerology', '/muhurat',
     // #518 slice 5: karva-chauth-2026's tip routes to the Panchang (Moonrise tile).
     '/panchang'
   ];
@@ -442,7 +442,7 @@
   // `tool`. tests/test_analytics_tool_submitted.py pins every value here against
   // the templates that carry it. Never preventDefault/stopPropagation: observe.
   var TOOL_NAMES = ['kundli', 'matching', 'numerology', 'numerology_compat',
-                    'muhurat', 'manglik', 'sade_sati', 'kaal_sarp', 'ask'];
+                    'muhurat', 'manglik', 'sade_sati', 'kaal_sarp', 'ask', 'moon_sign'];
 
   document.addEventListener('submit', function (e) {
     try {

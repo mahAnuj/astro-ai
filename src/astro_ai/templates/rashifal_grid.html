@@ -69,6 +69,33 @@
     <p class="text-base text-bhagya-muted">
       <a href="{{ url_in(lang, '/') }}" class="text-bhagya-indigo hover:text-bhagya-ink underline">{{ t(lang, 'rashifal_dont_know') }}</a>
     </p>
+    {# #2430: the sign this browser last read, remembered only in the browser (localStorage `bhagya_rashifal_sign`, written by
+       rashifal_single.html). Identical HTML for everyone; the script shows it only when the stored slug matches one of the
+       twelve cards below, and takes the link and the name from that card, never from the stored text. #}
+    <p id="rashifal-mine" class="no-print text-base text-bhagya-ink" hidden>{{ t(lang, 'rashifal_mine_label') }}
+      <strong class="font-semibold" data-mine-name></strong> ·
+      <a href="#" data-cta="rashifal-mine" data-mine-link class="text-bhagya-indigo hover:text-bhagya-ink underline">{{ t(lang, 'rashifal_mine_open') }}</a> ·
+      <button type="button" data-cta="rashifal-mine-change" data-mine-change class="text-bhagya-indigo hover:text-bhagya-ink underline">{{ t(lang, 'rashifal_mine_change') }}</button></p>
+    <script>
+    (function () {
+      var line = document.getElementById('rashifal-mine');
+      if (!line) return;
+      try {
+        var v = localStorage.getItem('bhagya_rashifal_sign');
+        if (!v || !/^[a-z]{3,12}$/.test(v)) return;
+        var a = document.querySelector('[data-rashi="' + v + '"] a');
+        if (!a) return;
+        var n = a.querySelector('.font-title');
+        line.querySelector('[data-mine-name]').textContent = n ? n.textContent : v;
+        line.querySelector('[data-mine-link]').setAttribute('href', a.getAttribute('href'));
+        line.querySelector('[data-mine-change]').addEventListener('click', function () {
+          try { localStorage.removeItem('bhagya_rashifal_sign'); } catch (e) {}
+          line.hidden = true;
+        });
+        line.hidden = false;
+      } catch (e) {}
+    })();
+    </script>
   </header>
 
   {# THE TWELVE COINS (redesign, step 2): three across on a phone, so all twelve signs are on the first two screens, and six
