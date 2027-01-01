@@ -1,36 +1,36 @@
 {
- "generated_at": "2027-01-01T19:10:24Z",
+ "generated_at": "2027-01-01T22:07:29Z",
  "window_days": 7,
  "truncated": [],
  "current": {
-  "start": "2026-12-25T19:10:24Z",
-  "end": "2027-01-01T19:10:24Z",
-  "loop_comments": 1275,
-  "on_prs": 872,
-  "prs": 121,
-  "on_issues": 403,
+  "start": "2026-12-25T22:07:29Z",
+  "end": "2027-01-01T22:07:29Z",
+  "loop_comments": 1257,
+  "on_prs": 862,
+  "prs": 119,
+  "on_issues": 395,
   "issues": 155,
-  "comments_per_pr": 7.21,
-  "comments_per_issue": 2.6,
+  "comments_per_pr": 7.24,
+  "comments_per_issue": 2.55,
   "duplicates": 45,
-  "duplicate_rate_pct": 3.5,
+  "duplicate_rate_pct": 3.6,
   "sent_by_kind": {
    "finished-check": 54,
    "growth-goals": 1,
-   "ops-finding": 23,
+   "ops-finding": 24,
    "ops-finding-issue": 2
   },
-  "via_outbox": 80,
+  "via_outbox": 81,
   "top_threads": [
-   {
-    "on": "issue",
-    "number": 2048,
-    "comments": 26
-   },
    {
     "on": "pr",
     "number": 2389,
     "comments": 23
+   },
+   {
+    "on": "issue",
+    "number": 2048,
+    "comments": 22
    },
    {
     "on": "pr",
@@ -49,7 +49,7 @@
    }
   ],
   "owner_touched": {
-   "prs": 121,
+   "prs": 119,
    "owner_commented": 6,
    "pct": 5
   },
@@ -60,27 +60,27 @@
   }
  },
  "previous": {
-  "start": "2026-12-18T19:10:24Z",
-  "end": "2026-12-25T19:10:24Z",
-  "loop_comments": 1227,
-  "on_prs": 736,
+  "start": "2026-12-18T22:07:29Z",
+  "end": "2026-12-25T22:07:29Z",
+  "loop_comments": 1242,
+  "on_prs": 746,
   "prs": 120,
-  "on_issues": 491,
-  "issues": 155,
-  "comments_per_pr": 6.13,
-  "comments_per_issue": 3.17,
-  "duplicates": 37,
-  "duplicate_rate_pct": 3.0,
+  "on_issues": 496,
+  "issues": 156,
+  "comments_per_pr": 6.22,
+  "comments_per_issue": 3.18,
+  "duplicates": 39,
+  "duplicate_rate_pct": 3.1,
   "sent_by_kind": {
    "growth-goals": 2,
-   "ops-finding": 26
+   "ops-finding": 25
   },
-  "via_outbox": 28,
+  "via_outbox": 27,
   "top_threads": [
    {
     "on": "issue",
     "number": 2048,
-    "comments": 32
+    "comments": 36
    },
    {
     "on": "pr",

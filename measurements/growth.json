@@ -1,25 +1,25 @@
 {
- "generated_at": "2027-01-01T19:02:43Z",
+ "generated_at": "2027-01-01T21:59:26Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2027-01-02",
  "today": {
-  "growth": 0,
-  "other": 1,
+  "growth": 1,
+  "other": 2,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.333
  },
  "this_week": {
-  "growth": 20,
-  "other": 18,
+  "growth": 21,
+  "other": 19,
   "exempt": 2,
-  "share": 0.526
+  "share": 0.525
  },
  "this_month": {
-  "growth": 13,
-  "other": 3,
+  "growth": 14,
+  "other": 4,
   "exempt": 0,
-  "share": 0.812
+  "share": 0.778
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,35 @@
   },
   {
    "date": "2027-01-02",
-   "growth": 0,
-   "other": 1,
+   "growth": 1,
+   "other": 2,
    "exempt": 0,
-   "share": 0.0
+   "share": 0.333
   }
  ],
  "cycles": [
+  {
+   "run": 53202527857,
+   "started": "2027-01-01T21:30:05Z",
+   "issue": 2431,
+   "title": "seo: pushya-nakshatra answers the star to readers asking about 'Pushya masam' (house warming, marriage); 24 visible impressions at position 7.7-9.4, 0 clicks, 2026-11-30 to 12-27",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2449,
+   "agents": {
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 53185969058,
+   "started": "2027-01-01T19:12:08Z",
+   "issue": 2461,
+   "title": "QA follow-up: minor items from PR #2458",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2463,
+   "agents": {}
+  },
   {
    "run": 53182709814,
    "started": "2027-01-01T18:45:19Z",
@@ -131,12 +153,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 2463,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 53159460262,
@@ -534,28 +551,6 @@
    "outcome": "shipped",
    "pr": 2305,
    "agents": null
-  },
-  {
-   "run": 52167814546,
-   "started": "2026-12-27T20:35:27Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2301,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 52158307181,
-   "started": "2026-12-27T19:16:03Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2301,
-   "agents": null
   }
  ],
  "goals": {
@@ -832,9 +827,9 @@
   "email_signups_28d": 1,
   "returning_share_28d": 11.5,
   "objective_top5": 0,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.526,
-  "growth_share_month": 0.812
+  "growth_share_today": 0.333,
+  "growth_share_week": 0.525,
+  "growth_share_month": 0.778
  },
  "supply": {
   "ready": [],
@@ -845,8 +840,8 @@
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2027-01-02",
-   "progress": 0.0,
-   "detail": "0 of 1 cycles on growth, target 60%",
+   "progress": 0.555,
+   "detail": "1 of 3 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -863,7 +858,7 @@
      "baseline": 0.412,
      "target": 0.5,
      "issues": [],
-     "current": 0.526,
+     "current": 0.525,
      "progress": 1.0,
      "basis": "growth_share_week"
     },

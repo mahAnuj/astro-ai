@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01T19:02:07Z",
+  "generated_at": "2027-01-01T21:58:45Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 137,
+  "open": 136,
   "with_ask": 30,
   "by_area": {
     "UNCLASSIFIED": 54,
@@ -22,7 +22,6 @@
     "NUMEROLOGY": 2,
     "DESIGN": 2,
     "BUG": 2,
-    "MAIN-RED": 1,
     "TEST": 1,
     "AGENTS": 1,
     "ANALYTICS": 1,
@@ -33,7 +32,7 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 39,
+    "bug": 38,
     "untyped": 38,
     "enhancement": 26,
     "chore": 21,
@@ -41,28 +40,13 @@
     "design": 5
   },
   "by_priority": {
-    "unset": 74,
+    "unset": 73,
     "low": 22,
     "high": 22,
     "medium": 19
   },
   "blocked": 7,
   "rows": [
-    {
-      "number": 2462,
-      "title": "[main-red] pr-gates did not pass on main at 9fa2bd7",
-      "ask": "",
-      "area": "MAIN-RED",
-      "type": "bug",
-      "priority": "unset",
-      "labels": [
-        "bug"
-      ],
-      "created": "2027-01-01T18:55:24Z",
-      "updated": "2027-01-01T18:55:24Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
     {
       "number": 2461,
       "title": "QA follow-up: minor items from PR #2458",
@@ -79,7 +63,7 @@
         "qa:in-cycle"
       ],
       "created": "2027-01-01T18:16:57Z",
-      "updated": "2027-01-01T19:01:29Z",
+      "updated": "2027-01-01T19:31:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2363,9 +2347,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2027-01-01T19:02:07Z",
+    "generated_at": "2027-01-01T21:58:45Z",
     "window_days": 28,
-    "open_now": 137,
+    "open_now": 136,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2748,15 +2732,16 @@
       {
         "date": "2027-01-01",
         "opened": 15,
-        "closed": 9,
-        "net": 6,
-        "open_end": 137,
+        "closed": 10,
+        "net": 5,
+        "open_end": 136,
         "opened_by": {
           "loop": 14,
           "ops": 1
         },
         "closed_by": {
           "close-on-evidence": 8,
+          "main-red-report": 1,
           "other": 1
         }
       }
@@ -3867,14 +3852,19 @@
         "number": 2453,
         "closed_at": "2027-01-01T16:14:35Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2462,
+        "closed_at": "2027-01-01T19:44:03Z",
+        "closer": "main-red-report"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 1,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 116,
+          "merged": 114,
           "median_h": 0.8,
           "p90_h": 2.4,
           "max_h": 49.3,
@@ -3989,7 +3979,7 @@
           ]
         },
         "28d": {
-          "merged": 308,
+          "merged": 306,
           "median_h": 0.9,
           "p90_h": 3.8,
           "max_h": 160.3,
@@ -4267,7 +4257,7 @@
         },
         {
           "date": "2027-01-01",
-          "merged": 21,
+          "merged": 22,
           "median_h": 1.4,
           "max_h": 49.3
         }
@@ -4276,13 +4266,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 291.6,
+          "age_h": 294.5,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "291.6h waiting for gates to start",
+            "reason": "294.5h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 291.6
+              "no_gates": 294.5
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4291,16 +4281,16 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 227.3,
+          "age_h": 230.2,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "226.0h waiting for a fix after QA failed (2 QA FAILs)",
+            "reason": "228.9h waiting for a fix after QA failed (2 QA FAILs)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.8,
               "gates_running": 0.1,
               "awaiting_qa": 0.4,
-              "qa_fail": 226.0
+              "qa_fail": 228.9
             },
             "qa_fails": 2,
             "pushes": 2
@@ -4309,14 +4299,14 @@
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 211.3,
+          "age_h": 214.3,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "211.0h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "213.9h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.3,
-              "qa_fail": 211.0
+              "qa_fail": 213.9
             },
             "qa_fails": 1,
             "pushes": 1
@@ -4325,35 +4315,28 @@
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 174.0,
+          "age_h": 176.9,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2403,
           "title": "Readings keep a sentence after Dr., a gem idiom survives, and the matching page drops an u",
-          "age_h": 56.3,
+          "age_h": 59.2,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2449,
           "title": "Pushya guide: Pushya masam is not the nakshatra (#2431)",
-          "age_h": 7.7,
+          "age_h": 10.6,
           "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 2460,
-          "title": "About says who runs the site and lists only the books it holds",
-          "age_h": 0.9,
-          "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2463,
           "title": "Dasha facts: the Moon's article, Hindi repeat, ruler-of test (#2461)",
-          "age_h": 0.1,
+          "age_h": 3.0,
           "waiting_on": "merge",
           "why": null
         }
