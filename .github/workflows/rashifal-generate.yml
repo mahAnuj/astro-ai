@@ -115,6 +115,40 @@ jobs:
           echo "rashi=$RASHI_IN" >> "$GITHUB_OUTPUT"
           echo "languages: $LANGS | rashi: $RASHI_IN" >> "$GITHUB_STEP_SUMMARY"
 
+      # THE LAST SEVEN DAYS, FOR THE WRITER TO SEE (2026-12-30). Rule 5 below has
+      # always asked for a difference from yesterday and never showed it. Fetched
+      # HERE because this job runs no agent: `generate` gets the text as an
+      # artifact and holds no storage credentials while the agent is running.
+      # Every step may fail without failing the night -- the writer is then told
+      # less, exactly as before.
+      - uses: astral-sh/setup-uv@v5
+        continue-on-error: true
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        continue-on-error: true
+        run: uv sync --frozen
+      - uses: google-github-actions/auth@v2
+        continue-on-error: true
+        with:
+          workload_identity_provider: projects/89117619584/locations/global/workloadIdentityPools/github/providers/astro-ai
+          service_account: agent-analytics@bhagya-500701.iam.gserviceaccount.com
+      - name: Copy the last seven days' readings
+        continue-on-error: true
+        env:
+          BHAGYA_STORAGE_BUCKET: shubhagya-cache-us
+        run: |
+          mkdir -p rashifal-history
+          uv run python scripts/fetch_rashifal_history.py \
+            --date "${{ steps.pick.outputs.date }}" --out rashifal-history | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: rashifal-history-${{ github.run_id }}
+          path: rashifal-history/*.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
   generate:
     needs: prepare
     runs-on: ubuntu-latest
@@ -153,6 +187,13 @@ jobs:
       - run: uv sync --frozen
         name: Install dependencies
 
+      - name: Bring in the last seven days' readings
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: rashifal-history-${{ github.run_id }}
+          path: .rashifal-run/history
+
       # Build the brief FIRST. If the chart, panchang or transit cannot be
       # computed this exits 2 and the job stops here, having written nothing --
       # which is the correct outcome, not a thing to retry past.
@@ -160,7 +201,7 @@ jobs:
         run: |
           set -euo pipefail
           uv run python scripts/rashifal_brief.py --lang ${{ matrix.lang }} \
-            --date "$RASHIFAL_DATE" --rashi "$RASHI" > $RUNDIR/brief-${{ matrix.lang }}.md
+            --date "$RASHIFAL_DATE" --rashi "$RASHI" --history $RUNDIR/history > $RUNDIR/brief-${{ matrix.lang }}.md
           echo "brief: $(wc -l < $RUNDIR/brief-${{ matrix.lang }}.md) lines"
           echo "key:   $(uv run python scripts/rashifal_brief.py --lang ${{ matrix.lang }} --date "$RASHIFAL_DATE" --key-only)"
           # One rashi is spliced into the published day; the merged result is
@@ -217,8 +258,11 @@ jobs:
             4. Do NOT end on a lucky colour, direction, object or ritual. The
                day's colour is rendered as a computed FIELD beside the Panchang;
                one invented here contradicts what the reader can see.
-            5. Make the twelve differ from EACH OTHER and from yesterday. The
-               old generator opened all four paragraphs of consecutive days with
+            5. Make the twelve differ from EACH OTHER and from the last seven days,
+               which each message shows you under ALREADY READ. Differ in the
+               ADVICE, not just the words: the readings of December 2026 were
+               newly worded daily and told people to rest, speak softly and
+               finish old work in most of them. The old generator opened all four paragraphs of consecutive days with
                the same frames -- "You stride out...", "At work, the...",
                "Family conversations flow...", "Take a...". Vary the opening,
                the order of concerns, and the shape. Not every reading needs
@@ -227,7 +271,14 @@ jobs:
             Then check your own work, and fix anything it reports:
               uv run python scripts/publish_rashifal.py --lang ${{ matrix.lang }} \
                 --date ${{ needs.prepare.outputs.date }} \
-                --file .rashifal-run/rashifal-${{ matrix.lang }}.txt --dry-run
+                --file .rashifal-run/rashifal-${{ matrix.lang }}.txt \
+                --history .rashifal-run/history --repeats rewrite --dry-run
+
+            It also lists advice this sign's readers have been given lately.
+            Rewrite each one so it says something else that is true of today's
+            evidence; do not reword the same advice. Stop after four rounds: a
+            repeat that is left is published and logged, never a reason to leave
+            the file out.
 
             If the brief asked for ONE rashi, that check will report "11 or 12
             sections, need exactly 12" and that is EXPECTED -- a later step
@@ -252,7 +303,8 @@ jobs:
           test -s $RUNDIR/rashifal-${{ matrix.lang }}.txt \
             || { echo "::warning::no document produced — Groq will generate at 01:00 UTC"; exit 1; }
           uv run python scripts/publish_rashifal.py --lang ${{ matrix.lang }} \
-            --date "$RASHIFAL_DATE" --file $RUNDIR/rashifal-${{ matrix.lang }}.txt $MERGE --dry-run
+            --date "$RASHIFAL_DATE" --file $RUNDIR/rashifal-${{ matrix.lang }}.txt $MERGE \
+            --history $RUNDIR/history --dry-run
 
       - uses: google-github-actions/auth@v2
         if: ${{ success() && !inputs.dry_run }}
