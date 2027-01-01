@@ -92,7 +92,7 @@ def test_post_a_change_date_names_both_signs_and_the_ist_time(client):
     r = client.post("/moon-sign", data={"birth_date": "2027-01-01"})
     assert r.status_code == 200
     assert "Virgo (Kanya)" in r.text and "Libra (Tula)" in r.text
-    assert "04:47" in r.text and "IST" in r.text
+    assert "04:48" in r.text and "IST" in r.text
 
 
 def test_the_result_is_linked_on_and_never_names_a_nakshatra(client):
@@ -120,3 +120,24 @@ def test_bad_input_is_a_400_and_is_not_echoed(client, date_s, time_s):
 
 def test_sitemap_lists_the_page(client):
     assert "/moon-sign" in client.get("/sitemap.xml").text
+
+
+def test_empty_date_is_the_pages_own_400_not_a_raw_422(client):
+    r = client.post("/moon-sign", data={"birth_date": ""})
+    assert r.status_code == 400
+    assert "text/html" in r.headers["content-type"]
+
+
+def test_the_convention_note_does_not_call_lahiri_universal(client):
+    assert "the one this site uses" in client.get("/moon-sign").text
+    assert "the one Vedic astrology uses" not in client.get("/moon-sign").text
+
+
+def test_change_time_is_never_before_the_moon_has_changed_sign():
+    from datetime import date, datetime
+    from astro_ai.moon_sign import IST, _sign_at, moon_sign_for_day
+    res = moon_sign_for_day(date(2027, 1, 1))
+    assert res.change_time_ist
+    h, m = map(int, res.change_time_ist.split(":"))
+    shown = datetime(2027, 1, 1, h, m, tzinfo=IST)
+    assert _sign_at(shown) == res.signs[1]

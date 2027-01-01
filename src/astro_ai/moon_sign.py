@@ -78,7 +78,14 @@ def moon_sign_for_day(d: date, at_time: time | None = None) -> MoonSignResult:
                 hi = mid
         change = hi
     signs = (first,) if change is None else (first, last)
-    change_str = change.astimezone(IST).strftime("%H:%M") if change else None
+    change_str = None
+    if change is not None:
+        # Round UP to the minute: flooring would show a time up to 59 s before
+        # the Moon is actually in the new sign.
+        ist = change.astimezone(IST)
+        if ist.second or ist.microsecond:
+            ist += timedelta(minutes=1)
+        change_str = ist.strftime("%H:%M")
     at_idx: int | None = None
     near = False
     if at_time is not None:

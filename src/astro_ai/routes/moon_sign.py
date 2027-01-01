@@ -53,7 +53,7 @@ async def moon_sign_form(request: Request) -> HTMLResponse:
 @router.post("/moon-sign", response_class=HTMLResponse)
 async def moon_sign_result(
     request: Request,
-    birth_date: str = Form(...),
+    birth_date: str = Form(default=""),
     birth_time: str = Form(default=""),
 ) -> HTMLResponse:
     d = parse_day(birth_date)
