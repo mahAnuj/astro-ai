@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T11:36:56Z",
+ "generated_at": "2027-01-01T15:52:01Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -396,15 +396,15 @@
    {
     "kind": "claude-quota",
     "level": "red",
-    "title": "Claude weekly quota 12% used",
+    "title": "Claude weekly quota 13% used",
     "detail": "Every agent shares one Claude Max subscription. 1 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {
     "kind": "loop-idle",
     "level": "amber",
-    "title": "Build lane idle 81% of the last 7d",
-    "detail": "136.2h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "title": "Build lane idle 82% of the last 7d",
+    "detail": "137.2h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    }
   ]
@@ -977,19 +977,13 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 17,
+  "comments": 14,
   "reasons": {
-   "already delivered": 8,
-   "other": 6,
+   "already delivered": 7,
+   "other": 4,
    "needs a workflow edit": 2,
    "fails the evidence check": 1
   },
-  "by_issue": [
-   {
-    "number": 2173,
-    "count": 3,
-    "reason": "other"
-   }
-  ]
+  "by_issue": []
  }
 }

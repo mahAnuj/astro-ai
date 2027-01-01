@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2027-01-01T11:36:56Z)
+# Lessons — last 30 days (generated 2027-01-01T15:52:01Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -21,10 +21,7 @@ deterministic, no LLM.
 
 ## Why cycles stood down (last 7 days): act on these
 
-17 stand-down comments; reasons: already delivered 8, other 6, needs a workflow edit 2, fails the evidence check 1
-- #2173: 3 cycles stood down on it (other) — chief rules on it
-
-Ranking an issue listed here again, without the fix its line names, repeats a cycle that already built nothing.
+- no issue cited by 3+ stand-downs
 
 ## Our errors
 
@@ -33,8 +30,8 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - failed verify-production runs: 7
 - ops findings now: 3
   - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
-  - [red] claude-quota: Claude weekly quota 12% used
-  - [amber] loop-idle: Build lane idle 81% of the last 7d
+  - [red] claude-quota: Claude weekly quota 13% used
+  - [amber] loop-idle: Build lane idle 82% of the last 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
