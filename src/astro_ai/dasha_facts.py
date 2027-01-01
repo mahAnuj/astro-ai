@@ -61,26 +61,34 @@ _PLANET: Final = {planet: _word(names) for planet, names in _PLANET_NAMES.items(
 _IN_SIGN: Final = tuple(
     re.compile(rf"\bin (?:the sign of )?(?:{names})\b|" + _word(names, r"\s+(?:राशि\s+)?में").pattern) for names in _SIGN_NAMES)
 _ANY_PLANET: Final = "|".join(_PLANET_NAMES)
+_LAGNA: Final = re.compile(r"\b(?:lagna|ascendant|rising)\b|लग्न", re.I)
 _RULES: Final = re.compile(rf"\b({_ANY_PLANET}) (?:also )?rules (?:the|your) (\d{{1,2}})(?:st|nd|rd|th)\b")
 _RULED: Final = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th) house\b[^.;]{{0,40}}?\bruled by ({_ANY_PLANET})\b")
 
 
 def contradicts_chart(sentence: str, chart: Chart) -> bool:
-    """True of a sentence that puts the planets it names in a sign none of them is in, or gives a house the wrong ruler."""
+    """True of a sentence that puts the planets it names in a sign none of them is in, or gives a house the wrong ruler. A sentence that
+    names the Lagna may name its sign too: "your Lagna in Libra makes this Saturn's house"."""
     lagna = RASHIS.index(chart.lagna_rashi)
     said = [(planet, int(house)) for planet, house in _RULES.findall(sentence)]
     said += [(planet, int(house)) for house, planet in _RULED.findall(sentence)]
     if any(1 <= house <= 12 and RASHI_LORDS[(lagna + house - 1) % 12] != planet for planet, house in said):
         return True
     held = {RASHIS.index(p.rashi) for p in chart.planets if _PLANET[p.name].search(sentence)}
+    if held and _LAGNA.search(sentence):
+        held.add(lagna)
     return bool(held) and any(place.search(sentence) and sign not in held for sign, place in enumerate(_IN_SIGN))
 
 
 def names_the_wrong_planet(text: str, dasha: DashaState) -> bool:
-    """True when some other planet is named more often than one of the two the reading is about."""
+    """True when a running planet is hardly named and another one is named all through, as when Rahu is called the Sun.
+
+    Both halves are needed: a right reading names each running planet in its headings and many times under them, and it may well
+    speak of the Moon or a house ruler more often than of one of the two.
+    """
     count = {planet: len(name.findall(text)) for planet, name in _PLANET.items()}
     lords = {dasha.mahadasha.lord, dasha.antardasha.lord}
-    return max(n for planet, n in count.items() if planet not in lords) > min(count[lord] for lord in lords)
+    return min(count[lord] for lord in lords) < 3 and max(n for planet, n in count.items() if planet not in lords) >= 6
 
 
 def _house_rulers(chart: Chart) -> str:

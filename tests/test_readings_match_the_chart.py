@@ -269,7 +269,7 @@ def test_a_dasha_reading_about_the_wrong_planet_is_never_shown(client, saved_cha
     other = next(p for p in ("Sun", "Moon", "Mars") if p not in lords)
     elsewhere = next(r for r in chart.RASHIS if all(p.rashi != r for p in natal.planets)).split(" ")[0]
     said = {"right": f"{' and '.join(sorted(lords))} run now. {BODY}{state.antardasha.lord} sits in {elsewhere}.",
-            "wrong": f"{other} runs now. {other} is strong. {other} leads. {state.mahadasha.lord} and {state.antardasha.lord}. {BODY}"}
+            "wrong": f"{other} runs now. {other} is strong. {other} leads. {BODY}"}
     seen: list = []
     monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: (
         seen.append(k), "".join(f"## Part {n}\n{said[replies[len(seen) - 1]]}\n\n" for n in range(5)))[1])

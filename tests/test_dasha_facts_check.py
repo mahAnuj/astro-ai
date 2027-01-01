@@ -21,6 +21,8 @@ DASHA = DashaState(DashaPeriod("Rahu", date(2020, 8, 18), date(2038, 8, 18), 18.
     "Health-wise, the 6th house of ailments is ruled by Venus exalted in Pisces.",
     "Saturn rules the 10th from Libra.",
     "Rahu sits in Aquarius, beside Saturn.",
+    "Saturn sits in Libra.",
+    "With your Lagna in Libra, Saturn in Aries is weak.",
 ])
 def test_a_sentence_the_chart_contradicts_is_caught(wrong):
     assert contradicts_chart(wrong, CHART)
@@ -35,14 +37,24 @@ def test_a_sentence_the_chart_contradicts_is_caught(wrong):
     "Saturn also rules Aquarius, your 5th sign.",
     "शनिवार का दिन और रविवार का दिन, दोनों ठीक हैं।",
     "You may feel settled in Libra season.",
+    "Your ascendant in Libra gives Saturn a special role as a yogakaraka.",
+    "Saturn's rule over your 4th and 5th houses is strong, as your Lagna in Libra shows.",
+    "Rahu and Saturn together sit in Capricorn, and your Lagna in Libra makes this the 4th house.",
+    "तुला राशि में लग्न होने से शनि आपके लिए शुभ हैं।",
 ])
 def test_a_sentence_the_chart_supports_stays(right):
     assert not contradicts_chart(right, CHART)
 
 
 def test_a_reading_that_calls_rahu_the_sun_is_caught():
-    assert names_the_wrong_planet("आप रवि (राहु) के महादशा में हैं। रवि के भीतर शनि है। रवि और शनि मित्र हैं। रवि गहरा है।", DASHA)
-    assert not names_the_wrong_planet("आप राहु महादशा में हैं। राहु के भीतर शनि है। रविवार को शनि और राहु। शनि के बाद बुध।", DASHA)
+    assert names_the_wrong_planet("आप रवि (राहु) के महादशा में हैं। " + "रवि के भीतर शनि है। रवि और शनि मित्र हैं। " * 3, DASHA)
+    assert not names_the_wrong_planet("राहु महादशा में शनि की अंतर्दशा है। " + "रविवार को आराम करें। " * 7, DASHA), "Sunday is not the Sun"
+
+
+def test_a_right_reading_may_name_another_planet_more_often_than_a_running_one():
+    moon = "The Moon is in Sagittarius. Your Moon sign matters. "
+    assert not names_the_wrong_planet("Rahu mahadasha. Rahu leads. Rahu asks. Saturn antardasha. " + moon + "The Moon's mind.", DASHA)
+    assert not names_the_wrong_planet("Rahu leads. Saturn slows. " * 3 + moon * 4, DASHA)
     assert not names_the_wrong_planet("The day looks steady and kind.", DASHA)
 
 

@@ -70,8 +70,8 @@ wrote these two is inferred from the shuffle and the wording; the page does not 
 
 - **The larger free model goes first** for a reading of one person's chart (`providers._larger_model_first`). The smaller one still answers when the
   larger has no room. The daily rashifal stays shuffled. No model is added, and nothing is paid.
-- **A dasha reading is checked before it is shown** (`dasha_facts`). One that names another planet more often than a running one is asked
-  for once more, then not shown at all: the page asks the reader to try again, and nothing is saved. A sentence that puts a planet in
+- **A dasha reading is checked before it is shown** (`dasha_facts`). One that hardly names a running planet (under 3 times) and names
+  another all through (6 or more) is asked for once more, then not shown at all: the page asks the reader to try again, and nothing is saved. A sentence that puts a planet in
   a sign it is not in, or gives a house the wrong ruler, is taken out. The second call happens only after a wrong reading.
 - Not caught: a wrong aspect in prose, and a wrong house ruler in Hindi.
 
