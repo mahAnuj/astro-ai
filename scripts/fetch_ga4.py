@@ -897,7 +897,8 @@ TOOL_DONE = {"kundli": ("kundli_generated", ""), "ask": ("ask_answered", ""),
              "numerology_compat": ("numerology_completed", "compat"),
              "manglik": ("dosha_check_completed", "manglik"),
              "sade_sati": ("dosha_check_completed", "sade_sati"),
-             "kaal_sarp": ("dosha_check_completed", "kaal_sarp")}
+             "kaal_sarp": ("dosha_check_completed", "kaal_sarp"),
+             "moon_sign": ("dosha_check_completed", "moon_sign")}
 # box -> its steps in order, then the ways out of it that are not a step.
 BOX_STEPS = {
     "subscribe": ((("shown", "subscribe_shown"), ("sent", "subscribe_completed")),

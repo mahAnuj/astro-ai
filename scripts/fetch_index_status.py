@@ -100,6 +100,7 @@ FIXED_ROUTES = {
     "/muhurat": [TPL + "muhurat_finder.html"],
     "/manglik-check": [TPL + "dosha_check_form.html"],
     "/sade-sati-check": [TPL + "dosha_check_form.html"],
+    "/moon-sign": [TPL + "moon_sign.html"],
     "/kaal-sarp-check": [TPL + "dosha_check_form.html"],
     "/numerology": [TPL + "numerology.html"],
     "/numerology/compatibility": [TPL + "numerology_compat.html"],

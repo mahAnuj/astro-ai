@@ -5049,7 +5049,7 @@ MUTATIONS = [
      "test_tool_link_from_a_learn_page_sends_one_cta_click"),
     ("#570: a tool root drops out of the allowlist (the articles still link to it)",
      "src/astro_ai/static/analytics.js",
-     "'/sade-sati-check', '/kaal-sarp-check'",
+     "'/sade-sati-check', '/moon-sign', '/kaal-sarp-check'",
      "'/kaal-sarp-check'",
      "test_every_tool_href_pinned_by_the_routing_test_is_in_the_allowlist"),
     ("#570: analytics.js is linked without a content fingerprint (stale for returning visitors)",

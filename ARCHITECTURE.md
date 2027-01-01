@@ -30,8 +30,8 @@ trust the number.
 |---|---|---|
 | Python | measured | `find src -name '*.py' \| xargs cat \| wc -l` |
 | top-level modules | measured | `ls src/astro_ai/*.py \| wc -l` |
-| route handlers | 84 | `grep -rhoE '^@router\.(get\|post\|put\|delete\|patch\|head\|options)\(' src/astro_ai/routes/*.py \| wc -l` |
-| modules declaring a router | 25 | `grep -ln '^router = APIRouter' src/astro_ai/routes/*.py \| wc -l` |
+| route handlers | 86 | `grep -rhoE '^@router\.(get\|post\|put\|delete\|patch\|head\|options)\(' src/astro_ai/routes/*.py \| wc -l` |
+| modules declaring a router | 26 | `grep -ln '^router = APIRouter' src/astro_ai/routes/*.py \| wc -l` |
 | top-level templates | measured | `ls src/astro_ai/templates/*.html \| wc -l` |
 | `/learn` articles | measured | `ls src/astro_ai/templates/learn/*.html \| wc -l` |
 | LLM prompt templates | 11 | `ls src/astro_ai/prompts/*.txt \| wc -l` |
@@ -138,6 +138,7 @@ src/astro_ai/
   numerology.py    1,910  Chaldean + Lo Shu calculators
   festival_registry.py 1,683
   muhurat.py       2,067  electional scoring; shares angas with panchang
+  moon_sign.py       ~100  date-only Moon sign finder (#2436): IST day, sign change by bisection; served by routes/moon_sign.py, 0 LLM tokens
   muhurat_factors.py 541  why a finder row rated as it did: REGISTRY of factor/exclusion keys, each
                         sourced | contested | site_convention with a knowledge heading and a page sentence;
                         explain() and legend() are pure functions (0 tokens, 0 I/O) behind the Jinja globals
@@ -193,7 +194,7 @@ src/astro_ai/
                         ASTRO_AI_COOKIE_SECRET (#255); unlike chart.fingerprint_chart it is a secret
   notify.py          418  Telegram alerts — diagnostics only for kundli/matching/dosha/numerology (#255);
                         kundli alert carries one QUALITY line of counts and kind names (#967)
-  routes/            27 files — 24 declare a router, 67 handlers (see §1)
+  routes/            28 files — 25 declare a router, 69 handlers (see §1)
   knowledge/*.md     classical source material — the authority for astrological claims
   prompts/*.txt      11 LLM prompt templates
   reading_guard.py   takes out of a finished reading what the chart or our sources do not support

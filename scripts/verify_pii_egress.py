@@ -553,6 +553,12 @@ for _name, _path in (("manglik", "/manglik-check"), ("sade-sati", "/sade-sati-ch
     scenario(_name + "-dosha", expects={"telegram": ONE, "llm": NONE_})(_dosha(_path))
 
 
+@scenario("moon-sign", expects={"telegram": NONE_, "llm": NONE_})
+def _moon_sign(c, e):
+    # #2436: date-only, stateless; nothing is alerted, saved or sent to a model.
+    assert c.post("/moon-sign", data={"birth_date": DOB}).status_code == 200
+
+
 @scenario("numerology", expects={"telegram": ONE, "llm": NONE_})
 def _numerology(c, e):
     assert c.post("/numerology", data={"name": NAME, "birth_date": DOB}).status_code == 200
