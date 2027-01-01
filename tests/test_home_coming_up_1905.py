@@ -38,6 +38,12 @@ def _has_strip(text: str) -> bool:
 HUB = "/rashifal/2027"
 
 
+def _has_hub_row(text: str) -> bool:
+    """The #1920 row as the strip draws it: the hub's link with its date straight after. Neither the bare link
+    (the nav and footer carry it) nor the bare date (the day's own line prints it on 1 January) is the row."""
+    return bool(re.search(rf'<a href="{HUB}"[^>]*>[^<]*</a>\s*<time datetime="2027-01-01"', text))
+
+
 def _festival_links(strip: str) -> list[str]:
     """The strip's /learn links less the #1920 Rashifal 2027 row, which is not a festival."""
     return [h for h in re.findall(r'<a href="(/learn/[^"]+)"', strip) if h != HUB]
@@ -144,7 +150,7 @@ def test_home_strip_carries_the_rashifal_2027_hub_row_with_its_date_and_name(cli
     _after_the_campaign(monkeypatch)
     strip = _strip(client.get("/").text)
     assert f'<a href="{HUB}"' in strip
-    assert 'datetime="2027-01-01"' in strip
+    assert _has_hub_row(strip)
     assert "Rashifal 2027" in strip
     hi = _strip(client.get("/?lang=hi").text)
     assert f'<a href="/hi{HUB}"' in hi and "राशिफल 2027" in html.unescape(hi)
@@ -178,8 +184,8 @@ def test_home_has_no_hub_row_when_there_is_no_strip_and_is_200(client, monkeypat
     resp = client.get("/")
     assert resp.status_code == 200
     # The nav and footer link the hub sitewide (rank audit 2026-12), so look for the
-    # strip's own hub row, its datetime, not for the bare href.
-    assert not _has_strip(resp.text) and 'datetime="2027-01-01"' not in resp.text
+    # strip's own hub row, link and date together, not for the bare href.
+    assert not _has_strip(resp.text) and not _has_hub_row(resp.text)
 
 
 # --- the IST day, not the server's UTC date (#798) ----------------------------
