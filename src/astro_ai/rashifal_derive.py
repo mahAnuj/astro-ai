@@ -24,6 +24,7 @@ from astro_ai import cache, daily_cache
 from astro_ai import providers as llm_providers
 from astro_ai.chart import _RASHI_NAME_TOKENS
 from astro_ai.llm import parse_sectioned_reading
+from astro_ai.rashifal_quality import wrong_language
 from astro_ai.routes.deps import RASHIFAL_PROMPT_PATH
 from astro_ai.routes.llm_support import _durable_get
 
@@ -188,6 +189,9 @@ def derive_single_reading(idx: int, lang: str, today_iso: str) -> str | None:
         if not ok:
             log.warning("rashifal derive: section %d/%s fails the gate (%s)", idx, lang, reason)
             return None
+        if foreign := wrong_language(body, lang):
+            log.warning("rashifal derive: section %d is not all in %s (%r)", idx, lang, foreign)
+            return None
         return body
     except Exception:  # noqa: BLE001 — a derive failure is a miss, never a 500
         log.warning("rashifal derive failed for idx=%s lang=%s (swallowed)", idx, lang, exc_info=True)
@@ -212,6 +216,9 @@ def derive_all_readings(lang: str, today_iso: str) -> dict[int, str]:
             ok, reason = llm_providers.passes_quality(body, "rashifal_single")
             if not ok:
                 log.warning("rashifal derive: section %d/%s fails the gate (%s)", idx, lang, reason)
+                continue
+            if foreign := wrong_language(body, lang):
+                log.warning("rashifal derive: section %d is not all in %s (%r)", idx, lang, foreign)
                 continue
             out[idx] = body
         return out

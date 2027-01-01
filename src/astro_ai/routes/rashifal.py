@@ -32,8 +32,9 @@ from astro_ai.chart import (compute_chart, compute_panchang,
                             RASHIFAL_REFERENCE_PLACE, rashifal_day_moment,
                             reading_today,
                             area_ratings_for_rashi, remedy_for_rashi)
-from astro_ai.llm import RASHI_CANONICAL_SLUGS, parse_sectioned_reading
+from astro_ai.llm import RASHI_CANONICAL_SLUGS, WrongLanguage, parse_sectioned_reading
 from astro_ai.rashifal_derive import derive_all_readings, derive_single_reading
+from astro_ai.rashifal_quality import wrong_language
 from astro_ai import providers as llm_providers
 from astro_ai.providers import AllProvidersExhausted
 from astro_ai.routes.deps import (
@@ -423,6 +424,8 @@ async def rashifal_single(request: Request, rashi: str) -> HTMLResponse:
     # nothing about a degraded entry written by an older build.
     if reading_body is not None:
         ok, reason = llm_providers.passes_quality(reading_body, "rashifal_single")
+        if ok and (foreign := wrong_language(reading_body, lang)):
+            ok, reason = False, f"not all in {lang}: {foreign!r}"
         if not ok:
             log.warning("rashifal_single: discarding cached %s (%s) — regenerating",
                         cache_key, reason)
@@ -537,6 +540,8 @@ async def rashifal_single(request: Request, rashi: str) -> HTMLResponse:
             }, today_iso)
         except Exception as err:
             log.exception("rashifal single-rashi generation failed for %s", canonical_slug)
+            if isinstance(err, WrongLanguage):
+                _regen_fail(cache_key)      # two live calls spent; not again on every pageview
             _fire_error_alert(request, err, f"rashifal_single:{canonical_slug}")
             _title, _msg = _llm_error_friendly(err, lang)
             if is_htmx:

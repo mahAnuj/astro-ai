@@ -31,7 +31,7 @@ def _text(fragment: str) -> str:
 @pytest.mark.parametrize("lang, prefix, hub", PAGES)
 @pytest.mark.parametrize("slug", ["aries", "pisces"])
 def test_the_reading_carries_the_signs_own_year(client, stub_llm, rashi_body, lang, prefix, hub, slug):
-    stub_llm(lambda _n: rashi_body(heading="Aries / Mesha"))
+    stub_llm(lambda _n, lang: rashi_body(heading="Aries / Mesha", lang=lang))
     r = client.get(f"{prefix}/rashifal/{slug}")
     assert r.status_code == 200
     steps = re.findall(r'<a\b[^>]*\bhref="([^"]*)"[^>]*\bdata-cta="rashifal-2027"[^>]*>(.*?)</a>', r.text, re.S)
@@ -49,7 +49,7 @@ def test_a_tap_opens_the_signs_page(client, stub_llm, lang, prefix, hub):
 
 
 def test_the_step_comes_right_after_the_reading_and_before_the_planet_notes(client, stub_llm, rashi_body):
-    stub_llm(lambda _n: rashi_body(heading="Aries / Mesha"))
+    stub_llm(lambda _n, lang: rashi_body(heading="Aries / Mesha", lang=lang))
     page = client.get("/hi/rashifal/aries").text
     first, last = (m.start() for m in re.finditer(r'data-cta="rashifal-2027"', page))
     # The panel by its heading: the sentence above the reading names Chandra Bala too (2026-12-30).

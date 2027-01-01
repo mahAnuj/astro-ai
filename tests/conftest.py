@@ -587,14 +587,24 @@ def stub_llm(monkeypatch):
     sequence of requests would have made. Several defects here were not wrong
     output but unbounded cost — a body that failed the read gate regenerated on
     every single pageview, all day, on the quota that caused a 21-day outage.
+
+    A function taking `(n, lang)` is also told which language was asked for: a
+    reading in the other one is asked for again (`rashifal_quality.wrong_language`).
     """
+    import inspect
+
     import astro_ai.llm as llm
 
     calls = {"n": 0}
 
     def _install(text_or_fn):
+        wants_lang = callable(text_or_fn) and len(inspect.signature(text_or_fn).parameters) == 2
+
         def fake(*a, **k):
             calls["n"] += 1
+            if wants_lang:
+                system = (k.get("messages") or a[0])[0]["content"]
+                return text_or_fn(calls["n"], "hi" if "entirely in Hindi" in system else "en")
             return text_or_fn(calls["n"]) if callable(text_or_fn) else text_or_fn
 
         monkeypatch.setattr(llm.providers, "chat", fake)
@@ -612,8 +622,8 @@ def rashi_body():
     `__init__.py` just to share one function is not worth the import surface.
     """
 
-    def _build(n_chars: int = 900, heading: str = "Aries / Mesha") -> str:
-        filler = "A steady day for measured work. "
+    def _build(n_chars: int = 900, heading: str = "Aries / Mesha", lang: str = "en") -> str:
+        filler = "आज का दिन शुभ है। " if lang == "hi" else "A steady day for measured work. "
         return f"## {heading}\n" + filler * (n_chars // len(filler) + 1)
 
     return _build

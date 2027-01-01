@@ -42,7 +42,7 @@ from __future__ import annotations
 import re
 
 __all__ = ["check_reading", "opening_repeats", "missing_reader_lines", "READER_LABELS",
-           "tone_conflicts", "LINE_EVIDENCE",
+           "tone_conflicts", "LINE_EVIDENCE", "wrong_language",
            "GROUNDING_RULES", "STYLE_RULES",
            "TITHIS", "NAKSHATRAS"]
 
@@ -170,6 +170,36 @@ def missing_reader_lines(body: str) -> list[str]:
         if best is None or len(missing) < len(best):
             best = missing
     return best or []
+
+
+# --- One language per reading (owner, 2027-01-01: "Only fix the Hindi") -------
+#
+# The English readings of 2026-12-18 (10 of 12 signs) and 2027-01-01 (Aries and
+# Scorpio) went out partly in Hindi. Nothing could see it: every check above reads
+# for a broken rule, and `missing_reader_lines` accepts either language's labels.
+#
+# Unlike the style rules, this one is ENFORCED on both paths. A reader who cannot
+# read half of a reading has not been given one, and asking once more is enough
+# (`llm._generate_rashifal_single`).
+_DEVANAGARI = re.compile(r"[\u0900-\u097F]+")
+#: A Latin word of three letters or more with a small letter in it, so UPI, OTP and
+#: PDF stay allowed in Hindi. Measured: none in the 168 Hindi readings published
+#: 2026-12-17 to 12-30.
+_LATIN_WORD = re.compile(r"\b(?=[A-Z]*[a-z])[A-Za-z]{3,}\b")
+
+
+def wrong_language(body: str, lang: str) -> str:
+    """The first words that are not in the reader's language, or "" when all are.
+
+    The `## Aries / Mesha` heading is skipped: it is the same in both languages and
+    the page prints its own. An unknown `lang` checks nothing. Never raises.
+    """
+    try:
+        text = re.sub(r"^#.*$", "", body or "", flags=re.M)
+        foreign = {"en": _DEVANAGARI, "hi": _LATIN_WORD}.get(lang)
+        return " ".join(foreign.findall(text)[:3]) if foreign else ""
+    except Exception:  # noqa: BLE001 - same contract as check_reading
+        return ""
 
 
 # --- Tone must agree with the evidence (owner, 2026-11-09) -------------------

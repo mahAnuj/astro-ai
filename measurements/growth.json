@@ -1,27 +1,27 @@
 {
- "generated_at": "2027-01-01T04:51:36Z",
+ "generated_at": "2027-01-01T11:28:58Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2027-01-01",
  "today": {
-  "growth": 0,
+  "growth": 7,
   "other": 1,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.875
  },
  "this_week": {
-  "growth": 7,
+  "growth": 14,
   "other": 16,
   "exempt": 2,
-  "share": 0.304
+  "share": 0.467
  },
  "this_month": {
-  "growth": 0,
+  "growth": 7,
   "other": 1,
   "exempt": 0,
-  "share": 0.0
+  "share": 0.875
  },
- "must_pick_growth": true,
+ "must_pick_growth": false,
  "days": [
   {
    "date": "2026-12-19",
@@ -116,13 +116,113 @@
   },
   {
    "date": "2027-01-01",
-   "growth": 0,
+   "growth": 7,
    "other": 1,
    "exempt": 0,
-   "share": 0.0
+   "share": 0.875
   }
  ],
  "cycles": [
+  {
+   "run": 53127881638,
+   "started": "2027-01-01T10:49:30Z",
+   "issue": 2431,
+   "title": "seo: pushya-nakshatra answers the star to readers asking about 'Pushya masam' (house warming, marriage); 24 visible impressions at position 7.7-9.4, 0 clicks, 2026-11-30 to 12-27",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2449,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 2
+   }
+  },
+  {
+   "run": 53127325841,
+   "started": "2027-01-01T10:44:06Z",
+   "issue": 2430,
+   "title": "return: the rashifal hub forgets which sign a reader is, so day two starts from the same 12-sign grid (returning readers 11.5%, 133 of 1,155, 2026-11-30 to 12-27)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2448,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 53125955046,
+   "started": "2027-01-01T10:31:03Z",
+   "issue": 2437,
+   "title": "growth: no Saturn Mahadasha page; Sun and Rahu dasha pages earn 5,339 impressions at position 5-7, and Saturn's 19 years are one H3 in shani-saturn (80 impressions)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2446,
+   "agents": {}
+  },
+  {
+   "run": 53123974779,
+   "started": "2027-01-01T10:12:18Z",
+   "issue": 2432,
+   "title": "seo: sun-mahadasha ranks 6.6 for 'sun mahadasha and marriage' (16 impr, 0 clicks) and answers it at line 104; the In short box does not (2026-11-30 to 12-27)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2447,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 53120933442,
+   "started": "2027-01-01T09:43:14Z",
+   "issue": 2437,
+   "title": "growth: no Saturn Mahadasha page; Sun and Rahu dasha pages earn 5,339 impressions at position 5-7, and Saturn's 19 years are one H3 in shani-saturn (80 impressions)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2446,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 53115002948,
+   "started": "2027-01-01T08:46:10Z",
+   "issue": 2429,
+   "title": "signup: the daily-email box never opens on a first visit, and 88% of a day's readers are on one (1 sign-up in 572 engaged sessions, 2026-11-30 to 12-27)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2444,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 53110063835,
+   "started": "2027-01-01T07:59:04Z",
+   "issue": 2433,
+   "title": "seo: the-9-grahas-overview has no list of the nine above line 40; 'grah list', '9 grahas' rank 8-12 (559 impr, 0.54% CTR, 2026-11-30 to 12-27)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2442,
+   "agents": {
+    "architect": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 53058981774,
    "started": "2027-01-01T00:00:15Z",
@@ -471,91 +571,6 @@
    "outcome": "shipped",
    "pr": 2276,
    "agents": {}
-  },
-  {
-   "run": 52003581783,
-   "started": "2026-12-26T20:22:47Z",
-   "issue": 1636,
-   "title": "seo: indexing \u2014 vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2279,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 52001530461,
-   "started": "2026-12-26T20:05:44Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2276,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 51999144509,
-   "started": "2026-12-26T19:45:17Z",
-   "issue": 1636,
-   "title": "seo: indexing \u2014 vivah-muhurat-2027 and griha-pravesh-muhurat-2026-2027 crawled-not-indexed, gochar-2027 unknown to Google",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2279,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 51995114944,
-   "started": "2026-12-26T19:11:31Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2276,
-   "agents": null
-  },
-  {
-   "run": 51977625972,
-   "started": "2026-12-26T16:46:54Z",
-   "issue": 456,
-   "title": "needs-human-review can be applied with no stated reason, which makes the merge block unactionable",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2272,
-   "agents": null
-  },
-  {
-   "run": 51957586744,
-   "started": "2026-12-26T13:56:47Z",
-   "issue": 2267,
-   "title": "seo: answer 'which rashi has sade sati now' near the top of the Sade Sati page (slice of #267)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2268,
-   "agents": null
-  },
-  {
-   "run": 51938510966,
-   "started": "2026-12-26T11:03:46Z",
-   "issue": 2093,
-   "title": "QA follow-up: minor items from PR #2091",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2265,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
   }
  ],
  "goals": {
@@ -832,12 +847,14 @@
   "email_signups_28d": 1,
   "returning_share_28d": 11.5,
   "objective_top5": 0,
-  "growth_share_today": 0.0,
-  "growth_share_week": 0.304,
-  "growth_share_month": 0.0
+  "growth_share_today": 0.875,
+  "growth_share_week": 0.467,
+  "growth_share_month": 0.875
  },
  "supply": {
-  "ready": [],
+  "ready": [
+   2436
+  ],
   "floor": 3,
   "short": true
  },
@@ -845,14 +862,14 @@
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2027-01-01",
-   "progress": 0.0,
-   "detail": "0 of 1 cycles on growth, target 60%",
+   "progress": 1.0,
+   "detail": "7 of 8 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W53",
-   "progress": 0.449,
+   "progress": 0.605,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -863,8 +880,8 @@
      "baseline": 0.412,
      "target": 0.5,
      "issues": [],
-     "current": 0.304,
-     "progress": 0.0,
+     "current": 0.467,
+     "progress": 0.625,
      "basis": "growth_share_week"
     },
     {
@@ -994,7 +1011,13 @@
   1834,
   1922,
   1979,
-  2074
+  2074,
+  2430,
+  2431,
+  2432,
+  2433,
+  2436,
+  2437
  ],
  "path": [
   {
@@ -1012,9 +1035,12 @@
    ],
    "key_now": 0,
    "key_target": 1,
-   "owner": null,
-   "why_unowned": "never answered",
-   "unowned_since": "2026-12-29"
+   "owner": {
+    "issue": 2345,
+    "said": "2027-01-01"
+   },
+   "why_unowned": null,
+   "unowned_since": null
   },
   {
    "stage": "kundli",
@@ -1031,9 +1057,12 @@
    ],
    "key_now": 73,
    "key_target": 102,
-   "owner": null,
-   "why_unowned": "never answered",
-   "unowned_since": "2026-12-29"
+   "owner": {
+    "issue": 2069,
+    "said": "2027-01-01"
+   },
+   "why_unowned": null,
+   "unowned_since": null
   },
   {
    "stage": "signup",
@@ -1050,9 +1079,12 @@
    ],
    "key_now": 1,
    "key_target": 7,
-   "owner": null,
-   "why_unowned": "never answered",
-   "unowned_since": "2026-12-29"
+   "owner": {
+    "issue": 2429,
+    "said": "2027-01-01"
+   },
+   "why_unowned": null,
+   "unowned_since": null
   },
   {
    "stage": "return",
@@ -1069,9 +1101,12 @@
    ],
    "key_now": 11.5,
    "key_target": 14.8,
-   "owner": null,
-   "why_unowned": "never answered",
-   "unowned_since": "2026-12-29"
+   "owner": {
+    "issue": 2430,
+    "said": "2027-01-01"
+   },
+   "why_unowned": null,
+   "unowned_since": null
   }
  ],
  "funnels": []
