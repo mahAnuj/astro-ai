@@ -111,7 +111,7 @@ def _wrong_length(sentence: str, dasha: DashaState) -> bool:
     if "mahadasha" not in sentence.lower() or _PART_OF_IT.search(sentence):
         return False
     right = {_VIM_YEARS[planet] for planet, name in _PLANET.items() if name.search(sentence)}
-    right |= {sum(_VIM_YEARS.values()), int(dasha.antardasha.years), int(dasha.antardasha.years) + 1}
+    right |= {_VIM_YEARS[dasha.mahadasha.lord], sum(_VIM_YEARS.values()), int(dasha.antardasha.years), int(dasha.antardasha.years) + 1}
     said = (_NUMBERS.index(n.lower()) + 1 if n.lower() in _NUMBERS else int(n) for n in _LASTS.findall(sentence))
     return any(years not in right for years in said)
 
@@ -156,6 +156,17 @@ def names_the_wrong_planet(text: str, dasha: DashaState) -> bool:
     return min(count[lord] for lord in lords) < 3 and max(n for planet, n in count.items() if planet not in lords) >= 6
 
 
+#: "Next antardasha", "अगला अंतरदाशा", "अगले उपदशा": the reading says what comes next.
+_SAYS_NEXT: Final = re.compile(r"\bnext (?:antardasha|sub\W?period)|अगल[ाीे] (?:अं|अन्|उप)", re.I)
+
+
+def names_the_wrong_next_period(text: str, dasha: DashaState) -> bool:
+    """True when the reading speaks of the next Antardasha and its planet is named nowhere. Read live: Jupiter, with invented dates, where
+    Mercury comes next."""
+    coming = dasha.upcoming_antardashas[0] if dasha.upcoming_antardashas else dasha.next_mahadasha
+    return coming is not None and bool(_SAYS_NEXT.search(text)) and not _PLANET[coming.lord].search(text)
+
+
 def _house_rulers(chart: Chart) -> str:
     lagna = RASHIS.index(chart.lagna_rashi)
     house_of = {p.name: p.house for p in chart.planets}
@@ -171,7 +182,7 @@ def facts_for_prompt(chart: Chart, dasha: DashaState) -> str:
     lines = [
         "--- COMPUTED FACTS (state no house ruler, dignity, aspect, friendship or length that is not listed here) ---",
         f"Full length: {maha.lord} Mahadasha {_VIM_YEARS[maha.lord]} years, {antar.lord} Antardasha {months // 12} years {months % 12} months",
-        f"House rulers: {_house_rulers(chart)}",
+        f"House rulers: {_house_rulers(chart)}. Rahu and Ketu rule no house and have no own sign.",
         friendship(dasha.mahadasha.lord, dasha.antardasha.lord),
         format_planet_dignity_for_prompt(chart),
         "Houses each planet aspects, and no others: "

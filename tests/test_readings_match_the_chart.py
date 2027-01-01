@@ -261,7 +261,8 @@ def test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for(monkeypatch):
     assert "7th house from itself" not in message, "read as the 7th house of the chart"
 
 
-@pytest.mark.parametrize("replies,status,calls", [(["wrong", "right"], 200, 2), (["wrong", "wrong"], 502, 2), (["right"], 200, 1)])
+@pytest.mark.parametrize("replies,status,calls", [(["wrong", "right"], 200, 2), (["wrong", "wrong"], 502, 2), (["right"], 200, 1),
+                                                  (["not next", "right"], 200, 2), (["not next", "not next"], 502, 2)])
 def test_a_dasha_reading_about_the_wrong_planet_is_never_shown(client, saved_chart, monkeypatch, replies, status, calls):
     """Read live: a Hindi reading of Rahu that called it the Sun. A second try is shown only if it is about the right planets."""
     from astro_ai import chart, llm
@@ -272,6 +273,7 @@ def test_a_dasha_reading_about_the_wrong_planet_is_never_shown(client, saved_cha
     other = next(p for p in ("Sun", "Moon", "Mars") if p not in lords)
     elsewhere = next(r for r in chart.RASHIS if all(p.rashi != r for p in natal.planets)).split(" ")[0]
     said = {"right": f"{' and '.join(sorted(lords))} run now. {BODY}{state.antardasha.lord} sits in {elsewhere}.",
+            "not next": f"{' and '.join(sorted(lords))} run now. {BODY}The next Antardasha brings change.",
             "wrong": f"{other} runs now. {other} is strong. {other} leads. {BODY}"}
     seen: list = []
     monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: (

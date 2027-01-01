@@ -150,7 +150,7 @@ async def dasha_deep_dive(request: Request) -> HTMLResponse:
     except Exception as err:
         log.exception("dasha deep dive LLM generation failed")
         _fire_error_alert(request, err, "dasha")
-        _title, _msg = _llm_error_friendly(err)
+        _title, _msg = _llm_error_friendly(err, lang)
         return templates.TemplateResponse(
             request, "error.html",
             {"title": _title, "message": _msg},
