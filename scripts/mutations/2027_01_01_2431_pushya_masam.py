@@ -1,0 +1,23 @@
+"""#2431: Pushya masam block on the Pushya nakshatra guide."""
+MUTATIONS = [
+    ("#2431: pushya guide drops the masam heading",
+     "src/astro_ai/templates/learn/pushya-nakshatra.html",
+     "<h2>Is Pushya masam the same as Pushya nakshatra?</h2>",
+     "<h2>Pushya masam</h2>",
+     "test_h2_once_and_after_the_auspicious_answer"),
+    ("#2431: pushya guide no longer links the finder",
+     "src/astro_ai/templates/learn/pushya-nakshatra.html",
+     '<a href="/muhurat/griha-pravesh">muhurat finder for griha pravesh</a>',
+     "muhurat finder",
+     "test_block_says_different_and_links_the_finder"),
+    ("#2431: pushya masam block calls the month good",
+     "src/astro_ai/templates/learn/pushya-nakshatra.html",
+     "This page gives no rule by month name.",
+     "The month is a good one.",
+     "test_block_has_no_verdict_words"),
+    ("#2431: pushya guide restores the unsourced top-muhurta claim",
+     "src/astro_ai/templates/learn/pushya-nakshatra.html",
+     "<li><strong>Buying property</strong></li>",
+     "<li><strong>Buying property, gruha pravesh (Pushya is on the favourable-star list for gruha pravesh)</strong></li>",
+     "test_unsourced_top_muhurta_claim_is_gone"),
+]
