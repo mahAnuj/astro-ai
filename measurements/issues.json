@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T21:08:14Z",
+  "generated_at": "2027-01-01T04:51:00Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
   "open": 131,
@@ -254,10 +254,13 @@
       "labels": [
         "bug",
         "priority:low",
-        "qa"
+        "qa",
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle"
       ],
       "created": "2026-12-28T07:03:24Z",
-      "updated": "2026-12-28T07:03:24Z",
+      "updated": "2027-01-01T00:24:50Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1231,7 +1234,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2026-12-31T18:30:14Z",
+      "updated": "2027-01-01T03:37:10Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1308,7 +1311,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2026-12-31T16:59:44Z",
+      "updated": "2027-01-01T03:37:08Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2262,25 +2265,11 @@
     }
   ],
   "trend": {
-    "generated_at": "2026-12-31T21:08:14Z",
+    "generated_at": "2027-01-01T04:51:00Z",
     "window_days": 28,
     "open_now": 131,
     "merged_open_hours": 24,
     "days": [
-      {
-        "date": "2026-12-04",
-        "opened": 7,
-        "closed": 6,
-        "net": 1,
-        "open_end": 148,
-        "opened_by": {
-          "loop": 7
-        },
-        "closed_by": {
-          "close-on-evidence": 5,
-          "main-red-report": 1
-        }
-      },
       {
         "date": "2026-12-05",
         "opened": 5,
@@ -2657,6 +2646,15 @@
         "closed_by": {
           "other": 1
         }
+      },
+      {
+        "date": "2027-01-01",
+        "opened": 0,
+        "closed": 0,
+        "net": 0,
+        "open_end": 131,
+        "opened_by": {},
+        "closed_by": {}
       }
     ],
     "merged_open": [],
@@ -2734,11 +2732,6 @@
       {
         "number": 464,
         "closed_at": "2026-12-12T04:22:44Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 467,
-        "closed_at": "2026-12-04T19:43:18Z",
         "closer": "close-on-evidence"
       },
       {
@@ -2932,34 +2925,9 @@
         "closer": "owner"
       },
       {
-        "number": 1690,
-        "closed_at": "2026-12-04T09:40:35Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1692,
-        "closed_at": "2026-12-04T10:38:02Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1696,
-        "closed_at": "2026-12-04T19:44:11Z",
-        "closer": "close-on-evidence"
-      },
-      {
         "number": 1700,
         "closed_at": "2026-12-05T14:28:23Z",
         "closer": "close-on-evidence"
-      },
-      {
-        "number": 1703,
-        "closed_at": "2026-12-04T21:37:04Z",
-        "closer": "close-on-evidence"
-      },
-      {
-        "number": 1704,
-        "closed_at": "2026-12-04T20:15:01Z",
-        "closer": "main-red-report"
       },
       {
         "number": 1707,
@@ -3757,7 +3725,7 @@
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 118,
+          "merged": 117,
           "median_h": 0.7,
           "p90_h": 2.1,
           "max_h": 12.1,
@@ -3820,26 +3788,6 @@
               }
             },
             {
-              "number": 2174,
-              "title": "Devuthani Ekadashi 2027 page: registry copy cites Drik, Article, claims tests (#2048 slice",
-              "author": "claude[bot]",
-              "merged_at": "2026-12-24T23:48:45Z",
-              "hours": 2.9,
-              "why": {
-                "reason": "2.1h QA passed, waiting for the merge",
-                "primary": "awaiting_merge",
-                "hours": {
-                  "no_gates": 0.0,
-                  "gates_running": 0.1,
-                  "gates_red": 0.3,
-                  "awaiting_qa": 0.4,
-                  "awaiting_merge": 2.1
-                },
-                "qa_fails": 0,
-                "pushes": 3
-              }
-            },
-            {
               "number": 2197,
               "title": "Narrow a mutation row's named test to the files that define it (refs #2173)",
               "author": "claude[bot]",
@@ -3854,6 +3802,25 @@
                 "qa_fails": 0,
                 "pushes": 2
               }
+            },
+            {
+              "number": 2396,
+              "title": "Count where home and kundli readers go next, and hold every event to a test",
+              "author": "mahAnuj",
+              "merged_at": "2026-12-30T10:54:10Z",
+              "hours": 2.6,
+              "why": {
+                "reason": "1.9h waiting for a QA round",
+                "primary": "awaiting_qa",
+                "hours": {
+                  "no_gates": 0.3,
+                  "gates_running": 0.3,
+                  "awaiting_qa": 1.9,
+                  "awaiting_merge": 0.2
+                },
+                "qa_fails": 0,
+                "pushes": 3
+              }
             }
           ],
           "top_reasons": [
@@ -3862,7 +3829,7 @@
               "prs": 4
             },
             {
-              "reason": "QA passed, waiting for the merge",
+              "reason": "waiting for a QA round",
               "prs": 1
             }
           ]
@@ -3980,12 +3947,6 @@
         }
       },
       "days": [
-        {
-          "date": "2026-12-04",
-          "merged": 5,
-          "median_h": 1.0,
-          "max_h": 2.9
-        },
         {
           "date": "2026-12-05",
           "merged": 9,
@@ -4147,19 +4108,25 @@
           "merged": 0,
           "median_h": null,
           "max_h": null
+        },
+        {
+          "date": "2027-01-01",
+          "merged": 1,
+          "median_h": 0.3,
+          "max_h": 0.3
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 269.7,
+          "age_h": 277.4,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "269.7h waiting for gates to start",
+            "reason": "277.4h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 269.7
+              "no_gates": 277.4
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4168,56 +4135,56 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 205.4,
+          "age_h": 213.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 189.4,
+          "age_h": 197.1,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 152.1,
+          "age_h": 159.8,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2399,
           "title": "Daily readings stop repeating their advice (hold until the Jan 1 trial passes)",
-          "age_h": 36.5,
+          "age_h": 44.2,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2398,
           "title": "Home, rashifal and the 2027 transits article open with a dated sentence",
-          "age_h": 36.5,
+          "age_h": 44.2,
           "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2401,
           "title": "Personal readings ask the larger model first, and dasha readings are checked against the c",
-          "age_h": 35.4,
-          "waiting_on": "gates / QA",
+          "age_h": 43.1,
+          "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2403,
           "title": "Readings keep a sentence after Dr., a gem idiom survives, and the matching page drops an u",
-          "age_h": 34.4,
+          "age_h": 42.1,
           "waiting_on": "merge",
           "why": null
         },
         {
           "number": 2406,
           "title": "The 2027 stories tell Rahu and Ketu as one pair and tie each stretch to another",
-          "age_h": 34.1,
+          "age_h": 41.8,
           "waiting_on": "gates / QA",
           "why": null
         }

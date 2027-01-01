@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2026-12-31T21:15:46Z)
+# Lessons — last 30 days (generated 2027-01-01T04:58:57Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -10,11 +10,11 @@ deterministic, no LLM.
 
 ## Repeated error themes: act on these
 
-- **copy** — 2 QA FAIL(s): #2111, #2389
+- **copy** — 3 QA FAIL(s): #2111, #2389, #2401
 - **grounding** — 4 QA FAIL(s): #2023, #2103, #2124, #2136
 - **i18n** — 12 QA FAIL(s): #1708, #2023, #2077, #2080, #2103, #2108, #2111, #2148, #2363, #2389, #2398
 - **performance** — 3 QA FAIL(s): #2023, #2109, #2398
-- **regression** — 17 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161, #2354, #2363, #2389, #2398
+- **regression** — 18 QA FAIL(s): #1708, #1838, #1977, #1979, #2023, #2077, #2111, #2112, #2113, #2114, #2161, #2354, #2363, #2389, #2398, #2401
 - **security** — 2 QA FAIL(s): #2113, #2114
 - **tests** — 5 QA FAIL(s): #1836, #1838, #1977, #1979, #2201
 - **tokens** — 3 QA FAIL(s): #2103, #2108, #2206
@@ -31,9 +31,8 @@ Ranking an issue listed here again, without the fix its line names, repeats a cy
 - QA FAIL verdicts: 35
 - reverted commits on main: 0
 - failed verify-production runs: 6
-- ops findings now: 4
-  - [red] loop-broken: agent-work.yml is broken
-  - [amber] loop-last-run-failed: agent-prioritise.yml, agent-research.yml, rashifal-generate.yml: last run failed
+- ops findings now: 3
+  - [amber] loop-last-run-failed: agent-design.yml, agent-prioritise.yml, agent-research.yml, agent-work.yml, rashifal-generate.yml: last run failed
   - [red] claude-quota: Claude weekly quota 100% used
   - [amber] loop-idle: Build lane idle 79% of the last 7d
 
