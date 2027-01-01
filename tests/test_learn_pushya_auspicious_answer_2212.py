@@ -9,7 +9,8 @@ import re
 
 SLUG = "pushya-nakshatra"
 ANSWER_H2 = "Is Pushya nakshatra auspicious?"
-NEXT_H2 = "Pushya at a glance"
+NEXT_H2 = "Is Pushya masam the same as Pushya nakshatra?"
+GLANCE_H2 = "Pushya at a glance"
 ANCHOR = "why-pushya-is-called-the-most-auspicious"
 
 
@@ -31,7 +32,7 @@ def _block(html: str) -> str:
 def test_the_answer_h2_exists_once_and_precedes_the_glance_h2(client):
     html = _html(client)
     assert html.count(f"<h2>{ANSWER_H2}</h2>") == 1
-    assert html.index(f"<h2>{ANSWER_H2}</h2>") < html.index(f"<h2>{NEXT_H2}</h2>")
+    assert html.index(f"<h2>{ANSWER_H2}</h2>") < html.index(f"<h2>{GLANCE_H2}</h2>")
 
 
 def test_the_block_states_the_sourced_claims(client):
