@@ -888,6 +888,12 @@
   footer {
     padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
   }
+  /* Below md the fixed bar (_tab_bar.html, 82px tall) covers the bottom of the
+     screen, so the footer's last line could never be scrolled out from under it
+     (seen live 2027-01-01). 5rem plus the footer's own 2.5rem clears the bar. */
+  @media (max-width: 767px) {
+    footer { padding-bottom: calc(env(safe-area-inset-bottom) + 5rem); }
+  }
 
   /* ─── Touch ergonomics ────────────────────────────────────────────────
      Pointer-coarse only, so desktop density is untouched. 44px is the
@@ -1229,6 +1235,10 @@
         </p>
         <p>
           &copy; {{ current_year() }} {% if lang == 'hi' %}शुभ भाग्य &middot; भारत में लगन से बनाया गया।{% else %}Shubh Bhagya &middot; Built with care in India.{% endif %}
+        </p>
+        {# Who built the site (owner, 2027-01-01). One quiet line: no banner, no button. #}
+        <p class="mt-2">
+          {% if lang == 'hi' %}इसे <a href="https://anujmahajan.com" class="underline underline-offset-2 hover:text-bhagya-turmeric">अनुज महाजन</a> ने बनाया है।{% else %}Built by <a href="https://anujmahajan.com" class="underline underline-offset-2 hover:text-bhagya-turmeric">Anuj Mahajan</a>{% endif %}
         </p>
       </div>
     </div>

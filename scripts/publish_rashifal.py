@@ -30,6 +30,8 @@ Usage:
 
 Exit codes:
     0  published (or validated, with --dry-run)
+    3  valid, but repeats earlier advice (only with --repeats rewrite): rewrite
+       the readings named, nothing was written
     1  validation failed — nothing was written, let the Groq path run
     2  could not reach storage — nothing was written, same consequence
 """
@@ -47,8 +49,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from astro_ai import storage                                              # noqa: E402
 from astro_ai.rashifal_quality import (NAKSHATRAS, check_reading, missing_reader_lines,
                                       opening_repeats, tone_conflicts)
-from astro_ai.rashifal_derive import (combined_keys, parse_sectioned_reading,  # noqa: E402
-                                      sections_by_rashi)
+from astro_ai.rashifal_derive import (combined_keys, load_history,  # noqa: E402
+                                      parse_sectioned_reading, sections_by_rashi)
+from astro_ai.rashifal_memory import (ADVICE, MAX_SIGNS_SHARING,          # noqa: E402
+                                      advice_in, advice_repeats)
 
 # The prompt asks for 120-160 words. The gate is deliberately wider than the
 # instruction: a reading at 118 words is a style miss, not a reason to drop the
@@ -214,6 +218,28 @@ def opening_notes(text: str, previous_text: str) -> list[str]:
     return notes
 
 
+def repeat_notes(text: str, history: list[dict[int, str]]) -> list[str]:
+    """Every reading that repeats its sign's last seven days, named by rashi (#513).
+
+    Both languages, and the ADVICE rather than the wording: `rashifal_memory` says
+    why. NEVER a reason to refuse the day. A refusal hands it to the backup writer,
+    which repeats more, so the writer is asked to rewrite (`--repeats rewrite`)
+    and whatever is left afterwards is published and logged (`--repeats report`).
+    """
+    notes: list[str] = []
+    sections = sections_by_rashi(text or "")
+    for idx, body in sorted(sections.items()):
+        previous = [day.get(idx, "") for day in history]
+        notes += [f"{llm_name(idx)}: {r}" for r in advice_repeats(body, previous)]
+    if len(sections) == 12:   # one regenerated sign cannot be compared with eleven others
+        for key, (name, _en, _hi) in ADVICE.items():
+            carrying = [llm_name(i) for i, b in sorted(sections.items()) if key in advice_in(b)]
+            if len(carrying) > MAX_SIGNS_SHARING:
+                notes.append(f"{len(carrying)} of 12 signs say \"{name}\" today (at most "
+                             f"{MAX_SIGNS_SHARING}): {', '.join(carrying)}")
+    return notes
+
+
 # The rashifal day is the IST day, and this job runs when the two calendars
 # DISAGREE. At 22:00 UTC the runner's own `date.today()` is still yesterday,
 # while `compute_panchang(natal, when=None)` resolves the day through
@@ -313,6 +339,11 @@ def main() -> int:
     ap.add_argument("--merge", action="store_true",
                     help="splice these sections into the day's published document "
                          "instead of replacing it — for regenerating one rashi")
+    ap.add_argument("--history", type=Path, default=None,
+                    help="folder of earlier days' readings, from fetch_rashifal_history.py")
+    ap.add_argument("--repeats", choices=("report", "rewrite"), default="report",
+                    help="'rewrite' exits 3 when advice repeats, so the writer fixes it; "
+                         "'report' prints the repeats and carries on")
     args = ap.parse_args()
 
     if not args.file.is_file():
@@ -391,6 +422,19 @@ def main() -> int:
                 print(f"  - {n}")
         except Exception as exc:  # noqa: BLE001 - a measurement never blocks the publish
             print(f"publish_rashifal: cross-day check skipped ({exc}).", file=sys.stderr)
+    history = load_history(args.history, args.lang, args.date)
+    known = sum(bool(d) for d in history)
+    if not known:
+        print("repeated advice: no earlier readings to compare with, not checked")
+    else:
+        repeats = repeat_notes(text, history)
+        print(f"repeated advice against the last {known} day(s): {len(repeats)} to rewrite")
+        for n in repeats:
+            print(f"  - {n}")
+        if repeats and args.repeats == "rewrite":
+            print("\nREWRITE the readings named above so each says something it has not said "
+                  "lately, then run this again. Nothing written.")
+            return 3
     if args.dry_run:
         print("--dry-run: nothing written.")
         return 0
