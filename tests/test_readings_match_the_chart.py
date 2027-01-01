@@ -255,13 +255,15 @@ def test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for(monkeypatch):
     house = {p.name: p.house for p in natal.planets}
     assert f"4 Saturn (sits in {house['Saturn']})" in message and f"10 Moon (sits in {house['Moon']})" in message
     assert "Rahu and Saturn are by nature friends" in message
+    assert "Rahu and Ketu rule no house here; call no sign their own." in message
     assert "--- PLANET DIGNITY" in message and "Full length: Rahu Mahadasha 18 years, Saturn Antardasha 2 years 10 months" in message
     saturn = sorted((house["Saturn"] + n - 2) % 12 + 1 for n in (3, 7, 10))
     assert f"Saturn {saturn[0]}, {saturn[1]}, {saturn[2]}; Rahu {(house['Rahu'] + 5) % 12 + 1};" in message
     assert "7th house from itself" not in message, "read as the 7th house of the chart"
 
 
-@pytest.mark.parametrize("replies,status,calls", [(["wrong", "right"], 200, 2), (["wrong", "wrong"], 502, 2), (["right"], 200, 1)])
+@pytest.mark.parametrize("replies,status,calls", [(["wrong", "right"], 200, 2), (["wrong", "wrong"], 502, 2), (["right"], 200, 1),
+                                                  (["not next", "right"], 200, 2), (["not next", "not next"], 502, 2)])
 def test_a_dasha_reading_about_the_wrong_planet_is_never_shown(client, saved_chart, monkeypatch, replies, status, calls):
     """Read live: a Hindi reading of Rahu that called it the Sun. A second try is shown only if it is about the right planets."""
     from astro_ai import chart, llm
@@ -272,6 +274,7 @@ def test_a_dasha_reading_about_the_wrong_planet_is_never_shown(client, saved_cha
     other = next(p for p in ("Sun", "Moon", "Mars") if p not in lords)
     elsewhere = next(r for r in chart.RASHIS if all(p.rashi != r for p in natal.planets)).split(" ")[0]
     said = {"right": f"{' and '.join(sorted(lords))} run now. {BODY}{state.antardasha.lord} sits in {elsewhere}.",
+            "not next": f"{' and '.join(sorted(lords))} run now. {BODY}The next Antardasha brings change.",
             "wrong": f"{other} runs now. {other} is strong. {other} leads. {BODY}"}
     seen: list = []
     monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: (

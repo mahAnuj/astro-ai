@@ -27,7 +27,7 @@ from astro_ai.ask_transit import ask_transit_moment, format_ask_transit
 
 _log = logging.getLogger(__name__)
 from astro_ai import rashifal_memory, rashifal_quality, rashifal_subject
-from astro_ai.dasha_facts import contradicts_chart, facts_for_prompt, names_the_wrong_planet
+from astro_ai.dasha_facts import contradicts_chart, facts_for_prompt, names_the_wrong_next_period, names_the_wrong_planet
 from astro_ai.chart import (
     area_ratings_for_rashi as chart_area_ratings,
     reader_groups_for_rashi as chart_reader_groups,
@@ -805,7 +805,7 @@ def _next_antardasha_line(dasha: DashaState) -> str:
 
 
 class WrongPlanetNamed(RuntimeError):
-    """The model wrote a dasha reading about a planet that is not running, twice. The page asks the reader to try again."""
+    """The model wrote a dasha reading about a planet that is not running, or is not next, twice. The page asks the reader to try again."""
 
 
 def generate_dasha_deep_dive(
@@ -834,13 +834,18 @@ def generate_dasha_deep_dive(
         {"role": "system", "content": _system_prompt(prompt_path, lang)},
         {"role": "user", "content": user_message},
     ]
-    text = providers.chat(messages=messages, route="dasha").strip()
-    if names_the_wrong_planet(text, dasha):
+
+    def wrong(text: str) -> bool:
+        return names_the_wrong_planet(text, dasha) or names_the_wrong_next_period(text, dasha)
+
+    # Only the larger model writes this one (`providers._LARGER_MODEL_ONLY`), so it waits for that model's minute to refill.
+    text = providers.chat(messages=messages, route="dasha", max_wait_s=20).strip()
+    if wrong(text):
         # Seen live on 2026-12-30: a Hindi reading of Rahu that called it the Sun in every sentence. No sentence of it can be kept,
-        # so it is asked for once more, with time for the larger model's allowance to refill.
+        # so it is asked for once more.
         _log.warning("dasha reading names the wrong planet (lang=%s): asking once more", lang)
         text = providers.chat(messages=messages, route="dasha", max_wait_s=20).strip()
-        if names_the_wrong_planet(text, dasha):
+        if wrong(text):
             raise WrongPlanetNamed("the dasha reading named the wrong planet twice")
     text, dropped = reading_guard.drop_sentences(
         text, lambda part: any(contradicts_chart(s, chart, dasha) for s in reading_guard.sentences(part)))

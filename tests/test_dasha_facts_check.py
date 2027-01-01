@@ -1,13 +1,14 @@
 """A dasha reading is checked against the chart before anyone sees it. The wrong sentences are the ones read live on 2026-12-30."""
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from types import SimpleNamespace as N
 
 import pytest
 
 from astro_ai.chart import RASHIS, DashaPeriod, DashaState
-from astro_ai.dasha_facts import contradicts_chart, names_the_wrong_planet
+from astro_ai.dasha_facts import contradicts_chart, names_the_wrong_next_period, names_the_wrong_planet
 
 SIGNS = {"Sun": 0, "Moon": 8, "Mars": 10, "Mercury": 0, "Jupiter": 2, "Venus": 11, "Saturn": 9, "Rahu": 9, "Ketu": 3}
 CHART = N(lagna_rashi=RASHIS[6], planets=[N(name=n, rashi=RASHIS[s], house=(s - 6) % 12 + 1) for n, s in SIGNS.items()])
@@ -31,6 +32,7 @@ DASHA = DashaState(DashaPeriod("Rahu", date(2020, 8, 18), date(2038, 8, 18), 18.
     "The planet also aspects the 7th house (your partnership sector), so relationships are being tested.",
     "शनि का ७वें भाव (आपके लग्न के स्वामी शुक्र के साथ) पर भी सार्वभौमिक दृष्टि है।",
     "राहु का स्वामित्व वाला ४था भाव आपके मानसिक दृढ़ता को परखता है।",
+    "After Rahu comes Jupiter's Mahadasha, and Jupiter's Mahadasha is a seventeen-year period.",
     "You are walking the middle of the Rahu Mahadasha, a fourteen‑year chapter that began in 2020.",
     "With your Lagna in Libra, Saturn in Aries is weak.",
 ])
@@ -64,6 +66,7 @@ def test_a_sentence_the_chart_contradicts_is_caught(wrong):
     "The planet also aspects the 10th house, your career.",
     "शनि की दसवें भाव पर भी दृष्टि है, और शनि का स्वामित्व वाला ४था भाव बलवान है।",
     "The Rahu Mahadasha is an 18-year chapter, and the three-year period of Saturn inside it is the third.",
+    "This Mahadasha is an 18-year period.",
     "The remaining eleven-year phase of the Rahu Mahadasha is steadier.",
     "After Rahu comes Jupiter's sixteen-year Mahadasha.",
 ])
@@ -89,6 +92,26 @@ def test_a_reading_of_one_chart_asks_the_larger_model_first():
     from astro_ai.providers import PROVIDERS, _larger_model_first
 
     order = [PROVIDERS["groq20"], PROVIDERS["openai"], PROVIDERS["groq120"]]
-    for route in ("natal", "today", "monthly", "yearly", "dasha", "matching", "ask"):
+    for route in ("natal", "today", "monthly", "yearly", "matching", "ask"):
         assert [p.name for p in _larger_model_first(order, route)] == ["groq120", "groq20", "openai"]
     assert _larger_model_first(order, "rashifal_single") == order
+
+
+def test_only_the_larger_model_writes_a_dasha_reading():
+    """The smaller one gave a wrong next period when the larger was busy. The paid provider does not step in for it either."""
+    from astro_ai.providers import PROVIDERS, _larger_model_first
+
+    order = [PROVIDERS["groq20"], PROVIDERS["openai"], PROVIDERS["groq120"]]
+    assert [p.name for p in _larger_model_first(order, "dasha")] == ["groq120"]
+    assert _larger_model_first(order[:2], "dasha") == order[:2], "without the larger model set up, a reading is still written"
+
+
+def test_a_reading_that_names_the_wrong_next_period_is_caught():
+    mercury, jupiter = (DashaPeriod(lord, date(2028, 7, 29), date(2031, 2, 15), 2.55) for lord in ("Mercury", "Jupiter"))
+    state = replace(DASHA, upcoming_antardashas=(mercury,), next_mahadasha=jupiter)
+    wrong = "शनि अंतरदाशा 2028 में समाप्त होगी। इसके बाद आपका अगला अंतरदाशा बृहस्पति (गुरु) होगा।"
+    assert names_the_wrong_next_period(wrong, state) and names_the_wrong_next_period("The next Antardasha is Jupiter's.", state)
+    assert not names_the_wrong_next_period(wrong.replace("बृहस्पति (गुरु)", "बुध"), state)
+    assert not names_the_wrong_next_period("The day looks steady and kind.", state), "it says nothing of what comes next"
+    assert not names_the_wrong_next_period(wrong, replace(state, upcoming_antardashas=())), "then the next Mahadasha opens"
+    assert not names_the_wrong_next_period(wrong, DASHA)

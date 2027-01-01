@@ -1023,6 +1023,9 @@ def _ordered_for_request() -> list[ProviderConfig]:
 _ONE_CHART_ROUTES: frozenset[str] = frozenset(
     {"natal", "today", "monthly", "yearly", "outlook", "dasha", "matching", "ask"})
 _LARGER_FREE_MODEL = "openai/gpt-oss-120b"
+#: The smaller model does not write these at all. Read live on 2027-01-01, right after an English reading had used the larger one's minute,
+#: it gave a Hindi dasha reading the wrong next period and put Saturn in the wrong sign. With room, the larger one got both right.
+_LARGER_MODEL_ONLY: frozenset[str] = frozenset({"dasha"})
 
 
 def _larger_model_first(order: list[ProviderConfig], route: str) -> list[ProviderConfig]:
@@ -1030,10 +1033,14 @@ def _larger_model_first(order: list[ProviderConfig], route: str) -> list[Provide
 
     The shuffle sent about half of them to the 20b model. Read live on 2026-12-30, one such Hindi dasha reading called Rahu "the Sun"
     all through and put it in the wrong sign, for a chart the larger model had read rightly twice that day. The smaller one still
-    answers when the larger has no room. The daily rashifal, the bulk of the traffic, stays shuffled.
+    answers when the larger has no room, except for `_LARGER_MODEL_ONLY`: there the page asks the reader to try again, and no paid
+    provider steps in. The daily rashifal, the bulk of the traffic, stays shuffled.
     """
     if route not in _ONE_CHART_ROUTES:
         return order
+    larger = [p for p in order if p.model() == _LARGER_FREE_MODEL]
+    if larger and route in _LARGER_MODEL_ONLY:
+        return larger
     return sorted(order, key=lambda p: p.model() != _LARGER_FREE_MODEL)
 
 
