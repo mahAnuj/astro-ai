@@ -41,3 +41,28 @@ larger Claude model than the nightly job's.
 - **History is fetched by the job that runs no agent**, so the writer never holds storage credentials.
 
 Not changed: the side panel, the remedy, and the eight lines (the owner's choices of 2026-11-09).
+
+## 2027-01-01: the nightly writer's own trial, and what it changed
+
+The writer the nightly job really uses (`claude-sonnet-5-5`) wrote 30 and 31 December, all twelve
+signs, both languages, publishing nothing. Two blind AI readers per language counted 3.3 repeated
+messages a day in English and 3.7 in Hindi (published readings: 8.8 and 7.5). The mark is 3, so it
+was not released.
+
+What still repeated was the STATE of the day and not the advice: "strength is low", "work and money
+go well". In English such pairs averaged 3.2 a reading. Three causes, three changes:
+
+- The message told the writer to name a hard (or good) day plainly on every such day. It now says so
+  only on the day the tone changes.
+- Nothing checked states. `rashifal_memory.STATES` does now: at most one may come back from
+  yesterday, and at most one piece of advice (it was two).
+- A theme could move from one line to another overnight ("have the courage to say it"). All eight
+  lines now turn together, in an order where no theme is on any line two days running.
+
+Also: each angle is given in everyday words, because the bare word was copied ("Home has an artistic
+side"), and at most two of the eight lines may open on "if" (55 of 96 Hindi lines did).
+
+**A limit worth knowing:** a first-time visitor on the second of two hard days is not told in words
+that the day is hard. The counts beside the reading still show it, and the reading may not say the
+opposite.
+

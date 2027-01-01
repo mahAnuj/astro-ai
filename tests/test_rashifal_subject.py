@@ -59,7 +59,7 @@ def test_every_angle_is_a_karaka_of_its_line_and_a_word_grahas_md_gives_it():
     grahas = llm._DAY_LORD_SIGNIFIES     # pinned to grahas.md by test_rashifal_grounded_signals
     assert set(LINE_ANGLES) == set(READER_LABELS["en"])
     for label, pool in LINE_ANGLES.items():
-        for planet, word in pool:
+        for planet, word, _topic in pool:
             assert planet in karakas[LINE_EVIDENCE[label]], (label, planet)
             assert re.search(rf"\b{word}\b", grahas[planet]), (planet, word)
 
@@ -69,6 +69,26 @@ def test_a_line_speaks_of_something_else_for_five_days_running():
         seen = [angle_for(label, 3, (date(2027, 1, 9) + timedelta(days=i)).isoformat())
                 for i in range(5)]
         assert len(set(seen)) == 5, label
+
+
+def test_no_theme_of_one_day_is_on_any_line_the_next():
+    """Trial of 2027-01-01: "have the courage to say what you feel" sat on the
+    relationship line one day and the married line the next, and read as a repeat."""
+    for sign in range(12):
+        for i in range(10):
+            days = [(date(2027, 1, 9) + timedelta(days=i + n)).isoformat() for n in (0, 1)]
+            first, second = ({angle_for(label, sign, d)[1] for label in LINE_ANGLES} for d in days)
+            assert not first & second, (sign, days, first & second)
+
+
+def test_a_days_tone_is_announced_once_and_not_the_day_after():
+    """Leo, 29 Dec 2026: the day is as hard as the day before, and the writer was
+    still told to name it, so it named it on both."""
+    block = llm._gochara_block(4, _transit(date(2026, 12, 29)))
+    assert "AS YESTERDAY, and the reader was told so" in block
+    tones = [llm._gochara_block(i, _transit(date(2026, 12, 30))) for i in range(12)]
+    changed = [b for b in tones if "AS YESTERDAY, and the reader was told so" not in b]
+    assert changed and all("DAY" in b and "never contradict it" not in b for b in changed)
 
 
 def test_the_twelve_signs_get_twelve_different_subjects_on_one_day():

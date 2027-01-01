@@ -71,6 +71,50 @@ def test_a_reading_that_says_something_else_passes():
     assert rm.advice_repeats(FRESH, [DEC_27, DEC_26]) == []
 
 
+#: Libra, from the trial of 2027-01-01: new advice each day, the same announcements.
+STATE_1 = """The day mostly goes your way, but one part pulls at your purse.
+
+Work: Ask a peer to share a hard task.
+Money: Income is steady. Shared costs are fine.
+In a relationship: Closeness is strong. Look at old photos together.
+Students: Knowledge sticks fairly well. Ask one question you are curious about."""
+STATE_2 = """Put screens away early. Money looks steady and most of the day goes your way.
+
+Work: State your point plainly and confirm it in writing.
+Money: Money holds steady. Buy one small pleasure without guilt.
+In a relationship: Happiness comes easily. Spend unhurried time together.
+Students: Your mind is clear. Study the hard part first."""
+STATE_HI_1 = """आज का दिन कठिन है, इसे सीधे मान लीजिए। मन पर बोझ रह सकता है।
+
+काम: दाम की बात पर एक बार पूछ लीजिए।
+सेहत: ताक़त कम लग सकती है। थोड़ी देर बैठ जाइए।"""
+STATE_HI_2 = """दिन कठिन है और मन में चिंता उठ सकती है। किसी की छोटी मदद कर दीजिए।
+
+काम: जो काम सबसे ज़रूरी है, उसे ही हाथ में रखिए।
+सेहत: शरीर थका लगे, तो भारी सामान न उठाइए।"""
+
+
+@pytest.mark.parametrize("today, before, named", [
+    (STATE_2, STATE_1, "money is steady"), (STATE_HI_2, STATE_HI_1, "the day is hard")])
+def test_telling_the_reader_again_how_the_day_is_counts_as_a_repeat(today, before, named):
+    found = rm.advice_repeats(today, [before])
+    assert any("was told yesterday" in f and named in f for f in found), found
+    assert "announced" in rm.told_block([before]) and named in rm.told_block([before])
+
+
+def test_one_unchanged_state_may_be_said_again():
+    once = "Money is steady.\n\nWork: Ring the person who owes you a reply."
+    assert rm.advice_repeats(once, [STATE_1]) == []
+
+
+@pytest.mark.parametrize("line", ["अगर समय मिले, तो एक चिट्ठी लिखिए।", "If there is time, write one letter."])
+def test_lines_that_all_open_on_if_are_sent_back(line):
+    labels = ("काम", "पैसा", "सेहत", "परिवार") if "अगर" in line else ("Work", "Money", "Health", "Family")
+    body = "\n".join(f"{l}: {line}" for l in labels)
+    assert any('on "if"' in f for f in rm.advice_repeats(body, [FRESH]))
+    assert not any('on "if"' in f for f in rm.advice_repeats("\n".join(body.split("\n")[:2]), [FRESH]))
+
+
 def test_advice_given_most_of_the_week_is_worn_out_even_after_a_day_off():
     week = [FRESH] + [DEC_27] * 5
     assert any("last seven days" in f for f in rm.advice_repeats(DEC_26, week))

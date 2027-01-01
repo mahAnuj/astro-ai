@@ -887,7 +887,7 @@ _RASHIFAL_SHAPES: tuple[str, ...] = (
     "day starts, how it turns, how it ends -- with no clock time and no "
     "named window anywhere in it.",
     "Four paragraphs, and make the SECOND one about rest, health or the "
-    "body rather than about work. Work gets one sentence at most today.",
+    "body rather than about work. Keep work to a brief mention.",
 )
 
 # _OPENING_MOVES was removed on 2026-11-09 at the owner's request ("Don't map
@@ -1207,21 +1207,27 @@ def _same_verdict_block(rashi_index: int, transit: "TransitSnapshot") -> str:
                     (chart_area_ratings(rashi_index, tr) or []) + chart_reader_groups(rashi_index, tr)}
         now, old = counts(transit), counts(prev)
         same = [k for k in now if now[k] == old.get(k)]
-        fav = [sum(e["verdict"] == "favourable" for e in gochara_for_rashi(rashi_index, tr))
-               for tr in (transit, prev)]
     except Exception:  # noqa: BLE001 - a missing comparison must not fail the call
         return ""
     if not same:
         return ""
     names = ["In a relationship, Married, Single and looking to marry" if k == "Relationships"
              else k for k in same]
-    tilt = ""
-    if _day_tilt(fav[0]) == _day_tilt(fav[1]):
-        tilt = (f"  The day was {_day_tilt(fav[0])} yesterday too: let that show in what you "
-                f"suggest, without announcing it again or contradicting it.\n")
     return (f"- SAME EVIDENCE AS YESTERDAY for: {', '.join(names)}. The reader knows that verdict, "
-            f"so do not open these lines on it (\"support is low\", \"strength is good\"). Go "
-            f"straight to one thing to do that fits it.\n{tilt}")
+            f"so leave it out of these lines AND the paragraphs (\"strength is low\", \"work goes "
+            f"well\", \"home is uneven\"). Go straight to one thing to do that fits it.\n")
+
+
+def _same_tilt(rashi_index: int, transit: "TransitSnapshot", favourable: int) -> bool:
+    """Whether yesterday got the same one of the four tones. False if unknown."""
+    try:
+        prev = _previous_day_transit(transit.moment, transit.natal_lagna_rashi)
+        if prev is None:
+            return False
+        was = sum(e["verdict"] == "favourable" for e in gochara_for_rashi(rashi_index, prev))
+        return _day_tilt(was) == _day_tilt(favourable)
+    except Exception:  # noqa: BLE001 - a missing comparison must not fail the call
+        return False
 
 
 def _moon_result_line(entries: list[dict]) -> str:
@@ -1346,8 +1352,8 @@ def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
         for label in labels:
             a = rashifal_subject.angle_for(label, rashi_index, today_iso)
             if a:
-                said.append(f"{label} from {a[1]}" if len(labels) > 1 else a[1])
-        return f"; TODAY SPEAK OF {', '.join(said)}" if said else ""
+                said.append(f"{label}: {a[2]}" if len(labels) > 1 else a[2])
+        return f"; SPEAK OF {'; '.join(said)}" if said else ""
 
     def evidence(g):
         sup = ", ".join(f"{k['planet']} ({_HOUSE_ORD[k['house']]})" for k in g["karakas"]
@@ -1363,8 +1369,7 @@ def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
         lines_block = ("- EVIDENCE FOR THE EIGHT LINES (each line must agree with its own):\n"
                        + "".join(f"  {label}: {evidence(g)}{angle(label.split(', '))}\n"
                                  for label, g in rows)
-                       + "  Write each line about what it is told to speak of, in everyday terms: "
-                         "\"trade\" may be a bill, a price or a sale.\n")
+                       + "  Each line is about what it is told to speak of, in everyday words.\n")
     # The remedy is rendered as its own line, so the prose must not repeat it --
     # the day colour taught that lesson (#514): a duplicate in prose reads as
     # filler and, when invented, contradicts the computed field.
@@ -1394,6 +1399,11 @@ def _gochara_block(rashi_index: int, transit: "TransitSnapshot") -> str:
                 "promising. Name it honestly, keep it calm, and make the whole "
                 "reading about how to spend such a day well. This is the day a "
                 "reader most needs to be told the truth.")
+    # Told two days running to "name it honestly", the writer did: "a hard day, and
+    # it is fair to say so" on both (trial of 2027-01-01). Once named it is not news.
+    if _same_tilt(rashi_index, transit, len(fav)):
+        tone = (f"THE DAY IS {_day_tilt(len(fav)).upper()}, AS YESTERDAY, and the reader was told so. Do "
+                f"not announce it again. Let it show in what you suggest, and never contradict it.")
     return (
         f"TODAY'S GOCHARA FOR THIS RASHI — the classical transit verdict, counted "
         f"from this janma rashi. THIS IS THE DAY'S ACTUAL WEATHER FOR THIS READER "

@@ -24,11 +24,13 @@ import re
 from astro_ai.rashifal_quality import READER_LABELS
 
 __all__ = ["ADVICE", "advice_in", "advice_repeats", "split_reading", "told_block",
-           "MAX_FROM_YESTERDAY", "MAX_WORN", "WORN_DAYS", "MAX_SIGNS_SHARING"]
+           "MAX_FROM_YESTERDAY", "MAX_WORN", "WORN_DAYS", "MAX_SIGNS_SHARING", "STATES",
+           "states_in", "MAX_STATES_FROM_YESTERDAY", "MAX_IF_LINES"]
 
 #: How much a reading may share with yesterday's of the same sign, in families.
-#: The pass mark agreed for the repeat work is 3 or fewer repeated messages.
-MAX_FROM_YESTERDAY = 2
+#: The pass mark agreed for the repeat work is 3 or fewer repeated messages, and
+#: readers find about one that no pattern here names, so: one of these, one state.
+MAX_FROM_YESTERDAY = 1
 #: A family given on this many of the last seven days is worn out...
 WORN_DAYS = 4
 #: ...and a reading may lean on at most this many worn-out ones.
@@ -104,7 +106,88 @@ ADVICE: dict[str, tuple[str, str, str]] = {
         r"friendly (?:talk|conversation|company)|expect(?:ations)? (?:little|small)|keep expectations"
         r"|(?:meet people|easy talk) lightly",
         r"उम्मीद(?:ें)? (?:कम|छोटी)|हल्की-फुल्की (?:बात|मुलाक़ात)|सिर्फ़ (?:बातचीत|जान-पहचान)"),
+    "walk": (
+        "take a short walk",
+        r"\bwalk\b|\bstroll",
+        r"टहल|सैर"),
+    "say_feelings": (
+        "say what you feel, with courage",
+        r"say (?:what you (?:feel|need|really)|one (?:\w+,? )?(?:true|honest|gentle))|speak up|tell one true"
+        r"|courage[^.\n]{0,30}\b(?:say|speak|talk)|(?:honest|true) (?:words?|thing)",
+        r"मन (?:की बात|का हाल)|हिम्मत[^।\n]{0,25}(?:कह|रख|बात)|अपनी बात[^।\n]{0,15}(?:कह|रख|खुल)"),
+    "ask_expert": (
+        "ask someone who knows",
+        r"ask (?:\w+ )?(?:someone|anyone|somebody) (?:who|experienced|sensible)|someone who knows"
+        r"|ask (?:your|a|the) (?:teacher|senior|elder)",
+        r"जानकार|(?:शिक्षक|अध्यापक|बड़े|अनुभवी)[^।\n]{0,15}(?:पूछ|समझ|सवाल)"),
+    "check_price": (
+        "check or compare a price or bill",
+        r"(?:check|compare|confirm)[^.\n]{0,25}\b(?:bills?|prices?|amounts?|costs?)\b|compare before",
+        r"(?:दाम|रकम|भाव|बिल)[^।\n]{0,30}(?:जोड़|देख|पूछ|तुलना|तय)|दोबारा (?:जाँच|जोड़)"),
 }
+
+#: The STATE of the day for some part of life, which is not advice and was most of
+#: what still repeated in the trial of 2027-01-01: "strength is low", "work and
+#: money go well", "home is uneven", true on both days and already read.
+STATES: dict[str, tuple[str, str, str]] = {
+    "body_low": ("the body is low",
+                 r"(?:strength|energy|body)[^.\n]{0,25}\b(?:low|thin|modest|weak|less|tires?|runs out)\b"
+                 r"|\blow (?:strength|energy)|body (?:sets|needs care|gives less)",
+                 r"(?:शरीर|ताक़त|सेहत)[^।\n]{0,15}(?:कम|कमज़ोर|थक|बोझ)"),
+    "body_good": ("the body is strong or fair",
+                  r"(?:body|health|strength)[^.\n]{0,15}\b(?:strong|steady|good|fair|holds?)\b|in good form"
+                  r"|^Health: (?:Good|Fair|Strong)",
+                  r"(?:शरीर|सेहत|तबीयत|ताक़त)[^।\n]{0,15}(?:साथ द|ठीक|अच्छ|दम)|शरीर में भी दम"),
+    "mind_clear": ("the mind is clear, study goes in",
+                   r"(?:mind|head)[^.\n]{0,12}\b(?:clear|sharp|bright)\b|clear (?:mind|head)"
+                   r"|(?:knowledge|education|study|learning|ideas)[^.\n]{0,15}\b(?:well|easy|easily)\b",
+                   r"(?:दिमाग़|दिमाग)[^।\n]{0,10}(?:साफ़|तेज़)|(?:जानकारी|पढ़ाई)[^।\n]{0,20}(?:अच्छी|सहज)"),
+    "study_hard": ("study is hard or slow",
+                   r"(?:study|learning|speech|speaking|focus|guidance|education)[^.\n]{0,10}"
+                   r"\b(?:hard|slow|heavy|thin|drifts|weak)\b",
+                   r"पढ़ाई[^।\n]{0,20}(?:कठिन|भारी|धीम|मुश्किल)"),
+    "mind_heavy": ("the mind or mood is heavy",
+                   r"(?:mind|mood|feelings?)[^.\n]{0,20}\b(?:heavy|restless|low|uneasy|uneven|prickly|worried|less easy)\b"
+                   r"|worried mind",
+                   r"(?:मन|भावना)[^।\n]{0,20}(?:भारी|बेचैन|बोझ|चिंता|खिंचा|उदास)"),
+    "mood_light": ("the mood or talk is easy",
+                   r"(?:talk|people|company|mood)[^.\n]{0,20}\b(?:warm|easy|easily|well|kinder|light)\b",
+                   r"(?:मन|मिज़ाज|बातचीत|माहौल)[^।\n]{0,15}(?:हल्का|हल्की|सहज|आसान)"),
+    "work_good": ("work goes well",
+                  r"work[^.\n]{0,25}\b(?:well|holds|steady|lean your way|noticed|easily|fairly|help)\b",
+                  r"काम[^।\n]{0,15}(?:ठीक|अच्छ|आसान)"),
+    "work_low": ("work is against you",
+                 r"work[^.\n]{0,25}\b(?:little|against you|pushes back|stiff|uneven|pulls|gives less)\b"
+                 r"|in charge[^.\n]{0,15}\b(?:stiff|firm|short)\b|trade[^.\n]{0,10}\b(?:slow\w*|uneven|against)\b",
+                 r"(?:काम|सौदे|बिक्री)[^।\n]{0,30}(?:साथ नहीं|खिंच|बोझ|ज़्यादा उम्मीद न)"),
+    "money_good": ("money is steady or helped",
+                   r"(?:money|income|gain)[^.\n]{0,25}\b(?:steady|well|help|supported|good|fairly|lean your way|possible)\b"
+                   r"|small (?:treat|pleasure|gain)[^.\n]{0,10}\b(?:fine|possible)\b",
+                   r"पैस[^।\n]{0,20}(?:ठीक|अच्छ|सध)"),
+    "money_tight": ("money is under strain",
+                    r"(?:money|costs?|talk about money)[^.\n]{0,25}\b(?:tense|tight|strain|pinch|against|ask more)\b",
+                    r"पैस[^।\n]{0,20}(?:तंग|कम|खिंच|दबाव)"),
+    "home_warm": ("home or love is easy and warm",
+                  r"(?:home|love|closeness|happiness|family)[^.\n]{0,15}\b(?:easy|easily|easier|warm|warmer|strong|kind|gentle)\b",
+                  r"(?:घर|साथ रहना|रिश्त)[^।\n]{0,20}(?:हल्का|आसान|अच्छा|सहज)"),
+    "home_uneven": ("home is uneven or cool",
+                    r"home[^.\n]{0,20}\b(?:uneven|less easy|short on|high|differ|cool|tense|not easy)\b"
+                    r"|sharp(?:er)? (?:word|than)|minds differ",
+                    r"घर[^।\n]{0,20}(?:भारी|तनाव|खिंच|चुभ)"),
+    "day_good": ("the day is good",
+                 r"day[^.\n]{0,20}\b(?:good|your way|open|willing|suits it)\b|good day",
+                 r"दिन[^।\n]{0,8}(?:अच्छा|खुला|सहज|ठीक)"),
+    "day_hard": ("the day is hard",
+                 r"(?:day|today)[^.\n]{0,25}\b(?:hard|harder|without much help|asks more|gives little|difficult|heavy)\b",
+                 r"दिन[^।\n]{0,15}(?:कठिन|मुश्किल|भारी)|कठिन हिस्सा"),
+}
+#: One unchanged state may be said again; two is where readers began to notice.
+MAX_STATES_FROM_YESTERDAY = 1
+#: Of the eight lines, how many may open on "If" (55 of 96 Hindi lines did).
+MAX_IF_LINES = 2
+_STATE_EN = {k: re.compile(v[1], re.I | re.M) for k, v in STATES.items()}
+_STATE_HI = {k: re.compile(v[2], re.M) for k, v in STATES.items()}
+_IF_LINE = re.compile(r"^(?:if|when)\b|^अगर", re.I)
 _EN = {k: re.compile(v[1], re.I) for k, v in ADVICE.items()}
 _HI = {k: re.compile(v[2]) for k, v in ADVICE.items()}
 _DEVANAGARI = re.compile(r"[ऀ-ॿ]")
@@ -126,6 +209,12 @@ def split_reading(body: str) -> tuple[str, dict[str, str]]:
 def advice_in(body: str) -> set[str]:
     """The families of advice a reading gives, in whichever language it is written."""
     table = _HI if _hindi(body) else _EN
+    return {k for k, rx in table.items() if rx.search(body or "")}
+
+
+def states_in(body: str) -> set[str]:
+    """The states of the day a reading announces, in whichever language."""
+    table = _STATE_HI if _hindi(body) else _STATE_EN
     return {k for k, rx in table.items() if rx.search(body or "")}
 
 
@@ -161,6 +250,11 @@ def advice_repeats(body: str, previous: list[str]) -> list[str]:
             if len(shared) > MAX_FROM_YESTERDAY:
                 out.append(f"gives {len(shared)} pieces of yesterday's advice again (at most "
                            f"{MAX_FROM_YESTERDAY}): " + "; ".join(ADVICE[k][0] for k in shared))
+            known = sorted(states_in(body) & states_in(previous[0]))
+            if len(known) > MAX_STATES_FROM_YESTERDAY:
+                out.append(f"announces {len(known)} things the reader was told yesterday (at most "
+                           f"{MAX_STATES_FROM_YESTERDAY}): " + "; ".join(STATES[k][0] for k in known)
+                           + ". Leave them out, do not reword them")
         days = [advice_in(p) for p in previous[:7] if (p or "").strip()]
         worn = sorted(k for k in today if sum(k in d for d in days) >= WORN_DAYS)
         if len(worn) > MAX_WORN:
@@ -168,6 +262,10 @@ def advice_repeats(body: str, previous: list[str]) -> list[str]:
                        f"last seven days (at most {MAX_WORN}): "
                        + "; ".join(ADVICE[k][0] for k in worn))
         _, lines = split_reading(body)
+        ifs = [k for k, v in lines.items() if _IF_LINE.search(v)]
+        if previous and len(ifs) > MAX_IF_LINES:
+            out.append(f"opens {len(ifs)} of its lines on \"if\" (at most {MAX_IF_LINES}); the label "
+                       f"already says who a line is for")
         for label, line in lines.items():
             for ago, prior in enumerate(previous[:7], 1):
                 if _same_line(line, split_reading(prior)[1].get(label, "")):
@@ -202,6 +300,11 @@ def told_block(previous: list[str], *, brief: bool = False) -> str:
            "for a line is the same as yesterday's, say something else that is true of it."]
     if worn:
         out.append("  Advice this sign keeps getting: " + "; ".join(worn) + ".")
+    said = states_in(previous[0])
+    if said:
+        out.append("  What yesterday's reading announced: " + "; ".join(
+            STATES[k][0] for k in sorted(said)) + ". Where that is still so, the reader knows: "
+            "give the advice and leave the announcement out, in the paragraphs too. Never say the opposite.")
     for ago, prior in enumerate(previous[:7], 1):
         if not (prior or "").strip():
             continue

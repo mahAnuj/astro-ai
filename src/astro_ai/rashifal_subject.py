@@ -88,27 +88,55 @@ HOUSE_SUBJECTS: dict[int, tuple[tuple[str, str], ...]] = {
          ("giving things away", "donation")),
 }
 
-#: line label -> ((karaka, one of its significations in grahas.md), ...), in the
-#: order they come round. Only karakas that line already rests on. FIVE or more
-#: each, so a line does not come back to an angle within five days.
-LINE_ANGLES: dict[str, tuple[tuple[str, str], ...]] = {
-    "Work": (("Saturn", "discipline"), ("Mercury", "communication"), ("Sun", "authority"),
-             ("Mercury", "trade"), ("Jupiter", "knowledge"), ("Saturn", "service")),
-    "Money": (("Mercury", "trade"), ("Venus", "luxury"), ("Jupiter", "wealth"),
-              ("Mercury", "communication"), ("Venus", "vehicles"), ("Jupiter", "wisdom")),
-    "Health": (("Mars", "strength"), ("Sun", "health"), ("Mercury", "intellect"),
-               ("Saturn", "discipline"), ("Mars", "courage")),
-    "Family": (("Moon", "home"), ("Venus", "arts"), ("Moon", "emotions"),
-               ("Venus", "love"), ("Moon", "mind")),
-    "In a relationship": (("Venus", "love"), ("Mars", "courage"), ("Jupiter", "happiness"),
-                          ("Venus", "arts"), ("Mars", "strength")),
-    "Married": (("Jupiter", "wisdom"), ("Venus", "luxury"), ("Mars", "courage"),
-                ("Venus", "marriage"), ("Jupiter", "knowledge")),
-    "Students": (("Mercury", "speech"), ("Jupiter", "knowledge"), ("Mercury", "intellect"),
-                 ("Jupiter", "guru"), ("Mercury", "education")),
-    "Single and looking to marry": (("Mars", "courage"), ("Jupiter", "wisdom"),
-                                    ("Venus", "marriage"), ("Jupiter", "happiness"),
-                                    ("Venus", "arts")),
+#: line label -> ((karaka, one of its significations in grahas.md, that in the
+#: reader's words), ...), in the order they come round. Only karakas the line
+#: already rests on. The third item is ours: in the trial of 2027-01-01 the bare
+#: word was copied ("Home has an artistic side", "Words carry your money today").
+#:
+#: THE ORDER IS THE POINT. All eight lines turn together, and no theme of one day
+#: is on ANY line the next: "have the courage to say it" used to move from the
+#: relationship line to the married line overnight, and read as a repeat.
+LINE_ANGLES: dict[str, tuple[tuple[str, str, str], ...]] = {
+    "Work": (("Mercury", "communication", "a message, call or note"),
+             ("Mercury", "trade", "a price, a bill or a customer"),
+             ("Sun", "authority", "what the person in charge needs"),
+             ("Jupiter", "knowledge", "learning how part of the job is done"),
+             ("Saturn", "discipline", "doing set tasks in order")),
+    "Money": (("Jupiter", "wealth", "savings"),
+              ("Venus", "vehicles", "travel or vehicle costs"),
+              ("Venus", "luxury", "something bought for pleasure"),
+              ("Jupiter", "wisdom", "thinking a money choice through"),
+              ("Mercury", "trade", "a bill or a price")),
+    "Health": (("Mars", "courage", "a health task one keeps putting off"),
+               ("Saturn", "discipline", "one fixed daily habit"),
+               ("Sun", "health", "how the body is held and moved"),
+               ("Mercury", "intellect", "giving a busy head a break"),
+               ("Mars", "strength", "exercise")),
+    "Family": (("Moon", "mind", "what is on one's own mind"),
+               ("Moon", "home", "a room or a job in the house"),
+               ("Moon", "emotions", "how someone at home is feeling"),
+               ("Venus", "arts", "music, cooking or making something"),
+               ("Venus", "love", "one act of care")),
+    "In a relationship": (("Venus", "arts", "a song, film or photo to share"),
+                          ("Venus", "love", "one small act of care"),
+                          ("Jupiter", "happiness", "something both enjoy"),
+                          ("Mars", "courage", "the thing that is hard to say"),
+                          ("Mars", "strength", "standing by each other")),
+    "Married": (("Venus", "marriage", "sharing the work of the house"),
+                ("Jupiter", "knowledge", "asking about the other's day or work"),
+                ("Jupiter", "happiness", "an hour spent together"),
+                ("Jupiter", "wisdom", "one decision to take together"),
+                ("Venus", "luxury", "a small comfort")),
+    "Students": (("Mercury", "intellect", "the hardest topic"),
+                 ("Jupiter", "knowledge", "reading beyond the lesson"),
+                 ("Mercury", "speech", "saying a lesson aloud"),
+                 ("Jupiter", "guru", "a question for a teacher"),
+                 ("Mercury", "education", "notes, books and a study plan")),
+    "Single and looking to marry": (("Venus", "arts", "a hobby to talk about"),
+                                    ("Jupiter", "wisdom", "what one wants in a partner"),
+                                    ("Venus", "marriage", "talk of marriage with family"),
+                                    ("Mars", "courage", "starting a conversation"),
+                                    ("Jupiter", "happiness", "company one enjoys")),
 }
 
 
@@ -125,7 +153,7 @@ def subject_for(moon_house: int, today_iso: str) -> str | None:
     return pool[_ordinal(today_iso) % len(pool)][0] if pool else None
 
 
-def angle_for(label: str, rashi_index: int, today_iso: str) -> tuple[str, str] | None:
-    """(karaka, signification) that line speaks from today, or None."""
+def angle_for(label: str, rashi_index: int, today_iso: str) -> tuple[str, str, str] | None:
+    """(karaka, signification, what to speak of) for that line today, or None."""
     pool = LINE_ANGLES.get(label)
     return pool[(_ordinal(today_iso) + rashi_index) % len(pool)] if pool else None

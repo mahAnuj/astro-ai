@@ -274,7 +274,8 @@ jobs:
                 --file .rashifal-run/rashifal-${{ matrix.lang }}.txt \
                 --history .rashifal-run/history --repeats rewrite --dry-run
 
-            It also lists advice this sign's readers have been given lately.
+            It also lists advice this sign's readers have been given lately,
+            and things about the day they were told yesterday (leave those out).
             Rewrite each one so it says something else that is true of today's
             evidence; do not reword the same advice. Stop after four rounds: a
             repeat that is left is published and logged, never a reason to leave
