@@ -1,11 +1,8 @@
 {
-  "generated_at": "2027-01-01T19:10:15Z",
+  "generated_at": "2027-01-01T22:07:26Z",
   "open_prs": 7,
-  "red_prs": [
-    2449,
-    2463
-  ],
+  "red_prs": [],
   "logs_fetched": 0,
-  "fetch_failed": 5,
+  "fetch_failed": 0,
   "by_test": []
 }

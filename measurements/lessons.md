@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2027-01-01T19:10:42Z)
+# Lessons — last 30 days (generated 2027-01-01T22:07:50Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -28,11 +28,10 @@ deterministic, no LLM.
 - QA FAIL verdicts: 38
 - reverted commits on main: 0
 - failed verify-production runs: 7
-- ops findings now: 4
+- ops findings now: 3
   - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
-  - [red] claude-quota: Claude weekly quota 17% used
-  - [amber] loop-idle: Build lane idle 83% of the last 7d
-  - [amber] loop-starved: 2 of the last 4 build cycles built nothing
+  - [red] claude-quota: Claude weekly quota 18% used
+  - [amber] loop-idle: Build lane idle 84% of the last 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
