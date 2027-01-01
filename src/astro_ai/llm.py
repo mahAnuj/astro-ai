@@ -835,7 +835,7 @@ def generate_dasha_deep_dive(
         if names_the_wrong_planet(text, dasha):
             raise WrongPlanetNamed("the dasha reading named the wrong planet twice")
     text, dropped = reading_guard.drop_sentences(
-        text, lambda part: any(contradicts_chart(s, chart) for s in reading_guard.sentences(part)))
+        text, lambda part: any(contradicts_chart(s, chart, dasha) for s in reading_guard.sentences(part)))
     if dropped:
         _log.warning("reading guard: %d sentence(s) taken out, rule=contradicts_chart route=dasha", dropped)
     return text

@@ -61,6 +61,11 @@ with no prompt changed:
   (`knowledge/grahas.md` §11.1 calls them friendly). `dasha_facts.py` now computes them. This is the largest addition, about 400 tokens on
   a dasha call, which stays near 2,000 tokens in against the 8,000 a minute each model allows.
 
+**2027-01-01.** The aspects above were given as a rule ("every planet also aspects the 7th house from itself"). Read live in both languages, the
+model took that as the 7th house of the chart, for Rahu and Saturn in the 4th. The message now lists the houses each planet aspects, and the full length
+of both periods (the English called Rahu's 18 years "fourteen"). The block is shorter than before. The check takes out a sentence that gets either
+wrong, and keeps three kinds of true sentence that it used to remove (#2428): an exaltation sign, a transit sign, and aspects counted from the planet.
+
 ## Which model writes a reading of one chart
 
 The provider order was shuffled for every call, so about half of the readings went to `gpt-oss-20b`. Read live after the facts above went
