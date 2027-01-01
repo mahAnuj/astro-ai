@@ -27,7 +27,7 @@ from astro_ai.ask_transit import ask_transit_moment, format_ask_transit
 
 _log = logging.getLogger(__name__)
 from astro_ai import rashifal_quality
-from astro_ai.dasha_facts import facts_for_prompt
+from astro_ai.dasha_facts import contradicts_chart, facts_for_prompt, names_the_wrong_planet
 from astro_ai.chart import (
     area_ratings_for_rashi as chart_area_ratings,
     reader_groups_for_rashi as chart_reader_groups,
@@ -796,6 +796,10 @@ def _next_antardasha_line(dasha: DashaState) -> str:
     return ""
 
 
+class WrongPlanetNamed(RuntimeError):
+    """The model wrote a dasha reading about a planet that is not running, twice. The page asks the reader to try again."""
+
+
 def generate_dasha_deep_dive(
     chart: Chart,
     dasha: DashaState,
@@ -818,11 +822,23 @@ def generate_dasha_deep_dive(
         f"{_next_antardasha_line(dasha)}"
         f"\n{facts_for_prompt(chart, dasha)}\n"
     )
-    content = providers.chat(messages=[
+    messages = [
         {"role": "system", "content": _system_prompt(prompt_path, lang)},
         {"role": "user", "content": user_message},
-    ], route="dasha")
-    return content.strip()
+    ]
+    text = providers.chat(messages=messages, route="dasha").strip()
+    if names_the_wrong_planet(text, dasha):
+        # Seen live on 2026-12-30: a Hindi reading of Rahu that called it the Sun in every sentence. No sentence of it can be kept,
+        # so it is asked for once more, with time for the larger model's allowance to refill.
+        _log.warning("dasha reading names the wrong planet (lang=%s): asking once more", lang)
+        text = providers.chat(messages=messages, route="dasha", max_wait_s=20).strip()
+        if names_the_wrong_planet(text, dasha):
+            raise WrongPlanetNamed("the dasha reading named the wrong planet twice")
+    text, dropped = reading_guard.drop_sentences(
+        text, lambda part: any(contradicts_chart(s, chart) for s in reading_guard.sentences(part)))
+    if dropped:
+        _log.warning("reading guard: %d sentence(s) taken out, rule=contradicts_chart route=dasha", dropped)
+    return text
 
 
 # 12 rashis in canonical order, each described with the classical facts

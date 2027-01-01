@@ -61,8 +61,23 @@ with no prompt changed:
   (`knowledge/grahas.md` §11.1 calls them friendly). `dasha_facts.py` now computes them. This is the largest addition, about 400 tokens on
   a dasha call, which stays near 2,000 tokens in against the 8,000 a minute each model allows.
 
+## Which model writes a reading of one chart
+
+The provider order was shuffled for every call, so about half of the readings went to `gpt-oss-20b`. Read live after the facts above went
+in: a Hindi dasha reading called Rahu "रवि", the Sun, in every sentence and put it in Aquarius (it is in Capricorn), and the English one
+gave the 6th house to Venus (it is Jupiter's). The larger model had read the same chart rightly earlier that day. That the smaller model
+wrote these two is inferred from the shuffle and the wording; the page does not record its model.
+
+- **The larger free model goes first** for a reading of one person's chart (`providers._larger_model_first`). The smaller one still answers when the
+  larger has no room. The daily rashifal stays shuffled. No model is added, and nothing is paid.
+- **A dasha reading is checked before it is shown** (`dasha_facts`). One that hardly names a running planet (under 3 times) and names
+  another all through (6 or more) is asked for once more, then not shown at all: the page asks the reader to try again, and nothing is saved. A sentence that puts a planet in
+  a sign it is not in, gives a house the wrong ruler or gives a planet an aspect it does not have, is taken out. The second call happens only after a wrong reading.
+- Not caught: the same mistakes worded in a way the patterns do not know, and a wrong claim of any other kind.
+
 ## Rejected
 
-- Asking the model again when a sentence breaks a rule: a second call for each miss, and it can miss again.
+- Asking the model again when a sentence breaks a rule: a second call for each miss, and it can miss again. (A reading about the wrong planet
+  is the one exception: no sentence of it can be kept.)
 - More prompt wording alone: it was already there.
 - Showing no remedies in the dasha reading: the source has a row for every planet, so there was no need to lose them.
