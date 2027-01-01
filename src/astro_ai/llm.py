@@ -1641,7 +1641,7 @@ def generate_rashifal(
     (#1163), where nobody waits on it either, and passes none.
 
     `previous` returns yesterday's readings by rashi index, so this backup writer
-    is told by name what it said yesterday (about 40 tokens a call; the nightly
+    is told by name what it said yesterday (about 77 tokens a call, 144 at most; the nightly
     writer is shown seven days). A callable, so the read happens only when a
     generation really runs, and one that fails costs the line and not the day.
     """
