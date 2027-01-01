@@ -17,7 +17,7 @@ import subprocess
 
 import pytest
 
-from test_rashifal_grid_readings import _combined, exhausted, gcs, seed  # noqa: F401  (fixtures)
+from test_rashifal_grid_readings import HINDI, _HI_FILLER, _combined, exhausted, gcs, seed  # noqa: F401  (fixtures)
 from test_subscribe_modal_defers_on_result import _MODAL, _NODE
 
 EN = "Get this in your inbox every morning"
@@ -28,7 +28,10 @@ PAGES = [("/rashifal/aries", EN, "aries"), ("/hi/rashifal/aries", HI, "aries"),
 
 @pytest.mark.parametrize("path,text,slug", PAGES)
 def test_one_button_in_the_right_language(client, exhausted, seed, path, text, slug):  # noqa: F811
-    seed(_combined(), "hi" if path.startswith("/hi") else "en")
+    if path.startswith("/hi"):  # a reading stored under hi must be Hindi, or the page refuses it (#2440)
+        seed(_combined(headings=HINDI, filler=_HI_FILLER), "hi")
+    else:
+        seed(_combined(), "en")
     html = client.get(path).text
     assert html.count(f">{text}</button>") == 1
     button = re.search(r"<p class=\"([^\"]*)\"><button[^>]*data-subscribe-trigger[^>]*>" + re.escape(text), html)
