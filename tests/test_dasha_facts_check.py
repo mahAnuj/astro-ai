@@ -3,37 +3,68 @@ out, right or wrong (2027-01-01). The wrong sentences are the ones read live bet
 from __future__ import annotations
 
 from datetime import date
+from types import SimpleNamespace as N
 
 import pytest
 
-from astro_ai.chart import DashaPeriod, DashaState
-from astro_ai.dasha_facts import PARTS, says_a_chart_fact
+from astro_ai.chart import RASHIS, DashaPeriod, DashaState
+from astro_ai.dasha_facts import PARTS, page_facts, says_a_chart_fact
 
 DASHA = DashaState(DashaPeriod("Rahu", date(2020, 8, 18), date(2038, 8, 18), 18.0),
                    DashaPeriod("Saturn", date(2025, 9, 23), date(2028, 7, 29), 2.85),
                    (DashaPeriod("Mercury", date(2028, 7, 29), date(2031, 2, 15), 2.55),),
                    DashaPeriod("Jupiter", date(2038, 8, 18), date(2054, 8, 18), 16.0))
 BACKDROP, AHEAD = 1, PARTS - 1
+#: A Libra Lagna, the chart of the live readings.
+SIGNS = {"Sun": 0, "Moon": 8, "Mars": 10, "Mercury": 0, "Jupiter": 2, "Venus": 11, "Saturn": 9, "Rahu": 9, "Ketu": 3}
+CHART = N(lagna_rashi=RASHIS[6], planets=[
+    N(name=n, rashi=RASHIS[s], house=(s - 6) % 12 + 1, longitude=15.0, retrograde=False) for n, s in SIGNS.items()])
 
 
-@pytest.mark.parametrize("said", [
-    # Wrong, and read live. The first two went past the check that looked for wrong sentences.
-    "Mercury, the ruler of your 2nd house, asks for honest speech.",
-    "Venus, the ruler of your 1st house, is kind.",
+@pytest.mark.parametrize("wrong", [
     "शनि कुम्भ में, चौथे भाव में, आपके घर और परिवार के क्षेत्र को प्रभावित करता है।",
     "राहु यहाँ कुंभ राशि में स्थित है।",
     "Health-wise, the 6th house of ailments is ruled by Venus exalted in Pisces.",
+    "Saturn rules the 10th from Libra.",
     "Rahu sits in Aquarius, beside Saturn.",
+    "Saturn sits in Libra.",
     "छठे भाव के स्वामी शुक्र यहाँ बलवान हैं।",
     "शनि आपके दसवें भाव के स्वामी हैं।",
     "Relationships may feel tested; Saturn's aspect to the 7th pushes for honesty.",
-    "The planet also aspects your partnership sector, so relationships are being tested.",
+    "In relationships, the 7th house is aspect‑ed by Saturn, so partners need clarity.",
     "शनि की दृष्टि सातवें भाव पर है।",
+    "Rahu aspects your 8th house.",
+    "The planet also aspects the 7th house (your partnership sector), so relationships are being tested.",
     "शनि का ७वें भाव (आपके लग्न के स्वामी शुक्र के साथ) पर भी सार्वभौमिक दृष्टि है।",
     "राहु का स्वामित्व वाला ४था भाव आपके मानसिक दृढ़ता को परखता है।",
-    "You are walking the middle of the Rahu Mahadasha, a fourteen\u2011year chapter that began in 2020.",
-    "Rahu and Saturn are natural enemies, so this pairing is tense.",
-    "आप रवि के महादशा में हैं।",
+    "After Rahu comes Jupiter's Mahadasha, and Jupiter's Mahadasha is a seventeen-year period.",
+    "You are walking the middle of the Rahu Mahadasha, a fourteen‑year chapter that began in 2020.",
+    "With your Lagna in Libra, Saturn in Aries is weak.",
+])
+def test_a_sentence_the_chart_contradicts_is_caught(wrong):
+    assert says_a_chart_fact(wrong, DASHA, BACKDROP)
+
+
+@pytest.mark.parametrize("right", [
+    "You are in the Rahu Mahadasha.", "A full Rahu Mahadasha lasts 18 years.", "from 18 August 2020 to 18 August 2038",
+    "the Saturn Antardasha, from 23 September 2025 to 29 July 2028", "Rahu is in Capricorn, your 4th house", "Saturn is in that house too.",
+    "Rahu aspects your 10th house", "Saturn is in Capricorn, your 4th house", "That is its own sign", "Rahu is in that house too.",
+    "Saturn rules your 4th house (mother, home, property and vehicles) and your 5th house", "Saturn aspects your 1st house", "your 6th house (daily work",
+    "your 10th house (career", "Rahu and Saturn are by nature friends", "They sit together in your 4th house",
+    "The Mercury Antardasha follows, until 15 February 2031.", "Mercury is in Aries, your 7th house (marriage and partnerships)",
+    "the Jupiter Mahadasha then runs for 16 years",
+    "आप राहु की महादशा में हैं।", "राहु मकर राशि में है, यानी आपके चौथे भाव", "शनि भी उसी भाव में है।", "राहु की दृष्टि आपके दसवें भाव", "यह इसकी अपनी राशि है",
+    "शनि आपके चौथे भाव (माता, घर, संपत्ति और वाहन) और पाँचवें भाव", "राहु और शनि मित्र हैं", "बुध मेष राशि में है, यानी आपके सातवें भाव", "गुरु की महादशा 16 साल चलेगी",
+])
+def test_a_sentence_the_chart_supports_stays(right):
+    """The true sentences that the old check had to learn to leave in are the site's own now, so no rule can take one out."""
+    assert any(right in facts for lang in ("en", "hi") for _, facts in page_facts(CHART, DASHA, lang))
+
+
+@pytest.mark.parametrize("said", [
+    # Wrong, and read live. They went past the check that looked for wrong sentences.
+    "Mercury, the ruler of your 2nd house, asks for honest speech.",
+    "Venus, the ruler of your 1st house, is kind.",
     # Right, and the page has already said it.
     "राहु आपके चौथे भाव में मकर राशि में स्थित है, जहाँ शनि भी है।",
     "Saturn is the ruler of your 4th house and is in its own sign, Capricorn.",
@@ -72,7 +103,7 @@ def test_a_sentence_about_the_meaning_stays(meaning):
     assert not says_a_chart_fact(meaning, DASHA, BACKDROP)
 
 
-def test_the_last_part_may_speak_of_the_planets_that_come_next_and_only_in_their_place():
+def test_a_reading_that_names_the_wrong_next_period_is_caught():
     """Read live: Jupiter, with invented dates, where Mercury comes next."""
     for right in ("The Mercury Antardasha brings lighter talk and trade.", "The next Antardasha, Mercury's, turns you toward people.",
                   "After that the Jupiter Mahadasha opens a wiser chapter.", "अगली अंतर्दशा बुध की है, जो संवाद बढ़ाती है।"):
@@ -120,6 +151,23 @@ def test_the_better_of_two_tries_is_kept(monkeypatch):
     text, sent = _write(monkeypatch, four, THIN)
     assert len(sent) == 2 and text.count("steady building") == 5 * (PARTS - 1) and "Mars" not in text
     assert text.count("## ") == PARTS, "an empty part keeps its place, so the next one does not move under its facts"
+
+
+def test_a_reading_that_calls_rahu_the_sun_is_caught(monkeypatch):
+    """Read live on 2026-12-30: a Hindi reading that called Rahu the Sun in every sentence."""
+    from astro_ai.llm import NoReadingLeft
+
+    sun = "".join(f"## भाग {n}\n" + "रवि आपको आगे बढ़ाता है और घर में बदलाव लाता है। " * 6 + "\n\n" for n in range(PARTS))
+    with pytest.raises(NoReadingLeft):
+        _write(monkeypatch, sun, sun)
+    sunday = sun.replace("रवि आपको", "रविवार आपको")
+    assert _write(monkeypatch, sunday)[0].count("रविवार") == 6 * PARTS, "Sunday is not the Sun"
+
+
+def test_a_right_reading_may_name_another_planet_more_often_than_a_running_one(monkeypatch):
+    """It was refused whole for that at one time. Now it loses those sentences and is shown."""
+    text, sent = _write(monkeypatch, GOOD.replace(KIND, KIND + "Rahu leads. The Moon is the mind. The Moon wanders. The Moon rests."))
+    assert len(sent) == 1 and text.count("Rahu leads.") == PARTS and "Moon" not in text
 
 
 @pytest.mark.parametrize("bad", [THIN, GOOD.split("## Part 4")[0]], ids=["nothing but the chart", "not the five parts"])

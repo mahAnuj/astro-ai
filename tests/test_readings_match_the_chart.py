@@ -264,22 +264,84 @@ def test_the_chart_facts_and_remedies_are_shown_when_the_model_cannot_write(clie
     assert "steady and kind" in r.text and "data-reading-unavailable" not in r.text
 
 
-def test_a_dasha_reading_is_sent_the_facts_the_page_shows(monkeypatch):
-    """The next period, the rulers and the aspects were each left to the model to guess at one time, and each was guessed wrong."""
-    from astro_ai import chart, llm
-    from astro_ai.dasha_facts import page_facts
+@pytest.mark.parametrize("parts", [1, 3])
+def test_a_short_dasha_reading_loses_the_model_s_remedies_too(client, saved_chart, stub_llm, parts):
+    """The sixth-part rule cannot see these: only the title says what they are. Without five parts, no meaning is shown either."""
+    stub_llm("".join(f"## Part {n}\n{BODY * 2}\n\n" for n in range(parts)) + "## Remedies for you\n- Give time to others")
+    saved_chart(**RUNNING)
+    page = client.get("/dasha/deep-dive").text
+    assert len(_said_by_the_site(page)) == 5 and "Give time to others" not in page and "Remedies for you" not in page
+    assert "steady and kind" not in page, "nothing says which part it is for"
+
+
+FIVE = "".join(f"## Part {n}\n{BODY}\n\n" for n in range(5))
+
+
+def _sent(monkeypatch, natal, state, lang: str) -> str:
+    """The message the model gets for a dasha reading."""
+    from astro_ai import llm
     from astro_ai.routes import deps
 
     sent: dict = {}
-    monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: (
-        sent.update(m=messages), "".join(f"## Part {n}\n{BODY}\n\n" for n in range(5)))[1])
+    monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: sent.update(m=messages) or FIVE)
+    llm.generate_dasha_deep_dive(natal, state, deps.DASHA_DEEP_DIVE_PROMPT_PATH, lang)
+    return sent["m"][1]["content"]
+
+
+def test_a_dasha_reading_is_told_which_period_comes_next(monkeypatch):
+    """Unsaid, a Hindi reading gave Mars where the page's own list gives Mercury."""
+    from dataclasses import replace
+
+    from astro_ai import chart
+    from astro_ai.dasha_facts import page_facts
+
     natal = chart.compute_chart("1990-05-14", "18:45", "Delhi")
     state = chart.compute_dasha_state(natal, NOW)
-    assert (state.mahadasha.lord, state.antardasha.lord, state.upcoming_antardashas[0].lord) == ("Rahu", "Saturn", "Mercury")
-    llm.generate_dasha_deep_dive(natal, state, deps.DASHA_DEEP_DIVE_PROMPT_PATH, "hi")
-    message = sent["m"][1]["content"]
-    assert all(facts in message for _, facts in page_facts(natal, state))
-    assert "The Mercury Antardasha follows, until " in message and "Nakshatra" not in message
+    assert (state.mahadasha.lord, state.antardasha.lord) == ("Rahu", "Saturn")
+    for case, line in ((state, "The Mercury Antardasha follows, until "),
+                       (replace(state, upcoming_antardashas=()), "It opens with the Antardasha of Jupiter itself.")):
+        message = _sent(monkeypatch, natal, case, "hi")
+        assert line in message and all(facts in message for _, facts in page_facts(natal, case)), "the model reads what the page says"
+        assert "Nakshatra" not in message, "and no more of the chart"
+
+
+def test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for(monkeypatch):
+    """Without them, a Libra Lagna was told that Saturn rules its 10th house. The 10th from Libra is Cancer, the Moon's."""
+    from astro_ai import chart
+
+    natal = next(c for c in (chart.compute_chart("1990-05-14", f"{h:02d}:45", "Delhi") for h in range(24)) if c.lagna_rashi.startswith("Libra"))
+    message = _sent(monkeypatch, natal, chart.compute_dasha_state(natal, NOW), "en")
+    house = {p.name: p.house for p in natal.planets}
+    rules = re.search(r"Saturn rules (.*?)\. Saturn aspects (.*?)\.", message)
+    assert re.findall(r"your (\d+)", rules[1]) == ["4", "5"]
+    assert sorted(map(int, re.findall(r"your (\d+)", rules[2]))) == sorted((house["Saturn"] + n - 2) % 12 + 1 for n in (3, 7, 10))
+    assert f"Rahu aspects your {(house['Rahu'] + 5) % 12 + 1}th house" in message and "Rahu rules" not in message
+    assert "Rahu and Saturn are by nature friends" in message and "A full Rahu Mahadasha lasts 18 years." in message
+
+
+@pytest.mark.parametrize("replies,meant,calls", [(["wrong", "right"], True, 2), (["wrong", "wrong"], False, 2), (["right"], True, 1),
+                                                 (["not next", "right"], True, 2), (["not next", "not next"], False, 2)])
+def test_a_dasha_reading_about_the_wrong_planet_is_never_shown(client, saved_chart, monkeypatch, replies, meant, calls):
+    """Read live: a Hindi reading of Rahu that called it the Sun, and one that gave the wrong next period. The reader gets the site's facts,
+    and the model's words only if they are about the right planets."""
+    from astro_ai import chart, llm
+
+    natal = chart.compute_chart("1990-01-05", "10:00", "Mumbai")
+    state = chart.compute_dasha_state(natal)
+    lords = {state.mahadasha.lord, state.antardasha.lord}
+    coming = {p.lord for p in (*state.upcoming_antardashas[:1], state.next_mahadasha)}
+    other = next(p for p in ("Sun", "Moon", "Mars", "Venus", "Saturn") if p not in lords | coming)
+    said = {"right": BODY + f"{other} sits in Aries.", "wrong": f"{other} runs now and shapes your home. " * 20,
+            "not next": f"The next Antardasha is that of {other}. " * 20}
+    seen: list = []
+    monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: (
+        seen.append(k), "".join(f"## Part {n}\n{said[replies[len(seen) - 1]]}\n\n" for n in range(5)))[1])
+    saved_chart(**RUNNING)
+    r = client.get("/dasha/deep-dive")
+    assert (r.status_code, len(seen)) == (200, calls)
+    assert len(_said_by_the_site(r.text)) == 5
+    assert f"{other} runs now" not in r.text and f"{other} sits in Aries" not in r.text and "The next Antardasha is that" not in r.text
+    assert ("steady and kind" in r.text) is meant
 
 
 @pytest.mark.parametrize("path,last", [("/monthly", "2027-01-29"), ("/yearly", "2027-12-30")])
