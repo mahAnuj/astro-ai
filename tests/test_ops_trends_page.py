@@ -406,7 +406,7 @@ def test_every_svg_has_role_img_and_an_aria_label_and_the_labels_list_the_values
         assert 'role="img"' in tag and re.search(r'aria-label="[^"]{20,}"', tag), tag
     bars_label = re.search(r'<svg class="dchart prs"[^>]*aria-label="([^"]*)"', h).group(1)
     assert "PRs" in bars_label and "IST day" in bars_label
-    assert re.search(r"\d{4}-\d{2}-\d{2} → \d{2}-\d{2}", bars_label)
+    assert re.search(r"\d{4}-\d{2}-\d{2} → (\d{4}-)?\d{2}-\d{2}", bars_label)  # the year shows only when the window crosses New Year (ops_kpis.py)
     for o, (_, val) in zip(range(-7, 0), HAND):
         assert f"{_iso(o)} {val if val is not None else 'no runs'}" in bars_label, o
     rows = _rows(h)
