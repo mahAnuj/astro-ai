@@ -64,6 +64,7 @@ def friendship(a: str, b: str, lang: str = "en") -> str:
     if a in _NODES or b in _NODES:
         other = b if a in _NODES else a
         one, two = planet_name(a if a in _NODES else b, lang), planet_name(other, lang)
+        two = two if hi else _the(two)
         stand = (("friends", "मित्र") if other in _NODE_FRIENDS else ("enemies", "शत्रु") if other in _NODE_ENEMIES
                  else ("neutral to each other", "एक-दूसरे के लिए सम (न मित्र, न शत्रु)"))[hi]
         if hi:
@@ -72,6 +73,7 @@ def friendship(a: str, b: str, lang: str = "en") -> str:
     there, back = _COUNTS_AS[_planet_relationship(a, b)][hi], _COUNTS_AS[_planet_relationship(b, a)][hi]
     if hi:
         return f"स्वभाव से {one} के लिए {two} {there} है, और {two} के लिए {one} {back} है।"
+    one, two = (one, two) if hi else (_the(one), _the(two))
     return f"By nature {one} counts {two} {there}, and {two} counts {one} {back}."
 
 
@@ -118,7 +120,7 @@ def _stands(chart: Chart, planet: str, lang: str) -> str:
     p = next(x for x in chart.planets if x.name == planet)
     name = planet_name(planet, lang)
     if lang == "hi":
-        return f"आपकी जन्म कुंडली में {name} {chart_name(p.rashi, lang)} राशि में है, यानी आपके {_houses([p.house], lang)} में।"
+        return f"{name} {chart_name(p.rashi, lang)} राशि में है, यानी आपके {_houses([p.house], lang)} में।"
     return f"In your birth chart {_the(name)} is in {p.rashi.split(' (')[0]}, {_houses([p.house], lang)}."
 
 
