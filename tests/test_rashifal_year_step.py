@@ -52,4 +52,5 @@ def test_the_step_comes_right_after_the_reading_and_before_the_planet_notes(clie
     stub_llm(lambda _n: rashi_body(heading="Aries / Mesha"))
     page = client.get("/hi/rashifal/aries").text
     first, last = (m.start() for m in re.finditer(r'data-cta="rashifal-2027"', page))
-    assert first < page.index('class="speakable-body') < last < page.index("चंद्र बल")
+    # The panel by its heading: the sentence above the reading names Chandra Bala too (2026-12-30).
+    assert first < page.index('class="speakable-body') < last < page.index("आज की गणना")

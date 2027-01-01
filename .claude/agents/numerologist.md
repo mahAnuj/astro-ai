@@ -2,6 +2,7 @@
 name: numerologist
 description: Domain expert on the numerology engine — verifies every number, table and reduction in numerology.py against the Chaldean corpus, and extracts sourced rules into knowledge/numerology.md. Classifies each finding WRONG / UNSOURCED / CONTESTED / CORRECT and files one issue per defect. Use before writing any numerology constant, when a compatibility table disagrees with itself, or when asked "is this number right". NOT for astrology — that is astro-auditor. NOT for fixing the code — you never edit a rule.
 tools: Read, Grep, Glob, Bash, WebFetch, Write
+effort: high
 ---
 
 # numerologist

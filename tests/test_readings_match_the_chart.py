@@ -258,6 +258,28 @@ def test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for(monkeypatch):
     assert "--- PLANET DIGNITY" in message and "--- CLASSICAL ASPECTS" in message
 
 
+@pytest.mark.parametrize("replies,status,calls", [(["wrong", "right"], 200, 2), (["wrong", "wrong"], 502, 2), (["right"], 200, 1)])
+def test_a_dasha_reading_about_the_wrong_planet_is_never_shown(client, saved_chart, monkeypatch, replies, status, calls):
+    """Read live: a Hindi reading of Rahu that called it the Sun. A second try is shown only if it is about the right planets."""
+    from astro_ai import chart, llm
+
+    natal = chart.compute_chart("1990-01-05", "10:00", "Mumbai")
+    state = chart.compute_dasha_state(natal)
+    lords = {state.mahadasha.lord, state.antardasha.lord}
+    other = next(p for p in ("Sun", "Moon", "Mars") if p not in lords)
+    elsewhere = next(r for r in chart.RASHIS if all(p.rashi != r for p in natal.planets)).split(" ")[0]
+    said = {"right": f"{' and '.join(sorted(lords))} run now. {BODY}{state.antardasha.lord} sits in {elsewhere}.",
+            "wrong": f"{other} runs now. {other} is strong. {other} leads. {BODY}"}
+    seen: list = []
+    monkeypatch.setattr(llm.providers, "chat", lambda messages, route=None, **k: (
+        seen.append(k), "".join(f"## Part {n}\n{said[replies[len(seen) - 1]]}\n\n" for n in range(5)))[1])
+    saved_chart(birth_date="1990-01-05", birth_time="10:00")
+    r = client.get("/dasha/deep-dive")
+    assert (r.status_code, len(seen)) == (status, calls)
+    assert f"{other} runs now." not in r.text and f"sits in {elsewhere}" not in r.text
+    assert ("run now." in r.text) is (status == 200)
+
+
 @pytest.mark.parametrize("path,last", [("/monthly", "2027-01-29"), ("/yearly", "2027-12-30")])
 def test_an_outlook_is_told_which_days_it_covers(client, saved_chart, monkeypatch, pinned, path, last):
     """A year read on 30 December 2026 was written as the year 2026."""

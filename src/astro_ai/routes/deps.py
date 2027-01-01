@@ -46,7 +46,7 @@ from astro_ai.i18n import translate as _i18n_translate
 # module-import order the app has always had (see constraint 1 above). Pruning
 # it would move load_dotenv earlier in the import graph for whichever module
 # got dropped.
-from astro_ai import cache, daily_cache, email_sender, events, feedback, festivals, learn_registry, meanings, notify, shloks, snapshots, storage, subscribers, trivia, trust_bar, users
+from astro_ai import cache, daily_cache, dated_answers, email_sender, events, feedback, festivals, learn_registry, meanings, notify, shloks, snapshots, storage, subscribers, trivia, trust_bar, users
 
 
 from astro_ai.session import (
@@ -825,6 +825,23 @@ def _month_year(d: date, lang: str = "en") -> str:
 
 
 templates.env.globals["month_year"] = _month_year
+templates.env.globals["pretty_date"] = _pretty_date
+templates.env.globals["pretty_weekday"] = _pretty_weekday
+
+
+def _slow_planets() -> dict | None:
+    """Jupiter, Saturn, Rahu and Ketu today and the next of them to change sign: the first line of the 2027 transits article.
+
+    None when it cannot be worked out: a failure costs the sentence, never the article.
+    """
+    try:
+        return dated_answers.slow_planets()
+    except Exception as err:
+        log.warning("transits article: today's sky skipped: %s", err)
+        return None
+
+
+templates.env.globals["slow_planets"] = _slow_planets
 
 
 def _day_month(d: date, lang: str = "en") -> str:

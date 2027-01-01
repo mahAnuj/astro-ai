@@ -103,7 +103,23 @@ def test_privacy_page_discloses_what_still_reaches_the_operator(client):
 def test_privacy_page_date_is_a_literal_not_the_current_year(client):
     # `{{ current_year() }}-08-06` made the page claim an update this year,
     # every year, with a fixed month and day nobody had edited it on.
-    assert "Last updated: 2026-11-29" in _text(client.get("/privacy").text)
+    assert "Last updated: 2027-01-01" in _text(client.get("/privacy").text)
+
+
+def test_privacy_page_discloses_the_visit_log(client):
+    # Firebase Hosting's request log has been on since 2026-12-30 and stores each
+    # visitor's internet address. Nothing in this repo switches it on, so no code
+    # can be read to check the claim; this pins the words that were checked against
+    # the log itself on 2027-01-01.
+    text = _text(client.get("/privacy").text)
+    card = text[text.index("Visit log Our hosting provider"):text.index("Readings you share")]
+    for needed in ("internet (IP) address", "city and country", "the full page address",
+                   "the page you came from", "type and language",
+                   "a question you ask", "a city you type", "your email address",
+                   "people, AI assistants and bots",
+                   "deleted automatically after 30 days"):
+        assert needed in card, f"visit log card no longer says {needed!r}"
+    assert "Visit log: 30 days, then deleted automatically." in text
 
 
 def test_privacy_page_discloses_the_sign_out_record(client):

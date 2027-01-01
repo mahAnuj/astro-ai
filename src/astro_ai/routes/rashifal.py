@@ -24,7 +24,7 @@ import time as _time
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
-from astro_ai import daily_cache, festivals, hindi_pages, learn_registry
+from astro_ai import chart, daily_cache, festivals, hindi_pages, learn_registry
 from astro_ai.i18n import translate as t
 from astro_ai import hot_cache, muhurat
 from astro_ai.chart import (compute_chart, compute_panchang,
@@ -42,6 +42,7 @@ from astro_ai.routes.deps import (
     _lang_prefix,
     _no_cdn_cache,
     _pretty_date,
+    _pretty_weekday,
     panchang_strip_ctx,
     templates,
 )
@@ -166,6 +167,7 @@ async def rashifal(request: Request) -> HTMLResponse:
             "today_date": today_iso,
             "today_pretty": _pretty_date(today_iso, lang),
             "readings": readings,
+            "day_facts": _day_facts(lang, reading_today()),
             # The reading names Rahu Kaal and Abhijit but never clocks them,
             # because one national text cannot. This is where the reader's own
             # computed times come from. Cached per (day, city); no new compute.
@@ -249,6 +251,28 @@ def _gochara_today(rashi_index: int):
     except Exception:  # noqa: BLE001 - a panel must never 500 a page
         log.warning("gochara unavailable for rashi %s", rashi_index, exc_info=True)
         return None
+
+
+def _house_ordinal(house: int, lang: str) -> str:
+    """"5th", or "पाँचवें": the words the remedy line of the same page uses."""
+    return (chart._HOUSE_ORDINAL_HI if lang == "hi" else chart._HOUSE_ORDINAL)[house]
+
+
+def _day_facts(lang: str, today) -> dict | None:
+    """What the dated sentence at the top of the hub needs: the Moon's sign and the signs it is strong for today.
+
+    Read off the same table as the panel on each sign's page (`_chandra_bala_today`), so the hub, the page and the panel say
+    one thing. The Moon stands in the sign it is 1st from. None, and no sentence, when the table is not whole.
+    """
+    rows = {slug: _chandra_bala_today(slug) for slug in RASHI_CANONICAL_SLUGS}
+    if not all(rows.values()):
+        return None
+    moon = next((slug for slug, (house, _) in rows.items() if house == 1), None)
+    return moon and {
+        "weekday": _pretty_weekday(today, lang),
+        "moon": t(lang, f"rashi_name_{moon}"),
+        "signs": [t(lang, f"rashi_name_{slug}") for slug, (_, verdict) in rows.items() if verdict == "strong"],
+    }
 
 
 def _chandra_bala_today(slug: str):
@@ -561,6 +585,7 @@ async def rashifal_single(request: Request, rashi: str) -> HTMLResponse:
     if _lang_prefix(lang, request.url.path):
         permalink = hindi_pages.hindi_url(permalink) or permalink
 
+    bala = _chandra_bala_today(canonical_slug)
     ctx = {
         "rashi_slug": canonical_slug,
         "rashi_en": anchor["en"],
@@ -581,7 +606,12 @@ async def rashifal_single(request: Request, rashi: str) -> HTMLResponse:
         # #514: the two fields the prose is no longer allowed to invent. The
         # day's colour comes off `panchang_strip` in the template (it is
         # already a DailyPanchang); only this one needs computing.
-        "chandra_bala": _chandra_bala_today(canonical_slug),
+        "chandra_bala": bala,
+        # The sign the Moon is in, counted back from the house: the dated sentence above the reading and the panel beside it
+        # rest on one figure.
+        "moon_slug": RASHI_CANONICAL_SLUGS[(idx + bala[0] - 1) % 12] if bala else None,
+        "moon_house_ord": _house_ordinal(bala[0], lang) if bala else None,
+        "weekday": _pretty_weekday(reading_today(), lang),
         "gochara": _gochara_today(idx),
         "day_detail": _day_detail_today(idx, lang),
     }

@@ -198,9 +198,12 @@ src/astro_ai/
   prompts/*.txt      11 LLM prompt templates
   reading_guard.py   takes out of a finished reading what the chart or our sources do not support
   dasha_remedies.py  the dasha reading's remedies, one row for each planet from knowledge/remedies.md
-  dasha_facts.py     house rulers, dignity, aspects and the two lords' friendship, computed for the dasha message
+  dasha_facts.py     house rulers, dignity, aspects and the two lords' friendship, computed for the dasha message, and the check of the
+                     finished reading against them
   panchang_window.py the dated panchang pages crawlers are pointed at, a year either side of today: read by the links in
                      panchang.html and by robots.txt (docs/decisions/2026-12-30-panchang-crawl-window.md)
+  dated_answers.py   the dated sentence that opens home, the rashifal pages and the 2027 transits article: until when the
+                     tithi and nakshatra hold, where the slow planets stand (docs/decisions/2026-12-30-dated-answers-first.md)
 ```
 
 `chart.py` is huge and concurrently edited. **Re-read the region immediately before

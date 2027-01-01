@@ -64,6 +64,11 @@ def _sentences(line: str) -> list[str]:
     return [s for s in _SENTENCE_END.sub(lambda m: (m.group(1) or "") + "\0", line).split("\0") if s]
 
 
+def sentences(text: str) -> list[str]:
+    """Every sentence of a text of several lines."""
+    return [s for line in text.split("\n") for s in _sentences(line)]
+
+
 def drop_sentences(text: str, bad: Callable[[str], object]) -> tuple[str, int]:
     """`text` without the sentences `bad` is true of, and how many went. Headings are never judged; one left with nothing
     under it goes too, because the page would show a title over an empty space."""
@@ -127,7 +132,7 @@ def _borrows(sentence: str) -> bool:
 def without_borrowed_authority(text: str, route: str) -> str:
     """For a match whose Bhakoot zero rests on Bhagya's own 5/9 convention, which the text we hold does not name."""
     # `drop_sentences` asks about the whole text and each line first. A line may hold one good and one bad sentence.
-    return _logged(drop_sentences(text, lambda s: any(_borrows(x) for ln in s.split("\n") for x in _sentences(ln))),
+    return _logged(drop_sentences(text, lambda s: any(_borrows(x) for x in sentences(s))),
                    "borrowed_authority", route)
 
 

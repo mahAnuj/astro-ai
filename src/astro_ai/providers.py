@@ -1019,6 +1019,24 @@ def _ordered_for_request() -> list[ProviderConfig]:
     return shuffled
 
 
+#: The readings written from one person's own chart.
+_ONE_CHART_ROUTES: frozenset[str] = frozenset(
+    {"natal", "today", "monthly", "yearly", "outlook", "dasha", "matching", "ask"})
+_LARGER_FREE_MODEL = "openai/gpt-oss-120b"
+
+
+def _larger_model_first(order: list[ProviderConfig], route: str) -> list[ProviderConfig]:
+    """For a reading of one person's chart, the larger free model goes first; the rest keep their order behind it.
+
+    The shuffle sent about half of them to the 20b model. Read live on 2026-12-30, one such Hindi dasha reading called Rahu "the Sun"
+    all through and put it in the wrong sign, for a chart the larger model had read rightly twice that day. The smaller one still
+    answers when the larger has no room. The daily rashifal, the bulk of the traffic, stays shuffled.
+    """
+    if route not in _ONE_CHART_ROUTES:
+        return order
+    return sorted(order, key=lambda p: p.model() != _LARGER_FREE_MODEL)
+
+
 # --- 429 back-off -----------------------------------------------------------
 #
 # Providers tell us how long to wait and we ignored it. Groq's 429 body carries
@@ -1153,7 +1171,7 @@ def chat(messages: list[dict], *, route: str = "",
 
     Returns the assistant's text content.
     """
-    order = _ordered_for_request()
+    order = _larger_model_first(_ordered_for_request(), route)
     if not order:
         raise NoProvidersConfigured(
             "No LLM provider configured. Set BHAGYA_LLM_PROVIDERS=groq,cerebras,... "
