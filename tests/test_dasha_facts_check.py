@@ -32,6 +32,7 @@ DASHA = DashaState(DashaPeriod("Rahu", date(2020, 8, 18), date(2038, 8, 18), 18.
     "The planet also aspects the 7th house (your partnership sector), so relationships are being tested.",
     "शनि का ७वें भाव (आपके लग्न के स्वामी शुक्र के साथ) पर भी सार्वभौमिक दृष्टि है।",
     "राहु का स्वामित्व वाला ४था भाव आपके मानसिक दृढ़ता को परखता है।",
+    "After Rahu comes Jupiter's Mahadasha, and Jupiter's Mahadasha is a seventeen-year period.",
     "You are walking the middle of the Rahu Mahadasha, a fourteen‑year chapter that began in 2020.",
     "With your Lagna in Libra, Saturn in Aries is weak.",
 ])

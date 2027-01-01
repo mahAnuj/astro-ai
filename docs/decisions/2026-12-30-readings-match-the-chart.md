@@ -83,6 +83,8 @@ wrote these two is inferred from the shuffle and the wording; the page does not 
   the last call, a Hindi reading of another chart had the periods, dates and signs right. So `dasha` waits up to 20 seconds for the larger
   model, then asks the reader to try again, in their language. No paid provider steps in. The cost: at a busy moment, or once the larger
   model's day is used up, a reader gets that page and no reading. A reading that speaks of the next period without naming its planet is asked for again too.
+- The message tells the model to call no sign Rahu's or Ketu's own: a live reading called Capricorn Rahu's. This is an instruction, not a claim that they have
+  none: `knowledge/grahas.md` §8 gives Aquarius and Scorpio, and marks their exaltation as contested.
 - Not caught: the same mistakes worded in a way the patterns do not know, and a wrong claim of any other kind.
 
 ## Rejected

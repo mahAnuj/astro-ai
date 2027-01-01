@@ -110,8 +110,9 @@ def _aspected(planet: str, house: int) -> list[int]:
 def _wrong_length(sentence: str, dasha: DashaState) -> bool:
     if "mahadasha" not in sentence.lower() or _PART_OF_IT.search(sentence):
         return False
-    right = {_VIM_YEARS[planet] for planet, name in _PLANET.items() if name.search(sentence)}
-    right |= {_VIM_YEARS[dasha.mahadasha.lord], sum(_VIM_YEARS.values()), int(dasha.antardasha.years), int(dasha.antardasha.years) + 1}
+    named = [planet for planet, name in _PLANET.items() if name.search(sentence)]
+    right = {_VIM_YEARS[planet] for planet in named or [dasha.mahadasha.lord]}
+    right |= {sum(_VIM_YEARS.values()), int(dasha.antardasha.years), int(dasha.antardasha.years) + 1}
     said = (_NUMBERS.index(n.lower()) + 1 if n.lower() in _NUMBERS else int(n) for n in _LASTS.findall(sentence))
     return any(years not in right for years in said)
 
@@ -182,7 +183,7 @@ def facts_for_prompt(chart: Chart, dasha: DashaState) -> str:
     lines = [
         "--- COMPUTED FACTS (state no house ruler, dignity, aspect, friendship or length that is not listed here) ---",
         f"Full length: {maha.lord} Mahadasha {_VIM_YEARS[maha.lord]} years, {antar.lord} Antardasha {months // 12} years {months % 12} months",
-        f"House rulers: {_house_rulers(chart)}. Rahu and Ketu rule no house and have no own sign.",
+        f"House rulers: {_house_rulers(chart)}. Rahu and Ketu rule no house here; call no sign their own.",
         friendship(dasha.mahadasha.lord, dasha.antardasha.lord),
         format_planet_dignity_for_prompt(chart),
         "Houses each planet aspects, and no others: "

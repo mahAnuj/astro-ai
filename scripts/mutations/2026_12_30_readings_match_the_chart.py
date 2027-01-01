@@ -103,6 +103,7 @@ MUTATIONS = [
      "test_a_sentence_the_chart_supports_stays"),
     ("dasha facts: another Hindi spelling of Rahu is not counted", _F, "Rahu|राहु|राहू", "Rahu|राहु",
      "test_a_right_reading_may_name_another_planet_more_often_than_a_running_one"),
+    ("dasha facts: the model may give Rahu an own sign", _F, "; call no sign their own", "", "test_a_dasha_reading_is_given_the_facts_its_prompt_asks_for"),
     ("dasha: a wrong next period is shown", _L, " or names_the_wrong_next_period(text, dasha)", "", "test_a_dasha_reading_about_the_wrong_planet_is_never_shown"),
     ("dasha facts: a wrong next period passes", _F, "and not _PLANET[coming.lord].search(text)", "and False",
      "test_a_reading_that_names_the_wrong_next_period_is_caught"),
