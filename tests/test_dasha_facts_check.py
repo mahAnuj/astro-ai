@@ -28,10 +28,14 @@ DASHA = DashaState(DashaPeriod("Rahu", date(2020, 8, 18), date(2038, 8, 18), 18.
     "In relationships, the 7th house is aspect‑ed by Saturn, so partners need clarity.",
     "शनि की दृष्टि सातवें भाव पर है।",
     "Rahu aspects your 8th house.",
+    "The planet also aspects the 7th house (your partnership sector), so relationships are being tested.",
+    "शनि का ७वें भाव (आपके लग्न के स्वामी शुक्र के साथ) पर भी सार्वभौमिक दृष्टि है।",
+    "राहु का स्वामित्व वाला ४था भाव आपके मानसिक दृढ़ता को परखता है।",
+    "You are walking the middle of the Rahu Mahadasha, a fourteen‑year chapter that began in 2020.",
     "With your Lagna in Libra, Saturn in Aries is weak.",
 ])
 def test_a_sentence_the_chart_contradicts_is_caught(wrong):
-    assert contradicts_chart(wrong, CHART)
+    assert contradicts_chart(wrong, CHART, DASHA)
 
 
 @pytest.mark.parametrize("right", [
@@ -53,9 +57,18 @@ def test_a_sentence_the_chart_contradicts_is_caught(wrong):
     "Saturn aspects your 6th house, and the 10th house is aspected by Saturn.",
     "Jupiter also aspects the 1st, and Mars aspects the 7th lord.",
     "शनि की तीसरी दृष्टि छठे भाव पर है।",
+    "Saturn is exalted in Libra, so its strength here is notable.",
+    "Transiting Saturn in Pisces will test your patience.",
+    "शनि तुला राशि में उच्च के होते हैं।",
+    "Saturn aspects the 3rd, 7th and 10th houses from itself.",
+    "The planet also aspects the 10th house, your career.",
+    "शनि की दसवें भाव पर भी दृष्टि है, और शनि का स्वामित्व वाला ४था भाव बलवान है।",
+    "The Rahu Mahadasha is an 18-year chapter, and the three-year period of Saturn inside it is the third.",
+    "The remaining eleven-year phase of the Rahu Mahadasha is steadier.",
+    "After Rahu comes Jupiter's sixteen-year Mahadasha.",
 ])
 def test_a_sentence_the_chart_supports_stays(right):
-    assert not contradicts_chart(right, CHART)
+    assert not contradicts_chart(right, CHART, DASHA)
 
 
 def test_a_reading_that_calls_rahu_the_sun_is_caught():
@@ -67,6 +80,7 @@ def test_a_right_reading_may_name_another_planet_more_often_than_a_running_one()
     moon = "The Moon is in Sagittarius. Your Moon sign matters. "
     assert not names_the_wrong_planet("Rahu mahadasha. Rahu leads. Rahu asks. Saturn antardasha. " + moon + "The Moon's mind.", DASHA)
     assert not names_the_wrong_planet("Rahu leads. Saturn slows. " * 3 + moon * 4, DASHA)
+    assert not names_the_wrong_planet("राहू की महादशा में शनिदेव की अंतर्दशा है। " * 3 + "चंद्र मन है। " * 7, DASHA)
     assert not names_the_wrong_planet("The day looks steady and kind.", DASHA)
 
 
