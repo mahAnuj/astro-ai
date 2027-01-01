@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import logging
 import unicodedata
+from datetime import date, timedelta
+from pathlib import Path
 
 from astro_ai import cache, daily_cache
 from astro_ai import providers as llm_providers
@@ -99,6 +101,29 @@ def sections_by_rashi(text: str) -> dict[int, str]:
     return {i: bodies[0] for i, bodies in hits.items() if len(bodies) == 1}
 
 
+#: How many earlier days the writer is shown and the repeat check looks at.
+HISTORY_DAYS = 7
+
+
+def load_history(folder: Path | None, lang: str, today_iso: str) -> list[dict[int, str]]:
+    """The last seven days' readings as [{rashi index: body}], NEWEST FIRST.
+
+    Read from `folder/<day>-<lang>.txt`, which scripts/fetch_rashifal_history.py
+    writes. A day with no file is {}: the writer is told less, and nothing fails.
+    A folder and not the bucket, because the step that writes the readings holds
+    no storage credentials and must not.
+    """
+    out: list[dict[int, str]] = []
+    for back in range(1, HISTORY_DAYS + 1):
+        try:
+            day = (date.fromisoformat(today_iso) - timedelta(days=back)).isoformat()
+            text = (Path(folder) / f"{day}-{lang}.txt").read_text(encoding="utf-8")
+            out.append(sections_by_rashi(text))
+        except (OSError, TypeError, ValueError):
+            out.append({})
+    return out
+
+
 def _combined_text(lang: str, today_iso: str) -> str | None:
     """The day's combined reading text, or None. Raises only what its readers raise.
 
@@ -130,6 +155,21 @@ def _combined_text(lang: str, today_iso: str) -> str | None:
         daily_cache.put("rashifal", lang,
                         {"text": text, "lang": lang, "date_iso": today_iso}, today_iso)
     return text
+
+
+def yesterdays_readings(lang: str, today_iso: str) -> dict[int, str]:
+    """{rashi index: reading} published for the day before, {} if unreadable.
+
+    For the backup writer only. One bucket read, made when a day is really being
+    generated and never on a page view. Not `_combined_text`: that would file
+    yesterday's text under today's tier-0 name.
+    """
+    try:
+        day = (date.fromisoformat(today_iso) - timedelta(days=1)).isoformat()
+        return sections_by_rashi(_durable_get(combined_keys(lang, day)[1]) or "")
+    except Exception:  # noqa: BLE001 - less memory, never a lost day
+        log.warning("rashifal: could not read the day before %s/%s", today_iso, lang, exc_info=True)
+        return {}
 
 
 def derive_single_reading(idx: int, lang: str, today_iso: str) -> str | None:
