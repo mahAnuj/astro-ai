@@ -94,6 +94,8 @@
       <p class="mt-1 text-base sm:text-lg text-bhagya-muted">{{ t(lang, 'rashifal_single_attrs', element=rashi_element, quality=rashi_quality, lord=rashi_lord) }}</p>
     </div>
   </header>
+  {# #2430: remember this sign in the browser only, so the hub can offer it next time. Outside .speakable-body. #}
+  <script>try { localStorage.setItem('bhagya_rashifal_sign', {{ rashi_slug | tojson }}); } catch (e) {}</script>
 
   {% with step = 'switch' %}{% include "_rashifal_year_step.html" %}{% endwith %}
 
