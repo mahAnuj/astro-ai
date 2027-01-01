@@ -66,3 +66,12 @@ side"), and at most two of the eight lines may open on "if" (55 of 96 Hindi line
 that the day is hard. The counts beside the reading still show it, and the reading may not say the
 opposite.
 
+**Second trial, the same day, on two fresh days (31 December and 1 January).** Passed: 1.0 repeated
+messages a day in English and 0.2 in Hindi, against 9.2 and 8.0 in the published readings read beside
+them. Clear, believable and natural-sounding Hindi were level or better. Two blind AI readers per
+language, all twelve signs; no native reader has checked the Hindi.
+
+`claude-code-action` refuses to run on a branch whose workflow file differs from `main`'s, so both
+trials ran under `main`'s file with the new instructions carried in the brief. The changed workflow
+itself first runs in full after the merge; its history step was seen to work (14 of 14 readings).
+
