@@ -38,4 +38,7 @@ def test_block_has_no_verdict_words(client):
 
 
 def test_unsourced_top_muhurta_claim_is_gone(client):
-    assert "top gruha pravesh" not in _html(client)
+    html = _html(client)
+    assert "top gruha pravesh" not in html
+    # muhurat.py EVENT_RULES griha_pravesh and vedic_reference 29.13 do not list Pushya
+    assert "favourable-star list" not in html

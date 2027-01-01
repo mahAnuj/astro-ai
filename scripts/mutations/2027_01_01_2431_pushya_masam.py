@@ -17,7 +17,7 @@ MUTATIONS = [
      "test_block_has_no_verdict_words"),
     ("#2431: pushya guide restores the unsourced top-muhurta claim",
      "src/astro_ai/templates/learn/pushya-nakshatra.html",
-     "Pushya is on the favourable-star list for gruha pravesh in the muhurta tradition",
-     "Pushya is one of the top gruha pravesh muhurtas",
+     "<li><strong>Buying property</strong></li>",
+     "<li><strong>Buying property, gruha pravesh (Pushya is on the favourable-star list for gruha pravesh)</strong></li>",
      "test_unsourced_top_muhurta_claim_is_gone"),
 ]
