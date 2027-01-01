@@ -1,25 +1,25 @@
 {
- "generated_at": "2027-01-01T11:28:58Z",
+ "generated_at": "2027-01-01T15:44:43Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2027-01-01",
  "today": {
-  "growth": 7,
-  "other": 1,
+  "growth": 13,
+  "other": 2,
   "exempt": 0,
-  "share": 0.875
+  "share": 0.867
  },
  "this_week": {
-  "growth": 14,
-  "other": 16,
+  "growth": 20,
+  "other": 17,
   "exempt": 2,
-  "share": 0.467
+  "share": 0.541
  },
  "this_month": {
-  "growth": 7,
-  "other": 1,
+  "growth": 13,
+  "other": 2,
   "exempt": 0,
-  "share": 0.875
+  "share": 0.867
  },
  "must_pick_growth": false,
  "days": [
@@ -116,13 +116,93 @@
   },
   {
    "date": "2027-01-01",
-   "growth": 7,
-   "other": 1,
+   "growth": 13,
+   "other": 2,
    "exempt": 0,
-   "share": 0.875
+   "share": 0.867
   }
  ],
  "cycles": [
+  {
+   "run": 53159460262,
+   "started": "2027-01-01T15:33:49Z",
+   "issue": 2453,
+   "title": "QA follow-up: minor items from PR #2451",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2455,
+   "agents": {
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 53144771495,
+   "started": "2027-01-01T13:25:19Z",
+   "issue": 2436,
+   "title": "growth: no way to find your Moon sign without birth time and place; it needs only a date on 56% of days (205 of 365 in 2027), and three pages send readers to the full Kundli form for it",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2451,
+   "agents": {}
+  },
+  {
+   "run": 53141315467,
+   "started": "2027-01-01T12:54:18Z",
+   "issue": 2436,
+   "title": "growth: no way to find your Moon sign without birth time and place; it needs only a date on 56% of days (205 of 365 in 2027), and three pages send readers to the full Kundli form for it",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2451,
+   "agents": {
+    "qa": 1
+   }
+  },
+  {
+   "run": 53138828086,
+   "started": "2027-01-01T12:31:44Z",
+   "issue": 2430,
+   "title": "return: the rashifal hub forgets which sign a reader is, so day two starts from the same 12-sign grid (returning readers 11.5%, 133 of 1,155, 2026-11-30 to 12-27)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2448,
+   "agents": {}
+  },
+  {
+   "run": 53138366945,
+   "started": "2027-01-01T12:27:36Z",
+   "issue": 2431,
+   "title": "seo: pushya-nakshatra answers the star to readers asking about 'Pushya masam' (house warming, marriage); 24 visible impressions at position 7.7-9.4, 0 clicks, 2026-11-30 to 12-27",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2449,
+   "agents": {}
+  },
+  {
+   "run": 53133289314,
+   "started": "2027-01-01T11:40:03Z",
+   "issue": 2436,
+   "title": "growth: no way to find your Moon sign without birth time and place; it needs only a date on 56% of days (205 of 365 in 2027), and three pages send readers to the full Kundli form for it",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2451,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "frontend-engineer": 1,
+    "project-manager": 1
+   }
+  },
+  {
+   "run": 53131904458,
+   "started": "2027-01-01T11:27:10Z",
+   "issue": 2430,
+   "title": "return: the rashifal hub forgets which sign a reader is, so day two starts from the same 12-sign grid (returning readers 11.5%, 133 of 1,155, 2026-11-30 to 12-27)",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2448,
+   "agents": {}
+  },
   {
    "run": 53127881638,
    "started": "2027-01-01T10:49:30Z",
@@ -131,12 +211,7 @@
    "class": "growth",
    "outcome": "pr open",
    "pr": 2449,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 2
-   }
+   "agents": null
   },
   {
    "run": 53127325841,
@@ -144,14 +219,9 @@
    "issue": 2430,
    "title": "return: the rashifal hub forgets which sign a reader is, so day two starts from the same 12-sign grid (returning readers 11.5%, 133 of 1,155, 2026-11-30 to 12-27)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2448,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 53125955046,
@@ -159,9 +229,9 @@
    "issue": 2437,
    "title": "growth: no Saturn Mahadasha page; Sun and Rahu dasha pages earn 5,339 impressions at position 5-7, and Saturn's 19 years are one H3 in shani-saturn (80 impressions)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2446,
-   "agents": {}
+   "agents": null
   },
   {
    "run": 53123974779,
@@ -169,14 +239,9 @@
    "issue": 2432,
    "title": "seo: sun-mahadasha ranks 6.6 for 'sun mahadasha and marriage' (16 impr, 0 clicks) and answers it at line 104; the In short box does not (2026-11-30 to 12-27)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2447,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 53120933442,
@@ -184,14 +249,9 @@
    "issue": 2437,
    "title": "growth: no Saturn Mahadasha page; Sun and Rahu dasha pages earn 5,339 impressions at position 5-7, and Saturn's 19 years are one H3 in shani-saturn (80 impressions)",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2446,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 53115002948,
@@ -216,12 +276,7 @@
    "class": "growth",
    "outcome": "pr open",
    "pr": 2442,
-   "agents": {
-    "architect": 1,
-    "frontend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 53058981774,
@@ -499,78 +554,6 @@
    "outcome": "shipped",
    "pr": 2299,
    "agents": null
-  },
-  {
-   "run": 52133895988,
-   "started": "2026-12-27T15:58:05Z",
-   "issue": 2296,
-   "title": "detect_stalls: steward-ineffective re-wakes chief on a PR chief already ruled on at the same head",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2297,
-   "agents": null
-  },
-  {
-   "run": 52120907684,
-   "started": "2026-12-27T14:12:32Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2293,
-   "agents": null
-  },
-  {
-   "run": 52091319814,
-   "started": "2026-12-27T09:56:46Z",
-   "issue": 2277,
-   "title": "QA follow-up: minor items from PR #2276",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2291,
-   "agents": null
-  },
-  {
-   "run": 52047253920,
-   "started": "2026-12-27T02:55:25Z",
-   "issue": 2228,
-   "title": "privacy: /ask questions still reach GA4 page_location after #1773 (68 q= events 2026-12-10..12-23, 4.9 a day, unchanged from 5.1 before)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2286,
-   "agents": {
-    "qa": 1
-   }
-  },
-  {
-   "run": 52043567220,
-   "started": "2026-12-27T02:20:00Z",
-   "issue": 2228,
-   "title": "privacy: /ask questions still reach GA4 page_location after #1773 (68 q= events 2026-12-10..12-23, 4.9 a day, unchanged from 5.1 before)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2286,
-   "agents": null
-  },
-  {
-   "run": 52019297604,
-   "started": "2026-12-26T22:38:09Z",
-   "issue": 2173,
-   "title": "perf(gates): a full mutation shard takes up to 39 of its 45 minutes, and the table keeps growing",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2283,
-   "agents": null
-  },
-  {
-   "run": 52006247417,
-   "started": "2026-12-26T20:45:32Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2276,
-   "agents": {}
   }
  ],
  "goals": {
@@ -847,14 +830,12 @@
   "email_signups_28d": 1,
   "returning_share_28d": 11.5,
   "objective_top5": 0,
-  "growth_share_today": 0.875,
-  "growth_share_week": 0.467,
-  "growth_share_month": 0.875
+  "growth_share_today": 0.867,
+  "growth_share_week": 0.541,
+  "growth_share_month": 0.867
  },
  "supply": {
-  "ready": [
-   2436
-  ],
+  "ready": [],
   "floor": 3,
   "short": true
  },
@@ -863,13 +844,13 @@
    "label": "Today: growth share of build cycles",
    "period": "2027-01-01",
    "progress": 1.0,
-   "detail": "7 of 8 cycles on growth, target 60%",
+   "detail": "13 of 15 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W53",
-   "progress": 0.605,
+   "progress": 0.699,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -880,8 +861,8 @@
      "baseline": 0.412,
      "target": 0.5,
      "issues": [],
-     "current": 0.467,
-     "progress": 0.625,
+     "current": 0.541,
+     "progress": 1.0,
      "basis": "growth_share_week"
     },
     {
@@ -1012,12 +993,8 @@
   1922,
   1979,
   2074,
-  2430,
   2431,
-  2432,
-  2433,
-  2436,
-  2437
+  2433
  ],
  "path": [
   {
