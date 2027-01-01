@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T02:24:02Z",
+ "generated_at": "2027-01-01T03:44:40Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -364,14 +364,14 @@
    {
     "kind": "loop-broken",
     "level": "red",
-    "title": "agent-prioritise.yml is broken",
+    "title": "agent-work.yml is broken",
     "detail": "`collect_agent_performance.py` flagged this loop. A loop that does not run produces nothing, and nothing is indistinguishable from a quiet day on every other tile.",
     "where": "/admin/ops"
    },
    {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-design.yml, agent-research.yml, agent-work.yml, rashifal-generate.yml: last run failed",
+    "title": "agent-design.yml, agent-prioritise.yml, agent-research.yml, rashifal-generate.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    },
@@ -386,7 +386,7 @@
     "kind": "loop-idle",
     "level": "amber",
     "title": "Build lane idle 79% of the last 7d",
-    "detail": "132.6h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "detail": "133.4h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    }
   ]
