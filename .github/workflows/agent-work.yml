@@ -443,10 +443,12 @@ jobs:
           # --allowedTools rule covers. `default` restores the boundary.
           # Above the block, not in it: a comment on its first line cost five workflows every
           # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
+          # Builds and fixes at medium effort, a QA round (`pr=`) at high: a trial from 2027-01-01
+          # (docs/decisions/2027-01-01-builds-at-medium-effort.md). To go back, `'medium'` -> `'high'`.
           claude_args: |
             --permission-mode default
             --max-turns 150
-            --effort high
+            --effort ${{ inputs.pr && 'high' || 'medium' }}
             # Broad Bash, because enumerating verbs left the first nightly
             # cycle with 4 denials and nothing to show: 10 turns, no branch, no
             # PR, and a green run. A half-blocked agent spends its turns
