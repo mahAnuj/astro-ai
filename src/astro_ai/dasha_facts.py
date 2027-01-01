@@ -65,13 +65,50 @@ _LAGNA: Final = re.compile(r"\b(?:lagna|ascendant|rising)\b|लग्न", re.I)
 _RULES: Final = re.compile(rf"\b({_ANY_PLANET}) (?:also )?rules (?:the|your) (\d{{1,2}})(?:st|nd|rd|th)\b")
 _RULED: Final = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th) house\b[^.;]{{0,40}}?\bruled by ({_ANY_PLANET})\b")
 
+#: The houses in Hindi. A reading writes "चौथे", "चतुर्थ" or "4वें".
+_HOUSES_HI: Final = (
+    "पहले|प्रथम", "दूसरे|द्वितीय", "तीसरे|तृतीय", "चौथे|चतुर्थ", "पाँचवें|पांचवें|पंचम", "छठे|छठवें|षष्ठ", "सातवें|सप्तम", "आठवें|अष्टम",
+    "नौवें|नवें|नवम", "दसवें|दशम", "ग्यारहवें|एकादश", "बारहवें|द्वादश")
+_HOUSE_HI: Final = rf"(?<![\w\u0900-\u0963])((?:{'|'.join(_HOUSES_HI)})|\d{{1,2}}\s?वें) भाव"
+_PLANET_HI: Final = "(" + "|".join(n for names in _PLANET_NAMES.values() for n in names.split("|") if n[0] > "z") + r")(?![\w\u0900-\u0963])"
+_RULED_HI: Final = re.compile(rf"{_HOUSE_HI} (?:के|का) स्वामी(?: ग्रह)?,? {_PLANET_HI}")
+_RULES_HI: Final = re.compile(rf"{_PLANET_HI},? (?:आपके )?{_HOUSE_HI} (?:के|का) स्वामी(?!(?: ग्रह)?,? {_PLANET_HI})")
+#: "Saturn aspects your 6th house". "The 7th from itself" counts from the planet and "the 7th lord" is not a house: neither is judged.
+_ASPECTS: Final = re.compile(
+    rf"\b({_ANY_PLANET})(?:['’]s)? (?:also )?aspects? (?:on |to |over |falls on )?(?:the|your) (\d{{1,2}})(?:st|nd|rd|th)\b(?! (?:house )?from| lord)")
+_ASPECTED: Final = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th) house (?:is |also )*aspect\W?ed by ({_ANY_PLANET})\b")
+_ASPECTS_HI: Final = re.compile(rf"{_PLANET_HI} की (?:\S+ )?दृष्टि (?:आपके )?{_HOUSE_HI}")
+#: Counted from the planet's own house. Every planet aspects the 7th; `knowledge/aspects.md` gives a further pair to these three alone.
+_FURTHER_ASPECTS: Final = {"Mars": (4, 8), "Jupiter": (5, 9), "Saturn": (3, 10)}
+
+
+def _house_number(word: str) -> int:
+    digits = re.match(r"\d+", word)  # reads Devanagari digits too
+    return int(digits.group()) if digits else next(n for n, names in enumerate(_HOUSES_HI, 1) if word in names.split("|"))
+
+
+def _planet_called(name: str) -> str:
+    return next(planet for planet, names in _PLANET_NAMES.items() if name in names.split("|"))
+
+
+def _wrong_aspect(sentence: str, chart: Chart) -> bool:
+    said = [(planet, int(house)) for planet, house in _ASPECTS.findall(sentence)]
+    said += [(planet, int(house)) for house, planet in _ASPECTED.findall(sentence)]
+    said += [(_planet_called(name), _house_number(house)) for name, house in _ASPECTS_HI.findall(sentence)]
+    house_of = {p.name: p.house for p in chart.planets}
+    return any((house - house_of[planet]) % 12 + 1 not in (7, *_FURTHER_ASPECTS.get(planet, ())) for planet, house in said)
+
 
 def contradicts_chart(sentence: str, chart: Chart) -> bool:
-    """True of a sentence that puts the planets it names in a sign none of them is in, or gives a house the wrong ruler. A sentence that
-    names the Lagna may name its sign too: "your Lagna in Libra makes this Saturn's house"."""
+    """True of a sentence that puts the planets it names in a sign none of them is in, gives a house the wrong ruler, or gives a
+    planet an aspect it does not have. A sentence that names the Lagna may name its sign too."""
     lagna = RASHIS.index(chart.lagna_rashi)
     said = [(planet, int(house)) for planet, house in _RULES.findall(sentence)]
     said += [(planet, int(house)) for house, planet in _RULED.findall(sentence)]
+    said += [(_planet_called(name), _house_number(house)) for house, name in _RULED_HI.findall(sentence)]
+    said += [(_planet_called(m[0]), _house_number(m[1])) for m in _RULES_HI.findall(sentence)]
+    if _wrong_aspect(sentence, chart):
+        return True
     if any(1 <= house <= 12 and RASHI_LORDS[(lagna + house - 1) % 12] != planet for planet, house in said):
         return True
     held = {RASHIS.index(p.rashi) for p in chart.planets if _PLANET[p.name].search(sentence)}

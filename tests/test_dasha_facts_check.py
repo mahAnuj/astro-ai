@@ -22,6 +22,12 @@ DASHA = DashaState(DashaPeriod("Rahu", date(2020, 8, 18), date(2038, 8, 18), 18.
     "Saturn rules the 10th from Libra.",
     "Rahu sits in Aquarius, beside Saturn.",
     "Saturn sits in Libra.",
+    "छठे भाव के स्वामी शुक्र यहाँ बलवान हैं।",
+    "शनि आपके दसवें भाव के स्वामी हैं।",
+    "Relationships may feel tested; Saturn's aspect to the 7th pushes for honesty.",
+    "In relationships, the 7th house is aspect‑ed by Saturn, so partners need clarity.",
+    "शनि की दृष्टि सातवें भाव पर है।",
+    "Rahu aspects your 8th house.",
     "With your Lagna in Libra, Saturn in Aries is weak.",
 ])
 def test_a_sentence_the_chart_contradicts_is_caught(wrong):
@@ -41,6 +47,12 @@ def test_a_sentence_the_chart_contradicts_is_caught(wrong):
     "Saturn's rule over your 4th and 5th houses is strong, as your Lagna in Libra shows.",
     "Rahu and Saturn together sit in Capricorn, and your Lagna in Libra makes this the 4th house.",
     "तुला राशि में लग्न होने से शनि आपके लिए शुभ हैं।",
+    "छठे भाव के स्वामी गुरु हैं, और शनि 4वें भाव के स्वामी हैं।",
+    "शुक्र, चौथे भाव के स्वामी शनि के साथ, सहारा देता है।",
+    "Saturn aspects the 7th from itself, as every planet does.",
+    "Saturn aspects your 6th house, and the 10th house is aspected by Saturn.",
+    "Jupiter also aspects the 1st, and Mars aspects the 7th lord.",
+    "शनि की तीसरी दृष्टि छठे भाव पर है।",
 ])
 def test_a_sentence_the_chart_supports_stays(right):
     assert not contradicts_chart(right, CHART)
