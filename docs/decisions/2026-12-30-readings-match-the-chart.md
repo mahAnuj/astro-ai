@@ -1,6 +1,7 @@
 # Code, not the prompt, decides what a written reading may say about Sade Sati, remedies and links
 
 - **Date:** 2026-12-30
+- **Later:** how a dasha reading is written and checked changed on 2027-01-01, see `2027-01-01-site-writes-dasha-facts.md`. The rest stands.
 - **PR / issue:** the PR that adds this file. No issue: the owner said yes in chat, after live test readings were read against their charts.
 
 ## Why, measured

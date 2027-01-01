@@ -27,7 +27,7 @@ from astro_ai.ask_transit import ask_transit_moment, format_ask_transit
 
 _log = logging.getLogger(__name__)
 from astro_ai import rashifal_memory, rashifal_quality, rashifal_subject
-from astro_ai.dasha_facts import contradicts_chart, facts_for_prompt, names_the_wrong_next_period, names_the_wrong_planet
+from astro_ai.dasha_facts import PARTS, facts_for_prompt, says_a_chart_fact
 from astro_ai.chart import (
     area_ratings_for_rashi as chart_area_ratings,
     reader_groups_for_rashi as chart_reader_groups,
@@ -789,23 +789,32 @@ def _guard_ask_answer(answer: str, question: str, flags: VedicFlags | None) -> s
     return guarded if len(guarded) >= 100 else answer
 
 
-def _next_antardasha_line(dasha: DashaState) -> str:
-    """The period after the current Antardasha, which the prompt asks the model to name.
+class NoReadingLeft(RuntimeError):
+    """Twice, too little of a dasha reading was about its meaning. The page shows the chart facts alone and nothing is saved."""
 
-    It was not in the message, so the model guessed: a Hindi reading gave Mars after Rahu-Saturn, where the page's own list gives
-    Mercury (seen live, 2026-12-30). After a Mahadasha's last Antardasha comes the next Mahadasha, which opens with its own lord.
+
+#: Below this a part says nothing worth a reader's time. A reading needs three of its five parts above it.
+_ENOUGH_OF_A_PART = 120
+_OWN_REMEDIES = re.compile(r"remed|उपाय|उपचार|निवारण|परिहार|समाधान", re.I)
+
+
+def _meaning_of_each_part(text: str, dasha: DashaState) -> list[str]:
+    """The model's words for the five parts, without what only the site may say (`dasha_facts`), and without its remedies, a mantra,
+    a stone, or Sade Sati, which this page never checks. Empty when the model did not write the five parts: nothing says which is which.
     """
-    if dasha.upcoming_antardashas:
-        p = dasha.upcoming_antardashas[0]
-        return f"- Next Antardasha (after current): {p.lord} ({p.start.isoformat()} to {p.end.isoformat()})\n"
-    if dasha.next_mahadasha:
-        p = dasha.next_mahadasha
-        return f"- Next Antardasha (after current): {p.lord}, the first of the {p.lord} Mahadasha, starting {p.start.isoformat()}\n"
-    return ""
-
-
-class WrongPlanetNamed(RuntimeError):
-    """The model wrote a dasha reading about a planet that is not running, or is not next, twice. The page asks the reader to try again."""
+    bodies = [body for title, body in parse_sectioned_reading(text) if not _OWN_REMEDIES.search(title)][:PARTS]
+    if len(bodies) < PARTS:
+        return []
+    kept, dropped = [], 0
+    for part, body in enumerate(bodies):
+        body = reading_guard.without_mantras_or_gems(reading_guard.without_sade_sati(body, "dasha"), "dasha")
+        body, n = reading_guard.drop_sentences(
+            body, lambda line, part=part: any(says_a_chart_fact(s, dasha, part) for s in reading_guard.sentences(line)))
+        kept.append(body)
+        dropped += n
+    if dropped:
+        _log.warning("reading guard: %d sentence(s) taken out, rule=says_a_chart_fact route=dasha", dropped)
+    return kept
 
 
 def generate_dasha_deep_dive(
@@ -814,44 +823,31 @@ def generate_dasha_deep_dive(
     prompt_path: Path,
     lang: str = "en",
 ) -> str:
-    """Long-form personalised reading of the seeker's CURRENT (Maha + Antar) pair.
+    """What the seeker's CURRENT (Maha + Antar) pair means for them: five `## ` parts, to stand under `dasha_facts.page_facts`.
 
-    The prompt asks the LLM to ground every interpretation in where the
-    period lords actually sit in this seeker's chart — not generic
-    "Saturn = discipline" boilerplate. Includes timeline + remedies.
+    The model is given the facts the page prints and writes their meaning. It sees no more of the chart than that.
     """
-    user_message = (
-        f"{today_anchor()}\n\n"
-        f"--- SEEKER'S NATAL CHART ---\n"
-        f"{format_for_prompt(chart)}\n"
-        f"\n"
-        f"--- CURRENT DASHA STATE ---\n"
-        f"{format_dasha_for_prompt(dasha)}\n"
-        f"{_next_antardasha_line(dasha)}"
-        f"\n{facts_for_prompt(chart, dasha)}\n"
-    )
     messages = [
         {"role": "system", "content": _system_prompt(prompt_path, lang)},
-        {"role": "user", "content": user_message},
+        {"role": "user", "content": f"{today_anchor()}\n\n{facts_for_prompt(chart, dasha)}\n"},
     ]
 
-    def wrong(text: str) -> bool:
-        return names_the_wrong_planet(text, dasha) or names_the_wrong_next_period(text, dasha)
+    def enough(parts: list[str]) -> int:
+        return sum(len(body) >= _ENOUGH_OF_A_PART for body in parts)
 
-    # Only the larger model writes this one (`providers._LARGER_MODEL_ONLY`), so it waits for that model's minute to refill.
-    text = providers.chat(messages=messages, route="dasha", max_wait_s=20).strip()
-    if wrong(text):
-        # Seen live on 2026-12-30: a Hindi reading of Rahu that called it the Sun in every sentence. No sentence of it can be kept,
-        # so it is asked for once more.
-        _log.warning("dasha reading names the wrong planet (lang=%s): asking once more", lang)
-        text = providers.chat(messages=messages, route="dasha", max_wait_s=20).strip()
-        if wrong(text):
-            raise WrongPlanetNamed("the dasha reading named the wrong planet twice")
-    text, dropped = reading_guard.drop_sentences(
-        text, lambda part: any(contradicts_chart(s, chart, dasha) for s in reading_guard.sentences(part)))
-    if dropped:
-        _log.warning("reading guard: %d sentence(s) taken out, rule=contradicts_chart route=dasha", dropped)
-    return text
+    best: list[str] = []
+    for _ in range(2):
+        # Only the larger model writes this one (`providers._LARGER_MODEL_ONLY`), so it waits for that model's minute to refill.
+        parts = _meaning_of_each_part(providers.chat(messages=messages, route="dasha", max_wait_s=20).strip(), dasha)
+        if enough(parts) >= enough(best):
+            best = parts
+        if enough(best) == PARTS:
+            break
+        # A part that states the chart instead of its meaning is asked for once more. The better of the two is kept.
+        _log.warning("dasha reading: %d of %d parts left (lang=%s)", enough(best), PARTS, lang)
+    if enough(best) < 3:
+        raise NoReadingLeft("the dasha reading held too little of its own twice")
+    return "\n\n".join(f"## {n}\n{body}" for n, body in enumerate(best, 1))
 
 
 # 12 rashis in canonical order, each described with the classical facts

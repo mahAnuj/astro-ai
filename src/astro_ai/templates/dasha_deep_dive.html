@@ -41,19 +41,34 @@
     </div>
   </header>
 
-  <!-- LLM-GENERATED SECTIONS -->
-  {% if not sections %}
-  <p class="text-bhagya-muted">No content generated yet. Please refresh in a few seconds.</p>
-  {% else %}
+  {% if reading_unavailable %}
+  {# The model could not write. What the chart says and the remedies are computed without it, so they are shown. Nothing was saved,
+     so the same address asks it again. #}
+  <section data-reading-unavailable role="status" class="bg-white border border-bhagya-line p-6">
+    <h2 class="font-title text-[24px] leading-tight text-bhagya-ink mb-3">{{ t(lang, 'dasha_unavailable_title') }}</h2>
+    <p class="leading-relaxed text-bhagya-ink text-[17px]">{{ t(lang, 'dasha_unavailable_msg') }}</p>
+    <a href="{{ request.url.path }}{% if request.url.query %}?{{ request.url.query }}{% endif %}" data-reading-retry
+       class="inline-block mt-4 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-base font-semibold px-4 min-h-[44px] rounded transition-colors">{{ t(lang, 'natal_unavailable_retry') }}</a>
+  </section>
+  {% endif %}
+
+  <!-- THE READING ─ what the chart says is written by the site (dasha_facts.py); the model writes only what it means. -->
   <div class="space-y-6">
-    {% for title, body in sections %}
+    {% for title, facts, body in sections %}
     <article class="border-t border-bhagya-line pt-6">
       <h2 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-3">{{ title }}</h2>
+      {% if facts %}
+      <div class="bg-bhagya-wash p-4 mb-4 max-w-4xl" data-chart-facts>
+        <div class="text-base font-semibold text-bhagya-indigo mb-1">{{ t(lang, 'dasha_from_your_chart') }}</div>
+        <p class="text-[17px] leading-relaxed text-bhagya-ink">{{ facts }}</p>
+      </div>
+      {% endif %}
+      {% if body %}
       <div class="text-[18px] leading-[1.75] text-bhagya-ink whitespace-pre-wrap max-w-4xl">{{ body | linkify_learn(lang) }}</div>
+      {% endif %}
     </article>
     {% endfor %}
   </div>
-  {% endif %}
 
   <!-- WHAT'S NEXT — peek at the upcoming antardashas as a teaser -->
   {% if dasha.upcoming_antardashas %}
@@ -85,5 +100,7 @@
 {# A meaningful conversion -- the user dug deeper into their chart. Helps measure
    engagement beyond the first Kundli render. #1067: declared, fired by analytics.js. #}
 {% from "_analytics_event.html" import analytics_event %}
+{% if not reading_unavailable %}
 {{ analytics_event('dasha_deep_dive_viewed', {'mahadasha': dasha.mahadasha.lord, 'antardasha': dasha.antardasha.lord, 'lang': lang}) }}
+{% endif %}
 {% endblock %}
