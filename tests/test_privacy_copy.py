@@ -171,6 +171,19 @@ def test_privacy_delete_item_states_the_sign_out_record_as_the_exception(client)
         assert overclaim not in item, f"delete item overclaims: {overclaim!r}"
 
 
+def test_privacy_delete_item_states_the_logs_as_an_exception(client):
+    # Owner, 2027-01-01: "Yes, add it". Entries in Google's logs are not removed one by
+    # one, so "within 7 days" was not true of them. Both logs sit in the one log bucket
+    # that keeps 30 days, so both lines and this item must give the same number.
+    text = _text(client.get("/privacy").text)
+    item = text[text.index("Delete your data."):text.index("Withdraw sign-in consent.")]
+    for needed in ("There are two exceptions", "the visit log and the operational logs",
+                   "we do not remove single entries", "deleted automatically after 30 days"):
+        assert needed in item, f"delete item no longer says {needed!r}"
+    assert "The one exception" not in item
+    assert "Visit log: 30 days" in text and "Operational logs: 30 days" in text
+
+
 def test_revocation_record_holds_only_the_sub_and_a_timestamp(monkeypatch):
     # The privacy line says the record is an opaque ID and a time, pruned on write.
     # Pin that to the code that writes it.

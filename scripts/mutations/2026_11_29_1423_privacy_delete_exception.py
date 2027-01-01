@@ -1,11 +1,11 @@
-"""#1423: the "Delete your data" item on /privacy must name the sign-out record as the one
+"""#1423: the "Delete your data" item on /privacy must name the sign-out record as an
 exception to "we'll delete it within 7 days". tests/test_privacy_copy.py."""
 
 _P = "src/astro_ai/templates/privacy.html"
 _T = "test_privacy_delete_item_states_the_sign_out_record_as_the_exception"
 
 _EXCEPTION = (
-    "The one exception is the sign-out record (see \"How long we keep it\" above): deleting your "
+    "The second is the sign-out record (in the same list): deleting your "
     "account does not remove it, because it is what keeps a copy of your sign-in cookie on another "
     "device from working. It holds only your Google account ID and a time, and entries older than "
     "90 days are dropped the next time the record is written, so one can stay a little longer than "
