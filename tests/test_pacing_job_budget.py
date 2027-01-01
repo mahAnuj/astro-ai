@@ -342,7 +342,9 @@ def _fan_out_two_languages(monkeypatch, world, *, per_call_only: bool):
 
     def recording_chat(messages, *, route="", max_wait_s=None):
         given.append(max_wait_s)
-        return real_chat(messages, route=route, max_wait_s=max_wait_s)
+        text = real_chat(messages, route=route, max_wait_s=max_wait_s)
+        # Answered in the language asked for: one in the other is asked for again.
+        return "आज का दिन शुभ है। " * 20 if "entirely in Hindi" in messages[0]["content"] else text
 
     monkeypatch.setattr(providers, "chat", recording_chat)
 

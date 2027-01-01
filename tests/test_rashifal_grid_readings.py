@@ -40,7 +40,8 @@ def _marker(i: int) -> str:
 
 def _body(i: int, filler: str = _FILLER, two_paragraphs: bool = True) -> str:
     sep = "\n\n" if two_paragraphs else " "
-    return f"{_marker(i)} {filler}{sep}Work: steady. Money: careful."
+    return f"{_marker(i)} {filler}{sep}" + ("काम: सामान्य। पैसा: संभलकर।" if filler is _HI_FILLER
+                                            else "Work: steady. Money: careful.")
 
 
 def _combined(headings=NAMES, skip: int | None = None, filler: str = _FILLER) -> str:
@@ -325,7 +326,7 @@ def test_opening_is_visible_and_the_rest_is_in_the_html_inside_details(client, e
 
     before, _, inside = art.partition("<details")
     assert _marker(0) in before, "the opening must not be inside <details>"
-    assert "Work: steady. Money: careful." in inside, "the rest must be in the HTML"
+    assert "काम: सामान्य। पैसा: संभलकर।" in inside, "the rest must be in the HTML"
     assert "पूरा पढ़ें" in inside
     assert 'open' not in art.split(">", 1)[0]
 

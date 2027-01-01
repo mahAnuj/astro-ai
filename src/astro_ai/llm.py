@@ -86,6 +86,12 @@ _LANG_SUFFIX: dict[str, str] = {
 }
 
 
+#: The parts of a prompt that only a Hindi reading needs. The rashifal prompt lists the
+#: eight Hindi line labels beside the English ones, and the backup writer, answering in
+#: English, copied them: 10 of 12 English readings on 2026-12-18, one on 2027-01-01.
+_HINDI_ONLY = re.compile(r" In Hindi use these labels:[^.]*\.|^- In Hindi, [^\n]*\n", re.M)
+
+
 def _system_prompt(prompt_path: Path, lang: str, overlay_path: Path | None = None) -> str:
     """Load the file prompt, append an optional overlay, then the language suffix.
 
@@ -100,6 +106,8 @@ def _system_prompt(prompt_path: Path, lang: str, overlay_path: Path | None = Non
     base = prompt_path.read_text(encoding="utf-8")
     if overlay_path is not None:
         base += "\n" + overlay_path.read_text(encoding="utf-8")
+    if lang != "hi":
+        base = _HINDI_ONLY.sub("", base)
     return base + _LANG_SUFFIX.get(lang, "")
 
 
@@ -1386,6 +1394,17 @@ def _format_rashifal_message(anchor: dict, day_signals_block: str, transit_block
     ))
 
 
+class WrongLanguage(RuntimeError):
+    """A reading came back partly in the other language, twice running."""
+
+
+#: Said only when the first answer broke the language rule, so it costs nothing on a normal day.
+_LANGUAGE_REMINDER = {
+    "en": "\n\nWrite every word in English, the eight line labels included. Use no Hindi at all.",
+    "hi": "\n\nWrite every word in Hindi, in Devanagari, the eight line labels included. Use no English at all.",
+}
+
+
 def _generate_rashifal_single(
     anchor: dict[str, str],
     day_signals_block: str,
@@ -1406,6 +1425,9 @@ def _generate_rashifal_single(
     turns it into its own `max_wait_s` the moment before it calls chat(), so the
     allowance shrinks as the job runs. A plain argument, not a ContextVar: this
     runs in a ThreadPoolExecutor worker and context does not propagate into one.
+
+    A reading partly in the other language is asked for once more, then refused
+    with `WrongLanguage`: unlike the style rules, it is never served.
     """
     user_message = _format_rashifal_message(
         anchor, day_signals_block, transit_block, gochara_block, shape)
@@ -1414,6 +1436,16 @@ def _generate_rashifal_single(
         {"role": "user", "content": user_message},
     ], route="rashifal_single", max_wait_s=providers.pace_wait_budget(pace_deadline))
     reading = _strip_inline_markdown(content.strip())
+    if foreign := rashifal_quality.wrong_language(reading, lang):
+        _log.warning("rashifal %s is not all in %s (%r): asking once more", anchor["en"], lang, foreign)
+        time_left = providers.pace_wait_budget(pace_deadline)
+        content = providers.chat(messages=[
+            {"role": "system", "content": _system_prompt(prompt_path, lang)},
+            {"role": "user", "content": user_message + _LANGUAGE_REMINDER[lang]},
+        ], route="rashifal_single", max_wait_s=time_left)
+        reading = _strip_inline_markdown(content.strip())
+        if foreign := rashifal_quality.wrong_language(reading, lang):
+            raise WrongLanguage(f"{anchor['en']} came back partly in another language twice ({foreign!r})")
     _log_rule_violations(reading, anchor["en"], lang)
     return reading
 
@@ -1594,6 +1626,7 @@ def generate_rashifal(
     # job that completes beats a faster one that raises.
     results: dict[int, str] = {}
     errors: dict[int, Exception] = {}
+    refused: dict[int, WrongLanguage] = {}
     with ThreadPoolExecutor(max_workers=_RASHIFAL_CONCURRENCY) as pool:
         future_to_idx = {
             pool.submit(
@@ -1610,6 +1643,8 @@ def generate_rashifal(
             idx = future_to_idx[fut]
             try:
                 results[idx] = fut.result()
+            except WrongLanguage as err:
+                refused[idx] = err
             except Exception as err:  # noqa: BLE001
                 errors[idx] = err
 
@@ -1617,10 +1652,17 @@ def generate_rashifal(
         # Surface the first error — cache layer will treat it as a miss and retry.
         first_idx = min(errors)
         raise errors[first_idx]
+    if refused:
+        # One sign in the wrong language must not cost the other eleven their day. It is
+        # left out: its own page writes it afresh when opened, and the callers already
+        # alert on a day with fewer than twelve sections.
+        _log.error("rashifal %s: left out %s", lang, "; ".join(str(refused[i]) for i in sorted(refused)))
+        if not results:
+            raise refused[min(refused)]
 
-    # Concatenate 12 sections in canonical order — same output shape the
+    # Concatenate the sections in canonical order — same output shape the
     # existing parse_sectioned_reading() consumer expects.
-    return "\n\n".join(results[i] for i in range(12))
+    return "\n\n".join(results[i] for i in sorted(results))
 
 
 def generate_matching_narrative(

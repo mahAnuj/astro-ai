@@ -29,7 +29,8 @@ import pytest
 
 @pytest.fixture
 def hindi_client(client, stub_llm):
-    stub_llm(lambda _n: "## Aries / Mesha\n" + "आज का दिन शुभ है। " * 60)
+    stub_llm(lambda _n, lang: "## Aries / Mesha\n" + ("आज का दिन शुभ है। " if lang == "hi" else
+                                                     "A steady day for measured work. ") * 60)
     client.follow_redirects = False
     return client
 
@@ -697,7 +698,7 @@ def test_fragment_permalink_agrees_with_the_url_it_was_fetched_from(hindi_client
     fragment's permalink was /hi/rashifal/aries while the page's own self_path
     was /rashifal/aries — two parts of one page disagreeing about its URL.
     """
-    stub_llm(lambda _n: rashi_body(heading="Aries / Mesha"))
+    stub_llm(lambda _n, lang: rashi_body(heading="Aries / Mesha", lang=lang))
     hindi_client.post("/lang", data={"lang": "hi", "next": "/panchang"})
 
     frag = hindi_client.get("/rashifal/aries",

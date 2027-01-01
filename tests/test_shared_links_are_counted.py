@@ -72,7 +72,7 @@ def test_a_learn_article_and_the_year_page_share_marked_links(client):
 def test_a_sign_page_and_its_card_share_marked_links(client, stub_llm, today_iso, rashi_body, prefix, lang):
     from astro_ai import daily_cache
 
-    stub_llm(lambda _n: rashi_body(heading="Aries / Mesha"))
+    stub_llm(lambda _n, lang: rashi_body(heading="Aries / Mesha", lang=lang))
     daily_cache.put("rashifal_single", f"aries-{lang}", {"body": ""}, today_iso)
     path = f"{prefix}/rashifal/aries"
     for headers in ({}, {"HX-Rashifal-Fragment": "1"}):

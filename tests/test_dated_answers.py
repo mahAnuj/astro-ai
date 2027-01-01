@@ -119,7 +119,7 @@ def test_the_home_page_stands_when_the_times_cannot_be_worked_out(client, monkey
 
 @pytest.mark.parametrize("lang, prefix", [("en", ""), ("hi", "/hi")])
 def test_a_signs_page_opens_with_its_day_and_the_panel_agrees(client, stub_llm, rashi_body, lang, prefix):
-    stub_llm(lambda _n: rashi_body(heading="Aries / Mesha"))
+    stub_llm(lambda _n, lang: rashi_body(heading="Aries / Mesha", lang=lang))
     today = chart.reading_today()
     moons = set()
     for i, slug in enumerate(SIGNS):

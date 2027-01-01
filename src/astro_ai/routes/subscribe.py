@@ -62,6 +62,7 @@ from astro_ai.routes.deps import (
     templates,
 )
 from astro_ai.routes.form_reply import form_reply
+from astro_ai.rashifal_quality import wrong_language
 from astro_ai.routes.llm_support import _fire_error_alert, _llm_error_friendly
 from astro_ai.session import load_user
 
@@ -639,6 +640,7 @@ async def warm_rashifal(request: Request, lang: str = "en") -> JSONResponse:
     single_pages = sum(
         1 for i in range(12)
         if i in by_rashi and llm_providers.passes_quality(by_rashi[i], "rashifal_single")[0]
+        and not wrong_language(by_rashi[i], lang)
     )
     log.info("warm-rashifal lang=%s sections=%d single_pages=%d elapsed=%.1fs",
              lang, len(sections), single_pages, elapsed)
