@@ -73,7 +73,7 @@ def _nakshatra(jd: float) -> tuple[int, str, str, str]:
     return (*_nakshatra_at(jd), "", "")
 
 
-_LIMBS = {"tithi": _tithi, "nakshatra": _nakshatra, "yoga": _yoga, "karana": _karana}
+LIMBS = {"tithi": _tithi, "nakshatra": _nakshatra, "yoga": _yoga, "karana": _karana}
 
 
 def _changes(limb, begin: datetime, finish: datetime) -> list[datetime]:
@@ -93,6 +93,12 @@ def _changes(limb, begin: datetime, finish: datetime) -> list[datetime]:
             out.append(b)
         lo, at_lo = hi, at_hi
     return out
+
+
+def next_change(limb: str, after: datetime) -> datetime:
+    """The first instant after `after` at which the tithi, nakshatra, yoga or karana gives way to the next one."""
+    begin = after.astimezone(ZoneInfo("UTC"))
+    return _changes(LIMBS[limb], begin, begin + _LONGEST)[0]
 
 
 def _parts(limb, begin: datetime, finish: datetime) -> tuple[Part, ...]:
@@ -135,7 +141,7 @@ def day_lines(day: date, lat: float, lon: float, tz_name: str, sunrise: datetime
         return Part(p.name, p.paksha, p.note, p.start and p.start.astimezone(zone), p.end.astimezone(zone), p.left, p.width)
 
     result = DayLines(begin.astimezone(zone), finish.astimezone(zone),
-                      {name: tuple(map(local, _parts(limb, begin, finish))) for name, limb in _LIMBS.items()}, phase_angle(begin))
+                      {name: tuple(map(local, _parts(limb, begin, finish))) for name, limb in LIMBS.items()}, phase_angle(begin))
     if len(_CACHE) >= _CACHE_MAX:
         _CACHE.clear()
     _CACHE[key] = result

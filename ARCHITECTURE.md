@@ -202,6 +202,8 @@ src/astro_ai/
                      finished reading against them
   panchang_window.py the dated panchang pages crawlers are pointed at, a year either side of today: read by the links in
                      panchang.html and by robots.txt (docs/decisions/2026-12-30-panchang-crawl-window.md)
+  dated_answers.py   the dated sentence that opens home, the rashifal pages and the 2027 transits article: until when the
+                     tithi and nakshatra hold, where the slow planets stand (docs/decisions/2026-12-30-dated-answers-first.md)
 ```
 
 `chart.py` is huge and concurrently edited. **Re-read the region immediately before

@@ -131,7 +131,7 @@
       {%- endif %}
 
       <div class="{{ _more }} items-center gap-1 min-w-0">
-        <span class="font-semibold text-bhagya-ink whitespace-nowrap">{{ panchang_name(panchang_strip.weekday, lang) }}</span>
+        <span class="font-semibold text-bhagya-ink whitespace-nowrap">{{ panchang_name(panchang_strip.weekday, lang) }}{% if home_day %}<span class="hidden lg:inline">, <time datetime="{{ home_day.date.isoformat() }}">{{ pretty_date(home_day.date.isoformat(), lang) }}</time></span>{% endif %}</span>
         <span class="sr-only">{{ t(lang, 'strip_weekday_in') }}</span>
         <span class="text-bhagya-muted">{{ panchang_name(panchang_city or 'Mumbai', lang) }}</span>
       </div>

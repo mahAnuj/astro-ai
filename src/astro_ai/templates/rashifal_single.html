@@ -97,6 +97,16 @@
 
   {% with step = 'switch' %}{% include "_rashifal_year_step.html" %}{% endwith %}
 
+  {# THE DAY IN ONE SENTENCE, dated: where the Moon is and what that counts for this sign, with the areas that have support. The
+     figures of the panel beside the reading, in words, so the first lines answer "what is today like for Aries".
+     Above the two columns, so that neither of them grows (verify_empty_columns.py). #}
+  {% if chandra_bala and moon_slug %}
+  <p class="border-l-4 border-bhagya-turmeric pl-4 text-[17px] sm:text-lg leading-relaxed text-bhagya-ink" data-answer-sentence>{{ t(lang, 'rashifal_day_sentence', weekday=weekday, date=today_pretty,
+      moon=t(lang, 'rashi_name_' ~ moon_slug), rashi=(rashi_hi if lang == 'hi' else rashi_en), house=moon_house_ord, strength=t(lang, 'rashifal_day_strong') if chandra_bala[1] == 'strong' else t(lang, 'rashifal_day_weak')) }}
+    {%- if day_detail and day_detail.areas %} {% set _sup = day_detail.areas | selectattr('favourable') | list %}
+    {%- if _sup %}{% if lang == 'hi' %}आज साथ देने वाले क्षेत्र: {% else %}Supported today: {% endif %}{% for a in _sup %}{% if lang == 'hi' %}{{ {'Work':'कार्य','Money':'धन','Relationships':'संबंध','Health':'स्वास्थ्य'}[a.area] }}{% else %}{{ a.area }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if lang == 'hi' %}।{% else %}.{% endif %}{% endif %}{% endif %}</p>
+  {% endif %}
+
   {# READING — .speakable-body is targeted by the SpeakableSpecification
      in the Article JSON-LD above, so Google Assistant / Alexa can read
      the reading aloud when users ask "what is my Aries horoscope today". #}
@@ -181,6 +191,10 @@
     </div>
     {%- endif %}
     </div>
+    {# After the 2027 step and never before it: how many readers take that step is being counted (2026-12-28). It runs
+       under both columns. #}
+    <p class="lg:col-span-2 text-[17px] leading-relaxed text-bhagya-ink no-print">{{ t(lang, 'rashifal_own', rashi=(rashi_hi if lang == 'hi' else rashi_en)) }}
+      <a href="{{ url_in(lang, '/kundli') }}" class="font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">{{ t(lang, 'home_day_own_link') }}</a>{% if lang == 'hi' %}।{% else %}.{% endif %}</p>
     <div class="lg:col-span-2 pt-4 border-t border-bhagya-line flex flex-wrap items-center gap-3 justify-between text-base font-semibold no-print">
       {# lang_prefix: this carries a Hindi LABEL and pointed at the English hub,
          so "सभी 12 राशियाँ" landed a Hindi reader in English (#124). #}

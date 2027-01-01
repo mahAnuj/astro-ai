@@ -63,7 +63,7 @@ MUTATIONS = [
      _T, "{% if readings %}आज का राशिफल (Aaj Ka Rashifal) — {{ today_pretty }}। सभी 12", "{% if true %}आज का राशिफल (Aaj Ka Rashifal) — {{ today_pretty }}। सभी 12",
      "test_hi_meta_and_intro_never_say_padhai_dekhen"),
     ("#2163: the wrong Hindi phrase returns to the intro",
-     _T, "अपनी राशि पर क्लिक करें और आज का राशिफल देखें। सभी 12 राशियों के लिए मुफ़्त, कोई साइनअप नहीं।\n      {% else %}",
-     "अपनी राशि पर क्लिक करें और आज के लिए पढ़ाई देखें। सभी 12 राशियों के लिए मुफ़्त, कोई साइनअप नहीं।\n      {% else %}",
+     _T, "अपनी राशि पर क्लिक करें और आज का राशिफल देखें। मुफ़्त, कोई साइनअप नहीं।\n      {% else %}",
+     "अपनी राशि पर क्लिक करें और आज के लिए पढ़ाई देखें। मुफ़्त, कोई साइनअप नहीं।\n      {% else %}",
      "test_hi_meta_and_intro_never_say_padhai_dekhen"),
 ]
