@@ -12,13 +12,16 @@ import subprocess
 
 import pytest
 
-from test_rashifal_grid_readings import _combined, exhausted, gcs, seed  # noqa: F401  (fixtures)
+from test_rashifal_grid_readings import HINDI, _HI_FILLER, _combined, exhausted, gcs, seed  # noqa: F401  (fixtures)
 from test_subscribe_modal_defers_on_result import _NODE
 
 
 @pytest.mark.parametrize("path", ["/rashifal", "/hi/rashifal"])
 def test_hub_line_is_hidden_and_tagged(client, exhausted, seed, path):  # noqa: F811
-    seed(_combined(), "hi" if path.startswith("/hi") else "en")
+    if path.startswith("/hi"):  # a reading stored under hi must be Hindi, or the page refuses it (#2440)
+        seed(_combined(headings=HINDI, filler=_HI_FILLER), "hi")
+    else:
+        seed(_combined(), "en")
     html = client.get(path).text
     m = re.search(r'<p id="rashifal-mine"[^>]*>', html)
     assert m and " hidden" in m.group(0) and "no-print" in m.group(0)
@@ -29,7 +32,10 @@ def test_hub_line_is_hidden_and_tagged(client, exhausted, seed, path):  # noqa: 
 
 @pytest.mark.parametrize("path", ["/rashifal/aries", "/hi/rashifal/aries"])
 def test_sign_page_stores_its_slug_outside_the_spoken_reading(client, exhausted, seed, path):  # noqa: F811
-    seed(_combined(), "hi" if path.startswith("/hi") else "en")
+    if path.startswith("/hi"):  # a reading stored under hi must be Hindi, or the page refuses it (#2440)
+        seed(_combined(headings=HINDI, filler=_HI_FILLER), "hi")
+    else:
+        seed(_combined(), "en")
     html = client.get(path).text
     i = html.index("localStorage.setItem('bhagya_rashifal_sign', \"aries\")")
     spoken = html.index('<div class="speakable-body')
