@@ -1,5 +1,8 @@
 # 2027-01-01 — A Saturn Mahadasha article (#2437)
 
+- **Date:** 2027-01-01
+- **PR / issue:** #2437
+
 DECISION: add `/learn/saturn-mahadasha/`, one planet only, modelled on `sun-mahadasha`. Six existing
 articles link to it in-body. No LLM call, 0 tokens.
 
