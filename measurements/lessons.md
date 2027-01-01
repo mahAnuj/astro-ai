@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2027-01-01T15:52:01Z)
+# Lessons — last 30 days (generated 2027-01-01T17:43:24Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -25,17 +25,17 @@ deterministic, no LLM.
 
 ## Our errors
 
-- QA FAIL verdicts: 37
+- QA FAIL verdicts: 38
 - reverted commits on main: 0
 - failed verify-production runs: 7
 - ops findings now: 3
   - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
   - [red] claude-quota: Claude weekly quota 13% used
-  - [amber] loop-idle: Build lane idle 82% of the last 7d
+  - [amber] loop-idle: Build lane idle 83% of the last 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 1, INCONCLUSIVE 3, MET 23, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 13
+counts: HIT 1, INCONCLUSIVE 3, MET 23, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 12
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -81,7 +81,6 @@ counts: HIT 1, INCONCLUSIVE 3, MET 23, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIA
 - #1606: MET — MET
 - #1634: PENDING — pending — scoreable from 2027-01-01
 - #1637: PENDING — pending — scoreable from 2027-01-01
-- #1639: PENDING — pending — scoreable from 2027-01-31
 - #1641: MET — MET
 - #1690: PENDING — pending — scoreable from 2027-01-31
 - #1692: MET — MET

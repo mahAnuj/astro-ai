@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-01T15:44:07Z",
+  "generated_at": "2027-01-01T17:33:38Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 136,
+  "open": 135,
   "with_ask": 30,
   "by_area": {
     "UNCLASSIFIED": 53,
     "INFRA": 11,
-    "SEO": 10,
     "REDESIGN": 10,
+    "SEO": 9,
     "OPS": 8,
     "FEATURE": 7,
     "TOKENS": 5,
@@ -32,8 +32,8 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 38,
     "untyped": 38,
+    "bug": 37,
     "enhancement": 26,
     "chore": 21,
     "correctness": 8,
@@ -41,12 +41,25 @@
   },
   "by_priority": {
     "unset": 73,
-    "low": 22,
     "high": 22,
+    "low": 21,
     "medium": 19
   },
   "blocked": 7,
   "rows": [
+    {
+      "number": 2456,
+      "title": "agent-merge sweep picks #2403 forever (qa-pass, no relayed PASS, round dropped) and starves #2441, #2442, #2449, #2455",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [],
+      "created": "2027-01-01T15:46:26Z",
+      "updated": "2027-01-01T15:46:26Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2454,
       "title": "[OPS] 1 red PR(s) with no live fix after 2h",
@@ -60,26 +73,6 @@
       ],
       "created": "2027-01-01T14:44:50Z",
       "updated": "2027-01-01T14:44:50Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2453,
-      "title": "QA follow-up: minor items from PR #2451",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2027-01-01T13:23:44Z",
-      "updated": "2027-01-01T15:43:20Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -110,24 +103,6 @@
       ],
       "created": "2027-01-01T09:54:14Z",
       "updated": "2027-01-01T09:54:14Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2433,
-      "title": "seo: the-9-grahas-overview has no list of the nine above line 40; 'grah list', '9 grahas' rank 8-12 (559 impr, 0.54% CTR, 2026-11-30 to 12-27)",
-      "ask": "",
-      "area": "SEO",
-      "type": "untyped",
-      "priority": "unset",
-      "labels": [
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle",
-        "growth"
-      ],
-      "created": "2027-01-01T07:18:01Z",
-      "updated": "2027-01-01T08:42:09Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -227,12 +202,12 @@
         "bug",
         "priority:low",
         "qa",
-        "qa-pass",
+        "qa-fail",
         "provenance:trusted",
         "qa:in-cycle"
       ],
       "created": "2026-12-30T07:10:49Z",
-      "updated": "2026-12-30T10:46:37Z",
+      "updated": "2027-01-01T16:02:39Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1321,7 +1296,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2027-01-01T11:31:43Z",
+      "updated": "2027-01-01T17:08:41Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -2352,9 +2327,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2027-01-01T15:44:07Z",
+    "generated_at": "2027-01-01T17:33:38Z",
     "window_days": 28,
-    "open_now": 136,
+    "open_now": 135,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2736,16 +2711,16 @@
       },
       {
         "date": "2027-01-01",
-        "opened": 12,
-        "closed": 7,
-        "net": 5,
-        "open_end": 136,
+        "opened": 13,
+        "closed": 9,
+        "net": 4,
+        "open_end": 135,
         "opened_by": {
-          "loop": 11,
+          "loop": 12,
           "ops": 1
         },
         "closed_by": {
-          "close-on-evidence": 6,
+          "close-on-evidence": 8,
           "other": 1
         }
       }
@@ -3838,6 +3813,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2433,
+        "closed_at": "2027-01-01T16:14:37Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 2436,
         "closed_at": "2027-01-01T14:30:19Z",
         "closer": "close-on-evidence"
@@ -3846,14 +3826,19 @@
         "number": 2437,
         "closed_at": "2027-01-01T12:15:56Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2453,
+        "closed_at": "2027-01-01T16:14:35Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 5,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 121,
+          "merged": 122,
           "median_h": 0.8,
           "p90_h": 2.4,
           "max_h": 49.3,
@@ -3968,9 +3953,9 @@
           ]
         },
         "28d": {
-          "merged": 304,
+          "merged": 307,
           "median_h": 0.9,
-          "p90_h": 3.6,
+          "p90_h": 3.8,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4246,8 +4231,8 @@
         },
         {
           "date": "2027-01-01",
-          "merged": 17,
-          "median_h": 1.4,
+          "merged": 20,
+          "median_h": 2.0,
           "max_h": 49.3
         }
       ],
@@ -4255,13 +4240,13 @@
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 288.3,
+          "age_h": 290.1,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "288.3h waiting for gates to start",
+            "reason": "290.1h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 288.3
+              "no_gates": 290.1
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4270,16 +4255,16 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 224.0,
+          "age_h": 225.8,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "222.7h waiting for a fix after QA failed (2 QA FAILs)",
+            "reason": "224.5h waiting for a fix after QA failed (2 QA FAILs)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.8,
               "gates_running": 0.1,
               "awaiting_qa": 0.4,
-              "qa_fail": 222.7
+              "qa_fail": 224.5
             },
             "qa_fails": 2,
             "pushes": 2
@@ -4288,14 +4273,14 @@
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 208.0,
+          "age_h": 209.8,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "207.7h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "209.5h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.3,
-              "qa_fail": 207.7
+              "qa_fail": 209.5
             },
             "qa_fails": 1,
             "pushes": 1
@@ -4304,42 +4289,21 @@
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 170.7,
+          "age_h": 172.5,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2403,
           "title": "Readings keep a sentence after Dr., a gem idiom survives, and the matching page drops an u",
-          "age_h": 53.0,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 2441,
-          "title": "Only the larger free model writes a dasha reading",
-          "age_h": 7.3,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 2442,
-          "title": "The 9 grahas overview lists all nine with a link to each guide (#2433)",
-          "age_h": 7.0,
-          "waiting_on": "merge",
+          "age_h": 54.8,
+          "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2449,
           "title": "Pushya guide: Pushya masam is not the nakshatra (#2431)",
-          "age_h": 4.4,
-          "waiting_on": "merge",
-          "why": null
-        },
-        {
-          "number": 2455,
-          "title": "Moon sign page: three QA nits (#2453)",
-          "age_h": 0.1,
+          "age_h": 6.2,
           "waiting_on": "merge",
           "why": null
         }
