@@ -40,7 +40,7 @@ SADE_SATI: Final = re.compile(
 #: The words of a mantra, a mantra by any name, or a stone to wear.
 MANTRA_OR_GEM: Final = re.compile(
     r"\bmantras?\b|\bgayatri\b|\bshlokas?\b|\bchant(?:s|ed|ing)?\b|\bjapa?\b|मंत्र|मन्त्र|गायत्री|श्लोक|ॐ|नमः|\bnamah\b"
-    r"|\bgem(?:s|stones?)?\b(?! of\b)|\bsapphires?\b|\brub(?:y|ies)\b|\bemeralds?\b|\bpearls?\b(?! of\b)|\bred coral\b|\bhessonite\b|\bcat.s eye\b"
+    r"|\bgem(?:s|stones?)?\b(?! of a\b)|\bsapphires?\b|\brub(?:y|ies)\b|\bemeralds?\b|\bpearls?\b(?! of wisdom\b)|\bred coral\b|\bhessonite\b|\bcat.s eye\b"
     r"|रत्न|नीलम|पुखराज|माणिक|पन्ना|मोती|मूंगा|गोमेद|लहसुनिया", re.I)
 
 #: The words themselves: "ॐ ...", "Om Sham Shanaishcharaya Namah". "Om" alone is not enough: it is also a person's name.

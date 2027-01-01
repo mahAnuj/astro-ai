@@ -6,9 +6,9 @@ _M = "src/astro_ai/templates/matching.html"
 MUTATIONS = [
     ("reading guard: Dr. ends a sentence", _G, r"(?<!\bDr\.)(?<!\bMr\.)", r"(?<!\bMr\.)",
      "test_an_abbreviation_does_not_end_a_sentence_in_a_removed_line"),
-    ("reading guard: a gem of a day is taken out", _G, r"\bgem(?:s|stones?)?\b(?! of\b)", r"\bgem(?:s|stones?)?\b",
+    ("reading guard: any 'gem of' is let through, not only the idiom", _G, r"\bgem(?:s|stones?)?\b(?! of a\b)", r"\bgem(?:s|stones?)?\b(?! of\b)",
      "test_a_gem_or_pearl_idiom_is_kept_and_a_stone_to_wear_is_not"),
-    ("reading guard: a pearl of wisdom is taken out", _G, r"\bpearls?\b(?! of\b)", r"\bpearls?\b",
+    ("reading guard: any 'pearl of' is let through, not only the idiom", _G, r"\bpearls?\b(?! of wisdom\b)", r"\bpearls?\b(?! of\b)",
      "test_a_gem_or_pearl_idiom_is_kept_and_a_stone_to_wear_is_not"),
     ("matching: Ashtama Shani gets a figure the books do not give", _M,
      "Ashtama Shani (Saturn in the 8th from the Moon; a modern name, not found in the books we hold)",

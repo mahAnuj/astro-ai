@@ -48,7 +48,8 @@ def test_an_abbreviation_does_not_end_a_sentence_in_a_removed_line():
 def test_a_gem_or_pearl_idiom_is_kept_and_a_stone_to_wear_is_not():
     kept = "A gem of a day. A pearl of wisdom."
     assert reading_guard.without_mantras_or_gems(kept, "t") == kept
-    for stone in ("Wear a pearl for the Moon.", "Wear a gem.", "Buy a gemstone.", "Two gems help."):
+    for stone in ("Wear a pearl for the Moon.", "Wear a gem.", "Buy a gemstone.", "Two gems help.",
+                  "Wear a pearl of good quality.", "Wear a gem of 5 carats."):
         assert reading_guard.without_mantras_or_gems(f"{stone} Fine.", "t") == "Fine."
 
 
