@@ -20,12 +20,12 @@ _BETWEEN = """      // #382: a load that IS a tool result (matching, numerology)
       // for. It is not counted as a visit either, so the very next load is the
       // one that reaches the show threshold instead of the prompt being lost.
 """
-_LIST_END = """      /^\\/panchang(\\/|$)/,
-      /^\\/ask(\\/|$)/,
+_LIST_END = """      /^(\\/hi)?\\/panchang(\\/|$)/,
+      /^(\\/hi)?\\/ask(\\/|$)/,
     ];
     try {
 """
-_ASK_END = """      /^\\/ask(\\/|$)/,
+_ASK_END = """      /^(\\/hi)?\\/ask(\\/|$)/,
     ];
     try {
 """
@@ -34,7 +34,7 @@ MUTATIONS = [
     ("#309: /panchang drops out of the tool-path list (modal covers the panchang page on visit 2)",
      _M,
      _LIST_END,
-     "      /^\\/ask(\\/|$)/,\n    ];\n    try {\n",
+     "      /^(\\/hi)?\\/ask(\\/|$)/,\n    ];\n    try {\n",
      "test_empty_calculator_forms_never_open_the_modal"),
     ("#309: /ask drops out of the tool-path list (modal covers the question form on visit 2)",
      _M,
@@ -54,6 +54,6 @@ MUTATIONS = [
     ("#309: the exclusion grows to /rashifal, where the prompt is on topic (the control sees the modal vanish)",
      _M,
      _ASK_END,
-     "      /^\\/ask(\\/|$)/,\n      /^\\/rashifal(\\/|$)/,\n    ];\n    try {\n",
+     "      /^(\\/hi)?\\/ask(\\/|$)/,\n      /^\\/rashifal(\\/|$)/,\n    ];\n    try {\n",
      "test_the_modal_still_opens_on_the_next_load_outside_the_tools"),
 ]

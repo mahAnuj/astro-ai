@@ -32,7 +32,7 @@ PAGES = (
     ("/matching", "#matching-form", False),
     ("/numerology", 'form[data-tool="numerology"]', False),
     ("/ask", 'form[data-tool="ask"]', True),
-    ("/panchang", 'form[action="/panchang"]', False),   # the city box
+    ("/panchang", 'form[action$="/panchang"]', False),   # the city box; it posts to /hi/panchang on the Hindi page
     ("/muhurat", 'form[data-tool="muhurat"]', False),
     ("/manglik-check", 'form[data-tool="manglik"]', False),
     ("/sade-sati-check", 'form[data-tool="sade_sati"]', False),

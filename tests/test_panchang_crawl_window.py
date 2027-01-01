@@ -99,7 +99,7 @@ def test_a_far_day_opens_for_a_person_and_offers_a_crawler_no_other_day(client, 
     month = [d for d in steps[2:] if d[:7] == iso[:7]]
     assert len(month) == len(steps) - 2 and len(set(month)) >= 28, "the month's days are still there to press"
     assert '<form id="pan-far-days" method="get" hx-boost="false"></form>' in r.text
-    assert 'href="/panchang"' in r.text, "the way back to today is a link"
+    assert f'href="{"/hi" if lang == "hi" else ""}/panchang"' in r.text, "the way back to today is a link"
 
 
 def test_near_days_stay_links_and_the_edge_is_where_they_stop(client):

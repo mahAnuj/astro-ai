@@ -105,7 +105,7 @@ def test_the_home_page_dates_its_panchang_and_says_until_when(client, lang):
     assert "{" not in said
     strip = page[:page.index('id="main-content"')]
     assert f'<time datetime="{today}">{_pretty_date(today.isoformat(), lang)}</time>' in strip, "the band under the header names the day"
-    assert 'href="/kundli" data-cta="home-day-kundli"' in page
+    assert f'href="{"/hi" if lang == "hi" else ""}/kundli" data-cta="home-day-kundli"' in page
 
 
 def test_the_home_page_stands_when_the_times_cannot_be_worked_out(client, monkeypatch):

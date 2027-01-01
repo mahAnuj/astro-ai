@@ -9,11 +9,12 @@
 
 {% block content %}
 {% set active_page = "" %}
-{% set breadcrumbs = [(t(lang, 'nav_home') if lang == 'hi' else 'Home', '/'), ('पंचांग' if lang == 'hi' else 'Panchang', '/panchang')] %}
+{% set lang_prefix = lang_prefix_for(lang, request.url.path) %}
+{% set breadcrumbs = [(t(lang, 'nav_home') if lang == 'hi' else 'Home', lang_prefix or '/'), ('पंचांग' if lang == 'hi' else 'Panchang', lang_prefix ~ '/panchang')] %}
 {% include "_breadcrumb_schema.html" %}
 {% set tool_name = "Panchang" %}
 {% set tool_desc = "Free daily Panchang — tithi, nakshatra, yoga, karana, weekday lord, sunrise/sunset, Rahu Kaal, Abhijit Muhurta, and Choghadiya day-window auspiciousness." %}
-{% set tool_url = "/panchang" %}
+{% set tool_url = lang_prefix ~ "/panchang" %}
 {% if lang == 'hi' %}
 {% set tool_name = "पंचांग" %}
 {% set tool_desc = "मुफ्त दैनिक पंचांग: तिथि, नक्षत्र, योग, करण, वार का स्वामी, सूर्योदय और सूर्यास्त, राहु काल, अभिजित मुहूर्त और दिन के चौघड़िया।" %}
@@ -58,14 +59,14 @@
           {% if prev_linked %}<a href="/panchang/{{ prev_day }}" class="{{ _step }}" rel="prev">{{ _prev }}</a>
           {%- else %}<button type="submit" form="pan-far-days" formaction="/panchang/{{ prev_day }}" class="{{ _step }}">{{ _prev }}</button>{% endif %}
           {% if not is_today %}
-          <a href="/panchang" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-turmeric text-base font-semibold text-bhagya-turmeric">{% if lang == 'hi' %}आज पर जाएँ{% else %}Jump to today{% endif %}</a>
+          <a href="{{ url_in(lang, '/panchang') }}" class="inline-flex items-center min-h-[44px] px-3 border border-bhagya-turmeric text-base font-semibold text-bhagya-turmeric">{% if lang == 'hi' %}आज पर जाएँ{% else %}Jump to today{% endif %}</a>
           {% endif %}
           {% if next_linked %}<a href="/panchang/{{ next_day }}" class="{{ _step }}" rel="next">{{ _next }}</a>
           {%- else %}<button type="submit" form="pan-far-days" formaction="/panchang/{{ next_day }}" class="{{ _step }}">{{ _next }}</button>{% endif %}
         </nav>
         {# City picker — inline mini-form. Defaults to Mumbai; users can pick
            any city on demand. If they have a saved Kundli chart, we prefill. #}
-        <form method="get" action="/panchang" class="mt-5 max-w-md no-print">
+        <form method="get" action="{{ lang_prefix }}/panchang" class="mt-5 max-w-md no-print">
           <label for="pan-city" class="block text-base text-bhagya-white mb-1">{% if lang == 'hi' %}गणना <strong>{{ city_display }}</strong> के लिए। शहर बदलें:{% else %}Computed for <strong>{{ city_display }}</strong>. Change city:{% endif %}</label>
           <span class="flex gap-2">
             <input id="pan-city" type="text" name="city" maxlength="120" value="{{ city }}" placeholder="{% if lang == 'hi' %}जैसे मुंबई, भारत{% else %}e.g. Mumbai, India{% endif %}"

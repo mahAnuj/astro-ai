@@ -11,7 +11,7 @@
    name, English URL — under a canonical pointing at the Hindi URL. The
    single rashi page was fixed for exactly this and the hub was missed,
    in the same commit that set lang_prefix two lines above (QA 2026-10-04). #}
-{% set breadcrumbs = [(t(lang, 'nav_home'), '/'),
+{% set breadcrumbs = [(t(lang, 'nav_home'), lang_prefix or '/'),
                       (t(lang, 'nav_rashifal_link'), lang_prefix ~ '/rashifal')] %}
 {% include "_breadcrumb_schema.html" %}
 {% include "_nav.html" %}
@@ -67,7 +67,7 @@
       {% endif %}
     </p>
     <p class="text-base text-bhagya-muted">
-      <a href="/" class="text-bhagya-indigo hover:text-bhagya-ink underline">{{ t(lang, 'rashifal_dont_know') }}</a>
+      <a href="{{ url_in(lang, '/') }}" class="text-bhagya-indigo hover:text-bhagya-ink underline">{{ t(lang, 'rashifal_dont_know') }}</a>
     </p>
   </header>
 
@@ -165,7 +165,7 @@
         {{ t(lang, 'rashifal_grid_year_lead') }} <a href="{{ hindi_url('/rashifal/2027') if lang == 'hi' else '/rashifal/2027' }}" class="text-bhagya-indigo hover:underline">{{ t(lang, 'rashifal_grid_year_link') }}</a> {{ t(lang, 'rashifal_grid_year_tail') }}
       </p>
       <p class="text-[17px] sm:text-lg text-bhagya-ink leading-relaxed">
-        {{ t(lang, 'rashifal_grid_cta') }} <a href="/kundli" class="text-bhagya-indigo hover:underline">{{ t(lang, 'rashifal_grid_cta_link') }}</a> {{ t(lang, 'rashifal_grid_cta_tail') }}
+        {{ t(lang, 'rashifal_grid_cta') }} <a href="{{ url_in(lang, '/kundli') }}" class="text-bhagya-indigo hover:underline">{{ t(lang, 'rashifal_grid_cta_link') }}</a> {{ t(lang, 'rashifal_grid_cta_tail') }}
       </p>
     </div>
   </section>

@@ -21,7 +21,7 @@
 
 {% block content %}
 {% set active_page = "rashifal" %}
-{% set breadcrumbs = [(t(lang, 'nav_home'), '/'), (t(lang, 'nav_rashifal_link'), lang_prefix ~ '/rashifal'), (rashi_hi if lang == 'hi' else rashi_en, self_path)] %}
+{% set breadcrumbs = [(t(lang, 'nav_home'), lang_prefix or '/'), (t(lang, 'nav_rashifal_link'), lang_prefix ~ '/rashifal'), (rashi_hi if lang == 'hi' else rashi_en, self_path)] %}
 {% include "_breadcrumb_schema.html" %}
 {# Article schema for daily-fresh content — Google indexes this as news-like.
    Speakable spec added so Google Assistant / Alexa can read the reading
@@ -194,7 +194,7 @@
     {# After the 2027 step and never before it: how many readers take that step is being counted (2026-12-28). It runs
        under both columns. #}
     <p class="lg:col-span-2 text-[17px] leading-relaxed text-bhagya-ink no-print">{{ t(lang, 'rashifal_own', rashi=(rashi_hi if lang == 'hi' else rashi_en)) }}
-      <a href="/kundli" class="font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">{{ t(lang, 'home_day_own_link') }}</a>{% if lang == 'hi' %}।{% else %}.{% endif %}</p>
+      <a href="{{ url_in(lang, '/kundli') }}" class="font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">{{ t(lang, 'home_day_own_link') }}</a>{% if lang == 'hi' %}।{% else %}.{% endif %}</p>
     <div class="lg:col-span-2 pt-4 border-t border-bhagya-line flex flex-wrap items-center gap-3 justify-between text-base font-semibold no-print">
       {# lang_prefix: this carries a Hindi LABEL and pointed at the English hub,
          so "सभी 12 राशियाँ" landed a Hindi reader in English (#124). #}
@@ -218,11 +218,11 @@
   <section>
     <h2 class="font-title text-[28px] leading-tight text-bhagya-ink mb-3">{{ t(lang, 'rashifal_deeper') }}</h2>
     <div class="grid sm:grid-cols-2 gap-3">
-      <a href="/kundli" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+      <a href="{{ url_in(lang, '/kundli') }}" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
         <div class="font-semibold text-bhagya-indigo text-lg">{{ t(lang, 'rashifal_kundli_cta') }}</div>
         <div class="text-base text-bhagya-muted mt-1">{{ t(lang, 'rashifal_kundli_desc') }}</div>
       </a>
-      <a href="/panchang" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
+      <a href="{{ url_in(lang, '/panchang') }}" class="block p-4 bg-white border border-bhagya-line hover:border-bhagya-turmeric transition-colors">
         <div class="font-semibold text-bhagya-indigo text-lg">{{ t(lang, 'rashifal_panchang_cta') }}</div>
         <div class="text-base text-bhagya-muted mt-1">{{ t(lang, 'rashifal_panchang_desc') }}</div>
       </a>

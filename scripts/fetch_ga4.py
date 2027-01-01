@@ -705,6 +705,9 @@ def events(args, start: str, end: str, bearer: str) -> int:
         parts.append(f"TRUNCATED: {len(rows)} of {row_count} event names returned")
     parts.append(f"{CTA_EVENT} exists only from {CTA_SINCE} 04:42Z (PR #688), so a "
                  f"window starting before 2026-12-01 holds partial history")
+    parts.append(f"{CTA_EVENT} counts more links since 2026-12-28 (rashifal pages) and since "
+                 "2026-12-30 (home page and a finished kundli): compare it by from_path, "
+                 "never by its total")
 
     # #1469: a declared event GA4 did not return used to be no row at all, which the
     # analyst read as "absent". Same rows, no new request. A name missing from the

@@ -10,7 +10,7 @@ the user are dropping from funnel and how to recover it"*, and "yes" to a weekly
 one fix with a target.
 
 Three things were already told to look at funnels, and none raised `/hi/rashifal`, which on 2026-11-28 to 12-25
-was the second busiest landing (79 sessions without Direct, 24 seconds on average):
+was the second busiest landing (80 sessions, 24 seconds on average; `measurements/2026-12-28.md`, Lever 2 table):
 - the analyst (item 5, "Funnel") reads kundli, matching and numerology;
 - `seo-growth` ("the step that loses the most people") reads event totals, which are not per page;
 - no export said how many of a page's readers reached a second page. `bounce_rate` means "not engaged", and
@@ -31,6 +31,7 @@ with a traffic metric 13 are a MISS and none a clean HIT.
 - `seo-growth` writes the one fix. It must change what the reader can do next, not the title or the text.
 - The issue is an ordinary `growth` issue: ranked, built, judged and merged as the others are, with no new hold.
   The analyst scores it from `measurements/ga4-leaving.json`.
+- **The table reaches the report only when the run wrote one.** `leave_check.py report` adds the table to an existing /tmp/report.md that lacks the heading, and creates nothing: a run with no report is a failure in agent-discover's "Publish the report" step, and tests/test_leave_check.py pins that no file appears. The pick is still in /tmp/leave-check.json and the step summary.
 - One pick a week, and a page is left alone while its fix is built or scored.
 
 **Rejected:**

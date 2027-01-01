@@ -188,8 +188,6 @@ def test_revocation_record_holds_only_the_sub_and_a_timestamp(monkeypatch):
 @pytest.mark.parametrize("path", ["/privacy", "/kundli", "/hi/kundli"])
 def test_retired_claims_are_gone(client, path):
     r = client.get(path)
-    if r.status_code == 404 and path.startswith("/hi/"):
-        pytest.skip("no Hindi surface for this path")
     assert r.status_code == 200, path
     html = r.text
     for phrase in BANNED:
