@@ -448,12 +448,10 @@
            row and pushes a chip out. The row holds three; it does not need to be
            all-counts or all-provenance.
 
-           The wording is deliberate. "Cited to classical sources" describes the working
-           agreement (every astrological claim traces to knowledge/*.md). It is NOT
-           "every claim sourced" — #178 is an open blocker recording that Ashtakoota,
-           Lo Shu and Rudraksha rules have no source in the repo, so a total-coverage
-           claim in the hero would be contradicted by our own issue tracker. Do not
-           "tighten" this line.
+           The wording is deliberate. It said "Cited to classical sources" until 2027-01-01;
+           most rules were read in modern textbooks and the old texts are not held
+           (knowledge/SOURCES.md), so it now says that. "Mainly" stays: some rules, like the
+           Lo Shu and Rudraksha ones, have no source in the repo. /about lists the books.
 
            The article count comes from learn_registry via a Jinja global (routes/deps.py)
            and is never typed in. A hardcoded 75 is silently wrong the day article 76
@@ -471,8 +469,8 @@
           {# The /about link rides on this chip because the fallback line it replaced
              (`Since 2026 · classical-source cited`) carried the hero's only link to
              /about, and dropping it was an internal-link change nobody asked for.
-             Wording is unchanged and must stay unchanged — see the note above. #}
-          <a href="/about" class="hover:text-bhagya-turmeric">{% if lang == 'hi' %}शास्त्रीय स्रोतों के हवाले के साथ{% else %}Cited to classical sources{% endif %}</a>
+             For the wording, see the note above. #}
+          <a href="/about" class="hover:text-bhagya-turmeric">{% if lang == 'hi' %}नियम मुख्यतः ज्योतिष की पाठ्यपुस्तकों से{% else %}Rules mainly from Jyotish textbooks{% endif %}</a>
         </span>
       </div>
       {% endset %}
