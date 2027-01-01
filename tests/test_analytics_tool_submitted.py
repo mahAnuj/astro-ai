@@ -56,6 +56,7 @@ ENUM = {"kundli", "matching", "numerology", "numerology_compat", "muhurat",
 ACTION_TOOL = {
     "/reading": "kundli",
     "/matching": "matching",
+    "/hi/matching": "matching",     # the Hindi page posts to its own address
     "/numerology": "numerology",
     "/numerology/compatibility": "numerology_compat",
     "/muhurat": "muhurat",
@@ -95,6 +96,9 @@ GET_PAGES = {
     "/kundli": [("/reading", "kundli")],            # no saved chart -> landing page
     "/dasha": [("/reading", "kundli")],
     "/matching": [("/matching", "matching")],
+    "/hi": [("/reading", "kundli")],
+    "/hi/kundli": [("/reading", "kundli")],
+    "/hi/matching": [("/hi/matching", "matching")],
     "/numerology": [("/numerology", "numerology")],
     "/numerology/compatibility": [("/numerology/compatibility", "numerology_compat")],
     "/muhurat": [("/muhurat", "muhurat")],
@@ -159,6 +163,12 @@ def test_every_landing_event_page_gets_the_muhurat_tool(client):
 _FORM_TAG = re.compile(r"<form\b[^>]*>", re.S)
 
 
+def _action(tag: str) -> str | None:
+    """The form's action. One that begins with the page's own /hi prefix is read as its English address."""
+    m = re.search(r'action="([^"]*)"', tag)
+    return m and m.group(1).removeprefix("{{ lang_prefix }}")
+
+
 def _template_forms():
     for path in sorted(TEMPLATES.rglob("*.html")):
         text = path.read_text(encoding="utf-8")
@@ -169,10 +179,9 @@ def _template_forms():
 def test_every_template_form_that_posts_to_a_tool_carries_data_tool():
     missing, seen = [], 0
     for name, tag in _template_forms():
-        action = re.search(r'action="([^"]*)"', tag)
-        if not action:
+        act = _action(tag)
+        if not act:
             continue
-        act = action.group(1)
         # dosha_check_form.html renders its action from a variable.
         is_tool = act in ACTION_TOOL or act == "{{ form_action }}"
         if is_tool:
@@ -190,8 +199,7 @@ def test_the_forms_that_are_not_tools_stay_uncounted():
     picker are not tools: counting them would put non-tool traffic in the
     denominator, and `tool` is a closed enum they are not in."""
     for name, tag in _template_forms():
-        action = re.search(r'action="([^"]*)"', tag)
-        if (action and action.group(1) in ACTION_TOOL) or "{{ form_action }}" in tag:
+        if _action(tag) in ACTION_TOOL or "{{ form_action }}" in tag:
             continue
         assert "data-tool" not in tag, (name, tag)
 

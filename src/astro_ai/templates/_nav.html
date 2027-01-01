@@ -39,7 +39,7 @@
 <nav aria-label="Main" class="sticky top-0 z-30 border-b border-bhagya-line bg-bhagya-white no-print">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[60px] flex items-center justify-between gap-x-2 md:gap-x-4">
 
-    <a href="/" class="flex items-center gap-2 text-bhagya-ink shrink-0">
+    <a href="{{ url_in(lang, '/') }}" class="flex items-center gap-2 text-bhagya-ink shrink-0">
       {# The mark is an empty kundli with the Sun at its centre. #}
       <svg viewBox="0 0 40 40" class="w-8 h-8 shrink-0" aria-hidden="true">
         <path d="M3 3H37V37H3zM3 3L37 37M37 3L3 37M20 3L37 20 20 37 3 20z" fill="none" stroke="#2A3BB0" stroke-width="2" stroke-linejoin="round"/>
@@ -89,14 +89,14 @@
                     bg-bhagya-white rounded-md border border-bhagya-border">
           {{ dlink(_daily,    t(lang, 'nav_rashifal_daily'), 'rashifal') }}
           {{ dlink(_ry.href,  t(lang, 'nav_rashifal_year', year=_ry.year), _ry_key) }}
-          {{ dlink("/panchang", t(lang, 'nav_tool_panchang'), 'panchang') }}
+          {{ dlink(url_in(lang, "/panchang"), t(lang, 'nav_tool_panchang'), 'panchang') }}
         </div>
       </div>
       {% else %}
       {{ top(_daily, t(lang, 'nav_group_today'), _today_pages, 'rashifal') }}
       {% endif %}
-      {{ top('/kundli',   t(lang, 'nav_group_chart'), _chart_pages, 'natal') }}
-      {{ top('/matching', t(lang, 'nav_group_marriage'), _match_pages, 'matching') }}
+      {{ top(url_in(lang, '/kundli'),   t(lang, 'nav_group_chart'), _chart_pages, 'natal') }}
+      {{ top(url_in(lang, '/matching'), t(lang, 'nav_group_marriage'), _match_pages, 'matching') }}
       {{ top('/ask',      t(lang, 'nav_ask_link'), ['ask'], 'ask') }}
       {{ top('/learn/',   t(lang, 'nav_learn_link'), _learn_pages, 'learn') }}
     </div>
@@ -160,12 +160,12 @@
         {{ group(t(lang, 'nav_group_today')) }}
         {{ dlink(_daily, t(lang, 'nav_rashifal_link'), 'rashifal') }}
         {% if _ry %}{{ dlink(_ry.href, t(lang, 'nav_rashifal_year', year=_ry.year), _ry_key) }}{% endif %}
-        {{ dlink("/panchang",  t(lang, 'nav_tool_panchang'),  'panchang') }}
+        {{ dlink(url_in(lang, "/panchang"),  t(lang, 'nav_tool_panchang'),  'panchang') }}
         {{ dlink("/festivals", t(lang, 'nav_tool_festivals'), 'festivals') }}
       </div>
       <div class="flex flex-col items-start">
         {{ group(t(lang, 'nav_group_chart')) }}
-        {{ dlink("/kundli",  t(lang, 'nav_natal_link'),   'natal') }}
+        {{ dlink(url_in(lang, "/kundli"),  t(lang, 'nav_natal_link'),   'natal') }}
         {{ dlink("/dasha",   t(lang, 'nav_dasha_link'),   'dasha') }}
         {{ dlink("/today",   t(lang, 'nav_today_link'),   'today') }}
         {{ dlink("/monthly", t(lang, 'nav_monthly_link'), 'monthly') }}
@@ -180,7 +180,7 @@
       </div>
       <div class="flex flex-col items-start">
         {{ group(t(lang, 'nav_group_marriage_dates')) }}
-        {{ dlink("/matching", t(lang, 'nav_matching_link'), 'matching') }}
+        {{ dlink(url_in(lang, "/matching"), t(lang, 'nav_matching_link'), 'matching') }}
         {{ dlink("/muhurat",  t(lang, 'nav_tool_muhurat'),  'muhurat') }}
       </div>
       <div class="flex flex-col items-start">

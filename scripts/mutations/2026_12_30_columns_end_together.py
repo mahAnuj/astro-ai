@@ -18,4 +18,7 @@ MUTATIONS = [
     ("columns: the browser check no longer minds an empty column", "scripts/verify_empty_columns.py",
      'if f["empty"] > LIMIT]', 'if f["empty"] > LIMIT + 900]',
      "test_the_browser_check_can_fail_and_looks_as_every_kind_of_visitor"),
+    ("columns: the browser check measures while a page's parts are still fading in", "scripts/verify_empty_columns.py",
+     "page.evaluate(STAND_STILL)", "pass",
+     "test_the_browser_check_measures_a_page_that_stands_still"),
 ]

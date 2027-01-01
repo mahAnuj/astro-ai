@@ -82,7 +82,7 @@
           {% if lang == 'hi' %}किसी ने यह वैदिक कुंडली आपके साथ साझा की है। क्या आप अपनी कुंडली भी देखना चाहेंगे?{% else %}Someone shared this Vedic reading with you. Curious about your own chart?{% endif %}
         </p>
       </div>
-      <a href="/" class="inline-flex items-center justify-center gap-2 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-base font-semibold px-5 py-3 rounded transition-colors whitespace-nowrap">
+      <a href="{{ url_in(lang, '/') }}" class="inline-flex items-center justify-center gap-2 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-base font-semibold px-5 py-3 rounded transition-colors whitespace-nowrap">
         {% if lang == 'hi' %}अपनी मुफ्त कुंडली पाएँ &rarr;{% else %}Get your free reading &rarr;{% endif %}
       </a>
     </div>
@@ -575,7 +575,7 @@
            _COMPARABILITY_BAND_SENTENCE. That is the source of truth; the sentences below
            are the same rule in this page's shorter result-prose voice. If the band moves
            there, move it here too. #}
-        <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">{% if lang == 'hi' %}इस कुंडली पर कोई शास्त्रीय निवारण नियम लागू नहीं होता। दूसरे मंगली साथी से मिलान होने पर यह दोष आपस में कट सकता है। निवारणों की जो सूची हमारे पास है, उसमें प्रभाव की कोई शर्त नहीं है। बराबर प्रभाव की शर्त शुभ भाग्य की अपनी है, शास्त्र की नहीं: शुभ भाग्य बराबर या पास की श्रेणियों को तुलनीय मानता है, और अल्प के साथ उच्च को नहीं। इस तुलना के लिए दोनों कुंडलियाँ चाहिए, इसलिए इसका निर्णय <a href="/matching" class="text-bhagya-indigo hover:text-bhagya-indigo underline">कुंडली मिलान</a> में होता है, यहाँ नहीं। उपायों पर भरोसा करने से पहले किसी जानकार ज्योतिषी से सलाह लें।{% else %}No classical cancellation rules apply to this chart. Matching with another Manglik partner can still cancel the dosha mutually — but one held antidote list names no severity condition; comparable severity is Bhagya's own condition, not scripture, so Bhagya treats equal or adjacent grades as comparable and a low-versus-high pairing as not. That comparison needs both charts, so it is decided on the <a href="/matching" class="text-bhagya-indigo hover:text-bhagya-indigo underline">compatibility check</a>, not here. Consult a knowledgeable astrologer before relying on remedies.{% endif %}</p>
+        <p class="text-[17px] text-bhagya-ink-soft leading-relaxed">{% if lang == 'hi' %}इस कुंडली पर कोई शास्त्रीय निवारण नियम लागू नहीं होता। दूसरे मंगली साथी से मिलान होने पर यह दोष आपस में कट सकता है। निवारणों की जो सूची हमारे पास है, उसमें प्रभाव की कोई शर्त नहीं है। बराबर प्रभाव की शर्त शुभ भाग्य की अपनी है, शास्त्र की नहीं: शुभ भाग्य बराबर या पास की श्रेणियों को तुलनीय मानता है, और अल्प के साथ उच्च को नहीं। इस तुलना के लिए दोनों कुंडलियाँ चाहिए, इसलिए इसका निर्णय <a href="{{ url_in(lang, '/matching') }}" class="text-bhagya-indigo hover:text-bhagya-indigo underline">कुंडली मिलान</a> में होता है, यहाँ नहीं। उपायों पर भरोसा करने से पहले किसी जानकार ज्योतिषी से सलाह लें।{% else %}No classical cancellation rules apply to this chart. Matching with another Manglik partner can still cancel the dosha mutually — but one held antidote list names no severity condition; comparable severity is Bhagya's own condition, not scripture, so Bhagya treats equal or adjacent grades as comparable and a low-versus-high pairing as not. That comparison needs both charts, so it is decided on the <a href="{{ url_in(lang, '/matching') }}" class="text-bhagya-indigo hover:text-bhagya-indigo underline">compatibility check</a>, not here. Consult a knowledgeable astrologer before relying on remedies.{% endif %}</p>
       </div>
       {% endif %}
 
@@ -842,7 +842,7 @@
     <p class="text-[17px] text-bhagya-ink-soft max-w-xl mx-auto mb-5 leading-relaxed">
       {% if lang == 'hi' %}अपना जन्म विवरण भरें और कुछ ही सेकंड में ऐसी ही अपनी वैदिक कुंडली पाएँ। मुफ्त, ईमानदार और आपकी कुंडली पर आधारित। न कोई बिक्री, न लॉगिन की ज़रूरत।{% else %}Enter your birth details and get a personalised Vedic Kundli reading like this one in seconds. Free, honest, chart-based — no upsell, no login required.{% endif %}
     </p>
-    <a href="/" class="inline-flex items-center gap-2 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-base font-semibold px-6 py-3 rounded transition-colors">
+    <a href="{{ url_in(lang, '/') }}" class="inline-flex items-center gap-2 bg-bhagya-indigo hover:bg-bhagya-night text-bhagya-white text-base font-semibold px-6 py-3 rounded transition-colors">
       {% if lang == 'hi' %}मेरी मुफ्त कुंडली बनाएँ &rarr;{% else %}Generate my free Kundli &rarr;{% endif %}
     </a>
     <p class="text-base text-bhagya-muted mt-4">
@@ -1133,7 +1133,7 @@
         <p class="text-base text-bhagya-muted leading-relaxed">{% if lang == 'hi' %}अपनी कुंडली पर आधारित कोई भी प्रश्न पूछें{% else %}Free-form Q&amp;A grounded in your chart{% endif %}</p>
       </a>
 
-      <a href="/matching" class="group bg-white p-4 border border-bhagya-line hover:border-bhagya-turmeric hover:transition-all relative">
+      <a href="{{ url_in(lang, '/matching') }}" class="group bg-white p-4 border border-bhagya-line hover:border-bhagya-turmeric hover:transition-all relative">
         <h3 class="font-title text-[21px] text-bhagya-ink mb-0.5 group-hover:text-bhagya-ink">{{ t(lang, 'kundali_matching') }} &rarr;</h3>
         <p class="text-base text-bhagya-muted leading-relaxed">{{ t(lang, 'kundali_matching_desc') }}</p>
       </a>
@@ -1146,7 +1146,7 @@
   </section>
 
   <div class="text-center no-print">
-    <a href="/" class="inline-flex items-center gap-1 text-bhagya-indigo hover:text-bhagya-indigo font-semibold text-[17px]">
+    <a href="{{ url_in(lang, '/') }}" class="inline-flex items-center gap-1 text-bhagya-indigo hover:text-bhagya-indigo font-semibold text-[17px]">
       <span aria-hidden="true">&larr;</span> {{ t(lang, 'generate_another') }}
     </a>
   </div>

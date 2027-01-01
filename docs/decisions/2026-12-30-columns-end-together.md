@@ -29,5 +29,7 @@ Every check had opened the page as a new visitor.
 `scripts/verify_empty_columns.py` opens 17 views as each kind of visitor (0, 1, 3, 9 and 10 charts, and the campaign over) at five
 widths in both languages, and fails any column with nothing in it for more than 280px. It leaves out lists of cards, whose last row may
 be short, and the articles, whose right margin is kept for meanings.
+It ends every finite animation before it measures: a kundli's four tiles fade in from nothing, and once a slow run measured them in
+that moment (#2396).
 
 Rejected: shortening the form that adds a chart by hiding it behind a button, because a form stays in sight (owner, 2026-12-29).
