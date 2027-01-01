@@ -39,8 +39,8 @@ MUTATIONS = [
      "test_no_retired_phrase_survives_in_any_muhurat_surface"),
     ("#1024: about.html credits Grihya Sutras for Muhurat rules again",
      "src/astro_ai/templates/about.html",
-     "Referenced for special ascendant and Bhava considerations.</li>\n",
-     "Referenced for special ascendant and Bhava considerations.</li>\n"
+     "Chennareddy Vasudev. Manglik Dosh, house by house.</li>\n",
+     "Chennareddy Vasudev. Manglik Dosh, house by house.</li>\n"
      "      <li><strong>Grihya Sutras</strong> — for Muhurat rules including Namkaran and Vidyarambh timings.</li>\n",
      "test_no_retired_phrase_survives_in_any_muhurat_surface"),
     ("#1024: a booster is described as universal auspiciousness again, with 'classical' beside it",
