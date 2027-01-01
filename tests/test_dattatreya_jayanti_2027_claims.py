@@ -281,7 +281,7 @@ def test_dj27_gita_jayanti_links_here_through_its_fourth_related_card_and_this_p
     # Placed before raksha-bandhan-2027 (and so ahead of dattatreya-jayanti-2026): inserting after the 2026 page would shift negative-index pins.
     assert ARTICLES.index(_article()) < next(i for i, a in enumerate(ARTICLES) if a.slug == "raksha-bandhan-2027")
     assert ARTICLES.index(_article()) < next(i for i, a in enumerate(ARTICLES) if a.slug == "dattatreya-jayanti-2026")
-    assert len(ARTICLES) == 120
+    assert len(ARTICLES) == 121
 
 
 def test_dj27_ban_classes_have_controls_and_the_clean_copy_trips_none():
