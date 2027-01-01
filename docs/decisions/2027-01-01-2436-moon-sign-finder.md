@@ -20,3 +20,4 @@ lagna (the nakshatra changes on 95.6% of days). Sade Sati is shown as running or
 - **Not grown into `dosha.py`**: it is not a dosha; one new module and router.
 - Stateless: nothing saved, alerted or cached; 0 LLM tokens, 0 GCS operations (~0.17 s for 365 days computed).
 - No Hindi twin, no precomputed table (a second source of truth that rots).
+- corpus: knowledge/rashis.md (the Moon sign, Janma Rashi, is what daily rashifal is keyed to); knowledge/vedic_reference.md (Sade Sati is described positionally from the Moon sign). The page asserts no rule beyond these and the computed position; the linked articles only change a link target.
