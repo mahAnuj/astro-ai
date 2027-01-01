@@ -123,6 +123,16 @@ def build(lang: str, today_iso: str, rashi: str = "all",
         parts += [f"### {anchor['en']} / {anchor['sa']}", "", "```",
                   user_message(anchor, day_signals_block, transit_block, transit, today_iso, told),
                   "```", ""]
+    # TRIAL ONLY (2027-01-01): the same words the workflow's own prompt will carry.
+    parts += ["## Two changes to your instructions, for this brief", "",
+              "Rule 5 reads: Make the twelve differ from EACH OTHER and from the last seven days, "
+              "which each message shows you under ALREADY READ. Differ in the ADVICE, not just the "
+              "words: the readings of December 2026 were newly worded daily and told people to rest, "
+              "speak softly and finish old work in most of them.", "",
+              "The check you run on your own work also lists advice this sign's readers have been "
+              "given lately. Rewrite each one so it says something else that is true of today's "
+              "evidence; do not reword the same advice. Stop after four rounds: a repeat that is "
+              "left is published and logged, never a reason to leave the file out.", ""]
     return storage_key, "\n".join(parts)
 
 
@@ -157,7 +167,7 @@ def main() -> int:
                     help="English slug (aries, taurus, ...) or 'all'")
     ap.add_argument("--key-only", action="store_true",
                     help="print just the GCS storage key and exit")
-    ap.add_argument("--history", type=Path, default=None,
+    ap.add_argument("--history", type=Path, default=Path("trial-history"),  # TRIAL ONLY
                     help="folder of earlier days' readings, from fetch_rashifal_history.py")
     args = ap.parse_args()
     try:
