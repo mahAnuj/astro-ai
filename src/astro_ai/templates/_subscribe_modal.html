@@ -332,20 +332,31 @@
     // prefill their email + trigger the lookup so their existing rashi /
     // lang / city load immediately without them having to retype.
     var _signedInEmail = {{ (load_current_user(request).email if load_current_user(request) else '') | tojson }};
-    function showAndPrefill() {
+    // A button on a sign's own page names that sign (data-subscribe-rashi); it fills the
+    // selector only while it still says "all", so a choice the reader or a lookup made stays.
+    function prefillRashi(el) {
+      var slug = el && el.getAttribute ? el.getAttribute('data-subscribe-rashi') : null;
+      if (!slug || !rashiSel || rashiSel.value !== 'all') return;
+      var opts = rashiSel.options || [];
+      for (var i = 0; i < opts.length; i++) {
+        if (opts[i].value === slug) { rashiSel.value = slug; return; }
+      }
+    }
+    function showAndPrefill(el) {
       if (_signedInEmail && emailInput && !emailInput.value) {
         emailInput.value = _signedInEmail;
         // Trigger the lookup path immediately.
         doLookup(_signedInEmail);
       }
+      prefillRashi(el);
       show('button');
     }
 
     // Expose show() globally so manual CTAs anywhere on the site can open
     // the modal regardless of the auto-suppression rules.
-    window.bhagyaShowSubscribeModal = showAndPrefill;
+    window.bhagyaShowSubscribeModal = function() { showAndPrefill(); };
     document.querySelectorAll('[data-subscribe-trigger]').forEach(function(el) {
-      el.addEventListener('click', function(e) { e.preventDefault(); showAndPrefill(); });
+      el.addEventListener('click', function(e) { e.preventDefault(); showAndPrefill(el); });
     });
 
     form.addEventListener('submit', function(e) {
