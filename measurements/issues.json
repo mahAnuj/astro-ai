@@ -1,20 +1,21 @@
 {
-  "generated_at": "2027-01-01T04:51:00Z",
+  "generated_at": "2027-01-01T11:28:20Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 131,
+  "open": 138,
   "with_ask": 30,
   "by_area": {
-    "UNCLASSIFIED": 51,
+    "UNCLASSIFIED": 52,
+    "SEO": 11,
     "INFRA": 11,
     "REDESIGN": 10,
     "OPS": 8,
-    "SEO": 8,
     "FEATURE": 7,
     "TOKENS": 5,
     "CORPUS": 4,
     "AGENT-MERGE": 3,
     "RETRIEVAL": 3,
+    "GROWTH": 2,
     "PRIVACY": 2,
     "SECURITY": 2,
     "MATCHING": 2,
@@ -22,6 +23,7 @@
     "NUMEROLOGY": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "RETURN": 1,
     "AGENTS": 1,
     "ANALYTICS": 1,
     "UI": 1,
@@ -31,21 +33,143 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 36,
-    "untyped": 35,
+    "untyped": 41,
+    "bug": 37,
     "enhancement": 26,
     "chore": 21,
     "correctness": 8,
     "design": 5
   },
   "by_priority": {
-    "unset": 70,
+    "unset": 76,
     "high": 23,
-    "low": 20,
+    "low": 21,
     "medium": 18
   },
   "blocked": 7,
   "rows": [
+    {
+      "number": 2445,
+      "title": "QA follow-up: minor items from PR #2399",
+      "ask": "",
+      "area": "UNCLASSIFIED",
+      "type": "bug",
+      "priority": "low",
+      "labels": [
+        "bug",
+        "priority:low",
+        "qa"
+      ],
+      "created": "2027-01-01T09:54:14Z",
+      "updated": "2027-01-01T09:54:14Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2437,
+      "title": "growth: no Saturn Mahadasha page; Sun and Rahu dasha pages earn 5,339 impressions at position 5-7, and Saturn's 19 years are one H3 in shani-saturn (80 impressions)",
+      "ask": "",
+      "area": "GROWTH",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
+      ],
+      "created": "2027-01-01T07:28:19Z",
+      "updated": "2027-01-01T10:28:12Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2436,
+      "title": "growth: no way to find your Moon sign without birth time and place; it needs only a date on 56% of days (205 of 365 in 2027), and three pages send readers to the full Kundli form for it",
+      "ask": "",
+      "area": "GROWTH",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "growth"
+      ],
+      "created": "2027-01-01T07:27:31Z",
+      "updated": "2027-01-01T07:27:31Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2433,
+      "title": "seo: the-9-grahas-overview has no list of the nine above line 40; 'grah list', '9 grahas' rank 8-12 (559 impr, 0.54% CTR, 2026-11-30 to 12-27)",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
+      ],
+      "created": "2027-01-01T07:18:01Z",
+      "updated": "2027-01-01T08:42:09Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2432,
+      "title": "seo: sun-mahadasha ranks 6.6 for 'sun mahadasha and marriage' (16 impr, 0 clicks) and answers it at line 104; the In short box does not (2026-11-30 to 12-27)",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
+      ],
+      "created": "2027-01-01T07:17:24Z",
+      "updated": "2027-01-01T10:27:52Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2431,
+      "title": "seo: pushya-nakshatra answers the star to readers asking about 'Pushya masam' (house warming, marriage); 24 visible impressions at position 7.7-9.4, 0 clicks, 2026-11-30 to 12-27",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
+      ],
+      "created": "2027-01-01T07:17:04Z",
+      "updated": "2027-01-01T11:25:54Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2430,
+      "title": "return: the rashifal hub forgets which sign a reader is, so day two starts from the same 12-sign grid (returning readers 11.5%, 133 of 1,155, 2026-11-30 to 12-27)",
+      "ask": "",
+      "area": "RETURN",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "qa-pass",
+        "provenance:trusted",
+        "qa:in-cycle",
+        "growth"
+      ],
+      "created": "2027-01-01T07:16:30Z",
+      "updated": "2027-01-01T10:54:22Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2415,
       "title": "[OPS] Build lane idle 76% of the last 7d",
@@ -75,7 +199,7 @@
         "qa"
       ],
       "created": "2026-12-30T10:45:44Z",
-      "updated": "2026-12-30T10:45:44Z",
+      "updated": "2027-01-01T07:14:04Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -183,7 +307,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-12-29T18:47:28Z",
-      "updated": "2026-12-29T23:51:25Z",
+      "updated": "2027-01-01T08:41:39Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -240,7 +364,7 @@
         "qa:in-cycle"
       ],
       "created": "2026-12-28T09:26:07Z",
-      "updated": "2026-12-30T00:43:15Z",
+      "updated": "2027-01-01T08:41:43Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -380,7 +504,7 @@
       "priority": "unset",
       "labels": [],
       "created": "2026-12-27T02:47:36Z",
-      "updated": "2026-12-28T11:32:07Z",
+      "updated": "2027-01-01T08:41:42Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -644,7 +768,7 @@
         "growth"
       ],
       "created": "2026-12-12T04:34:42Z",
-      "updated": "2026-12-18T07:32:03Z",
+      "updated": "2027-01-01T08:41:40Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1234,7 +1358,7 @@
         "chore"
       ],
       "created": "2026-11-12T17:43:39Z",
-      "updated": "2027-01-01T03:37:10Z",
+      "updated": "2027-01-01T09:37:42Z",
       "blocked": true,
       "needs_evidence": false
     },
@@ -1311,7 +1435,7 @@
         "chore"
       ],
       "created": "2026-11-09T00:26:38Z",
-      "updated": "2027-01-01T03:37:08Z",
+      "updated": "2027-01-01T09:37:46Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -2265,9 +2389,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2027-01-01T04:51:00Z",
+    "generated_at": "2027-01-01T11:28:20Z",
     "window_days": 28,
-    "open_now": 131,
+    "open_now": 138,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2649,12 +2773,16 @@
       },
       {
         "date": "2027-01-01",
-        "opened": 0,
-        "closed": 0,
-        "net": 0,
-        "open_end": 131,
-        "opened_by": {},
-        "closed_by": {}
+        "opened": 9,
+        "closed": 2,
+        "net": 7,
+        "open_end": 138,
+        "opened_by": {
+          "loop": 9
+        },
+        "closed_by": {
+          "close-on-evidence": 2
+        }
       }
     ],
     "merged_open": [],
@@ -3718,18 +3846,108 @@
         "number": 2390,
         "closed_at": "2026-12-30T07:19:48Z",
         "closer": "close-on-evidence"
+      },
+      {
+        "number": 2428,
+        "closed_at": "2027-01-01T08:23:38Z",
+        "closer": "close-on-evidence"
+      },
+      {
+        "number": 2429,
+        "closed_at": "2027-01-01T10:52:43Z",
+        "closer": "close-on-evidence"
       }
     ],
-    "timelines_read": 0,
+    "timelines_read": 2,
     "truncated": [],
     "pr_flow": {
       "windows": {
         "7d": {
-          "merged": 117,
-          "median_h": 0.7,
-          "p90_h": 2.1,
-          "max_h": 12.1,
+          "merged": 126,
+          "median_h": 0.8,
+          "p90_h": 2.2,
+          "max_h": 49.3,
           "slowest": [
+            {
+              "number": 2399,
+              "title": "Daily readings stop repeating their advice (trial passed Jan 1)",
+              "author": "mahAnuj",
+              "merged_at": "2027-01-01T09:56:58Z",
+              "hours": 49.3,
+              "why": {
+                "reason": "47.0h waiting for gates to start; 18 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 47.0,
+                  "gates_running": 0.5,
+                  "awaiting_qa": 0.5,
+                  "awaiting_merge": 1.0,
+                  "held": 0.3
+                },
+                "qa_fails": 0,
+                "pushes": 18
+              }
+            },
+            {
+              "number": 2398,
+              "title": "Home, rashifal and the 2027 transits article open with a dated sentence",
+              "author": "mahAnuj",
+              "merged_at": "2027-01-01T07:23:56Z",
+              "hours": 46.8,
+              "why": {
+                "reason": "45.1h waiting for a QA round; 8 pushes",
+                "primary": "awaiting_qa",
+                "hours": {
+                  "no_gates": 0.7,
+                  "gates_running": 0.9,
+                  "awaiting_qa": 45.1,
+                  "qa_fail": 0.0,
+                  "gates_red": 0.0,
+                  "awaiting_merge": 0.0
+                },
+                "qa_fails": 3,
+                "pushes": 8
+              }
+            },
+            {
+              "number": 2401,
+              "title": "Personal readings ask the larger model first, and dasha readings are checked against the c",
+              "author": "mahAnuj",
+              "merged_at": "2027-01-01T07:13:49Z",
+              "hours": 45.5,
+              "why": {
+                "reason": "38.7h waiting for gates to start; 6.3h waiting for a QA round; 5 pushes",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 38.7,
+                  "qa_fail": 0.0,
+                  "gates_running": 0.4,
+                  "awaiting_qa": 6.3,
+                  "awaiting_merge": 0.0
+                },
+                "qa_fails": 1,
+                "pushes": 5
+              }
+            },
+            {
+              "number": 2406,
+              "title": "The 2027 stories tell Rahu and Ketu as one pair and tie each stretch to another",
+              "author": "mahAnuj",
+              "merged_at": "2027-01-01T07:07:21Z",
+              "hours": 44.1,
+              "why": {
+                "reason": "43.0h waiting for gates to start",
+                "primary": "no_gates",
+                "hours": {
+                  "no_gates": 43.0,
+                  "gates_running": 0.2,
+                  "awaiting_qa": 0.9,
+                  "awaiting_merge": 0.0
+                },
+                "qa_fails": 0,
+                "pushes": 2
+              }
+            },
             {
               "number": 2177,
               "title": "Sade Sati dates by Moon sign on /learn/sade-sati/ (#2176)",
@@ -3748,79 +3966,6 @@
                 "qa_fails": 0,
                 "pushes": 2
               }
-            },
-            {
-              "number": 2200,
-              "title": "Hedge the unsourced month-name rule on 14 learn pages as this site's own reading (#2133)",
-              "author": "claude[bot]",
-              "merged_at": "2026-12-26T00:27:25Z",
-              "hours": 9.9,
-              "why": {
-                "reason": "9.4h waiting for gates to start; 4 pushes",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 9.4,
-                  "held": 0.6
-                },
-                "qa_fails": 0,
-                "pushes": 4
-              }
-            },
-            {
-              "number": 2389,
-              "title": "Readings say only what the chart and our sources support",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-30T07:12:50Z",
-              "hours": 3.6,
-              "why": {
-                "reason": "1.3h waiting for gates to start; 1.0h gates running; 9 pushes",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 1.3,
-                  "gates_running": 1.0,
-                  "awaiting_qa": 0.9,
-                  "qa_fail": 0.0,
-                  "awaiting_merge": 0.0,
-                  "held": 0.4
-                },
-                "qa_fails": 2,
-                "pushes": 9
-              }
-            },
-            {
-              "number": 2197,
-              "title": "Narrow a mutation row's named test to the files that define it (refs #2173)",
-              "author": "claude[bot]",
-              "merged_at": "2026-12-25T16:08:57Z",
-              "hours": 2.9,
-              "why": {
-                "reason": "2.9h waiting for gates to start",
-                "primary": "no_gates",
-                "hours": {
-                  "no_gates": 2.9
-                },
-                "qa_fails": 0,
-                "pushes": 2
-              }
-            },
-            {
-              "number": 2396,
-              "title": "Count where home and kundli readers go next, and hold every event to a test",
-              "author": "mahAnuj",
-              "merged_at": "2026-12-30T10:54:10Z",
-              "hours": 2.6,
-              "why": {
-                "reason": "1.9h waiting for a QA round",
-                "primary": "awaiting_qa",
-                "hours": {
-                  "no_gates": 0.3,
-                  "gates_running": 0.3,
-                  "awaiting_qa": 1.9,
-                  "awaiting_merge": 0.2
-                },
-                "qa_fails": 0,
-                "pushes": 3
-              }
             }
           ],
           "top_reasons": [
@@ -3835,9 +3980,9 @@
           ]
         },
         "28d": {
-          "merged": 290,
-          "median_h": 0.8,
-          "p90_h": 3.0,
+          "merged": 300,
+          "median_h": 0.9,
+          "p90_h": 3.6,
           "max_h": 160.3,
           "slowest": [
             {
@@ -3875,73 +4020,75 @@
               }
             },
             {
-              "number": 2113,
-              "title": "Merge only on an independent QA round's PASS, relayed by the publisher App",
+              "number": 2399,
+              "title": "Daily readings stop repeating their advice (trial passed Jan 1)",
               "author": "mahAnuj",
-              "merged_at": "2026-12-24T07:16:44Z",
-              "hours": 23.2,
+              "merged_at": "2027-01-01T09:56:58Z",
+              "hours": 49.3,
               "why": {
-                "reason": "14.5h QA passed, waiting for the merge; 6.2h held for chief (trust boundary); 8 pushes",
-                "primary": "awaiting_merge",
+                "reason": "47.0h waiting for gates to start; 18 pushes",
+                "primary": "no_gates",
                 "hours": {
-                  "no_gates": 0.6,
-                  "gates_running": 0.6,
-                  "awaiting_qa": 1.2,
-                  "qa_fail": 0.1,
-                  "awaiting_merge": 14.5,
-                  "held": 6.2
+                  "no_gates": 47.0,
+                  "gates_running": 0.5,
+                  "awaiting_qa": 0.5,
+                  "awaiting_merge": 1.0,
+                  "held": 0.3
+                },
+                "qa_fails": 0,
+                "pushes": 18
+              }
+            },
+            {
+              "number": 2398,
+              "title": "Home, rashifal and the 2027 transits article open with a dated sentence",
+              "author": "mahAnuj",
+              "merged_at": "2027-01-01T07:23:56Z",
+              "hours": 46.8,
+              "why": {
+                "reason": "45.1h waiting for a QA round; 8 pushes",
+                "primary": "awaiting_qa",
+                "hours": {
+                  "no_gates": 0.7,
+                  "gates_running": 0.9,
+                  "awaiting_qa": 45.1,
+                  "qa_fail": 0.0,
+                  "gates_red": 0.0,
+                  "awaiting_merge": 0.0
                 },
                 "qa_fails": 3,
                 "pushes": 8
               }
             },
             {
-              "number": 1755,
-              "title": "Unstall the loop: rigorous non-growth fallback, chief checks its picks, ops findings escal",
+              "number": 2401,
+              "title": "Personal readings ask the larger model first, and dasha readings are checked against the c",
               "author": "mahAnuj",
-              "merged_at": "2026-12-09T08:39:59Z",
-              "hours": 16.8,
+              "merged_at": "2027-01-01T07:13:49Z",
+              "hours": 45.5,
               "why": {
-                "reason": "15.1h QA passed, waiting for the merge",
-                "primary": "awaiting_merge",
-                "hours": {
-                  "no_gates": 0.6,
-                  "gates_running": 0.2,
-                  "awaiting_qa": 0.8,
-                  "awaiting_merge": 15.1
-                },
-                "qa_fails": 0,
-                "pushes": 3
-              }
-            },
-            {
-              "number": 2177,
-              "title": "Sade Sati dates by Moon sign on /learn/sade-sati/ (#2176)",
-              "author": "claude[bot]",
-              "merged_at": "2026-12-25T11:47:34Z",
-              "hours": 12.1,
-              "why": {
-                "reason": "11.3h waiting for gates to start",
+                "reason": "38.7h waiting for gates to start; 6.3h waiting for a QA round; 5 pushes",
                 "primary": "no_gates",
                 "hours": {
-                  "no_gates": 11.3,
-                  "gates_running": 0.1,
-                  "awaiting_qa": 0.6,
+                  "no_gates": 38.7,
+                  "qa_fail": 0.0,
+                  "gates_running": 0.4,
+                  "awaiting_qa": 6.3,
                   "awaiting_merge": 0.0
                 },
-                "qa_fails": 0,
-                "pushes": 2
+                "qa_fails": 1,
+                "pushes": 5
               }
             }
           ],
           "top_reasons": [
             {
               "reason": "waiting for gates to start",
-              "prs": 3
+              "prs": 4
             },
             {
-              "reason": "QA passed, waiting for the merge",
-              "prs": 2
+              "reason": "waiting for a QA round",
+              "prs": 1
             }
           ]
         }
@@ -4111,22 +4258,22 @@
         },
         {
           "date": "2027-01-01",
-          "merged": 1,
-          "median_h": 0.3,
-          "max_h": 0.3
+          "merged": 13,
+          "median_h": 1.2,
+          "max_h": 49.3
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 277.4,
+          "age_h": 284.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "277.4h waiting for gates to start",
+            "reason": "284.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 277.4
+              "no_gates": 284.0
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4135,57 +4282,91 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 213.1,
+          "age_h": 219.7,
           "waiting_on": "a fix after QA failed",
-          "why": null
+          "why": {
+            "reason": "218.4h waiting for a fix after QA failed (2 QA FAILs)",
+            "primary": "qa_fail",
+            "hours": {
+              "no_gates": 0.8,
+              "gates_running": 0.1,
+              "awaiting_qa": 0.4,
+              "qa_fail": 218.4
+            },
+            "qa_fails": 2,
+            "pushes": 2
+          }
         },
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 197.1,
+          "age_h": 203.7,
           "waiting_on": "a fix after QA failed",
-          "why": null
+          "why": {
+            "reason": "203.4h waiting for a fix after QA failed (1 QA FAIL)",
+            "primary": "qa_fail",
+            "hours": {
+              "no_gates": 0.3,
+              "qa_fail": 203.4
+            },
+            "qa_fails": 1,
+            "pushes": 1
+          }
         },
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 159.8,
+          "age_h": 166.4,
           "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2399,
-          "title": "Daily readings stop repeating their advice (hold until the Jan 1 trial passes)",
-          "age_h": 44.2,
-          "waiting_on": "gates / QA",
-          "why": null
-        },
-        {
-          "number": 2398,
-          "title": "Home, rashifal and the 2027 transits article open with a dated sentence",
-          "age_h": 44.2,
-          "waiting_on": "a fix after QA failed",
-          "why": null
-        },
-        {
-          "number": 2401,
-          "title": "Personal readings ask the larger model first, and dasha readings are checked against the c",
-          "age_h": 43.1,
-          "waiting_on": "a fix after QA failed",
           "why": null
         },
         {
           "number": 2403,
           "title": "Readings keep a sentence after Dr., a gem idiom survives, and the matching page drops an u",
-          "age_h": 42.1,
+          "age_h": 48.7,
           "waiting_on": "merge",
           "why": null
         },
         {
-          "number": 2406,
-          "title": "The 2027 stories tell Rahu and Ketu as one pair and tie each stretch to another",
-          "age_h": 41.8,
-          "waiting_on": "gates / QA",
+          "number": 2441,
+          "title": "Only the larger free model writes a dasha reading",
+          "age_h": 3.0,
+          "waiting_on": "a fix after QA failed",
+          "why": null
+        },
+        {
+          "number": 2442,
+          "title": "The 9 grahas overview lists all nine with a link to each guide (#2433)",
+          "age_h": 2.8,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2446,
+          "title": "Saturn Mahadasha gets its own page (#2437)",
+          "age_h": 1.4,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2447,
+          "title": "Sun Mahadasha article says its own period does not mark marriage (#2432)",
+          "age_h": 1.0,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2448,
+          "title": "The rashifal hub offers the sign this browser last read (#2430)",
+          "age_h": 0.6,
+          "waiting_on": "merge",
+          "why": null
+        },
+        {
+          "number": 2449,
+          "title": "Pushya guide: Pushya masam is not the nakshatra (#2431)",
+          "age_h": 0.1,
+          "waiting_on": "merge",
           "why": null
         }
       ]
