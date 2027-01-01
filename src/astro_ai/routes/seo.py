@@ -70,6 +70,7 @@ async def sitemap() -> Response:
         ("/muhurat",         "monthly", "0.7", None),
         ("/manglik-check",   "monthly", "0.7", None),
         ("/sade-sati-check", "monthly", "0.7", None),
+        ("/moon-sign",       "monthly", "0.7", None),
         ("/kaal-sarp-check", "monthly", "0.7", None),
         ("/numerology",      "monthly", "0.7", None),
         ("/numerology/compatibility", "monthly", "0.7", None),

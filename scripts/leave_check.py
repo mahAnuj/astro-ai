@@ -59,7 +59,7 @@ HEADING = "## Where readers leave"
 #: is another page, and `/learn/` and the year's rashifal are for reading on.
 ANSWER_PAGE = re.compile(
     r"^(/hi)?/(rashifal(/[a-z]+)?|panchang|muhurat(/.*)?|ask|matching|numerology(/.*)?"
-    r"|manglik-check|sade-sati-check|kaal-sarp-check|today|festivals)$")
+    r"|manglik-check|sade-sati-check|moon-sign|kaal-sarp-check|today|festivals)$")
 
 
 def smallest_rise(went_on: int, sessions: int, days: int) -> float:

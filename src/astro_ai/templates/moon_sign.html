@@ -1,0 +1,25 @@
+{# PLACEHOLDER (#2436 backend): frontend-engineer replaces this file. #}
+{% extends "base.html" %}
+{% block title %}{{ page_title }} — Shubh Bhagya{% endblock %}
+{% block meta_description %}{{ page_meta_description }}{% endblock %}
+{% block content %}
+{% set active_page = "" %}
+{% include "_nav.html" %}
+<main id="main-content">
+<h1>{{ page_title }}</h1>
+{% if error %}<div>{{ error }}</div>{% endif %}
+{% if result %}<section>
+<h2>Your Moon sign</h2>
+{% for r in result.rows %}<p>{{ r.name }} <a href="/rashifal/{{ r.slug }}">Rashifal</a></p>{% endfor %}
+{% if result.two_signs %}<p>Changes at {{ result.change_time_ist }} IST</p>{% endif %}
+<a href="/sade-sati-check">Sade Sati</a> <a href="/kundli">Kundli</a>
+<button type="button" data-subscribe-trigger>Email</button>
+</section>{% endif %}
+<form method="post" action="/moon-sign" data-tool="moon_sign">
+<input type="date" name="birth_date" required value="{{ prefill.birth_date if prefill else '' }}">
+<input type="time" name="birth_time">
+<p>Sidereal, Lahiri. Times are IST.</p>
+<button type="submit">Find my Moon sign</button>
+</form>
+</main>
+{% endblock %}

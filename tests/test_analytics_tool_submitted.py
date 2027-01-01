@@ -48,7 +48,7 @@ ANALYTICS_JS = ROOT / "src" / "astro_ai" / "static" / "analytics.js"
 #: The vocabulary #1226 specifies. Typed out here on purpose: if analytics.js or a
 #: template drifts, this is the fixed point they are compared against.
 ENUM = {"kundli", "matching", "numerology", "numerology_compat", "muhurat",
-        "manglik", "sade_sati", "kaal_sarp", "ask"}
+        "manglik", "sade_sati", "kaal_sarp", "ask", "moon_sign"}
 
 #: form action -> the tool it submits. /dasha's form posts the same birth chart to
 #: /reading as the Kundli form, so it counts as `kundli` (there is no dasha tool in
@@ -63,6 +63,7 @@ ACTION_TOOL = {
     "/manglik-check": "manglik",
     "/sade-sati-check": "sade_sati",
     "/kaal-sarp-check": "kaal_sarp",
+    "/moon-sign": "moon_sign",
     "/ask": "ask",
 }
 
@@ -106,6 +107,7 @@ GET_PAGES = {
     "/manglik-check": [("/manglik-check", "manglik")],
     "/sade-sati-check": [("/sade-sati-check", "sade_sati")],
     "/kaal-sarp-check": [("/kaal-sarp-check", "kaal_sarp")],
+    "/moon-sign": [("/moon-sign", "moon_sign")],
 }
 
 
