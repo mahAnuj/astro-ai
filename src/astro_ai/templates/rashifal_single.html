@@ -195,6 +195,8 @@
        under both columns. #}
     <p class="lg:col-span-2 text-[17px] leading-relaxed text-bhagya-ink no-print">{{ t(lang, 'rashifal_own', rashi=(rashi_hi if lang == 'hi' else rashi_en)) }}
       <a href="{{ url_in(lang, '/kundli') }}" class="font-semibold text-bhagya-indigo underline underline-offset-4 hover:text-bhagya-ink">{{ t(lang, 'home_day_own_link') }}</a>{% if lang == 'hi' %}।{% else %}.{% endif %}</p>
+    {# Outside .speakable-body. Opens the sign-up box with this sign chosen (#2429). #}
+    <p class="no-print lg:col-span-2"><button type="button" data-subscribe-trigger data-subscribe-rashi="{{ rashi_slug }}" class="border border-bhagya-ink bg-bhagya-turmeric text-bhagya-night font-bold px-7 py-4 hover:bg-bhagya-night hover:text-bhagya-white transition-colors text-[17px]">{{ t(lang, 'rashifal_email_cta') }}</button></p>
     <div class="lg:col-span-2 pt-4 border-t border-bhagya-line flex flex-wrap items-center gap-3 justify-between text-base font-semibold no-print">
       {# lang_prefix: this carries a Hindi LABEL and pointed at the English hub,
          so "सभी 12 राशियाँ" landed a Hindi reader in English (#124). #}

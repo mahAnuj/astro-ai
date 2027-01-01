@@ -145,6 +145,8 @@
     test_i18n_symmetry's orphan check could NOT see this: the keys are still
     syntactically referenced, so "no key is wholly unused" overstates what it
     proves for conditionally-rendered keys. -#}
+{# Opens the sign-up box (#2429). #}
+<p class="no-print"><button type="button" data-subscribe-trigger class="border border-bhagya-ink bg-bhagya-turmeric text-bhagya-night font-bold px-7 py-4 hover:bg-bhagya-night hover:text-bhagya-white transition-colors text-[17px]">{{ t(lang, 'rashifal_email_cta') }}</button></p>
 <section class="pt-4">
   {% if lang != 'hi' %}
     <h2 class="font-title text-[28px] sm:text-4xl leading-tight text-bhagya-ink mb-3">How Bhagya's Rashifal is different</h2>
