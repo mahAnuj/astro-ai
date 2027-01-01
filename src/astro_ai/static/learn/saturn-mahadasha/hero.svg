@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Saturn Mahadasha: a ringed planet with a "19 YEARS" callout, in the same shape as the
+     Sun Mahadasha hero. Palette tokens only (night, ink, line, wash, white, turmeric). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Saturn Mahadasha — the 19-year period">
+  <circle cx="160" cy="160" r="150" fill="#F3F5FC"/>
+  <ellipse cx="160" cy="160" rx="140" ry="38" fill="none" stroke="#D8DDEE" stroke-width="10" transform="rotate(-18 160 160)"/>
+  <circle cx="160" cy="160" r="82" fill="#0E1440"/>
+  <ellipse cx="160" cy="160" rx="140" ry="38" fill="none" stroke="#F6BE2C" stroke-width="5" stroke-dasharray="190 250" stroke-dashoffset="-20" transform="rotate(-18 160 160)"/>
+  <text x="160" y="162" text-anchor="middle" dominant-baseline="central"
+        font-family="Eczar, Georgia, serif" font-size="60" font-weight="600" fill="#FFFFFF">19</text>
+  <text x="160" y="205" text-anchor="middle"
+        font-family="Hind, sans-serif" font-size="14" font-weight="600" fill="#D8DDEE" letter-spacing="2">YEARS</text>
+</svg>

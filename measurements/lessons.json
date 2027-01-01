@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T04:58:57Z",
+ "generated_at": "2027-01-01T11:36:56Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -325,10 +325,35 @@
      "copy",
      "regression"
     ]
+   },
+   {
+    "number": 2441,
+    "at": "2027-01-01T09:47:28Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2441#issuecomment-8278269510",
+    "summary": "QA: FAIL \u2014 verified at `92d925bd8f484f2f7ad19c1007d9add3ccecb6be` DEFECT: the new facts line in src/astro_ai/dasha_facts.py facts_for_prompt says 'Rahu and Ketu rule no house and have no own sign.' That contradicts knowledge/grahas.md (dignity table, lines ~202-203): Rahu own rashi Aquarius, Ketu Sc",
+    "themes": [
+     "grounding",
+     "i18n",
+     "copy"
+    ]
+   },
+   {
+    "number": 2449,
+    "at": "2027-01-01T11:22:19Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2449#issuecomment-8279875695",
+    "summary": "QA: FAIL \u2014 verified at `fcc9b7aec55acc1cae8989d47bdc52279eb53afb` Reworded line still claims Pushya is on gruha pravesh favourable-star list; muhurat.py EVENT_RULES griha_pravesh (L791-812) and vedic_reference.md 29.13 do not list Pushya, and the linked finder shows a list without it. FIX: drop the ",
+    "themes": [
+     "grounding"
+    ]
    }
   ],
   "reverts": [],
   "verify_production_failed": [
+   {
+    "run": 53122358194,
+    "at": "2027-01-01T09:57:02Z",
+    "sha": "213195e"
+   },
    {
     "run": 52049560718,
     "at": "2026-12-27T03:17:32Z",
@@ -364,34 +389,34 @@
    {
     "kind": "loop-last-run-failed",
     "level": "amber",
-    "title": "agent-design.yml, agent-prioritise.yml, agent-research.yml, agent-work.yml, rashifal-generate.yml: last run failed",
+    "title": "agent-design.yml, agent-research.yml: last run failed",
     "detail": "The schedule verdict is fine, so `agents.json` raised no alert, but the most recent run of each loop named here was red. A weekly loop is not re-run before its next slot, so nothing else will notice. Check whether a fix has landed since; if one has, dispatch the workflow.",
     "where": "/admin/ops"
    },
    {
     "kind": "claude-quota",
     "level": "red",
-    "title": "Claude weekly quota 100% used",
-    "detail": "Every agent shares one Claude Max subscription. 5 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "title": "Claude weekly quota 12% used",
+    "detail": "Every agent shares one Claude Max subscription. 1 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
    {
     "kind": "loop-idle",
     "level": "amber",
-    "title": "Build lane idle 79% of the last 7d",
-    "detail": "133.4h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "title": "Build lane idle 81% of the last 7d",
+    "detail": "136.2h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    }
   ]
  },
  "error_themes": {
   "regression": 18,
-  "i18n": 12,
+  "i18n": 13,
+  "grounding": 6,
   "tests": 5,
-  "grounding": 4,
+  "copy": 4,
   "performance": 3,
   "tokens": 3,
-  "copy": 3,
   "security": 2
  },
  "repeated_themes": [
@@ -876,8 +901,8 @@
   }
  ],
  "outcome_counts": {
-  "MET": 23,
   "PENDING": 13,
+  "MET": 23,
   "MISS": 16,
   "INCONCLUSIVE": 3,
   "HIT": 1,
@@ -886,6 +911,18 @@
   "MET_QUALIFIED": 1
  },
  "competitor_patterns": [
+  {
+   "number": 2429,
+   "title": "signup: the daily-email box never opens on a first visit, and 88% of a day's readers are on one (1 s",
+   "state": "closed",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/2429",
+   "labels": [
+    "qa-pass",
+    "provenance:trusted",
+    "qa:in-cycle",
+    "growth"
+   ]
+  },
   {
    "number": 1921,
    "title": "discover: make competitor gap-finding a required weekly step (2 competitor-pattern issues in 18 week",
@@ -940,12 +977,12 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 18,
+  "comments": 17,
   "reasons": {
    "already delivered": 8,
    "other": 6,
-   "fails the evidence check": 2,
-   "needs a workflow edit": 2
+   "needs a workflow edit": 2,
+   "fails the evidence check": 1
   },
   "by_issue": [
    {

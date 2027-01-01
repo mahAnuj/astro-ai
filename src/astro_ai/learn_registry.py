@@ -776,6 +776,43 @@ ARTICLES: tuple[Article, ...] = (
         qa_status="qa-passed", qa_date="2026-07-30",
     ),
     Article(
+        slug="saturn-mahadasha",
+        title="Saturn Mahadasha: 19 Years of Discipline, and How to Read Yours",
+        summary="Saturn's Mahadasha lasts 19 years, after Jupiter and before Mercury. The three things in your chart that decide how it reads, the nine antardasha lengths, and what the Saturn-Rahu question turns on.",
+        seo_description="Saturn Mahadasha lasts 19 years. How to read it by Saturn's strength, its houses and its placement, plus all nine antardasha lengths.",
+        category="Dasha",
+        hero_image="/static/learn/saturn-mahadasha/hero.svg",
+        read_time="5 min",
+        related=("vimshottari-dasha-explained", "shani-saturn", "saturn-remedies", "rahu-mahadasha-ketu-antardasha"),
+        faqs=(
+            {
+                "q": "How long is Saturn Mahadasha and what comes after it?",
+                "a": "Saturn Mahadasha lasts 19 years. In the Vimshottari order it follows Jupiter (16 years) and is followed by Mercury (17 years). The age at which it starts depends on your Moon's birth nakshatra, so the free Dasha calculator gives your own dates.",
+            },
+            {
+                "q": "What does Saturn Mahadasha usually bring?",
+                "a": "The classical reading is discipline, structure and hard work, with long-term gains, and sometimes loss or withdrawal. How it plays out depends on three things in your chart: Saturn's natal strength, the houses it rules, and the house it occupies.",
+            },
+            {
+                "q": "Is Saturn Mahadasha with Rahu Antardasha the worst combination?",
+                "a": "No classical rule used here ranks it as the worst. It depends on the same three factors, read for Saturn and for Rahu: natal strength, the houses ruled, and the house occupied. Your Kundli shows where each sits.",
+            },
+            {
+                "q": "How long is each antardasha inside Saturn Mahadasha?",
+                "a": "Each lasts (that planet's Mahadasha years x 19 x 12) / 120 months: Saturn 36.1, Mercury 32.3, Ketu 13.3, Venus 38.0, Sun 11.4, Moon 19.0, Mars 13.3, Rahu 34.2 and Jupiter 30.4. They add up to 228 months, which is 19 years.",
+            },
+        ),
+        llm_summary=(
+            'Keypoints:\n'
+            '• 19-year period ruled by Saturn; follows Jupiter (16y), precedes Mercury (17y)\n'
+            '• Classical reading: discipline, structure, hard work, long-term gains, sometimes loss or withdrawal\n'
+            '• Read by three factors: Saturn natal strength, houses it rules, house it occupies\n'
+            '• Antardasha is the trigger inside the Mahadasha backdrop; lengths sum to 228 months\n'
+            '• Saturn-Rahu is not ranked worst; it depends on the three factors for each planet'
+        ),
+        qa_status="unaudited",
+    ),
+    Article(
         slug="sade-sati",
         title="Sade Sati: The 7.5-Year Saturn Lesson, Without the Fear",
         summary="Saturn's transit across your Janma Rashi over 7.5 years — the most-feared transit in Vedic astrology and the most misunderstood. The three phases, what each is read to teach, the remedies, and how this site reads the period.",
