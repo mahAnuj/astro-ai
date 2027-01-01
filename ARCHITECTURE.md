@@ -199,8 +199,8 @@ src/astro_ai/
   prompts/*.txt      11 LLM prompt templates
   reading_guard.py   takes out of a finished reading what the chart or our sources do not support
   dasha_remedies.py  the dasha reading's remedies, one row for each planet from knowledge/remedies.md
-  dasha_facts.py     house rulers, dignity, aspects and the two lords' friendship, computed for the dasha message, and the check of the
-                     finished reading against them
+  dasha_facts.py     every chart fact on the dasha reading, written from the computed chart in both languages, and the rule that takes out a
+                     sentence of the model's that states one (docs/decisions/2027-01-01-site-writes-dasha-facts.md)
   panchang_window.py the dated panchang pages crawlers are pointed at, a year either side of today: read by the links in
                      panchang.html and by robots.txt (docs/decisions/2026-12-30-panchang-crawl-window.md)
   dated_answers.py   the dated sentence that opens home, the rashifal pages and the 2027 transits article: until when the
