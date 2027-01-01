@@ -55,6 +55,9 @@ VIEWS = (
 AFTER_CAMPAIGN = (("home, no chart", 0, "/"), ("home, 1 chart", 1, "/"), ("home, 9 charts", 9, "/"))
 READING = "\n\n".join(f"## {h}\n" + "A steady day for measured work and a calm word at home. " * 24
                       for h in ("Personality", "Work", "Money", "Home"))
+# In the language asked for: a rashifal in the other one is refused and its page is an error (2027-01-01).
+READING_HI = "\n\n".join(f"## {h}\n" + "आज का दिन काम के लिए अच्छा है और घर में शांति रहेगी। " * 28
+                         for h in ("स्वभाव", "काम", "पैसा", "घर"))
 
 # What is judged is the page once it stands still. The four tiles on a kundli fade in from opacity 0 in their first 600ms, and a
 # busy runner measured one in that moment as an empty column (2026-12-30, #2396). Endless animations have no end to jump to.
@@ -121,7 +124,8 @@ def main() -> int:
     from astro_ai import llm
     from astro_ai.routes import home
 
-    llm.providers.chat = lambda *a, **k: READING
+    llm.providers.chat = lambda messages, **k: (
+        READING_HI if "entirely in Hindi" in messages[0]["content"] else READING)
     last_day = home.RASHIFAL_2027_CAMPAIGN_LAST_DAY
     failures, worst, unread = [], {}, []
     with sync_playwright() as p:

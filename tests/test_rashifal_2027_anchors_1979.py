@@ -140,7 +140,7 @@ def test_hindi_row_ids_are_the_twelve_slugs_each_on_its_own_row(client):
 @pytest.mark.parametrize("slug", SLUGS)
 @pytest.mark.parametrize("lang", ["en", "hi"])
 def test_sign_page_links_its_own_sign_in_its_own_language(client, stub_llm, rashi_body, slug, lang):
-    stub_llm(lambda _n: rashi_body(heading="Aries / Mesha"))
+    stub_llm(lambda _n, lang: rashi_body(heading="Aries / Mesha", lang=lang))
     prefix, hub = ("", EN_HUB) if lang == "en" else ("/hi", HI_HUB)
     r = client.get(f"{prefix}/rashifal/{slug}")
     assert r.status_code == 200
@@ -157,14 +157,14 @@ def test_sign_page_links_its_own_sign_in_its_own_language(client, stub_llm, rash
 
 
 def test_alias_url_links_the_canonical_fragment(client, stub_llm, rashi_body):
-    stub_llm(lambda _n: rashi_body(heading="Aries / Mesha"))
+    stub_llm(lambda _n, lang: rashi_body(heading="Aries / Mesha", lang=lang))
     r = client.get("/rashifal/mesha")
     assert r.status_code == 200
     assert f'href="{EN_HUB}#aries"' in r.text and "#mesha" not in r.text
 
 
 def test_each_language_links_only_its_own_hub_fragment(client, stub_llm, rashi_body):
-    stub_llm(lambda _n: rashi_body(heading="Aries / Mesha"))
+    stub_llm(lambda _n, lang: rashi_body(heading="Aries / Mesha", lang=lang))
     en = client.get("/rashifal/leo").text
     hi = client.get("/hi/rashifal/leo").text
     assert f"{HI_HUB}#" not in en

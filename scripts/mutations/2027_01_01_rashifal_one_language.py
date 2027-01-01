@@ -1,0 +1,63 @@
+"""The daily reading is in one language, the reader's (2027-01-01). tests/test_rashifal_one_language.py."""
+
+_L = "src/astro_ai/llm.py"
+_Q = "src/astro_ai/rashifal_quality.py"
+_D = "src/astro_ai/rashifal_derive.py"
+_R = "src/astro_ai/routes/rashifal.py"
+_S = "src/astro_ai/routes/subscribe.py"
+_P = "scripts/publish_rashifal.py"
+
+MUTATIONS = [
+    ("one language: the English instructions list the Hindi labels again",
+     _L, '        base = _HINDI_ONLY.sub("", base)\n', "        pass\n",
+     "test_the_english_instructions_hold_no_hindi_and_the_hindi_ones_keep_their_labels"),
+    ("one language: the Hindi instructions lose their labels",
+     _L, '    if lang != "hi":\n        base = _HINDI_ONLY', "    if True:\n        base = _HINDI_ONLY",
+     "test_the_english_instructions_hold_no_hindi_and_the_hindi_ones_keep_their_labels"),
+    ("one language: a mixed reading is served without asking again",
+     _L, "    if foreign := rashifal_quality.wrong_language(reading, lang):\n        _log.warning(",
+     "    if foreign := \"\":\n        _log.warning(",
+     "test_a_reading_in_two_languages_is_asked_for_once_more"),
+    ("one language: the second ask is the first one word for word",
+     _L, '"content": user_message + _LANGUAGE_REMINDER[lang]}', '"content": user_message}',
+     "test_a_reading_in_two_languages_is_asked_for_once_more"),
+    ("one language: a reading wrong twice is served",
+     _L, "        if foreign := rashifal_quality.wrong_language(reading, lang):\n            raise",
+     "        if foreign := \"\":\n            raise",
+     "test_a_reading_wrong_twice_is_refused"),
+    ("one language: one refused sign costs the other eleven their day",
+     _L, "                refused[idx] = err\n", "                errors[idx] = err\n",
+     "test_one_refused_sign_leaves_the_other_eleven_their_day"),
+    ("one language: a day with no clean sign comes back empty",
+     _L, "            raise refused[min(refused)]\n", "            pass\n",
+     "test_a_day_with_no_clean_sign_is_an_error_and_never_an_empty_reading"),
+    ("one language: a stray English word passes in a Hindi reading",
+     _Q, '"hi": _LATIN_WORD}', '"hi": None}',
+     "test_wrong_language_names_the_first_words_that_do_not_belong"),
+    ("one language: UPI is refused in a Hindi reading",
+     _Q, r'r"\b(?=[A-Z]*[a-z])[A-Za-z]{3,}\b"', r'r"\b[A-Za-z]{3,}\b"',
+     "test_wrong_language_names_the_first_words_that_do_not_belong"),
+    ("one language: the sign page serves a stored mixed reading",
+     _D, '            log.warning("rashifal derive: section %d is not all in %s (%r)", idx, lang, foreign)\n            return None\n',
+     "            pass\n",
+     "test_the_sign_page_writes_a_stored_mixed_reading_afresh"),
+    ("one language: the hub shows a stored mixed reading",
+     _D, '                log.warning("rashifal derive: section %d is not all in %s (%r)", idx, lang, foreign)\n                continue\n',
+     "                pass\n",
+     "test_the_hub_leaves_a_stored_mixed_reading_out"),
+    ("one language: a mixed reading in the instance's own cache is served all day",
+     _R, "        if ok and (foreign := wrong_language(reading_body, lang)):\n", "        if False:\n",
+     "test_a_mixed_reading_in_this_instances_own_cache_is_written_afresh"),
+    ("one language: a sign refused twice spends two calls on every view",
+     _R, "            if isinstance(err, WrongLanguage):\n", "            if False:\n",
+     "test_a_sign_refused_twice_is_not_tried_again_on_every_view"),
+    ("one language: the warm job counts a mixed reading as good",
+     _S, "        and not wrong_language(by_rashi[i], lang)\n", "",
+     "test_the_warm_job_counts_a_mixed_reading_as_missing"),
+    ("one language: the nightly job publishes a mixed reading",
+     _P, "        if foreign := wrong_language(body, lang):\n", "        if foreign := \"\":\n",
+     "test_the_nightly_job_refuses_a_reading_in_two_languages"),
+    ("one language: the nightly job never says which language it publishes",
+     _P, "    fails = validate(text, args.date, args.lang)\n", "    fails = validate(text, args.date)\n",
+     "test_the_nightly_job_tells_the_check_which_language_it_is_publishing"),
+]

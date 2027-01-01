@@ -79,7 +79,8 @@ def _real_rashifal_messages(lang: str) -> list[dict]:
 
     def capture(messages, *, route="", **kw):
         seen["m"], seen["route"] = messages, route
-        return GOOD
+        # In the language asked for: one in the other is asked for again, then refused.
+        return "आज का दिन शुभ है। " * 20 if lang == "hi" else GOOD
 
     natal = chart.compute_chart("2000-01-01", "12:00", "Mumbai, India")
     real_chat = providers.chat
