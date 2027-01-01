@@ -36,6 +36,12 @@ help them. So the published set was 13 URLs (14 since #1926 added the Rashifal
 2027 page, written in Hindi on purpose; ``/rashifal/2027`` since 2026-12-26),
 and this module is the single switch that decides that.
 
+THE NUMBERS ABOVE ARE OF 2026-09-20. ``/matching``, ``/panchang``, ``/kundli``
+and the home page were put into Hindi whole on 2026-12-26 and 27, and joined the
+set on 2026-12-30 (docs/decisions/2026-12-30-hindi-addresses-for-four-pages.md).
+The dated pages under ``/panchang/`` did NOT: they are Hindi too, but publishing
+them would open a second calendar of about 73,000 addresses to crawlers.
+
 ─── The rule for adding a page ───────────────────────────────────────────
 
 A page is Hindi-published iff, when rendered with ``lang="hi"`` and no
@@ -95,8 +101,8 @@ HINDI_PUBLISHED: frozenset[str]
 
 @lru_cache(maxsize=1)
 def _published() -> frozenset[str]:
-    """The 14 English paths that are genuinely Hindi (13 checked 2026-09-20, the
-    hub added 2026-12-16).
+    """The 18 English paths that are genuinely Hindi (13 checked 2026-09-20, the
+    2027 page added 2026-12-16, four pages 2026-12-30).
 
     Built from ``llm.RASHI_CANONICAL_SLUGS`` rather than retyped, so the set
     cannot drift from the routes when a slug changes. The import is local and
@@ -131,6 +137,12 @@ def _published() -> frozenset[str]:
         # /learn/rashifal-2027/ to the Rashifal section on 2026-12-26; the old
         # addresses redirect (routes/learn.py, routes/hindi.py).
         + ["/rashifal/2027"]
+        # Home, Kundli, Matching and today's Panchang. Rules 1-4 checked 2026-12-30:
+        # no English word is left in <main> outside a short list of names
+        # (tests/test_hindi_four_pages.py reads each at its /hi address, title,
+        # description, h1 and structured data included). No native reader has
+        # checked the Hindi. TODAY's panchang only: see the module docstring.
+        + ["/", "/kundli", "/matching", "/panchang"]
     )
 
 
@@ -217,6 +229,15 @@ def hindi_url(path: str) -> str | None:
     return _HI_PREFIX if english == "/" else _HI_PREFIX + english
 
 
+def url_in(lang: str, path: str) -> str:
+    """The address of ``path`` for a page's own links: the Hindi one for a Hindi reader where it exists.
+
+    For links only. What a page says it IS (canonical, structured data, its own form's action) follows
+    the address it was served at: ``routes.deps._lang_prefix``.
+    """
+    return (hindi_url(path) if lang == "hi" else None) or path
+
+
 def hreflang_alternates(path: str, base_url: str | None = None) -> list[tuple[str, str]]:
     """The three hreflang pairs for a page — or ``[]`` if it has no Hindi twin.
 
@@ -228,7 +249,7 @@ def hreflang_alternates(path: str, base_url: str | None = None) -> list[tuple[st
     An unpublished path returns ``[]`` — deliberately NOT a lone en-IN +
     x-default pair. An ``hi-IN`` annotation pointing at a page that does not
     exist (or that does not point back) makes Google discard hreflang
-    annotations SITE-WIDE, which would poison the 14 URLs we actually care
+    annotations SITE-WIDE, which would poison the 18 URLs we actually care
     about in order to decorate ~198 we do not. Emitting nothing on those
     pages is not a degradation; it is the correct answer.
 
@@ -257,7 +278,8 @@ def hreflang_alternates(path: str, base_url: str | None = None) -> list[tuple[st
         base_url = _site_url()
     base = base_url.rstrip("/")
     en = f"{base}{english}"
-    hi = f"{base}{_HI_PREFIX}{english}"
+    # hindi_url, not prefix + path: the Hindi home page is /hi, never /hi/ (which redirects).
+    hi = f"{base}{hindi_url(english)}"
     return [
         (_EN_TAG, en),
         (_HI_TAG, hi),

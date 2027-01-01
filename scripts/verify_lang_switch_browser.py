@@ -81,14 +81,14 @@ DEFAULT_BASE = "http://127.0.0.1:8000"
 # no nav and therefore no picker. The first version of this gate listed one
 # and hung for 30s on a locator that could never appear. The hub exercises the
 # same template include and the same /lang round-trip.
-PUBLISHED = ["/rashifal"]
+# /panchang and /matching gained Hindi addresses on 2026-12-30.
+PUBLISHED = ["/rashifal", "/panchang", "/matching"]
 # And pages without a twin, where the switch only sets a preference.
 UNPUBLISHED = [
-    "/panchang",
-    "/matching",
+    "/muhurat",
     # A TRAILING-SLASH url, deliberately. Without one the gate passed with the
     # picker's `next` reverted to the normalising english_url() — /rashifal,
-    # /panchang and /matching are all identity under it, so the extra redirect
+    # /panchang and /matching (listed here then) are all identity under it, so the extra redirect
     # hop on the 77 /learn/ URLs was invisible here. That was the fourth way
     # this gate has been wrong (QA round 5, N1).
     "/learn/",

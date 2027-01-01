@@ -15,7 +15,7 @@ Two things here are easy to break and invisible when broken:
   * hreflang reciprocity. Google validates annotations by comparing the two
     pages' sets, and discards hreflang SITE-WIDE when they disagree — so a
     one-sided annotation does not degrade one page, it silently disables the
-    feature for all 14.
+    feature for all 18.
 
 Neither is visible to a status-code check, which is why they are asserted
 here rather than left to the gate.
@@ -84,9 +84,9 @@ def test_hreflang_is_reciprocal_and_identical(hindi_client):
 
 def test_unpublished_pages_emit_no_hreflang(hindi_client):
     """A hi-IN pointing at a page with no Hindi content poisons the feature
-    for the 14 URLs that do have it. Emitting nothing is the correct answer,
-    not a degradation."""
-    for path in ("/matching", "/panchang", "/learn/"):
+    for the 18 URLs that do have it. Emitting nothing is the correct answer,
+    not a degradation. Today's panchang is published and a dated one is not (2026-12-30)."""
+    for path in ("/muhurat", "/numerology", "/panchang/2027-01-15", "/learn/"):
         assert _alternates(hindi_client.get(path).text) == [], (
             f"{path} has no Hindi twin but claims an alternate"
         )
@@ -139,8 +139,8 @@ def test_hindi_learn_hub_hreflang_is_reciprocal_and_the_hrefs_carry_the_slash(hi
 # --- the catch-all ---------------------------------------------------------
 
 @pytest.mark.parametrize("path,target", [
-    ("/hi/matching", "/matching"),
-    ("/hi/panchang", "/panchang"),
+    ("/hi/muhurat", "/muhurat"),
+    ("/hi/panchang/2027-01-15", "/panchang/2027-01-15"),
 ])
 def test_unpublished_hi_path_redirects_to_english(hindi_client, path, target):
     """Not a 404: the page demonstrably exists, so a 404 is a soft-404 risk
@@ -193,7 +193,12 @@ def test_unknown_rashi_fails_the_same_in_both_languages(hindi_client):
     ("/hi/rashifal/2027/", 1, "/hi/rashifal/2027"),
     ("/rashifal/2027?lang=hi", 1, "/hi/rashifal/2027"),
     ("/hi/learn/", 1, "/learn/"),
-    ("/hi/matching", 1, "/matching"),
+    ("/hi/muhurat", 1, "/muhurat"),
+    ("/hi/", 1, "/hi"),
+    ("/hi/matching/", 1, "/hi/matching"),
+    ("/?lang=hi", 1, "/hi"),
+    ("/kundli?lang=hi", 1, "/hi/kundli"),
+    ("/panchang?lang=hi&city=Pune", 1, "/hi/panchang?city=Pune"),
 ])
 def test_hi_redirects_take_exactly_one_hop(hindi_client, start, hops, final):
     """Termination was not enough.
@@ -241,7 +246,7 @@ def test_the_hindi_learn_hub_route_serves_its_own_template_in_hindi(hindi_client
 def test_hi_redirect_chains_terminate(hindi_client):
     """A catch-all that redirects to a path it also matches is a loop, and a
     loop here takes out every Hindi URL at once."""
-    for start in ("/hi", "/hi/", "/hi/rashifal/", "/hi/matching"):
+    for start in ("/hi", "/hi/", "/hi/rashifal/", "/hi/matching", "/hi/muhurat"):
         path, hops = start, 0
         while hops < 5:
             r = hindi_client.get(path)
@@ -348,7 +353,8 @@ def _switch(client, page, to):
 
 @pytest.mark.parametrize("start_lang", [None, "en", "hi"])
 @pytest.mark.parametrize("page", ["/rashifal", "/hi/rashifal", "/rashifal/aries",
-                                  "/rashifal/2027", "/hi/rashifal/2027"])
+                                  "/rashifal/2027", "/hi/rashifal/2027", "/kundli", "/hi/kundli",
+                                  "/matching", "/hi/matching", "/panchang", "/hi/panchang"])
 def test_language_switch_works_from_every_starting_state(hindi_client, start_lang, page):
     """FAIL 3, and the regression that replaced it.
 
@@ -759,7 +765,7 @@ def test_lang_param_redirects_to_the_hindi_url(hindi_client, path, target):
     assert r.status_code == 301, f"{path} still renders Hindi at an English canonical"
     assert r.headers["location"] == target
 
-@pytest.mark.parametrize("path", ["/matching?lang=hi", "/panchang?lang=hi", "/learn/?lang=hi"])
+@pytest.mark.parametrize("path", ["/muhurat?lang=hi", "/panchang/2027-01-15?lang=hi", "/learn/?lang=hi"])
 def test_lang_param_still_works_where_there_is_no_hindi_url(hindi_client, path):
     """Unpublished pages have no /hi twin to redirect to, so ?lang=hi must
     keep doing exactly what it does today. Redirecting them to English would
@@ -800,7 +806,7 @@ def test_post_lang_hi_from_the_learn_hub_lands_on_the_slashed_twin(hindi_client)
 def test_language_switch_falls_back_to_a_preference_without_a_twin(hindi_client):
     """A page with no Hindi URL has nothing to link to, so the cookie form
     stays — but its `next` must not be a /hi path, or it strands the reader."""
-    html = hindi_client.get("/matching").text
+    html = hindi_client.get("/muhurat").text
     assert 'action="/lang"' in html, "the preference form vanished from a page with no twin"
     nxt = re.search(r'name="next" value="([^"]*)"', html).group(1)
     assert not nxt.startswith("/hi"), f"preference form posts a forced-Hindi path: {nxt}"
