@@ -84,7 +84,9 @@ MUTATIONS = [
      "test_a_dispatched_run_evaluates_a_changed_prompt"),
     ("prompt-eval: a dispatch whose last commit is docs-only reads code=false and skips the eval",
      ".github/workflows/pr-gates.yml",
-     "          if git diff --quiet origin/main...HEAD -- src/astro_ai/prompts/; then\n            :\n",
+     # Re-anchored 2026-12-23: the scope step now diffs PROMPT_SOURCES as a path
+     # array, so the literal `src/astro_ai/prompts/` no longer appears here.
+     "          if git diff --quiet origin/main...HEAD -- \"${prompt_paths[@]}\"; then\n            :\n",
      "          if true; then\n            :\n",
      "test_a_dispatched_run_evaluates_a_changed_prompt"),
 ]

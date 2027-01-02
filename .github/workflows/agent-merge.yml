@@ -232,10 +232,22 @@ jobs:
       #
       #   prompts/    the system prompts. routes/deps.py PROMPTS_DIR loads them and
       #               they become the system prompt for every request.
-      #   knowledge/  NOT read at runtime (measured 2026-10-15: no Python opens
-      #               one). It is what agents treat as the authority, so a
-      #               poisoned rule gets transcribed into code as a *sourced*
-      #               change by the next agent to touch that area.
+      #   knowledge/  It is what agents treat as the authority, so a poisoned
+      #               rule gets transcribed into code as a *sourced* change by
+      #               the next agent to touch that area. That is the reason,
+      #               and it has not changed.
+      #               The reason originally recorded alongside it HAS: this said
+      #               "NOT read at runtime (measured 2026-10-15: no Python opens
+      #               one)" until 2026-12-23. False since #399, which has
+      #               `knowledge_lookup.py` reading `remedies.md` on the natal
+      #               path; `chart.py` and `llm.py` both import it, and #2108
+      #               adds a second read, of `vedic_reference.md`, on every
+      #               rashifal call. A poisoned rule now also reaches the model
+      #               DIRECTLY, without an agent transcribing it -- which makes
+      #               the entry more load-bearing than when it was written, not
+      #               less. Corrected rather than deleted: a stale measurement
+      #               in a boundary's justification is how a boundary gets
+      #               argued away.
       #   workflows/  the gates themselves, and this file with them.
       #   events.py   what is recorded about a user.
       #   notify.py / email_sender.py   what leaves to Telegram / Brevo.

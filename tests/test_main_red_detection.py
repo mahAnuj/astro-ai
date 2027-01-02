@@ -72,7 +72,13 @@ def _scope_script() -> str:
 def _run_scope(tmp_path, event: str, ref: str) -> str:
     out = tmp_path / "out"
     out.write_text("")
+    # PROMPT_SOURCES comes from the workflow-level `env:`, which GitHub always
+    # supplies. Taken from the YAML rather than restated, so this test cannot
+    # drift from the list the step really reads (added 2026-12-23).
+    import yaml as _yaml
+    _wf = _yaml.safe_load((WF / "pr-gates.yml").read_text())
     env = {**os.environ, "EVENT_NAME": event, "GITHUB_REF": ref,
+           "PROMPT_SOURCES": (_wf.get("env") or {}).get("PROMPT_SOURCES", ""),
            "GITHUB_OUTPUT": str(out), "GITHUB_STEP_SUMMARY": str(tmp_path / "sum")}
     # An empty git repo with one docs-only commit: a diff-scoped run reads it
     # as code=false, which is exactly what a sweep of `main` must not do.
