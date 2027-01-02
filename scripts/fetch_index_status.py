@@ -18,7 +18,7 @@ that render it, and flags:
   canonical_mismatch  googleCanonical differs from userCanonical
 
 and precomputes `request_indexing`, the top 10 worth asking Google to recrawl.
-A not-indexed /learn page whose slug names NEXT year (#1571) is listed first, at most
+A not-indexed /learn page (or year hub) whose slug names THIS or NEXT year (#1571, #2472) is listed first, at most
 five of the ten: it has no impressions yet, so impressions alone would never surface it.
 Rows rank by the larger of this window's and the previous window's impressions (#1692), and a
 not-indexed page that HAD impressions and now has none is lifted behind them, at most four, with
@@ -393,9 +393,11 @@ def _lost(r: dict) -> bool:
 
 
 def rank_requests(rows: list[dict], limit: int = 10, today=None) -> list[dict]:
-    # The next-year successor of a year-bound article (#1571) has no impressions
-    # to rank by, so it sank below the stale pages and was never asked for.
-    year = (today or datetime.now(timezone.utc).date()).year + 1
+    # A year-bound page of this year or the next (#1571, #2472) has no impressions to rank by, so it
+    # sank below the stale pages and was never asked for. Next year alone (#1571) lost /rashifal/2027
+    # on 2027-01-01, the day it became the current year; so both count, and a 2026-2027 slug is one match.
+    this_year = (today or datetime.now(timezone.utc).date()).year
+    years = (this_year, this_year + 1)
     picked = []
     for r in rows:
         if not _is_inspected(r) or r.get("blocked") or r.get("canonical_mismatch") is True:
@@ -406,8 +408,9 @@ def rank_requests(rows: list[dict], limit: int = 10, today=None) -> list[dict]:
             reasons.append("changed after Google's last crawl")
         if r.get("not_indexed") is True:
             reasons.append(f"not indexed: {r.get('coverageState') or r.get('verdict')}")
-            if _names_year(r["url"], year):
-                reasons.append(f"names {year}: ask before it has impressions")
+            named = [y for y in years if _names_year(r["url"], y)]
+            if named:
+                reasons.append(f"names {' and '.join(map(str, named))}: ask before it has impressions")
                 ask_first = True
             if _lost(r):
                 reasons.append(f"lost its impressions: {r['impressions_prev']} in the previous window, 0 now")

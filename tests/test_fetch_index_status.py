@@ -367,7 +367,7 @@ def test_request_indexing_asks_for_a_not_indexed_next_year_learn_page_before_sta
     g27 = f"{BASE}/learn/gochar-2027-planetary-transits/"
     rows += [_row(g27, 0, not_indexed=True),
              _row(f"{BASE}/hi/learn/vivah-muhurat-2027/", 0, not_indexed=True),   # /hi/ form counts
-             _row(f"{BASE}/learn/gochar-2026-planetary-transits/", 0, not_indexed=True),  # this year
+             _row(f"{BASE}/learn/gochar-2025-planetary-transits/", 0, not_indexed=True),  # last year (#2472: this year now counts)
              _row(f"{BASE}/panchang/2027-01-05", 0, not_indexed=True),            # a date page, not a successor
              _row(f"{BASE}/learn/pad-12027-x/", 0, not_indexed=True),             # digit boundary
              _row(f"{BASE}/learn/griha-2027-blocked/", 0, not_indexed=True, blocked=True),
@@ -380,17 +380,41 @@ def test_request_indexing_asks_for_a_not_indexed_next_year_learn_page_before_sta
     assert all("names 2027: ask before it has impressions" in g["reasons"] and g["reasons"][0].startswith("not indexed") for g in got[:2])
     # exactly the two successors carry the reason: a decoy ranked third or lower would hide behind urls[:2]
     assert {g["url"] for g in got if any(r.startswith("names 2027") for r in g["reasons"])} == set(urls[:2])
-    for decoy in ("gochar-2026", "panchang/2027", "pad-12027", "2027-blocked", "2027-unreached", "stale-2027-only"):
+    for decoy in ("gochar-2025", "panchang/2027", "pad-12027", "2027-blocked", "2027-unreached", "stale-2027-only"):
         assert not any(decoy in u for u in urls[:2])
     assert not any(("2027-blocked" in u or "2027-unreached" in u) for u in urls)
     # the cap: five ask-first rows leave five slots for stale pages
     many = [_row(f"{BASE}/learn/next-2027-{i}/", 0, not_indexed=True) for i in range(8)]
     got = fis.rank_requests(rows[:12] + many, today=today)
     assert sum("2027" in g["url"] for g in got) == 5 and len(got) == 10
-    # the year follows the date: in 2027 the 2027 page is an ordinary 0-impression row, below the cap line
-    assert g27 not in [g["url"] for g in fis.rank_requests(rows, today=date(2027, 3, 1))]
+    # #2472: the year follows the date, and the current year still counts: in 2027 the 2027 page stays ask-first
+    assert g27 in [g["url"] for g in fis.rank_requests(rows, today=date(2027, 3, 1))]
     # a shallow capture (stale unknown) still lists it
     assert fis.rank_requests([_row(g27, 0, not_indexed=True, stale=None)], today=today)[0]["url"] == g27
+
+
+def test_request_indexing_keeps_asking_for_the_current_year_and_the_next_on_new_year_day():
+    # #2472: on 2027-01-02 /rashifal/2027 named the CURRENT year and lost the ask-first lift
+    today = date(2027, 1, 2)
+    stale = [_row(f"{BASE}/learn/s{i}/", 50 + i, stale=True) for i in range(15)]
+    hub = _row(f"{BASE}/rashifal/2027", 0, not_indexed=True)
+    nxt = _row(f"{BASE}/learn/gochar-2028/", 0, not_indexed=True)
+    dual = _row(f"{BASE}/learn/griha-pravesh-muhurat-2026-2027/", 0, not_indexed=True)
+    got = fis.rank_requests(stale + [hub, nxt, dual], today=today)
+    urls = [g["url"] for g in got]
+    assert hub["url"] in urls and nxt["url"] in urls and dual["url"] in urls
+    assert urls[:3] == [hub["url"], nxt["url"], dual["url"]]   # hub first, then by URL
+    by = {g["url"]: g["reasons"] for g in got}
+    assert by[dual["url"]] == ["not indexed: Crawled - currently not indexed",
+                               "names 2027: ask before it has impressions"]
+    assert by[hub["url"]][1] == "names 2027: ask before it has impressions"
+    assert by[nxt["url"]][1] == "names 2028: ask before it has impressions"
+    # a page two years out is not asked for first
+    far = _row(f"{BASE}/learn/gochar-2029/", 0, not_indexed=True)
+    assert far["url"] not in [g["url"] for g in fis.rank_requests(stale + [far], today=today)]
+    # a slug naming both years gets one reason line, not two
+    both = fis.rank_requests([_row(f"{BASE}/learn/x-2027-2028/", 0, not_indexed=True)], today=today)
+    assert sum(r.startswith("names") for r in both[0]["reasons"]) == 1 and "2027 and 2028" in both[0]["reasons"][1]
 
 
 def test_request_indexing_lists_the_year_hubs_beside_19_learn_pages():
@@ -420,9 +444,9 @@ def test_request_indexing_lists_the_year_hubs_beside_19_learn_pages():
     others = [_row(f"{BASE}/rashifal/2027", 0, not_indexed=False),
               _row(f"{BASE}/hi/rashifal/2027", 0, not_indexed=True, blocked=True)]
     assert fis.rank_requests(others, today=today) == []
-    # the year follows the date: in 2027 the hub is an ordinary 0-demand row, below the stale pages
+    # #2472: in 2027 the hub names the current year and is still asked for first
     in_2027 = fis.rank_requests(stale + hub_rows, today=date(2027, 3, 1))
-    assert not any(hub in [g["url"] for g in in_2027] for hub in hubs)
+    assert hubs <= {g["url"] for g in in_2027}
     # demand still wins: 200 impressions on an ask-first /learn row beats a 0-demand hub
     busy = _row(f"{BASE}/learn/zzz-2027/", 200, not_indexed=True)
     top = [g["url"] for g in fis.rank_requests([busy] + hub_rows, today=today)]
