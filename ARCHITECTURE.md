@@ -198,6 +198,7 @@ src/astro_ai/
   knowledge/*.md     classical source material — the authority for astrological claims
   prompts/*.txt      11 LLM prompt templates
   reading_guard.py   takes out of a finished reading what the chart or our sources do not support
+  ask_guard.py       /ask only: drops planet names, exact dates and definite period promises; logs a question/answer script mismatch
   dasha_remedies.py  the dasha reading's remedies, one row for each planet from knowledge/remedies.md
   dasha_facts.py     every chart fact on the dasha reading, written from the computed chart in both languages, and the rule that takes out a
                      sentence of the model's that states one (docs/decisions/2027-01-01-site-writes-dasha-facts.md)

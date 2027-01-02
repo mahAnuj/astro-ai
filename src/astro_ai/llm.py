@@ -63,7 +63,7 @@ from astro_ai.chart import (
     format_dashamsa_for_prompt,
     planet_dignities,
 )
-from . import knowledge_lookup, reading_guard
+from . import ask_guard, knowledge_lookup, reading_guard
 from .dasha_remedies import remedy_rules
 from .learn_registry import ARTICLES
 
@@ -786,6 +786,10 @@ def _guard_ask_answer(answer: str, question: str, flags: VedicFlags | None) -> s
     if flags is not None and not flags.sade_sati and not asked:
         guarded = reading_guard.without_sade_sati(guarded, "ask")
     guarded = reading_guard.without_mantra_words(guarded, "ask")
+    guarded = ask_guard.without_planet_names(guarded, question)
+    guarded = ask_guard.without_exact_dates(guarded)
+    guarded = ask_guard.without_dasha_effect_claims(guarded)
+    ask_guard.warn_if_language_differs(question, guarded)
     return guarded if len(guarded) >= 100 else answer
 
 
