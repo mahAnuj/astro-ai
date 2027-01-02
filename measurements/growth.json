@@ -1,25 +1,25 @@
 {
- "generated_at": "2027-01-01T21:59:26Z",
+ "generated_at": "2027-01-02T00:51:29Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2027-01-02",
  "today": {
   "growth": 1,
-  "other": 2,
+  "other": 4,
   "exempt": 0,
-  "share": 0.333
+  "share": 0.2
  },
  "this_week": {
   "growth": 21,
-  "other": 19,
+  "other": 21,
   "exempt": 2,
-  "share": 0.525
+  "share": 0.5
  },
  "this_month": {
   "growth": 14,
-  "other": 4,
+  "other": 6,
   "exempt": 0,
-  "share": 0.778
+  "share": 0.7
  },
  "must_pick_growth": true,
  "days": [
@@ -117,23 +117,47 @@
   {
    "date": "2027-01-02",
    "growth": 1,
-   "other": 2,
+   "other": 4,
    "exempt": 0,
-   "share": 0.333
+   "share": 0.2
   }
  ],
  "cycles": [
+  {
+   "run": 53223092317,
+   "started": "2027-01-02T00:29:27Z",
+   "issue": 2466,
+   "title": "ask: four audit classes have no owner \u2014 period outcomes, planet names, exact dates, answer language (re-filed from #2308 #2309 #2310 #2312)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2470,
+   "agents": {
+    "architect": 1,
+    "astro-auditor": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 53206127515,
+   "started": "2027-01-01T22:00:50Z",
+   "issue": 2392,
+   "title": "QA follow-up: minor items from PR #2389",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2403,
+   "agents": {}
+  },
   {
    "run": 53202527857,
    "started": "2027-01-01T21:30:05Z",
    "issue": 2431,
    "title": "seo: pushya-nakshatra answers the star to readers asking about 'Pushya masam' (house warming, marriage); 24 visible impressions at position 7.7-9.4, 0 clicks, 2026-11-30 to 12-27",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2449,
-   "agents": {
-    "project-manager": 1
-   }
+   "agents": null
   },
   {
    "run": 53185969058,
@@ -143,7 +167,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 2463,
-   "agents": {}
+   "agents": null
   },
   {
    "run": 53182709814,
@@ -203,7 +227,7 @@
    "issue": 2431,
    "title": "seo: pushya-nakshatra answers the star to readers asking about 'Pushya masam' (house warming, marriage); 24 visible impressions at position 7.7-9.4, 0 clicks, 2026-11-30 to 12-27",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2449,
    "agents": null
   },
@@ -238,7 +262,7 @@
    "issue": 2431,
    "title": "seo: pushya-nakshatra answers the star to readers asking about 'Pushya masam' (house warming, marriage); 24 visible impressions at position 7.7-9.4, 0 clicks, 2026-11-30 to 12-27",
    "class": "growth",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2449,
    "agents": null
   },
@@ -531,26 +555,6 @@
    "outcome": "shipped",
    "pr": 2332,
    "agents": null
-  },
-  {
-   "run": 52211466232,
-   "started": "2026-12-28T02:42:36Z",
-   "issue": 2307,
-   "title": "seo: /rashifal/2027 and /hi/rashifal/2027 are unknown to Google and missing from request_indexing (names_year only matches /learn)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2314,
-   "agents": null
-  },
-  {
-   "run": 52183342898,
-   "started": "2026-12-27T22:46:26Z",
-   "issue": 2048,
-   "title": "seo: /learn pages for the 19 remaining 2027 festival dates (bounded successor to #1749)",
-   "class": "growth",
-   "outcome": "shipped",
-   "pr": 2305,
-   "agents": null
   }
  ],
  "goals": {
@@ -827,9 +831,9 @@
   "email_signups_28d": 1,
   "returning_share_28d": 11.5,
   "objective_top5": 0,
-  "growth_share_today": 0.333,
-  "growth_share_week": 0.525,
-  "growth_share_month": 0.778
+  "growth_share_today": 0.2,
+  "growth_share_week": 0.5,
+  "growth_share_month": 0.7
  },
  "supply": {
   "ready": [],
@@ -840,8 +844,8 @@
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2027-01-02",
-   "progress": 0.555,
-   "detail": "1 of 3 cycles on growth, target 60%",
+   "progress": 0.333,
+   "detail": "1 of 5 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
@@ -858,7 +862,7 @@
      "baseline": 0.412,
      "target": 0.5,
      "issues": [],
-     "current": 0.525,
+     "current": 0.5,
      "progress": 1.0,
      "basis": "growth_share_week"
     },
@@ -989,8 +993,7 @@
   1834,
   1922,
   1979,
-  2074,
-  2431
+  2074
  ],
  "path": [
   {
