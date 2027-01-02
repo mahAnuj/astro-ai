@@ -25,8 +25,10 @@ window and would hit the 1000-row limit the main report already reports
 truncation against -- and the page wants one number per day, not per day per
 page.
 
---daily ALSO ASKS TWO OPTIONAL THINGS, EACH ITS OWN REQUEST (#1277, #1070)
-------------------------------------------------------------------------
+--daily ALSO ASKS THREE OPTIONAL THINGS, EACH ITS OWN REQUEST (#1277, #1070, #2473)
+-----------------------------------------------------------------------------------
+A third, `kundli_generated` per day (`eventCount` filtered to that event name), is the GA4
+side of the kundli ratio; null on a no-traffic day or when its request fails.
 `returning_users` per day (`activeUsers` x `newVsReturning`, the `returning` value; NOT
 `activeUsers - newUsers`, a different quantity) and `admin_sessions` per day (sessions
 landing on /admin, which #735 stopped tagging on 2026-11-12, so a later nonzero day is
@@ -337,7 +339,8 @@ def _returning_rows(url: str, bearer: str, start: str, end: str) -> tuple[dict, 
 
 
 def daily(args, start: str, end: str, bearer: str) -> int:
-    """One row per day: active users, sessions, new users, returning users, admin landings.
+    """One row per day: active users, sessions, new users, returning users, admin landings,
+    kundli_generated events (#2473; null on a no-traffic day or a failed request).
 
     `activeUsers` is the headline, not `sessions`: a single visitor reloading a
     kundli produces several sessions and one user, and the question this page
@@ -388,9 +391,26 @@ def daily(args, start: str, end: str, bearer: str) -> int:
     except ApiError as e:
         admin_status = f"unavailable (HTTP {e.status})"
 
+    # GA4 side of the kundli ratio (#2473): kundli_generated events per day.
+    kundli, kundli_status = {}, "ok"
+    try:
+        kdata = post(API.format(pid=args.property), {
+            "dateRanges": [{"startDate": start, "endDate": end}],
+            "dimensions": [{"name": "date"}],
+            "metrics": [{"name": "eventCount"}],
+            "dimensionFilter": {"filter": {
+                "fieldName": "eventName",
+                "stringFilter": {"matchType": "EXACT", "value": "kundli_generated"}}},
+            "limit": 400,
+        }, bearer)
+        for r in kdata.get("rows", []):
+            kundli[_iso(r["dimensionValues"][0]["value"])] = int(r["metricValues"][0]["value"])
+    except ApiError as e:
+        kundli_status = f"unavailable (HTTP {e.status})"
+
     # A day with no `returning` row is 0 only when the request succeeded; on failure it is
     # unknown, and 0 would read as "nobody came back".
-    ok_ret, ok_admin = ret_status == "ok", admin_status == "ok"
+    ok_ret, ok_admin, ok_k = ret_status == "ok", admin_status == "ok", kundli_status == "ok"
     rows, d = [], datetime.strptime(start, "%Y-%m-%d").date()
     last = datetime.strptime(end, "%Y-%m-%d").date()
     while d <= last:
@@ -399,6 +419,8 @@ def daily(args, start: str, end: str, bearer: str) -> int:
                                  "sessions": 0, "new_users": 0, "no_data": True}))
         row["returning_users"] = returning.get(iso, 0) if ok_ret else None
         row["admin_sessions"] = admin.get(iso, 0) if ok_admin else None
+        # A no-traffic day is unknown, not "no kundlis": GA4 collected nothing to count.
+        row["kundli_generated"] = None if (not ok_k or row.get("no_data")) else kundli.get(iso, 0)
         rows.append(row)
         d += timedelta(days=1)
 
@@ -426,6 +448,10 @@ def daily(args, start: str, end: str, bearer: str) -> int:
         "admin_note": "admin_sessions counts sessions landing on /admin*. #735 stopped "
                       "analytics on /admin/* on 2026-11-12, so a nonzero day from then "
                       "on is internal traffic leaking into the property.",
+        "kundli_status": kundli_status,
+        "kundli_note": "GA4 side of the kundli ratio: kundli_generated events per day, "
+                       "counting re-renders too. null = no traffic that day or the "
+                       "request was unavailable.",
         "rows": rows,
     }, indent=2))
     return 0

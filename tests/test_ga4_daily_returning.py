@@ -38,19 +38,22 @@ RET = {"rows": [_row("2026-11-10", "returning", 4), _row("2026-11-10", "new", 6)
                 _row("2026-11-11", "returning", 5),
                 _row("2026-11-13", "(not set)", 99), _row("2026-11-13", "returning", 5)]}
 ADMIN = {"rows": [_row("2026-11-10", 2), _row("2026-11-11", 1)]}
+KUNDLI = {"rows": []}
 
 
 class Fake:
     """Routes by the request's dimensions and filter; an answer that is an ApiError (a SystemExit, not an Exception) is raised."""
 
-    def __init__(self, base=BASE, ret=RET, admin=ADMIN):
-        self.base, self.ret, self.admin, self.bodies = base, ret, admin, []
+    def __init__(self, base=BASE, ret=RET, admin=ADMIN, kundli=KUNDLI):
+        self.base, self.ret, self.admin, self.kundli, self.bodies = base, ret, admin, kundli, []
 
     def __call__(self, url, body, bearer):
         self.bodies.append(body)
         names = [d["name"] for d in body["dimensions"]]
+        flt = body.get("dimensionFilter", {}).get("filter", {})
         ans = (self.ret if "newVsReturning" in names
-               else self.admin if "dimensionFilter" in body else self.base)
+               else self.kundli if flt.get("fieldName") == "eventName"
+               else self.admin if flt else self.base)
         if isinstance(ans, BaseException):
             raise ans
         return ans
@@ -137,17 +140,49 @@ def test_no_data_days_carry_both_new_keys(monkeypatch, capsys):
 def test_request_bodies_use_newvsreturning_and_the_admin_regex_filter(monkeypatch, capsys):
     fake = Fake()
     run(monkeypatch, capsys, fake)
-    assert len(fake.bodies) == 3
+    assert len(fake.bodies) == 4
     ret = next(b for b in fake.bodies if "newVsReturning" in [d["name"] for d in b["dimensions"]])
     assert [d["name"] for d in ret["dimensions"]] == ["date", "newVsReturning"]
     assert [m["name"] for m in ret["metrics"]] == ["activeUsers"]
     assert ret["limit"] == 1200
     assert ret["dateRanges"] == fake.bodies[0]["dateRanges"]
-    adm = next(b for b in fake.bodies if "dimensionFilter" in b)
+    adm = next(b for b in fake.bodies
+               if b.get("dimensionFilter", {}).get("filter", {}).get("fieldName")
+               == "landingPagePlusQueryString")
     f = adm["dimensionFilter"]["filter"]
     assert f["fieldName"] == "landingPagePlusQueryString"
     assert f["stringFilter"] == {"matchType": "FULL_REGEXP", "value": "/admin([/?].*)?"}
     assert [m["name"] for m in adm["metrics"]] == ["sessions"]
+
+
+def test_kundli_generated_is_per_day_zero_on_a_traffic_day_and_null_on_a_no_traffic_day(
+        monkeypatch, capsys):
+    kundli = {"rows": [_row("2026-11-10", 3), _row("2026-11-13", 2)]}
+    out = run(monkeypatch, capsys, Fake(kundli=kundli))
+    assert _by(out, "kundli_generated") == {
+        "2026-11-10": 3, "2026-11-11": 0, "2026-11-12": None, "2026-11-13": 2,
+        "2026-11-14": None}
+    assert out["kundli_status"] == "ok"
+    assert "re-renders" in out["kundli_note"]
+
+
+def test_a_failing_kundli_request_is_null_and_leaves_the_other_fields(monkeypatch, capsys):
+    out = run(monkeypatch, capsys, Fake(kundli=ga.ApiError("x", 500)))
+    assert all(v is None for v in _by(out, "kundli_generated").values())
+    assert out["kundli_status"] == "unavailable (HTTP 500)"
+    assert _by(out, "returning_users")["2026-11-10"] == 4
+    assert _by(out, "admin_sessions")["2026-11-10"] == 2
+
+
+def test_kundli_request_body_filters_on_the_exact_event_name(monkeypatch, capsys):
+    fake = Fake()
+    run(monkeypatch, capsys, fake)
+    k = next(b for b in fake.bodies
+             if b.get("dimensionFilter", {}).get("filter", {}).get("fieldName") == "eventName")
+    assert k["dimensionFilter"]["filter"]["stringFilter"] == {
+        "matchType": "EXACT", "value": "kundli_generated"}
+    assert [m["name"] for m in k["metrics"]] == ["eventCount"]
+    assert [d["name"] for d in k["dimensions"]] == ["date"]
 
 
 def test_the_analyst_definition_names_the_new_fields_in_the_lever_1_row():
