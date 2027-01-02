@@ -473,7 +473,8 @@ def test_the_organic_row_has_its_own_window_and_says_no_agent_earned_it(monkeypa
     _serve(monkeypatch)
     rows = _rows(_page().text)
     o, i = rows["organic"], rows["issues"]
-    want = f"{_iso(GSC_END - 6)} → {_iso(GSC_END)[5:]}"
+    a, b = _iso(GSC_END - 6), _iso(GSC_END)
+    want = f"{a} → {b[5:] if a[:4] == b[:4] else b}"       # ops_kpis keeps the year across New Year
     assert want in o["text"], (want, o["text"])
     assert "not attributed to any agent" in o["text"]
     bars_window = f"{_iso(-7)} → {_iso(-1)[5:]}"
@@ -486,7 +487,8 @@ def test_the_issues_row_is_labelled_utc_days_ends_before_the_partial_day_and_nam
     _serve(monkeypatch)
     i = _rows(_page().text)["issues"]
     newest = datetime.now(timezone.utc).date()
-    want = f"{(newest - timedelta(days=7)).isoformat()} → {(newest - timedelta(days=1)).isoformat()[5:]}"
+    a, b = (newest - timedelta(days=7)).isoformat(), (newest - timedelta(days=1)).isoformat()
+    want = f"{a} → {b[5:] if a[:4] == b[:4] else b}"       # ops_kpis keeps the year across New Year
     assert f"UTC days · {want}" in i["text"], i["text"]
     assert f"{sum(ISSUES_CLOSED)} closed in 7 days" in i["text"]
     assert "7 by close-on-evidence" in i["text"]       # one fix-path closure on each of the 7 days
