@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T02:35:20Z",
+ "generated_at": "2027-01-02T10:21:50Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -408,17 +408,24 @@
     "where": "/admin/ops"
    },
    {
-    "kind": "claude-quota",
-    "level": "red",
-    "title": "Claude weekly quota 20% used",
-    "detail": "Every agent shares one Claude Max subscription. 1 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
+    "kind": "loop-idle",
+    "level": "amber",
+    "title": "Build lane idle 87% of the last 7d",
+    "detail": "146.1h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    },
    {
-    "kind": "loop-idle",
+    "kind": "figures-stale",
+    "level": "red",
+    "title": "26 of 26 nightly measurement files were not saved in over 32h",
+    "detail": "Oldest 2026-12-30 02:21 UTC: ga4-anomalies.json, ga4-cohorts-prev.json, ga4-cohorts.json, ga4-daily.json, ga4-events.json, ga4-funnels.json, ga4-journeys.json, ga4-leaving.json, ga4-page-locations.json, ga4-provisional.json, ga4-trend.json, ga4.json, gsc-all.json, gsc-band.json, gsc-daily.json, gsc-discover.json, gsc-page-daily.json, gsc-query-page.json, gsc-trend-page.json, gsc-trend-query.json, index-status.json, kundli-submissions.json, latest.md, llm-usage.json, signins.json, verify-first.json. Open the last scheduled `agent-measure` run that ran its `measure` job. Only latest.md late: the analyst wrote no report (a Claude or turn limit). GA4 or Search Console files late: read \"Pull the numbers\", then \"Save the figures\". Until it is fixed, score nothing and set no goal from a file named here.",
+    "where": "measurements/figures.json"
+   },
+   {
+    "kind": "outbox-noise",
     "level": "amber",
-    "title": "Build lane idle 84% of the last 7d",
-    "detail": "141.8h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "title": "Loop comment noise rose: duplicate rate 2.8% -> 4.8%",
+    "detail": "1142 loop comments in the last 7d against 1338 the window before; busiest threads #2470 (24), #2389 (23), #2048 (22). 72 went through scripts/outbox.py. Read the busiest thread first: a repeat there is a poster with no change rule. Lever: route that poster through outbox.py (dedupe + daily cap), or lower its kind's cap in KINDS. Never raise a cap to quiet this finding.",
     "where": "/admin/ops"
    }
   ]
@@ -676,13 +683,6 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1408#issuecomment-7644529723"
   },
   {
-   "number": 1409,
-   "verdict": "MET",
-   "headline": "MET",
-   "at": "2026-12-03T04:31:39Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1409#issuecomment-7367745627"
-  },
-  {
    "number": 1411,
    "verdict": "PARTIAL",
    "headline": "PARTIAL",
@@ -772,13 +772,6 @@
    "headline": "pending \u2014 scoreable from 2027-01-01",
    "at": "2026-12-04T04:58:30Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1637#issuecomment-7401855141"
-  },
-  {
-   "number": 1641,
-   "verdict": "MET",
-   "headline": "MET",
-   "at": "2026-12-03T04:31:38Z",
-   "url": "https://github.com/mahAnuj/astro-ai/issues/1641#issuecomment-7367745338"
   },
   {
    "number": 1690,
@@ -922,7 +915,7 @@
   }
  ],
  "outcome_counts": {
-  "MET": 24,
+  "MET": 22,
   "MISS": 17,
   "INCONCLUSIVE": 3,
   "HIT": 1,
@@ -998,11 +991,10 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 12,
+  "comments": 6,
   "reasons": {
-   "already delivered": 6,
-   "other": 4,
-   "fails the evidence check": 1,
+   "already delivered": 3,
+   "other": 2,
    "needs a workflow edit": 1
   },
   "by_issue": []
