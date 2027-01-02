@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2027-01-01T22:07:50Z)
+# Lessons — last 30 days (generated 2027-01-02T02:35:20Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -25,17 +25,17 @@ deterministic, no LLM.
 
 ## Our errors
 
-- QA FAIL verdicts: 38
+- QA FAIL verdicts: 39
 - reverted commits on main: 0
 - failed verify-production runs: 7
 - ops findings now: 3
   - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
-  - [red] claude-quota: Claude weekly quota 18% used
+  - [red] claude-quota: Claude weekly quota 20% used
   - [amber] loop-idle: Build lane idle 84% of the last 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 1, INCONCLUSIVE 3, MET 23, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIAL 6, PENDING 12
+counts: HIT 1, INCONCLUSIVE 3, MET 24, MET_QUALIFIED 1, MISS 17, OTHER 4, PARTIAL 6, PENDING 12
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -60,9 +60,11 @@ counts: HIT 1, INCONCLUSIVE 3, MET 23, MET_QUALIFIED 1, MISS 16, OTHER 4, PARTIA
 - #1075: MISS — MISS
 - #1093: MISS — MISS by 1 event — and the one event is not the `/unsubscribe` path
 - #1175: OTHER — NO MEASURABLE EFFECT on the readable proxy; structural half already closed on production evidence
+- #1205: MET — MET
 - #1208: MET — MET
 - #1226: OTHER — cannot be scored as written
 - #1229: PARTIAL — PARTIAL
+- #1272: MISS — MISS on the stated bar, PARTIAL on the export
 - #1322: MISS — MISS on the stated bounce bar; cause not separable
 - #1325: MISS — MISS on all three stated bars
 - #1336: MISS — MISS

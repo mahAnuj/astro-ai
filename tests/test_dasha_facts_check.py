@@ -65,6 +65,7 @@ def test_a_sentence_the_chart_supports_stays(right):
     # Wrong, and read live. They went past the check that looked for wrong sentences.
     "Mercury, the ruler of your 2nd house, asks for honest speech.",
     "Venus, the ruler of your 1st house, is kind.",
+    "Saturn, the ruler of your career, asks for patience.",
     # Right, and the page has already said it.
     "राहु आपके चौथे भाव में मकर राशि में स्थित है, जहाँ शनि भी है।",
     "Saturn is the ruler of your 4th house and is in its own sign, Capricorn.",

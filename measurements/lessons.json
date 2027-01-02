@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T22:07:50Z",
+ "generated_at": "2027-01-02T02:35:20Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -324,6 +324,13 @@
     "themes": []
    },
    {
+    "number": 2403,
+    "at": "2027-01-01T22:44:02Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2403#issuecomment-8292762064",
+    "summary": "QA: FAIL \u2014 verified at `b4c0e7457c46fa69f2430820d1f5338e6274e93a` The code defect from the last FAIL is fixed; the PR body is not. DEFECT: the body still opens with 'closes #2392' and the branch is issue/2392-guard-edges, so close-on-evidence closes #2392 on merge while item 6 (ask.txt / _REMEDY_QUE",
+    "themes": []
+   },
+   {
     "number": 2401,
     "at": "2027-01-01T00:17:23Z",
     "url": "https://github.com/mahAnuj/astro-ai/pull/2401#issuecomment-8268849452",
@@ -403,7 +410,7 @@
    {
     "kind": "claude-quota",
     "level": "red",
-    "title": "Claude weekly quota 18% used",
+    "title": "Claude weekly quota 20% used",
     "detail": "Every agent shares one Claude Max subscription. 1 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
@@ -411,7 +418,7 @@
     "kind": "loop-idle",
     "level": "amber",
     "title": "Build lane idle 84% of the last 7d",
-    "detail": "140.6h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
+    "detail": "141.8h with no build cycle running. With a backlog open that is unused capacity: the schedule, not the work, is the limit. Check the Claude weekly quota first -- if it has headroom, more cron slots in agent-work.yml are the lever; if not, idle is the right answer.",
     "where": "/admin/ops"
    }
   ]
@@ -606,6 +613,13 @@
    "url": "https://github.com/mahAnuj/astro-ai/issues/1175#issuecomment-7974954271"
   },
   {
+   "number": 1205,
+   "verdict": "MET",
+   "headline": "MET",
+   "at": "2027-01-02T02:23:18Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1205#issuecomment-8296732451"
+  },
+  {
    "number": 1208,
    "verdict": "MET",
    "headline": "MET",
@@ -625,6 +639,13 @@
    "headline": "PARTIAL",
    "at": "2026-12-19T00:32:53Z",
    "url": "https://github.com/mahAnuj/astro-ai/issues/1229#issuecomment-7857453066"
+  },
+  {
+   "number": 1272,
+   "verdict": "MISS",
+   "headline": "MISS on the stated bar, PARTIAL on the export",
+   "at": "2027-01-02T02:23:19Z",
+   "url": "https://github.com/mahAnuj/astro-ai/issues/1272#issuecomment-8296732789"
   },
   {
    "number": 1322,
@@ -901,8 +922,8 @@
   }
  ],
  "outcome_counts": {
-  "MISS": 16,
-  "MET": 23,
+  "MET": 24,
+  "MISS": 17,
   "INCONCLUSIVE": 3,
   "HIT": 1,
   "PENDING": 12,
@@ -977,12 +998,12 @@
  ],
  "stand_downs": {
   "window_days": 7,
-  "comments": 13,
+  "comments": 12,
   "reasons": {
    "already delivered": 6,
    "other": 4,
-   "needs a workflow edit": 2,
-   "fails the evidence check": 1
+   "fails the evidence check": 1,
+   "needs a workflow edit": 1
   },
   "by_issue": []
  }

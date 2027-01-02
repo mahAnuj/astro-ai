@@ -8,7 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace as N
 
 from astro_ai.chart import RASHI_LORDS, RASHIS, DashaPeriod, DashaState
-from astro_ai.dasha_facts import HOUSE_IS_FOR, STANDS_FOR, facts_for_prompt, friendship, page_facts
+from astro_ai.dasha_facts import HOUSE_IS_FOR, STANDS_FOR, _the, facts_for_prompt, friendship, page_facts
 
 KNOWLEDGE = Path(__file__).resolve().parents[1] / "src/astro_ai/knowledge"
 GRAHAS = (KNOWLEDGE / "grahas.md").read_text(encoding="utf-8")
@@ -22,12 +22,13 @@ def test_every_friendship_is_the_one_in_the_source():
     for a, columns in rows.items():
         for names, word in zip(columns, ("a friend", "an enemy", "neutral")):
             for b in re.findall(r"[A-Z]\w+", names):
-                assert f"{a} counts {b} {word}" in friendship(a, b) and f"{a} counts {b} {word}" in friendship(b, a)
+                said = f"{_the(a)} counts {_the(b)} {word}"
+                assert said in friendship(a, b) and said in friendship(b, a)
     assert "friendly with Venus and Saturn; enemies of\nSun, Moon, Mars; neutral with others" in TABLE
     for node in ("Rahu", "Ketu"):
         for others, word in ((("Venus", "Saturn"), "friends"), (("Sun", "Moon", "Mars"), "enemies"), (("Mercury", "Jupiter"), "neutral")):
             for other in others:
-                assert f"{node} and {other} are by nature {word}" in friendship(node, other) == friendship(other, node)
+                assert f"{node} and {_the(other)} are by nature {word}" in friendship(node, other) == friendship(other, node)
     assert friendship("Saturn", "Saturn") == "" and "no friendship or enmity" in friendship("Rahu", "Ketu")
 
 
@@ -67,8 +68,9 @@ def test_the_page_says_where_each_running_planet_is_and_what_it_rules():
     assert "That is its own sign, where a planet is at home. Rahu is in that house too. Saturn rules your 4th house" in english[2]
     assert "and your 5th house (children, intellect and love). Saturn aspects your 1st house" in english[2]
     assert "your 6th house" in english[2] and "your 10th house" in english[2]
-    assert hindi[1].startswith("आपकी जन्म कुंडली में राहु मकर राशि में है, यानी आपके चौथे भाव (माता, घर, संपत्ति और वाहन) में। शनि भी उसी भाव में है।")
+    assert hindi[1].startswith("राहु मकर राशि में है, यानी आपके चौथे भाव (माता, घर, संपत्ति और वाहन) में। शनि भी उसी भाव में है।")
     assert "शनि आपके चौथे भाव (माता, घर, संपत्ति और वाहन) और पाँचवें भाव (संतान, बुद्धि और प्रेम) का स्वामी है।" in hindi[2]
+    assert "आपकी जन्म कुंडली" not in "".join(hindi), "the page label is said again in every sentence"
     assert not re.search(r"[A-Za-z]", "".join(hindi)), "an English word on the Hindi page"
 
 
