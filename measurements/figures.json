@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-30T02:21:18Z",
+  "files": {
+    "ga4-anomalies.json": "2026-12-30T02:21:18Z",
+    "ga4-cohorts-prev.json": "2026-12-30T02:21:18Z",
+    "ga4-cohorts.json": "2026-12-30T02:21:18Z",
+    "ga4-daily.json": "2026-12-30T02:21:18Z",
+    "ga4-events.json": "2026-12-30T02:21:18Z",
+    "ga4-funnels.json": "2026-12-30T02:21:18Z",
+    "ga4-journeys.json": "2026-12-30T02:21:18Z",
+    "ga4-leaving.json": "2026-12-30T02:21:18Z",
+    "ga4-page-locations.json": "2026-12-30T02:21:18Z",
+    "ga4-provisional.json": "2026-12-30T02:21:18Z",
+    "ga4-trend.json": "2026-12-30T02:21:18Z",
+    "ga4.json": "2026-12-30T02:21:18Z",
+    "gsc-all.json": "2026-12-30T02:21:18Z",
+    "gsc-band.json": "2026-12-30T02:21:18Z",
+    "gsc-daily.json": "2026-12-30T02:21:18Z",
+    "gsc-discover.json": "2026-12-30T02:21:18Z",
+    "gsc-page-daily.json": "2026-12-30T02:21:18Z",
+    "gsc-query-page.json": "2026-12-30T02:21:18Z",
+    "gsc-trend-page.json": "2026-12-30T02:21:18Z",
+    "gsc-trend-query.json": "2026-12-30T02:21:18Z",
+    "index-status.json": "2026-12-30T02:21:18Z",
+    "kundli-submissions.json": "2026-12-30T02:21:18Z",
+    "latest.md": "2026-12-30T02:21:18Z",
+    "llm-usage.json": "2026-12-30T02:21:18Z",
+    "signins.json": "2026-12-30T02:21:18Z",
+    "verify-first.json": "2026-12-30T02:21:18Z"
+  }
+}
