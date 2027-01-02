@@ -1,25 +1,25 @@
 {
- "generated_at": "2027-01-02T02:25:56Z",
+ "generated_at": "2027-01-02T10:13:29Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2027-01-02",
  "today": {
-  "growth": 1,
-  "other": 7,
+  "growth": 3,
+  "other": 8,
   "exempt": 0,
-  "share": 0.125
+  "share": 0.273
  },
  "this_week": {
-  "growth": 21,
-  "other": 24,
+  "growth": 23,
+  "other": 25,
   "exempt": 2,
-  "share": 0.467
+  "share": 0.479
  },
  "this_month": {
-  "growth": 14,
-  "other": 9,
+  "growth": 16,
+  "other": 10,
   "exempt": 0,
-  "share": 0.609
+  "share": 0.615
  },
  "must_pick_growth": true,
  "days": [
@@ -116,13 +116,53 @@
   },
   {
    "date": "2027-01-02",
-   "growth": 1,
-   "other": 7,
+   "growth": 3,
+   "other": 8,
    "exempt": 0,
-   "share": 0.125
+   "share": 0.273
   }
  ],
  "cycles": [
+  {
+   "run": 53281811272,
+   "started": "2027-01-02T10:01:05Z",
+   "issue": 2473,
+   "title": "measure: GA4 kundli_generated has no per-day series, so the GA4-to-server kundli ratio was 'not computable' in 4 reports running (12-28 to 01-02)",
+   "class": "growth",
+   "outcome": "pr open",
+   "pr": 2479,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
+  {
+   "run": 53253976613,
+   "started": "2027-01-02T05:25:38Z",
+   "issue": 2466,
+   "title": "ask: four audit classes have no owner \u2014 period outcomes, planet names, exact dates, answer language (re-filed from #2308 #2309 #2310 #2312)",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2470,
+   "agents": {}
+  },
+  {
+   "run": 53240230560,
+   "started": "2027-01-02T03:10:31Z",
+   "issue": 2472,
+   "title": "seo: request_indexing stops lifting 2027 pages on 1 Jan 2027 \u2014 the ask-first year is today.year+1 (2028), so /rashifal/2027 and 4 more drop out of the list",
+   "class": "growth",
+   "outcome": "shipped",
+   "pr": 2475,
+   "agents": {
+    "architect": 1,
+    "backend-engineer": 1,
+    "project-manager": 1,
+    "qa": 1
+   }
+  },
   {
    "run": 53228056133,
    "started": "2027-01-02T01:14:31Z",
@@ -139,9 +179,9 @@
    "issue": 2466,
    "title": "ask: four audit classes have no owner \u2014 period outcomes, planet names, exact dates, answer language (re-filed from #2308 #2309 #2310 #2312)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2470,
-   "agents": {}
+   "agents": null
   },
   {
    "run": 53225746746,
@@ -159,7 +199,7 @@
    "issue": 2466,
    "title": "ask: four audit classes have no owner \u2014 period outcomes, planet names, exact dates, answer language (re-filed from #2308 #2309 #2310 #2312)",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2470,
    "agents": null
   },
@@ -514,36 +554,6 @@
    "outcome": "shipped",
    "pr": 2341,
    "agents": null
-  },
-  {
-   "run": 52388532646,
-   "started": "2026-12-28T21:23:33Z",
-   "issue": 2294,
-   "title": "QA follow-up: kalabhairav-jayanti 'fierce form of Shiva' has no knowledge/*.md source (PR #2293)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2339,
-   "agents": null
-  },
-  {
-   "run": 52352249939,
-   "started": "2026-12-28T17:54:27Z",
-   "issue": 2335,
-   "title": "agents: give the planner a searchable list of past decisions (two-week trial, refs #1256)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2336,
-   "agents": {}
-  },
-  {
-   "run": 52347740737,
-   "started": "2026-12-28T17:28:39Z",
-   "issue": 2335,
-   "title": "agents: give the planner a searchable list of past decisions (two-week trial, refs #1256)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2336,
-   "agents": null
   }
  ],
  "goals": {
@@ -820,15 +830,12 @@
   "email_signups_28d": 1,
   "returning_share_28d": 11.5,
   "objective_top5": 0,
-  "growth_share_today": 0.125,
-  "growth_share_week": 0.467,
-  "growth_share_month": 0.609
+  "growth_share_today": 0.273,
+  "growth_share_week": 0.479,
+  "growth_share_month": 0.615
  },
  "supply": {
-  "ready": [
-   2472,
-   2473
-  ],
+  "ready": [],
   "floor": 3,
   "short": true
  },
@@ -836,14 +843,14 @@
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2027-01-02",
-   "progress": 0.208,
-   "detail": "1 of 8 cycles on growth, target 60%",
+   "progress": 0.455,
+   "detail": "3 of 11 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W53",
-   "progress": 0.605,
+   "progress": 0.639,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -854,8 +861,8 @@
      "baseline": 0.412,
      "target": 0.5,
      "issues": [],
-     "current": 0.467,
-     "progress": 0.625,
+     "current": 0.479,
+     "progress": 0.761,
      "basis": "growth_share_week"
     },
     {
@@ -986,7 +993,6 @@
   1922,
   1979,
   2074,
-  2472,
   2473
  ],
  "path": [

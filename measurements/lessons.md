@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2027-01-02T02:35:20Z)
+# Lessons — last 30 days (generated 2027-01-02T10:21:50Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -28,14 +28,15 @@ deterministic, no LLM.
 - QA FAIL verdicts: 39
 - reverted commits on main: 0
 - failed verify-production runs: 7
-- ops findings now: 3
+- ops findings now: 4
   - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
-  - [red] claude-quota: Claude weekly quota 20% used
-  - [amber] loop-idle: Build lane idle 84% of the last 7d
+  - [amber] loop-idle: Build lane idle 87% of the last 7d
+  - [red] figures-stale: 26 of 26 nightly measurement files were not saved in over 32h
+  - [amber] outbox-noise: Loop comment noise rose: duplicate rate 2.8% -> 4.8%
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
-counts: HIT 1, INCONCLUSIVE 3, MET 24, MET_QUALIFIED 1, MISS 17, OTHER 4, PARTIAL 6, PENDING 12
+counts: HIT 1, INCONCLUSIVE 3, MET 22, MET_QUALIFIED 1, MISS 17, OTHER 4, PARTIAL 6, PENDING 12
 - #426: MISS — MISS on guard (b)
 - #508: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule — the ranking gain it started from is gone
 - #518: MISS — MISS on the secondary target, primary click metric unmeasured
@@ -69,7 +70,6 @@ counts: HIT 1, INCONCLUSIVE 3, MET 24, MET_QUALIFIED 1, MISS 17, OTHER 4, PARTIA
 - #1325: MISS — MISS on all three stated bars
 - #1336: MISS — MISS
 - #1408: MET — MET
-- #1409: MET — MET
 - #1411: PARTIAL — PARTIAL
 - #1416: PARTIAL — PARTIAL
 - #1430: INCONCLUSIVE — INCONCLUSIVE by the issue's own rule
@@ -83,7 +83,6 @@ counts: HIT 1, INCONCLUSIVE 3, MET 24, MET_QUALIFIED 1, MISS 17, OTHER 4, PARTIA
 - #1606: MET — MET
 - #1634: PENDING — pending — scoreable from 2027-01-01
 - #1637: PENDING — pending — scoreable from 2027-01-01
-- #1641: MET — MET
 - #1690: PENDING — pending — scoreable from 2027-01-31
 - #1692: MET — MET
 - #1748: PENDING — pending — scoreable from 2027-01-11
