@@ -380,6 +380,10 @@ jobs:
             5. File issues only for findings that need action, with an Evidence Block.
 
             6. WRITE YOUR FULL REPORT TO /tmp/report.md. This is not optional.
+               START IT EARLY: write the file as soon as step 1 is done, with `UNFINISHED`
+               as its second line, and add each section when you have it. Remove that line
+               with the last one. Your turns are limited, and a run cut off without the
+               file loses everything it found (2027-01-02: 60 turns, no report).
                In automation mode nothing you say reaches a human — the run log
                carries the prompt and the cost, not your reasoning. A report that
                exists only in your context did not happen, and an unattended loop
@@ -406,7 +410,7 @@ jobs:
           # flag below (2026-12-28, tests/test_claude_action_permission_mode.py).
           claude_args: |
             --permission-mode default
-            --max-turns 60
+            --max-turns 80
             --effort high
             # Bash is granted broadly and Write is allowed for the report. The
             # guardrail is the JOB's `contents: read` permission, not the tool
@@ -793,6 +797,17 @@ jobs:
           path: /tmp/measure
         continue-on-error: true
 
+      # THE FIGURES, WITH OR WITHOUT A REPORT (2027-01-02). They were copied only
+      # beside a report until then, and three nights of good GA4 and Search Console
+      # data were dropped because the analyst had hit a limit. First, so the growth
+      # split and the lessons below read tonight's figures. A cut-off file is refused.
+      - name: Save the figures
+        if: steps.due.outputs.due == 'true'
+        continue-on-error: true
+        run: |
+          python3 scripts/save_figures.py --src /tmp/measure --out measurements \
+            || echo "::warning::figures not saved; measurements/ holds the previous ones"
+
       # #338: what the delivery loop produced and what the team costs, as data
       # the /admin/ops page can fetch. Deterministic Python, zero LLM calls.
       #
@@ -935,12 +950,11 @@ jobs:
         run: |
           mkdir -p measurements
           stamp=$(date -u +%Y-%m-%d)
-          # Only the analyst's own files are conditional on a report existing.
-          # The loop and cost files above are committed either way.
+          # Only the report is conditional on a report existing. The figures, loop
+          # and cost files above are committed either way.
           if [ -s /tmp/measure/report.md ]; then
             cp /tmp/measure/report.md "measurements/$stamp.md"
             cp /tmp/measure/report.md measurements/latest.md
-            cp -f /tmp/measure/*.json measurements/ 2>/dev/null || true
           else
             echo "no report to persist"
           fi

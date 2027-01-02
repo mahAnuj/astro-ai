@@ -176,6 +176,10 @@ DROP_BELOW = 0.5
 DROP_BASE_DAYS = 14
 DROP_MIN_USUAL = 20            # sessions; under this, half of usual is a handful of people
 
+#: `figures-stale` (2027-01-02): a nightly GA4, Search Console or report file that was not saved
+#: for STALE_HOURS, from measurements/figures.json (scripts/save_figures.py). Three nights were
+#: lost before a person noticed, and `traffic-drop` cannot fire on old figures.
+
 #: `growth-gap` (2026-12-29): a stage of the path from a search to a regular reader that no issue
 #: and no date owns. The Monday discovery run must answer each one, so a week and a day means a run
 #: came and went and the gap is still nobody's.
@@ -493,6 +497,26 @@ def find(now: datetime | None = None) -> tuple[list[dict], list[str]]:
                     f"#797's IST fixture against a UTC-keyed cache) and re-run it with the "
                     f"date skewed. Fix once, on one branch; the PRs go green on their next "
                     f"gates run.", "measurements/gate_failures.json")
+
+    # --- figures nobody saved (2027-01-02) -----------------------------------
+    try:
+        saved = _read("figures.json").get("files") or {}
+    except FileNotFoundError:
+        saved = {}                        # not collected yet: judge nothing
+    except (OSError, json.JSONDecodeError, AttributeError) as exc:
+        saved = {}
+        unreadable.append(f"figures.json ({exc.__class__.__name__})")
+    at = {name: _instant(s) for name, s in saved.items()}
+    late = sorted(n for n, t in at.items() if t is None or (now - t) > timedelta(hours=STALE_HOURS))
+    if late:
+        oldest = min((at[n] for n in late if at[n]), default=None)
+        add("figures-stale", "red" if len(late) == len(at) else "amber",
+            f"{len(late)} of {len(at)} nightly measurement files were not saved in over {STALE_HOURS}h",
+            f"Oldest {f'{oldest:%Y-%m-%d %H:%M} UTC' if oldest else 'unknown'}: {', '.join(late)}. Open the last "
+            f"scheduled `agent-measure` run that ran its `measure` job. Only latest.md late: the analyst wrote "
+            f"no report (a Claude or turn limit). GA4 or Search Console files late: read \"Pull the numbers\", "
+            f"then \"Save the figures\". Until it is fixed, score nothing and set no goal from a file "
+            f"named here.", "measurements/figures.json")
 
     # --- a sudden drop in visits (2026-12-28) --------------------------------
     # verify-production sees the site go down. Nothing saw visits stop while it was up: a lost
