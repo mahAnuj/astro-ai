@@ -217,6 +217,20 @@ def test_from_file_refuses_a_runaway(tmp_path):
     assert tm.set_from_file(gh, REPO, str(f), ("measure",), NOW) == 2 and gh.comments == []
 
 
+def test_from_file_sets_twenty_new_timers_a_night_soonest_first_and_skips_the_set_ones(tmp_path):
+    """34 lines on 2027-01-02 set none, because the analyst repeats every pending issue nightly."""
+    f = tmp_path / "t.txt"
+    due = {i: f"2027-01-{31 - i % 30:02d}" for i in range(1, 35)}
+    f.write_text("".join(f"target=issue:{i} key=score-{i} due={d} action=measure:{i}\n" for i, d in due.items()))
+    gh, nights = Gh(), []
+    for _ in range(3):
+        assert tm.set_from_file(gh, REPO, str(f), ("measure",), NOW) == 0
+        nights.append(len(gh.comments))
+    assert nights == [20, 34, 34]
+    first = [c["on"] for c in gh.comments[:20]]
+    assert max(due[i] for i in first) <= min(due[i] for i in due if i not in first)
+
+
 def test_main_from_file_needs_an_explicit_scope(monkeypatch, tmp_path):
     monkeypatch.setenv("GH_REPO", REPO)
     assert tm.main(["timers.py", "set", "--from-file", str(tmp_path / "x")], gh=Gh(), now=NOW) == 2

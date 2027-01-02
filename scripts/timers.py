@@ -79,9 +79,12 @@ HORIZON_DAYS = 60
 MAX_LEAD_DAYS = 55
 MAX_EVERY = timedelta(days=30)
 RECENT_DAYS = 8
-#: Lines `--from-file` will carry from one agent run. The analyst scores a
-#: handful of issues a night; more than this is a runaway, not a backlog.
-MAX_FILE_LINES = 20
+#: Lines `--from-file` will read from one agent run; more is a runaway, and none are set.
+#: The analyst repeats every pending issue each night, 21 to 35 lines in December 2026.
+MAX_FILE_LINES = 100
+#: New timers `--from-file` will write in one run. One already set costs nothing here. Until
+#: 2027-01-02 the limit was 20 LINES, so a repeated list over 20 set no timer on any night.
+MAX_NEW_TIMERS = 20
 
 _ISO = r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"
 TIMER = re.compile(
@@ -267,7 +270,8 @@ def set_from_file(gh: Runner, repo: str, path: str, allow_kinds: tuple[str, ...]
     """Carry an agent's recorded timers. Each line, exactly:
     `target=issue:<n> key=<key> due=<date|iso> action=<kind>:<n>` (a follow-up),
     optionally followed by ` kind=schedule every=<n>h|<n>d`. A missing file or
-    an empty one is no timers -- a ruling, not a failure."""
+    an empty one is no timers -- a ruling, not a failure. At most MAX_NEW_TIMERS
+    are written, soonest due first; the agent repeats the rest on its next run."""
     try:
         lines = [l.strip() for l in Path(path).read_text().splitlines() if l.strip()]
     except OSError:
@@ -276,14 +280,26 @@ def set_from_file(gh: Runner, repo: str, path: str, allow_kinds: tuple[str, ...]
     if len(lines) > MAX_FILE_LINES:
         print(f"::error::{len(lines)} timer lines in {path}; at most {MAX_FILE_LINES}. Setting none.")
         return 2
-    worst = 0
+    worst, wrote, wanted = 0, 0, []
     for line in lines:
         m = _LINE.fullmatch(line)
-        if not m:
+        if m:
+            wanted.append(m)
+        else:
             print(f"::error::unparseable timer line, skipped: {line[:120]!r}")
-            worst = max(worst, 2)
-            continue
-        rc = set_timer(gh, repo, m.group(1), int(m.group(2)), m.group(3), m.group(4),
+            worst = 2
+
+    def counted(args: list[str]) -> str:
+        nonlocal wrote
+        out = gh(args)
+        wrote += "POST" in args
+        return out
+
+    for i, m in enumerate(sorted(wanted, key=lambda m: m.group(4))):
+        if wrote >= MAX_NEW_TIMERS:
+            print(f"::warning::{MAX_NEW_TIMERS} new timers set; {len(wanted) - i} line(s) left for the next run.")
+            break
+        rc = set_timer(counted, repo, m.group(1), int(m.group(2)), m.group(3), m.group(4),
                        m.group(6) or "followup", m.group(7) or "-", m.group(5), now, allow_kinds)
         worst = max(worst, rc)
     return worst
