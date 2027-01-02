@@ -36,6 +36,11 @@ def _today() -> datetime:
     return datetime.now(IST).replace(hour=12, minute=0, second=0, microsecond=0)
 
 
+def _span(start: str, end: str) -> str:
+    """The page's window text: the year is dropped from the end only when it repeats."""
+    return f"{start} → {end[5:] if end[:4] == start[:4] else end}"
+
+
 def _iso(offset: int) -> str:
     return (_today() + timedelta(days=offset)).strftime("%Y-%m-%d")
 
@@ -473,10 +478,10 @@ def test_the_organic_row_has_its_own_window_and_says_no_agent_earned_it(monkeypa
     _serve(monkeypatch)
     rows = _rows(_page().text)
     o, i = rows["organic"], rows["issues"]
-    want = f"{_iso(GSC_END - 6)} → {_iso(GSC_END)[5:]}"
+    want = _span(_iso(GSC_END - 6), _iso(GSC_END))
     assert want in o["text"], (want, o["text"])
     assert "not attributed to any agent" in o["text"]
-    bars_window = f"{_iso(-7)} → {_iso(-1)[5:]}"
+    bars_window = _span(_iso(-7), _iso(-1))
     assert bars_window not in o["text"]                # not the Results window
     assert want in o["text"].split("vs")[0]            # the window line, before the delta's own
     assert "Search Console days" in o["text"]
@@ -486,7 +491,7 @@ def test_the_issues_row_is_labelled_utc_days_ends_before_the_partial_day_and_nam
     _serve(monkeypatch)
     i = _rows(_page().text)["issues"]
     newest = datetime.now(timezone.utc).date()
-    want = f"{(newest - timedelta(days=7)).isoformat()} → {(newest - timedelta(days=1)).isoformat()[5:]}"
+    want = _span((newest - timedelta(days=7)).isoformat(), (newest - timedelta(days=1)).isoformat())
     assert f"UTC days · {want}" in i["text"], i["text"]
     assert f"{sum(ISSUES_CLOSED)} closed in 7 days" in i["text"]
     assert "7 by close-on-evidence" in i["text"]       # one fix-path closure on each of the 7 days
