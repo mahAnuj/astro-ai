@@ -1,15 +1,15 @@
 {
- "generated_at": "2027-01-01T17:42:01Z",
+ "generated_at": "2027-01-01T22:06:38Z",
  "window_hours": 48,
  "latest": {
   "workflow": "agent-work",
-  "run": 53163036039,
-  "at": "2027-01-01T16:03:59Z",
-  "five_hour": 0.09,
-  "seven_day": 0.13,
+  "run": 53206127515,
+  "at": "2027-01-01T22:00:50Z",
+  "five_hour": 0.01,
+  "seven_day": 0.18,
   "status": "allowed",
   "resets": {
-   "five_hour": 1798820400,
+   "five_hour": 1798858800,
    "seven_day": 1799388000
   }
  },
@@ -56,49 +56,49 @@
   },
   {
    "workflow": "agent-work",
-   "run": 53150409340,
-   "at": "2027-01-01T14:15:48Z",
-   "five_hour": 0.06,
-   "seven_day": 0.12,
+   "run": 53185969058,
+   "at": "2027-01-01T19:12:08Z",
+   "five_hour": 0.22,
+   "seven_day": 0.17,
    "status": "allowed",
    "resets": {
-    "five_hour": 1798820400,
+    "five_hour": 1798840800,
     "seven_day": 1799388000
    }
   },
   {
    "workflow": "agent-work",
-   "run": 53159460262,
-   "at": "2027-01-01T15:33:49Z",
-   "five_hour": 0.08,
-   "seven_day": 0.13,
+   "run": 53202527857,
+   "at": "2027-01-01T21:30:05Z",
+   "five_hour": 0.27,
+   "seven_day": 0.18,
    "status": "allowed",
    "resets": {
-    "five_hour": 1798820400,
+    "five_hour": 1798840800,
     "seven_day": 1799388000
    }
   },
   {
    "workflow": "agent-work",
-   "run": 53161073893,
-   "at": "2027-01-01T15:47:26Z",
-   "five_hour": 0.09,
-   "seven_day": 0.13,
+   "run": 53205540856,
+   "at": "2027-01-01T21:55:42Z",
+   "five_hour": 0.27,
+   "seven_day": 0.18,
    "status": "allowed",
    "resets": {
-    "five_hour": 1798820400,
+    "five_hour": 1798840800,
     "seven_day": 1799388000
    }
   },
   {
    "workflow": "agent-work",
-   "run": 53163036039,
-   "at": "2027-01-01T16:03:59Z",
-   "five_hour": 0.09,
-   "seven_day": 0.13,
+   "run": 53206127515,
+   "at": "2027-01-01T22:00:50Z",
+   "five_hour": 0.01,
+   "seven_day": 0.18,
    "status": "allowed",
    "resets": {
-    "five_hour": 1798820400,
+    "five_hour": 1798858800,
     "seven_day": 1799388000
    }
   }

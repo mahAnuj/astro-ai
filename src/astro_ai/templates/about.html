@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
-{% block title %}About Shubh Bhagya — Editorial Principles + Classical Sources{% endblock %}
-{% block meta_description %}The people, principles, and classical sources behind Shubh Bhagya: why we don't do fear-based upsell, which texts we cite, and how our chart math works.{% endblock %}
+{% block title %}About Shubh Bhagya: Who Runs It and Which Books It Uses{% endblock %}
+{% block meta_description %}Who built Shubh Bhagya, how the readings are written, which books the rules come from, and how the chart math works.{% endblock %}
 
 {% block content %}
 {% set active_page = "" %}
@@ -9,8 +9,8 @@
 {% include "_breadcrumb_schema.html" %}
 {% include "_nav.html" %}
 
-{# JSON-LD AboutPage + Organization sameAs — anchors editorial authority
-   to a real page and links it back to the site-wide Organization node
+{# JSON-LD AboutPage + Organization sameAs — says who is behind the site
+   on a real page and links it back to the site-wide Organization node
    defined in base.html (@id="{{ site_url }}/#org"). #}
 <script type="application/ld+json">
 {
@@ -18,7 +18,7 @@
   "@type": "AboutPage",
   "url": "{{ site_url }}/about",
   "name": "About Shubh Bhagya",
-  "description": "Editorial principles + classical sources behind Shubh Bhagya's free Vedic astrology tools.",
+  "description": "Who built Shubh Bhagya, how its readings are written and which books its rules come from.",
   "publisher": {"@id": "{{ site_url }}/#org"},
   "inLanguage": ["en", "hi"]
 }
@@ -48,8 +48,8 @@
       itself to plant anxiety — because a calm, honest reading doesn't convert.
     </p>
     <p>
-      Bhagya was built to be the opposite of that. Read the sky honestly, cite the classical
-      source, and let readers act on what they learn. If your chart has a difficult Sade Sati
+      Bhagya was built to be the opposite of that. Read the sky honestly, and let
+      readers act on what they learn. If your chart has a difficult Sade Sati
       transit, we'll name the challenge and explain the classical response. If it doesn't
       have Kaal Sarp Dosh, we won't manufacture one. If Manglik cancellations apply,
       we count them — most tools ignore them because a cancelled dosha doesn't upsell.
@@ -66,9 +66,9 @@
     <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">Our editorial principles</h2>
     <ol class="list-decimal ml-5 space-y-3 text-bhagya-ink">
       <li>
-        <strong>Every classical rule cited is sourced.</strong> When we say "per BPHS"
-        we mean Brihat Parashara Hora Shastra. When we cite Phaladeepika or Jataka
-        Parijata, we mean those specific texts. When classical texts disagree, we say so.
+        <strong>We name the books we use.</strong> Our rules come mainly from the books
+        listed below, read in copies we hold. A few rules are common practice or
+        our own choice, with no book behind them that we could find.
       </li>
       <li>
         <strong>No fear-based framing.</strong> "Weather, not destiny" is our metaphor
@@ -102,19 +102,21 @@
     </ol>
   </section>
 
-  {# THE TEAM #}
+  {# WHO IS BEHIND IT (owner, 2027-01-01: "Yes, with my name"). Every sentence here is checked by
+     tests/test_about_page_truth.py. Do not bring back a "team" the site does not have. "Most of": the
+     2027 rashifal is put together by code (rashi_story.py), not by a model. #}
   <section>
-    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">The people behind Bhagya</h2>
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mb-4">Who is behind Shubh Bhagya</h2>
     <div class="border-t border-bhagya-line pt-6 space-y-4">
-      <div>
-        <h3 class="font-title text-[24px] sm:text-[28px] leading-tight text-bhagya-ink mb-1">Bhagya Editorial</h3>
-        <p class="text-[17px] text-bhagya-muted mb-3">Classical Vedic content team</p>
+      <div class="space-y-3">
         <p class="text-bhagya-ink leading-relaxed">
-          Bhagya's articles and readings are authored by a small editorial team with
-          study in classical Sanskrit astrology texts — Brihat Parashara Hora Shastra,
-          Phaladeepika, Jataka Parijata, Brihat Jataka, Saravali, Uttara Kalamrita —
-          combined with modern software craft. Every article is source-cited; every
-          chart calculation runs through Swiss Ephemeris on sidereal Lahiri ayanamsa.
+          Shubh Bhagya is built and run by <strong>Anuj Mahajan</strong>, a software engineer.
+          Charts are calculated in code. AI writes most of the readings, using rules mainly from
+          books by P.V.R. Narasimha Rao and B.V. Raman. No astrologer has reviewed them yet.
+        </p>
+        <p class="text-bhagya-ink leading-relaxed">
+          &ldquo;Bhagya Editorial&rdquo;, the name on our articles, is the site's own byline.
+          It is not a separate team.
         </p>
       </div>
       <div class="pt-3 border-t border-bhagya-line-2">
@@ -128,25 +130,31 @@
     </div>
   </section>
 
-  {# CLASSICAL SOURCES #}
+  {# THE BOOKS. List a book only if it is held (scripts/fetch_corpus.py, or knowledge/matching.md for
+     Muhurta Chintamani) AND a knowledge/*.md rule was read in it. tests/test_about_page_truth.py checks
+     the list against both. Old texts we do not hold belong only in the paragraph that says so (#216). #}
   <section class="max-w-none">
-    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink">Which classical texts we cite</h2>
+    <div class="space-y-4">
+    <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink">Which books our rules come from</h2>
     <p>
-      Vedic astrology has a canonical corpus. Bhagya's articles cite from these primarily:
+      Most of the rules come from the first three books. The others each cover one part of the site.
     </p>
-    <ul>
-      <li><strong>Brihat Parashara Hora Shastra (BPHS)</strong> — Sage Parashara, ~600 BCE. The foundational text; the largest single source of classical rules Bhagya uses.</li>
-      <li><strong>Phaladeepika</strong> — Mantreshwara, 14th c. Detailed treatment of yogas and prediction; a common cross-reference for Dhana yogas and marriage timing.</li>
-      <li><strong>Jataka Parijata</strong> — Vaidyanatha Dikshita, 15th c. Practical prediction manual; strong on Dasha effects.</li>
-      <li><strong>Brihat Jataka</strong> — Varahamihira, 6th c. CE. Concise classical reference; the oldest of the ones we cite.</li>
-      <li><strong>Saravali</strong> — Kalyana Varma, ~10th c. Referenced for planet-in-house significations.</li>
-      <li><strong>Uttara Kalamrita</strong> — Kalidasa. Referenced for special ascendant and Bhava considerations.</li>
+    <ul data-books-we-hold class="list-disc ml-5 space-y-2">
+      <li><strong>Vedic Astrology: An Integrated Approach</strong>, P.V.R. Narasimha Rao. Yogas, houses, divisional charts, dasha timing and remedies.</li>
+      <li><strong>Astrology for Beginners</strong>, B.V. Raman. Planets, signs, houses and transits counted from the Moon sign.</li>
+      <li><strong>Muhurtha or Electional Astrology</strong> (1948), B.V. Raman. Muhurat rules, and how close to the Sun a planet counts as combust.</li>
+      <li><strong>Lessons on Vedic Astrology, Vol. I</strong>, P.V.R. Narasimha Rao. What we say about Kaal Sarp.</li>
+      <li><strong>Muhurta Chintamani</strong>, Daivagya Ramacharya, in an edition with a Hindi commentary. The 36-point Kundli matching.</li>
+      <li><strong>Astrology</strong>, Chennareddy Vasudev. Manglik Dosh, house by house.</li>
+      <li><strong>Numerology: With Tantra, Ayurveda, and Astrology</strong>, Harish Johari; <strong>Cheiro's Book of Numbers</strong>; and the opening chapters of <strong>Numerology &amp; You</strong>, Jayant Kumar. Numerology.</li>
     </ul>
     <p>
-      For nakshatra padas and the deeper Nakshatra system, we also reference modern
-      classical scholars — Dr. B.V. Raman, K.N. Rao, Dennis Harness, and the
-      Sanskrit editions from Sagar Publications.
+      Rao and Raman draw on much older texts, such as those of Parashara and Varahamihira.
+      We do not hold Brihat Parashara Hora Shastra (BPHS), Phaladeepika, Jataka Parijata,
+      Brihat Jataka or Saravali. Where a page of ours names one of them, we are passing on
+      what is commonly credited to it. We have not checked it in that text.
     </p>
+    </div>
 
     <h2 class="font-title text-[26px] sm:text-[32px] leading-tight text-bhagya-ink mt-8">How the chart math works</h2>
     <p>

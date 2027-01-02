@@ -406,7 +406,7 @@ def test_every_svg_has_role_img_and_an_aria_label_and_the_labels_list_the_values
         assert 'role="img"' in tag and re.search(r'aria-label="[^"]{20,}"', tag), tag
     bars_label = re.search(r'<svg class="dchart prs"[^>]*aria-label="([^"]*)"', h).group(1)
     assert "PRs" in bars_label and "IST day" in bars_label
-    assert re.search(r"\d{4}-\d{2}-\d{2} → (\d{4}-)?\d{2}-\d{2}", bars_label)  # the year shows only when the window crosses New Year (ops_kpis.py)
+    assert re.search(r"\d{4}-\d{2}-\d{2} → (?:\d{4}-)?\d{2}-\d{2}", bars_label)   # the end names its year only when the week spans two (ops_kpis.py)
     for o, (_, val) in zip(range(-7, 0), HAND):
         assert f"{_iso(o)} {val if val is not None else 'no runs'}" in bars_label, o
     rows = _rows(h)
@@ -462,7 +462,7 @@ def test_every_row_prints_its_value_its_n_its_delta_its_window_and_its_source(mo
         assert r["state"] == "ok" and r["num"] == str(n), key
         assert f"n={n}" in r["text"] and "source: measurements/" in r["text"]
         assert re.search(r"[▲▼▬] (up|down|flat)\b", r["text"]), key
-        assert re.search(r"\d{4}-\d{2}-\d{2} → \d{2}-\d{2}", r["text"])
+        assert re.search(r"\d{4}-\d{2}-\d{2} → (?:\d{4}-)?\d{2}-\d{2}", r["text"])
         # Both rose against the week before, and for both a rise is good: colour is the second signal.
         assert 'class="dl good"' in r["inner"] and "▲ up" in r["text"], key
     assert "Open Traffic" in rows["organic"]["text"] and 'href="?tab=analytics&amp;window=7"' in rows["organic"]["inner"]

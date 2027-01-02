@@ -1,4 +1,4 @@
-# Lessons — last 30 days (generated 2027-01-01T17:43:24Z)
+# Lessons — last 30 days (generated 2027-01-01T22:07:50Z)
 
 Read this before planning, specifying or ranking. It is the loop's memory of what
 failed, what moved nothing, and what rivals do. Built by `scripts/collect_lessons.py`;
@@ -30,8 +30,8 @@ deterministic, no LLM.
 - failed verify-production runs: 7
 - ops findings now: 3
   - [amber] loop-last-run-failed: agent-design.yml, agent-research.yml: last run failed
-  - [red] claude-quota: Claude weekly quota 13% used
-  - [amber] loop-idle: Build lane idle 83% of the last 7d
+  - [red] claude-quota: Claude weekly quota 18% used
+  - [amber] loop-idle: Build lane idle 84% of the last 7d
 
 ## Our outcomes (analyst verdicts, latest per issue)
 
