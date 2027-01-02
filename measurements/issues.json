@@ -1,15 +1,15 @@
 {
-  "generated_at": "2027-01-02T00:50:49Z",
+  "generated_at": "2027-01-02T02:25:02Z",
   "repo": "mahAnuj/astro-ai",
   "objective": "The owner's objective, in their words (2026-11-06): \"increase the user base for shubhagya.com while ensuring fully grounded astrology on rules\" — \"keep astrology 100% true\".",
-  "open": 138,
+  "open": 139,
   "with_ask": 31,
   "by_area": {
-    "UNCLASSIFIED": 56,
+    "UNCLASSIFIED": 55,
     "INFRA": 11,
     "REDESIGN": 10,
+    "SEO": 9,
     "OPS": 8,
-    "SEO": 8,
     "FEATURE": 7,
     "TOKENS": 5,
     "CORPUS": 4,
@@ -23,6 +23,7 @@
     "NUMEROLOGY": 2,
     "DESIGN": 2,
     "BUG": 2,
+    "MEASURE": 1,
     "TEST": 1,
     "AGENTS": 1,
     "ANALYTICS": 1,
@@ -32,21 +33,51 @@
     "BLOCKER": 1
   },
   "by_type": {
-    "bug": 40,
-    "untyped": 37,
+    "untyped": 39,
+    "bug": 39,
     "enhancement": 26,
     "chore": 22,
     "correctness": 8,
     "design": 5
   },
   "by_priority": {
-    "unset": 74,
-    "low": 23,
+    "unset": 76,
+    "low": 22,
     "high": 22,
     "medium": 19
   },
-  "blocked": 8,
+  "blocked": 7,
   "rows": [
+    {
+      "number": 2473,
+      "title": "measure: GA4 kundli_generated has no per-day series, so the GA4-to-server kundli ratio was 'not computable' in 4 reports running (12-28 to 01-02)",
+      "ask": "",
+      "area": "MEASURE",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "seo"
+      ],
+      "created": "2027-01-02T02:23:41Z",
+      "updated": "2027-01-02T02:23:41Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
+    {
+      "number": 2472,
+      "title": "seo: request_indexing stops lifting 2027 pages on 1 Jan 2027 — the ask-first year is today.year+1 (2028), so /rashifal/2027 and 4 more drop out of the list",
+      "ask": "",
+      "area": "SEO",
+      "type": "untyped",
+      "priority": "unset",
+      "labels": [
+        "seo"
+      ],
+      "created": "2027-01-02T02:22:37Z",
+      "updated": "2027-01-02T02:22:37Z",
+      "blocked": false,
+      "needs_evidence": false
+    },
     {
       "number": 2469,
       "title": "QA follow-up: minor items from ask_guard (#2466, commit 4f0ec53e)",
@@ -92,30 +123,10 @@
         "astrology-correctness",
         "qa-pass",
         "provenance:trusted",
-        "qa:in-cycle"
+        "qa:independent"
       ],
       "created": "2027-01-01T23:24:51Z",
-      "updated": "2027-01-02T00:50:01Z",
-      "blocked": false,
-      "needs_evidence": false
-    },
-    {
-      "number": 2461,
-      "title": "QA follow-up: minor items from PR #2458",
-      "ask": "",
-      "area": "UNCLASSIFIED",
-      "type": "bug",
-      "priority": "low",
-      "labels": [
-        "bug",
-        "priority:low",
-        "qa",
-        "qa-pass",
-        "provenance:trusted",
-        "qa:in-cycle"
-      ],
-      "created": "2027-01-01T18:16:57Z",
-      "updated": "2027-01-01T19:31:20Z",
+      "updated": "2027-01-02T01:47:58Z",
       "blocked": false,
       "needs_evidence": false
     },
@@ -1408,12 +1419,11 @@
       "priority": "high",
       "labels": [
         "priority:high",
-        "needs-human-review",
         "chore"
       ],
       "created": "2026-11-10T15:40:41Z",
-      "updated": "2027-01-01T21:58:54Z",
-      "blocked": true,
+      "updated": "2027-01-02T00:50:52Z",
+      "blocked": false,
       "needs_evidence": false
     },
     {
@@ -2382,9 +2392,9 @@
     }
   ],
   "trend": {
-    "generated_at": "2027-01-02T00:50:49Z",
+    "generated_at": "2027-01-02T02:25:02Z",
     "window_days": 28,
-    "open_now": 138,
+    "open_now": 139,
     "merged_open_hours": 24,
     "days": [
       {
@@ -2768,14 +2778,16 @@
       },
       {
         "date": "2027-01-02",
-        "opened": 1,
-        "closed": 0,
-        "net": 1,
-        "open_end": 138,
+        "opened": 3,
+        "closed": 1,
+        "net": 2,
+        "open_end": 139,
         "opened_by": {
-          "loop": 1
+          "loop": 3
         },
-        "closed_by": {}
+        "closed_by": {
+          "close-on-evidence": 1
+        }
       }
     ],
     "merged_open": [],
@@ -3861,6 +3873,11 @@
         "closer": "close-on-evidence"
       },
       {
+        "number": 2461,
+        "closed_at": "2027-01-02T01:52:16Z",
+        "closer": "close-on-evidence"
+      },
+      {
         "number": 2462,
         "closed_at": "2027-01-01T19:44:03Z",
         "closer": "main-red-report"
@@ -3873,7 +3890,7 @@
         "7d": {
           "merged": 112,
           "median_h": 0.8,
-          "p90_h": 2.4,
+          "p90_h": 2.5,
           "max_h": 49.3,
           "slowest": [
             {
@@ -3996,7 +4013,7 @@
         "28d": {
           "merged": 306,
           "median_h": 0.9,
-          "p90_h": 3.9,
+          "p90_h": 4.0,
           "max_h": 160.3,
           "slowest": [
             {
@@ -4272,22 +4289,22 @@
         },
         {
           "date": "2027-01-02",
-          "merged": 0,
-          "median_h": null,
-          "max_h": null
+          "merged": 1,
+          "median_h": 6.8,
+          "max_h": 6.8
         }
       ],
       "open": [
         {
           "number": 2032,
           "title": "tests: pin the recurring-theme rules on a constructed doc, not the live lessons.json (refs",
-          "age_h": 297.4,
+          "age_h": 299.0,
           "waiting_on": "gates / QA",
           "why": {
-            "reason": "297.4h waiting for gates to start",
+            "reason": "299.0h waiting for gates to start",
             "primary": "no_gates",
             "hours": {
-              "no_gates": 297.4
+              "no_gates": 299.0
             },
             "qa_fails": 0,
             "pushes": 1
@@ -4296,16 +4313,16 @@
         {
           "number": 2109,
           "title": "prompteval watched the .txt files, so it evaluated nothing for a month",
-          "age_h": 233.1,
+          "age_h": 234.7,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "231.8h waiting for a fix after QA failed (2 QA FAILs)",
+            "reason": "233.4h waiting for a fix after QA failed (2 QA FAILs)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.8,
               "gates_running": 0.1,
               "awaiting_qa": 0.4,
-              "qa_fail": 231.8
+              "qa_fail": 233.4
             },
             "qa_fails": 2,
             "pushes": 2
@@ -4314,14 +4331,14 @@
         {
           "number": 2136,
           "title": "corpus: extractions from the research loop",
-          "age_h": 217.1,
+          "age_h": 218.7,
           "waiting_on": "a fix after QA failed",
           "why": {
-            "reason": "216.8h waiting for a fix after QA failed (1 QA FAIL)",
+            "reason": "218.3h waiting for a fix after QA failed (1 QA FAIL)",
             "primary": "qa_fail",
             "hours": {
               "no_gates": 0.3,
-              "qa_fail": 216.8
+              "qa_fail": 218.3
             },
             "qa_fails": 1,
             "pushes": 1
@@ -4330,28 +4347,21 @@
         {
           "number": 2196,
           "title": "Narrow a mutation row's named test to the files that define it (#2173)",
-          "age_h": 179.8,
+          "age_h": 181.4,
           "waiting_on": "gates / QA",
           "why": null
         },
         {
           "number": 2403,
           "title": "Readings keep a sentence after Dr., a gem idiom survives, and the matching page drops an u",
-          "age_h": 62.1,
+          "age_h": 63.7,
           "waiting_on": "a fix after QA failed",
-          "why": null
-        },
-        {
-          "number": 2463,
-          "title": "Dasha facts: the Moon's article, Hindi repeat, ruler-of test (#2461)",
-          "age_h": 5.9,
-          "waiting_on": "merge",
           "why": null
         },
         {
           "number": 2470,
           "title": "/ask: guards for planet names, exact dates and dasha-outcome promises (#2466)",
-          "age_h": 0.0,
+          "age_h": 1.6,
           "waiting_on": "merge",
           "why": null
         }

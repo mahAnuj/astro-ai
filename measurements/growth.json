@@ -1,25 +1,25 @@
 {
- "generated_at": "2027-01-02T00:51:29Z",
+ "generated_at": "2027-01-02T02:25:56Z",
  "target": 0.6,
  "week": "2026-W53",
  "today_date": "2027-01-02",
  "today": {
   "growth": 1,
-  "other": 4,
+  "other": 7,
   "exempt": 0,
-  "share": 0.2
+  "share": 0.125
  },
  "this_week": {
   "growth": 21,
-  "other": 21,
+  "other": 24,
   "exempt": 2,
-  "share": 0.5
+  "share": 0.467
  },
  "this_month": {
   "growth": 14,
-  "other": 6,
+  "other": 9,
   "exempt": 0,
-  "share": 0.7
+  "share": 0.609
  },
  "must_pick_growth": true,
  "days": [
@@ -117,12 +117,42 @@
   {
    "date": "2027-01-02",
    "growth": 1,
-   "other": 4,
+   "other": 7,
    "exempt": 0,
-   "share": 0.2
+   "share": 0.125
   }
  ],
  "cycles": [
+  {
+   "run": 53228056133,
+   "started": "2027-01-02T01:14:31Z",
+   "issue": 2461,
+   "title": "QA follow-up: minor items from PR #2458",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2463,
+   "agents": {}
+  },
+  {
+   "run": 53226830479,
+   "started": "2027-01-02T01:03:19Z",
+   "issue": 2466,
+   "title": "ask: four audit classes have no owner \u2014 period outcomes, planet names, exact dates, answer language (re-filed from #2308 #2309 #2310 #2312)",
+   "class": "other",
+   "outcome": "pr open",
+   "pr": 2470,
+   "agents": {}
+  },
+  {
+   "run": 53225746746,
+   "started": "2027-01-02T00:53:10Z",
+   "issue": 2461,
+   "title": "QA follow-up: minor items from PR #2458",
+   "class": "other",
+   "outcome": "shipped",
+   "pr": 2463,
+   "agents": {}
+  },
   {
    "run": 53223092317,
    "started": "2027-01-02T00:29:27Z",
@@ -131,13 +161,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 2470,
-   "agents": {
-    "architect": 1,
-    "astro-auditor": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
+   "agents": null
   },
   {
    "run": 53206127515,
@@ -147,7 +171,7 @@
    "class": "other",
    "outcome": "pr open",
    "pr": 2403,
-   "agents": {}
+   "agents": null
   },
   {
    "run": 53202527857,
@@ -165,7 +189,7 @@
    "issue": 2461,
    "title": "QA follow-up: minor items from PR #2458",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2463,
    "agents": null
   },
@@ -175,7 +199,7 @@
    "issue": 2461,
    "title": "QA follow-up: minor items from PR #2458",
    "class": "other",
-   "outcome": "pr open",
+   "outcome": "shipped",
    "pr": 2463,
    "agents": null
   },
@@ -520,41 +544,6 @@
    "outcome": "shipped",
    "pr": 2336,
    "agents": null
-  },
-  {
-   "run": 52289787187,
-   "started": "2026-12-28T11:56:07Z",
-   "issue": 2302,
-   "title": "detect_stalls: a PR chief ruled on at the same head still counts in OBLIGED_ACTIONS, and a blocked-on-owner ruling is not recognised (#2136, #2109)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2334,
-   "agents": {}
-  },
-  {
-   "run": 52285878490,
-   "started": "2026-12-28T11:30:49Z",
-   "issue": 2302,
-   "title": "detect_stalls: a PR chief ruled on at the same head still counts in OBLIGED_ACTIONS, and a blocked-on-owner ruling is not recognised (#2136, #2109)",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2334,
-   "agents": {
-    "architect": 1,
-    "backend-engineer": 1,
-    "project-manager": 1,
-    "qa": 1
-   }
-  },
-  {
-   "run": 52280784797,
-   "started": "2026-12-28T10:59:31Z",
-   "issue": 2328,
-   "title": "QA follow-up: PR #2327 removes the hold only when an alarm clears, so the four quiet alarms already holding it stay in chief's queue",
-   "class": "other",
-   "outcome": "shipped",
-   "pr": 2332,
-   "agents": null
   }
  ],
  "goals": {
@@ -831,12 +820,15 @@
   "email_signups_28d": 1,
   "returning_share_28d": 11.5,
   "objective_top5": 0,
-  "growth_share_today": 0.2,
-  "growth_share_week": 0.5,
-  "growth_share_month": 0.7
+  "growth_share_today": 0.125,
+  "growth_share_week": 0.467,
+  "growth_share_month": 0.609
  },
  "supply": {
-  "ready": [],
+  "ready": [
+   2472,
+   2473
+  ],
   "floor": 3,
   "short": true
  },
@@ -844,14 +836,14 @@
   "daily": {
    "label": "Today: growth share of build cycles",
    "period": "2027-01-02",
-   "progress": 0.333,
-   "detail": "1 of 5 cycles on growth, target 60%",
+   "progress": 0.208,
+   "detail": "1 of 8 cycles on growth, target 60%",
    "goals": []
   },
   "weekly": {
    "label": "Weekly goals",
    "period": "2026-W53",
-   "progress": 0.699,
+   "progress": 0.605,
    "detail": "4 goals, 4 measurable",
    "goals": [
     {
@@ -862,8 +854,8 @@
      "baseline": 0.412,
      "target": 0.5,
      "issues": [],
-     "current": 0.5,
-     "progress": 1.0,
+     "current": 0.467,
+     "progress": 0.625,
      "basis": "growth_share_week"
     },
     {
@@ -993,7 +985,9 @@
   1834,
   1922,
   1979,
-  2074
+  2074,
+  2472,
+  2473
  ],
  "path": [
   {
