@@ -642,10 +642,17 @@ async def email_kundli_reading(request: Request) -> JSONResponse:
             chart_ctx = compute_chart(details.birth_date, details.birth_time, details.birth_place)
         except Exception:  # noqa: BLE001 — chart is best-effort for the email header
             chart_ctx = None
-    # The saved reading may belong to another of their charts, and then we cannot say whether it is in Sade Sati.
-    known = chart_ctx is not None and kundli_reading.chart_id == saved_chart.id
-    sections = _natal_sections(
-        kundli_reading.body, compute_sade_sati_details(chart_ctx).is_active if known else True)
+    # The saved reading may belong to another of their charts: judge it against that chart, not the active one. A chart we
+    # cannot find or compute leaves the text as written, because then we cannot say whether it is in Sade Sati.
+    in_sade_sati = True
+    owner = load_collection(request).get(kundli_reading.chart_id) if kundli_reading.chart_id else None
+    if owner is not None:
+        try:
+            d = owner.to_birth_details()
+            in_sade_sati = compute_sade_sati_details(compute_chart(d.birth_date, d.birth_time, d.birth_place)).is_active
+        except Exception:  # noqa: BLE001 — unknown beats a wrong correction
+            in_sade_sati = True
+    sections = _natal_sections(kundli_reading.body, in_sade_sati)
 
     ctx = {
         "lang": lang,
