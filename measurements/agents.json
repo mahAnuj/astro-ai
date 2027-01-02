@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:52:01Z",
+  "generated_at": "2027-01-02T02:26:36Z",
   "repo": "mahAnuj/astro-ai",
   "window_days": 30,
   "loops": [
@@ -10,7 +10,7 @@
         "00 20 * * 4"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 5,
       "runs_total": 5,
@@ -26,7 +26,7 @@
         "00 20 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 5,
@@ -42,7 +42,7 @@
         "00 19 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -59,11 +59,11 @@
         "23 09 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 24,
       "runs_total": 100,
-      "last_run": "2027-01-02T00:50:19Z",
+      "last_run": "2027-01-02T01:48:12Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "not-due-yet"
@@ -77,9 +77,9 @@
       "slots_due": null,
       "runs_scheduled": 2,
       "runs_total": 100,
-      "last_run": "2027-01-02T00:50:16Z",
-      "last_conclusion": "success",
-      "last_run_health": "green",
+      "last_run": "2027-01-02T02:13:35Z",
+      "last_conclusion": "skipped",
+      "last_run_health": "amber",
       "verdict": "on-demand"
     },
     {
@@ -90,7 +90,7 @@
         "23 01 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 12,
       "runs_total": 51,
@@ -108,7 +108,7 @@
       "slots_due": null,
       "runs_scheduled": 2,
       "runs_total": 100,
-      "last_run": "2027-01-02T00:51:16Z",
+      "last_run": "2027-01-02T02:06:27Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "on-demand"
@@ -120,7 +120,7 @@
         "00 19 * * 3"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -138,9 +138,9 @@
       "slots_due": null,
       "runs_scheduled": 10,
       "runs_total": 100,
-      "last_run": "2027-01-02T00:50:19Z",
-      "last_conclusion": "in_progress",
-      "last_run_health": "running",
+      "last_run": "2027-01-02T01:42:33Z",
+      "last_conclusion": "success",
+      "last_run_health": "green",
       "verdict": "on-demand"
     },
     {
@@ -152,7 +152,7 @@
         "23 15 * * 0"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 13,
       "runs_total": 13,
@@ -173,11 +173,11 @@
         "00 19 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
-      "runs_scheduled": 18,
+      "runs_scheduled": 17,
       "runs_total": 100,
-      "last_run": "2027-01-02T00:29:27Z",
+      "last_run": "2027-01-02T01:42:54Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "not-due-yet"
@@ -191,7 +191,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2027-01-01T22:24:00Z",
+      "last_run": "2027-01-02T01:51:12Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -203,7 +203,7 @@
         "30 03 * * 2"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 4,
       "runs_total": 4,
@@ -221,9 +221,9 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2027-01-02T00:50:16Z",
-      "last_conclusion": "skipped",
-      "last_run_health": "amber",
+      "last_run": "2027-01-02T02:13:35Z",
+      "last_conclusion": "pending",
+      "last_run_health": "running",
       "verdict": "on-demand"
     },
     {
@@ -233,11 +233,11 @@
         "47 20 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 1,
       "runs_total": 100,
-      "last_run": "2027-01-02T00:49:59Z",
+      "last_run": "2027-01-02T01:45:11Z",
       "last_conclusion": "in_progress",
       "last_run_health": "running",
       "verdict": "not-due-yet"
@@ -251,7 +251,7 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2027-01-02T00:50:16Z",
+      "last_run": "2027-01-02T02:13:35Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "on-demand"
@@ -263,7 +263,7 @@
         "17 06 * * *"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 29,
       "runs_total": 35,
@@ -281,9 +281,9 @@
       "slots_due": null,
       "runs_scheduled": 0,
       "runs_total": 100,
-      "last_run": "2027-01-02T00:49:59Z",
-      "last_conclusion": "in_progress",
-      "last_run_health": "running",
+      "last_run": "2027-01-02T01:19:10Z",
+      "last_conclusion": "success",
+      "last_run_health": "green",
       "verdict": "on-demand"
     },
     {
@@ -293,11 +293,11 @@
         "17 06 * * 1"
       ],
       "cadence_error": null,
-      "schedule_since": "2027-01-01T23:31:06Z",
+      "schedule_since": "2027-01-02T01:45:04Z",
       "slots_due": 0,
       "runs_scheduled": 1,
       "runs_total": 100,
-      "last_run": "2027-01-01T22:18:19Z",
+      "last_run": "2027-01-02T01:45:09Z",
       "last_conclusion": "success",
       "last_run_health": "green",
       "verdict": "not-due-yet"
@@ -417,45 +417,40 @@
   ],
   "delivery": {
     "ok": true,
-    "cycles": 1495,
+    "cycles": 1500,
     "outcomes": {
-      "shipped": 828,
-      "judged": 394,
+      "shipped": 832,
+      "judged": 396,
       "nothing": 207,
       "failed": 56,
-      "pr open": 6,
+      "pr open": 5,
       "unknown": 4
     },
     "yield_pct": 55,
-    "median_minutes": 17.1,
-    "minutes_total": 41269.4,
-    "minutes_per_shipped": 49.8
+    "median_minutes": 17.0,
+    "minutes_total": 41292.8,
+    "minutes_per_shipped": 49.6
   },
   "agents": {
     "window_days": 30,
-    "comments_total": 3561,
-    "comments_by_agents": 1478,
-    "comments_by_automation": 1874,
+    "comments_total": 3594,
+    "comments_by_agents": 1495,
+    "comments_by_automation": 1888,
     "by_agent": {
-      "qa": 623,
+      "qa": 626,
       "agent-cycle": 274,
-      "analyst": 72,
+      "analyst": 74,
       "project-manager": 56,
-      "chief": 45,
+      "chief": 46,
       "architect": 29,
       "steward": 14,
       "seo-growth": 5,
       "product-manager": 1,
       "infra-reviewer": 1
     },
-    "unmatched_count": 358,
-    "unmatched_pct": 24,
+    "unmatched_count": 369,
+    "unmatched_pct": 25,
     "unmatched_sample": [
-      {
-        "issue": "1671",
-        "at": "2026-12-03T01:57:17Z",
-        "head": "**steward** — kind: `no-checks-ever` (mergeable), head d66f361, action: diagnosis only, no"
-      },
       {
         "issue": "1671",
         "at": "2026-12-03T08:46:45Z",
@@ -489,6 +484,11 @@
       {
         "issue": "1028",
         "at": "2026-12-03T20:08:20Z",
+        "head": "**Research 2026-12-03.** Re-checked. Books present: 4 of 10 (Raman *Muhurtha* 1948, Rao te"
+      },
+      {
+        "issue": "1029",
+        "at": "2026-12-03T20:08:21Z",
         "head": "**Research 2026-12-03.** Re-checked. Books present: 4 of 10 (Raman *Muhurtha* 1948, Rao te"
       }
     ],
@@ -874,6 +874,16 @@
           "PASS",
           "PASS"
         ],
+        "2463": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "2470": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
         "1705": [
           "PASS",
           "PASS"
@@ -1219,10 +1229,6 @@
           "PASS"
         ],
         "2455": [
-          "PASS",
-          "PASS"
-        ],
-        "2463": [
           "PASS",
           "PASS"
         ],
@@ -1827,9 +1833,6 @@
           "PASS"
         ],
         "2466": [
-          "PASS"
-        ],
-        "2470": [
           "PASS"
         ]
       },
