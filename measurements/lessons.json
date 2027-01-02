@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T22:07:50Z",
+ "generated_at": "2027-01-02T00:59:43Z",
  "window_days": 30,
  "errors": {
   "qa_fail": [
@@ -324,6 +324,13 @@
     "themes": []
    },
    {
+    "number": 2403,
+    "at": "2027-01-01T22:44:02Z",
+    "url": "https://github.com/mahAnuj/astro-ai/pull/2403#issuecomment-8292762064",
+    "summary": "QA: FAIL \u2014 verified at `b4c0e7457c46fa69f2430820d1f5338e6274e93a` The code defect from the last FAIL is fixed; the PR body is not. DEFECT: the body still opens with 'closes #2392' and the branch is issue/2392-guard-edges, so close-on-evidence closes #2392 on merge while item 6 (ask.txt / _REMEDY_QUE",
+    "themes": []
+   },
+   {
     "number": 2401,
     "at": "2027-01-01T00:17:23Z",
     "url": "https://github.com/mahAnuj/astro-ai/pull/2401#issuecomment-8268849452",
@@ -403,7 +410,7 @@
    {
     "kind": "claude-quota",
     "level": "red",
-    "title": "Claude weekly quota 18% used",
+    "title": "Claude weekly quota 19% used",
     "detail": "Every agent shares one Claude Max subscription. 1 run(s) in the sample hit a limit. Levers, cheapest first: stop dispatching ranked (`/agent-cycle`) cycles that end in nothing; space out the weekly agent loops; keep QA rounds to one per head. Do not add a parallel build lane until it resets.",
     "where": "/admin/ops"
    },
@@ -901,8 +908,8 @@
   }
  ],
  "outcome_counts": {
-  "MISS": 16,
   "MET": 23,
+  "MISS": 16,
   "INCONCLUSIVE": 3,
   "HIT": 1,
   "PENDING": 12,
